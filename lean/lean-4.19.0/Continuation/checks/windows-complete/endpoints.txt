@@ -1,0 +1,16 @@
+Verified 7485 receipt chains with public fingerprint 7f1ca4b9ece6cf89cfd51e8492b07a4707ee930d658d9145c5c2cbc4c5eef81b.
+theorem JSP960.TrueFourCycle.uniformDeletion_C4_coefficient_eight_thirds from TrueFourCycleNativeTerminalEndpoints depends on [propext,
+ Classical.choice,
+ Quot.sound]
+theorem JSP960.TrueFourCycle.uniformDeletion_matched_edge_count_tv_one from TrueFourCycleNativeTerminalEndpoints depends on [propext,
+ Classical.choice,
+ Quot.sound]
+theorem JSP960.TrueFourCycle.uniformDeletion_same_edge_count_mixture_tv_one from TrueFourCycleNativeTerminalEndpoints depends on [propext,
+ Classical.choice,
+ Quot.sound]
+theorem JSP960.BookPrivateCavity.SameM.actualPhysicalStaticLaw_eq_uniformDeletion from UniformDeletionLaw depends on [propext,
+ Classical.choice,
+ Quot.sound]
+theorem JSP960.BookPrivateCavity.SameM.physicalCenteredC4Ratio_eq_manuscript from JSP960EndpointNormalization depends on [propext,
+ Classical.choice,
+ Quot.sound]

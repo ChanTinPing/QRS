@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{qrs-paper}
+\usepackage{longtable,booktabs,array,calc}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={The terminal size of the sum-free process on an even cyclic group}}
+\title{The terminal size of the sum-free process\\on an even cyclic group}
+\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Start with the empty set of residues modulo \(2n\). Repeatedly add a
+uniformly chosen residue whose addition leaves no solution of \(a+b=c\),
+allowing repeated entries. We prove that the terminal size divided by
+\(\sqrt{n\log n}\) converges in probability to \(\sqrt{2/3}\), as conjectured
+by Bennett. A trace estimate for the current conflict graph improves the
+trajectory estimate and extends its usable range. At the resulting
+cutoff, the admissible choices still interact through both pairs and
+triples. To bound the number of further choices, we order tests by
+blocking time and compare the resulting search with independent copies
+until a real label is repeated.
+\end{abstract}
+
+\paragraph{The process.}
+Addition is modulo \(2n\). A set is \emph{sum-free} if it contains no
+\(a,b,c\) with \(a+b=c\), even when some of the entries coincide. A
+residue not yet chosen is \emph{admissible} if adding it preserves this
+property. Start empty; at each step choose uniformly from the current
+admissible residues, and stop when this set is empty. Write \(S_*\) for
+the terminal set. Throughout, \(\log\) means the natural logarithm.
+
+\begin{theorem}
+For every fixed \(\epsilon>0\), as \(n\to\infty\),
+\[
+\Pr\left(\left|\frac{|S_*|}{\sqrt{n\log n}}-\sqrt{2/3}\right|\ge\epsilon\right)\longrightarrow0.
+\]
+\end{theorem}
+Bennett proved that \(\lvert S_*\rvert\ge\tfrac16\sqrt{n\log n}\) with high probability \cite[Theorem 1.3]{Bennett}. The theorem above proves the sum-free-process case of his Conjecture~3.1.
+
+\paragraph{Proof strategy.}
+\input{roadmap.tex}
+
+\paragraph{Reading the proof.}
+Sections 1--3 identify the legal choices in the original process,
+then track the quantities governing its drift. Sections 4--5 use the
+trace bound to improve precision on an existing interval before extending
+it. Sections 6--9 analyze the residual graph and triples together,
+bound the cost of repeated labels, and return to the actual greedy law.
+Appendix~\ref{app:finite-continuation} gives the finite continuation
+checks, and Appendix~\ref{app:finite-trajectory} records the numerical
+trajectory schedule used to close the formal argument.
+
+\input{trajectory.tex}
+\input{continuation.tex}
+
+\appendix
+\section{Finite continuation and repeated labels}
+\label{app:finite-continuation}
+\input{finite-continuation.tex}
+\section{Explicit trajectory schedule and limit}
+\label{app:finite-trajectory}
+\input{finite-trajectory.tex}
+\input{lean-verification.tex}
+
+\begin{thebibliography}{2}
+\bibitem{Bennett}
+P.~Bennett.
+\newblock The sum-free process.
+\newblock \href{https://arxiv.org/pdf/1502.01644v2#page=7}{arXiv:1502.01644v2}.
+
+\bibitem{Freedman}
+D.~A.~Freedman.
+\newblock On tail probabilities for martingales.
+\newblock \emph{Annals of Probability}, 3:100--118, 1975.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qrs-paper}
+\RequirePackage[letterpaper,margin=1.04in]{geometry}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[expansion=false]{microtype}
+\RequirePackage{xcolor}
+\definecolor{linkink}{RGB}{17,57,98}
+\RequirePackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\urlstyle{tt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\setlength{\parskip}{.35em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi

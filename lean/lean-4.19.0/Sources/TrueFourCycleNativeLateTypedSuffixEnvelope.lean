@@ -1,0 +1,98 @@
+import TrueFourCycleNativeLateTypedChartAnneal
+import BookJointSurvivalPaddedPrefixSpread
+
+/-! A genuine prefix spread envelope with dependent real mark and
+suffix types. All metadata except the remaining occurrence word
+is charged in the fixed finite chart code. The final occurrence
+is evaluated after decoding the word and contributes no ambient
+summation factor. -/
+namespace JSP960.TrueFourCycle
+open JSP960.TerminalInvariants JSP960.RemovalProcess
+open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.CodegreeMomentAssembly
+open JSP960.BookSingleSurvival.PrefixMixture JSP960.BookSingleSurvival.AnnealFixed
+open MeasureTheory Set
+open scoped BigOperators
+noncomputable section
+local instance (P : Prop) : Decidable P := Classical.propDecidable P
+
+set_option maxHeartbeats 1500000 in
+theorem actual_prefix_typed_marked_suffix_envelope
+    (all : Finset Offer) (g : Graph) (good : ℕ→Graph→Prop) (cap steps : ℕ)
+    {n m₀ δ ell : ℝ} (hn : 0<n) (hm : 0<m₀-3*(steps:ℝ))
+    (hδ : 0≤δ) (hEll : 0≤ell)
+    (hTrack : InducedSpreadTracker all good cap steps n m₀ δ ell)
+    (hCanon : ∀ e∈g.toFinset,e.1<e.2)
+    (hSmall : inducedSpreadLoss cap n ((m₀-3*(steps:ℝ))/m₀) δ ell≤1)
+    (N b C : ℕ) (seed : Finset Edge) (seen : Finset ℕ) (hCap : seed.card+1+2*(b+1)≤cap)
+    (K : Type*) [Fintype K]
+    {I W X : PrefixTrace steps→Type*} [∀ h,Fintype (I h)] [∀ h,DecidableEq (W h)]
+    [∀ h,MeasurableSpace (X h)]
+    (clock : ∀ h,Measure (X h)) (hFinite : ∀ h,IsFiniteMeasure (clock h))
+    (event : (h : PrefixTrace steps)→I h→Set (X h))
+    (D s : ℕ) (price : ℝ) (hPrice : 0≤price) :
+    let Q := prefixLaw all steps g
+    let Code := CappedShapeCode N seed.card b 0 1 C
+    let ok : Code→PrefixTrace steps→Bool := decodedLateChartPrefixGate (host g) (fun h=>decide (traceGood good 0 g h)) seed seen
+    ∀ (S : Code×K→(h : PrefixTrace steps)→Finset (W h))
+      (covers : Code×K→(h : PrefixTrace steps)→W h→Set (X h))
+      (mark : Code×K→(h : PrefixTrace steps)→W h→Option (I h)),
+      (∀ j h,(S j h).card≤(3*D)^s) →
+      (∀ h,h∈Q.outcomes→∀ i,∀ x∈event h i,∃ j,∃ w,
+        w∈S j h ∧ mark j h w=some i ∧ x∈covers j h w) →
+      (∀ j h w,∀ x∈covers j h w,ok j.1 h=true) →
+      (∀ j h,h∈Q.outcomes → ok j.1 h=true→
+        ∀ w∈S j h,(clock h (covers j h w)).toReal≤price) →
+      (∑ h∈Q.outcomes,Q.weight h*(∑ i : I h,(clock h (event h i)).toReal))≤
+        ((N*(27^3*N)^b*(27^C*(2*(seed.card+b+2))^(2*C+3)):ℕ):ℝ) *
+          ((paddedPrefixDensity cap steps n m₀ δ ell)^(seed.card+1+2*(b+1))*
+            ((Fintype.card K:ℝ)*((((3*D)^s:ℕ):ℝ)*price))) := by
+  classical
+  intro Q Code ok S covers mark hS hCover hOK hMass
+  let count : ℕ := (3*D)^s
+  have hOuter := @dependent_marked_prefix_finite_chart_mass (PrefixTrace steps) (Code×K)
+    (inferInstance) I W X (by assumption) (by assumption) (by assumption)
+    Q clock hFinite event (fun (j : Code×K) h=>ok j.1 h) S (fun _=>count)
+    hS covers mark (fun _=>price) (fun _=>hPrice) hCover hOK hMass
+  let ρ := paddedPrefixDensity cap steps n m₀ δ ell
+  have hρ : 0≤ρ := by
+    have hm₀ : 0<m₀ := by linarith only [hm,Nat.cast_nonneg (α:=ℝ) steps]
+    unfold ρ paddedPrefixDensity
+    positivity
+  have hSP (c : Code) : prob Q (ok c)≤ρ^(seed.card+1+2*(b+1)) := by
+    cases hDecode : decodeCappedShape seed seen c with
+    | none =>
+      have hEq : ok c=fun _=>false := by funext w; simp [ok,decodedLateChartPrefixGate,hDecode]
+      rw [hEq]
+      simp [prob,bit,pow_nonneg hρ]
+    | some decoded =>
+      rcases decoded with ⟨F,marks,X⟩
+      by_cases hSize : X.card=seed.card+1+2*(b+1)
+      · have hEq : ok c=bareSeed (host g) (fun w=>decide (traceGood good 0 g w)) X := by
+          funext w
+          simp [ok,decodedLateChartPrefixGate,hDecode,hSize]
+        rw [hEq,←hSize]
+        exact prefix_induced_spread_padded all g good cap steps hn hm hδ hEll hTrack hCanon hSmall X
+          (hSize ▸ hCap)
+      · have hEq : ok c=fun _=>false := by
+          funext w
+          simp [ok,decodedLateChartPrefixGate,hDecode,hSize]
+        rw [hEq]
+        simp [prob,bit,pow_nonneg hρ]
+  have hC : Fintype.card Code≤N*(27^3*N)^b*(27^C*(2*(seed.card+b+2))^(2*C+3)) := by
+    simpa [Code] using capped_entropy_polynomial_le N seed.card b 0 1 C 1 (by decide) (by decide)
+  have hBound : (∑ j : Code×K,prob Q (ok j.1)*((count:ℝ)*price))≤
+      (Fintype.card Code:ℝ)*(Fintype.card K:ℝ)*
+        (ρ^(seed.card+1+2*(b+1))*((count:ℝ)*price)) := by
+    calc
+      _ ≤ ∑ _ : Code×K,ρ^(seed.card+1+2*(b+1))*((count:ℝ)*price) :=
+        Finset.sum_le_sum (fun j _=>mul_le_mul_of_nonneg_right (hSP j.1) (by positivity))
+      _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Fintype.card_prod,Nat.cast_mul]
+  refine hOuter.trans (hBound.trans ?_)
+  have hCC : (Fintype.card Code:ℝ)≤((N*(27^3*N)^b*(27^C*(2*(seed.card+b+2))^(2*C+3)):ℕ):ℝ) := by
+    exact_mod_cast hC
+  calc
+    _ = (Fintype.card Code:ℝ)*(ρ^(seed.card+1+2*(b+1))*((Fintype.card K:ℝ)*((count:ℝ)*price))) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hCC (by positivity)
+
+end
+end JSP960.TrueFourCycle

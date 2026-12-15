@@ -1,0 +1,13 @@
+import Cache.Requests
+
+open Cache IO Hashing Requests
+
+def main (args : List String) : IO Unit := CacheM.run do
+  let memo ← getHashMemo {}
+  let hashes ← if args.isEmpty then pure memo.hashMap
+               else memo.filterByRootModules (args.map String.toName)
+  IO.println s!"Public pinned objects selected: {hashes.size}"
+  unless (← validateCurl) do throw <| IO.userError "curl version not suitable"
+  validateLeanTar
+  downloadFiles hashes false true
+  IO.unpackCache hashes false

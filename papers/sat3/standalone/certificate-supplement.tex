@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{qrs-paper}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{fancyvrb,xurl}
+\usepackage{mathrsfs}
+\providecommand{\passthrough}[1]{#1}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Random 3-SAT: continuous sign and numerical certificates}}
+\title{The stationary-channel sign for random 3-SAT}
+\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}
+\date{}
+\begin{document}
+\maketitle
+This is the numerical and analytical sign supplement to the \href{sat3.pdf}{3-SAT paper}. The \href{proof-supplement.pdf}{analytical supplement} gives the graph argument used with these estimates. It works at the same selected survey law as the main article. The first derivations express the net gain as a centered two-arm comparison. The subsequent estimates cover the low, middle, low-price, and high-price stationary channels, with the overlaps given in the article's covering table. Exact finite computations are accompanied by analytic bounds for the intervening continuous domain; to replay the arithmetic use the accompanying repository's \href{attachments/CHECKS.md}{\texttt{CHECKS.md}}.
+\tableofcontents\newpage
+\input{certificate-source/sign-1.tex}
+\input{certificate-source/sign-2.tex}
+\input{certificate-source/sign-3.tex}
+\input{certificate-source/sign-4.tex}
+\input{certificate-source/sign-5.tex}
+\input{certificate-source/sign-6.tex}
+\input{certificate-source/sign-7.tex}
+\input{certificate-source/sign-8.tex}
+\input{certificate-source/sign-9.tex}
+\input{certificate-source/sign-10.tex}
+\input{certificate-source/sign-11.tex}
+\input{certificate-source/sign-12.tex}
+\input{certificate-source/sign-13.tex}
+\input{certificate-source/sign-14.tex}
+\input{certificate-source/sign-15.tex}
+\input{certificate-source/sign-16.tex}
+\input{certificate-source/sign-17.tex}
+\input{certificate-source/sign-18.tex}
+\input{certificate-source/sign-19.tex}
+\end{document}

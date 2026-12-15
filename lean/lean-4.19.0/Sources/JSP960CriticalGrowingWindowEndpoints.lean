@@ -1,0 +1,12 @@
+import CriticalQueryActualLateNativeCriticalGrowingDeterministicMasks
+
+/-! Strict checkpoint for the quantified moving-roster critical-window endpoints. -/
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_raw_roster_critical_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_explicit_growing_critical_labelled_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_nominal_growing_critical_labelled_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_uniform_explicit_growing_padded_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_annealed_explicit_growing_padded_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_uniform_deletion_explicit_growing_padded
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_uniform_explicit_growing_padded_deterministic_mask_tv
+#print axioms JSP960.CriticalQuery.FixedSample.native_0795_uniform_explicit_growing_padded_triangle_free_mask_tv
+

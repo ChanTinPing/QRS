@@ -1,0 +1,11 @@
+--- a/TriangleRemoval/Continuation/Sources/TrueFourCycleIndependentOffFreshEnrolledEndpointsAncestry.lean
++++ b/TriangleRemoval/Continuation/Sources/TrueFourCycleIndependentOffFreshEnrolledEndpointsAncestry.lean
+@@ -27,7 +27,7 @@
+   have hX (o : Offer) (ho : o∈X) : o.a∈U ∧ o.b∈U ∧ o.c∈U := by
+     have hParent : degreeGateBirthParent o∈degreeGatePositiveSupport X := hG.2.1 o ho
+     have hChild : (o.a,o.c)∈degreeGatePositiveSupport X := by
+-      apply mem_insert_of_mem
++      apply Finset.mem_insert_of_mem
+       exact mem_biUnion.mpr ⟨o,ho,by simp⟩
+     exact ⟨mem_biUnion.mpr ⟨degreeGateBirthParent o,hParent,by simp [degreeGateBirthParent]⟩,
+       mem_biUnion.mpr ⟨degreeGateBirthParent o,hParent,by simp [degreeGateBirthParent]⟩,

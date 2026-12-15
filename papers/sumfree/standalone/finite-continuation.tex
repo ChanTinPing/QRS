@@ -1,0 +1,370 @@
+\subsection{Explicit comparison thresholds}\label{explicit-comparison-thresholds}
+
+Here are sufficient bounds with fixed constants, to make the remaining probabilistic work precise. Put \(s_n=\sqrt{n\log n}\). At the cutoff \(j\) the preceding proof gives \(j\ge s_n/2\), \(d=3jp>0\), \(q\le4np\) on good prefixes and \(\log(1+d)\le2r\) for all large \(n\). The first inequality follows from the cutoff limit. The last follows from \(\log d=r+O(\log L)\).
+
+Push the two root decisions and the abort indicator forward to the eight possible Boolean triples. For a root without a reference tree use a zero reference decision and always abort. Write \(A_s(x)\) for reference acceptance probability and \(F_s(x)\) for abort probability, including the depth cutoff. The real marginal is \(P_s(x)\), and the decisions agree off the abort event. The following two inequalities suffice.
+
+\[
+ \sup_{s\text{ good},\ x\in Q(s)} A_s(x)\le \frac{2\log(1+d)}{d},\qquad
+ E\left[\mathbf1_{\mathcal G}\frac1q\sum_{x\in Q}F_{S_j}(x)\right]\le \frac1{4d}.
+ \tag{8}
+\]
+
+The first follows from Lemma 4 after integrating the derivative and dividing by \(d\). The second follows from Lemma 5 and (5) because \(d(N^{-1/6+o(1)}+d^{-30})\to0\). In finite terms, once the first-collision contribution is at most \(1/(8d)\), \(d\ge8\) and \(K\) meets the displayed depth threshold, \nolinkurl{bad_rate_budget} gives the second inequality in (8). Only the second estimate is averaged over good prefixes and roots. In particular no claim is made that every prefix has small failure probability. We get
+
+\[
+ E[\mathbf1_{\mathcal G} T]
+ \le 4np\cdot\frac{2\log(1+d)}{d} + 4np\cdot\frac{1}{4d}
+ \le 12\frac{r}{\log n}s_n+\sqrt n.
+\]
+
+The last step uses \(s_n^2=n\log n\) and \(\log n\ge1\). Lean verifies this budget and its limiting consequence in \nolinkurl{coupled_root_bound}, \nolinkurl{ideal_mass_budget}, \nolinkurl{loss_mass_budget}, \nolinkurl{bad_rate_total} and \nolinkurl{bennett_of_bad_read_rate}. The finite object \nolinkurl{RootCoupling} records a probability mass on Boolean outcomes, its real marginal and agreement on successful comparisons. The generic finite construction from a fresh decision tree is verified. The stronger theorem \nolinkurl{bennett_of_checked_searches} takes a finite decision tree on occurrence slots for each good prefix and root. Its successful leaves need only the local certificates above on real ranks. The theorem \nolinkurl{CheckedSearch.coupling} supplies both marginals and agreement. The implementation \nolinkurl{raceProgram} constructs this tree directly. The two copies of the group in its common ranking pool suffice because the program aborts before reusing a vertex. Slots belonging to mutually exclusive branches may share a name. Each realized transcript has distinct names, so its successive ranks have exactly the law of independent continuous priorities observed through comparisons. Equivalently use \nolinkurl{ClockRead.symmetric_read} on the larger pool with distinct occurrence names and map names to their real labels up to the first repetition. The mask \nolinkurl{SafeRows} checks sign orbits and all incident doubling constraints. A row which will certainly reread a name can be stopped immediately: \nolinkurl{safeMask} checks for duplicates among the slots of the two combined lists and for intersections with the target or parent. All these slots would otherwise be read before processing any event, so this only advances the detection of the same failure. In \nolinkurl{bennett_of_races}, the only terminal estimates required are (8) for the explicit finite payoffs \nolinkurl{raceMass} and \nolinkurl{raceLoss}.
+
+\subsection{Independent discrete clocks}\label{independent-discrete-clocks}
+
+A second formulation permits fresh independent draws directly, with no ordering constraints in the expectation. Use \(M\) equally likely values for each new clock, and keep the same stopping rules. The stopped tree reads at most \(N\) distinct names per path. The law of its output is the law obtained by drawing one independent table on \(N\) slots in advance, by deferred decisions. The probability that this table contains a tie is at most \(N^2/M\) by a union bound. Given no ties it is exchangeable and gives the correct priority law. In particular \(M\ge4N^2\) costs at most a factor \(4/3\) on any nonnegative stopped payoff when passing from independent clocks to the conditional ranking law. This comparison and its application to the adaptive search are formalized in \nolinkurl{tied_rate}, \nolinkurl{rankGrid_draw} and \nolinkurl{grid_coupling}.
+
+For fixed child ranks, if the probabilities of a candidate returning true and false are bounded by \(u\) and \(1-u\) respectively, a list of candidates returns acceptance with probability at most \(\prod(1-u)\) and rejection with probability at most \(1-\prod(1-u)\). The proof recursively splits on the first test, assigning no mass to aborts on either side. This is \nolinkurl{agenda_bracket}. The factorization of expected products across disjoint batches of fresh clocks is \nolinkurl{batch_product}.
+
+Thus \nolinkurl{bennett_of_iid_grid} accepts the two estimates (8) with right sides \(3\log(1+d)/(2d)\) and \(3/(16d)\) for these independent draws. The proof above has the necessary slack. For example take \(M\ge N^3\). Couple each grid value to a continuous priority by dividing the priority interval into \(M\) equal subintervals. Outside a tie in the preassigned table the rule reads the same labels and makes the same comparisons. Therefore the error is at most \(N^{-1}\) for either payoff. This is \(o(1/d)\), and the continuous bounds used above are \((1+o(1))\log(1+d)/d\) for success and \(o(1/d)\) for the averaged abort probability. Only ordinal comparisons are used. No absolute clock value affects a stopping decision.
+
+\subsection{The finite recurrence on the residual host}\label{the-finite-recurrence-on-the-residual-host}
+
+There is a further simplification of the success estimate. For each occurrence with label \(x\) and parent constraint \(H\) use the row \(E(x)\) of the simple mixed host in Section 6. Write \(H=\varnothing\) at a root. For \(0\le u<M\) let
+
+\[
+ q_{H,x}(u)=\prod_{h\in E(x),\ h\ne H}
+ \left(1-\prod_{y\in h\setminus\{x\}}\frac{1}{M}\sum_{v<u}q_{h,y}(v)\right).
+\]
+
+The dependence on strictly earlier ranks determines these numbers uniquely. They are in \([0,1]\) by induction. In Lean, \nolinkurl{tree_equation} gives this identity for any host, and \nolinkurl{ideal_rows} proves that the actual tested rows equal these rows whenever the safety check passes. In particular a graph conflict witnessed by \(S\) is retained in the ideal host even if it also comes from doubling. The stopped search aborts at rows with doubling.
+
+At a call with one or two targets and fixed target ranks, the probability of success is at most the product of their \(q\) values, and the probability of a definite negative answer is at most one minus this product. First allow fresh independent clocks even for names repeated across calls. The assertion holds on hitting the depth bound or failing the mask, since both probabilities are zero. Otherwise the loaded slots are disjoint, so the two-sided agenda estimate and batch factorization apply by induction. Each omitted parent contains a later clock and cannot block its children. Inactive candidates have factor one. The tested order can depend on all the loaded ranks since the product bound holds before those ranks are averaged. Finally stopping at the first repeated read can only decrease success. These steps are \nolinkurl{adaptive_bracket}, \nolinkurl{independent_success} and \nolinkurl{grid_success_le}. The theorem \nolinkurl{bennett_of_tree_messages} thus uses the mean of \(q_{\varnothing,x}\) in place of the success mass, with mean set to zero on roots failing the cleanliness test.
+
+For transfer of the continuous estimate to this last recurrence, a tie estimate for just \(N\) labels would be insufficient. For each fixed \(N\) first truncate the occurrence tree at depth \(h\). With branching bounded by \(B=4N^2\), the probability that an arrival decision depends on deeper clocks is at most \(B^h/(h+1)!\) for a random root, by strict descent. This works for both continuous and discretized clocks, since strict descent after rounding implies strict descent before rounding. For fixed \(h\) the number \(D\) of occurrences through depth \(h\) is bounded by \(1+B+\cdots+B^h\). The probability of a tie among their rounded clocks is at most \(D^2/M\). Choose \(h\) and then \(M\ge N^3\) so that the sum of these errors is at most \(1/N\). The choices are uniform over all hosts of this size. This allows the same slack for the independent recurrence as for the stopped procedure.
+
+\subsection{A discrete stability criterion}\label{a-discrete-stability-criterion}
+
+One can work on the grid without approximation of the scalar ODE. Put \(h=d/M\), \(P(z)=\exp(-z-\rho z^2)\), \(z_0=0\) and \(z_{i+1}=z_i+hP(z_i)\). Define
+
+\[
+ x_i(v)=h\sum_{u<i}q_{\varnothing,v}(u)-z_i,
+ \quad \mu_i=\operatorname{mean}_A x_i,
+ \quad U(x)=|\operatorname{mean}_A x|+\|x-\operatorname{mean}_A x\|_s.
+\]
+
+On a nonempty \(A\), this energy controls each coordinate with cost \(C=|A|^{1/s}\). Lean uses \nolinkurl{Oscillation} to record the triangle inequality, constant shifts and this control. Assume \(h\,2\exp(2)\le1\), \(\rho(2z_M+1)\le1\). For nonnegative \(\lambda,\epsilon\), the two quantitative requirements are
+
+\[
+ (C+1)\epsilon\exp(\lambda z_M)\le1,
+ \qquad
+ U\left(\frac{q_{\varnothing,\cdot}(i)}{P(z_i)}
+    -\exp[-\mu_i(1+2\rho z_i+\rho\mu_i)]\right)
+ \le \lambda(U(x_i)+\epsilon).
+ \tag{9}
+\]
+
+The second estimate is only needed when the coordinates and the mean of \(x_i\) have absolute value at most one. It is the local estimate to be obtained from the row and spectral bounds in Section 6.
+
+Indeed a step of size \(t=hP(z_i)\) changes the mean by the restoring term \(t(\exp(-a\mu_i)-1)\) plus a perturbation, with \(0\le a=1+2\rho z_i+\rho\mu_i\le2\). The restoring term has opposite sign to the mean and magnitude at most \(2t\exp(2)|\mu_i|\), so cannot overshoot zero. The triangle inequality gives
+
+\[
+ U(x_{i+1})+\epsilon
+ \le (1+\lambda t)(U(x_i)+\epsilon)
+ \le \epsilon\exp(\lambda z_{i+1}).
+\]
+
+The first inequality of (9) keeps all coordinates and the mean in range, closing induction. Also \(\exp(z_i)\le 1+2hi\) since \(\exp(t)\le1+2t\) for \(0\le t\le1/2\). Hence \(z_M+1\le\log(1+d)+2\le 3\log(1+d)/2\) for \(\log(1+d)\ge4\). Theorems \nolinkurl{scalar_contract}, \nolinkurl{GridBudget.propagate}, \nolinkurl{GridBudget.endpoint} and \nolinkurl{bennett_of_local_grid} implement these steps, including the reduction to the original stopping-size question. The next estimates reduce the local inequality (9) to static arithmetic conditions.
+
+\textbf{Deleting a parent and taking logarithms.} Write \(c_{H,y}(i)=M^{-1}\sum_{v<i}q_{H,y}(v)\) and \(c_y=c_{\varnothing,y}\). Assume \(0\le b\le1/4\) and \(c_y(i)\le b\) throughout \(A\). For every \(H,y\) with \(y\in A\),
+
+\[
+ (1-2b)c_{H,y}(i)\le c_y(i)\le c_{H,y}(i)\le 2b,
+ \qquad 0\le c_{H,y}(i)-c_y(i)\le 4b^2.
+\]
+
+In fact deletion omits at most one factor, by simplicity of the row. The cumulative sums are nondecreasing. Inducting from rank zero, the upper bound \(2b\) at each previous rank ensures every factor there is at least \(1-2b\). Multiplying the remaining factors and summing establishes the first two inequalities at the next rank, which imply the others. This proof uses only the bound on the full messages at the current rank.
+
+For a graph edge, replacing its deleted child average by the full average costs at most \(4b^2\). For a triple the product difference costs at most \(12b^3\). Writing \(Y\) for the product of deleted averages, the estimate \(|\log(1-Y)+Y|\le2Y^2\) then gives, for \(D_2(v)\) graph and \(D_3(v)\) triple constraints at \(v\) in the ideal host,
+
+\[
+ \left|\log q_{\varnothing,v}(i)+
+ \sum_{h\in E(v)}\prod_{y\in h\setminus\{v\}}c_y(i)\right|
+ \le 12 b^2 D_2(v)+20 b^3 D_3(v).
+ \tag{10}
+\]
+
+Lean proves these estimates for the actual finite host in \nolinkurl{ideal_injective}, \nolinkurl{parent_integral}, \nolinkurl{parent_error} and \nolinkurl{row_remainder}. In (9) one can take \(b=(z_M+1)/d\).
+
+\subsection{Static conditions implying the local estimate}\label{static-conditions-implying-the-local-estimate}
+
+The theorem \nolinkurl{bennett_of_static_host} removes the remaining assumption about the behavior of the message recursion from the success estimate. Here are the static conditions of \nolinkurl{HostBounds}. Choose \(Z\ge z_M\), \(b=(Z+1)/d\le1/4\) and \(\rho(2Z+1)\le1\). For \(0\le z\le Z\) and \(|\mu|\le1\), require
+
+\[
+ 12b^2D_2(v)+20b^3D_3(v)\le a,\quad
+ \left|\frac{D_2(v)}d(z+\mu)+\frac{D_3(v)}{d^2}(z+\mu)^2-
+ (z+\mu)-\rho(z+\mu)^2\right|\le a.
+\]
+
+For any \(x\) in the unit box with mean \(\mu\), define two vectors
+
+\[
+ G_v=\frac1d\sum_{\{v,y\}}(x_y-\mu),
+ \qquad T_v=\frac{Z+1}{d^2}\sum_{\{v,y,w\}}
+   (|x_y-\mu|+|x_w-\mu|).
+\]
+
+Require \(U(G)+U(T)\le\kappa U(x)\) and \(|G_v|+T_v+2a\le R\) on \(A\). We use the majorization property that \(|f|\le e^{2+R}(|g|+t+2a)\) implies \(U(f)\le3e^{2+R}(U(g)+U(t)+2a)\). This follows from \(\|f\|_s\le U(f)\le3\|f\|_s\) and the triangle inequality for normalized norms.
+
+To check the implication, substitute \(c_y=(z+x_y)/d\) into (10). The graph part differs from its constant profile by exactly \(G\). The triple part differs from its constant profile by at most \(T\), by changing one endpoint at a time. Hence the exponent in \(q/P\) differs from \(-\mu(1+2\rho z+\rho\mu)\) by at most \(|G|+T+2a\). The latter scalar exponent has magnitude at most two. Exponentiating costs at most \(e^{2+R}\) in the error. The majorization property proves the local inequality (9) with \(\lambda=3e^{2+R}\kappa\) whenever \(2a\le\kappa\epsilon\). This is formalized in \nolinkurl{profile_sum}, \nolinkurl{scalar_exp_compare} and \nolinkurl{HostBounds.nonlinear}.
+
+For scale, one can take \(Z=1+\log(1+d)\), \(R\) constant, \(a\) of order \(L^{O(1)}(e^{-c_1r}+1/d)\), and \(\kappa\) a sufficiently large constant times \(L^{-3}+\rho(Z+1)\). Indeed the centered graph estimate and the bounded absolute triple incidence operator give these two contributions respectively. With \(\epsilon=2a/\kappa\) the first inequality of (9) follows as in Section 6. The remaining arithmetic input is made explicit below.
+
+\textbf{Reduction to two degrees and the centered graph norm.} Take caps \(D_2(v)\le E\), \(2D_3(v)\le D\) and absolute errors at most \(\eta\) in \(D_2(v)/d\) and \(D_3(v)/d^2\) relative to their targets \(1\) and \(\rho\). Write \(\gamma\) for an upper bound on the normalized \(\ell^s\) norm of the graph adjacency divided by \(d\) acting on mean-zero inputs. The matrix \(W_{vy}\) counting triples containing \(v\) and \(y\) as distinct vertices is symmetric and has row sums \(2D_3(v)\). In Lean, \nolinkurl{triple_image} identifies each such occurrence with its third label and \nolinkurl{incidence_sum} proves the row sum identity. Jensen's inequality in each row followed by the column sum bound gives \(\|W|f|\|_s\le D\|f\|_s\), proved as \nolinkurl{lp_schur}. Thus it suffices to take
+
+\[
+ \begin{aligned}
+ a &\ge \max\{12Eb^2+10Db^3,\ \eta(Z+1)+\eta(Z+1)^2\},\\
+ \kappa &=3\gamma+3(Z+1)D/d^2,\\
+ R &=2E/d+2(Z+1)D/d^2+2a.
+ \end{aligned}
+\]
+
+The normalized norm, its centered energy, and the majorization step are constructed in \nolinkurl{lpOscillation} and \nolinkurl{lpMajorize}. The structure \nolinkurl{SpectralHost} records the two degree estimates, the graph estimate and scalar constraints. Its map \nolinkurl{SpectralHost.bounds} proves all the static conditions above. The final implication \nolinkurl{bennett_of_spectral_host} uses these conditions on the controlled prefixes together with their failure probability and the averaged abort estimate. In particular the success side needs no assumption on the behavior of the message recursion or any estimate on an unfolded tree.
+
+\subsection{A finite accounting of failed reads}\label{a-finite-accounting-of-failed-reads}
+
+For each search call, keep a vector \(V_y\) bounding the expected number of fresh draws with name \(y\) in the search before pruning, together with three nonnegative charges \(B,K,J\). The first two count stops at a failed safety mask and exhausted depth. The last counts pairs of reads with equal names. All charges use independent draws for occurrences. The leaf at the depth limit sets \(K=1\), and the leaf at a failed mask sets \(B=1\). Other entries at leaves vanish.
+
+For a query of \(x\), average all entries over its possible clock values, then add the averaged \(V_x\) to \(J\) and increment \(V_x\) by one. For two consecutive parts of an agenda with the first part a candidate of ideal success probability \(q\), write \(t=1-q\). Conditional on the loaded ranks use
+
+\[
+ V=V_1+tV_2,\quad B=B_1+tB_2,\quad K=K_1+tK_2,
+ \qquad J=J_1+tJ_2+\sum_y V_{1,y}V_{2,y}.
+\]
+
+The actual probability of reaching the second part is bounded by \(t\) by the two-sided estimate. For pairs with one read in each part, remove this reaching condition and use independent descendant draws. The cross product thus has no factor \(t\).
+
+The probability of abort after pruning is at most \(B+K+J\). To see this, first add to the unpruned abort probability the expected number of equal-name pairs and, for a previously read set \(U\), the sum of expected visit counts over \(U\). Induction at an ask node gives the desired domination since asking a name in \(U\) already incurs a unit charge. This is \nolinkurl{ClockRead.prune_charge}. Theorems \nolinkurl{ClockRead.charge_continue}, \nolinkurl{ReadBill.tests_covers}, and \nolinkurl{ReadBill.grid_bound} prove the recursions and domination on the actual stopped procedure. The implication \nolinkurl{bennett_of_read_counts} accepts as inputs the three separate bounds \(1/(16d)\) on these charges, averaged over a uniform root with the guard indicator. The theorem \nolinkurl{bennett_of_spectral_host} also allows bounding just the actual abort rate, as in the first-collision argument of Section 8.
+
+Care is needed if one uses the three separate bounds. A count of all matching pairs need not equal a first-collision probability. In expanding the charges into the one- and two-path sums of Section 7, keep the first repetition within the retained certificate, ordering its candidates with parents before children and retaining both slots of every triple. Trim that initial segment to the union of the two paths witnessing this repetition, including all siblings on them. If it happens before a designated terminal mask, discard the mask test, which costs at most one per call. All further retained candidates come from initialized safe lists. There are at most \(O(d)\) choices of a graph candidate and \(O(d^2)\) choices of a triple in each such list. Thus for any fixed prefix and fixed retained shape each extra edge or triple cancels its corresponding \(d^{-1}\) or \(d^{-2}\) in (6) at cost \(O(1)\), even if its names have appeared before. The resulting \(\exp(O(K\log(K+2)))\) factor is admissible in Section 8. In this count the cross term in the recurrence removes one reaching condition at a split. The last two subsections give a formal alternative for controlling these path probabilities. The resulting embedding counts still require formal proofs.
+
+\subsection{Averaging along a tested path}\label{averaging-along-a-tested-path}
+
+For an agenda with child probabilities \(q_e\) and nonnegative costs \(f_e\), the propagated cost is the sum over \(e\) of \(f_e\) times the product of \(1-q_a\) over earlier list entries. This applies to the depth and mask charges, and to the visits coming from child calls. Dropping all tied predecessors gives an upper bound. If \(e\) activates at rank \(i\), the remaining product uses the target clocks truncated at \(i\). The threshold is strict, including when \(i=0\).
+
+Write \(m\) for the number of grid clocks here. Assume \(f_e\) is a function only of the ranks of the children of \(e\). For each row \(e\) and each rank \(i\), average \(f_e\) on those slots with the indicator that the event is active and activates at \(i\). Multiply by
+
+\[
+ \prod_{a\ne e}\operatorname{gate}_a(\min(i,u_{v(a)})),
+\]
+
+over all rows excluding the parent, where \(v(a)\) is the owning target and the gate is one factor of the finite recurrence. Sum over \(e,i\). This bounds the propagated cost because the slots of distinct candidates are disjoint on passing the mask. In Lean \nolinkurl{cascade_bound} drops ties, \nolinkurl{earlier_factor} identifies the clamped products and \nolinkurl{batch_marked} factors the independent averages. The resulting operator is \nolinkurl{raceKernel}. Its application to the actual depth charge is \nolinkurl{ReadBill.depth_step}. When every gate is at least \(1/2\), \nolinkurl{raceKernel_drop} bounds the displayed product by twice the product of the full parent-deleted target messages at their clamped ranks. Thus a two-target call retains the second survival factor.
+
+\textbf{A direct discrete depth estimate.} Here is a way to sum the paths without taking a continuous limit. Write \(h=d/m\), \(w_i=1+hi\). Suppose all relevant parent-deleted messages are at most \(C/w_i\) for a fixed \(C\ge1\). Let \(U\) be the larger rank of a call, \(L\) the smaller, with \(L=0\) for a single target. For an integer \(A\ge2\), use \[
+ F_k(U,L)=2^{-k}w_U^A/w_L.
+\] It dominates a unit charge at depth zero. For an active next candidate at \(i<U\) the product after omission is at most \(2C^2/(w_i w_{\min(i,L)})\). This follows because its owner has rank above \(i\). Also \(w_L/w_{\min(i,L)}\le w_U/w_i\). For a graph candidate the next cost is at most \(2^{-k}w_i^A\). For a triple the other clock \(j\le i\) contributes a factor \(1/w_j\), with two choices for the latest slot. Accounting for both targets gives at most \(2E\) graph and \(D\) triple candidates. Hence the next total is at most \[
+ 2^{-k}\frac{w_U}{w_L}\,4C^2
+ \left(\frac E d+\frac D{d^2}(h+\log(1+d))\right)
+ h\sum_{i<U}w_i^{A-2}.
+\] Indeed \(h\sum_{j\le i}w_j^{-1}\le h+\log w_i\). By the binomial inequality, \((A-1)h\sum_{i<U}w_i^{A-2}\le w_U^{A-1}-1\). Choosing \(A-1\) at least twice the coefficient of this sum closes the induction. A fixed \(A\) suffices under the stated degrees since \(\rho\log d=o(1)\). The resulting \(2^{-k}(1+d)^A\) is smaller than \((1+d)^{-30}\) for \(k\) a sufficiently large constant times \(\log(1+d)\).
+
+Lean uses the equivalent expression \(2^{-k}w_U^{a+3}/\prod_{y\in T}w_{u_y}\) with \(a=A-2\) for one or two targets. This avoids choosing the latest slot when clocks tie. Theorem \nolinkurl{SpectralHost.path_host} derives the gate lower bound and \(C=2\exp(2+R)\) from the same static estimates used for success. Indeed \(\exp(z_i+\rho z_i^2)\ge1+hi\) follows by induction using \(e^t\ge1+t\), and the log estimate leading to (9) gives \(q_{\varnothing,v}(i)\le e^{2+R}P(z_i)\). A parent deletion then costs at most two.
+
+With \(\beta=(h+\log(1+d))/d\), the marked expectation of the next potential is at most \[
+ 2^{-k}w_i^{a+2}\frac{j}{m}\beta^{j-1}
+\] for an event having \(j\) slots. Sum over the possible latest slot, charging \(1/m\) there and the discrete harmonic sum on each other slot. This is \nolinkurl{event_batch}. The weighted sum and the contraction are verified in \nolinkurl{PathHost.kernel_bound} and \nolinkurl{scalar_kernel}. Consequently \nolinkurl{PathHost.depth_root} bounds the actual finite depth charge, and \nolinkurl{bennett_of_collisions} requires only the two remaining charges when \[
+ 8C^2(E+D\beta)\le(a+1)d,
+ \qquad 2^{-K}(1+d)^{a+2}\le1/(16d).
+\]
+
+\subsection{Static enumeration of all the remaining charges}\label{static-enumeration-of-all-the-remaining-charges}
+
+The analytic estimates above also remove the clock variables from the remaining two charges. The following formulas give the counting problem before the further reduction (12). Write \(W=(1+d)^3\). At every call, a candidate \(e\) with \(j\) child slots has weight \[
+ \omega_e=\frac{2C^2j}{d}\,\beta^{j-1}.
+\] The scalar \(\beta\) and the constant \(C\) are as in the preceding subsection. Set \(P(T,u)=w_U^3/\prod_{y\in T}w_{u_y}\), so \(1\le P(T,u)\le W\) for one or two targets. A child cost bounded by \(P(e,u)f_e\) with nonnegative clock-independent \(f_e\) propagates to a parent cost bounded by \(P(T,u)\sum_e\omega_e f_e\). Indeed the marked estimate for \(a=k=0\) and the clamped survival bound cancel \(w_i^2\). There are at most \(U\) possible activation ranks, with \(U\le mw_U/d\). This is \nolinkurl{PathHost.weighted_cascade}.
+
+Here and below a child indexed by \(e\) uses its set of slots as targets and the complete constraint as parent. Superscripts on the following counts are suppressed. All counts are zero when the remaining depth is zero. On a failed mask with positive remaining depth set \(B=1\) and all other counts to zero. Otherwise let \(S\) be the combined rows and \(X\) their concatenated slot list, which has distinct names. On a passing call set
+
+\[
+ \begin{aligned}
+ B&=\sum_{e\in S}\omega_e B_e,\\
+ V_y&=\mathbf 1_{y\in X}+\sum_{e\in S}\omega_e V_{e,y},\\
+ J&=\sum_{e\in S}\omega_e J_e
+   +W\sum_{y\in X}\sum_{e\in S} V_{e,y}
+   +W^2\sum_{e\in S}\sum_y V_{e,y}
+      \sum_{a\in S\setminus\{e\}}V_{a,y}.
+ \end{aligned}
+\]
+
+The right sides use one less depth. These are the finite recursions \nolinkurl{pathSum} and \nolinkurl{pairSum}. The second term of \(J\) counts equal names between the initialized slots and a descendant. The third term removes the reaching conditions at the split and sums over \textbf{distinct} child calls. A pair inside a common child is propagated only by the first term. In particular one never counts a raw occurrence paired with itself. Multiplying each bound by \(P(T,u)\) dominates the corresponding clock-dependent charge. The factor \(W\) per arm covers any initial ranks after a split. The Lean proofs are \nolinkurl{agenda_collision}, \nolinkurl{load_collision}, \nolinkurl{PathHost.request_bound}, and \nolinkurl{PathHost.collision_bound}.
+
+At root \(x\) set \(H_s(x)=W(B+J+V_x)\), accounting also for the initial read of \(x\). No clock variables remain in \(H_s(x)\), defined as \nolinkurl{graphCharge}. The inequality still needed for \nolinkurl{bennett_of_weighted_patterns} on this side is precisely
+
+\[
+ \mathbb E\left[\mathbf 1_{\mathcal G}
+  \frac1{|Q|}\sum_{x\in Q}H_s(x)\right] \le \frac1{16d}.
+ \tag{11}
+\]
+
+This suffices for each of the two remaining charges by \nolinkurl{PathHost.graph_charge}. The weights are \(O(1/d)\) for graph candidates and \(O((1+\log(1+d))/d^2)\) for triples. The factors of \(W\) occur at most three times in a term. Thus expanding these nonnegative sums has the same \(d^{-m_{\rm slots}}N^{o(1)}\) cost as (6) for each retained shape, including the bounded number of raw junction slots. The first-repetition trimming argument in the preceding accounting discussion applies to these sums. Proving the resulting embedding and prefix estimates in Lean remains open.
+
+On the final guarded state the numerical hypotheses in \nolinkurl{Witness.EndScale} suffice for the row bounds of the independent recurrence. With \(D_\pm,T_\pm,v_0\) from Section 5 they include \[
+ \max(d-D_-,D_+-d)+v_0\le d\eta,\qquad
+ \max(d^2\rho-T_-,T_+-d^2\rho)+54m_K+18\le d^2\eta .
+\] The second bound allows \(54m_K+12\) for opposite pairs and six further exceptional pairs. The theorem \nolinkurl{Witness.terminal_degrees} supplies the corresponding actual simple and triple degree bounds, and \nolinkurl{Witness.EndScale.host} constructs the numerical host used by the comparison. The theorem \nolinkurl{bennett_of_scales} combines this with the finite restart chain, the conditional trace calculation and (11). Its remaining numerical assumptions are recorded by \nolinkurl{Witness.FinalScale} and the scale and limit hypotheses in the theorem statement.
+
+\subsection{Removing common initial paths}\label{removing-common-initial-paths}
+
+The new comparison in \nolinkurl{Transport.reduce} and \nolinkurl{Transport.endpoint} bounds (11) by a sum of local contributions. Write \(A\) for the ordinary set. In the ideal host take all events \(e=(x,B_e)\) at \(x\in A\), with no parent exclusion. Form a matrix on \(A\) by \[
+ M_{xy}=\sum_{e\text{ at }x:\ y\in B_e}\omega_e
+       =\frac{2C^2}{d}\mathbf1_{\{x,y\}\text{ a graph edge}}
+       +\frac{4C^2\beta}{d}\#\{z:\{x,y,z\}\text{ a triple}\}.
+\] Both summands are symmetric. The row and column sums are at most \(A_0=2C^2E/d+4C^2\beta D/d\), where \(E\) bounds the graph degree and \(D\) bounds twice the triple degree.
+
+Let \(F_i(T,P)\) be one if the mask fails, and otherwise the two junction terms in the recurrence for \(J\) with depth \(i\) on the arms. For a function \(f\) on calls put \[
+ (\mathcal Sf)(x)=\sum_{e\text{ at }x}\omega_e f(B_e,\{x\}\cup B_e)
+ \quad\text{and}\quad \mathcal T f=\sum_{x\in A}(\mathcal Sf)(x).
+\] At nonordinary vertices the ideal row is empty. If \(L_i=B_i+J_i\), where the subscript denotes remaining depth, then \[
+ L_{i+1}(T,P)\le F_i(T,P)+\sum_{y\in T}(\mathcal S L_i)(y).
+\] Indeed passing rows are subsets of the ideal rows, and the omitted contributions are nonnegative. Applying \(\mathcal T\) to the last sum uses the column sums of \(M\) and costs at most \(A_0\mathcal T L_i\). Since \(L_0=0\) and \(F_i\) increases with depth, \(\mathcal T L_k\le(1+A_0)^k\mathcal T F_k\). The same argument with the initial root sum gives \[
+ \sum_{x\in Q}H_s(x)\le (1+d)^3(1+A_0)^k
+ \left(\sum_{x\in Q}F_k(\{x\},\varnothing)+\mathcal T F_k+
+       \sum_{x\in Q}V_{k,x}(\{x\},\varnothing)\right).
+ \tag{12}
+\] This dispenses with the entire common path preceding a split. The three terms on the right define \nolinkurl{Transport.localCost}. In \nolinkurl{bennett_of_local_charges} their restricted expectation multiplied by \((1+d)^3(2+a_*)^k/q_-\) must be at most \(1/(16d)\), where \(a_*\) is the integer power in the depth estimate, \(A_0\le1+a_*\) and \(q_-\) is the lower open-set bound of Section 5. No terminal spectral condition has been imposed in this expectation. The next calculation eliminates the remaining pairs.
+
+\subsection{Replacing all split terms by closed walks}\label{replacing-all-split-terms-by-closed-walks}
+
+The following reduction, \nolinkurl{Walk.local_bound}, removes the pairs of search histories from (12). Write \(F\) for a constraint in the ideal host and \(w(F)=\omega_e\) for any orientation of \(F\). All the vertices of \(F\) lie in the ordinary set \(A\). Between distinct \(x,y\in A\) the constraints are the edge \(\{x,y\}\) if present and the triples \(\{x,y,z\}\) for all admissible third labels \(z\in A\). The weighted sum over events at \(x\) and a distinguished slot is exactly the weighted sum over \(y\) and constraints containing both \(x,y\), by \nolinkurl{Walk.through_weight}.
+
+Write \(K_i(x,P;y,Q)\) for the total weight of length-\(i\) walks from \(x\) to \(y\) in this host. Each step uses distinct endpoints in a constraint and contributes its weight. Consecutive constraints must differ. At the two ends the constraints \(P,Q\) are excluded, with the empty set standing for no exclusion. At length zero take \(\mathbf1_{\{x=y,\ P\ne Q\}}\). This convention tests adjacent constraints even when a subwalk has no steps. Reversal preserves weight, and splitting at one distinguished step gives \[
+ K_{i+1+j}(x,P;y,Q)=
+ \sum_{u,v\in A}\sum_{F\ni u,v,\ u\ne v}
+ K_i(x,P;u,F)\, w(F)\, K_j(v,F;y,Q).
+\] These identities are \nolinkurl{Walk.flip} and \nolinkurl{Walk.join}. No inequality between the first and last constraints is imposed at the two free ends. Write \(B_l\) for the sum of \(K_i\) over \(1\le i\le l\), and \[
+ R_l=\sum_y B_l(y,\varnothing;y,\varnothing).
+\]
+
+Assume \(d,C,\log(1+d)\ge1\). Then \(d^2 w(F)\ge1\). For the visits to \(y\) at depth \(k\), \nolinkurl{Walk.path_bound} gives \[
+ V_{k,y}(T,P)\le d^2\sum_{x\in T} B_k(x,P;y,\varnothing).
+\] The initial unweighted read accounts for the \(d^2\). At a passing call all inspected constraints are ideal, and the parent is excluded. Iterating the one-step bound proves the assertion. In particular the third term in (12) costs at most \(d^2R_k\).
+
+For a candidate \(e=(x,B_e)\), \(F=\{x\}\cup B_e\), put \[
+ b_e(y)=w(F)\left(\mathbf1_{\{y\in B_e\}}+
+ \sum_{v\in B_e} B_k(v,F;y,\varnothing)\right).
+\] Both the raw slot indicator and the arm cost \(W V_{k,y}(B_e,F)\) are at most \(U b_e(y)\) for \(U=(1+d)^3d^4\). In fact for the arm the indicator inside the parentheses may be dropped. Use the original decomposition into distinct child pairs and current slots against child arms. When the slot and the child come from different candidates, the two contributions together cost at most twice the product bound. For the same candidate use the arm bound without the indicator. Thus the latter cost is linear in \(U\), with one actual slot required to equal \(y\). This distinction prevents introducing a spurious walk consisting of an immediate reversal.
+
+Here are the three resulting sums. Put \(l=2k+3\), \(H=(k+1)(k+2)\), and take any \(A_1\ge A_0\), \(A_1\ge0\).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Same target, distinct candidates.} After fixing \(e\) at \(x\) the other candidate must exclude \(F\). Its summed branch bound uses \(B_{k+1}(x,F;y,\varnothing)\). Thus summing the two factors over \(x,e,y\) gives at most \(H R_l\) by reversal and the split identity at \(F\). There are at most \((k+1)^2\) pairs of lengths. See \nolinkurl{Walk.split_limit} and \nolinkurl{Walk.localFork_bound}.
+\item
+  \textbf{Different targets in the parent.} The two walks start from different slots of the parent and exclude it. Reverse one walk and join at the parent. Changing from the parent orientation to the two distinguished slots has multiplicity at most one, since the two slots determine the remaining vertex of the parent triple. Summing with the parent weight gives at most \(H R_l\), by \nolinkurl{Walk.wedge_bound} and \nolinkurl{Walk.bridge_bound}.
+\item
+  \textbf{Same candidate.} For equal first and last slots the arm returns to its own start. Dropping the exclusion and using the column bound for incoming weights costs at most \(A_1 R_k\). For different slots join at their triple, which was excluded at the next step. This costs at most \(R_{k+1}\) by the same change of orientation. See \nolinkurl{Walk.relative_bound} and \nolinkurl{Walk.own_bound}.
+\end{itemize}
+
+Let \(M(T,P)\) be the indicator of a failed mask. Set \[
+ M_*=\sum_{x\in Q}M(\{x\},\varnothing)+\mathcal T M,
+ \qquad F_*=(1+A_1)\big(2U^2H+U(A_1+1)\big)+2U^2H+d^2 .
+\] The same-target and same-candidate terms occur at the root and under \(\mathcal T\), costing the factor \(1+A_1\) by the column bound. Different targets can occur only under \(\mathcal T\). Therefore \[
+ \text{the parenthesized expression in (12)}\le M_*+F_* R_{2k+3}.
+ \tag{13}
+\] In \nolinkurl{bennett_of_walks} take \(A_1=1+a_*\). The restricted expectation of the right side of (13), multiplied by the same coefficient \((1+d)^3(2+a_*)^k/q_-\) as in (12), must be at most \(1/(16d)\). Equation (13) is deterministic and includes walks with more than one repeated vertex. To use it asymptotically one must still bound those walks and the failed masks.
+
+\subsection{Reduction of the mask to short returns and a protected-set error}\label{reduction-of-the-mask-to-short-returns-and-a-protected-set-error}
+
+Write \(P=S\cup Q\) for the labels still present. Here \(S\) denotes the selected set. Charge each \(x\in Q\) failing the one-vertex condition \nolinkurl{SafeRows} to one of four events.
+
+\begin{itemize}
+\tightlist
+\item
+  \(x=-x\), contributing at most two roots in total.
+\item
+  \(x\ne-x\) and both \(x,-x\) lie in \(P\).
+\item
+  \(x\ne-x\) and \(P\) contains \(x\) and a label \(y\notin\{x,-x\}\) satisfying \(y=-y\), \(y=2x\) or \(2y=\pm x\). There are at most seven choices of \(y\).
+\item
+  \(P\) contains \(\{x,y,-y,z\}\), with \(x,y,z\) in distinct two-element sign orbits and \(z\in\{x+y,x-y,y-x\}\).
+\end{itemize}
+
+Indeed consider any distinct Schur triple incident to a clean root, with its two other vertices in \(P\). A fixed vertex or a doubling relation at the root gives the third event. If the other vertices are opposites, one has \(x=0\) or \(x=\pm 2y\). Otherwise an unclean vertex in the triple supplies a sign pair in \(P\), giving the fourth event. These checks also cover selected witnesses on graph rows. See \nolinkurl{Walk.Local.safe} and \nolinkurl{Walk.Local.row_charge}.
+
+Use the guard of Section 2 with protected size 8, at time \(j\). Set \(t=j^2/(2N)\), \(\nu=-\log N+a+24j/N\), \(\varepsilon=j\cdot\mathrm{orbitError}(N,j,8,B,a,V)\). Assume \(j\exp(\nu+3t)\le1\). For \(|U|\le4\) sum the protected estimate over partitions \(U=X\sqcup Y\) into selected and open labels. Each summand is at most \[
+ \exp(\varepsilon-c(U)t)\big(j\exp(\nu+3t)\big)^{|X|}
+       \big(1+j\exp(\nu+2t)\big)^{|\mathrm{missing}(U)|},
+\] where \(c(U)\) is the initial orbit coefficient. The final factor and the number of partitions are each at most \(16\). The respective coefficients for the last three events are \(4\), at least \(5\), and \(10\). Thus the restricted expected count of failing roots is at most \[
+ L=2+256e^\varepsilon\left(Ne^{-4t}+7Ne^{-5t}+3N^2e^{-10t}\right).
+\] The proof is in \nolinkurl{Walk.Local.coverage}, \nolinkurl{Walk.Local.Small.row_estimate} and \nolinkurl{Walk.anomaly}.
+
+Assume \(d,C,\log(1+d)\ge1\). Every allowed step through an ideal edge or triple has weight at least \(d^{-2}\). At a root or child with all target rows safe, any slot intersecting its parent or target yields a return of length two through a constraint different from the parent. Two distinct candidates sharing a slot give a return of length two if their targets agree. For different targets the common parent closes a return of length three. The two candidates in this last construction must use different constraints, since an identical constraint would already give a slot intersecting the target. Hence each failure of the remaining mask tests costs at most \(d^6\) times the sum of short return weights at the targets. Counting root occurrences directly and child occurrences by the column bound gives \nolinkurl{Walk.mask_bound}. Since \(R_3\le R_{2k+3}\) we obtain \[
+ \mathbb E[1_{\mathcal G}(M_*+F_*R_{2k+3})]\le
+ (1+A_1)L+\big((1+A_1)d^6+F_*\big)
+       \mathbb E[1_{\mathcal G}R_{2k+3}].
+ \tag{14}
+\] The theorem \nolinkurl{bennett_of_returns} replaces the cost in \nolinkurl{bennett_of_walks} by this right side, with the same multiplier. In the intended regime \(t=(1/6+o(1))\log N\), \(\varepsilon=o(\log N)\) gives \(L=N^{1/3+o(1)}\). The only random quantity in (14) still requiring an estimate is the restricted first moment of the return weight.
+
+\subsection{Reducing returns to minimal repetitions}\label{reducing-returns-to-minimal-repetitions}
+
+Orient a traversal of a full constraint \(F\) from \(x\) to \(y\) by recording \((x,F,y)\). Adjacent traversals agree at the linking vertex and have unequal constraints. A word \(W\) of length \(i>0\) has support \(\Lambda(W)\), the union of its constraints, and size \(s(W)=\sum_{F\text{ in }W}(|F|-1)\) with multiplicities. A word has weight the product of its step weights. By \nolinkurl{Walk.Arc.kernel_eq}, summing weights with prescribed initial and terminal conditions gives exactly \(K_i\).
+
+Call \(W\) bad if an oriented endpoint fails \nolinkurl{SafeRows} or \(|\Lambda(W)|\le s(W)\). Every legal word has \(|\Lambda(W)|\le 1+s(W)\), since each further constraint meets its predecessor. For a closed traversal of length at least two the first constraint meets the remaining support at both its oriented endpoints, proving badness. There are no one-step returns. Write \(B_i\) for the sum of weights of all bad words of length \(i\), with arbitrary endpoints. For \(i\ge2\) write \(J_i\) for the portion with \textbf{both} one-step deletions good, meaning the prefix and suffix of length \(i-1\).
+
+If \(L_0\) counts failing roots in \(Q\), then \[
+ B_1\le 2A_1 L_0,\qquad
+ B_{i+1}\le 2A_1 B_i+J_{i+1}\quad(i\ge1).
+\] For a one-step word the support bound is an equality, so failures arise only at its endpoints. For longer words divide the nonminimal cases according to whether a bad prefix or a bad suffix survives. Extending a fixed word at either end contributes total weight at most \(A_1\) times its weight, by the row bound and reversal. Consequently \[
+ R_l\le\sum_{i=1}^l B_i
+ \le l(1+2A_1)^l\left(2A_1 L_0+\sum_{i=2}^{l+1}J_i\right).
+ \tag{15}
+\] The last sum includes one extra nonnegative term to simplify indexing. See \nolinkurl{Walk.Arc.Bound.recurrence}, \nolinkurl{Walk.Arc.Bound.base} and \nolinkurl{Walk.Arc.Bound.total}.
+
+For a word counted in \(J_i\), write the traversals as \(a,W,b\). Both proper end deletions have support size exactly one more than their size parameter. When \(W\) is nonempty, the constraint of \(a\) meets \(\Lambda(W)\) only at its destination, and the constraint of \(b\) meets \(\Lambda(W)\) only at its source. Since the whole word is bad, the constraint of \(a\) meets the support of \(W,b\) in at least two places. One obtains a common label of the first and last constraints outside \(\Lambda(W)\), distinct from both linking vertices. For \(W\) empty this follows from the same intersection count and the single link. In either case \[
+ s(a,W,b)-1\le|\Lambda(a,W,b)|\le s(a,W,b).
+\] See \nolinkurl{Walk.Arc.critical.parts}, \nolinkurl{Walk.Arc.critical.share} and \nolinkurl{Walk.Arc.critical.card}. The possible one-label deficit matters in a protected-set estimate. Equation (15) still requires counting these minimal repetitions.
+
+\subsection{Counting minimal repetitions using completed Schur triples}\label{counting-minimal-repetitions-using-completed-schur-triples}
+
+For a word counted in \(J_i\) replace each graph constraint by a three-element Schur triple using one of its selected witnesses. Choose the witness deterministically for the traversal. A three-element open constraint stays unchanged. Let \(U\) be the union of all these completed triples. Every label of \(U\) is clean. For graph constraints this follows from \nolinkurl{link_conflict} and the safe row at the source, which also excludes doubling. For a triple it follows from the candidate test. In particular \(U\) contains no pair \(x,-x\) and no self-opposite element. Removing the selected set from each completed triple recovers its original open constraint. Thus \[
+ Y=U\setminus S=\Lambda(W),\qquad |Y|\le s(W),\qquad |U|\le 3i .
+\]
+
+The first completed triple \(T\) differs from every subsequent triple. Indeed the common closing label in \nolinkurl{Walk.Arc.critical.share} lies outside the middle support. The last constraint differs from the first for two steps by nonbacktracking. For more steps, equality would identify the two linking vertices of the middle word, contradicting its full support size. These arguments are formalized in \nolinkurl{Walk.Generate.first_ne}. The tail of the completed word is connected by consecutive intersections and its union shares at least two labels with \(T\).
+
+Here is a generation argument valid for any modulus. Allow either a free choice of a new label, or the addition of a new label among \(x+y,x-y,y-x\) from two labels already generated. For sets of size \(q\), consider the two bounds \(2\#\mathrm{free}\le q\) and \(2\#\mathrm{free}\le q+1\). Generating one triple from scratch uses two free choices. Adjoining an intersecting triple preserves either bound. If two labels of the triple are already known, its third element requires no free choice. In particular, an intersection of size exactly two improves the second bound to the first.
+
+To prove the stronger bound on \(U\), split the tail into two connected parts meeting at a vertex. If one part contains at least two labels of \(T\), apply induction to that part together with \(T\), then adjoin the other part. If neither does, their union contains exactly two labels of \(T\). Generate the tail first under the weaker bound and adjoin \(T\) last. A tail consisting of one triple meets \(T\) in exactly two labels, since it differs from \(T\). This proves \[
+  2\#\mathrm{free}\le |U|.
+\] See \nolinkurl{Walk.Generate.Grouped.cheap} and \nolinkurl{Walk.Generate.compress}. This count includes repeated witnesses and both possible support sizes in (15).
+
+Fix \(H\ge3(l+1)\) and \(i\le l+1\). The number of possible sets \(U\) of size \(q\le H\) is at most \[
+ (1+3H^2)^q N^{\lfloor q/2\rfloor}.
+\] Indeed, each step makes a free choice or takes one of at most \(3H^2\) forced labels. This is \nolinkurl{Walk.Generate.catalog_card}. For a fixed set the number of traversals is at most \(q^3\), by specifying both oriented endpoints and the possible extra open label, repeating the destination in this encoding for a graph step. Thus there are at most \((H^3)^i\) open words per set.
+
+Use the protected estimate with size \(2H\) and write \[
+ t=\frac{j^2}{2N},\quad \nu_H=-\log N+a+6Hj/N,\quad
+ \varepsilon_H=j\cdot\mathrm{orbitError}(N,j,2H,B,a,V).
+\] Take \(D_0\ge1\) satisfying \[
+ je^{\nu_H+2t}\le1,\qquad
+ je^{\nu_H}\le D_0/\sqrt N,\qquad
+ e^{-3t}/d\le D_0/\sqrt N .
+\] For a fixed \(U\) with distinct sign orbits, let \(X\subset U\), \(Y=U\setminus X\). Its initial orbit coefficient is \(3|U|\). Consequently the restricted expectation of \(d^{-|Y|}1_{\{X\subseteq S,Y\subseteq Q\}}\) is at most \[
+ e^{\varepsilon_H}2^{|U|}(je^{\nu_H})^{|X|}(e^{-3t}/d)^{|Y|}
+ \le e^{\varepsilon_H}(2D_0/\sqrt N)^{|U|}.
+\] Keeping \(d^{-|Y|}\) is essential when the length grows. Each step contributes at most \(P_0d^{-(|F|-1)}\), where \(P_0=4C^2(1+d\beta)\). By \(d\ge1\) and \(|Y|\le s(W)\), the weight of a word is at most \(P_0^i d^{-|Y|}\). Sum over all \(2^{|U|}\) choices of \(X\), and over the sets and words counted above. The powers of \(N\) cancel because \(N^{\lfloor q/2\rfloor}\le(\sqrt N)^q\). This proves, for \(2\le i\le l+1\), \[
+ \mathbb E[1_{\mathcal G}J_i]\le
+ (1+P_0H^3)^{l+1}(H+1)\big((1+3H^2)4D_0\big)^H e^{\varepsilon_H}
+ =:J .
+ \tag{16}
+\] The Lean proofs are \nolinkurl{Walk.Generate.seed_sum}, \nolinkurl{Walk.Generate.guard}, \nolinkurl{Walk.Generate.Guard.level} and \nolinkurl{Walk.Generate.Guard.seed}.
+
+Combining (14)--(16) with \(H=3(l+1)\) gives the following explicit sufficient inequality. Write \(A_1=1+a_*\), \(l=2k+3\) and use \(L_{\rm row}\) for \(L\) from (14) to distinguish it from the logarithm of \(N\). \[
+ \frac{(1+d)^3(1+A_1)^k}{q_-}
+ \left((1+A_1)L_{\rm row}
+ +((1+A_1)d^6+F_*)\,l(1+2A_1)^l(2A_1L_{\rm row}+lJ)\right)
+ \le\frac1{16d}.
+ \tag{17}
+\] See \nolinkurl{Walk.return_estimate}, \nolinkurl{Walk.comparison} and \nolinkurl{bennett_of_numbers}. In the intended parameter regime \(l=O(r)\), \(a_*,C=O(1)\), \(D_0=O(\log N)\), \(d\beta=O(r)\) and \(\varepsilon_H=o(1)\). Hence \(\log J=O(r\log\log N)=o(\log N)\). With \(q_-=N^{1/2+o(1)}\) and \(L_{\rm row}=N^{1/3+o(1)}\) the left side is \(N^{-1/6+o(1)}\). This route does not require the earlier direct enumeration of pairs of reads in Lemma 5. It uses the finite reduction to nonbacktracking returns, and includes closures through a previously used triple.

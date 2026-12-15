@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage{qrs-paper}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{fancyvrb,xurl}
+\providecommand{\passthrough}[1]{#1}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Random 3-SAT: analytical proof supplement}}
+\title{Proof supplement to The exact threshold for random 3-SAT}
+\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}
+\date{}
+\begin{document}
+\maketitle
+The \href{sat3.pdf}{main article} states the exact original-model result. This supplement gives the analytical proofs for the selected scalar law, the marked near-solution and the comparison with the unmarked ordinary formula. The sign estimates and their integer certificates are identified in the \href{certificate-supplement.pdf}{separate numerical supplement}. The displayed local equation numbers in each section follow the corresponding derivation.
+\tableofcontents
+\input{appendix-source/part-1.tex}
+\input{appendix-source/part-2.tex}
+\input{appendix-source/part-3.tex}
+\input{appendix-source/part-4.tex}
+\input{appendix-source/part-5.tex}
+\input{appendix-source/part-6.tex}
+\input{appendix-source/part-7.tex}
+\end{document}

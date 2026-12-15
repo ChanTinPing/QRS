@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage{qrs-paper}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{fancyvrb,xurl,mathrsfs}
+\providecommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\allowdisplaybreaks[2]
+\title{Probabilistic enumeration and the all-overlap estimate}\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}\date{}
+\begin{document}
+\maketitle
+This is the proof supplement to the \href{erdos-renyi.pdf}{article}. The first six sections form the main lower-bound argument. Section~1 identifies the selected zero; Sections~2--6 control the ordinary pairing count and every overlap. The remaining sections supply the tree reveal and the explicit large-colour estimates used there.
+\tableofcontents\newpage
+\input{proof-source/appendix-01.tex}
+\input{proof-source/appendix-02.tex}
+\input{proof-source/appendix-03.tex}
+\input{proof-source/appendix-04.tex}
+\input{proof-source/appendix-05.tex}
+\input{proof-source/appendix-06.tex}
+\input{proof-source/appendix-07.tex}
+\input{proof-source/appendix-08.tex}
+\end{document}

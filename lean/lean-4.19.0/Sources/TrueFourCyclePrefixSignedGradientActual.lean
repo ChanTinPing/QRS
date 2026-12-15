@@ -1,0 +1,62 @@
+import TrueFourCyclePrefixSignedGradientCentered
+import BookSingleSurvivalAllPairPool
+import TerminalDegreeLateEnergyThinPredictorGuard
+
+namespace JSP960.TrueFourCycle
+open Finset
+open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
+open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy
+open JSP960.BookSingleSurvival.AllPairPool JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival
+open scoped BigOperators Classical
+noncomputable section
+
+def prefixAdjacency (G : Graph) {N : ℕ} (u v : Fin N) : ℝ :=
+  if u≠v ∧ canonicalEdge u.val v.val ∈ G then 1 else 0
+
+theorem prefixAdjacency_symm (G : Graph) {N : ℕ} (u v : Fin N) :
+    prefixAdjacency G u v = prefixAdjacency G v u := by
+  simp [prefixAdjacency, canonicalEdge, min_comm, max_comm, ne_comm]
+
+theorem prefixAdjacency_square (G : Graph) {N : ℕ} {u v : Fin N} (huv : u≠v) :
+    signedSquare (prefixAdjacency G) u v =
+      ((allPairWedges (physicalCompleteOffers N) G (canonicalEdge u.val v.val)).card:ℝ) := by
+  classical
+  have hT (t : Offer) : t ∈ physicalCompleteOffers N ↔ faceVerts t ⊆ range N := by
+    exact mem_physicalCompleteOffers
+  have hUV : u.val≠v.val := fun h=>huv (Fin.ext h)
+  change signedSquare (prefixAdjacency G) u v = ((allPairWedges (physicalCompleteOffers N) G (edge u.val v.val)).card:ℝ)
+  rw [allPairWedges_card_eq_commonNeighbors (physicalCompleteOffers N) (range N) hT
+    (mem_range.mpr u.isLt) (mem_range.mpr v.isLt) hUV G]
+  let S := (univ : Finset (Fin N)).filter fun x =>
+    u≠x ∧ canonicalEdge u.val x.val ∈ G ∧ v≠x ∧ canonicalEdge v.val x.val ∈ G
+  have hSum : signedSquare (prefixAdjacency G) u v = (S.card:ℝ) := by
+    unfold signedSquare
+    rw [← sum_boole]
+    apply sum_congr rfl
+    intro x _
+    rw [prefixAdjacency_symm G x v]
+    unfold prefixAdjacency
+    by_cases h1 : u ≠ x ∧ canonicalEdge u.val x.val ∈ G <;>
+      by_cases h2 : v ≠ x ∧ canonicalEdge v.val x.val ∈ G <;> simp [h1,h2,S,and_assoc]
+  rw [hSum]
+  congr 1
+  apply card_bij (fun x _ => x.val)
+  · intro x hx
+    simp only [S,mem_filter,mem_univ,true_and] at hx
+    simp [commonNeighbors, Finset.forall_mem_insert, x.isLt, show x.val ≠ u.val from
+      fun h=>hx.1 (Fin.ext h.symm), show x.val ≠ v.val from fun h=>hx.2.2.1 (Fin.ext h.symm),
+      hx.2.1,hx.2.2.2,canonicalEdge]
+    exact ⟨hx.2.1,hx.2.2.2⟩
+  · intro x _ y _ h
+    exact Fin.ext h
+  · intro x hx
+    simp only [commonNeighbors,mem_filter,mem_range,Finset.forall_mem_insert,
+      Finset.mem_singleton,ne_eq] at hx
+    let y : Fin N := ⟨x,hx.1⟩
+    refine ⟨y,?_ ,rfl⟩
+    simp [S, y, canonicalEdge]
+    aesop
+
+#print axioms prefixAdjacency_square
+end
+end JSP960.TrueFourCycle

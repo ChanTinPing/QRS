@@ -1,0 +1,28 @@
+JSP960.TrueFourCycle.uniformDeletion_C4_coefficient_eight_thirds (ε : ℝ) :
+  0 < ε → Filter.Tendsto (JSP960.TrueFourCycle.uniformDeletionC4ErrorProbability ε) Filter.atTop (nhds 0)
+'JSP960.TrueFourCycle.uniformDeletion_C4_coefficient_eight_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JSP960.TrueFourCycle.uniformDeletion_matched_edge_count_tv_one.{u_1} {W : ℕ → Type u_1} [(n : ℕ) → Fintype (W n)]
+  [(n : ℕ) → DecidableEq (W n)] (hInf : Filter.Tendsto (fun n => Fintype.card (W n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      JSP960.BookPrivateCavity.SameM.finiteTV (JSP960.BookPrivateCavity.SameM.actualPhysicalStaticLaw (W n))
+        (JSP960.BookPrivateCavity.SameM.actualSameMCandidateLaw (W n)))
+    Filter.atTop (nhds 1)
+'JSP960.TrueFourCycle.uniformDeletion_matched_edge_count_tv_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JSP960.TrueFourCycle.uniformDeletion_same_edge_count_mixture_tv_one.{u_1} {W : ℕ → Type u_1} [(n : ℕ) → Fintype (W n)]
+  [(n : ℕ) → DecidableEq (W n)] (hInf : Filter.Tendsto (fun n => Fintype.card (W n)) Filter.atTop Filter.atTop)
+  (w : (n : ℕ) → { x // x ∈ JSP960.BookPrivateCavity.SameM.nativeStaticFeasibleSizes (W n) } → ℝ)
+  (hw : ∀ (n : ℕ) (m : { x // x ∈ JSP960.BookPrivateCavity.SameM.nativeStaticFeasibleSizes (W n) }), 0 ≤ w n m)
+  (hW : ∀ (n : ℕ), ∑ m, w n m = 1) :
+  Filter.Tendsto
+    (fun n =>
+      JSP960.BookPrivateCavity.SameM.finiteTV (JSP960.BookPrivateCavity.SameM.actualPhysicalStaticLaw (W n))
+        (JSP960.BookPrivateCavity.SameM.nativeStaticMixtureLaw (W n) (w n) ⋯ ⋯))
+    Filter.atTop (nhds 1)
+'JSP960.TrueFourCycle.uniformDeletion_same_edge_count_mixture_tv_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

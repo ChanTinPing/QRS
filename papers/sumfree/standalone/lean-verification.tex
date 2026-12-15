@@ -1,0 +1,32 @@
+\section{Scope and reproducibility}\label{scope-and-reproducibility}
+
+The Lean entry point \nolinkurl{lean/lean-4.34.1/Response/SumFree.lean} imports the core proofs in \nolinkurl{lean/lean-4.34.1/Response/SumFree/Core.lean} and proves the reductions (12)--(17), the finite trajectory theorem (19) and the unconditional limit theorem. The core module defines the process as finite uniform averaging with absorbing terminal states. It verifies the exact conflict update, one-step drift, maximality with probability one and finite expectation identities. It also proves the reduction of expected continuation size to individual root queries in \nolinkurl{remaining_eq_sum}, the finite good-prefix inequality in \nolinkurl{endpoint_bound}, and the conditional limit implication in \nolinkurl{bennett_of_prefix_bounds}. For guards on the full sequence of states, \nolinkurl{restricted} evaluates the expected payoff on prefixes satisfying the guards. The proof of \nolinkurl{guarded_endpoint_bound} charges the probability of failure once and bounds the excess only on successful paths. For any eventually nonnegative gap \(r=o(\log n)\), \nolinkurl{cutoff_size} and \nolinkurl{cutoff_limit} establish the finite time bound and the limit \(I(r)/\sqrt{n\log n}\to\sqrt{2/3}\) including the floor. The conditional implication \nolinkurl{bennett_of_tracking} applies these directly to the original limit statement.
+
+The predicate \nolinkurl{Response.SumFree.Bennett} records the limit statement. For prescribed labels, \nolinkurl{one_step_survival} computes the true one-step probability of retaining an admissible set and \nolinkurl{prescribed_step} bounds a prescribed choice. The finite product comparison \nolinkurl{schedule_bound} combines these on paths stopped upon a guard failure. The estimate permits omitting the final guard. The more general theorem \nolinkurl{Protected.OrbitGuard.probability} sums all required choice times and all cases for unrequested opposites under explicit one-step size and union-hazard assumptions. The special case \nolinkurl{fixed_query} identifies the unrestricted fixed-set query with the original process.
+
+For Section 3 the Lean row is an ordered pair set. Each distinct triple in \texttt{link\ v} gives both orders of its other endpoints. Thus \nolinkurl{d2} is the crossing count and \nolinkurl{twiceD3} is twice the unweighted inside count. For arbitrary rows \nolinkurl{d2_drift} counts only births that survive the same transition, while \nolinkurl{d3_drift} and \nolinkurl{pair_hazard} retain the exact common-deletion correction. The theorem \nolinkurl{link_conflict} identifies the link witnesses and the residual doubling cases with the actual process.
+
+The congruence count \nolinkurl{signed_congruence_count} and its parameterized form \nolinkurl{affine_assignments} hold for composite moduli and arbitrary nonzero integer coefficients. The corollary \nolinkurl{doubling_degree} bounds the actual doubling neighbors by three. For Section 4, \nolinkurl{repeated_witnesses} verifies the multiplicity bound and \nolinkurl{trace_exponent_loss} proves the loss of at least \(\delta\) in every nonprincipal exponent when \(b+\delta\le1/2\) and \(m\delta\ge4+4\delta\). The alternative counting argument in \nolinkurl{Protected.OrbitGuard.shape_count} uses a singly occurring orbit to omit one step of a cyclic walk. The theorem \nolinkurl{Protected.OrbitGuard.moment} proves the resulting finite trace bound (4a).
+
+The theorem \texttt{Response.SumFree.bennett\ :\ Response.SumFree.Bennett} has no hypotheses. To reproduce the check from the main Lean project directory \nolinkurl{lean/lean-4.34.1} run \texttt{lake\ build\ Response.SumFree} with the pinned toolchain. After importing \nolinkurl{Response.SumFree}, the command \texttt{\#print\ axioms\ Response.SumFree.bennett} reports \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}. The variable \(n\) in the limit ranges over \(k+1\) for \(k\) a natural number. The event includes equality at the specified tolerance. The finite uniform law in \nolinkurl{step} absorbs when \nolinkurl{available} is empty, and \nolinkurl{run_maximal} verifies that \(2n\) transitions suffice.
+
+The points that most warrant independent comparison with the formal proof are the uniform growing-order error in (1), the stopped copies in Section 5, the disjoint survival events in (6) and the repeated-triple argument. For the last step the formal proof uses (12)--(17) and the finite return count above.
+
+
+For a direct check of the original-process theorem, build this module at
+the repository root:
+\begin{verbatim}
+cd lean/lean-4.34.1
+lake build Response.SumFree
+\end{verbatim}
+Then import the endpoint in a fresh Lean file and inspect its type and
+axioms:
+\begin{verbatim}
+import Response.SumFree
+#check Response.SumFree.bennett
+#print axioms Response.SumFree.bennett
+\end{verbatim}
+See \nolinkurl{VERIFICATION.md} in the repository root for the toolchain,
+Mathlib pin and checkout instructions.
+
+For background on bounded-increment martingale inequalities see Freedman \cite{Freedman}. The spectral argument uses the Riesz--Thorin interpolation theorem. The problem and normalization are from Bennett \cite{Bennett}.

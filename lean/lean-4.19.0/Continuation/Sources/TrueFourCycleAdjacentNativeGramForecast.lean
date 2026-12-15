@@ -1,0 +1,147 @@
+-- Source-only: actual passive Gram at the original centre c=E[terminal density|accepted prefix].
+import TrueFourCycleAdjacentNativeGramTerminalField
+import TrueFourCyclePrefixSignedGradientPower
+import TrueFourCyclePrefixSourceSectorBridge
+
+namespace JSP960.TrueFourCycle
+open Real Finset Filter MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival
+open JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy
+open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalDegreeAdaptive
+open JSP960.BookSingleSurvival.PrefixMixture JSP960.BookSingleSurvival.FirstMoment
+open scoped Classical BigOperators Topology
+noncomputable section
+
+set_option maxHeartbeats 4500000 in
+theorem eventually_adjacent_native_gram_at_forecast :
+    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+      let os := suffixCatalog (physicalCompleteOffers n) g
+      let Γ := physicalCatalog g os.toFinset (fun _ hU=>suffixCatalog_eligible _ _ _ hU)
+      ∀ (K : C(ClockWindow,(CutEdge g×CutFace os.toFinset)→ℝ)),Tendsto Γ.depthMap atTop (𝓝 K) →
+      |nativePrefixMeanDensity n g-nativeDegreeScale n/(n:ℝ)|≤
+        4*nativePrefixCenterRadius n*(nativeDegreeScale n/(n:ℝ)) →
+      let B := signedCenter (adjacentNativePrivateAdjacency n g
+          (fun e=>Γ.survive (extendMap K) e 1)) (nativePrefixMeanDensity n g)
+      (∀ x,B x x=0) ∧
+      (∀ x y,x≠y→(∑ z,|B x z*B z y|)≤28) ∧
+      (∀ x y,x≠y→|∑ z,B x z*B z y|≤C*nativePrefixCenterRadius n) ∧
+      (∀ x y z,|B x z*B z y|≤16/(sharedBFLD n (lowerCommonSteps n))) := by
+  let w₀ := bflSignedWeight canonicalBFLM 1 0
+  let B : ℝ := 1001*w₀+9
+  let E : ℝ := w₀+3
+  let C : ℝ := 3*E+28*B+2*w₀
+  have hw : 0<w₀ := by unfold w₀ bflSignedWeight; positivity
+  have hB : 0<B := by dsimp [B]; positivity
+  have hE : 0<E := by dsimp [E]; positivity
+  have hC : 0<C := by dsimp [C]; positivity
+  have hA : 0<nativeGradientA := by norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM]
+  have hAε : nativeGradientA/4≤2*sharedCutEta := by
+    norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM,sharedCutEta]
+  have hV : 0<nativeGradientV := by norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
+  have hVε : nativeGradientV≤canonicalBFLGamma/10000 := by
+    norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
+  let b := terminalUniformDegreeExponent/2
+  have hb : 0<b := div_pos terminalUniformDegreeExponent_pos (by norm_num)
+  have hrho : Tendsto nativePrefixCenterRadius atTop (𝓝 0) :=
+    (tendsto_rpow_neg_atTop hb).comp tendsto_natCast_atTop_atTop
+  have hSmall := hrho.eventually (eventually_le_nhds (show 0 < min (1/B) (min (1/E) (1/4)) by positivity))
+  refine ⟨C,hC,?_⟩
+  filter_upwards [eventually_adjacent_native_terminal_field_profile hA hAε hV hVε,
+    hSmall,eventually_ge_atTop (12:ℕ)] with n hField hSmall hN
+  intro r g hg os Γ K hK hc
+  let i := lowerCommonSteps n
+  let c := nativePrefixMeanDensity n g
+  let N := (n:ℝ)
+  let ρ := nativePrefixCenterRadius n
+  let p := sharedBFLp n i
+  let h := sharedBFLD n i
+  let ζ := nativeDegreeMovingStripe n i
+  let R := degreeGateModelQ h 1
+  let ε := ζ+2*N^(-canonicalBFLError)+1/N
+  have hn1 : 1≤N := by dsimp [N]; exact_mod_cast (show 1≤n by omega)
+  have hn0 : 0<N := by linarith
+  have hrho0 : 0≤ρ := Real.rpow_nonneg hn0.le _
+  have hi : i≤lowerCommonSteps n := hg.1.1.1.1
+  obtain ⟨hh,_,hInv,hSqrt,hζU⟩ := native_moving_stripe_pointwise n hN i hi
+  have hp : 0<p := native_degree_grid_p_pos hN hi
+  have hp1 : p≤1 := by
+    unfold p sharedBFLp bflNoiseDensity
+    have hpC : (0:ℝ)<(n.choose 2:ℝ) := by
+      exact_mod_cast Nat.choose_pos (show 2≤n by omega)
+    apply (div_le_iff₀ hpC).2
+    linarith [Nat.cast_nonneg (α:=ℝ) i]
+  have hlargeExp : 3*nativeGradientV-canonicalBFLGamma≤ -b := by
+    norm_num [b,nativeGradientV,terminalUniformDegreeExponent,terminalUniformDegreeA,
+      canonicalBFLGamma,canonicalBFLM]
+  have hSmallExp : -canonicalBFLError≤ -b := by
+    norm_num [b,terminalUniformDegreeExponent,terminalUniformDegreeA,canonicalBFLError,
+      canonicalBFLGamma,canonicalBFLM]
+  have hb1 : (-1:ℝ)≤ -b := by
+    norm_num [b,terminalUniformDegreeExponent,terminalUniformDegreeA,canonicalBFLGamma,canonicalBFLM]
+  have hρL : 1/N≤ρ := by
+    rw [one_div,←Real.rpow_neg_one]
+    exact Real.rpow_le_rpow_of_exponent_le hn1 hb1
+  have hRhoGamma : N^(-canonicalBFLGamma)≤ρ :=
+    Real.rpow_le_rpow_of_exponent_le hn1 (by change -canonicalBFLGamma≤ -b; linarith only [hlargeExp,hV])
+  have hζR : ζ≤w₀*ρ := hζU.trans (mul_le_mul_of_nonneg_left hRhoGamma hw.le)
+  have hInvR : 1/h≤w₀*ρ := (hInv.trans hSqrt).trans hζR
+  have hXa : (N^nativeGradientV)^3*ζ≤w₀*ρ := by
+    refine (mul_le_mul_of_nonneg_left hζU (by positivity)).trans ?_
+    rw [←Real.rpow_natCast,←Real.rpow_mul hn0.le]
+    have hMul : N^(nativeGradientV*(3:ℕ))*(w₀*N^(-canonicalBFLGamma)) =
+        w₀*N^(3*nativeGradientV-canonicalBFLGamma) := by
+      rw [←mul_assoc,mul_comm _ w₀,mul_assoc,←Real.rpow_add hn0]
+      push_cast
+      ring_nf
+    rw [hMul]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 hlargeExp) hw.le
+  have hεU : ε≤E*ρ := by
+    have hE' := Real.rpow_le_rpow_of_exponent_le hn1 hSmallExp
+    change N^(-canonicalBFLError)≤ρ at hE'
+    dsimp [ε,E]
+    linarith only [hζR,hE',hρL]
+  have hB1 : B*ρ≤1 := (le_div_iff₀ hB).mp (hSmall.trans (min_le_left _ _)) |> fun H=>by
+    simpa only [mul_comm] using H
+  have hE1 : E*ρ≤1 := (le_div_iff₀ hE).mp
+    ((hSmall.trans (min_le_right _ _)).trans (min_le_left _ _)) |> fun H=>by
+      simpa only [mul_comm] using H
+  have hFour : 4*ρ≤1 := by
+    have H := (hSmall.trans (min_le_right _ _)).trans (min_le_right _ _)
+    linarith only [H]
+  have hShift := native_center_relative_shift_of_nominal hn0 hp hh (show h=N*p^2 by rfl)
+    (show 0≤4*ρ by positivity) hc
+  have hInv' : 1/(2*h)≤1/h := by
+    apply div_le_div_of_nonneg_left (by norm_num) (zero_lt_one.trans_le hh)
+    linarith
+  change |c/R-p|≤(2*(4*ρ)+1/(2*h))*p at hShift
+  have hδ : 1000*(N^nativeGradientV)^3*ζ≤B*ρ := by
+    dsimp [B]
+    nlinarith only [hXa,mul_nonneg hw.le hrho0,hrho0]
+  have hShift' : |c/R-p|≤(B*ρ)*p := by
+    refine hShift.trans (mul_le_mul_of_nonneg_right ?_ hp.le)
+    dsimp [B]
+    nlinarith only [hInv',hInvR,mul_nonneg hw.le hrho0,hrho0]
+  have hPay (e : CutEdge g) : |Γ.survive (extendMap K) e 1-R|≤R*(B*ρ) := by
+    have H := hField r i g hg os.toFinset (adjacent_native_suffix_equals_live_catalog n g)
+      (fun _ hU=>suffixCatalog_eligible _ _ _ hU) K hK e
+    exact H.trans (mul_le_mul_of_nonneg_left hδ (by unfold degreeGateModelQ; positivity))
+  have hGr := native_adjacent_gram_of_common_edge_field hN hg
+    (fun e=>Γ.survive (extendMap K) e 1) c (B*ρ)
+    (mul_nonneg hB.le hrho0) hB1 (hεU.trans hE1) hShift' hPay
+  dsimp only at hGr
+  refine ⟨hGr.1,hGr.2.1,?_,hGr.2.2.2⟩
+  intro x y hxy
+  refine (hGr.2.2.1 x y hxy).trans ?_
+  have hLast : 2*p/h≤2*(w₀*ρ) := by
+    rw [div_eq_mul_inv]
+    have H := mul_le_mul_of_nonneg_right (show 2*p≤2 by linarith)
+      (inv_nonneg.mpr (zero_lt_one.trans_le hh).le)
+    have I : h⁻¹≤w₀*ρ := by simpa only [one_div] using hInvR
+    exact H.trans (mul_le_mul_of_nonneg_left I (by norm_num))
+  calc
+    _ ≤ 28*(B*ρ)+3*(E*ρ)+2*(w₀*ρ) :=
+      add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hεU (by norm_num))) hLast
+    _ = _ := by unfold C; ring
+
+#print axioms eventually_adjacent_native_gram_at_forecast
+end
+end JSP960.TrueFourCycle

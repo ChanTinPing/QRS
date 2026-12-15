@@ -1,0 +1,63 @@
+import TerminalDegreeNativePredictorGridBudget
+
+/-! Positive extension of the physical drift schedule off the
+accepted-index window. The positive predictable weights required by
+the finite stopped Hilbert-space argument do not constrain artificial
+indices beyond the stop. -/
+namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
+open Finset JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw
+open JSP960.BookSingleSurvival.IntegerCut JSP960.BookJointSurvival.Timeline
+open scoped BigOperators
+noncomputable section
+
+def nativeDegreeGridDriftExtended (n i : ℕ) (C : ℝ) : ℝ :=
+  if i<lowerCommonSteps n then nativeDegreeGridDrift n i C else 1
+
+theorem native_degree_grid_p_pos {n i : ℕ} (hn : 12≤n) (hi : i≤lowerCommonSteps n) :
+    0<sharedBFLp n i := by
+  let M := (n.choose 2:ℝ)
+  let H := lowerCommonSteps n
+  have hm : 0<M := by unfold M; exact_mod_cast Nat.choose_pos (by omega : 2≤n)
+  have hN : 0<(n:ℝ) := by exact_mod_cast (by omega : 0<n)
+  have h := (integer_cut_polynomial_corridor
+    (show 0≤sharedCutEta by norm_num [sharedCutEta])
+    (show sharedCutEta≤1/2 by norm_num [sharedCutEta]) hn).1
+  have hH : 0<((M-3*(H:ℝ))/M) := (Real.rpow_pos_of_pos hN _).trans_le h
+  have hH' : 0<M-3*(H:ℝ) := by simpa only [zero_mul] using (lt_div_iff₀ hm).mp hH
+  change 0<(M-3*(i:ℝ))/M
+  apply div_pos _ hm
+  have hi' : (i:ℝ)≤H := by exact_mod_cast hi
+  linarith only [hH',hi']
+
+theorem native_degree_grid_noise_nonneg (n i : ℕ) (C : ℝ) (hC : 0≤C) :
+    0≤nativeDegreeGridNoise n i C :=
+  div_nonneg hC (mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _))
+
+theorem native_degree_grid_drift_extended_pos {n : ℕ} (hn : 12≤n) (C : ℝ) (hC : 0<C) (i : ℕ) :
+    0<nativeDegreeGridDriftExtended n i C := by
+  by_cases hi : i<lowerCommonSteps n
+  · rw [nativeDegreeGridDriftExtended,if_pos hi,nativeDegreeGridDrift]
+    have hp := native_degree_grid_p_pos hn hi.le
+    have hN : 0<(n:ℝ) := by exact_mod_cast (by omega : 0<n)
+    by_cases he : i<nativeDegreeGridEarly n
+    · rw [if_pos he]
+      exact div_pos hC (mul_pos (pow_pos hN _) (pow_pos hp _))
+    · rw [if_neg he]
+      have hW : 0<bflSignedWeight canonicalBFLM 1 0 := by unfold bflSignedWeight; positivity
+      have hs : 0<nativeDegreeGridStripe n := mul_pos hW (Real.rpow_pos_of_pos hN _)
+      exact div_pos (mul_pos hC (Real.sqrt_pos.mpr hs))
+        (mul_pos (mul_pos hN (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr hN))) hp)
+  · simp [nativeDegreeGridDriftExtended,hi]
+
+theorem native_degree_grid_drift_extended_sum (n : ℕ) (C : ℝ) :
+    (∑ i∈range (lowerCommonSteps n),nativeDegreeGridDriftExtended n i C)=
+      ∑ i∈range (lowerCommonSteps n),nativeDegreeGridDrift n i C := by
+  apply sum_congr rfl
+  intro i hi
+  exact if_pos (mem_range.mp hi)
+
+#print axioms native_degree_grid_drift_extended_pos
+#print axioms native_degree_grid_drift_extended_sum
+end
+end JSP960.BookPrivateCavity.SameM.DegreeEnergy
+

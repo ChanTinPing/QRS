@@ -1,0 +1,175 @@
+\textbf{When may we merge two records before imposing a constraint?} Take two fair binary readings. If the second copies the first, they always agree; if the readings are independent, they agree with probability one half. The marginal probabilities are the same, but they do not determine the answer to the agreement test. A replacement theorem has to specify which inputs can change separately and what the continuation is allowed to read.
+
+We use \textbf{Query--Response Systems (QRS)} to ask that question in a form shared by different applications. The query produces a posterior \(W\) together with a mass \(s\); the response \(T\) acts on the vector \(sW\) of unnormalized masses. The extra scalar \(s\) matters: after a constraint, two identical posteriors can describe different surviving populations. We start with one rule: in a slot whose records can be varied separately, adding the input masses before applying \(T\) gives the same result as adding the corresponding output masses.
+
+\section*{Three tests for using a record}\label{three-tests-for-using-a-record}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Can we replace it exactly?} The merging rule gives a unique nonnegative response table on finite alphabets. To retain all later tests, retain the joint mass of each completed answer tuple; to retain only specified tests, compare against that family. Conditioning then uses the surviving mass as the averaging weight. See §§1--4.
+\item
+  \textbf{Can a smaller report be updated or approximated?} For a linear report \(L\) and an allowed frozen-side update \(M\), exact reuse means that \(M\) preserves \(\ker L\). If this fails, restricted moment reports can still approximate selected readouts under explicit retention and independence hypotheses. See §5 and \hyperref[verification-index]{the verified interfaces}.
+\item
+  \textbf{Does the update amplify a difference?} This is a separate question from closure. A finite anchored matrix test certifies Gram nonexpansion for the specified compatibility comparison. In the \href{../../lean/lean-4.34.1/Response/SATModel/Gram.lean}{actual scalar 3-SAT insertion}, the change in compatibility is accounted for by one extra square on a common chart, so the local bound follows from a projection rather than by iterating a reverse insertion. See §6.
+\end{enumerate}
+
+Section~7 identifies the model-specific steps connecting these finite tests to the applications. The \href{attachments/APPLICATIONS.md}{application map} distinguishes a theorem that a proof actually calls from a shared way of describing different proofs. A \href{../shared/records.md}{worked example} follows one observed bit through selection.
+
+\section*{Why a second draw matters}\label{finite-proof-dependencies}
+
+Imagine selecting a record, then drawing twice from its updated posterior. The single-draw law depends only on the original mean: the survival weight cancels the denominator introduced by conditioning. The second draw asks a different question, because both draws use the same surviving record and only one denominator cancels. In the one-varying-slot setting of Section~5, the exact moment test gives two ways out: survival can be constant, or the updated posterior can be constant wherever there is survival.
+
+This is a test of whether a summary still suffices after an update. The Gram test in Section~6 instead compares the discrepancy between two records before and after the same update. It needs its own hypotheses, even when the summaries close exactly.
+
+\section{Retain the mass as well as the posterior}\label{retain-the-mass-as-well-as-the-posterior}
+
+For a hidden answer \(I\) and record \(r\) write \(x_i=\Pr(r,I=i)\). Its mass is \(s=\sum_i x_i\). When \(s>0\) its posterior is \(W_i=x_i/s\). We allow arbitrary finite nonnegative masses in these formulas. At zero mass we only require \(sW_i=0\). Public information is fixed throughout a local calculation.
+
+Let \(T\) map a list of input mass vectors to an output mass vector. The finite input alphabets \(A_j\) may differ. Separate variation of the slots is a property of the chosen description, not a claim that records in an application are statistically independent. The merging rule says that in any slot \(j\) which can be replaced separately, \[
+ T(\ldots,x+x',\ldots)=T(\ldots,x,\ldots)+T(\ldots,x',\ldots).
+\]
+
+\textbf{Representation.} For finitely many finite input alphabets the merging rule in every slot holds exactly when a unique nonnegative table \(K\) gives \[
+ T(x)_b=\sum_{a\in\prod_j A_j}K(a,b)\prod_j x_j(a_j).
+\] To prove it, restrict one output coordinate to an input ray. The resulting additive function \(f\) is monotone. With \(m=\lfloor nt\rfloor\) we have \(m f(1)\le n f(t)\le (m+1)f(1)\). Letting \(n\) grow gives homogeneity. Now expand each input over its coordinate vectors. Pure input tuples recover every entry, and the formula itself is additive in each slot. \href{../../lean/lean-4.34.1/Response/QRS/Foundation.lean}{The formal proof} covers the empty family of input slots too.
+
+A table may include a rejection step, an observed mark or a reward. In the case of rejection the column of outputs at a fixed input tuple sums to at most one. For finite outputs put \(C=1+\sum_{a,b}K(a,b)\). At input \(a\) output \(b\) with probability \(K(a,b)/C\) and reject with the remaining probability. The \href{../../lean/lean-4.34.1/Response/QRS/Foundation.lean}{realization proof} checks that the column sums to one including rejection, and that restoring the factor \(C\) recovers \(T\). The uniqueness concerns the table of masses. Different implementations can use different internal random variables.
+
+\section{When can two experiments be exchanged?}\label{when-can-two-experiments-be-exchanged}
+
+First use the product experiment from Section~1: the slots have input tables \(p_j(r_j,a_j)\), and for a fine record tuple \(r\) its joint mass and response are \[
+ M_r(a)=\prod_j p_j(r_j,a_j),\qquad Y_r=T((p_j(r_j,\cdot))_j).
+\] Here the multiplication is part of the product experiment, not an identity for an arbitrary joint law. For dependent readings, one can instead use their completed tuple as a single finite slot with its joint mass; this does not justify replacing that mass by a product.
+ 
+Write \(M'_b,Y'_b\) for a proposed coarse experiment, and take any nonnegative weights \(w_r\) for the records that contribute to a particular coarse output record \(b\).
+
+\textbf{Universal test.} The following statements are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For every merging response, \(Y'_b=\sum_r w_rY_r\).
+\item
+  The equality holds for all responses reporting only the surviving mass.
+\item
+  For each completed tuple \(a\), \(M'_b(a)=\sum_r w_rM_r(a)\).
+\end{enumerate}
+
+The forward test needs just the response which accepts one specified tuple. The reverse implication is a finite interchange of sums against \(K\). See \href{../../lean/lean-4.34.1/Response/QRS/Coarse.lean}{the one-output test} and \href{../../lean/lean-4.34.1/Response/QRS/Records.lean}{the vector conclusion}. A restricted family of subsequent tests can require less information. The \href{../shared/cuts.md}{pair-query example} gives such a smaller description.
+
+If the slots have independent reference experiments and each record is randomized by a stochastic matrix \(g_j(r_j,b_j)\), take \(w_r=\prod_j g_j(r_j,b_j)\). Summing independently proves condition 3, including the case of simply forgetting every record. The \href{../../lean/lean-4.34.1/Response/QRS/Records.lean}{transport theorem} proves this directly. When a record reappears in another slot, verify the joint identity first or treat the dependent tuple as one answer. \href{../../lean/lean-4.34.1/Response/QRS/Examples.lean}{A single shared bit} used twice has a diagonal joint table. Replacing it by a product fails the test on the very first off-diagonal entry.
+
+\section{Conditioning and refinement}\label{conditioning-and-refinement}
+
+Write \(Z_r=\sum_i Y_r(i)\) and \(R_r=Y_r/Z_r\) on positive branches, and use primes for the coarse experiment. For \(Z'_b>0\), set \[
+ \gamma_r=w_r Z_r/Z'_b .
+\] Under the mass identity, \(\sum_r\gamma_r=1\) and \[
+ R'_b=\sum_r\gamma_r R_r .
+\] Both equalities follow by cancellation of \(Z_r\) on positive branches. At zero mass every coordinate is zero. \href{../../lean/lean-4.34.1/Response/QRS/Post.lean}{Lean checks this cancellation} and \href{../../lean/lean-4.34.1/Response/QRS/Coarse.lean}{applies it to randomization and forgetting}.
+
+Taking a single coarse record gives calibration. With several coarse records the same identity gives a coupling in which the coarser posterior is the conditional mean of the finer one, under the selected law. The underlying comparison by garbling is classical \href{https://doi.org/10.1214/aoms/1177729032}{Blackwell information order}. Here it is applied under the selected law, with weights determined by the retained masses. The update \(\mathcal T\) is the \textbf{law} of the selected posterior, with the new weights. It is distinct from the mass map \(T\) and the point value \(R\).
+
+Two elementary error calculations clarify where selection matters. For raw joint masses \(m,n\) the largest \textbf{one-sided} difference in surviving mass over all acceptance functions with values in \([0,1]\) is \[
+ \sum_a \max(m(a)-n(a),0).
+\] Indeed accept exactly the positive coordinates. Applying the same response with total output mass at most one per completed input cannot increase this error, since any later acceptance test pulls back to another such test. \href{../../lean/lean-4.34.1/Response/QRS/Excess.lean}{This calculation} is made before division by a success probability.
+
+After selection, the improvement in squared posterior precision is \[
+ \sum_r\gamma_r\|R_r\|_2^2-\|R'_b\|_2^2
+   = \sum_r\gamma_r\|R_r-R'_b\|_2^2.
+\] Expand the square and use the selected mean identity. The \href{../../lean/lean-4.34.1/Response/QRS/Variance.lean}{strictness test} says exactly when a refinement matters. Some record of positive selected weight must change the posterior. A change confined to rejected records has no effect.
+
+\section{Restricted queries}\label{restricted-queries}
+
+For a binary posterior \(P\) consider \(r\) conditionally independent completions from \textbf{the same} record. A specified ordered pattern of \(j\) ones and \(r-j\) zeros has probability \(E[P^j(1-P)^{r-j}]\). If two posterior laws agree on powers through degree \(k\), this probability agrees for all \(r\le k\), by expanding the polynomial. \href{../../lean/lean-4.34.1/Response/QRS/MomentBase.lean}{The moment lemma} works for finite measures. Sampling an independent record for each completion would instead produce powers of the mean.
+
+\section{How much does a finite list of moments preserve?}\label{how-much-does-a-finite-list-of-moments-preserve}
+
+The preceding calculation applies at the point where the record is read. It can fail after \textbf{one} further constraint. We give an exact test and an error bound for that failure.
+
+For several random inputs, start with the \href{attachments/SEPARATED-GATES.md\#start-here-input-and-output-contract}{raw-table test and input contract}. Freezing partners at their means or checking only pure slices does not replace that test.
+
+Now freeze all slots but one. By \href{../../lean/lean-4.34.1/Response/QRS/MomentFoundation.lean}{the representation theorem}, on a probability vector \(p\) the output mass vector is \(y(p)=Mp\) for a nonnegative matrix \(M\). Write \(s(p)=\sum_i y_i(p)\). Fix a prior \(q\) and take a finite random posterior \(P\) of mean \(q\). Suppose \(c=s(q)>0\). Select a record with relative weight \(s(P)\), then draw \(r\) letters independently from \(y(P)/s(P)\). The probability of a word \(a\) is \[
+ \frac1c E\left[s(P)\prod_{\ell=1}^r\frac{y_{a_\ell}(P)}{s(P)}\right].
+\] The contribution at zero mass is zero. Matching input moments through degree \(k\) means equality in expectation of all products of at most \(k\) coordinates of \(P\), including repetitions.
+
+\textbf{Exact preservation.} Let \(q\) have full support and \(k\ge2\). For every two finite experiments of prior \(q\) matching through degree \(k\), all output words of length at most \(k\) have equal probabilities if and only if
+
+\begin{itemize}
+\tightlist
+\item
+  \(s\) is constant throughout the simplex, or
+\item
+  \(y(p)s(q)=y(q)s(p)\) throughout the simplex.
+\end{itemize}
+
+In the first case every word probability uses only the given moments. In the second the normalized output is fixed wherever it is defined. The distinction first matters at length two, since the one-letter law is always \(y(q)/c\).
+
+To see necessity when both conditions fail, choose a tangent direction \(d\) with \(s(d)\ne0\) and \(y_i(d)c-y_i(q)s(d)\ne0\) for some \(i\). The two forbidden hyperplanes cannot cover the tangent space. On the line \(p=q+td\), the paid probability \(y_i(p)^2/s(p)\) of seeing \(i\) twice is affine plus a nonzero multiple of \(1/(c+t s(d))\), by polynomial division. Its difference of order \(k+1\) on a sufficiently short equally spaced grid is nonzero. The same difference kills every polynomial through degree \(k\).
+
+Split the signed binomial coefficients into positive and negative parts and normalize each. The two distributions of grid points have the same mean. Give each distribution half weight, using the other half at the reflection of this common mean about \(q\). Full support lets us keep every point in the simplex and every denominator positive. These are \href{../../lean/lean-4.34.1/Response/QRS/MomentWitness.lean}{two finite experiments} with the required prior and identical input moments, separated by the word \(ii\). This proves the \href{../../lean/lean-4.34.1/Response/QRS/MomentClosure.lean}{classification}.
+
+\textbf{Two copies with small error.} Suppose only that \(s(P)\le b\) under both experiments, with \(b>0\). For matching moments through \(k\ge2\) the two output pair laws have total variation distance at most \[
+                         \frac{b}{c k^2}.
+\] This bound needs no positive lower bound on \(s(P)\). Let \(T_k\) denote the Chebyshev polynomial of the first kind. Define polynomials \(R,H\) by \[
+ xR(x)=\frac{b}{2k^2}\bigl(1-T_k(1-2x/b)\bigr),\qquad xH(x)=1-R(x).
+\] Indeed \(R(0)=1\) by \(T'_k(1)=k^2\), and \(H\) has degree at most \(k-2\). On \([0,b]\) we have \(0\le xR(x)\le b/k^2\). Both experiments give the same possibly signed table \(E[y_i(P)y_j(P)H(s(P))]/c\). Subtract this table from each pair law. The residual entries are nonnegative, since at positive mass they are obtained by multiplying the integrand by \(R(s(P))\). They sum to \(E[s(P)R(s(P))]/c\). The triangle inequality gives the claim. See \href{../../lean/lean-4.34.1/Response/QRS/MomentCheb.lean}{the polynomial identities} and \href{../../lean/lean-4.34.1/Response/QRS/MomentTwoCopy.lean}{the pair bound}.
+
+\textbf{If the selection rule is allowed to change.} The exact obstruction above concerns a single selection followed by several completions. A different physical experiment draws one report and runs \(k\) independent trials from it, keeping the report only if all succeed. Its retained weight is \(s(p)^k\). Then the full order-\(k\) summary updates as a normalized tensor power, and for a nonconstant posterior map this is the unique positive selection weight, up to scale, that preserves exact order-\(k\) closure over all experiments. See \href{attachments/RETENTION-ORDER.md}{the selection theorem} and its Lean proof. The single-fiber strengthening of its converse and further mixed-report comparisons are left to the supplementary notes; they are not asserted here as Lean-checked results.
+
+\section{Two different comparisons}\label{two-different-comparisons}
+
+For a worked test of whether one common insertion can amplify a difference, see \href{attachments/GRAM-CHECK.md}{the Gram criterion}.
+
+\textbf{Changing the distribution of an answer.} For probability vectors \(p,q\), take the linear approximation to \(p^{\otimes r}\) at \(q\). Its remainder satisfies \[
+ \left\|p^{\otimes r}-q^{\otimes r}
+ -\sum_{j=1}^r q^{\otimes(j-1)}\otimes(p-q)\otimes q^{\otimes(r-j)}\right\|_1
+ \le 4r\sum_i(\sqrt{p_i}-\sqrt{q_i})^2.
+\] This is a bound for one pair of probability vectors. It controls simultaneous replacement in \href{../../lean/lean-4.34.1/Response/QRS/Transfer/RootError.lean}{a repeated sample}, even when their supports differ. The proof expands products of square roots, using \href{../../lean/lean-4.34.1/Response/QRS/Transfer/Replica.lean}{the exact inner products} of tensors with zero or one changed factor. Compare this with the preceding problem, where the posterior is random and the law of the record changes on selection.
+
+\textbf{Changing a record before an insertion.} Fix a symmetric kernel \(K\) on records whose quadratic form is nonnegative on signed lists of total coefficient zero. One sufficient condition for \(K=-\log B\) is \[
+ B(x,y)=s(x)s(y)(1-u(x)\cdot u(y)),\qquad s(x)>0,\quad\|u(x)\|<1.
+\] The one-variable terms vanish on centered lists and the \href{../../lean/lean-4.34.1/Response/QRS/Gram/Chart.lean}{logarithmic expansion} gives a sum of squares. Suppose \(K(Mx,y)=K(x,Ny)\), \(|K(x,y)|\le L(x)+L(y)\), and each map \(M,N\) increases \(L\) by at most a fixed constant. Then applying \(M\) to every record with its coefficient unchanged cannot increase this quadratic form. \href{../../lean/lean-4.34.1/Response/QRS/Gram/Reverse.lean}{The reverse insertion proof} uses Cauchy--Schwarz and \href{../../lean/lean-4.34.1/Response/QRS/Gram/Growth.lean}{the growth bound}. The general reverse-insertion proof remains available. The \href{../../lean/lean-4.34.1/Response/SATModel/Gram.lean}{Lean proof of the local scalar 3-SAT insertion} instead uses \href{../../lean/lean-4.34.1/Response/QRS/Gram/Projection.lean}{coordinate projection}: both record forms have a common normalized chart, and removing one coordinate deletes exactly a sum of squares. This application needs neither the reverse map nor the orbit-growth bound.
+
+\textbf{Selected experiments and finite tests.} For selected experiments, the \href{../../lean/lean-4.34.1/Response/QRS/Gram/Selected.lean}{finite chart comparison} proves the separate calibration cancellation and contracts both tensor factors. It allows finitely many prior labels and zero-weight rows. The \href{../../lean/lean-4.34.1/Response/QRS/Gram/Insertion.lean}{finite matrix interface} now constructs the charts from two positive semidefinite tests and proves both comparisons for a raw response matrix, with selected weights updated explicitly. The \href{../../lean/lean-4.34.1/Response/QRS/Gram/RawConverse.lean}{finite raw converse} and \href{../../lean/lean-4.34.1/Response/QRS/Gram/CalibratedConverse.lean}{finite calibrated converse} also prove necessity under their terminal guard, interior base point and nondegenerate pullback assumptions. General prior-law integration is separate.
+
+\section{From the local system to the applications}\label{from-the-local-system-to-the-applications}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Extra evidence needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where it enters
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Can different queries reuse a record? & The same joint completion law, or agreement against the allowed family of later tests & \href{../shared/fixed-block.md}{Shared experiments} and \href{../shared/cuts.md}{pair tests} \\
+Does adding a constraint differentiate a score? & A matching edge and star experiment, the count law after marking, and justified integrability & \href{../shared/posterior-gram.md}{Posterior insertion} \\
+Does the derivative detect every change? & Positivity on signed differences and separation by the moments with positive weights & \href{../../lean/lean-4.34.1/Response/SAT/Gram.lean}{Clause calculation} \\
+Is the optimal value at an endpoint? & Exclude or bound the remaining stationary channels & \href{../sat3/README.md}{3-SAT regions} and \href{../er/attachments/POSTERIOR.md}{colouring comparisons} \\
+Does this local law describe the original graph? & A transfer for the specified sampling rule and error scale & \href{attachments/APPLICATIONS.md}{Seven applications} \\
+\end{longtable}
+
+The \href{../../VERIFICATION.md}{verification guide} records where the individual proofs reach the original model.
+
+\section*{Using the finite conclusions}\label{scope-of-the-finite-conclusions}
+
+For each application, identify the information shared by the queries and the scale of admissible error. The Gram test bounds amplification; the identity response preserves the entire discrepancy. The finite four-copy decoders take local loss and equilibrium data as inputs.
+
+\section*{Formal verification and scope}\label{verification-index}
+
+The finite library entry is \texttt{lean/lean-4.34.1/Response/QRS.lean}. In the Lean project, run \texttt{lake\ build\ Response} and then \texttt{lake\ env\ lean\ -DwarningAsError=true\ Audit.lean}. The broader verification guide at the root of the accompanying checkout separates these statements from their graph-model applications and from a clean release replay. The completed declarations and their precise assumptions are listed in the QRS directory's verification index.
+
+\section*{References}\label{references}
+
+D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24(2):265--272, 1953. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.

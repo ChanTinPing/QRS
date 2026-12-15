@@ -1,0 +1,123 @@
+import TrueFourCycleNativeLateLongExteriorCanonicalCfg
+import TrueFourCycleNativeLateOrdinaryEffectiveCanonical
+import TrueFourCycleNativeLateLongRawScalar
+
+/-! Keep the support of the cone when paying a raw-depth loss.
+Discarding the prefix planting indicator here would cost all
+ambient labelled paths and invalidate a mere fixed power tail. -/
+namespace JSP960.TrueFourCycle
+open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
+open JSP960.BookSingleSurvival.Actual JSP960.BookSingleSurvival.Catalog
+open JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
+open JSP960.BookSingleSurvival.IntegerCut JSP960.BookSingleSurvival.PrefixMixture
+open JSP960.CodegreeMomentAssembly
+open MeasureTheory Filter Set
+open scoped Topology ENNReal BigOperators
+noncomputable section
+local instance : DecidableEq Offer := Classical.decEq _
+local instance (P : Prop) : Decidable P := Classical.propDecidable P
+
+def actualNativeLongEffectiveLossAtPrefix (n : ℕ) (T : Offer) (L v : ℕ)
+    (vs : Fin (L+1)↪ℕ) (cfg : LongOrdinaryActualCfg n T L v vs)
+    (h : PrefixTrace (lowerCommonSteps n)) : ℝ :=
+  let all := physicalCompleteOffers n
+  let g := physicalCompleteGraph n
+  let G := host g h
+  let os := seedDisabledCatalog all G T
+  let q := nativeTerminalDepth n
+  let B := 2*q
+  let seed := conePathCore v vs
+  let seen := conePathVertices v vs
+  let ban := nativeLongConeBan os seed
+  if traceGood (nativeC4Strong n) 0 g h then
+    match cfg h with
+    | none => 0
+    | some y=> ∑ u : EffectiveScopedBase G os B ban,
+      ((PriorityClockLaw.clockMeasure clockMeasure)
+        (ordinaryEffectiveStoppedBraceLoss y.init seed seen ban (Fintype.equivFin _) (Fintype.equivFin _) q
+          y.r y.t u)).toReal
+  else 0
+
+def actualNativeLongEffectivePrefixMass (n : ℕ) (T : Offer) (L v : ℕ)
+    (vs : Fin (L+1)↪ℕ) (cfg : LongOrdinaryActualCfg n T L v vs) : ℝ :=
+  let Q := prefixLaw (physicalCompleteOffers n) (lowerCommonSteps n) (physicalCompleteGraph n)
+  ∑ h∈Q.outcomes,Q.weight h*actualNativeLongEffectiveLossAtPrefix n T L v vs cfg h
+
+def actualNativeLongRawCost (n : ℕ) : ℝ :=
+  let q := nativeTerminalDepth n
+  let row := sharedUpperRows n
+  (3*(row:ℝ)+1)^q*(6*(6*(row:ℝ))^q/(q.factorial:ℝ))
+
+set_option maxHeartbeats 16000000 in
+theorem eventually_native_long_effective_prefix_le_paid_plus_supported_raw :
+    ∀ᶠ n : ℕ in atTop,∀ (T : Offer) (L v : ℕ) (vs : Fin (L+1)↪ℕ)
+      (cfg : LongOrdinaryActualCfg n T L v vs),
+      let g := physicalCompleteGraph n
+      let Q := prefixLaw (physicalCompleteOffers n) (lowerCommonSteps n) g
+      let ok := bareSeed (host g) (fun h=>decide (traceGood (nativeC4Strong n) 0 g h)) (conePathCore v vs)
+      actualNativeLongEffectivePrefixMass n T L v vs cfg≤
+        nativeLongOrdinaryPrefixMass n T L v vs cfg +
+          prob Q ok*actualNativeLongRawCost n := by
+  classical
+  filter_upwards [eventually_canonical_native_C4_handoff,eventually_ge_atTop (1:ℕ)] with n hPhys hn
+  intro T L v vs cfg g Q ok
+  let all := physicalCompleteOffers n
+  let H := lowerCommonSteps n
+  let seed := conePathCore v vs
+  let seen := conePathVertices v vs
+  let q := nativeTerminalDepth n
+  let cost := actualNativeLongRawCost n
+  have hCost : 0≤cost := by unfold cost actualNativeLongRawCost; positivity
+  unfold actualNativeLongEffectivePrefixMass nativeLongOrdinaryPrefixMass
+  change (∑ h∈Q.outcomes,Q.weight h*actualNativeLongEffectiveLossAtPrefix n T L v vs cfg h)≤
+    (∑ h∈Q.outcomes,Q.weight h*_) + prob Q ok*cost
+  unfold prob
+  rw [Finset.sum_mul,←Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro h hh
+  rw [mul_assoc,←mul_add]
+  apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
+  let G := host g h
+  let os := seedDisabledCatalog all G T
+  let ban := nativeLongConeBan os seed
+  by_cases hGood : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h
+  · have hEnd : nativeC4Strong n H G := by
+      simpa only [zero_add] using native_c4_trace_endpoint (nativeC4Strong n) h hGood
+    have hG : NativeTerminalEndpoint n nativeC4CutA all G :=
+      (hPhys _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
+    unfold actualNativeLongEffectiveLossAtPrefix longExteriorPrefixMarkerEvent
+    dsimp only
+    simp only [g, if_pos hGood]
+    cases hc : cfg h with
+    | none =>
+      simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
+      exact mul_nonneg (show 0≤bit (ok h) by cases (ok h) <;> simp [bit]) hCost
+    | some y =>
+      have hSeed : seed⊆G.toFinset := by
+        intro e he
+        change e∈conePathCore v vs at he
+        rw [←y.induced] at he
+        exact (Finset.mem_filter.mp he).1
+      have hOK : ok h=true := by
+        simp only [ok,bareSeed,Bool.and_eq_true,decide_eq_true_eq]
+        exact ⟨hGood,hSeed⟩
+      rw [hOK]
+      simp only [bit,if_true,one_mul]
+      let hw : ∀ t∈os.toFinset,Eligible G t := fun t ht=>y.init t (List.mem_toFinset.mp ht)
+      have hSub : os.toFinset⊆(suffixCatalog all G).toFinset := by
+        intro U hU
+        exact List.mem_toFinset.mpr ((mem_trim_iff _ _ _).mp (List.mem_toFinset.mp hU)).1
+      have hW := real_endpoint_physical_subcatalogue_width hG native_c4_cut_a_pos.le hn os.toFinset hw hSub
+      exact actual_ordinary_effective_raw_guards_pay_only_reachable y.init seed seen ban y.canonical
+        y.induced y.hBan (Fintype.equivFin _) (Fintype.equivFin _) q (sharedUpperRows n) y.r y.t
+        (fun j=>(y.roots j).1) (fun j=>(y.roots j).2.1) y.singleFocus hw
+        (fun t ht=>y.init t ((mem_trim_iff _ _ _).mp (List.mem_toFinset.mp ht)).1) hW y.width
+  · unfold actualNativeLongEffectiveLossAtPrefix longExteriorPrefixMarkerEvent
+    dsimp only
+    simp only [g, if_neg hGood]
+    simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
+    exact mul_nonneg (show 0≤bit (ok h) by cases (ok h) <;> simp [bit]) hCost
+
+end
+end JSP960.TrueFourCycle
+

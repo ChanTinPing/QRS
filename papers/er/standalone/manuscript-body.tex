@@ -1,0 +1,102 @@
+Read the \href{proof-supplement.pdf}{proof supplement} for the detailed estimates used below. The \href{../../VERIFICATION.md}{verification record} distinguishes the mathematical arguments, checked formal endpoints and clean replays.
+
+To construct colourings arbitrarily close to the variational bound, we compare two warning systems on the same neighbourhood tree and bound the error in proportion to their shared information. We work with the binomial graph, with real average degree \(d\) and \(k\) fixed as \(n\to\infty\).
+
+The limiting threshold's existence for every fixed \(k\ge3\) was established in work by \href{https://hexagonmath.org/2610.00608v1}{Aronow and Lopatto} and \href{https://arxiv.org/abs/2611.21665}{Carenini}. This paper evaluates that criterion and proves the matching colourability direction for sufficiently large fixed \(k\).
+
+\section{Threshold and one-point consequence}\label{threshold-and-one-point-consequence}
+
+For a list \(\mathbf u=(u_1,\ldots,u_j)\) in \([0,1]\), draw independent letters, with letter \(i\) a wildcard with probability \(u_i\) and otherwise a uniformly random one of the \(k\) colours. Let \(M\) be the number of colours not drawn. Put \[
+ Z(\mathbf u)=\Pr(M\ge1),\qquad
+ \beta(\mathbf u)=\frac{\Pr(M\ge2)}{Z(\mathbf u)},\qquad
+ q(u,v)=1-\frac{(1-u)(1-v)}{k}.
+ \tag{1}
+\] In particular \(\beta(\varnothing)=1\). If \(D\sim{\rm Poisson}(d)\) and \(U_1,U_2,\ldots\) are independent with common law \(P\) and independent of \(D\), write \[
+ T_dP=\mathcal L(\beta(U_1,\ldots,U_D)),\qquad
+ \Phi_d(P)=\mathbb E\log Z(U_1,\ldots,U_D)
+          -\frac d2 \mathbb E\log q(U_1,U_2).
+ \tag{2}
+\] Use natural logarithms. For \(d\in[(2k-1)\log k-2,(2k-1)\log k]\) define \[
+ P_d=\lim_{t\to\infty}T_d^t\delta_0,\qquad S_k(d)=\Phi_d(P_d).
+ \tag{3}
+\]
+
+\textbf{Theorem.} For every sufficiently large \(k\), the limit in (3) exists and is the unique fixed point with mean \(\le1/(k-1)\). The function \(S_k\) has a unique zero \(d_k^*\) in this interval. For every fixed real \(d\ge0\), \[
+ \boxed{\quad
+ \lim_{n\to\infty}\Pr\big(\chi(G(n,d/n))\le k\big)
+  =\begin{cases}1& d<d_k^*,\\0& d>d_k^* .\end{cases}
+ \quad} \tag{4}
+\] The zero is exactly the variational upper criterion of \href{https://arxiv.org/pdf/1812.09691\#page=3}{Ayre, Coja-Oghlan and Greenhill (ACG), (1.9)--(1.10)}: \[
+ d_k^*=\inf\big\{d>0:\min_{P\in\mathcal P([0,1])}\Phi_d(P)<0\big\}.
+ \tag{5}
+\] There is no restriction to finitely supported laws. The criterion and the \textbf{noncolourability} direction are due to ACG (Theorem 1.3); our claims concern the evaluation of (5) and the matching \textbf{colourability} direction.
+
+\href{attachments/SURVIVAL.md}{A finite survival comparison} gives an alternative proof of the upper direction using dyadic powers. \href{../../lean/lean-4.34.1/Response/ER/Upper.lean}{The Lean theorem} bounds the actual binomial colourability probability exponentially for every \(k\ge2\) and \(d\) above (5). \href{../../lean/lean-4.34.1/proofs/er/ERThreshold.lean}{The Lean theorem \texttt{er\_threshold\_location}} proves the matching lower direction together with the upper direction for sufficiently large fixed \(k\). It also includes the fixed-size and one-point consequences stated below. See the \href{../../VERIFICATION.md}{verification guide} for the pinned check and replay.
+
+Here is the one-point consequence. The intervals in (3) are disjoint and ordered for large \(k\). Therefore at every sufficiently large fixed \(d\) other than one of the \(d_k^*\), the chromatic number equals the unique integer \(k\) for which \(d_{k-1}^*<d<d_k^*\) with probability tending to one. At \(d=d_k^*\) the argument gives only \(\chi\in\{k,k+1\}\) whp. No limit law at equality, explicit numerical starting \(k\), assertion for \(k=3\), or result for \(k\) growing with \(n\) is claimed. The same strict-side conclusions hold in \(G(n,\lfloor dn/2\rfloor)\). The \href{../../lean/lean-4.34.1/Response/ER/Consequences.lean}{formal deductions} give both corollaries from the strict sides. They also give all three conclusions from the same fixed-degree moment input.
+
+For the fixed-size comparison, let \(a_j\) denote the fraction of colourable \(j\)-edge graphs. \href{../../lean/lean-4.34.1/Response/ER/Slice.lean}{Double counting} nested edge sets gives \(a_j\ge a_\ell\) when \(j\le\ell\). Under independent edge trials the mean of \(a_M\), with \(M\) the random number of edges, is exactly the binomial colourability probability. For a graph with edge probability \(b/n\) we have \(\mathbb E M=b(n-1)/2\) and \href{../../lean/lean-4.34.1/Response/ER/Variance.lean}{variance} at most \(bn/2\). If \(b\ge d+4\gamma\) with fixed \(\gamma>0\), the mean exceeds \(\lfloor dn/2\rfloor\) by at least \(\gamma n\) for all sufficiently large \(n\). Thus the binomial probability at \(b\) is at most the fixed-size probability at \(d\) plus \(b/(\gamma^2 n)\). If \(b\le d-4\gamma\) the same \href{../../lean/lean-4.34.1/Response/ER/FixedLaw.lean}{comparison} holds in the other direction. Take \(b\) strictly between the target density and the threshold.
+
+\section{Why the value is a single computable root}\label{why-the-value-is-a-single-computable-root}
+
+The \href{attachments/GLOBAL-MINIMUM.md}{formal reduction of the global minimum} gives a short proof on an explicit sufficient range. Its three parts are \href{attachments/FIRST-VARIATION.md}{the first variation}, \href{attachments/SMALL-BRANCH.md}{uniqueness on the small branch} and exclusion of competing negative values. \href{attachments/DENSITY.md}{The crossing argument} identifies the variational infimum with the unique zero in Lean. \href{../../lean/lean-4.34.1/Response/ER/Branch.lean}{The branch theorem} proves that the limit in (3) has this score and the stated sharper mean bound. Graph colourability requires the further estimates below.
+
+\href{attachments/ER-OPTIMIZER.md}{ER I} proves that adding an input multiplies \(Z\) by \(q(\beta(\mathbf u),v)\). With \(K=-\log q\), differentiating \(\Phi_d\) along the segment from \(P\) to \(T_dP\) gives \(-d\|T_dP-P\|_K^2\), strictly negative unless the laws coincide. Hence minimizers are fixed points. The minimum over all distributions is nonincreasing in \(d\). In the stated interval fixed points outside the small-mean ball are either the all-wildcard law of rate zero or have positive rate; in that ball \(T_d\) has Wasserstein contraction constant \(O(\log k/k)\). The result is \[
+ \begin{gathered}\min_P\Phi_d(P)=\min(0,S_k(d)),\qquad
+ S_k'(d)=\tfrac12\mathbb E_{P_d^{\otimes2}}\log q(U,V)<0,\qquad
+ \\ S_k(d)=\frac{(2k-1)\log k-d-1}{2(k-1)}
+          +O\!\left(\frac{\log k}{k^2}\right).\end{gathered}
+ \tag{6}
+\] The last estimate brackets the zero, not its definition. \href{attachments/ER-OPTIMIZER.md}{ER I, §4} bounds the error from both finite iteration and Poisson truncation. Equations (3)--(6) retain \textbf{all} orders at each admissible fixed \(k\). In particular it would not suffice to replace \(P_d\) in (3) by its mean.
+
+\section{Proof of the lower side and dependencies}\label{proof-of-the-lower-side-and-dependencies}
+
+Fix \(d\) strictly below the zero but in the interval, so \(S=S_k(d)>0\). We first prove success at every strictly smaller average degree. A warning at a socket reports the unique missing colour among the \emph{other} incoming hard colours, or a wildcard when more than one is missing. The full word must have at least one missing colour. This is a local graph constraint, requiring no continuous scalar labels on finite graphs.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Conditional enumeration.} \href{attachments/ER-LOCAL.md}{ER II} constructs the reference warning law \(Q\) by gluing the conditional stars given the whole unmarked ordered Poisson tree. It uses finite half-tree histories and rational profiles in ordinary pairings to attain the first exponent \(S\). For a coupling with the prescribed single laws, the second exponent is at most \(2S+\mathcal F\), where \[
+   \mathcal F=\frac d2\,\mathbb E_{\rm edge} I_e-\mathbb E_{\rm root} I_v.
+   \tag{7}
+  \] These are mutual informations of the two port or star variables \textbf{conditional on the entire unmarked tree}. Annealing the environment before taking entropy is not justified at the accuracy required here. ER II (8) asks for \(\mathcal F\le0\) when the maximum \emph{globally averaged} pair probability of two specified hard centre colours is at most \(\eta/(k-1)\).
+\item
+  \textbf{All other overlaps.} \href{attachments/ER-PRUNING.md}{ER III} retains the first exponent after excluding large supported rearrangements. Each retained assignment extends to colourings with \(o(n)\) conflicts and only subexponential reverse multiplicity per extension. The mixed region has an exponential gap using the residual list entropy and the row bounds in \href{../regular/attachments/WARNING-REDUCTION.md}{Warning I, §6}, with the Poisson correction in \href{attachments/ER-ADDITIVE-CONSTANT.md}{ER Additive Constant, §4}. For the near region, any extensive rearrangement needs an atypically dense uncoloured set. Cauchy against the \textbf{unknown second moment itself} pays for its multiplicity. This works without a uniform lower bound on the mass of a history class.
+\item
+  \textbf{Extreme degrees, no additive loss.} \href{attachments/ER-CORES.md}{ER IV} encloses exceptional environments in finite separated tree components. Within each, information available after paying the internal edges controls a positive fraction of all exit information. The proof uses conditional port contraction along a path, with a separate two-step bound to avoid a branching loss. This is why an arbitrarily small positive mass of exceptional trees need not be discarded.
+\item
+  \textbf{Global information budget.} \href{attachments/ER-BUDGET.md}{ER V} pays for the centre marginal and row errors on the remaining bulk and boundary. A \href{attachments/REVEALS.md}{two-sided reveal of the tree} turns the global overlap bound into the needed average estimate. The resulting inequality (19) leaves a conditional product-test normalizer. The same estimates specialize to the \href{../regular/attachments/WARNING-LOW.md}{regular case} without using either graph threshold as an input.
+\item
+  \textbf{Local expansion.} \href{attachments/ER-PINS.md}{ER VI} handles heterogeneous rows, including activation by the exceptional parent socket. Boolean inversion at singleton positions, shared indices at doubly constrained positions and entropy costs for irregular rows bound the integrated log normalizer by \(A/8+o(\mathcal D)\) in ER V's notation, where the error is relative to the information budget. This proves precisely \textbf{ER II (8)}. A bare additive error tending to zero as \(k\to\infty\) would not establish (4).
+\end{enumerate}
+
+Consequently the pruned count \(Z'_n\) of ER III has \(\mathbb E Z'_n=\exp(nS+o(n))\) and second moment \(M_n\) satisfying \[
+ M_n\le\exp(2nS+o(n))+\exp(o(n))\sqrt{M_n}.
+ \tag{8}
+\] Since \(S>0\), this implies \(M_n\le\exp(2nS+o(n))\), and success with probability \(\exp(-o(n))\) by the second-moment inequality. The histogram has subexponential cost. \href{attachments/DELETION.md}{The discrete transfer} takes subexponential probability of a sublinear deletion budget in the independent-endpoint model directly to actual colourability whp at every fixed strictly smaller density. To cover any specified density below \(d_k^*\), choose the working \(d\) strictly between that density and \(d_k^*\), still inside (3). This proves the lower side of (4); ACG and §2 prove the upper side. \(\square\)
+
+
+\href{attachments/PROBES.md}{An adaptive proof of the all-colours query} replaces the container argument in §§1--3 of Window Transfer. It uses a new auxiliary sample and the survival probability of the remaining family. \href{attachments/DELETION.md}{Deletion by summing first failures} then proves the energy transfer directly in discrete time.
+
+\subsection{Lean interfaces for the lower bound}\label{lean-interfaces-for-the-lower-bound}
+
+\href{../../lean/lean-4.34.1/Response/ER/Realize.lean}{WarningCounts} counts a set of surviving assignments of letters to the actual paired sockets, each with weight one. Every word must satisfy the exact local rule and the number of pairs internal to the exceptional residual set must fit the specified budget. \href{attachments/BITS.md}{One bit per supported set} gives the finite multiplicity bound and explains how to extend each assignment. The theorem \texttt{of\_warnings} takes just these profile and moment hypotheses to (4), both chromatic conclusions and the fixed-size model. The two other formulations below allow more general counts.
+
+\href{../../lean/lean-4.34.1/Response/ER/PairCounts.lean}{PairCounts} works directly with the prescribed degree list of ER II. Both moments use a uniform permutation of its labelled sockets. For tolerance \(\eta>0\), the empirical degree distribution must have divergence from \(\mathrm{Po}(d)\) at most \(\eta\) after allowing \(K\log(n+1)/n\) for a degree alphabet of size \(K\). \href{attachments/TYPES.md}{Counting by replacing one label} proves the finite profile estimate and the conversion to independent draws. In particular the conversion charges the degree cost once, \textbf{after} the second moment argument. With log errors at most \(n\eta\) in the moment hypotheses as displayed in the definition, the probability of a repair with the specified deletion budget is at least \(e^{-5n\eta}/4\). The theorem \texttt{threshold\_of\_pair\_counts} uses this bound to prove the threshold conditional on the pairing estimates.
+
+\href{../../lean/lean-4.34.1/Response/ER/Counts.lean}{Counts} states the two moment inequalities at arbitrary fixed tolerance on an \textbf{actual ordered list of independent endpoints}. It also requires that a nonzero count witness a colouring with at most the allowed number of conflicts, counted with multiplicity. A restriction to one histogram may be included by setting the count to zero elsewhere. This costs the histogram probability once in each moment. For a subexponential cost, start with a smaller tolerance.
+
+The \href{../../lean/lean-4.34.1/Response/ER/Samples.lean}{sample representation} proves that deleting the first endpoint of each conflict meets the deletion budget. The theorem \texttt{threshold\_of\_counts} proves the two strict sides, including the full change to the binomial law, \textbf{conditional on} these estimates throughout the positive part of the window for all sufficiently large fixed numbers of colours. These conditional interfaces describe the proof obligations, rather than open assumptions of the pinned end theorem. The research-branch proof discharges the lower-side input through the physical word-kernel argument.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  P. Ayre, A. Coja-Oghlan and C. Greenhill, \href{https://arxiv.org/abs/1812.09691}{Lower bounds on the chromatic number of random graphs}, arXiv:1812.09691. The variational upper criterion and noncolourability side.
+\item
+  P. M. Aronow and P. Lopatto, \href{https://hexagonmath.org/2610.00608v1}{Existence of the \(q\)-colorability threshold for sparse random graphs}, Hexagon 2610.00608v1.
+\item
+  G. Carenini, \href{https://arxiv.org/abs/2611.21665}{A proof of the Achlioptas--Friedgut convergence conjecture}, arXiv:2611.21665.
+\end{enumerate}

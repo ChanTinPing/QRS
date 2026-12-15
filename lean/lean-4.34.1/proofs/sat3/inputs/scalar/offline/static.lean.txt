@@ -1,0 +1,2525 @@
+-- SOURCE SATDotNorthArms c78f17eb7c2aeb308f34003ce5fdeb3833ba14dd 5349
+import SATDotNorthCalc
+import Mathlib.Data.Fintype.BigOperators
+
+/-! Ordered two-arm law for the *middle* kernel. The two coordinates
+are independent draws from the literal 62-atom substitute, not the
+separate 84-point high-band rule. We keep the integer factors visible
+for exact moment arithmetic. -/
+namespace Response.SATSign.Middle.NorthFinite.Arms
+open Finset
+
+abbrev Idx := Fin 62 × Fin 62
+def scale : ℕ := 10^22
+def rows : List (ℕ × ℕ) := [
+  (10000000000000000000000,48249205082877470698),
+  (9277434863285528690688,158825582877525999616),
+  (8500160902253981466624,194457012257241169920),
+  (7595721232249684754432,320715353228035555328),
+  (6703200460356393631744,559367250830963900416),
+  (5419941884591870050304,935798465349539332096),
+  (4723665527410146672640,214185105909818163200),
+  (4065696597405990912000,1088628469862545358848),
+  (3127034442588536963072,1146978258187347034112),
+  (2375208190954581262336,1070948756635172864000),
+  (1891906579819820744704,498747265796696244224),
+  (1604135677751728275456,818570116378082148352),
+  (1153251210380626100224,921835572862737711104),
+  (784730519807207931904,682095729323641798656),
+  (629760993480151531520,109472352968121860096),
+  (505395035491347660800,414189331484082962432),
+  (383883980175521415168,174610849843416891392),
+  (291587569893972672512,242100483198036639744),
+  (198410947443703382016,140189691865911246848),
+  (159228515045117394944,56836775279713812480),
+  (120945541250778726400,68891752077622050816),
+  (91866861562447036416,43860550885717843968),
+  (66045267093148344320,35461473035836227584),
+  (47481509994114940928,20346027185686417408),
+  (40259273384597544960,1261581163215443968),
+  (32308823683450032128,15500797935085862912),
+  (20808059174495408128,8651604212286241792),
+  (14158857103468107776,3493486172886475264),
+  (10754673152520206336,1813440719173624320),
+  (8630827370839856128,1326911730851555840),
+  (6204906636050643968,998120887144507904),
+  (4979554215032769536,549287845008839872),
+  (3388340833634285056,522679216467901056),
+  (2435958642256205312,176358575339578848),
+  (1751268481576599552,166668169114997728),
+  (1330214718888103936,49504466359607160),
+  (956322931969135872,67180423048908928),
+  (650730547475436288,26438097518773672),
+  (442790015027420352,18593333139860916),
+  (318332250729891776,4610263181863481),
+  (228856610166521760,6616122102335978),
+  (155725625987435040,1265837140127821),
+  (118284844371813552,1862006100724424),
+  (85037781924198544,585681152021185),
+  (55873804177420288,615954682167009),
+  (38209938462825752,101545862611433),
+  (28734418380711352,80043715491351),
+  (23762189738479260,107760874875503),
+  (12220265142842004,52157369292047),
+  (5715007736466630,13179760384662),
+  (2672717248447324,3114124396127),
+  (1249940125989109,759912473965),
+  (642811118014488,86908022392),
+  (483403123581872,98274413839),
+  (226071411610963,26412680276),
+  (140590432574810,4155413159),
+  (87431089100227,4039328241),
+  (44963494622806,575895841),
+  (27962125392369,572198749),
+  (7395346343896,68246630),
+  (1617450153539,1332953),
+  (756427134172,819416)]
+def raw (i : Fin 62) := rows[i.val]'(i.isLt)
+def den (i : Idx) := scale * ((raw i.1).1 + (raw i.2).1) - (raw i.1).1 * (raw i.2).1
+def un (i : Idx) := (scale - (raw i.1).1) * (raw i.2).1
+def vn (i : Idx) := (scale - (raw i.2).1) * (raw i.1).1
+def wt (i : Idx) := (raw i.1).2 * (raw i.2).2
+
+noncomputable section
+def u (i : Idx) : ℝ := (un i : ℝ) / den i
+def v (i : Idx) : ℝ := (vn i : ℝ) / den i
+def w (i : Idx) : ℝ := (wt i : ℝ) / (scale:ℝ)^2
+
+theorem scale_pos : 0 < scale := by decide
+
+set_option maxRecDepth 10000 in
+theorem admissible : ∀ i, 0 < (raw i).1 ∧ (raw i).1 ≤ scale ∧ 0 < (raw i).2 := by
+  decide +kernel
+
+theorem mass : ∑ i, (raw i).2 = scale := by
+  rw [← List.sum_ofFn]
+  decide +kernel
+
+theorem wt_mass : ∑ i, wt i = scale^2 := by
+  rw [Fintype.sum_prod_type]
+  unfold wt
+  simp only [← mul_sum,← sum_mul,mass,pow_two]
+
+theorem w_mass : ∑ i, w i = 1 := by
+  unfold w
+  simp only [div_eq_mul_inv]
+  rw [←sum_mul,←div_eq_mul_inv,← Nat.cast_sum,wt_mass,Nat.cast_pow]
+  exact div_self (by have := scale_pos; positivity)
+
+theorem w_nonneg (i : Idx) : 0 ≤ w i := by unfold w; positivity
+
+theorem vn_lt (i : Idx) : vn i < den i := by
+  obtain ⟨hb,hb',_⟩ := admissible i.2
+  unfold vn den
+  rw [Nat.sub_mul, mul_comm (raw i.2).1 (raw i.1).1,mul_add]
+  have hh := Nat.mul_le_mul_left (raw i.1).1 hb'
+  rw [mul_comm (raw i.1).1 scale] at hh
+  have hp := Nat.mul_pos scale_pos hb
+  omega
+
+theorem un_lt (i : Idx) : un i < den i := by
+  have h := vn_lt i.swap
+  simpa only [vn,un,den,Prod.fst_swap,Prod.snd_swap,
+    add_comm (raw i.2).1 (raw i.1).1,mul_comm (raw i.2).1 (raw i.1).1] using h
+
+theorem den_pos (i : Idx) : 0 < den i := lt_of_le_of_lt (Nat.zero_le _) (vn_lt i)
+theorem v_mem (i : Idx) : 0 ≤ v i ∧ v i < 1 := by
+  unfold v
+  have h : (0:ℝ) < den i := by exact_mod_cast den_pos i
+  exact ⟨by positivity, (div_lt_one h).mpr (by exact_mod_cast vn_lt i)⟩
+
+theorem u_mem (i : Idx) : 0 ≤ u i ∧ u i < 1 := by
+  unfold u
+  have h : (0:ℝ) < den i := by exact_mod_cast den_pos i
+  exact ⟨by positivity, (div_lt_one h).mpr (by exact_mod_cast un_lt i)⟩
+
+#print axioms w_mass
+#print axioms v_mem
+#print axioms u_mem
+end
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinus bd7b433b5438ddc0da4dab3804b4f70b4b829d4d 6233
+import SATDotNorthCalc
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.BigOperators.Field
+
+/-! Bounds uniform in both finite truncations. Only the same
+122 true-prior moments used by the eight windows enter the prices. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Minus
+open Finset
+
+def gap (v : ℕ → ℝ) (i : ℕ) := v i - v (i+1)
+
+structure Decreasing (v : ℕ → ℝ) : Prop where
+  nn : ∀ n, 0 ≤ v n
+  anti : Antitone v
+  convex : Antitone (gap v)
+
+variable {v c : ℕ → ℝ}
+
+lemma Decreasing.gap_nn (hv : Decreasing v) (n : ℕ) : 0 ≤ gap v n :=
+  sub_nonneg.mpr (hv.anti (Nat.le_succ n))
+
+lemma tel (hv : Decreasing v) (t : ℕ) {a b : ℕ} (hab : a ≤ b) :
+    ∑ s ∈ Ico a b, gap v (s+t) ≤ v (a+t) := by
+  have h : ∀ n, ∑ s ∈ range n, gap v (s+t) = v t - v (n+t) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [sum_range_succ,ih,gap,show n.succ + t = n+t+1 by omega]
+      ring
+  rw [sum_Ico_eq_sub _ hab,h,h]
+  linarith only [hv.nn (b+t)]
+
+/-- Positive scalar upper envelope after removing the s−1 factor. -/
+def unit (v : ℕ → ℝ) (s t : ℕ) :=
+  min (0.41 * gap v (s+t)) (v (s+t) / (2.718 * (t+1:ℝ)))
+
+def term (v c : ℕ → ℝ) (s t : ℕ) :=
+  2 * c (t+1)^2 * unit v s t / s
+
+def shortPrice (v : ℕ → ℝ) :=
+  0.41^2 / 0.095 * ((∑ s ∈ Ico 98 400, ∑ t ∈ range 26, gap v (s+t)^2) +
+    26 * gap v 400 * v 400)
+
+def longPrice (v c : ℕ → ℝ) :=
+  (∑ s ∈ Ico 2 200, ∑ t ∈ Ico 26 121, term v c s t) +
+  (0.82 * v 200 / 200) * (∑ t ∈ Ico 26 121, c (t+1)^2) +
+  0.82 * c 122^2 * ((∑ s ∈ Ico 2 200, v (s+121) / s) +
+    (4.3 - ∑ j ∈ range 321, v j)/200)
+
+lemma gap_tail (hv : Decreasing v) {a b : ℕ} (hab : a ≤ b) (t : ℕ) :
+    ∑ s ∈ Ico a b, gap v (s+t)^2 ≤ gap v a * v a := by
+  calc
+    _ ≤ ∑ s ∈ Ico a b, gap v a * gap v (s+t) := by
+      apply sum_le_sum
+      intro s hs
+      rw [pow_two]
+      exact mul_le_mul_of_nonneg_right
+        (hv.convex ((mem_Ico.mp hs).1.trans (Nat.le_add_right s t))) (hv.gap_nn _)
+    _ ≤ _ := by
+      rw [← mul_sum]
+      exact mul_le_mul_of_nonneg_left
+        ((tel hv t hab).trans (hv.anti (Nat.le_add_right a t))) (hv.gap_nn _)
+
+theorem short (hv : Decreasing v) {M : ℕ} (hM : 400 ≤ M) :
+    0.41^2 / 0.095 * (∑ s ∈ Ico 98 M, ∑ t ∈ range 26, gap v (s+t)^2) ≤
+      shortPrice v := by
+  unfold shortPrice
+  rw [← sum_Ico_consecutive _ (by decide : 98 ≤ 400) hM]
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  apply add_le_add le_rfl
+  rw [sum_comm]
+  refine (sum_le_sum fun t _ => gap_tail hv hM t).trans ?_
+  rw [sum_const,card_range,nsmul_eq_mul,mul_assoc]
+  norm_num
+
+lemma bound (v : ℕ → ℝ) (c : ℕ → ℝ) (s t : ℕ) :
+    term v c s t ≤ 0.82 * c (t+1)^2 * gap v (s+t) / s := by
+  unfold term unit
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  calc
+    _ ≤ 2 * c (t+1)^2 * (0.41 * gap v (s+t)) :=
+      mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)
+    _ = _ := by ring
+
+lemma strip (hv : Decreasing v) (c : ℕ → ℝ) {M : ℕ} (hM : 200 ≤ M) (t : ℕ) :
+    ∑ s ∈ Ico 200 M, term v c s t ≤ 0.82 * v 200 / 200 * c (t+1)^2 := by
+  calc
+    _ ≤ ∑ s ∈ Ico 200 M, (0.82 * c (t+1)^2 / 200) * gap v (s+t) := by
+      apply sum_le_sum
+      intro s hs
+      refine (bound v c s t).trans ?_
+      rw [div_mul_eq_mul_div]
+      have hh : (200:ℝ) ≤ s := by exact_mod_cast (mem_Ico.mp hs).1
+      exact div_le_div_of_nonneg_left
+        (mul_nonneg (by positivity) (hv.gap_nn _)) (by norm_num) hh
+    _ ≤ _ := by
+      rw [← mul_sum]
+      have h := (tel hv t hM).trans (hv.anti (Nat.le_add_right _ _))
+      refine (mul_le_mul_of_nonneg_left h
+        (show 0 ≤ 0.82 * c (t+1)^2 / 200 by positivity)).trans ?_
+      exact le_of_eq (by ring)
+
+lemma column (hv : Decreasing v) (hc : Antitone c) (hn : ∀ k, 0 ≤ c k)
+    {N : ℕ} (hN : 121 ≤ N) (s : ℕ) :
+    ∑ t ∈ Ico 121 N, term v c s t ≤ 0.82 * c 122^2 * (v (s+121) / s) := by
+  calc
+    _ ≤ ∑ t ∈ Ico 121 N, (0.82 * c 122^2 / s) * gap v (t+s) := by
+      apply sum_le_sum
+      intro t ht
+      refine (bound v c s t).trans ?_
+      have ht' : 121 ≤ t := (mem_Ico.mp ht).1
+      rw [div_mul_eq_mul_div, Nat.add_comm t s]
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      apply mul_le_mul_of_nonneg_right _ (hv.gap_nn _)
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      exact pow_le_pow_left₀ (hn _) (hc (by omega)) 2
+    _ ≤ _ := by
+      rw [← mul_sum]
+      refine (mul_le_mul_of_nonneg_left (tel hv s hN)
+        (show 0 ≤ 0.82 * c 122^2 / s by positivity)).trans ?_
+      rw [Nat.add_comm 121 s]
+      exact le_of_eq (by ring)
+
+lemma last (hv : Decreasing v) (hcap : ∀ n, ∑ k ∈ range n, v k ≤ 4.3)
+    {M : ℕ} (hM : 200 ≤ M) :
+    ∑ s ∈ Ico 200 M, v (s+121) / s ≤ (4.3 - ∑ j ∈ range 321, v j)/200 := by
+  calc
+    _ ≤ ∑ s ∈ Ico 200 M, v (s+121) / 200 := by
+      apply sum_le_sum
+      intro s hs
+      have hh : (200:ℝ) ≤ s := by exact_mod_cast (mem_Ico.mp hs).1
+      exact div_le_div_of_nonneg_left (hv.nn _) (by norm_num) hh
+    _ ≤ _ := by
+      rw [← sum_div,sum_Ico_add' v 200 M 121,sum_Ico_eq_sub _ (Nat.add_le_add_right hM 121)]
+      exact div_le_div_of_nonneg_right (sub_le_sub (hcap _) le_rfl) (by norm_num)
+
+theorem long (hv : Decreasing v) (hc : Antitone c) (hn : ∀ k, 0 ≤ c k)
+    (hcap : ∀ n, ∑ k ∈ range n, v k ≤ 4.3) {M N : ℕ} (hM : 200 ≤ M) (hN : 121 ≤ N) :
+    (∑ s ∈ Ico 2 M, ∑ t ∈ Ico 26 N, term v c s t) ≤ longPrice v c := by
+  unfold longPrice
+  simp_rw [← sum_Ico_consecutive _ (by decide : 26 ≤ 121) hN]
+  rw [sum_add_distrib]
+  apply add_le_add
+  · rw [← sum_Ico_consecutive _ (by decide : 2 ≤ 200) hM]
+    apply add_le_add le_rfl
+    rw [sum_comm,mul_sum]
+    exact sum_le_sum fun t _ => strip hv c hM t
+  · refine (sum_le_sum fun s _ => column hv hc hn hN s).trans ?_
+    rw [← mul_sum,← sum_Ico_consecutive _ (by decide : 2 ≤ 200) hM]
+    exact mul_le_mul_of_nonneg_left (add_le_add le_rfl (last hv hcap hM)) (by positivity)
+
+#print axioms short
+#print axioms long
+end Response.SATSign.Middle.NorthFinite.Minus
+
+-- SOURCE SATDotNorthMinusPack 54813e7eb9d25ec4bcba5a6f532d99334691580d 6457
+import SATDotNorthArms
+import SATDotNorthMinus
+
+/-! 427 outward moment intervals from one fixed-point recurrence.
+Packed sums have no carries because the total mass is one and each
+rounding is downward. -/
+namespace Response.SATSign.Middle.NorthFinite.Arms
+open Finset
+
+set_option maxRecDepth 8000
+set_option exponentiation.threshold 1024
+def R : ℕ := 2^832
+def B : ℕ := 2^896
+def seed (i : Idx) := wt i * R / scale^2
+def step (i : Idx) (x : ℕ) := x * vn i / den i
+def packet (i : Idx) : ℕ → ℕ → ℕ
+  | 0, a => a
+  | n+1, a => a + B * packet i n (step i a)
+def read (z k : ℕ) := z / B^k % B
+variable {J : Type} [Fintype J]
+def packOver (j : J → Idx) (n : ℕ) (a : J → ℕ) := ∑ i, packet (j i) n (a i)
+def packed (n : ℕ) (a : Idx → ℕ) := packOver id n a
+def minusRow (x : Fin 62) := (List.ofFn fun i : Fin 62 => packet (x,i) 426 (seed (x,i))).sum
+
+noncomputable section
+
+lemma div_nat (x : ℕ) {d : ℕ} (h : 0 < d) :
+    ((x/d : ℕ) : ℝ) ≤ (x:ℝ)/d ∧ (x:ℝ)/d ≤ ((x/d : ℕ) : ℝ)+1 := by
+  have hd : (0:ℝ) < d := by exact_mod_cast h
+  constructor
+  · exact (le_div_iff₀ hd).mpr (by exact_mod_cast Nat.div_mul_le_self x d)
+  · apply (div_le_iff₀ hd).mpr
+    exact_mod_cast ((Nat.div_lt_iff_lt_mul h).mp (Nat.lt_succ_self (x/d))).le
+
+def Encloses (a : J → ℕ) (x : J → ℝ) (err : ℝ) : Prop :=
+  ∀ i, (a i:ℝ) ≤ x i ∧ x i ≤ (a i:ℝ)+err
+
+theorem seed_bound : Encloses seed (fun i => w i * R) 1 := by
+  intro i
+  have h := div_nat (wt i * R) (pow_pos scale_pos 2)
+  rw [Nat.cast_mul,Nat.cast_pow] at h
+  dsimp only [w,seed]
+  rw [div_mul_eq_mul_div]
+  exact h
+
+omit [Fintype J] in
+theorem step_bound (j : J → Idx) {a : J → ℕ} {x : J → ℝ} {err : ℝ}
+    (h : Encloses a x err) (he : 0 ≤ err) :
+    Encloses (fun i => step (j i) (a i)) (fun i => x i * v (j i)) (err+1) := by
+  intro i
+  have hs : (step (j i) (a i):ℝ) ≤ (a i:ℝ) * v (j i) ∧ (a i:ℝ) * v (j i) ≤ (step (j i) (a i):ℝ)+1 := by
+    unfold step v
+    rw [← mul_div_assoc]
+    simpa only [Nat.cast_mul] using div_nat (a i * vn (j i)) (den_pos (j i))
+  refine ⟨hs.1.trans (mul_le_mul_of_nonneg_right (h i).1 (v_mem (j i)).1),?_⟩
+  have h₁ := mul_le_mul_of_nonneg_right (h i).2 (v_mem (j i)).1
+  have h₂ := mul_le_mul_of_nonneg_left (v_mem (j i)).2.le he
+  linarith only [hs.2,h₁,h₂]
+
+lemma read_succ {z t : ℕ} (h : z < B) (n : ℕ) :
+    read (z+B*t) (n+1) = read t n := by
+  unfold read
+  rw [pow_succ',← Nat.div_div_eq_div_mul,Nat.add_mul_div_left _ _ (show 0 < B by decide),
+    Nat.div_eq_of_lt h,zero_add]
+
+lemma read_zero {z : ℕ} (h : z < B) (t : ℕ) :
+    read (z+B*t) 0 = z := by
+  simp only [read,pow_zero,Nat.div_one,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt h]
+
+lemma packed_succ (j : J → Idx) (a : J → ℕ) (n : ℕ) :
+    packOver j (n+1) a = (∑ i, a i) + B * packOver j n (fun i => step (j i) (a i)) := by
+  simp only [packOver,packet,sum_add_distrib,mul_sum]
+
+theorem packed_read (j : J → Idx) {a : J → ℕ} {x : J → ℝ} {err : ℝ}
+    (hm : (∑ i, w (j i)) ≤ 1) (h : Encloses a x err) (he : 0 ≤ err) (hx : ∀ i, x i ≤ w (j i) * R)
+    {n k : ℕ} (hk : k ≤ n) :
+    (read (packOver j n a) k:ℝ) ≤ ∑ i, x i * v (j i)^k ∧
+    (∑ i, x i * v (j i)^k) ≤ (read (packOver j n a) k:ℝ) + (Fintype.card J : ℝ)*(err + k) := by
+  induction k generalizing n a x err with
+  | zero =>
+    have hz := sum_le_sum (s:=univ) fun i _ => (h i).1
+    have hu := sum_le_sum (s:=univ) fun i _ => (h i).2
+    have hc := sum_le_sum (s:=univ) fun i _ => hx i
+    rw [← sum_mul] at hc
+    replace hc := hc.trans (mul_le_of_le_one_left (Nat.cast_nonneg R) hm)
+    have hsmall : ∑ i, a i < B := by
+      have hz' := hz.trans hc
+      rw [← Nat.cast_sum] at hz'
+      exact lt_of_le_of_lt (by exact_mod_cast hz' : ∑ i, a i ≤ R) (by decide)
+    have hr : read (packOver j n a) 0 = ∑ i, a i := by
+      cases n with
+      | zero => simp only [packOver,packet,read,pow_zero,Nat.div_one,Nat.mod_eq_of_lt hsmall]
+      | succ n => rw [packed_succ, read_zero hsmall]
+    rw [hr,Nat.cast_sum]
+    simp only [pow_zero,mul_one,Nat.cast_zero,add_zero]
+    refine ⟨hz,?_⟩
+    simpa only [sum_add_distrib,sum_const,nsmul_eq_mul,card_univ] using hu
+  | succ k ih =>
+    cases n with
+    | zero => omega
+    | succ n =>
+      have hz := sum_le_sum (s:=univ) fun i _ => (h i).1.trans (hx i)
+      rw [← sum_mul,← Nat.cast_sum] at hz
+      replace hz := hz.trans (mul_le_of_le_one_left (Nat.cast_nonneg R) hm)
+      have hsmall : ∑ i, a i < B :=
+        lt_of_le_of_lt (by exact_mod_cast hz : ∑ i, a i ≤ R) (by decide)
+      have hn : ∀ i, x i * v (j i) ≤ w (j i) * R := by
+        intro i
+        exact (mul_le_of_le_one_right ((Nat.cast_nonneg _).trans (h i).1)
+          (v_mem (j i)).2.le).trans (hx i)
+      rw [packed_succ,read_succ hsmall]
+      have hi := ih (step_bound j h he) (by positivity) hn (Nat.le_of_succ_le_succ hk)
+      simpa only [pow_succ',mul_assoc,Nat.cast_succ,add_assoc,add_comm 1 (k:ℝ)] using hi
+
+def V (k : ℕ) : ℝ := ∑ i, w i * v i ^ k
+
+theorem bound {k : ℕ} (hk : k ≤ 426) :
+    (read (packed 426 seed) k:ℝ) ≤ V k * R ∧
+    V k * R ≤ (read (packed 426 seed) k:ℝ) + 3844*(1 + (k:ℝ)) := by
+  have h := packed_read (id : Idx → Idx) w_mass.le seed_bound (by norm_num) (fun _ => le_rfl) hk
+  unfold V
+  rw [sum_mul]
+  simpa only [packed,id_eq,mul_right_comm (w _) (R:ℝ),Idx,Fintype.card_prod,
+    Fintype.card_fin,show 62*62 = 3844 by decide,Nat.cast_ofNat] using h
+
+theorem minusRow_bound (x : Fin 62) {k : ℕ} (hk : k ≤ 426) :
+    (read (minusRow x) k:ℝ) ≤ (∑ i : Fin 62, w (x,i) * v (x,i) ^ k) * R ∧
+    (∑ i : Fin 62, w (x,i) * v (x,i) ^ k) * R ≤
+      (read (minusRow x) k:ℝ) + 62*((k:ℝ)+1) := by
+  have hmass : (∑ i : Fin 62, w (x,i)) ≤ 1 := by
+    rw [← w_mass,Fintype.sum_prod_type]
+    exact single_le_sum (f:= fun j : Fin 62 => ∑ i : Fin 62, w (j,i))
+      (fun _ _ => sum_nonneg fun _ _ => w_nonneg _) (mem_univ x)
+  have h := packed_read (fun i : Fin 62 => (x,i)) hmass
+    (a:=fun i => seed (x,i)) (x:=fun i => w (x,i) * R) (err:=1)
+    (fun i => seed_bound (x,i)) (by norm_num) (fun _ => le_rfl) hk
+  rw [sum_mul]
+  simpa only [minusRow,List.sum_ofFn,packOver,mul_right_comm (w _) (R:ℝ),
+    Fintype.card_fin,Nat.cast_ofNat,add_comm 1 (k:ℝ)] using h
+
+#print axioms minusRow_bound
+
+#print axioms bound
+end
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthSignedCone d3c4f94ad341c08077c3d5944423517e00ac0ee2 5371
+import SATDotNorthObjective
+
+/-! A signed curvature certificate for the North quadratic.
+Choose the appropriate ray in each coordinate after seeing the test point.
+A zero radius is allowed on a ray excluded by the box. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite
+open Finset Real
+
+variable {I : Type} [Fintype I]
+
+/-- The radius vector is a homogeneous witness, not necessarily a box radius. -/
+theorem ray_form_le (B : I → I → ℝ) (D a u : I → ℝ)
+    (hB : ∀ i j, B i j = B j i) (hn : ∀ i j, 0 ≤ B i j)
+    (ha : ∀ i, 0 ≤ a i) (hz : ∀ i, a i = 0 → u i = 0)
+    (hrow : ∀ i, 0 < a i → ∑ j, B i j * a j ≤ D i * a i) :
+    form B u ≤ ∑ i, D i * (u i)^2 := by
+  let k := ∑ i, |u i| / a i
+  have hnn (i : I) : 0 ≤ |u i| / a i := div_nonneg (abs_nonneg _) (ha i)
+  have hk : 0 ≤ k := sum_nonneg fun i _ => hnn i
+  let d (i : I) := k * a i
+  have hbound (i : I) : |u i| ≤ d i := by
+    rcases (ha i).eq_or_lt with h|h
+    · simp [d, ← h, hz i h.symm]
+    exact (div_le_iff₀ h).mp (single_le_sum (f := fun j => |u j| / a j)
+      (fun j _ => hnn j) (mem_univ i))
+  have h := weighted_radius_remainder B D d u hB (fun i => mul_nonneg hk (ha i)) hbound
+  apply sub_nonpos.mp
+  refine h.trans (sum_nonpos ?_)
+  intro i _
+  rcases (ha i).eq_or_lt with h|h
+  · simp [d, ← h]
+  have hdom : (∑ j, |B i j| * d j) ≤ D i * d i := by
+    calc
+      _ = k * ∑ j, B i j * a j := by
+        rw [mul_sum]
+        apply sum_congr rfl
+        intro j _
+        rw [abs_of_nonneg (hn i j)]
+        unfold d
+        ring
+      _ ≤ k * (D i * a i) := mul_le_mul_of_nonneg_left (hrow i h) hk
+      _ = _ := by unfold d; ring
+  rw [max_eq_left (sub_nonpos.mpr hdom), mul_zero]
+
+def rayPick (z p m : ℝ) : ℝ := if 0 ≤ z then p else m
+
+def rayEntry (a x y : ℝ) : ℝ :=
+  rayPick x (rayPick y (max a 0) (max (-a) 0)) (rayPick y (max (-a) 0) (max a 0))
+
+def rayRow (A : I → I → ℝ) (p m : I → ℝ) (i : I) : ℝ :=
+  ∑ j, (max (A i j) 0 * p j + max (-A i j) 0 * m j)
+
+private theorem rayEntry_bound (a x y : ℝ) : a*x*y ≤ rayEntry a x y*|x| *|y| := by
+  have hp := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (le_max_left a 0) (abs_nonneg x)) (abs_nonneg y)
+  have hm := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (le_max_left (-a) 0) (abs_nonneg x)) (abs_nonneg y)
+  by_cases hx : 0 ≤ x <;> by_cases hy : 0 ≤ y <;> simp only [rayEntry, rayPick, hx, hy, ite_true, ite_false]
+  · exact le_trans (by rw [abs_of_nonneg hx,abs_of_nonneg hy]) hp
+  · exact le_trans (by rw [abs_of_nonneg hx,abs_of_neg (not_le.mp hy)]; ring_nf; exact le_rfl) hm
+  · exact le_trans (by rw [abs_of_neg (not_le.mp hx),abs_of_nonneg hy]; ring_nf; exact le_rfl) hm
+  · exact le_trans (by rw [abs_of_neg (not_le.mp hx),abs_of_neg (not_le.mp hy)]; ring_nf; exact le_rfl) hp
+
+theorem signed_cone_form (A : I → I → ℝ) (p m hp hm z : I → ℝ)
+    (hA : ∀ i j, A i j = A j i) (np : ∀ i, 0 ≤ p i) (nm : ∀ i, 0 ≤ m i)
+    (zp : ∀ i, 0 < z i → 0 < p i) (zm : ∀ i, z i < 0 → 0 < m i)
+    (rp : ∀ i, 0 < p i → rayRow A p m i ≤ hp i * p i)
+    (rm : ∀ i, 0 < m i → rayRow A m p i ≤ hm i * m i) :
+    form A z ≤ ∑ i, rayPick (z i) (hp i) (hm i) * (z i)^2 := by
+  let B i j := rayEntry (A i j) (z i) (z j)
+  let a i := rayPick (z i) (p i) (m i)
+  let D i := rayPick (z i) (hp i) (hm i)
+  have hB (i j : I) : B i j = B j i := by
+    unfold B rayEntry rayPick
+    rw [hA i j]
+    by_cases hi : 0 ≤ z i <;> by_cases hj : 0 ≤ z j <;> simp [hi,hj]
+  have hn (i j : I) : 0 ≤ B i j := by
+    by_cases hi : 0 ≤ z i <;> by_cases hj : 0 ≤ z j <;>
+      simp only [B,rayEntry,rayPick,hi,hj,ite_true,ite_false] <;> exact le_max_right _ _
+  have ha (i : I) : 0 ≤ a i := by
+    unfold a rayPick
+    split
+    · exact np i
+    · exact nm i
+  have hz (i : I) (he : a i = 0) : |z i| = 0 := by
+    rcases lt_trichotomy (z i) 0 with h|h|h
+    · simp only [a,rayPick,not_le.mpr h,ite_false] at he
+      exact ((zm i h).ne' he).elim
+    · rw [h,abs_zero]
+    simp only [a,rayPick,h.le,ite_true] at he
+    exact ((zp i h).ne' he).elim
+  have hrow (i : I) (hi : 0 < a i) : ∑ j, B i j * a j ≤ D i * a i := by
+    by_cases h : 0 ≤ z i
+    · simp only [a,D,rayPick,h,ite_true] at hi ⊢
+      refine le_trans ?_ (rp i hi)
+      unfold rayRow
+      apply sum_le_sum
+      intro j _
+      by_cases hj : 0 ≤ z j
+      · simp only [B,rayEntry,rayPick,h,hj,ite_true]
+        exact le_add_of_nonneg_right (mul_nonneg (le_max_right _ _) (nm j))
+      simp only [B,rayEntry,rayPick,h,hj,ite_true,ite_false]
+      exact le_add_of_nonneg_left (mul_nonneg (le_max_right _ _) (np j))
+    simp only [a,D,rayPick,h,ite_false] at hi ⊢
+    refine le_trans ?_ (rm i hi)
+    unfold rayRow
+    apply sum_le_sum
+    intro j _
+    by_cases hj : 0 ≤ z j
+    · simp only [B,rayEntry,rayPick,h,hj,ite_true,ite_false]
+      exact le_add_of_nonneg_left (mul_nonneg (le_max_right _ _) (nm j))
+    simp only [B,rayEntry,rayPick,h,hj,ite_false]
+    exact le_add_of_nonneg_right (mul_nonneg (le_max_right _ _) (np j))
+  have h := ray_form_le B D a (fun i => |z i|) hB hn ha hz hrow
+  simp only [sq_abs] at h
+  exact le_trans (sum_le_sum fun i _ => sum_le_sum fun j _ =>
+    rayEntry_bound (A i j) (z i) (z j)) h
+
+#print axioms signed_cone_form
+end Response.SATSign.Middle.NorthFinite
+
+-- SOURCE SATDotNorthSignedScore 741bbe2d9dfcba4a20f1ae548167b652a6925d07 4717
+import SATDotNorthSignedCone
+import SATDotNorthFinalWitness
+
+/-! Pay a raywise fee on the initial box. In particular a positive gradient at
+the upper face can offset a curvature deficit along a negative displacement.
+The scalar test may be subdivided without splitting the matrix witness. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite
+open Set Finset Real
+
+def rayFee (g E D : ℝ) : ℝ :=
+  max 0 g * D + max 0 (E * D^2 + min 0 g * D)
+
+theorem rayFee_bound {g G E d D : ℝ} (hg : g ≤ G) (hd : 0 ≤ d) (hu : d ≤ D) :
+    g*d + E*d^2 ≤ rayFee G E D := by
+  have hD := hd.trans hu
+  have hg' : G = max 0 G + min 0 G := (max_add_min 0 G).trans (zero_add _ ) |>.symm
+  have h₁ := mul_le_mul_of_nonneg_left hu (le_max_left (0:ℝ) G)
+  have h₂ : (E*d + min 0 G)*d ≤ max 0 (E*D^2 + min 0 G*D) := by
+    rcases le_or_gt (E*d + min 0 G) 0 with h|h
+    · exact (mul_nonpos_of_nonpos_of_nonneg h hd).trans (le_max_left _ _)
+    have hE : 0 ≤ E := by
+      by_contra! hn
+      linarith only [h,mul_nonpos_of_nonpos_of_nonneg hn.le hd,min_le_left (0:ℝ) G]
+    apply le_trans _ (le_max_right _ _)
+    calc
+      _ ≤ (E*D + min 0 G)*D := mul_le_mul
+        (add_le_add_left (mul_le_mul_of_nonneg_left hu hE) _) hu hd
+        (h.le.trans (add_le_add_left (mul_le_mul_of_nonneg_left hu hE) _))
+      _ = _ := by ring
+  unfold rayFee
+  linarith only [h₁,h₂,mul_le_mul_of_nonneg_right hg hd,congrArg (fun a : ℝ => a*d) hg']
+
+/-- A row test at a trial point. The existential endpoints can be chosen from
+any preverified interval containing the point, including the entire ray. -/
+def RayTest (r n w q c y hp hm fee : ℝ) : Prop :=
+  ∃ a b k D G : ℝ,
+    0 ≤ k ∧ a ≤ √(n^2+y) ∧ √(n^2+y) ≤ b ∧
+    k*(a+√(n^2+c))^2 ≤ (r-1/3)*(a+√(n^2+c)/2)-(1-r)*n^2/(2*√(n^2+c)) ∧
+    k*(b+√(n^2+c))^2 ≤ (r-1/3)*(b+√(n^2+c)/2)-(1-r)*n^2/(2*√(n^2+c)) ∧
+    |y-c| ≤ D ∧
+    rayPick (y-c) (q-w*lossSlope r (√(n^2+c)) n)
+      (-(q-w*lossSlope r (√(n^2+c)) n)) ≤ G ∧
+    rayFee G (rayPick (y-c) hp hm - w*k) D ≤ fee
+
+theorem ray_local {r n w q c y hp hm fee : ℝ}
+    (hc : 0 < n^2+c) (hy : 0 ≤ n^2+y) (hw : 0 ≤ w) (hf : 0 ≤ fee)
+    (ht : y ≠ c → RayTest r n w q c y hp hm fee) :
+    q*(y-c) + rayPick (y-c) hp hm*(y-c)^2 -
+      w*(yLoss r n y - yLoss r n c) ≤ fee := by
+  by_cases he : y = c
+  · simpa only [he,sub_self,mul_zero,zero_pow (by decide : 2 ≠ 0),add_zero] using hf
+  obtain ⟨a,b,k,D,G,hk,ha,hb,hka,hkb,hd,hg,hf'⟩ := ht he
+  have hl := mul_le_mul_of_nonneg_left (yLoss_endpoint_remainder hc hy hk ha hb hka hkb) hw
+  have hp' := (rayFee_bound (E := rayPick (y-c) hp hm - w*k) hg (abs_nonneg _) hd).trans hf'
+  let g := q - w*lossSlope r (√(n^2+c)) n
+  have hsign : rayPick (y-c) g (-g)*|y-c| = g*(y-c) := by
+    by_cases h : 0 ≤ y-c
+    · simp [rayPick,h,abs_of_nonneg h]
+    simp [rayPick,h,abs_of_neg (not_le.mp h)]
+    ring
+  rw [hsign,sq_abs] at hp'
+  unfold g at hp'
+  linarith only [hl,hp']
+
+variable {I : Type} [Fintype I]
+
+/-- Matrix weights need only be positive on directions realized in the box.
+Neither finite precision nor a global Hessian concavity assumption is needed. -/
+theorem score_signed_upper (A : I → I → ℝ) (p w n : I → ℝ) (r K : ℝ)
+    (c L U rp rm hp hm fee : I → ℝ) (hA : ∀ i j, A i j = A j i)
+    (np : ∀ i, 0 ≤ rp i) (nm : ∀ i, 0 ≤ rm i)
+    (zp : ∀ i, c i < U i → 0 < rp i) (zm : ∀ i, L i < c i → 0 < rm i)
+    (dp : ∀ i, 0 < rp i → rayRow A rp rm i ≤ hp i * rp i)
+    (dm : ∀ i, 0 < rm i → rayRow A rm rp i ≤ hm i * rm i)
+    (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ fee i)
+    (hc : ∀ i, 0 < (n i)^2+c i) (hl : ∀ i, 0 ≤ (n i)^2+L i)
+    (ht : ∀ i y, y ∈ Icc (L i) (U i) → y ≠ c i →
+        RayTest r (n i) (w i) (grad A p c i) (c i) y (hp i) (hm i) (fee i))
+    (x : I → ℝ) (hx : ∀ i, x i ∈ Icc (L i) (U i)) :
+    score A p w n r K x ≤ score A p w n r K c + ∑ i, fee i := by
+  let z i := x i - c i
+  have h₁ := signed_cone_form A rp rm hp hm z hA np nm
+    (fun i h => zp i ((sub_pos.mp h).trans_le (hx i).2))
+    (fun i h => zm i ((hx i).1.trans_lt (sub_neg.mp h))) dp dm
+  have h₂ := sum_le_sum (s := univ) fun i _ =>
+    ray_local (hc i) ((hl i).trans (add_le_add_right (hx i).1 _)) (hw i) (hf i)
+      (ht i (x i) (hx i))
+  simp only [sum_sub_distrib,sum_add_distrib] at h₂
+  have he : c+z = x := by ext i; simp [z]
+  have h₃ := score_translate A p w n r K hA c z
+  rw [he] at h₃
+  have he' (i : I) : c i + z i = x i := by simp [z]
+  simp only [he'] at h₃
+  unfold z at h₁ h₃
+  linarith only [h₁,h₂,h₃]
+
+#print axioms score_signed_upper
+end Response.SATSign.Middle.NorthFinite
+
+-- SOURCE SATDotNorthSignedPieces 97c55a2d81e0249556fd88d8a5b76e33f12888c3 5255
+import SATDotNorthSignedScore
+
+/-! Finite tests for the North signed certificate. Segment endpoints need not
+be equally spaced or even distinct: integer subdivision floors are harmless. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite
+open Finset Real Set
+
+theorem rayFee_eq {g E D : ℝ} (h : 0 ≤ D) :
+    rayFee g E D = D * max 0 (g + max 0 E * D) := by
+  unfold rayFee
+  by_cases hg : 0 ≤ g
+  · rw [max_eq_right hg,min_eq_left hg,zero_mul,add_zero]
+    rcases le_total 0 E with he|he
+    · rw [max_eq_right he,max_eq_right (mul_nonneg he (sq_nonneg _)),
+        max_eq_right (add_nonneg hg (mul_nonneg he h))]
+      ring
+    rw [max_eq_left he,max_eq_left (mul_nonpos_of_nonpos_of_nonneg he (sq_nonneg _)),
+      zero_mul,add_zero,add_zero,max_eq_right hg]
+    ring
+  have hgn := (not_le.mp hg).le
+  rw [max_eq_left hgn,min_eq_right hgn,zero_mul,zero_add]
+  rcases le_total 0 E with he|he
+  · rw [max_eq_right he, mul_max_of_nonneg _ _ h,mul_zero]
+    congr 1
+    ring
+  rw [max_eq_left he,zero_mul,add_zero,max_eq_left hgn,mul_zero]
+  exact max_eq_left (add_nonpos (mul_nonpos_of_nonpos_of_nonneg he (sq_nonneg _))
+    (mul_nonpos_of_nonpos_of_nonneg hgn h))
+
+def Bracket (n y l u : ℝ) : Prop :=
+  0 ≤ l ∧ 0 ≤ u ∧ l^2 ≤ n^2+y ∧ n^2+y ≤ u^2
+
+theorem Bracket.sound {n y l u : ℝ} (h : Bracket n y l u) :
+    l ≤ √(n^2+y) ∧ √(n^2+y) ≤ u :=
+  ⟨(le_sqrt h.1 ((sq_nonneg _).trans h.2.2.1)).2 h.2.2.1,
+   sqrt_le_iff.mpr ⟨h.2.1,h.2.2.2⟩⟩
+
+def rawCurve (r n l u L U : ℝ) : ℝ :=
+  ((r-1/3)*(l+L/2)-(1-r)*n^2/(2*L))/(u+U)^2
+
+def shortFee (G H k D : ℝ) : ℝ := D * max 0 (G + max 0 (H-k) * D)
+
+/-- Both ends supply lower and upper square root bounds. The root at the
+common center has enclosure [L,U]. k is the unweighted curvature. -/
+def RayPiece (r n w q c hp hm fee L U a b la ua lb ub : ℝ) : Prop :=
+  Bracket n a la ua ∧ Bracket n b lb ub ∧
+  ∃ k : ℝ, 0 ≤ k ∧ k ≤ rawCurve r n la ua L U ∧ k ≤ rawCurve r n lb ub L U ∧
+    ((c ≤ a ∧ shortFee (q-w*lossSlope r L n) hp (w*k) (b-c) ≤ fee) ∨
+     (b ≤ c ∧ shortFee (-(q-w*lossSlope r U n)) hm (w*k) (c-a) ≤ fee))
+
+private theorem ray_curve {r n l u L U m M k : ℝ}
+    (hr : 1/2 < r) (hr' : r ≤ 1) (hm : 0 ≤ m)
+    (hL : 0 < L) (hML : L ≤ M) (hMU : M ≤ U) (hl : l ≤ m) (hu : m ≤ u)
+    (hk : 0 ≤ k) (h : k ≤ rawCurve r n l u L U) :
+    k*(m+M)^2 ≤ (r-1/3)*(m+M/2)-(1-r)*n^2/(2*M) := by
+  apply curvature_outward (by linarith only [hr]) hr' hk hm hL hl hu hML hMU
+  exact (le_div_iff₀ (pow_pos (add_pos_of_nonneg_of_pos (hm.trans hu)
+    (hL.trans_le (hML.trans hMU))) 2)).mp h
+
+theorem RayPiece.sound {r n w q c hp hm fee L U a b la ua lb ub y : ℝ}
+    (h : RayPiece r n w q c hp hm fee L U a b la ua lb ub)
+    (hr : 1/2 < r) (hr' : r ≤ 1) (hn : 0 < n) (hw : 0 ≤ w)
+    (hl : n ≤ L) (hc : Bracket n c L U) (hy : y ∈ Icc a b) (hne : y ≠ c) :
+    RayTest r n w q c y hp hm fee := by
+  obtain ⟨ha,hb,k,hk,hka,hkb,hd⟩ := h
+  obtain ⟨h₀,h₁⟩ := hc.sound
+  obtain ⟨hal,hau⟩ := ha.sound
+  obtain ⟨hbl,hbu⟩ := hb.sound
+  have hA := ray_curve hr hr' (sqrt_nonneg _) (hn.trans_le hl) h₀ h₁ hal hau hk hka
+  have hB := ray_curve hr hr' (sqrt_nonneg _) (hn.trans_le hl) h₀ h₁ hbl hbu hk hkb
+  have hx := sqrt_le_sqrt (add_le_add_right hy.1 (n^2))
+  have hz := sqrt_le_sqrt (add_le_add_right hy.2 (n^2))
+  have hs := (lossSlope_strictOn hr hr' hn).monotoneOn
+  rcases hd with ⟨hca,hfee⟩|⟨hbc,hfee⟩
+  · have hp' := hca.trans hy.1
+    refine ⟨_,_,k,b-c,q-w*lossSlope r L n,hk,hx,hz,hA,hB,?_,?_,?_⟩
+    · rw [abs_of_nonneg (sub_nonneg.mpr hp')]
+      exact sub_le_sub_right hy.2 _
+    · rw [rayPick,ite_eq_left (sub_nonneg.mpr hp')]
+      exact sub_le_sub_left (mul_le_mul_of_nonneg_left (hs hl (hl.trans h₀) h₀) hw) _
+    rw [rayPick,ite_eq_left (sub_nonneg.mpr hp'),rayFee_eq (sub_nonneg.mpr (hp'.trans hy.2))]
+    exact hfee
+  have hm' := lt_of_le_of_ne (hy.2.trans hbc) hne
+  refine ⟨_,_,k,c-a,-(q-w*lossSlope r U n),hk,hx,hz,hA,hB,?_,?_,?_⟩
+  · rw [abs_of_neg (sub_neg.mpr hm'),neg_sub]
+    exact sub_le_sub_left hy.1 _
+  · rw [rayPick,ite_eq_right (not_le.mpr (sub_neg.mpr hm'))]
+    exact neg_le_neg (sub_le_sub_left
+      (mul_le_mul_of_nonneg_left (hs (hl.trans h₀) (hl.trans (h₀.trans h₁)) h₁) hw) _)
+  rw [rayPick,ite_eq_right (not_le.mpr (sub_neg.mpr hm')),
+    rayFee_eq (sub_nonneg.mpr (hy.1.trans hm'.le))]
+  exact hfee
+
+theorem ray_chain {r n w q c hp hm fee L U : ℝ}
+    (hr : 1/2 < r) (hr' : r ≤ 1) (hn : 0 < n) (hw : 0 ≤ w)
+    (hl : n ≤ L) (hc : Bracket n c L U)
+    (s l u : ℕ → ℝ) (N : ℕ)
+    (hpce : ∀ j ≤ N, RayPiece r n w q c hp hm fee L U
+      (s j) (s (j+1)) (l j) (u j) (l (j+1)) (u (j+1))) :
+    ∀ y ∈ Icc (s 0) (s (N+1)), y ≠ c → RayTest r n w q c y hp hm fee := by
+  induction N with
+  | zero =>
+    intro y hy hne
+    exact (hpce 0 le_rfl).sound hr hr' hn hw hl hc hy hne
+  | succ N ih =>
+    intro y hy hne
+    rcases le_total y (s (N+1)) with h|h
+    · exact ih (fun j hj => hpce j (Nat.le_succ_of_le hj)) y ⟨hy.1,h⟩ hne
+    exact (hpce (N+1) le_rfl).sound hr hr' hn hw hl hc ⟨h,hy.2⟩ hne
+
+#print axioms ray_chain
+end Response.SATSign.Middle.NorthFinite
+
+-- SOURCE SATDotNorthSignedRows c7458fad6def80f62470c2de0569c890a9daae2a 4559
+import SATDotNorthSignedPieces
+
+/-! Scalar row data with only finite tests. The two derivative directions
+share a matrix product, a center and one upper bound on their fees. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite
+open Finset Real Set
+
+/-- qv is the i-th component of Ac. sqLo and sqHi enclose the
+center root; s, l, u are the breakpoints and their root enclosures. -/
+structure RayRowTest (r n w p qv c lo hi rp rm hp hm fixed fee : ℝ) : Prop where
+  hn : 0 < n
+  hw : 0 ≤ w
+  hl : 0 ≤ lo
+  hc : lo ≤ c ∧ c ≤ hi
+  np : 0 ≤ rp
+  nm : 0 ≤ rm
+  zp : c < hi → 0 < rp
+  zm : lo < c → 0 < rm
+  hf : 0 ≤ fee
+  data : ∃ L U : ℝ, n ≤ L ∧ Bracket n c L U ∧
+    c*qv - w*loss r L n - p*c ≤ fixed ∧
+    ∃ (N : ℕ) (s l u : ℕ → ℝ), s 0 = lo ∧ s (N+1) = hi ∧
+      ∀ j ≤ N, RayPiece r n w (2*qv-p) c hp hm fee L U
+        (s j) (s (j+1)) (l j) (u j) (l (j+1)) (u (j+1))
+
+theorem RayRowTest.center {r n w p qv c lo hi rp rm hp hm fixed fee : ℝ}
+    (h : RayRowTest r n w p qv c lo hi rp rm hp hm fixed fee) (hr : 1/2 < r) :
+    c*qv - w*yLoss r n c - p*c ≤ fixed := by
+  obtain ⟨L,U,hL,hM,hc,_⟩ := h.data
+  have hl := mul_le_mul_of_nonneg_left (yLoss_center_lower hr.le h.hn.le hL hM.sound.1) h.hw
+  linarith only [hl,hc]
+
+theorem RayRowTest.support {r n w p qv c lo hi rp rm hp hm fixed fee : ℝ}
+    (h : RayRowTest r n w p qv c lo hi rp rm hp hm fixed fee) (hr : 1/2 < r) (hr' : r ≤ 1) :
+    ∀ y ∈ Icc lo hi, y ≠ c → RayTest r n w (2*qv-p) c y hp hm fee := by
+  obtain ⟨L,U,hL,hM,_,N,s,l,u,h₀,h₁,hpce⟩ := h.data
+  rw [← h₀, ← h₁]
+  exact ray_chain hr hr' h.hn h.hw hL hM s l u N hpce
+
+variable {I : Type} [Fintype I]
+
+theorem signed_rows_upper (A : I → I → ℝ) (p w n : I → ℝ) (r K : ℝ)
+    (c lo hi rp rm hp hm fixed fee qv : I → ℝ) (hA : ∀ i j, A i j = A j i)
+    (hr : 1/2 < r) (hr' : r ≤ 1)
+    (hq : ∀ i, qv i = ∑ j, A i j * c j)
+    (dp : ∀ i, 0 < rp i → rayRow A rp rm i ≤ hp i * rp i)
+    (dm : ∀ i, 0 < rm i → rayRow A rm rp i ≤ hm i * rm i)
+    (h : ∀ i, RayRowTest r (n i) (w i) (p i) (qv i) (c i) (lo i) (hi i)
+      (rp i) (rm i) (hp i) (hm i) (fixed i) (fee i))
+    (x : I → ℝ) (hx : ∀ i, x i ∈ Icc (lo i) (hi i)) :
+    score A p w n r K x ≤ K + (∑ i, fixed i) + ∑ i, fee i := by
+  have hc (i : I) := (h i).hl.trans (h i).hc.1
+  have h₁ := score_signed_upper A p w n r K c lo hi rp rm hp hm fee hA
+    (fun i => (h i).np) (fun i => (h i).nm) (fun i => (h i).zp) (fun i => (h i).zm)
+    dp dm (fun i => (h i).hw) (fun i => (h i).hf)
+    (fun i => add_pos_of_pos_of_nonneg (pow_pos (h i).hn _) (hc i))
+    (fun i => add_nonneg (sq_nonneg _) (h i).hl)
+    (fun i => by unfold grad; rw [← hq i]; exact (h i).support hr hr') x hx
+  have h₂ := sum_le_sum (s := univ) fun i _ => (h i).center hr
+  have he : (∑ i, c i*qv i) = form A c := by
+    unfold form
+    apply sum_congr rfl
+    intro i _
+    rw [hq i,mul_sum]
+    apply sum_congr rfl
+    intro j _
+    ring
+  simp only [sum_sub_distrib,he] at h₂
+  unfold score at h₁ ⊢
+  linarith only [h₁,h₂]
+
+/-- Scaled integer product projections used by verify_rays.py. -/
+def rayHeight (Y T d r : ℤ) : ℝ := decodeZ (2*Y*r) (T+d)
+
+theorem ray_center_product {Y : ℤ} (A : I → I → ℤ) (c : I → ℤ) (i : I)
+    {z : ℤ} (h : z = ∑ j, A i j * c j) :
+    decodeZ (Y*Y) z = ∑ j, decodeZ Y (A i j) * decodeZ Y (c j) := by
+  unfold decodeZ
+  rw [h]
+  push_cast
+  rw [sum_div]
+  exact sum_congr rfl fun j _ => (div_mul_div_comm _ _ _ _).symm
+
+theorem ray_height_product {Y : ℤ} (hY : 0 < Y) (A : I → I → ℤ) (p m : I → ℤ) (i : I)
+    {T d : ℤ} (hT : T = ∑ j, |A i j| * (p j + m j))
+    (hd : d = ∑ j, A i j * (p j - m j)) (h : 0 < (p i : ℝ)) :
+    rayRow (fun j k => decodeZ Y (A j k)) (fun j => (p j : ℝ)) (fun j => (m j : ℝ)) i =
+      rayHeight Y T d (p i) * (p i : ℝ) := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  unfold rayRow rayHeight decodeZ
+  rw [hT,hd]
+  push_cast
+  rw [← sum_add_distrib, sum_div, sum_mul]
+  apply sum_congr rfl
+  intro j _
+  rcases le_total (0:ℝ) (A i j) with ha|ha
+  · have hx := div_nonneg ha hY'.le
+    rw [max_eq_left hx,max_eq_right (neg_nonpos.mpr hx),abs_of_nonneg ha]
+    field_simp
+    ring
+  have hx := div_nonpos_of_nonpos_of_nonneg ha hY'.le
+  rw [max_eq_right hx,max_eq_left (neg_nonneg.mpr hx),abs_of_nonpos ha]
+  field_simp
+  ring
+
+#print axioms signed_rows_upper
+#print axioms ray_height_product
+end Response.SATSign.Middle.NorthFinite
+
+-- SOURCE SATDotNorthSignedWindow 0a8eed63dbe4d6caca7ff66f487a49bc686010ec 3038
+import SATDotNorthSignedRows
+
+/-! Product checks and one scalar certificate per row imply the signed
+window bound on every real point of the original North score. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite
+open Set Finset Real
+
+variable {I : Type} [Fintype I]
+
+structure RayProducts (A : I → I → ℤ) (c p m row tot dif : I → ℤ) : Prop where
+  center : ∀ i, row i = ∑ j, A i j * c j
+  total : ∀ i, tot i = ∑ j, |A i j| * (p j + m j)
+  delta : ∀ i, dif i = ∑ j, A i j * (p j - m j)
+
+theorem RayProducts.flip {A : I → I → ℤ} {c p m row tot dif : I → ℤ}
+    (h : RayProducts A c p m row tot dif) : RayProducts A c m p row tot (-dif) := by
+  refine ⟨h.center,fun i => ?_,fun i => ?_⟩
+  · rw [h.total]
+    exact sum_congr rfl fun j _ => by rw [add_comm (p j)]
+  rw [Pi.neg_apply,h.delta,← sum_neg_distrib]
+  exact sum_congr rfl fun j _ => by ring
+
+/-- A row at scales Y (state and kernel), C (price) and J (bill).
+The raw matrix products and ray weights are integers, not divided inputs.
+r is the loss parameter, not the complementary coefficient b. -/
+def DecodedRayRow (r : ℝ) (Y C J n v price row tot dif t lo hi p m fixed fee : ℤ) : Prop :=
+  RayRowTest r (decodeZ Y n) (1/(v:ℝ)) (decodeZ C price) (decodeZ (Y*Y) row)
+    (decodeZ Y t) (decodeZ Y lo) (decodeZ Y hi) p m
+    (rayHeight Y tot dif p) (rayHeight Y tot (-dif) m) (decodeZ J fixed) (decodeZ J fee)
+
+theorem signed_window_upper {A : I → I → ℤ}
+    {t p m row tot dif n v price lo hi fixed fee : I → ℤ} {Y C J : ℤ} {r K : ℝ}
+    (hY : 0 < Y) (hr : 1/2 < r) (hr' : r ≤ 1) (hs : ∀ i j, A i j = A j i)
+    (hprod : RayProducts A t p m row tot dif)
+    (h : ∀ i, DecodedRayRow r Y C J (n i) (v i) (price i) (row i) (tot i) (dif i)
+       (t i) (lo i) (hi i) (p i) (m i) (fixed i) (fee i))
+    (x : I → ℝ) (hx : ∀ i, x i ∈ Icc (decodeZ Y (lo i)) (decodeZ Y (hi i))) :
+    score (fun i j => decodeZ Y (A i j)) (fun i => decodeZ C (price i))
+      (fun i => 1/(v i:ℝ)) (fun i => decodeZ Y (n i)) r K x ≤
+        K + decodeZ J (∑ i, fixed i) + decodeZ J (∑ i, fee i) := by
+  have hP (i : I) := ray_height_product hY A p m i (hprod.total i) (hprod.delta i)
+  have hM (i : I) := ray_height_product hY A m p i (hprod.flip.total i) (hprod.flip.delta i)
+  have decSum (z : I → ℤ) : decodeZ J (∑ i, z i) = ∑ i, decodeZ J (z i) := by
+    simp only [decodeZ,Int.cast_sum,sum_div]
+  rw [decSum fixed,decSum fee]
+  exact signed_rows_upper (fun i j => decodeZ Y (A i j)) _ _ _ r K
+    (fun i => decodeZ Y (t i)) (fun i => decodeZ Y (lo i)) (fun i => decodeZ Y (hi i))
+    (fun i => (p i:ℝ)) (fun i => (m i:ℝ)) (fun i => rayHeight Y (tot i) (dif i) (p i))
+    (fun i => rayHeight Y (tot i) (-(dif i)) (m i)) _ _ (fun i => decodeZ (Y*Y) (row i))
+    (fun i j => by rw [hs i j]) hr hr' (fun i => ray_center_product A t i (hprod.center i))
+    (fun i hi' => (hP i hi').le) (fun i hi' => (hM i hi').le) h x hx
+
+#print axioms signed_window_upper
+end Response.SATSign.Middle.NorthFinite
+
+-- SOURCE SATDotNorthSignedInteger 3c8a96a2a69067ce60944a0aa712636c131029c4 4951
+import SATDotNorthSignedWindow
+
+/-! Division-free scalar checks. Price and fixed / variable charges all
+have denominator Y²; the recorded integer price includes the multiplier.
+A root x is accepted by two squarings, without evaluating a square root. -/
+namespace Response.SATSign.Middle.NorthFinite.RayInt
+open Real
+
+def baseOK (G b Y n v t x row price fixed : ℤ) : Prop :=
+  3*G*v*((row-price)*t-fixed*Y) ≤ ((2*G-3*b)*x + (G-3*b)*n)*(x-n)^2
+
+def gradNum (G b Y n v x row price : ℤ) : ℤ :=
+  (2*row-price)*(2*v*G*x) - Y*slopeNum G b n x
+
+def curNum (G b Y n m x : ℤ) : ℤ :=
+  Y*((2*G-3*b)*(2*x+m)*m - 3*b*n^2)
+
+def curDen (G v m x : ℤ) : ℤ := 6*G*m*(x+m+2)^2*v
+
+def sqrtOK (Y n y x : ℤ) : Prop := 0 ≤ x ∧ x^2 ≤ n^2+y*Y ∧ n^2+y*Y ≤ (x+1)^2
+
+theorem sqrt_ok {Y n y x : ℤ} (hY : 0 < Y) (h : sqrtOK Y n y x) :
+    Bracket (decodeZ Y n) (decodeZ Y y) (decodeZ Y x) (decodeZ Y (x+1)) := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hx : (0:ℝ) ≤ x := by exact_mod_cast h.1
+  have h₁ : (x:ℝ)^2 ≤ (n:ℝ)^2 + (y:ℝ)*Y := by exact_mod_cast h.2.1
+  have h₂ : (n:ℝ)^2 + (y:ℝ)*Y ≤ ((x:ℝ)+1)^2 := by exact_mod_cast h.2.2
+  unfold Bracket decodeZ
+  push_cast
+  refine ⟨by positivity,by positivity,?_,?_⟩
+  · field_simp
+    linarith only [h₁]
+  field_simp
+  linarith only [h₂]
+
+theorem base_ok {G b Y n v t x row price fixed : ℤ} (hG : 0 < G) (hY : 0 < Y)
+    (hv : 0 < v) (h : baseOK G b Y n v t x row price fixed) :
+    decodeZ Y t * decodeZ (Y*Y) row -
+      (1/(v:ℝ))*loss (1-decodeZ G b) (decodeZ Y x) (decodeZ Y n) -
+      decodeZ (Y*Y) price * decodeZ Y t ≤ decodeZ (Y*Y) fixed := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hG' : (0:ℝ) < G := by exact_mod_cast hG
+  have hv' : (0:ℝ) < v := by exact_mod_cast hv
+  unfold baseOK at h
+  have h' : 3*(G:ℝ)*v*(((row:ℝ)-price)*t-(fixed:ℝ)*Y) ≤
+      ((2*(G:ℝ)-3*b)*x + ((G:ℝ)-3*b)*n)*((x:ℝ)-n)^2 := by exact_mod_cast h
+  unfold loss decodeZ
+  push_cast
+  field_simp
+  linarith only [h']
+
+theorem grad_ok {G b Y n v x row price : ℤ}
+    (hG : 0 < G) (hY : 0 < Y) (hv : 0 < v) (hx : 0 < x) :
+    (gradNum G b Y n v x row price:ℝ) / (slopeDen G Y v x:ℝ) =
+    (2*decodeZ (Y*Y) row-decodeZ (Y*Y) price -
+      (1/(v:ℝ))*lossSlope (1-decodeZ G b) (decodeZ Y x) (decodeZ Y n))*Y := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hG' : (0:ℝ) < G := by exact_mod_cast hG
+  have hv' : (0:ℝ) < v := by exact_mod_cast hv
+  have hx' : (0:ℝ) < x := by exact_mod_cast hx
+  rw [← decode_slope hG hY hv hx]
+  unfold gradNum slopeDen decodeZ
+  push_cast
+  field_simp
+
+theorem cur_ok {G b Y n v m x : ℤ}
+    (hG : 0 < G) (hY : 0 < Y) (hv : 0 < v) (hm : 0 < m) (hx : 0 ≤ x) :
+    (curNum G b Y n m x:ℝ)/(curDen G v m x:ℝ) =
+      (1/(v:ℝ))*rawCurve (1-decodeZ G b) (decodeZ Y n) (decodeZ Y x)
+        (decodeZ Y (x+1)) (decodeZ Y m) (decodeZ Y (m+1)) := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hG' : (0:ℝ) < G := by exact_mod_cast hG
+  have hv' : (0:ℝ) < v := by exact_mod_cast hv
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
+  have hx' : (0:ℝ) ≤ x := by exact_mod_cast hx
+  unfold curNum curDen rawCurve decodeZ
+  push_cast
+  rw [show ((x:ℝ)+1)/Y+((m:ℝ)+1)/Y = ((x:ℝ)+m+2)/Y by ring]
+  field_simp
+  ring
+
+#print axioms cur_ok
+#print axioms base_ok
+#print axioms grad_ok
+end Response.SATSign.Middle.NorthFinite.RayInt
+namespace Response.SATSign.Middle.NorthFinite.RayInt
+
+/-- g/h is the outward gradient multiplied by Y, a/b the direction
+row height, k/l a lower bound on weighted curvature, D integer units. -/
+def feeOK (g h a b k l D F : ℤ) : Prop :=
+  0 ≤ k ∧ D*g ≤ F*h ∧
+  (D^2*a*h-(F*h-D*g)*b)*l ≤ D^2*k*h*b
+
+theorem fee_ok {g h a b k l D F Y : ℤ} (hY : 0 < Y)
+    (hh : 0 < h) (hb : 0 < b) (hl : 0 < l) (hd : 0 ≤ D) (hf : 0 ≤ F)
+    (he : feeOK g h a b k l D F) {G : ℝ}
+    (hg : (g:ℝ)/h = G*Y) :
+    shortFee G ((a:ℝ)/b) ((k:ℝ)/l) (decodeZ Y D) ≤ decodeZ (Y*Y) F := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hh' : (0:ℝ) < h := by exact_mod_cast hh
+  have hb' : (0:ℝ) < b := by exact_mod_cast hb
+  have hl' : (0:ℝ) < l := by exact_mod_cast hl
+  have hd' : (0:ℝ) ≤ D := by exact_mod_cast hd
+  have hf' : (0:ℝ) ≤ F := by exact_mod_cast hf
+  have h₀ : (D:ℝ)*g ≤ (F:ℝ)*h := by exact_mod_cast he.2.1
+  have h₁ : ((D:ℝ)^2*a*h-((F:ℝ)*h-(D:ℝ)*g)*b)*l ≤ (D:ℝ)^2*k*h*b := by
+    exact_mod_cast he.2.2
+  have hG : G = (g:ℝ)/h/Y := (eq_div_iff hY'.ne').mpr hg.symm
+  unfold shortFee decodeZ
+  rw [hG,mul_max_of_nonneg _ _ (div_nonneg hd' hY'.le),mul_zero]
+  push_cast
+  refine max_le (by positivity) ?_
+  rcases le_total ((a:ℝ)/b - (k:ℝ)/l) 0 with hx|hx
+  · rw [max_eq_left hx,zero_mul,add_zero]
+    field_simp
+    linarith only [h₀]
+  rw [max_eq_right hx]
+  field_simp
+  linarith only [h₁]
+
+#print axioms fee_ok
+end Response.SATSign.Middle.NorthFinite.RayInt
+
+-- SOURCE SATDotNorthSignedCheck 57964d3b3d3f5e496d7c8d566615d7aef255e3cd 3932
+import SATDotNorthSignedInteger
+namespace Response.SATSign.Middle.NorthFinite.RayInt
+open Real
+
+def endsOK (G b Y n v m x z g h a r D F : ℤ) : Prop :=
+  0 < r ∧ 0 ≤ D ∧
+  feeOK g h a (2*Y*r) (curNum G b Y n m x) (curDen G v m x) D F ∧
+  feeOK g h a (2*Y*r) (curNum G b Y n m z) (curDen G v m z) D F
+
+noncomputable def curve (G b Y n m x : ℤ) : ℝ :=
+  rawCurve (1-decodeZ G b) (decodeZ Y n) (decodeZ Y x)
+    (decodeZ Y (x+1)) (decodeZ Y m) (decodeZ Y (m+1))
+
+theorem ends_ok {G b Y n v m x z g h a r D F : ℤ}
+    (hG : 0 < G) (hY : 0 < Y) (hv : 0 < v) (hm : 0 < m)
+    (hx : 0 ≤ x) (hz : 0 ≤ z) (hf : 0 ≤ F) (hh : 0 < h)
+    (he : endsOK G b Y n v m x z g h a r D F)
+    {q : ℝ} (hg : (g:ℝ)/h = q*Y) :
+    ∃ k : ℝ, 0 ≤ k ∧ k ≤ curve G b Y n m x ∧ k ≤ curve G b Y n m z ∧
+      shortFee q (decodeZ (2*Y*r) a) ((1/(v:ℝ))*k) (decodeZ Y D) ≤ decodeZ (Y*Y) F := by
+  have hb : 0 < 2*Y*r := mul_pos (mul_pos (by decide) hY) he.1
+  have hv' : (0:ℝ) < v := by exact_mod_cast hv
+  have aux (u : ℤ) (hu : 0 ≤ u)
+      (hfee : feeOK g h a (2*Y*r) (curNum G b Y n m u) (curDen G v m u) D F) :
+      0 ≤ curve G b Y n m u ∧
+      shortFee q (decodeZ (2*Y*r) a) ((1/(v:ℝ))*curve G b Y n m u) (decodeZ Y D) ≤
+        decodeZ (Y*Y) F := by
+    have hu' : 0 < curDen G v m u := by unfold curDen; positivity
+    have hc : (curNum G b Y n m u:ℝ)/(curDen G v m u:ℝ) =
+        (1/(v:ℝ))*curve G b Y n m u := cur_ok hG hY hv hm hu
+    refine ⟨?_,?_⟩
+    · apply nonneg_of_mul_nonneg_right _ (show (0:ℝ) < 1/v by positivity)
+      rw [← hc]
+      exact div_nonneg (by exact_mod_cast hfee.1) (by exact_mod_cast hu'.le)
+    rw [← hc]
+    exact fee_ok hY hh hb hu' he.2.1 hf hfee hg
+  rcases le_total (curve G b Y n m x) (curve G b Y n m z) with h|h
+  · have H := aux x hx he.2.2.1
+    exact ⟨_,H.1,le_rfl,h,H.2⟩
+  have H := aux z hz he.2.2.2
+  exact ⟨_,H.1,h,le_rfl,H.2⟩
+
+def pieceOK (G b Y n v t m row price tot dif p r F l u x z : ℤ) : Prop :=
+  sqrtOK Y n l x ∧ sqrtOK Y n u z ∧
+  ((t ≤ l ∧ endsOK G b Y n v m x z (gradNum G b Y n v m row price)
+    (slopeDen G Y v m) (tot+dif) p (u-t) F) ∨
+   (u ≤ t ∧ endsOK G b Y n v m x z (-(gradNum G b Y n v (m+1) row price))
+    (slopeDen G Y v (m+1)) (tot+(-dif)) r (t-l) F))
+
+theorem piece_ok {G b Y n v t m row price tot dif p r F l u x z : ℤ}
+    (hG : 0 < G) (hY : 0 < Y) (hv : 0 < v) (hm : 0 < m) (hf : 0 ≤ F)
+    (he : pieceOK G b Y n v t m row price tot dif p r F l u x z) :
+    RayPiece (1-decodeZ G b) (decodeZ Y n) (1/(v:ℝ))
+      (2*decodeZ (Y*Y) row-decodeZ (Y*Y) price) (decodeZ Y t)
+      (rayHeight Y tot dif p) (rayHeight Y tot (-dif) r)
+      (decodeZ (Y*Y) F) (decodeZ Y m) (decodeZ Y (m+1))
+      (decodeZ Y l) (decodeZ Y u) (decodeZ Y x) (decodeZ Y (x+1))
+      (decodeZ Y z) (decodeZ Y (z+1)) := by
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hs (i : ℤ) (hi : 0 < i) : 0 < slopeDen G Y v i := by unfold slopeDen; positivity
+  have hsub (a d : ℤ) : decodeZ Y (a-d) = decodeZ Y a - decodeZ Y d := by
+    simp only [decodeZ,Int.cast_sub,sub_div]
+  refine ⟨sqrt_ok hY he.1, sqrt_ok hY he.2.1,?_⟩
+  rcases he.2.2 with ⟨hl,h⟩|⟨hu,h⟩
+  · obtain ⟨k,h₀,h₁,h₂,h₃⟩ := ends_ok hG hY hv hm he.1.1 he.2.1.1 hf (hs m hm)
+      h (grad_ok hG hY hv hm)
+    rw [hsub] at h₃
+    exact ⟨k,h₀,h₁,h₂,Or.inl ⟨div_le_div_of_nonneg_right (by exact_mod_cast hl) hY'.le,h₃⟩⟩
+  have hm' : 0 < m+1 := by omega
+  have hg := congrArg Neg.neg (grad_ok (b:=b) (n:=n) (row:=row) (price:=price) hG hY hv hm')
+  rw [← neg_div,← neg_mul,← Int.cast_neg] at hg
+  obtain ⟨k,h₀,h₁,h₂,h₃⟩ := ends_ok hG hY hv hm he.1.1 he.2.1.1 hf (hs (m+1) hm') h hg
+  rw [hsub] at h₃
+  exact ⟨k,h₀,h₁,h₂,Or.inr ⟨div_le_div_of_nonneg_right (by exact_mod_cast hu) hY'.le,h₃⟩⟩
+
+#print axioms piece_ok
+end Response.SATSign.Middle.NorthFinite.RayInt
+
+-- SOURCE SATDotNorthSignedScalar b08f93e493a07e861285a6b97c36c72a66539b0c 3053
+import SATDotNorthSignedCheck
+namespace Response.SATSign.Middle.NorthFinite.RayInt
+
+instance {G b Y n v t x row price fixed : ℤ} :
+    Decidable (baseOK G b Y n v t x row price fixed) := by unfold baseOK; infer_instance
+instance {Y n y x : ℤ} : Decidable (sqrtOK Y n y x) := by unfold sqrtOK; infer_instance
+instance {g h a b k l D F : ℤ} :
+    Decidable (feeOK g h a b k l D F) := by unfold feeOK; infer_instance
+instance {G b Y n v m x z g h a r D F : ℤ} :
+    Decidable (endsOK G b Y n v m x z g h a r D F) := by unfold endsOK; infer_instance
+instance {G b Y n v t m row price tot dif p r F l u x z : ℤ} :
+    Decidable (pieceOK G b Y n v t m row price tot dif p r F l u x z) := by
+  unfold pieceOK; infer_instance
+
+/-- Integer-only row test. The caller supplies the root floors and fees as
+witnesses. There are N+1 scalar segments; zero-length ones are allowed. -/
+def rowOK (G b Y n v price row tot dif t lo hi p r fixed F m : ℤ)
+    (N : ℕ) (s x : ℕ → ℤ) : Prop :=
+  0 < n ∧ 0 < v ∧ 0 ≤ lo ∧ lo ≤ t ∧ t ≤ hi ∧
+  0 ≤ p ∧ 0 ≤ r ∧ (t < hi → 0 < p) ∧ (lo < t → 0 < r) ∧ 0 ≤ F ∧
+  n ≤ m ∧ sqrtOK Y n t m ∧ baseOK G b Y n v t m row price fixed ∧
+  s 0 = lo ∧ s (N+1) = hi ∧
+  ∀ j : Fin (N+1), pieceOK G b Y n v t m row price tot dif p r F
+    (s j.val) (s (j.val+1)) (x j.val) (x (j.val+1))
+
+instance {G b Y n v price row tot dif t lo hi p r fixed F m : ℤ}
+    {N : ℕ} {s x : ℕ → ℤ} :
+    Decidable (rowOK G b Y n v price row tot dif t lo hi p r fixed F m N s x) := by
+  unfold rowOK; infer_instance
+
+theorem row_ok {G b Y n v price row tot dif t lo hi p r fixed F m : ℤ}
+    {N : ℕ} {s x : ℕ → ℤ}
+    (hG : 0 < G) (hY : 0 < Y)
+    (he : rowOK G b Y n v price row tot dif t lo hi p r fixed F m N s x) :
+    DecodedRayRow (1-decodeZ G b) Y (Y*Y) (Y*Y) n v price row tot dif
+      t lo hi p r fixed F := by
+  obtain ⟨hn,hv,hlo,hl,hu,hp,hr,hp0,hr0,hf,hM,hs,hb,h₀,h₁,hc⟩ := he
+  have hY' : (0:ℝ) < Y := by exact_mod_cast hY
+  have hd {a d : ℤ} (h : a ≤ d) : decodeZ Y a ≤ decodeZ Y d :=
+    div_le_div_of_nonneg_right (by exact_mod_cast h) hY'.le
+  have hlt {a d : ℤ} (h : decodeZ Y a < decodeZ Y d) : a < d := by
+    by_contra! he'
+    exact (not_lt_of_ge (hd he')) h
+  refine ⟨div_pos (by exact_mod_cast hn) hY',
+    div_nonneg zero_le_one (by exact_mod_cast hv.le),
+    div_nonneg (by exact_mod_cast hlo) hY'.le,⟨hd hl,hd hu⟩,
+    by exact_mod_cast hp,by exact_mod_cast hr,?_,?_,?_,?_⟩
+  · intro hi'
+    exact_mod_cast hp0 (hlt hi')
+  · intro lo'
+    exact_mod_cast hr0 (hlt lo')
+  · exact div_nonneg (by exact_mod_cast hf) (by exact_mod_cast (mul_pos hY hY).le)
+  refine ⟨_,_,hd hM,sqrt_ok hY hs,base_ok hG hY hv hb,
+    N,(fun j => decodeZ Y (s j)),(fun j => decodeZ Y (x j)),(fun j => decodeZ Y (x j+1)),
+    congrArg (decodeZ Y) h₀, congrArg (decodeZ Y) h₁,?_⟩
+  intro j hj
+  exact piece_ok hG hY hv (hn.trans_le hM) hf (hc ⟨j,Nat.lt_succ_of_le hj⟩)
+
+#print axioms row_ok
+end Response.SATSign.Middle.NorthFinite.RayInt
+
+-- SOURCE SATDotNorthScalarBatch ed5080211420865f423c969b46f865a59e642399 5207
+import SATDotNorthSignedScalar
+import SATDotRayPrior
+import NorthRayData
+open Response.SATSign.Middle.NorthFinite
+open Response.SATSign.Middle.NorthFinite.Pack.Batch
+open Response.SATSign.Middle.NorthFinite.RayInt
+namespace NorthCert.Scalar
+set_option maxRecDepth 12000
+set_option maxHeartbeats 0
+
+def bits (z k w : ℕ) := (z >>> k) % (2^w)
+def fixed (z : ℕ) : ℤ := (bits z 0 96 : ℤ) - 2^95
+def fee (z : ℕ) : ℤ := bits z 96 96
+def mid (z : ℕ) : ℤ := bits z 192 40
+def spans (z : ℕ) : ℕ := bits z 232 8
+def state (z j : ℕ) : ℤ := bits z (240+80*j) 40
+def root (z j : ℕ) : ℤ := bits z (280+80*j) 40
+
+def test (q : RayBand) (d : RayData) (i : RayIndex) (z : ℕ) : Bool :=
+  decide (rowOK 1000000000 373913589 rayY (rayN i) (rayV i) (rayPrice q i)
+    (vec128 d.row i.val) (vec128 d.tot i.val) (vec128 d.dif i.val)
+    (vec d.t i.val) (rayLo q i) (rayHi q i) (vec d.p i.val) (vec d.m i.val)
+    (fixed z) (fee z) (mid z) (spans z) (state z) (root z))
+
+def check (q : RayBand) (d : RayData) (k : ℕ) : List ℕ → Bool
+  | [] => true
+  | z :: zs => test q d (Fin.ofNat 2496 k) z && check q d (k+1) zs
+
+def bill (xs : List ℕ) := (xs.map fun z => fixed z + fee z).sum
+theorem check_append {q : RayBand} {d : RayData} {k j : ℕ} {xs ys : List ℕ}
+    (a : check q d k xs) (b : check q d j ys) (h : k+xs.length=j) :
+    check q d k (xs ++ ys) := by
+  induction xs generalizing k with
+  | nil => simp only [List.length_nil,Nat.add_zero] at h; exact h.symm ▸ b
+  | cons x xs ih =>
+    simp only [check,Bool.and_eq_true,List.cons_append] at a ⊢
+    simp only [List.length_cons] at h
+    exact ⟨a.1,ih a.2 (by omega)⟩
+
+theorem check_get {q : RayBand} {d : RayData} {k : ℕ} {xs : List ℕ}
+    (h : check q d k xs) (i : ℕ) (hi : i < xs.length) :
+    test q d (Fin.ofNat 2496 (k+i)) xs[i] := by
+  induction xs generalizing k i with
+  | nil => simp at hi
+  | cons x xs ih =>
+    simp only [check,Bool.and_eq_true] at h
+    cases i with
+    | zero => exact h.1
+    | succ j =>
+      have hh := ih h.2 j (Nat.lt_of_succ_lt_succ hi)
+      rw [show k+j.succ=k+1+j by omega,List.getElem_cons_succ]
+      exact hh
+
+def lookup (xs : List ℕ) (i : RayIndex) := xs[i.val]?.getD 0
+theorem bill_eq (xs : List ℕ) (hl : xs.length=2496) :
+    bill xs = (∑ i : RayIndex, fixed (lookup xs i)) + ∑ i : RayIndex, fee (lookup xs i) := by
+  have e : List.ofFn (lookup xs) = xs := by
+    apply List.ext_getElem
+    · rw [List.length_ofFn,hl]
+    intro i hi hi'
+    simp only [List.getElem_ofFn,lookup,List.getElem?_eq_getElem hi',Option.getD_some]
+  unfold bill
+  conv_lhs => rw [← e]
+  rw [List.map_ofFn,List.sum_ofFn,← Finset.sum_add_distrib]
+  rfl
+
+theorem from_check {q : RayBand} {d : RayData} {xs : List ℕ}
+    (h : check q d 0 xs) (hl : xs.length = 2496) (i : RayIndex) :
+    DecodedRayRow (1-decodeZ 1000000000 373913589) rayY (rayY*rayY) (rayY*rayY)
+      (rayN i) (rayV i) (rayPrice q i)
+      (vec128 d.row i.val) (vec128 d.tot i.val) (vec128 d.dif i.val)
+      (vec d.t i.val) (rayLo q i) (rayHi q i) (vec d.p i.val) (vec d.m i.val)
+      (fixed (lookup xs i)) (fee (lookup xs i)) := by
+  have hi : i.val < xs.length := by rw [hl]; exact i.isLt
+  have he : Fin.ofNat 2496 (0+i.val) = i := by
+    apply Fin.ext
+    change (0+i.val) % 2496 = i.val
+    rw [Nat.zero_add,Nat.mod_eq_of_lt i.isLt]
+  have ht := check_get h i.val hi
+  rw [he] at ht
+  simp only [lookup,List.getElem?_eq_getElem hi,Option.getD_some]
+  exact row_ok (by decide) (by decide) (of_decide_eq_true ht)
+
+theorem bound {q : RayBand} {d : RayData} {xs : List ℕ} {A : RayIndex → RayIndex → ℤ}
+    (h : check q d 0 xs) (hl : xs.length = 2496)
+    (hs : ∀ i j, A i j = A j i)
+    (hp : RayProducts A (fun i=>vec d.t i.val) (fun i=>vec d.p i.val)
+      (fun i=>vec d.m i.val) (fun i=>vec128 d.row i.val)
+      (fun i=>vec128 d.tot i.val) (fun i=>vec128 d.dif i.val))
+    (K : ℝ) (x : RayIndex → ℝ)
+    (hx : ∀ i, x i ∈ Set.Icc (decodeZ rayY (rayLo q i)) (decodeZ rayY (rayHi q i))) :
+    score (fun i j => decodeZ rayY (A i j)) (fun i => decodeZ (rayY*rayY) (rayPrice q i))
+      (fun i => 1/(rayV i:ℝ)) (fun i => decodeZ rayY (rayN i))
+      (1-decodeZ 1000000000 373913589) K x ≤ K + decodeZ (rayY*rayY) (bill xs) := by
+  have h₀ : (1:ℝ)/2 < 1-decodeZ 1000000000 373913589 := by norm_num [decodeZ]
+  have h₁ : 1-decodeZ 1000000000 373913589 ≤ 1 := by norm_num [decodeZ]
+  have H := signed_window_upper (Y := rayY) (by decide) h₀ h₁ hs hp (from_check h hl) x hx (K:=K)
+  rw [bill_eq xs hl]
+  unfold decodeZ at H ⊢
+  rw [Int.cast_add,add_div,← add_assoc]
+  exact H
+
+#print axioms bound
+structure Receipt (q : RayBand) (d : RayData) (xs : List ℕ) (k n : ℕ) (cost : ℤ) : Prop where
+  rows : check q d k xs
+  size : xs.length = n
+  sum : bill xs = cost
+
+theorem merge {q : RayBand} {d : RayData} {xs ys : List ℕ}
+    {k n m : ℕ} {a b : ℤ}
+    (hx : Receipt q d xs k n a) (hy : Receipt q d ys (k+n) m b) :
+    Receipt q d (xs++ys) k (n+m) (a+b) := by
+  refine ⟨check_append hx.rows hy.rows (by rw [hx.size]), by rw [List.length_append,hx.size,hy.size],?_⟩
+  rw [← hx.sum, ← hy.sum]
+  simp only [bill,List.map_append,List.sum_append]
+
+end NorthCert.Scalar
+
+-- SOURCE SATDotNorthScalarAll 799dda80038d57f0ecc2b26905f4e283a11e7d79 3678
+import SATDotNorthScalarBand0
+import SATDotNorthScalarBand1
+import SATDotNorthScalarBand2
+import SATDotNorthScalarBand3
+import SATDotNorthScalarBand4
+import SATDotNorthScalarBand5
+import SATDotNorthScalarBand6
+import SATDotNorthScalarBand7
+import SATDotRayBox
+
+/-! Close the finite 8-band check on the same matrix used in each
+ray product. This theorem does not infer the upstream matrix majorant. -/
+open Response.SATSign.Middle.NorthFinite
+open Response.SATSign.Middle.NorthFinite.Pack.Batch
+namespace NorthCert.Scalar
+
+def Products (A : RayIndex → RayIndex → ℤ) (d : RayData) : Prop :=
+  RayProducts A (fun i=>vec d.t i.val) (fun i=>vec d.p i.val)
+    (fun i=>vec d.m i.val) (fun i=>vec128 d.row i.val)
+    (fun i=>vec128 d.tot i.val) (fun i=>vec128 d.dif i.val)
+
+theorem negative {q : RayBand} {d : RayData} {xs : List ℕ} {A : RayIndex → RayIndex → ℤ}
+    {cost : ℤ} (h : Receipt q d xs 0 2496 cost)
+    (hs : ∀ i j, A i j = A j i) (hp : Products A d)
+    (he : rayBill q + decodeZ (rayY*rayY) cost < 0) : RayWindowNegative A q := by
+  intro x hx
+  have hb := bound h.rows h.size hs hp (rayBill q) x hx
+  rw [h.sum] at hb
+  have hr : (1-decodeZ 1000000000 373913589) = rayR := by norm_num [rayR,decodeZ]
+  rw [hr] at hb
+  exact hb.trans_lt he
+
+theorem all_windows {A : RayIndex → RayIndex → ℤ} (hs : ∀ i j, A i j = A j i)
+    (hp : ∀ d ∈ allData, Products A d) : ∀ q ∈ rayBands, RayWindowNegative A q := by
+  intro q hq
+  simp only [rayBands,List.mem_cons,List.not_mem_nil,or_false] at hq
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact negative Band0.b0_2496ok hs (hp NorthCert.Band0.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band0.window,decodeZ,rayY])
+  · exact negative Band1.b0_2496ok hs (hp NorthCert.Band1.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band1.window,decodeZ,rayY])
+  · exact negative Band2.b0_2496ok hs (hp NorthCert.Band2.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band2.window,decodeZ,rayY])
+  · exact negative Band3.b0_2496ok hs (hp NorthCert.Band3.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band3.window,decodeZ,rayY])
+  · exact negative Band4.b0_2496ok hs (hp NorthCert.Band4.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; right; right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band4.window,decodeZ,rayY])
+  · exact negative Band5.b0_2496ok hs (hp NorthCert.Band5.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; right; right; right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band5.window,decodeZ,rayY])
+  · exact negative Band6.b0_2496ok hs (hp NorthCert.Band6.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; right; right; right; right; exact Or.inl trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band6.window,decodeZ,rayY])
+  · exact negative Band7.b0_2496ok hs (hp NorthCert.Band7.data (by
+      simp only [allData,List.mem_cons,List.not_mem_nil,or_false]
+      right; right; right; right; right; right; right; trivial
+    )) (by norm_num [rayBill,rayErr,rayTheta,Band7.window,decodeZ,rayY])
+#print axioms all_windows
+end NorthCert.Scalar
+
+-- SOURCE SATDotNorthScalarActual 2c29de6f8396d89e4b9650e5589a452f052eeeea 1258
+import SATDotNorthScalarAll
+import NorthSymAll
+
+/-! The actual 2496 by 2496 integer matrix. No finite certificate,
+optimizer or even stationarity hypotheses remain in the window test. -/
+noncomputable section
+namespace NorthCert
+open Response.SATSign.Middle.NorthFinite
+open Response.SAT Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior rate)
+
+theorem actual_windows : ∀ q ∈ rayBands, RayWindowNegative A q := by
+  apply Scalar.all_windows A_symmetric
+  intro d hd
+  simp only [allData,List.mem_cons,List.not_mem_nil,or_false] at hd
+  rcases hd with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact Band0.products
+  · exact Band1.products
+  · exact Band2.products
+  · exact Band3.products
+  · exact Band4.products
+  · exact Band5.products
+  · exact Band6.products
+  · exact Band7.products
+
+theorem actual_middle_score {ν : ChannelLaw} (hc : Calibrated prior ν)
+    (hκ : 0.74 ≤ physicalKappa rate ν) (hl : 0.315 ≤ mixed ν 2 0)
+    (hu : mixed ν 2 0 ≤ 0.393) :
+    score (fun i j => decodeZ rayY (A i j)) (fun _ => 0)
+      rayWeight rayOld rayR rayErr (rayX ν) < 0 :=
+  ray_middle_negative hc hκ hl hu actual_windows (fun _ _ => le_rfl) le_rfl
+
+#print axioms actual_windows
+#print axioms actual_middle_score
+end NorthCert
+
+-- SOURCE SATDotNorthMinusPerspective 15bcd7634d995152dae33944849a57b5d6d3fbb7 5157
+import SATDotMomentCurves
+import Mathlib.Analysis.Complex.ExponentialBounds
+
+/-! Negative generating row as a perspective of a power. Its lower
+support and upper chord use the same reported prior value. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Perspective
+open Response.ER (UnitInterval)
+open Response.SATSign.DotMoment
+open Real
+
+def d (v : ℝ) (z : UnitInterval) := 1-v*z.val
+def x (v : ℝ) (z : UnitInterval) := (1-z.val)/d v z
+def F (v : ℝ) (s : ℕ) (z : UnitInterval) := d v z * x v z ^ s
+def slope (v : ℝ) (s : ℕ) (z : UnitInterval) :=
+  -v*x v z ^ s + s*x v z^(s-1)*(v*x v z-1)
+def price (v : ℝ) (t : ℕ) (z : UnitInterval) := x v z ^ t / d v z
+def upper (v : ℝ) (s t : ℕ) (z : UnitInterval) := x v z^(t+1)*(1-x v z^s)
+
+variable {v : ℝ}
+theorem d_pos (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) : 0 < d v z :=
+  sub_pos.mpr ((mul_le_of_le_one_right hv.1 z.property.2).trans_lt hv.2)
+
+theorem x_mem (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) : 0 ≤ x v z ∧ x v z ≤ 1 := by
+  refine ⟨div_nonneg (sub_nonneg.mpr z.property.2) (d_pos hv z).le,?_⟩
+  apply (div_le_one (d_pos hv z)).mpr
+  exact sub_le_sub le_rfl (mul_le_of_le_one_left z.property.1 hv.2.le)
+
+theorem mass (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) :
+    d v z * x v z = 1-z.val := mul_div_cancel₀ _ (d_pos hv z).ne'
+
+theorem tangent (hv : 0 ≤ v ∧ v < 1) (s : ℕ) (z Z : UnitInterval) :
+    F v s z + (Z.val-z.val) * slope v s z ≤ F v s Z := by
+  have h := mul_le_mul_of_nonneg_left
+    (pow_lower_tangent (x_mem hv Z).1 (x_mem hv z).1 s) (d_pos hv Z).le
+  have ha : d v Z * (x v Z - x v z) = (Z.val-z.val)*(v*x v z-1) := by
+    rw [mul_sub,mass hv]
+    have hm := mass hv z
+    unfold d at hm ⊢
+    linear_combination -hm
+  have hb : d v Z = d v z - v*(Z.val-z.val) := by unfold d; ring
+  unfold slope F
+  apply le_trans _ h
+  rw [mul_add (d v Z),mul_left_comm (d v Z) ((s:ℝ)*x v z^(s-1)),ha,hb]
+  exact le_of_eq (by ring)
+
+theorem chord (hv : 0 ≤ v ∧ v < 1) (s : ℕ) (Z : UnitInterval) :
+    F v (s+1) Z ≤ 1-Z.val := by
+  unfold F
+  rw [pow_succ',← mul_assoc,mass hv]
+  exact mul_le_of_le_one_right (sub_nonneg.mpr Z.property.2)
+    (pow_le_one₀ (x_mem hv Z).1 (x_mem hv Z).2)
+
+lemma price_nn (hv : 0 ≤ v ∧ v < 1) (t : ℕ) (z : UnitInterval) : 0 ≤ price v t z :=
+  div_nonneg (pow_nonneg (x_mem hv z).1 _) (d_pos hv z).le
+
+lemma pay (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) (z : UnitInterval) :
+    (1-z.val)*price v t z - F v (s+1) z * price v t z = upper v s t z := by
+  unfold price F upper
+  rw [← mass hv z, pow_succ,pow_succ]
+  have hd := d_pos hv z
+  field_simp
+
+lemma diff (hv : 0 ≤ v ∧ v < 1) (s : ℕ) (z : UnitInterval) :
+    1 - x v z^s ≤ (s:ℝ)*(1-x v z) := by
+  have h := pow_lower_tangent (x_mem hv z).1 (by norm_num : (0:ℝ) ≤ 1) s
+  simp only [one_pow,mul_one] at h
+  linarith only [h]
+
+lemma odds (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) (z : UnitInterval) (hz : z.val < 1) :
+    upper v s t z ≤ (s:ℝ)*(1-v)*((1-z.val)⁻¹-1) := by
+  have h₁ : 1-z.val ≤ d v z :=
+    sub_le_sub le_rfl (mul_le_of_le_one_left z.property.1 hv.2.le)
+  have h₂ : 1-x v z = ((1-v)*z.val) / d v z := by
+    rw [x,one_sub_div (d_pos hv z).ne']
+    unfold d
+    ring
+  have h₃ : 1-x v z ≤ (1-v)*((1-z.val)⁻¹-1) := by
+    rw [h₂]
+    have hz' := sub_pos.mpr hz
+    refine (div_le_div_of_nonneg_left
+      (mul_nonneg (sub_nonneg.mpr hv.2.le) z.property.1) hz' h₁).trans ?_
+    exact le_of_eq (by field_simp; ring)
+  unfold upper
+  refine (mul_le_of_le_one_left (sub_nonneg.mpr
+    (pow_le_one₀ (x_mem hv z).1 (x_mem hv z).2))
+    (pow_le_one₀ (x_mem hv z).1 (x_mem hv z).2)).trans ?_
+  rw [mul_assoc]
+  exact (diff hv s z).trans (mul_le_mul_of_nonneg_left h₃ (Nat.cast_nonneg _))
+
+lemma power_envelope {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) (t : ℕ) :
+    a^(t+1)*(1-a) ≤ 1/(2.718*((t:ℝ)+1)) := by
+  let r : ℝ := (t:ℝ)+1
+  have hr : 0 < r := by unfold r; positivity
+  have h₀ : a ≤ exp (a-1) := by linarith only [add_one_le_exp (a-1)]
+  have h₁ := pow_le_pow_left₀ ha.1 h₀ (t+1)
+  rw [← exp_nat_mul,Nat.cast_add,Nat.cast_one] at h₁
+  have h₂ : r*(1-a) ≤ exp (r*(1-a)-1) := by
+    linarith only [add_one_le_exp (r*(1-a)-1)]
+  have h₃ := mul_le_mul h₁ h₂ (mul_nonneg hr.le (sub_nonneg.mpr ha.2)) (exp_pos _).le
+  rw [← exp_add,show ((t:ℝ)+1)*(a-1)+(r*(1-a)-1) = -1 by unfold r; ring,exp_neg] at h₃
+  have h₄ : exp 1 ≥ 2.718 := le_trans (by norm_num) exp_one_gt_d9.le
+  rw [← div_div]
+  apply (le_div_iff₀ hr).mpr
+  rw [mul_assoc,mul_comm (1-a)]
+  exact h₃.trans (by rw [← one_div]; exact one_div_le_one_div_of_le (by norm_num) h₄)
+
+lemma flat (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) (z : UnitInterval) :
+    upper v s t z ≤ (s:ℝ)/(2.718*((t:ℝ)+1)) := by
+  unfold upper
+  refine (mul_le_mul_of_nonneg_left (diff hv s z) (pow_nonneg (x_mem hv z).1 _)).trans ?_
+  rw [mul_left_comm]
+  simpa only [← mul_div_assoc,mul_one] using
+    mul_le_mul_of_nonneg_left (power_envelope (x_mem hv z) t) (Nat.cast_nonneg s)
+
+#print axioms tangent
+#print axioms odds
+#print axioms flat
+end Response.SATSign.Middle.NorthFinite.Perspective
+
+-- SOURCE SATDotNorthMinusJensen 9d21585bd5a24b8d987d0a0568616704744a3ba5 4357
+import SATDotNorthMinusPerspective
+import SATDotMomentCore
+import Response.SATModel.Orbit
+
+/-! Use a single calibrated report law (later the product law).
+Linearity of the calibration cancels exactly the slope of each
+perspective. No conditional Jensen theorem is needed. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Perspective
+open Response.ER (UnitInterval Law)
+open Response.SAT Response.SATSign.DotMoment
+open MeasureTheory
+
+variable {v : ℝ} {ρ : Law} {μ : ChannelLaw}
+
+def gain (μ : ChannelLaw) (v : ℝ) (s t : ℕ) :=
+  ∫ p : Input, (F v s p.2 - F v s p.1)*price v t p.1 ∂μ.toMeasure
+
+lemma dc (v : ℝ) : Continuous (d v) := by unfold d; fun_prop
+
+lemma xc (hv : 0 ≤ v ∧ v < 1) : Continuous (x v) :=
+  (continuous_const.sub continuous_subtype_val).div (dc v) fun z => (d_pos hv z).ne'
+
+lemma fc (hv : 0 ≤ v ∧ v < 1) (s : ℕ) : Continuous (F v s) :=
+  (dc v).mul ((xc hv).pow s)
+
+lemma pc (hv : 0 ≤ v ∧ v < 1) (t : ℕ) : Continuous (price v t) :=
+  ((xc hv).pow t).div (dc v) fun z => (d_pos hv z).ne'
+
+lemma uc (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) : Continuous (upper v s t) :=
+  ((xc hv).pow _).mul (continuous_const.sub ((xc hv).pow _))
+
+lemma gain_int (hv : 0 ≤ v ∧ v < 1) (μ : ChannelLaw) (s t : ℕ) :
+    Integrable (fun p : Input => (F v s p.2 - F v s p.1)*price v t p.1) μ.toMeasure :=
+  compact_int (((fc hv s).comp continuous_snd |>.sub
+    ((fc hv s).comp continuous_fst)).mul ((pc hv t).comp continuous_fst))
+
+lemma cancel (hc : Calibrated ρ μ) {g : UnitInterval → ℝ} (hg : Continuous g) :
+    Integrable (fun p : Input => (p.2.val-p.1.val)*g p.1) μ.toMeasure ∧
+    (∫ p : Input, (p.2.val-p.1.val)*g p.1 ∂μ.toMeasure) = 0 := by
+  obtain ⟨b,hb⟩ := isCompact_univ.bddAbove_image hg.abs.continuousOn
+  exact weighted_cancel hc hg.measurable (L:=b) (fun z => hb ⟨z,Set.mem_univ _,rfl⟩)
+
+theorem jensen (hc : Calibrated ρ μ) (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    0 ≤ gain μ v s t := by
+  have hg : Continuous (fun z => slope v s z * price v t z) := by
+    have hx := xc hv
+    have hp := pc hv t
+    unfold slope
+    fun_prop
+  obtain ⟨hi,he⟩ := cancel hc hg
+  rw [← he]
+  apply integral_mono hi (gain_int hv μ s t)
+  intro p
+  dsimp only
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right
+    (by linarith only [tangent hv s p.1 p.2]) (price_nn hv t _)
+
+theorem refund (hc : Calibrated ρ μ) (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    gain μ v (s+1) t ≤ ∫ z, upper v s t z ∂ρ.toMeasure := by
+  obtain ⟨hi,he⟩ := cancel hc (pc hv t)
+  have hu : Integrable (fun p : Input => upper v s t p.1) μ.toMeasure :=
+    compact_int ((uc hv s t).comp continuous_fst)
+  rw [← (hc _ (uc hv s t)).1]
+  unfold gain
+  rw [← add_zero (∫ p : Input, _ ∂μ.toMeasure),← he,← integral_add (gain_int hv μ (s+1) t) hi]
+  apply integral_mono ((gain_int hv μ (s+1) t).add hi) hu
+  intro p
+  dsimp only [Pi.add_apply]
+  rw [← pay hv s t p.1]
+  have hh := mul_le_mul_of_nonneg_right (chord hv s p.2) (price_nn hv t p.1)
+  linarith only [hh]
+
+theorem free (hc : Calibrated ρ μ) (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    gain μ v (s+1) t ≤ (s:ℝ) / (2.718*((t:ℝ)+1)) := by
+  apply (refund hc hv s t).trans
+  have h := integral_mono (compact_int (P:=ρ.toMeasure) (uc hv s t))
+    (integrable_const _) (flat hv s t)
+  simpa only [integral_const,probReal_univ,one_smul] using h
+
+theorem paid (hc : Calibrated ρ μ) (hv : 0 ≤ v ∧ v < 1)
+    (hr : Regular ρ) (ho : Response.SATModel.invMoment ρ ≤ 1.41) (s t : ℕ) :
+    gain μ v (s+1) t ≤ (s:ℝ)*(1-v)*0.41 := by
+  apply (refund hc hv s t).trans
+  have h := integral_mono_ae (compact_int (P:=ρ.toMeasure) (uc hv s t))
+    ((hr.2.sub (integrable_const (1:ℝ))).const_mul ((s:ℝ)*(1-v)))
+    (hr.1.mono (fun z hz => odds hv s t z hz))
+  change (∫ z, upper v s t z ∂ρ.toMeasure) ≤
+    ∫ z : UnitInterval, (s:ℝ)*(1-v)*((1-z.val)⁻¹-1) ∂ρ.toMeasure at h
+  rw [integral_const_mul,integral_sub hr.2 (integrable_const _),
+    integral_const,probReal_univ,one_smul] at h
+  apply h.trans
+  exact mul_le_mul_of_nonneg_left (by unfold Response.SATModel.invMoment at ho; linarith only [ho])
+    (mul_nonneg (Nat.cast_nonneg s) (sub_nonneg.mpr hv.2.le))
+
+#print axioms jensen
+#print axioms free
+#print axioms paid
+end Response.SATSign.Middle.NorthFinite.Perspective
+
+-- SOURCE SATDotNorthMinusPrior e5988af58aa28566e2e9439e1689ef18603ace8b 3426
+import SATDotRayPrior
+import Mathlib.Algebra.BigOperators.Field
+import Response.SATModel.Pulse
+
+/-! The reported input is the product of two independent copies.
+Its inverse moment is certified using only the same 122 old
+upper chords as the finite window proof. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Perspective
+open Finset Response.SAT Response.SATSign.DotMoment
+open Response.SATModel (moment power_budget invMoment)
+open Response.SATModel.Boundary (prior in_box)
+open Response.SATModel.Field (mult_moment)
+
+def ρ := pushScalar mult_cont prior prior
+def report (μ : ChannelLaw) := pushPair mult_cont μ μ
+
+theorem report_calibrated {μ : ChannelLaw} (h : Calibrated prior μ) :
+    Calibrated ρ (report μ) := h.push h mult_cont mult_affine
+
+private def first : ℕ := ((List.range' 1 122).map (fun j => rayUpper j ^2)).sum
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 0 in
+private theorem initial : ∑ j ∈ Ico 1 123, moment ρ j ≤ 0.384 := by
+  have hh : first ≤ 384*10^17 := by decide +kernel
+  have hh' : (first:ℝ) ≤ 384*10^17 := by exact_mod_cast hh
+  have he : first = ∑ j ∈ Ico 1 123, rayUpper j ^2 := by
+    unfold first
+    rw [← List.sum_toFinset _ List.nodup_range',List.toFinset_range'_1]
+  rw [he,Nat.cast_sum] at hh'
+  calc
+    _ ≤ ∑ j ∈ Ico 1 123, (↑(rayUpper j^2) : ℝ)/10^20 := by
+      apply sum_le_sum
+      intro j hj
+      obtain ⟨hj₀,hj₁⟩ := mem_Ico.mp hj
+      rw [ρ,mult_moment,← pow_two,Nat.cast_pow]
+      have h := pow_le_pow_left₀ (gramOldMoment_nonneg prior j)
+        (ray_prior hj₀ (by omega)).2.2 2
+      rw [div_pow,← pow_mul] at h
+      exact h
+    _ ≤ _ := by rw [← sum_div]; linarith only [hh']
+
+private theorem budget (n : ℕ) : ∑ j ∈ range n, moment ρ j ≤ 1.41 := by
+  let m := max n 123
+  have hm : 123 ≤ m := le_max_right _ _
+  have hk : moment prior 122 ≤ 0.003 := by
+    apply (ray_prior (by decide : 1 ≤ 122) le_rfl).2.2.trans
+    have h : rayUpper 122 ≤ 30000000 := by decide +kernel
+    have h' : (rayUpper 122:ℝ) ≤ 30000000 := by exact_mod_cast h
+    linarith only [h']
+  have htail : ∑ j ∈ Ico 123 m, moment ρ j ≤ 0.003 * 5 := by
+    calc
+      _ ≤ ∑ j ∈ Ico 123 m, 0.003 * moment prior j := by
+        apply sum_le_sum
+        intro j hj
+        have h' := (mem_Ico.mp hj).1
+        rw [ρ,mult_moment]
+        exact mul_le_mul_of_nonneg_right
+          ((gramOldMoment_antitone prior (j:=122) (k:=j) (by omega)).trans hk)
+          (gramOldMoment_nonneg prior j)
+      _ ≤ _ := by
+        rw [← mul_sum]
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact (sum_le_sum_of_subset_of_nonneg
+          (show Ico 123 m ⊆ range m from fun j hj => mem_range.mpr (mem_Ico.mp hj).2)
+          (fun j _ _ => (Response.SATModel.moment_mem prior j).1)).trans
+          (power_budget.mpr in_box.2 m)
+  apply le_trans (sum_le_sum_of_subset_of_nonneg
+    (range_mono (le_max_left n 123))
+    (fun j _ _ => (Response.SATModel.moment_mem ρ j).1))
+  have hzero : moment ρ 0 = 1 := by simp [moment]
+  rw [← sum_range_add_sum_Ico _ hm,← sum_range_add_sum_Ico _ (by decide : 1 ≤ 123),
+    sum_range_one,hzero]
+  linarith only [htail,initial]
+
+theorem odds_bound : Regular ρ ∧ invMoment ρ ≤ 1.41 := power_budget.mp budget
+
+#print axioms odds_bound
+#print axioms report_calibrated
+end Response.SATSign.Middle.NorthFinite.Perspective
+
+-- SOURCE SATDotNorthMinusGain 13343ef8e92d358468e128b611d436e90d889b00 4187
+import SATDotNorthMinusJensen
+import SATDotNorthMinusPrior
+import SATDotNorthMinusPack
+
+/-! Two global upper planes for the oriented negative surrogate row.
+Use actual degrees s >= 2 here, not s offset to start at zero. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Arms
+open Response.SAT Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior)
+open Finset
+
+def negRead (μ : ChannelLaw) (s t : ℕ) :=
+  ∑ i, w i * v i^(s+t) * Perspective.gain (Perspective.report μ) (v i) s t
+
+variable {μ : ChannelLaw}
+
+theorem negRead_nonneg (hc : Calibrated prior μ) (s t : ℕ) : 0 ≤ negRead μ s t :=
+  sum_nonneg fun i _ => mul_nonneg
+    (mul_nonneg (w_nonneg i) (pow_nonneg (v_mem i).1 _))
+    (Perspective.jensen (Perspective.report_calibrated hc) (v_mem i) s t)
+
+theorem negRead_upper (hc : Calibrated prior μ) {s : ℕ} (hs : 1 ≤ s) (t : ℕ) :
+    negRead μ s t ≤ ((s:ℝ)-1) * Minus.unit V s t := by
+  obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le' hs
+  rw [Nat.cast_add,Nat.cast_one,add_sub_cancel_right]
+  have h := Perspective.report_calibrated hc
+  unfold Minus.unit
+  rw [mul_min_of_nonneg _ _ (Nat.cast_nonneg s)]
+  apply le_min
+  · unfold Minus.gap V
+    rw [← sum_sub_distrib,mul_sum,mul_sum]
+    apply sum_le_sum
+    intro i _
+    refine (mul_le_mul_of_nonneg_left
+      (Perspective.paid h (v_mem i) Perspective.odds_bound.1 Perspective.odds_bound.2 s t)
+      (mul_nonneg (w_nonneg i) (pow_nonneg (v_mem i).1 _))).trans ?_
+    rw [pow_succ (v i) (s+1+t)]
+    exact le_of_eq (by ring)
+  · unfold V
+    rw [sum_div,mul_sum]
+    apply sum_le_sum
+    intro i _
+    refine (mul_le_mul_of_nonneg_left
+      (Perspective.free h (v_mem i) s t)
+      (mul_nonneg (w_nonneg i) (pow_nonneg (v_mem i).1 _))).trans ?_
+    exact le_of_eq (by ring)
+
+def negWeight (s : ℕ) := (s:ℝ)*((s:ℝ)-1)
+
+theorem row_square (hc : Calibrated prior μ) {s : ℕ} (hs : 2 ≤ s) (t : ℕ) :
+    negRead μ s t ^ 2 / negWeight s ≤ 0.41^2 * Minus.gap V (s+t)^2 := by
+  have hs' : (1:ℝ) < s := by exact_mod_cast hs
+  have hp := sub_pos.mpr hs'
+  have h := (negRead_upper hc (by omega : 1 ≤ s) t).trans
+    (mul_le_mul_of_nonneg_left (min_le_left _ _) hp.le)
+  rw [negWeight,div_le_iff₀ (by positivity)]
+  refine (pow_le_pow_left₀ (negRead_nonneg hc _ _) h 2).trans ?_
+  rw [mul_pow,mul_pow,mul_comm (((s:ℝ)-1)^2),pow_two ((s:ℝ)-1)]
+  exact mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right (sub_le_self _ zero_le_one) hp.le)
+    (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+
+theorem row_linear (hc : Calibrated prior μ) {s : ℕ} (hs : 2 ≤ s) (t : ℕ) (c : ℕ → ℝ) :
+    2 * c (t+1)^2 * negRead μ s t / negWeight s ≤ Minus.term V c s t := by
+  have hs' : (1:ℝ) < s := by exact_mod_cast hs
+  have hp := sub_pos.mpr hs'
+  unfold negWeight Minus.term
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
+    (negRead_upper hc (by omega : 1 ≤ s) t) (by positivity)) (by positivity)).trans ?_
+  exact le_of_eq (by field_simp)
+
+theorem negSquare (hc : Calibrated prior μ) (hv : Minus.Decreasing V)
+    {M : ℕ} (hM : 400 ≤ M) :
+    (1 / 0.095) * (∑ s ∈ Ico 98 M, ∑ t ∈ range 26, negRead μ s t ^ 2 / negWeight s)
+      ≤ Minus.shortPrice V := by
+  apply le_trans _ (Minus.short hv hM)
+  rw [show (0.41:ℝ)^2 / 0.095 = (1 / 0.095) * 0.41^2 by norm_num, mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  rw [mul_sum]
+  apply sum_le_sum
+  intro s hs
+  have h := (mem_Ico.mp hs).1
+  rw [mul_sum]
+  exact sum_le_sum fun t _ => row_square hc (by omega) t
+
+theorem negLinear (hc : Calibrated prior μ) (hv : Minus.Decreasing V)
+    {c : ℕ → ℝ} (ha : Antitone c) (hn : ∀ k, 0 ≤ c k)
+    (hcap : ∀ n, ∑ k ∈ range n, V k ≤ 4.3) {M N : ℕ} (hM : 200 ≤ M) (hN : 121 ≤ N) :
+    (∑ s ∈ Ico 2 M, ∑ t ∈ Ico 26 N, 2 * c (t+1)^2 * negRead μ s t / negWeight s)
+      ≤ Minus.longPrice V c :=
+  (sum_le_sum fun _ hs => sum_le_sum fun t _ =>
+    row_linear hc (mem_Ico.mp hs).1 t c).trans (Minus.long hv ha hn hcap hM hN)
+
+#print axioms negRead_nonneg
+#print axioms negRead_upper
+#print axioms negSquare
+#print axioms negLinear
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinusCost 7373322f260e16eafdb3d9b1644c8bd9c847a5c1 3590
+import SATDotNorthMinusPack
+import SATDotRayPrior
+
+/-! The only true-prior numbers here are the rayUpper values already
+used to prove the 2496-coordinate channel enclosure. -/
+namespace Response.SATSign.Middle.NorthFinite.Arms
+set_option exponentiation.threshold 1024
+set_option maxRecDepth 12000
+open Finset Minus
+
+def intSum (a b : ℕ) (f : ℕ → ℕ) := ((List.range' a (b-a)).map f).sum
+
+lemma intSum_eq {a b : ℕ} (hab : a ≤ b) (f : ℕ → ℕ) :
+    intSum a b f = ∑ s ∈ Ico a b, f s := by
+  rw [intSum,← List.sum_toFinset f List.nodup_range',List.toFinset_range'_1,
+    Nat.add_sub_of_le hab]
+
+lemma intSum_cast {a b : ℕ} (hab : a ≤ b) (f : ℕ → ℕ) :
+    (intSum a b f : ℝ) = ∑ s ∈ Ico a b, (f s:ℝ) := by
+  rw [intSum_eq hab,Nat.cast_sum]
+
+def high (z k : ℕ) := read z k + 3844*(1+k)
+def delta (z k : ℕ) := high z k - read z (k+1)
+def shortRaw (z : ℕ) := intSum 98 400 (fun s =>
+  intSum 0 26 (fun t => delta z (s+t)^2)) + 26*delta z 400*high z 400
+def costS (z : ℕ) := 1681*shortRaw z / (950*R)+1
+
+noncomputable section
+variable {z : ℕ}
+
+def Valid (a : ℕ) := ∀ {k : ℕ}, k ≤ 426 →
+  (read a k:ℝ) ≤ V k * R ∧ V k * R ≤ (read a k:ℝ) + 3844*(1 + (k:ℝ))
+theorem valid_packed : Valid (packed 426 seed) := fun {_} hk => Arms.bound hk
+
+lemma lower (hz : Valid z) {k : ℕ} (hk : k ≤ 426) :
+    (read z k:ℝ) ≤ V k * R := (hz hk).1
+
+lemma upper (hz : Valid z) {k : ℕ} (hk : k ≤ 426) :
+    V k * R ≤ (high z k:ℝ) := by
+  rw [high]
+  push_cast
+  exact (hz hk).2
+
+lemma gap_le (hz : Valid z) {k : ℕ} (hk : k < 426) :
+    gap V k * R ≤ (delta z k:ℝ) := by
+  have h := sub_le_sub (upper hz hk.le) (lower hz hk)
+  rw [← sub_mul] at h
+  have hs : (read z (k+1):ℝ) ≤ (high z k:ℝ) :=
+    sub_nonneg.mp ((mul_nonneg (show 0 ≤ V k - V (k+1) from
+      sub_nonneg.mpr (by
+        unfold V
+        exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
+          (pow_le_pow_of_le_one (v_mem i).1 (v_mem i).2.le (Nat.le_succ k)) (w_nonneg i)))
+        (Nat.cast_nonneg _)).trans h)
+  rw [delta,Nat.cast_sub (by exact_mod_cast hs)]
+  exact h
+
+lemma upperNat (x : ℕ) {d : ℕ} (hd : 0 < d) :
+    (x:ℝ)/d ≤ ((x/d+1:ℕ):ℝ) := by
+  simpa only [Nat.cast_add,Nat.cast_one] using (div_nat x hd).2
+
+lemma shortRaw_le (hv : Decreasing V) (hz : Valid z) :
+    ((∑ s ∈ Ico 98 400, ∑ t ∈ range 26, gap V (s+t)^2) +
+      26 * gap V 400 * V 400) * (R:ℝ)^2 ≤ shortRaw z := by
+  unfold shortRaw
+  rw [add_mul,Nat.cast_add,intSum_cast (by decide : 98 ≤ 400),sum_mul]
+  apply add_le_add
+  · apply sum_le_sum
+    intro s hs
+    have hs' := (mem_Ico.mp hs).2
+    rw [intSum_cast (by decide : 0 ≤ 26),sum_mul,range_eq_Ico]
+    apply sum_le_sum
+    intro t ht
+    have ht' := (mem_Ico.mp ht).2
+    rw [Nat.cast_pow,← mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg (hv.gap_nn _) (Nat.cast_nonneg _))
+      (gap_le hz (by omega)) 2
+  · push_cast
+    rw [show 26 * gap V 400 * V 400 * (R:ℝ)^2 =
+      26 * (gap V 400*R) * (V 400*R) by ring]
+    apply mul_le_mul _ (upper hz (by decide)) (mul_nonneg (hv.nn _) (by positivity)) (by positivity)
+    exact mul_le_mul_of_nonneg_left (gap_le hz (by decide)) (by norm_num)
+
+lemma shortPrice_le (hv : Decreasing V) (hz : Valid z) :
+    shortPrice V * R ≤ costS z := by
+  have hr : (0:ℝ) < R := Nat.cast_pos.mpr (by decide)
+  refine le_trans ?_ (upperNat (1681*shortRaw z) (by decide : 0 < 950*R))
+  push_cast
+  apply (le_div_iff₀ (by positivity)).mpr
+  unfold shortPrice
+  linarith only [shortRaw_le hv hz]
+
+end
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinusMoments 31726dac1e04957758d2b4a4f1df15b7b6ad1617 4531
+import SATDotNorthMinusPack
+
+/-! Actual skew factors and total geometric price. These three
+checks are independent of the 427 interior moment digits. -/
+namespace Response.SATSign.Middle.NorthFinite.Arms
+set_option exponentiation.threshold 1024
+set_option maxRecDepth 12000
+open Finset
+
+def ceilCharge (a b : ℕ) := a / b + 1
+def capNat (i : Idx) := ceilCharge (wt i * R * den i) (scale^2*(den i - vn i))
+def skewNat (n : ℕ) (i : Idx) :=
+  ceilCharge (wt i * R * (2 * vn i)^n) (scale^2*(den i + vn i)^n)
+
+def total (g : Idx → ℕ) :=
+  (List.ofFn fun i : Fin 62 => (List.ofFn fun j : Fin 62 => g (i,j)).sum).sum
+
+noncomputable section
+
+lemma ceil_dom (x : ℕ) {d : ℕ} (hd : 0 < d) :
+    (x:ℝ)/d ≤ ceilCharge x d := by
+  simpa only [ceilCharge,Nat.cast_add,Nat.cast_one] using (div_nat x hd).2
+
+lemma total_dom {f : Idx → ℝ} {g : Idx → ℕ} {a b : ℕ} (hb : 0 < b)
+    (hc : ∀ i, f i * R ≤ g i) (h : total g * b < a * R) :
+    ∑ i, f i < (a:ℝ)/b := by
+  have he : total g = ∑ i, g i := by
+    rw [Fintype.sum_prod_type]
+    simp only [total,List.sum_ofFn]
+  rw [he] at h
+  have h' : (∑ i, (g i:ℝ)) * b < (a:ℝ)*R := by
+    rw [← Nat.cast_sum]
+    exact_mod_cast h
+  have hr : (0:ℝ) < R := Nat.cast_pos.mpr (by decide)
+  have hb' : (0:ℝ) < b := by exact_mod_cast hb
+  apply (lt_div_iff₀ hb').mpr
+  apply lt_of_mul_lt_mul_right _ hr.le
+  rw [mul_right_comm,sum_mul]
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right
+    (sum_le_sum (fun i _ => hc i)) hb'.le) h'
+
+lemma cap_dom (i : Idx) : w i / (1-v i) * R ≤ capNat i := by
+  have hd : 0 < scale^2*(den i - vn i) :=
+    Nat.mul_pos (pow_pos scale_pos _) (Nat.sub_pos_of_lt (vn_lt i))
+  have hs : (0:ℝ) < scale := by exact_mod_cast scale_pos
+  have hv : (vn i:ℝ) < den i := by exact_mod_cast vn_lt i
+  have hd' : (0:ℝ) < den i := by exact_mod_cast den_pos i
+  apply le_trans _ (ceil_dom _ hd)
+  apply le_of_eq
+  rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_sub (vn_lt i).le]
+  unfold w v
+  rw [one_sub_div hd'.ne',div_div_eq_mul_div,div_mul_eq_mul_div]
+  field_simp
+
+lemma skew_dom (i : Idx) (n : ℕ) : w i * (2*v i/(1+v i))^n * R ≤ skewNat n i := by
+  have hd : 0 < scale^2*(den i + vn i)^n :=
+    Nat.mul_pos (pow_pos scale_pos _) (pow_pos (Nat.add_pos_left (den_pos i) _) _)
+  have hd' : (0:ℝ) < den i := by exact_mod_cast den_pos i
+  have hh : 2*v i/(1+v i) = (2*(vn i:ℝ))/(den i + (vn i:ℝ)) := by
+    unfold v
+    field_simp
+  apply le_trans _ (ceil_dom _ hd)
+  rw [hh,div_pow]
+  unfold w
+  push_cast
+  rw [div_mul_div_comm,div_mul_eq_mul_div]
+  exact le_of_eq (by ring)
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 12000
+
+theorem cap_total : ∑ i, w i / (1-v i) < 4.3 := by
+  have hh : total capNat * 10 < 43 * R := by decide +kernel
+  convert total_dom (by decide : 0 < 10) cap_dom hh using 1
+  norm_num
+
+theorem skew98 : ∑ i, w i * (2*v i/(1+v i))^98 < 0.008634 := by
+  have hh : total (skewNat 98) * 1000000 < 8634 * R := by decide +kernel
+  convert total_dom (by decide : 0 < 1000000) (fun i => skew_dom i 98) hh using 1
+  norm_num
+
+theorem skew28 : ∑ i, w i * (2*v i/(1+v i))^28 < 0.039045 := by
+  have hh : total (skewNat 28) * 1000000 < 39045 * R := by decide +kernel
+  convert total_dom (by decide : 0 < 1000000) (fun i => skew_dom i 28) hh using 1
+  norm_num
+
+theorem V_cap (n : ℕ) : ∑ k ∈ range n, V k ≤ 4.3 := by
+  unfold V
+  rw [sum_comm]
+  apply le_trans _ cap_total.le
+  apply sum_le_sum
+  intro i _
+  rw [← mul_sum,div_eq_mul_one_div]
+  apply mul_le_mul_of_nonneg_left _ (w_nonneg _)
+  rw [le_div_iff₀ (sub_pos.mpr (v_mem i).2),geom_sum_mul_neg]
+  exact sub_le_self _ (pow_nonneg (v_mem i).1 _)
+
+theorem V_shape : Minus.Decreasing V := by
+  have hp (i : Idx) {s t : ℕ} (h : s ≤ t) : v i^t ≤ v i^s :=
+    pow_le_pow_of_le_one (v_mem i).1 (v_mem i).2.le h
+  have hgap (n : ℕ) : Minus.gap V n = ∑ i, (w i * (1-v i)) * v i^n := by
+    unfold Minus.gap V
+    rw [← sum_sub_distrib]
+    apply sum_congr rfl
+    intro i _
+    rw [pow_succ]
+    ring
+  refine ⟨fun n => sum_nonneg (fun i _ => mul_nonneg (w_nonneg i)
+    (pow_nonneg (v_mem i).1 n)),?_,?_⟩
+  · intro s t h
+    exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hp i h) (w_nonneg i)
+  · intro s t h
+    rw [hgap,hgap]
+    exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hp i h)
+      (mul_nonneg (w_nonneg i) (sub_nonneg.mpr (v_mem i).2.le))
+
+#print axioms skew98
+#print axioms skew28
+#print axioms V_cap
+#print axioms V_shape
+end
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinusLong caa0dcb7be7c9f21dae9c3051fd278a7d9d6cf19 6985
+import SATDotNorthMinusCost
+import SATDotNorthMinusMoments
+
+/-! All entries in these three finite blocks use outward integers.
+The variable s≥2 is the original moment degree, not its zero-based index. -/
+namespace Response.SATSign.Middle.NorthFinite.Arms
+set_option exponentiation.threshold 1024
+set_option maxRecDepth 12000
+open Finset Minus
+open Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior)
+
+def C : ℕ := 10^10
+def factor (z s t : ℕ) :=
+  min (41*delta z (s+t) * 2718*(t+1)) (100000*high z (s+t))
+def cell (z s t : ℕ) :=
+  rayUpper (t+1)^2 * factor z s t / (50*s*C^2*2718*(t+1)) + 1
+def grid (z : ℕ) := intSum 2 200 (fun s => intSum 26 121 (fun t => cell z s t))
+def stripCost (z : ℕ) :=
+  41*high z 200*intSum 26 121 (fun t => rayUpper (t+1)^2) / (50*C^2*200) + 1
+def remainder (z : ℕ) := (43*R/10+1) - intSum 0 321 (read z)
+def colRaw (z : ℕ) := intSum 2 200 (fun s => high z (s+121)/s + 1) + (remainder z/200 + 1)
+def colCost (z : ℕ) := 41*rayUpper 122^2*colRaw z/(50*C^2)+1
+def costT (z : ℕ) := grid z + stripCost z + colCost z
+
+noncomputable section
+def priorMoment := gramOldMoment prior
+variable {z : ℕ}
+
+lemma prior_upper {k : ℕ} (hl : 1 ≤ k) (hu : k ≤ 122) :
+    priorMoment k ^ 2 ≤ (rayUpper k:ℝ)^2 / (C:ℝ)^2 := by
+  rw [← div_pow]
+  apply pow_le_pow_left₀ (gramOldMoment_nonneg _ _)
+  simpa only [C,Nat.cast_pow,Nat.cast_ofNat] using (ray_prior hl hu).2.2
+
+lemma factor_le (hz : Valid z) {s t : ℕ} (hk : s+t < 426) :
+    Minus.unit V s t * R ≤ (factor z s t:ℝ) / (100*2718*(t+1:ℝ)) := by
+  have hr : (0:ℝ) < R := Nat.cast_pos.mpr (by decide)
+  apply (le_div_iff₀ (by positivity)).mpr
+  unfold factor Minus.unit
+  rw [Nat.cast_min]
+  apply le_min
+  · have hn := mul_le_mul_of_nonneg_right (min_le_left (0.41 * gap V (s+t))
+      (V (s+t) / (2.718 * (t+1:ℝ)))) hr.le
+    refine (mul_le_mul_of_nonneg_right hn
+      (by positivity : (0:ℝ) ≤ 100*2718*(t+1:ℝ))).trans ?_
+    have hh := mul_le_mul_of_nonneg_right (gap_le hz hk)
+      (show (0:ℝ) ≤ t+1 by positivity)
+    push_cast
+    linarith only [hh]
+  · have hn := mul_le_mul_of_nonneg_right (min_le_right (0.41 * gap V (s+t))
+      (V (s+t) / (2.718 * (t+1:ℝ)))) hr.le
+    refine (mul_le_mul_of_nonneg_right hn
+      (by positivity : (0:ℝ) ≤ 100*2718*(t+1:ℝ))).trans ?_
+    push_cast
+    calc
+      _ = 100000 * (V (s+t) * R) := by field_simp; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (upper hz hk.le) (by norm_num)
+
+lemma cell_le (hz : Valid z) {s t : ℕ} (hs : s ∈ Ico 2 200)
+    (ht : t ∈ Ico 26 121) :
+    term V priorMoment s t * R ≤ cell z s t := by
+  obtain ⟨h₁,h₂⟩ := mem_Ico.mp hs
+  obtain ⟨_,h₄⟩ := mem_Ico.mp ht
+  have hpos : 0 < s := by omega
+  have hC : 0 < C := by decide
+  have hcp : (0:ℝ) < C := by exact_mod_cast hC
+  have hs' : (0:ℝ) < s := by exact_mod_cast hpos
+  have hf := factor_le (s:=s) (t:=t) hz (by omega)
+  have hp := prior_upper (k:=t+1) (by omega) (by omega)
+  unfold term
+  rw [div_mul_eq_mul_div,mul_assoc (2 * _)]
+  refine (div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hf (by positivity : 0 ≤ 2 * priorMoment (t+1)^2)) hs'.le).trans ?_
+  apply le_trans _ (upperNat (rayUpper (t+1)^2 * factor z s t)
+    (by positivity : 0 < 50*s*C^2*2718*(t+1)))
+  push_cast
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hp (by norm_num : (0:ℝ) ≤ 2)) (by positivity)) hs'.le).trans ?_
+  exact le_of_eq (by field_simp; ring)
+
+lemma grid_le (hz : Valid z) :
+    (∑ s ∈ Ico 2 200, ∑ t ∈ Ico 26 121, term V priorMoment s t) * R ≤ grid z := by
+  rw [grid,intSum_cast (by decide : 2 ≤ 200),sum_mul]
+  apply sum_le_sum
+  intro s hs
+  rw [intSum_cast (by decide : 26 ≤ 121),sum_mul]
+  exact sum_le_sum fun _ ht => cell_le hz hs ht
+
+lemma strip_le (hz : Valid z) :
+    0.82 * V 200 / 200 * (∑ t ∈ Ico 26 121, priorMoment (t+1)^2) * R ≤ stripCost z := by
+  have hp : (∑ t ∈ Ico 26 121, priorMoment (t+1)^2) ≤
+      (intSum 26 121 (fun t => rayUpper (t+1)^2):ℝ) / (C:ℝ)^2 := by
+    rw [intSum_cast (by decide : 26 ≤ 121),sum_div]
+    apply sum_le_sum
+    intro t ht
+    have ht' := (mem_Ico.mp ht).2
+    rw [Nat.cast_pow]
+    exact prior_upper (by omega) (by omega)
+  have hu := upper hz (by decide : 200 ≤ 426)
+  apply le_trans _ (upperNat (41*high z 200*intSum 26 121 (fun t => rayUpper (t+1)^2))
+    (by decide : 0 < 50*C^2*200))
+  push_cast
+  have hh := mul_le_mul hu hp (by positivity) (by positivity)
+  have hc : (0:ℝ) < C := by norm_num [C]
+  field_simp at hh ⊢
+  linarith only [hh]
+
+lemma remainder_le (hz : Valid z) :
+    (4.3 - ∑ j ∈ range 321, V j) * R ≤ remainder z := by
+  have hn : (intSum 0 321 (read z):ℝ) ≤ (∑ j ∈ range 321, V j) * R := by
+    rw [intSum_cast (by decide : 0 ≤ 321),sum_mul,range_eq_Ico]
+    apply sum_le_sum
+    intro j hj
+    have hj' := (mem_Ico.mp hj).2
+    exact lower hz (by omega)
+  have he : 4.3*R ≤ ((43*R/10+1:ℕ):ℝ) := by
+    have hh := upperNat (43*R) (by decide : 0 < 10)
+    push_cast at hh ⊢
+    linarith only [hh]
+  have hp : (intSum 0 321 (read z):ℝ) ≤ ((43*R/10+1:ℕ):ℝ) := by
+    exact hn.trans ((mul_le_mul_of_nonneg_right (V_cap _) (by positivity)).trans he)
+  rw [remainder,Nat.cast_sub (by exact_mod_cast hp),sub_mul]
+  exact sub_le_sub he hn
+
+lemma colRaw_le (hz : Valid z) :
+    ((∑ s ∈ Ico 2 200, V (s+121) / s) +
+      (4.3 - ∑ j ∈ range 321, V j)/200) * R ≤ colRaw z := by
+  rw [colRaw,Nat.cast_add,add_mul,intSum_cast (by decide : 2 ≤ 200),sum_mul]
+  apply add_le_add
+  · apply sum_le_sum
+    intro s hs
+    obtain ⟨h₁,h₂⟩ := mem_Ico.mp hs
+    rw [div_mul_eq_mul_div]
+    exact (div_le_div_of_nonneg_right (upper hz (by omega))
+      (Nat.cast_nonneg s)).trans (upperNat _ (by omega))
+  · rw [div_mul_eq_mul_div]
+    exact (div_le_div_of_nonneg_right (remainder_le hz)
+      (by norm_num : (0:ℝ) ≤ 200)).trans (by simpa only [Nat.cast_ofNat] using upperNat (remainder z) (by decide : 0 < 200))
+
+lemma col_le (hz : Valid z) :
+    0.82 * priorMoment 122^2 * ((∑ s ∈ Ico 2 200, V (s+121) / s) +
+      (4.3 - ∑ j ∈ range 321, V j)/200) * R ≤ colCost z := by
+  have h := colRaw_le hz
+  rw [mul_assoc (0.82 * _)]
+  refine (mul_le_mul_of_nonneg_left h
+    (by positivity : 0 ≤ 0.82 * priorMoment 122 ^2)).trans ?_
+  apply le_trans _ (upperNat (41*rayUpper 122^2*colRaw z) (by decide : 0 < 50*C^2))
+  push_cast
+  have hp := prior_upper (by decide : 1 ≤ 122) le_rfl
+  refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hp
+    (by norm_num : (0:ℝ) ≤ 0.82)) (by positivity)).trans ?_
+  have hc : (0:ℝ) < C := by norm_num [C]
+  exact le_of_eq (by field_simp; ring)
+
+lemma longPrice_le (hz : Valid z) :
+    longPrice V priorMoment * R ≤ costT z := by
+  unfold longPrice costT
+  rw [Nat.cast_add,Nat.cast_add,add_mul,add_mul]
+  exact add_le_add (add_le_add (grid_le hz) (strip_le hz)) (col_le hz)
+
+end
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinusBounds 18041671c5d0278029b80ca43212ac08ce3256c9 2107
+import SATDotNorthMinusGain
+import SATDotNorthMinusLong
+import SATDotNorthMinusActual
+
+/-! The two genuine Jensen residuals in the finite sections of FINE-CUT.
+The integer costs are evaluated from a proved value of the moment packet;
+in particular their generator is not a trusted oracle. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Arms
+open Response.SAT Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior)
+set_option exponentiation.threshold 1024
+set_option maxRecDepth 12000
+open Finset
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 0
+
+theorem valid_actual : Valid actual := by
+  intro k hk
+  rw [← packed_value]
+  exact valid_packed hk
+
+theorem short_numeric : Minus.shortPrice V < 0.00000198 := by
+  have h : costS actual * 100000000 < 198 * R := by decide +kernel
+  have h' : (costS actual:ℝ) * 100000000 < 198 * R := by exact_mod_cast h
+  have hp : (0:ℝ) < R := Nat.cast_pos.mpr (by decide)
+  apply lt_of_mul_lt_mul_right _ hp.le
+  linarith only [shortPrice_le V_shape valid_actual,h']
+
+theorem long_numeric : Minus.longPrice V priorMoment < 0.00000355 := by
+  have h : costT actual * 100000000 < 355 * R := by decide +kernel
+  have h' : (costT actual:ℝ) * 100000000 < 355 * R := by exact_mod_cast h
+  have hp : (0:ℝ) < R := Nat.cast_pos.mpr (by decide)
+  apply lt_of_mul_lt_mul_right _ hp.le
+  linarith only [longPrice_le valid_actual,h']
+
+theorem neg_tail {μ : ChannelLaw} (hc : Calibrated prior μ) {M N : ℕ}
+    (hM : 400 ≤ M) (hN : 121 ≤ N) :
+    (1 / 0.095) * (∑ s ∈ Ico 98 M, ∑ t ∈ range 26,
+      negRead μ s t ^ 2 / negWeight s) < 0.00000198 ∧
+    (∑ s ∈ Ico 2 M, ∑ t ∈ Ico 26 N,
+      2 * priorMoment (t+1)^2 * negRead μ s t / negWeight s) < 0.00000355 := by
+  refine ⟨(negSquare hc V_shape hM).trans_lt short_numeric,?_⟩
+  exact (negLinear hc V_shape (fun _ _ h => gramOldMoment_antitone prior h)
+    (gramOldMoment_nonneg prior) V_cap (by omega) hN).trans_lt long_numeric
+
+#print axioms short_numeric
+#print axioms long_numeric
+#print axioms neg_tail
+end Response.SATSign.Middle.NorthFinite.Arms
+
+-- SOURCE SATDotNorthMinusSeries 5ae7ce3537faa30a5df514cdc3d27b6074822850 3282
+import SATDotRayPhysical
+import SATDotNorthMinusPerspective
+import Mathlib.Analysis.SpecificLimits.Normed
+
+/-! Row generating function at every point of the *closed* unit
+interval. The denominator is separated from zero by each fixed arm. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Perspective
+open Response.ER (UnitInterval)
+open Finset Atom
+
+variable {v : ℝ}
+
+theorem bin_sum (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) (k : ℕ) :
+    HasSum (fun n => bin v n k * z.val^n)
+      ((d v z)⁻¹ * (z.val/d v z)^k) := by
+  have hr : ‖v*z.val‖ < 1 := by
+    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg hv.1 z.property.1)]
+    exact (mul_le_of_le_one_right hv.1 z.property.2).trans_lt hv.2
+  rw [← hasSum_nat_add_iff' k]
+  convert! (hasSum_choose_mul_geometric_of_norm_lt_one k hr).mul_left (z.val^k) using 1
+  · funext n
+    dsimp only [bin]
+    rw [Nat.add_sub_cancel,pow_add,mul_pow]
+    ring
+  · rw [sum_eq_zero (fun i hi => by rw [bin_over (mem_range.mp hi),zero_mul]),sub_zero]
+    unfold d
+    rw [pow_succ,div_pow,one_div,mul_inv,div_eq_mul_inv]
+    ring
+
+theorem inner_sum (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) (k : ℕ) :
+    HasSum (fun n => Atom.inner v n k * z.val^n)
+      (d v z * (z.val/d v z)^k) := by
+  rw [← hasSum_nat_add_iff' 2,sum_range_succ,sum_range_one]
+  have hp := d_pos hv z
+  match k with
+  | 0 =>
+    simp only [Atom.inner,ite_true,pow_zero,pow_one,mul_one,zero_mul]
+    rw [show d v z - (1 + -v*z.val) = 0 by unfold d; ring]
+    exact hasSum_zero
+  | 1 =>
+    rw [pow_one,mul_div_cancel₀ _ hp.ne']
+    simp [Atom.inner]
+  | k+2 =>
+    convert! (bin_sum hv z k).mul_right (z.val^2) using 1
+    · funext n
+      simp only [Atom.inner,pow_add,mul_assoc]
+    · simp [Atom.inner,pow_add,div_pow]
+      field_simp
+
+theorem series_sum {L : ℕ → ℕ → ℝ} (hv : 0 ≤ v ∧ v < 1)
+    (z : UnitInterval) (p : ℝ) (s : ℕ)
+    (h : ∀ k, HasSum (fun n => L n k * z.val^n) (p * (z.val/d v z)^k)) :
+    HasSum (fun n => coeff L v v (-v) s n * z.val^n)
+      (v^s * (p * x v z^s)) := by
+  have hp := d_pos hv z
+  have he : (-v + v*v)*(z.val/d v z)+v = v*x v z := by
+    unfold x
+    field_simp
+    unfold d
+    ring
+  have hh : HasSum
+      (fun n => ∑ k ∈ range (s+1), bin v s k * (-v + v*v)^k * (L n k * z.val^n))
+      (∑ k ∈ range (s+1),bin v s k * (-v + v*v)^k * (p*(z.val/d v z)^k)) :=
+    hasSum_sum fun k _ => (h k).mul_left _
+  convert! hh using 1
+  · funext n
+    simp only [coeff,expand,sum_mul,mul_assoc]
+  · calc
+      _ = p * ((-v+v*v)*(z.val/d v z)+v)^s := by rw [he,mul_pow]; ring
+      _ = _ := by
+        rw [add_pow,mul_sum]
+        apply sum_congr rfl
+        intro k _
+        rw [bin,mul_pow]
+        ring
+
+theorem f_sum (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) (s : ℕ) :
+    HasSum (fun n => coeff (Atom.inner v) v v (-v) s n * z.val^n)
+      (v^s * F v s z) := series_sum hv z _ s (inner_sum hv z)
+
+theorem price_sum (hv : 0 ≤ v ∧ v < 1) (z : UnitInterval) (t : ℕ) :
+    HasSum (fun n => coeff (bin v) v v (-v) t n * z.val^n)
+      (v^t * price v t z) := by
+  simpa only [price,div_eq_mul_inv,mul_comm (d v z)⁻¹] using
+    series_sum hv z _ t (bin_sum hv z)
+
+#print axioms f_sum
+#print axioms price_sum
+end Response.SATSign.Middle.NorthFinite.Perspective
+
+-- SOURCE SATDotNorthMinusMixed d5a172200ebdb14d96141ecbdd1b9c93f33eeaa5 5211
+import SATDotNorthMinusSeries
+import SATDotNorthMinusJensen
+import SATDotNorthMinusPrior
+import SATDotNorthArms
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+/-! Exactly the same two powers as the finite North rectangle, with
+the first two Taylor coefficients cancelled under calibration. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Perspective
+open Response.ER (UnitInterval)
+open Response.SAT Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior)
+open Response.SATModel.Field (mult_moment)
+open Finset Atom MeasureTheory
+
+variable {v : ℝ}
+
+def fi (v : ℝ) (s : ℕ) := coeff (Atom.inner v) v v (-v) s
+def po (v : ℝ) (t : ℕ) := coeff (bin v) v v (-v) t
+def y (k : ℕ × ℕ) (p : Input) :=
+  (p.2.val^(k.1+2) - p.1.val^(k.1+2))*p.1.val^k.2
+
+theorem y_cont (k : ℕ × ℕ) : Continuous (y k) := by unfold y; fun_prop
+
+theorem y_integral {ν : ChannelLaw} (hc : Calibrated prior ν) (k : ℕ × ℕ) :
+    (∫ p : Input, y k p ∂(report ν).toMeasure) = jointDefect prior ν k.1 k.2 := by
+  have h := report_calibrated hc
+  have ho : (∫ p : Input, p.1.val^(k.1+2+k.2) ∂(report ν).toMeasure) =
+      gramOldMoment prior (k.1+2+k.2)^2 := by
+    rw [(h (fun z => z.val^(k.1+2+k.2)) (by fun_prop)).1]
+    change Response.SATModel.moment ρ _ = _
+    rw [ρ,mult_moment,pow_two]
+    rfl
+  have hY (p : Input) : y k p = mono (k.1+2) k.2 p - p.1.val^(k.1+2+k.2) := by
+    rw [y,mono,sub_mul,pow_add p.1.val (k.1+2)]
+  simp only [hY]
+  rw [integral_sub (compact_int (mono_cont _ _)) (compact_int (by fun_prop)),ho]
+  change mixed (report ν) _ _ - _ = _
+  rw [report,mult_mixed,jointDefect,pow_two,pow_two]
+
+theorem y_unit (k : ℕ × ℕ) (p : Input) : ‖y k p‖ ≤ 1 := by
+  have h : |p.2.val^(k.1+2) - p.1.val^(k.1+2)| ≤ 1 := by
+    apply abs_le.mpr
+    constructor
+    · linarith only [pow_le_one₀ p.1.property.1 p.1.property.2 (n:=k.1+2),
+        pow_nonneg p.2.property.1 (k.1+2)]
+    · exact (sub_le_self _ (pow_nonneg p.1.property.1 _)).trans
+        (pow_le_one₀ p.2.property.1 p.2.property.2)
+  rw [y,Real.norm_eq_abs,abs_mul,abs_of_nonneg (pow_nonneg p.1.property.1 _)]
+  exact (mul_le_of_le_one_right (abs_nonneg _)
+    (pow_le_one₀ p.1.property.1 p.1.property.2)).trans h
+
+theorem f_sub (hv : 0 ≤ v ∧ v < 1) (s : ℕ) (p : Input) :
+    HasSum (fun r : ℕ => fi v s (r+2)*(p.2.val^(r+2) - p.1.val^(r+2)))
+      (v^s*(F v s p.2 - F v s p.1)-fi v s 1*(p.2.val-p.1.val)) := by
+  have h := (f_sum hv p.2 s).sub (f_sum hv p.1 s)
+  rw [← hasSum_nat_add_iff' 2,sum_range_succ,sum_range_one] at h
+  simpa only [fi,mul_sub,pow_zero,pow_one,sub_self,zero_add] using h
+
+def entry (v : ℝ) (s t : ℕ) (k : ℕ × ℕ) := fi v s (k.1+2) * po v t k.2
+def limit (v : ℝ) (s t : ℕ) (p : Input) :=
+  (v^s*(F v s p.2 - F v s p.1)-fi v s 1*(p.2.val-p.1.val)) * (v^t*price v t p.1)
+
+theorem y_sum (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) (p : Input) :
+    HasSum (fun k => entry v s t k * y k p) (limit v s t p) := by
+  have h := f_sub hv s p
+  have g := price_sum hv p.1 t
+  convert! h.mul g (summable_mul_of_summable_norm h.summable.norm g.summable.norm) using 1
+  funext k
+  dsimp only [entry,po,y]
+  ring
+
+theorem entry_sum (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    Summable (fun k => ‖entry v s t k‖) := by
+  let z : UnitInterval := ⟨1,zero_le_one,le_rfl⟩
+  have h : Summable (fun r => fi v s r) := by
+    simpa only [fi,z,one_pow,mul_one] using (f_sum hv z s).summable
+  have g : Summable (fun l => po v t l) := by
+    simpa only [po,z,one_pow,mul_one] using (price_sum hv z t).summable
+  have h' : Summable (fun r => fi v s (r+2)) := (summable_nat_add_iff 2).mpr h
+  exact (summable_mul_of_summable_norm h'.norm g.norm).norm
+
+theorem limit_integral {ν : ChannelLaw} (hc : Calibrated prior ν)
+    (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    (∫ p : Input, limit v s t p ∂(report ν).toMeasure) =
+      v^(s+t)*gain (report ν) v s t := by
+  obtain ⟨hi,he⟩ := cancel (report_calibrated hc) (pc hv t)
+  have e (p : Input) : limit v s t p =
+      v^(s+t)*((F v s p.2 - F v s p.1)*price v t p.1) -
+      (fi v s 1*v^t)*((p.2.val-p.1.val)*price v t p.1) := by
+    rw [limit,pow_add]
+    ring
+  simp only [e]
+  rw [integral_sub ((gain_int hv _ _ _).const_mul _) (hi.const_mul _),
+    integral_const_mul,integral_const_mul,he,mul_zero,sub_zero]
+  rfl
+
+theorem entry_integral {ν : ChannelLaw} (hc : Calibrated prior ν)
+    (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
+    HasSum (fun k : ℕ × ℕ => entry v s t k * jointDefect prior ν k.1 k.2)
+      (v^(s+t)*gain (report ν) v s t) := by
+  have h := hasSum_integral_of_dominated_convergence (μ:=(report ν).toMeasure)
+    (F:= fun k p => entry v s t k * y k p) (f:=limit v s t)
+    (fun k _ => ‖entry v s t k‖)
+    (fun k => (continuous_const.mul (y_cont k)).aestronglyMeasurable)
+    (fun k => .of_forall fun p => by
+      rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (y_unit k p))
+    (.of_forall fun _ => entry_sum hv s t)
+    (integrable_const _)
+    (.of_forall fun p => y_sum hv s t p)
+  simpa only [integral_const_mul,y_integral hc,limit_integral hc hv] using h
+
+#print axioms entry_integral
+end Response.SATSign.Middle.NorthFinite.Perspective
+
+-- SOURCE SATDotNorthMinusRead cf8a1da491598ffa28fad8b9af5878b073043398 1090
+import SATDotNorthMinusMixed
+import SATDotNorthMinusGain
+
+/-! Connect the oriented second branch from the finite kernel directly
+to the Jensen row; no approximation on the old prior is used here. -/
+noncomputable section
+namespace Response.SATSign.Middle.NorthFinite.Arms
+open Response.SAT Response.SATSign.DotMoment
+open Response.SATModel.Boundary (prior)
+open Finset
+
+theorem negRead_eq {ν : ChannelLaw} (hc : Calibrated prior ν) (s t : ℕ) :
+    HasSum (fun k : ℕ × ℕ => Atom.branch w v v (fun a => -v a) s t k.1 k.2 *
+      jointDefect prior ν k.1 k.2) (negRead ν (s+2) t) := by
+  have h : HasSum (fun k : ℕ × ℕ => ∑ i, w i *
+      (Perspective.entry (v i) (s+2) t k * jointDefect prior ν k.1 k.2))
+      (∑ i, w i * (v i^(s+2+t)*Perspective.gain (Perspective.report ν) (v i) (s+2) t)) :=
+    hasSum_sum fun i _ => (Perspective.entry_integral hc (v_mem i) (s+2) t).mul_left (w i)
+  simpa only [Atom.branch,negRead,sum_mul,mul_assoc,Perspective.entry,Perspective.fi,
+    Perspective.po] using h
+
+#print axioms negRead_eq
+end Response.SATSign.Middle.NorthFinite.Arms
+

@@ -1,0 +1,41 @@
+# QRS verification
+
+[Paper](../qrs.pdf) · [Project replay](../../../VERIFICATION.md#theory)
+
+## Verification index
+
+All names below have prefix `Response.QRS`. The moment classification uses finite experiments. The binary moment lemma permits finite measures on the unit interval, and the record comparison permits any record space with finite test lists. The table lists mathematical dependencies. The elementary probability identities are included to fix the conventions used by the applications.
+
+| Step | Direct input | Lean declarations |
+|---|---|---|
+| Representation and realization | Additivity in a single replaceable slot at a time, nonnegative masses | `merge_iff_unique_table`, `realizeColumn_total`, `realize_weighted` |
+| Universal replacement | Completed masses at one coarse record, arbitrary nonnegative weights on fine records | `universal`, `MergeLaw.joint_transport` |
+| Product randomization | Slot kernels, each row summing to one for stochastic routing | `MergeLaw.transport`, `route_sum` |
+| Selected posterior | Positive total on the coarse record | `calibrated`, `MergeLaw.coarse`, `MergeLaw.calibration` |
+| Errors and strict gain | Substochastic response for the raw error, selected barycentre for precision | `excess_iff`, `excess_push`, `variance`, `strict_gain` |
+| Calibrated logarithmic price | Equal prior-weighted live masses; integrable negative log of the prior live mass | `Response.Observation.log_price`; `Response.SAT.site_log_price` applies it to the two-arm law |
+| Reflected finite differences | Positive translated Gram form and a linear bound on single-mark diagonals along every ray | `Reflection.complete_of_diagonal`, `Reflection.firm` (algebraic feedback step) |
+| Poisson reflection | Origin count reflection and a linear absolute diagonal budget | `Reflection.Origin.poisson_bounds`, `Reflection.Origin.poisson_one_step`; abstract Poisson sum, not a formal instantiation of the SAT marked process |
+| Binary examples | Displayed joint laws | `Examples.marginals`, `Examples.diagonal`, `Examples.selection` |
+| Ordered completion test | Matching powers up to the number of copies | `unitMomentMatch_pattern` |
+| Exact preservation | One unfrozen slot, full-support prior, nonzero response, $k\ge 2$ | `MomentWT.frozen_columns`, `MomentWT.closesAt_iff`, `MomentWT.exists_finite_separation` |
+| Whole-gate exact moment preservation | Raw nonnegative table; mark fees using all rows, compare normalized answers only on positive rows in each unmarked fiber | `Separated.rows_iff`, `Separated.Rows.factors`, `Separated.conflict`, `Separated.all_words` ([Lean](../../../lean/lean-4.34.1/Response/QRS/SeparatedRows.lean)) |
+| Exact order-preserving selection | Positive fees and weights, nonconstant posterior map, all finite experiments with matched order-$k$ summaries | `MomentWT.preservesOrder_iff`, `MomentWT.preserves_successes` |
+| Approximate preservation | Matching moments and an upper bound on the mass | `MomentWT.twoCopy_tv_le` |
+| Paid replacement along a finite path | Common total agreement and a relative error for all nonnegative continuations; side records independent in a merge | `PaidPath.through_gate`, `PaidPath.Close.step`, `PaidPath.Close.fuse`, `PaidPath.Close.trans`, `PaidPath.Close.terminal` |
+| Local replacement on a finite binary tree | Independent children, positive original gate fees, and a supplied local `Close` certificate on every normalized input; no bound on the size or cost of constructing a compressed report | `PaidPath.Msg.join_joint`, `PaidPath.Tree.global_bound`, `PaidPath.Tree.root_error`, and the three `PaidPath.Boolean` gate identities ([strict check](https://github.com/ChanTinPing/sun-prize-research/issues/29#issuecomment-7683924718)) |
+| Bounded binary reports on a finite tree | Arbitrary finite binary messages and a valid independent-child tree; one noncomputable compressor works across trees and replica counts up to a fixed maximum | `PaidPath.Dyadic.Match.close`, `PaidPath.Dyadic.compress_one`, `PaidPath.Dyadic.tree_compressor`, `PaidPath.Dyadic.tuned_compressor` ([strict check](https://github.com/ChanTinPing/sun-prize-research/issues/29#issuecomment-7684085944)) |
+| Re-centering the logarithmic Gram geometry | Log kernel $-\log(1-pq)$ on $(-1,1)$ with a Möbius reflection centered at the image of zero | `SATModel.Field.Mobius.isometry`, `SATModel.Field.Mobius.test_near` ([Lean](../../../lean/lean-4.34.1/Response/SAT/GIsometry.lean)); connecting the particular 3-SAT rows is separate |
+| Binary hard/free insertion | Compatibility rejects exactly hard/hard; with hard first and nonzero determinant, two scalar inequalities characterize the existence of the free-anchored PSD pair | `Gram.Binary.test_iff` ([Lean](../../../lean/lean-4.34.1/Response/QRS/Gram/Binary.lean)); exchanging hard and free preserves total record mass but can strictly increase both the raw and calibrated selected energies ([strict examples](../../../lean/lean-4.34.1/Response/QRS/Gram/Exchange.lean)) |
+| A chain of frozen Gram comparisons | One positive PSD increment per step and a rank-one guard only at the last table; the actual record orientation or calibration is checked at the endpoints | `Gram.Step.comp`, `Gram.Step.raw`, `Gram.Step.selected`, `Gram.Step.weights_comp` ([Lean](../../../lean/lean-4.34.1/Response/QRS/Gram/Chain.lean)) |
+| The allowable Gram scales | Compare the quadratic ratio on positive and negative directions of an indefinite old form. A positive scale needs a positive upper endpoint, not merely nonnegativity on the old null cone. | `Gram.Scale.order_iff`, `Gram.Scale.positive_iff`, `Gram.Scale.step_iff` ([Lean](../../../lean/lean-4.34.1/Response/QRS/Gram/Scale.lean)); final guard and actual endpoint checks are separate |
+| No intermediate amplification at the coefficient level | The centered probe coefficient family is bounded on each line, with a terminal guard and a nondegenerate pullback | `Gram.Probe.terminal`, `Gram.Probe.dichotomy` ([Lean](../../../lean/lean-4.34.1/Response/QRS/Gram/Probe.lean)); analytic extraction from finite differences is mathematical |
+| Four-corner rigidity | Supplied tables stable under pair-transitive relabelings, one Latin table, and a nonconstant scalar witness | `Corner.factor`, `Corner.bijective_of_witness`, `Corner.affine_table` ([quotient](../../../lean/lean-4.34.1/Response/QRS/FourCorners.lean)), `Corner.prime_projected_test` ([finite original-table test](../../../lean/lean-4.34.1/Response/QRS/FourCornersRetract.lean)); existence of the retract from the general network and the limits are separate |
+| Four-copy decoder | Given the rank-two critical equilibrium identities, or a finite common alphabet for the separate uniformity diagnostic | `FourDraw.recover_or`, `FourDraw.recover_parity`, `FourDraw.equilibrium_unique`, `FourDraw.uniform_gap`, `FourDraw.weighted_uniform_iff` ([Lean](../../../lean/lean-4.34.1/Response/QRS/FourDraw.lean)) and a [strict local absorber diagnostic](../../../lean/lean-4.34.1/Response/QRS/FourDrawTable.lean) with the four local response laws derived from the compressed tables; excludes the random-tree limiting equations themselves |
+| Tensor remainder | Finite probability vectors | `Transfer.copy_error` |
+| Record comparison (reverse path) | Positive form, adjoint insertions and growth control | `Gram.positive_chart`, `Gram.Positive.nonexpansive` |
+| Record comparison (projection path) | Two normalized charts with a positive Gram coordinate increment between them | `Gram.powers_project`, `Gram.log_project`; `Response.SATModel.Field.contraction` applies it |
+| Finite selected comparison | Chart on two sets of records, conditional calibration for each prior label, and coordinate projections in the prior and posterior factors | `Gram.balance_chart`, `Gram.center_channel`, `Gram.selected_project` |
+| Finite response from matrices | Positive scale for the pulled-back output, two positive semidefinite tests with an anchor, positive prior diagonals and calibration for the selected comparison | `Gram.anchor_iff`, `Gram.raw_response`, `Gram.response_balance`, `Gram.response_energy` |
+
+[Library entry](../../../lean/lean-4.34.1/Response/QRS.lean) · [Axiom inspection](../../../lean/lean-4.34.1/Audit.lean) · [Reproduction](../../../VERIFICATION.md)
