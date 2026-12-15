@@ -32,7 +32,7 @@ $$
 
 **查询与响应是我们这一系列成果的核心概念。** 我们甚至抽象出了查询响应系统（Query–Response Systems，QRS），建立了一系列通用定理。这些定理加深了我们对[不同问题中共有数学结构](papers/qrs/attachments/APPLICATIONS.md)的理解，也简化了部分证明。例如，在随机 3-SAT 中，我们将一类误差不放大的证明归结为一个几何投影问题。
 
-[Query–Response Systems（PDF）](papers/qrs/qrs.pdf) · [论文与附件](papers/qrs/README.md) · [Lean 核验](VERIFICATION.md#theory)
+[Query–Response Systems（PDF）](papers/qrs/qrs.pdf) · [Lean 核验](papers/qrs/attachments/VERIFICATION.md#verification-index)
 
 ## 七个问题
 
@@ -45,7 +45,7 @@ $$
 - **关键技术**：在候选阈值处植入辅助警告，构造违反子句比例趋于零的赋值。抹去警告后，我们用解析估计和数值证书证明，对警告的任何校准观测都无法带来正的净信息收益，从而把违反比例趋零的结论转回普通随机模型。再利用 [Panchenko 的命题 5.1](https://arxiv.org/pdf/2611.35973#page=10)，证明在任意严格低于阈值的固定密度下，公式都以高概率有解。
 - **相关工作**：[Mertens、Mézard 和 Zecchina](https://arxiv.org/abs/cs/0309020) 预测了调查传播零点。[Carenini](https://eccc.weizmann.ac.il/report/2026/229/) 证明阈值存在；[OpenAI #235](https://github.com/openai/math/blob/main/lean/docs/235.md) 证明 3-SAT 阈值可计算。[Panchenko](https://arxiv.org/abs/2611.35973) 用完整 Mézard–Parisi 变分公式的零点集刻画阈值，但未将其化为单层调查传播零点。[Achlioptas 和 Vorobyev（v2）](https://arxiv.org/html/2611.40512v2#S2) 证明了相应的上界，并在[后续论文](https://arxiv.org/abs/2612.21251)中确定了所有固定 $k\ge3$ 的随机 $k$-SAT 阈值，其中 $k=3$ 的结果与这里一致。
 
-[The exact threshold for random 3-SAT（PDF）](papers/sat3/sat3.pdf) · [论文与附件](papers/sat3/README.md) · [Lean 核验](VERIFICATION.md#random-3-sat)
+[The exact threshold for random 3-SAT（PDF）](papers/sat3/sat3.pdf) · [Lean 核验](papers/sat3/attachments/VERIFICATION.md)
 
 ### 稀疏 Erdős–Rényi 随机图的可染色阈值
 
@@ -54,7 +54,7 @@ $$
 - **关键技术**：为证明上界以下可染，我们在同一棵随机邻域树上比较两套局部染色消息。给定这棵树后，我们用两套消息之间的互信息控制二阶矩估计中的误差。哪怕留下极小的固定加法误差，也会在阈值附近留下缺口。
 - **相关工作**：[Carenini](https://arxiv.org/abs/2611.21665) 与 [Aronow、Lopatto](https://hexagonmath.org/2610.00608v1) 证明阈值对每个固定 $k\ge3$ 都存在，但没有确定其值。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=3) 给出了变分上界。
 
-[Exact Erdős–Rényi colourability thresholds for sufficiently large fixed numbers of colours（PDF）](papers/er/erdos-renyi.pdf) · [论文与附件](papers/er/README.md) · [Lean 核验](VERIFICATION.md#sparse-colouring)
+[Exact Erdős–Rényi colourability thresholds for sufficiently large fixed numbers of colours（PDF）](papers/er/erdos-renyi.pdf) · [Lean 核验](papers/er/attachments/VERIFICATION.md)
 
 ### Zigzag 猜想与随机图色数的波动
 
@@ -63,7 +63,7 @@ $$
 - **关键技术**：每个颜色类都是独立集。大小相差 1 的两类大独立集都可能影响色数的波动。我们统计这些独立集中哪些可以同时作为颜色类，按剩余顶点的染色方案数估计值加权，再分析这个加权和的波动。
 - **相关工作**：[Howe、Huffman、Kohlmeyer 和 Kruer 的预印本](https://hexagonmath.org/2611.00582v1) 给出全序列的 $n^{1/4-\varepsilon}$ 反集中下界，其中 $0<\varepsilon<1/4$ 固定。其[第 4–5 节](https://hexagonmath.org/pdf/2611.00582v1#page=11)还在部分参数范围内将色数的波动与一种或两种大小的独立集计数作了比较。
 
-[The zigzag of chromatic fluctuations in the dense random graph（PDF）](papers/zigzag/zigzag.pdf) · [论文与附件](papers/zigzag/README.md) · [Lean 核验](VERIFICATION.md#graph-colouring-replays)
+[The zigzag of chromatic fluctuations in the dense random graph（PDF）](papers/zigzag/zigzag.pdf) · [Lean 核验](lean/lean-4.34.1/proofs/zigzag/REPLAY.md)
 
 ### 随机正则图的典型色数
 
@@ -72,7 +72,7 @@ $$
 - **关键技术**：固定颜色数 $k$ 后，先找出已有上下界之间唯一可能未决的度数。根据邻居排除的颜色构造一个判据，并证明其值非零。若为负，已有结果排除 $k$-可染性。若为正，我们只保留剩余冲突构成森林的配置，使染色能逐棵树补全，再用二阶矩分析和小子图条件法证明这类配置以高概率存在。
 - **相关工作**：对每个充分大的颜色数，[Coja-Oghlan、Efthymiou 和 Hetterich](https://arxiv.org/pdf/1308.4287) 留下至多一个未决度数。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=2) 给出了不可染色的判据。
 
-[The limiting chromatic number of random regular graphs（PDF）](papers/regular/regular.pdf) · [论文与附件](papers/regular/README.md) · [Lean 核验](VERIFICATION.md#graph-colouring-replays)
+[The limiting chromatic number of random regular graphs（PDF）](papers/regular/regular.pdf) · [Lean 核验](papers/regular/attachments/VERIFICATION.md)
 
 ### 随机删三角形过程与终图的结构
 
@@ -81,7 +81,7 @@ $$
 - **关键技术**：对随机样本，我们先比较探索过程中发现的连边，再接上未访问顶点之间的整个诱导子图。对整张终图，我们从每条边的指示量中减去实测边密度，沿四环相乘后求和，再结合保持边数的换边估计，证明两种分布的重叠趋于零。
 - **相关工作**：[OpenAI](https://github.com/openai/math/tree/main/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026) 与 [Keevash](https://arxiv.org/abs/2610.20414) 已确定终图边数的渐近主项 $n^{3/2}/(2\sqrt2)$；上面的结果研究的是终图的结构。
 
-[Which random graph laws describe the triangle-removal leave?（PDF）](papers/triangle-removal/triangle-removal.pdf) · [论文与附件](papers/triangle-removal/README.md) · [Lean 核验](VERIFICATION.md#triangle-removal-lean-419)
+[Which random graph laws describe the triangle-removal leave?（PDF）](papers/triangle-removal/triangle-removal.pdf) · [Lean 核验](VERIFICATION.md#triangle-removal-lean-419)
 
 ### 偶阶循环群上的随机无和集过程
 
@@ -90,7 +90,7 @@ $$
 - **关键技术**：我们用归一化冲突矩阵偶次幂的迹估计合法选项减少的速度。临近终点时，若两个元素可能共同阻止某个候选入选，就按时间顺序交错检查它们。一旦确定其中一个不会入选，就停止检查这一对。由此证明后续加入的元素数量不影响首项常数。
 - **相关工作**：[Bennett](https://arxiv.org/pdf/1502.01644v2#page=3) 证明了常数为 $1/6$ 的下界，并在[猜想 3.1](https://arxiv.org/pdf/1502.01644v2#page=7) 中预测了这一过程的准确常数。
 
-[The terminal size of the sum-free process on an even cyclic group（PDF）](papers/sumfree/bennett.pdf) · [论文与附件](papers/sumfree/README.md) · [Lean 核验](VERIFICATION.md#greedy-processes)
+[The terminal size of the sum-free process on an even cyclic group（PDF）](papers/sumfree/bennett.pdf) · [Lean 核验](VERIFICATION.md#greedy-processes)
 
 ### 超立方体上的随机禁四环过程
 
@@ -99,11 +99,11 @@ $$
 - **关键技术**：早期，我们控制判断一条边能否加入时需要检查多少条边，并与使用独立副本的树模型比较。后期，若同一顶点的两条候选边所在的正方形已有另外两条边，这两条候选边就不能同时加入。我们证明，一大批候选边同时避开这类阻碍的概率呈指数级衰减。
 - **相关工作**：[Johnson 和 Pinto](https://arxiv.org/pdf/1804.09029#page=4) 证明了 $2^d d^{2/3}$ 量级的下界，并在[猜想 4](https://arxiv.org/pdf/1804.09029#page=8) 中预测了上述量级。
 
-[The final size of the square-free process on the discrete cube（PDF）](papers/cube/cube.pdf) · [论文与附件](papers/cube/README.md) · [Lean 核验](VERIFICATION.md#greedy-processes)
+[The final size of the square-free process on the discrete cube（PDF）](papers/cube/cube.pdf) · [Lean 核验](papers/cube/VERIFICATION.md)
 
 ## 论文与核验
 
-[论文目录](papers/README.md)汇集了 QRS 理论论文和七篇专题论文。[共用证明技巧](papers/shared/README.md)介绍了同一种论证方法如何用于不同问题。
+[论文目录](papers/README.md)提供八篇论文的 LaTeX 源码和相关附件。[共用证明技巧](papers/shared/README.md)介绍了同一种论证方法如何用于不同问题。
 
 [Lean 核验指南](VERIFICATION.md)列出了[各篇论文的核验范围与复跑状态](VERIFICATION.md#coverage)，并说明了 [Lean 和 Mathlib 的版本要求及例外情况](VERIFICATION.md#toolchain-policy)。
 

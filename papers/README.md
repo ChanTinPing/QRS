@@ -2,18 +2,20 @@
 
 [Collection overview](../README.md) · [中文总览](../README.zh-CN.md) · [Proof verification](../VERIFICATION.md)
 
+Select a paper title for its LaTeX source, build instructions and any supplements.
+
 ## Theory
 
-- **Query–Response Systems**: [PDF](qrs/qrs.pdf) · [Materials](qrs/README.md) · [Lean verification](../VERIFICATION.md#theory)
+- [**Query–Response Systems**](qrs/README.md) · [PDF](qrs/qrs.pdf) · [Lean verification](qrs/attachments/VERIFICATION.md#verification-index)
 
 ## Applications
 
-- **Random 3-SAT**: [PDF](sat3/sat3.pdf) · [Materials](sat3/README.md) · [Lean verification](../VERIFICATION.md#random-3-sat)
-- **Sparse Erdős–Rényi colouring**: [PDF](er/erdos-renyi.pdf) · [Materials](er/README.md) · [Lean verification](../VERIFICATION.md#sparse-colouring)
-- **Zigzag chromatic fluctuations**: [PDF](zigzag/zigzag.pdf) · [Materials](zigzag/README.md) · [Lean verification](../VERIFICATION.md#graph-colouring-replays)
-- **Random regular colouring**: [PDF](regular/regular.pdf) · [Materials](regular/README.md) · [Lean verification](../VERIFICATION.md#graph-colouring-replays)
-- **Random triangle removal**: [PDF](triangle-removal/triangle-removal.pdf) · [Materials](triangle-removal/README.md) · [Lean verification](../VERIFICATION.md#triangle-removal-lean-419)
-- **Sum-free process**: [PDF](sumfree/bennett.pdf) · [Materials](sumfree/README.md) · [Lean verification](../VERIFICATION.md#greedy-processes)
-- **Square-free process on the cube**: [PDF](cube/cube.pdf) · [Materials](cube/README.md) · [Lean verification](../VERIFICATION.md#greedy-processes)
+- [**Random 3-SAT**](sat3/README.md) · [PDF](sat3/sat3.pdf) · [Lean verification](sat3/attachments/VERIFICATION.md)
+- [**Sparse Erdős–Rényi colouring**](er/README.md) · [PDF](er/erdos-renyi.pdf) · [Lean verification](er/attachments/VERIFICATION.md)
+- [**Zigzag chromatic fluctuations**](zigzag/README.md) · [PDF](zigzag/zigzag.pdf) · [Lean verification](../lean/lean-4.34.1/proofs/zigzag/REPLAY.md)
+- [**Random regular colouring**](regular/README.md) · [PDF](regular/regular.pdf) · [Lean verification](regular/attachments/VERIFICATION.md)
+- [**Random triangle removal**](triangle-removal/README.md) · [PDF](triangle-removal/triangle-removal.pdf) · [Lean verification](../VERIFICATION.md#triangle-removal-lean-419)
+- [**Sum-free process**](sumfree/README.md) · [PDF](sumfree/bennett.pdf) · [Lean verification](../VERIFICATION.md#greedy-processes)
+- [**Square-free process on the cube**](cube/README.md) · [PDF](cube/cube.pdf) · [Lean verification](cube/VERIFICATION.md)
 
 [Shared appendix: proof techniques](shared/README.md)
