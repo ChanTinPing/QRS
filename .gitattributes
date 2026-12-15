@@ -1,0 +1,5 @@
+# Replay manifests identify exact blob bytes. Preserve them on every checkout.
+lean/lean-4.19.0/**/*.lean -text
+lean/lean-4.19.0/**/*.tsv -text
+lean/lean-4.19.0/**/*.py text eol=lf
+lean/lean-4.34.1/** -text
