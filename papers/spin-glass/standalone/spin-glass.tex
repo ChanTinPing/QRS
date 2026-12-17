@@ -46,16 +46,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We consider independent centered couplings on a line whose standard deviations
-decay as distance to the power $-\sigma$, with $1/2<\sigma<1$. For Gaussian
+On a line or cycle we take couplings $d(i,j)^{-\sigma} X_{ij}$, where
+$1/2<\sigma<1$ and the $X_{ij}$ are independent copies of a centered random
+variable with finite positive variance. For Gaussian
 disorder the mean square of the site overlap tends to one at low temperature
 uniformly in the length of a segment or cycle. On the infinite line, opposite
 deterministic exteriors fail to coalesce at a fixed site. We prove a positivity
-principle for a single linear Gaussian field and combine it with a partition
+principle for one linear Gaussian field and combine it with a partition
 whose number of children grows with the block size. The argument also gives
 order in the unperturbed hierarchical model. We extend the low-temperature
-test to centered disorder with finite positive variance and identify distinct
+test to every such law and identify distinct
 subsequential Gibbs laws for a fixed exterior under symmetric disorder.
+We also show that a typical asymmetric state of a joint limit has nonzero
+magnetization at every site.
 \end{abstract}
 
 \section{The two low-temperature tests}\label{sec:statements}
@@ -108,11 +111,15 @@ The hierarchical and finite-variance extensions in
 Sections~\ref{sec:hea}--\ref{sec:finite} may be read independently.\par}
 \medskip
 \noindent\textbf{Formal verification}\par
-\noindent{\small The accompanying \href{https://github.com/ChanTinPing/QRS/blob/main/papers/spin-glass/attachments/VERIFICATION.md}{Lean~4 proofs} cover the two theorems above
-and the Gaussian oscillation result at the origin. See \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/Phase.lean}{\texttt{Phase.lean}},
-\href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/LocalSeparation.lean}{\texttt{LocalSeparation.lean}} and \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/Oscillation.lean}{\texttt{Oscillation.lean}}. The other extensions
-are analytic results.\par}
-
+\noindent{\small The accompanying \href{https://github.com/ChanTinPing/QRS/blob/main/papers/spin-glass/attachments/VERIFICATION.md}{Lean~4 proofs}
+cover all five theorems, Lemma~\ref{lem:pair},
+Corollaries~\ref{cor:hea} and~\ref{cor:sites} and both appendices. The \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean}{import file}
+collects the results. See \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/FiniteVariance.lean}{\texttt{FiniteVariance.lean}}
+for i.i.d. centered bond variables of finite positive variance and
+\href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/GibbsLimits.lean}{\texttt{GibbsLimits.lean}} for the limiting Gibbs laws.
+See also the \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/Metastate.lean}{joint limit theorem},
+\href{https://github.com/ChanTinPing/QRS/blob/main/papers/spin-glass/attachments/FORMALIZATION.md}{index of formulas}
+and \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/REPLAY.md}{verification instructions}.\par}
 
 \section{Context and proof strategy}\label{sec:overview}
 
@@ -145,7 +152,7 @@ line in a biased model with variance exponent between $1$ and $3/2$.
 Here the mean is zero and the variance exponent is $2\sigma$ throughout.
 
 \head{The key estimate}
-For $x_-=\max(-x,0)$, two blocks $A,B$ inside an interval of length $N$
+For $x_-=\max(-x,0)$, two disjoint nonempty blocks $A,B$ inside an interval of length $N$
 will satisfy
 \[
     \E\ang{(q_A q_B)_-}
@@ -211,7 +218,9 @@ A deterministic field added to both inputs may be absorbed into $\nu$.
 \end{lemma}
 
 \subsection{The two pairings}
-Take standard Gaussian $X,Y$ with cross covariance $r I_d$ for $0\le r\le1$.
+First assume the support of $\nu$ is finite.
+Take jointly Gaussian $X,Y$, each standard, with cross covariance
+$r I_d$ for $0\le r\le1$.
 Write $\mu_X=\nu_{\lambda X}$ and $\mu_Y=\nu_{\lambda Y}$. Put $q=u\cdot v$ and
 \[
  F(a,r)=\E\log\int e^{-a q}\mu_X(du)\mu_Y(dv).
@@ -312,8 +321,14 @@ given the fields. Represent the fields as a common Gaussian of covariance
 $rI_d$ plus independent residuals of covariance $(1-r)I_d$. Conditioning on
 the common part turns their expected inner product into a squared norm.
 Integrating twice now yields $F(a,1)\le\bar F(a)\le17a^2/(2\lambda)$.
-For $a>\lambda/2$ use $F(a,1)\le a$. This proves Lemma~\ref{lem:pair}.
-\hfill$\square$
+For $a>\lambda/2$ use $F(a,1)\le a$.
+
+For a general prior approximate its unit-ball-valued vector almost
+surely by simple vectors in the same ball. At each fixed field the
+numerator and both normalizers converge by bounded convergence, and
+the limiting normalizers are positive. The logarithm lies in $[-a,a]$,
+so bounded convergence also applies to the field average. This proves
+Lemma~\ref{lem:pair}. \hfill$\square$
 
 
 \section{From a signed estimate to positivity}\label{sec:local}
@@ -343,6 +358,9 @@ The field here has a single deterministic strength. Appendix~\ref{app:rate}
 gives a power law for each fixed threshold.
 
 \begin{proof}
+We may prove the bound first for finite priors. The same approximation
+as in Lemma~\ref{lem:pair} applies to the bounded continuous function
+$(u\cdot w)_-$.
 Set $A_a(h)=a^{-1}\log\int e^{-a u\cdot w}\nu_h(du)\nu_h(dw)$ for $a>0$.
 This belongs to $[-1,1]$ and is nondecreasing in $a$ by convexity of the log
 moment through the origin. Its gradient in $h$ is bounded in norm by $4/a$.
@@ -530,7 +548,7 @@ $L$ once $\beta$ is large enough.
 \head{Selection before sampling}
 Take $L_n=4^n$, $n\ge1$. In $[1,L_n]$ at least one of the middle $L_n/2$
 sites has expected squared magnetization at least $1/2$, since the omitted
-sites contribute at most $L_n/2$ in total. Choose the first such site $i_n$
+sites contribute at most $L_n/2$ in total. Choose such a site $i_n$
 using the expectations. Translate by $-i_n$ to form $I_n$. The two
 endpoints have absolute values in $[L_n/4,3L_n/4]$. Hence the intervals are
 nested and exhaust $\Z$. By stationarity the bound holds at zero on $I_n$.
@@ -540,7 +558,8 @@ not converge to zero in probability, since it is bounded.
 
 \head{A tail event}
 Let $E$ be the event that the two measures approach one another on
-every cylinder indicator. There are only countably many finite patterns.
+every spin product. Equivalently they agree asymptotically on each
+cylinder indicator, since these tests span the same local functions.
 Altering finitely many couplings eventually changes only internal edges,
 so both measures are reweighted by the same positive bounded cylinder
 function with bounded reciprocal. For a local test $f$, the new expectation
@@ -573,34 +592,57 @@ For every $1/2<\sigma<1$ the unperturbed model satisfies
 At sufficiently small fixed $\beta$, $\E\ang{q^2}=O(2^{-n})$.
 \end{corollary}
 \begin{proof}
-For $N=2^k$ take $2^{\lceil\delta k\rceil}$ equal dyadic descendants of size
-$m\in[N^{1-\delta}/2,N^{1-\delta}]$, with $\delta=(1-\sigma)/2$ as before.
-For any two descendants, the current parent level supplies a complete
-rectangle of independent Gaussians of strength
-$\beta N^{-\sigma}m\ge(\beta/2)N^\delta$ on the normalized tensor.
-By \eqref{eq:loss} the expected loss of this split is at most
-$\sqrt{2D((\beta/2)N^\delta)}$. The logarithmic scales on each upward
-path are separated by a factor at least $(1-\delta)^{-1}$. Apply
-\eqref{eq:series}--\eqref{eq:major} with these improved parameters.
+For a fixed pair $i<j$ there is at most one common block at each
+level. Summing its independent Gaussian contributions gives a centered
+Gaussian of variance
+\[
+  w_{ij}=\beta^2\sum_{k=1}^n 2^{-2k\sigma}
+   \one_{\{\lfloor(i-1)/2^k\rfloor=\lfloor(j-1)/2^k\rfloor\}} .
+\]
+Different pairs use disjoint sets of normals. Thus replacing the
+coefficients by independent $\sqrt{w_{ij}}\,g_{ij}$ preserves the joint
+law of all energies and hence every averaged replica observable.
 
-Both the grouped loss sum and the original binary sum are exactly $1-|q|$
-on each pair of configurations \cite[Lemma~12.12]{Pei}. This proves the
-first limit, and Jensen gives the second. Finally the combined Gaussian
-variances have row sum at most $\beta^2\sum_{k\ge1}(2^k-1)2^{-2k\sigma}$.
-Apply \eqref{eq:hot} for sufficiently small $\beta$.
+Set $\delta=(1-\sigma)/2$. In a block $I$ of size $N=2^k>1$, use
+all dyadic descendants of size $m=2^{\lfloor(1-\delta)k\rfloor}$.
+For two distinct descendants, level $k$ contributes an independent
+Gaussian rectangle of strength
+$\beta N^{-\sigma}m\ge(\beta/2)N^\delta$ on the normalized tensor.
+By \eqref{eq:loss}, if $d_I=1-\E\ang{|q_I|}$, then some descendant
+$A$ satisfies
+\[
+  d_I\le d_A+\sqrt{2D((\beta/2)N^\delta)} .
+\]
+Indeed the inequality holds with the average of $d_A$ on the right.
+Iterate down to a singleton, where the deficit is zero. Since
+$m\le N^{1-\delta}$, the scale sum in \eqref{eq:series}--\eqref{eq:major}
+with $\beta$ replaced by $2\beta$ and $\rho$ by $1-\delta$ bounds
+$1-\E\ang{|q|}$ uniformly in $n$.
+
+For the original binary splits, the loss on each block is precisely
+$(|q_{I_1}|+|q_{I_2}|)/2-|q_I|$. Thus $\sum_{k=1}^n\bar\ell_k=1-|q|$
+on every pair of configurations \cite[Lemma~12.12]{Pei}. Grouping
+the intervening levels into the jumps above gives the same identity,
+since each jump telescopes between its two endpoint levels. This proves
+the first limit, and $1-q^2\le2(1-|q|)$ gives the second. Finally, with
+$r=2^{1-2\sigma}<1$, each variance row sum is at most
+$\beta^2\sum_{k=1}^n(2^k-1)2^{-2k\sigma}\le\beta^2/(1-r)$.
+For $|\beta|\le\sqrt{(1-r)/32}$, \eqref{eq:hot} gives
+$\E\ang{q^2}\le2\cdot2^{-n}$.
 \end{proof}
 This proves the last alternative of \cite[Open problem~12.14]{Pei}.
 The integral condition on a different perturbation in its first alternative
-is left open here. The tree symmetries are transitive on leaves, so
-\eqref{eq:transitive} holds for this model as well.
-
+is left open here. Label the leaves by the $n$ bits of $i-1$. Flipping
+the same subset of bits on every leaf preserves agreement of each prefix,
+hence every $w_{ij}$. These permutations act transitively, so
+\eqref{eq:transitive} holds here as well.
 
 \section{Disorder of finite variance}\label{sec:finite}
 
 Replace $g_{ij}$ in \eqref{eq:ising} by independent copies of a real random
 variable $X$ with mean zero and finite positive variance. Constants in this
-section may depend on the law and on $\sigma$. For finite intervals we
-continue to allow the independent prior $W$.
+section may depend on the law and on $\sigma$. Both segments and cycles
+retain the independent prior $W$ of \eqref{eq:ising}.
 
 \begin{theorem}\label{th:finite}
 For either distance and $1/2<\sigma<1$,
@@ -614,160 +656,242 @@ fixed $\beta$ the zero-field infinite chain fails weak uniqueness along
 deterministic intervals with plus and minus exteriors.
 \end{theorem}
 
-\subsection{Replace only a bounded part of the law}
-Choose a bounded interval of probability $p>0$ on which the conditional
-variance is positive. For each edge independently first draw a Bernoulli
-mark $\xi$ of parameter $p$. If marked, draw from this conditional law,
-written $\mu_0+\tau Y$ with $\tau>0$ and $Y$ bounded, centered and of
-variance one. Otherwise use the complementary law. For bounded disorder
-one may use $p=1$.
+\subsection{A coupled replacement with two moments}
 
-For disjoint sets $A,B$ of sizes $m,n$ let $M=mn$ and assume crossing
-distances lie in $[r,R]$, $0<r\le R$. The spins of $B$ may all be fixed
-to $+1$, so $q_B=1$. After removal of these edges the remaining weight
-can be arbitrary and independent of the crossings. We claim
+There is a way to introduce Gaussian noise on every crossing edge
+without requiring a third moment. Write
+\[
+ h(x)=x-\frac{x}{1+|x|},\qquad R=h(X)-\E h(X),\qquad
+ \tau^2=\E X^2-\E R^2 .
+\]
+Since $|h(x)|<|x|$ for $x\ne0$, we have $\tau^2>0$.
+Moreover $|R-X|\le2$ by centering. For a standard normal $G$
+independent of $X$, let $Y=R+\tau G$. Then $Y$ and $X$ have the
+same first two moments, and
+\[
+ \E\big[(X^2+Y^2)|X-Y|\big]<\infty .
+\]
+Indeed $|X-Y|\le 2+\tau |G|$ and $Y^2\le 2X^2+2(2+\tau|G|)^2$.
+
+For disjoint nonempty sets $A,B$ of sizes $m,n$, put $M=mn$.
+Suppose their crossing distances lie in $[r,R_1]$, $0<r\le R_1$.
+The remaining weight can be arbitrary and independent of the
+crossings. In particular the spins in $B$ may all be fixed at $+1$.
+We claim that
 \begin{equation}\label{eq:replace}
- \E\ang{(q_A q_B)_-}
- \le p^{-1}\left[D(\tau\beta R^{-\sigma}\sqrt M)
-          + C M\beta^3 r^{-3\sigma}
-          + C\sqrt{(m+n)/M}\right].
+ \E\ang{(q_Aq_B)_-}
+ \le D(\tau\beta R_1^{-\sigma}\sqrt M)
+       + C M\beta^3 r^{-3\sigma}.
 \end{equation}
 
-Fix the marks and off-mark variables. Use the vector
-$u(s)=(\xi_{ij}s_i s_j)_{i\in A,j\in B}/\sqrt M$ in the unit ball and put
-$Q=u(s)\cdot u(t)$. Replace the marked $Y$'s one by one by independent
-standard normals. For a single edge its parameter
-$h=\beta\tau d(i,j)^{-\sigma}Y_{ij}$ tilts the two-replica law by $e^{hT}$
-with $T=s_i s_j+t_i t_j\in[-2,2]$. For $0\le f\le1$ independent of this
-parameter, the third derivative of $\ang f_h$ is bounded uniformly. Indeed
-differentiate $\ang f_h Z_2(h)=\sum f\,w e^{hT}$ successively up to order
-three, divide by the two-replica partition $Z_2(h)$ and use
-$|\ang{T^k}_h|,|\ang{fT^k}_h|\le2^k$. Taylor expansion through order two
-at zero cancels the matched moments. Summing the third-order errors
-for $f=Q_-$ costs at most $C M\beta^3 r^{-3\sigma}$, using only the third
-moments of the bounded component and its Gaussian replacement.
+Replace the crossing variables one at a time, using independent
+copies of $(X,Y)$. With all other inputs fixed, the expectation $F(u)$
+of $(q_Aq_B)_-$ is taken under a tilt by $e^{uT}$, where
+$T=s_i s_j+t_i t_j$ denotes the two-replica bond observable.
+Since $|T|\le2$, differentiating a normalized expectation inserts a
+covariance with $T$. At each step take two independent copies of the
+current sample. Multiply the observable on the first copy by the
+difference of the two scores. Their sum is the score for the next
+differentiation. Hence $|F'''|\le4\cdot8\cdot16=512$.
 
-In the replaced law take variance $\tau^2\beta^2 R^{-2\sigma}$ in each
-marked crossing coefficient and absorb all remaining terms in the prior.
-Conditionally this gives the linear field of Theorem~\ref{th:positivity} on
-$u(s)$ of strength $\tau\beta R^{-\sigma}\sqrt M$. Finally
+For $c=\beta d(i,j)^{-\sigma}$ subtract the quadratic Taylor
+polynomial at zero before comparing the two inputs. The derivative
+of the remainder at $u$ is bounded by $512u^2$. Consequently
 \[
-  |Q-p q_A q_B|\le
-  \frac1M\max_{z_i,w_j\in\spn}
-          \left|\sum_{i,j}(\xi_{ij}-p)z_i w_j\right|.
+ \left| F(cY)-F(cX)-cF'(0)(Y-X)
+           -\tfrac12c^2F''(0)(Y^2-X^2)\right|
+ \le512c^3(X^2+Y^2)|X-Y|.
 \]
-Each fixed sign choice has exponential moment at $t$ at most
-$\exp(Mt^2/8)$ for the unnormalized sum, by Hoeffding's lemma. Sum over
-both orientations and $2^{m+n}$ choices and optimize in $t>0$ to obtain
-the last error in \eqref{eq:replace}. This estimate allows the sampled
-spins to depend on all the marks. The negative part is $1$-Lipschitz,
-proving the claim.
+Taking expectations cancels both polynomial terms. Summing over the
+edges gives the second term in \eqref{eq:replace}. In the replaced law
+condition on the residuals $R$ and split off Gaussian variance
+$\tau^2\beta^2 R_1^{-2\sigma}$ on every edge. Applying
+Theorem~\ref{th:positivity} to the same normalized tensor as in
+\eqref{eq:cross} gives the first term.
+
+\head{A prescribed conditional variance}
+One can also use a bounded measurable set $S$ of mass $p>0$ and
+positive conditional variance $\tau_0^2$. Leave $X$ unchanged off
+$S$ and replace it by its conditional mean on $S$. The residual is
+centered, its displacement is bounded and it releases variance
+$p\tau_0^2$. Hence \eqref{eq:replace} holds with $\tau=\sqrt p\,\tau_0$
+and a constant depending also on $S$. In particular the first term
+can be bounded by $p^{-1}D(\tau_0\beta R_1^{-\sigma}\sqrt M)$.
+Indeed $x^2D(x)$ is nondecreasing on $x>0$, as follows from
+\eqref{eq:D} by differentiation on each branch.
 
 \subsection{An estimate for terminal intervals}
 
-For $X'$ an independent copy of $X$, set $z(x)=\tfrac12\E\operatorname{sgn}(x-X')$
-with $\operatorname{sgn}(0)=0$. Then $z(X)$ is centered with range in
-$[-1/2,1/2]$. For $\theta>0$ and bias $b$ let $m(x)=\tanh(b+\theta x)$.
-By monotonicity and exchange,
+Put $a(x)=\one_{\{x\ge0\}}$, $z(x)=a(x)-\E a(X)$ and
 \[
-   \E[z(X)m(X)]=\tfrac14\E|m(X)-m(X')| .
+ p=\min\{\E\min(1,X_+),\,\E\min(1,X_-)\}>0 .
 \]
-Choose $a,p_0>0$ with both $\PP(X\ge a)$ and $\PP(X\le-a)$ at least $p_0$.
-For each $x$ there is probability at least $p_0$ that $|X'-x|\ge a$.
-Then the addition formula for $\tanh$ gives
+Both signs occur with positive probability. Freeze all inputs except
+one $X_{ij}$ and write $m(x)=\ang{s_i s_j}$ when $X_{ij}=x$.
+With $\theta=\beta d(i,j)^{-\sigma}$, partitioning the spin sum by
+the sign of the bond gives
 \[
- |m(X')-m(x)|\ge\tfrac12(1-m(x)^2)\tanh(a\theta).
+ (1+m(y))(1-m(x))
+   =e^{2\theta(y-x)}(1-m(y))(1+m(x)).
 \]
-Consequently $\E[z(X)m(X)]\ge c\min(1,\theta)\E(1-m(X)^2)$ for
-$c=p_0\tanh(a)/8$. Infinite biases follow by continuity.
+This identity also covers a class of zero weight.
+If $y\ge x$, the inequality $e^u\ge1+u$ gives
+\[
+ m(y)-m(x)\ge\theta(y-x)(1-m(y))(1+m(x))\ge0.
+\]
+With $t=\min(1,\theta(y-x))$ it follows that
+$t(1-m(x)^2)$ and $t(1-m(y)^2)$ are at most $3(m(y)-m(x))$.
+Indeed replacing one factor in the product on the right by its
+value at the other endpoint costs at most $2(m(y)-m(x))$.
 
-For each internal edge $ij$ of an interval of size $n$, hold all other
-inputs fixed. The correlation $m_{ij}=\ang{s_i s_j}$ has the preceding
-form with $\theta=\beta d(i,j)^{-\sigma}\ge\beta n^{-\sigma}$. Indeed one
-partitions the spin sum according to $s_i s_j=\pm1$. Sum the bound over
-these edges to obtain
+For fixed $x\ge0$ take $y=X'$ an independent copy of $X$ and use
+the jump bound in the opposite order on $y<0$. There
+$\min(1,\theta(x-y))\ge\min(1,\theta)\min(1,y_-)$.
+For $x<0$ use the positive side instead. Integrating in $y$ and
+then in $x$ gives
 \[
- c\min(1,\beta n^{-\sigma})\sum_{i<j}\E(1-m_{ij}^2)
- \le \E\max_{s}\sum_{i<j} z(X_{ij})s_i s_j \le C n^{3/2}.
+ p\min(1,\theta)\E(1-m(X)^2)
+ \le 3\E[(a(X)-a(X'))(m(X)-m(X'))]
+ =6\E[z(X)m(X)] .
 \]
-For the last step use Hoeffding's lemma and sum over $2^n$ signs at
-$t=n^{-1/2}$. The diagonal makes no contribution to the deficit, so
+Sum over the internal edges of an interval $I$ of length $n$.
+The sum of the expectations on the far right, before the factor $6$,
+is bounded by $\E\max_s\sum_{i<j\in I}z(X_{ij})s_i s_j\le3n^{3/2}$.
+For this bound, at $t=n^{-1/2}$ each centered summand in $[-1,1]$
+has exponential moment at most $\cosh t\le e^{t^2/2}$.
+Sum the exponential over the $2^n$ sign choices and apply Jensen.
+Since $\theta\ge\beta n^{-\sigma}$ and diagonal pairs contribute
+zero to the deficit, this proves
 \begin{equation}\label{eq:terminal}
   1-\E\ang{|q_I|}\le1-\E\ang{q_I^2}
-       \le C(n^{-1/2}+\beta^{-1} n^{\sigma-1/2}).
+       \le \frac{36}{p}\big(n^{-1/2}+\beta^{-1}n^{\sigma-1/2}\big).
 \end{equation}
+
+\head{A rank version}
+There is a distribution-sensitive variant of the single-edge bound.
+Put $z_*(x)=\tfrac12\E\operatorname{sgn}(x-X')$ with
+$\operatorname{sgn}(0)=0$. It is centered at $X$. If $a,p_0>0$ and
+$\min\{\PP(X\ge a),\PP(X\le-a)\}\ge p_0$, then
+\[
+ \E[z_*(X)m(X)]=\tfrac14\E|m(X)-m(X')|
+ \ge\frac{p_0\tanh a}{8}\min(1,\theta)\,\E[1-m(X)^2].
+\]
+The equality follows by exchange and monotonicity. For each $x$, the
+event $|X'-x|\ge a$ has probability at least $p_0$. On it the odds
+identity gives $|m(X')-m(x)|\ge(1-m(x)^2)(1-e^{-2a\theta})/2$.
+Use concavity in $\theta$ and $1-e^{-2a}\ge\tanh a$.
 
 \subsection{The larger scales}
 
-Choose $0<\epsilon<\min(1/3,1-\sigma)$, $\gamma=\sigma/(1-\epsilon)<1$
-and $0<h<(1-3\epsilon)/(3\sigma)$. For $\beta\ge1$ set
+Let $d=(1-\sigma)/32$, $y=\log\beta$ and $t=\log N$ for a parent
+of length $N$. Take $y$ sufficiently large. Stop when
+$y\ge 2\sigma t/3$. Otherwise set
 \[
- x(N)=(N^\sigma/\beta)^{1/(1-\epsilon)},\qquad
- b=\sqrt\beta,\qquad T=(\beta b^{1-\epsilon})^{1/\sigma}.
+ x=N^{\sigma+d}/\beta,\qquad r=N^{1-d},\qquad b=\lceil N/x\rceil .
 \]
-Recursively split intervals of size $N>T$ into $\lceil N/x(N)\rceil$ nearly
-equal consecutive children. Then $b<x=x(N)\le N^\gamma$, so for large
-$\beta$ the lengths lie in $[x/4,2x]$. We claim
-\begin{equation}\label{eq:large}
-   \E\ang{\ell_I}\le H(x):=
-       \sqrt{C D(\tau x^\epsilon/4)+C x^{-\eta}}
-                 \le C'(\log x)^{-1/4}
-\end{equation}
-for some $\eta>0$. In \eqref{eq:loss} mark each pair of distinct children
-whose smallest crossing distance is less than $r=Nx^{-h}$. Then all
-their crossing distances are at most $r+4x$. The total weight of these
-pairs is $O(x^{-h}+x/N)$, by counting the points in a ball for either
-distance. Bound their negative parts by one. For other pairs use
-\eqref{eq:replace} with $R=N$. The identity $\beta N^{-\sigma}=x^{\epsilon-1}$
-gives field strength at least $\tau x^\epsilon/4$ and errors
-$O(x^{3\epsilon-1+3\sigma h}+x^{-1/2})$. Since $x/N\le x^{1-1/\gamma}$,
-all error exponents are negative. This proves \eqref{eq:large}.
+Split into $b$ consecutive children as equally as possible.
+Since $\log x\ge t/6$ and $2x\le r<N$, their sizes $m$ satisfy
+$x/4\le m\le 2x$ and $t/12\le\log m\le(1-d)t$.
 
-If a child of size $N'$ is split again, then
-$x(N')\le(2x(N))^\gamma\le x(N)^{\gamma'}$ for
-$\gamma'=(1+\gamma)/2<1$ and large $b$. Counting up each path, the
-successive parameters are at least $b^{(\gamma')^{-j}}$ for $j\ge0$.
-Thus the mean sum of losses is at most
-$C(\log b)^{-1/4}/(1-(\gamma')^{1/4})$. Terminal sizes satisfy
-$\min(L,b/4)\le n\le T$, including the unsplit root. In \eqref{eq:terminal}
-we have
+For counting close pairs, use a circle of length $N$ on the parent.
+Its distance is no larger than either actual distance on that parent.
+Mark distinct children if one of the two gaps between them on this
+circle is less than $r$. Each child has length at most $r$, so all
+points of a marked pair lie within circular distance at most $3r$
+of one another. Counting possible second sites for each first site
+bounds the total ordered weight of marked pairs by $16r/N$.
+On those pairs use the bound one. On the others apply \eqref{eq:replace}
+with $R_1=N$. The strength is at least $\tau N^d/4$, and
 \[
- \beta^{-1}T^{\sigma-1/2}
-   =\beta^{-1+(1+(1-\epsilon)/2)(1-1/(2\sigma))}\le\beta^{-1/4}.
+ x^2(\beta r^{-\sigma})^3
+  =\exp\big(y+(-\sigma+2d+3\sigma d)t\big)\le e^{-dt},
 \]
-Telescoping down to the terminal intervals gives
-\begin{equation}\label{eq:joint}
-  1-\E\ang{|q|}\le C\big(L^{-1/2}+\beta^{-1/4}+(\log\beta)^{-1/4}\big).
+since $6d\le\sigma/3$. From \eqref{eq:loss} we obtain
+\begin{equation}\label{eq:large}
+ \E\ang{\ell_I}
+ \le \sqrt{2\big[D(\tau N^d/4)+(4C+16)N^{-d}\big]}
+ \le C'(\log N)^{-1/4}.
 \end{equation}
-Use $1-q^2\le 2(1-|q|)$ for the joint limit. For atomless laws, at each
-fixed length the bound
+The last step uses $D(v)\le25/\sqrt{\log v}$ for $\log v\ge32$.
+
+If $\log L\ge y/12$, every child reached by a split has log length
+at least $y/12$, because the parent has $t>3y/(2\sigma)>y$.
+At a terminal log length $t$ the right side of \eqref{eq:terminal}
+is at most $(36/p)(e^{-t/2}+e^{-t/6})$. The bound decreases
+exponentially in $t$. Along any path read upwards, the logarithms
+increase by a factor at least $(1-d)^{-1}$. Thus the losses sum to at
+most $C'(y/12)^{-1/4}/(1-(1-d)^{1/4})$. For $\log L<y/12$, apply
+\eqref{eq:terminal} directly using $L^\sigma\le\beta$. Averaging over
+the paths, and then over any independent prior, yields
+\begin{equation}\label{eq:joint}
+  1-\E\ang{|q|}\le C''\big(L^{-1/2}+(\log\beta)^{-1/4}\big).
+\end{equation}
+Use $1-q^2\le 2(1-|q|)$ for the joint limit.
+
+For atomless laws apply the jump bound once more. When $x\le y$,
+multiply $\theta(y-x)(1-m(y))(1+m(x))\le2$ by
+$(1-m(x))(1+m(y))\le4$. By symmetry,
 \[
- \E[1-\tanh^2(b_0+\theta X)]
- \le \sup_z\PP(|X-z|\le\theta^{-1/2})+\operatorname{sech}^2(\sqrt\theta)
+ (1-m(x)^2)(1-m(y)^2)\le\frac{9}{1+\theta|x-y|}.
 \]
-tends to zero uniformly in the bias $b_0$, by uniform continuity of the
-distribution function. Apply it edge by edge and use \eqref{eq:joint}
-for the remaining large lengths. Atoms can obstruct uniformity. On a
-three-cycle with fair sign couplings and $W=1$, with probability one half
-the sign product is negative and three distinct patterns modulo reversal
-tie for the maximum.
+Integrating over independent $X,X'$ bounds the square of
+$\E(1-m(X)^2)$ by a quantity tending to zero uniformly in the
+frozen inputs, by dominated convergence. Apply this to every edge
+at the finitely many short lengths and \eqref{eq:joint} to the rest.
+
+A complementary estimate describes the effect of concentration at
+a single edge. For any law and any $\rho\ge0$,
+\[
+ \E[1-m(X)^2]\le\sup_z\PP(|X-z|\le\rho)
+                      +\operatorname{sech}^2(\theta\rho).
+\]
+Indeed either one sign has zero weight or there is a center $z$ at
+which $m(z)=0$. In the latter case the odds identity gives
+$1-m(x)^2=\operatorname{sech}^2(\theta(x-z))$. Split at distance
+$\rho$ from $z$. In particular one may take $\rho=\theta^{-1/2}$.
+
+Atoms can obstruct uniformity even at $W=1$. On a three-cycle with
+independent fair sign couplings the sign product is negative with
+probability $1/2$. Then three patterns modulo reversal maximize the
+energy. Both signs of the first bond occur among maximizers, each
+with Gibbs probability at least $1/8$ at every $\beta\ge0$. Thus for
+this bond $1-m^2\ge7/16$ on that event, and the two orientations
+alone give $1-\E\ang{q^2}\ge 7/144$.
+
+\head{Other choices of the block size}
+The counting argument also applies when $0<\epsilon<\min(1/3,1-\sigma)$,
+$0<h<(1-3\epsilon)/(3\sigma)$, $\beta\ge1$ and
+$x=(N^\sigma/\beta)^{1/(1-\epsilon)}\ge1$. Use $\lceil N/x\rceil$
+children and take $r=Nx^{-h}$. The weight of close pairs is at most
+$16(r+x)/N$, allowing for lengths up to $2x$. Since
+$\beta N^{-\sigma}=x^{\epsilon-1}$ and $N\ge x^{(1-\epsilon)/\sigma}$,
+\[
+ \E\ang{\ell_I}\le
+ \sqrt{2\big[D(\tau x^\epsilon/4)+4C x^{3\epsilon-1+3\sigma h}
+       +16(x^{-h}+x^{1-(1-\epsilon)/\sigma})\big]}.
+\]
+The three powers are bounded by $x^{-\eta}$ with
+$\eta=\min\{1-3\epsilon-3\sigma h,h,(1-\epsilon)/\sigma-1\}>0$.
+Thus the bound is $O((\log x)^{-1/4})$ as $x\to\infty$.
 
 \subsection{A remote exterior block}
 
-For a plus exterior on an interval of length $L$, the exterior series
-converge by the same square summability as before. At each fixed $\beta>0$
-choose $L$ consecutive exterior sites to the right starting at distance
-$R_L=\lceil(\beta L^{1-\epsilon})^{1/\sigma}\rceil$ from the right endpoint.
-Then $R_L/L\to\infty$. In \eqref{eq:replace} take $A=I$, $B$ these sites,
-$r=R_L$ and $R=R_L+2L$. Since $q_B=1$, the left side is $\E\ang{q_-}_{I,+}$.
-The field strength is at least a constant times $L^\epsilon$ for large $L$.
-The errors are $O(L^{3\epsilon-1}+L^{-1/2})$, so this negative part tends
-to zero. By \eqref{eq:joint}, for every sufficiently large fixed $\beta$
-the mean squared magnetization is at least $3/4$ for all sufficiently
-large $L$. The middle-site and tail-event proofs in Section~\ref{sec:weak}
-apply after discarding a finite initial segment. This completes
-Theorem~\ref{th:finite}. \hfill$\square$
-
+For a plus exterior the field series converge by square summability.
+Fix $\beta>0$, take $u=(1+\sigma)/2$ and skip
+$R_L=\lceil L^{u/\sigma}\rceil$ sites to the right of the interval.
+Use the next $L$ sites as $B$ and the whole interval as $A$ in
+\eqref{eq:replace}. All these spins of $B$ are fixed, so $q_B=1$.
+The distances are between $R_L$ and $R_L+2L$. Since $u>\sigma$,
+the strength is at least a positive constant times $L^{1-u}$ for
+large $L$. The error is $O_\beta(L^{2-3u})$, and $u>3/4$. Thus
+$\E\ang{q_-}_{I,+}\to0$. By \eqref{eq:joint}, for each sufficiently
+large fixed $\beta$ we have $1-\E\ang{q^2}_{I,+}\le 1/8$ and
+$\E\ang{q_-}_{I,+}\le 1/16$ for all large $L$. Since $q\ge q^2-2q_-$,
+the spatial average of the expected squared magnetizations is at least
+$3/4$. The middle-site selection of Section~\ref{sec:weak}, with arbitrary
+middle sites at the finitely many initial lengths, gives a deterministic
+nested exhaustion on which \eqref{eq:origin} holds for all sufficiently
+large $n$. The same tail argument proves Theorem~\ref{th:finite}. \hfill$\square$
 
 \section{Fixed-exterior subsequential limits}\label{sec:limits}
 
@@ -789,116 +913,224 @@ every fixed $i\in\Z$,
 \end{theorem}
 
 \subsection{Symmetry of the limit set}
-Let $R_0$ denote spin reversal, acting also on laws. The spin space
-$\Sigma=\spn^\Z$ and its space $\mathcal M$ of probability measures are
-compact metrizable. The coupling space is a countable product of real
-lines. The series in our definitions have measurable versions from their
-partial sums.
 
-For symmetric disorder let $\Phi$ be a continuous test on $\mathcal M$
-depending on finitely many spin marginals and let $D$ be a cylinder
-event of the couplings. Take a finite set $U$ containing the supports of
-those marginals and both ends of all edges defining $D$. Negate every
-coupling with exactly one endpoint in $U$. This preserves the product
-law and fixes $D$. Once $U\subseteq I_n$, flipping all spins of $U$
-intertwines the two Gibbs laws, leaving the exterior unchanged. Hence
-\[
-  \E[\one_D\limsup_n\Phi(\mu_n)]
-   =\E[\one_D\limsup_n\Phi(R_0\mu_n)] .
-\]
-Cylinder events generate the coupling field. The two limsups agree
-almost surely, simultaneously for a countable dense family of tests by
-Stone--Weierstrass and separability. These limsups are maxima over the
-corresponding compact limit sets, and continuous tests separate distinct
-compact sets. Thus the limit set is almost surely invariant under $R_0$.
-In particular the two amplitudes in \eqref{eq:chaos} agree.
+Write $J_{ij}=|i-j|^{-\sigma}X_{ij}$ for the coupling, with
+$J_{ji}=J_{ij}$. Let $\Sigma=\spn^{\Z}$ have its product topology and
+let $R_0$ denote global spin reversal, acting also on probability laws.
+For a finite word $w$ of integers put $s_w=\prod_{i\in w}s_i$, with
+multiplicities. We use the coordinates $\mu\mapsto\mu(s_w)$ on the
+space of laws on $\Sigma$. These coordinates are continuous and
+determine the law, since the indicator of a finite pattern is a product
+of factors $(1\pm s_i)/2$. Compactness of $\Sigma$ gives compact
+metrizability of the space of laws in the weak topology. Thus the
+word coordinates induce that topology, and we may test subsequential
+limits by simultaneous visits to a countable basis of open conditions
+on finitely many coordinates.
+
+Assume first that the disorder is symmetric. Fix such a basis element
+$B$. Let $E$ be the event that $\mu_n\in B$ infinitely often and $E'$
+the corresponding event for $R_0\mu_n$. For any cylinder $D$ of the
+couplings choose a finite set $U$ containing all sites in the words for
+$B$ and both endpoints of every edge defining $D$. Negate every
+coupling with exactly one endpoint in $U$. This preserves the disorder
+law and fixes $D$. Once $U\subseteq I_n$, flipping all spins in $U$
+carries the original finite Gibbs law into the transformed one, with
+the same plus exterior. The identity holds on each exterior cutoff and
+then almost surely in the limit. On the chosen words the flip acts as
+$R_0$. Consequently $\PP(D\cap E)=\PP(D\cap E')$. The two restricted
+measures agree on all events by cylinder determination, so $E$ and $E'$
+agree almost surely. Applying this simultaneously to the countable
+basis shows that the set of subsequential limits is almost surely
+invariant under $R_0$. In particular the two extreme values in
+\eqref{eq:chaos} are opposite.
 
 \subsection{Transferring a discrepancy to a specified site}
-For a finite set $A$ write $s_A=\prod_{j\in A}s_j$. By Section~\ref{sec:weak},
-almost surely some finite odd $A$ satisfies
-$\limsup_n|\mu_n(s_A)|>0$. Indeed minus is the global reversal of plus,
-and every cylinder indicator is a linear combination of spin products.
 
-Fix $i$, an odd $A\ne\{i\}$ and $0<\alpha<1$. Let $E$ be the event
-$\mu_n(s_i)\to0$ and $\limsup_n|\mu_n(s_A)|>\alpha$. We show that
-conditionally on any finite set $F$ of coupling coordinates, its probability
-is bounded away from one by a constant independent of $F$.
-Pair the $k=|A\triangle\{i\}|$ vertices of that symmetric difference.
-Join each pair by two edges through its own remote site, avoiding all sites
-of interest and endpoints of $F$. The resulting set $T$ has $k$ edges
-and odd boundary $\partial T=A\triangle\{i\}$. Choose the sites so far
-away that
+The following argument allows atoms and requires no symmetry.
+Let $E$ be any measurable event of positive probability. Outside a
+finite set of coordinates, the event $E$ contains a rectangle in any
+two distinct unordered edges. More precisely, there are two distinct values at
+each of them and a common choice of all other coordinates such that
+all four resulting configurations belong to $E$.
+
+To see this, let $d$ be the smaller of $\PP(X<0)$ and $\PP(X>0)$.
+It is positive by centering and positive variance. An independent
+draw differs from any prescribed value with probability at least $d$.
+Choose a finite cylinder $D$ such that
+$4\PP(D\mathbin{\triangle}E)<d^2\PP(E)$, using approximation by
+the algebra of finite cylinders. At any two coordinates outside its
+support draw fresh, independent values. With probability at least
+$d^2\PP(E)$ the initial configuration belongs to $E$ and both values
+change. The initial configuration, the two separate replacements and
+the simultaneous replacement all have the original law. With loss of
+probability at most $4\PP(D\mathbin{\triangle}E)$ none lies in the
+symmetric difference. The four configurations agree on $D$, so they
+all belong to $E$ on the remaining event.
+
+Fix a word $w$. Suppose its plus expectation tends to zero at two
+disorders differing only on an edge $uv$, whose values differ by a
+nonzero amount. Eventually this is an internal edge. If
+$a=\beta(J'_{uv}-J_{uv})$, then
 \[
-   \PP\left(\sum_{e\in T}\beta |J_e|\le b\right)\ge\tfrac12,
-        \qquad e^{2b}-1\le\alpha/2,\quad b>0 .
+ \mu'_n(s_w)\big(\cosh a+\sinh a\,\mu_n(s_us_v)\big)
+ =\cosh a\,\mu_n(s_w)+\sinh a\,\mu_n(s_us_vs_w).
 \]
-Here $J_e$ includes the deterministic spatial factor.
+The factor in parentheses is uniformly bounded and $\sinh a\ne0$.
+It follows that $\mu_n(s_us_vs_w)\to0$. This comparison is pointwise
+at fixed exterior fields. For definiteness take each exterior field
+to be the limsup of its two-sided cutoffs, with value zero for a
+nonfinite limsup. An internal edge never affects this version.
 
-Delete $T$ and condition on all other couplings. For large volumes
-restoration reweights by $f(s)=\prod_{e=xy\in T}(1+t_e s_xs_y)$ with
-$t_e=\tanh(\beta J_e)$. If $\limsup_n|\mu_n^0(s_A)|\le\alpha/2$ in
-the deleted model, then on the displayed small
-coupling event the change of expectation is at most $e^{2b}-1$. Thus
-the conditional probability of $E$ is at most $1/2$. Otherwise take a
-subsequential limit $\nu$ of the deleted marginals on the relevant finite
-set with $|\nu(s_A)|>\alpha/2$. The limiting restored magnetization is
-$\nu(s_i f)/\nu(f)$, where
+For any two distinct sites $u,v$, apply the rectangle assertion to the
+event that $\mu_n(s_w)\to0$ but $\mu_n(s_us_vs_w)$ fails to tend to
+zero. If this event has positive probability, take a fresh site $r$
+large enough that the edges $ur,vr$ avoid the finite exceptional set.
+Use the two-value comparison along the $vr$ direction in both rows
+and then along the $ur$ direction. At the initial corner we obtain
+$\mu_n(s_us_rs_vs_rs_w)\to0$, contradicting $s_r^2=1$. The implication
+also holds for $u=v$ and hence holds almost surely for all site pairs
+and words at once.
+
+Vanishing of the mean at any one site would now imply vanishing at
+every site, and then on every odd word by adjoining pairs. Even words
+agree under reversal. This would give agreement of the two exteriors
+on every fixed local test, contrary to Section~\ref{sec:weak} and its
+finite-variance extension. We have proved, almost surely,
 \[
-   \nu(s_i f)=\sum_{S\subseteq T}\nu(s_{\{i\}\triangle\partial S})
-                                        \prod_{e\in S}t_e .
+    \limsup_n|\mu_n(s_i)|>0\qquad\text{for all }i\in\Z.
 \]
-The full coefficient is $\nu(s_A)\ne0$. If $p_*=\sup_x\PP(X=x)<1$, every
-$t_e$ has maximal atom at most $p_*$. A multiaffine polynomial with
-nonzero full coefficient is nonzero with probability at least $(1-p_*)^k$
-on these independent inputs. Induct on $k$ using the slope in the last
-variable, for which a nonzero value excludes all but one possible root.
-The denominator is positive.
+Once $i\in I_n$, $\mu_n(s_i)$ equals the difference of the two exterior
+probabilities of the fixed cylinder $\{s_i=1\}$. Under symmetric
+disorder the preceding subsection gives \eqref{eq:chaos}.
 
-This argument bounds each section of the measurable event, so no joint
-selection of subsequences is needed. Integrating each section first over
-$T$, which avoids $F$, gives
-$\PP(E\mid F)\le1-\min\{1/2,(1-p_*)^k\}$. Letting $F$ increase to all
-coordinates and using martingale convergence gives $\PP(E)=0$. Countably
-many odd sets and rational thresholds prove $\limsup_n|\mu_n(s_i)|>0$
-at all sites almost surely. This last assertion uses no symmetry.
-Section~\ref{sec:limits}.1 now gives \eqref{eq:chaos} for symmetric disorder.
+\head{An anti-concentration bound}
+For comparison, restoring $k$ edges at once introduces products of
+$t_e=\tanh(\beta J_e)$, since each edge contributes a factor proportional
+to $1+t_e s_i s_j$. A multiaffine polynomial of these inputs with
+nonzero coefficient of the full monomial is nonzero with probability
+at least $(1-p_*)^k$, where $p_*=\sup_x\PP(X=x)<1$. Indeed the variables
+are independent and each transformation is injective. For $k=0$ the
+claim is immediate. For $k>0$ the slope in the last variable has
+nonzero full coefficient in the other variables. Induction gives
+probability at least $(1-p_*)^{k-1}$ of a nonzero slope. In that case
+at most one value of the last variable can give a zero.
 
-\subsection{A conditional distribution supported on true limits}
-By tightness take a subsequential weak limit of the joint distributions
-of $(J,\mu_n(J))$ and disintegrate it as $\PP(dJ)\kappa_J(d\mu)$.
-The first marginal is fixed. Thus convergence of bounded continuous
-tests still holds after multiplication by any bounded measurable
-function of $J$, by $L^1(\PP)$ approximation. For an open set $U$ in a
-countable base of $\mathcal M$, let
-$D_{U,N}=\{J:\mu_n(J)\notin U\text{ for all }n\ge N\}$.
-Multiply continuous functions increasing to $\one_U$ by
-$\one_{D_{U,N}}$. The extended convergence gives
-$\int_{D_{U,N}}\kappa_J(U)\,\PP(dJ)=0$. These countably many exclusions
-show that, almost surely, $\kappa_J$ is supported on actual subsequential
-limits of the given sequence.
+\subsection{A conditional distribution on actual limits}
 
-Let $\mathcal A=\{\mu:R_0\mu\ne\mu\}$. The conditional mass
-$a(J)=\kappa_J(\mathcal A)$ is almost surely constant. To prove this,
-independently resample a finite set $F$ of coupling coordinates to obtain
-$J'$. For all sufficiently large $n$,
+Let $\mathcal M$ be the space of probability laws on $\Sigma$. The
+disorder space is a countable product of real lines with fixed marginal
+$\PP$, and $\mathcal M$ is compact. Thus the joint laws of
+$(J,\mu_n(J))$ are tight. Choose a deterministic subsequence giving
+a weak limit and disintegrate it as
 \[
- \mu_n(J')=T_{J,J'}\mu_n(J),\qquad
- T_{J,J'}\mu(ds)\ \propto\
-   \exp\left(\beta\sum_{xy\in F}(J'_{xy}-J_{xy})s_xs_y\right)\mu(ds).
+     \rho(\dd J,\dd\mu)=\PP(\dd J)\,\kappa_J(\dd\mu).
 \]
-This map is continuous, invertible and commutes with spin reversal.
-Include the independent resampled variables in the joint limit. Given
-$J,J'$, the first limiting law has distribution $\kappa_J$ and the second
-$\kappa_{J'}$, by exchanging the old and new coordinates on $F$. Continuity
-preserves the reweighting identity. Hence $a(J)=a(J')$ almost surely.
-The conditional variance given the complement of $F$ is zero, so $a$ is
-independent of the variables in $F$. This holds for every finite $F$ and
-proves constancy. Moreover
+We show the following for \emph{any} such subsequence. Almost surely
+every point of the support of $\kappa_J$ is reached along a further
+subsequence at that same $J$. The conditional Gibbs equations hold
+$\kappa_J$-almost surely. If $\mathcal A=\{\mu:R_0\mu\ne\mu\}$, then
+$\kappa_J(\mathcal A)$ is almost surely a constant $a\ge1/2$.
+For symmetric disorder $\kappa_J$ itself is almost surely invariant
+under spin reversal.
+
+\head{Support}
+Here is a useful observation for any sequence of measurable maps
+$J\mapsto z_n(J)$ into a compact metric space. A joint weak limit
+with fixed first marginal gives full mass to pairs $(J,z)$ for which
+$z$ is a cluster point at $J$ along the chosen subsequence. Indeed, for
+a basic open set $U$ and integer $N$, let $D$ consist of the $J$ for
+which all selected terms after $N$ miss $U$. Cover $D$ by an open
+$O$ with $\PP(O\setminus D)$ arbitrarily small. The joint mass of
+$O\times U$ is eventually at most $\PP(O\setminus D)$. The open-set
+inequality passes this bound to the limit. Thus $D\times U$ has zero
+limiting mass. Use a countable base and all $N$. Applied to $\mu_n$,
+this proves the support assertion since the cluster set is closed.
+
+\head{Resampling}
+Independently draw a second array $\widetilde J$ and exchange the two
+arrays on a finite set $F$ of edges, writing the results as
+$J',\widetilde J'$. Once all endpoints are internal, the new law is
+$T_{J,J'}\mu_n(J)$ where
 \[
-     \E a(J)\ge\E\int\mu(s_0)^2\,\kappa_J(d\mu)\ge1/2 .
+ T_{J,J'}\mu(\dd s)\ \propto\
+    \exp\!\left(\beta\sum_{ij\in F}(J'_{ij}-J_{ij})s_i s_j\right)
+       \mu(\dd s).
 \]
+This map is jointly continuous by the finite number of affected spin
+patterns and positivity of the denominator. Its inverse exchanges
+$J,J'$ and it commutes with $R_0$. Exchange preserves the two-copy
+product law. Consequently the triples
+\[
+ (J,\widetilde J,T_{J,J'}\mu_n(J)),\qquad
+ (J',\widetilde J',\mu_n(J))
+\]
+have the same law for all sufficiently large $n$. The two continuous
+maps of $((J,\mu_n(J)),\widetilde J)$ preserve this identity in the
+joint limit. Conditioning on the first two coordinates and using
+uniqueness of disintegration gives
+\[
+           \kappa_{J'}=(T_{J,J'})_*\kappa_J
+                       \qquad\text{almost surely}.
+\]
+This holds simultaneously for every finite $F$. In particular
+$a(J)=\kappa_J(\mathcal A)$ is unchanged. For any cylinder $D$ depending
+on $F$, exchange gives
+$\E[\one_D(J)a(J)]=\E[\one_D(\widetilde J)a(J)]=\PP(D)\E a(J)$.
+Cylinder determination gives constancy, and continuity of the squared
+spin mean yields
+\[
+ a\ \ge\ \E\int\mu(s_0)^2\,\kappa_J(\dd\mu)\ \ge\ 1/2 .
+\]
+The first inequality holds because this square vanishes on the
+reversal-invariant laws and is at most one.
+
+For symmetric disorder, test the joint law by a bounded continuous
+function of finitely many couplings and word expectations. The flip
+in Section~\ref{sec:limits}.1 fixes those couplings and reverses those
+word expectations for all sufficiently large $n$. The limiting joint
+law therefore agrees with its image under $(J,\mu)\mapsto(J,R_0\mu)$
+on all finite projections, hence everywhere. Uniqueness of
+disintegration proves the asserted symmetry of $\kappa_J$.
+
+\head{Control of the field tails}
+For a site $i$, radius $r$ and tolerance $\epsilon>0$ write
+\[
+ B(i,r,\epsilon)=\left\{s:
+   \sup_{m>r}\left|\sum_{r<|j-i|\le m}\beta J_{ij}s_j\right|>\epsilon
+                      \right\}.
+\]
+The next subsection proves that $\E\mu_n(B(i,r,\epsilon))$ tends to
+zero as $r\to\infty$ uniformly over $n$ with $i\in I_n$. We need
+control at the very same disorder along a subsequence realizing a
+typical limit. To obtain it, mark the good volumes as follows.
+
+Write $e_t=1/(t+1)$ for $t\ge1$. For each integer $k\ge1$ choose
+positive $a_{it}$ with $\sum_{i,t}a_{it}\le1/(k+1)$, then deterministic
+radii $r_{kit}\ge t$ with $\E\mu_n(B(i,r_{kit},e_t))\le e_t a_{it}$
+whenever $i\in I_n$. The $k$th mark of volume $n$ is one if
+\[
+        \mu_n(B(i,r_{kit},e_t))\le e_t
+                  \quad(i\in I_n,\ t\ge1)
+\]
+and zero otherwise. Markov's inequality and the union bound give
+probability at most $1/(k+1)$ for a zero mark.
+
+Adjoin this countable binary sequence to $\mu_n$ and take a further
+joint weak limit. The mark space is compact and each coordinate
+event is clopen, so the limiting marks satisfy the same bounds.
+Almost surely at least one mark is one. The support argument applies to
+these augmented maps. Thus for almost every $(J,\mu)$ under $\rho$ we
+can realize $\mu$ at $J$ along a further subsequence on which some
+fixed mark $k$ is eventually one. For each $i$, each $\epsilon,\delta>0$
+and arbitrarily large $r$, we have along this subsequence
+\[
+   \mu_n(B(i,r,\epsilon))\le\delta \quad\text{eventually}.
+\]
+Indeed take $r=r_{kit}$ with $t$ large enough that
+$e_t\le\min(\epsilon,\delta)$. This is the tail control used below.
 
 \subsection{Convergence of the long-range fields}
+
 Put $H_{ij}=\beta J_{ij}$, $v_{ij}=\E H_{ij}^2$,
 $V_r=\sum_{|j-i|>r}v_{ij}$ and
 $Y_{r,m}=\sum_{r<|j-i|\le m}H_{ij}s_j$. For $i\in I_n$ we have
@@ -906,66 +1138,194 @@ $Y_{r,m}=\sum_{r<|j-i|\le m}H_{ij}s_j$. For $i\in I_n$ we have
  \E\mu_n\!\left(\sup_{m>r}|Y_{r,m}|>\epsilon\right)
      \le V_r/\epsilon^2+\sqrt{V_r/2}.
 \end{equation}
-Delete all these tail edges at $i$ to obtain $\mu_n^0$. The restoring
-exponent is $T=s_iY_{r,\infty}$, almost surely finite for each of the
-finitely many spin configurations in the volume. Jensen gives
-\[
- D_{\rm KL}(\mu_n\Vert\mu_n^0)
-  =\mu_n(T)-\log\mu_n^0(e^T)\le\mu_n(T)-\mu_n^0(T).
-\]
-Here $\E\mu_n^0(T)=0$. For one restored edge its correlation as a function
-of $h=H_{ij}$ is $m(h)=\tanh(b+h)$ with independent bias. Thus
-$\E[H_{ij}m(H_{ij})]=\E[H_{ij}(m(H_{ij})-m(0))]\le v_{ij}$.
-For fixed $n$ the maximum of the tail error over its finite support tends
-to zero in $L^1$, so the mean relative entropy is at most $V_r$. Pinsker's
-inequality and Jensen bound the mean total variation by $\sqrt{V_r/2}$.
-Under the deleted law the tail couplings are independent of the spin
-sample. Kolmogorov's maximal inequality conditional on the spins proves
-\eqref{eq:tail}.
+To prove this, first restrict $m$ to $r<m\le r+M$. Delete only the
+bonds incident to $i$ in that band. The resulting law $P$ is independent
+of the deleted couplings. Indeed one may set their coordinates to zero
+in the finite cutoffs of the log weights and take the limit. The
+difference from the original log weight is eventually the finite sum
+$T=s_iY_{r,r+M}$, with exterior spins fixed at $+1$. Thus the original
+law $Q=\mu_n$ is the tilt of $P$ by $e^T$.
 
-Augment the joint laws by $s\sim\mu_n$. They converge along our subsequence
-to $\PP(dJ)\kappa_J(d\mu)\mu(ds)$, since integration of a bounded continuous
-test over $\mu$ is continuous in $(J,\mu)$ by compactness of $\Sigma$.
-The event in \eqref{eq:tail} is open in $(J,s)$, being a countable union
-of strict finite-sum inequalities. Portmanteau gives the same bound in the
-limit. An oscillation larger than $2\epsilon$ beyond $r$ forces this event.
-Since $V_r\to0$, the field series is almost surely Cauchy simultaneously at
-every site under the limit.
+For each fixed spin configuration under $P$ the band gives independent
+centered increments with total variance at most $V_r$. Stop at the first
+radius where the absolute partial sum exceeds $\epsilon$, or at the end
+if there is no such radius. Both terms at the same radius are included
+together. For each off-diagonal term in the stopped second moment,
+integrate out a coupling of maximal radius in the pair, fixing all
+others. Inclusion of that radius depends only on smaller radii, so
+this integral is zero. The diagonal terms cost at most $V_r$.
+For the indicator $f$ of a crossing, this gives $\E P(f)\le V_r/\epsilon^2$.
+
+To compare the two probabilities let $P_s,Q_s$ be the masses at $s$,
+$R_s=T(s)-\log P(e^T)$ and $\Delta_s=Q_s-P_s$. For every $a>0$,
+\[
+ 2a|\Delta_s|\le a^2(Q_s+P_s)+\Delta_s R_s .
+\]
+Indeed if $Q_s\ge P_s$ then $\Delta_s\le Q_s R_s$ by
+$P_s=Q_s e^{-R_s}$, and completing the square gives the bound.
+Interchange $P_s,Q_s$ and negate $R_s$ for the other case.
+Using $|2f-1|\le1$ and summing gives
+\[
+ 4a\big(Q(f)-P(f)\big)\le 2a^2+Q(T)-P(T).
+\]
+The event may depend on the band variables. We have $\E P(T)=0$.
+For each restored edge write $m(h)=Q(s_i s_j)$ as a function of
+$h=H_{ij}$ at fixed other couplings. Differentiation gives
+$m'=1-m^2$, so $\E[H_{ij}(m(H_{ij})-m(0))]\le v_{ij}$.
+Centering removes $m(0)$, whence $\E Q(T)\le V_r$. Take
+$a=\sqrt{V_r/2}$ and send $M\to\infty$ by bounded convergence.
+This proves \eqref{eq:tail}.
+
+The same bound holds after replacing the left side of
+\eqref{eq:tail} by $\int\mu(B(i,r,\epsilon))\,\rho(\dd J,\dd\mu)$.
+Indeed the event is open in $(J,s)$, being a union of strict finite-sum
+inequalities. The map $(J,\mu)\mapsto\delta_J\otimes\mu$ is weakly
+continuous. Approximate the open indicator from below by bounded
+continuous functions, pass to the joint limit at fixed approximation,
+then use monotone convergence.
+
+For almost every pair $(J,\mu)$ use the realizing subsequence above.
+At fixed $J$ the event $B(i,r,\epsilon)$ is open in the spin space.
+The subsequence bound therefore gives
+$\mu(B(i,r,\epsilon))\le\delta$ at the chosen radii. Failure of the
+Cauchy criterion with oscillations exceeding $2\epsilon$ arbitrarily
+far out implies membership in every such event. Let $\delta$ decrease
+to zero and use countably many tolerances and sites. The fields
+$h_i(s)=\sum_{j\ne i}H_{ij}s_j$ converge in distance order
+$\mu$-almost surely at every site.
 
 \subsection{Passing the conditional equations to the limit}
-For finite $\Lambda$ define $\gamma_\Lambda$ on $u\in\spn^\Lambda$ by
-weights
-\[
-  \exp\left(\sum_{\{i,j\}\subseteq\Lambda}H_{ij}u_i u_j+
-            \sum_{i\in\Lambda}u_i\sum_{j\notin\Lambda}H_{ij}s_j\right).
-\]
-Internal pairs are unordered and distinct. Sum each exterior field in
-increasing distance and define the kernel arbitrarily on the exceptional
-set of divergence. Truncation at distance $r$ gives a continuous cylinder
-kernel. For $r$ larger than the diameter, if every omitted field is at most
-$\epsilon$ in absolute value, truncation changes the conditional expectation
-of $f(s_\Lambda)$ by at most $\|f\|_\infty(e^{2|\Lambda|\epsilon}-1)$.
-By \eqref{eq:tail} this error tends to zero in mean, uniformly for volumes
-containing $\Lambda$ and also in the joint limit.
 
-For any exterior cylinder function $g$ and bounded continuous $\Phi$,
+Let $\tau_i$ flip only spin $i$ and set $c_i(s)=(1+e^{2s_i h_i(s)})^{-1}$.
+Use the limsup of the distance cutoffs, again setting nonfinite
+values to zero.
+For a spin configuration extended by the positive exterior, $h_i$
+agrees almost surely with the internal sum plus the exterior field
+multiplied by $\beta$. For a fixed interval, changing equal cutoffs
+on the two exterior rays to a common distance cutoff shifts each
+endpoint by a fixed number of terms. These terms tend to zero almost
+surely by summability of their second moments. Thus for all $n$
+with $i\in I_n$ the direct ratio of the two spin weights gives
 \[
-  \E\big[\Phi(J,\mu_n)\,\mu_n\big(g(f-\gamma_\Lambda f)\big)\big]=0
+ \mu_n(f c_i)=\mu_n\big((f\circ\tau_i)c_i\big)
 \]
-for all large $n$. First truncate, then pass to the joint limit and remove
-the truncation. Varying $\Phi$ gives $\mu(g f)=\mu(g\,\gamma_\Lambda f)$
-for almost every $(J,\mu)$. Countably many pattern indicators and regions
-suffice to give the conditional Gibbs equations. Thus for almost every $J$,
-$\kappa_J$ puts positive mass on asymmetric laws and full mass on
-subsequential limits obeying these equations. Reversal preserves the
-equations. Under symmetric disorder it also preserves the limit set.
-This proves Theorem~\ref{th:subseq}. \hfill$\square$
+for all continuous $f$. The rate truncated at radius $r$ is continuous.
+Outside $B(i,r,\epsilon)$ the limsup is within $\epsilon$ of the
+truncated field, so the rate differs from $c_i$ by at most $2\epsilon$
+by the Lipschitz bound for the logistic function. Choose the radius
+above with $\delta=\epsilon$. The error on either side after truncation
+is at most $3\epsilon\|f\|_\infty$, eventually along the subsequence
+and also for $\mu$. Pass to the weak limit with fixed truncation
+and then let $\epsilon$ tend to zero.
+
+\head{From one site to a finite region}
+The limiting identity says that the finite measure $c_i\mu$ is invariant
+under $\tau_i$, since continuous tests determine measures on the compact
+spin space.
+
+For finite $\Lambda$ let $K_u(s)$ be the normalized weight
+\[
+  K_u(s)\ \propto\
+   \exp\left(\sum_{\substack{i,j\in\Lambda\\ i<j}}H_{ij}u_i u_j
+      +\sum_{i\in\Lambda}u_i\sum_{j\notin\Lambda}H_{ij}s_j\right),
+       \qquad u\in\spn^\Lambda .
+\]
+Sum in increasing distance, using a measurable function of the exterior
+on the exceptional set of divergence. Each $K_u$ is strictly positive.
+Beyond the diameter the exterior truncation equals the full truncation
+minus the internal field. Thus on the set of convergence, for
+$w=s_\Lambda$ and $i\in\Lambda$,
+\[
+   \frac{K_{\tau_i w}(s)}{K_w(s)}
+      =e^{-2s_i h_i(s)}=\frac{c_i(s)}{c_i(\tau_i s)} .
+\]
+
+Let $g$ be any nonnegative exterior measurable test. Integrate
+$\one_{\{s_\Lambda=w\}}g(s)/(K_w(s)c_i(s))$ against the invariant
+measure $c_i\mu$. The ratio identity shows that
+$\int_{\{s_\Lambda=w\}} g/K_w\,\dd\mu$ is unchanged by a one-bit
+change of $w$, hence is the same for every pattern. For two patterns
+$u,v$, apply this equality to $g K_u K_v$ to get
+\[
+  \int_{\{s_\Lambda=u\}}g K_v\,\dd\mu
+      =\int_{\{s_\Lambda=v\}}g K_u\,\dd\mu .
+\]
+The intermediate integrals are allowed to be infinite. After cancellation
+both sides are finite for integrable $g$, and the equality extends to
+signed integrable tests. Summing over $v$ gives
+$\mu(g\one_{\{s_\Lambda=u\}})=\mu(g K_u)$, the conditional Gibbs
+equations. On the full-measure set of field convergence, spin reversal
+negates the fields and preserves the rates. It commutes with each
+flip and therefore preserves these equations.
+
+Thus, for almost every $J$, the conditional law $\kappa_J$ gives full
+mass to actual limits satisfying all these equations. Since it gives
+mass at least $1/2$ to asymmetric states, we may choose such a limit
+with $\mu\ne R_0\mu$. For symmetric disorder the first part of this
+section puts its reversal in the limit set for the same plus exterior.
+This completes
+Theorem~\ref{th:subseq}. \hfill$\square$
 
 The summation convention matters for long-range models
 \cite{Read,Read22}. We make no assertion of purity, of a particular
 empirical frequency or of the Gibbs property of every subsequential
 limit. The oscillation assertion uses the selected intervals.
 
+
+\subsection{One-site means in the conditional distribution}
+
+\begin{corollary}[Site means of asymmetric states]\label{cor:sites}
+Fix any joint limit from Section~\ref{sec:limits}.3. For almost every
+$J$, for $\kappa_J$-almost every $\mu$, simultaneously at all sites,
+\[
+         \mu(s_i)\ne0\quad\Longleftrightarrow\quad R_0\mu\ne\mu .
+\]
+On the same full-measure set of disorders,
+$\kappa_J\{\mu:\mu(s_i)\ne0\}=a\ge1/2$ for every $i$.
+For symmetric disorder, $\kappa_J\{\mu:\mu(s_i)>0\}$ and
+$\kappa_J\{\mu:\mu(s_i)<0\}$ both equal $a/2$.
+\end{corollary}
+
+\begin{proof}
+Sample $(J,\mu)$ from $\rho$ together with an independent copy of the
+disorder. Write $\mathbb Q=\rho\otimes\PP$ for this law.
+Fix distinct sites $u,v$ and a word $w$. We show that the event
+\[
+   E=\{\mu(s_w)=0,\ \mu(s_us_vs_w)\ne0\}
+\]
+has probability zero. Take $r>\max(u,v)$ and use the fresh couplings
+to resample the edges $ur,vr$ separately and together. Write $\mu'_r$
+for any one of the three reweighted states. By the exchange identity
+in Section~\ref{sec:limits}.3 it has the same marginal law as $\mu$.
+
+As $r\to\infty$, both changes of interaction tend to zero almost surely,
+by summability of their second moments. The reweighting factors converge
+uniformly in the spin configuration to one. Thus $Y_r=\mu'_r(s_w)$
+tends to $Y=\mu(s_w)$ almost surely. Equality of the marginal laws gives
+\[
+     \mathbb Q(Y=0,\ Y_r\ne0)=\mathbb Q(Y\ne0,\ Y_r=0)\longrightarrow0,
+\]
+by bounded convergence on the right. This argument works even when the
+law of $Y$ has an atom at zero.
+
+If $E$ had positive probability, its intersection with the event that
+both fresh values differ from the old ones would have probability at
+least $d^2\rho(E)>0$ with $d$ from Section~\ref{sec:limits}.2. For large
+$r$ the sum of the three probabilities of losing a zero is below this
+bound. We can thus find a realization in the intersection at which the
+word mean is zero at all four corners. The one-edge formula of
+Section~\ref{sec:limits}.2 applies to each reweighted probability law.
+Comparing along $vr$ in both rows gives zero mean for $s_vs_rs_w$ at
+both starting corners. Comparing these along $ur$ gives zero mean for
+$s_us_rs_vs_rs_w=s_us_vs_w$, a contradiction.
+
+Take the common full-measure event for the countably many words and
+pairs. A zero mean at a single site forces all odd word means to vanish,
+as in Section~\ref{sec:limits}.2. The word coordinates then give
+$R_0\mu=\mu$. The converse follows by reversal. Disintegrate this
+almost sure assertion and use invariance of $\kappa_J$ under reversal
+in the symmetric case to split the nonzero mass equally.
+\end{proof}
 
 \section{Scope of the results}\label{sec:scope}
 The two tests distinguish high and low temperatures without a monotonicity
@@ -990,52 +1350,100 @@ for individual tail probabilities. Its direct integral is weaker for the
 first moment than \eqref{eq:positive}.
 
 \begin{proof}
-Let $p(h)=\nu_h^{\otimes2}\{u\cdot w\le-\alpha\}$. If the event has zero
-prior mass the claim is immediate. Otherwise $X(h)=-\log p(h)$ is finite
-and $4$-Lipschitz, since its gradient is a difference of two means of
-$u+w$. For every center $b$ and $\lambda>0$, Lemma~\ref{lem:pair} gives
+First suppose that the prior has finite support. For a deterministic
+field $x$, put
 \[
-   \E X(b+\lambda G)\ge a\alpha-12a^2/\lambda
-                        =\alpha^2\lambda/48
-             \quad\text{at }a=\alpha\lambda/24 .
+ P(x)=\int \exp\{-v(q+\alpha)_+\}\,
+             \nu_{vx}(du)\nu_{vx}(dw),\qquad
+ g(x)=-\frac{\log P(x)}{4v},\qquad q=u\cdot w .
 \]
-Indeed the log moment at each field is at least $a\alpha-X$.
+The integrand majorizes $\one_{\{q\le-\alpha\}}$ and lies in
+$[e^{-2v},1]$. Thus $0\le g\le1$. Differentiating the two log
+partition functions shows that $d(x)=\nabla g(x)$ is one quarter of
+the difference of two means of $u+w$, under the original tilted
+product and under its reweighting by the integrand. In particular
+$\|d(x)\|\le1$.
 
-Write $T=v^2$, $r=T-t$ and, for $0\le t<T$,
+Let $X,G$ be independent standard Gaussian vectors. For $0\le r<1$
+write $s=\sqrt{1-r^2}$, $Y=rX+sG$ and
 \[
- M(t,x)=\E X(x+\sqrt r G),\qquad
- Z(t,x)=M(t,x)/(4\sqrt r),\qquad c=\alpha^2/192 .
+ Z(r,X)=\frac{\E_G g(Y)}s,\qquad c=\frac{\alpha^2}{192}.
 \]
-Then $Z\ge c$ and $\|\nabla M\|\le4$. With
-$\mathcal L=\partial_t+\frac12\Delta$ the heat equation gives
-$\mathcal L M=0$ and $\mathcal L Z=Z/(2r)$. Convolution is smooth for
-$r>0$ and the needed derivatives have at most polynomial growth on compact
-time intervals inside $[0,T)$, since $X$ grows at most linearly.
+Here $\E_G$ holds $X$ fixed. Set $\lambda=vs$ and
+$b=\alpha\lambda/24$. Since $0\le b\le v$,
+$\exp\{-v(q+\alpha)_+\}\le e^{-b\alpha}e^{-bq}$.
+Absorb the field $vrX$ into the prior and apply
+Lemma~\ref{lem:pair} to the independent field $\lambda G$. This gives
+\[
+ 4vs Z(r,X)=-\E_G\log P(Y)
+ \ge b\alpha-\frac{12b^2}{\lambda}
+ =\frac{\alpha^2\lambda}{48},
+ \qquad Z(r,X)\ge c .
+\]
 
-Let $f(z)=\pi/2-\arctan(z/2)$ and $H(t)=\E f(Z(t,\sqrt t G))$.
-Differentiation of the Gaussian expectation gives
+Use the rational function
 \[
- rH'(t)=\E\left[\tfrac12 Z f'(Z)+
-                  \tfrac12 r\|\nabla Z\|^2 f''(Z)\right].
+ f(z)=\frac{3z+18}{z^2+6z+18},\qquad H(r)=\E f(Z(r,X)).
 \]
-Since $r\|\nabla Z\|^2\le1$, use for $z\ge c$ and $0\le d\le1$ the bound
+For $0<r<1$ write $Z=Z(r,X)$ and $D=\E_G d(Y)$. Direct
+differentiation gives
 \[
- \tfrac12 z f'(z)+\tfrac12 d f''(z)
-     =-\frac z{4+z^2}+\frac{2dz}{(4+z^2)^2}
-     \le -\frac{z}{2(4+z^2)}\le-\frac c{20} f(z).
+ \nabla_X Z=\frac r s D,\qquad
+ \partial_r Z=\frac{rZ}{s^2}+
+       \frac{1}{s^3}\E_G[d(Y)\cdot(X-rY)] .
 \]
-For $c\le z\le1$ use $f\le2$, and for $z\ge1$ use $f(z)=\arctan(2/z)\le2/z$.
-Integration from zero gives $H(t)\le(\pi/2)((T-t)/T)^{c/20}$.
+These differentiations, including that of $H$, are valid under the
+integral. On compact subintervals of $[0,1)$, the factors $1/s$ are
+bounded, $g$ and $d$ are bounded, and the velocity of $Y$ is bounded by
+a constant times $\|X\|+\|G\|$. In particular $H$ is continuous at zero.
+Conditionally on $Y$, the vector $X$ is Gaussian with mean $rY$ and
+covariance $s^2 I$. Integrating by parts in $X$ at fixed $Y$ gives
+\[
+ \E[f'(Z)d(Y)\cdot(X-rY)]
+ =rs\,\E[f''(Z)d(Y)\cdot D].
+\]
+It follows that
+\[
+ H'(r)=\frac r{s^2}\E\big[Z f'(Z)+f''(Z)d(Y)\cdot D\big].
+\]
+For $z\ge0$ the function $f$ satisfies $3/(z+3)\le f(z)\le1$.
+Writing $h=z^2+6z+18$, we have
+\[
+ f'(z)=-\frac{3(z^2+12z+18)}{h^2},\qquad
+ f''(z)=\frac{6z(z^2+18z+54)}{h^3}.
+\]
+Thus $0\le3 f''(z)\le-zf'(z)$ and $-(z+6)f'(z)\ge f(z)$.
+For $z\ge c$, since $0<c\le1/2$,
+\[
+ zf'(z)+f''(z)\le-\frac{2z}{3(z+6)}f(z)\le-\frac c{10}f(z).
+\]
+As $d(Y)\cdot D\le1$, the function $H(r)s^{-c/10}$ is nonincreasing.
+Consequently $H(r)\le s^{c/10}$.
 
-Set $t=T-1$ and $z=Z(t,x)$. Then $\E X(x+G)=4z$ and Gaussian
-Poincar\'e gives $\var X(x+G)\le16$. Split at $X=2z$ and apply Chebyshev
-to get
+Choose $r$ so that $s=1/v$. With $X$ fixed, the function
+$L(G)=4v g(Y)$ has mean $4Z$ and gradient of norm at most $4$.
+Hence $\E_G|L-4Z|\le8$. Indeed, compare $L(G)$ with $L(G')$ for an
+independent copy $G'$ and integrate along the quarter rotation
+$G\cos t+G'\sin t$. Its velocity is an independent standard Gaussian
+at each $t$, so the expected absolute derivative is at most $4$ by
+Cauchy--Schwarz. The bound follows from Jensen and $4\pi/2\le8$.
+For $Z\ge1$ we have
 \[
-   \E p(x+G)\le\min\{1,4/z^2+e^{-2z}\}\le10 f(z).
+ e^{-L}\le\frac{1+|L-4Z|}{Z}
 \]
-Here $f(z)\ge\pi/4$ for $z\le2$ and $f(z)\ge1/z$ for $z\ge2$.
-Average over $x=\sqrt t\,G'$ with $G'$ an independent standard Gaussian.
-The bound on $H$ gives \eqref{eq:fixed}.
+by splitting at $L=Z$. Thus $\E_G P(Y)\le9/Z\le20 f(Z)$.
+For $Z\le1$ the same final bound follows from $P\le1$.
+Averaging in $X$ and using that $Y$ is standard Gaussian yields
+$\E P(Y)\le20 v^{-\alpha^2/1920}$.
+
+For an arbitrary prior, approximate the spin by simple maps taking
+values in the closed unit ball and converging almost surely. The
+integrand defining $P$ is continuous in the two spins. At each fixed
+field the numerator and denominator converge by bounded convergence,
+and the limiting denominator is positive. Another application of
+bounded convergence, now using $0\le P\le1$, gives the same bound
+for the general prior. The initial majorization includes equality
+at the threshold.
 \end{proof}
 
 \section{A limitation of arbitrary prior weights}\label{app:code}
@@ -1045,42 +1453,64 @@ Theorem~\ref{th:order} precludes a uniform assertion that
 $\PP(|q|<1/2)\to0$ as $L\to\infty$. Here is a construction for either
 metric. It leaves the question for the constant prior untouched.
 
-Draw $M=\lfloor e^{L/100}\rfloor$ independent uniform spin patterns. For two
-indices their pointwise products $z_i$ are independent fair signs. The
-$L-1$ products $z_i z_{i+1}$ on the open path are also independent fair
-signs, as together with $z_1$ they determine the entire pattern. By Hoeffding,
-the chance that $|q|\ge1/2$ is at most $2e^{-L/8}$, and that fewer than
-$(L-1)/4$ path products are negative is at most $e^{-(L-1)/8}$. A union
-bound gives a deterministic code with neither violation for any pair of
-distinct indices, for all sufficiently large $L$. Use the uniform prior on
-these codewords.
+We construct one family of codes for both metrics and every $\sigma>1/2$.
+Let $L\ge128$, $M=\lfloor e^{L/100}\rfloor$ and $m=\lfloor L/128\rfloor$.
+We use both the uniform prior on $M$ words and the uniform prior on
+those words together with their global reversals.
 
-Write $X_s=\sum_{i<j}d(i,j)^{-\sigma}g_{ij}s_i s_j$,
-$V=\E X_s^2\le C_\sigma L$ and $C(s,t)=\E X_s X_t$. From the path edges,
-$\E(X_s-X_t)^2\ge L-1$ for distinct codewords. Consequently
-$\E\max_s X_s\ge c L$. To verify the comparison, take independent
-$Y_s\sim N(0,(L-1)/2)$ independent of $X$ and interpolate
-$\sqrt r X+\sqrt{1-r}Y$ in $a^{-1}\log\sum_s e^{a x_s}$.
-The derivative of the expectation by Gaussian integration by parts is
+\head{Two separations}
+For $b\in\spn^{V_L}$ set $T(b)=(b_1,b_1b_2,\ldots,b_{L-1}b_L)$.
+This is a permutation of the cube, since the first spin and the
+successive products determine every spin. Choose patterns $b^1,\ldots,b^M$
+such that for $i\ne j$ both
 \[
- \frac a4\,\E\sum_{s,t}p_s p_t
-         \left(\E(X_s-X_t)^2-\E(Y_s-Y_t)^2\right)\ge0 ,
+ |b^i\cdot b^j|<L/4,\qquad |T(b^i)\cdot T(b^j)|<L/4 .
 \]
-where $p_s$ are the interpolated normalized weights. Let $a\to\infty$.
-The independent maximum has expectation at least $c L$ by integrating a
-standard normal density from $\sqrt{\log M}$ to $\sqrt{\log M}+1$.
-The chance of at least one exceedance tends to one, and the expected
-negative part of the maximum is $O(\sqrt L)$.
+Indeed for a uniform pattern $B$ and fixed $b$, the bound
+$\cosh t\le e^{t^2/2}$ at $t=\pm1/4$ gives
+$\PP(|b\cdot B|\ge L/4)\le2e^{-L/32}$. The same bound holds after
+applying $T$. We can choose the patterns successively since
+$4M e^{-L/32}<1$.
 
-The Gibbs entropy is at most $\log M$, so
-$\E\ang{X_s}\ge\E\max_s X_s-\beta^{-1}\log M\ge c L/2$ for all sufficiently
-large $\beta$. Integration by parts gives
+Since $2^m\le M$, label the patterns by a surjection
+$x:\{1,\ldots,M\}\to\spn^m$ and fix a right inverse before sampling.
+Form $s^i$ by replacing sites $2r-1,2r$ of $b^i$ by $1,x_r(i)$ for
+$1\le r\le m$. At most $2m$ entries change in the original pattern
+and at most $2m+1$ entries in its path transform. The two inner
+products thus change by at most $4m+2$. Their absolute values are
+now less than $L/3$. In particular different indices give $|q|<1/2$
+with either choice of signs, so all $2M$ signed words are distinct.
+Two representatives differ in more than $L/3-1\ge(L-1)/4$ path
+products, allowing for the first entry of the transform.
+
+\head{Energy and entropy}
+Write $X_s=\sum_{i<j}d(i,j)^{-\sigma}g_{ij}s_i s_j$ and
+$a=\E|g_{12}|$. The path edges alone give
+$\E(X_{s^i}-X_{s^j})^2\ge L-1$ for distinct indices. To bound the
+maximum directly, use the fixed right inverse to choose the word
+with labels given by the signs of $g_{2r-1,2r}$, choosing $+1$ at zero.
+These $m$ bonds have
+length one and all other couplings are independent of the chosen word.
+Thus $\E\max_i X_{s^i}\ge ma\ge aL/256$.
+
+Reversal leaves every energy unchanged. The two priors give the
+same Gibbs probabilities on indices since doubling multiplies both
+numerator and denominator by two. The entropy of the index is at
+most $\log M$, so
 \[
- \E\ang{X_s}=\beta\,\E\ang{V-C(s,t)}
-       \le2\beta V\,\PP(s\ne t).
+  \E\ang{X_s}\ge \E\max_i X_{s^i}-(\log M)/\beta\ge aL/512
+  \qquad(\beta\ge512/a).
 \]
-Thus $\PP(|q|<1/2)\ge c_\sigma/\beta$. Including the reversal of each
-codeword preserves the argument on indices modulo reversal.
+Gaussian integration by parts yields
+\[
+  \E\ang{X_s}
+    =\beta\sum_{i<j}d(i,j)^{-2\sigma}\E\ang{1-s_i s_j t_i t_j}
+    \le 2\beta L C_\sigma\,\PP(|q|<1/2),
+\]
+where $C_\sigma=2(1+\sum_{r\ge1}r^{-2\sigma})$. Indeed each summand
+inside the brackets vanishes when the indices agree, and there are at
+most two sites at each positive distance from a given site. Thus the
+probability is at least $a/(1024 C_\sigma\beta)$ for every $L\ge128$.
 
 \begin{thebibliography}{10}
 \small
