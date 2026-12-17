@@ -46,12 +46,14 @@ run_cmd do
 
 # The spin-glass release also checks definitions, local ownership and the
 # declaration kind of every selected result before printing its type.
-SPIN_AUDIT = """
+SPIN_REPLAY = ("proofs/SpinGlassReplay.lean", "b054046266cce7cb5a6489fb70b85ce35962793e")
+SPIN_AUDIT = r"""
 open Lean in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let wanted : Array Name := #[EXTRA_MODULES]
+  let keep := wanted.foldl (fun (s : NameSet) n => s.insert n) {}
   let endpoints : Array Name := #[SPIN_ENDPOINTS]
   if wanted.isEmpty || endpoints.isEmpty then throwError "Empty audit plan"
   for mod in wanted do
@@ -61,10 +63,11 @@ run_cmd do
     let some info := env.find? name | throwError "Unknown endpoint {name}"
     let some idx := env.getModuleIdxFor? name | throwError "Unknown origin of {name}"
     let mod := env.header.moduleNames[idx]!
-    unless wanted.contains mod do
+    unless keep.contains mod do
       throwError "Endpoint {name} belongs to unplanned module {mod}"
     unless info.isTheorem do
       throwError "Endpoint {name} in {mod} is not a theorem declaration"
+  let mut rows : Array String := #[]
   let mut constants : Nat := 0
   let mut theorems : Nat := 0
   let mut mods : NameSet := {}
@@ -73,9 +76,10 @@ run_cmd do
   for (name, info) in env.constants do
     let some idx := env.getModuleIdxFor? name | continue
     let mod := env.header.moduleNames[idx]!
-    unless wanted.contains mod do continue
+    unless keep.contains mod do continue
     mods := mods.insert mod
     constants := constants + 1
+    rows := rows.push ((if info.isTheorem then "T" else "C") ++ "\t" ++ toString name ++ "\n")
     if info.isUnsafe || info.isPartial || info.isAxiom then
       throwError "Unsafe, partial or axiomatic declaration {name} in {mod}"
     match info with
@@ -89,6 +93,7 @@ run_cmd do
         throwError "{name} in {mod} depends on {ax}"
       seen := seen.insert ax
   if theorems == 0 then throwError "No project theorems found"
+  IO.FS.writeFile "AuditNames.tsv" (String.join rows.toList)
   logInfo m!"Checked {constants} constants from {mods.toArray.size} modules. Axioms {seen.toArray}."
   logInfo m!"Checked {theorems} theorems from {theoremMods.toArray.size} modules and {endpoints.size} named endpoints."
   logInfo m!"No declarations in {wanted.filter (fun m => !mods.contains m)}."
@@ -158,192 +163,192 @@ LANES = {
     "spin-glass": [
         "SpinGlass",
         [
-            "SpinChain.low_temperature",
-            "SpinChain.two_regimes",
-            "SpinChain.expect_energy",
-            "SpinChain.high_temperature",
-            "SpinChain.order",
-            "SpinChain.order_all",
-            "SpinChain.order_independent",
-            "SignedProof.signed",
-            "LocalField.positive",
-            "InfiniteExterior.all_exteriors_ae",
+            "GaussianOrder.theorem_one",
             "BoundaryTail.nonmerging",
-            "OriginSection.fixed_site",
-            "ChainBoundary.prob",
-            "FiniteField.std_prob",
-            "GaussianMeasure.probability",
-            "GaussianPairLaw.centered_prob",
-            "GaussianPairLaw.law_prob",
-            "GaussianPairLaw.triple_prob",
-            "FVOrder.theorem_four",
-            "HEA.limits",
-            "FVTerminal.Triangle.obstruction",
             "BorelTilt.signed_full",
             "BorelTilt.positive_full",
-            "FVChaos.oscillation",
+            "HEA.limits",
             "HEA.high_temperature",
-            "FVOrder.separation",
-            "FVGibbs.reversal",
-            "PowerTilt.power_full",
-            "PowerTilt.power",
-            "PriorCode.appendix",
-            "FVTail.maximal",
-            "GaussianOrder.theorem_one",
-            "FVGibbs.theorem_five",
+            "FVOrder.theorem_four",
+            "Disorder.finite_variance",
+            "FVExterior.weak_uniqueness",
             "FVGibbs.gaussian",
-            "FVGibbs.Gibbs.exterior",
+            "FVGibbs.theorem_five",
+            "FVGibbs.threshold",
+            "FVGibbs.Metastate.threshold",
+            "FVGibbs.Metastate.Sites.threshold",
+            "PowerTilt.power_full",
+            "LegacyCode.appendix",
+            "PriorCode.appendix",
+            "BorelTilt.pair_limit",
+            "ChainBoundary.prob",
+            "FVChaos.oscillation",
+            "FVCompare.crossing",
+            "FVCompare.crossing_of_shrink",
+            "FVCompare.finite_second",
+            "FVConditional.dilation",
+            "FVConditional.rectangle",
+            "FVConditional.release",
+            "FVExterior.magnetization_large",
+            "FVExterior.negative_limit",
+            "FVFlexible.estimate",
+            "FVFlexible.power",
+            "FVFlexible.power_cap",
             "FVGibbs.DLR.integral",
-            "FVRate.joint_independent",
-            "FVTail.maximal_tail",
-            "SharpHot.graph",
-            "SharpHot.susceptibility",
-            "SharpHot.chain",
-            "Transitive.uniform",
-            "FVGibbs.on_exhaustion",
-            "FVGibbs.single_cylinders",
+            "FVGibbs.Gibbs.exterior",
+            "FVGibbs.Metastate.Result.asymmetric",
+            "FVGibbs.Metastate.Sites.all_sites",
+            "FVGibbs.Metastate.Sites.pair_transfer",
+            "FVGibbs.Metastate.Sites.statistics",
+            "FVGibbs.Metastate.T_compose",
+            "FVGibbs.Metastate.T_inverse",
+            "FVGibbs.Metastate.T_plus_eventually",
+            "FVGibbs.Metastate.T_reverse",
+            "FVGibbs.Metastate.act",
+            "FVGibbs.Metastate.conditional_gibbs",
+            "FVGibbs.Metastate.conditional_reversal",
+            "FVGibbs.Metastate.continuous_T",
+            "FVGibbs.Metastate.covariance",
+            "FVGibbs.Metastate.covariance_mass",
+            "FVGibbs.Metastate.exchange_limit",
+            "FVGibbs.Metastate.exchange_preserving",
+            "FVGibbs.Metastate.gaussian_threshold",
+            "FVGibbs.Metastate.integral_T",
+            "FVGibbs.Metastate.integral_code",
+            "FVGibbs.Metastate.joint_limit",
+            "FVGibbs.Metastate.joint_reversal",
+            "FVGibbs.Metastate.mass_lower",
+            "FVGibbs.Metastate.maximal_tail",
+            "FVGibbs.Metastate.on_witness",
+            "FVGibbs.Metastate.properties",
+            "FVGibbs.Metastate.support_cluster",
+            "FVGibbs.conditional",
             "FVGibbs.finite_balance",
-            "FVGibbs.limit_balance",
             "FVGibbs.gibbs_of_balance",
-            "FVGibbs.reverse_gibbs",
+            "FVGibbs.limit_balance",
+            "FVGibbs.on_exhaustion",
+            "FVGibbs.oscillation_integrals",
             "FVGibbs.real_minus",
-            "Transitive.cycle",
-            "Transitive.tree",
-            "QuantitativeTilt.threshold",
-            "QuantitativeTilt.rate",
-            "QuantitativeTilt.centered",
-            "QuantitativeTilt.change_of_scale",
-            "QuantitativeTilt.local_estimate",
-            "QuantitativeSigned.signs",
-            "QuantitativeSigned.differentiate",
-            "QuantitativeSigned.translate",
-            "QuantitativeSigned.shift",
-            "QuantitativeSigned.ibp",
-            "QuantitativeSigned.weighted",
-            "QuantitativeSigned.negative_part",
-            "QuantitativeSigned.residual_comparison",
-            "QuantitativeSigned.differential",
-            "QuantitativeTilt.soft_max",
-            "QuantitativePairs.susceptibility_independent",
-            "QuantitativeChain.tensor_q",
-            "QuantitativeChain.tensor_unit",
-            "QuantitativeChain.cross_independent",
-            "QuantitativeChain.summable",
-            "QuantitativeChain.independent",
-            "QuantitativeChain.majorant",
-            "QuantitativeChainLoss.lengths",
-            "QuantitativeChainLoss.loss_pointwise",
-            "QuantitativeChainLoss.lossbound_independent",
-            "QuantitativeChainLoss.stable",
-            "QuantitativeChainLoss.internal",
-            "QuantitativeChainLoss.no_duplicates",
-            "QuantitativeChainLoss.telescope",
-            "QuantitativeChainLoss.sum_intervals",
-            "QuantitativeChainLoss.path_average",
-            "SharpHot.conditional_zero",
-            "SharpHot.edge_slope",
-            "SharpHot.individual",
-            "SharpHot.chain_susceptibility",
+            "FVGibbs.reversal",
+            "FVGibbs.reverse_gibbs",
+            "FVGibbs.single_cylinders",
+            "FVOrder.nonempty_values",
+            "FVOrder.separation",
+            "FVRank.covariance",
+            "FVRank.finite_bias",
+            "FVRank.lower",
+            "FVRate.joint_independent",
+            "FVRate.terminal_independent",
+            "FVRateLoss.large",
+            "FVRateLoss.rate",
+            "FVRateLoss.rectangle",
+            "FVTail.maximal",
+            "FVTail.maximal_tail",
+            "FVTerminal.Triangle.obstruction",
+            "FVTerminal.Triangle.probability",
+            "FVTerminal.Triangle.ties",
+            "FVTerminal.atomless",
+            "FVTerminal.concentration_bound",
+            "FVTerminal.concentration_sqrt",
+            "FVTerminal.edge_concentration",
+            "FVTerminal.terminal",
+            "FVTerminal.terminal_sq",
+            "FiniteField.std_prob",
+            "GaussianGap.all_lengths",
             "GaussianGap.magnetic_identity",
             "GaussianGap.negative",
             "GaussianGap.quantitative",
             "GaussianGap.uniform",
-            "GaussianGap.all_lengths",
+            "GaussianMeasure.probability",
+            "GaussianOrder.nonempty_values",
+            "GaussianPairLaw.centered_prob",
+            "GaussianPairLaw.law_prob",
+            "GaussianPairLaw.triple_prob",
             "HEA.reduction",
-            "QuantitativeHEA.series_bound",
-            "QuantitativeHEA.loss_bound",
-            "QuantitativeHEA.geometric",
-            "QuantitativeHEA.variance",
-            "QuantitativeHEA.high_temperature",
-            "QuantitativeHEA.descendant_average",
-            "FVCompare.finite_second",
-            "FVCompare.crossing_of_shrink",
-            "FVCompare.crossing",
-            "FVRateLoss.rectangle",
-            "FVRateLoss.large",
-            "FVRateLoss.rate",
-            "FVRate.terminal_independent",
-            "FVTerminal.concentration_bound",
-            "FVTerminal.concentration_sqrt",
-            "FVTerminal.edge_concentration",
-            "FVTerminal.Triangle.ties",
-            "FVTerminal.Triangle.probability",
-            "FVExterior.negative_limit",
-            "FVExterior.magnetization_large",
-            "FVExterior.weak_uniqueness",
-            "FVGibbs.conditional",
-            "FVGibbs.oscillation_integrals",
-            "FVGibbs.threshold",
-            "Disorder.finite_variance",
-            "FVConditional.release",
-            "FVConditional.dilation",
-            "FVConditional.rectangle",
-            "PriorCode.obstruction",
-            "QuantitativeHEA.grouped_telescope",
-            "QuantitativeHEA.faster_series",
-            "FVFlexible.estimate",
-            "FVFlexible.power",
-            "FVFlexible.power_cap",
-            "LegacyCode.appendix",
+            "HEA.sum_expected",
+            "HEA.telescope",
+            "InfiniteExterior.all_exteriors_ae",
             "LegacyCode.Design.both",
-            "LegacyCode.Design.path_count",
             "LegacyCode.Design.energy_distance",
-            "LegacyCode.Design.linear_maximum",
-            "LegacyCode.Design.thermal_lower",
             "LegacyCode.Design.linear_energy",
+            "LegacyCode.Design.linear_maximum",
             "LegacyCode.Design.obstruction",
-            "FVRank.covariance",
-            "FVRank.lower",
-            "FVRank.finite_bias",
-            "Multiaffine.nonzero",
+            "LegacyCode.Design.path_count",
+            "LegacyCode.Design.thermal_lower",
+            "LocalField.positive",
             "Multiaffine.chain",
-            "FVGibbs.Metastate.properties",
-            "FVGibbs.Metastate.threshold",
-            "FVGibbs.Metastate.gaussian_threshold",
-            "FVGibbs.Metastate.Result.asymmetric",
-            "FVGibbs.Metastate.joint_limit",
-            "FVGibbs.Metastate.support_cluster",
-            "FVGibbs.Metastate.conditional_gibbs",
-            "FVGibbs.Metastate.conditional_reversal",
-            "FVGibbs.Metastate.joint_reversal",
-            "FVGibbs.Metastate.mass_lower",
-            "FVGibbs.Metastate.integral_code",
-            "FVGibbs.Metastate.covariance_mass",
-            "FVGibbs.Metastate.covariance",
-            "FVGibbs.Metastate.integral_T",
-            "FVGibbs.Metastate.T_plus_eventually",
-            "FVGibbs.Metastate.maximal_tail",
-            "FVGibbs.Metastate.Sites.pair_transfer",
-            "FVGibbs.Metastate.Sites.all_sites",
-            "FVGibbs.Metastate.Sites.statistics",
-            "FVGibbs.Metastate.Sites.threshold",
-            "OriginalBounds.rectangle",
-            "OriginalBounds.large",
+            "Multiaffine.nonzero",
+            "OriginSection.fixed_site",
             "OriginalBounds.joint",
+            "OriginalBounds.large",
+            "OriginalBounds.rectangle",
+            "PowerTilt.finite_power",
+            "PowerTilt.power",
+            "PowerTilt.soft_power",
+            "PriorCode.obstruction",
+            "QuantitativeChain.cross_independent",
+            "QuantitativeChain.independent",
+            "QuantitativeChain.majorant",
+            "QuantitativeChain.summable",
+            "QuantitativeChain.tensor_q",
+            "QuantitativeChain.tensor_unit",
+            "QuantitativeChainLoss.chain_loss",
+            "QuantitativeChainLoss.internal",
+            "QuantitativeChainLoss.lengths",
+            "QuantitativeChainLoss.loss_pointwise",
+            "QuantitativeChainLoss.lossbound_independent",
+            "QuantitativeChainLoss.no_duplicates",
+            "QuantitativeChainLoss.path_average",
+            "QuantitativeChainLoss.stable",
+            "QuantitativeChainLoss.sum_intervals",
+            "QuantitativeChainLoss.telescope",
+            "QuantitativeHEA.descendant_average",
+            "QuantitativeHEA.faster_series",
+            "QuantitativeHEA.geometric",
+            "QuantitativeHEA.grouped_telescope",
+            "QuantitativeHEA.high_temperature",
+            "QuantitativeHEA.loss_bound",
+            "QuantitativeHEA.series_bound",
+            "QuantitativeHEA.variance",
+            "QuantitativePairs.susceptibility_independent",
+            "QuantitativeSigned.differential",
+            "QuantitativeSigned.differentiate",
+            "QuantitativeSigned.ibp",
+            "QuantitativeSigned.negative_part",
+            "QuantitativeSigned.residual_comparison",
+            "QuantitativeSigned.shift",
+            "QuantitativeSigned.signs",
+            "QuantitativeSigned.translate",
+            "QuantitativeSigned.weighted",
+            "QuantitativeTilt.centered",
+            "QuantitativeTilt.change_of_scale",
+            "QuantitativeTilt.local_estimate",
+            "QuantitativeTilt.rate",
+            "QuantitativeTilt.soft_max",
+            "QuantitativeTilt.threshold",
             "Scales.D_antitone",
             "Scales.D_tail",
             "Scales.series_tendsto",
-            "HEA.telescope",
-            "HEA.sum_expected",
-            "FVTerminal.atomless",
-            "FVTerminal.terminal_sq",
-            "FVTerminal.terminal",
-            "FVOrder.nonempty_values",
-            "GaussianOrder.nonempty_values",
-            "FVGibbs.Metastate.on_witness",
-            "FVGibbs.Metastate.exchange_preserving",
-            "FVGibbs.Metastate.exchange_limit",
-            "FVGibbs.Metastate.act",
-            "FVGibbs.Metastate.T_reverse",
-            "FVGibbs.Metastate.T_inverse",
-            "FVGibbs.Metastate.T_compose",
-            "FVGibbs.Metastate.continuous_T",
-            "PowerTilt.soft_power",
-            "PowerTilt.finite_power",
-            "BorelTilt.pair_limit",
-            "QuantitativeChainLoss.chain_loss",
+            "SharpHot.chain",
+            "SharpHot.chain_susceptibility",
+            "SharpHot.conditional_zero",
+            "SharpHot.edge_slope",
+            "SharpHot.graph",
+            "SharpHot.individual",
+            "SharpHot.susceptibility",
+            "SignedProof.signed",
+            "SpinChain.expect_energy",
+            "SpinChain.high_temperature",
+            "SpinChain.low_temperature",
+            "SpinChain.order",
+            "SpinChain.order_all",
+            "SpinChain.order_independent",
+            "SpinChain.two_regimes",
+            "Transitive.cycle",
             "Transitive.cycle_row",
-            "Transitive.tree_row"
+            "Transitive.tree",
+            "Transitive.tree_row",
+            "Transitive.uniform"
         ],
         [
             "IMPORT-OBJECTS.tsv",
@@ -481,6 +486,42 @@ def plan_sources(snapshot, lane):
     return sources, graph, contents, relaxed
 
 
+def replay_spin_glass(build, driver, paths, count, endpoints):
+    """Recheck the local objects outside the environment of the import audit."""
+    print("Replaying the spin-glass declarations in the Lean kernel.", flush=True)
+    checker = build / "checker" / "SpinGlassReplay.lean"
+    checker.parent.mkdir()
+    checker.write_bytes(driver)
+    # Import external dependencies only. Read the local objects as module data.
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths[1:])), LEAN_NUM_THREADS="1")
+    run = subprocess.run(
+        ["lean", "-j1", "-DwarningAsError=true", "--run", checker, build, str(count), *endpoints],
+        cwd=build, env=env, stdout=subprocess.PIPE, encoding="utf-8"
+    )
+    (build / "KernelReplay.log").write_text(run.stdout, encoding="utf-8")
+    if run.returncode:
+        print(run.stdout, flush=True)
+        run.check_returncode()
+    stats = json.loads(run.stdout.splitlines()[-1])
+    rows = sorted((build / "KernelNames.tsv").read_text(encoding="utf-8").splitlines())
+    imported = sorted((build / "AuditNames.tsv").read_text(encoding="utf-8").splitlines())
+    if rows != imported:
+        raise ValueError("Kernel replay and import audit disagree on declaration names or kinds")
+    if (any(row[:2] not in {"C\t", "T\t"} or len(row) < 3 or "\t" in row[2:] for row in rows)
+            or len({row[2:] for row in rows}) != len(rows)):
+        raise ValueError("Malformed or duplicate kernel declaration names")
+    theorems = {row[2:] for row in rows if row.startswith("T\t")}
+    if not theorems.issuperset(endpoints) or len(set(endpoints)) != len(endpoints):
+        raise ValueError("Missing or duplicate theorem endpoints")
+    if (stats["modules"] != count or stats["constants"] != len(rows)
+            or stats["theorems"] != len(theorems) or stats["endpoints"] != len(endpoints)
+            or stats["records"] != len(rows) + stats["duplicates"]):
+        raise ValueError("Kernel replay counts disagree with the audit")
+    digest = hashlib.sha256(("\n".join(rows) + "\n").encode("utf-8")).hexdigest()
+    print("Kernel replay", json.dumps(stats, sort_keys=True), flush=True)
+    print(f"Matched {len(rows)} imported declarations. SHA-256 {digest}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=sorted(LANES))
@@ -498,6 +539,7 @@ def main():
     view = Snapshot(opts.rev == "HEAD")
     rev = view.rev or "EXPORT"
     sources, graph, contents, relaxed = plan_sources(view, opts.paper)
+    driver = view.read(*SPIN_REPLAY) if opts.paper == "spin-glass" else None
     print(f"{rev} {endpoint}: {len(graph)} exact source modules, {len(relaxed)} hash-scoped warning exceptions",
           flush=True)
     if opts.plan_only:
@@ -562,6 +604,8 @@ def main():
     endpoints = "".join(f"#check {n}\n#print axioms {n}\n" for n in opts.check_decl)
     (build / "AuditRelease.lean").write_text(imports + audit + endpoints, encoding="utf-8")
     compile_module("AuditRelease")
+    if driver is not None:
+        replay_spin_glass(build, driver, paths, len(graph), opts.check_decl)
 
 
 if __name__ == "__main__":
