@@ -1,12 +1,13 @@
-# Replaying the graph-colouring results
+# Replaying the graph-colouring and spin-glass results
 
-Run these commands from [the Lean 4.34.1 project](../lakefile.toml). Each row checks the theorem for that paper, not just a library import. The rows overlap: their union contains 2,474 distinct Lean source paths.
+Run these commands from [the Lean 4.34.1 project](../lakefile.toml). Each row checks the sources for one paper. The three graph-colouring proofs share files and together use 2,474 distinct Lean source paths. The spin-glass proof adds 43 paths.
 
 | Result | Source and import check | Sources | Exact warning exceptions |
 |---|---|---:|---:|
 | [Erdős–Rényi](er/PORTABLE-REPLAY.md) | `python3 proofs/verify.py er --plan-only` | 911 | 369 |
 | [Regular](regular/REPLAY.md) | `python3 proofs/verify.py regular --plan-only` | 917 | 759 |
 | [Zigzag](zigzag/REPLAY.md) | `python3 proofs/verify.py zigzag --plan-only` | 734 | 143 |
+| [Long-range spin glasses](spin-glass/REPLAY.md) | `python3 proofs/verify.py spin-glass --plan-only` | 43 | 0 |
 
 The default mode uses the project files in place, including in an unpacked source archive without Git. It reads source bytes without rewriting line endings. With `--rev HEAD`, the verifier instead reads the committed project at the current Git prefix. No earlier revision is required. Use Python 3.10 or newer.
 

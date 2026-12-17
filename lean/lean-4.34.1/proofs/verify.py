@@ -104,6 +104,39 @@ LANES = {
             759
         ]
     ],
+    "spin-glass": [
+        "SpinGlass",
+        [
+            "SpinChain.low_temperature",
+            "SpinChain.two_regimes",
+            "SpinChain.expect_energy",
+            "SpinChain.high_temperature",
+            "SpinChain.order",
+            "SpinChain.order_all",
+            "SpinChain.order_independent",
+            "SignedProof.signed",
+            "LocalField.positive",
+            "InfiniteExterior.all_exteriors_ae",
+            "BoundaryTail.nonmerging",
+            "OriginSection.fixed_site",
+            "ChainBoundary.prob",
+            "FiniteField.std_prob",
+            "GaussianMeasure.probability",
+            "GaussianPairLaw.centered_prob",
+            "GaussianPairLaw.law_prob",
+            "GaussianPairLaw.triple_prob"
+        ],
+        [
+            "IMPORT-OBJECTS.tsv",
+            "d37a011524eb93186240fbd390c363244e546bd8",
+            43
+        ],
+        [
+            "UPSTREAM-WARNING-OBJECTS.tsv",
+            "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            0
+        ]
+    ],
     "zigzag": [
         "ZigzagConjecture10",
         [
