@@ -16,7 +16,7 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 | [Triangle removal](papers/triangle-removal/README.md) | [Maximum codegree and critical samples](lean/lean-4.19.0/README.md), [whole-graph separation](lean/lean-4.19.0/Continuation/checks/README.md) | [Two builds](#triangle-removal-lean-419) |
 | [Sum-free process](papers/sumfree/README.md) | [Uniform legal choices](lean/lean-4.34.1/Response/SumFree/Core.lean) and [the leading constant](lean/lean-4.34.1/Response/SumFree.lean) | [Greedy processes](#greedy-processes) |
 | [Hypercube](papers/cube/README.md) | [The two-sided order bound for the original process](papers/cube/VERIFICATION.md) | [Commands](#endpoint-commands) |
-| [Long-range spin glasses](papers/spin-glass/README.md) | [Uniform Gaussian overlap, deterministic exteriors and almost sure oscillation at the origin](papers/spin-glass/attachments/VERIFICATION.md) | [Clean build](#long-range-spin-glasses) |
+| [Long-range spin glasses](papers/spin-glass/README.md) | [All five theorems, Lemma 1, both corollaries and both appendices](papers/spin-glass/attachments/VERIFICATION.md) | [Clean builds and kernel replay](#long-range-spin-glasses) |
 
 ## Theory
 
@@ -76,16 +76,16 @@ After preparing Mathlib, replace `--plan-only` with `-j 1` to compile and audit 
 
 ### Long-range spin glasses
 
-The [Gaussian chain theorems](lean/lean-4.34.1/proofs/spin-glass/Phase.lean) compare two temperature regimes for the same overlap. The [fixed-site theorem](lean/lean-4.34.1/proofs/spin-glass/Oscillation.lean) gives almost sure oscillation along a deterministic exhaustion with the plus exterior. The [verification appendix](papers/spin-glass/attachments/VERIFICATION.md) distinguishes these results from the analytic extensions.
+The [theorem guide](papers/spin-glass/attachments/VERIFICATION.md) links the statements to their Lean proofs and checked types. The [formula index](papers/spin-glass/attachments/FORMALIZATION.md) covers the numbered displays and both appendices. For the general [finite-variance result](lean/lean-4.34.1/proofs/spin-glass/Disorder.lean) the two exterior signs use the same disorder. Under symmetry the [fixed-exterior oscillation](lean/lean-4.34.1/proofs/spin-glass/GibbsEquations.lean) holds almost surely at all sites of the selected exhaustion.
 
-From `lean/lean-4.34.1/`, check the sources with the first command. After preparing Mathlib as [above](#main-project-and-qrs), run the second for the Lean proof and axiom check.
+From `lean/lean-4.34.1/`, check the sources with the first command. After preparing Mathlib as [above](#main-project-and-qrs), run the second for the proof build, axiom audit and kernel replay.
 
 ```sh
 python3 proofs/verify.py spin-glass --plan-only
 python3 proofs/verify.py spin-glass -j 2
 ```
 
-The [clean build](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17/README.md) compiled 43 modules with no warning exceptions. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) cover both the exported files and the committed revision.
+The [recorded runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
 
 ### Triangle removal (Lean 4.19)
 
