@@ -124,12 +124,25 @@ LANES = {
             "GaussianMeasure.probability",
             "GaussianPairLaw.centered_prob",
             "GaussianPairLaw.law_prob",
-            "GaussianPairLaw.triple_prob"
+            "GaussianPairLaw.triple_prob",
+            "FVOrder.theorem_four",
+            "HEA.limits",
+            "FVTerminal.Triangle.obstruction",
+            "BorelTilt.signed_full",
+            "BorelTilt.positive_full",
+            "FVChaos.oscillation",
+            "HEA.high_temperature",
+            "FVOrder.separation",
+            "FVGibbs.reversal",
+            "PowerTilt.power_full",
+            "PowerTilt.power",
+            "PriorCode.appendix",
+            "FVTail.maximal"
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "d37a011524eb93186240fbd390c363244e546bd8",
-            43
+            "6b7c3e4dc816044684afee33015c66eee2a495fd",
+            117
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",

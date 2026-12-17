@@ -13,16 +13,16 @@ open Real MeasureTheory GaussianFloor FiniteField Filter
 noncomputable section
 variable {L : ℕ} {σ : ℝ}
 
-private def decay (σ : ℝ) (n : ℕ) := ((n : ℝ) ^ (-σ)) ^ 2
+def decay (σ : ℝ) (n : ℕ) := ((n : ℝ) ^ (-σ)) ^ 2
 
-private theorem decay_sum (hs : 1 / 2 < σ) : Summable (decay σ) := by
+theorem decay_sum (hs : 1 / 2 < σ) : Summable (decay σ) := by
   have he : decay σ = fun n : ℕ => (n : ℝ) ^ (-σ * 2) := by
     funext n
     rw [decay, ← Real.rpow_mul_natCast (Nat.cast_nonneg n), Nat.cast_ofNat]
   rw [he, Real.summable_nat_rpow]
   linarith
 
-private theorem decay_subsum (hs : 1 / 2 < σ) (S : Finset (Fin L)) (f : Fin L → ℕ)
+theorem decay_subsum (hs : 1 / 2 < σ) (S : Finset (Fin L)) (f : Fin L → ℕ)
     (hi : Set.InjOn f S) :
     ∑ i ∈ S, decay σ (f i) ≤ ∑' n, decay σ n := by
   rw [← Finset.sum_image hi]

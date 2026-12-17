@@ -1,11 +1,20 @@
+import FVGibbsFlowSpec
+import FVGibbsLimit
+import FVTailMax
+import FVTerminalTriangle
+import FiniteVariance
+import HEAHigh
+import HEALoss
 import IndependentWeights
-import LocalSeparation
 import Oscillation
+import PowerTilt
+import PriorCode
+import TransitiveGeometry
 
 /-!
 # Low-temperature order in one-dimensional spin glasses with power-law interactions
 
-The finite chains and the boundary test are in SpinChain.low_temperature
-and SpinChain.two_regimes. OriginSection.fixed_site gives the almost sure
-oscillation of the magnetization at the origin for the plus exterior.
+The Gaussian chain, the hierarchical model and the finite-variance
+extension use the same finite Gibbs construction. See REPLAY.md for the
+list of statements checked in a separate Lean process.
 -/

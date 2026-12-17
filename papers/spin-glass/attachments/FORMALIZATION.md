@@ -1,17 +1,28 @@
-# Extending the spin-glass formalization
+# Spin-glass proof guide
 
-This branch extends the [verified Gaussian results](VERIFICATION.md). Only declarations with a proof count as completed results. The [paper](../spin-glass.pdf) and the release verifier on the main branch still describe the previous release.
+This working branch extends the [first Gaussian release](VERIFICATION.md). The [entry point](../../../lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean) and manifest now include the finite-variance theorem, both appendices and the results listed below. The previous PDF and clean build receipt still describe the first release. The final manuscript and receipt will be updated together.
 
-## Theorem 4
+## Finite-variance disorder
 
-For a centred, nonconstant real law with a finite second moment we need three conclusions. The mean square overlap tends to one jointly in inverse temperature and length, uniformly over independent nonzero weights on the spins. For atomless laws this holds uniformly in length. For each sufficiently low fixed positive temperature we also need failure of weak uniqueness on one infinite chain.
+[Theorem 4](../../../lean/lean-4.34.1/proofs/spin-glass/FiniteVariance.lean) has one entry point, `FVOrder.theorem_four`. It assumes a real probability law with zero mean and finite positive variance, and an exponent strictly between one half and one. A positive second-moment integral entails integrability in Lean, as [proved here](../../../lean/lean-4.34.1/proofs/spin-glass/FVCompareShrink.lean).
 
-The following statements specify the intermediate estimates. Compiling a definition alone does not establish the estimate.
+1. The infimum is over [values](../../../lean/lean-4.34.1/proofs/spin-glass/FiniteVariance.lean) of the expected squared overlap for every independent random prior. The length and inverse temperature tend to infinity in the product order. Both interval and cycle distances are covered.
+2. For an atomless law the bound is uniform over all positive lengths. For a fair sign law at length three, the [triangle obstruction](../../../lean/lean-4.34.1/proofs/spin-glass/FVTerminalTriangle.lean) gives a deficit of at least 7/144 even for constant prior.
+3. [Separation](../../../lean/lean-4.34.1/proofs/spin-glass/FVExterior.lean) uses one infinite array for the two deterministic exterior signs. It includes the almost sure convergence of the fields, a nested deterministic exhaustion, failure of convergence in probability at the origin and almost sure nonmerging for local tests.
 
-- [Crossings](../../../lean/lean-4.34.1/proofs/spin-glass/FVCompareSpec.lean) give a local estimate for two sets of signs with an arbitrary prior.
-- [Terminal intervals](../../../lean/lean-4.34.1/proofs/spin-glass/FVTerminalSpec.lean) cover the final scale and the atomless fixed-length case.
-- [Large volumes](../../../lean/lean-4.34.1/proofs/spin-glass/FVExteriorSpec.lean) specify the input from the finite chain to the boundary argument.
+The [crossing estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVCompare.lean) contracts each input by a bounded centred amount, then restores the lost variance with independent Gaussian noise. The matched first two moments and bounded displacement before adding the noise avoid a third-moment assumption. Combine the [terminal interval estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVTerminal.lean), [multiscale induction](../../../lean/lean-4.34.1/proofs/spin-glass/FVInduction.lean) and [finite-chain estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVOrder.lean) before applying the [exterior argument](../../../lean/lean-4.34.1/proofs/spin-glass/FVExterior.lean).
 
-## Other results
+## Other statements
 
-The public release covers Lemma 1 and Theorem 3 for finite priors, the Gaussian case of equation (27) at the origin and the high-temperature bound sufficient for Theorem 1. The remaining scope includes general Borel priors, the full cycle and high-temperature estimates, the hierarchical model, the additional conclusions about Gibbs laws and oscillations, and the two appendices.
+| Statement | Lean entry |
+| --- | --- |
+| Lemma 1 and Theorem 3 for a Borel prior | [BorelTilt.signed_full and BorelTilt.positive_full](../../../lean/lean-4.34.1/proofs/spin-glass/BorelTilt.lean) |
+| Hierarchical model at low and high temperature | [HEA.limits](../../../lean/lean-4.34.1/proofs/spin-glass/HEALoss.lean) and [HEA.high_temperature](../../../lean/lean-4.34.1/proofs/spin-glass/HEAHigh.lean) |
+| Theorem 5, oscillation at all sites | [FVChaos.oscillation](../../../lean/lean-4.34.1/proofs/spin-glass/FVChaos.lean) |
+| Theorem 5, reversal of the set of subsequential limits | [FVGibbs.reversal](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsReversal.lean) |
+| Appendix A, including the threshold equality case | [PowerTilt.power_full](../../../lean/lean-4.34.1/proofs/spin-glass/PowerTilt.lean) |
+| Appendix B, a single deterministic prior sequence for both distances | [PriorCode.appendix](../../../lean/lean-4.34.1/proofs/spin-glass/PriorCode.lean) |
+
+The [subsequence selection](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsLimit.lean) still takes a maximal field bound as input. Work continues on that bound for the actual spin law, the conditional Gibbs equations, the all-pairs estimate and the sharper high-temperature constants.
+
+To check the pinned graph in this branch, run `python3 proofs/verify.py spin-glass -j 2` from `lean/lean-4.34.1` with the [pinned dependencies](../../../lean/lean-4.34.1/proofs/spin-glass/REPLAY.md). Use `--plan-only` for the hash and import checks without a Lean build.

@@ -27,14 +27,14 @@ theorem weight_nn (c : Input L) (x j : Fin L) : 0 ≤ weight c x j :=
 
 variable (c : Input L) (x y : Fin L)
 
-private def raw (g : Input L) (s : Spin L) :=
+def raw (g : Input L) (s : Spin L) :=
   exp (∑ e, c e * g e * bond s e)
 
-private def total (g : Input L) := ∑ s, raw c g s
+def total (g : Input L) := ∑ s, raw c g s
 
-private def gibbs (g : Input L) (s : Spin L) := raw c g s / total c g
+def gibbs (g : Input L) (s : Spin L) := raw c g s / total c g
 
-private theorem gibbs_eq (g : Input L) :
+theorem gibbs_eq (g : Input L) :
     gibbs c g = tilt (fun _ => 1) bond 1 (diag c g) := by
   funext s
   simp [gibbs, total, raw, tilt, Covariance.law, Covariance.ray, Covariance.norm, diag_apply]
@@ -42,10 +42,10 @@ private theorem gibbs_eq (g : Input L) :
 private theorem total_pos (g : Input L) : 0 < total c g :=
   Finset.sum_pos (fun _ _ => exp_pos _) Finset.univ_nonempty
 
-private theorem gibbs_nonneg (g : Input L) (s : Spin L) : 0 ≤ gibbs c g s :=
+theorem gibbs_nonneg (g : Input L) (s : Spin L) : 0 ≤ gibbs c g s :=
   div_nonneg (exp_pos _).le (total_pos c g).le
 
-private theorem gibbs_total (g : Input L) : ∑ s, gibbs c g s = 1 := by
+theorem gibbs_total (g : Input L) : ∑ s, gibbs c g s = 1 := by
   unfold gibbs
   rw [← Finset.sum_div]
   exact div_self (total_pos c g).ne'
@@ -60,18 +60,18 @@ def corr (g : Input L) :=
 
 def square := ∫ g, corr c x y g ^ 2 ∂std (Edge L)
 
-private theorem corr_cont : Continuous (corr c x y) := by
+theorem corr_cont : Continuous (corr c x y) := by
   have := gibbs_cont c
   unfold corr Covariance.mean
   fun_prop
 
-private theorem corr_abs (g : Input L) : |corr c x y g| ≤ 1 := by
+theorem corr_abs (g : Input L) : |corr c x y g| ≤ 1 := by
   unfold corr Covariance.mean
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   simp only [abs_mul, bond, abs_sign, abs_of_nonneg (gibbs_nonneg c g _), mul_one]
   exact (gibbs_total c g).le
 
-private theorem corr_sq_int : Integrable (fun g => corr c x y g ^ 2) (std (Edge L)) := by
+theorem corr_sq_int : Integrable (fun g => corr c x y g ^ 2) (std (Edge L)) := by
   refine .of_bound ((corr_cont c x y).pow 2).aestronglyMeasurable 1 (ae_of_all _ ?_)
   intro g
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← sq_abs]
@@ -92,14 +92,14 @@ private theorem flip_sign (s : Spin L) (i : Fin L) :
   simp only [sign, i.isLt, ↓reduceDIte, Fin.eta, flip]
   by_cases h : i = x <;> cases hs : s i <;> simp [h]
 
-private def star (e : Edge L) := decide ((e.1 = x ∧ e.2 ≠ x) ∨ (e.1 ≠ x ∧ e.2 = x))
+def star (e : Edge L) := decide ((e.1 = x ∧ e.2 ≠ x) ∨ (e.1 ≠ x ∧ e.2 = x))
 
 private theorem flip_bond (s : Spin L) (e : Edge L) :
     bond (flip x s) e = if star x e then -bond s e else bond s e := by
   simp only [bond, flip_sign, star, decide_eq_true_eq]
   by_cases h : e.1 = x <;> by_cases h' : e.2 = x <;> simp [h, h']
 
-private theorem corr_odd (h : x ≠ y) (g : Input L) :
+theorem corr_odd (h : x ≠ y) (g : Input L) :
     corr c x y (fun e => if star x e then -g e else g e) = -corr c x y g := by
   let g' (e : Edge L) := if star x e then -g e else g e
   have hr (s : Spin L) : raw c g' (invol x s) = raw c g s := by
@@ -124,17 +124,17 @@ private theorem corr_odd (h : x ≠ y) (g : Input L) :
   change gibbs c g s * bond (flip x s) (x,y) = _
   simp [flip_bond, star, h.symm]
 
-private def grad (g : Input L) (e : Edge L) :=
+def grad (g : Input L) (e : Edge L) :=
   c e * (Covariance.mean (gibbs c g) (fun s => bond s (x,y) * bond s e) -
     corr c x y g * corr c e.1 e.2 g)
 
-private theorem grad_cont : Continuous (grad c x y) := by
+theorem grad_cont : Continuous (grad c x y) := by
   have := gibbs_cont c
   have := corr_cont c
   unfold grad Covariance.mean
   fun_prop
 
-private theorem grad_diff (z : ℝ → Input L) (t : ℝ) (v : Input L)
+theorem grad_diff (z : ℝ → Input L) (t : ℝ) (v : Input L)
     (hz : ∀ e, HasDerivAt (fun b => z b e) (v e) t) :
     HasDerivAt (fun b => corr c x y (z b)) (∑ e, grad c x y (z t) e * v e) t := by
   let d (s : Spin L) := ∑ e, c e * v e * bond s e
@@ -170,7 +170,7 @@ private theorem grad_diff (z : ℝ → Input L) (t : ℝ) (v : Input L)
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-private theorem grad_edge (g : Input L) (e : Edge L) (j : Fin L)
+theorem grad_edge (g : Input L) (e : Edge L) (j : Fin L)
     (he : e = (x,j) ∨ e = (j,x)) :
     grad c x y g e ^ 2 ≤ 2 * c e ^ 2 * (corr c j y g ^ 2 + corr c x y g ^ 2) := by
   have h (s : Spin L) : bond s (x,y) * bond s e = bond s (j,y) := by
@@ -187,13 +187,13 @@ private theorem grad_edge (g : Input L) (e : Edge L) (j : Fin L)
   nlinarith [sq_nonneg (corr c j y g + corr c x y g * corr c e.1 e.2 g),
     mul_le_mul_of_nonneg_left hs (sq_nonneg (corr c x y g))]
 
-private def restricted (g : Input L) :=
+def restricted (g : Input L) :=
   ∑ e : Edge L, if star x e then grad c x y g e ^ 2 else 0
 
-private def upper (g : Input L) :=
+def upper (g : Input L) :=
   ∑ j, 2 * weight c x j * (corr c j y g ^ 2 + corr c x y g ^ 2)
 
-private theorem restricted_le (g : Input L) : restricted c x y g ≤ upper c x y g := by
+theorem restricted_le (g : Input L) : restricted c x y g ≤ upper c x y g := by
   let t (i j : Fin L) (k : Fin L) :=
     2 * c (i,j) ^ 2 * (corr c k y g ^ 2 + corr c x y g ^ 2)
   have hp (i j k) : 0 ≤ t i j k := by unfold t; positivity
@@ -217,11 +217,11 @@ private theorem restricted_le (g : Input L) : restricted c x y g ≤ upper c x y
       simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun _ _ => by unfold t weight; ring
 
-private theorem upper_int : Integrable (upper c x y) (std (Edge L)) :=
+theorem upper_int : Integrable (upper c x y) (std (Edge L)) :=
   integrable_finsetSum _ fun j _ =>
     ((corr_sq_int c j y).add (corr_sq_int c x y)).const_mul _
 
-private theorem restricted_int : Integrable (restricted c x y) (std (Edge L)) := by
+theorem restricted_int : Integrable (restricted c x y) (std (Edge L)) := by
   have hm : Continuous (restricted c x y) := by
     have := grad_cont c x y
     unfold restricted
@@ -294,7 +294,7 @@ private theorem overlap_sq (z : Spin L × Spin L) :
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by simp only [site, bond]; ring
 
-private theorem pair_at (g : Input L) :
+theorem pair_at (g : Input L) :
     pair (tilt (fun _ => 1) bond 1 (diag c g)) (fun z => overlap z ^ 2) =
       (∑ e : Edge L, corr c e.1 e.2 g ^ 2) / (L : ℝ)^2 := by
   rw [← gibbs_eq]
