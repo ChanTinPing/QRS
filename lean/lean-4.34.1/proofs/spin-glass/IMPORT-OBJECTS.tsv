@@ -140,6 +140,10 @@ e55bca4a3256e0170af12a6c5c71196f864522af	proofs/spin-glass/MetastateClusters.lea
 a486e1326e428c10acc2bde56b6cfbe5cfeb387e	proofs/spin-glass/MetastateJoint.lean
 33e1f522142ec17332aeb619a311966a07910b66	proofs/spin-glass/MetastateMass.lean
 22bfc625fcdf03f0b91afa2f4ea92ff66fc574e9	proofs/spin-glass/MetastateReversal.lean
+01fc1c6f430dcfaee8057dc1f9fbc5944981bd8f	proofs/spin-glass/MetastateSites.lean
+bedbb5a371fb65cee47a82bd4a290155721b7177	proofs/spin-glass/MetastateSitesCore.lean
+7546ddc2208275d3b3cb742208c53e6e0fbd6a1c	proofs/spin-glass/MetastateSitesPair.lean
+71df894ddc671fb50aae3d16691b813322b6f5d5	proofs/spin-glass/MetastateSitesTilt.lean
 0b6a6b331cb63ead2b794a69b34cce636d3d4b9b	proofs/spin-glass/MetastateSpec.lean
 d2257902d65444dc5ca495eb6a7c111ddc83f56c	proofs/spin-glass/MetastateSupport.lean
 872ca6ad3d5b20b77bf9aa62260c3ddbff0e31bc	proofs/spin-glass/MetastateTail.lean
@@ -151,6 +155,9 @@ d2257902d65444dc5ca495eb6a7c111ddc83f56c	proofs/spin-glass/MetastateSupport.lean
 18e5d8d428ddb2dec595d5e248e9f5084ef3b9c8	proofs/spin-glass/OddGaussian.lean
 6a48d3b213b24dd6c7f41434ea362cd02e2d38dd	proofs/spin-glass/Order.lean
 6f1f6ba3624faab050d5a5c1ad22ecc7cf82d3c9	proofs/spin-glass/OriginSection.lean
+5814a9f3a0537d2e7e9d40bdbb938d8bf0d6d126	proofs/spin-glass/OriginalBounds.lean
+c7fd47009b238d2739eda68d79bfa2881c4b3fa0	proofs/spin-glass/OriginalBoundsRate.lean
+e8549da8c14471af0e5d328bb71d6342aefec6a1	proofs/spin-glass/OriginalBoundsScale.lean
 891c02a708cd28b3539ae1d3679d5efed11aab7f	proofs/spin-glass/Oscillation.lean
 672845d9cd1339ace1288f5c54db138f24967168	proofs/spin-glass/Phase.lean
 c38924242f0ae85dd0c36e6922493bbded4b58e2	proofs/spin-glass/PowerTilt.lean
@@ -193,7 +200,7 @@ dd48ff2ba0048867a36343d6e9a95780e1d0c699	proofs/spin-glass/Signed.lean
 53bbbaa138c7839fc66eeb75d88bb0d56b77437a	proofs/spin-glass/SignedLaw.lean
 c2f05c8ef1e4a73fb6426396d2131255d77d6b8b	proofs/spin-glass/SignedThermal.lean
 db05193d2a4caea7e278409d66231024ed8ccc0a	proofs/spin-glass/SpinChain.lean
-beae67b7bddb3de806256c420aa0e12c1e16541b	proofs/spin-glass/SpinGlass.lean
+55b5aa770e8282ad88f58031d926feb740b5b715	proofs/spin-glass/SpinGlass.lean
 0e3a6bb759e0282d273bbe019dbc68653a2b1309	proofs/spin-glass/SpinReweight.lean
 e83dd52cda30fdd566e151a27cf3bd7adf664616	proofs/spin-glass/TailInvariant.lean
 193643ba2e65a0dc6839dbe42073f3910d716fe5	proofs/spin-glass/TiltFluctuation.lean
