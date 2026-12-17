@@ -14,7 +14,7 @@ noncomputable section
 
 variable {L s n k : ℕ} {σ : ℝ}
 
-def tree (σ : ℝ) : ℕ → ℕ → ℕ → List (ℕ × ℕ)
+noncomputable def tree (σ : ℝ) : ℕ → ℕ → ℕ → List (ℕ × ℕ)
   | 0, _, _ => []
   | k+1, s, n =>
     if 2 ≤ n then

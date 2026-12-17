@@ -150,7 +150,7 @@ theorem worst_child {I : Type*} [Fintype I] [Nonempty I] {w : I → ℝ}
       mul_le_mul_of_nonneg_left (hi j hj) (hw j)
     _ = _ := by rw [← Finset.sum_mul, hs, one_mul]
 
-private theorem D_nonneg (v : ℝ) : 0 ≤ D v := by
+theorem D_nonneg (v : ℝ) : 0 ≤ D v := by
   unfold D
   split
   · exact zero_le_one
@@ -161,7 +161,7 @@ private theorem D_nonneg (v : ℝ) : 0 ≤ D v := by
     exact le_min zero_le_one (by positivity)
 
 omit [IsProbabilityMeasure μ] in
-private theorem oriented (hp : PairBound μ X β σ L)
+theorem oriented (hp : PairBound μ X β σ L)
     (hb : 0 < β) (hd : 0 < d) (hu : d ≤ 1) (hs : 2*d = 1-σ) (hσ : 0 ≤ σ)
     (hn : 2 ≤ n) (he : s+n ≤ L)
     {a u z t : ℕ} (ha : s ≤ a) (hz : z+t ≤ s+n) (hsep : a+u ≤ z)

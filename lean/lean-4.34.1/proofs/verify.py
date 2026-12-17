@@ -44,6 +44,57 @@ run_cmd do
   logInfo m!"Checked {count} theorem declarations in {modules.toArray.size} modules. Axioms {seen.toArray}."
 """
 
+# The spin-glass release also checks definitions, local ownership and the
+# declaration kind of every selected result before printing its type.
+SPIN_AUDIT = """
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let wanted : Array Name := #[EXTRA_MODULES]
+  let endpoints : Array Name := #[SPIN_ENDPOINTS]
+  if wanted.isEmpty || endpoints.isEmpty then throwError "Empty audit plan"
+  for mod in wanted do
+    unless env.header.moduleNames.contains mod do
+      throwError "Planned module {mod} was not imported"
+  for name in endpoints do
+    let some info := env.find? name | throwError "Unknown endpoint {name}"
+    let some idx := env.getModuleIdxFor? name | throwError "Unknown origin of {name}"
+    let mod := env.header.moduleNames[idx]!
+    unless wanted.contains mod do
+      throwError "Endpoint {name} belongs to unplanned module {mod}"
+    unless info.isTheorem do
+      throwError "Endpoint {name} in {mod} is not a theorem declaration"
+  let mut constants : Nat := 0
+  let mut theorems : Nat := 0
+  let mut mods : NameSet := {}
+  let mut theoremMods : NameSet := {}
+  let mut seen : NameSet := {}
+  for (name, info) in env.constants do
+    let some idx := env.getModuleIdxFor? name | continue
+    let mod := env.header.moduleNames[idx]!
+    unless wanted.contains mod do continue
+    mods := mods.insert mod
+    constants := constants + 1
+    if info.isUnsafe || info.isPartial || info.isAxiom then
+      throwError "Unsafe, partial or axiomatic declaration {name} in {mod}"
+    match info with
+    | .opaqueInfo _ => throwError "Opaque declaration {name} in {mod}"
+    | _ => pure ()
+    if info.isTheorem then
+      theorems := theorems + 1
+      theoremMods := theoremMods.insert mod
+    for ax in ← collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} in {mod} depends on {ax}"
+      seen := seen.insert ax
+  if theorems == 0 then throwError "No project theorems found"
+  logInfo m!"Checked {constants} constants from {mods.toArray.size} modules. Axioms {seen.toArray}."
+  logInfo m!"Checked {theorems} theorems from {theoremMods.toArray.size} modules and {endpoints.size} named endpoints."
+  logInfo m!"No declarations in {wanted.filter (fun m => !mods.contains m)}."
+  logInfo m!"No theorems in {wanted.filter (fun m => !theoremMods.contains m)}."
+"""
+
 
 def git(path, *args):
     return subprocess.check_output(["git", "-C", path, *args])
@@ -162,12 +213,82 @@ LANES = {
             "QuantitativeTilt.rate",
             "QuantitativeTilt.centered",
             "QuantitativeTilt.change_of_scale",
-            "QuantitativeTilt.local_estimate"
+            "QuantitativeTilt.local_estimate",
+            "QuantitativeSigned.signs",
+            "QuantitativeSigned.differentiate",
+            "QuantitativeSigned.translate",
+            "QuantitativeSigned.shift",
+            "QuantitativeSigned.ibp",
+            "QuantitativeSigned.weighted",
+            "QuantitativeSigned.negative_part",
+            "QuantitativeSigned.residual_comparison",
+            "QuantitativeSigned.differential",
+            "QuantitativeTilt.soft_max",
+            "QuantitativePairs.susceptibility_independent",
+            "QuantitativeChain.tensor_q",
+            "QuantitativeChain.tensor_unit",
+            "QuantitativeChain.cross_independent",
+            "QuantitativeChain.summable",
+            "QuantitativeChain.independent",
+            "QuantitativeChain.majorant",
+            "QuantitativeChainLoss.lengths",
+            "QuantitativeChainLoss.loss_pointwise",
+            "QuantitativeChainLoss.lossbound_independent",
+            "QuantitativeChainLoss.stable",
+            "QuantitativeChainLoss.internal",
+            "QuantitativeChainLoss.no_duplicates",
+            "QuantitativeChainLoss.telescope",
+            "QuantitativeChainLoss.sum_intervals",
+            "QuantitativeChainLoss.path_average",
+            "SharpHot.conditional_zero",
+            "SharpHot.edge_slope",
+            "SharpHot.individual",
+            "SharpHot.chain_susceptibility",
+            "GaussianGap.magnetic_identity",
+            "GaussianGap.negative",
+            "GaussianGap.quantitative",
+            "GaussianGap.uniform",
+            "GaussianGap.all_lengths",
+            "HEA.reduction",
+            "QuantitativeHEA.series_bound",
+            "QuantitativeHEA.loss_bound",
+            "QuantitativeHEA.geometric",
+            "QuantitativeHEA.variance",
+            "QuantitativeHEA.high_temperature",
+            "QuantitativeHEA.descendant_average",
+            "FVCompare.finite_second",
+            "FVCompare.crossing_of_shrink",
+            "FVCompare.crossing",
+            "FVRateLoss.rectangle",
+            "FVRateLoss.large",
+            "FVRateLoss.rate",
+            "FVRate.terminal_independent",
+            "FVTerminal.concentration_bound",
+            "FVTerminal.concentration_sqrt",
+            "FVTerminal.edge_concentration",
+            "FVTerminal.Triangle.ties",
+            "FVTerminal.Triangle.probability",
+            "FVExterior.negative_limit",
+            "FVExterior.magnetization_large",
+            "FVExterior.weak_uniqueness",
+            "FVGibbs.conditional",
+            "FVGibbs.oscillation_integrals",
+            "FVGibbs.threshold",
+            "Disorder.finite_variance",
+            "FVConditional.release",
+            "FVConditional.dilation",
+            "FVConditional.rectangle",
+            "PriorCode.obstruction",
+            "QuantitativeHEA.grouped_telescope",
+            "QuantitativeHEA.faster_series",
+            "FVFlexible.estimate",
+            "FVFlexible.power",
+            "FVFlexible.power_cap"
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "06c301dfa91b9e77e655b7318209c65330c6c4f5",
-            151
+            "bf6716460bb9c0e6054dae884f04be7e8cf0ee81",
+            175
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",
@@ -368,7 +489,13 @@ def main():
     print(f"Compiled {len(done)} modules. Checking independent import.", flush=True)
     imports = "".join(f"import {m}\n" for m in opts.modules)
     module_names = ", ".join("\x60" + name for name in graph if not name.startswith("Response."))
-    audit = AUDIT.replace("EXTRA_MODULES", module_names)
+    if opts.paper == "spin-glass":
+        endpoint_names = ", ".join("`" + name for name in opts.check_decl)
+        audit = SPIN_AUDIT.replace("EXTRA_MODULES", module_names).replace(
+            "SPIN_ENDPOINTS", endpoint_names
+        )
+    else:
+        audit = AUDIT.replace("EXTRA_MODULES", module_names)
     endpoints = "".join(f"#check {n}\n#print axioms {n}\n" for n in opts.check_decl)
     (build / "AuditRelease.lean").write_text(imports + audit + endpoints, encoding="utf-8")
     compile_module("AuditRelease")

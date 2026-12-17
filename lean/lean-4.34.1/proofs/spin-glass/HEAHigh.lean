@@ -57,7 +57,7 @@ theorem row_bound (β σ : ℝ) (i : Fin (size n)) :
   rw [Finset.sum_comm]
   exact Finset.sum_le_sum fun k _ => level_row _ _ i k
 
-private theorem step_bound (β σ : ℝ) (k : ℕ) :
+theorem step_bound (β σ : ℝ) (k : ℕ) :
     ((size k:ℝ)-1) * step β σ k ^ 2 ≤ β ^ 2 * ((2 : ℝ)^(1-2*σ))^k := by
   have h : (0:ℝ) < (size k : ℝ) := by exact_mod_cast size_pos k
   refine (mul_le_mul_of_nonneg_right (sub_le_self _ zero_le_one) (sq_nonneg _)).trans_eq ?_

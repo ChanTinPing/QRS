@@ -39,7 +39,7 @@ private theorem mgf_entry (b : Bool) (t : ℝ) :
   rw [cosh_eq] at h
   cases b <;> simp [signB] <;> linarith
 
-private theorem mgf (x : Spin L) (t : ℝ) :
+theorem mgf (x : Spin L) (t : ℝ) :
     ∑ y : Spin L, exp (t * raw y x) ≤ (2:ℝ)^L * exp (L * (t^2/2)) := by
   let F := fun (i : Fin L) b => exp (t * (signB b * signB (x i)))
   have he (y : Spin L) : exp (t * raw y x) = ∏ i, F i (y i) := by
@@ -52,10 +52,10 @@ private theorem mgf (x : Spin L) (t : ℝ) :
     (fun i _ => mgf_entry (x i) t)).trans ?_
   rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,exp_nat_mul]
 
-private def cost (x y : Spin L) : ℝ :=
+def cost (x y : Spin L) : ℝ :=
   exp ((1/4)*raw y x) + exp ((-1/4)*raw y x)
 
-private theorem cost_sum (x : Spin L) :
+theorem cost_sum (x : Spin L) :
     (∑ y : Spin L, cost x y) ≤ 2 * (2:ℝ)^L * exp (L/32) := by
   unfold cost
   rw [Finset.sum_add_distrib]

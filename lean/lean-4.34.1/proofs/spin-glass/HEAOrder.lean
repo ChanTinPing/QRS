@@ -103,7 +103,7 @@ private theorem descend (H : ∀ f : Replicas n → ℝ, (∫ w, f w ∂ν) = ex
   rw [off_eq hl.le]
   exact dvd_add (hv.trans hs) (dvd_mul_left _ _)
 
-private theorem path (H : ∀ f : Replicas n → ℝ, (∫ w, f w ∂ν) = expect β σ n f)
+theorem path (H : ∀ f : Replicas n → ℝ, (∫ w, f w ∂ν) = expect β σ n f)
     (hc : 2*d = 1-σ) (hd : 0 < d) (hu : d < 1) (hβ : 0 < β)
     (hkn : k ≤ n) (hs : size k ∣ s) (hend : s + size k ≤ size n) :
     ∃ (m : ℕ) (N : ℕ → ℕ), (∀ j < m, 2 ≤ N j) ∧

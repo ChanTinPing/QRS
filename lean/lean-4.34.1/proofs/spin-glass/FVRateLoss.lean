@@ -16,7 +16,7 @@ noncomputable section
 variable {ν : Measure ℝ} [IsProbabilityMeasure ν] {σ β τ C : ℝ}
   {Ω : Type*} [MeasurableSpace Ω] {κ : Measure Ω} [IsProbabilityMeasure κ]
 
-private theorem independent {U I : Type} [Fintype U] [Fintype I]
+theorem independent {U I : Type} [Fintype U] [Fintype I]
     {p : Ω → U → ℝ} (hp : ∀ x, Measurable (fun ω => p ω x))
     (hv : ∀ᵐ ω ∂κ, (∀ x, 0 ≤ p ω x) ∧ ∑ x, p ω x ≠ 0)
     {H : (I → ℝ) → U → ℝ} (hH : ∀ x, Measurable (fun g => H g x))

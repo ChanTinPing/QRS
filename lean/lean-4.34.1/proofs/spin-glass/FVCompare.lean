@@ -30,11 +30,10 @@ private theorem tensor (s : U → I → ℝ) (t : U → J → ℝ) (x y : U) :
       rw [sq_sqrt (by positivity)]
       ring
 
-theorem crossing {ν : Measure ℝ} [IsProbabilityMeasure ν] (hi : Integrable id ν)
+theorem crossing_of_shrink {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    {r : ℝ → ℝ} {τ K : ℝ} (hr : Shrink ν r τ K) (hi : Integrable id ν)
     (hm : (∫ x, x ∂ν) = 0) (hv : 0 < ∫ x, x^2 ∂ν) :
-    ∃ τ C : ℝ, 0 < τ ∧ 0 < C ∧ Crossing ν τ C := by
-  obtain ⟨r,τ,K,hr⟩ := shrink hi hv
-  refine ⟨τ, price ν r τ, hr.pos, price_pos _ _ _, ?_⟩
+    Crossing ν τ (price ν r τ) := by
   intro U I J _ _ _ _ _ p s t hp hn hs ht c a b ha hc
   let M := (Fintype.card I : ℝ) * Fintype.card J
   let A (u : U) (e : I × J) := s u e.1 * t u e.2
@@ -65,6 +64,12 @@ theorem crossing {ν : Measure ℝ} [IsProbabilityMeasure ν] (hi : Integrable i
     rw [tensor]
   rw [he, Fintype.card_prod, Nat.cast_mul] at h
   exact h
+
+theorem crossing {ν : Measure ℝ} [IsProbabilityMeasure ν] (hi : Integrable id ν)
+    (hm : (∫ x, x ∂ν) = 0) (hv : 0 < ∫ x, x^2 ∂ν) :
+    ∃ τ C : ℝ, 0 < τ ∧ 0 < C ∧ Crossing ν τ C := by
+  obtain ⟨r,τ,K,hr⟩ := shrink hi hv
+  exact ⟨τ, price ν r τ, hr.pos, price_pos _ _ _, crossing_of_shrink hr hi hm hv⟩
 
 end
 end FVCompare
