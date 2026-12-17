@@ -1,0 +1,138 @@
+Checked 959 theorem declarations in 42 modules. Axioms [Quot.sound, Classical.choice, propext].
+SpinChain.low_temperature {σ : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) :
+  ∃ B,
+    0 < B ∧
+      ∀ β > B,
+        (∀ (periodic : Bool),
+            ∀ L > 0, 1 / 2 < SpinChain.meanSquare periodic β σ L ∧ SpinChain.meanSquare periodic β σ L ≤ 1) ∧
+          (∀ (periodic : Bool), 1 / 2 ≤ Filter.liminf (SpinChain.meanSquare periodic β σ) Filter.atTop) ∧
+            WeakUniqueness.Separation InfiniteExterior.μ InfiniteExterior.project β σ
+'SpinChain.low_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.two_regimes {σ : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) :
+  ∃ b B,
+    0 < b ∧
+      b < B ∧
+        (∀ (β : ℝ),
+            |β| ≤ b → ∀ (periodic : Bool), Filter.Tendsto (SpinChain.meanSquare periodic β σ) Filter.atTop (nhds 0)) ∧
+          ∀ β > B,
+            (∀ (periodic : Bool), 1 / 2 ≤ Filter.liminf (SpinChain.meanSquare periodic β σ) Filter.atTop) ∧
+              WeakUniqueness.Separation InfiniteExterior.μ InfiniteExterior.project β σ
+'SpinChain.two_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.expect_energy {L : ℕ} (periodic : Bool) (β σ : ℝ) (p : SpinChain.Spin L → ℝ)
+  (f : SpinChain.Spin L × SpinChain.Spin L → ℝ) :
+  SpinChain.expect periodic β σ p f =
+    ∫ (g : SpinChain.Edge L → ℝ),
+      FiniteField.pair (Covariance.law p (SpinChain.energy periodic σ g) β) f ∂FiniteField.std (SpinChain.Edge L)
+'SpinChain.expect_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.high_temperature {σ : ℝ} (hs : 1 / 2 < σ) :
+  ∃ β₀,
+    0 < β₀ ∧
+      ∀ (β : ℝ),
+        |β| ≤ β₀ →
+          ∀ (L : ℕ),
+            0 < L →
+              ∀ (periodic : Bool),
+                (SpinChain.expect periodic β σ (fun x => 1) fun z => SpinChain.overlap z ^ 2) ≤ 2 / ↑L
+'SpinChain.high_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.order {σ ε : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) (he : 0 < ε) :
+  ∃ β₀,
+    ∀ β ≥ β₀,
+      ∀ (L : ℕ),
+        0 < L →
+          ∀ (periodic : Bool),
+            have gibbs := fun g => Covariance.law (fun x => 1) (SpinChain.energy periodic σ g) β;
+            have ab :=
+              ∫ (g : SpinChain.Edge L → ℝ),
+                FiniteField.pair (gibbs g) fun w => |SpinChain.overlap w| ∂FiniteField.std (SpinChain.Edge L);
+            have sq :=
+              ∫ (g : SpinChain.Edge L → ℝ),
+                FiniteField.pair (gibbs g) fun w => SpinChain.overlap w ^ 2 ∂FiniteField.std (SpinChain.Edge L);
+            1 - ε < ab ∧ ab ≤ 1 ∧ 1 - ε < sq ∧ sq ≤ 1
+'SpinChain.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.order_all {σ ε : ℝ} (hσ : 0 ≤ σ) (hu : σ < 1) (he : 0 < ε) :
+  ∃ β₀,
+    ∀ β ≥ β₀,
+      ∀ (L : ℕ),
+        0 < L →
+          ∀ (periodic : Bool) (p : SpinChain.Spin L → ℝ),
+            (∀ (x : SpinChain.Spin L), 0 ≤ p x) →
+              ∑ x, p x ≠ 0 →
+                (1 - ε < SpinChain.expect periodic β σ p fun w => |SpinChain.overlap w|) ∧
+                  (SpinChain.expect periodic β σ p fun w => |SpinChain.overlap w|) ≤ 1 ∧
+                    (1 - ε < SpinChain.expect periodic β σ p fun w => SpinChain.overlap w ^ 2) ∧
+                      (SpinChain.expect periodic β σ p fun w => SpinChain.overlap w ^ 2) ≤ 1
+'SpinChain.order_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpinChain.order_independent.{u_2} {σ ε : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) (he : 0 < ε) :
+  ∃ B,
+    ∀ β ≥ B,
+      ∀ (L : ℕ),
+        0 < L →
+          ∀ (periodic : Bool) {Ω : Type u_2} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+            [MeasureTheory.IsProbabilityMeasure ν] (p : Ω → SpinChain.Spin L → ℝ),
+            (∀ (x : SpinChain.Spin L), Measurable fun ω => p ω x) →
+              (∀ᵐ (ω : Ω) ∂ν, (∀ (x : SpinChain.Spin L), 0 ≤ p ω x) ∧ ∑ x, p ω x ≠ 0) →
+                have ab := ∫ (ω : Ω), SpinChain.expect periodic β σ (p ω) fun z => |SpinChain.overlap z| ∂ν;
+                have sq := ∫ (ω : Ω), SpinChain.expect periodic β σ (p ω) fun z => SpinChain.overlap z ^ 2 ∂ν;
+                1 - ε < ab ∧ ab ≤ 1 ∧ 1 - ε < sq ∧ sq ≤ 1
+'SpinChain.order_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignedProof.signed : FiniteField.Signed
+'SignedProof.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalField.positive : FiniteField.Positive
+'LocalField.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+InfiniteExterior.all_exteriors_ae {σ : ℝ} (hσ : 1 / 2 < σ) :
+  ∀ᵐ (ω : InfiniteExterior.Ω) ∂InfiniteExterior.μ,
+    ∀ (L : ℕ) (z : ℤ) (i : Fin L),
+      Filter.Tendsto (fun n => InfiniteExterior.naturalCut z σ i n ω) Filter.atTop
+        (nhds ((InfiniteExterior.project L z σ ω).2 i))
+'InfiniteExterior.all_exteriors_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryTail.nonmerging {σ : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) :
+  ∃ B,
+    0 < B ∧
+      ∀ β > B,
+        ∃ j,
+          BoundaryGap.Middle j ∧
+            Monotone (BoundaryGap.block j) ∧
+              (∀ (x : ℤ), ∃ N, ∀ n ≥ N, x ∈ BoundaryGap.block j n) ∧
+                (∀ (n : ℕ),
+                    2 ≤
+                      ∫ (ω : InfiniteExterior.Ω),
+                        WeakUniqueness.contrast InfiniteExterior.project β σ j n ω ^ 2 ∂InfiniteExterior.μ) ∧
+                  ∀ᵐ (ω : InfiniteExterior.Ω) ∂InfiniteExterior.μ,
+                    ∃ w,
+                      (∀ᶠ (n : ℕ) in Filter.atTop, ∀ i ∈ w, i ∈ BoundaryGap.block j n) ∧
+                        ¬Filter.Tendsto (fun n => BoundaryTail.test β σ j w n ω) Filter.atTop (nhds 0)
+'BoundaryTail.nonmerging' depends on axioms: [propext, Classical.choice, Quot.sound]
+OriginSection.fixed_site {σ : ℝ} (hσ : 1 / 2 < σ) (hu : σ < 1) :
+  ∃ B,
+    0 < B ∧
+      ∀ β > B,
+        ∃ j,
+          BoundaryGap.Middle j ∧
+            Monotone (BoundaryGap.block j) ∧
+              (∀ (x : ℤ), ∃ N, ∀ n ≥ N, x ∈ BoundaryGap.block j n) ∧
+                (∀ (n : ℕ), BoundaryGap.left j n + ↑↑(j n) = 0) ∧
+                  (∀ (n : ℕ),
+                      2 ≤
+                        ∫ (ω : InfiniteExterior.Ω),
+                          WeakUniqueness.contrast InfiniteExterior.project β σ j n ω ^ 2 ∂InfiniteExterior.μ) ∧
+                    ∀ᵐ (ω : InfiniteExterior.Ω) ∂InfiniteExterior.μ,
+                      Filter.limsup (fun n => OriginSection.plus β σ j n ω) Filter.atTop =
+                          -Filter.liminf (fun n => OriginSection.plus β σ j n ω) Filter.atTop ∧
+                        0 < Filter.limsup (fun n => OriginSection.plus β σ j n ω) Filter.atTop
+'OriginSection.fixed_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChainBoundary.prob (L : ℕ) : MeasureTheory.IsProbabilityMeasure (ChainBoundary.disorder L)
+'ChainBoundary.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteField.std_prob {I : Type} [Fintype I] : MeasureTheory.IsProbabilityMeasure (FiniteField.std I)
+'FiniteField.std_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianMeasure.probability.{u_1} {I : Type u_1} [Fintype I] (m : I → ℝ) (v : NNReal) :
+  MeasureTheory.IsProbabilityMeasure (GaussianMeasure.product m v)
+'GaussianMeasure.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianPairLaw.centered_prob.{u_1} {I : Type u_1} [Fintype I] (v : NNReal) :
+  MeasureTheory.IsProbabilityMeasure (GaussianPairLaw.centered v)
+'GaussianPairLaw.centered_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianPairLaw.law_prob.{u_1} {I : Type u_1} [Fintype I] (r : ℝ) :
+  MeasureTheory.IsProbabilityMeasure (GaussianPairLaw.law r)
+'GaussianPairLaw.law_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianPairLaw.triple_prob.{u_1} {I : Type u_1} [Fintype I] (r : ℝ) :
+  MeasureTheory.IsProbabilityMeasure (GaussianPairLaw.triple r)
+'GaussianPairLaw.triple_prob' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,3 +6,4 @@
 *.out
 *.log
 *.synctex.gz
+/papers/spin-glass/standalone/build/

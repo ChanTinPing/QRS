@@ -17,5 +17,6 @@ Select a paper title for its LaTeX source, build instructions and any supplement
 - [**Random triangle removal**](triangle-removal/README.md) · [PDF](triangle-removal/triangle-removal.pdf) · [Lean verification](../VERIFICATION.md#triangle-removal-lean-419)
 - [**Sum-free process**](sumfree/README.md) · [PDF](sumfree/bennett.pdf) · [Lean verification](../VERIFICATION.md#greedy-processes)
 - [**Square-free process on the cube**](cube/README.md) · [PDF](cube/cube.pdf) · [Lean verification](cube/VERIFICATION.md)
+- [**Long-range spin glasses**](spin-glass/README.md) · [PDF](spin-glass/spin-glass.pdf) · [Lean verification](spin-glass/attachments/VERIFICATION.md)
 
 [Shared appendix: proof techniques](shared/README.md)

@@ -34,9 +34,9 @@ $$
 
 [Query–Response Systems（PDF）](papers/qrs/qrs.pdf) · [Lean 核验](papers/qrs/attachments/VERIFICATION.md#verification-index)
 
-## 七个问题
+## 八个问题
 
-这七个概率组合学问题分为两组。前四个研究随机公式的可满足性和随机图的染色。后三个研究随机贪心过程结束时，留下的图或集合有多大、有什么结构。
+前四个问题研究随机公式的可满足性和随机图的染色。接下来三个问题研究随机贪心过程结束时，留下的图或集合有多大、有什么结构。第八个问题研究温度如何影响无序自旋系统中的有序性。
 
 ### 随机 3-SAT 的精确阈值
 
@@ -101,12 +101,21 @@ $$
 
 [The final size of the square-free process on the discrete cube（PDF）](papers/cube/cube.pdf) · [Lean 核验](papers/cube/VERIFICATION.md)
 
+### 一维长程自旋玻璃的低温有序性
+
+- **问题**　在长度为 $L$ 的链或环上，相距 $r$ 的两个自旋之间的耦合服从均值为零、标准差为 $r^{-\sigma}$ 的高斯分布，各对耦合相互独立，且 $1/2<\sigma<1$。在同一组耦合、零外场下独立抽取两份自旋构型 $s,t$。记两份构型的重叠度为 $q=L^{-1}\sum_i s_i t_i$。在足够低的正温度下，随着 $L$ 增大，$q^2$ 的期望能否保持正下界？
+- **我们的结果**　温度足够高时，$q^2$ 的期望至多为 $2/L$。在足够低的正温度下，这个期望对所有长度都大于 $1/2$，并在温度趋于零时一致趋于一。在无限直线上，对每个足够低的正温度，可以预先选定一列逐渐覆盖整条直线的嵌套区间。即使把区间外的自旋全部固定为 $+1$，原点的磁化强度沿这列区间也几乎必然在正负之间振荡。
+- **关键技术**　从连接两个子区间的耦合中分离出一个高斯场，使两份构型对应向量的内积恰好等于两个子区间重叠度的乘积。我们控制这个乘积的负部，再让子区间的个数随母区间的长度增长，使各尺度累积的误差有一个与 $L$ 无关的上界。
+- **相关工作**　[Kotliar、Anderson 和 Stein](https://doi.org/10.1103/PhysRevB.27.602) 预测这个指数范围内存在正温相变。[Read](https://arxiv.org/pdf/1709.05270v3#page=1) 介绍了零均值高斯模型及其周期边界版本。
+
+[Low-temperature order in one-dimensional spin glasses with power-law interactions（PDF）](papers/spin-glass/spin-glass.pdf) · [Lean 核验](papers/spin-glass/attachments/VERIFICATION.md)
+
 ## 论文与核验
 
-[论文目录](papers/README.md)提供八篇论文的 LaTeX 源码和相关附件。[共用证明技巧](papers/shared/README.md)介绍了同一种论证方法如何用于不同问题。
+[论文目录](papers/README.md)提供九篇论文的 LaTeX 源码和相关附件。[共用证明技巧](papers/shared/README.md)介绍了同一种论证方法如何用于不同问题。
 
 [Lean 核验指南](VERIFICATION.md)列出了[各篇论文的核验范围与复跑状态](VERIFICATION.md#coverage)，并说明了 [Lean 和 Mathlib 的版本要求及例外情况](VERIFICATION.md#toolchain-policy)。
 
 ## 人机协作
 
-八篇论文均由 **ChatGPT 和 CHAN TIN PING** 共同署名。每篇论文都说明了 AI 在研究和写作中的具体用途。
+九篇论文均由 **ChatGPT 和 CHAN TIN PING** 共同署名。每篇论文都说明了 AI 在研究和写作中的具体用途。

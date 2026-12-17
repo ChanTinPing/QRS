@@ -30,6 +30,18 @@ The two colouring models use the same test for a new edge. A pair of identical h
 
 **[Random 3-SAT](../../sat3/README.md).** Can the observed formula predict the warnings used to plant it? Here posterior calibration is an explicit part of the local proof. The clause removes one joint assignment. The normalizer changes from $1-X_1X_2X_3$ to $1-P_1P_2P_3$, so the posterior at a star must be weighted by its likelihood. The [calibration proof](../../../lean/lean-4.34.1/Response/SAT/Positive.lean) and [stationarity argument](../../../lean/lean-4.34.1/Response/SAT/Optimize.lean) operate on actual probability laws, including unbounded Poisson counts. The finite theorem explains their algebra. The [sign estimates](../../sat3/attachments/sign/REFLECTION.md), the selection of the scalar law and the comparison with the visible formula have their own hypotheses. The [two revealing-background costs](../../../lean/lean-4.34.1/Response/SAT/GFull.lean) illustrate how a scalar comparison can be used at many different channels.
 
+## III. Changing one coupling in a spin glass
+
+**[Long-range spin glasses](../../spin-glass/README.md).** Fix the exterior spins. If we add $r s_i s_j$ to the Gibbs exponent, which observations determine the new expectation of a spin product $f$? Write $u=s_i s_j$, $A=\cosh r$ and $B=\sinh r$. Since $u$ is a sign, the new weight factor is $A+Bu$. Thus
+
+$$
+\langle f\rangle_{\mathrm{new}} =
+\frac{A\langle f\rangle+B\langle fu\rangle}
+     {A+B\langle u\rangle}.
+$$
+
+The three old expectations suffice. The denominator is at least $A-|B|>0$. The [one-edge identity and bound](../../../lean/lean-4.34.1/proofs/spin-glass/SpinReweight.lean) show that if the two exterior laws asymptotically agree on all spin products, that agreement survives any fixed change to one edge once both endpoints are inside the intervals. This gives the [invariance step](../../../lean/lean-4.34.1/proofs/spin-glass/BoundaryTail.lean) in the almost sure argument. The [low-temperature estimate](../../../lean/lean-4.34.1/proofs/spin-glass/Phase.lean) also needs Gaussian positivity and a bound on the losses across scales.
+
 ## How to read the dependencies
 
-The local finite theorem was isolated after much of the model work. None of the seven statements is a formal corollary of the merging rule alone. For every paper the endpoint of verification is specified against the sampling law in the [verification guide](../../../VERIFICATION.md). The [overview](../../shared/README.md) develops the wider proof strategy, including choices of representation and the precision needed for transfer.
+The local finite theorem was isolated after much of the model work. Each application also requires estimates specific to its model. For every paper the endpoint of verification is specified against the sampling law in the [verification guide](../../../VERIFICATION.md). The [overview](../../shared/README.md) develops the wider proof strategy, including choices of representation and the precision needed for transfer.

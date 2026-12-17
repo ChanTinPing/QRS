@@ -1,6 +1,6 @@
 # Long-range spin glasses in Lean 4
 
-[Manuscript](../../../../papers/spin-glass/README.md) · [Verification appendix](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Lean entry point](SpinGlass.lean) · [Shared verifier](../README.md)
+[Manuscript](../../../../papers/spin-glass/README.md) · [Verification appendix](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Lean entry point](SpinGlass.lean) · [Shared verifier](../README.md) · [Clean build](checks/windows-2026-12-17/README.md)
 
 The entry point imports three branches. [IndependentWeights](IndependentWeights.lean) proves uniform order with an independent random prior. [LocalSeparation](LocalSeparation.lean) proves that opposite exteriors almost surely fail to agree on all local tests. [Oscillation](Oscillation.lean) fixes the exterior and the origin and proves oscillation along a deterministic exhaustion. All three use the same Gaussian model.
 

@@ -34,9 +34,9 @@ In the [triangle-removal problem](papers/triangle-removal/triangle-removal.pdf),
 
 [Query–Response Systems (PDF)](papers/qrs/qrs.pdf) · [Lean verification](papers/qrs/attachments/VERIFICATION.md#verification-index)
 
-## Seven problems
+## Eight problems
 
-These seven problems in probabilistic combinatorics fall into two groups. The first four concern random satisfiability and graph colouring. The last three ask what remains when a random greedy process stops.
+The first four problems concern random satisfiability and graph colouring. The next three ask what remains when a random greedy process stops. The eighth asks how temperature affects order in a disordered spin system.
 
 ### The random 3-SAT threshold
 
@@ -101,12 +101,21 @@ These seven problems in probabilistic combinatorics fall into two groups. The fi
 
 [The final size of the square-free process on the discrete cube (PDF)](papers/cube/cube.pdf) · [Lean verification](papers/cube/VERIFICATION.md)
 
+### Low-temperature order in a long-range spin glass
+
+- **Question.** On a line or ring, each pair of spins at distance $r$ has an independent centred Gaussian coupling of standard deviation $r^{-\sigma}$, with $1/2<\sigma<1$. Draw two configurations $s,t$ independently at the same couplings and zero external field. For their overlap $q=L^{-1}\sum_i s_i t_i$, does the mean of $q^2$ stay bounded away from zero at low positive temperature as $L$ grows?
+- **Our result.** The mean of $q^2$ is at most $2/L$ at sufficiently high temperature. At sufficiently low positive temperature it exceeds $1/2$ for every $L$ and tends to one uniformly in $L$ as the temperature falls to zero. On the infinite line, at each sufficiently low positive temperature, there is a deterministic sequence of nested intervals exhausting the line along which the magnetisation at the origin almost surely oscillates in sign, even with all exterior spins fixed to $+1$.
+- **Key idea.** We isolate a Gaussian field from the couplings between two blocks. The overlap of the resulting vectors is the product of the two block overlaps. We bound its negative part and let the number of subintervals grow with the block length so that the errors sum to a bound independent of $L$.
+- **Related work.** [Kotliar, Anderson and Stein](https://doi.org/10.1103/PhysRevB.27.602) predicted a positive-temperature transition in this range. [Read](https://arxiv.org/pdf/1709.05270v3#page=1) describes the centred Gaussian model and its periodic version.
+
+[Low-temperature order in one-dimensional spin glasses with power-law interactions (PDF)](papers/spin-glass/spin-glass.pdf) · [Lean verification](papers/spin-glass/attachments/VERIFICATION.md)
+
 ## Papers and verification
 
-The [paper index](papers/README.md) links to the LaTeX sources and supplementary files for all eight papers. The guide to [shared proof techniques](papers/shared/README.md) shows how the same arguments recur across problems.
+The [paper index](papers/README.md) links to the LaTeX sources and supplementary files for all nine papers. The guide to [shared proof techniques](papers/shared/README.md) shows how the same arguments recur across problems.
 
 The [Lean verification guide](VERIFICATION.md) covers [verification and replay status by paper](VERIFICATION.md#coverage) and [which versions of Lean and Mathlib to use](VERIFICATION.md#toolchain-policy).
 
 ## Human–AI collaboration
 
-The eight papers are by **ChatGPT and CHAN TIN PING**. Each paper describes how AI contributed to the research and writing.
+The nine papers are by **ChatGPT and CHAN TIN PING**. Each paper describes how AI contributed to the research and writing.

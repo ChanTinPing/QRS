@@ -4,7 +4,7 @@
 
 ## Coverage
 
-The collection includes Lean checks for [selected QRS theorems](#theory) and the main results of all seven applications. [Random 3-SAT](#random-3-sat) also has a recorded clean build of the released sources. For the other applications, the table links to the research checks and instructions for rebuilding from this repository.
+The collection includes Lean checks for [selected QRS theorems](#theory) and the main results of all eight applications. [Random 3-SAT](#random-3-sat) and [long-range spin glasses](#long-range-spin-glasses) have recorded clean builds of the released sources. For the other applications, the table links to the research checks and instructions for rebuilding from this repository.
 
 | Paper | What Lean checks | Reproduce |
 |---|---|---|
@@ -16,6 +16,7 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 | [Triangle removal](papers/triangle-removal/README.md) | [Maximum codegree and critical samples](lean/lean-4.19.0/README.md), [whole-graph separation](lean/lean-4.19.0/Continuation/checks/README.md) | [Two builds](#triangle-removal-lean-419) |
 | [Sum-free process](papers/sumfree/README.md) | [Uniform legal choices](lean/lean-4.34.1/Response/SumFree/Core.lean) and [the leading constant](lean/lean-4.34.1/Response/SumFree.lean) | [Greedy processes](#greedy-processes) |
 | [Hypercube](papers/cube/README.md) | [The two-sided order bound for the original process](papers/cube/VERIFICATION.md) | [Commands](#endpoint-commands) |
+| [Long-range spin glasses](papers/spin-glass/README.md) | [Uniform Gaussian overlap, deterministic exteriors and almost sure oscillation at the origin](papers/spin-glass/attachments/VERIFICATION.md) | [Clean build](#long-range-spin-glasses) |
 
 ## Theory
 
@@ -41,7 +42,7 @@ The [ER proof](papers/er/attachments/VERIFICATION.md) identifies the threshold f
 
 ## Reproduction
 
-Choose the build for the paper you want to check. The default Lake build covers the shared library. The [sparse colouring](#sparse-colouring) and Zigzag results, [3-SAT](#clean-release-build) and [triangle removal](#triangle-removal-lean-419) have separate replay commands.
+Choose the build for the paper you want to check. The default Lake build covers the shared library. The [graph colouring](#graph-colouring-replays), [3-SAT](#clean-release-build), [triangle removal](#triangle-removal-lean-419) and [spin-glass](#long-range-spin-glasses) results have separate replay commands.
 
 ### Toolchain policy
 
@@ -72,6 +73,19 @@ python3 proofs/verify.py zigzag --plan-only
 ```
 
 After preparing Mathlib, replace `--plan-only` with `-j 1` to compile and audit the [ER](lean/lean-4.34.1/proofs/er/ERThreshold.lean), [regular](lean/lean-4.34.1/proofs/regular/DotRegularActualFinal.lean) or [Zigzag](lean/lean-4.34.1/proofs/zigzag/ZigzagConjecture10.lean) theorem. Add `--rev HEAD` to read committed sources in a Git checkout. The [replay guide](lean/lean-4.34.1/proofs/README.md) lists the expected counts and warning exceptions for 2,474 distinct source paths.
+
+### Long-range spin glasses
+
+The [Gaussian chain theorems](lean/lean-4.34.1/proofs/spin-glass/Phase.lean) compare two temperature regimes for the same overlap. The [fixed-site theorem](lean/lean-4.34.1/proofs/spin-glass/Oscillation.lean) gives almost sure oscillation along a deterministic exhaustion with the plus exterior. The [verification appendix](papers/spin-glass/attachments/VERIFICATION.md) distinguishes these results from the analytic extensions.
+
+From `lean/lean-4.34.1/`, check the sources with the first command. After preparing Mathlib as [above](#main-project-and-qrs), run the second for the Lean proof and axiom check.
+
+```sh
+python3 proofs/verify.py spin-glass --plan-only
+python3 proofs/verify.py spin-glass -j 2
+```
+
+The [clean build](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17/README.md) compiled 43 modules with no warning exceptions. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) cover both the exported files and the committed revision.
 
 ### Triangle removal (Lean 4.19)
 

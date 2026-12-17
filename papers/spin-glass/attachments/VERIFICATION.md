@@ -1,0 +1,34 @@
+# Long-range spin glasses in Lean 4
+
+[Paper](../spin-glass.pdf) · [Lean entry point](../../../lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean) · [Replay instructions](../../../lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) · [Clean build](../../../lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17/README.md) · [Verification guide](../../../VERIFICATION.md#long-range-spin-glasses)
+
+The formalization covers the centred Gaussian chain in Theorems 1 and 2 and the Gaussian case of equation (27) at the origin. Fix $1/2<\sigma<1$. The inverse temperature $\beta$ is fixed before choosing an exhaustion, which is chosen before drawing the disorder.
+
+## The finite chain
+
+In [SpinChain.lean](../../../lean/lean-4.34.1/proofs/spin-glass/SpinChain.lean), site indices run from $0$ to $L-1$. The Gibbs exponent includes exactly the pairs $i<j$, with coefficient $\beta d(i,j)^{-\sigma}g_{ij}$ for independent standard normal $g_{ij}$. The Boolean flag selects ordinary distance or the shorter distance around a ring. Each diametrically opposite pair on an even ring occurs once.
+
+[`SpinChain.expect_energy`](../../../lean/lean-4.34.1/proofs/spin-glass/SpinChain.lean) rewrites the expectation as an integral of two independent Gibbs draws **at the same couplings**. For configurations $s,t$ put $q=L^{-1}\sum_i s_i t_i$. Write $M_L=\mathbb E\langle q^2\rangle$ for the zero-field mean square.
+
+| Paper statement | Lean theorem | What the quantifiers give |
+|---|---|---|
+| Theorem 1, equation (2) | [`SpinChain.order_all` and `SpinChain.order`](../../../lean/lean-4.34.1/proofs/spin-glass/Order.lean) | For every $\varepsilon>0$, one lower bound on $\beta$ gives both overlap means in $(1-\varepsilon,1]$ for every $L\ge1$, either distance and every fixed nonnegative, nonzero spin weight. The two means are those of $\lvert q\rvert$ and $q^2$. |
+| Independent random weights | [`SpinChain.order_independent`](../../../lean/lean-4.34.1/proofs/spin-glass/IndependentWeights.lean) | The same bounds after averaging over an independent probability space of measurable weights, with the weight conditions imposed almost surely. |
+| Theorem 1, high temperature | [`SpinChain.high_temperature`](../../../lean/lean-4.34.1/proofs/spin-glass/ChainHigh.lean) | $M_L\le 2/L$ throughout a neighbourhood of $\beta=0$ for the constant weight. The proof uses a sufficient row bound of $1/32$. |
+| Both regimes | [`SpinChain.low_temperature` and `SpinChain.two_regimes`](../../../lean/lean-4.34.1/proofs/spin-glass/Phase.lean) | At sufficiently large fixed $\beta$, $M_L>1/2$ for each $L\ge1$ and $\liminf_L M_L\ge1/2$. At sufficiently small $\beta$, $M_L\to0$. The low-temperature bound also gives the boundary test below. |
+
+## The infinite line
+
+[InfiniteExterior.lean](../../../lean/lean-4.34.1/proofs/spin-glass/InfiniteExterior.lean) reads every interval and its two exterior rays from a single countable product of Gaussian couplings. [GaussianSeries.lean](../../../lean/lean-4.34.1/proofs/spin-glass/GaussianSeries.lean) gives convergence in mean square over finite subsets. [`InfiniteExterior.all_exteriors_ae`](../../../lean/lean-4.34.1/proofs/spin-glass/ExteriorSeries.lean) proves almost sure convergence when the first $n$ sites on each side are included. At fixed $\sigma$, one event of full measure works for all integer starting points, lengths and sites.
+
+The [site selection](../../../lean/lean-4.34.1/proofs/spin-glass/BoundaryGap.lean) uses expectations at lengths $4^{n+1}$, for $n\ge0$. It translates a site from the middle half of each interval to the origin. This gives deterministic nested intervals exhausting $\mathbb Z$. Let $m_n^+$ and $m_n^-$ be the two magnetisations at zero when all exterior spins are fixed to $+1$ and $-1$, respectively.
+
+- **Theorem 2, equation (3).** [`WeakUniqueness.Separation`](../../../lean/lean-4.34.1/proofs/spin-glass/WeakUniqueness.lean) includes $\mathbb E[(m_n^+-m_n^-)^2]\ge2$ at every step. The difference fails to converge in probability to zero, ruling out almost sure convergence to a common limit. [`SpinChain.low_temperature`](../../../lean/lean-4.34.1/proofs/spin-glass/Phase.lean) proves this statement for the Gaussian product law.
+- **Local tests.** [`BoundaryTail.nonmerging`](../../../lean/lean-4.34.1/proofs/spin-glass/LocalSeparation.lean) gives, almost surely, a finite spin product on which the two expectations fail to approach each other. The product may depend on the sample. [Reweighting a single edge](../../../lean/lean-4.34.1/proofs/spin-glass/SpinReweight.lean) preserves agreement on all products, allowing a [tail zero-one argument](../../../lean/lean-4.34.1/proofs/spin-glass/TailInvariant.lean).
+- **Equation (27) at the origin.** [`OriginSection.fixed_site`](../../../lean/lean-4.34.1/proofs/spin-glass/Oscillation.lean) fixes both the site and the plus exterior. Along the selected exhaustion, $\limsup_n m_n^+=-\liminf_n m_n^+>0$ almost surely. [Gaussian sections](../../../lean/lean-4.34.1/proofs/spin-glass/GaussianSection.lean) and the [one-coordinate argument](../../../lean/lean-4.34.1/proofs/spin-glass/OriginSection.lean) exclude convergence to zero. [Gauge symmetry](../../../lean/lean-4.34.1/proofs/spin-glass/Gauge.lean) and [cylinder symmetry](../../../lean/lean-4.34.1/proofs/spin-glass/CylinderSymmetry.lean) give the equality of the amplitudes.
+
+## Proof dependencies and scope
+
+The hypotheses [`FiniteField.Signed` and `FiniteField.Positive`](../../../lean/lean-4.34.1/proofs/spin-glass/FiniteField.lean) used by intermediate lemmas are proved in [`SignedProof.signed`](../../../lean/lean-4.34.1/proofs/spin-glass/Signed.lean) and [`LocalField.positive`](../../../lean/lean-4.34.1/proofs/spin-glass/FinitePositivity.lean). These cover Lemma 1 and Theorem 3 for finite priors, sufficient for the chain. The [Gaussian variance split](../../../lean/lean-4.34.1/proofs/spin-glass/GaussianFloor.lean), [block loss](../../../lean/lean-4.34.1/proofs/spin-glass/BlockLoss.lean), [scale estimates](../../../lean/lean-4.34.1/proofs/spin-glass/Scales.lean) and [interval argument](../../../lean/lean-4.34.1/proofs/spin-glass/ChainOrder.lean) then give order uniformly in length. The [boundary field](../../../lean/lean-4.34.1/proofs/spin-glass/ChainBoundary.lean) and [exterior variance bound](../../../lean/lean-4.34.1/proofs/spin-glass/ChainExterior.lean) supply the fixed-site test. The final chain theorems have no unproved comparison or positivity assumptions.
+
+The paper also treats general Borel priors, the sharper high-temperature estimate (21), the hierarchical model, non-Gaussian disorder, other sites and subsequential Gibbs laws. Those extensions and the two appendices are outside the Lean claims. The theorems select an exhaustion and do not assert oscillation along every exhaustion or identify a critical temperature.
