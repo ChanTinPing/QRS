@@ -104,11 +104,11 @@ The first four problems concern random satisfiability and graph colouring. The n
 ### Low-temperature order in a long-range spin glass
 
 - **Question.** On a line or ring, each pair of spins at distance $r$ has an independent centred Gaussian coupling of standard deviation $r^{-\sigma}$, with $1/2<\sigma<1$. Draw two configurations $s,t$ independently at the same couplings and zero external field. For their overlap $q=L^{-1}\sum_i s_i t_i$, does the mean of $q^2$ stay bounded away from zero at low positive temperature as $L$ grows?
-- **Our result.** The mean of $q^2$ is at most $2/L$ at sufficiently high temperature. At sufficiently low positive temperature it exceeds $1/2$ for every $L$ and tends to one uniformly in $L$ as the temperature falls to zero. On the infinite line, at each sufficiently low positive temperature, there is a deterministic sequence of nested intervals exhausting the line along which the magnetisation at the origin almost surely oscillates in sign, even with all exterior spins fixed to $+1$.
+- **Our result.** At sufficiently high temperature the mean of $q^2$ is at most $2/L$. It tends to one uniformly in $L$ as the temperature falls to zero. On the infinite line, at each sufficiently low positive temperature, a deterministic nested exhaustion gives almost sure sign oscillations of the magnetisation at every site with the plus exterior. For i.i.d. centred variables of finite positive variance before distance weighting, the mean of $q^2$ tends to one as $L$ tends to infinity and temperature falls to zero. At sufficiently low positive temperature weak uniqueness fails even without symmetry.
 - **Key idea.** We isolate a Gaussian field from the couplings between two blocks. The overlap of the resulting vectors is the product of the two block overlaps. We bound its negative part and let the number of subintervals grow with the block length so that the errors sum to a bound independent of $L$.
 - **Related work.** [Kotliar, Anderson and Stein](https://doi.org/10.1103/PhysRevB.27.602) predicted a positive-temperature transition in this range. [Read](https://arxiv.org/pdf/1709.05270v3#page=1) describes the centred Gaussian model and its periodic version.
 
-[Low-temperature order in one-dimensional spin glasses with power-law interactions (PDF)](papers/spin-glass/spin-glass.pdf) · [Lean verification](papers/spin-glass/attachments/VERIFICATION.md)
+[Low-temperature order in one-dimensional spin glasses with power-law interactions (PDF)](papers/spin-glass/spin-glass.pdf) · [Lean verification](papers/spin-glass/attachments/VERIFICATION.md) · [Formula index](papers/spin-glass/attachments/FORMALIZATION.md)
 
 ## Papers and verification
 

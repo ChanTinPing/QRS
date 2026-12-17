@@ -2,4 +2,6 @@
 
 **[Read the paper (PDF)](spin-glass.pdf)** · [LaTeX source and build](standalone/README.md)
 
-- **Verification** · [Proof details](attachments/VERIFICATION.md) · [Lean theorems](../../lean/lean-4.34.1/proofs/spin-glass/Phase.lean) · [Fixed-site oscillation](../../lean/lean-4.34.1/proofs/spin-glass/Oscillation.lean) · [Replay instructions](../../lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) · [Verification status](../../VERIFICATION.md#long-range-spin-glasses)
+- **Results** · [Theorems and their hypotheses](attachments/VERIFICATION.md) · [Equations (1)–(29) and both appendices](attachments/FORMALIZATION.md)
+- **Lean proofs** · [Import all results](../../lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean) · [General finite variance and weak uniqueness](../../lean/lean-4.34.1/proofs/spin-glass/Disorder.lean) · [Subsequential Gibbs laws](../../lean/lean-4.34.1/proofs/spin-glass/GibbsLimits.lean) · [Conditional site means](../../lean/lean-4.34.1/proofs/spin-glass/MetastateSites.lean)
+- **Verification** · [Replay instructions](../../lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) · [Clean builds and kernel replay](../../lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) · [Collection overview](../../VERIFICATION.md#long-range-spin-glasses)

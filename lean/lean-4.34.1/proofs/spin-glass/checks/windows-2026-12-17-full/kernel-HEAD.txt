@@ -1,0 +1,255 @@
+Loading 79 external roots once for 211 local modules
+External base: 4866 modules, 4842 ms
+1/211 BlockLoss 41 entries 5947 ms
+2/211 ChainExterior 7 entries 5989 ms
+3/211 CylinderSymmetry 7 entries 6010 ms
+4/211 FVCompareShrink 21 entries 6089 ms
+5/211 GaussianSection 27 entries 6112 ms
+6/211 GaussianSeries 22 entries 6159 ms
+7/211 GaussianShift 21 entries 6244 ms
+8/211 Interpolation 70 entries 6452 ms
+9/211 Localization 26 entries 6601 ms
+10/211 MetastateTailCore 3 entries 6642 ms
+11/211 Multiaffine 12 entries 6669 ms
+12/211 Scales 44 entries 6852 ms
+13/211 TailInvariant 8 entries 6858 ms
+14/211 ChainOrder 55 entries 7103 ms
+15/211 Covariance 90 entries 7283 ms
+16/211 FVCompareMoments 14 entries 7348 ms
+17/211 FVConditionalVariance 5 entries 7421 ms
+18/211 FVLoss 5 entries 7462 ms
+19/211 FVNear 15 entries 7487 ms
+20/211 FVScale 20 entries 7541 ms
+21/211 FVScaleError 16 entries 7606 ms
+22/211 FVStep 2 entries 7644 ms
+23/211 GaussianMeasure 37 entries 7796 ms
+24/211 GaussianPairLaw 68 entries 8082 ms
+25/211 QuantitativeChainScale 9 entries 8150 ms
+26/211 FVInduction 11 entries 8229 ms
+27/211 FVRateScale 10 entries 8293 ms
+28/211 FiniteField 9 entries 8298 ms
+29/211 GaussianFloor 25 entries 8414 ms
+30/211 GaussianFluctuation 22 entries 8601 ms
+31/211 LocalField 16 entries 8656 ms
+32/211 OddGaussian 12 entries 8758 ms
+33/211 SignedThermal 90 entries 8926 ms
+DUP SpinChain from LocalField: FiniteField.negQ.eq_1, identical theorem
+34/211 SpinChain 56 entries 9092 ms
+35/211 TiltFluctuation 16 entries 9175 ms
+36/211 TransitiveAction 20 entries 9194 ms
+37/211 TransitivePairs 38 entries 9261 ms
+38/211 BorelTiltApprox 12 entries 9292 ms
+39/211 BorelTiltKernel 15 entries 9332 ms
+DUP BorelTiltSimple from SpinChain: FiniteField.q.eq_1, identical theorem
+DUP BorelTiltSimple from TransitiveAction: FiniteField.pair.eq_1, identical theorem
+DUP BorelTiltSimple from LocalField: FiniteField.tilt.eq_1, identical theorem
+40/211 BorelTiltSimple 14 entries 9361 ms
+DUP ChainBoundary from TransitiveAction: SpinChain.sign.eq_1, identical theorem
+DUP ChainBoundary from TransitivePairs: SpinChain.overlap.eq_1, identical theorem
+41/211 ChainBoundary 67 entries 9530 ms
+DUP FVCompareJet from TransitiveAction: FiniteField.pair.eq_1, identical theorem
+42/211 FVCompareJet 19 entries 9590 ms
+43/211 FVCompareScalar 6 entries 9621 ms
+44/211 FVCompareSpec 1 entries 9623 ms
+45/211 FVExteriorSpec 2 entries 9624 ms
+46/211 FVTerminalScalar 31 entries 9719 ms
+47/211 FVTerminalSpec 3 entries 9722 ms
+48/211 FVTerminalThermal 14 entries 9748 ms
+49/211 HEAGaussian 21 entries 9794 ms
+DUP HighTemperature from LocalField: FiniteField.tilt.eq_1, identical theorem
+DUP HighTemperature from TransitiveAction: SpinChain.sign.eq_1, identical theorem
+DUP HighTemperature from TransitivePairs: SpinChain.overlap.eq_1, identical theorem
+50/211 HighTemperature 62 entries 9892 ms
+51/211 InfiniteExterior 52 entries 9981 ms
+DUP PriorCodeWords from TransitiveAction: SpinChain.sign.eq_1, identical theorem
+DUP PriorCodeWords from TransitivePairs: SpinChain.overlap.eq_1, identical theorem
+52/211 PriorCodeWords 36 entries 10127 ms
+53/211 SignedLaw 41 entries 10289 ms
+54/211 SpinReweight 23 entries 10341 ms
+55/211 TransitiveGeometry 30 entries 10840 ms
+56/211 BoundaryGap 34 entries 10951 ms
+DUP ChainHigh from TransitiveGeometry: SpinChain.dist.eq_1, identical theorem
+57/211 ChainHigh 15 entries 11091 ms
+58/211 ExteriorSeries 23 entries 11176 ms
+59/211 FVCompareProduct 14 entries 11214 ms
+60/211 FVRankIdentity 12 entries 11249 ms
+61/211 FVRankOdds 15 entries 11307 ms
+62/211 FVTerminalEdge 16 entries 11372 ms
+DUP FVTerminalMax from TransitiveAction: SpinChain.sign.eq_1, identical theorem
+63/211 FVTerminalMax 24 entries 11445 ms
+64/211 FVTerminalOverlap 19 entries 11515 ms
+DUP HEAHigh from TransitiveGeometry: HEA.size.eq_1, identical theorem
+DUP HEAHigh from TransitiveGeometry: HEA.layer.eq_1, identical theorem
+65/211 HEAHigh 12 entries 11547 ms
+66/211 LegacyCodeWords 22 entries 11603 ms
+67/211 PriorCodeChosen 15 entries 11636 ms
+68/211 PriorCodeEnergy 15 entries 11712 ms
+69/211 PriorCodeLower 16 entries 11750 ms
+70/211 QuantitativeSignedShift 12 entries 11801 ms
+71/211 SignedCorrelation 33 entries 11922 ms
+72/211 WeakUniqueness 8 entries 11930 ms
+73/211 BoundaryTail 24 entries 12040 ms
+74/211 FVConcentration 6 entries 12088 ms
+75/211 FVExteriorSeries 28 entries 12194 ms
+76/211 FVExteriorSplit 11 entries 12212 ms
+77/211 FVExteriorWindow 33 entries 12316 ms
+78/211 FVRank 7 entries 12373 ms
+79/211 FVTailTilt 9 entries 12428 ms
+80/211 FVTerminal 5 entries 12460 ms
+DUP FVTerminalAtoms from PriorCodeEnergy: FVTerminal.gibbs.eq_1, identical theorem
+81/211 FVTerminalAtoms 10 entries 12500 ms
+82/211 FVTerminalTriangle 25 entries 12637 ms
+83/211 Gauge 15 entries 12671 ms
+84/211 OriginSection 11 entries 12702 ms
+85/211 PowerTiltBarrier 39 entries 12917 ms
+86/211 PowerTiltSmooth 52 entries 13118 ms
+DUP PriorCode from TransitiveGeometry: SpinChain.dist.eq_1, identical theorem
+87/211 PriorCode 20 entries 13315 ms
+88/211 QuantitativeSignedIBP 43 entries 13439 ms
+89/211 SharpHotPoincare 26 entries 13541 ms
+90/211 Signed 11 entries 13598 ms
+91/211 FVCondition 16 entries 13640 ms
+92/211 FVExteriorSigned 15 entries 13746 ms
+93/211 FVTailPrice 12 entries 13788 ms
+94/211 FinitePositivity 13 entries 13854 ms
+DUP HEARectangle from TransitiveGeometry: HEA.size.eq_1, identical theorem
+DUP HEARectangle from TransitiveGeometry: HEA.layer.eq_1, identical theorem
+95/211 HEARectangle 31 entries 13990 ms
+96/211 LegacyCodeDistance 54 entries 14187 ms
+97/211 LegacyCodePriors 30 entries 14230 ms
+98/211 LegacyCodeVariance 10 entries 14333 ms
+99/211 Order 2 entries 14346 ms
+100/211 Phase 3 entries 14369 ms
+101/211 PowerTiltPath 11 entries 14441 ms
+102/211 QuantitativeSigned 15 entries 14521 ms
+103/211 QuantitativeTiltFinite 4 entries 14596 ms
+DUP SharpHotOdd from QuantitativeTiltFinite: SharpHot.energy.eq_1, identical theorem
+104/211 SharpHotOdd 8 entries 14675 ms
+105/211 BorelTilt 8 entries 14713 ms
+106/211 FVCompareField 6 entries 14733 ms
+107/211 FVExteriorMiddle 30 entries 14853 ms
+108/211 FVTailMax 21 entries 14898 ms
+109/211 HEAOrder 17 entries 15049 ms
+110/211 IndependentWeights 3 entries 15094 ms
+111/211 LegacyCodeEnergy 18 entries 15157 ms
+112/211 LocalSeparation 4 entries 15168 ms
+113/211 Oscillation 10 entries 15188 ms
+114/211 PowerTiltIBP 15 entries 15237 ms
+115/211 PowerTiltRate 16 entries 15300 ms
+116/211 PowerTiltTerminal 17 entries 15382 ms
+117/211 QuantitativeChain 4 entries 15430 ms
+118/211 QuantitativeChainCross 28 entries 15506 ms
+119/211 QuantitativeChainLoss 15 entries 15570 ms
+DUP QuantitativeChainTree from TransitivePairs: SpinChain.overlap.eq_1, identical theorem
+120/211 QuantitativeChainTree 56 entries 15668 ms
+121/211 QuantitativePairs 10 entries 15703 ms
+122/211 QuantitativeTiltCenter 9 entries 15754 ms
+123/211 QuantitativeTiltLocal 2 entries 15778 ms
+124/211 SharpHotGraph 15 entries 15842 ms
+125/211 Transitive 15 entries 15870 ms
+DUP FVCompare from SpinChain: FiniteField.q.eq_1, identical theorem
+126/211 FVCompare 11 entries 15896 ms
+127/211 FVExterior 17 entries 15937 ms
+128/211 FVRectangle 18 entries 16088 ms
+129/211 FVTailEvent 8 entries 16130 ms
+130/211 GaussianGap 16 entries 16231 ms
+131/211 GaussianOrder 5 entries 16258 ms
+DUP HEALoss from TransitivePairs: SpinChain.overlap.eq_1, identical theorem
+132/211 HEALoss 26 entries 16354 ms
+133/211 LegacyCode 7 entries 16411 ms
+DUP PowerTiltModel from LocalField: GaussianShift.partition.eq_1, identical theorem
+134/211 PowerTiltModel 49 entries 16522 ms
+135/211 QuantitativeGraph 6 entries 16591 ms
+136/211 QuantitativeHEA 10 entries 16697 ms
+137/211 QuantitativeSoft 4 entries 16739 ms
+DUP SharpHot from HEAHigh: SpinChain.Hot.weight.eq_1, identical theorem
+138/211 SharpHot 20 entries 17129 ms
+139/211 FVChaosCorners 19 entries 17166 ms
+140/211 FVChaosTransfer 14 entries 17198 ms
+141/211 FVFlexibleStep 6 entries 17220 ms
+142/211 FVOrder 5 entries 17265 ms
+143/211 FVRate 2 entries 17287 ms
+144/211 FVRateIndependent 4 entries 17308 ms
+145/211 FVRateLoss 7 entries 17377 ms
+146/211 FVRateTerminal 1 entries 17385 ms
+147/211 LegacyHEA 24 entries 17447 ms
+148/211 PowerTiltFinite 8 entries 17507 ms
+149/211 FVChaosSite 6 entries 17535 ms
+150/211 FVConditional 1 entries 17544 ms
+151/211 FVFlexible 15 entries 17608 ms
+152/211 OriginalBoundsRate 3 entries 17619 ms
+153/211 OriginalBoundsScale 18 entries 17652 ms
+154/211 PowerTilt 8 entries 17684 ms
+155/211 QuantitativeTilt 5 entries 17719 ms
+156/211 FVChaos 19 entries 17772 ms
+157/211 FVGibbsSpec 23 entries 17778 ms
+158/211 FVGibbsWitness 22 entries 17807 ms
+159/211 FiniteVariance 7 entries 17838 ms
+160/211 MultiaffineChain 7 entries 17851 ms
+161/211 OriginalBounds 1 entries 17866 ms
+162/211 FVExteriorLimit 21 entries 17929 ms
+163/211 FVGibbsFlowSpec 7 entries 17931 ms
+164/211 FVGibbsPlus 17 entries 17953 ms
+165/211 FVTailWindow 48 entries 18173 ms
+DUP FVGibbsCode from FVTailWindow: FVGibbs.spin.eq_1, identical theorem
+166/211 FVGibbsCode 16 entries 18204 ms
+DUP FVGibbsCylinder from PriorCodeLower: ChainBoundary.flip.eq_1, identical theorem
+167/211 FVGibbsCylinder 15 entries 18218 ms
+168/211 FVGibbsReversal 7 entries 18232 ms
+DUP FVGibbsRisk from MultiaffineChain: FVGibbs.coeff.eq_1, identical theorem
+169/211 FVGibbsRisk 18 entries 18280 ms
+170/211 FVGibbsStable 12 entries 18310 ms
+DUP FVTailBand from FVCondition: FVExterior.chosen.eq_1, identical theorem
+171/211 FVTailBand 26 entries 18385 ms
+172/211 FVTailRestore 15 entries 18406 ms
+173/211 FVTailSum 10 entries 18428 ms
+174/211 MetastateTiltCore 21 entries 18469 ms
+175/211 FVGibbsLimit 6 entries 18480 ms
+DUP FVTailApprox from MultiaffineChain: FVGibbs.coeff.eq_1, identical theorem
+DUP FVTailApprox from FVTailSum: FVTail.coefficient.eq_1, identical theorem
+176/211 FVTailApprox 15 entries 18524 ms
+177/211 FVGibbsFields 10 entries 18541 ms
+DUP FVGibbsFiniteFields from FVTailApprox: FVGibbs.trunc.eq_1, identical theorem
+178/211 FVGibbsFiniteFields 46 entries 18734 ms
+179/211 FVGibbsFlow 9 entries 18800 ms
+180/211 FVTail 3 entries 18807 ms
+DUP FVDLRBalance from FVTailApprox: FVGibbs.trunc.eq_1, identical theorem
+DUP FVDLRBalance from FVGibbsCylinder: FVGibbs.turn.eq_1, identical theorem
+181/211 FVDLRBalance 10 entries 18822 ms
+182/211 FVDLRField 27 entries 18909 ms
+183/211 FVDLRSpec 22 entries 18917 ms
+DUP FVGibbsFinite from FVDLRBalance: FVGibbs.c.eq_1, identical theorem
+DUP FVGibbsFinite from FVDLRBalance: FVGibbs.toggle.eq_1, identical theorem
+184/211 FVGibbsFinite 36 entries 18990 ms
+185/211 FVDLRRatio 22 entries 19023 ms
+186/211 FVDLRTransport 3 entries 19033 ms
+187/211 FVDLR 9 entries 19050 ms
+188/211 GibbsLimits 12 entries 19061 ms
+189/211 MetastateSpec 11 entries 19063 ms
+190/211 MetastateTilt 9 entries 19073 ms
+191/211 GibbsEquations 3 entries 19083 ms
+DUP MetastateCovSwap from MetastateTilt: FVGibbs.Metastate.resample.eq_1, identical theorem
+192/211 MetastateCovSwap 15 entries 19090 ms
+193/211 MetastateJoint 10 entries 19100 ms
+194/211 MetastateMass 11 entries 19140 ms
+195/211 MetastateTail 11 entries 19151 ms
+196/211 Disorder 1 entries 19157 ms
+197/211 MetastateConst 2 entries 19162 ms
+DUP MetastateCovLimit from MetastateTail: FVGibbs.Metastate.joint.congr_simp, identical theorem
+198/211 MetastateCovLimit 8 entries 19168 ms
+199/211 MetastateGraph 7 entries 19179 ms
+200/211 MetastateCovKernel 12 entries 19190 ms
+201/211 MetastateFlags 8 entries 19205 ms
+DUP MetastateSupport from MetastateTail: FVGibbs.Metastate.joint.congr_simp, identical theorem
+202/211 MetastateSupport 11 entries 19217 ms
+203/211 MetastateClusters 1 entries 19220 ms
+204/211 MetastateCov 1 entries 19222 ms
+205/211 MetastateReversal 17 entries 19249 ms
+206/211 Metastate 22 entries 19282 ms
+207/211 MetastateSitesCore 9 entries 19301 ms
+DUP MetastateSitesTilt from OriginSection: SpinReweight.B.eq_1, identical theorem
+208/211 MetastateSitesTilt 15 entries 19363 ms
+209/211 MetastateSitesPair 8 entries 19390 ms
+210/211 MetastateSites 7 entries 19415 ms
+211/211 SpinGlass 0 entries 19416 ms
+{"constantModules":210,"constants":3685,"duplicates":41,"endpoints":186,"modules":211,"records":3726,"theoremModules":209,"theorems":2971}

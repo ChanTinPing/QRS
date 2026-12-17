@@ -104,11 +104,11 @@ $$
 ### 一维长程自旋玻璃的低温有序性
 
 - **问题**　在长度为 $L$ 的链或环上，相距 $r$ 的两个自旋之间的耦合服从均值为零、标准差为 $r^{-\sigma}$ 的高斯分布，各对耦合相互独立，且 $1/2<\sigma<1$。在同一组耦合、零外场下独立抽取两份自旋构型 $s,t$。记两份构型的重叠度为 $q=L^{-1}\sum_i s_i t_i$。在足够低的正温度下，随着 $L$ 增大，$q^2$ 的期望能否保持正下界？
-- **我们的结果**　温度足够高时，$q^2$ 的期望至多为 $2/L$。在足够低的正温度下，这个期望对所有长度都大于 $1/2$，并在温度趋于零时一致趋于一。在无限直线上，对每个足够低的正温度，可以预先选定一列逐渐覆盖整条直线的嵌套区间。即使把区间外的自旋全部固定为 $+1$，原点的磁化强度沿这列区间也几乎必然在正负之间振荡。
+- **我们的结果**　温度足够高时，$q^2$ 的期望至多为 $2/L$。温度趋于零时，它对所有长度一致趋于一。在无限直线上，对每个足够低的正温度，可以预先选定一列覆盖整条直线的嵌套区间。即使把外部自旋全部固定为 $+1$，也几乎必然在每个格点观察到磁化强度的正负振荡。若距离加权前的变量独立同分布、均值为零且方差有限并严格为正，则长度趋于无穷和温度趋于零时，重叠平方的期望联合趋于一。此时即使分布不对称，弱唯一性也会在足够低的正温度下失效。
 - **关键技术**　从连接两个子区间的耦合中分离出一个高斯场，使两份构型对应向量的内积恰好等于两个子区间重叠度的乘积。我们控制这个乘积的负部，再让子区间的个数随母区间的长度增长，使各尺度累积的误差有一个与 $L$ 无关的上界。
 - **相关工作**　[Kotliar、Anderson 和 Stein](https://doi.org/10.1103/PhysRevB.27.602) 预测这个指数范围内存在正温相变。[Read](https://arxiv.org/pdf/1709.05270v3#page=1) 介绍了零均值高斯模型及其周期边界版本。
 
-[Low-temperature order in one-dimensional spin glasses with power-law interactions（PDF）](papers/spin-glass/spin-glass.pdf) · [Lean 核验](papers/spin-glass/attachments/VERIFICATION.md)
+[Low-temperature order in one-dimensional spin glasses with power-law interactions（PDF）](papers/spin-glass/spin-glass.pdf) · [Lean 核验](papers/spin-glass/attachments/VERIFICATION.md) · [逐式索引](papers/spin-glass/attachments/FORMALIZATION.md)
 
 ## 论文与核验
 

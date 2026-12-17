@@ -1,16 +1,16 @@
-# Long-range spin glasses in Lean 4
+# Replaying the long-range spin-glass proofs
 
-[Manuscript](../../../../papers/spin-glass/README.md) · [Verification appendix](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Lean entry point](SpinGlass.lean) · [Shared verifier](../README.md) · [Clean build](checks/windows-2026-12-17/README.md)
+[Paper](../../../../papers/spin-glass/README.md) · [Theorems](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Formula index](../../../../papers/spin-glass/attachments/FORMALIZATION.md) · [Lean import](SpinGlass.lean) · [Verification records](checks/windows-2026-12-17-full/README.md)
 
-The entry point imports three branches. [IndependentWeights](IndependentWeights.lean) proves uniform order with an independent random prior. [LocalSeparation](LocalSeparation.lean) proves that opposite exteriors almost surely fail to agree on all local tests. [Oscillation](Oscillation.lean) fixes the exterior and the origin and proves oscillation along a deterministic exhaustion. All three use the same Gaussian model.
+## Run the verifier
 
-From `lean/lean-4.34.1/`, use Python 3.10 or later to check the [source hashes](IMPORT-OBJECTS.tsv) and imports.
+Work in [lean/lean-4.34.1](../../lakefile.toml), with Python 3.10 or later. The first command checks the pinned manifests, all 211 local proof sources, the import graph and the replay driver. It works in an unpacked export without Git, Lean or Mathlib. Preserve the source bytes, including line endings.
 
 ```sh
 python3 proofs/verify.py spin-glass --plan-only
 ```
 
-For the proof check, use the pinned [Lean toolchain](../../lean-toolchain) and [Mathlib revision](../../lakefile.toml). With elan and Git installed, run the following from the same directory.
+For the mathematical check, install Git and elan. Select the [project toolchain](../../lean-toolchain) by running the commands in the project directory. Prepare the dependencies once and run the full verifier.
 
 ```sh
 lake update
@@ -18,8 +18,27 @@ lake exe cache get
 python3 proofs/verify.py spin-glass -j 2
 ```
 
-Use `-j 1` to compile serially. With an existing pinned package tree, skip the Lake commands and add `--packages /path/to/.lake/packages` to the verifier. Add `--rev HEAD` in a Git checkout to read the committed sources.
+On Windows use `python` if that is the name of the Python executable. Choose `-j 1` to minimize concurrent compiler processes. The verifier uses Lean 4.34.1 and checks the Mathlib checkout at `d13f23b723b8a846827a245b89c10fc7d3f11612`. See [Mathlib's dependency manifest](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/lake-manifest.json).
 
-The expected graph has **43 source modules** including the import file. The [warning manifest](UPSTREAM-WARNING-OBJECTS.tsv) is empty. Each run builds the project modules in a fresh directory. A separate Lean process imports `SpinGlass` and checks the axioms of every theorem in the graph. It also prints the types and axioms of twelve selected results and six named probability-measure instances. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+- **Use a prepared cache.** Skip the Lake commands and pass `--packages /path/to/.lake/packages` to the verifier. Point to the common directory containing `mathlib`, `Qq`, `batteries` and the other package checkouts. Retain Mathlib's Git metadata even when the paper itself is an export.
+- **Choose the source.** The default `--rev EXPORT` uses the files next to the verifier. In a Git checkout, add `--rev HEAD` to read the committed proof sources, manifests and replay driver. The Python verifier itself runs from the current directory tree, so use a clean checkout of the revision you want to test.
+- **Test the verifier.** The optional `python3 proofs/test_spin_glass_replay.py` checks a small example and five intentional failures with Lean and Python alone.
 
-Start with [`SpinChain.two_regimes`](Phase.lean) for the high- and low-temperature comparison and [`OriginSection.fixed_site`](Oscillation.lean) for the almost sure conclusion. The [verification appendix](../../../../papers/spin-glass/attachments/VERIFICATION.md) explains their quantifiers and the scope of the formalization.
+## What a successful run checks
+
+1. [verify.py](../verify.py) pins the [source manifest](IMPORT-OBJECTS.tsv), the empty [warning exception list](UPSTREAM-WARNING-OBJECTS.tsv) and the [replay driver](../SpinGlassReplay.lean). It resolves all imports from [SpinGlass](SpinGlass.lean), checks that the graph uses the entire manifest and compiles every local module in a new `.lake/proof-*` directory. All 211 modules compile with warnings treated as errors.
+2. A fresh process compiles `AuditRelease.lean`, which imports the completed entry point. It checks the axiom dependencies of every local declaration, including definitions. It rejects local axioms, opaque declarations, unsafe or partial definitions, and dependencies outside `propext`, `Classical.choice` and `Quot.sound`. For 186 named results it also checks local ownership and theorem status, then runs `#check` and `#print axioms`.
+3. [SpinGlassReplay.lean](../SpinGlassReplay.lean) starts with the external dependencies alone. It reads the freshly compiled local objects as data and submits the declarations to Lean's kernel in dependency order. A repeated theorem name is allowed only for the identical statement and proof. The driver checks the replayed declarations and enumerates the names actually added by the kernel.
+4. The Python verifier sorts the two inventories, checks uniqueness, and compares every name and declaration kind. It prints the totals and the SHA-256 digest of the sorted inventory. The last line of the recorded runs is
+
+```text
+Matched 3685 imported declarations. SHA-256 f02bc8ece02d22a375b1a6081c0e8bfc576b64bc86dc7290752e0f57c509d608
+```
+
+The build directory printed at startup contains `AuditRelease.lean`, `AuditNames.tsv`, `KernelNames.tsv`, `KernelReplay.log` and the freshly built objects. In both inventories, `T` marks a theorem and `C` marks another declaration. For the digest, sort the lines in Python's default string order, join with a single LF, include a final LF and encode as UTF-8.
+
+## Trust and scope
+
+Both passes use the same Lean 4.34.1 kernel. The source build checks each module with its own imports. The replay rechecks the combined local declaration set in one kernel environment. It trusts the installed toolchain and the prebuilt external package objects. The recorded runs also checked all external Git revisions separately. Compiler extensions, the generated audit file and the replay program are outside the count of mathematical declarations.
+
+The replay program adapts the [Lean checker](https://github.com/leanprover/lean4/blob/5045d0056413266e57c625dcd7c365b10e377c52/src/LeanChecker.lean) and carries its own [Apache 2.0 license](../SpinGlassReplay.LICENSE).
