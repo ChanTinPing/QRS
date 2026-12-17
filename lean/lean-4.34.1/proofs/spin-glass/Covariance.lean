@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 /-!
 # Finite thermal derivatives and replica exchange
 
-For `ea/GAUSSIAN-PAIR.md`, we differentiate the finite log partition exactly
+In the setting of `sec:pair`, we differentiate the finite log partition exactly
 and compare the resulting mixed trace and the two-replica expressions.
 The Gaussian interpolation formula and integration by parts are outside
 the scope of this file. We verify the algebra on their thermal side.
@@ -174,7 +174,7 @@ noncomputable def weight (q : U → V → ℝ) (H : ℝ → ℝ) (x y : U × V) 
 noncomputable def score (q : U → V → ℝ) (x y : U × V) : ℝ :=
   2 * overlap q x - q y.1 x.2 - q x.1 y.2
 
-/-- The unweighted thermal integration-by-parts expression in (6). -/
+/-- The unweighted thermal integration-by-parts expression in `eq:ibp`. -/
 theorem score_rep (P : U × V → ℝ) (q : U → V → ℝ) :
     rep P (score q) = rep P (delta q) := by
   rw [rep_sym P (score q)]
@@ -183,7 +183,7 @@ theorem score_rep (P : U × V → ℝ) (q : U → V → ℝ) :
   unfold score delta
   ring
 
-/-- Weighted thermal expression after integration by parts in (7). -/
+/-- Weighted thermal expression after integration by parts in `eq:weighted`. -/
 theorem weighted_score {P : U × V → ℝ} (h : ∑ x, P x = 1) (q : U → V → ℝ) :
     -rep P (fun x y => (1 - overlap q x) * score q x y) =
       cov P (overlap q) (overlap q) - rep P (weight q (fun t => 2 - t)) / 2 := by
@@ -252,7 +252,7 @@ theorem thermal_rep (p : U → ℝ) (w : V → ℝ) (q : U → V → ℝ) (a : �
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [Finset.sum_comm]
 
-/-- Equation (3) before the Gaussian expectation. The trace equals the signed
+/-- The mixed trace in `eq:differentiate` equals the signed
 two-replica term and is nonpositive at every fixed background field. -/
 theorem thermal_trace {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
@@ -281,7 +281,7 @@ theorem free_eq (p : U → ℝ) (w : V → ℝ) (q : U → V → ℝ) :
   funext s
   simp only [free, norm, Fintype.sum_prod_type, ray, base, overlap, mul_neg, neg_mul]
 
-/-- Equation (3) for the second derivative of the finite, untilted-field
+/-- The second derivative in `eq:differentiate` for the finite
 log partition as the interaction parameter varies. -/
 theorem thermal_second {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
@@ -293,8 +293,8 @@ theorem thermal_second {p : U → ℝ} {w : V → ℝ}
   rw [hf, log_second (base_nonneg hp hw) hn]
   simp only [cov, thermal, mean, neg_mul, mul_neg, neg_neg, Finset.sum_neg_distrib]
 
-/-- Equation (7) after Gaussian integration by parts, including the bound
-from the second exchange sign in (2). -/
+/-- `eq:weighted` after Gaussian integration by parts, including the bound
+from the second exchange sign in `eq:signs`. -/
 theorem thermal_weighted {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
     (hw : ∀ v, 0 ≤ w v) (hw₁ : ∑ v, w v = 1)
@@ -350,7 +350,7 @@ theorem response_score {P : U × V → ℝ} (hp : ∀ x, 0 ≤ P x) (h : ∑ x, 
   simp only [score, overlap, hq, Finset.mul_sum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
-/-- The thermal divergence in (6), prior to the factor `-(1-r²)`. -/
+/-- The thermal divergence in `eq:ibp`, prior to the factor `-(1-r²)`. -/
 theorem response_plain {P : U × V → ℝ} (hp : ∀ x, 0 ≤ P x) (h : ∑ x, P x = 1)
     (A : U → I → ℝ) (B : V → I → ℝ) (lam : ℝ)
     (q : U → V → ℝ) (hq : ∀ u v, q u v = ∑ i, A u i * B v i) :
@@ -358,7 +358,7 @@ theorem response_plain {P : U × V → ℝ} (hp : ∀ x, 0 ≤ P x) (h : ∑ x, 
   rw [response_score hp h A B lam q hq]
   simp only [one_mul, score_rep]
 
-/-- The weighted thermal divergence in (7), with its minus sign. -/
+/-- The weighted thermal divergence in `eq:weighted`, with its minus sign. -/
 theorem response_weighted {P : U × V → ℝ} (hp : ∀ x, 0 ≤ P x) (h : ∑ x, P x = 1)
     (A : U → I → ℝ) (B : V → I → ℝ) (lam : ℝ)
     (q : U → V → ℝ) (hq : ∀ u v, q u v = ∑ i, A u i * B v i) :
@@ -390,7 +390,7 @@ theorem free_bound {p : U → ℝ} {w : V → ℝ}
   rw [log_exp] at h1 h2
   exact abs_le.mpr ⟨h1, h2⟩
 
-/-- Large-tilt case of (1) pointwise, using the sharper constant 2. -/
+/-- Large-tilt case of `eq:log` pointwise, using the sharper constant 2. -/
 theorem large_tilt {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
     (hw : ∀ v, 0 ≤ w v) (hw₁ : ∑ v, w v = 1)

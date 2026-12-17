@@ -107,7 +107,7 @@ theorem diagonal (a : ℝ) :
 
 end Model
 
-/-- Equation (1) for the finite standard Gaussian field and every normalized
+/-- `eq:log` for the finite standard Gaussian field and every normalized
 nonnegative prior, including labels of mass zero. -/
 theorem signed : FiniteField.Signed := by
   intro U I _ _ _ p A hp ht hA v a hv ha

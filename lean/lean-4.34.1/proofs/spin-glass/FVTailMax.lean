@@ -5,8 +5,9 @@ import FVTailPrice
 
 Stop just after the first time the absolute partial sum exceeds ε.
 Two variables may arrive at the same time, for instance at equal
-distances to the left and right of one spin. Conditioning on a later
-coordinate kills each off-diagonal term in the stopped second moment.
+distances to the left and right of one spin. Each off-diagonal term
+has mean zero after integrating out one of its latest coordinates
+while keeping all other coordinates fixed.
 -/
 
 namespace FVTail

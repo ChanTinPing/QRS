@@ -166,7 +166,7 @@ private theorem scaled {a u z t : ℕ} (hu : 0 < u) (ht : 0 < t) (x : Spin L) (e
   unfold signal tensor
   field_simp
 
-/-- CHAIN (2) for the actual couplings, disorder and two replicas. -/
+/-- `eq:cross` for the actual couplings, disorder and two replicas. -/
 theorem rectangle (H : Positive) (periodic : Bool) (hb : 0 < β) (hσ : 0 ≤ σ)
     (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
     {a u z t : ℕ} (hu : 0 < u) (ht : 0 < t) (hs : a+u ≤ z) (hz : z+t ≤ L) :

@@ -283,12 +283,41 @@ LANES = {
             "QuantitativeHEA.faster_series",
             "FVFlexible.estimate",
             "FVFlexible.power",
-            "FVFlexible.power_cap"
+            "FVFlexible.power_cap",
+            "LegacyCode.appendix",
+            "LegacyCode.Design.both",
+            "LegacyCode.Design.path_count",
+            "LegacyCode.Design.energy_distance",
+            "LegacyCode.Design.linear_maximum",
+            "LegacyCode.Design.thermal_lower",
+            "LegacyCode.Design.linear_energy",
+            "LegacyCode.Design.obstruction",
+            "FVRank.covariance",
+            "FVRank.lower",
+            "FVRank.finite_bias",
+            "Multiaffine.nonzero",
+            "Multiaffine.chain",
+            "FVGibbs.Metastate.properties",
+            "FVGibbs.Metastate.threshold",
+            "FVGibbs.Metastate.gaussian_threshold",
+            "FVGibbs.Metastate.Result.asymmetric",
+            "FVGibbs.Metastate.joint_limit",
+            "FVGibbs.Metastate.support_cluster",
+            "FVGibbs.Metastate.conditional_gibbs",
+            "FVGibbs.Metastate.conditional_reversal",
+            "FVGibbs.Metastate.joint_reversal",
+            "FVGibbs.Metastate.mass_lower",
+            "FVGibbs.Metastate.integral_code",
+            "FVGibbs.Metastate.covariance_mass",
+            "FVGibbs.Metastate.covariance",
+            "FVGibbs.Metastate.integral_T",
+            "FVGibbs.Metastate.T_plus_eventually",
+            "FVGibbs.Metastate.maximal_tail"
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "bf6716460bb9c0e6054dae884f04be7e8cf0ee81",
-            175
+            "b4486f2bbfed8b4991be23ebe5d55f7b9d7ef017",
+            204
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",
@@ -488,7 +517,10 @@ def main():
 
     print(f"Compiled {len(done)} modules. Checking independent import.", flush=True)
     imports = "".join(f"import {m}\n" for m in opts.modules)
-    module_names = ", ".join("\x60" + name for name in graph if not name.startswith("Response."))
+    module_names = ", ".join(
+        "`" + name for name in graph
+        if opts.paper == "spin-glass" or not name.startswith("Response.")
+    )
     if opts.paper == "spin-glass":
         endpoint_names = ", ".join("`" + name for name in opts.check_decl)
         audit = SPIN_AUDIT.replace("EXTRA_MODULES", module_names).replace(

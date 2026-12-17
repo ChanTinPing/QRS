@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Finite Gaussian pair comparison
 
-The pointwise inequality (5) in `ea/GAUSSIAN-PAIR.md` needs no probability
+The pointwise inequality `eq:shift` needs no probability
 space for the fields and no scalar product. The two label spaces may differ,
 and the interaction table may be any real matrix. We allow zero prior masses.
 -/
@@ -133,7 +133,7 @@ theorem cross_compare {p : U → ℝ} (hp : ∀ u, 0 ≤ p u) (h₁ : ∑ u, p u
   rw [exp_add, exp_add, exp_log hv, exp_log hvz] at h
   exact h
 
-/-- Pointwise inequality (5), with any nonzero second marginal. -/
+/-- Pointwise inequality `eq:shift`, with any nonzero second marginal. -/
 theorem shifted_sum_le_one {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
     (hw : ∀ v, 0 ≤ w v) (hw₁ : ∑ v, w v ≠ 0)
@@ -178,7 +178,7 @@ theorem row_pos {p : U → ℝ} {w : V → ℝ}
     (fun y _ => mul_nonneg (mul_nonneg (hw y) (exp_pos _).le) (h y).le)
     ⟨z, hz, mul_pos (mul_pos (lt_of_le_of_ne (hw z) (Ne.symm hzw)) (exp_pos _)) (h z)⟩
 
-/-- Full pointwise (5) with the two original probability masses, before
+/-- The full `eq:shift` estimate with the two original probability masses, before
 tilting either prior. Each diagonal term uses its own row denominator. -/
 theorem gaussian_shift {p : U → ℝ} {w : V → ℝ}
     (hp : ∀ u, 0 ≤ p u) (hp₁ : ∑ u, p u = 1)
@@ -193,7 +193,7 @@ theorem gaussian_shift {p : U → ℝ} {w : V → ℝ}
   simp only [mass_eq, mul_div_assoc]
   exact h
 
-/-! ## The exchange signs in (2) -/
+/-! ## The exchange signs in `eq:signs` -/
 
 /-- Symmetrizing two finite sums under the exchange `(v,z) ↦ (z,v)`. -/
 private theorem exchange_nonpos (F : V → V → ℝ)

@@ -8,7 +8,7 @@ import Mathlib.Tactic.FunProp
 /-!
 # Deterministic block losses for the long-range chain
 
-We prove the many-child estimate of CHAIN, the passage from pair bounds
+We prove the many-child estimate in `eq:loss`, the passage from pair bounds
 to the mean loss, and telescoping with arbitrary compatible weights.
 These statements do not assume independence between the child overlaps.
 -/
@@ -51,7 +51,7 @@ theorem loss_identity (w q : I → ℝ) :
   rw [← mul_assoc, mul_comm 2, mul_assoc, neg_twice, abs_mul]
   ring
 
-/-- CHAIN (4). This part also holds for unnormalized nonnegative weights. -/
+/-- `eq:loss`. This part also holds for unnormalized nonnegative weights. -/
 theorem loss_sq {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) (q : I → ℝ) :
     loss w q ^ 2 ≤ 2 * (∑ i, ∑ j, w i * w j * neg (q i * q j)) := by
   rw [loss_identity]
@@ -141,7 +141,7 @@ theorem integrable_loss {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i
   · rw [Real.norm_eq_abs, abs_of_nonneg (loss_nonneg hw _)]
     exact (sub_le_self _ (abs_nonneg _)).trans (mag_le_one hw hs (hq x))
 
-/-- CHAIN (5). Only the off-diagonal pairs need a bound. The measure
+/-- `eq:lossbound`. Only the off-diagonal pairs need a bound. The measure
 can combine the Gibbs law with the law of the couplings. -/
 theorem expected_loss {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1)
     {q : Ω → I → ℝ} (hm : ∀ i, Measurable (fun x => q x i))

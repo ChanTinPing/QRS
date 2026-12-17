@@ -125,9 +125,9 @@ theorem shift_nonneg (m t : I → ℝ) {v : ℝ≥0} (hv : v ≠ 0)
   exact (ENNReal.ofReal_eq_ofReal_iff (integral_nonneg hl)
     (mul_nonneg (exp_pos _).le (integral_nonneg (fun _ => hn _)))).mp h
 
-/-- The exponential moment bound for the first shift in (4), conditionally
+/-- The exponential moment bound for the first shift in `eq:translate`, conditionally
 on the other field. The marginal `R j x` can depend on the entire field.
-The pointwise input `hr` is exactly the shifted mass bound in (5). -/
+The pointwise input `hr` is exactly the shifted mass bound in `eq:shift`. -/
 theorem moment_bound {J : Type*} [Fintype J]
     (m : I → ℝ) (t : J → I → ℝ) {v : ℝ≥0} (hv : v ≠ 0)
     (R : J → (I → ℝ) → ℝ) (hm : ∀ j, Measurable (R j)) (hn : ∀ j x, 0 ≤ R j x)
@@ -195,7 +195,7 @@ theorem total_shift (p : U → ℝ) (w : J → ℝ) (A : U → I → ℝ) (t : J
   congr 2
   ring
 
-/-- One exponential moment in (4), at every fixed second field, for the
+/-- The exponential moment in `eq:translate`, at every fixed second field, for the
 actual finite tilted joint prior. No bound on the first label vectors is
 needed. The condition on the second vectors follows from unit norm and
 `v ≤ 1`. Apply the result with interchanged labels for the other term. -/
@@ -372,7 +372,7 @@ theorem stein_product_bounded (m : I → ℝ) (v : ℝ≥0) (i : I) (f g : (I �
   · exact (hi.sub (integrable_const (m i))).mul_bdd hm.aestronglyMeasurable (ae_of_all _ hfc)
 
 /-- Vector form, summed over the coordinates. It applies directly to the
-divergences appearing in (6) and (7) at a fixed opposite field. -/
+divergences appearing in `eq:ibp` and `eq:weighted` at a fixed opposite field. -/
 theorem stein_divergence (m : I → ℝ) (v : ℝ≥0) (f g : I → (I → ℝ) → ℝ)
     (hd : ∀ i x t, HasDerivAt (fun y => f i (Function.update x i y))
       (g i (Function.update x i t)) t)

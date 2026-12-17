@@ -7,9 +7,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Scale summation for CHAIN (6) and (7)
+# Scale summation for `eq:series` and `eq:major`
 
-The function D is exactly the one in LOCALIZATION. The eighth roots
+The function D is defined in `eq:D`. The eighth roots
 in the bound and in the geometric ratio are three successive square roots.
 -/
 
@@ -92,7 +92,7 @@ theorem geometric {v ρ C : ℝ} {j : ℕ} (hρ : 0 < ρ) (hc : 0 < C)
       rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) hc']
       exact (mul_le_mul_of_nonneg_left h₁ (sqrt_nonneg 50)).trans_eq (by ring)
 
-/-- The summand in (6), with N_j replaced by its lower bound. -/
+/-- The summand in `eq:series`, with N_j replaced by its lower bound. -/
 def term (β d ρ : ℝ) (j : ℕ) : ℝ :=
   √(2 * D (β / 4 * exp (d * log 2 / ρ^j)))
 
@@ -117,7 +117,7 @@ theorem term_majorant {β d ρ : ℝ} (hb : 0 < β) (hB : 32 ≤ log (β / 4))
         exact mul_le_mul (le_add_of_nonneg_right h₁.le)
           (le_add_of_nonneg_left h₀.le) h₁.le (by positivity)) hj.le
 
-/-- CHAIN (6) and (7), with convergence of the infinite sum proved
+/-- `eq:series` and `eq:major`, with convergence of the infinite sum proved
 before using its value. -/
 theorem series {β d ρ : ℝ} (hb : 0 < β) (hB : 32 ≤ log (β / 4))
     (hd : 0 < d) (hρ : 0 < ρ) (hu : ρ < 1) :
@@ -204,7 +204,7 @@ theorem branches {N : ℕ} {d : ℝ} (hn : 2 ≤ N) (hd : 0 < d) (hu : d ≤ 1) 
     exact_mod_cast h
   · simpa only [rpow_one] using rpow_le_rpow_of_exponent_le hx.le hu
 
-/-- Both inequalities of CHAIN (3). -/
+/-- Both inequalities of `eq:length`. -/
 theorem child_bounds {N m : ℕ} {d : ℝ} (hn : 2 ≤ N) (hd : 0 < d) (hu : d ≤ 1)
     (hm : Child N ⌈(N : ℝ) ^ d⌉₊ m) :
     0 < m ∧ (N : ℝ) ^ (1-d) / 4 ≤ m ∧ (m : ℝ) ≤ (N : ℝ) ^ (1-d/2) := by
@@ -226,7 +226,7 @@ theorem child_bounds {N m : ℕ} {d : ℝ} (hn : 2 ≤ N) (hd : 0 < d) (hu : d �
     exact (mul_le_mul_of_nonneg_left hs (by positivity)).trans h₂
 
 /-- The rectangular pair amplitude after removing a common variance
-floor is at least the strength used in (5). -/
+floor is at least the strength used in `eq:lossbound`. -/
 theorem strength {N a b : ℕ} {β d σ : ℝ} (hn : 2 ≤ N)
     (hb : 0 < β) (hd : 0 < d) (hu : d ≤ 1) (hs : 2*d = 1-σ)
     (ha : Child N ⌈(N : ℝ) ^ d⌉₊ a) (hc : Child N ⌈(N : ℝ) ^ d⌉₊ b) :

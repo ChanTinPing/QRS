@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 # One-variable calculus for the Gaussian-pair comparison
 
 This file gives the implication from the signed thermal identities and
-Gaussian shift estimate in `ea/GAUSSIAN-PAIR.md` to its conclusion (1).
+Gaussian shift estimate `eq:shift` to the signed bound `eq:log`.
 The function `F a r` already includes the disorder expectation. We use
 actual derivatives and integrals. `Hypotheses` lists the inputs needed
 from the probabilistic model, including differentiation under the integral.
@@ -20,7 +20,7 @@ from the probabilistic model, including differentiation under the integral.
 open MeasureTheory Set Real
 namespace Interpolation
 
-/-- Expected quantities in (2), (4), (6), (7). -/
+/-- Moments for `eq:signs`, the shift bound following `eq:translate`, `eq:ibp` and `eq:weighted`. -/
 structure Moments where
   D : ℝ
   weightedD : ℝ
@@ -29,7 +29,7 @@ structure Moments where
   phiZ : ℝ
 
 /-- Small-tilt inputs. The derivative in the correlation variable and the
-first sign in (2) will also be used outside this half interval. -/
+first sign in `eq:signs` will also be used outside this half interval. -/
 structure LocalData (lam r faa : ℝ) (m : Moments) : Prop where
   sign : m.weightedD ≤ 0
   shift : m.negZ ≤ 2 * √(exp 1)
@@ -240,7 +240,7 @@ theorem small_tilt (h : Hypotheses lam F M) {a : ℝ} (ha : a ∈ Icc 0 (lam / 2
     (avg_zero h) (avg_slope h) ha
   exact (end_le_avg h ha).trans (hb.trans (le_of_eq (by ring)))
 
-/-- Equation (1), conditional on the explicit model inputs. -/
+/-- `eq:log`, conditional on the explicit model inputs. -/
 theorem gaussian_pair (h : Hypotheses lam F M) {a : ℝ} (ha : 0 ≤ a) :
     F a 1 ≤ 12 * a ^ 2 / lam := by
   have hl := h.pos
@@ -279,7 +279,7 @@ theorem translated_bound [IsProbabilityMeasure μ] {V : Type*} [Fintype V]
   simpa using h
 
 /-- The two summands of `-Z` have exponential moments bounded by `sqrt e`.
-Their positive sum controls the negative part of `Z` as in (4). -/
+Their positive sum controls the negative part of `Z` as shown after `eq:shift`. -/
 theorem negative_bound (X Y : Ω → ℝ)
     (hs : Integrable (fun x => X x + Y x) μ)
     (hx : Integrable (fun x => exp (X x)) μ)

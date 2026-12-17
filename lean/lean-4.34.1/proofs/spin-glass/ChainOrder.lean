@@ -92,7 +92,7 @@ theorem weighted_mean (f : ℕ → ℝ) (s n : ℕ) {b : ℕ} (hb : 0 < b) (hbn 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℕ → ℝ} {L s n : ℕ} {β d σ : ℝ}
 
-/-- This is (2) for the intervals [a,a+u) and [z,z+t). -/
+/-- This is `eq:cross` for the intervals [a,a+u) and [z,z+t). -/
 def PairBound (μ : Measure Ω) (X : Ω → ℕ → ℝ) (β σ : ℝ) (L : ℕ) : Prop :=
   ∀ a u z t : ℕ, 0 < u → 0 < t → a + u ≤ z → z + t ≤ L →
     (∫ ω, neg (meanOn (X ω) a u * meanOn (X ω) z t) ∂μ) ≤

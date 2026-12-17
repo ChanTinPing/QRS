@@ -166,7 +166,7 @@ theorem path'_integral [DecidableEq I] (a : ℝ) {r : ℝ} (hr : r ∈ Set.Ioo (
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [m.grad_ibp a hr', inv_mul_cancel_left₀ (noise_pos hr).ne']
 
-/-- The full derivative in (3), with the expected replica moment expressed
+/-- The full derivative in `eq:differentiate`, with the expected replica moment expressed
 via the thermal response in `K_plain`. -/
 theorem correlation [DecidableEq I] (a : ℝ) {r : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) 1) :
     HasDerivAt (m.F a) (m.v ^ 2 * (m.moments a r).D / 2) r := by

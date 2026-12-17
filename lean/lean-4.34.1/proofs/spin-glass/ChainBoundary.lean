@@ -277,7 +277,7 @@ private theorem signed_test (β σ : ℝ) (c : Fin L → ℝ) (d : Draw L) :
   exact (congrArg (fun t => Covariance.base (law β σ c d) (law β σ c d) z * t) (hid z)).trans
     (by ring)
 
-/-- CHAIN (8), with a single inverse-temperature threshold for every
+/-- The 3/4 consequence of `eq:mags`, with a single inverse-temperature threshold for every
 volume and every collection of exterior amplitudes above the floor. -/
 theorem average (H : Positive) (hσ : 0 ≤ σ) (hu : σ < 1) :
     ∃ β₀ : ℝ, ∀ β ≥ β₀, ∀ (L : ℕ), 0 < L → ∀ (c : Fin L → ℝ),

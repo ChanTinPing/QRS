@@ -20,7 +20,7 @@ namespace Localization
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- Inequality (4) before taking expectation in the background field. -/
+/-- `eq:local` before taking expectation in the background field. -/
 theorem conditional {f g : Ω → ℝ} {u v : ℝ}
     (hf : Integrable f μ) (hg : Integrable g μ)
     (hfg : ∀ x, f x ≤ g x)
@@ -151,7 +151,7 @@ theorem grid {R : ℝ} (hr : 1 < R) (hl : 4 * log R ≤ R) :
     exact (div_le_div_iff₀ hm hR).mpr (by nlinarith [(div_le_iff₀ hd).mp hm'])
 
 
-/-- The localization bound from (4), monotonicity and the soft maximum.
+/-- The localization bound from `eq:local`, monotonicity and the soft maximum.
 Here A is the expectation of the signed expression at a given parameter,
 P the expectation of its positive part, and Q the mean negative overlap. -/
 theorem localize {A P : ℝ → ℝ} {Q R : ℝ} (hr : 1 < R)
