@@ -12,6 +12,12 @@ This working branch extends the [first Gaussian release](VERIFICATION.md). The [
 
 The [crossing estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVCompare.lean) contracts each input by a bounded centred amount, then restores the lost variance with independent Gaussian noise. The matched first two moments and bounded displacement before adding the noise avoid a third-moment assumption. Combine the [terminal interval estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVTerminal.lean), [multiscale induction](../../../lean/lean-4.34.1/proofs/spin-glass/FVInduction.lean) and [finite-chain estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVOrder.lean) before applying the [exterior argument](../../../lean/lean-4.34.1/proofs/spin-glass/FVExterior.lean).
 
+## Theorem 5
+
+[The main statement](../../../lean/lean-4.34.1/proofs/spin-glass/GibbsLimits.lean), `FVGibbs.theorem_five`, starts from the same distributional hypotheses as Theorem 4. The [state space](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsSpec.lean) consists of probability measures in the weak topology on the full product of spins. On almost every disorder the chosen exhaustion has an asymmetric subsequential limit satisfying all the finite-region Gibbs equations. If the coupling law is symmetric, its reversal is also a limit along the same positive exterior. The magnetization oscillation holds at all sites on one event of full probability. The Gaussian version uses the same intervals as Theorem 2, including the first one.
+
+[The maximal inequality](../../../lean/lean-4.34.1/proofs/spin-glass/FVTail.lean) applies to the actual spin law. It gives the missing input to the [subsequence selection](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsLimit.lean). [Finite-volume balance](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsFinite.lean) [passes to the limit](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsFlow.lean). The [Gibbs equations](../../../lean/lean-4.34.1/proofs/spin-glass/FVDLR.lean) cover all finite sets, all functions of the pattern and all measurable integrable exterior tests.
+
 ## Other statements
 
 | Statement | Lean entry |
@@ -23,6 +29,6 @@ The [crossing estimate](../../../lean/lean-4.34.1/proofs/spin-glass/FVCompare.le
 | Appendix A, including the threshold equality case | [PowerTilt.power_full](../../../lean/lean-4.34.1/proofs/spin-glass/PowerTilt.lean) |
 | Appendix B, a single deterministic prior sequence for both distances | [PriorCode.appendix](../../../lean/lean-4.34.1/proofs/spin-glass/PriorCode.lean) |
 
-The [subsequence selection](../../../lean/lean-4.34.1/proofs/spin-glass/FVGibbsLimit.lean) still takes a maximal field bound as input. Work continues on that bound for the actual spin law, the conditional Gibbs equations, the all-pairs estimate and the sharper high-temperature constants.
+The two [Gaussian overlap infima](../../../lean/lean-4.34.1/proofs/spin-glass/GaussianOrder.lean), [point-pair estimates](../../../lean/lean-4.34.1/proofs/spin-glass/Transitive.lean), [sharp high-temperature constants](../../../lean/lean-4.34.1/proofs/spin-glass/SharpHotGraph.lean) and the [finite-variance rate with random weights](../../../lean/lean-4.34.1/proofs/spin-glass/FVRateIndependent.lean) are in the new import graph.
 
 To check the pinned graph in this branch, run `python3 proofs/verify.py spin-glass -j 2` from `lean/lean-4.34.1` with the [pinned dependencies](../../../lean/lean-4.34.1/proofs/spin-glass/REPLAY.md). Use `--plan-only` for the hash and import checks without a Lean build.

@@ -40,11 +40,11 @@ variable (m : Model U I) (a : ℝ)
 
 private def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
 
-private def pressureGrad (x : Space I) (i : I) :=
+def pressureGrad (x : Space I) (i : I) :=
   m.v / a * (Covariance.mean (m.P a (x,x)) (fun s => pairVec m s i) -
     2 * m.marginal i x)
 
-private theorem pressureGrad_bound (x : Space I) :
+theorem pressureGrad_bound (x : Space I) :
     ∑ i, (pressureGrad m a x i)^2 ≤ (4*m.v/a)^2 := by
   have h : ∀ s, ∑ i, pairVec m s i ^ 2 ≤ 4 := by
     intro s
@@ -70,7 +70,7 @@ private theorem pressureGrad_bound (x : Space I) :
   simp only [pressureGrad, mul_pow, ← Finset.mul_sum]
   exact (mul_le_mul_of_nonneg_left hd (sq_nonneg (m.v / a))).trans (by ring_nf; exact le_rfl)
 
-private theorem pressureGrad_cont : Continuous (pressureGrad m a) := by
+theorem pressureGrad_cont : Continuous (pressureGrad m a) := by
   apply continuous_pi
   intro i
   have hp (s : U × U) : Continuous fun x => m.P a (x,x) s :=
@@ -94,13 +94,13 @@ private theorem log_sum_direction {S : Type} [Fintype S] (r : ℝ → S → ℝ)
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-private def pressure (x : Space I) := Covariance.free (m.w x) (m.w x) m.q a / a
+def pressure (x : Space I) := Covariance.free (m.w x) (m.w x) m.q a / a
 
-private theorem pressure_formula (x : Space I) :
+theorem pressure_formula (x : Space I) :
     pressure m a x = (log (m.total a (x,x)) - log (m.B x) - log (m.B x)) / a :=
   congrArg (· / a) (m.free_eq a (x,x))
 
-private theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
+theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
     (hy : ∀ i, HasDerivAt (fun s => x s i) (y i) t) :
     HasDerivAt (fun s => pressure m a (x s)) (∑ i, pressureGrad m a (x t) i * y i) t := by
   have hu (u : U) : HasDerivAt (fun s => m.dot (x s) u) (m.dot y u) t :=
@@ -125,7 +125,7 @@ private theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.sum_div]
   exact Finset.sum_congr rfl fun _ _ => by unfold pressureGrad; ring
 
-private theorem pressure_integrable (ha : 0 < a) : Integrable (pressure m a) (std I) := by
+theorem pressure_integrable (ha : 0 < a) : Integrable (pressure m a) (std I) := by
   have hT : Continuous fun x => m.total a (x,x) := by
     unfold SignedProof.Model.total SignedProof.Model.raw SignedProof.Model.dot
     fun_prop

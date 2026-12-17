@@ -1,15 +1,15 @@
-import FVGibbsFlowSpec
-import FVGibbsLimit
-import FVTailMax
+import FVRateIndependent
 import FVTerminalTriangle
-import FiniteVariance
+import GaussianOrder
+import GibbsLimits
 import HEAHigh
 import HEALoss
-import IndependentWeights
 import Oscillation
-import PowerTilt
 import PriorCode
-import TransitiveGeometry
+import QuantitativeTilt
+import QuantitativeTiltLocal
+import SharpHot
+import Transitive
 
 /-!
 # Low-temperature order in one-dimensional spin glasses with power-law interactions
