@@ -20,6 +20,8 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 
 ## Theory
 
+The [Lean 4.37.1 theory replay](lean/lean-4.34.1/proofs/qrs-4.37.1/README.md) compiled the 80-module theory closure from scratch and audited 1,019 theorem declarations.
+
 The [QRS library](lean/lean-4.34.1/Response/QRS.lean) passed strict compilation and a fresh import of 80 modules under Lean 4.34.1 at the [recorded revision](papers/qrs/attachments/VERIFICATION.md#build-record). The [verification index](papers/qrs/attachments/VERIFICATION.md#verification-index) gives each theorem’s hypotheses, Lean name and scope. Each application has its own verification record.
 
 ## Random 3-SAT
@@ -86,6 +88,8 @@ python3 proofs/verify.py spin-glass -j 2
 ```
 
 The [recorded runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
+
+<a id="triangle-removal-lean-419"></a>
 
 ### Triangle removal
 
