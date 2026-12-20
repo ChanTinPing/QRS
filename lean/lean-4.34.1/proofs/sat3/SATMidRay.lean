@@ -51,8 +51,23 @@ theorem atom_cont : Continuous atom := by
   have h (f g : Place → Place) (hf : Continuous f) (hg : Continuous g) :
       Continuous (fun r => ⟪atom (f r),atom (g r)⟫) := by
     simp_rw [atom_inner]
-    exact continuous_const.div (by fun_prop) fun _ =>
-      (mul_pos (pow_pos (sub_pos.mpr (pair_lt _ _)) _) (sub_pos.mpr (pair_lt _ _))).ne'
+    have hf2 : Continuous (fun r : Place => (f r).2.val) :=
+      continuous_subtypeVal.comp (continuous_snd.comp hf)
+    have hg2 : Continuous (fun r : Place => (g r).2.val) :=
+      continuous_subtypeVal.comp (continuous_snd.comp hg)
+    have hf1 : Continuous (fun r : Place => (f r).1.val) :=
+      continuous_subtypeVal.comp (continuous_fst.comp hf)
+    have hg1 : Continuous (fun r : Place => (g r).1.val) :=
+      continuous_subtypeVal.comp (continuous_fst.comp hg)
+    have hd : Continuous (fun r : Place =>
+        (1-(f r).2.val*(g r).2.val)^3 * (1-(f r).1.val*(g r).1.val)) :=
+      ((continuous_const.sub (hf2.mul hg2)).pow 3).mul (continuous_const.sub (hf1.mul hg1))
+    have hn (r : Place) :
+        (1-(f r).2.val*(g r).2.val)^3 * (1-(f r).1.val*(g r).1.val) ≠ 0 :=
+      (mul_pos (pow_pos (sub_pos.mpr (pair_lt (f r).2 (g r).2)) 3)
+        (sub_pos.mpr (pair_lt (f r).1 (g r).1))).ne'
+    have hc : Continuous (fun _ : Place => (2 : ℝ)) := continuous_const
+    exact hc.div hd hn
   refine continuous_iff_continuousAt.mpr fun s => ?_
   rw [ContinuousAt,tendsto_iff_norm_sub_tendsto_zero]
   have he : Continuous (fun r => ‖atom r - atom s‖ ^ 2) := by

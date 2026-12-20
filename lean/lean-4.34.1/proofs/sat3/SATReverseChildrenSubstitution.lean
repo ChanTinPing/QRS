@@ -61,7 +61,7 @@ theorem FullReader.regenerate_charge (E : FullReader Γ) (K : HalfReader d) (s :
     (∑' a,(nativeLiteralWordSides d).portMass a * klDiv
       (E.substitute K s a : Measure (Output d)) (E.regenerate K s a : Measure (Output d))) ≤
       untiltedBound d s :=
-  le_trans (ENNReal.tsum_le_tsum (fun a=>mul_le_mul_right
+  le_trans ((_root_.tsum_le_tsum (α := ENNReal)) (fun a=>mul_le_mul_right
     (klDiv_comp_right_le (actualDraw s a) (effectiveDraw s a) (fromCountable (E.childRead K s))) _))
     (effective_pay_sum d s)
 

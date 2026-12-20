@@ -28,12 +28,12 @@ theorem wordRateTest (s : Bool) (t : PublicType) (f : Written d → ℝ≥0∞) 
   rcases t with ⟨k,b⟩
   rw [← Measure.sum_smul_dirac ((nativeLiteralWordSides d).law s),lintegral_sum_measure]
   simp_rw [lintegral_smul_measure,lintegral_dirac' _ hm,smul_eq_mul]
-  rw [ENNReal.tsum_sigma',tsum_eq_single k]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_eq_single k]
   · apply tsum_congr
     intro w
     simp [wordRate,atTicket,wordTicket,mul_ite,ite_mul]
   · intro n hn
-    refine ENNReal.tsum_eq_zero.mpr ?_
+    refine (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr ?_
     intro w
     have h : wordTicket s (d:=d) ⟨n,w⟩ ≠ ⟨k,b⟩ := fun e => hn (congrArg Sigma.fst e)
     simp [atTicket,h]

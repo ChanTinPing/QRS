@@ -30,7 +30,7 @@ theorem mode_factor_le {rate : ℝ} (hd : 0 ≤ rate) (ρ : Law) :
     (lawMoment (Response.SAT.armPrior rate ρ) 16)^2 ≤
       Real.exp (-2*rate*(4*(lawMoment ρ 1)^2 - 6*(lawMoment ρ 2)^2+
         4*(lawMoment ρ 3)^2 - (lawMoment ρ 4)^2)) := by
-  rw [armPrior_power hd,← Real.exp_nat_mul]
+  rw [armPrior_power hd,← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hh := pairMoment_antitone ρ (show 4≤16 by decide)
   rw [quartic_pairMoment] at hh

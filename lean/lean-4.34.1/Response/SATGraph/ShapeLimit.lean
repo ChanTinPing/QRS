@@ -35,7 +35,7 @@ theorem shapeLaw_bump (α : ℝ) (a : Shape) (b : Bool) :
 theorem shape_induct (P : Shape → Prop) (h : P 0)
     (k : ∀ a b, P a → P (bump a b)) (a : Shape) : P a := by
   induction ha : degree a using Nat.strong_induction_on generalizing a with
-  | h d ih =>
+  | ind d ih =>
     by_cases hz : a = 0
     · exact hz.symm ▸ h
     have hb : ∃ b, a b ≠ 0 := by
@@ -145,6 +145,7 @@ def shapePair : ℕ × ℕ ≃ Shape where
   left_inv := by intro v; simp
   right_inv := by intro a; funext b; cases b <;> simp
 
+set_option maxHeartbeats 600000 in
 theorem socket_total (hα : 0 ≤ α) :
     HasSum (fun a => (degree a:ℝ) * shapeLaw α a) (3*α) := by
   let d := 3*α/2

@@ -71,7 +71,7 @@ theorem actualRelativeRead_compare (ρ : Law) {d x : ℝ} (hd : (640017/100000:�
   let B := 1/(1-x)*(1/(1-x)^2+1)
   have hm : Measurable (actualRelativeRead x) := by
     unfold actualRelativeRead actualSquaredBracket ordinaryDerivativeRead cubeDerivativeRead
-    have hV := (measurable_subtype_coe.comp actualArmScalar_measurable).comp
+    have hV := (measurable_subtypeVal.comp actualArmScalar_measurable).comp
       (measurable_snd : Measurable (fun z : UnitInterval×(UnitInterval×UnitInterval) => z.2))
     fun_prop
   have hz : Measurable (fun z : UnitInterval×UnitInterval => witnessScalarRead x z.1.val z.2.val) := by

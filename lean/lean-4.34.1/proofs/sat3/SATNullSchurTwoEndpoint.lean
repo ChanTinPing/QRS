@@ -107,8 +107,11 @@ private theorem nullSchurTwoRead_continuousAt_zero {U V : ℝ} (hV : V<1) :
   have hP : Continuous nullSchurP₂ := by unfold nullSchurP₂; fun_prop
   have hA : ContinuousAt (fun q : ℝ => (1-U)*(z q)^2/d q) 0 :=
     (continuousAt_const.mul (hz.pow 2)).div hd hD
-  have hB : ContinuousAt (fun q : ℝ => q*V^2*(1-V)/(d q)^3) 0 :=
-    ((continuousAt_id.mul continuousAt_const).mul continuousAt_const).div (hd.pow 3) (pow_ne_zero _ hD)
+  have hnum : ContinuousAt (fun q : ℝ => q * V^2 * (1-V)) 0 :=
+    (continuousAt_id.mul continuousAt_const).mul continuousAt_const
+  have hden : ContinuousAt (fun q : ℝ => (d q)^3) 0 := hd.pow 3
+  have hden0 : (fun q : ℝ => (d q)^3) 0 ≠ 0 := pow_ne_zero 3 hD
+  have hB : ContinuousAt (fun q : ℝ => q*V^2*(1-V)/(d q)^3) 0 := hnum.div hden hden0
   exact (hA.mul (hP.continuousAt.comp hu)).add (hB.mul (hP.continuousAt.comp hz))
 
 private def twoRead (q : ℝ) : Input→ℝ :=
@@ -131,7 +134,7 @@ private theorem twoMajorant_integ : Integrable twoMajorant nullPriorArms := by
   exact regular.2
 
 private theorem twoV_lt : ∀ᵐ p ∂nullPriorArms, (nullOrientation p).val<1 := by
-  apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+  apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp
   rw [nullOrientation_map]
   exact regular.1
 

@@ -49,7 +49,7 @@ theorem refresh_paid_to_scalar (k d : ℕ) (s : BareShape d) (i : ShapeLeaves d 
   let F := fun x => (windowField d (fixedWindow d s x)).val
   let G : (ShapeLeaves d s→UnitInterval)×UnitInterval→ℝ≥0∞ :=
     fun p => ENNReal.ofReal (bernRootSq (F p.1) (F (Function.update p.1 i p.2)))
-  have hF : Measurable F := measurable_subtype_coe.comp
+  have hF : Measurable F := measurable_subtypeVal.comp
     ((windowField_meas d).comp (fixedWindow_measurable d s))
   have hG : Measurable G := by
     have hu : Measurable (fun p : (ShapeLeaves d s→UnitInterval)×UnitInterval =>

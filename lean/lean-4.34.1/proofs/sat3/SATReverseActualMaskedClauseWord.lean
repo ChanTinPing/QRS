@@ -47,7 +47,7 @@ theorem actual_clause_masked_charge (d : ℕ) (s : Bool) (q : LiteralEdgeReport 
     unfold clausePortMarkIntensity clauseSignLaw
     infer_instance
   let _ : IsProbabilityMeasure N := cond_isProbabilityMeasure (clause_word_positive_mark_support s)
-  have hy : Measurable (cutRead d) := measurable_subtype_coe.comp (windowField_meas d)
+  have hy : Measurable (cutRead d) := measurable_subtypeVal.comp (windowField_meas d)
   have hY := fun u=>(windowField d u).property
   have hI : Integrable (fieldInverse ∘ X) ξ := by
     simpa only [pow_one,Function.comp_def,X,ξ,clauseFixedCavity] using

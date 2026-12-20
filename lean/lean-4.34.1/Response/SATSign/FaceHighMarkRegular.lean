@@ -29,7 +29,7 @@ theorem highTilt_priorControls (P : ChannelLaw) (hm : 0<highWMoment P 0)
       unfold w
       rw [← one_div]
       exact div_le_div_of_nonneg_right u.2.property.2 hm.le) (invValue_nonneg _)
-  · apply (ae_map_iff measurable_fst.aemeasurable (measurableSet_lt measurable_const measurable_subtype_coe)).2
+  · apply (ae_map_iff measurable_fst.aemeasurable (measurableSet_lt measurable_const measurable_subtypeVal)).2
     exact (withDensity_absolutelyContinuous P.toMeasure (fun u=>ENNReal.ofReal (w u))).ae_le hPos
 
 theorem highBluePrior_controls {prior : Law} {Γ : ChannelLaw} (hr : Regular prior)
@@ -54,9 +54,9 @@ theorem highBluePrior_controls {prior : Law} {Γ : ChannelLaw} (hr : Regular pri
       (highBluePart_meas j).aemeasurable).2
     exact hI.comp_measurable measurable_fst
   · apply (ae_map_iff (highBluePart_meas j).aemeasurable
-      (measurableSet_lt measurable_const (measurable_subtype_coe.comp measurable_fst))).2
+      (measurableSet_lt measurable_const (measurable_subtypeVal.comp measurable_fst))).2
     exact (ae_map_iff measurable_fst.aemeasurable
-      (measurableSet_lt measurable_const measurable_subtype_coe)).1 hPos
+      (measurableSet_lt measurable_const measurable_subtypeVal)).1 hPos
 
 theorem highBlueMark_test (P : ChannelLaw) (j : ℕ) {g : UnitInterval→ℝ}
     (hg : Measurable g) :
@@ -77,7 +77,7 @@ theorem highFull_mass_pos {prior : Law} {Γ : ChannelLaw} (hr : Regular prior) (
     (measurable_const (a:= (1:ℝ)))
   simp only [mul_one] at H
   have hp : 0<(∫ u:UnitInterval,u.val ∂(pushScalar avoid_cont prior prior).toMeasure) := by
-    have hi := compact_int (P:=(pushScalar avoid_cont prior prior).toMeasure) continuous_subtype_val
+    have hi := compact_int (P:=(pushScalar avoid_cont prior prior).toMeasure) continuous_subtypeVal
     have hnn := integral_nonneg (μ:=(pushScalar avoid_cont prior prior).toMeasure) (f:=fun u:UnitInterval=>u.val) fun u:UnitInterval=>u.property.1
     by_contra nh
     have hzero := le_antisymm (le_of_not_gt nh) hnn
@@ -94,7 +94,7 @@ theorem highRetained_mass_pos (P : ChannelLaw) {j : ℕ} (hj : 0<j)
     simp only [pow_zero,mul_one]
     change (∫ u:Input,u.2.val ∂P.toMeasure.map (highNoBlue ∘ highBlueLift j))=_
     rw [integral_map (highNoBlue_meas.comp (highBlueLift_meas j)).aemeasurable
-      (show Measurable (fun u:Input=>u.2.val) from measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable]
+      (show Measurable (fun u:Input=>u.2.val) from measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable]
     rfl
   have hG (u : Input) : 0≤g u := mul_nonneg u.2.property.1 (sub_nonneg.2
     (pow_le_one₀ (sub_nonneg.2 u.2.property.2) (sub_le_self _ u.2.property.1)))

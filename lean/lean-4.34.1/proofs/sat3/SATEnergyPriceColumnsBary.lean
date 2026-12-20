@@ -40,7 +40,7 @@ theorem encoded_socket {m : ℕ} {j : SignedLiteralEdgeReport d} (hj : e j.2 < m
   unfold Measure.real
   dsimp only [ν,cutActualClauseLaw]
   rw [wordSocketLaw_project hf,actualClauseSigned_socket,
-    Measure.map_apply hf (measurableSet_singleton _),hs,Measure.smul_apply,smul_eq_mul,
+    Measure.map_apply hf (measurableSet_singleton _),hs,_root_.smul_apply,smul_eq_mul,
     ENNReal.toReal_mul,ENNReal.toReal_mul,ENNReal.toReal_ofReal density_pos.le]
   norm_num
 
@@ -188,7 +188,7 @@ theorem projected_socket (m : ℕ) (a : Bool × Payload m) :
   unfold Measure.real
   dsimp only [ν,cutActualClauseLaw]
   rw [wordSocketLaw_project hf,actualClauseSigned_socket,
-    Measure.map_smul _ hf.aemeasurable,Measure.smul_apply,smul_eq_mul,
+    Measure.map_smul _ hf.aemeasurable,_root_.smul_apply,smul_eq_mul,
     ENNReal.toReal_mul,ENNReal.toReal_mul,ENNReal.toReal_ofReal density_pos.le]
   norm_num [projectActualSymbol,encode]
   exact Or.inl rfl

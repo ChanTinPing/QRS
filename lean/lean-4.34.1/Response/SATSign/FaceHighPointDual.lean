@@ -92,8 +92,8 @@ theorem highPrice_calibrated_cancel {prior : Law} {P : ChannelLaw} (hCal : Calib
       (1-u.1.val)*V u.1+(u.1.val-u.2.val)*W u.1) :
     (∫ u,F u ∂P.toMeasure)≤∫ a:UnitInterval,(1-a.val)*V a ∂prior.toMeasure := by
   let J (a : UnitInterval) := (1-a.val)*V a
-  have hJ : Measurable J := (measurable_const.sub measurable_subtype_coe).mul hV
-  have hJI : Integrable J prior.toMeasure := hVI.bdd_mul (measurable_const.sub measurable_subtype_coe).aestronglyMeasurable
+  have hJ : Measurable J := (measurable_const.sub measurable_subtypeVal).mul hV
+  have hJI : Integrable J prior.toMeasure := hVI.bdd_mul (measurable_const.sub measurable_subtypeVal).aestronglyMeasurable
     (c:=1) (Filter.Eventually.of_forall fun a=>by
       rw [Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.2 a.property.2)]
       exact sub_le_self _ a.property.1)
@@ -105,17 +105,17 @@ theorem highPrice_calibrated_cancel {prior : Law} {P : ChannelLaw} (hCal : Calib
     rw [←hMap] at hWI
     exact hWI.comp_measurable measurable_fst
   have h1 : Integrable (fun u:Input=>u.1.val*W u.1) P.toMeasure :=
-    hWP.bdd_mul (measurable_subtype_coe.comp measurable_fst).aestronglyMeasurable
+    hWP.bdd_mul (measurable_subtypeVal.comp measurable_fst).aestronglyMeasurable
       (c:=1) (Filter.Eventually.of_forall fun u=>by
         rw [Real.norm_eq_abs,abs_of_nonneg u.1.property.1]; exact u.1.property.2)
   have h2 : Integrable (fun u:Input=>u.2.val*W u.1) P.toMeasure :=
-    hWP.bdd_mul (measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable
+    hWP.bdd_mul (measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable
       (c:=1) (Filter.Eventually.of_forall fun u=>by
         rw [Real.norm_eq_abs,abs_of_nonneg u.2.property.1]; exact u.2.property.2)
   have hC : (∫ u:Input, (u.1.val-u.2.val)*W u.1 ∂P.toMeasure)=0 := by
     simp only [sub_mul]
     rw [integral_sub h1 h2,highCalibrated_weighted_projection hCal hW]
-    have hF : Measurable (fun u:UnitInterval=>u.val*W u) := measurable_subtype_coe.mul hW
+    have hF : Measurable (fun u:UnitInterval=>u.val*W u) := measurable_subtypeVal.mul hW
     rw [←hMap,integral_map_of_stronglyMeasurable measurable_fst hF.stronglyMeasurable,sub_self]
   have hI : Integrable (fun u:Input=>(u.1.val-u.2.val)*W u.1) P.toMeasure := by
     simp only [sub_mul]

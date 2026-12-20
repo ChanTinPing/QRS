@@ -45,7 +45,7 @@ theorem countableEntropy_cutoff_vanishes {X : Type*} [MeasurableSpace X] [Counta
     Tendsto (fun n=>t n * countableEntropy ((Q n).map (f n))) atTop (𝓝 0) := by
   let ν := fun n=>t n • Q n
   have hν : Tendsto (fun n=>ν n univ) atTop (𝓝 0) := by
-    simpa only [ν,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] using h0
+    simpa only [ν,_root_.smul_apply,smul_eq_mul,measure_univ,mul_one] using h0
   have hI : (∫⁻ x,countableSurprisal P x ∂P)≠∞ := by
     rw [countableEntropy_eq_lintegral] at hH
     exact hH

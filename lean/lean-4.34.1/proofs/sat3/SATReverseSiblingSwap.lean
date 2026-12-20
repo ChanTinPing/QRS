@@ -14,7 +14,7 @@ theorem pairCutRead_swap (n : ℕ) : pairCutRead n ∘ Prod.swap=pairCutRead n :
   exact mul_comm _ _
 
 theorem pairCutRead_meas (n : ℕ) : Measurable (pairCutRead n) := by
-  have h : Measurable (cutRead n) := measurable_subtype_coe.comp (windowField_meas n)
+  have h : Measurable (cutRead n) := measurable_subtypeVal.comp (windowField_meas n)
   exact (h.comp measurable_snd).mul (h.comp measurable_fst)
 
 variable {A : Type*} [MeasurableSpace A]

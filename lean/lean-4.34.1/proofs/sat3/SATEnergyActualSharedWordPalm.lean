@@ -96,7 +96,7 @@ theorem actualVariableSigned_socket (d : ℕ) :
   rw [← lintegral_indicator_one hA]
   change (∫⁻ z,f z ∂wordSocketLaw (actualVariableSignedWordLaw d))=_
   rw [actualVariableSocket_lintegral d hf,show (∫⁻ z,f z ∂signedActualEdgeLaw d)=_ from lintegral_indicator_one hA,
-    Measure.smul_apply,smul_eq_mul]
+    _root_.smul_apply,smul_eq_mul]
 
 theorem actualSignedWords_shared_socket (d : ℕ) :
     wordSocketLaw (actualVariableSignedWordLaw d) = wordSocketLaw (actualClauseSignedWordLaw d) :=

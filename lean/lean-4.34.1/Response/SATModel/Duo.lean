@@ -125,7 +125,7 @@ theorem atom_limit {α : ℝ} (hα : 0 ≤ α) {M : ℕ → ℕ}
     linarith
   change exp (3*((M n:ℝ)/n) * (n*log (1+d/n))) = (1+d/n)^(3*M n)
   rw [show 3*((M n:ℝ)/n) * (n*log (1+d/n)) = ((3*M n:ℕ):ℝ)*log (1+d/n) by
-    push_cast; field_simp,exp_nat_mul,exp_log hl]
+    push_cast; field_simp,exp_natCast_mul,exp_log hl]
 
 def miss (d : ℝ) (P : Law) (s : ℕ) :=
   ∫ x, (1-x.val)^s ∂(armPrior d P).toMeasure

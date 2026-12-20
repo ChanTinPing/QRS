@@ -66,15 +66,23 @@ theorem rein_palm (f : ℕ → RootVariableWorld → ℝ≥0∞) (hf : ∀ i, Me
   congr 1
   apply tsum_congr
   intro n
-  congr 1
-  congr 1
-  apply lintegral_congr
-  intro z
-  apply Finset.sum_congr rfl
-  intro i _
-  apply lintegral_congr
-  intro r
-  exact congrArg (f i.val) (rein_restored n i (z,r)).symm
+  let μ := (wholeChildPrior.toMeasure.prod (piReport wholeChildPrior.toMeasure n)).prod wholeStarArm.toMeasure
+  have hIntegral :
+      (∫⁻ z, ∑ i : Fin (n+1), physRestore f n i z ∂μ) =
+      ∫⁻ z, ∑ i : Fin (n+1),
+        ∫⁻ r, f i.val (rein i.val (restoredBareOfLayer n z, r))
+          ∂clauseLegalMeasure (restoredBareOfLayer n z) ∂μ := by
+    apply lintegral_congr
+    intro z
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold physRestore
+    apply lintegral_congr
+    intro r
+    exact congrArg (f i.val) (rein_restored n i (z,r)).symm
+  exact congrArg (fun v : ℝ≥0∞ =>
+    ENNReal.ofReal (Response.ER.poissonMass Boundary.rate n) * (((n+1:ℕ):ℝ≥0∞)⁻¹ * v))
+    hIntegral
 
 #print axioms rein_palm
 end Response.SATModel.EnergyBridge.WindowTrace.FixedBank.Palm

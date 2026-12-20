@@ -36,7 +36,7 @@ theorem report_letter (ha : Alive A) (u : Spot) :
   have hg : Integrable (fun v : Input => 1 +
       (u.val.1.val⁻¹ * invValue v.1 - 1) * (u.val.2.val*v.2.val)) (independent A A) :=
     (integrable_const 1).add (((ha.2.const_mul _).sub (integrable_const 1)).mul_prod
-      (SAT.compact_int (continuous_const.mul continuous_subtype_val)))
+      (SAT.compact_int (continuous_const.mul continuous_subtypeVal)))
   apply hg.congr
   unfold independent
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae ha.1] with v hv

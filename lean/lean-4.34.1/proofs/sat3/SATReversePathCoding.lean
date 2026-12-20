@@ -70,11 +70,11 @@ theorem address_charge_le {I : Type} (W : ActualWordSides J) (r : List Bool) (a 
       F b p ≤ ∑' i,if E.path p=v i then y i else 0) :
     actualRouteRead W r a F ≤ ∑' i,y i := by
   rw [actualRouteRead_sum]
-  refine le_trans (ENNReal.tsum_le_tsum fun p : RoutedFrom a r=>
+  refine le_trans ((_root_.tsum_le_tsum (α := ENNReal)) fun p : RoutedFrom a r=>
     mul_le_mul_right (h _ _ p.property) (p.val.2.mass W)) ?_
   simp_rw [← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
-  apply ENNReal.tsum_le_tsum
+  rw [(_root_.tsum_comm (α := ENNReal))]
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro i
   simpa only [actualRouteRead_sum] using E.route_le W r a (v i) (y i)
 

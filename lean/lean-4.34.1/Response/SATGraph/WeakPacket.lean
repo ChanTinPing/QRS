@@ -25,8 +25,8 @@ def scalar (y : Fin k → SimplexRow A) :=
 theorem scalar_continuous : Continuous (P.scalar p) := by
   refine continuous_avg P.law (fun u (y : Fin k → SimplexRow A) => normalizer (fun z => p.w z.2) (P.request u) *
     ∏ i, (y i).val (P.request u i).2) (fun u => continuous_const.mul ?_)
-  exact continuous_finsetProd _ fun i _ =>
-    (SimplexRow.continuous_at _).comp (continuous_apply i)
+  exact continuous_finsetProd (Finset.univ : Finset (Fin k)) fun i _ =>
+    (SimplexRow.continuous_at (P.request u i).2).comp (continuous_apply i)
 
 def weakCost (v : ReportLaw A) := ReportLaw.draw v s (fun y => cash (P.scalar p y))
 
@@ -54,9 +54,11 @@ theorem weighted_continuous : Continuous (P.weighted p g f) := by
   refine continuous_by_cost (fun x y : Fin k → SimplexRow A =>
     3*C*(∑ i, ∑ a, |(x i).val a - (y i).val a|)) ?_ ?_ ?_
   · intro x
-    exact continuous_const.mul (continuous_finsetSum _ (fun i _ =>
-      continuous_finsetSum _ fun a _ =>
-        (((SimplexRow.continuous_at a).comp (continuous_apply i)).sub continuous_const).abs))
+    have hc : Continuous (fun y : Fin k → SimplexRow A =>
+        ∑ i : Fin k, ∑ a : A, |(y i).val a - (x i).val a|) :=
+      continuous_finsetSum Finset.univ fun i _ => continuous_finsetSum Finset.univ fun a _ =>
+        (((SimplexRow.continuous_at a).comp (continuous_apply i)).sub continuous_const).abs
+    exact continuous_const.mul hc
   · intro x; simp
   · exact fun x y => P.payout_lip g f _ (fun z => ⟨hp _,max_one p _⟩) norm
       (fun i => SimplexRow.law (x i)) (fun i => SimplexRow.law (y i))

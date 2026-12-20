@@ -64,7 +64,7 @@ theorem witnessReadCoeff_continuous (j : ℕ) : Continuous (witnessReadCoeff j) 
     fun_prop
   have hs : Continuous (fun z : UnitInterval => warpDenom witnessQ z.val) := by unfold warpDenom; fun_prop
   have hw : Continuous (fun z : UnitInterval => warp witnessQ z.val) :=
-    continuous_subtype_val.div hs (fun z : UnitInterval =>
+    continuous_subtypeVal.div hs (fun z : UnitInterval =>
       (warpDenom_pos (by norm_num : (0:ℝ)<witnessQ) z.property.1 z.property.2).ne')
   have hc : Continuous (cumulativeCompl j) := by unfold cumulativeCompl; fun_prop
   exact hU.add (continuous_const.mul (continuous_const.sub (hc.comp hw)))
@@ -76,9 +76,10 @@ theorem witness_integral_split (ρ : Law) (j : ℕ) :
   have h1 : Continuous (fun z : UnitInterval => ordinaryCumulative j z.val) := by
     unfold ordinaryCumulative
     fun_prop
-  have hw : Continuous (fun z : UnitInterval => warp witnessQ z.val) := by
-    unfold warp
-    exact continuous_subtype_val.div (by unfold warpDenom; fun_prop) (fun z =>
+  have hs : Continuous (fun z : UnitInterval => warpDenom witnessQ z.val) :=
+    by unfold warpDenom; fun_prop
+  have hw : Continuous (fun z : UnitInterval => warp witnessQ z.val) :=
+    continuous_subtypeVal.div hs (fun z : UnitInterval =>
       (warpDenom_pos (by norm_num : (0:ℝ)<witnessQ) z.property.1 z.property.2).ne')
   have hC : Continuous (fun z : UnitInterval => cumulativeCompl j (warp witnessQ z.val)) := by
     unfold cumulativeCompl

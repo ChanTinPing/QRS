@@ -71,7 +71,7 @@ theorem actual_variable_masked_charge (d : ℕ) (s : Bool) (q : LiteralEdgeRepor
   let _ : IsFiniteMeasure M := by unfold M actualFixedEdgeJoint; infer_instance
   let _ : IsFiniteMeasure V := Measure.isFiniteMeasure_map _ _
   let _ : IsProbabilityMeasure ξ := cond_isProbabilityMeasure ha
-  have hM : Measurable (cutRead d) := measurable_subtype_coe.comp (windowField_meas d)
+  have hM : Measurable (cutRead d) := measurable_subtypeVal.comp (windowField_meas d)
   have hy : Measurable (pairCutRead d) := (hM.comp measurable_snd).mul (hM.comp measurable_fst)
   have hY := pairCutRead_mem d
   have hI : Integrable (fieldInverse ∘ X) ξ := by

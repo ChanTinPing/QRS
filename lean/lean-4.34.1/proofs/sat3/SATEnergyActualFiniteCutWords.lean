@@ -42,7 +42,7 @@ theorem cutActualClause_exact_degree (d : ℕ) {φ : LiteralEdgeReport d→Y} (h
     countedDegreeNat_measurable (measurableSet_singleton 3)
   unfold cutActualClauseLaw actualClauseSignedWordLaw
   rw [ae_map_iff (rawRead_meas (projectActualSymbol_measurable d hφ)).aemeasurable hA]
-  rw [ae_iff,Measure.smul_apply,smul_eq_mul]
+  rw [ae_iff,_root_.smul_apply,smul_eq_mul]
   let T : Set (CountedReport (SignedLiteralEdgeReport d)) :=
     {a | ¬(rawRead (projectActualSymbol d φ) a).1=3}
   have hT : MeasurableSet T := (rawRead_meas (projectActualSymbol_measurable d hφ)) hA.compl

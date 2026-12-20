@@ -22,14 +22,14 @@ theorem sq_price_integrable (h : Calibrated ρ ν) (hr : safe ρ) :
     Integrable sqPrice (coupled ν ν) := by
   let u := applyVal mult
   let g := fun p : Input => reciprocal p.2 ^ 2
-  have hu : Measurable u := continuous_subtype_val.measurable.comp mult_cont.measurable
+  have hu : Measurable u := continuous_subtypeVal.measurable.comp mult_cont.measurable
   have hu' (p : Input) : 0 ≤ u p := (mult p.1 p.2).property.1
   have hg : Measurable g := (reciprocal_meas.comp measurable_snd).pow_const _
   have hb : Measurable before := by unfold before; fun_prop
   have ha : Measurable after := by unfold after; fun_prop
   have hi : Integrable g (byWeight (independent ρ ρ) u) := by
     rw [integrable_weight _ hu hu']
-    refine (Integrable.mul_prod (compact_int continuous_subtype_val) hr.2).congr ?_
+    refine (Integrable.mul_prod (compact_int continuous_subtypeVal) hr.2).congr ?_
     filter_upwards [Measure.quasiMeasurePreserving_snd.ae hr.1] with p hp
     change p.1.val*p.2.val⁻¹ = p.1.val*p.2.val*(p.2.val⁻¹)^2
     field_simp
@@ -54,7 +54,7 @@ theorem sq_price (hr : Regular ρ) (hn : Calibrated ρ ν) (d : ℝ) :
   rw [← integral_prod_swap (fun p : Input => applyVal mult p * reciprocal p.2 ^ 2)]
   have hi : Integrable (fun p : Input => 1+(p.1.val⁻¹-1)*p.2.val) (P.toMeasure.prod P.toMeasure) :=
     (integrable_const 1).add ((hs.2.sub (integrable_const 1)).mul_prod
-      (compact_int continuous_subtype_val))
+      (compact_int continuous_subtypeVal))
   have hpos : ∀ᵐ p : Input ∂P.toMeasure.prod P.toMeasure, 0 < p.1.val :=
     Measure.quasiMeasurePreserving_fst.ae hs.1
   have eq : (fun p : Input => (1-(Function.uncurry report p).val)⁻¹) =ᵐ[P.toMeasure.prod P.toMeasure]

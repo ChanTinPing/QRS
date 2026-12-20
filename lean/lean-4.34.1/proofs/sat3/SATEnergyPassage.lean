@@ -188,18 +188,33 @@ theorem owners_covered (hk : Tendsto Witness.key F threeCutoff)
     Covered F (fun x => x.toSize.frame.totalGain x.v / x.toSize.N)
       (6 * density * (countableEntropy (signedActualEdgeLaw d)).toReal -
         ∑ s, ∑' t, starCharge Γ s t) := by
-  have h := Covered.series (g:=fun t x => Witness.classGain x t)
-    (u:=fun x => (∑ i,x.toSize.frame.vrGain x.v i) / x.toSize.N)
-    (savings_sum Γ false (price_bary hk hr)) (vr_covered hk hr)
-    (fun S => Eventually.of_forall fun x => x.sum_class S)
-  have hs := (cl_covered hk hr).plus h
+  let vars : Witness e → ℝ := fun x => (∑ i,x.toSize.frame.vrGain x.v i) / x.toSize.N
+  let entropy : ℝ := (countableEntropy (signedActualEdgeLaw d)).toReal
+  let bill : Bool → ℝ := fun s => ∑' t, starCharge Γ s t
+  have hClass (S : Finset PublicType) : ∀ᶠ x : Witness e in F,
+      (∑ t ∈ S, Witness.classGain x t) ≤ vars x :=
+    Eventually.of_forall (fun x : Witness e => Witness.sum_class x S)
+  have hTax : HasSum (fun t : PublicType => nativeTax d false t - starCharge Γ false t)
+      (3 * density * entropy - bill false) :=
+    savings_sum Γ false (price_bary hk hr)
+  have hVars : Covered F vars (3 * density * entropy - bill false) :=
+    Covered.series (I := PublicType) (X := Witness e) (F := F)
+      (g := fun t x => Witness.classGain x t) (u := vars) hTax (vr_covered hk hr) hClass
+  have hClause : Covered F Witness.clauseGain (3 * density * entropy - bill true) :=
+    cl_covered hk hr
+  have hTotals : (fun x : Witness e => Witness.clauseGain x + vars x) ≤ᶠ[F]
+      (fun x : Witness e => x.toSize.frame.totalGain x.v / (x.toSize.N : ℝ)) := by
+    apply Eventually.of_forall
+    intro x
+    change Witness.clauseGain x + vars x ≤ _
+    dsimp only [Witness.clauseGain, Frame.totalGain, vars]
+    rw [add_div, div_mul_eq_mul_div]
+  change Covered F _ (6 * density * entropy - ∑ s, bill s)
   rw [Fintype.sum_bool]
   have hq (a b c : ℝ) : 6 * density * a - (b+c) =
       (3*density*a-b)+(3*density*a-c) := by ring
   rw [hq]
-  refine hs.relax (Eventually.of_forall fun x => ?_)
-  dsimp only [Witness.clauseGain,Frame.totalGain]
-  rw [add_div,div_mul_eq_mul_div]
+  exact (hClause.plus hVars).relax hTotals
 
 #print axioms owners_covered
 end Response.SATModel.EnergyBridge.WindowTrace

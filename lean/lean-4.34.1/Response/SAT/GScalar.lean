@@ -12,7 +12,7 @@ theorem scalar_ext {P Q : Scalar} [IsFiniteMeasure P] [IsFiniteMeasure Q]
     (h : ∀ n, (∫ x, powAt n x ∂P) = ∫ x, powAt n x ∂Q) : P = Q := by
   have hi (R : Scalar) [IsFiniteMeasure R] (p : Polynomial ℝ) :
       Integrable (fun u : UnitInterval => p.eval u.val) R :=
-    compact_int (p.continuous.comp continuous_subtype_val)
+    compact_int (p.continuous.comp continuous_subtypeVal)
   have he (p : Polynomial ℝ) : (∫ u, p.eval u.val ∂P) = ∫ u, p.eval u.val ∂Q := by
     induction p using Polynomial.induction_on' with
     | add f g hf hg =>

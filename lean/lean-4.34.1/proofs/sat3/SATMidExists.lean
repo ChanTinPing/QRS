@@ -68,7 +68,7 @@ theorem operator_represents : Represents operator := by
   intro x p hx hp i
   let r : Place := (⟨x,hx⟩,⟨p,hp⟩)
   change operator (atom r) i = root i * image i r.1.val r.2.val
-  rw [operator_atom,lp.coeFn_add,Pi.add_apply,averaged_coord,averaged_coord,image,mul_add]
+  rw [operator_atom,FunLike.coe_add,Pi.add_apply,averaged_coord,averaged_coord,image,mul_add]
 
 theorem cost_identity {ν : ChannelLaw} (hcal : Calibrated P ν) :
     Reflection.costPair rate (End.blind P) ν =

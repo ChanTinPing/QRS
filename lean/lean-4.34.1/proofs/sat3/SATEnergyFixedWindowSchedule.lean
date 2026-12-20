@@ -28,7 +28,7 @@ theorem Symmetric.cons {f : List (S × P) → ℝ≥0∞} (hf : Symmetric f) (a 
 theorem scan_perm (k : ℕ) {u v : List S} (h : List.Perm u v)
     {f : List (S × P) → ℝ≥0∞} (hf : Symmetric f) : scan K C k u f = scan K C k v f := by
   induction k using Nat.strong_induction_on generalizing u v f with
-  | h k ih =>
+  | ind k ih =>
     induction h with
     | nil => rfl
     | cons a h _ =>
@@ -44,7 +44,7 @@ theorem scan_perm (k : ℕ) {u v : List S} (h : List.Perm u v)
       | 1 => simp [scan]
       | k+2 =>
         simp only [scan,List.cons_append,← ENNReal.tsum_mul_left]
-        rw [ENNReal.tsum_comm]
+        rw [(_root_.tsum_comm (α := ENNReal))]
         apply tsum_congr
         intro x
         apply tsum_congr
@@ -141,9 +141,10 @@ theorem scan_le (row : ∀ (s : S) tail, K₀ (some (state s :: tail)) = K₀ (s
     | cons s tail =>
       rw [scan,List.map_cons,complete_cons K₀ r _ (by simp),
         Measure.sum_apply _ (hm _)]
-      apply ENNReal.tsum_le_tsum
+      apply (_root_.tsum_le_tsum (α := ENNReal))
       intro p
-      rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _)
+      dsimp only
+      rw [_root_.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _)
         (hm _),row s (tail.map state),desc]
       exact mul_le_mul le_rfl (by
         simpa only [List.map_append,labelled,Set.preimage_ofPred_eq] using

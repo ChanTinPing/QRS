@@ -55,7 +55,7 @@ theorem turned_coord (e : Bool) (q r : Place) (i : Index) :
       r.1.val i.1 i.2 r.2.val := by
   have he : scaleNum e q ^ 2 = (linearNum e q + baseNum e q * q.2.val)^2 := by
     cases e <;> simp only [scaleNum,baseNum,linearNum,ite_true,Bool.false_eq_true,ite_false] <;> ring
-  rw [turned,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,atom_coord,amount,he]
+  rw [turned,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,atom_coord,amount,he]
   simp only [generator,shifted,move,numerator,divisor,nullInsertSecond,nullInsertMap,nullInsertDen,
     div_eq_mul_inv,mul_inv_rev]
   ring
@@ -63,7 +63,7 @@ theorem turned_coord (e : Bool) (q r : Place) (i : Index) :
 private theorem turned_complex (e : Bool) (q r : Place) (i : Index) :
     (turned e q r i : ℂ) = (root i:ℂ) * nullRadialTransfer (baseNum e q) (linearNum e q)
       q.2.val (scaleNum e q) r.2.val r.1.val i := by
-  rw [turned,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,atom_coord,amount]
+  rw [turned,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,atom_coord,amount]
   simp only [generator,shifted,move,numerator,divisor,nullRadialTransfer,nullRadialVector,nullRadialMap]
   push_cast
   ring

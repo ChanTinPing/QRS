@@ -47,7 +47,7 @@ theorem tick_induction {P : Law} {n : ℕ} (hn : n ≠ 0)
 
 theorem pay_le (n : ℕ) : pay n ≤ point (arm central trial) n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n=0
     · rw [hn]; exact opening_fee
     exact tick_induction hn (lattice_palm pilot_pos (pad_pos (rates_band central_rates)).le n) ih

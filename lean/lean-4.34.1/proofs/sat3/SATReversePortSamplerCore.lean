@@ -93,9 +93,13 @@ theorem actualWordOnwardTurn_read {a : J} (W : ActualWordSides J) (side : Bool)
   change (∑' q,G q)=_
   have zeroProof (q : AtWordPort J) (hq : atPortLabel q≠a) : G q=0 := by
     simp [G,sendFromWord,hq]
+  have hSupp : Function.support G ⊆ {q : AtWordPort J | atPortLabel q = a} := by
+    intro q hq
+    change atPortLabel q = a
+    by_contra hn
+    exact hq (zeroProof q hn)
   have e : (∑' q,G q)=∑' q : MarkedAt a,G q.val :=
-    (tsum_subtype_eq_of_support_subset (fun q hq=>by
-      by_contra hn; exact hq (zeroProof q hn))).symm
+    (tsum_subtype_eq_of_support_subset hSupp).symm
   rw [e]
   have hSum (q : MarkedAt a) :
       G q.val=∑' j : OtherOccurrence q.val, μ {q.val}*F _ (actualTurnAtPort side q j) := by
@@ -106,7 +110,7 @@ theorem actualWordOnwardTurn_read {a : J} (W : ActualWordSides J) (side : Bool)
         μ {q.val}*F _ (actualTurnAtPort side q j) := tsum_congr hSum
     _ = ∑' p : (Σ q : MarkedAt a,OtherOccurrence q.val),
         μ {p.1.val}*F _ (actualTurnAtPort side p.1 p.2) :=
-      (ENNReal.tsum_sigma' (fun p : (Σ q : MarkedAt a,OtherOccurrence q.val) =>
+      ((_root_.tsum_sigma' (α := ENNReal)) (fun p : (Σ q : MarkedAt a,OtherOccurrence q.val) =>
         μ {p.1.val}*F _ (actualTurnAtPort side p.1 p.2))).symm
     _ = ∑' p : (Σ b : J,{t : WordTurn J a b // t.side=side}),
         p.2.val.conditionalMass W*F p.1 p.2.val := by
@@ -119,7 +123,7 @@ theorem actualWordOnwardTurn_read {a : J} (W : ActualWordSides J) (side : Bool)
       rw [← WordTurn.actual_sampler_mass]
       cases q
       rfl
-    _ = _ := ENNReal.tsum_sigma' (fun p : (Σ b : J,{t : WordTurn J a b // t.side=side})=>
+    _ = _ := (_root_.tsum_sigma' (α := ENNReal)) (fun p : (Σ b : J,{t : WordTurn J a b // t.side=side})=>
       p.2.val.conditionalMass W*F p.1 p.2.val)
 
 #print axioms actualWordOnwardTurn_read

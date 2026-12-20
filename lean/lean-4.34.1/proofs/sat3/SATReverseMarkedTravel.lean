@@ -46,7 +46,7 @@ theorem selected_event_weight (p : WholeHalf) {S : Set MarkedPath} (hS : Measura
       ENNReal.ofReal (windowNormalizer p) * halfFullKernel p S := by
   have hv := congrArg (fun m : Measure MarkedPath => m S) hp
   rw [assembledUnnormalized,Measure.map_apply (assembledHalf_measurable p) hS,
-    Measure.restrict_apply ((assembledHalf_measurable p) hS),Measure.smul_apply,smul_eq_mul] at hv
+    Measure.restrict_apply ((assembledHalf_measurable p) hS),_root_.smul_apply,smul_eq_mul] at hv
   exact hv
 
 theorem rawSoft_mass (p : WholeHalf)

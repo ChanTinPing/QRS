@@ -42,7 +42,7 @@ theorem pot_mass (s : Finset (Fin 62)) : pot s Set.univ = ∑ i ∈ s, ENNReal.o
   | empty => simp [pot]
   | @insert i s hi ih =>
     unfold pot at *
-    rw [sum_insert hi,Measure.add_apply,Measure.smul_apply,ih,sum_insert hi]
+    rw [sum_insert hi,_root_.add_apply,_root_.smul_apply,ih,sum_insert hi]
     simp
 
 def pin : Law := ⟨pot univ,by

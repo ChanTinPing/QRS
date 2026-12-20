@@ -53,7 +53,10 @@ theorem tiny_left (hp : Alive P) (hm : SATModel.moment P 1 ≤ 0.31)
   have h₂ := sqrt_le_sqrt hl
   rw [gnode,sqrt_sq (root_pos _).le] at h₁
   rw [gnode,sqrt_sq (root_pos _).le] at h₂
-  have ht := div_le_div₀ (root_pos 201).le h₁ (root_pos 73) h₂
+  have ratio_le (x y : ℝ) (j k : ℕ) (hx : x ≤ rootNode j) (hy : rootNode k ≤ y) :
+      x / y ≤ rootNode j / rootNode k :=
+    div_le_div₀ (le_of_lt (root_pos j)) hx (root_pos k) hy
+  have ht := ratio_le (√r) (√D) 201 73 h₁ h₂
   linarith only [Z_tail hp hm hD hr, ht]
 
 theorem tiny_right (hp : Alive P) (hm : SATModel.moment P 1 ≤ 0.31)
@@ -66,7 +69,10 @@ theorem tiny_right (hp : Alive P) (hm : SATModel.moment P 1 ≤ 0.31)
   have h₁ := sqrt_le_sqrt ((mul_le_of_le_one_right hr.1.le hD.2).trans hs)
   rw [gnode,sqrt_sq (root_pos _).le] at h₁
   have h₂ : rootNode 73 ≤ √1 := by rw [sqrt_one]; exact root_le_one _
-  have ht := div_le_div₀ (root_pos 201).le h₁ (root_pos 73) h₂
+  have ratio_le (x y : ℝ) (j k : ℕ) (hx : x ≤ rootNode j) (hy : rootNode k ≤ y) :
+      x / y ≤ rootNode j / rootNode k :=
+    div_le_div₀ (le_of_lt (root_pos j)) hx (root_pos k) hy
+  have ht := ratio_le (√(r*D)) (√1) 201 73 h₁ h₂
   linarith only [Z_tail hp hm h (prod_pos hr hD),ht]
 
 def interpolate (i : ℕ) (r a b : ℝ) :=

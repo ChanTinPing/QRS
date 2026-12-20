@@ -58,8 +58,12 @@ theorem halfFullKernel_root :
   have hc : condDistrib rootWarning bareFromHistory jointBareWarningLaw =ᵐ[wholeBareLaw]
       (halfFullKernel.map rootWarning) := by
     rw [← bareFromHistory_law]
-    exact condDistrib_comp bareFromHistory_measurable.aemeasurable measurable_id.aemeasurable
-      rootWarning_measurable
+    have hbare : AEMeasurable bareFromHistory jointBareWarningLaw :=
+      bareFromHistory_measurable.aemeasurable
+    have hid : AEMeasurable (id : MarkedPath → MarkedPath) jointBareWarningLaw :=
+      measurable_id.aemeasurable
+    simpa only [Function.comp_id, halfFullKernel] using
+      condDistrib_comp hbare hid rootWarning_measurable
   have ht : condDistrib rootWarning bareFromHistory jointBareWarningLaw =ᵐ[wholeBareLaw]
       physicalWarningBitKernel := by
     rw [← bareFromHistory_law]

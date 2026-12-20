@@ -64,8 +64,8 @@ theorem countableInformation_finite_of_binary_length {J : Type*}
   have h (j : J) := countableInformation_le_reference (hp j)
     (referenceBinaryLength_le_one (length j)) (referenceBinaryLength_nonzero (length j))
   simp_rw [referenceBinaryLength_log,← mul_assoc] at h
-  have hu := ENNReal.tsum_le_tsum h
-  rw [ENNReal.tsum_add,ENNReal.tsum_mul_right] at hu
+  have hu := (_root_.tsum_le_tsum (α := ENNReal)) h
+  rw [(_root_.tsum_add (α := ENNReal)),ENNReal.tsum_mul_right] at hu
   exact ne_of_lt (hu.trans_lt (ENNReal.add_lt_top.2
     ⟨ENNReal.mul_lt_top hMean.lt_top ENNReal.ofReal_lt_top,hK.lt_top⟩))
 

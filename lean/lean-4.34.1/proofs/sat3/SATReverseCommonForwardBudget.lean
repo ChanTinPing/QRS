@@ -46,6 +46,10 @@ theorem fixedInvMean_eighteen {f : Ω→ℝ} (hf : Integrable f μ) (h18 : Integ
     exact hx
   exact ⟨hi,(integral_mono_ae hi integrable_condExp h).trans_eq (integral_condExp hm)⟩
 
+section
+attribute [local irreducible] fixedInvMean fixedReportPair
+
+set_option maxHeartbeats 500000 in
 theorem fixedPriceWeight_eighteen {f : Ω→ℝ}
     (hfM : Measurable f) (hf : Integrable f μ) (h18 : Integrable (fun x => (f x)^18) μ)
     (h0 : ∀ x,0≤f x) {r : Ω→J} (hr : Measurable r) :
@@ -56,16 +60,23 @@ theorem fixedPriceWeight_eighteen {f : Ω→ℝ}
   let g : Ω×Ω→ℝ := fun p => (a p.1)^18+(f p.1)^18+(f p.2)^18
   have eF := fixedReportPair_fst μ r hr
   have eS := fixedReportPair_snd μ r hr
-  have ha : Measurable a := (stronglyMeasurable_condExp.mono hr.comap_le).measurable
-  have haI := fixedInvMean_eighteen μ hf h18 h0 hr
+  have ha : Measurable a := by
+    unfold a fixedInvMean
+    exact (stronglyMeasurable_condExp.mono hr.comap_le).measurable
+  have haI : Integrable (fun x => (a x)^18) μ ∧
+      (∫ x,(a x)^18 ∂μ) ≤ ∫ x,(f x)^18 ∂μ := fixedInvMean_eighteen μ hf h18 h0 hr
+  have hma : Measurable (fun x : Ω => (a x)^18) := ha.pow_const (18 : ℕ)
+  have hmf : Measurable (fun x : Ω => (f x)^18) := hfM.pow_const (18 : ℕ)
+  have hfst : Measurable (Prod.fst : Ω×Ω→Ω) := measurable_fst
+  have hsnd : Measurable (Prod.snd : Ω×Ω→Ω) := measurable_snd
   have h1 : Integrable (fun p : Ω×Ω => (a p.1)^18) ν :=
-    (integrable_map_measure (ha.pow_const _).aestronglyMeasurable measurable_fst.aemeasurable).1
+    (integrable_map_measure hma.aestronglyMeasurable hfst.aemeasurable).1
       (eF.symm ▸ haI.1)
   have h2 : Integrable (fun p : Ω×Ω => (f p.1)^18) ν :=
-    (integrable_map_measure (hfM.pow_const _).aestronglyMeasurable measurable_fst.aemeasurable).1
+    (integrable_map_measure hmf.aestronglyMeasurable hfst.aemeasurable).1
       (eF.symm ▸ h18)
   have h3 : Integrable (fun p : Ω×Ω => (f p.2)^18) ν :=
-    (integrable_map_measure (hfM.pow_const _).aestronglyMeasurable measurable_snd.aemeasurable).1
+    (integrable_map_measure hmf.aestronglyMeasurable hsnd.aemeasurable).1
       (eS.symm ▸ h18)
   have hA : ∀ᵐ p ∂ν,0≤a p.1 := by
     have h : ∀ᵐ x ∂μ,0≤a x := fixedInvMean_nonneg μ h0 r
@@ -73,27 +84,34 @@ theorem fixedPriceWeight_eighteen {f : Ω→ℝ}
     exact hp.quasiMeasurePreserving.ae h
   have hE : (fun p => (fixedPriceWeight μ f r p)^2) ≤ᵐ[ν] g :=
     hA.mono fun p hp => power_weight_bound hp (h0 _) (h0 _)
+  have hMa : Measurable (fun p : Ω×Ω => a p.1) := ha.comp measurable_fst
+  have hM1 : Measurable (fun p : Ω×Ω => f p.1) := hfM.comp measurable_fst
+  have hM2 : Measurable (fun p : Ω×Ω => f p.2) := hfM.comp measurable_snd
+  have hW : Measurable (fun p : Ω×Ω => fixedPriceWeight μ f r p) := by
+    change Measurable (fun p : Ω×Ω => a p.1 * (max (f p.1) (f p.2))^8)
+    exact hMa.mul ((hM1.max hM2).pow_const (8 : ℕ))
+  have hW2 : Measurable (fun p : Ω×Ω => (fixedPriceWeight μ f r p)^2) := hW.pow_const (2 : ℕ)
   have hI : Integrable (fun p => (fixedPriceWeight μ f r p)^2) ν :=
-    ((h1.add h2).add h3).mono'
-      (((ha.comp measurable_fst).mul (((hfM.comp measurable_fst).max
-        (hfM.comp measurable_snd)).pow_const 8)).pow_const 2).aestronglyMeasurable
+    ((h1.add h2).add h3).mono' hW2.aestronglyMeasurable
       (hE.mono fun p hp => by rw [Real.norm_of_nonneg (sq_nonneg _)]; exact hp)
   refine ⟨hI,?_⟩
   have hG := integral_mono_ae hI ((h1.add h2).add h3) hE
   have h12 : Integrable (fun p : Ω×Ω => (a p.1)^18+(f p.1)^18) ν := h1.add h2
   change _ ≤ ∫ p,(a p.1)^18+(f p.1)^18+(f p.2)^18 ∂ν at hG
   rw [integral_add h12 h3,integral_add h1 h2] at hG
-  have haE : (∫ p : Ω×Ω,(a p.1)^18 ∂ν)=∫ x,(a x)^18 ∂μ := by
-    rw [← show Measure.map Prod.fst ν=μ from eF]
-    exact (integral_map measurable_fst.aemeasurable (ha.pow_const 18).aestronglyMeasurable).symm
-  have hLE : (∫ p : Ω×Ω,(f p.1)^18 ∂ν)=∫ x,(f x)^18 ∂μ := by
-    rw [← show Measure.map Prod.fst ν=μ from eF]
-    exact (integral_map measurable_fst.aemeasurable (hfM.pow_const 18).aestronglyMeasurable).symm
-  have hRE : (∫ p : Ω×Ω,(f p.2)^18 ∂ν)=∫ x,(f x)^18 ∂μ := by
-    rw [← show Measure.map Prod.snd ν=μ from eS]
-    exact (integral_map measurable_snd.aemeasurable (hfM.pow_const 18).aestronglyMeasurable).symm
+  have haE : (∫ p : Ω×Ω,(a p.1)^18 ∂ν)=∫ x,(a x)^18 ∂μ :=
+    (integral_map hfst.aemeasurable hma.aestronglyMeasurable).symm.trans
+      (congrArg (fun η : Measure Ω => ∫ x,(a x)^18 ∂η) eF)
+  have hLE : (∫ p : Ω×Ω,(f p.1)^18 ∂ν)=∫ x,(f x)^18 ∂μ :=
+    (integral_map hfst.aemeasurable hmf.aestronglyMeasurable).symm.trans
+      (congrArg (fun η : Measure Ω => ∫ x,(f x)^18 ∂η) eF)
+  have hRE : (∫ p : Ω×Ω,(f p.2)^18 ∂ν)=∫ x,(f x)^18 ∂μ :=
+    (integral_map hsnd.aemeasurable hmf.aestronglyMeasurable).symm.trans
+      (congrArg (fun η : Measure Ω => ∫ x,(f x)^18 ∂η) eS)
   rw [haE,hLE,hRE] at hG
-  exact hG.trans (by have h := haI.2; dsimp [a] at *; linarith only [h])
+  exact hG.trans (by linarith only [haI.2])
+
+end
 
 end Fixed
 

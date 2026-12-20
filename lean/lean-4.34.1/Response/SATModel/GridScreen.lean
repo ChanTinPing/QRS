@@ -19,9 +19,9 @@ theorem spectrum_head (hp : Alive P) :
     moment P 1 = 1 - coord (spectrum P) 0 ∧
     moment P 2 = 1 - 2*coord (spectrum P) 0 + coord (spectrum P) 1 := by
   have h : Integrable (fun s : UnitInterval => s.val) P.toMeasure :=
-    SAT.compact_int continuous_subtype_val
+    SAT.compact_int continuous_subtypeVal
   have h₂ : Integrable (fun s : UnitInterval => s.val^2) P.toMeasure :=
-    SAT.compact_int (continuous_subtype_val.pow 2)
+    SAT.compact_int (continuous_subtypeVal.pow 2)
   have h₃ : Integrable (fun s : UnitInterval => (2:ℝ)*s.val) P.toMeasure := h.const_mul _
   have h₄ : Integrable (fun s : UnitInterval => (1:ℝ)-2*s.val) P.toMeasure :=
     (integrable_const (1:ℝ)).sub h₃

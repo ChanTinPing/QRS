@@ -55,7 +55,7 @@ theorem jointMasked_refresh_bill (ξ : Measure A) [IsProbabilityMeasure ξ]
   have hN : IsProbabilityMeasure (ProbabilityTheory.cond η S) := cond_isProbabilityMeasure hOld
   let _ : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff hl.measurable.aemeasurable).mp
     (by rw [hl.map_eq]; exact hN)
-  have hY : Measurable (cutRead (k+d)) := measurable_subtype_coe.comp (windowField_meas _)
+  have hY : Measurable (cutRead (k+d)) := measurable_subtypeVal.comp (windowField_meas _)
   exact reverseRefreshBill_bound ξ hx hH h8 hl hr hAC hY
     (fun z=>(windowField (k+d) z).property) b
 
@@ -76,7 +76,7 @@ theorem jointOldBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
     jointOldBill ξ x k d s i j b ≤ reverseRefreshFactor ξ x * jointOldPrice k d s i j := by
   unfold jointOldBill jointOldPrice
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun lab=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun lab=>?_
   rw [mul_left_comm]
   by_cases hOld : (bareWindowLaw (k+d)).toMeasure (oldJointCell k d s lab)=0
   · rw [hOld,zero_mul]

@@ -85,7 +85,7 @@ instance actualVariableNamedWorld_finite : IsFiniteMeasure actualVariableNamedWo
   have h := congrArg (fun μ : Measure (SignedLiteralEdgeReport 0) => μ Set.univ)
     (actualVariableNamedRead_label 0)
   rw [Measure.map_apply ((measurable_of_countable _).comp (actualVariableNamedRead_measurable 0))
-    MeasurableSet.univ,Set.preimage_univ,Measure.smul_apply,
+    MeasurableSet.univ,Set.preimage_univ,_root_.smul_apply,
     (show signedActualEdgeLaw 0 Set.univ = 1 from measure_univ),smul_eq_mul,mul_one] at h
   rw [h]
   exact ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top
@@ -95,7 +95,7 @@ instance actualClauseNamedWorld_finite : IsFiniteMeasure actualClauseNamedWorldL
   have h := congrArg (fun μ : Measure (SignedLiteralEdgeReport 0) => μ Set.univ)
     (actualClauseNamedRead_label 0)
   rw [Measure.map_apply ((measurable_of_countable _).comp (actualClauseNamedRead_measurable 0))
-    MeasurableSet.univ,Set.preimage_univ,Measure.smul_apply,
+    MeasurableSet.univ,Set.preimage_univ,_root_.smul_apply,
     (show signedActualEdgeLaw 0 Set.univ = 1 from measure_univ),smul_eq_mul,mul_one] at h
   rw [h]
   exact ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top

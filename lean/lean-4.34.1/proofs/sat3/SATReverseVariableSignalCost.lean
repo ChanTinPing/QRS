@@ -16,9 +16,9 @@ theorem miss_integral {A : Type*} [MeasurableSpace A] (μ : Measure A)
   rw [he,lintegral_indicator ((measurableSet_singleton _).preimage hb),setLIntegral_const,mul_comm]
 
 theorem vMeasure : Measurable variableFieldLive :=
-  measurable_subtype_coe.comp (interiorized_measurable variableFieldVal_measurable)
+  measurable_subtypeVal.comp (interiorized_measurable variableFieldVal_measurable)
 theorem cMeasure : Measurable clauseFieldLive :=
-  measurable_subtype_coe.comp (interiorized_measurable clauseFieldVal_measurable)
+  measurable_subtypeVal.comp (interiorized_measurable clauseFieldVal_measurable)
 
 theorem vRaw (p : WholeHalf) (r : MarkedPath) (hp : bareValid p) :
     variableFieldLive (p,r) = bareRound.U p := by

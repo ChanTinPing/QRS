@@ -25,7 +25,7 @@ def tests (μ ν : ChannelLaw) : Subalgebra ℝ C(Input,ℝ) where
   carrier := {f | ∀ g, agrees μ ν g → agrees μ ν (f*g)}
   add_mem' := by
     intro f h hf hh g hg s t
-    simp only [add_mul,ContinuousMap.add_apply]
+    simp only [add_mul,add_apply]
     rw [integral_add (integrable_factor _ (f*g) s t) (integrable_factor _ (h*g) s t),
       integral_add (integrable_factor _ (f*g) s t) (integrable_factor _ (h*g) s t),
       hf g hg s t,hh g hg s t]
@@ -36,7 +36,7 @@ def tests (μ ν : ChannelLaw) : Subalgebra ℝ C(Input,ℝ) where
   algebraMap_mem' := by
     intro r g hg s t
     have he (p : Input) : ((algebraMap ℝ C(Input,ℝ)) r) p = r := rfl
-    simp only [ContinuousMap.mul_apply,he,
+    simp only [mul_apply,he,
       mul_assoc,integral_const_mul,hg s t]
   one_mem' := by intro g hg; rwa [one_mul]
   zero_mem' := by intro g _ s t; simp
@@ -65,7 +65,7 @@ theorem tests_split (μ ν : ChannelLaw) : (tests μ ν).SeparatesPoints := by
 theorem mixed_ext (h : ∀ s t, mixed μ s t = mixed ν s t) : μ = ν := by
   have hone : agrees μ ν 1 := by
     intro s t
-    simpa only [ContinuousMap.one_apply,one_mul] using
+    simpa only [one_apply,one_mul] using
       (show (∫ p, mono s t p ∂μ.toMeasure) = ∫ p, mono s t p ∂ν.toMeasure from h s t)
   apply ProbabilityMeasure.toMeasure_injective
   apply Measure.ext_of_integral_eq_on_compactlySupported

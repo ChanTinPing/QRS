@@ -76,6 +76,8 @@ def sceneMatches (x : RootClauseScene) : Prop :=
   x.2 ∈ allFalseMarksᶜ ∧ ∀ i : Fin 3,matchedHalfCondition (tripleBareAt x.1 i,tripleMarkAt x.2 i)
 
 theorem sceneMatches_measurable : MeasurableSet {x | sceneMatches x} := by
+  change MeasurableSet (Prod.snd ⁻¹' allFalseMarksᶜ ∩
+    {x : RootClauseScene | ∀ i : Fin 3, matchedHalfCondition (tripleBareAt x.1 i,tripleMarkAt x.2 i)})
   refine (allFalseMarks_measurable.compl.preimage measurable_snd).inter ?_
   apply Measurable.setOf
   apply Measurable.forall

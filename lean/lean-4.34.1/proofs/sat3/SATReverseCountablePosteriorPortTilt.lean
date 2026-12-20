@@ -42,7 +42,7 @@ theorem posteriorPortTilt_read (γ : Measure (CompactPosterior J)) (j : J)
   rw [lintegral_withDensity_eq_lintegral_mul γ hz hf]
   change (∫⁻ q,((compactPosteriorCoeff j q : ℝ≥0∞)/p)*(f q : ℝ≥0∞) ∂γ) =
     (∫⁻ q,((compactPosteriorCoeff j*f) q : ℝ≥0∞) ∂γ)/p
-  simp only [ContinuousMap.mul_apply,ENNReal.coe_mul,div_eq_mul_inv]
+  simp only [mul_apply,ENNReal.coe_mul,div_eq_mul_inv]
   have he (q : CompactPosterior J) :
       (compactPosteriorCoeff j q : ℝ≥0∞)*p⁻¹*(f q : ℝ≥0∞) =
       ((compactPosteriorCoeff j q : ℝ≥0∞)*(f q : ℝ≥0∞))*p⁻¹ := by ac_rfl
@@ -57,7 +57,7 @@ theorem posteriorPortTilt_probability (γ : Measure (CompactPosterior J)) [IsPro
     ne_top_of_le_ne_top ENNReal.one_ne_top (posteriorBarycentre_le_one γ j)
   have h := posteriorPortTilt_read γ j (1 : C(CompactPosterior J,ℝ≥0))
   rw [mul_one] at h
-  simp only [ContinuousMap.one_apply,ENNReal.coe_one,lintegral_one] at h
+  simp only [one_apply,ENNReal.coe_one,lintegral_one] at h
   exact h.trans (ENNReal.div_self hj htop)
 
 theorem posteriorPortTilt_read_tendsto (F : Filter I)

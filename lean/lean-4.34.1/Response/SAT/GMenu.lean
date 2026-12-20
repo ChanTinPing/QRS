@@ -117,7 +117,7 @@ theorem panel_eq (i j : ℕ) (hc : c ∈ Set.Ioc (0:ℝ) 1) (he : e ∈ Set.Ioc 
   have hm : ((10^8:ℕ):ℝ)*((10^8:ℕ):ℝ)*√(c*e) =
       √(c*e)*(10:ℝ)^16 := by push_cast; ring
   rw [hm, ← div_div, div_eq_mul_inv _ (√(c*e)), ← (pair miniTable).scale]
-  congr 1
+  apply congrArg (fun z : ℝ => z / (10 : ℝ)^16)
   have ha : (fun p : Slot × Slot => atomZ (c*rootNode i^2) (e*rootNode j^2)
       (atoms p).1.val (atoms p).2.val * (√(c*e))⁻¹) =
       fun p => spot i j c e p.1.1 p.2.1 := by

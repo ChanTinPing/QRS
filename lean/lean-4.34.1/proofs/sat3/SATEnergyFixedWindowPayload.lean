@@ -39,7 +39,7 @@ theorem payload_split :
     rw [Prod.mk.injEq,Prod.ext_iff,and_assoc]
   have heq : E =ᵐ[halfFullKernel p.1] D := by
     filter_upwards [ha] with u hu
-    exact propext ⟨fun h => h.1,fun h => ⟨h,Bool.eq_iff_iff.mpr (by
+    exact ⟨fun h => h.1,fun h => ⟨h,Bool.eq_iff_iff.mpr (by
       change pulses p.1 u = pulses p.1 r.1 at h
       change rootWarning u=true ↔ rootWarning r.1=true
       rw [pulse_root hu,pulse_root hh,h])⟩⟩

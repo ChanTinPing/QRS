@@ -25,17 +25,19 @@ def law (w : SimplexRow A) : Probe.Law A := ⟨w.val,w.property.1,w.property.2�
 def ofLaw (p : Probe.Law A) : SimplexRow A := ⟨p.w,p.nonneg,p.total⟩
 
 instance compact : CompactSpace (SimplexRow A) := by
-  apply isCompact_iff_compactSpace.mp
-  let S := {w : A → ℝ | (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1}
+  let S : Set (A → ℝ) := {w | (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1}
+  have hsum : Continuous (fun w : A → ℝ => ∑ i : A, w i) :=
+    continuous_finsetSum Finset.univ fun i _ => continuous_apply i
   have hs : IsClosed S :=
-    (isClosed_Ici (a := (0 : A → ℝ))).inter (isClosed_eq
-      (continuous_finsetSum _ fun i _ => continuous_apply i) continuous_const)
-  apply IsCompact.of_isClosed_subset (isCompact_Icc (a:=(0:A→ℝ)) (b:=(1:A→ℝ))) hs
-  exact fun x hx => ⟨hx.1,fun i => max_one (law ⟨x,hx⟩) i⟩
+    (isClosed_Ici (a := (0 : A → ℝ))).inter (isClosed_eq hsum continuous_const)
+  have hc : IsCompact S := by
+    apply IsCompact.of_isClosed_subset (isCompact_Icc (a:=(0:A→ℝ)) (b:=(1:A→ℝ))) hs
+    exact fun x hx => ⟨hx.1,fun i => max_one (law ⟨x,hx⟩) i⟩
+  exact isCompact_iff_compactSpace.mp hc
 
 @[fun_prop] theorem continuous_at (i : A) :
     Continuous (fun w : SimplexRow A => w.val i) :=
-  (continuous_apply i).comp continuous_subtype_val
+  (continuous_apply i).comp continuous_subtypeVal
 
 end SimplexRow
 

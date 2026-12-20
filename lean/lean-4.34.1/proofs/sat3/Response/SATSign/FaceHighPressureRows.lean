@@ -48,7 +48,7 @@ theorem highBlueTheta_col {prior : Law} {d : ℝ} (Γ : ChannelLaw) (j : ℕ)
   have h := highBluePrior_controls hr hCal j
   change Integrable (fun u:Input=>invValue u.1) P.toMeasure ∧ _ at h
   have hi : Integrable (fun u:Input=>u.2.val*invValue u.1) P.toMeasure := by
-    apply h.1.mono' ((measurable_subtype_coe.comp measurable_snd).mul
+    apply h.1.mono' ((measurable_subtypeVal.comp measurable_snd).mul
       (invValue_meas.comp measurable_fst)).aestronglyMeasurable
     filter_upwards [] with u
     change ‖u.2.val*invValue u.1‖ ≤ invValue u.1

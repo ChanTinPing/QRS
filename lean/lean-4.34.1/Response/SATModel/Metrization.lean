@@ -49,7 +49,7 @@ theorem Weight.size_eq (hw : ∀ i, 0 < w i) {x y : Space}
   rw [Weight.coord_mul,coord_sub] at hc
   have hp : 0 < w.root n := Real.sqrt_pos.mpr (hw n)
   exact sub_eq_zero.mp ((mul_eq_zero.mp (show w.root n * (coord x n - coord y n) = 0 by
-    simpa only [coord,lp.coeFn_zero,Pi.zero_apply,zero_mul] using hc)).resolve_left hp.ne')
+    simpa only [coord,FunLike.coe_zero,Pi.zero_apply,zero_mul] using hc)).resolve_left hp.ne')
 
 theorem weighted_sum (w : Weight) (x : Space) :
     HasSum (fun i => w i * ((coord x i)^2 / ((i:ℝ)+1))) (w.size x^2) := by

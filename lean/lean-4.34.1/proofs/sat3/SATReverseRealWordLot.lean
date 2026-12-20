@@ -19,7 +19,7 @@ instance actual_prob : IsProbabilityMeasure actualClauseSignedWordBase := by
 
 instance lot_finite (d : ℕ) : IsFiniteMeasure (lot d) := by
   constructor
-  rw [lot,Measure.smul_apply,smul_eq_mul]
+  rw [lot,_root_.smul_apply,smul_eq_mul]
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (measure_lt_top _ _)
 
 theorem lot_value (d : ℕ) {g : Triple d→ℝ} :
@@ -32,7 +32,7 @@ theorem lot_mass (r : Triple d) :
   rw [wordRate,ite_eq_left (show publicSigns true (⟨3,r⟩ : CountedReport (Letter d)) = fun _=>false from rfl)]
   let _ : MeasurableSingletonClass (CountedReport (Letter d)) := countedReport_singleton
   change _ = actualClauseSignedWordLaw d {⟨3,r⟩}
-  rw [lot,actualClauseSignedWordLaw,Measure.smul_apply,Measure.smul_apply,
+  rw [lot,actualClauseSignedWordLaw,_root_.smul_apply,_root_.smul_apply,
     Measure.map_apply (ink_meas d) (measurableSet_singleton _),
     Measure.map_apply (actualClauseSignedWord_measurable d) (measurableSet_singleton _)]
   have he : ink d ⁻¹' {r} = actualClauseSignedWord d ⁻¹' {⟨3,r⟩} := by

@@ -75,7 +75,7 @@ abbrev exactClauseValue : ExactClauseWord X ↪ CountedReport X :=
 theorem boundedWordFrequency_at_real_atom (μ : Measure (CountedReport X))
     (D : ℕ) (w : BoundedWord X D) :
     boundedWordFrequency μ D w = (μ {w.val}).toReal := by
-  have he := comap_subtype_coe_apply (boundedWordSet_measurable (X := X) D) μ
+  have he := comap_subtypeVal_apply (boundedWordSet_measurable (X := X) D) μ
     ({w} : Set (BoundedWord X D))
   change (boundedWordLaw μ D) {w} = μ ((Subtype.val : BoundedWord X D → CountedReport X) '' {w}) at he
   unfold boundedWordFrequency Measure.real

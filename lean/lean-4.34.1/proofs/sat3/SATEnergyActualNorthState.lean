@@ -17,10 +17,10 @@ def trueRoundA (p : WholeHalf) := (bareArmValue (actualArm p true)).val
 def trueRoundD (p : WholeHalf) := (bareArmValue (actualArm p false)).val
 
 theorem trueRoundA_measurable : Measurable trueRoundA :=
-  (measurable_subtype_coe.comp bareArmValue_meas).comp (measurable_fst.comp (measurable_pi_apply 1))
+  (measurable_subtypeVal.comp bareArmValue_meas).comp (measurable_fst.comp (measurable_pi_apply 1))
 
 theorem trueRoundD_measurable : Measurable trueRoundD :=
-  (measurable_subtype_coe.comp bareArmValue_meas).comp (measurable_snd.comp (measurable_pi_apply 1))
+  (measurable_subtypeVal.comp bareArmValue_meas).comp (measurable_snd.comp (measurable_pi_apply 1))
 
 theorem rawRootSoft_measurable (δ : UnitInterval) (i : Fin 3) : Measurable (rawRootSoft δ i) := by
   apply Measurable.ennreal_toReal

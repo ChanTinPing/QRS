@@ -18,9 +18,9 @@ theorem wave_meas (G : Surface d→ℝ) : Measurable (wave G) := by
   have h (i j : Bool) : Measurable (fun p : Arena=>G ((frame d p).1,p.2,i,j)) :=
     (measurable_of_countable (fun z : Shape d × Bool × Bool=>G (z.1,z.2,i,j))).comp (frame_meas d)
   have x : Measurable (fun p : Arena=>(p.1.1 0).val) :=
-    ((measurable_pi_apply 0).comp (measurable_fst.comp measurable_fst)).subtype_val
+    ((measurable_pi_apply 0).comp (measurable_fst.comp measurable_fst)).subtypeVal
   have y : Measurable (fun p : Arena=>(p.1.2 0).val) :=
-    ((measurable_pi_apply 0).comp (measurable_snd.comp measurable_fst)).subtype_val
+    ((measurable_pi_apply 0).comp (measurable_snd.comp measurable_fst)).subtypeVal
   unfold wave pairBlend blend
   exact (x.mul ((y.mul (h true true)).add ((measurable_const.sub y).mul (h true false)))).add
     ((measurable_const.sub x).mul ((y.mul (h false true)).add ((measurable_const.sub y).mul (h false false))))

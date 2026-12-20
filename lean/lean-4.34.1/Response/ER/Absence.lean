@@ -35,7 +35,13 @@ theorem rest : Z ps - X ps a ≤ ∑ b ∈ univ.erase a, A ps b := by
       · exact Or.inr (Subset.antisymm hs (singleton_subset_iff.mpr ha))
       left
       exact eq_empty_iff_forall_notMem.mpr fun i hi => ha ((mem_singleton.mp (hs hi)) ▸ hi)
-    rcases hi with rfl|rfl <;> simp [live]
+    rcases hi with rfl|rfl
+    · have hn : (∅ : Finset (Fin k)) ≠ {a} := by
+        intro he'
+        have hmem : a ∈ (∅ : Finset (Fin k)) := he'.symm ▸ mem_singleton_self a
+        simp at hmem
+      simp [live,hn]
+    · simp [live]
   obtain ⟨b,hb,ha⟩ := not_subset.mp hs
   have hu := single_le_sum (s := univ.erase a) (f := fun i => if i ∈ s then (1:ℝ) else 0)
     (fun _ _ => by split <;> simp) (mem_erase.mpr ⟨by simpa using ha,mem_univ b⟩)

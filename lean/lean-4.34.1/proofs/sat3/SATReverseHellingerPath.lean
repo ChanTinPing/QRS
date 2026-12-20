@@ -103,7 +103,7 @@ theorem interval_sq_le_length {a b : ℝ} {f : ℝ → ℝ}
     have he := congrArg (fun ν : Measure ℝ => ν univ) h
     change (volume.restrict (Ioc a b)) univ = _ at he
     rw [Measure.restrict_apply_univ,Real.volume_Ioc] at he
-    simp only [Measure.coe_zero,Pi.zero_apply] at he
+    simp only [FunLike.coe_zero,Pi.zero_apply] at he
     exact (ENNReal.ofReal_pos.mpr (sub_pos.mpr hab)).ne' he⟩
   have hi' : Integrable f μ := (intervalIntegrable_iff_integrableOn_Ioc_of_le hab.le).mp hi
   have h2' : Integrable (fun t => (f t)^2) μ := (intervalIntegrable_iff_integrableOn_Ioc_of_le hab.le).mp h2

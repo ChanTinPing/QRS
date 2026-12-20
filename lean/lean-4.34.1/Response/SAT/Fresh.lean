@@ -32,7 +32,7 @@ theorem joined (p q : Arms) :
 
 theorem fresh_cont (r : Input) (hr : r.1.val < 1) : Continuous (fresh r) := by
   have hv (u : UnitInterval) : Continuous (applyVal (gate u)) :=
-    continuous_subtype_val.comp (gate_cont u)
+    continuous_subtypeVal.comp (gate_cont u)
   apply ((hv _).comp (show Continuous after by unfold after; fun_prop)).div
     ((hv _).comp (show Continuous before by unfold before; fun_prop))
   intro p
@@ -52,7 +52,7 @@ theorem fresh_mean (hm : Calibrated ρ μ) (hn : Calibrated ρ ν) (r : Input) :
       ∫ x, applyVal (gate r.2) x / applyVal (gate r.1) x ∂independent ρ ρ := by
   simp only [fresh,div_eq_mul_inv]
   exact projection hm hn (gate_cont _) (gate_affine _)
-    (continuous_subtype_val.comp (gate_cont _)).measurable.inv
+    (continuous_subtypeVal.comp (gate_cont _)).measurable.inv
 
 def slot (μ ν : ChannelLaw) (r : Input) :=
   ∫ q, logCost (fresh r q) ∂coupled μ ν

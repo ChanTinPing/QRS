@@ -84,7 +84,7 @@ theorem highProduct_branchPos {Q : Law} (hQ : ∀ᵐ x ∂Q.toMeasure,0<x.val) (
     have hm : (highProductBranch Q (n+1)).toMeasure =
         (independent P Q).map (Function.uncurry mult) := rfl
     rw [hm,ae_map_iff mult_cont.measurable.aemeasurable
-      (measurableSet_lt measurable_const measurable_subtype_coe)]
+      (measurableSet_lt measurable_const measurable_subtypeVal)]
     have hP' : ∀ᵐ p : UnitInterval × UnitInterval ∂independent P Q,0<p.1.val :=
       Measure.quasiMeasurePreserving_fst.ae ih
     have hQ' : ∀ᵐ p : UnitInterval × UnitInterval ∂independent P Q,0<p.2.val :=

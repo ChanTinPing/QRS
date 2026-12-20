@@ -51,7 +51,7 @@ theorem trueClauseProduct_measurable {F : Fin 3 → SignedLiteralStream → Set.
   simp only [Finset.prod_filter]
   refine Finset.measurable_prod _ (fun j _ => ?_)
   exact Measurable.ite (measurable_const.eq measurable_snd).not.setOf
-    (measurable_subtype_coe.comp ((hF j).comp
+    (measurable_subtypeVal.comp ((hF j).comp
       (actualClauseNamedStream_measurable.comp (measurable_fst.prodMk measurable_const)))) measurable_const
 
 theorem trueClauseProduct_unit (F : Fin 3 → SignedLiteralStream → Set.Icc (0:ℝ) 1)
@@ -69,8 +69,8 @@ theorem trueClauseProduct_L1
       atTop (𝓝 0) := by
   let E := fun j : Fin 3=>fun n z=>ENNReal.ofReal |(F n j z).val-(G j z).val|
   have hE (j : Fin 3) (n : ℕ) : Measurable (E j n) :=
-    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtype_coe.comp (hF n j)).sub
-      (measurable_subtype_coe.comp (hG j))))
+    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtypeVal.comp (hF n j)).sub
+      (measurable_subtypeVal.comp (hG j))))
   have hh (j : Fin 3) := clauseProductOnward_small (E j) (hE j) (hLim j)
   have hTot : Tendsto (fun n=>∑ j : Fin 3, ∫⁻ p,addressedOnward (fun _ : SignedClauseWorld=>3)
       (E j n ∘ actualClauseNamedStream) p ∂actualClauseNamedWorldLaw) atTop (𝓝 0) := by
@@ -79,7 +79,7 @@ theorem trueClauseProduct_L1
   intro ε hε
   filter_upwards [ENNReal.tendsto_nhds_zero.mp hTot ε hε] with n hn
   refine le_trans ?_ hn
-  rw [eLpNorm_one_eq_lintegral_enorm ((trueClauseProduct_measurable (hF n)).sub
+  rw [eLpNorm_one_eq_lintegral_eNorm ((trueClauseProduct_measurable (hF n)).sub
     (trueClauseProduct_measurable hG)).aestronglyMeasurable, ← lintegral_finsetSum]
   · apply lintegral_mono
     intro w
@@ -89,7 +89,7 @@ theorem trueClauseProduct_L1
     have h := unit_product_sub_le_abs_sum s a b
       (fun j=>(F n j (actualClauseNamedStream (w.1,j.val))).property)
       (fun j=>(G j (actualClauseNamedStream (w.1,j.val))).property)
-    simp only [Pi.sub_apply,Real.enorm_eq_ofReal_abs]
+    simp only [Pi.sub_apply,Real.eNorm_eq_ofReal_abs]
     refine (ENNReal.ofReal_le_ofReal h).trans ?_
     rw [ENNReal.ofReal_sum_of_nonneg (fun _ _=>abs_nonneg _)]
     refine le_trans (b:=∑ j∈s,∑ k∈s,E j n (actualClauseNamedStream (w.1,k.val))) ?_ ?_

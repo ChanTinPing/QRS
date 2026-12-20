@@ -49,18 +49,18 @@ theorem scalarWeightMean_value (P : Law) :
 theorem scalarWeightMean_complement (P : Law) :
     scalarWeightMean P (fun x => 1-x.val) = 1-moment P 1 := by
   unfold scalarWeightMean
-  rw [integral_sub (integrable_const _) (Response.SAT.compact_int continuous_subtype_val)]
+  rw [integral_sub (integrable_const _) (Response.SAT.compact_int continuous_subtypeVal)]
   have hh := scalarWeightMean_value P
   change (∫ x : UnitInterval,x.val ∂P.toMeasure) = moment P 1 at hh
   rw [hh]
   simp
 
 def scalarSizeBias (P : Law) (hp : 0<moment P 1) : Law :=
-  scalarWeightTilt P Subtype.val continuous_subtype_val (fun x => x.property.1)
+  scalarWeightTilt P Subtype.val continuous_subtypeVal (fun x => x.property.1)
     (by rwa [scalarWeightMean_value])
 
 def scalarComplementBias (P : Law) (hp : moment P 1<1) : Law :=
-  scalarWeightTilt P (fun x => 1-x.val) (continuous_const.sub continuous_subtype_val)
+  scalarWeightTilt P (fun x => 1-x.val) (continuous_const.sub continuous_subtypeVal)
     (fun x => sub_nonneg.mpr x.property.2) (by rwa [scalarWeightMean_complement,sub_pos])
 
 theorem scalarSizeBias_moment (P : Law) (hp : 0<moment P 1) (j : ℕ) :
@@ -77,9 +77,9 @@ theorem scalarComplementBias_moment (P : Law) (hp : moment P 1<1) (j : ℕ) :
   simp_rw [h]
   unfold moment
   have hj : Integrable (fun x : UnitInterval => x.val^j) P.toMeasure :=
-    Response.SAT.compact_int (continuous_subtype_val.pow j)
+    Response.SAT.compact_int (continuous_subtypeVal.pow j)
   have hj' : Integrable (fun x : UnitInterval => x.val^(j+1)) P.toMeasure :=
-    Response.SAT.compact_int (continuous_subtype_val.pow (j+1))
+    Response.SAT.compact_int (continuous_subtypeVal.pow (j+1))
   rw [integral_sub hj hj']
 
 theorem sizeBias_compoundFactor {d : ℝ} (hd : 0≤d) (P : Law) (hp : 0<moment P 1) :

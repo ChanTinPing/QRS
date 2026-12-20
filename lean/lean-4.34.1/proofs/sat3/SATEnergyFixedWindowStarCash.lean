@@ -39,7 +39,7 @@ theorem paidWord_measure {X : Type} [MeasurableSpace X] {μ : Measure X} [IsProb
   let ν := (c • μ).map a
   have hν : IsFiniteMeasure (c • μ) := by
     constructor
-    rw [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+    rw [_root_.smul_apply,measure_univ,smul_eq_mul,mul_one]
     exact lt_top_iff_ne_top.mpr ht
   let _ : IsFiniteMeasure ν := Measure.isFiniteMeasure_map _ _
   have he (w) : ν {w} = wordRate d s t w := by
@@ -49,7 +49,7 @@ theorem paidWord_measure {X : Type} [MeasurableSpace X] {μ : Measure X} [IsProb
   have hex : (typeRate d s t).toReal ≠ 0 := by
     apply (ENNReal.toReal_pos _ (native_type_lt d s t)).ne'
     intro hz
-    have h0 : ∀ w, ν {w} = 0 := fun w => (he w).trans (ENNReal.tsum_eq_zero.mp hz w)
+    have h0 : ∀ w, ν {w} = 0 := fun w => (he w).trans ((_root_.tsum_eq_zero_iff (α := ENNReal)).mp hz w)
     have hν0 : ν = 0 := by
       rw [←Measure.sum_smul_dirac ν]
       simp [h0]

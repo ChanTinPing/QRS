@@ -372,7 +372,7 @@ theorem scan_mono (k : ℕ) (a : List S)
     | nil => exact h [] .nil (by simp)
     | cons s t =>
       rw [scan,scan]
-      refine ENNReal.tsum_le_tsum fun z => ?_
+      refine (_root_.tsum_le_tsum (α := ENNReal)) fun z => ?_
       by_cases hz : K s z = 0
       · simp [hz]
       exact mul_le_mul_of_nonneg_left (ih _ (fun l hl hk => h _ (.cons hz hl) (Nat.succ_le_succ hk))) bot_le
@@ -390,7 +390,7 @@ theorem scan_sum {I : Type} [Fintype I] (w : I → ℝ≥0∞)
       rw [scan]
       have h (z : Z) := ih (fun i l => f i ((s,z)::l)) (t ++ C s z)
       simp only [h,scan,mul_sum,← ENNReal.tsum_mul_left]
-      rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+      rw [Summable.tsum_finsetSum (fun _ _ => (CompleteLattice.summable (α := ℝ≥0∞)))]
       exact Finset.sum_congr rfl fun i _ => tsum_congr fun z => mul_left_comm _ _ _
 end Schedule
 
@@ -418,7 +418,7 @@ theorem reading_root {A : Type} [Countable A] (d : ℕ) (pad : A)
   rw [complete_cons _ _ _ (by simp),Measure.sum_apply _ hm]
   apply tsum_congr
   intro p
-  rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _) hm,initial]
+  rw [_root_.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _) hm,initial]
   rfl
 
 namespace Frame

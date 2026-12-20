@@ -33,8 +33,10 @@ theorem armRow_as_sum (ν : Law) (a : ℕ) :
     unfold waitMass
     ring
   · intro k _
-    exact Response.SAT.compact_int (continuous_subtype_val.mul (continuous_const.mul
-      (by unfold binMass; fun_prop)))
+    have hb : Continuous (fun p : UnitInterval => binMass p.val a k) := by
+      unfold binMass
+      fun_prop
+    exact Response.SAT.compact_int (continuous_subtypeVal.mul (continuous_const.mul hb))
 
 theorem thinning_sum_le (ν : Law) (a d : ℕ) :
     (∑ k ∈ range d, thinning ν a k * (vInt k:ℝ)) ≤ armRow ν a := by

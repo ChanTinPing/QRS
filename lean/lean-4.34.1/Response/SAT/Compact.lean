@@ -9,7 +9,7 @@ variable {ρ : ER.Law} {μ : ChannelLaw}
 theorem paired_moment (hm : Calibrated ρ μ)
     (hp : 0 < ∫ x, x.val * x.val ∂ρ.toMeasure) (s t : ℕ) :
     0 < mixed μ s t := by
-  rw [← (hm _ continuous_subtype_val).2] at hp
+  rw [← (hm _ continuous_subtypeVal).2] at hp
   have hf : Integrable (fun z : Input => z.2.val*z.1.val) μ.toMeasure :=
     (show Continuous (fun z : Input => z.2.val*z.1.val) by fun_prop).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
@@ -36,11 +36,11 @@ theorem channel_compact (ρ : ER.Law) : IsCompact {μ | Calibrated ρ μ} := by
   intro hg
   have test (f : Input → ℝ) (hf : Continuous f) :
       Continuous (fun ν : ChannelLaw => ∫ z, f z ∂ν.toMeasure) :=
-    ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact ⟨f,hf⟩)
   rw [Set.ofPred_and]
   exact (isClosed_eq (test _ (hg.comp continuous_fst)) continuous_const).inter
-    (isClosed_eq (test _ ((continuous_subtype_val.comp continuous_snd).mul
+    (isClosed_eq (test _ ((continuous_subtypeVal.comp continuous_snd).mul
       (hg.comp continuous_fst))) continuous_const)
 structure Regions (ρ : ER.Law) (T : ChannelLaw → ChannelLaw)
     (score price : ChannelLaw → ℝ) : Prop where

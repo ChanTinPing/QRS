@@ -11,7 +11,7 @@ theorem push_pos {f : UnitInterval → UnitInterval → UnitInterval}
     ∀ᵐ x ∂(pushScalar hf P Q).toMeasure, 0 < x.val := by
   change ∀ᵐ x ∂(independent P Q).map (Function.uncurry f), 0 < x.val
   exact (ae_map_iff hf.measurable.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)).mpr h
+    (measurableSet_lt measurable_const measurable_subtypeVal)).mpr h
 
 theorem branch_pos (hr : Regular ρ) (j : ℕ) :
     ∀ᵐ x ∂(priorBranch ρ j).toMeasure, 0 < x.val := by

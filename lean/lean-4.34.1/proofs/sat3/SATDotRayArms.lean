@@ -69,6 +69,9 @@ theorem v_flip (x : Idx) : v x.swap = u x := (u_flip x.swap).symm
 
 def core := kernelRead (moments w u v)
 
+section
+attribute [local irreducible] score
+
 theorem from_triangle {ν : ChannelLaw} (hc : Calibrated prior ν)
     (hκ : 0.74 ≤ physicalKappa rate ν) (hl : 0.315 ≤ mixed ν 2 0)
     (hu : mixed ν 2 0 ≤ 0.393)
@@ -80,9 +83,13 @@ theorem from_triangle {ν : ChannelLaw} (hc : Calibrated prior ν)
     (hd : ∀ i, scaleEta * (core (rayS i) (rayT i) (rayS i) (rayT i)
          + (cut i+0.00030)) ≤ decodeZ rayY (A i i)*weight (rayS i))
     {c : ℝ} (he : c ≤ rayErr) :
-    score (envelope w u v cut) (fun _ => 0) rayWeight rayOld rayR c (rayX ν) < 0 :=
-  ray_middle_negative hc hκ hl hu hcheck
-    (envelope_upper w u v (Equiv.prodComm _ _) w_flip u_flip v_flip cut hs ho hd) he
+    score (envelope w u v cut) (fun _ => 0) rayWeight rayOld rayR c (rayX ν) < 0 := by
+  have hEnv : ∀ i j, envelope w u v cut i j ≤ decodeZ rayY (A i j) :=
+    envelope_upper w u v (Equiv.prodComm (Fin 62) (Fin 62))
+      w_flip u_flip v_flip cut (A := A) hs ho hd
+  exact @ray_middle_negative ν hc hκ hl hu A hcheck (envelope w u v cut) hEnv c he
+
+end
 
 #print axioms conditional_u
 #print axioms row_step

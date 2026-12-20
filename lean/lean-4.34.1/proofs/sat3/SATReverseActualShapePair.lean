@@ -16,9 +16,9 @@ namespace Response.SATModel.ReverseReport
 def barePairGap (p : WholeHalf × WholeHalf) : ℝ := |(p.1 0).val-(p.2 0).val|
 
 theorem barePairGap_measurable : Measurable barePairGap := by
-  have hf := (measurable_subtype_coe.comp (measurable_pi_apply 0)).comp
+  have hf := (measurable_subtypeVal.comp (measurable_pi_apply 0)).comp
     (measurable_fst : Measurable (Prod.fst : WholeHalf × WholeHalf→WholeHalf))
-  have hs := (measurable_subtype_coe.comp (measurable_pi_apply 0)).comp
+  have hs := (measurable_subtypeVal.comp (measurable_pi_apply 0)).comp
     (measurable_snd : Measurable (Prod.snd : WholeHalf × WholeHalf→WholeHalf))
   exact continuous_abs.measurable.comp (hf.sub hs)
 
@@ -34,8 +34,8 @@ theorem actual_sameShapePair_gap {n : ℕ} (ν : Measure (WholeHalf × WholeHalf
     (∫ p,barePairGap p ∂ν) ≤ 2*Real.sqrt ((996/1000:ℝ)^n*(5/2)) := by
   let J := fun p : WholeHalf => |(wholeShapeField n p).val-(p 0).val|
   have hJ : Measurable J := continuous_abs.measurable.comp
-    ((measurable_subtype_coe.comp (wholeShapeField_measurable n)).sub
-      (measurable_subtype_coe.comp (measurable_pi_apply 0)))
+    ((measurable_subtypeVal.comp (wholeShapeField_measurable n)).sub
+      (measurable_subtypeVal.comp (measurable_pi_apply 0)))
   have hJ1 (p : WholeHalf) : J p≤1 := by
     have h1 := (wholeShapeField n p).property
     have h2 := (p 0).property

@@ -16,19 +16,19 @@ def draw (μ : Probe.Law I) (f : I → AtWordPort X) : Measure (AtWordPort X) :=
 
 instance draw_prob (μ : Probe.Law I) (f : I → AtWordPort X) : IsProbabilityMeasure (draw μ f) := by
   constructor
-  rw [draw,Measure.finsetSum_apply]
-  simp only [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+  rw [draw,_root_.sum_apply]
+  simp only [_root_.smul_apply,measure_univ,smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => μ.nonneg i),μ.total,ENNReal.ofReal_one]
 
 theorem draw_point (μ : Probe.Law I) (f : I → AtWordPort X) (p : AtWordPort X) :
     (draw μ f).real {p} = Probe.avg μ (fun i => if f i = p then 1 else 0) := by
-  rw [Measure.real,draw,Measure.finsetSum_apply,Probe.avg]
+  rw [Measure.real,draw,_root_.sum_apply,Probe.avg]
   rw [ENNReal.toReal_sum (fun i _ => by
-    rw [Measure.smul_apply,smul_eq_mul]
+    rw [_root_.smul_apply,smul_eq_mul]
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _))]
   apply Finset.sum_congr rfl
   intro i _
-  rw [Measure.smul_apply,smul_eq_mul,ENNReal.toReal_mul,ENNReal.toReal_ofReal (μ.nonneg i),
+  rw [_root_.smul_apply,smul_eq_mul,ENNReal.toReal_mul,ENNReal.toReal_ofReal (μ.nonneg i),
     Measure.dirac_apply' _ (measurableSet_singleton _)]
   by_cases h : f i = p <;> simp [Set.indicator,h]
 

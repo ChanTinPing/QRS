@@ -64,13 +64,18 @@ theorem onwardErrors_eq (f : X→ℝ≥0∞) (w : CountedReport X) :
 def onwardTail (ν : Measure (CountedReport X)) (D : ℕ) : ℝ≥0∞ :=
   ∫⁻ w in {w : CountedReport X | D<w.1},(w.1:ℝ≥0∞)^2 ∂ν
 
+private theorem highAritySet_meas (D : ℕ) :
+    MeasurableSet {w : CountedReport X | D<w.1} := by
+  have hm : Measurable (fun w : CountedReport X => w.1) :=
+    measurable_of_sigma_components (fun _ => measurable_const)
+  change MeasurableSet ((fun w : CountedReport X => w.1) ⁻¹' {k : ℕ | D<k})
+  exact hm ((Set.to_countable {k : ℕ | D<k}).measurableSet)
+
 theorem onward_integral_bound (ν : Measure (CountedReport X)) (D : ℕ)
     {f : X→ℝ≥0∞} (hf : Measurable f) (hu : ∀ x,f x≤1) :
     (∫⁻ w,onwardErrors f w ∂ν) ≤ (D:ℝ≥0∞)*(∫⁻ x,f x ∂fullWordSocketLaw ν)+onwardTail ν D := by
   let A := {w : CountedReport X | D<w.1}
-  have hA : MeasurableSet A :=
-    (show Measurable (fun w : CountedReport X => w.1) from
-      measurable_of_sigma_components (fun _=>measurable_const)) ((Set.to_countable _).measurableSet)
+  have hA : MeasurableSet A := highAritySet_meas D
   rw [fullWordSocketLaw_read ν hf,← lintegral_const_mul _ (wordErrors_measurable hf)]
   unfold onwardTail
   have hm : Measurable (fun w : CountedReport X => (D:ℝ≥0∞)*wordErrors f w) :=
@@ -100,9 +105,7 @@ theorem onwardTail_tendsto (ν : Measure (CountedReport X))
   let f := fun w : CountedReport X => (w.1:ℝ≥0∞)^2
   let M := ν.withDensity f
   let T := fun D : ℕ => {w : CountedReport X | D<w.1}
-  have hT (D : ℕ) : MeasurableSet (T D) :=
-    (show Measurable (fun w : CountedReport X => w.1) from
-      measurable_of_sigma_components (fun _=>measurable_const)) ((Set.to_countable _).measurableSet)
+  have hT (D : ℕ) : MeasurableSet (T D) := highAritySet_meas D
   have hI : ∀ D, M (T D)=onwardTail ν D := fun D => withDensity_apply f (hT D)
   have hA : Antitone T := fun _ _ h _ w => h.trans_lt w
   have hf : M (T 0) ≠ ∞ := by

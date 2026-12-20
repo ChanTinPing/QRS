@@ -65,7 +65,7 @@ theorem countedPoisson_mark_lintegral {d : ℝ} (hd : 0≤d)
     (∫⁻ p,countedMark f p ∂(countedPoisson d μ).toMeasure) =
       ENNReal.ofReal d * (∫⁻ z,f z ∂μ.toMeasure.prod (countedPoisson d μ).toMeasure) := by
   rw [countedPoisson_lintegral μ d (countedMark f) (countedMark_measurable f hf),max_eq_left hd]
-  rw [tsum_eq_zero_add' ENNReal.summable]
+  rw [tsum_eq_zero_add' (CompleteLattice.summable (α := ℝ≥0∞))]
   have h0 : (∫⁻ a : Fin 0→X,countedMark f ⟨0,a⟩ ∂piReport μ.toMeasure 0)=0 := by
     change (∫⁻ _ : Fin 0→X,0 ∂piReport μ.toMeasure 0)=0
     simp

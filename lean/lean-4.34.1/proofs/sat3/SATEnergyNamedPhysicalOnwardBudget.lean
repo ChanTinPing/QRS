@@ -15,7 +15,9 @@ theorem lintegral_namedPhysicalPorts (μ : Measure Ω) {L : Ω→ℕ} (hL : Meas
     {F : Ω×ℕ→ℝ≥0∞} (hF : Measurable F) :
     (∫⁻ p,F p ∂namedPhysicalPorts μ L) = ∫⁻ w,∑ i : Fin (L w),F (w,i.val) ∂μ := by
   let S (n : ℕ) := {x : Ω | n<L x}
-  have hS (n : ℕ) : MeasurableSet (S n) := hL (Set.to_countable _).measurableSet
+  have hS (n : ℕ) : MeasurableSet (S n) := by
+    change MeasurableSet (L ⁻¹' {k : ℕ | n < k})
+    exact hL (Set.to_countable {k : ℕ | n < k}).measurableSet
   let F' (n : ℕ) := fun w : Ω=> (S n).indicator (fun x=>F (x,n)) w
   have hF' (n : ℕ) : Measurable (F' n) :=
     (hF.comp (measurable_id.prodMk measurable_const)).indicator (hS n)
@@ -83,7 +85,9 @@ theorem addressedOnward_paid (μ : Measure Ω) {L : Ω→ℕ} (hL : Measurable L
       (K:ℝ≥0∞)*(∫⁻ p,f p ∂namedPhysicalPorts μ L)+
         ∫⁻ w in {w | K<L w},(L w:ℝ≥0∞)^2 ∂μ := by
   let S := {w : Ω | K<L w}
-  have hS : MeasurableSet S := hL (Set.to_countable _).measurableSet
+  have hS : MeasurableSet S := by
+    change MeasurableSet (L ⁻¹' {k : ℕ | K < k})
+    exact hL (Set.to_countable {k : ℕ | K < k}).measurableSet
   have hMe : Measurable (addressedErrors L f) := by
     let F : Ω×ℕ→ℝ≥0∞ := fun p=>∑ i : Fin p.2,f (p.1,i.val)
     have hF : Measurable F := by

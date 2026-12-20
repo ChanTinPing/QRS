@@ -134,7 +134,8 @@ theorem actualMarkedRelay_three_input_cover (p : WholeStar) (e : WholeClauseHalf
       have hn := hNo (branchSidePort (!b))
       change sceneHardMark w.1 (namedRootPort c (branchSidePort (!b))).1 ≠
           some (namedRootPort c (branchSidePort (!b))).2 at hn
-      rwa [he] at hn ⊢
+      rw [he] at hn ⊢
+      exact hn
     have hf : isolatedHardRead i (x (!b)).1 = some false := by
       rw [← hard]
       cases hh : sceneHardMark w.1 (namedRootPort c (branchSidePort (!b))).1 with

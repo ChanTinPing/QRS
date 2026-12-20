@@ -61,7 +61,7 @@ theorem assembledWindow_exact (p : WholeHalf) (hp : goodBare p) (d : ℕ) :
   let f := assembledWindow p
   have hf : Measurable f := Measurable.of_discrete
   rw [Measure.map_apply hf (measurableSet_singleton _),Measure.restrict_apply
-    (hf (measurableSet_singleton _)),Measure.smul_apply,exactEncodedLaw_atom _ _ _ hp]
+    (hf (measurableSet_singleton _)),_root_.smul_apply,exactEncodedLaw_atom _ _ _ hp]
   change rawChildCodes p d (assembledWindow p ⁻¹' {S} ∩ keptChildCodes p) =
     ENNReal.ofReal (windowNormalizer p) *
       (if S ⊆ boundedAddresses (d+1) p then ENNReal.ofReal (codedEntry (d+1) p S) else 0)

@@ -17,13 +17,13 @@ def samplerEnvelope (n : ℕ) :=
 
 theorem paidAncestor_total (n : ℕ) :
     (∑' k,∑' t,paidAncestor n k t)≤samplerEnvelope n := by
-  rw [ENNReal.tsum_comm,ENNReal.tsum_prod']
+  rw [(_root_.tsum_comm (α := ENNReal)),(_root_.tsum_prod' (α := ENNReal))]
   have he (s : Bool) :
       (∑' j : VariableLabel n × ClauseLabel n,∑' k,paidAncestor n k (s,j)) =
         signIntensity s * ((∑' a,∑' c,∑' k,directLevel n k a c) +
           (∑' a,∑' c,∑' k,pairLevel n a c k)) := by
-    rw [ENNReal.tsum_prod']
-    simp only [paidAncestor,ENNReal.tsum_mul_left,ENNReal.tsum_add]
+    rw [(_root_.tsum_prod' (α := ENNReal))]
+    simp only [paidAncestor,ENNReal.tsum_mul_left,(_root_.tsum_add (α := ENNReal))]
   simp_rw [he]
   rw [ENNReal.tsum_mul_right]
   exact mul_le_mul' le_rfl (add_le_add (directLevel_total n) (pairLevel_total n))
@@ -51,7 +51,7 @@ theorem realHistoryPrice_le (n D R j : ℕ) (s : Bool) :
     realHistoryPrice n D R j s ≤ samplerEnvelope n := by
   refine (physicalHistory_actualCharge n D R j s (ancestorCuts n)).trans ?_
   refine (sum_le_sum (s:=range (R+1)) fun k _=>actualAddressBill_sum n k s).trans ?_
-  exact (ENNReal.sum_le_tsum _).trans (paidAncestor_total n)
+  exact ((_root_.sum_le_tsum (α := ENNReal)) _).trans (paidAncestor_total n)
 
 theorem realHistoryPrice_vanish (D R j : ℕ→ℕ) (s : ℕ→Bool) :
     Tendsto (fun n=>realHistoryPrice n (D n) (R n) (j n) (s n)) atTop (𝓝 0) :=

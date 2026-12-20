@@ -28,13 +28,13 @@ theorem averagedClauseArmSeries_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
     reportCell_mass_sum (bareWindowLaw n).toMeasure (readBareShape_measurable n)
   unfold averagedClauseArmSeries
   rw [← one_mul (reverseRefreshFactor ξ x * _),← hM,← ENNReal.tsum_mul_right]
-  refine ENNReal.tsum_le_tsum fun s=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun s=>?_
   by_cases hs : actualShapeMass n s=0
   · rw [hs,zero_mul]
     exact zero_le
   let θ := reportCavity (bareWindowLaw n).toMeasure (readBareShape n) s
   let _ : IsProbabilityMeasure θ := cond_isProbabilityMeasure hs
-  have hz : Measurable (cutRead n) := measurable_subtype_coe.comp (windowField_meas n)
+  have hz : Measurable (cutRead n) := measurable_subtypeVal.comp (windowField_meas n)
   exact mul_le_mul' le_rfl (sibling_variableReverseSeries_bound ξ hx hH h8 θ hz
     (fun u=>(windowField n u).property) k l)
 
@@ -47,7 +47,7 @@ theorem visibleClauseArmBill_le (n : ℕ) (k l : ℕ→ℕ) :
       ∑' j,cellPay variableCavityRecordLaw (literalVariableLabel n) variableFieldInv variableFieldLive j := by
   unfold visibleClauseArmBill
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun j=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun j=>?_
   by_cases h0 : variableCavityRecordLaw (variableLabelCell n j)=0
   · rw [h0,zero_mul]
     exact zero_le
@@ -77,7 +77,7 @@ theorem visibleClauseArmBill_tendsto (k l : ℕ→ℕ→ℕ) :
     (show Integrable variableFieldInv variableCavityRecordLaw from
       by simpa only [pow_one,variableFieldInv,Function.comp_def] using variableInterior_moment 1)
     (variableInterior_moment 18) (fun z=>fieldInverse_nonneg (interiorized variableFieldVal z))
-    (show Measurable variableFieldLive from measurable_subtype_coe.comp hm)
+    (show Measurable variableFieldLive from measurable_subtypeVal.comp hm)
     (fun z=>⟨(interiorized variableFieldVal z).property.1,(interiorized variableFieldVal z).property.2.le⟩)
     literalVariableLabel literalVariableLabel_measurable (fun n a=>(finiteShapeField n a.1).val)
     (fun n a=>(finiteShapeField n a.1).property) variableFieldLive_L1

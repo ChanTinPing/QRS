@@ -19,7 +19,7 @@ def ReaderMeas (R : X → Bool → ProbabilityMeasure Q) : Prop :=
 theorem soup_prob (x : UnitInterval) (r : Bool → ProbabilityMeasure Q) :
     IsProbabilityMeasure (soup x r) := by
   constructor
-  simp only [soup,Measure.add_apply,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+  simp only [soup,_root_.add_apply,_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]
   rw [←ENNReal.ofReal_add x.property.1 (sub_nonneg.mpr x.property.2),
     show x.val + (1 - x.val) = 1 by ring,
     ENNReal.ofReal_one]
@@ -29,17 +29,17 @@ def trueKernel (hp : Measurable p) (hR : ReaderMeas R) : Kernel X Q where
   measurable' := by
     apply Measure.measurable_of_measurable_coe
     intro s hs
-    simp only [Measure.smul_apply,smul_eq_mul]
-    exact hp.subtype_val.ennreal_ofReal.mul ((Measure.measurable_coe hs).comp (hR true))
+    simp only [_root_.smul_apply,smul_eq_mul]
+    exact hp.subtypeVal.ennreal_ofReal.mul ((Measure.measurable_coe hs).comp (hR true))
 
 def mixKernel (hp : Measurable p) (hR : ReaderMeas R) : Kernel X Q where
   toFun x := soup (p x) (R x)
   measurable' := by
     apply Measure.measurable_of_measurable_coe
     intro s hs
-    simp only [soup,Measure.add_apply,Measure.smul_apply,smul_eq_mul]
-    exact (hp.subtype_val.ennreal_ofReal.mul ((Measure.measurable_coe hs).comp (hR true))).add
-      ((measurable_const.sub hp.subtype_val).ennreal_ofReal.mul
+    simp only [soup,_root_.add_apply,_root_.smul_apply,smul_eq_mul]
+    exact (hp.subtypeVal.ennreal_ofReal.mul ((Measure.measurable_coe hs).comp (hR true))).add
+      ((measurable_const.sub hp.subtypeVal).ennreal_ofReal.mul
         ((Measure.measurable_coe hs).comp (hR false)))
 
 instance mix_markov (hp : Measurable p) (hR : ReaderMeas R) :
@@ -49,7 +49,7 @@ theorem true_le_mix (hp : Measurable p) (hR : ReaderMeas R) :
     trueKernel hp hR ≤ mixKernel hp hR := by
   intro x s
   change _ ≤ soup (p x) (R x) s
-  rw [soup, Measure.add_apply]
+  rw [soup, _root_.add_apply]
   exact le_add_of_nonneg_right (bot_le : (0:ℝ≥0∞) ≤ _)
 
 instance true_finite (hp : Measurable p) (hR : ReaderMeas R) :

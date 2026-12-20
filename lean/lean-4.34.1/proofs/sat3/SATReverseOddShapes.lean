@@ -53,7 +53,7 @@ theorem actualOddResample_bound (n : ℕ) :
     actualOddResample n≤2*actualPairedResample_byShape (n+1) := by
   unfold actualOddResample actualPairedResample_byShape
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum (fun s => ?_)
+  refine (_root_.tsum_le_tsum (α := ENNReal)) (fun s => ?_)
   rw [mul_left_comm]
   exact mul_le_mul' le_rfl (doubleLeafFee_partition_bound Boundary.prior.toMeasure
     (oddLeafPair n s) (fixedRootScalar_measurable (n+1) s))

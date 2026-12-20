@@ -53,7 +53,7 @@ theorem bayes_identity (hΓ : Prior Γ) (s : Bool) (signs : Fin n → Bool) (i :
   rw [ENNReal.tsum_mul_right,hr]
   by_cases hz : (∑' w : Fin n → SignedLiteralEdgeReport d,density Γ s signs i u w)=0
   · have h0 : (∑' w : Fin n → SignedLiteralEdgeReport d,if w i=j then density Γ s signs i u w else 0)=0 := by
-      refine le_antisymm (le_trans (ENNReal.tsum_le_tsum fun w=>?_) hz.le) bot_le
+      refine le_antisymm (le_trans ((_root_.tsum_le_tsum (α := ENNReal)) fun w=>?_) hz.le) bot_le
       split
       · exact le_rfl
       · exact bot_le

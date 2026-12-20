@@ -27,7 +27,7 @@ private theorem jointCost_measurable {I X : Type} [MeasurableSpace X]
 
 theorem jointPhysicalCost_measurable (k d : ℕ) (s : BareShape d) (i j : ShapeLeaves d s) :
     Measurable (jointPhysicalCost k d s i j) :=
-  jointCost_measurable (measurable_subtype_coe.comp
+  jointCost_measurable (measurable_subtypeVal.comp
     ((windowField_meas (k+d)).comp (cutWindow_measurable k d s))) i j
 
 def jointOldPrice (k d : ℕ) (s : BareShape d) (i j : ShapeLeaves d s) : ℝ≥0∞ :=
@@ -61,7 +61,7 @@ theorem joint_refresh_paid_to_scalar (k d : ℕ) (s : BareShape d) (i j : ShapeL
   let F := fun x => (windowField d (fixedWindow d s x)).val
   let G := fun p : ((ShapeLeaves d s→UnitInterval)×UnitInterval)×UnitInterval =>
     ENNReal.ofReal (bernRootSq (F p.1.1) (F (replaceBoth i j p)))
-  have hF : Measurable F := measurable_subtype_coe.comp
+  have hF : Measurable F := measurable_subtypeVal.comp
     ((windowField_meas d).comp (fixedWindow_measurable d s))
   have hG : Measurable G := jointCost_measurable hF i j
   have h1 : MeasurePreserving (windowField k) (bareWindowLaw k).toMeasure Boundary.prior.toMeasure :=
@@ -82,7 +82,7 @@ theorem joint_physical_partition_bound {J : Type} [Fintype J] (k d : ℕ) (s : B
   simp_rw [joint_refresh_paid_to_scalar]
   rw [← Finset.mul_sum]
   exact mul_le_mul' le_rfl (doubleLeafFee_partition_bound Boundary.prior.toMeasure e
-    (measurable_subtype_coe.comp ((windowField_meas d).comp (fixedWindow_measurable d s))))
+    (measurable_subtypeVal.comp ((windowField_meas d).comp (fixedWindow_measurable d s))))
 
 #print axioms joint_refresh_paid_to_scalar
 #print axioms joint_physical_partition_bound

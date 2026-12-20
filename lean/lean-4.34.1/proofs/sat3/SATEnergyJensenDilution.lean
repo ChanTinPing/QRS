@@ -40,7 +40,12 @@ theorem inverseCube_dilated_mean {Ω : Type} [MeasurableSpace Ω]
   have hT : Integrable tangent μ := (integrable_const _).sub ((ha.sub (integrable_const _)).const_mul _)
   have hf : Integrable f μ := by
     refine NorthRoundState.integrable_unit_variable μ ?_ (fun z => ?_)
-    · exact measurable_const.div ((measurable_const.add (measurable_const.mul hm)).pow_const _)
+    · have hma : Measurable a := measurable_const.mul hm
+      have hd : Measurable (fun z : Ω => (1+a z)^3) :=
+        (measurable_const.add hma).pow_const (3 : ℕ)
+      have hm1 : Measurable (fun _ : Ω => (1 : ℝ)) := measurable_const
+      change Measurable (fun z : Ω => 1/(1+a z)^3)
+      exact hm1.div hd
     · have hp : 1 ≤ (1+a z)^3 := one_le_pow₀ (by linarith [hA z])
       exact ⟨div_nonneg (by norm_num) (by linarith),(div_le_one (by linarith)).mpr hp⟩
   apply le_trans _ (integral_mono hT hf (fun z => ?_))

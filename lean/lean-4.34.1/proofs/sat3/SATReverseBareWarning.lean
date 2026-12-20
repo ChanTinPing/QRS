@@ -59,7 +59,7 @@ theorem actual_bareWarning_kernel_le {x : ℝ} (hx : x ∈ Set.Ico 0 1) :
     (noAssignments_calibrated T wholeBareLaw hb) hx
   have he : bareWarningKernel x = (noAssignments T).response wholeBareLaw (3*avDensity) x := by
     unfold bareWarningKernel NorthRoundState.response
-    congr 1
+    apply congrArg (fun z : ℝ => (3*avDensity) * z)
     apply integral_congr_ae
     filter_upwards [validRoundEnv_ae δ (0 : Fin 3)] with p hp
     apply integral_congr_ae

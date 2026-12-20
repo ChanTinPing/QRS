@@ -26,7 +26,7 @@ def read (μ : Measure Input) (g : Input → Input) (j : ℕ) :=
 
 theorem read_update (A : Law) (j : ℕ) :
     read (independent A A) id j = moment (updateLaw A) j := by
-  have hh : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have hh : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   unfold moment updateLaw
   change _ = ∫ x, x.val^j ∂(independent A A).map (Function.uncurry SAT.report)
   rw [integral_map SAT.report_meas.aemeasurable hh.aestronglyMeasurable]
@@ -45,7 +45,7 @@ theorem obs_series (ht : 0 < t.val) {g : Input → Input} (hg : Measurable g) :
     HasSum (fun n : ℕ => (1-t.val)^(n+1) * read μ g (n+1) / ((n:ℝ)+1))
       (∫ u, obs t (g u) ∂μ) := by
   have hm : Measurable (fun x => (SAT.report (g x).1 (g x).2).val) :=
-    measurable_subtype_coe.comp (SAT.report_meas.comp hg)
+    measurable_subtypeVal.comp (SAT.report_meas.comp hg)
   have hi := Upper.log_series (μ := μ) (g := fun _ => t.val) (f := fun u =>
       (1-t.val) * (SAT.report (g u).1 (g u).2).val)
     (measurable_const.mul hm) (integrable_const _) (Filter.Eventually.of_forall fun u =>

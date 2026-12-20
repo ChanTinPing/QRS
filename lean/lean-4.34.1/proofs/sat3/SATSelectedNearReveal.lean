@@ -74,7 +74,7 @@ theorem selected_kappa_tangent {ν : ChannelLaw} (hcal : Calibrated P ν) :
     rw [hMap]
     exact hInv.1
   have hI₂ : Integrable (fun u : Input => u.2.val * invValue u.1) C :=
-    hI₁.bdd_mul (measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable
+    hI₁.bdd_mul (measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable
       (c := 1) (.of_forall fun u => by rw [Real.norm_eq_abs, abs_of_nonneg u.2.property.1]; exact u.2.property.2)
   have hOdds : ∀ u : Input, oddsTerm u = invValue u.1-u.2.val*invValue u.1 := by
     intro u

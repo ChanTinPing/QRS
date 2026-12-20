@@ -138,7 +138,7 @@ theorem obs_int {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure
     {t : UnitInterval} (ht : 0 < t.val) {g : X → Input} (hg : Measurable g) :
     Integrable (fun x => obs t (g x)) μ := by
   have hm : Measurable (fun x => (SAT.report (g x).1 (g x).2).val) :=
-    measurable_subtype_coe.comp (SAT.report_meas.comp hg)
+    measurable_subtypeVal.comp (SAT.report_meas.comp hg)
   apply (integrable_const (-log t.val)).mono' _ (Filter.Eventually.of_forall fun x => obs_size ht _)
   exact (measurable_const.sub (measurable_const.mul hm)).log.neg.aestronglyMeasurable
 

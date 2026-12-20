@@ -10,10 +10,14 @@ the prescribed number of holes. All hidden blocks and public tags
 retain their original distribution.
 -/
 
+-- Allow the fixed finite powers without Lean 4.37.1's exponent warning.
+set_option exponentiation.threshold 512
+
 open scoped Classical Topology
 open Finset Filter Real Response.ER Response.ER.Probe
 noncomputable section
 namespace Response.SATGraph
+
 open Powers
 namespace Slate.Garden
 open Bipartite

@@ -34,7 +34,11 @@ theorem counted_mk_embedding {Y : Type} [MeasurableSpace Y] (k : ℕ) :
             exact this ▸ hb
           · exact fun ha => ⟨a,ha,rfl⟩
         simp_rw [he]
-        exact Measurable.ite ht measurable_const measurable_const
+        have hbool : Measurable (fun a : Fin k → Y => if a ∈ t then true else false) :=
+          Measurable.ite ht measurable_const measurable_const
+        convert hbool using 1
+        funext a
+        by_cases ha : a ∈ t <;> simp [ha]
       · have he (a : Fin n→Y) : T ⟨n,a⟩=false := by
           apply decide_eq_false_iff_not.mpr
           rintro ⟨b,_,hb⟩
@@ -87,6 +91,7 @@ theorem sideMarkedRead_measurable
       exact hG.comp (hA.prodMk (hB.prodMk measurable_snd))
   exact measurable_of_counted_prod_left hm
 
+set_option maxHeartbeats 650000 in
 theorem actual_side_mark_budget {d : ℝ} (hd : 0≤d)
     (G : (X×X) × (PhysicalArmPacket X × PhysicalArmPacket X) → ℝ≥0∞) (hG : Measurable G) :
     (∫⁻ p,sideMarkedRead G p
@@ -99,14 +104,20 @@ theorem actual_side_mark_budget {d : ℝ} (hd : 0≤d)
   let Q := (childPairPrior P).toMeasure
   rw [lintegral_prod_symm' _ (sideMarkedRead_measurable G hG)]
   have hp (b : C) : (∫⁻ a,sideMarkedRead G (a,b) ∂A) =
-      ENNReal.ofReal d*(∫⁻ p : (X×X)×C,G (p.1,p.2,b) ∂Q.prod A) :=
-    countedPoisson_mark_lintegral (childPairPrior P) hd _
-      (hG.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const)))
+      ENNReal.ofReal d*(∫⁻ p : (X×X)×C,G (p.1,p.2,b) ∂Q.prod A) := by
+    have hm : Measurable (fun p : (X×X)×C => (p.1,(p.2,b))) :=
+      measurable_fst.prodMk (measurable_snd.prodMk measurable_const)
+    let Gb := fun p : (X×X)×C => G (p.1,p.2,b)
+    have hGb : Measurable Gb := hG.comp hm
+    change (∫⁻ a,countedMark Gb a ∂(countedPoisson d (childPairPrior P)).toMeasure) =
+      ENNReal.ofReal d*(∫⁻ p,Gb p ∂Q.prod (countedPoisson d (childPairPrior P)).toMeasure)
+    exact countedPoisson_mark_lintegral (childPairPrior P) hd Gb hGb
   rw [show (∫⁻ b,∫⁻ a,sideMarkedRead G (a,b) ∂A ∂A) =
       ∫⁻ b,ENNReal.ofReal d*(∫⁻ p : (X×X)×C,G (p.1,p.2,b) ∂Q.prod A) ∂A from
     lintegral_congr hp]
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  congr 1
+  rw [lintegral_const_mul' (μ := A) (ENNReal.ofReal d)
+    (fun b : C => ∫⁻ p : (X×X)×C,G (p.1,p.2,b) ∂Q.prod A) ENNReal.ofReal_ne_top]
+  apply congrArg (fun r : ℝ≥0∞ => ENNReal.ofReal d * r)
   let g := fun p : ((X×X)×C)×C => G (p.1.1,p.1.2,p.2)
   have hg : Measurable g := hG.comp (measurable_fst.fst.prodMk (measurable_fst.snd.prodMk measurable_snd))
   change ∫⁻ b,∫⁻ p,g (p,b) ∂Q.prod A ∂A = _

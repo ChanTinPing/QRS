@@ -16,8 +16,8 @@ variable {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSp
 variable {μA : Measure A} {μB : Measure B} {μC : Measure C} {μD : Measure D}
   [SFinite μA] [SFinite μB] [SFinite μC] [SFinite μD]
 
-omit [SFinite μB] [SFinite μD] in
-theorem measurePreserving_pair {f : A → B} {g : C → D}
+omit [SFinite μA] [SFinite μB] [SFinite μC] [SFinite μD] in
+theorem measurePreserving_pair [SFinite μA] [SFinite μC] {f : A → B} {g : C → D}
     (hf : MeasurePreserving f μA μB) (hg : MeasurePreserving g μC μD) :
     MeasurePreserving (Prod.map f g) (μA.prod μC) (μB.prod μD) :=
   ⟨hf.measurable.prodMap hg.measurable,by

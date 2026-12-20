@@ -33,7 +33,7 @@ theorem vSignal_pos (j : Bool) : variableCavityRecordLaw (vSignal ⁻¹' {j}) �
     rw [← hu] at H
     have hM : Measurable (fun p : WholeHalf => p 0) := measurable_pi_apply 0
     exact (ae_map_iff hM.aemeasurable
-      (measurableSet_lt measurable_subtype_coe measurable_const)).mp H
+      (measurableSet_lt measurable_subtypeVal measurable_const)).mp H
   apply halfField_positive_mass
   have hN : ∀ᵐ p ∂wholeBareLaw, ¬0<(p 0).val := by
     filter_upwards [he,hai,halfFullKernel_root_mass] with p hp hi hr

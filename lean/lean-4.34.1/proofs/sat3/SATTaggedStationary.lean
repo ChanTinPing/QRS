@@ -52,10 +52,10 @@ theorem arm_identity {ρ : Law} {Γ : ChannelLaw}
     have he : (scalar d ρ).toMeasure=(π.prod π).map (Function.uncurry report) := rfl
     rw [hfix] at he
     unfold m
-    rw [he,integral_map report_meas.aemeasurable continuous_subtype_val.aestronglyMeasurable]
+    rw [he,integral_map report_meas.aemeasurable continuous_subtypeVal.aestronglyMeasurable]
     rfl
   have hm0 : (∫ u:Input×Input,((1-highArmPrior u.1)*highArmPrior u.2)/(highArmPrior u.1+highArmPrior u.2-highArmPrior u.1*highArmPrior u.2) ∂ν.prod ν)=m := by
-    have F : Measurable (fun u:Input=>(report u.1 u.2).val) := measurable_subtype_coe.comp report_meas
+    have F : Measurable (fun u:Input=>(report u.1 u.2).val) := measurable_subtypeVal.comp report_meas
     rw [← hmap,integral_map (measurable_fst.prodMap measurable_fst).aemeasurable F.aestronglyMeasurable] at hm1
     exact hm1
   have ha : ∀ᵐ u ∂ν,highArmPrior u∈Ioc (0:ℝ) 1 := by
@@ -63,14 +63,14 @@ theorem arm_identity {ρ : Law} {Γ : ChannelLaw}
     change ∀ᵐ x : UnitInterval ∂π,0<x.val at hp
     rw [← hπ] at hp
     have he := (ae_map_iff measurable_fst.aemeasurable
-      (measurableSet_lt measurable_const measurable_subtype_coe)).mp hp
+      (measurableSet_lt measurable_const measurable_subtypeVal)).mp hp
     exact he.mono fun u hu => ⟨hu,u.1.property.2⟩
   have hA : ∀ᵐ u ∂ν,highArmPosterior u∈Icc (0:ℝ) 1 := Filter.Eventually.of_forall (fun u=>u.2.property)
   have hcal (t : ℕ) : highWarningRow ν highArmPosterior highArmPrior 0 t=highWarningRow ν highArmPrior highArmPrior 0 t := by
     let g := fun x:UnitInterval=>(1-x.val)^t
     have hg : Continuous g := by dsimp [g]; fun_prop
     have hpost := (hC g hg).2
-    have hprior := (hC (fun x=>x.val*g x) (continuous_subtype_val.mul hg)).1
+    have hprior := (hC (fun x=>x.val*g x) (continuous_subtypeVal.mul hg)).1
     simp only [highWarningRow,pow_zero,mul_one]
     exact hpost.trans hprior.symm
   have hI (j t : ℕ) : Integrable (fun u=>highArmPosterior u*(1-highArmPosterior u)^j*(1-highArmPrior u)^t) ν :=
@@ -93,7 +93,7 @@ theorem arm_identity {ρ : Law} {Γ : ChannelLaw}
       (by simpa only [one_div] using one_div_le_one_div_of_le hu.1 hwa)
   have hP (k : ℕ) : Integrable (fun u=>like u*(starOut u)^k) (ν.prod ν) := by
     apply Integrable.mono' hVint (show Measurable (fun u=>like u*(starOut u)^k) from
-      like_meas.mul (((measurable_subtype_coe.comp report_meas).comp
+      like_meas.mul (((measurable_subtypeVal.comp report_meas).comp
         (measurable_fst.snd.prodMk measurable_snd.snd)).pow_const _)).aestronglyMeasurable
     filter_upwards [hAev] with u hu
     have hL := like_nn u
@@ -126,7 +126,7 @@ theorem arm_identity {ρ : Law} {Γ : ChannelLaw}
     simp only [hB]
     rw [integral_sub (hP 1) (hP 2),hPr]
     exact congrArg (m-·) hM
-  have hm : Measurable highArmPrior := measurable_subtype_coe.comp measurable_fst
+  have hm : Measurable highArmPrior := measurable_subtypeVal.comp measurable_fst
   have hs := highWarning_reference_tsum highArmPosterior highArmPrior hm ha hcal
   rw [highWarning_referenceValue highArmPrior hm ha hm0] at hs
   obtain ⟨hNN,hMon,_⟩ := highWarningRow_order highArmPosterior highArmPrior hA

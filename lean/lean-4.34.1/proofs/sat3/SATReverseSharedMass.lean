@@ -48,7 +48,7 @@ theorem sharedMassCoupling_residual_mass (l r : Measure A)
     ((l univ)⁻¹ • (l.prod r)) univ = l univ := by
   have hprod : (l.prod r) univ=l univ*r univ := by
     simp only [Measure.prod_apply MeasurableSet.univ,preimage_univ,lintegral_const,mul_comm]
-  rw [Measure.smul_apply,hprod,← h,smul_eq_mul,← mul_assoc]
+  rw [_root_.smul_apply,hprod,← h,smul_eq_mul,← mul_assoc]
   by_cases h0 : l univ=0
   · simp [h0]
   · rw [ENNReal.inv_mul_cancel h0 (measure_ne_top _ _),one_mul]

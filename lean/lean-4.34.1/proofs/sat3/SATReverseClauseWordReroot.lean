@@ -73,7 +73,7 @@ theorem actualClauseAtPort_rerooted (d : ℕ) :
   have hg : Measurable g := measurable_const.indicator hs
   rw [← actualClauseNamedRead_word d]
   rw [← lintegral_indicator_one hs,lintegral_map hg (actualClauseNamedRead_measurable d),
-    Measure.smul_apply,smul_eq_mul,← lintegral_indicator_one hs,lintegral_map hg
+    _root_.smul_apply,smul_eq_mul,← lintegral_indicator_one hs,lintegral_map hg
       (rerootedClauseWord_measurable d),actualClauseNamedWorldLaw]
   have hR : Measurable (fun p : SignedClauseWorld×ℕ=>g (actualClauseNamedRead d p)) :=
     hg.comp (actualClauseNamedRead_measurable d)

@@ -10,8 +10,8 @@ open scoped Topology
 theorem moment_antitone (ρ : Law) : Antitone (moment ρ) := by
   intro i j hij
   apply integral_mono
-  · exact Response.SAT.compact_int (continuous_subtype_val.pow _)
-  · exact Response.SAT.compact_int (continuous_subtype_val.pow _)
+  · exact Response.SAT.compact_int (continuous_subtypeVal.pow _)
+  · exact Response.SAT.compact_int (continuous_subtypeVal.pow _)
   · intro x
     exact pow_le_pow_of_le_one x.property.1 x.property.2 hij
 

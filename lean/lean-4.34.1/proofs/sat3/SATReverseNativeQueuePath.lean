@@ -154,6 +154,7 @@ theorem nativePathStep_exists {start : J} (D : ℕ) (q : List (NativePathJob sta
             simp [nativePathAdd,hw',hp]
       · exact hq t (List.mem_cons_of_mem _ h)
 
+set_option maxHeartbeats 600000 in
 theorem replayNativePathQueue_exists_ae (W : ActualWordSides J) (D : ℕ)
     (root : NativeQueueJob J) (n : ℕ) :
     ∀ᵐ h ∂markedTrace (nativeQueueKernel W D root) n,
@@ -162,16 +163,17 @@ theorem replayNativePathQueue_exists_ae (W : ActualWordSides J) (D : ℕ)
   | zero => simp [replayNativePathQueue]
   | succ n ih =>
     let κ := nativeQueueKernel W D root
-    change ∀ᵐ h ∂(markedTrace κ n ⊗ₘ κ n),
-      ∀ p∈nativePathStep D (replayNativePathQueue D root n h.1) h.2,p.path.isSome
-    apply Measure.ae_compProd_of_ae_ae
-    · exact (Set.to_countable _).measurableSet
-    · filter_upwards [ih] with h hh
-      have hw := nativeQueueNextLaw_legal W (replayNativeQueue D root n h)
-      change ∀ᵐ w ∂κ n h,nativeQueueLegal (replayNativeQueue D root n h) w at hw
-      filter_upwards [hw] with w hw
-      rw [← replayNativePathQueue_raw] at hw
-      exact nativePathStep_exists D _ hh w hw
+    let good (h : LiveHistory (NativeQueueLetter J) n × NativeQueueLetter J) :=
+      ∀ p ∈ nativePathStep D (replayNativePathQueue D root n h.1) h.2, p.path.isSome
+    have hgood : MeasurableSet {h | good h} := (Set.to_countable {h | good h}).measurableSet
+    change ∀ᵐ h ∂(markedTrace κ n ⊗ₘ κ n), good h
+    apply Measure.ae_compProd_of_ae_ae hgood
+    filter_upwards [ih] with h hh
+    have hw := nativeQueueNextLaw_legal W (replayNativeQueue D root n h)
+    change ∀ᵐ w ∂κ n h,nativeQueueLegal (replayNativeQueue D root n h) w at hw
+    filter_upwards [hw] with w hw
+    rw [← replayNativePathQueue_raw] at hw
+    exact nativePathStep_exists D _ hh w hw
 
 #print axioms replayNativePathQueue_raw
 #print axioms nativePathAdd_exact

@@ -20,7 +20,7 @@ theorem right_bill (L : CPost K κ) (n j : ℕ) :
     |bill d n j K.familyC - SAT.mixed κ n j| ≤ shapeBill d n j := by
   let f := fun t=>L.value n t * (Cprior t).val^j
   have hf : Measurable f := (L.meas_value Cprior_meas K.c_meas n).mul
-    (Cprior_meas.subtype_val.pow_const j)
+    (Cprior_meas.subtypeVal.pow_const j)
   have hm : MeasurePreserving Prod.fst fields Cground := measurePreserving_fst (μ:=Cground) (ν:=signPair)
   have hi : (∫ t : Arena,f t.1 ∂fields) = SAT.mixed κ n j := by
     rw [←integral_map hm.measurable.aemeasurable hf.aestronglyMeasurable,hm.map_eq,
@@ -37,7 +37,7 @@ theorem left_bill (L : VPost K ν) (n j : ℕ) :
     |bill d n j K.familyV - (SAT.mixed ν n j)^2| ≤ shapeBill d n j := by
   let f := fun t=>L.value n t * (Vprior t).val^j
   have hf : Measurable f := (L.meas_value Vprior_meas K.v_meas n).mul
-    (Vprior_meas.subtype_val.pow_const j)
+    (Vprior_meas.subtypeVal.pow_const j)
   let g := fun t : (WholeHalf × Bool) × WholeHalf × Bool=>f t.1*f t.2
   have hg : Measurable g := (hf.comp measurable_fst).mul (hf.comp measurable_snd)
   have hi : (∫ t : Arena,g (bipartiteSplit t) ∂fields) = (SAT.mixed ν n j)^2 := by

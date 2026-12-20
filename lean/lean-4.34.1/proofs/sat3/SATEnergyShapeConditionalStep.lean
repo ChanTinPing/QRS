@@ -69,8 +69,8 @@ theorem measure_pi_scaled {I : Type} [Fintype I] {E : I → Type}
   let _ (i : I) : IsFiniteMeasure (c i • μ i) := (μ i).smul_finite (hc i)
   apply Measure.pi_eq
   intro s _
-  rw [Measure.smul_apply,Measure.pi_pi, smul_eq_mul, ← Finset.prod_mul_distrib]
-  simp only [Measure.smul_apply,smul_eq_mul]
+  rw [_root_.smul_apply,Measure.pi_pi, smul_eq_mul, ← Finset.prod_mul_distrib]
+  simp only [_root_.smul_apply,smul_eq_mul]
 
 #print axioms fixedShapeConditional_step
 #print axioms measure_pi_scaled

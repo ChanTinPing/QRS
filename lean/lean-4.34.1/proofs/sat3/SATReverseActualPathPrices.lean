@@ -37,7 +37,7 @@ theorem variableForwardContinuation_probability (d : ℕ) (s : Bool) (q : Litera
   let X := interiorized variableFieldVal
   let Q := completedTransition ξ X τ (pairCutRead d) q.2.2
   let _ : IsProbabilityMeasure ξ := cond_isProbabilityMeasure ha
-  have hM : Measurable (cutRead d) := measurable_subtype_coe.comp (windowField_meas d)
+  have hM : Measurable (cutRead d) := measurable_subtypeVal.comp (windowField_meas d)
   have hy : Measurable (pairCutRead d) := (hM.comp measurable_snd).mul (hM.comp measurable_fst)
   have hI : Integrable (fieldInverse ∘ X) ξ := by
     simpa only [pow_one,Function.comp_def,X,ξ,variableFixedCavity] using
@@ -64,7 +64,7 @@ theorem clauseForwardContinuation_probability (d : ℕ) (s : Bool) (q : LiteralE
     unfold clausePortMarkIntensity clauseSignLaw
     infer_instance
   let _ : IsProbabilityMeasure N := cond_isProbabilityMeasure (clause_word_positive_mark_support s)
-  have hy : Measurable (cutRead d) := measurable_subtype_coe.comp (windowField_meas d)
+  have hy : Measurable (cutRead d) := measurable_subtypeVal.comp (windowField_meas d)
   have hY := fun u=>(windowField d u).property
   have hI : Integrable (fieldInverse ∘ X) ξ := by
     simpa only [pow_one,Function.comp_def,X,ξ,clauseFixedCavity] using

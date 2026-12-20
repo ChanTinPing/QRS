@@ -49,7 +49,7 @@ theorem vTest_integrable : Integrable (fun x=>variableTest (variableFieldLive x)
   have hi : Integrable variableFieldInv variableCavityRecordLaw := by
     simpa only [pow_one,variableFieldInv,Function.comp_def] using variableInterior_moment 1
   have hm : Measurable variableFieldLive :=
-    measurable_subtype_coe.comp (interiorized_measurable variableFieldVal_measurable)
+    measurable_subtypeVal.comp (interiorized_measurable variableFieldVal_measurable)
   apply hi.mono' (variableTest_meas.comp hm).aestronglyMeasurable
   exact .of_forall fun p=>by
     have h := northWitnessEval_range (interiorized variableFieldVal p).property
@@ -62,7 +62,7 @@ theorem cTest_integrable : Integrable (fun x=>clauseTest (clauseFieldLive x))
   have hi : Integrable clauseFieldInv clauseCavityRecordLaw := by
     simpa only [pow_one,clauseFieldInv,Function.comp_def] using clauseInterior_moment 1
   have hm : Measurable clauseFieldLive :=
-    measurable_subtype_coe.comp (interiorized_measurable clauseFieldVal_measurable)
+    measurable_subtypeVal.comp (interiorized_measurable clauseFieldVal_measurable)
   apply hi.mono' (clauseTest_meas.comp hm).aestronglyMeasurable
   exact .of_forall fun p=>by
     have h := clauseTest_range (interiorized clauseFieldVal p).property

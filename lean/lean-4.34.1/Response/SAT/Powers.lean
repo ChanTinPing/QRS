@@ -40,6 +40,6 @@ theorem arm_mixed {d : ℝ} (hd : 0 ≤ d) (μ : ChannelLaw) (s t : ℕ) :
   ring
 
 theorem mixed_cont (s t : ℕ) : Continuous (fun μ => mixed μ s t) :=
-  ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact ⟨_,mono_cont s t⟩)
 end Response.SAT

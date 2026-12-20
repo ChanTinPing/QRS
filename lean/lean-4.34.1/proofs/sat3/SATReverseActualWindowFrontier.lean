@@ -245,7 +245,7 @@ theorem physical_bare_window_restriction (k : ℕ) (d : ℕ) (s : BareShape d) :
     rw [hR]
     have hm : w s.1*w s.2=actualCutMass k (d+1) s := by
       have hq := congrArg (fun μ : Measure (FieldWindow (k+(d+1))) => μ Set.univ) hR
-      rw [Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Measure.smul_apply,
+      rw [Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,_root_.smul_apply,
         show cutShapeConditional k (d+1) s Set.univ=1 from
           (cutShapeConditional_probability k (d+1) s).measure_univ,smul_eq_mul,mul_one] at hq
       exact hq.symm

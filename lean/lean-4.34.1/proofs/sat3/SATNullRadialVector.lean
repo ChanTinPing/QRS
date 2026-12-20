@@ -115,7 +115,7 @@ theorem nullRadialCountVector_independent (N : ℕ) :
   have hzero : ∀ k : ℕ, ∀ i : Fin (N+1), i.val=k → a i=0 := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro i hi
       have hAt := congrFun ha i
       simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.zero_apply] at hAt

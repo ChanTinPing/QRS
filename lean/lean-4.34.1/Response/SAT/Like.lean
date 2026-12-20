@@ -9,7 +9,7 @@ theorem likelihood (hm : Calibrated ρ μ) (hn : Calibrated σ ν)
     (h : ∀ᵐ p ∂independent ρ σ, 0 < applyVal alive p)
     {g : Input → ℝ} (hg : Measurable g) :
     (∫ p, like p * g (before p) ∂coupled μ ν) = ∫ p, g p ∂independent ρ σ := by
-  have hw : Measurable (applyVal alive) := (continuous_subtype_val.comp alive_cont).measurable
+  have hw : Measurable (applyVal alive) := (continuous_subtypeVal.comp alive_cont).measurable
   have he := projection hm hn alive_cont alive_affine (hg.div hw)
   simp only [like,Pi.div_apply,div_mul_eq_mul_div,← mul_div_assoc] at he ⊢
   apply he.trans
@@ -21,7 +21,7 @@ theorem likelihood_force (hm : Calibrated ρ μ) (hn : Calibrated σ ν)
     {g : Input → ℝ} (hg : Measurable g) :
     (∫ p, like p * ((Function.uncurry report (after p)).val * g (before p)) ∂coupled μ ν) =
       ∫ p, (Function.uncurry report p).val * g p ∂independent ρ σ := by
-  have hw : Measurable (applyVal alive) := (continuous_subtype_val.comp alive_cont).measurable
+  have hw : Measurable (applyVal alive) := (continuous_subtypeVal.comp alive_cont).measurable
   have he := projection hm hn fires_cont fires_affine (hg.div hw)
   have hh (p : Input × Input) : like p * ((Function.uncurry report (after p)).val * g (before p)) =
       applyVal fires (after p) * (g (before p) / applyVal alive (before p)) := by

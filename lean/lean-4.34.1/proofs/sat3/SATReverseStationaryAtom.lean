@@ -62,7 +62,7 @@ theorem true_positive_initial : (42/100:ℝ) ≤ ∫ x,positiveField x ∂Bounda
         rw [Real.norm_eq_abs,abs_of_nonneg (positiveField_range x).1]
         exact (positiveField_range x).2)
   have hv : Integrable (Subtype.val : UnitInterval → ℝ) Boundary.prior.toMeasure :=
-    (integrable_const 1).mono' measurable_subtype_coe.aestronglyMeasurable
+    (integrable_const 1).mono' measurable_subtypeVal.aestronglyMeasurable
       (Eventually.of_forall fun x => by rw [Real.norm_eq_abs,abs_of_nonneg x.property.1]; exact x.property.2)
   have hm := integral_mono hv hp (fun x => by
     by_cases hx : 0<x.val

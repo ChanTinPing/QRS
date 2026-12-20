@@ -27,9 +27,11 @@ theorem ordinaryCumulative_integral (ρ : Law) (j : ℕ) :
   rw [integral_sub,integral_const_mul,integral_finsetSum]
   · rfl
   · intro i _
-    exact Response.SAT.compact_int (continuous_subtype_val.pow _)
-  · exact Response.SAT.compact_int (continuous_finsetSum _ (fun i _ => continuous_subtype_val.pow _))
-  · exact Response.SAT.compact_int (continuous_const.mul (continuous_subtype_val.pow _))
+    exact Response.SAT.compact_int (continuous_subtypeVal.pow _)
+  · exact Response.SAT.compact_int (continuous_finsetSum _ (fun i _ => continuous_subtypeVal.pow _))
+  · have hpow : Continuous (fun z : UnitInterval => z.val^(j+2)) :=
+      continuous_subtypeVal.pow (j+2)
+    exact Response.SAT.compact_int (continuous_const.mul hpow)
 
 #print axioms physical_moment_partialSum
 #print axioms ordinaryCumulative_integral

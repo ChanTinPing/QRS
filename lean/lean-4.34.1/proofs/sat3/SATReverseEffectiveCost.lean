@@ -19,14 +19,14 @@ theorem effective_pay_sum (d : ℕ) (s : Bool) :
   have he (u : Bool) :
       (∑' j : VariableLabel d × ClauseLabel d,g (u,j)) =
       signIntensity u * (if s then actualClauseSocketKL d else actualVariableSocketKL d) := by
-    rw [ENNReal.tsum_prod']
+    rw [(_root_.tsum_prod' (α := ENNReal))]
     simp only [g,ENNReal.tsum_mul_left]
     congr 1
     cases s
     · rfl
-    · rw [ENNReal.tsum_comm]
+    · rw [(_root_.tsum_comm (α := ENNReal))]
       rfl
-  rw [ENNReal.tsum_prod']
+  rw [(_root_.tsum_prod' (α := ENNReal))]
   simp_rw [he]
   rw [ENNReal.tsum_mul_right]
   exact le_rfl

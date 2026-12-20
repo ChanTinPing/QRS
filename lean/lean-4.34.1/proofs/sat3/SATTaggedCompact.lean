@@ -70,7 +70,7 @@ theorem dust_compact {Γ : ChannelLaw} (hc : Calibrated Response.SATModel.Bounda
       rw [mul_assoc, Real.mul_self_sqrt hp.le] at hb
       linarith only [hb]
   obtain ⟨r,hm,hr⟩ := compact_select _ (compact_graph hA hd) hf
-  refine dust_charge hc hA (hm.div measurable_subtype_coe) (D := D) ?_ ?_
+  refine dust_charge hc hA (hm.div measurable_subtypeVal) (D := D) ?_ ?_
   · intro v
     change |r v/v.val| ≤ v.val⁻¹+D
     rcases v.property.1.eq_or_lt with he | hp

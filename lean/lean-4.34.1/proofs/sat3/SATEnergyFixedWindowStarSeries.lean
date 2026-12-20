@@ -26,9 +26,9 @@ theorem rows_law : wholeStarLaw = Measure.sum fun m => armCost m • floorRow m 
   rw [lintegral_indicator hS,setLIntegral_one] at h
   rw [h,Measure.sum_apply _ hS]
   refine tsum_congr fun m=>?_
-  rw [Measure.smul_apply,smul_eq_mul,floorRow,Measure.sum_apply _ hS]
+  rw [_root_.smul_apply,smul_eq_mul,floorRow,Measure.sum_apply _ hS]
   refine congrArg (armCost m * ·) (tsum_congr fun n=>?_)
-  rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (pairStar_m m n) hS,
+  rw [_root_.smul_apply,smul_eq_mul,Measure.map_apply (pairStar_m m n) hS,
     ←setLIntegral_one,←lintegral_indicator (hS.preimage (pairStar_m m n))]
   rfl
 

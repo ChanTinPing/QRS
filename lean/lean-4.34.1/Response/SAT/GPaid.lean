@@ -11,7 +11,7 @@ def excess (u : Input) := √u.2.val - u.2.val
 def paidExcess (M : ChannelLaw) := (byWeight M.toMeasure excess).map Prod.fst
 
 instance (ρ : Law) : IsFiniteMeasure (paidPrior ρ) :=
-  isFiniteMeasure_withDensity_ofReal (compact_int continuous_subtype_val).2
+  isFiniteMeasure_withDensity_ofReal (compact_int continuous_subtypeVal).2
 instance (P : Scalar) [IsFiniteMeasure P] : IsFiniteMeasure (paidRoot P) :=
   isFiniteMeasure_withDensity_ofReal
     (compact_int (show Continuous (fun x : UnitInterval => √x.val) by fun_prop)).2
@@ -27,7 +27,7 @@ theorem paid_root (P : Scalar) (n : ℕ) :
 
 theorem paid_prior {ρ : Law} {M : ChannelLaw} (h : Calibrated ρ M) (n : ℕ) :
     (∫ x, powAt n x ∂paidPrior ρ) = mixed M 1 n := by
-  rw [paidPrior,weighted _ measurable_subtype_coe (fun x => x.property.1)]
+  rw [paidPrior,weighted _ measurable_subtypeVal (fun x => x.property.1)]
   unfold mixed
   simpa only [mono,pow_one,powAt] using (h _ (pow_char n).cont).2.symm
 

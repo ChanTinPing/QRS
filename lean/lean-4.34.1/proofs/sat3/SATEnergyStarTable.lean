@@ -66,11 +66,11 @@ theorem fresh_positive (hf : FreshTags) (s : Bool) (t : PublicType)
   rw [←hf]
   refine ENNReal.toReal_pos ?_ ?_
   · intro he
-    have h₁ := ENNReal.tsum_eq_zero.mp he (W i)
+    have h₁ := (_root_.tsum_eq_zero_iff (α := ENNReal)).mp he (W i)
     simp only [htag,↓reduceIte] at h₁
     exact hne (by simp [raw,h₁])
   · exact ne_top_of_le_ne_top (native_type_lt d s t)
-      (ENNReal.tsum_le_tsum fun w => by split <;> simp)
+      ((_root_.tsum_le_tsum (α := ENNReal)) fun w => by split <;> simp)
 
 #print axioms tabulate_row
 #print axioms fresh_positive

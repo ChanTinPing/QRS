@@ -39,7 +39,7 @@ theorem clause_origin {t : PublicType} {x : Fin t.1 → L d}
   have he : actualClauseSignedWord d ⁻¹' {⟨t.1,x⟩} = ∅ :=
     Set.eq_empty_of_forall_notMem fun v hv => hn ⟨v,hv⟩
   exact h (by rw [wordRate,ite_eq_left (active_signs h),nativeLiteralWordSides_apply_clause,
-    actualClauseSignedWordLaw,Measure.smul_apply,smul_eq_mul,Measure.map_apply
+    actualClauseSignedWordLaw,_root_.smul_apply,smul_eq_mul,Measure.map_apply
       (actualClauseSignedWord_measurable d) (measurableSet_singleton _),he,measure_empty,mul_zero])
 
 theorem variable_origin {t : PublicType} {x : Fin t.1 → L d}

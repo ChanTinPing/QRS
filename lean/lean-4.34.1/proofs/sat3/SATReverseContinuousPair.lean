@@ -27,7 +27,7 @@ theorem continuous_forward_paid_pair {Z : Type*} [MeasurableSpace Z]
   let w := fun p : InteriorField × InteriorField => (testB p.1 p.2)^8 * |p.1.val-p.2.val|^2
   have hi : Integrable w (ξ.prod ξ) := by
     have hh : Measurable (fun p : InteriorField × InteriorField => p.1.val-p.2.val) :=
-      (measurable_subtype_coe.comp measurable_fst).sub (measurable_subtype_coe.comp measurable_snd)
+      (measurable_subtypeVal.comp measurable_fst).sub (measurable_subtypeVal.comp measurable_snd)
     have hh' : Measurable (fun p : InteriorField × InteriorField => |p.1.val-p.2.val|) := by
       simpa only [Real.norm_eq_abs] using hh.norm
     have hm : Measurable w :=

@@ -18,7 +18,7 @@ theorem visiblePairBase_le (n : ℕ) :
       ∑' j,cellPay variableCavityRecordLaw (literalVariableLabel n) variableFieldInv variableFieldLive j := by
   unfold visiblePairBase
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun j=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun j=>?_
   by_cases h0 : variableCavityRecordLaw (variableLabelCell n j)=0
   · rw [h0,zero_mul]
     exact zero_le
@@ -52,7 +52,7 @@ theorem visiblePairBase_tendsto :
     (show Integrable variableFieldInv variableCavityRecordLaw from
       by simpa only [pow_one,variableFieldInv,Function.comp_def] using variableInterior_moment 1)
     (variableInterior_moment 18) (fun z=>fieldInverse_nonneg (interiorized variableFieldVal z))
-    (show Measurable variableFieldLive from measurable_subtype_coe.comp hm)
+    (show Measurable variableFieldLive from measurable_subtypeVal.comp hm)
     (fun z=>⟨(interiorized variableFieldVal z).property.1,(interiorized variableFieldVal z).property.2.le⟩)
     literalVariableLabel literalVariableLabel_measurable (fun n a=>(finiteShapeField n a.1).val)
     (fun n a=>(finiteShapeField n a.1).property) variableFieldLive_L1

@@ -59,7 +59,13 @@ theorem sum_low (i : Arms.Idx) (s t : ℕ) :
     intro r hr
     rw [omitCost,ite_eq_left (mem_range.mp hr),←mul_assoc,mul_comm (actA i (s+1) r)]
   rw [←hasSum_nat_add_iff' 98,ExactFee,he,add_sub_cancel_right]
-  convert! (left_tail i s).mul_right (incl last (actB i t)) using 1
+  have hf : (fun r : ℕ => actA i (s+1) (r+98) * omitCost (actB i t) (r+98)) =
+      (fun r : ℕ => actA i (s+1) (r+98) * incl last (actB i t)) := by
+    funext r
+    rw [omitCost, ite_eq_right (by omega)]
+  change HasSum (fun r : ℕ => actA i (s+1) (r+98) * omitCost (actB i t) (r+98)) _
+  rw [hf]
+  exact (left_tail i s).mul_right (incl last (actB i t))
 
 #print axioms sum_bill
 #print axioms sum_high

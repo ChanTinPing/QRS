@@ -59,8 +59,8 @@ theorem armRow_nonneg (ν : Law) (a : ℕ) : 0≤armRow ν a := by
 theorem armRow_antitone (ν : Law) : Antitone (armRow ν) := by
   intro a b hab
   apply integral_mono
-  · exact Response.SAT.compact_int (continuous_subtype_val.mul ((binTest_continuous _ _).comp continuous_subtype_val))
-  · exact Response.SAT.compact_int (continuous_subtype_val.mul ((binTest_continuous _ _).comp continuous_subtype_val))
+  · exact Response.SAT.compact_int (continuous_subtypeVal.mul ((binTest_continuous _ _).comp continuous_subtypeVal))
+  · exact Response.SAT.compact_int (continuous_subtypeVal.mul ((binTest_continuous _ _).comp continuous_subtypeVal))
   · intro p
     apply mul_le_mul_of_nonneg_left _ p.property.1
     exact binTest_antitone p.property.1 p.property.2 (fun i j h => by exact_mod_cast vInt_anti h) hab

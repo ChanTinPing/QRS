@@ -26,7 +26,7 @@ theorem reverseRefreshFactor_cellPay (μ : Measure A) [IsProbabilityMeasure μ]
   let iv := fieldInverse ∘ x
   let f := fun z=>(x z).val
   have hm : Measurable iv := fieldInverse_measurable.comp hx
-  have hf : Measurable f := measurable_subtype_coe.comp hx
+  have hf : Measurable f := measurable_subtypeVal.comp hx
   have hI : Integrable (fun a=>(iv a)^8) ξ := reportCavity_integrable μ h8 j
   have hP := cavityPairCharge_ofReal ξ hm hf (fun z=>fieldInverse_nonneg _) hI
     (fun z=>⟨(x z).property.1,(x z).property.2.le⟩)
@@ -50,7 +50,7 @@ theorem visibleVariableBill_le (n : ℕ) (k l : ℕ→ℕ) :
       ∑' j,cellPay clauseCavityRecordLaw (literalClauseLabel n) clauseFieldInv clauseFieldLive j := by
   unfold visibleVariableBill
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun j=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun j=>?_
   by_cases h0 : clauseCavityRecordLaw (clauseLabelCell n j)=0
   · rw [h0,zero_mul]
     exact zero_le
@@ -80,7 +80,7 @@ theorem visibleVariableBill_tendsto (k l : ℕ→ℕ→ℕ) :
     (show Integrable clauseFieldInv clauseCavityRecordLaw from
       by simpa only [pow_one,clauseFieldInv,Function.comp_def] using clauseInterior_moment 1)
     (clauseInterior_moment 18) (fun z=>fieldInverse_nonneg (interiorized clauseFieldVal z))
-    (show Measurable clauseFieldLive from measurable_subtype_coe.comp hm)
+    (show Measurable clauseFieldLive from measurable_subtypeVal.comp hm)
     (fun z=>⟨(interiorized clauseFieldVal z).property.1,(interiorized clauseFieldVal z).property.2.le⟩)
     literalClauseLabel literalClauseLabel_measurable clauseShapeEstimator clauseShapeEstimator_range clauseFieldLive_L1
   have hC : 40*(2*variableReverseTotal)≠∞ :=

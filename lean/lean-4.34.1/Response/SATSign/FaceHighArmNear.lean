@@ -33,7 +33,7 @@ theorem highPriorCoefficient_onRight (A : Law) {P Q : Law} (hA : RegularArm A)
   let k := Real.sqrt (2*t+1:ℝ)*Real.sqrt (realReadDist P Q armHit)
   change |∫ a,F a P-F a Q ∂A.toMeasure|≤_
   refine (abs_integral_le_integral_abs).trans ((integral_mono_ae hi.abs
-    ((Response.SAT.compact_int continuous_subtype_val).mul_const k) ?_).trans_eq ?_)
+    ((Response.SAT.compact_int continuous_subtypeVal).mul_const k) ?_).trans_eq ?_)
   · filter_upwards [hA.1] with a ha
     change |F a P-F a Q|≤a.val*k
     simpa only [F,k,← mul_assoc] using highPriceTest_first hp hq a ha t

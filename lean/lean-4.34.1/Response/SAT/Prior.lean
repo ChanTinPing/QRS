@@ -21,7 +21,7 @@ theorem Calibrated.interior (h : Calibrated ρ μ) (hr : Regular ρ) : Interior 
   rw [← h.fst] at hh hi
   refine ⟨?_,hi.comp_measurable measurable_fst⟩
   exact (ae_map_iff measurable_fst.aemeasurable
-    (measurableSet_lt measurable_subtype_coe measurable_const)).mp hh
+    (measurableSet_lt measurable_subtypeVal measurable_const)).mp hh
 
 theorem no_gain_of_edge {T : ChannelLaw → ChannelLaw}
     {score price : ChannelLaw → ℝ} {rate : ℝ}

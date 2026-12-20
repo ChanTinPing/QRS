@@ -103,8 +103,11 @@ theorem positiveOrigin_scaled_limit {U V C b : ℝ}
       have hV : 0<1-V := sub_pos.mpr hv.2
       have hO : Tendsto (fun x => b*(1-V)/(markN x b V)^3)
           (𝓝[>] (0:ℝ)) (𝓝 (b*(1-V))) := by
-        have hf : ContinuousAt (fun x => b*(1-V)/(markN x b V)^3) 0 :=
-          continuousAt_const.div ((hN.continuousAt (x:=0)).pow 3) (pow_ne_zero _ hN0)
+        have hd : ContinuousAt (fun x : ℝ => (markN x b V)^3) 0 :=
+          (hN.continuousAt (x := 0)).pow 3
+        have hnz : (fun x : ℝ => (markN x b V)^3) 0 ≠ 0 := pow_ne_zero 3 hN0
+        have hf : ContinuousAt (fun x : ℝ => b*(1-V)/(markN x b V)^3) 0 :=
+          continuousAt_const.div hd hnz
         simpa [markN] using hf.continuousWithinAt.tendsto (s:=Ioi (0:ℝ))
       refine hO.congr' ?_
       filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ)<1)] with x hx

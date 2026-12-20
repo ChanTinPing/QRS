@@ -110,7 +110,7 @@ theorem compound_price : invPrice (arm central trial) ≤ 300000 := by
     linarith only [mul_le_mul_of_nonneg_left trial_price hd,hx,log_two_gt_d9]
   rw [invPrice,(arm_price hi hd).2]
   apply (Real.exp_le_exp.mpr he).trans
-  rw [exp_nat_mul,Real.exp_log (by norm_num)]
+  rw [exp_natCast_mul,Real.exp_log (by norm_num)]
   norm_num
 
 #print axioms compound_price

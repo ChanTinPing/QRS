@@ -36,7 +36,7 @@ theorem true_window_variance_le_leaf (n : ℕ) :
     (∫⁻ w,trueLeafSlopeMass n w ∂(bareWindowLaw n).toMeasure)*(2:ℝ≥0∞)⁻¹ := by
   rw [true_shape_conditionalVariance,physical_shape_budget _ (trueLeafSlopeMass_measurable n),
     ← ENNReal.tsum_mul_right]
-  refine ENNReal.tsum_le_tsum (fun s => ?_)
+  refine (_root_.tsum_le_tsum (α := ENNReal)) (fun s => ?_)
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (fixedShape_var_le_path n s) zero_le
 

@@ -70,7 +70,7 @@ theorem softRoot_ae_halfSoft :
     have hside (j : ℕ) (b : Bool) :=
       warningRead_eq_window (fun d => (ht d).2) [(s,j,b)] (d:=1) (by rfl)
     simp only [hside]
-  exact propext ((he true).and (he false))
+  exact (he true).and (he false)
 
 /-- Measurable genuine soft-travel mass. The outer minimum is an a.e.
 totalization, so the physical Poisson bound can use an everywhere
@@ -94,7 +94,8 @@ theorem genuineTravel_exact (n : ℕ) :
   rw [measure_congr he,ha] at hp
   have hC : bareRound.C p = fieldC (bareArmValue (actualArm p true)).val
         (bareArmValue (actualArm p false)).val := by
-    simp [bareRound,noAssignments,NorthRoundState.C,actualNorthRound,hv,trueRoundA,trueRoundD]
+    have hv0 : validRoundEnv (0 : UnitInterval) (0 : Fin 3) p := hv
+    simp [bareRound,noAssignments,NorthRoundState.C,actualNorthRound,hv0,trueRoundA,trueRoundD]
   refine min_eq_right ?_
   have hy : 0 ≤ fieldC (bareArmValue (actualArm p true)).val (bareArmValue (actualArm p false)).val :=
     hC ▸ (bareRound.C_range p).1

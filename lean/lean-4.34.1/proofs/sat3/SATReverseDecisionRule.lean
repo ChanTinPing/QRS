@@ -54,7 +54,7 @@ theorem gain_integrable {Q : Type*} [MeasurableSpace Q] (μ : Measure Q) [IsFini
     (n : ℕ) {p a : Q → UnitInterval} (hp : Measurable p) (ha : Measurable a) :
     Integrable (fun q=> gain n (p q).val (a q).val) μ :=
   (integrable_const ((n:ℝ)+1)).mono'
-    ((gain_cont n).measurable.comp (hp.subtype_val.prodMk ha.subtype_val)).aestronglyMeasurable
+    ((gain_cont n).measurable.comp (hp.subtypeVal.prodMk ha.subtypeVal)).aestronglyMeasurable
     (.of_forall fun q=>by rw [Real.norm_eq_abs]; exact gain_bound n (p q).property (a q).property)
 
 #print axioms gain_le

@@ -82,7 +82,7 @@ theorem gammaMeshZero_sound {j : ℕ} (hj : 0 < j) :
   have hj' : (0 : ℤ) < j := by exact_mod_cast hj
   have h₁Pos : 0 < (((meshPower j).minusInv meshScale).scale j).lo := by
     unfold Box.scale
-    rw [if_pos hj'.le]
+    rw [ite_eq_left hj'.le]
     exact mul_pos hj' hPos
   have h₂ := Box.holds_invScale (c:=32) hd (by decide) h₁Pos h₁
   have hjR : (0 : ℝ) < j := by exact_mod_cast hj
@@ -134,7 +134,7 @@ theorem spectralZ_mesh_ne_zero {j n : ℕ} (h : 0 < j ∨ 0 < n) :
 theorem gammaMesh_sound (j n : ℕ) (h : 0 < j ∨ 0 < n) :
     (gammaMesh j n).Holds meshScale (gammaWeight n ((j:ℝ)/8)) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => exact gammaMeshZero_sound (h.resolve_right (by omega))
     | succ n =>

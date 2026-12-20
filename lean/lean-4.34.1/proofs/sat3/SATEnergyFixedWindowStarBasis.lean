@@ -32,7 +32,7 @@ theorem tbl_charge (h : CountableFixed d Γ) :
     have hz : typeRate d false t = 0 := by
       have he := variableByCounts (d:=d) t (fun _=>1)
       simp [hn] at he
-      exact ENNReal.tsum_eq_zero.mpr he
+      exact (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr he
     simp [starCharge,hz]
   have ha := (star_summable h false).comp_injective tag_inj
   have hh := ha.hasSum
@@ -49,7 +49,7 @@ theorem clause_charge (Γ : SignedReports d) :
     have he := wordRateClause (d:=d) t (fun _=>1)
     have h0 (w) : wordTicket true (actualClauseSignedWord d w) = clauseStamp := rfl
     simp [atTicket,h0,Ne.symm ht] at he
-    exact ENNReal.tsum_eq_zero.mpr he
+    exact (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr he
   simp [starCharge,hz]
 
 theorem v_by_counts (f : Written d → ℝ≥0∞) (m n : ℕ) :

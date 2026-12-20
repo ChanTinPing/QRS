@@ -130,17 +130,19 @@ theorem splitAppendedHistories_law (p : WholeStar) (e : WholeClauseHalf) :
     simpa only [Equiv.apply_symm_apply,g,rawChildHistories,μ] using hh
   rw [hg,← Measure.map_map h.measurable g.measurable,hm,
     (measurePreserving_sumPiEquivProdPi (fun k => μ (appendedIndexEquiv p e k))).map_eq]
-  unfold rawChildHistories
-  congr 1
-  · apply congrArg Measure.pi
+  have hLeft : (fun c : I => μ (appendedIndexEquiv p e (.inl c))) =
+      (fun c : I => halfFullKernel (indexedPhysicalHalf (gatherStar p) c)) := by
     funext c
+    exact congrArg halfFullKernel
+      (appendOpposite_same_child p e (physicalChildAddress (gatherStar p) c) c.2.1.isLt)
+  have hRight : (fun b : Bool => μ (appendedIndexEquiv p e (.inr b))) =
+      (fun b : Bool => halfFullKernel (if b then e.2 else e.1)) := by
+    funext b
     unfold μ
-    congr 1
-    exact appendOpposite_same_child p e (physicalChildAddress (gatherStar p) c) c.2.1.isLt
-  · apply congrArg Measure.pi
-    funext c
-    unfold μ
-    rw [show (appendedIndexEquiv p e (.inr c)) = appendedChildAt p e c from rfl,appendedChild_bare]
+    rw [show (appendedIndexEquiv p e (.inr b)) = appendedChildAt p e b from rfl,appendedChild_bare]
+  exact congrArg₂ Measure.prod
+    (congrArg (fun M : I → Measure MarkedPath => Measure.pi M) hLeft)
+    (congrArg (fun M : Bool → Measure MarkedPath => Measure.pi M) hRight)
 
 #print axioms splitAppendedHistories_law
 end Response.SATModel.EnergyBridge

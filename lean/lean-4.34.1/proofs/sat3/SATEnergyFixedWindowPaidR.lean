@@ -18,7 +18,7 @@ theorem paidR (g : UnitProbe) (hg : Measurable g) (s : Bool)
       Boundary.rate * ∫ w in view s ⁻¹' S, (g (view s w)).val ∂rootedClauseWarningLaw := by
   have hu := testedEvent_m s hS
   let f := fun w => (g w).val
-  have hm : Measurable f := measurable_subtype_coe.comp hg
+  have hm : Measurable f := measurable_subtypeVal.comp hg
   have gm : Measurable (fun w => (g (actualClauseNamedStream w)).val) :=
     hm.comp actualClauseNamedStream_measurable
   have gi := bounded (ν:=actualClauseNamedWorldLaw) gm (fun _ => (g _).property)

@@ -13,9 +13,9 @@ def readTag (d : ℝ) (P : ChannelLaw) (n k : ℕ) (x : Input) : ℝ :=
   d*(x.2.val^(k+1)-x.2.val^(k+2))*diff x.2.val (sec (age d P)) n k
 
 theorem readTag_cont (d : ℝ) (P : ChannelLaw) (n k : ℕ) : Continuous (readTag d P n k) :=
-  (continuous_const.mul (((continuous_subtype_val.comp continuous_snd).pow _).sub
-    ((continuous_subtype_val.comp continuous_snd).pow _))).mul
-    ((diff_cont _ _ _).comp (continuous_subtype_val.comp continuous_snd))
+  (continuous_const.mul (((continuous_subtypeVal.comp continuous_snd).pow _).sub
+    ((continuous_subtypeVal.comp continuous_snd).pow _))).mul
+    ((diff_cont _ _ _).comp (continuous_subtypeVal.comp continuous_snd))
 
 theorem readTag_eq (d : ℝ) (P : ChannelLaw) (n k : ℕ) :
     (∫ x, readTag d P n k x ∂P.toMeasure) = diff 1 (full d P) (n+1) k := by

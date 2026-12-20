@@ -5,6 +5,7 @@ open MeasureTheory Set Finset Filter
 open Response.ER (UnitInterval Law)
 open Response.SAT
 
+set_option maxHeartbeats 600000 in
 theorem highAverageOpp_readback (P : ChannelLaw) (Q : Law) (j : ℕ) {p : ℝ}
     (hp : p∈Icc (0:ℝ) 1) (hQ : ∀ᵐ b ∂Q.toMeasure,0<b.val) (hCal : Calibrated Q P)
     (hrow : ∀ t,p*highWarningRow P.toMeasure highArmPosterior highArmPrior 0 t≤

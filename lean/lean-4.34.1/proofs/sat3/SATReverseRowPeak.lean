@@ -26,8 +26,8 @@ theorem row_sum_finite {A B : Type} [inst : MeasurableSpace B]
   rw [Measure.sum_apply _ MeasurableSet.univ]
   refine lt_of_le_of_lt ?_ (ENNReal.mul_lt_top ha (lt_top_iff_ne_top.mpr hu))
   rw [← ENNReal.tsum_mul_right]
-  refine ENNReal.tsum_le_tsum fun i=>?_
-  rw [Measure.smul_apply,smul_eq_mul]
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun i=>?_
+  rw [_root_.smul_apply,smul_eq_mul]
   by_cases h : a i=0
   · simp only [h,zero_mul,le_refl]
   rw [hm i h,mul_one]

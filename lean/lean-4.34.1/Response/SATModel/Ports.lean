@@ -69,7 +69,7 @@ theorem Ports.price (hg : Ports a b g) (l : Table) (h : 0 < purse l) (k : ℕ) :
   apply pair_eval
   refine Integrable.of_bound ?_ 1 ?_
   · have hm : Measurable (fun u => (SAT.report (g u).1 (g u).2).val) :=
-      measurable_subtype_coe.comp (SAT.report_meas.comp hg.1)
+      measurable_subtypeVal.comp (SAT.report_meas.comp hg.1)
     exact (hm.pow_const _).aestronglyMeasurable
   · apply Filter.Eventually.of_forall
     intro u

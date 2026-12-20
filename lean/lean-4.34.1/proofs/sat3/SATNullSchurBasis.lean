@@ -156,7 +156,7 @@ theorem nullSchurBasisRead_integrable (basis : SchurNullBasis) :
 private theorem outputMoment_eq (k : ℕ) :
     (∫ p : Input, ((nullPriorValues p).1^k+(nullPriorValues p).2^k)/2 ∂nullPriorArms)=lawMoment P k := by
   let F (u : UnitInterval) := u.val^k
-  have hF : Continuous F := continuous_subtype_val.pow k
+  have hF : Continuous F := continuous_subtypeVal.pow k
   let _ : IsProbabilityMeasure nullPriorArms := by unfold nullPriorArms independent; infer_instance
   have hU : (∫ p : Input, F (report p.1 p.2) ∂nullPriorArms)=lawMoment P k := by
     change (∫ p : Input, F ((Function.uncurry report) p) ∂nullPriorArms)=_
@@ -188,7 +188,7 @@ theorem nullSchurBasisBox_sound (basis : SchurNullBasis) :
   | arm i j =>
     let A := armPrior d₀ P
     let f (k : Fin 5) (p : UnitInterval) := p.val^k.val
-    have hF (k : Fin 5) : Continuous (f k) := continuous_subtype_val.pow _
+    have hF (k : Fin 5) : Continuous (f k) := continuous_subtypeVal.pow _
     have hI (k l : Fin 5) : Integrable (fun p : Input => f k p.1*f l p.2) nullPriorArms :=
       compact_int (((hF k).comp continuous_fst).mul ((hF l).comp continuous_snd))
     have hE (k l : Fin 5) : (∫ p : Input, f k p.1*f l p.2 ∂nullPriorArms)=lawMoment A k.val*lawMoment A l.val :=

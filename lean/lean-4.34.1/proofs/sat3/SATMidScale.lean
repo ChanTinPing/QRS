@@ -19,7 +19,7 @@ namespace Mult
 
 private theorem pointwise (m : Mult) (z : Space) (i : Index) :
     ‖m.weight (degree i) * z i‖ ≤ ‖(m.bound • z : Space) i‖ := by
-  rw [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,norm_mul,norm_mul,Real.norm_eq_abs,
+  rw [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,norm_mul,norm_mul,Real.norm_eq_abs,
     Real.norm_of_nonneg m.nn]
   exact mul_le_mul_of_nonneg_right (m.le _) (norm_nonneg _)
 

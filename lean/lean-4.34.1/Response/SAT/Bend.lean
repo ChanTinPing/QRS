@@ -8,6 +8,9 @@ namespace Response.SAT.Green
 open Observation
 variable {a b c d : ℝ}
 
+private theorem affine_continuous (a b : ℝ) : Continuous (fun x : ℝ => a + b*x) :=
+  continuous_const.add (continuous_const.mul continuous_id)
+
 theorem log_line (h : ∀ x ∈ unit, 0 < a+b*x) :
     Two (fun x => logCost (a+b*x)) (fun x => b*log (a+b*x)+b)
       (fun x => b^2/(a+b*x)) where
@@ -26,7 +29,7 @@ theorem log_line (h : ∀ x ∈ unit, 0 < a+b*x) :
     have hp := h x hx
     convert ((hh.log hp.ne').const_mul b).add_const b using 1
     field_simp
-  cont := continuousOn_const.div (by fun_prop) (fun x hx => (h x hx).ne')
+  cont := continuousOn_const.div (affine_continuous a b).continuousOn (fun x hx => (h x hx).ne')
 
 set_option maxHeartbeats 800000 in
 theorem quotient (h : ∀ x ∈ unit, 0 < a+b*x) (c d : ℝ) :
@@ -48,7 +51,8 @@ theorem quotient (h : ∀ x ∈ unit, 0 < a+b*x) (c d : ℝ) :
     norm_num
     field_simp
     ring
-  exact continuousOn_const.div (by fun_prop) (fun x hx => pow_ne_zero _ (h x hx).ne')
+  exact continuousOn_const.div ((affine_continuous a b).pow 3).continuousOn
+    (fun x hx => pow_ne_zero 3 (h x hx).ne')
 
 def plane (a b c d x y : ℝ) := a+c*y+(b+d*y)*x
 def bend (a b c d x y : ℝ) := 2*(a*d-b*c)^2/(plane a b c d x y)^3
@@ -75,10 +79,12 @@ theorem double_eq (h : ∀ x ∈ unit, ∀ y ∈ unit, 0 < plane a b c d x y)
     (∫ x in (0:ℝ)..1, kernel p x*(∫ y in (0:ℝ)..1, kernel q y*bend a b c d x y)) =
       double p q (fun x y => logCost (plane a b c d x y)) := by
   let f (y x : ℝ) := kernel p x*((b+d*y)^2/plane a b c d x y)
+  have hplane (y : ℝ) : Continuous (fun x : ℝ => plane a b c d x y) :=
+    affine_continuous (a+c*y) (b+d*y)
   have hi {y : ℝ} (hy : y ∈ unit) : IntervalIntegrable (f y) volume 0 1 :=
     (show ContinuousOn (f y) unit from
       (show Continuous (kernel p) by unfold kernel; fun_prop).continuousOn.mul
-        (continuousOn_const.div (by unfold plane; fun_prop) (fun x hx => (h x hx y hy).ne'))
+        (continuousOn_const.div (hplane y).continuousOn (fun x hx => (h x hx y hy).ne'))
       ).intervalIntegrable_of_Icc zero_le_one
   have h₀ : (0:ℝ) ∈ unit := ⟨le_rfl,zero_le_one⟩
   have h₁ : (1:ℝ) ∈ unit := ⟨zero_le_one,le_rfl⟩

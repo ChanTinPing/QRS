@@ -35,7 +35,7 @@ theorem fromCountable_apply (K : A → Measure B) (P : Measure A) :
     fromCountable K ∘ₘ P = Measure.sum fun a=>P {a} • K a := by
   ext1 s hs
   rw [Measure.bind_apply hs (fromCountable K).aemeasurable,Measure.sum_apply _ hs,lintegral_countable']
-  simp only [Measure.smul_apply,smul_eq_mul]
+  simp only [_root_.smul_apply,smul_eq_mul]
   exact tsum_congr (fun i => mul_comm _ _)
 
 #print axioms mix_kl

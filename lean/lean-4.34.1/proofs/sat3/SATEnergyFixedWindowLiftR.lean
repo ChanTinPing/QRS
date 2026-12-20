@@ -25,7 +25,7 @@ theorem fan_billed {t : Cyl} {g : UnitProbe} (hg : Measurable g)
     have H : Measurable (fun x : Cavity.Flag => (b,x.2)) :=
       measurable_const.prodMk measurable_snd
     exact measurableSet_le ((charge_m t b).comp H)
-      (measurable_subtype_coe.comp (hg.comp (flagView_m.comp H)))
+      (measurable_subtypeVal.comp (hg.comp (flagView_m.comp H)))
   have hs (b a : Bool) : ∀ᵐ w ∂rootedClauseWarningLaw, P b (flag (w,a)) := charge_billed h b
   filter_upwards [ae_all_iff.mpr (fun b => rein_flags (hp b) (hs b))] with w hw
   intro i c

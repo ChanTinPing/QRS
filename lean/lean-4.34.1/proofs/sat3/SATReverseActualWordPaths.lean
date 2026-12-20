@@ -22,7 +22,7 @@ theorem wordMass_le_actualSocket
     unfold wordSocketKernel
     rw [Measure.sum_apply _ (measurableSet_singleton _)]
     exact (Measure.dirac_apply_of_mem (show w.2 i∈({w.2 i}:Set J) from by simp)).symm.le.trans
-      (ENNReal.le_tsum (f:=fun j : Fin w.1 => (Measure.dirac (w.2 j)) {w.2 i}) i)
+      (_root_.le_tsum (α := ENNReal) (f:=fun j : Fin w.1 => (Measure.dirac (w.2 j)) {w.2 i}) i)
   unfold wordSocketLaw
   rw [Measure.bind_apply (measurableSet_singleton _) wordSocketKernel_measurable.aemeasurable]
   calc

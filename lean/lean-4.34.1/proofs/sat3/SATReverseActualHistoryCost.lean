@@ -26,7 +26,7 @@ theorem livePortMass_physical (d : ℕ) (b : SignedLiteralEdgeReport d)
     change (w.2,literalEdgeReport d w.1)=(b.1,b.2) ↔ literalEdgeReport d w.1=b.2 ∧ w.2=b.1
     rw [Prod.mk.injEq,and_comm]
   change realSignedSocketIntensity d {b} = _
-  rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,signedActualEdgeLaw,
+  rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,signedActualEdgeLaw,
     Measure.map_apply (signedActualEdgeReport_measurable d) (measurableSet_singleton _),he,Measure.prod_prod,
     measure_congr (rootCell_depth_suffices d b.2 hp), physicalEdgeJoint,
     Measure.map_apply bipartiteSplit_measurable (splitPublicCell_measurable d b.2),signIntensity]
@@ -51,7 +51,7 @@ theorem physicalAddressBound (d : ℕ) (s : Bool) (F : PhysicalCuts d)
     exact bot_le
   rw [actualAddressBill,ite_eq_right h,actualRouteRead_sum,actualRouteRead_sum,
     ← ENNReal.tsum_mul_left,← ENNReal.tsum_mul_left]
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro p
   let c := p.val.2.mass W
   let q := p.val.2.reverse
@@ -70,7 +70,7 @@ theorem physicalHistory_actualCharge (d D R n : ℕ) (s : Bool) (F : PhysicalCut
         (markedTrace (comparedQueueKernel W C D R s a) n)) ≤
     ∑ k∈range (R+1),∑' b,actualAddressBill d s F k b :=
   (physicalHistory_KL d D R n s F).trans
-    (sum_le_sum (fun k _=>ENNReal.tsum_le_tsum (physicalAddressBound d s F k)))
+    (sum_le_sum (fun k _=>(_root_.tsum_le_tsum (α := ENNReal)) (physicalAddressBound d s F k)))
 
 #print axioms physicalHistory_actualCharge
 end Response.SATModel.ReverseReport

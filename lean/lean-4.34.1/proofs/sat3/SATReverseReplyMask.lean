@@ -28,10 +28,18 @@ theorem nextRead_blind {s : Bool} {x y : SignalPort d}
       funext k
       rw [← ht k]
       exact ih _ _ _ (ha k.val k.property)
-    unfold nextRead readChildren
-    rw [hp]
-    exact congrArg (fun M : OtherSlots i→ProbabilityMeasure (Output d)=>
-      (Measure.pi (fun k=>(M k : Measure _))).map (E.F s m (publicSigns s ⟨m,y⟩) i)) hu
+    let M₁ : OtherSlots i → ProbabilityMeasure (Output d) :=
+      fun k => H (tagOf s ⟨⟨m,x⟩,i⟩ k::v) (!s) (x k.val)
+    let M₂ : OtherSlots i → ProbabilityMeasure (Output d) :=
+      fun k => H (tagOf s ⟨⟨m,y⟩,i⟩ k::v) (!s) (y k.val)
+    have hM : M₁ = M₂ := hu
+    let product (M : OtherSlots i → ProbabilityMeasure (Output d)) :
+        Measure (OtherSlots i → Output d) :=
+      Measure.pi (fun k => (M k : Measure (Output d)))
+    have hProduct : product M₁ = product M₂ := congrArg product hM
+    change (product M₁).map (E.F s m (publicSigns s ⟨m,x⟩) i) =
+      (product M₂).map (E.F s m (publicSigns s ⟨m,y⟩) i)
+    rw [hp, hProduct]
 
 theorem compareReply_same (h : CountableFixed d Γ) (r : ℕ) {s : Bool}
     (hr : 2*d+1≤v.length+r) (ha : Agrees d s v a b) :

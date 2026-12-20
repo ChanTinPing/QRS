@@ -14,8 +14,8 @@ def meanGap (d : ℕ) := ∫ p,priorGap d p ∂wholeBareLaw
 theorem gap_limit : Tendsto meanGap atTop (𝓝 0) := true_whole_shapeField_tendsto
 
 theorem gap_meas (d : ℕ) : Measurable (priorGap d) :=
-  continuous_abs.measurable.comp ((wholeShapeField_measurable d).subtype_val.sub
-    (measurable_pi_apply 0).subtype_val)
+  continuous_abs.measurable.comp ((wholeShapeField_measurable d).subtypeVal.sub
+    (measurable_pi_apply 0).subtypeVal)
 
 theorem gap_int (d : ℕ) : Integrable (priorGap d) wholeBareLaw := by
   refine Integrable.of_bound (gap_meas d).aestronglyMeasurable 1 (.of_forall fun x=>?_)

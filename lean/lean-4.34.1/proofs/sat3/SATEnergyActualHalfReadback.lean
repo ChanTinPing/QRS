@@ -31,8 +31,12 @@ theorem halfFullKernel_finite_warning (d : ℕ) :
   have hc : condDistrib (finiteWarningRead d) bareFromHistory jointBareWarningLaw =ᵐ[wholeBareLaw]
       (halfFullKernel.map (finiteWarningRead d)) := by
     rw [← bareFromHistory_law]
-    exact condDistrib_comp bareFromHistory_measurable.aemeasurable measurable_id.aemeasurable
-      (finiteWarningRead_measurable d)
+    have hbare : AEMeasurable bareFromHistory jointBareWarningLaw :=
+      bareFromHistory_measurable.aemeasurable
+    have hid : AEMeasurable (id : MarkedPath → MarkedPath) jointBareWarningLaw :=
+      measurable_id.aemeasurable
+    simpa only [Function.comp_id, halfFullKernel] using
+      condDistrib_comp hbare hid (finiteWarningRead_measurable d)
   have ht : condDistrib (finiteWarningRead d) bareFromHistory jointBareWarningLaw =ᵐ[wholeBareLaw]
       actualTapeSpec.conditionalTape d := by
     rw [← bareFromHistory_law]
@@ -46,6 +50,8 @@ def halfKernelVerified (p : WholeHalf) : Prop :=
   goodBare p ∧ ∀ d S, (halfFullKernel.map (finiteWarningRead d)) p {S} = implementedWordWeight d p S
 
 theorem halfKernelVerified_measurable : MeasurableSet {p | halfKernelVerified p} := by
+  change MeasurableSet ({p : WholeHalf | goodBare p} ∩ {p : WholeHalf |
+    ∀ d S, (halfFullKernel.map (finiteWarningRead d)) p {S} = implementedWordWeight d p S})
   refine goodBare_measurable.inter ?_
   apply Measurable.setOf
   apply Measurable.forall

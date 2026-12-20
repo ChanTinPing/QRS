@@ -28,7 +28,7 @@ theorem active_trim (d : ℕ) (s : Bool) (t : PublicType)
 theorem active_hs (d : ℕ) (s : Bool) (t : PublicType) :
     HasSum (fun w : ActiveWord d s t => activeRate w) (typeRate d s t).toReal := by
   have h := (ENNReal.summable_toReal (native_type_lt d s t)).subtype
-    {w | wordRate d s t w ≠ 0}
+    (fun w => wordRate d s t w ≠ 0)
   have h' := active_trim d s t (fun _=>1)
   simp only [mul_one] at h'
   rw [typeRate,ENNReal.tsum_toReal_eq (native_word_lt d s t),←h']
@@ -37,7 +37,7 @@ theorem active_hs (d : ℕ) (s : Bool) (t : PublicType) :
 theorem active_tax (d : ℕ) (s : Bool) (t : PublicType) :
     HasSum (fun w : ActiveWord d s t => activeRate w * taxOf portPrior w.val)
       (nativeTax d s t) := by
-  have h := (type_tax d s t).summable.subtype {w | wordRate d s t w ≠ 0}
+  have h := (type_tax d s t).summable.subtype (fun w => wordRate d s t w ≠ 0)
   rw [nativeTax,←active_trim d s t (taxOf portPrior)]
   exact h.hasSum
 

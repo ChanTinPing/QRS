@@ -20,7 +20,8 @@ theorem response_at {A B : ℂ → ℂ}
   intro i
   apply finite_at
   intro j
-  exact analyticAt_const.mul (h i j)
+  have hc : AnalyticAt ℂ (fun _ : ℂ => ((c i * c j : ℝ) : ℂ)) p := analyticAt_const
+  exact hc.mul (h i j)
 
 theorem Close.left (h : Close μ ν δ) (hc : ∀ i, 0 ≤ c i) (hu : InRange u) (hv : InRange v)
     (ha : a ∈ Set.Ioc (0:ℝ) 1) (hb : b ∈ Set.Ioc (0:ℝ) 1) :

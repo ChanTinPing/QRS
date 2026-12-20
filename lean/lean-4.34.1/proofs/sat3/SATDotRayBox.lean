@@ -156,6 +156,16 @@ def RayWindowNegative (A : RayIndex → RayIndex → ℤ) (q : RayBand) : Prop :
     score (fun i j => decodeZ rayY (A i j)) (fun i => decodeZ (rayY*rayY) (rayPrice q i))
       rayWeight (fun i => decodeZ rayY (rayN i)) rayR (rayBill q) x < 0
 
+private theorem with_ray_cover {x : ℝ} {P : Prop} (hl : 0.315 ≤ x) (hu : x ≤ 0.393)
+    (h : ∀ q ∈ rayBands, 0 ≤ q.1.1 → (q.1.1 : ℝ) / 100000 ≤ x →
+      x ≤ (q.1.2 : ℝ) / 100000 → P) : P := by
+  obtain ⟨q,hq,h0,h₁,h₂⟩ := ray_cover (x := x) hl hu
+  exact h q hq h0 h₁ h₂
+
+section
+attribute [local irreducible] score
+
+set_option maxRecDepth 4096 in
 theorem ray_middle_negative {ν : ChannelLaw} (hc : Calibrated prior ν)
     (hκ : 0.74 ≤ physicalKappa rate ν) (hl : 0.315 ≤ mixed ν 2 0)
     (hu : mixed ν 2 0 ≤ 0.393)
@@ -163,21 +173,39 @@ theorem ray_middle_negative {ν : ChannelLaw} (hc : Calibrated prior ν)
     {K : RayIndex → RayIndex → ℝ} (hK : ∀ i j, K i j ≤ decodeZ rayY (A i j))
     {c : ℝ} (he : c ≤ rayErr) :
     score K (fun _ => 0) rayWeight rayOld rayR c (rayX ν) < 0 := by
-  obtain ⟨q,hq,h0,h₁,h₂⟩ := ray_cover hl hu
-  have hw : ∀ i, 0 ≤ rayWeight i := by
-    intro i
-    unfold rayWeight rayV
-    positivity
-  have h := score_outward K (fun i j => decodeZ rayY (A i j)) (fun _ => 0)
-    rayWeight rayOld (fun i => decodeZ rayY (rayN i)) (rayX ν) rayR c rayErr hK
-    (by norm_num [rayR]) he (fun i => (ray_prior_bound i).1)
-    (fun i => (ray_prior_bound i).2) hw (fun i => jointDefect_nonneg hc _ _)
-  have hθ : 0 ≤ rayTheta q := by unfold rayTheta; positivity
-  have ht := score_pay_gram (fun i j => decodeZ rayY (A i j)) rayBeta rayWeight
-    (fun i => decodeZ rayY (rayN i)) (rayX ν) rayR rayErr (rayTheta q) 0.04739 hθ
-    (ray_gram hc hκ hu)
-  rw [ray_price] at ht
-  exact (h.trans ht).trans_lt (hcheck q hq (rayX ν) (ray_initial_box hc hκ hu h0 h₁ h₂))
+  let answer := score K (fun _ => 0) rayWeight rayOld rayR c (rayX ν) < 0
+  change answer
+  have hfinish (q : RayBand) (hq : q ∈ rayBands) (h0 : 0 ≤ q.1.1)
+      (h₁ : (q.1.1 : ℝ) / 100000 ≤ mixed ν 2 0)
+      (h₂ : mixed ν 2 0 ≤ (q.1.2 : ℝ) / 100000) :
+      answer := by
+    have hw : ∀ i, 0 ≤ rayWeight i := by
+      intro i
+      unfold rayWeight rayV
+      positivity
+    have h := score_outward K (fun i j => decodeZ rayY (A i j)) (fun _ => 0)
+      rayWeight rayOld (fun i => decodeZ rayY (rayN i)) (rayX ν) rayR c rayErr hK
+      (by norm_num [rayR]) he (fun i => (ray_prior_bound i).1)
+      (fun i => (ray_prior_bound i).2) hw (fun i => jointDefect_nonneg hc _ _)
+    have hθ : 0 ≤ rayTheta q := by unfold rayTheta; positivity
+    have ht := score_pay_gram (fun i j => decodeZ rayY (A i j)) rayBeta rayWeight
+      (fun i => decodeZ rayY (rayN i)) (rayX ν) rayR rayErr (rayTheta q) 0.04739 hθ
+      (ray_gram hc hκ hu)
+    rw [ray_price] at ht
+    have hneg : RayWindowNegative A q := by
+      exact @hcheck q hq
+    have hinside : ∀ i, rayX ν i ∈ Set.Icc (decodeZ rayY (rayLo q i)) (decodeZ rayY (rayHi q i)) :=
+      ray_initial_box hc hκ hu (q := q) h0 h₁ h₂
+    show score K (fun _ => 0) rayWeight rayOld rayR c (rayX ν) < 0
+    calc
+      _ ≤ score (fun i j => decodeZ rayY (A i j)) (fun _ => 0) rayWeight
+          (fun i => decodeZ rayY (rayN i)) rayR rayErr (rayX ν) := h
+      _ ≤ score (fun i j => decodeZ rayY (A i j)) (fun i => decodeZ (rayY*rayY) (rayPrice q i))
+          rayWeight (fun i => decodeZ rayY (rayN i)) rayR (rayBill q) (rayX ν) := ht
+      _ < 0 := hneg (rayX ν) hinside
+  exact @with_ray_cover (mixed ν 2 0) answer hl hu hfinish
+
+end
 
 #print axioms ray_gram
 #print axioms ray_middle_negative

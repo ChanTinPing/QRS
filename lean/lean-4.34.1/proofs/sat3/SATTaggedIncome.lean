@@ -29,7 +29,10 @@ theorem cont_eval (L : List Nat) : Continuous (fun u : Input => evalAt (1-u.1.va
   | nil => simp only [evalAt];exact continuous_const
   | cons a L ih =>
     simp only [evalAt]
-    exact continuous_const.add (Continuous.mul (by fun_prop) ih)
+    have hx : Continuous (fun u : Input => u.1.val) :=
+      continuous_subtypeVal.comp continuous_fst
+    have hu : Continuous (fun u : Input => 1-u.1.val) := continuous_const.sub hx
+    exact continuous_const.add (hu.mul ih)
 
 def line (S : Nat) (d : ℝ) (A B C K : List Nat) (i : Nat) (u : Input) :=
   (column A d S i + column B d S i * KernelVal S K (1-u.1.val) -

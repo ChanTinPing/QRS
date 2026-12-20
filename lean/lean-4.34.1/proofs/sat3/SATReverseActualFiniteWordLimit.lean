@@ -28,7 +28,7 @@ theorem weightedWordLikelihood_continuous (B : ℝ≥0) (tags : W→D→J) :
   apply continuous_pi
   intro w
   exact (continuous_const.mul
-    (continuous_real_toNNReal.comp (continuous_subtype_val.comp ((continuous_apply w).comp continuous_fst)))).mul
+    (continuous_real_toNNReal.comp (continuous_subtypeVal.comp ((continuous_apply w).comp continuous_fst)))).mul
     (continuous_finsetProd _ (fun d _=>
       (compactPosteriorCoeff (tags w d)).continuous.comp ((continuous_apply d).comp continuous_snd)))
 
@@ -52,7 +52,7 @@ theorem actualFiniteWordTest_joint_limit (F : Filter I)
   have hMix : Tendsto (fun i=>(diracProba (a i)).prod (ProbabilityMeasure.pi (Γ i))) F
       (𝓝 ((diracProba a₀).prod (ProbabilityMeasure.pi Γ₀))) :=
     ProbabilityMeasure.continuous_prod.continuousAt.tendsto.comp (hDir.prodMk_nhds hPi)
-  have hOut := (ProbabilityMeasure.continuous_integral_continuousMap H).continuousAt.tendsto.comp hMix
+  have hOut := (ProbabilityMeasure.continuous_integral_of_compactSpace H).continuousAt.tendsto.comp hMix
   have hEval (c : W→unitInterval) (G : D→ProbabilityMeasure (CompactPosterior J)) :
       (∫ z,H z ∂((diracProba c).prod (ProbabilityMeasure.pi G) : Measure _)) =
       ∫ y,H (c,y) ∂(ProbabilityMeasure.pi G : Measure _) := by
@@ -70,7 +70,7 @@ def retainedWordPosteriorEntropy (out : W→JOut) : CompactPosterior JOut→ᵇ 
   BoundedContinuousFunction.mkOfCompact
     ⟨fun q=>∑ j∈Finset.univ.image out, Real.negMulLog (q.val j : ℝ),
       continuous_finsetSum _ fun j _=>Real.continuous_negMulLog.comp
-        (continuous_subtype_val.comp ((continuous_apply j).comp continuous_subtype_val))⟩
+        (continuous_subtypeVal.comp ((continuous_apply j).comp continuous_subtypeVal))⟩
 
 theorem finiteOutgoingPosterior_zero_outside (out : W→JOut) (a : W→ℝ≥0) (j : JOut)
     (h : j∉Finset.univ.image out) : ((finiteOutgoingPosterior out a).val j : ℝ)=0 := by

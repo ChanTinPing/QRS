@@ -19,7 +19,7 @@ theorem fieldInverse_nonneg (x : InteriorField) : 0 ≤ fieldInverse x :=
   inv_nonneg.mpr (sub_nonneg.mpr x.property.2.le)
 
 theorem fieldInverse_measurable : Measurable fieldInverse :=
-  (measurable_const.sub measurable_subtype_coe).inv
+  (measurable_const.sub measurable_subtypeVal).inv
 
 variable {Z : Type*} [MeasurableSpace Z]
 variable (μ : Measure Z)
@@ -30,7 +30,7 @@ def meanCompatCavity (y : Z → ℝ) (x : InteriorField) :=
 theorem meanCompatCavity_measurable [IsProbabilityMeasure μ] (y : Z → ℝ) (hy : Measurable y) :
     Measurable (meanCompatCavity μ y) := by
   have hM : Measurable (fun q : InteriorField × Z => (1-q.1.val*y q.2)⁻¹) :=
-    (measurable_const.sub ((measurable_subtype_coe.comp measurable_fst).mul (hy.comp measurable_snd))).inv
+    (measurable_const.sub ((measurable_subtypeVal.comp measurable_fst).mul (hy.comp measurable_snd))).inv
   exact hM.stronglyMeasurable.integral_prod_right'.measurable
 
 theorem meanCompatCavity_bounds [IsProbabilityMeasure μ] (y : Z → ℝ) (hy : Measurable y)
@@ -119,7 +119,7 @@ theorem continuous_forward_fixed_center [IsProbabilityMeasure μ]
     mul_nonneg (pow_nonneg ((fieldInverse_nonneg x).trans (le_max_left _ _)) 8) (sq_nonneg _)
   have hw : Integrable w ξ := by
     have hdiff : Measurable (fun x : InteriorField => x.val-t.val) :=
-      measurable_subtype_coe.sub measurable_const
+      measurable_subtypeVal.sub measurable_const
     have hdiffAbs : Measurable (fun x : InteriorField => |x.val-t.val|) := by
       simpa only [Real.norm_eq_abs] using hdiff.norm
     have hm := ((fieldInverse_measurable.max (measurable_const (a:=fieldInverse t))).pow_const 8).mul

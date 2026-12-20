@@ -2,6 +2,9 @@ import Response.SATModel.InnerRoom
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh
+
+-- The largest slot index in the exact sample table is 609.
+set_option exponentiation.threshold 609
 open MeasureTheory Real Finset Pack
 open ER (Law UnitInterval)
 open SAT (Input independent fullValue W update)

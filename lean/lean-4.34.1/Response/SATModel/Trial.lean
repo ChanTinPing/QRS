@@ -37,9 +37,11 @@ theorem rolled_price [NeZero n] (hq : q ∈ Set.Ioo (0:ℝ) 1) (P : Law) (K m : 
     exact (coeff_sum hq (conflict_mem A i)).summable.sum_le_tsum _
       (fun j _ => mul_nonneg (coeff_nn hq.1.le _) (pow_nonneg (conflict_mem A i).1 _)) |>.trans_eq
       (coeff_sum hq (conflict_mem A i)).tsum_eq
+  have hc : Continuous (fun A : Priors n => ∑ i : Fin n, g i A) :=
+    continuous_finsetSum Finset.univ fun i _ => hg i
   have hs := roll_mono P (3*m) (pressure_cont hq (0 : Cost n))
     (show Continuous (fun A : Priors n => -1*∑ i, g i A) from
-      continuous_const.mul (continuous_finsetSum _ fun i _ => hg i)) hle (clear _)
+      continuous_const.mul hc) hle (clear _)
   rw [roll_mul,roll_sum _ _ _ hg] at hs
   have h (i : Fin n) : roll P (3*m) (g i) (clear _) = sample q K P n m := by
     unfold g

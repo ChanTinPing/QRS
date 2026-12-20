@@ -38,7 +38,7 @@ theorem actualJointReadBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
   rw [← actualJointReadPrice_eq k d]
   unfold actualJointReadBill actualJointReadPrice
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun s=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun s=>?_
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun a _=>jointOldBill_bound ξ hx hH h8 k (d+1) s _ _ ?_ b
   exact (oddLeafPair d s).injective.ne (by simp)
@@ -48,7 +48,7 @@ theorem actualJointReadBill_finite (ξ : Measure A) [IsProbabilityMeasure ξ]
     (hH : Integrable (fieldInverse ∘ x) ξ)
     (h8 : Integrable (fun a=>(fieldInverse (x a))^8) ξ) (k : ℕ→ℕ) (b : Bool) :
     (∑' d,actualJointReadBill ξ x (k d) d b)≠∞ := by
-  have h := ENNReal.tsum_le_tsum fun d=>actualJointReadBill_bound ξ hx hH h8 (k d) d b
+  have h := (_root_.tsum_le_tsum (α := ENNReal)) fun d=>actualJointReadBill_bound ξ hx hH h8 (k d) d b
   rw [ENNReal.tsum_mul_left] at h
   exact ne_of_lt (h.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     actual_four_bare_bills_finite.2.1.lt_top))

@@ -9,7 +9,7 @@ open ER (UnitInterval Law)
 def mix (P Q : ChannelLaw) (t : UnitInterval) : ChannelLaw :=
   ⟨ENNReal.ofReal (1-t.val) • P.toMeasure + ENNReal.ofReal t.val • Q.toMeasure, by
     constructor
-    simp only [Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+    simp only [_root_.add_apply, _root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
     rw [← ENNReal.ofReal_add (sub_nonneg.mpr t.property.2) t.property.1,sub_add_cancel,
         ENNReal.ofReal_one]⟩
 

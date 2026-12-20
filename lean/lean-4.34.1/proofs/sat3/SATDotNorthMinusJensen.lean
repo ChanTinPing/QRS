@@ -19,7 +19,7 @@ def gain (μ : ChannelLaw) (v : ℝ) (s t : ℕ) :=
 lemma dc (v : ℝ) : Continuous (d v) := by unfold d; fun_prop
 
 lemma xc (hv : 0 ≤ v ∧ v < 1) : Continuous (x v) :=
-  (continuous_const.sub continuous_subtype_val).div (dc v) fun z => (d_pos hv z).ne'
+  (continuous_const.sub continuous_subtypeVal).div (dc v) fun z => (d_pos hv z).ne'
 
 lemma fc (hv : 0 ≤ v ∧ v < 1) (s : ℕ) : Continuous (F v s) :=
   (dc v).mul ((xc hv).pow s)

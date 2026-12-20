@@ -47,7 +47,6 @@ theorem variableActualDepthZeroWord_conditioned_children :
   let T := (groupedWarningBits q ∘ decodeActualClauseReports q) ⁻¹' {b}
   have he : W=ᵐ[halfFullKernel q] T := by
     filter_upwards [hH] with u hu
-    apply propext
     change actualVariableSignedWord 0 (p,u)=actualVariableSignedWord 0 (p,r) ↔
       groupedWarningBits q (decodeActualClauseReports q u)=b
     rw [actualVariableDepthZero_eq_iff_localHit p u r]

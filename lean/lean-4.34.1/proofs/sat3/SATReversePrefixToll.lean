@@ -56,7 +56,7 @@ theorem routeCharge_add (W : ActualWordSides J) (r : List Bool) (b : J)
     (F G : ∀ a,WordPath J b a→ℝ≥0∞) :
     actualRouteRead W r b (fun a p=>F a p+G a p)=actualRouteRead W r b F+actualRouteRead W r b G := by
   rw [actualRouteRead_sum,actualRouteRead_sum,actualRouteRead_sum]
-  simp_rw [mul_add,ENNReal.tsum_add]
+  simp_rw [mul_add,(_root_.tsum_add (α := ENNReal))]
 
 #print axioms routeCharge_scaled
 #print axioms routeCharge_add

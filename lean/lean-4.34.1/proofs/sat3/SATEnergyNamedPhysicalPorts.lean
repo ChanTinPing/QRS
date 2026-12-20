@@ -92,7 +92,7 @@ theorem namedPhysicalPorts_ignore_invalid (μ : Measure Ω) {len : Ω→ℕ} (hL
       measurable_snd.prodMk (hL.comp measurable_fst)
     exact ((Set.to_countable {x : ℕ×ℕ | ¬x.1<x.2}).measurableSet).preimage hM
   rw [ae_iff,namedPhysicalPorts,Measure.sum_apply _ hS]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
   intro j
   have hm : Measurable (fun x : Ω => (x,j)) := measurable_id.prodMk measurable_const
   rw [Measure.map_apply hm hS,Measure.restrict_apply (hm hS)]

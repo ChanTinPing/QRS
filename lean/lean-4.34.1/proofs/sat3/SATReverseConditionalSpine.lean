@@ -29,7 +29,7 @@ def spineSlotLaw : Measure SpineSlot :=
 instance spineSlotFinite : IsFiniteMeasure spineSlotLaw := by
   unfold spineSlotLaw
   refine ⟨?_⟩
-  rw [Measure.smul_apply,smul_eq_mul]
+  rw [_root_.smul_apply,smul_eq_mul]
   exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top) (measure_lt_top _ _)
 
 def spineLaw : (n : ℕ) → Measure (Spine n)
@@ -51,9 +51,13 @@ def spineSquare : (n : ℕ) → UnitInterval → Spine n → ℝ≥0∞
 
 theorem measurable_slot_report :
     Measurable (fun p : UnitInterval × SpineSlot => physicalMarkedReport p.2.1 p.1 p.2.2) := by
+  have hmap : Measurable (fun p : UnitInterval × SpineSlot => (p.1,p.2.2)) :=
+    measurable_fst.prodMk measurable_snd.snd
   have hT (b : Bool) : Measurable (fun p : UnitInterval × SpineSlot =>
-      physicalMarkedReport b p.1 p.2.2) :=
-    (physicalMarkedReport_measurable b).comp (measurable_fst.prodMk measurable_snd.snd)
+      physicalMarkedReport b p.1 p.2.2) := by
+    change Measurable ((fun q : UnitInterval × SpineEnv => physicalMarkedReport b q.1 q.2) ∘
+      (fun p : UnitInterval × SpineSlot => (p.1,p.2.2)))
+    exact (physicalMarkedReport_measurable b).comp hmap
   have hE : (fun p : UnitInterval × SpineSlot => physicalMarkedReport p.2.1 p.1 p.2.2) =
       (fun p : UnitInterval × SpineSlot => if p.2.1=true then
          physicalMarkedReport true p.1 p.2.2 else physicalMarkedReport false p.1 p.2.2) := by

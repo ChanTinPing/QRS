@@ -50,16 +50,16 @@ private theorem canceled {ν : ChannelLaw} (hcal : Calibrated P ν) :
     apply (integrable_map_measure mult_meas.aestronglyMeasurable measurable_fst.aemeasurable).mp
     rwa [hmap]
   have hx : Integrable (fun u : Input => u.1.val * multiplier u.1) C :=
-    hI.bdd_mul (measurable_subtype_coe.comp measurable_fst).aestronglyMeasurable
+    hI.bdd_mul (measurable_subtypeVal.comp measurable_fst).aestronglyMeasurable
       (c := 1) (.of_forall fun u => by rw [Real.norm_eq_abs,abs_of_nonneg u.1.property.1]; exact u.1.property.2)
   have hy : Integrable (fun u : Input => u.2.val * multiplier u.1) C :=
-    hI.bdd_mul (measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable
+    hI.bdd_mul (measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable
       (c := 1) (.of_forall fun u => by rw [Real.norm_eq_abs,abs_of_nonneg u.2.property.1]; exact u.2.property.2)
   have he : (∫ u : Input, u.1.val * multiplier u.1 ∂C) =
       ∫ x : UnitInterval, x.val * multiplier x ∂R := by
     rw [← hmap,integral_map measurable_fst.aemeasurable
       (show Measurable (fun v : UnitInterval => v.val * multiplier v) from
-        measurable_subtype_coe.mul mult_meas).aestronglyMeasurable]
+        measurable_subtypeVal.mul mult_meas).aestronglyMeasurable]
   unfold clear
   simp only [sub_mul]
   refine ⟨hy.sub hx, ?_⟩

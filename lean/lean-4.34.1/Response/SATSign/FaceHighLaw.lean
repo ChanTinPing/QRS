@@ -5,10 +5,12 @@ open Finset Set MeasureTheory Filter Topology
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ]
 
+omit [IsProbabilityMeasure μ] in
 private theorem warning_fst {p : α→Prop} (h : ∀ᵐ x ∂μ,p x) :
     ∀ᵐ u : α×α ∂μ.prod μ,p u.1 :=
   (Measure.quasiMeasurePreserving_fst (μ:=μ) (ν:=μ)).ae h
 
+omit [IsProbabilityMeasure μ] in
 private theorem warning_snd {p : α→Prop} (h : ∀ᵐ x ∂μ,p x) :
     ∀ᵐ u : α×α ∂μ.prod μ,p u.2 :=
   (Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=μ)).ae h

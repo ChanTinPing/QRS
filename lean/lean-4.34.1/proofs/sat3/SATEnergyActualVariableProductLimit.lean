@@ -28,7 +28,7 @@ theorem trueVariableProduct_measurable {F : SignedLiteralStream→(Set.Icc (0:�
     apply Finset.measurable_prod
     intro j _
     refine Measurable.ite (measurable_const.eq measurable_snd).setOf measurable_const ?_
-    exact measurable_subtype_coe.comp (hF.comp (actualVariableNamedStream_measurable.comp
+    exact measurable_subtypeVal.comp (hF.comp (actualVariableNamedStream_measurable.comp
       (measurable_fst.prodMk measurable_const)))
   have hW : Measurable (fun w : RootVariableWorld×ℕ => (w,actualVariableDegree w.1)) :=
     measurable_id.prodMk (actualVariableDegree_measurable.comp measurable_fst)
@@ -50,7 +50,7 @@ theorem eLpNorm_real_one_as_lintegral (μ : Measure (RootVariableWorld×ℕ))
     (F : RootVariableWorld×ℕ→ℝ) :
     Measurable F → eLpNorm F 1 μ=∫⁻ x,ENNReal.ofReal |F x| ∂μ := by
   intro hF
-  rw [eLpNorm_one_eq_lintegral_enorm hF.aestronglyMeasurable]
+  rw [eLpNorm_one_eq_lintegral_eNorm hF.aestronglyMeasurable]
   simp only [← ofReal_norm,Real.norm_eq_abs]
 
 theorem trueVariableProduct_L1 (F : ℕ→SignedLiteralStream→(Set.Icc (0:ℝ) 1))
@@ -61,8 +61,8 @@ theorem trueVariableProduct_L1 (F : ℕ→SignedLiteralStream→(Set.Icc (0:ℝ)
       atTop (𝓝 0) := by
   let E : ℕ → SignedLiteralStream → ℝ≥0∞ := fun n z=>ENNReal.ofReal |(F n z).val-(G z).val|
   have hE (n : ℕ) : Measurable (E n) :=
-    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtype_coe.comp (hF n)).sub
-      (measurable_subtype_coe.comp hG)))
+    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtypeVal.comp (hF n)).sub
+      (measurable_subtypeVal.comp hG)))
   have h1 (n : ℕ) (z : SignedLiteralStream) : E n z≤1 := by
     apply ENNReal.ofReal_le_one.mpr
     exact abs_le.mpr ⟨by linarith [(F n z).property.1,(G z).property.2],

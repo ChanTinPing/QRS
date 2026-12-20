@@ -29,7 +29,7 @@ theorem clause_active {t : PublicType} (i : ActiveWord d true t) : t = clauseT :
       exact hn (congrArg Sigma.fst (show actualClauseSignedWord d x = ⟨t.1,i.val⟩ from hx)).symm
     apply i.property
     rw [wordRate,ite_eq_left ht,nativeLiteralWordSides_apply_clause,actualClauseSignedWordLaw,
-        Measure.smul_apply,smul_eq_mul,Measure.map_apply (actualClauseSignedWord_measurable d)
+        _root_.smul_apply,smul_eq_mul,Measure.map_apply (actualClauseSignedWord_measurable d)
           (measurableSet_singleton _),hem,measure_empty,mul_zero]
   refine Eq.trans (b := (⟨t.1,fun _=>false⟩ : PublicType)) ?_
     (congrArg (fun n => (⟨n,fun _=>false⟩ : PublicType)) he)

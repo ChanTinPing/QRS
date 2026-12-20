@@ -40,7 +40,7 @@ theorem moment_scalar (d : ℝ) (P : Law) (j : ℕ) :
   rfl
 
 theorem continuous_moment (j : ℕ) : Continuous (fun P => moment P j) :=
-  ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact
       (ContinuousMap.mk (fun x : UnitInterval => x.val ^ j) (by fun_prop)))
 

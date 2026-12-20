@@ -19,7 +19,7 @@ theorem tiles {b : ℕ} (hb : 0 < b) (n : ℕ) (h : b ≤ n) (m : ℕ) :
   have bp := cast_pos hb
   let : NeZero b := ⟨hb.ne'⟩
   induction n using Nat.strong_induction_on generalizing m with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨r,rfl⟩ := Nat.exists_eq_add_of_le h
     rcases r.eq_zero_or_pos with e|hr
     · subst r

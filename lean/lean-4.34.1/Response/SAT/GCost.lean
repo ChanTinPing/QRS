@@ -44,10 +44,12 @@ theorem Profile.cost (hg : Profile g) (hc : 0 ≤ c) (h : Live s)
       (show (0:ℝ) ≤ 1.073 by norm_num)) hw (le_max_right _ _) (by norm_num)
     have hq' : q ≤ 1.9 := hq.2
     linarith
+  have hfac : 0 ≤ c*Z.val/g (v j)/base s.1.1.val s.2.1.val (1-v j*Z.val) :=
+    div_nonneg (div_nonneg (mul_nonneg hc hz) hn.le) hm.le
   simp only [simple,reciprocal]
-  apply le_trans (mul_le_mul_of_nonneg_left hs (by positivity))
+  apply le_trans (mul_le_mul_of_nonneg_left hs (mul_nonneg hfac (sqrt_nonneg _)))
   rw [mul_comm _ (3:ℝ),mul_assoc,← div_eq_mul_inv]
-  refine mul_le_mul_of_nonneg_left ((mul_le_of_le_one_right (by positivity) hx).trans ?_)
+  refine mul_le_mul_of_nonneg_left ((mul_le_of_le_one_right hfac hx).trans ?_)
     (by norm_num)
   exact div_le_div₀ hc ((div_le_self (by positivity) hu).trans
     (mul_le_of_le_one_right hc Z.property.2)) hl hd
@@ -61,15 +63,26 @@ theorem Profile.meas_side (hg : Profile g) (o : Bool) (j : Domain) :
 
 theorem Profile.meas_rate (hg : Profile g) (c : ℝ) (j : Domain) (o : Bool) :
     Measurable (fun z : State × UnitInterval => splitRate c g j o z.1 z.2) := by
-  refine Measurable.mul ?_ (hg.meas_side o j)
-  cases o <;> simp only [base,tax,det,slope,left,right,Green.model,Green.Coeff.eval,
-    Green.plane,ite_true,Bool.false_eq_true,ite_false] <;> fun_prop
+  have hbase : Measurable (fun z : State × UnitInterval =>
+      c*z.2.val/g (v j)/base z.1.1.1.val z.1.2.1.val (1-v j*z.2.val)) := by
+    unfold base
+    fun_prop
+  have htax : Measurable (fun z : State × UnitInterval =>
+      tax (Green.model o z.1.1.2.val z.1.2.2.val) (u j)) := by
+    cases o <;> simp only [tax,det,slope,left,right,Green.model,Green.Coeff.eval,
+      Green.plane,ite_true,Bool.false_eq_true,ite_false] <;> fun_prop
+  exact (hbase.mul htax).mul (hg.meas_side o j)
 
 theorem Profile.meas_simple (hg : Profile g) (c : ℝ) (j : Domain) :
     Measurable (fun z : State × UnitInterval => simple c g j z.1 z.2) := by
   have ht := hg.meas_side true j
   have hf := hg.meas_side false j
-  refine Measurable.mul ?_ (ht.add (Measurable.mul ?_ ((hf.sub ht).max measurable_const)))
-  · unfold base; fun_prop
-  fun_prop
+  have hbase : Measurable (fun z : State × UnitInterval =>
+      c*z.2.val/g (v j)/base z.1.1.1.val z.1.2.1.val (1-v j*z.2.val) *
+        √(z.1.1.2.val*z.1.2.2.val)) := by
+    unfold base
+    fun_prop
+  have hs : Measurable (fun z : State × UnitInterval => (1.073 : ℝ)*(1-√z.1.2.2.val)) := by
+    fun_prop
+  exact hbase.mul (ht.add (hs.mul ((hf.sub ht).max measurable_const)))
 end Response.SAT.Frame

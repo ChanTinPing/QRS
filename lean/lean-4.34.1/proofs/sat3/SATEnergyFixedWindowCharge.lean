@@ -39,14 +39,24 @@ def packMean (t : Cyl) (s b : Bool) :=
   parameterizedReadMean packLaw packRead (packCost t s b)
 def charge (t : Cyl) (s : Bool) (x : Cavity.Flag) :=
   packMean t s x.2.2.1 (x.2.1.2,x.2.2.2)
-theorem charge_m (t : Cyl) (s : Bool) : Measurable (charge t s) := by
-  have hM : Measurable (fun x : (WholeClauseHalf × Bool) × Bool => packMean t s x.2 x.1) := by
-    apply measurable_from_prod_countable_left
-    intro b
-    exact parameterizedReadMean_measurable packLaw packRead_m (packCost_m t s b)
-  exact hM.comp (((measurable_snd.comp (measurable_fst.comp measurable_snd)).prodMk
+private theorem packMean_pair_m (t : Cyl) (s : Bool) :
+    Measurable (fun x : (WholeClauseHalf × Bool) × Bool => packMean t s x.2 x.1) := by
+  apply measurable_from_prod_countable_left
+  intro b
+  exact parameterizedReadMean_measurable packLaw packRead_m (packCost_m t s b)
+
+private def chargeArgs (x : Cavity.Flag) : (WholeClauseHalf × Bool) × Bool :=
+  ((x.2.1.2, x.2.2.2), x.2.2.1)
+
+private theorem chargeArgs_m : Measurable chargeArgs := by
+  exact ((measurable_snd.comp (measurable_fst.comp measurable_snd)).prodMk
     (measurable_snd.comp (measurable_snd.comp measurable_snd))).prodMk
-      (measurable_fst.comp (measurable_snd.comp measurable_snd)))
+      (measurable_fst.comp (measurable_snd.comp measurable_snd))
+
+theorem charge_m (t : Cyl) (s : Bool) : Measurable (charge t s) := by
+  change Measurable ((fun x : (WholeClauseHalf × Bool) × Bool => packMean t s x.2 x.1) ∘ chargeArgs)
+  exact (packMean_pair_m t s).comp chargeArgs_m
+
 theorem charge_eq (t : Cyl) (s : Bool) (x : Cavity.Flag) :
     charge t s x =
       ∫ u,packCost t s x.2.2.1 (x.2.1.2,u)

@@ -13,7 +13,7 @@ theorem Calibrated.safe {ρ : Law} {A : ChannelLaw} (h : Calibrated ρ A) (hr : 
   obtain ⟨hh,hi⟩ := hr
   rw [← h.fst] at hh hi
   exact ⟨(ae_map_iff measurable_fst.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)).mp hh,
+    (measurableSet_lt measurable_const measurable_subtypeVal)).mp hh,
     hi.comp_measurable measurable_fst⟩
 
 abbrev Arms := Input × Input

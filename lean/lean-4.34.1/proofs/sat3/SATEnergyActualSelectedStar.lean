@@ -131,7 +131,7 @@ theorem actualFullHalf_compatibilityMass :
   filter_upwards [actualFullHalf_selectedChildren] with p hp
   have he := congrArg (fun m : Measure MarkedPath => m Set.univ) hp
   rw [assembledUnnormalized,Measure.map_apply (assembledHalf_measurable p) MeasurableSet.univ,
-    Set.preimage_univ,Measure.restrict_apply_univ,Measure.smul_apply,measure_univ,smul_eq_mul,mul_one] at he
+    Set.preimage_univ,Measure.restrict_apply_univ,_root_.smul_apply,measure_univ,smul_eq_mul,mul_one] at he
   exact he
 
 #print axioms actualChildren_preserve_ae

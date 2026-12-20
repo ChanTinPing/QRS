@@ -25,11 +25,11 @@ theorem iid_coordinate_preserving :
   have hF : Measurable F := Measurable.of_eval (fun i => (hf i).measurable.comp (measurable_pi_apply i))
   refine ⟨hF,Measure.eq_infinitePi μ (fun s t ht => ?_)⟩
   have hP : F ⁻¹' Set.pi (↑s : Set ι) t = Set.pi (↑s : Set ι) (fun i => f i ⁻¹' t i) := rfl
-  have hg (i : ι) (hi : i∈s) : MeasurableSet (f i ⁻¹' t i) := (ht i).preimage (hf i).measurable
-  rw [Measure.map_apply hF (MeasurableSet.pi s.countable_toSet (fun i _ => ht i)),hP,Measure.infinitePi_pi μ hg]
+  have hg (i : ι) (hi : i∈s) : MeasurableSet (f i ⁻¹' t i) := (ht i hi).preimage (hf i).measurable
+  rw [Measure.map_apply hF (MeasurableSet.pi s.countable_toSet (fun i hi => ht i hi)),hP,Measure.infinitePi_pi μ hg]
   apply prod_congr rfl
   intro i hi
-  rw [← Measure.map_apply (hf i).measurable (ht i),(hf i).map_eq]
+  rw [← Measure.map_apply (hf i).measurable (ht i hi),(hf i).map_eq]
 end Product
 
 def reverseProposal (u : Option Bool × Bool) : Option Bool × Bool := (u.1.map (!·),u.2)

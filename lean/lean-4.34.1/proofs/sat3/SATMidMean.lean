@@ -18,8 +18,8 @@ private def clipped (x : UnitInterval) : Param :=
 
 private theorem clipped_meas : Measurable clipped := by
   have h : Measurable (fun x : UnitInterval => if x.val < 1 then x.val else 0) :=
-    Measurable.ite (measurableSet_lt measurable_subtype_coe measurable_const)
-      measurable_subtype_coe measurable_const
+    Measurable.ite (measurableSet_lt measurable_subtypeVal measurable_const)
+      measurable_subtypeVal measurable_const
   unfold clipped
   exact h.subtype_mk
 

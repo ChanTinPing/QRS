@@ -55,7 +55,7 @@ theorem Lift.max_pair (L : Lift M p R ν) [IsProbabilityMeasure M] (n : ℕ) :
   have h₁ : Measurable (L.post z.1) := L.measurable.comp measurable_prodMk_left
   have h₂ : Measurable (L.post z.2) := L.measurable.comp measurable_prodMk_left
   have hm : Measurable (fun t : Q × Q=>SAT.mult (L.post z.1 t.1) (L.post z.2 t.2)) :=
-    ((h₁.comp measurable_fst).subtype_val.mul (h₂.comp measurable_snd).subtype_val).subtype_mk
+    ((h₁.comp measurable_fst).subtypeVal.mul (h₂.comp measurable_snd).subtypeVal).subtype_mk
   rw [←hx,←hy,← rateMeasure_prod _ _ h₁ h₂]
   have h := peak_of_bayes n _ _ hm
     (rfl : rateMeasure ((soup (p z.1) (R z.1)).prod (soup (p z.2) (R z.2)))

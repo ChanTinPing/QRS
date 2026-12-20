@@ -68,7 +68,7 @@ theorem literal_clause_likelihood (n : ℕ) (b : ClauseLabel n)
       (rootWarning p.2.1 && rootWarning p.2.2)=b.2)
     rw [Prod.ext_iff]
     exact and_congr Prod.ext_iff Iff.rfl
-  have hM : Measurable (cutRead n) := measurable_subtype_coe.comp (windowField_meas n)
+  have hM : Measurable (cutRead n) := measurable_subtypeVal.comp (windowField_meas n)
   have hY : Measurable (pairCutRead n) := (hM.comp measurable_snd).mul (hM.comp measurable_fst)
   have hL : (wholeBareLaw.prod wholeBareLaw ⊗ₘ (halfFullKernel ∥ₖ halfFullKernel))
       ((f ⁻¹' (S ×ˢ T)) ×ˢ (clauseBitEvent b.2))≠0 := by

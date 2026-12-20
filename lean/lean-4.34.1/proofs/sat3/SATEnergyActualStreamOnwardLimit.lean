@@ -18,7 +18,9 @@ theorem physicalDegreeTail_vanishes (μ : Measure Ω) {L : Ω→ℕ} (hL : Measu
   let f := fun x : Ω=>(L x:ℝ≥0∞)^2
   let M := μ.withDensity f
   let S := fun K : ℕ=>{x | K<L x}
-  have hS (K : ℕ) : MeasurableSet (S K) := hL (Set.to_countable _).measurableSet
+  have hS (K : ℕ) : MeasurableSet (S K) := by
+    change MeasurableSet (L ⁻¹' {k : ℕ | K < k})
+    exact hL (Set.to_countable {k : ℕ | K < k}).measurableSet
   have hA : Antitone S := fun _ _ h _ hm=>h.trans_lt hm
   have hFinite : M (S 0)≠∞ := by
     let _ := isFiniteMeasure_withDensity hSq

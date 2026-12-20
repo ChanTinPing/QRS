@@ -44,7 +44,7 @@ theorem disintegrate (hΓ : ∀ s j, posteriorBarycentre (Γ s : Measure _) j = 
   have hP : wordSocketLaw (W.law s) {j}=C*p := by
     rw [W.same s]
     change realSignedSocketIntensity d {j}=_
-    rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul]
+    rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul]
   have h0 : wordSocketLaw (W.law s) {j}≠0 := hP.trans_ne (mul_ne_zero hc hj)
   ext E hE
   have hmj : Measurable (fun q=>(compactPosteriorCoeff j q : ℝ≥0∞)) :=
@@ -62,7 +62,7 @@ theorem disintegrate (hΓ : ∀ s j, posteriorBarycentre (Γ s : Measure _) j = 
   rw [hJ,show C*J=_ from total_read s f hm h hu j hE,← ENNReal.tsum_mul_right]
   apply tsum_congr
   intro q
-  rw [Measure.smul_apply,smul_eq_mul,markContinuation_mass _ j h0 q,hP]
+  rw [_root_.smul_apply,smul_eq_mul,markContinuation_mass _ j h0 q,hP]
   by_cases he : atPortLabel q=j
   · simp only [he,ite_true,div_eq_mul_inv]
     ac_rfl

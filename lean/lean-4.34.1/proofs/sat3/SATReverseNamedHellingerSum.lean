@@ -23,10 +23,10 @@ theorem literalHellingerPay_measurable (n : ℕ) (y : UnitInterval) :
     (literalSpineReverse_preserves n).measurable
   let P := UnitInterval×LiteralOuterSpine n
   have h1 : Measurable (fun p : P => (spineOut n p.1 (e p.2)).val) :=
-    measurable_subtype_coe.comp ((spineOut_measurable n).comp
+    measurable_subtypeVal.comp ((spineOut_measurable n).comp
       (measurable_fst.prodMk (he.comp measurable_snd)))
   have h2 : Measurable (fun p : P => (spineOut n y (e p.2)).val) :=
-    measurable_subtype_coe.comp ((spineOut_measurable n).comp
+    measurable_subtypeVal.comp ((spineOut_measurable n).comp
       (measurable_const.prodMk (he.comp measurable_snd)))
   apply literalSpineRead_measurable
   change Measurable (fun p : P => ENNReal.ofReal (bernRootSq (spineOut n p.1 (e p.2)).val

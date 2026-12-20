@@ -13,6 +13,8 @@ The original unconditioned tape leaves this band with vanishing mass.
 noncomputable section
 open scoped Classical BigOperators Topology
 namespace Response.SATModel.EnergyBridge
+-- Fixed proof exponents in this file go up to 400.
+set_option exponentiation.threshold 512
 open Finset Filter Response.ER Response.SATGraph Response.SATGraph.Bipartite
 open Response.SATGraph.Slate Response.SATGraph.Powers
 
@@ -84,6 +86,7 @@ theorem actualBand_fit (t : ℕ) (W : Garden.Window.Natural F.sampler t)
   intro a
   simpa using cap_band (j := 0) hz.1.1 hz.1.2 hz.2 (by simpa using hg) a
 
+set_option maxRecDepth 4096 in
 theorem actualBand_colour_floor (t : ℕ) (W : Garden.Window.Natural F.sampler t)
     (z : FactoryRawTape F t) (hz : actualBandTape F t z) (s : Bool × F.A) :
     t^390 ≤ Fintype.card (AllColour
@@ -104,8 +107,9 @@ theorem actualBand_colour_floor (t : ℕ) (W : Garden.Window.Natural F.sampler t
   have h₁ : (t:ℝ)^390 ≤ (t:ℝ)^398 := pow_le_pow_right₀ ht (by decide)
   have h₂ : (t:ℝ)^205 ≤ (t:ℝ)^398 := pow_le_pow_right₀ ht (by decide)
   have h₃ : 2*(t:ℝ)^398 ≤ (t:ℝ)^399 := by
-    rw [show (399:ℕ) = 398+1 by decide,pow_succ,mul_comm (2:ℝ)]
-    exact mul_le_mul_of_nonneg_left hn (pow_nonneg (by positivity : 0 ≤ (t:ℝ)) 398)
+    have hmul : 2*(t:ℝ)^398 ≤ (t:ℝ)*(t:ℝ)^398 :=
+      mul_le_mul_of_nonneg_right hn (pow_nonneg (Nat.cast_nonneg t) 398)
+    exact hmul.trans_eq ((mul_comm (t:ℝ) ((t:ℝ)^398)).trans (pow_succ (t:ℝ) 398).symm)
   have hreal : (t:ℝ)^390 ≤
       (pile (col (book (n := t^400) F.sampler.left z.1) (book (n := t^400) F.sampler.right z.1)) s:ℝ) := by
     have he : (t:ℝ)^(205:ℤ) = (t:ℝ)^(205:ℕ) := by norm_num

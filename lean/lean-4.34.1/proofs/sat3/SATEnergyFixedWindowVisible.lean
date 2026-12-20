@@ -65,7 +65,7 @@ theorem positive_fibre : ∀ᵐ w ∂rootedClauseWarningLaw,
     (clauseLegalMeasure w.1) (R ⁻¹' {R w.2}) ≠ 0 := by
   have h := bill_cond (f:=fun _ => 1) measurable_const (fun _ => by simp) true
   have hl : Visible (view true) ≤ (inferInstance : MeasurableSpace LiteralEdgeWorld) :=
-    (measurable_subtype_coe.comp (view_m true)).comap_le
+    (measurable_subtypeVal.comp (view_m true)).comap_le
   rw [condExp_const hl] at h
   filter_upwards [h] with w hw
   intro hz

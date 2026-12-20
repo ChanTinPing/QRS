@@ -70,7 +70,7 @@ theorem tighten_realBox {ι : Type*} [DecidableEq ι] {F : (ι → ℝ) → ℝ}
     (hD : ∀ i, HasDerivAt (oneCoordinate F x i) (D i) (x i))
     (hdown : ∀ i,u' i<x i → D i<0) (hup : ∀ i,x i<l' i → 0<D i) :
     x∈realBox l' u' ∧ IsMaxOn F (realBox l' u') x := by
-  refine ⟨?_,hm.on_subset (realBox_mono hL hU)⟩
+  refine ⟨?_,hm.of_subset (realBox_mono hL hU)⟩
   rw [mem_realBox]
   intro i
   have hi := mem_realBox.mp hx i

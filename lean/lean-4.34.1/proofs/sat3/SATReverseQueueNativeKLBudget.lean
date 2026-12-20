@@ -56,7 +56,7 @@ theorem native_queue_aggregate_KL_reverse (W : ActualWordSides J) (D R n : ℕ) 
       klDiv (markedTrace (nativeQueueKernel W D ⟨[],R,s,a⟩) n) (markedTrace (L a) n)) ≤
     ∑ k∈range (R+1),∑' b : J,W.portMass b*
       actualRouteRead W (nativeAlternating k s).reverse b (fun a q=>F a b q.reverse) :=
-  (ENNReal.tsum_le_tsum (fun a=>mul_le_mul_right
+  ((_root_.tsum_le_tsum (α := ENNReal)) (fun a=>mul_le_mul_right
     (native_queue_path_KL W D ⟨[],R,s,a⟩ (L a) (F a) n (hLocal a)) _)).trans
   (native_queue_original_root_paid_reverse W D R n s F)
 

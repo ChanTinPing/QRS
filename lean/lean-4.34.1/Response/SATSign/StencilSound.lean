@@ -11,16 +11,8 @@ theorem stencilCheck_at {h : ℕ} (hh : 1≤h) (hH : h≤1593) : stencilCheck h 
 theorem stencil_valid_at {h : ℕ} (hh : 1≤h) (hH : h≤1593) : stencilValid h = true :=
   (Bool.and_eq_true_iff.mp (stencilCheck_at hh hH)).1
 
-theorem InterpolationCell.weight_floor (e : InterpolationCell) (i : Fin 7) :
-    0 ≤ (intNodeWeight 6 e.nodes e.place i:ℝ) - (e.weight i:ℝ)/2^448 ∧
-    (intNodeWeight 6 e.nodes e.place i:ℝ) - (e.weight i:ℝ)/2^448 < 1/2^448 := by
-  unfold InterpolationCell.weight
-  rw [← Rat.floor_cast (α:=ℝ)]
-  push_cast
-  let K : ℝ := 2^448
-  let d := (intNodeWeight 6 e.nodes e.place i:ℝ)
-  change 0 ≤ d-(⌊K*d⌋:ℝ)/K ∧ d-(⌊K*d⌋:ℝ)/K < 1/K
-  have hk : 0 < K := by positivity
+private theorem floor_sub_gap {K d : ℝ} (hk : 0 < K) :
+    0 ≤ d - (⌊K*d⌋:ℝ)/K ∧ d - (⌊K*d⌋:ℝ)/K < 1/K := by
   constructor
   · exact sub_nonneg.mpr ((div_le_iff₀ hk).mpr (by simpa [mul_comm] using Int.floor_le (K*d)))
   · apply (lt_div_iff₀ hk).mpr
@@ -28,6 +20,16 @@ theorem InterpolationCell.weight_floor (e : InterpolationCell) (i : Fin 7) :
     rw [sub_mul,div_mul_cancel₀ _ hk.ne']
     linarith [mul_comm d K]
 
+set_option maxRecDepth 4096 in
+theorem InterpolationCell.weight_floor (e : InterpolationCell) (i : Fin 7) :
+    0 ≤ (intNodeWeight 6 e.nodes e.place i:ℝ) - (e.weight i:ℝ)/2^448 ∧
+    (intNodeWeight 6 e.nodes e.place i:ℝ) - (e.weight i:ℝ)/2^448 < 1/2^448 := by
+  unfold InterpolationCell.weight
+  rw [← Rat.floor_cast (α:=ℝ)]
+  push_cast
+  exact floor_sub_gap (pow_pos (by norm_num : (0:ℝ) < 2) _)
+
+set_option maxRecDepth 4096 in
 theorem InterpolationCell.remainder_ceil (e : InterpolationCell) :
     (intNodeRemainder 6 e.nodes e.place e.smallest e.smallMoment:ℝ) ≤
       (e.remainder:ℝ)/2^448 := by
@@ -66,6 +68,7 @@ theorem orbitStencil_semantics {h : ℕ} (hh : 1≤h) (hH : h≤1593) (ρ : Law)
     rw [ht,Int.cast_natCast,pairMellin_nat] at hcore
     exact hcore.trans (mul_le_mul_of_nonneg_left (e.remainder_ceil) (sq_nonneg _))
 
+set_option maxRecDepth 4096 in
 /-- Separate derivative cost and lost fractions of signed weights. No rounding
 error gets multiplied by the maximum absolute interpolator weight. -/
 theorem InterpolationCell.rounded_error (e : InterpolationCell) (ρ : Law) (h : ℕ)

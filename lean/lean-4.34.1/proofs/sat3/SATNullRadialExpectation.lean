@@ -84,12 +84,12 @@ private theorem nullPriorValues_ae :
     ∀ᵐ a ∂nullPriorArms, (nullPriorValues a).1∈Ico (0:ℝ) 1 ∧
       (nullPriorValues a).2∈Ico (0:ℝ) 1 := by
   have hu : ∀ᵐ a ∂nullPriorArms, (report a.1 a.2).val<1 := by
-    apply (ae_map_iff report_meas.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+    apply (ae_map_iff report_meas.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp
     change ∀ᵐ u ∂(scalar SATModel.Boundary.rate SATModel.Boundary.prior).toMeasure, u.val<1
     rw [SATModel.Boundary.stationary]
     exact SATModel.Boundary.regular.1
   have hv : ∀ᵐ a ∂nullPriorArms, (nullOrientation a).val<1 := by
-    apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+    apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp
     rw [nullOrientation_map]
     exact SATModel.Boundary.regular.1
   filter_upwards [hu,hv] with a hua hva

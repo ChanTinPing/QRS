@@ -56,12 +56,20 @@ private theorem quotient_bound (b : Factor) (hb : b.val < 1) :
   let q (z : Input) := quotient (f z.1).val (f z.2).val
   have hc : Continuous q := by
     have hf : Continuous (fun x => (f x).val) := by unfold f; fun_prop
+    have h₁ : Continuous (fun z : Input => (f z.1).val) := hf.comp continuous_fst
+    have h₂ : Continuous (fun z : Input => (f z.2).val) := hf.comp continuous_snd
+    have h11 : Continuous (fun z : Input => 1 - (f z.1).val * (f z.1).val) :=
+      continuous_const.sub (h₁.mul h₁)
+    have h22 : Continuous (fun z : Input => 1 - (f z.2).val * (f z.2).val) :=
+      continuous_const.sub (h₂.mul h₂)
+    have h12 : Continuous (fun z : Input => 1 - (f z.1).val * (f z.2).val) :=
+      continuous_const.sub (h₁.mul h₂)
     have ha : Continuous (fun z : Input => (1-(f z.1).val*(f z.1).val)⁻¹) :=
-      Continuous.inv₀ (by fun_prop) fun _ => (sub_pos.mpr (pair_lt _ _)).ne'
+      h11.inv₀ (fun z => (sub_pos.mpr (pair_lt (f z.1) (f z.1))).ne')
     have hd : Continuous (fun z : Input => (1-(f z.2).val*(f z.2).val)⁻¹) :=
-      Continuous.inv₀ (by fun_prop) fun _ => (sub_pos.mpr (pair_lt _ _)).ne'
+      h22.inv₀ (fun z => (sub_pos.mpr (pair_lt (f z.2) (f z.2))).ne')
     have he : Continuous (fun z : Input => (1-(f z.1).val*(f z.2).val)⁻¹) :=
-      Continuous.inv₀ (by fun_prop) fun _ => (sub_pos.mpr (pair_lt _ _)).ne'
+      h12.inv₀ (fun z => (sub_pos.mpr (pair_lt (f z.1) (f z.2))).ne')
     simp only [q,quotient]
     fun_prop
   obtain ⟨z,_,hz⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hc.continuousOn

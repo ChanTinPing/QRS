@@ -50,8 +50,8 @@ theorem countableEntropy_le_crossEntropy {X : Type*} [MeasurableSpace X]
     countableEntropy Q≤∫⁻ x,countableSurprisal P x ∂Q := by
   have hf (x : X) := countableInformation_cross (prob_le_one (μ:=Q) (s:={x}))
     (prob_le_one (μ:=P) (s:={x})) (fun h=>hac h)
-  have hh := ENNReal.tsum_le_tsum hf
-  simp only [ENNReal.tsum_add,countableMass_sum,measure_univ] at hh
+  have hh := (_root_.tsum_le_tsum (α := ENNReal)) hf
+  simp only [(_root_.tsum_add (α := ENNReal)),countableMass_sum,measure_univ] at hh
   refine (ENNReal.add_le_add_iff_right ENNReal.one_ne_top).mp ?_
   rw [lintegral_countable']
   simpa only [countableEntropy,countableSurprisal,mul_comm] using hh
@@ -64,7 +64,7 @@ theorem scaled_countableEntropy_le_crossEntropy {X : Type*} [MeasurableSpace X]
   have hAC : Q≪P := by
     intro s hs
     have h := hSub s
-    rw [hs,Measure.smul_apply,smul_eq_mul,nonpos_iff_eq_zero,mul_eq_zero] at h
+    rw [hs,_root_.smul_apply,smul_eq_mul,nonpos_iff_eq_zero,mul_eq_zero] at h
     exact h.resolve_left ht
   rw [lintegral_smul_measure,smul_eq_mul]
   gcongr

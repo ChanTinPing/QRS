@@ -36,6 +36,7 @@ theorem witnessCoeff_summable (ρ : Law) {x : ℝ} (hx : x∈Set.Ico 0 1) :
         (Response.SATModel.moment_mem _ _).2).trans h
     exact (mul_le_mul_of_nonneg_left h' (pow_nonneg hx.1 _)).trans_eq (by ring)
 
+set_option maxHeartbeats 600000 in
 theorem witness_series_bound (ρ : Law) (hp : ρ ∈ Response.SATModel.Field.Box)
     (hBudget : Regular ρ ∧ Response.SATModel.invMoment ρ≤5) {x : ℝ} (hx : x∈Set.Ico 0 1) :
     (12801/1000:ℝ)*(1-x)*(∑' j,x^j*witnessCoeff ρ j) ≤ 996/1000 := by

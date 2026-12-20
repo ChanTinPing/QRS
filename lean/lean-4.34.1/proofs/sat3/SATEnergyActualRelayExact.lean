@@ -82,7 +82,8 @@ theorem starRelay_exact (p : WholeHalf) (r : ChildHistoryFamily p) (Z : HalfCloc
         have hn := hNo (branchSidePort (!b))
         change sceneHardMark w.1 (namedRootPort c (branchSidePort (!b))).1 ≠
           some (namedRootPort c (branchSidePort (!b))).2 at hn
-        rwa [he] at hn ⊢
+        rw [he] at hn ⊢
+        exact hn
       have hf : isolatedHardRead i (x (!b)).1 = some false := by
         rw [← hard]
         cases hM : sceneHardMark w.1 (namedRootPort c (branchSidePort (!b))).1 with

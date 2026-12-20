@@ -21,6 +21,7 @@ instance addressCodeDiscrete : DiscreteMeasurableSpace TrueAddressCode :=
 def goodBare (p : WholeHalf) : Prop := windowCoherent p ∧ halfInterior p
 
 theorem goodBare_measurable : MeasurableSet {p | goodBare p} := by
+  change MeasurableSet ({p : WholeHalf | windowCoherent p} ∩ {p : WholeHalf | halfInterior p})
   refine windowCoherent_measurable.inter ?_
   change MeasurableSet {p : WholeHalf | ∀ a : TapeAddress,((walkHalves p a) 0).val < 1}
   rw [measurableSet_setOfPred]
@@ -28,7 +29,7 @@ theorem goodBare_measurable : MeasurableSet {p | goodBare p} := by
   intro a
   rw [← measurableSet_setOfPred]
   have hf : Measurable (fun p : WholeHalf => ((walkHalves p a) 0).val) :=
-    measurable_subtype_coe.comp ((measurable_pi_apply 0).comp (walkHalves_measurable a))
+    measurable_subtypeVal.comp ((measurable_pi_apply 0).comp (walkHalves_measurable a))
   exact measurableSet_lt hf measurable_const
 
 theorem goodBare_ae : ∀ᵐ p ∂wholeBareLaw,goodBare p :=

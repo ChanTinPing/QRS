@@ -35,20 +35,28 @@ theorem physicalMarkedReport_measurable (negative : Bool) :
     unfold attackedArm
     exact Response.SAT.mult_cont.measurable.comp ((measurable_snd.snd.fst).prodMk
       (Response.SAT.avoid_cont.measurable.comp (measurable_fst.prodMk measurable_snd.fst)))
+  have hD : Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) =>
+      p.2.2.2) := measurable_snd.snd.snd
   cases negative
-  · exact report_meas.comp (hA.prodMk measurable_snd.snd.snd)
-  · exact report_meas.comp (measurable_snd.snd.snd.prodMk hA)
+  · change Measurable (Function.uncurry Response.SAT.report ∘
+      (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) =>
+        (attackedArm p.2.2.1 p.2.1 p.1,p.2.2.2)))
+    exact report_meas.comp (hA.prodMk hD)
+  · change Measurable (Function.uncurry Response.SAT.report ∘
+      (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) =>
+        (p.2.2.2,attackedArm p.2.2.1 p.2.1 p.1)))
+    exact report_meas.comp (hD.prodMk hA)
 
 theorem physicalSlotSlopeSq_measurable (negative : Bool) :
     Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) =>
       ENNReal.ofReal (((physicalSignedSlot negative p.2).slope p.1.val)^2)) := by
-  have hx := measurable_subtype_coe.comp (measurable_fst :
+  have hx := measurable_subtypeVal.comp (measurable_fst :
     Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) => p.1))
-  have hb := measurable_subtype_coe.comp (measurable_snd.fst :
+  have hb := measurable_subtypeVal.comp (measurable_snd.fst :
     Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) => p.2.1))
-  have hA := measurable_subtype_coe.comp (measurable_snd.snd.fst :
+  have hA := measurable_subtypeVal.comp (measurable_snd.snd.fst :
     Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) => p.2.2.1))
-  have hD := measurable_subtype_coe.comp (measurable_snd.snd.snd :
+  have hD := measurable_subtypeVal.comp (measurable_snd.snd.snd :
     Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) => p.2.2.2))
   have hU : Measurable (fun p : UnitInterval×(UnitInterval×(UnitInterval×UnitInterval)) =>
       fieldU p.2.2.1.val p.2.2.2.val) := by unfold fieldU fieldW; fun_prop

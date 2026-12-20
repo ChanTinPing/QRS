@@ -161,7 +161,7 @@ theorem countedPoisson_degree_mass (μ : ProbabilityMeasure Y) {r : ℝ}
   change Measure.sum (fun j => ENNReal.ofReal (Response.ER.poissonMass (max r 0) j) •
     (arityLayer μ j).toMeasure) {w | w.1 = k} = _
   rw [Measure.sum_apply _ (degree_atom_measurable k)]
-  simp_rw [Measure.smul_apply, arityLayer_degree_mass, max_eq_left hr]
+  simp_rw [_root_.smul_apply, arityLayer_degree_mass, max_eq_left hr]
   rw [tsum_eq_single k]
   · simp [Response.ER.poissonMass, poissonWeight]
   · intro b hb

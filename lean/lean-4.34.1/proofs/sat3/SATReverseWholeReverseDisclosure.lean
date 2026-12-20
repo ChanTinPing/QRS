@@ -113,7 +113,7 @@ theorem paidCavity_reverse_disclosure {A Z : Type*} [MeasurableSpace A] [Measura
     rw [Measure.map_prod_map ξ ξ hx hx]
     apply integral_map (hx.prodMap hx).aemeasurable
     have hm : Measurable (fun p : InteriorField×InteriorField=>p.1.val-p.2.val) :=
-      (measurable_subtype_coe.comp measurable_fst).sub (measurable_subtype_coe.comp measurable_snd)
+      (measurable_subtypeVal.comp measurable_fst).sub (measurable_subtypeVal.comp measurable_snd)
     exact ((((fieldInverse_measurable.comp measurable_fst).max
       (fieldInverse_measurable.comp measurable_snd)).pow_const 8).mul
         ((continuous_abs.measurable.comp hm).pow_const 2)).aestronglyMeasurable

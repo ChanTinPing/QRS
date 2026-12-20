@@ -26,7 +26,7 @@ theorem weighted_push (hm : Calibrated ρ μ) (hn : Calibrated σ ν)
     (hf : Continuous (Function.uncurry f)) (ha : AffinePair f) :
     (byWeight (coupled μ ν) (applyVal f ∘ after)).map before =
       byWeight (independent ρ σ) (applyVal f) := by
-  have hv : Continuous (applyVal f) := continuous_subtype_val.comp hf
+  have hv : Continuous (applyVal f) := continuous_subtypeVal.comp hf
   have hw : Continuous (applyVal f ∘ after) := hv.comp (by unfold after; fun_prop)
   have hb : Continuous before := by unfold before; fun_prop
   have : IsFiniteMeasure (byWeight (coupled μ ν) (applyVal f ∘ after)) :=
@@ -45,7 +45,7 @@ theorem projection (hm : Calibrated ρ μ) (hn : Calibrated σ ν)
     {g : Input → ℝ} (hg : Measurable g) :
     (∫ p, applyVal f (after p) * g (before p) ∂coupled μ ν) =
       ∫ p, applyVal f p * g p ∂independent ρ σ := by
-  have hv : Continuous (applyVal f) := continuous_subtype_val.comp hf
+  have hv : Continuous (applyVal f) := continuous_subtypeVal.comp hf
   have hw : Continuous (applyVal f ∘ after) := hv.comp (by unfold after; fun_prop)
   have hb : Continuous before := by unfold before; fun_prop
   have hh := congrArg (fun P : Measure Input => ∫ x, g x ∂P) (weighted_push hm hn hf ha)

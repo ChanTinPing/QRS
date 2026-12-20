@@ -30,7 +30,12 @@ theorem shadow_shift (Γ : ChannelLaw) {S u : Nat} (hS : 0 < S) (hu : u ≤ S)
       Continuous (fun x : Input => evalAt (1-x.2.val+x.2.val*a) K) := by
     induction K with
     | nil => simp only [evalAt];exact continuous_const
-    | cons t K ih => simp only [evalAt];exact continuous_const.add (Continuous.mul (by fun_prop) ih)
+    | cons t K ih =>
+      simp only [evalAt]
+      have hv : Continuous (fun x : Input => x.2.val) := continuous_subtypeVal.comp continuous_snd
+      have ha : Continuous (fun x : Input => 1-x.2.val+x.2.val*a) :=
+        (continuous_const.sub hv).add (hv.mul continuous_const)
+      exact continuous_const.add (ha.mul ih)
   have hf (a : ℝ) (K : List Nat) := compact_int (P:=(pair Γ).toMeasure)
     (Continuous.mul (show Continuous (fun x : Input => rate*x.2.val*(1-x.2.val)) by fun_prop)
       (hcont a K))

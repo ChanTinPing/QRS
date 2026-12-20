@@ -16,7 +16,7 @@ theorem edge_major (hr : Regular ρ) :
     filter_upwards [hr.1] with x hx
     exact ⟨by simp,x.property.1,le_rfl,hx⟩
   have he := integrated (z := fun _ => 1) (u := fun x => x.val) measurable_const
-    measurable_subtype_coe ha hr.2
+    measurable_subtypeVal ha hr.2
   simpa only [point,one_pow,mul_one,integral_const_mul,
     adjusted,logCost,sub_self,zero_mul,zero_add,one_div] using! he
 

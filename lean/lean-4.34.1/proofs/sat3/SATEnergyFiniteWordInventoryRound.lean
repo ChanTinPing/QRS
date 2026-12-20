@@ -16,7 +16,7 @@ instance boundedWordLaw_finite (μ : Measure (CountedReport X)) [IsFiniteMeasure
   constructor
   have hC : boundedWordLaw μ D Set.univ =
       μ ((Subtype.val : BoundedWord X D → CountedReport X) '' Set.univ) :=
-    comap_subtype_coe_apply (boundedWordSet_measurable D) μ Set.univ
+    comap_subtypeVal_apply (boundedWordSet_measurable D) μ Set.univ
   exact hC ▸ measure_lt_top μ _
 
 def boundedWordFrequency (μ : Measure (CountedReport X)) (D : ℕ) (w : BoundedWord X D) : ℝ :=

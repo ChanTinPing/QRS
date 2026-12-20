@@ -51,7 +51,7 @@ theorem clausePairedResample_bound (n : ℕ) :
     change _*(Boundary.prior.toMeasure Set.univ)=_
     simp
   unfold actualPairedResample_byShape
-  exact ENNReal.tsum_le_tsum (fun s => mul_le_mul' le_rfl
+  exact (_root_.tsum_le_tsum (α := ENNReal)) (fun s => mul_le_mul' le_rfl
     (Finset.sum_le_sum (fun l _ => singleLeafFee_thin
       (fun x => (windowField n (fixedWindow n s x)).property) b l)))
 
@@ -65,7 +65,7 @@ theorem clauseOddResample_bound (n : ℕ) :
     change _*(Boundary.prior.toMeasure Set.univ)=_
     simp
   unfold actualOddResample
-  exact ENNReal.tsum_le_tsum (fun s => mul_le_mul' le_rfl
+  exact (_root_.tsum_le_tsum (α := ENNReal)) (fun s => mul_le_mul' le_rfl
     (Finset.sum_le_sum (fun j _ => doubleLeafFee_thin
       (fun x => (windowField (n+1) (fixedWindow (n+1) s x)).property) b
       (oddLeafPair n s (j,false)) (oddLeafPair n s (j,true)))))
@@ -85,18 +85,18 @@ theorem actual_four_bare_bills_finite :
     exact h n
   have hp : (∑' n, actualPairedResample_byShape n)≠∞ := by
     apply ne_of_lt
-    refine (ENNReal.tsum_le_tsum hP).trans_lt ?_
+    refine ((_root_.tsum_le_tsum (α := ENNReal)) hP).trans_lt ?_
     rw [← ENNReal.ofReal_tsum_of_nonneg hG hgs]
     exact ENNReal.ofReal_lt_top
   have hP' : (∑' n,actualPairedResample_byShape (n+1))≠∞ := by
     apply ne_of_lt
-    refine (ENNReal.tsum_le_tsum (fun n => hP (n+1))).trans_lt ?_
+    refine ((_root_.tsum_le_tsum (α := ENNReal)) (fun n => hP (n+1))).trans_lt ?_
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => hG (n+1))
       ((summable_nat_add_iff 1).mpr hgs)]
     exact ENNReal.ofReal_lt_top
   have lift {f g : ℕ→ℝ≥0∞} (hf : (∑' n,f n)≠∞) (hg : ∀ n,g n≤2*f n) :
       (∑' n,g n)≠∞ := by
-    have he := ENNReal.tsum_le_tsum hg
+    have he := (_root_.tsum_le_tsum (α := ENNReal)) hg
     rw [ENNReal.tsum_mul_left] at he
     exact ne_of_lt (he.trans_lt (ENNReal.mul_lt_top ENNReal.ofNat_ne_top.lt_top hf.lt_top))
   have ho := lift hP' actualOddResample_bound

@@ -35,7 +35,7 @@ private theorem power_chord {x : ℝ} (hx : 0 ≤ x) {a b : ℕ} (ha : 0 < a)
 theorem curve_moment_chord (P : Law) {a b i : ℕ} (ha : 0 < a) (hi : i ≤ b) (hb : 0 < b) :
     (b:ℝ)*moment P (a+i) ≤ ((b:ℝ)-i)*moment P a+(i:ℝ)*moment P (a+b) := by
   let f (j : ℕ) (x : UnitInterval) := x.val^j
-  have hf (j : ℕ) : Integrable (f j) P.toMeasure := Response.SAT.compact_int (continuous_subtype_val.pow _)
+  have hf (j : ℕ) : Integrable (f j) P.toMeasure := Response.SAT.compact_int (continuous_subtypeVal.pow _)
   have h := integral_mono ((hf (a+i)).const_mul (b:ℝ))
     (((hf a).const_mul ((b:ℝ)-i)).add ((hf (a+b)).const_mul (i:ℝ)))
     (fun x : UnitInterval => power_chord x.property.1 ha hi hb)

@@ -24,7 +24,7 @@ def variablePanelMeasure (d : ℕ) (s : Bool) (c : ClausePanel d) (P : StarPanel
 theorem variablePanelMeasure_prob (d : ℕ) (s : Bool) (c : ClausePanel d) (P : StarPanel d) :
     IsProbabilityMeasure (variablePanelMeasure d s c P) := by
   constructor
-  rw [variablePanelMeasure,Measure.smul_apply,smul_eq_mul,Measure.sum_apply _ MeasurableSet.univ]
+  rw [variablePanelMeasure,_root_.smul_apply,smul_eq_mul,Measure.sum_apply _ MeasurableSet.univ]
   simp only [measure_univ,tsum_fintype,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
     nsmul_eq_mul,mul_one]
   exact ENNReal.inv_mul_cancel (by positivity) (by simp)

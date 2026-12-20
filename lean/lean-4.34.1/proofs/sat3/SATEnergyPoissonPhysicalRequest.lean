@@ -24,15 +24,36 @@ def markWeight (s : Ω) (p : Ω × Ω) := G p.1*T.pointwiseResponse (T.U p.1) s 
 
 def twoMarks (p : Ω × (Ω × Ω)) := T.markWeight G p.1 p.2 + T.markWeight G p.1 p.2.swap
 
+set_option maxHeartbeats 600000 in
 theorem measurable_markWeight (hm : Measurable G) :
     Measurable (fun p : Ω × (Ω × Ω) => T.markWeight G p.1 p.2) := by
   have hmap : Measurable (fun p : Ω × (Ω × Ω) => (p.2.1,(p.1,p.2.2))) :=
     (measurable_fst.comp measurable_snd).prodMk (measurable_fst.prodMk (measurable_snd.comp measurable_snd))
-  exact (hm.comp (measurable_fst.comp measurable_snd)).mul (T.meas_pointwiseResponse.comp hmap)
+  have hG : Measurable (fun p : Ω × (Ω × Ω) => G p.2.1) :=
+    hm.comp (measurable_fst.comp measurable_snd)
+  have hR : Measurable (fun p : Ω × (Ω × Ω) => T.pointwiseResponse (T.U p.2.1) p.1 p.2.2) :=
+    by simpa only [Function.comp_def] using T.meas_pointwiseResponse.comp hmap
+  have he : (fun p : Ω × (Ω × Ω) => T.markWeight G p.1 p.2) =
+      ((fun p : Ω × (Ω × Ω) => G p.2.1) *
+        (fun p : Ω × (Ω × Ω) => T.pointwiseResponse (T.U p.2.1) p.1 p.2.2)) := by
+    funext p
+    simp only [markWeight, Pi.mul_apply]
+  rw [he]
+  exact hG.mul hR
 
-theorem measurable_twoMarks (hm : Measurable G) : Measurable (T.twoMarks G) :=
-  (T.measurable_markWeight G hm).add ((T.measurable_markWeight G hm).comp
-    (measurable_fst.prodMk (measurable_swap.comp measurable_snd)))
+set_option maxHeartbeats 600000 in
+theorem measurable_twoMarks (hm : Measurable G) : Measurable (T.twoMarks G) := by
+  have hswap : Measurable (fun p : Ω × (Ω × Ω) => (p.1,p.2.swap)) :=
+    measurable_fst.prodMk (measurable_swap.comp measurable_snd)
+  have h := T.measurable_markWeight G hm
+  have h' : Measurable (fun p : Ω × (Ω × Ω) => T.markWeight G p.1 p.2.swap) :=
+    by simpa only [Function.comp_def] using h.comp hswap
+  have he : T.twoMarks G = ((fun p : Ω × (Ω × Ω) => T.markWeight G p.1 p.2) +
+      (fun p : Ω × (Ω × Ω) => T.markWeight G p.1 p.2.swap)) := by
+    funext p
+    simp only [twoMarks, Pi.add_apply]
+  rw [he]
+  exact h.add h'
 
 theorem twoMarks_range (hg : ∀ s, G s ∈ Set.Icc 0 (T.C s)) (p : Ω × (Ω × Ω)) :
     T.twoMarks G p ∈ Set.Icc 0 2 := by
@@ -42,12 +63,15 @@ theorem twoMarks_range (hg : ∀ s, G s ∈ Set.Icc 0 (T.C s)) (p : Ω × (Ω ×
 
 variable (μ : Measure Ω) [IsProbabilityMeasure μ]
 
+set_option maxHeartbeats 600000 in
 theorem integrated_twoMarks (hm : Measurable G) (hg : ∀ s, G s ∈ Set.Icc 0 (T.C s)) :
     Boundary.rate*(∫ s,∫ p,T.twoMarks G (s,p) ∂μ.prod μ ∂μ) =
       ∫ x,G x*T.roundOperator μ x ∂μ := by
-  have hh (s : Ω) : Integrable (T.markWeight G s) (μ.prod μ) :=
-    integrable_unit_variable _ ((T.measurable_markWeight G hm).comp (measurable_const.prodMk measurable_id))
-      (fun p => T.markedResponse_unit G hg p.1 s p.2)
+  have hh (s : Ω) : Integrable (T.markWeight G s) (μ.prod μ) := by
+    have hp : Measurable (fun p : Ω × Ω => (s,p)) := measurable_const.prodMk measurable_id
+    have hf : Measurable (T.markWeight G s) := by
+      simpa only [Function.comp_def] using (T.measurable_markWeight G hm).comp hp
+    exact integrable_unit_variable _ hf (fun p => T.markedResponse_unit G hg p.1 s p.2)
   have hswap : MeasurePreserving (MeasurableEquiv.prodComm : Ω × Ω ≃ᵐ Ω × Ω) (μ.prod μ) (μ.prod μ) :=
     Measure.measurePreserving_swap
   have hpair (s : Ω) : (∫ p,T.twoMarks G (s,p) ∂μ.prod μ) =

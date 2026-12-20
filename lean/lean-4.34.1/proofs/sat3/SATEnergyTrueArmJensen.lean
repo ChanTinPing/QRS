@@ -21,7 +21,7 @@ theorem positive_stay_of_regular (ρ : Law)
   have hm : (pushScalar avoid_cont ρ ρ).toMeasure =
       (independent ρ ρ).map (Function.uncurry Response.SAT.avoid) := rfl
   rw [hm,ae_map_iff avoid_cont.measurable.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)]
+    (measurableSet_lt measurable_const measurable_subtypeVal)]
   unfold independent
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae h] with z hz
   change 0<1-z.1.val*z.2.val

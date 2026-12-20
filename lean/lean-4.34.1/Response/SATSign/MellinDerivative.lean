@@ -61,17 +61,17 @@ theorem mellin_step (ρ : Law) (k : ℕ) {s : ℝ} (hs : 0<s) :
   let B := (((k+1:ℕ):ℝ)/(s/2)*Real.exp (-1))^(k+1)
   have hdiff (x : UnitInterval) (t : ℝ) (ht : t ∈ Ioi (s/2)) :
       HasDerivAt (fun u => mellinKernel k u x) (mellinKernel (k+1) t x) t :=
-    mellinKernel_step k x (lt_trans (by linarith) ht)
+    mellinKernel_step k x (lt_trans (half_pos hs) (mem_Ioi.mp ht))
   have hB (x : UnitInterval) (t : ℝ) (ht : t ∈ Ioi (s/2)) :
       ‖mellinKernel (k+1) t x‖ ≤ B := by
-    have ht' : 0 < t := lt_trans (show 0 < s/2 by linarith) ht
+    have ht' : 0 < t := lt_trans (half_pos hs) (mem_Ioi.mp ht)
     have hh := mellinKernel_abs_le (show 0<k+1 by omega) (show (0:ℝ)≤0 by rfl) ht' x
     simp only [Real.rpow_zero,one_mul,sub_zero] at hh
     rw [Real.norm_eq_abs]
     apply hh.trans
     unfold B
     apply pow_le_pow_left₀ (by positivity)
-    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left (by positivity) (by positivity) ht.le)
+    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left (by positivity) (by positivity) (mem_Ioi.mp ht).le)
       (Real.exp_pos _).le
   have hh := hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (F := fun t x => mellinKernel k t x) (F' := fun t x => mellinKernel (k+1) t x)
@@ -89,7 +89,7 @@ theorem iterate_deriv_mellin (ρ : Law) (n : ℕ) :
   | succ n ih =>
     intro s hs
     have he : ((deriv^[n]) (mellinDerivative ρ 0)) =ᶠ[nhds s] mellinDerivative ρ n := by
-      filter_upwards [Ioi_mem_nhds hs] with y hy
+      filter_upwards [Ioi_mem_nhds (mem_Ioi.mp hs)] with y hy
       exact ih hy
     simp only [Function.iterate_succ_apply']
     rw [he.deriv_eq]

@@ -113,7 +113,7 @@ theorem reflectedRawDirection_mass (δ : UnitInterval) (i : Fin 3) (t : ℕ) (b 
   rw [← hm.map_eq,Measure.map_apply hm.measurable (rawDirectionEvent_measurable _ _ _ _)]
   apply measure_congr
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae (trueRawChildren_all_windows _ h)] with x hx
-  exact propext (reflectedRawDirection_membership p x.1 x.2 i t b hx)
+  exact reflectedRawDirection_membership p x.1 x.2 i t b hx
 
 #print axioms reflectedRawDirection_mass
 end Response.SATModel.EnergyBridge

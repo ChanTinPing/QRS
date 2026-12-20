@@ -37,7 +37,7 @@ theorem screenSum_apply (K : Letter d → ProbabilityMeasure (Output d)) (w : Le
     ∫⁻ a,w a * (K a : Measure (Output d)) T ∂realSignedSocketIntensity d := by
   rw [screenSum,Measure.sum_apply _ hT,lintegral_countable']
   refine tsum_congr fun a=>?_
-  rw [Measure.smul_apply,smul_eq_mul]
+  rw [_root_.smul_apply,smul_eq_mul]
   ac_rfl
 
 theorem screenSum_ports (h : CountableFixed d Γ) (E : FullReader Γ)
@@ -52,7 +52,7 @@ theorem screenSum_ports (h : CountableFixed d Γ) (E : FullReader Γ)
   · simp [hp]
   have hl : Live a := hp
   rw [h.reply_live _ hl,E.cost _ _ hl.edgeLaw,Measure.sum_apply _ hT,lintegral_countable']
-  simp only [Measure.smul_apply,smul_eq_mul,← ENNReal.tsum_mul_left,
+  simp only [_root_.smul_apply,smul_eq_mul,← ENNReal.tsum_mul_left,
     ← ENNReal.tsum_mul_right,seatRead]
   refine tsum_congr fun p=>?_
   ac_rfl

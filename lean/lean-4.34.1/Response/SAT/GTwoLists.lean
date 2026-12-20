@@ -30,7 +30,7 @@ theorem base_foot (ρ : Law) (P : Scalar) [IsFiniteMeasure P] :
     footprint (ρ.toMeasure.prod P) baseline (Function.uncurry mult) =
     conv (paidPrior ρ) (paidRoot P) := by
   simp only [footprint,conv,paidPrior,paidRoot,byWeight,baseline]
-  rw [prod_withDensity measurable_subtype_coe.ennreal_ofReal
+  rw [prod_withDensity measurable_subtypeVal.ennreal_ofReal
     (show Measurable (fun x : UnitInterval => √x.val) by fun_prop).ennreal_ofReal]
   simp only [ENNReal.ofReal_mul (Set.mem_Icc.mp (Subtype.property _)).1]
 

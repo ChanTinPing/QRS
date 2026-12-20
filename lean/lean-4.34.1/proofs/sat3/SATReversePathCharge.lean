@@ -28,10 +28,10 @@ theorem pathCharge_integral {a b B : ℝ} (hab : a<b)
   have hki : Integrable (fun p : ℝ × Ω => K p.2 p.1) (ν.prod μ) := by
     refine ⟨(hK.comp measurable_swap).aestronglyMeasurable,?_⟩
     have hm : Measurable (fun p : ℝ × Ω => K p.2 p.1) := hK.comp measurable_swap
-    rw [hasFiniteIntegral_def,lintegral_prod _ hm.enorm.aemeasurable]
+    rw [hasFiniteIntegral_def,lintegral_prod _ hm.eNorm.aemeasurable]
     have hν : ∀ᵐ t ∂ν,(∫⁻ z,‖K z t‖ₑ ∂μ)≤ENNReal.ofReal B := by
       filter_upwards [hi,hbound] with t ht hbt
-      simp_rw [Real.enorm_eq_ofReal (hn _ _)]
+      simp_rw [Real.eNorm_eq_ofReal (hn _ _)]
       rw [← ofReal_integral_eq_lintegral_ofReal ht (Eventually.of_forall fun z => hn z t)]
       exact ENNReal.ofReal_le_ofReal hbt
     refine (lintegral_mono_ae hν).trans_lt ?_

@@ -40,7 +40,7 @@ theorem readLaw_diff {g : UnitInterval → ℝ} (hg : Continuous g) {c : ℝ}
   simp only [Pi.sub_apply] at h
   rw [integral_sub (readLaw_int hg P Q) (integrable_const _),readLaw_eq hg P Q,
       integral_const,probReal_univ,one_smul,integral_const_mul,
-      integral_sub (integrable_const _) (compact_int continuous_subtype_val),
+      integral_sub (integrable_const _) (compact_int continuous_subtypeVal),
       integral_const,probReal_univ,one_smul] at h
   simpa only [lawMoment,pow_one] using h
 
@@ -73,7 +73,7 @@ theorem readLaw_second {g : UnitInterval → ℝ} (hg : Continuous g) {K : ℝ}
     integral_sub (readLaw_int hg P Q) (integrable_const _),
     readLaw_eq hg R Q,readLaw_eq hg P Q,integral_const,integral_const,
     probReal_univ,one_smul,one_smul,integral_mul_const,integral_const_mul,
-    integral_sub (integrable_const _) (compact_int continuous_subtype_val),
+    integral_sub (integrable_const _) (compact_int continuous_subtypeVal),
     integral_const,probReal_univ,one_smul] at h
   simp only [R,W,lawMoment,pow_one] at h ⊢
   linarith only [h]

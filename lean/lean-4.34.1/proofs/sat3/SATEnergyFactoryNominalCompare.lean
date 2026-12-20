@@ -5,6 +5,9 @@ import SATEnergyOriginalUniformClause
 /-! Consequence for one fixed original root on any good physical macro tape.
 The finite probe is now allowed to be an arbitrary bounded function of the
 whole marked socket-window transcript, not just a one-edge event. -/
+-- The physical factory uses fixed powers up to 400.
+set_option exponentiation.threshold 512
+
 noncomputable section
 open scoped Classical BigOperators
 open Finset Response.ER Response.ER.Pins Response.SATGraph Response.SATGraph.Bipartite Response.SATGraph.Slate
@@ -20,6 +23,7 @@ def factoryRootBill (L : ℕ) (z : FactoryRawTape F t) : ℝ :=
   (colorMarkBudget (fun z : F.X×Fin (F.u*3) => F.sampler.right z.1 z.2) qEmp q +
     colorMarkBudget (fun z : F.X×Fin (F.u*3) => F.sampler.left z.1 z.2) qEmp q)
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1900000 in
 theorem factoryGoodTape_nominal_compare (W : Garden.Window.Natural F.sampler t)
     (z : FactoryRawTape F t) (good : actualBandTape F t z) {Ptype : ℕ}
@@ -42,14 +46,19 @@ theorem factoryGoodTape_nominal_compare (W : Garden.Window.Natural F.sampler t)
   let q := macroClauseRoot v i j d
   let next := scheduledSource (macroOwnerOf v) (macroOwnerSockets v) q dummy
   have gap := fixed_root_gap t L ht
+  have htN : 2*L < t^390 := (Nat.le_add_left (2*L) (t^300)).trans_lt gap
+  have htC : ((2*L : ℕ) : ℝ) < ((t^390 : ℕ) : ℝ) := Nat.cast_lt.mpr htN
   have ht' : (2*(L:ℝ))<(t:ℝ)^390 := by
-    exact_mod_cast (show 2*L<t^390 by omega)
+    simpa only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_pow] using htC
   have hD : 0≤factoryRootBill F t L z := by
     unfold factoryRootBill
     dsimp only
     have hn : 0≤(t:ℝ) := Nat.cast_nonneg t
-    refine add_nonneg (add_nonneg (div_nonneg (pow_nonneg hn 300) (sub_pos.mpr ht').le)
-      (div_nonneg (Nat.cast_nonneg _) (pow_nonneg hn 390))) ?_
+    have hn300 : 0 ≤ (t : ℝ)^300 := pow_nonneg hn 300
+    have hn390 : 0 ≤ (t : ℝ)^390 := pow_nonneg hn 390
+    have hL : (0 : ℝ) ≤ (↑(2*L+(1+2*L)*max 3 (F.u*3) : ℕ) : ℝ) := Nat.cast_nonneg _
+    refine add_nonneg (add_nonneg (div_nonneg hn300 (sub_pos.mpr ht').le)
+      (div_nonneg hL hn390)) ?_
     exact add_nonneg (colorMarkBudget_nonneg_simple _ _ _) (colorMarkBudget_nonneg_simple _ _ _)
   apply actualNominal_telescope F.sampler v z.1 L q (macroClauseRoot_valid v i j d) dummy
     (max 3 (F.u*3)) (macroOwner_degree v) _ hD _ f h0 h1

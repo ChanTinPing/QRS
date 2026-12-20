@@ -51,10 +51,22 @@ theorem insertedWeight_range (T : NorthRoundState Ω) (s : Ω) {y : ℝ} (hy : y
 
 theorem insertedWeight_measurable (T : NorthRoundState Ω) :
     Measurable (fun p : Ω × ℝ => insertedWeight T p.1 p.2) := by
-  have hA := T.measA
-  have hD := T.measD
-  unfold insertedWeight fieldU fieldC fieldW northWitnessEval
-  refine Measurable.mul (Measurable.tsum fun n=>?_) ?_ <;> fun_prop
+  let a (p : Ω × ℝ) := T.A p.1 * (1-p.2)
+  let d (p : Ω × ℝ) := T.D p.1
+  have ha : Measurable a := (T.measA.comp measurable_fst).mul
+    (measurable_const.sub measurable_snd)
+  have hd : Measurable d := T.measD.comp measurable_fst
+  have hw : Measurable (fun p => fieldW (a p) (d p)) :=
+    (ha.add hd).sub (ha.mul hd)
+  have hu : Measurable (fun p => fieldU (a p) (d p)) :=
+    ((measurable_const.sub ha).mul hd).div hw
+  have hc : Measurable (fun p => fieldC (a p) (d p)) :=
+    (ha.mul hd).div hw
+  have hE : Measurable (fun p => northWitnessEval (fieldU (a p) (d p))) := by
+    unfold northWitnessEval
+    exact Measurable.tsum (fun n => measurable_const.mul (hu.pow_const n))
+  change Measurable (fun p => northWitnessEval (fieldU (a p) (d p)) * fieldC (a p) (d p))
+  exact hE.mul hc
 
 theorem split_mark (T : NorthRoundState Ω) (D : Ω → ℝ) (s x z : Ω) :
     insertedWeight T s (T.U x*T.U z) * (turn (T.U x) (T.U z) * D x) =

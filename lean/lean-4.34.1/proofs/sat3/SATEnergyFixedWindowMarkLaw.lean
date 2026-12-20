@@ -172,8 +172,8 @@ omit [Countable X] in
 theorem marked_draw_unfold (q : Probe.Law Z) (f : Z → AtWordPort X)
     (g : AtWordPort X → ℝ≥0∞) :
     (∑' p, draw q f {p} * g p) = ∑' z, ENNReal.ofReal (q.w z) * g (f z) := by
-  simp only [draw,Measure.finsetSum_apply,Measure.smul_apply,smul_eq_mul,Finset.sum_mul]
-  rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable),tsum_fintype]
+  simp only [draw,_root_.sum_apply,_root_.smul_apply,smul_eq_mul,Finset.sum_mul]
+  rw [Summable.tsum_finsetSum (fun _ _ => (CompleteLattice.summable (α := ℝ≥0∞))),tsum_fintype]
   refine Finset.sum_congr rfl fun z _ => ?_
   rw [tsum_eq_single (f z)]
   · simp [Measure.dirac_apply' _ (measurableSet_singleton _)]

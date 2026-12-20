@@ -30,8 +30,8 @@ theorem wt_le (x : UnitInterval) (b : Bool) : wt x b ≤ 1 := by
 
 theorem wt_meas (b : Bool) : Measurable (fun x : UnitInterval => wt x b) := by
   cases b
-  · exact measurable_const.sub measurable_subtype_coe
-  exact measurable_subtype_coe
+  · exact measurable_const.sub measurable_subtypeVal
+  exact measurable_subtypeVal
 
 structure Cell (x : UnitInterval) (r : Bool → ProbabilityMeasure Q) (q : Q → UnitInterval) : Prop where
   read : Measurable q
@@ -57,7 +57,7 @@ theorem Lift.cell (L : Lift M p R ν) :
     have h' := congrArg ENNReal.toReal (h S hs)
     rw [ENNReal.toReal_mul,ENNReal.toReal_ofReal (p z).property.1] at h'
     rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (fun t => (L.post z t).property.1))
-      hm.subtype_val.aestronglyMeasurable]
+      hm.subtypeVal.aestronglyMeasurable]
     exact h'
   refine ⟨hm,fun b S hs => ?_⟩
   cases b
@@ -67,7 +67,7 @@ theorem Lift.cell (L : Lift M p R ν) :
       (1-(p z).val) * (R z false : Measure Q).real S
     rw [integral_sub (integrable_const _) h₁.integrableOn,setIntegral_const,
       smul_eq_mul,mul_one,ht S hs]
-    simp only [soup,Measure.real,Measure.add_apply,Measure.smul_apply,smul_eq_mul]
+    simp only [soup,Measure.real,_root_.add_apply,_root_.smul_apply,smul_eq_mul]
     rw [ENNReal.toReal_add (by finiteness) (by finiteness),
       ENNReal.toReal_mul,ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (p z).property.1,

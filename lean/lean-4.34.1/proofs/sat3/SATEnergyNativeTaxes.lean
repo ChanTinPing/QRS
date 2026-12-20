@@ -43,11 +43,11 @@ theorem native_by_type (d : ℕ) (s : Bool) (f : CountedReport (SignedLiteralEdg
   let _ : MeasurableSingletonClass (CountedReport (SignedLiteralEdgeReport d)) := countedReport_singleton
   conv_rhs => rw [← Measure.sum_smul_dirac ((nativeLiteralWordSides d).law s),lintegral_sum_measure]
   simp_rw [lintegral_smul_measure,lintegral_dirac' _ hf,smul_eq_mul]
-  rw [ENNReal.tsum_sigma',ENNReal.tsum_sigma']
+  rw [(_root_.tsum_sigma' (α := ENNReal)),(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro n
   dsimp only
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   apply tsum_congr
   intro w
   dsimp only [wordRate]
@@ -60,10 +60,10 @@ theorem native_type_lt (d : ℕ) (s : Bool) (t : PublicType) : typeRate d s t �
   let _ := wordFinite d s
   have hall := native_by_type d s (fun _ => 1) measurable_const
   simp only [mul_one,lintegral_const,one_mul] at hall
-  exact ne_top_of_le_ne_top (hall.trans_ne (measure_ne_top _ _)) (ENNReal.le_tsum t)
+  exact ne_top_of_le_ne_top (hall.trans_ne (measure_ne_top _ _)) (_root_.le_tsum (α := ENNReal) _ t)
 
 theorem native_word_lt (d : ℕ) (s : Bool) (t : PublicType) (w) : wordRate d s t w ≠ ∞ :=
-  ne_top_of_le_ne_top (native_type_lt d s t) (ENNReal.le_tsum w)
+  ne_top_of_le_ne_top (native_type_lt d s t) (_root_.le_tsum (α := ENNReal) _ w)
 
 theorem native_word_live (s : Bool) (t : PublicType)
     (w : Fin t.1 → SignedLiteralEdgeReport d) (hw : wordRate d s t w ≠ 0)
@@ -72,7 +72,7 @@ theorem native_word_live (s : Bool) (t : PublicType)
   have ht := wordMass_le_actualSocket ((nativeLiteralWordSides d).law s) ⟨t.1,w⟩ i
   rw [(nativeLiteralWordSides d).same s] at ht
   change _ ≤ realSignedSocketIntensity d {w i} at ht
-  rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,h,mul_zero] at ht
+  rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,h,mul_zero] at ht
   apply hw
   simp [wordRate,le_antisymm ht bot_le]
 
@@ -133,16 +133,16 @@ theorem pay_finite (d : ℕ) (s : Bool) :
 theorem type_tax (d : ℕ) (s : Bool) (t : PublicType) :
     HasSum (fun w => (wordRate d s t w).toReal * taxOf portPrior w)
       (∑' w, wordRate d s t w * ∑ i,atomTax (w i)).toReal := by
-  have h := ne_top_of_le_ne_top (pay_finite d s) (ENNReal.le_tsum t)
+  have h := ne_top_of_le_ne_top (pay_finite d s) (_root_.le_tsum (α := ENNReal) _ t)
   have hs := (ENNReal.summable_toReal h).hasSum
-  rw [ENNReal.tsum_toReal_eq (fun w => ne_top_of_le_ne_top h (ENNReal.le_tsum w))]
+  rw [ENNReal.tsum_toReal_eq (fun w => ne_top_of_le_ne_top h (_root_.le_tsum (α := ENNReal) _ w))]
   simpa only [ENNReal.toReal_mul,fun w => atomTax_sum (d:=d) ⟨t.1,w⟩] using hs
 
 theorem nativeTax_sum (d : ℕ) (s : Bool) :
     HasSum (nativeTax d s) (3 * density * (countableEntropy (signedActualEdgeLaw d)).toReal) := by
   have h := pay_finite d s
   have hs := (ENNReal.summable_toReal h).hasSum
-  rw [← ENNReal.tsum_toReal_eq (fun t => ne_top_of_le_ne_top h (ENNReal.le_tsum t)),
+  rw [← ENNReal.tsum_toReal_eq (fun t => ne_top_of_le_ne_top h (_root_.le_tsum (α := ENNReal) _ t)),
       native_tax_sum,ENNReal.toReal_mul,ENNReal.toReal_mul,
       ENNReal.toReal_ofReal density_pos.le] at hs
   norm_num at hs

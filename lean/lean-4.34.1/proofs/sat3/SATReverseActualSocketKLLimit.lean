@@ -18,7 +18,7 @@ theorem variableFieldLive_L1 :
       ∫ p,|(wholeShapeField n p).val-(p 0).val| ∂wholeBareLaw := by
     let g := fun p : WholeHalf=>|(wholeShapeField n p).val-(p 0).val|
     have hM : Measurable g :=
-      continuous_abs.measurable.comp ((measurable_subtype_coe.comp (wholeShapeField_measurable n)).sub
+      continuous_abs.measurable.comp ((measurable_subtypeVal.comp (wholeShapeField_measurable n)).sub
         halfField_measurable)
     have hF : Measure.map Prod.fst variableCavityRecordLaw=wholeBareLaw :=
       Measure.fst_compProd wholeBareLaw halfFullKernel
@@ -52,7 +52,7 @@ theorem actualVariableSocketKL_tendsto :
     (show Integrable variableFieldInv variableCavityRecordLaw from
       by simpa only [pow_one,variableFieldInv,Function.comp_def] using variableInterior_moment 1)
     (variableInterior_moment 18) (fun z=>fieldInverse_nonneg (interiorized variableFieldVal z))
-    (show Measurable variableFieldLive from measurable_subtype_coe.comp hm)
+    (show Measurable variableFieldLive from measurable_subtypeVal.comp hm)
     (fun z=>⟨(interiorized variableFieldVal z).property.1,(interiorized variableFieldVal z).property.2.le⟩)
     literalVariableLabel literalVariableLabel_measurable (fun n a=>(finiteShapeField n a.1).val)
     (fun n a=>(finiteShapeField n a.1).property) variableFieldLive_L1
@@ -69,7 +69,7 @@ theorem actualClauseSocketKL_tendsto :
     (show Integrable clauseFieldInv clauseCavityRecordLaw from
       by simpa only [pow_one,clauseFieldInv,Function.comp_def] using clauseInterior_moment 1)
     (clauseInterior_moment 18) (fun z=>fieldInverse_nonneg (interiorized clauseFieldVal z))
-    (show Measurable clauseFieldLive from measurable_subtype_coe.comp hm)
+    (show Measurable clauseFieldLive from measurable_subtypeVal.comp hm)
     (fun z=>⟨(interiorized clauseFieldVal z).property.1,(interiorized clauseFieldVal z).property.2.le⟩)
     literalClauseLabel literalClauseLabel_measurable clauseShapeEstimator clauseShapeEstimator_range clauseFieldLive_L1
   have h' := ENNReal.Tendsto.const_mul (a:=4) h (Or.inr (by norm_num))

@@ -32,7 +32,7 @@ theorem Lift.meas_value {X Q : Type} [MeasurableSpace X] [MeasurableSpace Q]
     {M : Measure X} {p : X→UnitInterval} {R : X→Bool→ProbabilityMeasure Q}
     {ν : SAT.ChannelLaw} (L : Lift M p R ν)
     (hp : Measurable p) (hr : ReaderMeas R) (n : ℕ) : Measurable (L.value n) := by
-  have hm := (L.measurable.subtype_val.pow_const n).stronglyMeasurable
+  have hm := (L.measurable.subtypeVal.pow_const n).stronglyMeasurable
   exact (hm.integral_kernel_prod_right' (κ:=mixKernel hp hr)).measurable
 
 def frame (d : ℕ) (p : Arena) : Shape d × Bool × Bool :=
@@ -61,16 +61,35 @@ instance familyC_prob (K : Arms d) (p : Shape d × Bool × Bool) (i j : Bool) :
 def bill {Q : Type} [MeasurableSpace Q] (d n j : ℕ) (R : Family d Q) :=
   ∫ p : Arena,display n j (wholeShapeField d p.1.1) (wholeShapeField d p.1.2) (R (frame d p)) ∂fields
 
+private theorem bill_integrand_measurable {Q : Type} [MeasurableSpace Q]
+    (n j : ℕ) (R : Family d Q) :
+    Measurable (fun t : Arena =>
+      display n j (wholeShapeField d t.1.1) (wholeShapeField d t.1.2) (R (frame d t))) := by
+  let v : Shape d × Bool × Bool → ℝ := fun u =>
+    display n j (finiteShapeField d u.1.1) (finiteShapeField d u.1.2) (R u)
+  have hv : Measurable v := measurable_of_countable v
+  change Measurable (v ∘ frame d)
+  exact hv.comp (frame_meas d)
+
+private theorem arena_pair_fst : MeasurePreserving Prod.fst fields (wholeBareLaw.prod wholeBareLaw) :=
+  measurePreserving_fst (μ:=wholeBareLaw.prod wholeBareLaw) (ν:=signPair)
+
+private theorem arena_left : MeasurePreserving (fun t : Arena => t.1.1) fields wholeBareLaw :=
+  measurePreserving_fst.comp arena_pair_fst
+
+private theorem arena_right : MeasurePreserving (fun t : Arena => t.1.2) fields wholeBareLaw :=
+  measurePreserving_snd.comp arena_pair_fst
+
 theorem bill_gap {Q : Type} [MeasurableSpace Q] (n j : ℕ)
     (R : Family d Q) [∀ z i k,IsProbabilityMeasure (R z i k)]
     {f : Arena→ℝ} (hf : Measurable f)
     (he : ∀ᵐ t ∂fields,f t = display n j (t.1.1 0) (t.1.2 0) (R (frame d t))) :
     |bill d n j R - ∫ t,f t ∂fields| ≤ ((j:ℝ)+2)*(n+1:ℝ)*(meanGap d+meanGap d) := by
-  have h : MeasurePreserving Prod.fst fields (wholeBareLaw.prod wholeBareLaw) :=
-    measurePreserving_fst (μ:=wholeBareLaw.prod wholeBareLaw) (ν:=signPair)
-  exact prior_approx (measurePreserving_fst.comp h) (measurePreserving_snd.comp h)
-    (fun t=>R (frame d t)) hf he ((measurable_of_countable (fun u : Shape d × Bool × Bool=>
-      display n j (finiteShapeField d u.1.1) (finiteShapeField d u.1.2) (R u))).comp (frame_meas d))
+  let R' : Arena → Bool → Bool → Measure Q := fun t => R (frame d t)
+  let hP : ∀ t i k, IsProbabilityMeasure (R' t i k) := fun t i k =>
+    (inferInstance : IsProbabilityMeasure (R (frame d t) i k))
+  exact @prior_approx Q Arena _ _ fields _ (fun t : Arena => t.1.1) (fun t : Arena => t.1.2)
+    arena_left arena_right R' hP n j d f hf he (bill_integrand_measurable n j R)
 
 #print axioms paired_fields
 #print axioms Lift.meas_value

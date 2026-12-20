@@ -51,7 +51,7 @@ theorem FiniteGram.mul {P Q : Input → Input → ℝ}
   rw [mul_sum]
   apply sum_congr rfl
   intro j _
-  simp only [ContinuousMap.mul_apply]
+  simp only [mul_apply]
   ring
 
 theorem FiniteGram.pow {P : Input → Input → ℝ} (hP : FiniteGram P) (n : ℕ) :

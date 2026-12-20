@@ -142,7 +142,7 @@ theorem oppReindex_marked_raw_mass (p : WholeStar) (π : Equiv.Perm (Fin p.1.1))
   rw [← hm.map_eq,Measure.map_apply hm.measurable (rawMarkedRelaySet_measurable _ _ _ _)]
   apply measure_congr
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae (trueRawChildren_all_windows _ hr)] with x hx
-  exact propext (oppReindex_marked_membership p π x.1 x.2 i j t hx)
+  exact oppReindex_marked_membership p π x.1 x.2 i j t hx
 
 #print axioms oppReindex_marked_raw_mass
 end Response.SATModel.EnergyBridge

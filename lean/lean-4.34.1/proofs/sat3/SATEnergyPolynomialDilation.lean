@@ -58,8 +58,20 @@ theorem dilutedMomentPolynomial_le (j m : ℕ) {q V : ℝ} (hq : 0<q) (hq₁ : q
     intro k _
     rw [intervalIntegral.integral_const_mul,integral_port_binomial]
   · intro k _
-    exact ((continuous_const.mul ((continuous_id.pow _).mul
-      ((continuous_const.sub continuous_id).pow _))).intervalIntegrable 0 V)
+    have hc : Continuous (fun x : ℝ =>
+      (cumulativeCoeff j*q^3*((j+3+k).choose k:ℝ)*(1-q)^k)*(x^j*(1-x)^(k+2))) := by
+      fun_prop
+    exact hc.intervalIntegrable 0 V
+
+private theorem continuous_diluted_term (j k r : ℕ) :
+    Continuous (fun v : UnitInterval =>
+      (-1:ℝ)^r*((k+2).choose r:ℝ)*(v.val^(j+r+1)/(j+r+1:ℕ))) := by
+  fun_prop
+
+private theorem continuous_diluted_sum (j k : ℕ) :
+    Continuous (fun v : UnitInterval =>
+      ∑ r ∈ range (k+3),(-1:ℝ)^r*((k+2).choose r:ℝ)*(v.val^(j+r+1)/(j+r+1:ℕ))) :=
+  continuous_finsetSum (range (k+3)) (fun r _ => continuous_diluted_term j k r)
 
 theorem dilutedMomentPolynomial_integral (ρ : Law) (j m : ℕ) (q : ℝ) :
     (∫ v : UnitInterval,dilutedMomentPolynomial j m q v.val ∂ρ.toMeasure) =
@@ -76,11 +88,9 @@ theorem dilutedMomentPolynomial_integral (ρ : Law) (j m : ℕ) (q : ℝ) :
       rw [MeasureTheory.integral_const_mul,MeasureTheory.integral_div]
       rfl
     · intro r _
-      exact Response.SAT.compact_int (continuous_const.mul ((continuous_subtype_val.pow _).div_const _))
+      exact Response.SAT.compact_int (continuous_diluted_term j k r)
   · intro k _
-    apply Response.SAT.compact_int
-    exact continuous_const.mul (continuous_finsetSum _ (fun r _ =>
-      continuous_const.mul ((continuous_subtype_val.pow _).div_const _)))
+    exact Response.SAT.compact_int (continuous_const.mul (continuous_diluted_sum j k))
 
 theorem dilutedCumulative_expectation (ρ : Law) (j m : ℕ) {q : ℝ} (hq : 0<q) (hq₁ : q≤1) :
     ∑ k ∈ range (m+1), cumulativeCoeff j*q^3*((j+3+k).choose k:ℝ)*(1-q)^k *
@@ -89,15 +99,13 @@ theorem dilutedCumulative_expectation (ρ : Law) (j m : ℕ) {q : ℝ} (hq : 0<q
   rw [← dilutedMomentPolynomial_integral]
   have hP : Continuous (fun v : UnitInterval => dilutedMomentPolynomial j m q v.val) := by
     unfold dilutedMomentPolynomial
-    exact continuous_finsetSum _ (fun k _ => continuous_const.mul (continuous_finsetSum _ (fun r _ =>
-      continuous_const.mul ((continuous_subtype_val.pow _).div_const _))))
+    exact continuous_finsetSum (range (m+1)) (fun k _ =>
+      continuous_const.mul (continuous_diluted_sum j k))
   have hw : Continuous (fun v : UnitInterval => warp q v.val) := by
-    unfold warp
-    refine continuous_subtype_val.div ?_ ?_
-    · unfold warpDenom
+    have hD : Continuous (fun v : UnitInterval => warpDenom q v.val) := by
+      unfold warpDenom
       fun_prop
-    · intro x
-      exact (warpDenom_pos hq x.property.1 x.property.2).ne'
+    exact continuous_subtypeVal.div hD (fun x => (warpDenom_pos hq x.property.1 x.property.2).ne')
   have hc : Continuous (cumulativeCompl j) := by unfold cumulativeCompl; fun_prop
   exact integral_mono (Response.SAT.compact_int hP) (Response.SAT.compact_int (hc.comp hw))
     (fun v => dilutedMomentPolynomial_le j m hq hq₁ v.property)

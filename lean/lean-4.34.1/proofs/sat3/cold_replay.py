@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Cold whole-threshold replay from an already frozen final export index."""
 import argparse
+from collections import defaultdict
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import csv
+import heapq
 import json
 import os
 from pathlib import Path
@@ -10,13 +14,32 @@ import subprocess
 import sys
 from verify_export import ROOT, source_roots, die
 
-TOOLCHAIN_COMMIT = "5045d0056413266e57c625dcd7c365b10e377c52"
-MATHLIB_COMMIT = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+TOOLCHAIN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
+MATHLIB_COMMIT = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 STD_AXIOMS = {"propext","Classical.choice","Quot.sound"}
 THRESHOLD = "SATReverseThresholdActual"
 PROBES = {"iidProperClauses","distinctSignedClauses","numericEnclosure",
           "strict_threshold_actual","proper_floor_actual"}
 THRESHOLD_PROBES = {"threshold_enclosure","strict_threshold_actual","proper_floor_actual","count_threshold_actual"}
+
+def audit_axiom_reports(output, wanted):
+    # Lean 4.37.1 can wrap a long axiom list across several lines.
+    report = re.compile(
+        r"^'(?P<name>[^\n]+)' "
+        r"(?:depends on axioms:[ \t]*\[(?P<axioms>[^\[\]]*)\]|does not depend on any axioms)[ \t]*$",
+        re.MULTILINE,
+    )
+    got = set()
+    for match in report.finditer(output):
+        name = match["name"].split(".")[-1]
+        allowed = {part.strip() for part in (match["axioms"] or "").split(",") if part.strip()}
+        if name not in wanted or name in got or not allowed <= STD_AXIOMS:
+            die("unexpected axiom report: " + match[0])
+        got.add(name)
+    if got != wanted:
+        die("missing or unexpected axiom probes: " + str(got))
+    return len(got)
+
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
@@ -26,7 +49,10 @@ def main():
     ap.add_argument("fresh_objects",type=Path)
     ap.add_argument("--lean",type=Path,required=True)
     ap.add_argument("--generated",type=Path)
+    ap.add_argument("--jobs",type=int,default=1,help="maximum simultaneous Lean processes (default: 1)")
     a=ap.parse_args()
+    if a.jobs < 1:
+        ap.error("--jobs must be positive")
     src,lib,obj,lean=map(Path.resolve,(a.source,a.mathlib,a.fresh_objects,a.lean))
     argv=[sys.executable,str(Path(__file__).with_name("verify_export.py")),str(src),"--index",str(a.index)]
     if a.generated is not None:
@@ -86,8 +112,9 @@ def main():
     for k in ("LEAN_PATH","LEAN_SRC_PATH","LEAN_SYSROOT","LEAN_ABORT_ON_PANIC"):
         env.pop(k,None)
     env["LEAN_PATH"]=os.pathsep.join(map(str,[obj,*lp]))
-    nprobes = 0
-    for rank,m in enumerate(info["topological"],1):
+    # A recoverable Lean panic must not qualify as a strict release pass.
+    env["LEAN_ABORT_ON_PANIC"]="1"
+    def build(m):
         f=Path(info["modules"][m]["file"])
         out=(obj/f).with_suffix(".olean")
         out.parent.mkdir(parents=True,exist_ok=True)
@@ -95,32 +122,78 @@ def main():
         implicit = "true" if lane[m] == "A" else "false"
         command=[str(lean),"-j1","-DwarningAsError=true","-DautoImplicit="+implicit,
                  "--root="+str(source_root),"-o",str(out),str(source_root/f)]
-        print(rank,m,flush=True)
         wanted = PROBES if m == ROOT else THRESHOLD_PROBES if m == THRESHOLD else None
         if wanted is None:
             subprocess.run(command,cwd=obj,env=env,check=True)
+            return 0
         else:
-            last=subprocess.check_output(command,cwd=obj,env=env,text=True,stderr=subprocess.STDOUT)
-            print(last,end="")
-            got=set()
-            for line in last.splitlines():
-                match=re.fullmatch(r"'(.+)' depends on axioms: \[(.*?)\]",line.strip())
-                if match:
-                    what=match.group(1).split(".")[-1]
-                    allowed={x.strip() for x in match.group(2).split(",") if x.strip()}
-                    if what not in wanted or not allowed<=STD_AXIOMS or what in got:
-                        die("unexpected axiom report: "+line)
-                    got.add(what)
-                else:
-                    match=re.fullmatch(r"'(.+)' does not depend on any axioms",line.strip())
-                    if match:
-                        what=match.group(1).split(".")[-1]
-                        if what not in wanted or what in got:
-                            die("unexpected axiom report: "+line)
-                        got.add(what)
-            if got!=wanted:
-                die("missing or unexpected axiom probes: "+str(got))
-            nprobes += len(got)
+            result=subprocess.run(command,cwd=obj,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            last=result.stdout
+            print(last,end="",flush=True)
+            result.check_returncode()
+            return audit_axiom_reports(last, wanted)
+
+    def parallel():
+        ranks = {m: i for i, m in enumerate(info["topological"], 1)}
+        remaining = {}
+        children = defaultdict(list)
+        for m in ranks:
+            local = [n for n in info["modules"][m]["imports"] if n in ranks]
+            remaining[m] = len(local)
+            for n in local:
+                children[n].append(m)
+        # The historical report is only a scheduling hint. Every object still
+        # rebuilds strictly from the pinned source, regardless of task order.
+        timings = Path(__file__).with_name("checks") / "windows-2026-12-15" / "verified.tsv"
+        cost = {}
+        if timings.is_file():
+            with timings.open(encoding="utf-8", newline="") as report:
+                cost = {row["module"]: float(row["seconds"])
+                        for row in csv.DictReader(report, delimiter="\t")}
+        # Long kernel computations have highly variable memory use. This
+        # heuristic affects scheduling only; every proof still replays.
+        known_heavy = {"Response.SATModel.CertifiedTable", "Response.SATModel.Blocks",
+                       "Response.SATModel.Room72"}
+        def heavy(m):
+            return m in known_heavy or cost.get(m, 0.0) >= 70.0
+        critical = {}
+        for m in reversed(ranks):
+            critical[m] = cost.get(m, 1.0) + max((critical[n] for n in children[m]), default=0.0)
+        ready = [(-critical[m], rank, m) for m, rank in ranks.items() if not remaining[m]]
+        heapq.heapify(ready)
+        nprobes = built = 0
+        active = {}
+        with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            while ready or active:
+                while ready and len(active) < a.jobs:
+                    if any(heavy(m) for m in active.values()) or (active and heavy(ready[0][2])):
+                        break
+                    _, rank, m = heapq.heappop(ready)
+                    print(rank, m, flush=True)
+                    active[pool.submit(build, m)] = m
+                completed, _ = wait(active, return_when=FIRST_COMPLETED)
+                for job in completed:
+                    m = active.pop(job)
+                    # Raise failures before freeing any of the failed module’s dependants.
+                    nprobes += job.result()
+                    built += 1
+                    for n in children[m]:
+                        remaining[n] -= 1
+                        if not remaining[n]:
+                            heapq.heappush(ready, (-critical[n], ranks[n], n))
+        if built != len(ranks):
+            die("not every project module was built")
+        return nprobes
+
+    if a.jobs == 1:
+        nprobes = 0
+        for rank, m in enumerate(info["topological"], 1):
+            print(rank, m, flush=True)
+            nprobes += build(m)
+    else:
+        nprobes = parallel()
+    if nprobes != len(PROBES) + len(THRESHOLD_PROBES):
+        die("wrong final axiom-probe count")
     print("COLD LEAN PASS:",len(info["topological"]),"fresh modules;",nprobes,"axiom probes")
 
 if __name__=="__main__":

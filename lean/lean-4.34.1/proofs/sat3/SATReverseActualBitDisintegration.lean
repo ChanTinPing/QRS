@@ -68,7 +68,7 @@ theorem bareMarked_selected {μ : Measure B} [IsProbabilityMeasure μ]
   have hi : Integrable g ρ := (integrable_const (1:ℝ)).mono' hm.aestronglyMeasurable
     (.of_forall fun w=>by rw [Real.norm_of_nonneg (h0 w)]; exact (bitMass_mem (hY w) b).2)
   have hm' : (μ ⊗ₘ κ) E=ν S*ENNReal.ofReal (reverseBitMean ρ y b) := by
-    rw [← hmass,hmap,Measure.smul_apply,smul_eq_mul]
+    rw [← hmass,hmap,_root_.smul_apply,smul_eq_mul]
     exact congrArg (fun v=>ν S*v) (positiveTilt_mass hi h0)
   have hp : 0<reverseBitMean ρ y b := by
     by_contra h

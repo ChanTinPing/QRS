@@ -29,7 +29,7 @@ theorem shortClauseWordRate_zero (C : Measure (CountedReport X))
     apply le_antisymm _ zero_le
     rw [← hBad]
     exact measure_mono (Set.singleton_subset_iff.mpr hw)
-  have heq := comap_subtype_coe_apply (boundedWordSet_measurable (X := X) 3) C
+  have heq := comap_subtypeVal_apply (boundedWordSet_measurable (X := X) 3) C
     ({w} : Set (BoundedWord X 3))
   change (boundedWordLaw C 3) {w} = C ((Subtype.val : BoundedWord X 3 → CountedReport X) '' {w}) at heq
   unfold boundedWordFrequency Measure.real

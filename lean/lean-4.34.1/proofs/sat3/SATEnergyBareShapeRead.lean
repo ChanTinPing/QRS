@@ -45,7 +45,12 @@ theorem countedReport_singleton {X : Type} [MeasurableSpace X] [MeasurableSingle
         simp [eqtest]
       change Measurable (eqtest ∘ (Sigma.mk (β:=fun n : ℕ => Fin n → X) k))
       rw [hE]
-      exact Measurable.ite (measurableSet_singleton r) measurable_const measurable_const
+      have hS : MeasurableSet {s : Fin k → X | s = r} := measurableSet_singleton r
+      have hb : Measurable (fun s : Fin k → X => if s = r then true else false) :=
+        Measurable.ite hS measurable_const measurable_const
+      convert hb using 1
+      funext s
+      by_cases h : s = r <;> simp [h]
     · have hE : eqtest ∘ (Sigma.mk (β:=fun n : ℕ => Fin n → X) j) = fun _ => false := by
         funext s
         have hn : (⟨j,s⟩ : CountedReport X) ≠ ⟨k,r⟩ := fun e => h (congrArg Sigma.fst e)
@@ -104,7 +109,7 @@ abbrev CoherentHalf := {p : WholeHalf // windowCoherent p}
 def coherentBareRead (d : ℕ) (p : CoherentHalf) : BareShape d := readBareShape d (p.val d)
 
 theorem coherentBareRead_measurable (d : ℕ) : Measurable (coherentBareRead d) :=
-  (readBareShape_measurable d).comp ((measurable_pi_apply d).comp measurable_subtype_coe)
+  (readBareShape_measurable d).comp ((measurable_pi_apply d).comp measurable_subtypeVal)
 
 theorem coherentBareRead_step (d : ℕ) (p : CoherentHalf) :
     coherentBareRead d p = dropBareShape d (coherentBareRead (d+1) p) := by

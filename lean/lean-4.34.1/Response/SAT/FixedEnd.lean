@@ -96,7 +96,7 @@ theorem bit_pair {f : UnitInterval → UnitInterval → UnitInterval}
     (hb : ∀ᵐ p ∂coupled μ ν, bit (applyVal f (after p))) :
     (∫ p, logCost (applyVal f (after p)/applyVal f (before p)) ∂coupled μ ν) =
     ∫ p, -log (applyVal f p) ∂independent ρ σ := by
-  have hh : Measurable (applyVal f) := (continuous_subtype_val.comp hf).measurable
+  have hh : Measurable (applyVal f) := (continuous_subtypeVal.comp hf).measurable
   have he := projection hm hn hf ha ((hh.log.neg).div hh)
   apply Eq.trans _ (he.trans _)
   · apply integral_congr_ae
@@ -136,7 +136,7 @@ theorem edge_full (ρ : Law) :
       (ρ.toMeasure.prod (independent ρ ρ)).map (Prod.map id (Function.uncurry mult)) := by
     rw [← Measure.map_prod_map _ _ measurable_id mult_cont.measurable,Measure.map_id]
     rfl
-  have hf : Measurable (applyVal avoid) := (continuous_subtype_val.comp avoid_cont).measurable
+  have hf : Measurable (applyVal avoid) := (continuous_subtypeVal.comp avoid_cont).measurable
   have hg : Measurable (fun p => logCost (applyVal avoid (after p)/applyVal avoid (before p))) :=
     continuous_mul_log.measurable.comp ((hf.comp (by unfold after; fun_prop)).div
       (hf.comp (by unfold before; fun_prop)))

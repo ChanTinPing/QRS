@@ -15,7 +15,7 @@ def normLaw {A : Type*} [MeasurableSpace A] (μ : Measure A) : Measure A :=
 theorem normLaw_smul {A : Type*} [MeasurableSpace A] (μ : Measure A) {c : ℝ≥0∞}
     (h0 : c≠0) (hF : c≠∞) : normLaw (c • μ)=normLaw μ := by
   unfold normLaw
-  rw [Measure.smul_apply,smul_eq_mul,ENNReal.mul_inv,smul_smul]
+  rw [_root_.smul_apply,smul_eq_mul,ENNReal.mul_inv,smul_smul]
   · rw [show c⁻¹*(μ Set.univ)⁻¹*c = (μ Set.univ)⁻¹*(c⁻¹*c) by ac_rfl,
       ENNReal.inv_mul_cancel h0 hF,mul_one]
   · exact Or.inl h0

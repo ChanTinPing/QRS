@@ -16,13 +16,13 @@ variable {I X Y : Type} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClas
 def law (p : Probe.Law X) : ProbabilityMeasure X :=
   ⟨∑ x, (ENNReal.ofReal (p.w x)) • Measure.dirac x,by
     refine ⟨?_⟩
-    simp only [Measure.finsetSum_apply, Measure.smul_apply,
+    simp only [_root_.sum_apply, _root_.smul_apply,
       Measure.dirac_apply_of_mem (Set.mem_univ _),smul_eq_mul,mul_one]
     rw [← ENNReal.ofReal_sum_of_nonneg (fun x _ => p.nonneg x),p.total,ENNReal.ofReal_one]⟩
 
 theorem one (p : Probe.Law X) (x : X) : (law p : Measure X).real {x} = p.w x := by
   rw [measureReal_def]
-  simp [law,Measure.finsetSum_apply,Measure.smul_apply,Pi.single_apply,
+  simp [law,_root_.smul_apply,Pi.single_apply,
     ENNReal.toReal_ofReal (p.nonneg x)]
 
 theorem single (p : Probe.Law X) (u : X → Y) (f : Y → ℝ) (hf : Measurable f) :

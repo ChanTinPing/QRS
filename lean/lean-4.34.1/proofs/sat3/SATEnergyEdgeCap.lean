@@ -59,7 +59,7 @@ theorem protected_le (b : Guess d) (ε : ℝ) (he : 0 < ε) :
   have hfin := (hT.trans_lt ENNReal.ofReal_lt_top).ne
   have hg := (ENNReal.summable_toReal hfin).hasSum
   have hc := hasSum_le (fun j => by simp only [Pi.add_apply,Pi.sub_apply,sub_neg_eq_add]; exact offer_single b ε he j) hk hg
-  rw [← ENNReal.tsum_toReal_eq (fun i => ENNReal.ne_top_of_tsum_ne_top hfin i)] at hc
+  rw [← ENNReal.tsum_toReal_eq (fun i => (_root_.ne_top_of_tsum_ne_top (α := ENNReal)) hfin i)] at hc
   have hn := hc.trans (ENNReal.toReal_mono ENNReal.ofReal_ne_top hT)
   rw [ENNReal.toReal_ofReal (by positivity : 0 ≤ 1+4*ε)] at hn
   rw [integral_add' ((paid_hidden d).sub hi) (integrable_const _), integral_sub' (paid_hidden d) hi,

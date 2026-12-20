@@ -34,7 +34,7 @@ theorem literal_variable_likelihood (n : ℕ) (a : VariableLabel n)
     filter_upwards [halfFullKernel_root_mass,wholeBareLaw_sameRootField] with p hp hr
     unfold cutRead f
     rw [hr n,rawHalf_given_bit p hp a.2]
-  have hM : Measurable (cutRead n) := measurable_subtype_coe.comp (windowField_meas n)
+  have hM : Measurable (cutRead n) := measurable_subtypeVal.comp (windowField_meas n)
   have hL : (wholeBareLaw ⊗ₘ halfFullKernel) ((f ⁻¹' S) ×ˢ (variableBitEvent a.2))≠0 := by
     rw [← he]
     exact ha

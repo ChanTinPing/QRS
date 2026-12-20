@@ -11,8 +11,10 @@ theorem charge_Jensen {X : Type} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (f : X → ℕ → ℕ → ℝ) (hc : ∀ s t, Continuous (fun z => f z s t)) (n : ℕ) :
     charge n (fun s t => ∫ z, f z s t ∂μ) ≤ ∫ z, charge n (f z) ∂μ := by
-  have ht (i j : ℕ) : Integrable (fun z => coeff i * (f z (i+2) j)^2) μ :=
-    compact_int (continuous_const.mul ((hc _ _).pow _))
+  have ht (i j : ℕ) : Integrable (fun z => coeff i * (f z (i+2) j)^2) μ := by
+    have hp : Continuous (fun z : X => (f z (i+2) j)^2) := (hc (i+2) j).pow 2
+    have hC : Continuous (fun _ : X => coeff i) := continuous_const
+    exact compact_int (hC.mul hp)
   unfold charge
   rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => ht i j))]
   apply sum_le_sum

@@ -106,7 +106,7 @@ theorem tailPower_price (x : ℝ) (t : ℕ) (hx : 0≤x) (hx' : x≤1) :
   have hX : 0≤1-x := sub_nonneg.2 hx'
   have hP : x≤Real.exp (x-1) := by linarith only [Real.add_one_le_exp (x-1)]
   have hp := pow_le_pow_left₀ hx hP (t+1)
-  rw [← Real.exp_nat_mul] at hp
+  rw [← Real.exp_natCast_mul] at hp
   have hE : Real.exp (((t+1:ℕ):ℝ)*(x-1))=Real.exp (-(T*(1-x))) := by
     push_cast
     congr 1

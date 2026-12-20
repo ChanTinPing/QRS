@@ -76,7 +76,7 @@ def portableAlgebra (J : Type) : Subalgebra ℝ C(CompactPosterior J,ℝ) where
 
 def coordTest (j : J) : C(CompactPosterior J,ℝ) :=
   ⟨fun q => (q.val j : ℝ),
-   continuous_subtype_val.comp ((continuous_apply j).comp continuous_subtype_val)⟩
+   continuous_subtypeVal.comp ((continuous_apply j).comp continuous_subtypeVal)⟩
 
 theorem portable_coordinate (j : J) : Portable (coordTest j) := by
   refine ⟨1,one_pos,fun A _ u => ?_⟩

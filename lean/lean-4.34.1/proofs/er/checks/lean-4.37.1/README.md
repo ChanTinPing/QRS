@@ -8,3 +8,8 @@
 - Accepted result uses `LEAN_ABORT_ON_PANIC=1` in the resumed builds, and the raw execution output of the original prefix and both exact resumed builds was checked for runtime panic/fatal signatures. No such diagnostic was found.
 - For a wholly fresh verification, use the repository entry point from the pinned Lean project with pinned Mathlib objects: `LEAN_ABORT_ON_PANIC=1 python3 proofs/verify.py er -j 1`. The original inherited-warning list applies only to exact listed source bytes; the final audit is strict.
 - Raw final log SHA-256: `fbd6b07cf8d211a989a723881efa33bfd36b5580a6a3778afdc69c8c29d31cac`; attached sanitized log SHA-256: `511afdaf4d9917d2003d3dc0fbd866a33642664a09efce6803adcb5843d6d9d2` (workspace paths and trailing log whitespace normalized).
+
+The three public facades, `Response.ER`, `Response.ERLower` and
+`Response.ER.Overlap`, also passed a strict fresh import and axiom checks.
+The [425-module facade inventory](ER-FACADE-OBJECTS.tsv) records 64 new
+compiled objects and 361 exact objects reused from the formal proof.

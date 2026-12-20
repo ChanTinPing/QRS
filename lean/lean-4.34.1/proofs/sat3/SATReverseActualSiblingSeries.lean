@@ -49,7 +49,7 @@ theorem sibling_jointMasked_refresh_bill (ξ : Measure A) [IsProbabilityMeasure 
   have hN : IsProbabilityMeasure (ProbabilityTheory.cond η S) := cond_isProbabilityMeasure hOld
   let _ : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff hl.measurable.aemeasurable).mp
     (by rw [hl.map_eq]; exact hN)
-  have hY : Measurable (cutRead (k+d)) := measurable_subtype_coe.comp (windowField_meas _)
+  have hY : Measurable (cutRead (k+d)) := measurable_subtypeVal.comp (windowField_meas _)
   exact siblingRefreshBill_bound ξ hx hH h8 θ hz hZ hl hr hAC hY
     (fun z=>(windowField (k+d) z).property) b
 
@@ -71,7 +71,7 @@ theorem sibling_jointOldBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
     sibling_jointOldBill ξ x θ z k d s i j b ≤ reverseRefreshFactor ξ x * jointOldPrice k d s i j := by
   unfold sibling_jointOldBill jointOldPrice
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun lab=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun lab=>?_
   rw [mul_left_comm]
   by_cases hOld : (bareWindowLaw (k+d)).toMeasure (oldJointCell k d s lab)=0
   · rw [hOld,zero_mul]
@@ -114,7 +114,7 @@ theorem sibling_singleMasked_refresh_bill (ξ : Measure A) [IsProbabilityMeasure
   have hN : IsProbabilityMeasure (ProbabilityTheory.cond η S) := cond_isProbabilityMeasure hOld
   let _ : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff hl.measurable.aemeasurable).mp
     (by rw [hl.map_eq]; exact hN)
-  have hY : Measurable (cutRead (k+d)) := measurable_subtype_coe.comp (windowField_meas _)
+  have hY : Measurable (cutRead (k+d)) := measurable_subtypeVal.comp (windowField_meas _)
   exact siblingRefreshBill_bound ξ hx hH h8 θ hz hZ hl hr hAC hY
     (fun z=>(windowField (k+d) z).property) b
 
@@ -137,7 +137,7 @@ theorem sibling_singleOldBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
   unfold sibling_singleOldBill fixedRootScalar
   rw [← refresh_paid_to_scalar k d s i]
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun lab=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun lab=>?_
   rw [mul_left_comm]
   by_cases hOld : (bareWindowLaw (k+d)).toMeasure (oldJointCell k d s lab)=0
   · rw [hOld,zero_mul]
@@ -155,7 +155,7 @@ theorem sibling_actualSingleReadBill_bound (ξ : Measure A) [IsProbabilityMeasur
     sibling_actualSingleReadBill ξ x θ z k d b ≤ reverseRefreshFactor ξ x * actualPairedResample_byShape d := by
   unfold sibling_actualSingleReadBill actualPairedResample_byShape
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun s=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun s=>?_
   rw [Finset.mul_sum,Finset.mul_sum]
   exact Finset.sum_le_sum fun i _=>sibling_singleOldBill_bound ξ hx hH h8 θ hz hZ k d s i b
 
@@ -172,7 +172,7 @@ theorem sibling_actualJointReadBill_bound (ξ : Measure A) [IsProbabilityMeasure
   rw [← actualJointReadPrice_eq k d]
   unfold sibling_actualJointReadBill actualJointReadPrice
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun s=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun s=>?_
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun a _=>sibling_jointOldBill_bound ξ hx hH h8 θ hz hZ k (d+1) s _ _ ?_ b
   exact (oddLeafPair d s).injective.ne (by simp)
@@ -193,8 +193,8 @@ theorem sibling_variableReverseSeries_bound (ξ : Measure A) [IsProbabilityMeasu
       (∑' d,sibling_actualJointReadBill ξ x θ z (l d) d b) ≤ reverseRefreshFactor ξ x * variableReverseTotal := by
     unfold variableReverseTotal
     rw [mul_add,← ENNReal.tsum_mul_left,← ENNReal.tsum_mul_left]
-    exact add_le_add (ENNReal.tsum_le_tsum fun d=>sibling_actualSingleReadBill_bound ξ hx hH h8 θ hz hZ (k d) d b)
-      (ENNReal.tsum_le_tsum fun d=>sibling_actualJointReadBill_bound ξ hx hH h8 θ hz hZ (l d) d b)
+    exact add_le_add ((_root_.tsum_le_tsum (α := ENNReal)) fun d=>sibling_actualSingleReadBill_bound ξ hx hH h8 θ hz hZ (k d) d b)
+      ((_root_.tsum_le_tsum (α := ENNReal)) fun d=>sibling_actualJointReadBill_bound ξ hx hH h8 θ hz hZ (l d) d b)
   unfold sibling_variableReverseSeries
   rw [Fintype.sum_bool,two_mul,mul_add]
   exact add_le_add (h true) (h false)

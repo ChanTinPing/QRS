@@ -17,19 +17,19 @@ theorem grouped (d : ℕ) (s : Bool)
       g p.1.1 (publicSigns s p.1) p.2 p.1.2) =
       ∑' n : ℕ,∑' i : Fin n,∑' signs : Fin n→Bool,∑' w : Fin n→SignedLiteralEdgeReport d,
         wordRate d s ⟨n,signs⟩ w * g n signs i w := by
-  rw [← (wordPortEquiv (SignedLiteralEdgeReport d)).tsum_eq,ENNReal.tsum_sigma']
+  rw [← (wordPortEquiv (SignedLiteralEdgeReport d)).tsum_eq,(_root_.tsum_sigma' (α := ENNReal))]
   change (∑' w : CountedReport (SignedLiteralEdgeReport d),∑' i : Fin w.1,
     (nativeLiteralWordSides d).law s {w} * g w.1 (publicSigns s w) i w.2) = _
-  rw [ENNReal.tsum_sigma']
+  rw [(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro n
   change (∑' w : Fin n→SignedLiteralEdgeReport d,∑' i : Fin n,
     (nativeLiteralWordSides d).law s {⟨n,w⟩} * g n (publicSigns s ⟨n,w⟩) i w) = _
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   apply tsum_congr
   intro i
   symm
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   apply tsum_congr
   intro w
   rw [tsum_eq_single (publicSigns s ⟨n,w⟩)]
@@ -58,8 +58,14 @@ theorem mark_read (Γ : SignedReports d) (s : Bool) (f : PortReader d)
       ∑' p : RPort d,(nativeLiteralWordSides d).law s {p.1} *
         k p.1.1 (publicSigns s p.1) p.2 p.1.2 := by
     rw [grouped d s g,grouped d s k]
-    exact tsum_congr fun n=>tsum_congr fun i=>tsum_congr fun signs=>
-      h n signs i j ((hm n signs i) hE)
+    apply tsum_congr
+    intro n
+    apply tsum_congr
+    intro i
+    apply tsum_congr
+    intro signs
+    have hT : MeasurableSet (f n signs i ⁻¹' E) := hE.preimage (hm n signs i)
+    exact @h n signs i j (f n signs i ⁻¹' E) hT
   refine Eq.trans ?_ (H.trans ?_)
   · apply tsum_congr
     intro p

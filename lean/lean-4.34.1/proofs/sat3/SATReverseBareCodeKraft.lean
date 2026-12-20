@@ -34,14 +34,14 @@ theorem binaryReference_prod (n : ℕ) {X : Type*}
   let : IsProbabilityMeasure μ := ⟨by
     unfold μ
     rw [Measure.sum_apply _ MeasurableSet.univ]
-    simpa only [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (Set.mem_univ _),mul_one]
+    simpa only [_root_.smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (Set.mem_univ _),mul_one]
       using hq⟩
   have h1 (x : X) : μ {x}=q x := Measure.sum_smul_dirac_singleton
   let ν := Measure.pi (fun _ : Fin n => μ)
   have hν : (∑' f : Fin n→X,ν {f})=1 := by
     have hD := congrArg (fun (m : Measure (Fin n→X))=>m Set.univ) (Measure.sum_smul_dirac ν)
     rw [Measure.sum_apply _ MeasurableSet.univ] at hD
-    simpa only [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (Set.mem_univ _),mul_one,measure_univ]
+    simpa only [_root_.smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (Set.mem_univ _),mul_one,measure_univ]
       using hD
   have he (f : Fin n→X) : ν {f}=∏ i,q (f i) := by
     unfold ν
@@ -62,7 +62,7 @@ theorem armCodeReference_mass {X : Type} [MeasurableSpace X] [Countable X] [Meas
     calc _ = (1/2:ℝ≥0∞)^k * (1/2) * (∑' f : Fin k→X,∏ i,(1/2:ℝ≥0∞)^(L (f i))) := by
               rw [ENNReal.tsum_mul_left]
          _ = _ := by rw [ht,mul_one]
-  rw [ENNReal.tsum_sigma' (fun a : CountedReport X => referenceBinaryLength (armCodeLength L a))]
+  rw [(_root_.tsum_sigma' (α := ENNReal)) (fun a : CountedReport X => referenceBinaryLength (armCodeLength L a))]
   simp_rw [hB]
   rw [ENNReal.tsum_geometric_add_one]
   norm_num
@@ -73,7 +73,7 @@ theorem productCodeReference_mass {X Y : Type*} (l : X→ℕ) (m : Y→ℕ)
     (hM : (∑' y,referenceBinaryLength (m y))=1) :
     (∑' p : X×Y,referenceBinaryLength (l p.1 + m p.2))=1 := by
   simp_rw [binaryReference_add]
-  rw [ENNReal.tsum_prod']
+  rw [(_root_.tsum_prod' (α := ENNReal))]
   simp_rw [ENNReal.tsum_mul_left,hM,mul_one]
   exact hL
 

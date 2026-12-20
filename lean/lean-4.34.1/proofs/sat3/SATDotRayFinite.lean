@@ -462,6 +462,10 @@ theorem each (m n : ℕ) (x y : ℕ → ℕ → ℝ) :
 
 variable {S T Y price : ℝ} {D m n : ℕ} {x y z : ℕ → ℕ → ℝ}
 
+section
+attribute [local irreducible] Finset.sum energy Tail charge r Arms.w Arms.v
+set_option maxRecDepth 12000
+
 theorem avg (ht : Tail x D) (hx : 0 ≤ S) (hy : 0 ≤ Y) (ex : energy m n x ≤ S^2)
     (ey : energy m n y ≤ Y^2) (hp : ∑ i, Arms.w i * r (Arms.v i) ^ (D+2) < price) :
     |charge m n x y| ≤ Y*S*price := by
@@ -483,9 +487,26 @@ theorem on_slits (hs : Tail x 96) (ht : Tail z 26)
   have he : charge m n (fun a b => x a b + z a b) y = charge m n x y + charge m n z y := by
     simp only [charge,mul_add,sum_add_distrib,add_div]
   rw [he]
-  have hs' := avg hs hS (add_nonneg hS hT) es ey Arms.skew98
-  have ht' := avg ht hT (add_nonneg hS hT) et ey Arms.skew28
-  exact (abs_add_le _ _).trans ((add_le_add hs' ht').trans_eq (by ring))
+  have hY : 0 ≤ S+T := add_nonneg hS hT
+  have h98 : (∑ i : Arms.Idx, Arms.w i * r (Arms.v i) ^ (96+2)) < 0.008634 := by
+    rw [show 96+2=98 by decide]
+    unfold r
+    exact Arms.skew98
+  have h28 : (∑ i : Arms.Idx, Arms.w i * r (Arms.v i) ^ (26+2)) < 0.039045 := by
+    rw [show 26+2=28 by decide]
+    unfold r
+    exact Arms.skew28
+  have hs' : |charge m n x y| ≤ (S+T)*S*0.008634 :=
+    avg (D := 96) (price := 0.008634) hs hS hY es ey h98
+  have ht' : |charge m n z y| ≤ (S+T)*T*0.039045 :=
+    avg (D := 26) (price := 0.039045) ht hT hY et ey h28
+  have habs : |charge m n x y + charge m n z y| ≤ |charge m n x y| + |charge m n z y| :=
+    abs_add_le _ _
+  have halg : (S+T)*S*0.008634 + (S+T)*T*0.039045 =
+      (S+T)*(0.008634*S + 0.039045*T) := by ring
+  exact habs.trans ((add_le_add hs' ht').trans_eq halg)
+
+end
 
 #print axioms on_slits
 end Response.SATSign.Middle.NorthFinite.Atom.Flux

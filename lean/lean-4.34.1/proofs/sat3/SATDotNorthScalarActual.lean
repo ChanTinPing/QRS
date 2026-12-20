@@ -9,8 +9,10 @@ open Response.SATSign.Middle.NorthFinite
 open Response.SAT Response.SATSign.DotMoment
 open Response.SATModel.Boundary (prior rate)
 
+attribute [local irreducible] A Response.SATSign.Middle.NorthFinite.score
+
 theorem actual_windows : ∀ q ∈ rayBands, RayWindowNegative A q := by
-  apply Scalar.all_windows A_symmetric
+  refine Scalar.all_windows (A := A) A_symmetric ?_
   intro d hd
   simp only [allData,List.mem_cons,List.not_mem_nil,or_false] at hd
   rcases hd with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
@@ -28,7 +30,8 @@ theorem actual_middle_score {ν : ChannelLaw} (hc : Calibrated prior ν)
     (hu : mixed ν 2 0 ≤ 0.393) :
     score (fun i j => decodeZ rayY (A i j)) (fun _ => 0)
       rayWeight rayOld rayR rayErr (rayX ν) < 0 :=
-  ray_middle_negative hc hκ hl hu actual_windows (fun _ _ => le_rfl) le_rfl
+  ray_middle_negative (ν := ν) hc hκ hl hu (A := A) actual_windows
+    (K := fun i j => decodeZ rayY (A i j)) (fun _ _ => le_rfl) (c := rayErr) le_rfl
 
 #print axioms actual_windows
 #print axioms actual_middle_score

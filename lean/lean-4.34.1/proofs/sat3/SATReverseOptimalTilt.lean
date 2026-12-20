@@ -20,7 +20,7 @@ theorem readWeight_meas [Countable J] (w : J → ℝ≥0∞) :
 
 theorem readWeight_mono {w v : J → ℝ≥0∞} (h : ∀ j,v j ≤ w j) (q : CompactPosterior J) :
     readWeight v q ≤ readWeight w q :=
-  ENNReal.tsum_le_tsum fun j=>mul_le_mul_left (h j) _
+  (_root_.tsum_le_tsum (α := ENNReal)) fun j=>mul_le_mul_left (h j) _
 
 theorem readWeight_cap {w : J → ℝ≥0∞} {u : ℝ≥0∞} (h : ∀ j,w j ≤ u)
     (q : CompactPosterior J) : readWeight w q ≤ u := by
@@ -34,7 +34,7 @@ def ratio (x y : ℝ≥0∞) : UnitInterval :=
 theorem ratio_spec {x y : ℝ≥0∞} (h : y ≤ x) (hx : x ≠ ∞) :
     x * ENNReal.ofReal (ratio x y).val = y := by
   by_cases h₀ : x = 0
-  · rw [h₀,zero_mul,le_zero_iff.mp (h.trans_eq h₀)]
+  · rw [h₀,zero_mul,nonpos_iff_eq_zero.mp (h.trans_eq h₀)]
   have hy := ENNReal.div_ne_top ((lt_of_le_of_lt h (lt_top_iff_ne_top.mpr hx)).ne) h₀
   have hl : y/x ≤ 1 := (ENNReal.div_le_iff h₀ hx).mpr (h.trans_eq (one_mul x).symm)
   have hf := ENNReal.toReal_mono ENNReal.one_ne_top hl
@@ -56,7 +56,7 @@ theorem action_rate [Countable J] {w v : J → ℝ≥0∞} {u : ℝ≥0∞}
     rateMeasure (μ.withDensity (readWeight w ∘ f)) (action w v ∘ f) =
       μ.withDensity (readWeight v ∘ f) := by
   rw [rateMeasure,← withDensity_mul μ ((readWeight_meas w).comp hf)
-    (((action_meas w v).comp hf).subtype_val.ennreal_ofReal)]
+    (((action_meas w v).comp hf).subtypeVal.ennreal_ofReal)]
   exact congrArg _ (funext fun x=>ratio_spec (readWeight_mono hv (f x))
     (ne_top_of_le_ne_top hu (readWeight_cap hw (f x))))
 

@@ -45,7 +45,7 @@ theorem objective_screen (h : CountableFixed d Γ) (E : FullReader Γ)
     ∑ i : Fin 3,objective k (row Γ true (fun _=>false) i w) (row Γ true (fun _=>false) i v)
       (a ∘ E.F true 3 (fun _=>false) i) := by
   have hg (p : ℝ) : Measurable (fun q=>gain k p (a q).val) :=
-    (gain_cont k).measurable.comp (measurable_const.prodMk ha.subtype_val)
+    (gain_cont k).measurable.comp (measurable_const.prodMk ha.subtypeVal)
   have h₀ (q : Output d) := gain_bound k (p:=0) ⟨le_rfl,zero_le_one⟩ (a q).property
   have h₁ (q : Output d) := gain_bound k (p:=1) ⟨zero_le_one,le_rfl⟩ (a q).property
   have he (q : Output d) : |gain k 1 (a q).val-gain k 0 (a q).val| ≤ ((k:ℝ)+1)+((k:ℝ)+1) :=

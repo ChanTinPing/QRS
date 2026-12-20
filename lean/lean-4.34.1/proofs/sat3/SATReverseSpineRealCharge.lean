@@ -19,10 +19,10 @@ theorem physicalSlotCoeff_measurable :
   have hT (b : Bool) : Measurable (fun z : SpineEnv => continuousCoeff (physicalSignedSlot b z)) := by
     cases b
     · unfold physicalSignedSlot continuousCoeff slopePairAt positiveSign fieldU fieldV fieldC fieldW
-      dsimp only
+      simp only [Bool.false_eq_true, ite_false]
       fun_prop
     · unfold physicalSignedSlot continuousCoeff slopePairAt negativeSign fieldV fieldW
-      dsimp only
+      simp only [ite_true]
       fun_prop
   have he : (fun p : SpineSlot => continuousCoeff (physicalSignedSlot p.1 p.2)) =
       (fun p : SpineSlot => if p.1=true then
@@ -106,7 +106,7 @@ theorem realSpine_derivative_paid :
     refine ⟨hG.aestronglyMeasurable,?_⟩
     rw [hasFiniteIntegral_def]
     have he' : (fun p => ‖G p‖ₑ)=fun p => ENNReal.ofReal (G p) :=
-      funext fun p => Real.enorm_eq_ofReal (hG0 p)
+      funext fun p => Real.eNorm_eq_ofReal (hG0 p)
     rw [he']
     exact h0.trans_lt ENNReal.ofReal_lt_top
   have hb0 : 0≤(999/1000:ℝ)^n*twoEndFee η x :=

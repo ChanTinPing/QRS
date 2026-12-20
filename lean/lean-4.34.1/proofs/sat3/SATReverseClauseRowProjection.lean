@@ -14,7 +14,7 @@ theorem dead_size {n : ℕ} (hn : n ≠ 3) (r : Fin n → Letter d) :
     (nativeLiteralWordSides d).law true {⟨n,r⟩} = 0 := by
   let _ : MeasurableSingletonClass (CountedReport (Letter d)) := countedReport_singleton
   rw [nativeLiteralWordSides_apply_clause,actualClauseSignedWordLaw,
-    Measure.smul_apply,smul_eq_mul,Measure.map_apply (actualClauseSignedWord_measurable d)
+    _root_.smul_apply,smul_eq_mul,Measure.map_apply (actualClauseSignedWord_measurable d)
       (measurableSet_singleton _)]
   have he : actualClauseSignedWord d ⁻¹' ({⟨n,r⟩} : Set (CountedReport (Letter d))) = ∅ := by
     ext z
@@ -27,16 +27,16 @@ theorem clause_port_integral (d : ℕ) (g : SignalPort d → ℝ≥0∞) :
     (∫⁻ p,g p ∂wordAtDepth d true) =
       ∑' i : Fin 3,∑' r : Fin 3 → Letter d,
       g ⟨⟨3,r⟩,i⟩ * wordRate d true ⟨3,fun _=>false⟩ r := by
-  rw [lintegral_countable',← (wordPortEquiv (Letter d)).tsum_eq,ENNReal.tsum_sigma']
+  rw [lintegral_countable',← (wordPortEquiv (Letter d)).tsum_eq,(_root_.tsum_sigma' (α := ENNReal))]
   change (∑' r : CountedReport (Letter d),∑' i : Fin r.1,
     g ⟨r,i⟩ * atWordPortLaw ((nativeLiteralWordSides d).law true) {⟨r,i⟩}) = _
   simp only [atWordPort_singleton]
-  rw [ENNReal.tsum_sigma',tsum_eq_single 3]
-  · rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_eq_single 3]
+  · rw [(_root_.tsum_comm (α := ENNReal))]
     refine tsum_congr fun r=>tsum_congr fun i=>?_
     rw [wordRate,ite_eq_left (show publicSigns true (⟨3,r⟩ : CountedReport (Letter d)) = fun _=>false from rfl)]
   · intro n hn
-    exact ENNReal.tsum_eq_zero.mpr fun r=>ENNReal.tsum_eq_zero.mpr fun i=>by
+    exact (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr fun r=>(_root_.tsum_eq_zero_iff (α := ENNReal)).mpr fun i=>by
       rw [dead_size hn r,mul_zero]
 
 theorem screenSum_image (h : CountableFixed d Γ) (E : FullReader Γ)
@@ -51,7 +51,7 @@ theorem screenSum_image (h : CountableFixed d Γ) (E : FullReader Γ)
   refine tsum_congr fun r=>?_
   change w (r i) * ((tiltedInputs Γ true ⟨⟨3,r⟩,i⟩).map
     (E.F true 3 (fun _=>false) i)) T * _ = _
-  rw [Measure.map_apply (E.meas _ _ _ _) hT,Measure.smul_apply,smul_eq_mul]
+  rw [Measure.map_apply (E.meas _ _ _ _) hT,_root_.smul_apply,smul_eq_mul]
   ac_rfl
 
 #print axioms screenSum_image

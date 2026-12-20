@@ -59,7 +59,7 @@ theorem native_read_prob (pad : X d) : ∀ q, IsProbabilityMeasure (native d pad
     · exact (actualSignedWords_shared_socket d).symm
   let _ : IsFiniteMeasure (wordSocketLaw (nativeWords d s)) := by
     rw [h,actualVariableSigned_socket]
-    exact ⟨by rw [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
+    exact ⟨by rw [_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
       ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top⟩
   exact markContinuation_probability _ _
 
@@ -98,7 +98,7 @@ theorem native_root_ge (hφ : Measurable φ) (p : AtWordPort (X d)) :
     unfold cutActualClauseLaw actualClauseSignedWordLaw nativeRoot
     rw [Measure.map_apply (nativeMarked_meas d) (measurableSet_singleton _),
       Measure.map_apply (rawRead_meas (projectActualSymbol_measurable d hφ)) (measurableSet_singleton _),
-      Measure.smul_apply,smul_eq_mul,
+      _root_.smul_apply,smul_eq_mul,
       Measure.map_apply (actualClauseSignedWord_measurable d)
         ((rawRead_meas (projectActualSymbol_measurable d hφ)) (measurableSet_singleton _)),
       ENNReal.toReal_mul, ENNReal.toReal_ofReal Boundary.density_pos.le,

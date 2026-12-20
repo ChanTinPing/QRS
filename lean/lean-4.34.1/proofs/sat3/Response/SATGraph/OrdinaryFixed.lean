@@ -10,6 +10,9 @@ the prescribed number of holes. All hidden blocks and public tags
 retain their original distribution.
 -/
 
+-- Allow the fixed finite powers without Lean 4.37.1's exponent warning.
+set_option exponentiation.threshold 512
+
 open scoped Classical Topology
 open Finset Filter Real Response.ER Response.ER.Probe
 noncomputable section
@@ -20,11 +23,9 @@ open Bipartite
 
 variable {A X D : Type} [Fintype A] [Fintype X] [Fintype D] {b : ℕ} [NeZero b]
 
-set_option exponentiation.threshold 400 in
 theorem samples_fit (t : ℕ) : t^300 ≤ t^400*b := by
   rcases Nat.eq_zero_or_pos t with rfl|hp
-  · rw [zero_pow (by decide : 300 ≠ 0)]
-    exact Nat.zero_le _
+  · exact (zero_pow (by decide : 300 ≠ 0) : (0:ℕ)^300 = 0).le.trans (Nat.zero_le _)
   exact (Nat.pow_le_pow_right hp (by decide : 300 ≤ 400)).trans
     (Nat.le_mul_of_pos_right _ (NeZero.pos b))
 

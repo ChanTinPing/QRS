@@ -29,7 +29,7 @@ theorem positiveArmLayer_rebuild_absoluteContinuous (k : ℕ) :
     change c n*(∫⁻ x,f (starFromLayer n x) ∂positiveArmLayerLaw n)=_
     rw [← lintegral_map hf (starFromLayer_measurable n),
       show (∫⁻ x,f x ∂L n)=L n S from lintegral_indicator_one hS,
-      Measure.smul_apply,smul_eq_mul]
+      _root_.smul_apply,smul_eq_mul]
   intro S hz
   rw [he] at hz
   have hz' : c k * L k S=0 := le_antisymm ((Measure.le_sum (fun n=>c n • L n) k S).trans_eq hz) bot_le
@@ -46,12 +46,12 @@ theorem deletedInput_fromOrderedLayer_ae {P : WholeStar×WholeClauseHalf→Prop}
   have hSwap := (Measure.measurePreserving_swap (μ:=μ) (ν:=η.prod τ)).comp
     (measurePreserving_prodAssoc μ η τ)
   have hp : ∀ᵐ w ∂(η.prod τ).prod μ,P (starFromLayer n w.1,w.2) := by
-    have hQ : Measure.QuasiMeasurePreserving (Prod.map (starFromLayer n) id)
+    have hQ : QuasiMeasurePreserving (Prod.map (starFromLayer n) id)
         ((η.prod τ).prod μ) (wholeStarLaw.prod μ) := by
-      refine ⟨(starFromLayer_measurable n).prodMap measurable_id,?_⟩
+      refine ⟨((starFromLayer_measurable n).prodMap measurable_id).aemeasurable,?_⟩
       rw [← Measure.map_prod_map _ _ (starFromLayer_measurable n) measurable_id,Measure.map_id]
       exact (positiveArmLayer_rebuild_absoluteContinuous n).prod Measure.AbsolutelyContinuous.rfl
-    exact hQ.ae h
+    exact QuasiMeasurePreserving.ae hQ h
   exact hSwap.quasiMeasurePreserving.ae hp
 
 def appendedLayer (n : ℕ) (w : OldArmLayer n) (e : WholeClauseHalf) : OldArmLayer (n+1) :=

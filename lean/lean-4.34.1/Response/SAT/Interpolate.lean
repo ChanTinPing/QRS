@@ -27,7 +27,7 @@ theorem Hankel.fit [Fintype ι] (hh : Hankel H) (hn : 0 < n) :
     · simp [← h,zero_pow hj.ne']
     simp only [h.ne',ite_false]
     rw [← mul_assoc (j/(n:ℝ)) (n:ℝ),div_mul_cancel₀ _ hn'.ne',
-      exp_nat_mul,exp_log h]
+      exp_natCast_mul,exp_log h]
   refine ⟨p,?_,?_,fun j hj hj' a b => (he j hj a b).trans (hl j hj' a b).symm⟩
   · intro a
     have h := hl 0 hn a a

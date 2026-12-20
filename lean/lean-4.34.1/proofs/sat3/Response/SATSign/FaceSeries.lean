@@ -173,6 +173,7 @@ theorem initialCoeffOuter_sound {D v' : ℤ} {v : ℝ} (hD : 0<D) (hv : |v|≤1)
   rw [show (16:ℝ)/D=16*(1/(D:ℝ)) by ring]
   linarith only [hz,hf,hw,hE,hδ]
 
+set_option maxRecDepth 4096 in
 /-- Numerical envelope for the two initial rows used in the optional
 384-bit replay, with no Parseval or complex analytic hypotheses. -/
 theorem wideCoeffEntry_error (p' q' v' : ℤ) (inner : Bool)

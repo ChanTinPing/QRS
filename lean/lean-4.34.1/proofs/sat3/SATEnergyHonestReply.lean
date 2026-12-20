@@ -19,7 +19,7 @@ theorem live_prior {j : L d} : Live j ↔ 0 < portPrior j := by
   · exact fun h => ENNReal.toReal_pos h.edgeLaw (measure_ne_top _ _)
   · intro h
     change realSignedSocketIntensity d {j} ≠ 0
-    rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul]
+    rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (ENNReal.ofReal_pos.mpr Boundary.density_pos).ne')
       (fun hj => h.ne' (by rw [portPrior,Measure.real,hj,ENNReal.toReal_zero]))
 

@@ -11,7 +11,7 @@ noncomputable def pairMellin (ρ : Law) : ℝ → ℝ :=
   mellinDerivative (Response.SAT.pushScalar Response.SAT.mult_cont ρ ρ) 0
 
 theorem pairMellin_nat (ρ : Law) (h : ℕ) : pairMellin ρ (h:ℝ) = (lawMoment ρ h)^2 := by
-  have hc : Continuous (fun x : UnitInterval => x.val^h) := continuous_subtype_val.pow _
+  have hc : Continuous (fun x : UnitInterval => x.val^h) := continuous_subtypeVal.pow _
   unfold pairMellin mellinDerivative lawMoment
   simp only [mellinKernel,pow_zero,mul_one,Real.rpow_natCast]
   have hm : (Response.SAT.pushScalar Response.SAT.mult_cont ρ ρ).toMeasure =
@@ -28,9 +28,9 @@ theorem iterate_deriv_mellin_differentiableOn (ρ : Law) (k : ℕ) :
     DifferentiableOn ℝ ((deriv^[k]) (mellinDerivative ρ 0)) (Ioi 0) := by
   intro s hs
   have he : ((deriv^[k]) (mellinDerivative ρ 0)) =ᶠ[nhds s] mellinDerivative ρ k := by
-    filter_upwards [Ioi_mem_nhds hs] with y hy
+    filter_upwards [Ioi_mem_nhds (mem_Ioi.mp hs)] with y hy
     exact iterate_deriv_mellin ρ k hy
-  exact (he.hasDerivAt_iff.mpr (mellin_step ρ k hs)).differentiableAt.differentiableWithinAt
+  exact (he.hasDerivAt_iff.mpr (mellin_step ρ k (mem_Ioi.mp hs))).differentiableAt.differentiableWithinAt
 
 theorem mellinDerivative_zero_nonneg (ρ : Law) (b : ℝ) : 0 ≤ mellinDerivative ρ 0 b := by
   apply integral_nonneg

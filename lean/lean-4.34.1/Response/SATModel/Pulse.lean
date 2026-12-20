@@ -35,7 +35,7 @@ theorem mult_moment (P Q : Law) (j : ℕ) :
     moment (pushScalar SAT.mult_cont P Q) j = moment P j * moment Q j := by
   have hm : (pushScalar SAT.mult_cont P Q).toMeasure =
       (independent P Q).map (Function.uncurry SAT.mult) := rfl
-  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   unfold moment
   rw [hm, integral_map SAT.mult_cont.measurable.aemeasurable
     hc.aestronglyMeasurable]
@@ -53,7 +53,7 @@ variable {d d' : ℝ} {P : Law}
 
 theorem arm_moment (hd : 0 ≤ d) (P : Law) (j : ℕ) :
     moment (arm d P) j = exp (d * (moment P j - 1)) := by
-  have hs := SAT.poisson_sum d (word P) (SAT.compact_int (continuous_subtype_val.pow j))
+  have hs := SAT.poisson_sum d (word P) (SAT.compact_int (continuous_subtypeVal.pow j))
   simp only [max_eq_left hd] at hs
   apply hs.unique
   have ht := (NormedSpace.expSeries_div_hasSum_exp (d * moment P j)).mul_left (exp (-d))
@@ -76,7 +76,7 @@ theorem positive_product {Q : Law} (hp : ∀ᵐ z ∂P.toMeasure, 0 < z.val)
   have hm : (pushScalar SAT.mult_cont P Q).toMeasure =
       (independent P Q).map (Function.uncurry SAT.mult) := rfl
   rw [hm, ae_map_iff SAT.mult_cont.measurable.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)]
+    (measurableSet_lt measurable_const measurable_subtypeVal)]
   unfold independent
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae hp,
     Measure.quasiMeasurePreserving_snd.ae hq] with u h1 h2
@@ -158,7 +158,7 @@ theorem prior_cut {ι : Type} [Fintype ι] {c : ι → ℝ} {x : ι → Input}
       ∑ k ∈ range (j+1), (-1)^k * (j.choose k : ℝ) * (moment P k)^2 := by
     have hm : (warning P).toMeasure =
         (independent P P).map (Function.uncurry SAT.avoid) := rfl
-    have hh : Continuous (fun z : UnitInterval => z.val^j) := continuous_subtype_val.pow _
+    have hh : Continuous (fun z : UnitInterval => z.val^j) := continuous_subtypeVal.pow _
     rw [moment,hm,integral_map SAT.avoid_cont.measurable.aemeasurable hh.aestronglyMeasurable]
     exact SATSign.pairMoment_formula P j
   have hz : moment P 0 = 1 := by simp [moment]

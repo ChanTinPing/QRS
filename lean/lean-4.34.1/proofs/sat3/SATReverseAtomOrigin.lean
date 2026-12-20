@@ -49,7 +49,7 @@ theorem positiveField_range (x : UnitInterval) : positiveField x ∈ Set.Icc 0 1
   unfold positiveField; split <;> norm_num
 
 theorem positiveField_measurable : Measurable positiveField :=
-  Measurable.ite (measurableSet_lt measurable_const measurable_subtype_coe) measurable_const measurable_const
+  Measurable.ite (measurableSet_lt measurable_const measurable_subtypeVal) measurable_const measurable_const
 
 theorem noFertile_range (p : Response.SAT.Input) : noFertile p ∈ Set.Icc 0 1 := by
   unfold noFertile positiveField
@@ -60,7 +60,7 @@ theorem noFertile_measurable : Measurable noFertile :=
     (positiveField_measurable.comp measurable_snd))
 
 theorem armIdle_measurable : Measurable armIdle :=
-  Measurable.ite (measurableSet_eq_fun measurable_subtype_coe measurable_const) measurable_const measurable_const
+  Measurable.ite (measurableSet_eq_fun measurable_subtypeVal measurable_const) measurable_const measurable_const
 
 theorem physical_stay_one (p : Response.SAT.Input) :
     Response.SAT.stay p = 1 ↔ p.1.val = 0 ∨ p.2.val=0 := by

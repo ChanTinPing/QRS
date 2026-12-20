@@ -41,9 +41,9 @@ theorem conditional_spineHellinger :
     rw [(spine_coupled_eq n p hp x hx).1,(spine_coupled_eq n p hp y hy).1]
   have hRm : Measurable R := by
     have hx' : Measurable (fun p : Spine n => (spineOut n x p).val) :=
-      measurable_subtype_coe.comp ((spineOut_measurable n).comp measurable_prodMk_left)
+      measurable_subtypeVal.comp ((spineOut_measurable n).comp measurable_prodMk_left)
     have hy' : Measurable (fun p : Spine n => (spineOut n y p).val) :=
-      measurable_subtype_coe.comp ((spineOut_measurable n).comp measurable_prodMk_left)
+      measurable_subtypeVal.comp ((spineOut_measurable n).comp measurable_prodMk_left)
     unfold R bernRootSq
     fun_prop
   have hR0 (p : Spine n) : 0≤R p := (bernRootSq_bounded (spineOut n x p).property (spineOut n y p).property).1
@@ -84,9 +84,9 @@ theorem actualPairedResample_geometric :
     ENNReal.ofReal (bernRootSq (spineOut n p.1 p.2).val (spineOut n y p.2).val)
   have hG : Measurable G := by
     have h1 : Measurable (fun p : UnitInterval×Spine n => (spineOut n p.1 p.2).val) :=
-      measurable_subtype_coe.comp (spineOut_measurable n)
+      measurable_subtypeVal.comp (spineOut_measurable n)
     have h2 : Measurable (fun p : UnitInterval×Spine n => (spineOut n y p.2).val) :=
-      measurable_subtype_coe.comp ((spineOut_measurable n).comp
+      measurable_subtypeVal.comp ((spineOut_measurable n).comp
         (measurable_const.prodMk measurable_snd))
     unfold G bernRootSq
     fun_prop

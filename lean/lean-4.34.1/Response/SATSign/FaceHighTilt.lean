@@ -28,7 +28,7 @@ noncomputable def highWMoment (P : ChannelLaw) (j : ℕ) : ℝ :=
 
 theorem highProduct_pushMoment (P Q : Law) (j : ℕ) :
     lawMoment (pushScalar mult_cont P Q) j=lawMoment P j*lawMoment Q j := by
-  have hf : Continuous (fun u:UnitInterval=>u.val^j) := continuous_subtype_val.pow _
+  have hf : Continuous (fun u:UnitInterval=>u.val^j) := continuous_subtypeVal.pow _
   unfold lawMoment
   change (∫ u:UnitInterval,u.val^j ∂(independent P Q).map (Function.uncurry mult))=_
   rw [integral_map mult_cont.measurable.aemeasurable hf.aestronglyMeasurable]
@@ -62,7 +62,7 @@ theorem highWeighted_power (P : ChannelLaw) (j n : ℕ) :
 
 theorem highProduct_poissonMoment {d : ℝ} (hd : 0≤d) (P : Law) (j : ℕ) :
     lawMoment (highProductPoisson d P) j=Real.exp (d*(lawMoment P j-1)) := by
-  have hf : Continuous (fun u:UnitInterval=>u.val^j) := continuous_subtype_val.pow _
+  have hf : Continuous (fun u:UnitInterval=>u.val^j) := continuous_subtypeVal.pow _
   have h := poisson_sum d (highProductBranch P) (compact_int hf)
   simp only [max_eq_left hd] at h
   apply h.unique
@@ -201,6 +201,7 @@ theorem highPoisson_decreasing_test (P Q : Law) (g : UnitInterval→ℝ)
     exact integral_map mult_cont.measurable.aemeasurable hg.aestronglyMeasurable
   rwa [hl,← hr] at h
 
+set_option maxHeartbeats 600000 in
 /-- One-step lower bound without differentiating a Poisson series.
 Discard the nonnegative increments from two or more added marks and
 keep the exact intensity times its zero-event probability. -/
@@ -212,7 +213,8 @@ theorem highPoisson_single_increment (P Q : Law) {d : ℝ} (hd : 0≤d)
   let k (x : UnitInterval) := ∫ u,g (mult u x) ∂P.toMeasure
   have kM : Measurable k := by
     have hm : Measurable (fun u:Input=>g (mult u.1 u.2)) := hg.comp mult_cont.measurable
-    exact StronglyMeasurable.measurable (StronglyMeasurable.integral_prod_left' hm.stronglyMeasurable)
+    change Measurable (fun x : UnitInterval => ∫ u : UnitInterval, g (mult u x) ∂P.toMeasure)
+    exact (hm.stronglyMeasurable.integral_prod_left' (μ := P.toMeasure)).measurable
   have hk (x : UnitInterval) : ‖k x‖≤B := by
     have he : (∫ _ : UnitInterval,B ∂P.toMeasure)=B := by rw [integral_const,probReal_univ,one_smul]
     rw [← he]

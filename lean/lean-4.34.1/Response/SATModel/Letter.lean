@@ -43,7 +43,7 @@ theorem atom_cont : Continuous atom := by
 theorem letter_sm : StronglyMeasurable letter := by
   exact StronglyMeasurable.dite (s := {x : UnitInterval | 0 < x.val})
     atom_cont.stronglyMeasurable stronglyMeasurable_const
-      (measurableSet_lt measurable_const measurable_subtype_coe)
+      (measurableSet_lt measurable_const measurable_subtypeVal)
 
 theorem letter_norm {x : UnitInterval} (hx : 0 < x.val) :
     ‖letter x‖^2 ≤ invValue x := by
@@ -87,15 +87,15 @@ theorem coord_ext {u v : Space} (he : ∀ n, coord u n = coord v n) : u = v := b
 
 @[simp] theorem coord_add (x y : Space) (n : ℕ) :
     coord (x + y) n = coord x n + coord y n := by
-  simp only [coord,lp.coeFn_add,Pi.add_apply,add_mul]
+  simp only [coord,FunLike.coe_add,Pi.add_apply,add_mul]
 
 @[simp] theorem coord_sub (x y : Space) (n : ℕ) :
     coord (x - y) n = coord x n - coord y n := by
-  simp only [coord,lp.coeFn_sub,Pi.sub_apply,sub_mul]
+  simp only [coord,FunLike.coe_sub,Pi.sub_apply,sub_mul]
 
 @[simp] theorem coord_smul (x : Space) (r : ℝ) (n : ℕ) :
     coord (r • x) n = r * coord x n := by
-  simp only [coord,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,mul_assoc]
+  simp only [coord,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,mul_assoc]
 
 def mirror (s : UnitInterval) : UnitInterval :=
   ⟨1-s.val,sub_nonneg.mpr s.property.2,sub_le_self _ s.property.1⟩

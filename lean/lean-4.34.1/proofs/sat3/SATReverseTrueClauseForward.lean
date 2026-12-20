@@ -62,7 +62,7 @@ theorem clausePhysicalInverse_pow (m : ℕ) :
   have hFin : ∀ᵐ p ∂clauseCavityRecordLaw,(q p).val<1 := by
     have hB := Boundary.regular.1
     rw [← hq] at hB
-    exact (ae_map_iff hqM.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp hB
+    exact (ae_map_iff hqM.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp hB
   refine hInv.mono' (clausePhysicalInverse_measurable.pow_const m).aestronglyMeasurable ?_
   filter_upwards [hFin] with p hP
   rw [Real.norm_of_nonneg (pow_nonneg (clausePhysicalInverse_nonneg p) _)]
@@ -95,8 +95,8 @@ theorem clauseShapeEstimator_tendsto :
     (fun _ => integral_nonneg (fun _ => abs_nonneg _)) (fun n => ?_)
   let e := fun p : WholeHalf => |(wholeShapeField n p).val-(p 0).val|
   have he : Measurable e := continuous_abs.measurable.comp
-    ((measurable_subtype_coe.comp (wholeShapeField_measurable n)).sub
-      (measurable_subtype_coe.comp (measurable_pi_apply 0)))
+    ((measurable_subtypeVal.comp (wholeShapeField_measurable n)).sub
+      (measurable_subtypeVal.comp (measurable_pi_apply 0)))
   have heI : Integrable e wholeBareLaw := (integrable_const (1:ℝ)).mono' he.aestronglyMeasurable
     (.of_forall fun x => by
       unfold e

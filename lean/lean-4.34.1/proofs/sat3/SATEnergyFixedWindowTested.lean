@@ -24,7 +24,7 @@ theorem stream_sub : Measurable[Visible a] a := by
 theorem projected_integral (ha : Measurable a) (hf : Integrable f ν) (h : Projects ν a f g)
     {S : Set SignedLiteralStream} (hS : MeasurableSet S) :
     (∫ w in a ⁻¹' S, f w ∂ν) = ∫ w in a ⁻¹' S, (g (a w)).val ∂ν := by
-  have hl : Visible a ≤ M := (measurable_subtype_coe.comp ha).comap_le
+  have hl : Visible a ≤ M := (measurable_subtypeVal.comp ha).comap_le
   have hm : MeasurableSet[Visible a] (a ⁻¹' S) := stream_sub hS
   exact (setIntegral_condExp hl hf hm).symm.trans
     (integral_congr_ae (ae_restrict_of_ae h.2.symm))
@@ -36,14 +36,14 @@ theorem test_le (ha : Measurable a) (hf : Integrable f ν) (hg : Measurable g)
   let c := ν[f | Visible a]
   let b := fun w => (g (a w)).val
   have hc : Measurable[Visible a] c := stronglyMeasurable_condExp.measurable
-  have hb : Measurable[Visible a] b := measurable_subtype_coe.comp (hg.comp stream_sub)
+  have hb : Measurable[Visible a] b := measurable_subtypeVal.comp (hg.comp stream_sub)
   have hE : MeasurableSet[Visible a] {w | b w < c w} := by
     let _ : MeasurableSpace Ω := Visible a
     exact (hb.lt hc).setOf
-  have hu : Visible a ≤ M := (measurable_subtype_coe.comp ha).comap_le
+  have hu : Visible a ≤ M := (measurable_subtypeVal.comp ha).comap_le
   let E := {w | b w < c w}
   have he : MeasurableSet E := hu _ hE
-  have hb' : Integrable b ν := bounded (measurable_subtype_coe.comp (hg.comp ha))
+  have hb' : Integrable b ν := bounded (measurable_subtypeVal.comp (hg.comp ha))
     (fun w => (g (a w)).property)
   have hc' : Integrable c ν := integrable_condExp
   have hcomp : (∫ w in E,c w ∂ν) ≤ ∫ w in E,b w ∂ν := by
@@ -52,7 +52,7 @@ theorem test_le (ha : Measurable a) (hf : Integrable f ν) (hg : Measurable g)
     have hs : E = a ⁻¹' (Subtype.val ⁻¹' T) := hT'.symm
     change (∫ w in E, f w ∂ν) ≤ ∫ w in E,b w ∂ν
     rw [hs]
-    exact h _ (hT.preimage measurable_subtype_coe)
+    exact h _ (hT.preimage measurable_subtypeVal)
   let F := E.indicator (c - b)
   have hF : 0 ≤ F := by
     intro w
@@ -136,8 +136,12 @@ theorem all_billed (hv : VariableTransfer) (hc : ClauseTransfer) {t b g} (h : La
       (hc k P T G g (fun i => (child i).measurable) (fun i => to_local _ _ (ih i)) rule)
 
 theorem realize_two_steps (hv : VariableTransfer) (hc : ClauseTransfer)
-    (p : Redraw.PriceOffer newDraw) : Boundary.Realization 0 :=
-  physical_from_variable (fun t g h => to_local t g (all_billed hv hc h)) p
+    (p : Redraw.PriceOffer newDraw) : Boundary.Realization 0 := by
+  have hLocal : ∀ (t : Cyl) (g : UnitProbe), Law t false g → VRule t g := by
+    intro t g h
+    have hBill : Billed (askV t) g := all_billed hv hc (b := false) h
+    exact to_local t g hBill
+  exact physical_from_variable hLocal p
 
 #print axioms realize_two_steps
 end Response.SATModel.EnergyBridge.WindowTrace.FixedBank.Palm

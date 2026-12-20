@@ -65,7 +65,7 @@ theorem highAverageOpp_coeffBound (P Q : Law) (s : UnitInterval) (T : ℕ) :
   let f (u : Input) := u.1.val*highBlueReply (highOppRead u.2) (u.1,s)
   have hc : Measurable (fun u:Input=>(mult u.1 s,u.2)) :=
     (mult_cont.measurable.comp (measurable_fst.prodMk measurable_const)).prodMk measurable_snd
-  have hF : Measurable f := (measurable_subtype_coe.comp measurable_fst).mul
+  have hF : Measurable f := (measurable_subtypeVal.comp measurable_fst).mul
     ((highOppJoint_meas.comp hc).sub highOppJoint_meas)
   have hf (u : Input) : ‖f u‖≤1 := by
     rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg u.1.property.1

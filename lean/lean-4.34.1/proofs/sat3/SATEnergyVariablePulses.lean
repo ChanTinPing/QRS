@@ -40,7 +40,7 @@ theorem true_pulse :
     change (Measure.map (decodeActualClauseReports p) (halfFullKernel p)) Set.univ =
       (ProbabilityTheory.cond μ S) Set.univ at H
     rw [Measure.map_apply (decodeActualClauseReports_measurable p) MeasurableSet.univ,
-      Set.preimage_univ,measure_univ,ProbabilityTheory.cond,Measure.smul_apply,smul_eq_mul,
+      Set.preimage_univ,measure_univ,ProbabilityTheory.cond,_root_.smul_apply,smul_eq_mul,
       Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,h,mul_zero] at H
     exact one_ne_zero H
   refine ⟨(μ S)⁻¹, ENNReal.inv_ne_top.mpr hx,fun b => ?_⟩
@@ -48,7 +48,7 @@ theorem true_pulse :
   have hT : MeasurableSet T := (measurableSet_singleton _).preimage (groupedWarningBits_measurable p)
   change (halfFullKernel p) (decodeActualClauseReports p ⁻¹' T) = _
   rw [←Measure.map_apply (decodeActualClauseReports_measurable p) hT,hp,
-    ProbabilityTheory.cond,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply hT]
+    ProbabilityTheory.cond,_root_.smul_apply,smul_eq_mul,Measure.restrict_apply hT]
   congr 1
   change μ (T ∩ S) = _
   have hh (r) (hr : r ∈ T) : r ∈ S ↔ allowed b := by

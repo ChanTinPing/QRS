@@ -33,7 +33,7 @@ def blend (P Q : Law) (t : ℝ) : Law :=
   if ht : t ∈ Set.Icc (0:ℝ) 1 then
     (⟨ENNReal.ofReal (1-t) • P.toMeasure + ENNReal.ofReal t • Q.toMeasure, by
       constructor
-      rw [Measure.add_apply, Measure.smul_apply, Measure.smul_apply, measure_univ, measure_univ,
+      rw [_root_.add_apply, _root_.smul_apply, _root_.smul_apply, measure_univ, measure_univ,
         smul_eq_mul,smul_eq_mul,mul_one,mul_one,
         ← ENNReal.ofReal_add (sub_nonneg.mpr ht.2) ht.1, sub_add_cancel]
       exact ENNReal.ofReal_one⟩ : Law)
@@ -64,15 +64,15 @@ theorem integral_blend (ht : t ∈ Set.Icc (0:ℝ) 1) {f : UnitInterval → ℝ}
 
 theorem moment_blend (ht : t ∈ Set.Icc (0:ℝ) 1) (P Q : Law) (j : ℕ) :
     moment (blend P Q t) j = (1-t)*moment P j + t*moment Q j :=
-  integral_blend ht (SAT.compact_int (continuous_subtype_val.pow _))
-    (SAT.compact_int (continuous_subtype_val.pow _))
+  integral_blend ht (SAT.compact_int (continuous_subtypeVal.pow _))
+    (SAT.compact_int (continuous_subtypeVal.pow _))
 
 theorem Alive.blend_on (hp : Alive P) (hq : Alive Q) (ht : t ∈ Set.Icc (0:ℝ) 1) :
     Alive (blend P Q t) := by
   rw [Alive,blend_apply ht]
   refine ⟨?_,(hp.2.smul_measure ENNReal.ofReal_ne_top).add_measure
     (hq.2.smul_measure ENNReal.ofReal_ne_top)⟩
-  rw [ae_add_measure_iff,ae_iff,ae_iff,Measure.smul_apply,Measure.smul_apply,
+  rw [ae_add_measure_iff,ae_iff,ae_iff,_root_.smul_apply,_root_.smul_apply,
     ae_iff.mp hp.1,ae_iff.mp hq.1,smul_zero,smul_zero]
   exact ⟨rfl,rfl⟩
 

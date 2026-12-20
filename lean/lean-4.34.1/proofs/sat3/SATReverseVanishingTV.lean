@@ -37,8 +37,9 @@ theorem FullReader.untilted_pay (E : FullReader Γ) (h : CountableFixed d Γ) (s
     (∑' a,(nativeLiteralWordSides d).portMass a *
       klDiv (h.reply s a : Measure (Output d)) (E.untilted h s a : Measure (Output d))) ≤ untiltedBound d s := by
   refine le_trans ?_ (effective_pay_sum d s)
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro a
+  dsimp only
   by_cases ha : Live a
   · rw [E.fixed_reply h s ha]
     exact mul_le_mul_right (klDiv_comp_right_le _ _ (fromCountable (E.trueRead h s))) _

@@ -14,7 +14,7 @@ namespace Response.SATModel.ReverseReport
 def ennEndWeight (η : ℝ) (x : UnitInterval) : ℝ≥0∞ := ENNReal.ofReal (trueEndWeight η x.val)
 
 theorem ennEndWeight_measurable (η : ℝ) : Measurable (ennEndWeight η) :=
-  ENNReal.measurable_ofReal.comp ((trueEndWeight_meas η).comp measurable_subtype_coe)
+  ENNReal.measurable_ofReal.comp ((trueEndWeight_meas η).comp measurable_subtypeVal)
 
 theorem same_actual_arms_positive :
     ∀ᵐ z ∂slopeSiblingLaw Boundary.prior Boundary.rate,0<z.2.1.val ∧ 0<z.2.2.val := by

@@ -29,7 +29,7 @@ theorem row_coeff (hb : PortBayes Γ s f) (z : Fin n → Bool) (i : Fin n)
   change (∫⁻ u in T,k u ∂_) = _
   rw [←withDensity_apply k hT,row,withDensity_sum,Measure.sum_apply _ hT]
   refine tsum_congr fun r=>?_
-  rw [withDensity_smul_measure,Measure.smul_apply,smul_eq_mul,mul_one,withDensity_apply k hT]
+  rw [withDensity_smul_measure,_root_.smul_apply,smul_eq_mul,mul_one,withDensity_apply k hT]
 
 theorem row_density (hb : PortBayes Γ s f) (hm : ∀ n z i,Measurable (f n z i))
     (z : Fin n → Bool) (i : Fin n) (w : Letter d → ℝ≥0∞) :
@@ -42,11 +42,11 @@ theorem row_density (hb : PortBayes Γ s f) (hm : ∀ n z i,Measurable (f n z i)
     ENNReal.continuous_coe.measurable.comp ((compactPosteriorCoeff j).continuous.measurable.comp (hm n z i))
   rw [lintegral_tsum (f:=fun j u=>w j * (compactPosteriorCoeff j (f n z i u) : ℝ≥0∞)) (fun j=>(measurable_const.mul (hc j)).aemeasurable)]
   simp_rw [lintegral_const_mul _ (hc _),row_coeff hb z i _ hT,← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   conv => rhs; rw [row,Measure.sum_apply _ hT]
   refine tsum_congr fun r=>?_
   rw [tsum_eq_single (r i)]
-  · rw [ite_eq_left rfl,Measure.smul_apply,smul_eq_mul,mul_assoc,mul_left_comm]
+  · rw [ite_eq_left rfl,_root_.smul_apply,smul_eq_mul,mul_assoc,mul_left_comm]
   · intro j hj
     simp [Ne.symm hj]
 

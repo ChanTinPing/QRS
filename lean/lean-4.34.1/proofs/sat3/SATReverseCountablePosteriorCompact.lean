@@ -20,7 +20,7 @@ theorem subprobabilityCube_closed (J : Type*) : IsClosed (subprobabilityCube J) 
   rw [he]
   apply isClosed_iInter
   intro s
-  exact isClosed_le (continuous_finsetSum s fun j _=>continuous_subtype_val.comp (continuous_apply j))
+  exact isClosed_le (continuous_finsetSum s fun j _=>continuous_subtypeVal.comp (continuous_apply j))
     continuous_const
 
 abbrev CompactPosterior (J : Type*) := ↥(subprobabilityCube J)
@@ -31,11 +31,11 @@ instance compactPosterior_compact (J : Type*) : CompactSpace (CompactPosterior J
 def compactPosteriorCoeff {J : Type*} (j : J) : C(CompactPosterior J,ℝ≥0) :=
   ⟨fun q => ((q.val j : ℝ)).toNNReal,
     continuous_real_toNNReal.comp
-      (continuous_subtype_val.comp ((continuous_apply j).comp continuous_subtype_val))⟩
+      (continuous_subtypeVal.comp ((continuous_apply j).comp continuous_subtypeVal))⟩
 
 theorem compactPosterior_total_le {J : Type*} (q : CompactPosterior J) :
     ∑' j : J,(compactPosteriorCoeff j q : ℝ≥0∞)≤1 := by
-  rw [ENNReal.tsum_eq_iSup_sum]
+  rw [(_root_.tsum_eq_iSup_sum (α := ENNReal))]
   refine iSup_le ?_
   intro s
   change (∑ j∈s,ENNReal.ofReal (q.val j : ℝ))≤1

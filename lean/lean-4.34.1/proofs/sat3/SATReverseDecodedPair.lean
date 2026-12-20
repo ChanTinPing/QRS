@@ -54,13 +54,13 @@ theorem ink_live (d : ℕ) : ∀ᵐ w ∂actualClauseSignedWordBase,
     ∀ i : Fin 3, Live (ink d w i) := by
   filter_upwards [positive_cell actualClauseSignedWordBase (ink_meas d)] with w hw
   apply lot_live
-  rw [lot,Measure.smul_apply,smul_eq_mul,Measure.map_apply (ink_meas d) (measurableSet_singleton _)]
+  rw [lot,_root_.smul_apply,smul_eq_mul,Measure.map_apply (ink_meas d) (measurableSet_singleton _)]
   exact mul_ne_zero (ENNReal.ofReal_pos.mpr Boundary.density_pos).ne' hw
 
 theorem pay_meas {A : Type} [MeasurableSpace A] (n : ℕ) (b : Bool)
     {a : A→UnitInterval} (ha : Measurable a) :
     Measurable (fun q=>gain n (if b then 1 else 0) (a q).val) :=
-  (gain_cont n).measurable.comp (measurable_const.prodMk ha.subtype_val)
+  (gain_cont n).measurable.comp (measurable_const.prodMk ha.subtypeVal)
 
 theorem observed (h : CountableBayes d Γ) (n : ℕ) (i : Fin 3) {a : Duo d}
     (ha : ∀ z,Measurable (a z)) (r : Triple d) (hr : ∀ k,Live (r k)) :

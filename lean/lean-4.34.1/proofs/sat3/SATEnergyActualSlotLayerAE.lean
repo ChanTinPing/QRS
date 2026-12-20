@@ -17,10 +17,10 @@ namespace Response.SATModel.EnergyBridge
 theorem fixedPhysicalLayer_ae' {P : WholeHalf → Prop}
     (h : ∀ᵐ p ∂wholeBareLaw,P p) (k : ℕ) :
     ∀ᵐ x ∂(piReport wholeChildPrior.toMeasure k).prod wholeStarArm.toMeasure,P (reconstructBareOpp k x) := by
-  have hm : Measure.QuasiMeasurePreserving (reconstructBareOpp k)
+  have hm : QuasiMeasurePreserving (reconstructBareOpp k)
     ((piReport wholeChildPrior.toMeasure k).prod wholeStarArm.toMeasure) wholeBareLaw :=
-    ⟨reconstructBareOpp_measurable k,genuineLayer_absoluteContinuous k⟩
-  exact hm.ae h
+    ⟨(reconstructBareOpp_measurable k).aemeasurable,genuineLayer_absoluteContinuous k⟩
+  exact QuasiMeasurePreserving.ae hm h
 
 section Slot
 variable {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsProbabilityMeasure μ]

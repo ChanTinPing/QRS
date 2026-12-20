@@ -13,6 +13,9 @@ open scoped Classical BigOperators
 open Finset Response.ER Response.SATGraph
 namespace Response.SATModel.EnergyBridge
 
+-- Allow the fixed finite powers without Lean 4.37.1's exponent warning.
+set_option exponentiation.threshold 512
+
 variable {Z A : Type} [Fintype Z] [Fintype A] (color : Z → A)
 
 def markedRowTV (p q : Probe.Law Z) (a : A) : ℝ :=

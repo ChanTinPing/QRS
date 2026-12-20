@@ -37,7 +37,7 @@ private theorem gamma_first_norm (t : ℝ) :
   let z := spectralZ 1 t
   have hconj : 1-z = conj z := by
     unfold z spectralZ
-    apply Complex.ext <;> simp <;> ring
+    apply Complex.ext <;> norm_num
   have hsin : Complex.sin ((Real.pi : ℂ)*z) = (Real.cosh (Real.pi*t) : ℂ) := by
     rw [show (Real.pi : ℂ)*z = (Real.pi : ℂ)/2+((Real.pi*t : ℝ) : ℂ)*I by
           unfold z spectralZ; push_cast; ring]

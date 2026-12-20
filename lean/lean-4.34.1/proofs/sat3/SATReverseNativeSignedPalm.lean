@@ -19,7 +19,7 @@ theorem realSignedSocketIntensity_finite (d : ℕ) :
   have hP : IsProbabilityMeasure (signedActualEdgeLaw d) :=
     (Measure.isProbabilityMeasure_map_iff (signedActualEdgeReport_measurable d).aemeasurable).2 inferInstance
   refine ⟨?_⟩
-  rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+  rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]
   exact ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top
 
 def literalWordSides (d : ℕ) (V : Measure (CountedReport (SignedLiteralEdgeReport d)))

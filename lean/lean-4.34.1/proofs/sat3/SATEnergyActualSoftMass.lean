@@ -137,7 +137,7 @@ theorem actualConditionalSoft_mass (i : Fin 3) :
     with p hb hc hl hv
   have hSame : halfSoftEvent i =ᵐ[halfFullKernel p] (finiteWarningRead 1 ⁻¹' trueSoftCodes p) := by
     filter_upwards [hb,hc,hl] with r hr ht hg
-    exact propext (isolatedSoft_iff_window_one p r i hr ht hg)
+    exact isolatedSoft_iff_window_one p r i hr ht hg
   rw [measure_congr hSame,← Measure.map_apply (finiteWarningRead_measurable 1)
     (DiscreteMeasurableSpace.forall_measurableSet _),
     ← Kernel.map_apply _ (finiteWarningRead_measurable 1),halfKernelVerified_is_exact hv 1,

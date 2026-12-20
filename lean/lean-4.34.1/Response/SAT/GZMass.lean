@@ -76,12 +76,12 @@ theorem Z_mass (hp : Alive P) : Z P 1 1 = 1-2*SATModel.moment (SATModel.Field.up
   let u := fun z : Input => (report z.1 z.2).val
   have hi : Integrable u (independent P P) := by
     refine (integrable_const (μ:=independent P P) (1:ℝ)).mono' ?_ ?_
-    · exact (measurable_subtype_coe.comp report_meas).aestronglyMeasurable
+    · exact (measurable_subtypeVal.comp report_meas).aestronglyMeasurable
     filter_upwards with z
     exact (norm_of_nonneg (report z.1 z.2).property.1).le.trans (report z.1 z.2).property.2
   have hj : Integrable (fun z => u z.swap) (independent P P) := by
     refine (integrable_const (μ:=independent P P) (1:ℝ)).mono' ?_ ?_
-    · exact ((measurable_subtype_coe.comp report_meas).comp measurable_swap).aestronglyMeasurable
+    · exact ((measurable_subtypeVal.comp report_meas).comp measurable_swap).aestronglyMeasurable
     filter_upwards with z
     exact (norm_of_nonneg (report z.2 z.1).property.1).le.trans (report z.2 z.1).property.2
   rw [←read_update]
@@ -133,7 +133,7 @@ theorem Z_tail (hp : Alive P) (hm : SATModel.moment P 1 ≤ 0.31)
     Z P r D ≤ 0.31 * (√D/√r) := by
   have hi : Integrable (fun z : UnitInterval => z.val) P.toMeasure := by
     refine (integrable_const (μ:=P.toMeasure) (1:ℝ)).mono'
-      measurable_subtype_coe.aestronglyMeasurable ?_
+      measurable_subtypeVal.aestronglyMeasurable ?_
     filter_upwards with z
     exact (norm_of_nonneg z.property.1).le.trans z.property.2
   let f := fun z : UnitInterval => z.val * (√D/√r)

@@ -24,11 +24,11 @@ def probeMeasure (p : Probe.Law X) : Measure X :=
 theorem probeMeasure_apply (p : Probe.Law X) (s : Set X) :
     probeMeasure p s = ENNReal.ofReal (Probe.avg p (fun a => if a ∈ s then 1 else 0)) := by
   unfold probeMeasure Probe.avg
-  rw [Measure.finsetSum_apply,ENNReal.ofReal_sum_of_nonneg
+  rw [_root_.sum_apply,ENNReal.ofReal_sum_of_nonneg
     (fun a _ => mul_nonneg (p.nonneg a) (by split <;> norm_num))]
   apply sum_congr rfl
   intro a _
-  rw [Measure.smul_apply,Measure.dirac_apply]
+  rw [_root_.smul_apply,Measure.dirac_apply]
   by_cases h : a ∈ s <;> simp [h,Set.indicator]
 
 instance (p : Probe.Law X) : IsProbabilityMeasure (probeMeasure p) := by

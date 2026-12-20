@@ -58,7 +58,7 @@ def boundedWordLaw (μ : Measure (CountedReport X)) (D : ℕ) : Measure (Bounded
 theorem boundedWordLaw_push (μ : Measure (CountedReport X)) (D : ℕ)
     (h : ∀ᵐ w ∂μ,w.1≤D) :
     Measure.map (Subtype.val : BoundedWord X D→CountedReport X) (boundedWordLaw μ D) = μ :=
-  (map_comap_subtype_coe (boundedWordSet_measurable D) μ).trans
+  (map_comap_subtypeVal (boundedWordSet_measurable D) μ).trans
     (Measure.restrict_eq_self_of_ae_mem h)
 
 def finitePortCount (w : CountedReport X) (a : X) : ℕ :=
@@ -81,13 +81,13 @@ theorem finiteWord_socket_equation (μ : Measure (CountedReport X)) (D : ℕ)
   rw [Measure.bind_apply (measurableSet_singleton a) wordSocketKernel_measurable.aemeasurable]
   have hF : Measurable (fun w : CountedReport X => wordSocketKernel w {a}) :=
     (Measure.measurable_coe (measurableSet_singleton a)).comp wordSocketKernel_measurable
-  conv_lhs => rw [← boundedWordLaw_push μ D h,lintegral_map hF measurable_subtype_coe]
+  conv_lhs => rw [← boundedWordLaw_push μ D h,lintegral_map hF measurable_subtypeVal]
   change (∫⁻ w : BoundedWord X D,wordSocketKernel w.val {a} ∂K)=_
   conv_lhs =>
     rw [← Measure.sum_smul_dirac K,lintegral_sum_measure,tsum_fintype]
   apply Finset.sum_congr rfl
   intro w _
-  have hG : Measurable (fun w : BoundedWord X D => wordSocketKernel w.val {a}) := hF.comp measurable_subtype_coe
+  have hG : Measurable (fun w : BoundedWord X D => wordSocketKernel w.val {a}) := hF.comp measurable_subtypeVal
   rw [lintegral_smul_measure,lintegral_dirac' _ hG,wordSocketKernel_singleton,smul_eq_mul]
 
 #print axioms splitLargeWordLaw_ae_degree

@@ -14,9 +14,9 @@ theorem on_star_layer {P : WholeStar → Prop} (hz : ∀ᵐ p ∂wholeStarLaw,P 
   obtain ⟨S,hS,hm,hn⟩ := exists_measurable_superset_of_null (ae_iff.mp hz)
   have hh := star_layers (measurable_const.indicator hm :
     Measurable (S.indicator (fun _ => (1:ℝ≥0∞))))
-  rw [lintegral_indicator hm,setLIntegral_one,hn,eq_comm,ENNReal.tsum_eq_zero] at hh
+  rw [lintegral_indicator hm,setLIntegral_one,hn,eq_comm,(_root_.tsum_eq_zero_iff (α := ENNReal))] at hh
   have ht := (mul_eq_zero.mp (hh m)).resolve_left (arm_pos m).ne'
-  have hw := (mul_eq_zero.mp (ENNReal.tsum_eq_zero.mp ht n)).resolve_left (arm_pos n).ne'
+  have hw := (mul_eq_zero.mp ((_root_.tsum_eq_zero_iff (α := ENNReal)).mp ht n)).resolve_left (arm_pos n).ne'
   have hp : Measurable (pairStar (m:=m) (n:=n)) :=
     (measurable_sigma_mk_of m).prodMap (measurable_sigma_mk_of n)
   change (∫⁻ x,(pairStar ⁻¹' S).indicator (fun _ => (1:ℝ≥0∞)) x ∂pairLaw m n) = 0 at hw
@@ -61,7 +61,7 @@ theorem c_live (d : ℕ) :
       raw d true clauseStamp (actualClauseSignedWord d (insideC x r)).2 ≠ 0 := by
   have h := live_words d true
   change ∀ᵐ w ∂actualClauseSignedWordLaw d, _ at h
-  rw [actualClauseSignedWordLaw,ae_iff,Measure.smul_apply,smul_eq_mul] at h
+  rw [actualClauseSignedWordLaw,ae_iff,_root_.smul_apply,smul_eq_mul] at h
   have hh₁ := ae_iff.mpr ((mul_eq_zero.mp h).resolve_left (ENNReal.ofReal_pos.mpr Boundary.density_pos).ne')
   let P := fun w => raw d true clauseStamp (actualClauseSignedWord d w).2 ≠ 0
   have hp : ∀ᵐ w ∂actualClauseSignedWordBase, P w :=

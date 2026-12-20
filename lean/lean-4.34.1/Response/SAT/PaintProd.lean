@@ -6,12 +6,15 @@ variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {μ ν : Measure X} {f g : X → X} {w : X → ℝ}
     (ρ : Measure Y) [IsFiniteMeasure ν] [IsFiniteMeasure ρ]
 
+-- Keep the original exported finite-measure hypotheses.
+set_option linter.unusedSectionVars false in
 theorem left_part (hf : Measurable f) (hw : Measurable w) :
     (part ν f w).prod ρ = part (ν.prod ρ) (Prod.map f id) (fun z => w z.1) := by
   unfold part byWeight
   rw [← prod_withDensity_left hw.ennreal_ofReal,
     ← Measure.map_prod_map _ _ hf measurable_id,Measure.map_id]
 
+set_option linter.unusedSectionVars false in
 theorem right_part (hf : Measurable f) (hw : Measurable w) :
     ρ.prod (part ν f w) = part (ρ.prod ν) (Prod.map id f) (fun z => w z.2) := by
   unfold part byWeight

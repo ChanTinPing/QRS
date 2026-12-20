@@ -92,7 +92,7 @@ theorem highBlue_actualPrice (j T : ℕ) {prior Q : Law} {Γ : ChannelLaw} {d : 
   rw [highWeighted_actual_arm] at Hcut
   let W := (armPair d Γ).toMeasure
   have hBase : Integrable (fun u:Input=>u.2.val*g u.1) W :=
-    Integrable.of_bound ((measurable_subtype_coe.comp measurable_snd).mul (hg.comp measurable_fst)).aestronglyMeasurable 1
+    Integrable.of_bound ((measurable_subtypeVal.comp measurable_snd).mul (hg.comp measurable_fst)).aestronglyMeasurable 1
       (Eventually.of_forall fun u=>by
         rw [norm_mul,Real.norm_eq_abs,abs_of_nonneg u.2.property.1]
         exact (mul_le_of_le_one_right u.2.property.1 (hBD _)).trans u.2.property.2)

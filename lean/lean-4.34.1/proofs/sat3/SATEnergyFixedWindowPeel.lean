@@ -16,8 +16,8 @@ omit [Countable X] in
 theorem draw_split (μ : Probe.Law I) (f : I → AtWordPort X)
     (g : AtWordPort X → ℝ≥0∞) :
     (∑' y, draw μ f {y} * g y) = ∑ i, ENNReal.ofReal (μ.w i) * g (f i) := by
-  simp only [draw,Measure.finsetSum_apply,Measure.smul_apply,smul_eq_mul,Finset.sum_mul]
-  rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+  simp only [draw,_root_.sum_apply,_root_.smul_apply,smul_eq_mul,Finset.sum_mul]
+  rw [Summable.tsum_finsetSum (fun _ _ => (CompleteLattice.summable (α := ℝ≥0∞)))]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [tsum_eq_single (f i)]
   · simp only [Measure.dirac_apply' _ (measurableSet_singleton _),Set.indicator_of_mem
@@ -35,7 +35,7 @@ theorem one_draw (K : S → Measure (AtWordPort X)) (next : S → AtWordPort X �
   have hs (y : AtWordPort X) :
       (K s {y} • Measure.map (List.cons y) (law K next k (next s y))) E =
       draw μ f {y} * law K next k (next s y) (List.cons y ⁻¹' E) := by
-    rw [Measure.smul_apply,smul_eq_mul,
+    rw [_root_.smul_apply,smul_eq_mul,
       Measure.map_apply (measurable_of_countable _) hE,h]
   rw [Measure.real,law,Measure.sum_apply _ hE]
   simp_rw [hs]

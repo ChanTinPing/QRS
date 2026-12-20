@@ -98,9 +98,10 @@ theorem measRow (n : ℕ) : Measurable (T.row n) := by
     intro j _
     unfold waitMass binMass
     fun_prop
-  refine Measurable.mul ?_ hL
-  unfold waitMass binMass
-  fun_prop
+  have hW : Measurable (fun s : Ω => waitMass (T.A s) n a) := by
+    unfold waitMass binMass
+    fun_prop
+  exact hW.mul hL
 
 theorem measSoftCoeff (n : ℕ) : Measurable (T.softCoeff n) :=
   (T.measSoft.div T.measC).mul (T.measRow n)

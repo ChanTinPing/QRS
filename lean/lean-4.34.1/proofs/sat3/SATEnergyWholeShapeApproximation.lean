@@ -32,7 +32,7 @@ theorem coherentShapeField_L1 (n : ℕ) :
   let g := fun p : CoherentHalf => (wholeShapeField n p.val).val-coherentRoot p
   let G := fun p => |g p|
   have hg : Measurable g :=
-    ((measurable_subtype_coe.comp (wholeShapeField_measurable n)).comp measurable_subtype_coe).sub
+    ((measurable_subtypeVal.comp (wholeShapeField_measurable n)).comp measurable_subtypeVal).sub
       coherentRoot_measurable
   have gB (p : CoherentHalf) : ‖g p‖≤2 := by
     unfold g
@@ -57,10 +57,10 @@ theorem true_whole_shapeField_L1 (n : ℕ) :
       Real.sqrt ((996/1000:ℝ)^n*(5/2)) := by
   let H := fun p : WholeHalf => |(wholeShapeField n p).val-(p 0).val|
   have hH : Measurable H := continuous_abs.measurable.comp
-    ((measurable_subtype_coe.comp (wholeShapeField_measurable n)).sub
-      (measurable_subtype_coe.comp (measurable_pi_apply 0)))
+    ((measurable_subtypeVal.comp (wholeShapeField_measurable n)).sub
+      (measurable_subtypeVal.comp (measurable_pi_apply 0)))
   change (∫ p,H p ∂wholeBareLaw)≤_
-  rw [← coherentHalfLaw_push,integral_map measurable_subtype_coe.aemeasurable hH.aestronglyMeasurable]
+  rw [← coherentHalfLaw_push,integral_map measurable_subtypeVal.aemeasurable hH.aestronglyMeasurable]
   exact coherentShapeField_L1 n
 
 theorem true_whole_shapeField_tendsto :

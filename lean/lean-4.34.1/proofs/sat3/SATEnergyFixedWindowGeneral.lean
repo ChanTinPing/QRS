@@ -77,10 +77,10 @@ theorem complete_atom (q : Queue X) (l : List (AtWordPort X)) :
     complete K r q {l} =
       if terminal r q l then law K (expand r) l.length q {l} else 0 := by
   rw [complete,Measure.sum_apply _ (measurableSet_singleton _),tsum_eq_single l]
-  · rw [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply' _ (measurableSet_singleton _)]
+  · rw [_root_.smul_apply,smul_eq_mul,Measure.dirac_apply' _ (measurableSet_singleton _)]
     simp
   · intro z hz
-    rw [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply' _ (measurableSet_singleton _)]
+    rw [_root_.smul_apply,smul_eq_mul,Measure.dirac_apply' _ (measurableSet_singleton _)]
     simp [hz]
 
 theorem complete_empty : complete K r (some []) = Measure.dirac [] := by
@@ -99,21 +99,21 @@ theorem complete_cons (q : Queue X) (hq : q ≠ some []) :
   | nil =>
     simp only [terminal,hq,ite_false]
     symm
-    apply ENNReal.tsum_eq_zero.mpr
+    apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
     intro z
-    rw [Measure.smul_apply,smul_eq_mul,
+    rw [_root_.smul_apply,smul_eq_mul,
       Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
     have he : (List.cons z) ⁻¹' {[]} = (∅ : Set (List (AtWordPort X))) := by ext; simp
     rw [he,measure_empty,mul_zero]
   | cons y l =>
     rw [tsum_eq_single y]
-    · rw [Measure.smul_apply,smul_eq_mul,
+    · rw [_root_.smul_apply,smul_eq_mul,
         Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
       have he : (List.cons y) ⁻¹' {y :: l} = {l} := by ext; simp
       rw [he,complete_atom,List.length_cons,mass_cons]
       simp only [terminal,ne_eq,hq,not_false_eq_true,true_and,mul_ite,mul_zero]
     · intro z hz
-      rw [Measure.smul_apply,smul_eq_mul,
+      rw [_root_.smul_apply,smul_eq_mul,
         Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
       have he : (List.cons z) ⁻¹' {y :: l} = (∅ : Set (List (AtWordPort X))) := by ext; simp [hz]
       rw [he,measure_empty,mul_zero]
@@ -128,7 +128,7 @@ theorem complete_probability (hK : ∀ s, IsProbabilityMeasure (K s)) :
   have h (p : AtWordPort X) : (K q {p} • Measure.map (List.cons p)
       (complete K r (expand r q p))) Set.univ = K q {p} := by
     let := ih p
-    rw [Measure.smul_apply,smul_eq_mul,
+    rw [_root_.smul_apply,smul_eq_mul,
       Measure.map_apply (measurable_of_countable _) MeasurableSet.univ,
       Set.preimage_univ,measure_univ,mul_one]
   simp_rw [h]

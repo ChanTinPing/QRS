@@ -52,9 +52,9 @@ theorem signed_mean_bound {d : ℕ}
     rw [lintegral_countable']
     refine le_trans ?_ (mul_le_mul_right hb _)
     rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum fun a=>?_
+    refine (_root_.tsum_le_tsum (α := ENNReal)) fun a=>?_
     change klDiv (P a) (Q a) * μ {a} ≤ massFactor⁻¹ * (realSignedSocketIntensity d {a} * klDiv (P a) (Q a))
-    rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul]
+    rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul]
     change _ ≤ massFactor⁻¹ * ((massFactor * μ {a}) * klDiv (P a) (Q a))
     rw [← mul_assoc,← mul_assoc,ENNReal.inv_mul_cancel massFactor_ne ht,one_mul,mul_comm]
   rw [ofReal_integral_eq_lintegral_ofReal hg (.of_forall fun a=>jointEventTV_nonneg ..)]

@@ -26,7 +26,7 @@ theorem trueVariableVector_measurable {F : ℕ→SignedLiteralStream→(Set.Icc 
     apply Finset.measurable_prod
     intro j _
     refine Measurable.ite (measurable_const.eq measurable_snd).setOf measurable_const ?_
-    exact measurable_subtype_coe.comp ((hF j.val).comp (actualVariableNamedStream_measurable.comp
+    exact measurable_subtypeVal.comp ((hF j.val).comp (actualVariableNamedStream_measurable.comp
       (measurable_fst.prodMk measurable_const)))
   have hW : Measurable (fun w : RootVariableWorld×ℕ => (w,actualVariableDegree w.1)) :=
     measurable_id.prodMk (actualVariableDegree_measurable.comp measurable_fst)
@@ -53,7 +53,9 @@ private theorem selectPosition_small {Ω : Type} [MeasurableSpace Ω]
     (h0 : ∀ j, Tendsto (fun n => ∫⁻ p, E n j p ∂μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫⁻ p, E n p.2 p ∂μ) atTop (𝓝 0) := by
   let S := fun K : ℕ => {p : Ω × ℕ | K ≤ p.2}
-  have hm (K : ℕ) : MeasurableSet (S K) := measurable_snd (Set.to_countable _).measurableSet
+  have hm (K : ℕ) : MeasurableSet (S K) := by
+    change MeasurableSet (Prod.snd ⁻¹' {k : ℕ | K ≤ k})
+    exact measurable_snd (Set.to_countable {k : ℕ | K ≤ k}).measurableSet
   have ha : Antitone S := fun _ _ h _ hp => h.trans hp
   have hz : (⋂ K,S K) = ∅ := by
     ext p
@@ -92,8 +94,8 @@ theorem trueVariableVector_L1 (F : ℕ→ℕ→SignedLiteralStream→(Set.Icc (0
       atTop (𝓝 0) := by
   let E := fun n j (z : SignedLiteralStream) => ENNReal.ofReal |(F n j z).val-(G j z).val|
   have hE (n j : ℕ) : Measurable (E n j) :=
-    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtype_coe.comp (hF n j)).sub
-      (measurable_subtype_coe.comp (hG j))))
+    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtypeVal.comp (hF n j)).sub
+      (measurable_subtypeVal.comp (hG j))))
   have h1 (n j : ℕ) (z : SignedLiteralStream) : E n j z≤1 := by
     apply ENNReal.ofReal_le_one.mpr
     exact abs_le.mpr ⟨by linarith [(F n j z).property.1,(G j z).property.2],

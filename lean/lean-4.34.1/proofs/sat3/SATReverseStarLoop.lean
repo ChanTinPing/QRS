@@ -20,7 +20,7 @@ theorem FullReader.star_single (E : FullReader Γ) (K : HalfReader d)
     rw [lintegral_const,measure_univ,mul_one]
   rw [← hc,←lintegral_add_left (measurable_of_countable _)]
   simp only [variablePanelMeasure,lintegral_smul_measure,lintegral_sum_measure,lintegral_dirac]
-  exact mul_le_mul_right (ENNReal.tsum_le_tsum fun j=>
+  exact mul_le_mul_right ((_root_.tsum_le_tsum (α := ENNReal)) fun j=>
     (event_tv_enn _ _ hU).trans (add_le_add le_rfl (E.slot_cost K u c c' h h' P hy j))) _
 
 def variableEnvelope (K : HalfReader d) (x : VariableLabel d) :=

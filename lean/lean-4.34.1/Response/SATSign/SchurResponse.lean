@@ -18,9 +18,9 @@ theorem transverseRow_le {α : ℝ} (ρ : Law) (hρ : InOrbitLimits ρ)
   have hν : ∀ᵐ p ∂ν.toMeasure, 0 < p.val := positive_arm hreg _
   have hfg (a : ℕ) : Integrable (f a) ν.toMeasure := by
     exact Response.SAT.compact_int (((binTest_continuous (a+1)
-      (fun j => if j≤k then 1 else 0)).comp continuous_subtype_val).const_mul _)
+      (fun j => if j≤k then 1 else 0)).comp continuous_subtypeVal).const_mul _)
   have hF : Integrable (fun p => G' 0 + ∑ a ∈ range 10,f a p) ν.toMeasure :=
-    (integrable_const _).add (integrable_finsetSum _ (fun a _ => hfg a))
+    (integrable_const _).add (integrable_finsetSum (f := f) (range 10) (fun a _ => hfg a))
   have hCap : transverseRow ν n ≤ ∫ p,G' 0 + ∑ a ∈ range 10,f a p ∂ν.toMeasure := by
     apply integral_mono_ae (transverseRow_integrable ν hν n) hF
     filter_upwards [hν] with p hp
@@ -35,7 +35,7 @@ theorem transverseRow_le {α : ℝ} (ρ : Law) (hρ : InOrbitLimits ρ)
       · by_cases hj' : j≤n <;> simp [hj,hj']
     · apply sub_nonpos.mpr
       exact_mod_cast (GAt_falls ⟨a,mem_range.mp ha⟩)
-  rw [integral_add (integrable_const _) (integrable_finsetSum _ (fun a _ => hfg a)),
+  rw [integral_add (integrable_const _) (integrable_finsetSum (f := f) (range 10) (fun a _ => hfg a)),
     integral_finsetSum _ (fun a _ => hfg a),integral_const,probReal_univ,one_smul] at hCap
   refine hCap.trans ?_
   unfold tailUpper

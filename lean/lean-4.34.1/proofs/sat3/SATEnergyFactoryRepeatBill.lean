@@ -9,6 +9,9 @@ For the actual good tape, baseline macro concentration supplies the
 class floor and exact fit; every other tape is paid at its actual
 probability, without changing the public tag law.
 -/
+-- Allow normalization of the fixed powers up to 400 without an exponent warning.
+set_option exponentiation.threshold 512
+
 noncomputable section
 open scoped Classical BigOperators Topology
 namespace Response.SATModel.EnergyBridge

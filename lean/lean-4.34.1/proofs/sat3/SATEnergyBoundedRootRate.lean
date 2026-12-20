@@ -17,6 +17,7 @@ def boundedRootReadRate (t N D : ℕ) (B : ℝ) : ℝ :=
   (t:ℝ)^300/((t:ℝ)^390-2*N) + (2*N+(2*N+1)*D:ℕ)/(t:ℝ)^390 +
     B/Real.sqrt ((t:ℝ)^400)
 
+set_option maxRecDepth 4096 in
 theorem boundedRootReadRate_zero (N D : ℕ) (B : ℝ) :
     Tendsto (fun t : ℕ => boundedRootReadRate t N D B) atTop (𝓝 0) := by
   have ht : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop

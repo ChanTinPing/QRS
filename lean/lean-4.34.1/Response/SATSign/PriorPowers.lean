@@ -15,11 +15,11 @@ noncomputable def pairMoment (ρ : Law) (j : ℕ) : ℝ :=
 theorem pairMoment_formula (ρ : Law) (j : ℕ) :
     pairMoment ρ j = ∑ k ∈ range (j+1), (-1)^k * (j.choose k : ℝ) * (lawMoment ρ k)^2 := by
   unfold pairMoment lawMoment independent Response.SAT.stay
-  exact paired_stay_moment ρ.toMeasure Subtype.val continuous_subtype_val j
+  exact paired_stay_moment ρ.toMeasure Subtype.val continuous_subtypeVal j
 
 theorem priorBranch_power (ρ : Law) (j n : ℕ) :
     lawMoment (priorBranch ρ n) j = (pairMoment ρ j)^n := by
-  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   induction n with
   | zero => simp [lawMoment,priorBranch,Response.SAT.fullValue]
   | succ n ih =>
@@ -45,7 +45,7 @@ theorem priorBranch_power (ρ : Law) (j n : ℕ) :
 
 theorem armPrior_power {rate : ℝ} (hrate : 0 ≤ rate) (ρ : Law) (j : ℕ) :
     lawMoment (armPrior rate ρ) j = Real.exp (rate*(pairMoment ρ j - 1)) := by
-  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   have h := Response.SAT.poisson_sum rate (priorBranch ρ) (Response.SAT.compact_int ht)
   simp only [max_eq_left hrate] at h
   apply h.unique

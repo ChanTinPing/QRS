@@ -88,9 +88,12 @@ variable {J W D I : Type*} [Countable J] [Fintype W] [Fintype D]
 def headCharge (B : ℝ≥0) (tags : W→D→J) :
     C(WeightedWordInput W D J,ℝ) :=
   ⟨fun z => cash (∑ w, (weightedWordLikelihood B tags z w : ℝ)),
-    Real.continuous_mul_log.comp (continuous_finsetSum _ fun w _ =>
-      continuous_subtype_val.comp ((continuous_apply w).comp
-        (weightedWordLikelihood_continuous B tags)))⟩
+    Real.continuous_mul_log.comp (continuous_finsetSum _ fun w _ => by
+      change Continuous ((fun r : ℝ≥0 => (r : ℝ)) ∘
+        (fun z : WeightedWordInput W D J => weightedWordLikelihood B tags z w))
+      have hw : Continuous (fun z : WeightedWordInput W D J => weightedWordLikelihood B tags z w) :=
+        (continuous_apply w).comp (weightedWordLikelihood_continuous B tags)
+      exact NNReal.continuous_coe.comp hw)⟩
 
 theorem head_charge_limit (F : Filter I)
     (B : ℝ≥0) (tags : W→D→J)
@@ -107,7 +110,7 @@ theorem head_charge_limit (F : Filter I)
   have hMix : Tendsto (fun i=>(diracProba (a i)).prod (ProbabilityMeasure.pi (Γ i))) F
       (𝓝 ((diracProba a₀).prod (ProbabilityMeasure.pi Γ₀))) :=
     ProbabilityMeasure.continuous_prod.continuousAt.tendsto.comp (hDir.prodMk_nhds hPi)
-  have hOut := (ProbabilityMeasure.continuous_integral_continuousMap H).continuousAt.tendsto.comp hMix
+  have hOut := (ProbabilityMeasure.continuous_integral_of_compactSpace H).continuousAt.tendsto.comp hMix
   have hEval (c : W→unitInterval) (G : D→ProbabilityMeasure (CompactPosterior J)) :
       (∫ z,H z ∂((diracProba c).prod (ProbabilityMeasure.pi G) : Measure _)) =
       ∫ y,H (c,y) ∂(ProbabilityMeasure.pi G : Measure _) := by
@@ -671,9 +674,13 @@ theorem partial_fee (h : ReportLaw.Bary p v) (hp : ∀ i, 0 < p.w i) :
       cash (∑ t, (a t / ∏ k, π (tags t k)) * ∏ k,
         (compactPosteriorCoeff (tags t k) (q k) : ℝ))) :=
     Real.continuous_mul_log.comp (continuous_finsetSum _ fun t _ =>
-      continuous_const.mul (continuous_finsetProd _ fun k _ =>
-        continuous_subtype_val.comp
-          ((compactPosteriorCoeff (tags t k)).continuous.comp (continuous_apply k))))
+      continuous_const.mul (continuous_finsetProd _ fun k _ => by
+        change Continuous ((fun r : ℝ≥0 => (r : ℝ)) ∘
+          (fun q : K → CompactPosterior J => compactPosteriorCoeff (tags t k) (q k)))
+        have hk : Continuous
+            (fun q : K → CompactPosterior J => compactPosteriorCoeff (tags t k) (q k)) :=
+          (compactPosteriorCoeff (tags t k)).continuous.comp (continuous_apply k)
+        exact NNReal.continuous_coe.comp hk))
   rw [finiteCost,← cut_pi v c f,integral_map hm.aemeasurable hc.aestronglyMeasurable]
   refine Eq.trans (b := ∫ q, r * cash (z q) + cash r * z q ∂L) ?_ ?_
   · refine integral_congr_ae (Eventually.of_forall fun q => ?_)

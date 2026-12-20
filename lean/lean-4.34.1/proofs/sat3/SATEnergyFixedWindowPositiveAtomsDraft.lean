@@ -56,7 +56,7 @@ theorem exists_positive_window_witness [Countable Ω]
       (q.tsum_indicator_apply_singleton Set.univ MeasurableSet.univ)
   have hlim : Tendsto (fun F : Finset Ω => q.real (↑F : Set Ω)) atTop (𝓝 1) := by
     have hmass : Tendsto (fun F : Finset Ω => q (↑F : Set Ω)) atTop (𝓝 1) := by
-      have hsum := (ENNReal.summable : Summable (fun x : Ω => q {x})).hasSum
+      have hsum := ((CompleteLattice.summable (α := ℝ≥0∞)) : Summable (fun x : Ω => q {x})).hasSum
       rw [htotal] at hsum
       change Tendsto (fun F : Finset Ω => ∑ x ∈ F, q {x}) atTop (𝓝 1) at hsum
       simpa only [sum_measure_singleton] using hsum

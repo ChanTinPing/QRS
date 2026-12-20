@@ -24,6 +24,7 @@ theorem central_reciprocal : reciprocal (arm central trial) ≤ 16 := by
   rw [exp_add,exp_add,exp_add,Real.exp_log (by norm_num)]
   norm_num
 
+set_option maxRecDepth 4096 in
 theorem logarithmic_bound {s : UnitInterval} (hs : 0 < s.val) :
     ‖letter s‖ ≤ (100:ℝ) + invValue s / 2^96 := by
   have h : s.val ≤ 1-(1-s.val)*(1-s.val) := by

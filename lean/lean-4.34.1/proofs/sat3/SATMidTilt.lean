@@ -75,7 +75,7 @@ theorem base_regular (hρ : safe ρ) (σ : Law) : Regular (base ρ σ) := by
   rw [Regular,he]
   constructor
   · apply (ae_map_iff report_meas.aemeasurable
-      (measurableSet_lt measurable_subtype_coe measurable_const)).mpr
+      (measurableSet_lt measurable_subtypeVal measurable_const)).mpr
     filter_upwards [hpos] with p hp
     exact report_lt ((p.1,p.1),(p.2,p.2)) hp
   have hg : Measurable (fun x : UnitInterval => (1-x.val)⁻¹) := by fun_prop

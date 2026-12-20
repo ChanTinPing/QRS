@@ -18,8 +18,8 @@ theorem readMass_total (r : W → J) (a : W → ℝ≥0∞) (S : Finset J) :
     ∑ j ∈ S, readMass r a j ≤ 1 := by
   have h : ∑ j ∈ S, binMass r a j ≤ ∑' w, a w := by
     unfold binMass
-    rw [← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
-    refine ENNReal.tsum_le_tsum fun w => ?_
+    rw [← Summable.tsum_finsetSum (fun _ _ => (CompleteLattice.summable (α := ℝ≥0∞)))]
+    refine (_root_.tsum_le_tsum (α := ENNReal)) fun w => ?_
     by_cases hw : r w ∈ S
     · rw [sum_eq_single (r w)]
       · simp

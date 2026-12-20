@@ -24,8 +24,9 @@ theorem weightedMomentSeries (P : Law) {x C : ℝ} (hx : x∈Ico 0 1) (f : ℕ �
   let μ := independent P P
   let T (j : ℕ) (z : UnitInterval×UnitInterval) := x^j*(z.1.val^(j+2)*f j z.2)
   have hInt (j : ℕ) : Integrable (T j) μ := by
-    apply Response.SAT.compact_int
-    exact continuous_const.mul (((continuous_subtype_val.comp continuous_fst).pow _).mul ((hf j).comp continuous_snd))
+    have hpow : Continuous (fun z : UnitInterval × UnitInterval => z.1.val^(j+2)) :=
+      (continuous_subtypeVal.comp continuous_fst).pow (j+2)
+    exact Response.SAT.compact_int (continuous_const.mul (hpow.mul ((hf j).comp continuous_snd)))
   have hBx : ‖x‖<1 := by
     rw [Real.norm_eq_abs,abs_of_nonneg hx.1]
     exact hx.2

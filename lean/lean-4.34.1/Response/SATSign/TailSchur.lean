@@ -37,7 +37,7 @@ theorem capped_tail_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     simp [mul_comm]
   let F := fun x => G 0 + ∑ a ∈ range N,h a x
   have hF : Integrable F μ := (integrable_const _).add
-    (integrable_finsetSum _ (fun a _ => h_int a))
+    (integrable_finsetSum (f := h) (range N) (fun a _ => h_int a))
   have h_le : ∫ x,g (t x) ∂μ ≤ ∫ x,F x ∂μ := by
     apply integral_mono hi hF
     intro x
@@ -45,7 +45,7 @@ theorem capped_tail_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     rw [show (G 0 + ∑ a ∈ range N,h a x) = G (min (t x) N) from (capped_difference_sum G (t x) N).symm]
     exact (hg (min_le_left _ _)).trans (hG _ (min_le_right _ _))
   unfold F at h_le
-  rwa [integral_add (integrable_const _) (integrable_finsetSum _ (fun a _ => h_int a)),
+  rwa [integral_add (integrable_const _) (integrable_finsetSum (f := h) (range N) (fun a _ => h_int a)),
     integral_finsetSum _ (fun a _ => h_int a), integral_const,
     probReal_univ, one_smul, show (∑ a ∈ range N,∫ x,h a x ∂μ) =
       ∑ a ∈ range N, (G (a+1)-G a)*μ.real {x | a<t x} from sum_congr rfl (fun a _ => h_val a)]

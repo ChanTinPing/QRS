@@ -17,6 +17,7 @@ def rowWt (ρ : Law) (z : ℕ × ℕ) := size z.1 * Green.coeffs ρ z.2
 def basis (w : Domain → ℝ) (z : ℕ × ℕ) (i : Domain) :=
   (1-u i)^z.1 * (v i)^z.2/w i
 
+set_option maxHeartbeats 600000 in
 theorem core_series (h : Regular ρ) (w : Domain → ℝ) (i j : Domain) :
     HasSum (fun z => rowWt ρ z * basis w z i * basis w z j) (K ρ w i j) := by
   have ha := cube_series (scale_mem (u_mem i) (u_mem j))

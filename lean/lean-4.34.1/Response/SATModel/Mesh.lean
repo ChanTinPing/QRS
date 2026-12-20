@@ -25,7 +25,7 @@ theorem deposit_mass (l : Table) : deposit l Set.univ = (purse l : ENNReal) := b
   induction l with
   | nil => simp [deposit,purse,pack,Batch.mass,Batch.rows,Batch.sumNat]
   | cons p l ih =>
-    rw [deposit,Measure.add_apply,Measure.smul_apply,ih]
+    rw [deposit,_root_.add_apply,_root_.smul_apply,ih]
     have hu : purse (p::l) = p.2 + purse l := by
       change p.2*1 + purse l = _
       simp
@@ -59,7 +59,7 @@ theorem deposit_pos (l : Table) : ∀ᵐ x ∂deposit l,0 < x.val := by
 def law (l : Table) (h : 0 < purse l) : Law := ⟨
   ENNReal.ofReal ((purse l : ℝ)⁻¹) • deposit l, by
     constructor
-    rw [Measure.smul_apply,deposit_mass,smul_eq_mul,ENNReal.ofReal_inv_of_pos
+    rw [_root_.smul_apply,deposit_mass,smul_eq_mul,ENNReal.ofReal_inv_of_pos
       (by exact_mod_cast h),ENNReal.ofReal_natCast]
     exact ENNReal.inv_mul_cancel (by exact_mod_cast h.ne') (by simp)⟩
 

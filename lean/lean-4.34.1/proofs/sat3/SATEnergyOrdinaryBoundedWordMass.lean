@@ -41,7 +41,7 @@ theorem coarse_boundedWord_signedProfile_mass (μ : Measure (CountedReport X)) [
     _ = (μ S).toReal := by
       rw [← hh, hT]
       change ((boundedWordLaw μ D) (Subtype.val ⁻¹' S)).toReal = (μ S).toReal
-      rw [← Measure.map_apply measurable_subtype_coe hS, boundedWordLaw_push μ D hD]
+      rw [← Measure.map_apply measurable_subtypeVal hS, boundedWordLaw_push μ D hD]
 
 
 /-- The size-biased tail is the only extra mass created by the cutoff,

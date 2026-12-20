@@ -81,10 +81,10 @@ theorem actualRouteRead_sum (W : ActualWordSides J) (r : List Bool) (a : J)
   | cons s r ih =>
     rw [actualRouteRead,actualWordOnwardTurn_read]
     rw [← (routedConsEquiv a s r).tsum_eq]
-    rw [ENNReal.tsum_sigma']
+    rw [(_root_.tsum_sigma' (α := ENNReal))]
     apply tsum_congr
     intro b
-    rw [ENNReal.tsum_prod']
+    rw [(_root_.tsum_prod' (α := ENNReal))]
     apply tsum_congr
     intro u
     rw [ih,← ENNReal.tsum_mul_left]
@@ -114,7 +114,7 @@ theorem actualRouteRead_paid_reversal (W : ActualWordSides J) (r : List Bool)
   calc
     _ = ∑' p : (Σ a : J,RoutedFrom a r),
         W.portMass p.1*(p.2.val.2.mass W*C p.1 p.2.val.1 p.2.val.2) := by
-      rw [ENNReal.tsum_sigma']
+      rw [(_root_.tsum_sigma' (α := ENNReal))]
       apply tsum_congr
       intro a
       rw [actualRouteRead_sum,← ENNReal.tsum_mul_left]
@@ -127,7 +127,7 @@ theorem actualRouteRead_paid_reversal (W : ActualWordSides J) (r : List Bool)
         W.portMass p.2.val.1*(p.2.val.2.reverse.mass W*C p.1 p.2.val.1 p.2.val.2.reverse.reverse)
       rw [WordPath.reverse_reverse,← mul_assoc,← mul_assoc,wordPath_reversal]
     _ = _ := by
-      rw [ENNReal.tsum_sigma']
+      rw [(_root_.tsum_sigma' (α := ENNReal))]
       apply tsum_congr
       intro b
       rw [actualRouteRead_sum,← ENNReal.tsum_mul_left]

@@ -115,7 +115,7 @@ theorem nativeRoutedPotential_sum {start b : J} (W : ActualWordSides J)
     rw [add_comm]
     congr 1
     simp_rw [ih,WordPath.append_snoc,Finset.mul_sum]
-    simp_rw [Summable.tsum_finsetSum (f := fun _ _ => _) (fun _ _ => ENNReal.summable)]
+    simp_rw [Summable.tsum_finsetSum (f := fun _ _ => _) (fun _ _ => (CompleteLattice.summable (α := ℝ≥0∞)))]
     simp_rw [actualWordOnwardTurn_read]
 
 def nativePathCost {start : J} (f : ∀ b,WordPath J start b→ℝ≥0∞) (p : NativePathJob start) :
@@ -217,11 +217,11 @@ theorem native_queue_original_root_paid_reverse (W : ActualWordSides J) (D R n :
   calc
     _ ≤ ∑' a : J,W.portMass a * ∑ k∈range (R+1),
         actualRouteRead W (nativeAlternating k s) a (F a) := by
-      exact ENNReal.tsum_le_tsum (fun a=>mul_le_mul_right (native_queue_original_path_pay
+      exact (_root_.tsum_le_tsum (α := ENNReal)) (fun a=>mul_le_mul_right (native_queue_original_path_pay
         W D ⟨[],R,s,a⟩ (F a) n) _)
     _ = _ := by
       simp_rw [Finset.mul_sum]
-      rw [Summable.tsum_finsetSum (fun _ _=>ENNReal.summable)]
+      rw [Summable.tsum_finsetSum (fun _ _=>(CompleteLattice.summable (α := ℝ≥0∞)))]
       exact Finset.sum_congr rfl (fun k _=>actualRouteRead_paid_reversal W (nativeAlternating k s) F)
 
 #print axioms native_queue_original_path_pay

@@ -24,7 +24,7 @@ theorem atNode_eq {p : Node} (h : ok p) :
 
 theorem ok_meas : MeasurableSet {z | ok z} :=
   (measurable_snd measurableSet_Ioc).inter (measurableSet_lt
-    (measurable_subtype_coe.comp (measurable_fst.comp measurable_fst)) measurable_const)
+    (measurable_subtypeVal.comp (measurable_fst.comp measurable_fst)) measurable_const)
 
 @[fun_prop] theorem amp_meas : Measurable amp := by
   unfold amp mass Green.kernel

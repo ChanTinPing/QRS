@@ -48,8 +48,8 @@ theorem offer_total (b : Guess d) (ε : ℝ) (he : 0 < ε) :
   let f (p : Split d × Bool × Bool) :=
     tagMass (d:=d) false p.1.1 * tagMass (d:=d) true p.1.2 *
       ENNReal.ofReal (b.p (foldLabel p.1) p.2 + ε)
-  refine (ENNReal.tsum_comp_le_tsum_of_injective grouped_inj f).trans ?_
-  rw [ENNReal.tsum_prod']
+  refine ((_root_.tsum_comp_le_tsum_of_injective (α := ENNReal)) grouped_inj f).trans ?_
+  rw [(_root_.tsum_prod' (α := ENNReal))]
   have ht (u : Split d) : (∑' i,f (u,i)) ≤
       tagMass (d:=d) false u.1 * tagMass (d:=d) true u.2 * ENNReal.ofReal (1+4*ε) := by
     unfold f
@@ -58,8 +58,8 @@ theorem offer_total (b : Guess d) (ε : ℝ) (he : 0 < ε) :
       (fun i _ => add_nonneg (b.nn _ i) he.le),sum_add_distrib]
     refine mul_le_mul_right (ENNReal.ofReal_le_ofReal ?_) _
     simpa using add_le_add_left (b.top (foldLabel u)) (4*ε)
-  refine (ENNReal.tsum_le_tsum ht).trans_eq ?_
-  rw [ENNReal.tsum_mul_right,ENNReal.tsum_prod']
+  refine ((_root_.tsum_le_tsum (α := ENNReal)) ht).trans_eq ?_
+  rw [ENNReal.tsum_mul_right,(_root_.tsum_prod' (α := ENNReal))]
   have hv : (∑' a : VLabel d,tagMass (d:=d) false a) = 1 := tag_norm d false
   have hc : (∑' a : CLabel d,tagMass (d:=d) true a) = 1 := tag_norm d true
   simp only [ENNReal.tsum_mul_left,hc,mul_one,hv,one_mul]

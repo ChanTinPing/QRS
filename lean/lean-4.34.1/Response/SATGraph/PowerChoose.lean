@@ -39,7 +39,7 @@ private theorem coverage {b h : ℕ} (bh : 301*↑(b+b:ℕ) ≤ R)
   rw [show (301:ℤ) = ↑(301:ℕ) by rfl,zpow_natCast]
   refine (pow_le_pow_left₀ (pow_nonneg pos.le _)
     (pow_le_pow_left₀ pos.le (under_exp R) 301) (b+b)).trans ?_
-  rw [← Real.exp_nat_mul,← Real.exp_nat_mul,exp_le_exp]
+  rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul,exp_le_exp]
   calc
     _ = (301*↑(b+b:ℕ))*R := by push_cast; ring
     _ ≤ R*R := mul_le_mul_of_nonneg_right bh pos.le
@@ -48,6 +48,7 @@ private theorem coverage {b h : ℕ} (bh : 301*↑(b+b:ℕ) ≤ R)
 private theorem full {x : ℝ} (hx : 0 ≤ x) (ht : x ≤ R) : Hi R x 1 :=
   (base_hi R).relax hx ht
 
+set_option maxRecDepth 8192 in
 private theorem eventual_thin :
     ∀ᶠ t : ℕ in atTop, Hi (t:ℝ) (exp (-(t:ℝ))) (-1000) := by
   have h := ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1000).comp

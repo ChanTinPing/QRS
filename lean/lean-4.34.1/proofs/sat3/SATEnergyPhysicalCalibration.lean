@@ -32,14 +32,18 @@ theorem mean_bareRow
     unfold f localRelayRow
     apply Measurable.tsum
     intro a
-    refine Measurable.mul ?_ ?_
-    · unfold waitMass binMass
+    have hm : Measurable (fun p : Response.SAT.Input => waitMass p.1.val n a) := by
+      unfold waitMass binMass
       fun_prop
-    unfold localArmWeight
-    apply Finset.measurable_sum
-    intro j _
-    unfold waitMass binMass
-    fun_prop
+    have hw : Measurable (fun p : Response.SAT.Input => localArmWeight p.2.val schurWitness a) := by
+      unfold localArmWeight
+      apply Finset.measurable_sum
+      intro j _
+      have hw' : Measurable (fun p : Response.SAT.Input => waitMass p.2.val j a) := by
+        unfold waitMass binMass
+        fun_prop
+      exact hw'.mul measurable_const
+    exact hm.mul hw
   have hpos := Response.SATSign.positive_arm Boundary.regular Boundary.rate
   have hal : ∀ᵐ p ∂(barePrior.toMeasure.prod barePrior.toMeasure), 0 < p.1.val :=
     Measure.quasiMeasurePreserving_fst.ae hpos
@@ -66,12 +70,12 @@ theorem mean_stationary_U
   let f := fun p : Response.SAT.Input => (Response.SAT.report p.1 p.2).val ^ n
   have hf : Measurable f :=
     (show Measurable (fun p : Response.SAT.Input => (Response.SAT.report p.1 p.2).val) from
-      measurable_subtype_coe.comp Response.SAT.report_meas).pow_const _
+      measurable_subtypeVal.comp Response.SAT.report_meas).pow_const _
   calc
     _ = ∫ p,f p ∂Measure.map T.twoBare μ := (integral_map T.measTwoBare.aemeasurable hf.aestronglyMeasurable).symm
     _ = ∫ p,f p ∂Response.SAT.independent barePrior barePrior := by rw [hb]
     _ = moment (Response.SAT.scalar Boundary.rate avPrior) n :=
-      (integral_map Response.SAT.report_meas.aemeasurable (measurable_subtype_coe.pow_const n).aestronglyMeasurable).symm
+      (integral_map Response.SAT.report_meas.aemeasurable (measurable_subtypeVal.pow_const n).aestronglyMeasurable).symm
     _ = _ := by rw [show Response.SAT.scalar Boundary.rate avPrior = avPrior from Boundary.stationary]
 
 theorem mean_same_soft_flip {σ : Ω ≃ᵐ Ω} (hσ : MeasurePreserving σ μ μ)

@@ -84,12 +84,14 @@ theorem dilutedCumulative_integral (j : ℕ) {q V : ℝ} (hq : 0<q) (hV : V∈Ic
   have hp (x : ℝ) (hx : x∈uIcc (0:ℝ) V) : 0 < warpDenom q x := by
     rw [uIcc_of_le hV.1] at hx
     exact warpDenom_pos hq hx.1 (hx.2.trans hV.2)
-  have hC : ContinuousOn (fun x : ℝ => cumulativeCoeff j*q^3*x^j*(1-x)^2/(warpDenom q x)^(j+4))
-      (uIcc (0:ℝ) V) := by
-    refine (((continuous_const.mul (continuous_id.pow _)).mul
-      ((continuous_const.sub continuous_id).pow _)).continuousOn).div ?_ (fun x hx => pow_ne_zero _ (hp x hx).ne')
+  have hN : Continuous (fun x : ℝ => cumulativeCoeff j*q^3*x^j*(1-x)^2) := by
+    fun_prop
+  have hD : Continuous (fun x : ℝ => (warpDenom q x)^(j+4)) := by
     unfold warpDenom
-    exact (continuous_const.sub (continuous_const.mul (continuous_const.sub continuous_id))).pow _ |>.continuousOn
+    fun_prop
+  have hC : ContinuousOn (fun x : ℝ => cumulativeCoeff j*q^3*x^j*(1-x)^2/(warpDenom q x)^(j+4))
+      (uIcc (0:ℝ) V) :=
+    hN.continuousOn.div hD.continuousOn (fun x hx => pow_ne_zero _ (hp x hx).ne')
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x hx => dilutedCumulative_derivative j (hp x hx).ne')
     hC.intervalIntegrable]
   simp [cumulativeCompl,warp]

@@ -26,7 +26,7 @@ theorem variableFieldVal_interior : ∀ᵐ p ∂variableCavityRecordLaw,variable
     wholeBareLaw_readField 0
   have h := Boundary.regular.1
   rw [← hL] at h
-  have hA := (ae_map_iff hM.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp h
+  have hA := (ae_map_iff hM.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp h
   have hF : Measure.map Prod.fst variableCavityRecordLaw=wholeBareLaw :=
     Measure.fst_compProd wholeBareLaw halfFullKernel
   have hp : MeasurePreserving Prod.fst variableCavityRecordLaw wholeBareLaw := ⟨measurable_fst,hF⟩
@@ -38,7 +38,7 @@ theorem clauseFieldVal_interior : ∀ᵐ p ∂clauseCavityRecordLaw,clauseFieldV
     wholeBareLaw_readField 0
   have h := Boundary.regular.1
   rw [← hL] at h
-  have hA := (ae_map_iff hM.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp h
+  have hA := (ae_map_iff hM.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp h
   have hp : MeasurePreserving (fun p : ClauseRecord=>p.1.1) clauseCavityRecordLaw wholeBareLaw :=
     ⟨measurable_fst.comp measurable_fst,clauseBareLeft_law⟩
   exact (hp.quasiMeasurePreserving.ae hA).mono fun p h=>⟨(clauseFieldVal_range p).1,

@@ -19,7 +19,7 @@ abbrev CoherentReadStream := {x : (n : ℕ)→A n // ∀ i j (h : i≤j),π i j 
 def streamEval (n : ℕ) (s : CoherentReadStream π) : A n := s.1 n
 
 theorem streamEval_measurable (n : ℕ) : Measurable (streamEval π n) :=
-  (measurable_pi_apply n).comp measurable_subtype_coe
+  (measurable_pi_apply n).comp measurable_subtypeVal
 
 def streamCylinders : Set (Set (CoherentReadStream π)) :=
   {S | ∃ (n : ℕ) (T : Set (A n)),MeasurableSet T ∧ S=streamEval π n ⁻¹' T}

@@ -31,13 +31,13 @@ theorem update_cost (hp' : Alive P) :
     exact (update_inv_formula hp p.2.property.1 p.2.property.2).2
   have hF' : Integrable (fun p : UnitInterval × UnitInterval => (invValue p.1-1)*p.2.val) ν := by
     exact (hp'.2.sub (integrable_const 1)).mul_prod
-      (Response.SAT.compact_int continuous_subtype_val)
+      (Response.SAT.compact_int continuous_subtypeVal)
   have hF : Integrable Ψ ν := ((integrable_const 1).add hF').congr he.symm
   have hg : Measurable (fun x : UnitInterval => (1-x.val)⁻¹) := by fun_prop
   constructor
   · constructor
     · rw [hmap, ae_map_iff Response.SAT.report_meas.aemeasurable
-        (measurableSet_lt measurable_subtype_coe measurable_const)]
+        (measurableSet_lt measurable_subtypeVal measurable_const)]
       filter_upwards [hp] with p h
       exact sub_pos.mp (update_inv_formula h p.2.property.1 p.2.property.2).1
     · rw [hmap]

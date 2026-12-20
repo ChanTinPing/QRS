@@ -42,7 +42,7 @@ theorem old_shape_mass_uses_cut (k d : ℕ) (s : BareShape d)
   have hsub : R ⊆ reportFibre (readWindowPrefix k d) s :=
     (fullShape_sub_masked k d s lab i).trans (physicalMaskedShapeCell_sub_prefix k d s lab i)
   have h := congrArg (fun M : Measure (FieldWindow (k+d))=>M R) (physical_bare_window_restriction k d s)
-  rw [Measure.restrict_apply hR,Set.inter_eq_left.mpr hsub,Measure.smul_apply,smul_eq_mul,
+  rw [Measure.restrict_apply hR,Set.inter_eq_left.mpr hsub,_root_.smul_apply,smul_eq_mul,
     actualCutMass_independent] at h
   change _ = actualShapeMass d s * ((cutFrontier k d s).map (cutWindow k d s)) R at h
   rw [Measure.map_apply (cutWindow_measurable k d s) hR,cutWindow_oldShape_cell] at h

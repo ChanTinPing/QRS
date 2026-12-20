@@ -151,7 +151,7 @@ theorem split_total (x h : Vec) {k : ℕ} (hk : 96 ≤ k) :
     funext fun i => funext fun j => decompose x i j
   conv_lhs => rw [he]
   simp only [readFull,add_mul,add_div,sum_add_distrib]
-  congr 1
+  apply congrArg (fun a : ℝ => a + ∑ i ∈ range k, ∑ j ∈ range k, joint x i j * h i j / weight i)
   simp only [crop,ite_mul,zero_mul,ite_div,zero_div]
   exact crop_sum hk (by omega : 26≤k) _
 

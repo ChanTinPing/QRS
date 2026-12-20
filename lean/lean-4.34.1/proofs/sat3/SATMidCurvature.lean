@@ -16,7 +16,12 @@ def countSlope (i : Index) (x p : ℝ) := ((i.1:ℝ)+2)*p^(i.1+1)*x^i.2
 
 theorem count_smooth (i : Index) : Smooth (count i) (countSlope i) (generator i) where
   val := by unfold Function.uncurry count; fun_prop
-  slope := by unfold Function.uncurry countSlope; fun_prop
+  slope := by
+    have hp : Continuous (fun r : ℝ × ℝ => r.2^(i.1+1)) := continuous_snd.pow _
+    have hx : Continuous (fun r : ℝ × ℝ => r.1^i.2) := continuous_fst.pow _
+    have hs : Continuous (fun r : ℝ × ℝ => ((i.1 : ℝ)+2) * r.2^(i.1+1) * r.1^i.2) :=
+      (continuous_const.mul hp).mul hx
+    exact hs.continuousOn
   curv := by unfold Function.uncurry generator; fun_prop
   first := by
     intro x _ p _

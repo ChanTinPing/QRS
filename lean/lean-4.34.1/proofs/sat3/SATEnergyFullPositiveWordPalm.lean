@@ -97,7 +97,7 @@ theorem actualPositiveWordPalm_full (d : ℕ) (f : AtWordPort (SignedLiteralEdge
           (∫⁻ z,∑ i : Fin (n+1),restoredPositiveWordProbe d f n i z
             ∂(wholeChildPrior.toMeasure.prod (piReport wholeChildPrior.toMeasure n)).prod wholeStarArm.toMeasure))) := by
   rw [actualStar_integral_positive_layers (nativePositiveWordTotal_measurable d f),
-    max_eq_left Boundary.rate_pos.le,tsum_eq_zero_add' ENNReal.summable]
+    max_eq_left Boundary.rate_pos.le,tsum_eq_zero_add' (CompleteLattice.summable (α := ℝ≥0∞))]
   have hz : (∫⁻ u : OldArmLayer 0,nativePositiveWordTotal d f (starFromLayer 0 u) ∂positiveArmLayerLaw 0)=0 := by
     simp [nativePositiveWordTotal,starFromLayer]
   rw [show (∫⁻ u : OldArmLayer 0,nativePositiveWordTotal d f (⟨0,u.1⟩,u.2)

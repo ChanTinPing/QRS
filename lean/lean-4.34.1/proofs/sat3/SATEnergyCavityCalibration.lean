@@ -41,7 +41,7 @@ theorem Lift.mean (L : Lift M p R ν) :
   have hy := hx Set.univ MeasurableSet.univ
   rw [Measure.restrict_univ,measure_univ,mul_one] at hy
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (fun q => (L.post x q).property.1))
-      hm.subtype_val.aestronglyMeasurable,hy,ENNReal.toReal_ofReal (p x).property.1]
+      hm.subtypeVal.aestronglyMeasurable,hy,ENNReal.toReal_ofReal (p x).property.1]
 
 theorem Lift.cal (L : Lift M p R ν) (hp : Measurable p) (hr : ReaderMeas R)
     {ρ : ER.Law} (hm : M.map p = ρ.toMeasure) : Calibrated ρ ν := by

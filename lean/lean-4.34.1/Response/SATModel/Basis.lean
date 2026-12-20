@@ -33,9 +33,9 @@ theorem ticks (x : Space) : HasSum (fun i => coord x i • tick i) x := by
   funext j
   by_cases h : j=i
   · subst j
-    simp only [lp.single_apply_self,lp.coeFn_smul,Pi.smul_apply,tick,coord,smul_eq_mul]
+    simp only [lp.single_apply_self,FunLike.coe_smul,Pi.smul_apply,tick,coord,smul_eq_mul]
     field_simp
-  simp only [lp.coeFn_smul,Pi.smul_apply,tick,lp.single_apply_ne _ _ _ h,smul_zero]
+  simp only [FunLike.coe_smul,Pi.smul_apply,tick,lp.single_apply_ne _ _ _ h,smul_zero]
 
 def Narrow (N : ℕ) (x : Space) := ∀ i : ℕ, N ≤ i → coord x i = 0
 
@@ -43,7 +43,7 @@ def cut (N : ℕ) (x : Space) := ∑ i ∈ range N,coord x i • tick i
 
 theorem coord_total {ι : Type} (s : Finset ι) (x : ι → Space) (i : ℕ) :
     coord (∑ j ∈ s,x j) i = ∑ j ∈ s,coord (x j) i := by
-  simp only [coord,lp.coeFn_sum,Finset.sum_apply,Finset.sum_mul]
+  simp only [coord,FunLike.coe_sum,Finset.sum_apply,Finset.sum_mul]
 
 theorem cut_coord (N : ℕ) (x : Space) (i : ℕ) :
     coord (cut N x) i = if i < N then coord x i else 0 := by

@@ -30,8 +30,8 @@ theorem variableReverseSeries_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
       (∑' d,actualJointReadBill ξ x (l d) d b) ≤ reverseRefreshFactor ξ x * variableReverseTotal := by
     unfold variableReverseTotal
     rw [mul_add,← ENNReal.tsum_mul_left,← ENNReal.tsum_mul_left]
-    exact add_le_add (ENNReal.tsum_le_tsum fun d=>actualSingleReadBill_bound ξ hx hH h8 (k d) d b)
-      (ENNReal.tsum_le_tsum fun d=>actualJointReadBill_bound ξ hx hH h8 (l d) d b)
+    exact add_le_add ((_root_.tsum_le_tsum (α := ENNReal)) fun d=>actualSingleReadBill_bound ξ hx hH h8 (k d) d b)
+      ((_root_.tsum_le_tsum (α := ENNReal)) fun d=>actualJointReadBill_bound ξ hx hH h8 (l d) d b)
   unfold variableReverseSeries
   rw [Fintype.sum_bool,two_mul,mul_add]
   exact add_le_add (h true) (h false)

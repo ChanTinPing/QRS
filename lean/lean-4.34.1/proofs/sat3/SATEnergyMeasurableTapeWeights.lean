@@ -36,9 +36,9 @@ def windowNormalizer (p : WholeHalf) : ℝ :=
 
 theorem windowNormalizer_measurable : Measurable windowNormalizer := by
   have hL : Measurable (fun p : WholeHalf => (bareArmValue (actualArm p true)).val) :=
-    (measurable_subtype_coe.comp bareArmValue_meas).comp (measurable_fst.comp (measurable_pi_apply 1))
+    (measurable_subtypeVal.comp bareArmValue_meas).comp (measurable_fst.comp (measurable_pi_apply 1))
   have hR : Measurable (fun p : WholeHalf => (bareArmValue (actualArm p false)).val) :=
-    (measurable_subtype_coe.comp bareArmValue_meas).comp (measurable_snd.comp (measurable_pi_apply 1))
+    (measurable_subtypeVal.comp bareArmValue_meas).comp (measurable_snd.comp (measurable_pi_apply 1))
   exact (hL.add hR).sub (hL.mul hR)
 
 def codedEntry : ℕ → WholeHalf → TrueAddressCode → ℝ
@@ -70,7 +70,7 @@ theorem codedEntry_measurable (d : ℕ) (S : TrueAddressCode) :
   induction d generalizing S with
   | zero =>
     have h : Measurable (fun p : WholeHalf => (p 0).val) :=
-      measurable_subtype_coe.comp (measurable_pi_apply 0)
+      measurable_subtypeVal.comp (measurable_pi_apply 0)
     exact Measurable.ite (measurable_const (a := [] ∈ S)).setOf h (measurable_const.sub h)
   | succ d ih =>
     have hArm (s : Bool) : Measurable (fun p : WholeHalf => ∏ i ∈ range (actualArm p s).1,

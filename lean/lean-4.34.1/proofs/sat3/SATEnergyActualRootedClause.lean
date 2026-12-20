@@ -33,14 +33,14 @@ instance : IsMarkovKernel (keepKernel K keep hm) :=
     change (if K p keep = 0 then K p else (K p keep)⁻¹ • (K p).restrict keep) Set.univ = 1
     by_cases h : K p keep = 0
     · simp [h]
-    · rw [ite_eq_right h,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter]
+    · rw [ite_eq_right h,_root_.smul_apply,smul_eq_mul,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter]
       exact ENNReal.inv_mul_cancel h (measure_ne_top _ _)⟩⟩
 
 omit [IsMarkovKernel K] in
 theorem keepKernel_apply_of_ne_zero (p : A) (h : K p keep ≠ 0) (S : Set B) (hS : MeasurableSet S) :
     keepKernel K keep hm p S = K p (S ∩ keep) / K p keep := by
   change (if K p keep = 0 then K p else (K p keep)⁻¹ • (K p).restrict keep) S = _
-  rw [ite_eq_right h,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply hS,div_eq_mul_inv,mul_comm]
+  rw [ite_eq_right h,_root_.smul_apply,smul_eq_mul,Measure.restrict_apply hS,div_eq_mul_inv,mul_comm]
 end Keep
 
 abbrev BareTriple := WholeHalf × WholeHalf × WholeHalf

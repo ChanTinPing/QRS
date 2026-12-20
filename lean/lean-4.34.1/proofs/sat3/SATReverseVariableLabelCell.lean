@@ -40,7 +40,7 @@ theorem variable_atPort_restrict (d : ℕ) (s : Bool) (q : LiteralEdgeReport d) 
     by_cases hz : atPortLabel z=(s,q) <;> simp [Set.indicator,F,E,hz]
   rw [Measure.restrict_apply hB,← lintegral_indicator_one (hB.inter hE),he,
     signedNativeJoint d F,Finset.sum_eq_single s]
-  · rw [Measure.smul_apply,smul_eq_mul,Measure.bind_apply hB K.aemeasurable,
+  · rw [_root_.smul_apply,smul_eq_mul,Measure.bind_apply hB K.aemeasurable,
       lintegral_map (K.measurable_coe hB) edgeVariableRead_measurable,
       ← lintegral_indicator hQ]
     congr 1

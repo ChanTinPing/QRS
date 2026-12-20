@@ -15,10 +15,10 @@ def invArmPower (m : ℕ) (x : UnitInterval) : ℝ := (x.val⁻¹)^m
 def invClausePower (m : ℕ) (x : Response.SAT.Input) : ℝ := ((Response.SAT.stay x)⁻¹)^m
 
 theorem invGapPower_measurable (m : ℕ) : Measurable (invGapPower m) :=
-  ((measurable_const.sub measurable_subtype_coe).inv).pow_const _
+  ((measurable_const.sub measurable_subtypeVal).inv).pow_const _
 
 theorem invArmPower_measurable (m : ℕ) : Measurable (invArmPower m) :=
-  (measurable_subtype_coe.inv).pow_const _
+  (measurable_subtypeVal.inv).pow_const _
 
 theorem invClausePower_measurable (m : ℕ) : Measurable (invClausePower m) := by
   unfold invClausePower Response.SAT.stay

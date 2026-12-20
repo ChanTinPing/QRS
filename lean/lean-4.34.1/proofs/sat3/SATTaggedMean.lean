@@ -12,7 +12,7 @@ theorem opp_cont (b : UnitInterval) : Continuous (highOppRead b) := by
   · simp only [hb,zero_div]
     exact continuous_const
   have hb' := lt_of_le_of_ne b.property.1 (Ne.symm hb)
-  exact continuous_const.div (continuous_const.add (continuous_subtype_val.mul continuous_const))
+  exact continuous_const.div (continuous_const.add (continuous_subtypeVal.mul continuous_const))
     (fun a => (add_pos_of_pos_of_nonneg hb'
       (mul_nonneg a.property.1 (sub_nonneg.2 b.property.2))).ne')
 

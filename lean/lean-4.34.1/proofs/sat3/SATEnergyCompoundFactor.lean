@@ -24,7 +24,7 @@ theorem factorPair_moment (P Q : Law) (j : ℕ) :
     moment (pushScalar mult_cont P Q) j = moment P j * moment Q j := by
   have hm : (pushScalar mult_cont P Q).toMeasure =
       (independent P Q).map (Function.uncurry Response.SAT.mult) := rfl
-  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   unfold moment
   rw [hm,integral_map mult_cont.measurable.aemeasurable hc.aestronglyMeasurable]
   change (∫ p : UnitInterval × UnitInterval,(p.1.val*p.2.val)^j ∂P.toMeasure.prod Q.toMeasure) = _
@@ -40,7 +40,7 @@ theorem factorList_moment (P : Law) (j k : ℕ) :
 
 theorem compoundFactor_moment {d : ℝ} (hd : 0≤d) (P : Law) (j : ℕ) :
     moment (compoundFactorLaw d P) j = Real.exp (d*(moment P j-1)) := by
-  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have ht : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   have h := Response.SAT.poisson_sum d (factorListLaw P) (Response.SAT.compact_int ht)
   simp only [max_eq_left hd] at h
   apply h.unique

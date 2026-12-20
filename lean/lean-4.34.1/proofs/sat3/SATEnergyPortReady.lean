@@ -15,7 +15,7 @@ def Fits (x : Size e) (w : Live d s z) : Prop :=
 theorem fits_one (hk : Tendsto Witness.key F threeCutoff) (w : Live d s z) :
     ∀ᶠ x in F, Fits s z x.toSize w := by
   have ht : wordRate d s z.1 w.val < ∞ :=
-    (ENNReal.le_tsum (f:=wordRate d s z.1) w.val).trans_lt (BayesProof.rate_lt_top d s z.1 z.2)
+    (_root_.le_tsum (α := ENNReal) (f:=wordRate d s z.1) w.val).trans_lt (BayesProof.rate_lt_top d s z.1 z.2)
   have he := (seen_lim hk s z w).eventually (lt_mem_nhds (ENNReal.toReal_pos w.property ht.ne))
   have hc : ∀ᶠ x in F, ∀ k, e (w.val k).2 < x.toSize.m := by
     apply eventually_all.mpr

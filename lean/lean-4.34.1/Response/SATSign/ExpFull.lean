@@ -171,7 +171,7 @@ theorem expPositive_sound (u : ℤ) (hu : 0 ≤ u) (h32 : u ≤ 32*orbitScale) :
   change orbitScale ≤ (expPositive u).lo ∧
     (expPositive u).Holds orbitScale
       (Real.exp ((u : ℝ)/(orbitScale : ℝ)/128)^ (2^7 : ℕ)) at step
-  rw [← Real.exp_nat_mul] at step
+  rw [← Real.exp_natCast_mul] at step
   have hx : ((2^7 : ℕ) : ℝ) * ((u : ℝ) / (orbitScale : ℝ) / 128) = (u : ℝ)/(orbitScale : ℝ) := by
     norm_num
     ring

@@ -52,7 +52,7 @@ theorem live_length (z : PortHead.Name) (w : Live d true z) : z.1.1 = 3 := by
   let : MeasurableSingletonClass (CountedReport (SignedLiteralEdgeReport d)) := countedReport_singleton
   apply w.property
   rw [wordRate,ite_eq_left (live_sign true z w),nativeLiteralWordSides_apply_clause,
-    actualClauseSignedWordLaw,Measure.smul_apply,smul_eq_mul,
+    actualClauseSignedWordLaw,_root_.smul_apply,smul_eq_mul,
     Measure.map_apply (actualClauseSignedWord_measurable d) (measurableSet_singleton _),
     he,measure_empty,mul_zero]
 

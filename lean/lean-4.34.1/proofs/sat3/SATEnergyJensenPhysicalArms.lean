@@ -67,15 +67,15 @@ theorem actual_squared_bracket_bound (ρ : Law) {d t : ℝ}
   let o := fun a : UnitInterval×UnitInterval => ordinaryDerivativeRead t (actualArmScalar a).val
   have mf : Measurable f := by
     unfold f cubeDerivativeRead
-    have hV := measurable_subtype_coe.comp actualArmScalar_measurable
+    have hV := measurable_subtypeVal.comp actualArmScalar_measurable
     fun_prop
   have mg : Measurable g := by
     unfold g dilutedDerivativeRead warp warpDenom
-    have hV := measurable_subtype_coe.comp actualArmScalar_measurable
+    have hV := measurable_subtypeVal.comp actualArmScalar_measurable
     fun_prop
   have mo : Measurable o := by
     unfold o ordinaryDerivativeRead
-    have hV := measurable_subtype_coe.comp actualArmScalar_measurable
+    have hV := measurable_subtypeVal.comp actualArmScalar_measurable
     fun_prop
   have hf : Integrable f (μ.prod μ) := by
     refine (integrable_const (1:ℝ)).mono' mf.aestronglyMeasurable (.of_forall fun a => ?_)

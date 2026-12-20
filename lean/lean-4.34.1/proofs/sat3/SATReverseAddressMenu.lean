@@ -52,7 +52,7 @@ theorem one_charge (a : BareShape n) (v : List RouteDigit)
   rcases M.read_cases a v with h|⟨i,hs,hc,hl⟩
   · rw [h]
     exact hz.le.trans bot_le
-  · refine le_trans ?_ (ENNReal.le_tsum i)
+  · refine le_trans ?_ (_root_.le_tsum (α := ENNReal) _ i)
     rw [ite_eq_left hc.symm,ite_eq_left hs.symm,hl]
 
 theorem address_bound {J : Type} [MeasurableSpace J] [Countable J] [MeasurableSingletonClass J]

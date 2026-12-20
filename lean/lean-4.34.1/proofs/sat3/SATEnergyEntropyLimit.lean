@@ -42,8 +42,8 @@ theorem limit (F : Filtration ℕ mX) (hi : ∀ i, Integrable (f i) μ)
   refine hh.congr fun n => ?_
   let g := μ[f i | F n] - μ[f i | (⨆ n, F n)]
   have hg : Integrable g μ := integrable_condExp.sub integrable_condExp
-  exact ((congrArg ENNReal.toReal (eLpNorm_one_eq_lintegral_enorm hg.1)).trans
-    (integral_norm_eq_lintegral_enorm hg.1).symm).trans (integral_congr_ae
+  exact ((congrArg ENNReal.toReal (eLpNorm_one_eq_lintegral_eNorm hg.1)).trans
+    (integral_norm_eq_lintegral_eNorm hg.1).symm).trans (integral_congr_ae
       (ae_of_all _ fun x => Real.norm_eq_abs _))
 
 end Prediction

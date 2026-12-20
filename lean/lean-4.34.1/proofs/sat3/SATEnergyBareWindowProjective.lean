@@ -61,8 +61,16 @@ theorem windowField_meas (d : ℕ) : Measurable (windowField d) := by
   | zero => exact measurable_id
   | succ d ih =>
     let f := rawRead (Prod.map (windowField d) (windowField d))
-    have h := bareArmValue_meas.comp (rawRead_meas (ih.prodMap ih))
-    exact Response.SAT.report_meas.comp ((h.comp measurable_fst).prodMk (h.comp measurable_snd))
+    let T := CountedReport (FieldWindow d × FieldWindow d)
+    have hf : Measurable (fun u : T => bareArmValue (f u)) :=
+      bareArmValue_meas.comp (rawRead_meas (ih.prodMap ih))
+    have h₁ : Measurable (fun p : T × T => bareArmValue (f p.1)) := hf.comp measurable_fst
+    have h₂ : Measurable (fun p : T × T => bareArmValue (f p.2)) := hf.comp measurable_snd
+    have hp : Measurable (fun p : T × T => (bareArmValue (f p.1), bareArmValue (f p.2))) :=
+      h₁.prodMk h₂
+    change Measurable (Function.uncurry Response.SAT.report ∘
+      (fun p : T × T => (bareArmValue (f p.1), bareArmValue (f p.2))))
+    exact Measurable.comp Response.SAT.report_meas hp
 
 def bareWindowLaw : (d : ℕ) → ProbabilityMeasure (FieldWindow d)
   | 0 => Boundary.prior

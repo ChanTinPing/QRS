@@ -38,7 +38,7 @@ theorem atWordPort_integral (ν : Measure (CountedReport X)) {f : X→ℝ≥0∞
     (∫⁻ p,f (atPortLabel p) ∂atWordPortLaw ν) = ∫⁻ x,f x ∂wordSocketLaw ν := by
   have hF : Measurable (f ∘ atPortLabel) := hf.comp (measurable_of_countable _)
   unfold atWordPortLaw
-  rw [lintegral_sum_measure,← (wordPortEquiv X).tsum_eq,ENNReal.tsum_sigma']
+  rw [lintegral_sum_measure,← (wordPortEquiv X).tsum_eq,(_root_.tsum_sigma' (α := ENNReal))]
   change (∑' w : CountedReport X,∑' i : Fin w.1,
     ∫⁻ p,(f ∘ atPortLabel) p ∂(ν {w} • Measure.dirac ⟨w,i⟩)) = _
   simp_rw [lintegral_smul_measure,lintegral_dirac' _ hF,smul_eq_mul,tsum_fintype,← Finset.mul_sum]
@@ -62,9 +62,9 @@ theorem atWordPort_singleton (ν : Measure (CountedReport X)) (p : AtWordPort X)
     atWordPortLaw ν {p}=ν {p.1} := by
   unfold atWordPortLaw
   rw [Measure.sum_apply _ (measurableSet_singleton _),tsum_eq_single p]
-  · simp [Measure.smul_apply,Measure.dirac_apply']
+  · simp [_root_.smul_apply,Measure.dirac_apply']
   · intro q hq
-    rw [Measure.smul_apply,Measure.dirac_apply' _ (measurableSet_singleton _),
+    rw [_root_.smul_apply,Measure.dirac_apply' _ (measurableSet_singleton _),
       Set.indicator_of_notMem (by simpa using hq),smul_zero]
 
 def defaultWordPort (a : X) : AtWordPort X := ⟨⟨1,fun _=>a⟩,0⟩

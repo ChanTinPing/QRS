@@ -72,10 +72,24 @@ set_option maxHeartbeats 650000 in
 theorem vBook_law (B : CPost K κ) (m n : ℕ) :
     MeasurePreserving (vBook B) ((pairLaw m n) ⊗ₘ vKernel K m n)
       (SAT.coupled (stepLaw (invLaw κ) m) (stepLaw (invLaw κ) n)) := by
-  exact ((sideBook_law B m).prod (sideBook_law B n)).comp
-    (paired_samples (Measure.pi (fun _=>Cground)) (Measure.pi (fun _=>Cground))
+  let W (k : ℕ) : Measure (rawArm k × (Fin k → Q d)) :=
+    (Measure.pi (fun _ : Fin k => Cground)) ⊗ₘ independentWord k (mixKernel Cprior_meas K.c_meas)
+  let rearrange (z : rawPair m n × (Fin m → Q d) × (Fin n → Q d)) :
+      (rawArm m × (Fin m → Q d)) × (rawArm n × (Fin n → Q d)) :=
+    ((z.1.1,z.2.1),(z.1.2,z.2.2))
+  have hSamples : MeasurePreserving rearrange ((pairLaw m n) ⊗ₘ vKernel K m n)
+      ((W m).prod (W n)) :=
+    paired_samples (Measure.pi (fun _ : Fin m => Cground)) (Measure.pi (fun _ : Fin n => Cground))
       (independentWord m (mixKernel Cprior_meas K.c_meas))
-      (independentWord n (mixKernel Cprior_meas K.c_meas)))
+      (independentWord n (mixKernel Cprior_meas K.c_meas))
+  let book (z : (rawArm m × (Fin m → Q d)) × (rawArm n × (Fin n → Q d))) :
+      SAT.Input × SAT.Input := (sideBook B z.1, sideBook B z.2)
+  have hBooks : MeasurePreserving book
+      ((W m).prod (W n)) (SAT.coupled (stepLaw (invLaw κ) m) (stepLaw (invLaw κ) n)) :=
+    (sideBook_law B m).prod (sideBook_law B n)
+  change MeasurePreserving (book ∘ rearrange) _ _
+  exact MeasurePreserving.comp (f := rearrange) (g := book) (μb := (W m).prod (W n))
+    hBooks hSamples
 
 theorem calibrated_opposite (B : CPost K κ) : calibrated ρ₀ (invLaw κ) := by
   have hc := inv_cal (B.cal Cprior_meas K.c_meas Cprior_law)

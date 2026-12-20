@@ -14,7 +14,7 @@ open Response.SATModel
 def ennWitnessWeight (x : UnitInterval) : ℝ≥0∞ := ENNReal.ofReal (witnessWeight x.val)
 
 theorem ennWitnessWeight_measurable : Measurable ennWitnessWeight :=
-  ENNReal.measurable_ofReal.comp ((measurable_const.sub measurable_subtype_coe).inv)
+  ENNReal.measurable_ofReal.comp ((measurable_const.sub measurable_subtypeVal).inv)
 
 theorem ennWitnessWeight_ge_one (x : UnitInterval) (hx : x.val<1) : 1≤ennWitnessWeight x := by
   rw [← ENNReal.ofReal_one]
@@ -83,7 +83,7 @@ theorem measured_squared_witness_eq (x : UnitInterval) (hx : x.val<1) :
     exact mul_left_cancel₀ (sub_ne_zero.mpr hx.ne.symm) (actual_relative_pointwise hx' z hz.1 hz.2)
   have hF : Measurable F := by
     unfold F actualRelativeRead actualSquaredBracket ordinaryDerivativeRead cubeDerivativeRead
-    have hV := (measurable_subtype_coe.comp actualArmScalar_measurable).comp
+    have hV := (measurable_subtypeVal.comp actualArmScalar_measurable).comp
       (measurable_snd : Measurable (fun z : UnitInterval×(UnitInterval×UnitInterval) => z.2))
     fun_prop
   have hFi : Integrable F M := by

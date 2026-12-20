@@ -21,7 +21,7 @@ theorem live (hΓ : ∀ s j, posteriorBarycentre (Γ s : Measure _) j = signedAc
   have ht := wordMass_le_actualSocket ((nativeLiteralWordSides d).law s) ⟨t.1,w⟩ i
   rw [(nativeLiteralWordSides d).same s] at ht
   change _ ≤ realSignedSocketIntensity d {w i} at ht
-  rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,hz,mul_zero] at ht
+  rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,hz,mul_zero] at ht
   apply hw
   simp [wordRate,le_antisymm ht bot_le]
 
@@ -44,8 +44,8 @@ theorem rate_lt_top (d : ℕ) (s : Bool) (t : PublicType) (i : Fin t.1) :
   have ht : (∑' p,Z {p}) = Z univ := by
     simpa using (lintegral_countable' (μ:=Z) (fun _=>1)).symm
   rw [← ht]
-  refine le_trans ?_ (ENNReal.tsum_comp_le_tsum_of_injective hi _)
-  refine ENNReal.tsum_le_tsum fun w=>?_
+  refine le_trans ?_ ((_root_.tsum_comp_le_tsum_of_injective (α := ENNReal)) hi _)
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun w=>?_
   change wordRate d s t w ≤ atWordPortLaw μ {φ w}
   rw [atWordPort_singleton,wordRate]
   split
@@ -92,8 +92,11 @@ theorem ratio_mass_general {D J : Type} [Fintype D] [Countable J]
     (∫⁻ u, ENNReal.ofReal (∏ k,posteriorWordSlotLikelihood G x k (u k))
       ∂Measure.pi (fun k=>(G k : Measure (CompactPosterior J))))=1 := by
   have hh := positiveWord_independent_report_density G x hx
-  have h1 := (independent_prob (fun k=>posteriorPortTilt (G k : Measure _) (x k))
-    (fun k=>posteriorPortTilt_probability _ _ (hx k))).measure_univ
+  let θ (k : D) : Measure (CompactPosterior J) := posteriorPortTilt (G k : Measure _) (x k)
+  let _ (k : D) : IsProbabilityMeasure (θ k) :=
+    posteriorPortTilt_probability (G k : Measure (CompactPosterior J)) (x k) (hx k)
+  have h1 : Measure.pi θ Set.univ = 1 := measure_univ
+  change Measure.pi θ = _ at hh
   rw [hh,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ] at h1
   exact h1
 

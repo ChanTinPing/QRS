@@ -11,7 +11,7 @@ def poissonMix {X : Type} [MeasurableSpace X] (d : ℝ)
   ⟨Measure.sum (fun j => ENNReal.ofReal (poissonMass (max d 0) j) • (p j).toMeasure),by
     constructor
     rw [Measure.sum_apply _ MeasurableSet.univ]
-    simp only [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+    simp only [_root_.smul_apply,measure_univ,smul_eq_mul,mul_one]
     have hd : 0 ≤ max d 0 := le_max_right _ _
     rw [← ENNReal.ofReal_tsum_of_nonneg (mass_nonneg hd) (mass_total hd).summable,
       (mass_total hd).tsum_eq,ENNReal.ofReal_one]⟩

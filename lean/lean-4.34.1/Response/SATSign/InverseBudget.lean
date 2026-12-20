@@ -165,7 +165,7 @@ theorem positive_avoid {ρ : Law} (hr : Regular ρ) :
   have hm : (pushScalar Response.SAT.avoid_cont ρ ρ).toMeasure =
       (independent ρ ρ).map (Function.uncurry Response.SAT.avoid) := rfl
   rw [hm, ae_map_iff Response.SAT.avoid_cont.measurable.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)]
+    (measurableSet_lt measurable_const measurable_subtypeVal)]
   have hf : ∀ᵐ p : UnitInterval × UnitInterval ∂independent ρ ρ,p.1.val<1 :=
     Measure.quasiMeasurePreserving_fst.ae hr.1
   filter_upwards [hf] with p hp
@@ -184,7 +184,7 @@ theorem positive_branch {ρ : Law} (hr : Regular ρ) (n : ℕ) :
     have hm : (priorBranch ρ (n+1)).toMeasure =
         (independent P Q).map (Function.uncurry Response.SAT.mult) := rfl
     rw [hm, ae_map_iff Response.SAT.mult_cont.measurable.aemeasurable
-      (measurableSet_lt measurable_const measurable_subtype_coe)]
+      (measurableSet_lt measurable_const measurable_subtypeVal)]
     have hP : ∀ᵐ p : UnitInterval × UnitInterval ∂independent P Q,0<p.1.val :=
       Measure.quasiMeasurePreserving_fst.ae ih
     have hQ : ∀ᵐ p : UnitInterval × UnitInterval ∂independent P Q,0<p.2.val :=
@@ -231,13 +231,13 @@ theorem scalar_inverse_budget {ρ : Law} {rate : ℝ} (hr : Regular ρ) (hd : 0 
   have hInv := armPrior_inv hr hd
   have hF' : Integrable (fun p : UnitInterval × UnitInterval => (invValue p.1-1)*p.2.val) ν := by
     exact (hInv.1.sub (integrable_const 1)).mul_prod
-      (Response.SAT.compact_int continuous_subtype_val)
+      (Response.SAT.compact_int continuous_subtypeVal)
   have hF : Integrable Ψ ν := ((integrable_const 1).add hF').congr he.symm
   have hg : Measurable (fun x : UnitInterval => (1-x.val)⁻¹) := by fun_prop
   constructor
   · constructor
     · rw [hmap, ae_map_iff Response.SAT.report_meas.aemeasurable
-        (measurableSet_lt measurable_subtype_coe measurable_const)]
+        (measurableSet_lt measurable_subtypeVal measurable_const)]
       filter_upwards [hp] with p h
       exact sub_pos.mp (update_inv_formula h p.2.property.1 p.2.property.2).1
     · rw [hmap]
@@ -282,7 +282,7 @@ theorem half_inverse_budget :
         change (1/2:ℝ) < 1
         norm_num
       exact (ae_dirac_iff
-        (measurableSet_lt measurable_subtype_coe measurable_const)).2 hx
+        (measurableSet_lt measurable_subtypeVal measurable_const)).2 hx
     · exact integrable_dirac (by simp)
   · change (1-(1/2:ℝ))⁻¹ = 2
     norm_num

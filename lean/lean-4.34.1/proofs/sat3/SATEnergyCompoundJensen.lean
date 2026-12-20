@@ -33,10 +33,14 @@ theorem scalarWeightTilt_read (P : Law) (f : UnitInterval → ℝ) (hf : Continu
 def inverseCubeRead (c : ℝ) (x : UnitInterval) : ℝ := 1/(1+c*x.val)^3
 
 theorem inverseCubeRead_continuous {c : ℝ} (hc : 0≤c) : Continuous (inverseCubeRead c) := by
-  unfold inverseCubeRead
-  apply continuous_const.div ((continuous_const.add (continuous_const.mul continuous_subtype_val)).pow _)
-  intro x
-  exact pow_ne_zero _ (add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hc x.property.1)).ne'
+  have hv : Continuous (fun x : UnitInterval => x.val) := continuous_subtypeVal
+  have hf : Continuous (fun x : UnitInterval => 1+c*x.val) :=
+    continuous_const.add (continuous_const.mul hv)
+  have hd : Continuous (fun x : UnitInterval => (1+c*x.val)^3) := hf.pow 3
+  have hn (x : UnitInterval) : (1+c*x.val)^3 ≠ 0 := pow_ne_zero 3
+    (add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hc x.property.1)).ne'
+  have h1 : Continuous (fun _ : UnitInterval => (1 : ℝ)) := continuous_const
+  exact h1.div hd hn
 
 theorem productJensen_dilution (P Z : Law) {c q : ℝ} (hc : 0≤c) (hq : 0<q)
     (hz : moment Z 1 ≤ q) :
@@ -52,7 +56,7 @@ theorem productJensen_dilution (P Z : Law) {c q : ℝ} (hc : 0≤c) (hq : 0<q)
   have he (a : UnitInterval) : inverseCubeRead c a ≤ ∫ z,F (a,z) ∂Z.toMeasure := by
     have hz' : (∫ z : UnitInterval,z.val ∂Z.toMeasure) ≤ q :=
       (scalarWeightMean_value Z).trans_le hz
-    have h := inverseCube_dilated_mean Z.toMeasure Subtype.val measurable_subtype_coe
+    have h := inverseCube_dilated_mean Z.toMeasure Subtype.val measurable_subtypeVal
       (fun x : UnitInterval => x.property) (mul_nonneg hc a.property.1) hq hz'
     have hE : (fun z : UnitInterval => 1/(1+c*a.val/q*z.val)^3) = fun z => F (a,z) := by
       funext z

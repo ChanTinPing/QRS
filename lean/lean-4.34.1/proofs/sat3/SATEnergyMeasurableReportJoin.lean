@@ -33,7 +33,7 @@ def conditionalTape (n : ℕ) : Kernel Ω C where
   measurable' := by
     apply Measure.measurable_of_measurable_coe
     intro s hs
-    simp_rw [Measure.sum_apply _ hs,Measure.smul_apply,smul_eq_mul]
+    simp_rw [Measure.sum_apply _ hs,_root_.smul_apply,smul_eq_mul]
     exact Measurable.tsum (fun j => (T.weight_meas n j).mul measurable_const)
 
 theorem conditionalTape_atom (n : ℕ) (w : Ω) (j : C) :
@@ -48,7 +48,7 @@ instance (n : ℕ) : IsMarkovKernel (T.conditionalTape n) :=
   ⟨fun w => ⟨by
     change Measure.sum (fun j => T.weight n w j • Measure.dirac j) Set.univ = 1
     rw [Measure.sum_apply _ MeasurableSet.univ]
-    simpa only [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one] using T.mass_one n w⟩⟩
+    simpa only [_root_.smul_apply,measure_univ,smul_eq_mul,mul_one] using T.mass_one n w⟩⟩
 
 theorem conditionalTape_trim (n : ℕ) (w : Ω) :
     Measure.map (T.trim n w) (T.conditionalTape (n+1) w) = T.conditionalTape n w := by
@@ -61,7 +61,7 @@ theorem conditionalTape_trim (n : ℕ) (w : Ω) :
   convert T.project n w j using 1
   apply tsum_congr
   intro i
-  rw [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply]
+  rw [_root_.smul_apply,smul_eq_mul,Measure.dirac_apply]
   by_cases h : T.trim n w i = j <;> simp [Set.indicator,h]
 
 def observedWindow (μ : Measure Ω) (n : ℕ) : Measure (Ω × C) := μ ⊗ₘ T.conditionalTape n

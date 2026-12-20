@@ -76,7 +76,7 @@ theorem keptChildHistories_map (p : WholeHalf) (d : ℕ)
       (rawChildCodes p d).restrict (keptChildCodes p) := by
   have hset : keptChildHistories p =ᵐ[rawChildHistories p] (childCodesAt p d ⁻¹' keptChildCodes p) := by
     filter_upwards [hc] with r hr
-    change (rootArmCodesSafe p true (childCodesAt p 0 r) ∨ rootArmCodesSafe p false (childCodesAt p 0 r)) =
+    change (rootArmCodesSafe p true (childCodesAt p 0 r) ∨ rootArmCodesSafe p false (childCodesAt p 0 r)) ↔
       (rootArmCodesSafe p true (childCodesAt p d r) ∨ rootArmCodesSafe p false (childCodesAt p d r))
     rw [childCodesAt_safe p r hr true d,childCodesAt_safe p r hr false d]
   rw [Measure.restrict_congr_set hset,← Measure.restrict_map

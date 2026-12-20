@@ -63,10 +63,10 @@ theorem total_sum (hΓ : Prior Γ) (g : ReadTest d) (hn : ∀ x, 0 ≤ g x) :
     intro p
     rw [lintegral_smul_measure,smul_eq_mul,seatRead,
       lintegral_map g.continuous.measurable.ennreal_ofReal (bayesReader_meas _ _ _ _ _)]
-  rw [he,grouped d s h,ENNReal.tsum_sigma',ENNReal.tsum_sigma']
+  rw [he,grouped d s h,(_root_.tsum_sigma' (α := ENNReal)),(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro n
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   apply tsum_congr
   intro signs
   apply tsum_congr

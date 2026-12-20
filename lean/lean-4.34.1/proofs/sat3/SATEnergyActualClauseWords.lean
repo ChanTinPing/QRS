@@ -81,7 +81,7 @@ theorem actualClauseSigned_socket (d : ℕ) :
   have hI : (∫⁻ w,g w ∂signedActualEdgeLaw d)=signedActualEdgeLaw d S :=
     lintegral_indicator_one hS
   simp_rw [hP,hI]
-  simp only [Finset.sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Measure.smul_apply,smul_eq_mul]
+  simp only [Finset.sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,_root_.smul_apply,smul_eq_mul]
   ring
 
 #print axioms actualClauseSinglePort_preserving

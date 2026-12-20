@@ -32,7 +32,7 @@ theorem probability (Q : S → Measure Y) (next : S → Y → S)
     have h (y : Y) : (Q s {y} • Measure.map (List.cons y)
         (law Q next k (next s y))) Set.univ = Q s {y} := by
       let := ih (next s y)
-      rw [Measure.smul_apply,smul_eq_mul,
+      rw [_root_.smul_apply,smul_eq_mul,
         Measure.map_apply (measurable_of_countable _) MeasurableSet.univ,
         Set.preimage_univ,measure_univ,mul_one]
     simp_rw [h]
@@ -46,14 +46,14 @@ theorem mass_cons (Q : S → Measure Y) (next : S → Y → S)
     law Q next (k+1) s {y :: l} =
       Q s {y} * law Q next k (next s y) {l} := by
   rw [law,Measure.sum_apply _ (measurableSet_singleton _),tsum_eq_single y]
-  · rw [Measure.smul_apply,smul_eq_mul,
+  · rw [_root_.smul_apply,smul_eq_mul,
       Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
     have he : (List.cons y) ⁻¹' {y :: l} = {l} := by
       ext t
       simp
     rw [he]
   · intro z hz
-    rw [Measure.smul_apply,smul_eq_mul,
+    rw [_root_.smul_apply,smul_eq_mul,
       Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
     have he : (List.cons z) ⁻¹' {y :: l} = (∅ : Set (List Y)) := by
       ext t
@@ -64,9 +64,9 @@ omit [MeasurableSingletonClass Y] in
 theorem no_empty (Q : S → Measure Y) (next : S → Y → S)
     (k : ℕ) (s : S) : law Q next (k+1) s {[]} = 0 := by
   rw [law,Measure.sum_apply _ (measurableSet_singleton _)]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
   intro z
-  rw [Measure.smul_apply,smul_eq_mul,
+  rw [_root_.smul_apply,smul_eq_mul,
     Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
   have he : (List.cons z) ⁻¹' {[]} = (∅ : Set (List Y)) := by
     ext t

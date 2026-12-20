@@ -52,7 +52,7 @@ theorem highBlue_cond_bound {Q : Law} {P : ChannelLaw}
     rw [← hMap] at hBG
     exact hBG.comp_measurable measurable_fst
   have hMC : Integrable (fun u:Input=>u.2.val*(a u.1*g u.1)) P.toMeasure :=
-    hMA.bdd_mul (measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable
+    hMA.bdd_mul (measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable
       (c:=1) (Eventually.of_forall fun u=>by rw [Real.norm_eq_abs,abs_of_nonneg u.2.property.1]; exact u.2.property.2)
   have hgPos : ∀ᵐ u:Input ∂P.toMeasure,0≤g u.1 := by
     rw [← hMap] at hpos
@@ -73,7 +73,7 @@ theorem highBlue_cond_bound {Q : Law} {P : ChannelLaw}
   rw [integral_add hMC hMB, highCalibrated_weighted_projection hCal hAA] at H
   have hEq : (∫ u:Input,b u.1*g u.1 ∂P.toMeasure)=∫ x:UnitInterval,b x*g x ∂Q.toMeasure := by
     rw [← hMap,integral_map_of_stronglyMeasurable measurable_fst hBB.stronglyMeasurable]
-  rw [hEq,← integral_add (hAG.bdd_mul measurable_subtype_coe.aestronglyMeasurable
+  rw [hEq,← integral_add (hAG.bdd_mul measurable_subtypeVal.aestronglyMeasurable
     (c:=1) (Eventually.of_forall fun u=>by rw [Real.norm_eq_abs,abs_of_nonneg u.property.1]; exact u.property.2)) hBG] at H
   refine H.trans_eq (integral_congr_ae (Eventually.of_forall fun u=>?_))
   change u.val*(a u*g u)+b u*g u=u.val*(1-u.val)*g u

@@ -37,7 +37,7 @@ theorem budget_limit (hk : Tendsto Witness.key F threeCutoff)
     (hr : Tendsto Witness.reports F (𝓝 Γ)) (s : Bool) (g : ReadTest d) :
     Tendsto (fun x : Witness e => frameBudget x s g) F (𝓝 (testBound Γ s g)) :=
   (((macro_filter e).comp hk).const_mul 3).mul
-    ((ProbabilityMeasure.continuous_integral_continuousMap g.toContinuousMap).continuousAt.tendsto.comp
+    ((ProbabilityMeasure.continuous_integral_of_compactSpace g.toContinuousMap).continuousAt.tendsto.comp
       (tendsto_pi_nhds.mp hr s))
 
 def FiniteRead (F : Filter (Witness e)) : Prop :=

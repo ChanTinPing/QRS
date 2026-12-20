@@ -51,11 +51,11 @@ theorem draw_valid (hcal : Calibrated P ν) :
     ∀ᵐ w ∂draw ν, w.1.1.val ∈ J ∧ point w ∈ J := by
   have hX : ∀ᵐ z ∂(pairLaw ν).toMeasure, z.1.val < 1 := by
     apply (ae_map_iff measurable_fst.aemeasurable
-      (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+      (measurableSet_lt measurable_subtypeVal measurable_const)).mp
     rw [(pair_cal hcal).fst]
     change ∀ᵐ x ∂(independent P P).map (Function.uncurry mult), x.val < 1
     apply (ae_map_iff mult_cont.measurable.aemeasurable
-      (measurableSet_lt measurable_subtype_coe measurable_const)).mpr
+      (measurableSet_lt measurable_subtypeVal measurable_const)).mpr
     have ha : ∀ᵐ z ∂independent P P, z.1.val < 1 :=
       Measure.quasiMeasurePreserving_fst.ae regular.1
     filter_upwards [ha] with z hz

@@ -93,7 +93,7 @@ theorem actualPrice_signed_bound {ι : Type*} (I : Finset ι) (g : ι→ℝ) (n 
   apply highPrice_calibrated_cancel hCal hV.measurable hW (actualPriceRaw_int I g n t R hCal hI hA) hV' hWI
   have hPos : ∀ᵐ a:Input ∂P.toMeasure,0<a.1.val := by
     rw [← hCal.fst] at hA
-    exact (ae_map_iff measurable_fst.aemeasurable (measurableSet_lt measurable_const measurable_subtype_coe)).1 hA
+    exact (ae_map_iff measurable_fst.aemeasurable (measurableSet_lt measurable_const measurable_subtypeVal)).1 hA
   filter_upwards [hPos] with a ha
   have hz : 1-a.1.val∈Ico (0:ℝ) 1 := ⟨sub_nonneg.2 a.1.property.2,by linarith⟩
   have hp : 1-a.2.val∈Icc (0:ℝ) 1 := ⟨sub_nonneg.2 a.2.property.2,sub_le_self _ a.2.property.1⟩

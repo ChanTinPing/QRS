@@ -31,10 +31,10 @@ theorem actualConditional_positive_ae (d : ℕ) (p : WholeHalf) :
   change Measure.sum (fun S => implementedWordWeight d p S • Measure.dirac S)
     {S | ¬0 < implementedWordWeight d p S} = 0
   rw [Measure.sum_apply _ (DiscreteMeasurableSpace.forall_measurableSet _)]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
   intro S
   by_cases h : 0 < implementedWordWeight d p S
-  · simp [Measure.smul_apply,Measure.dirac_apply,Set.indicator]
+  · simp [_root_.smul_apply,Measure.dirac_apply,Set.indicator]
   · have hz : implementedWordWeight d p S = 0 := le_antisymm (le_of_not_gt h) bot_le
     simp [hz]
 

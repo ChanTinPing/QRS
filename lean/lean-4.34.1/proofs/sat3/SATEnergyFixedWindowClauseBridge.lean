@@ -43,7 +43,7 @@ def testedEvent (s : Bool) (S : Set SignedLiteralStream) : Set SignedLiteralStre
 theorem testedEvent_m (s : Bool) {S : Set SignedLiteralStream} (hS : MeasurableSet S) :
     MeasurableSet (testedEvent s S) :=
   ((measurableSet_singleton s).preimage
-    (measurable_fst.comp ((measurable_pi_apply 0).comp measurable_subtype_coe))).inter hS
+    (measurable_fst.comp ((measurable_pi_apply 0).comp measurable_subtypeVal))).inter hS
 
 def entrance (i : Fin 3) (w : SignedClauseWorld) := actualClauseNamedStream (w,i.val)
 theorem entrance_m (i : Fin 3) : Measurable (entrance i) :=
@@ -234,7 +234,7 @@ theorem sum_charge (g : UnitProbe) (hg : Measurable g) (s : Bool)
       ∂actualClauseSignedWordBase) =
        (3/2) * ∫ w in view s ⁻¹' S, (g (view s w)).val ∂rootedClauseWarningLaw := by
   let F := fun z : EdgePair => (g (view s z.1)).val
-  have hm : Measurable F := measurable_subtype_coe.comp (hg.comp ((view_m s).comp measurable_fst))
+  have hm : Measurable F := measurable_subtypeVal.comp (hg.comp ((view_m s).comp measurable_fst))
   have hx (i : Fin 3) : (∫ w in entrance i ⁻¹' testedEvent s S,(g (entrance i w)).val
       ∂actualClauseSignedWordBase) =
       (1/2) * ∫ w in view s ⁻¹' S, (g (view s w)).val ∂rootedClauseWarningLaw := by
@@ -269,7 +269,7 @@ theorem clause_transfer : ClauseTransfer := by
   have hu : MeasurableSet U := testedEvent_m s hS
   have fm := cls_m P hG
   have fi := bounded (ν:=actualClauseNamedWorldLaw) fm (cls_b P G)
-  have gm : Measurable (fun w => (g (actualClauseNamedStream w)).val) := measurable_subtype_coe.comp (p.1.comp actualClauseNamedStream_measurable)
+  have gm : Measurable (fun w => (g (actualClauseNamedStream w)).val) := measurable_subtypeVal.comp (p.1.comp actualClauseNamedStream_measurable)
   have gi := bounded (ν:=actualClauseNamedWorldLaw) gm (fun _ => (g _).property)
   have hp := projected_integral actualClauseNamedStream_measurable fi p hu
   rw [name_on fm fi hu,name_on gm gi hu] at hp

@@ -168,7 +168,7 @@ theorem cutActualClauseLaw_mass (d : ℕ) {φ : LiteralEdgeReport d → Y} (hφ 
     infer_instance
   unfold cutActualClauseLaw actualClauseSignedWordLaw
   rw [Measure.map_apply (rawRead_meas (projectActualSymbol_measurable d hφ))
-      MeasurableSet.univ, Set.preimage_univ, Measure.smul_apply, smul_eq_mul,
+      MeasurableSet.univ, Set.preimage_univ, _root_.smul_apply, smul_eq_mul,
     Measure.map_apply (actualClauseSignedWord_measurable d) MeasurableSet.univ,
     Set.preimage_univ, measure_univ, mul_one, ENNReal.toReal_ofReal Boundary.density_pos.le]
 

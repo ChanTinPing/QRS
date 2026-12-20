@@ -28,7 +28,7 @@ def invLaw (μ : ChannelLaw) : ChannelLaw :=
 theorem inv_safe {ρ : ER.Law} (hr : Regular ρ) : safe (invBase ρ) := by
   change (∀ᵐ x ∂ρ.toMeasure.map neg,0 < x.val) ∧ Integrable reciprocal (ρ.toMeasure.map neg)
   exact ⟨(ae_map_iff neg_cont.measurable.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)).mpr
+    (measurableSet_lt measurable_const measurable_subtypeVal)).mpr
       (hr.1.mono fun x hx => sub_pos.mpr hx),
     (integrable_map_measure reciprocal_meas.aestronglyMeasurable
       neg_cont.measurable.aemeasurable).mpr hr.2⟩

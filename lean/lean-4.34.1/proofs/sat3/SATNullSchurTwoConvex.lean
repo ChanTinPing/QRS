@@ -202,7 +202,7 @@ theorem nullSchurTwoResponse_convex :
   have hI (y : ℝ) (hy : y∈Icc (0:ℝ) 1) : Integrable (F y) nullPriorArms :=
     nullSchurTwoRead_integrable ⟨sub_nonneg.mpr hy.2,sub_le_self _ hy.1⟩
   have hv : ∀ᵐ p ∂nullPriorArms, (nullOrientation p).val<1 := by
-    apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+    apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp
     rw [nullOrientation_map]
     exact SATModel.Boundary.regular.1
   refine ⟨convex_Icc _ _,?_⟩

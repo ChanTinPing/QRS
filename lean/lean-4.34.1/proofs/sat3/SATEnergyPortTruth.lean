@@ -33,9 +33,10 @@ def part (Γ : SignedReports d) (g : ReadTest d) (T : Finset (Live d s z)) : ℝ
 
 theorem live_sum (a : Word d z → ℝ≥0∞) (h : ∀ w, wordRate d s z.1 w = 0 → a w = 0) :
     (∑' w : Live d s z, a w.val) = ∑' w,a w := by
-  apply tsum_subtype_eq_of_support_subset
-  intro w hw
-  exact fun he => hw (h w he)
+  have hSupp : Function.support a ⊆ {w : Word d z | wordRate d s z.1 w ≠ 0} := by
+    intro w hw
+    exact fun he => hw (h w he)
+  exact tsum_subtype_eq_of_support_subset hSupp
 
 theorem density_cut (Γ : SignedReports d) (u : Incoming d z) :
     (∑' w : Live d s z, BayesProof.density Γ s z.1.2 z.2 u w.val) =

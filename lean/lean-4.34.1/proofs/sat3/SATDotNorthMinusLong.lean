@@ -3,8 +3,10 @@ import SATDotNorthMinusMoments
 
 /-! All entries in these three finite blocks use outward integers.
 The variable s≥2 is the original moment degree, not its zero-based index. -/
+-- The largest packed prior index here is 122, whose shift exponent is 36 * 121.
+set_option exponentiation.threshold 4356
+
 namespace Response.SATSign.Middle.NorthFinite.Arms
-set_option exponentiation.threshold 1024
 set_option maxRecDepth 12000
 open Finset Minus
 open Response.SATSign.DotMoment

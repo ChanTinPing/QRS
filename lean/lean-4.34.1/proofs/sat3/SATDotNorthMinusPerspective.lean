@@ -94,7 +94,7 @@ lemma power_envelope {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) (t : ℕ) :
   have hr : 0 < r := by unfold r; positivity
   have h₀ : a ≤ exp (a-1) := by linarith only [add_one_le_exp (a-1)]
   have h₁ := pow_le_pow_left₀ ha.1 h₀ (t+1)
-  rw [← exp_nat_mul,Nat.cast_add,Nat.cast_one] at h₁
+  rw [← exp_natCast_mul,Nat.cast_add,Nat.cast_one] at h₁
   have h₂ : r*(1-a) ≤ exp (r*(1-a)-1) := by
     linarith only [add_one_le_exp (r*(1-a)-1)]
   have h₃ := mul_le_mul h₁ h₂ (mul_nonneg hr.le (sub_nonneg.mpr ha.2)) (exp_pos _).le

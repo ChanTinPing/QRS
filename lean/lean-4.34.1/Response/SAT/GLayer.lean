@@ -28,7 +28,7 @@ theorem LiveAt.layer_pos {P : Scalar} [IsFiniteMeasure P] (hp : LiveAt P) (n : â
   | succ n ih =>
     rw [layer,conv]
     refine (ae_map_iff mult_cont.measurable.aemeasurable
-      (measurableSet_lt measurable_const measurable_subtype_coe)).mpr ?_
+      (measurableSet_lt measurable_const measurable_subtypeVal)).mpr ?_
     exact ((Measure.quasiMeasurePreserving_fst.ae ih).and
       (Measure.quasiMeasurePreserving_snd.ae hp)).mono fun _ hz => mul_pos hz.1 hz.2
 

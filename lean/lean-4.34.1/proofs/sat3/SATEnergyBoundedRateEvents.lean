@@ -40,7 +40,7 @@ theorem boundedWordRates_event (μ : Measure (CountedReport X)) [IsFiniteMeasure
     _ = (μ S).toReal := by
       rw [← hh,hT]
       change ((boundedWordLaw μ D) (Subtype.val ⁻¹' S)).toReal = (μ S).toReal
-      rw [← Measure.map_apply measurable_subtype_coe hS,boundedWordLaw_push μ D hD]
+      rw [← Measure.map_apply measurable_subtypeVal hS,boundedWordLaw_push μ D hD]
 
 theorem boundedWordRates_total (μ : Measure (CountedReport X)) [IsFiniteMeasure μ]
     (D : ℕ) (hD : ∀ᵐ w ∂μ, w.1 ≤ D) :

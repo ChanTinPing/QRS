@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -44,7 +45,53 @@ def blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
-def copy_expected(work, files, dst):
+def generated_ports(path):
+    ports = {}
+    for row in path.read_text(encoding="utf-8").splitlines():
+        if not row or row.startswith("#"):
+            continue
+        name, original, mode, old, new, count = row.split("\t")
+        if (
+            not re.fullmatch(r"[0-9a-f]{40}", original)
+            or not re.fullmatch(r"[A-Za-z0-9_.]+", name)
+            or mode not in {"identifier", "line"}
+            or not count.isdecimal() or int(count) < 1
+            or not old or old == new
+        ):
+            raise SystemExit("invalid generated-source port row: " + name)
+        if mode == "identifier" and any(
+            not re.fullmatch(r"[A-Za-z0-9_.]+", identifier) for identifier in (old, new)
+        ):
+            raise SystemExit("invalid generated-source identifier port: " + name)
+        entry = ports.setdefault(name, (original, []))
+        if entry[0] != original or any((kind, before) == (mode, old) for kind, before, _, _ in entry[1]):
+            raise SystemExit("inconsistent generated-source port row: " + name)
+        entry[1].append((mode, old, new, int(count)))
+    return ports
+
+
+def port_source(name, raw, port):
+    if port is None:
+        return raw
+    original, edits = port
+    if blob(raw) != original:
+        raise SystemExit("original generated source hash mismatch: " + name)
+    for mode, before, after, count in edits:
+        if mode == "identifier":
+            pattern = re.compile(
+                rb"(?<![\w\x80-\xff'])" + re.escape(before.encode()) + rb"(?![\w\x80-\xff'])"
+            )
+            replacement = after.encode()
+        else:
+            pattern = re.compile(rb"^" + re.escape(before.encode()) + rb"(?:\n|$)", re.MULTILINE)
+            replacement = after.encode() + b"\n" if after else b""
+        raw, actual = pattern.subn(lambda _: replacement, raw)
+        if actual != count:
+            raise SystemExit("wrong generated-source port count: " + name)
+    return raw
+
+
+def copy_expected(work, files, dst, ports):
     for name,expected in files:
         path = Path(*name.split(".")).with_suffix(".lean")
         available = (work / path).read_bytes()
@@ -52,9 +99,14 @@ def copy_expected(work, files, dst):
         # A byte variant is accepted only if it is the independently frozen blob.
         lf = available.replace(b"\r\n", b"\n")
         candidates = [available, lf, *(lf.rstrip(b"\n")+b"\n"*n for n in range(4))]
-        match = next((v for v in candidates if blob(v) == expected),None)
+        port = ports.get(name)
+        original = port[0] if port else expected
+        match = next((v for v in candidates if blob(v) == original),None)
         if match is None:
-            raise SystemExit("generated source hash mismatch: " + name)
+            raise SystemExit("original generated source hash mismatch: " + name)
+        match = port_source(name, match, port)
+        if blob(match) != expected:
+            raise SystemExit("ported generated source hash mismatch: " + name)
         out = dst / path
         out.parent.mkdir(parents=True,exist_ok=True)
         with out.open("xb") as f:
@@ -84,6 +136,9 @@ def main():
                         raise SystemExit("duplicate generated module: " + m)
                     need[m] = l
                     lanes.setdefault(l,[]).append((m,h))
+    ports = generated_ports(HERE/"generated-port.tsv")
+    if not ports.keys() <= need.keys():
+        raise SystemExit("port contains a nongenerated source")
     if set(lanes) != {"H","N","D","B","F"} or None in need.values():
         raise SystemExit("unexpected generation lanes")
     with tempfile.TemporaryDirectory(prefix="sat3-sources-",dir=out.parent) as td:
@@ -111,7 +166,7 @@ def main():
                     [work,INPUT/"packed",matrix,INPUT/"middle"/"chord",
                      INPUT/"middle",INPUT/"arm-oracle"],cwd=work)
                 shutil.rmtree(matrix)
-            copy_expected(work,lanes[l],staged)
+            copy_expected(work,lanes[l],staged,ports)
             shutil.rmtree(work)
         staged.rename(out)
     print(f"Prepared {len(need)} exact Lean sources; Lean was not invoked.")

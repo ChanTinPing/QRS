@@ -19,7 +19,7 @@ theorem Live.edgeLaw (h : Live a) : signedActualEdgeLaw d {a} ≠ 0 := by
   intro h0
   apply h
   change realSignedSocketIntensity d {a} = 0
-  rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,h0,mul_zero]
+  rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,h0,mul_zero]
 
 abbrev actualDraw (s : Bool) (a : SignedLiteralEdgeReport d) :=
   markContinuation ((nativeLiteralWordSides d).law s) a

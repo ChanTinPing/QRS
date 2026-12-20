@@ -99,8 +99,8 @@ def nullPriorValues (p : Input) : ℝ×ℝ :=
   ((report p.1 p.2).val, (nullOrientation p).val)
 
 theorem nullPriorValues_meas : Measurable nullPriorValues := by
-  have hU : Measurable (fun p : Input => (report p.1 p.2).val) := measurable_subtype_coe.comp report_meas
-  have hV : Measurable (fun p : Input => (nullOrientation p).val) := measurable_subtype_coe.comp nullOrientation_meas
+  have hU : Measurable (fun p : Input => (report p.1 p.2).val) := measurable_subtypeVal.comp report_meas
+  have hV : Measurable (fun p : Input => (nullOrientation p).val) := measurable_subtypeVal.comp nullOrientation_meas
   unfold nullPriorValues
   exact hU.prodMk hV
 
@@ -123,7 +123,7 @@ def nullSchurThreeResponse (q : ℝ) : ℝ :=
   ∫ p : Input, nullPriorRead q p ∂nullPriorArms
 
 theorem nullOrientation_ae : ∀ᵐ p ∂nullPriorArms, (nullOrientation p).val<1 := by
-  apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtype_coe measurable_const)).mp
+  apply (ae_map_iff nullOrientation_meas.aemeasurable (measurableSet_lt measurable_subtypeVal measurable_const)).mp
   rw [nullOrientation_map]
   exact regular.1
 

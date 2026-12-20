@@ -32,6 +32,8 @@ The [QRS library](lean/lean-4.34.1/Response/QRS.lean) passed strict compilation 
 
 ### Clean release build
 
+The [Lean 4.37.1 replay](lean/lean-4.34.1/proofs/sat3/checks/lean-4.37.1/README.md) verified 2,770 modules from a hash-validated checkpoint, independently replayed both original-model entrypoints in LeanChecker, and passed nine axiom checks. The three paper attachments also passed on the pinned toolchain.
+
 The [Windows build](lean/lean-4.34.1/proofs/sat3/checks/windows-2026-12-15/README.md) compiled all 2,745 project modules from an empty object directory and passed nine axiom checks. Use the [Linux replay instructions](lean/lean-4.34.1/proofs/sat3/README.md) to rebuild the proof.
 
 ### Selected proof components

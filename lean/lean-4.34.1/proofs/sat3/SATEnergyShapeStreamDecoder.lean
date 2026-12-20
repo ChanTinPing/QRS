@@ -33,7 +33,7 @@ theorem actual_stationary_root_shape_decoder :
   rw [← coherentHalfLaw_push]
   have hM : MeasurableSet {p : WholeHalf | (clamp∘g) (literalBareStream p)=p 0} :=
     measurableSet_eq_fun ((hc.comp hg).comp literalBareStream_measurable) (measurable_pi_apply 0)
-  apply (ae_map_iff measurable_subtype_coe.aemeasurable hM).mpr
+  apply (ae_map_iff measurable_subtypeVal.aemeasurable hM).mpr
   filter_upwards [real_stationary_bare_endogeny] with p hp
   have hp' : (p.val 0).val = g (read p) :=
     hp.trans (congrFun he p)

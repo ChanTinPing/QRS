@@ -48,8 +48,8 @@ theorem Represents.apply (hK : Represents K) (hcal : Calibrated P ν) (i : Index
   have hc (z : Space) : ⟪c,z⟫ = K z i := by
     rw [show c = ContinuousLinearMap.adjoint K e from rfl,
       ContinuousLinearMap.adjoint_inner_left]
-    exact (lp.inner_single_left (𝕜 := ℝ) i (1:ℝ) (K z)).trans
-      ((Real.inner_apply _ _).trans (one_mul _))
+    change ⟪(lp.single 2 i (1 : ℝ) : Space), K z⟫ = K z i
+    rw [lp.inner_single_left, Real.inner_apply, one_mul]
   rw [← hc,← input_inner hcal,← sampled_output hcal,← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [draw_valid hcal] with w hw

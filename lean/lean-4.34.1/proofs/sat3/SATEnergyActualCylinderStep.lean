@@ -60,11 +60,11 @@ theorem actualSignedWordSide_socket_finite (d : ℕ) (s : Bool) :
   cases s
   · change IsFiniteMeasure (wordSocketLaw (actualVariableSignedWordLaw d))
     rw [actualVariableSigned_socket]
-    exact ⟨by rw [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
+    exact ⟨by rw [_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
       ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top⟩
   · change IsFiniteMeasure (wordSocketLaw (actualClauseSignedWordLaw d))
     rw [← actualSignedWords_shared_socket,actualVariableSigned_socket]
-    exact ⟨by rw [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
+    exact ⟨by rw [_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]; exact
       ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top⟩
 
 theorem actualVariableCylinder_read_condExp (d k : ℕ)

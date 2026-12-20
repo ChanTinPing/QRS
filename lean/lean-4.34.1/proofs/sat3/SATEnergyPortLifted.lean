@@ -65,7 +65,7 @@ theorem lifted_ext (hm : μ Set.univ = ν Set.univ)
   refine le_antisymm (portable_le hm h g hg) ?_
   have hg' : Portable (-g) := (portableAlgebra J).neg_mem hg
   have hn := portable_le hm h (-g) hg'
-  simpa only [ContinuousMap.neg_apply,integral_neg,neg_le_neg_iff] using hn
+  simpa only [neg_apply,integral_neg,neg_le_neg_iff] using hn
 
 #print axioms lifted_ext
 end Response.SATModel.ReverseReport.PortHead

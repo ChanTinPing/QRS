@@ -29,6 +29,7 @@ theorem actualUpdate_commute (a : Fin (n+1)→Ω) {i j : Fin (n+1)} (h : i≠j) 
   · subst t; simp [Function.update_of_ne (Ne.symm h)]
   simp [Function.update_of_ne h₁,Function.update_of_ne h₂]
 
+set_option maxHeartbeats 800000 in
 theorem effectAt_after_otherIntegrate {i j : Fin (n+1)} (hij : i≠j)
     (f : (Fin (n+1)→Ω) → ℝ) (hf : Measurable f) {K : ℝ} (hK : ∀ a,‖f a‖≤K) :
     actualEffectAt μ j (actualIntegrateAt μ i f)≤actualEffectAt μ j f := by

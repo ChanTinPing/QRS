@@ -60,7 +60,7 @@ theorem ticket_objective (n : ℕ) (b : X→Bool)
     · exact hw x
     · exact ⟨le_rfl,(hw x).1.trans (hw x).2⟩
   have hg (p : ℝ) : Measurable (fun q=>gain n p (a q).val) :=
-    (gain_cont n).measurable.comp (measurable_const.prodMk ha.subtype_val)
+    (gain_cont n).measurable.comp (measurable_const.prodMk ha.subtypeVal)
   have h₀ (q : A) := gain_bound n (p:=0) ⟨le_rfl,zero_le_one⟩ (a q).property
   have h₁ (q : A) := gain_bound n (p:=1) ⟨zero_le_one,le_rfl⟩ (a q).property
   have he (q : A) : |gain n 1 (a q).val-gain n 0 (a q).val| ≤ ((n:ℝ)+1)+((n:ℝ)+1) :=

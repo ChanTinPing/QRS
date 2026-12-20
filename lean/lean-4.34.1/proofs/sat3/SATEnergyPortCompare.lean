@@ -37,7 +37,7 @@ theorem unconditional (hΓ : Prior Γ) (hv : Valid Γ s) :
   let c := 3 * ENNReal.ofReal Boundary.density
   let μ := (Γ s : Measure (CompactPosterior (SignedLiteralEdgeReport d)))
   have hct : c < ∞ := ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top
-  have mass : (c • μ) Set.univ = c := by rw [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+  have mass : (c • μ) Set.univ = c := by rw [_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]
   let : IsFiniteMeasure (outLaw Γ s) := ⟨(total_mass s hΓ).trans_lt hct⟩
   let : IsFiniteMeasure (c • μ) := ⟨mass.trans_lt hct⟩
   change c • μ = outLaw Γ s

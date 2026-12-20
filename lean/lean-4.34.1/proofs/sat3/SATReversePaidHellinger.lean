@@ -34,16 +34,31 @@ theorem pathHellinger_angle {F R : Ω → ℝ → ℝ} {a b η B : ℝ}
   have hJ : Measurable J := by
     have hFa : Measurable (fun z => F z (angleField a)) := hF.comp (measurable_id.prodMk measurable_const)
     have hFb : Measurable (fun z => F z (angleField b)) := hF.comp (measurable_id.prodMk measurable_const)
+    have hs : Measurable Real.sqrt := Real.continuous_sqrt.measurable
+    have hsa : Measurable (fun z => √(F z (angleField a))) := hs.comp hFa
+    have hsb : Measurable (fun z => √(F z (angleField b))) := hs.comp hFb
+    have hta : Measurable (fun z => √(1-F z (angleField a))) :=
+      hs.comp (measurable_const.sub hFa)
+    have htb : Measurable (fun z => √(1-F z (angleField b))) :=
+      hs.comp (measurable_const.sub hFb)
     unfold J bernRootSq
-    fun_prop
+    exact ((hsa.sub hsb).pow_const (2 : ℕ)).add ((hta.sub htb).pow_const (2 : ℕ))
   have hA : Measurable angleField := by unfold angleField; fun_prop
   have hK : Measurable (fun p : Ω × ℝ => K p.1 p.2) := by
     have hf : Measurable (fun p : Ω × ℝ => F p.1 (angleField p.2)) :=
       hF.comp (measurable_fst.prodMk (hA.comp measurable_snd))
     have hr : Measurable (fun p : Ω × ℝ => R p.1 (angleField p.2)) :=
       hR.comp (measurable_fst.prodMk (hA.comp measurable_snd))
-    unfold K P W twoEndFee angleVelocity
-    fun_prop
+    have hf' : Measurable (fun p : Ω × ℝ => twoEndFee η (F p.1 (angleField p.2))) := by
+      unfold twoEndFee
+      exact ((measurable_const.sub hf).inv).add (measurable_const.div hf)
+    have hp : Measurable (fun p : Ω × ℝ => P p.1 (angleField p.2)) :=
+      (hr.pow_const (2 : ℕ)).mul (measurable_const.max hf')
+    have hw : Measurable W := by
+      unfold W angleVelocity
+      fun_prop
+    have hw' : Measurable (fun p : Ω × ℝ => W p.2) := hw.comp measurable_snd
+    exact hw'.mul hp
   have hW (t : ℝ) : 0≤W t :=
     mul_nonneg (div_nonneg (sq_nonneg _) (by norm_num)) (zero_le_one.trans (le_max_left _ _))
   have h0 (z : Ω) (t : ℝ) : 0≤K z t :=

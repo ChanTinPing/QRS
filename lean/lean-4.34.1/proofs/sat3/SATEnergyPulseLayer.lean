@@ -23,9 +23,9 @@ theorem on_layer {P : WholeHalf → Prop} (h : ∀ᵐ p ∂wholeBareLaw,P p) (m 
   obtain ⟨S,hS,hm,hn⟩ := exists_measurable_superset_of_null (ae_iff.mp hz)
   have hh := star_layers (measurable_const.indicator hm :
     Measurable (S.indicator (fun _ => (1:ℝ≥0∞))))
-  rw [lintegral_indicator hm,setLIntegral_one,hn,eq_comm,ENNReal.tsum_eq_zero] at hh
+  rw [lintegral_indicator hm,setLIntegral_one,hn,eq_comm,(_root_.tsum_eq_zero_iff (α := ENNReal))] at hh
   have ht := (mul_eq_zero.mp (hh m)).resolve_left (arm_pos m).ne'
-  have hw := (mul_eq_zero.mp (ENNReal.tsum_eq_zero.mp ht n)).resolve_left (arm_pos n).ne'
+  have hw := (mul_eq_zero.mp ((_root_.tsum_eq_zero_iff (α := ENNReal)).mp ht n)).resolve_left (arm_pos n).ne'
   have hp : Measurable (pairStar (m:=m) (n:=n)) :=
     (measurable_sigma_mk_of m).prodMap (measurable_sigma_mk_of n)
   change (∫⁻ x,(pairStar ⁻¹' S).indicator (fun _ => (1:ℝ≥0∞)) x ∂pairLaw m n) = 0 at hw

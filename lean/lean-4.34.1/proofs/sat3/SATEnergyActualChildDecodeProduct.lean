@@ -102,9 +102,10 @@ theorem actualHalf_children_given_all_bits :
   have hE : MeasurableSet E := (measurableSet_singleton _).preimage (physicalChildBitRecord_measurable p)
   have hB : (assembledHalf p ⁻¹' E)=ᵐ[μ] E₀ := by
     filter_upwards [(cond_absolutelyContinuous (μ:=rawChildHistories p) (s:=K)).ae_le hA] with r hr
-    change (allChildWarningBits p (decodeActualChildren p (assembledHalf p r))=b) =
+    change (allChildWarningBits p (decodeActualChildren p (assembledHalf p r))=b) ↔
       (allChildWarningBits p r=b)
-    exact congrArg (fun x=>allChildWarningBits p x=b) hr
+    change decodeActualChildren p (assembledHalf p r) = r at hr
+    rw [hr]
   have hCond : ProbabilityTheory.cond μ (assembledHalf p ⁻¹' E)= ProbabilityTheory.cond μ E₀ := by
     unfold ProbabilityTheory.cond
     rw [measure_congr hB,Measure.restrict_congr_set hB]

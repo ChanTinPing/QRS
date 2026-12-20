@@ -70,7 +70,7 @@ theorem wholeBare_every_address_interior :
   induction a with
   | nil =>
     let Q := fun x : UnitInterval => x.val < 1
-    have hm : MeasurableSet {x | Q x} := measurableSet_lt measurable_subtype_coe measurable_const
+    have hm : MeasurableSet {x | Q x} := measurableSet_lt measurable_subtypeVal measurable_const
     have he : Measurable (fun p : WholeHalf => p 0) := measurable_pi_apply 0
     refine (ae_map_iff he.aemeasurable hm).mp ?_
     rw [wholeBareLaw_window]
@@ -78,7 +78,7 @@ theorem wholeBare_every_address_interior :
   | cons a l ih =>
     change ∀ᵐ p ∂wholeBareLaw,((walkHalves (wholeChild a p) l) 0).val < 1
     have hm : Measurable (fun p : WholeHalf => ((walkHalves p l) 0).val) :=
-      measurable_subtype_coe.comp ((measurable_pi_apply 0).comp (walkHalves_measurable l))
+      measurable_subtypeVal.comp ((measurable_pi_apply 0).comp (walkHalves_measurable l))
     refine wholeChild_preserves_ae a (measurableSet_lt hm measurable_const) ih ?_
     rw [walkHalves_phantom,phantom_origin]
     exact zero_lt_one

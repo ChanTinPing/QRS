@@ -15,8 +15,8 @@ def r (p : Couplings) : ChannelLaw := p.2.val
 def r0 (p : Couplings) : ChannelLaw := pushPair mult_cont (q p) (q p)
 def remainder (p : Couplings) := rest (q p) (r p) - rest (q p) (r0 p)
 
-theorem q_cont : Continuous q := continuous_subtype_val.comp continuous_fst
-theorem r_cont : Continuous r := continuous_subtype_val.comp continuous_snd
+theorem q_cont : Continuous q := continuous_subtypeVal.comp continuous_fst
+theorem r_cont : Continuous r := continuous_subtypeVal.comp continuous_snd
 theorem remain_cont : Continuous remainder := by
   have h : MC q := MC.of_cont q_cont
   have hq (p : Couplings) : Calibrated ρ₀ (q p) := p.1.property

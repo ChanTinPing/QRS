@@ -86,9 +86,9 @@ private theorem arm_mean_bound :
   let A := armPrior SATModel.Boundary.rate SATModel.Boundary.prior
   let F (x : UnitInterval) := x.val
   have hI : Integrable (fun p : Input => F p.1) nullPriorArms :=
-    compact_int (continuous_subtype_val.comp continuous_fst)
+    compact_int (continuous_subtypeVal.comp continuous_fst)
   have hJ : Integrable (fun p : Input => F p.2) nullPriorArms :=
-    compact_int (continuous_subtype_val.comp continuous_snd)
+    compact_int (continuous_subtypeVal.comp continuous_snd)
   have e₁ : (∫ p : Input, F p.1 ∂nullPriorArms) = ∫ x, F x ∂A.toMeasure := by
     change (∫ p : Input, F p.1 ∂A.toMeasure.prod A.toMeasure) = _
     rw [integral_fun_fst, probReal_univ, one_smul]
@@ -113,7 +113,7 @@ theorem third_response_tail {q : ℝ} (hq : q ∈ Icc (0:ℝ) 0.033) :
   let _ : IsProbabilityMeasure nullPriorArms := by unfold nullPriorArms independent; infer_instance
   have hq' : q∈Icc (0:ℝ) 1 := ⟨hq.1, hq.2.trans (by norm_num)⟩
   have hR := nullSchurThreeRead_integrable hq'
-  have hF : Integrable F nullPriorArms := compact_int (continuous_subtype_val.comp continuous_fst)
+  have hF : Integrable F nullPriorArms := compact_int (continuous_subtypeVal.comp continuous_fst)
   have hC : Integrable (fun _ : Input => (0.2651:ℝ)) nullPriorArms := integrable_const _
   have hM := hC.add (hF.const_mul (1.16*q))
   have hB : ∀ᵐ p : Input ∂nullPriorArms, 0 < p.2.val :=

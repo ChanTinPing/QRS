@@ -87,7 +87,7 @@ def countedPaddedEquiv : CountedReport X ≃ᵐ {p // padOK x₀ p} where
     · rw [dite_eq_left h]
     · rw [dite_eq_right h,p.property i (le_of_not_gt h)]
   measurable_toFun := (padRecord_measurable x₀).subtype_mk
-  measurable_invFun := unpadRecord_measurable.comp measurable_subtype_coe
+  measurable_invFun := unpadRecord_measurable.comp measurable_subtypeVal
 
 theorem countedReport_standardBorel [StandardBorelSpace X] (x : X) : StandardBorelSpace (CountedReport X) := by
   let _ : StandardBorelSpace {p // padOK x p} := (padOK_measurable x).standardBorel

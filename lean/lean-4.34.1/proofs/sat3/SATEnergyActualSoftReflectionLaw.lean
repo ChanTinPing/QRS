@@ -138,7 +138,7 @@ theorem swappedRawOffVacancy_mass (δ : UnitInterval) (i : Fin 3) (t : ℕ) (p :
   rw [← hm.map_eq,Measure.map_apply hm.measurable (rawOffVacancy_measurable _ _ _)]
   apply measure_congr
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae (trueRawChildren_all_windows _ h)] with x hx
-  exact propext (swappedRawOffVacancy_membership p x.1 x.2 i t hx)
+  exact swappedRawOffVacancy_membership p x.1 x.2 i t hx
 
 #print axioms swappedRawOffVacancy_mass
 end Response.SATModel.EnergyBridge

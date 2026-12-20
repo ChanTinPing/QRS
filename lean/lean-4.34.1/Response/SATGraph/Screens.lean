@@ -88,6 +88,6 @@ theorem compare [Nonempty J]
     (B.distinguish C layout test)
     (fun z => B.frame_cover C layout test u hcheck z.2 z.1)
     B.power (fun a => ⟨hp a.2,max_one B.p a.2⟩) N hε ?_ (fun _ _ => hb _) (fun _ _ => hb _) hr
-  all_goals first | assumption | simpa only [Fintype.card_fin] using hc
+  simpa only [Fintype.card_fin] using hc
 
 end Response.SATGraph.Bipartite.Stage

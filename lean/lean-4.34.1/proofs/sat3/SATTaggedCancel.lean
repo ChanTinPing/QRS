@@ -29,18 +29,18 @@ theorem cancel {Γ : ChannelLaw} (hc : Calibrated Prior Γ) (g : UnitInterval �
     apply (integrable_map_measure hg.aestronglyMeasurable measurable_fst.aemeasurable).mp
     rwa [hmap]
   have hx : Integrable (fun u : Input => u.1.val * g u.1) C :=
-    hi.bdd_mul (measurable_subtype_coe.comp measurable_fst).aestronglyMeasurable
+    hi.bdd_mul (measurable_subtypeVal.comp measurable_fst).aestronglyMeasurable
       (c := 1) (.of_forall fun u => by
         rw [Real.norm_eq_abs,abs_of_nonneg u.1.property.1]; exact u.1.property.2)
   have hy : Integrable (fun u : Input => u.2.val * g u.1) C :=
-    hi.bdd_mul (measurable_subtype_coe.comp measurable_snd).aestronglyMeasurable
+    hi.bdd_mul (measurable_subtypeVal.comp measurable_snd).aestronglyMeasurable
       (c := 1) (.of_forall fun u => by
         rw [Real.norm_eq_abs,abs_of_nonneg u.2.property.1]; exact u.2.property.2)
   have he : (∫ u : Input, u.1.val * g u.1 ∂C) =
       ∫ v : UnitInterval, v.val * g v ∂R := by
     rw [← hmap,integral_map measurable_fst.aemeasurable
       (show Measurable (fun v : UnitInterval => v.val * g v) from
-        measurable_subtype_coe.mul hg).aestronglyMeasurable]
+        measurable_subtypeVal.mul hg).aestronglyMeasurable]
   simp only [sub_mul]
   refine ⟨hy.sub hx, ?_⟩
   rw [integral_sub hy hx,he,sub_eq_zero]

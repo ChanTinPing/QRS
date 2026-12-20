@@ -14,31 +14,31 @@ def coherentHalfLaw : Measure CoherentHalf :=
   wholeBareLaw.comap (Subtype.val : CoherentHalf→WholeHalf)
 
 theorem coherentHalfLaw_push : Measure.map (Subtype.val : CoherentHalf→WholeHalf) coherentHalfLaw = wholeBareLaw := by
-  exact (map_comap_subtype_coe windowCoherent_measurable wholeBareLaw).trans
+  exact (map_comap_subtypeVal windowCoherent_measurable wholeBareLaw).trans
     (Measure.restrict_eq_self_of_ae_mem wholeBareLaw_coherent)
 
 instance coherentHalfLaw_probability : IsProbabilityMeasure coherentHalfLaw := by
   constructor
   have h := congrArg (fun μ : Measure WholeHalf => μ Set.univ) coherentHalfLaw_push
-  rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,
+  rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ,
     Set.preimage_univ,show wholeBareLaw Set.univ=1 from measure_univ] at h
   exact h
 
 def coherentDepthRead (n : ℕ) (p : CoherentHalf) : FieldWindow n := p.val n
 
 theorem coherentDepthRead_measurable (n : ℕ) : Measurable (coherentDepthRead n) :=
-  (measurable_pi_apply n).comp measurable_subtype_coe
+  (measurable_pi_apply n).comp measurable_subtypeVal
 
 theorem coherentDepthRead_push (n : ℕ) :
     Measure.map (coherentDepthRead n) coherentHalfLaw = (bareWindowLaw n).toMeasure := by
   change Measure.map (Function.eval n ∘ (Subtype.val : CoherentHalf→WholeHalf)) coherentHalfLaw=_
-  rw [← Measure.map_map (measurable_pi_apply n) measurable_subtype_coe,coherentHalfLaw_push,wholeBareLaw_window]
+  rw [← Measure.map_map (measurable_pi_apply n) measurable_subtypeVal,coherentHalfLaw_push,wholeBareLaw_window]
   rfl
 
 def coherentRoot (p : CoherentHalf) : ℝ := (p.val 0).val
 
 theorem coherentRoot_measurable : Measurable coherentRoot :=
-  measurable_subtype_coe.comp (coherentDepthRead_measurable 0)
+  measurable_subtypeVal.comp (coherentDepthRead_measurable 0)
 
 theorem coherentRoot_at_level (n : ℕ) (p : CoherentHalf) :
     coherentRoot p=(windowField n (coherentDepthRead n p)).val := by
@@ -71,7 +71,7 @@ theorem coherentShapeMean_eq (n : ℕ) (s : BareShape n) :
   change (∫ p,coherentRoot p ∂coherentHalfLaw.restrict (f ⁻¹' S))/coherentHalfLaw.real (f ⁻¹' S) =
     (∫ p,(windowField n p).val ∂M.restrict S)/M.real S
   have hf : Measurable (fun p : FieldWindow n => (windowField n p).val) :=
-    measurable_subtype_coe.comp (windowField_meas n)
+    measurable_subtypeVal.comp (windowField_meas n)
   have hI : (∫ p,coherentRoot p ∂coherentHalfLaw.restrict (f ⁻¹' S)) =
       ∫ p,(windowField n p).val ∂M.restrict S := by
     rw [← hQ,integral_map hF.aemeasurable hf.aestronglyMeasurable]
@@ -88,7 +88,7 @@ theorem coherentRoot_conditionalVariance_decomp (n : ℕ) :
     ENNReal.ofReal ((shapeFiniteMean n (readBareShape n w)-(windowField n w).val)^2)
   have hF : Measurable F := ENNReal.measurable_ofReal.comp
     ((((measurable_of_countable (shapeFiniteMean n)).comp (readBareShape_measurable n)).sub
-      (measurable_subtype_coe.comp (windowField_meas n))).pow_const _)
+      (measurable_subtypeVal.comp (windowField_meas n))).pow_const _)
   have he (p : CoherentHalf) : ENNReal.ofReal
       ((finiteReadMean coherentHalfLaw (coherentBareRead n) coherentRoot
         (coherentBareRead n p)-coherentRoot p)^2) = F (coherentDepthRead n p) := by

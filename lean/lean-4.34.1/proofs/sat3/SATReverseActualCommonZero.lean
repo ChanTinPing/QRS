@@ -13,7 +13,7 @@ namespace Response.SATModel.ReverseReport
 
 theorem halfField_measurable : Measurable (fun p : WholeHalf=>(p 0).val) := by
   have hm : Measurable (fun p : WholeHalf=>p 0) := measurable_pi_apply 0
-  exact measurable_subtype_coe.comp hm
+  exact measurable_subtypeVal.comp hm
 
 theorem edgeX_measurable : Measurable edgeX :=
   halfField_measurable.comp measurable_fst
@@ -30,7 +30,7 @@ theorem edgeFields_interior : ∀ᵐ p ∂clauseBareLaw, edgeX p∈Ico 0 1 ∧ e
     rw [← hm] at h
     have hM : Measurable (fun p : WholeHalf => p 0) := measurable_pi_apply 0
     exact (ae_map_iff hM.aemeasurable
-      (measurableSet_lt measurable_subtype_coe measurable_const)).mp h
+      (measurableSet_lt measurable_subtypeVal measurable_const)).mp h
   change ∀ᵐ p ∂wholeBareLaw.prod (wholeBareLaw.prod wholeBareLaw),_
   have hq : ∀ᵐ p ∂wholeBareLaw.prod wholeBareLaw,(p.1 0).val<1 :=
     Measure.quasiMeasurePreserving_fst.ae hp
@@ -74,8 +74,10 @@ theorem halfField_positive_mass : wholeBareLaw {p : WholeHalf | 0<(p 0).val}≠0
     rw [ae_iff]
     simpa only [not_not] using hz
   have hM : Measurable (fun p : WholeHalf=>p 0) := measurable_pi_apply 0
-  have hf := (ae_map_iff hM.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe).compl).2 hA
+  have hSet : MeasurableSet {x : Response.ER.UnitInterval | 0 < x.val} :=
+    measurableSet_lt measurable_const measurable_subtypeVal
+  have hf : ∀ᵐ x ∂Measure.map (fun p : WholeHalf => p 0) wholeBareLaw, ¬ 0 < x.val :=
+    (ae_map_iff hM.aemeasurable hSet.compl).2 hA
   have hL : Measure.map (fun p : WholeHalf=>p 0) wholeBareLaw=Boundary.prior.toMeasure :=
     wholeBareLaw_readField 0
   rw [hL] at hf

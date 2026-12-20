@@ -19,7 +19,6 @@ theorem liveEdge_last (n : ℕ) (b : SignedLiteralEdgeReport n)
   apply hp
   have he : rootPublicCell n b.2=ᵐ[rootedClauseWarningLaw] (∅ : Set LiteralEdgeWorld) := by
     filter_upwards [literalEdgeReportFromLast_ae n] with w hw
-    apply propext
     constructor
     · intro hq
       have hEq : literalEdgeReport n w=b.2 := hq
@@ -57,9 +56,10 @@ theorem lastTriple_pay (n : ℕ) (f : SignedLiteralEdgeReport n→ℝ≥0∞) (g
     · exact (ite_eq_left rfl).symm
     · intro t h
       exact ite_eq_right (Ne.symm h)
-  rw [show (∑' a,f a) = ∑' a,∑' t,F a t from tsum_congr he,ENNReal.tsum_comm]
-  apply ENNReal.tsum_le_tsum
+  rw [show (∑' a,f a) = ∑' a,∑' t,F a t from tsum_congr he,(_root_.tsum_comm (α := ENNReal))]
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro t
+  dsimp only
   by_cases h : ∃ a,(nativeLiteralWordSides n).portMass a≠0 ∧ lastTriple n a=t
   · obtain ⟨a,ha,rfl⟩ := h
     rw [tsum_eq_single a]

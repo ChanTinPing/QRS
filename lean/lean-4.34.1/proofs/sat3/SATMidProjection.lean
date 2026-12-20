@@ -72,7 +72,7 @@ theorem central_coord (hz : z ∈ central) {k t : ℕ} (ht : t ∈ range (k+1)) 
 theorem axisCoeff_sq (hz : z ∈ central) (hw : w ∈ off) (k : ℕ) :
     axisCoeff (z+w) k ^ 2 = energy z k := by
   have he : axisCoeff (z+w) k = axisCoeff z k + axisCoeff w k := by
-    simp only [axisCoeff,lp.coeFn_add,Pi.add_apply,mul_add,Finset.sum_add_distrib]
+    simp only [axisCoeff,FunLike.coe_add,Pi.add_apply,mul_add,Finset.sum_add_distrib]
   rw [he,axisCoeff_off hw,add_zero]
   calc
     _ = (∑ t ∈ range (k+1), eta k t ^ 2)*axisCoeff z k ^ 2 := by rw [eta_total,one_mul]
@@ -89,6 +89,6 @@ theorem energy_add (hz : z ∈ central) (hw : w ∈ off) (k : ℕ) :
     intro t ht
     rw [central_coord hz ht]
     ring
-  simp only [energy,lp.coeFn_add,Pi.add_apply,add_sq,Finset.sum_add_distrib,hh,add_zero]
+  simp only [energy,FunLike.coe_add,Pi.add_apply,add_sq,Finset.sum_add_distrib,hh,add_zero]
 
 end Response.SATSign.Middle

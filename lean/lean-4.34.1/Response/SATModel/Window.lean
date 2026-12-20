@@ -45,8 +45,10 @@ theorem path_budget (hp : Alive P) (hq : Alive Q) (hd : 0 ≤ d)
     exact h.trans_le (reserve_bound hp hq hd ht)
 
 theorem pos_set : MeasurableSet {u : Input | Pos u} := by
-  exact (measurableSet_lt measurable_const (measurable_subtype_coe.comp measurable_fst)).inter
-    (measurableSet_lt measurable_const (measurable_subtype_coe.comp measurable_snd))
+  have h₁ : Measurable (fun u : Input => u.1.val) := measurable_subtypeVal.comp measurable_fst
+  have h₂ : Measurable (fun u : Input => u.2.val) := measurable_subtypeVal.comp measurable_snd
+  have h₀ : Measurable (fun _ : Input => (0 : ℝ)) := measurable_const
+  exact (measurableSet_lt h₀ h₁).inter (measurableSet_lt h₀ h₂)
 
 theorem Budget.mark (h : Budget μ C) (hp : Alive P) :
     Budget (marked P μ) ((reciprocal P + 1) * C) := by

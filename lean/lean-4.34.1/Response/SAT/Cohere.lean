@@ -13,14 +13,14 @@ theorem calibrated_pair (hm : Calibrated ρ μ) (hn : Calibrated σ ν)
       ∫ p, (f p.1 p.2).val * g p ∂independent ρ σ := by
   have h1 : Continuous (fun p : Input × Input =>
       (f p.1.2 p.2.2).val * g (p.1.1,p.2.1)) :=
-    (continuous_subtype_val.comp (hf.comp (continuous_fst.snd.prodMk continuous_snd.snd))).mul
+    (continuous_subtypeVal.comp (hf.comp (continuous_fst.snd.prodMk continuous_snd.snd))).mul
       (hg.comp (continuous_fst.fst.prodMk continuous_snd.fst))
   have h2 : Continuous (fun p : Input × UnitInterval =>
       (f p.1.2 p.2).val * g (p.1.1,p.2)) :=
-    (continuous_subtype_val.comp (hf.comp (continuous_fst.snd.prodMk continuous_snd))).mul
+    (continuous_subtypeVal.comp (hf.comp (continuous_fst.snd.prodMk continuous_snd))).mul
       (hg.comp (continuous_fst.fst.prodMk continuous_snd))
   have h3 : Continuous (fun p : Input => (f p.1 p.2).val * g p) :=
-    (continuous_subtype_val.comp hf).mul hg
+    (continuous_subtypeVal.comp hf).mul hg
   unfold coupled independent
   rw [integral_prod _ (compact_int h1),integral_prod_symm _ (compact_int h3)]
   trans ∫ p, ∫ y, (f p.2 y).val * g (p.1,y) ∂σ.toMeasure ∂μ.toMeasure

@@ -26,7 +26,7 @@ theorem clauseMark_atom (z : ClauseMarkWorld) :
     simp only [mem_singleton_iff,mem_prod]
     exact Prod.ext_iff
   have hF (b : Bool) : probeMeasure fairBitLaw {b}=ENNReal.ofReal (1/2) := by
-    cases b <;> simp [fairBitLaw_as_measure,Measure.smul_apply,Measure.add_apply,
+    cases b <;> simp [fairBitLaw_as_measure,_root_.smul_apply,_root_.add_apply,
       smul_eq_mul,Measure.dirac_apply']
   rw [clausePortMarkIntensity,h,Measure.prod_prod,clauseSignLaw,Measure.pi_singleton]
   simp [hF]

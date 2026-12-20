@@ -65,7 +65,7 @@ theorem port_support (hb : CountableBayes d Γ) {R T : L d → L d → Prop}
   have h0 := hf t.1 t.2 i b (support_meas i x)
   have hz : (∑' y : Fin t.1 → L d,wordRate d s t y *
       (if y i = b then tiltedInputs Γ s ⟨⟨t.1,y⟩,i⟩ (supported i x) else 0)) = 0 := by
-    apply ENNReal.tsum_eq_zero.mpr
+    apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
     intro y
     by_cases hy : wordRate d s t y = 0
     · rw [hy,zero_mul]
@@ -82,7 +82,7 @@ theorem port_support (hb : CountableBayes d Γ) {R T : L d → L d → Prop}
       exact (congrArg (wordRate d s t y * ·) hs₀).trans (mul_zero _)
     next => exact mul_zero _
   rw [hz] at h0
-  have hz' := (mul_eq_zero.mp (ENNReal.tsum_eq_zero.mp h0 x)).resolve_left hx
+  have hz' := (mul_eq_zero.mp ((_root_.tsum_eq_zero_iff (α := ENNReal)).mp h0 x)).resolve_left hx
   have hM : Measurable (fun u => (compactPosteriorCoeff b (f t.1 t.2 i u) : ℝ≥0∞)) :=
     ENNReal.continuous_coe.measurable.comp
       ((compactPosteriorCoeff b).continuous.measurable.comp (hm _ _ _))
@@ -105,15 +105,15 @@ theorem knows_step (hb : CountableBayes d Γ) {R T : L d → L d → Prop}
   have hn : wordSocketLaw ((nativeLiteralWordSides d).law s) {a} ≠ 0 := by
     rw [(nativeLiteralWordSides d).same s]
     change realSignedSocketIntensity d {a} ≠ 0
-    rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul]
+    rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (ENNReal.ofReal_pos.mpr Boundary.density_pos).ne') ha
   rw [hf _ ha,ae_iff]
   simp only [not_imp,h,not_false_eq_true,and_true]
   rw [Measure.sum_apply _ (gives_meas b)]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply (_root_.tsum_eq_zero_iff (α := ENNReal)).mpr
   rintro ⟨⟨n,x⟩,i⟩
   let t : PublicType := ⟨n,publicSigns s ⟨n,x⟩⟩
-  rw [Measure.smul_apply,smul_eq_mul,markContinuation_mass _ _ hn]
+  rw [_root_.smul_apply,smul_eq_mul,markContinuation_mass _ _ hn]
   split
   next he =>
     change x i = a at he

@@ -63,7 +63,7 @@ theorem rootPairToll_sum (n : ℕ) (ξ : Measure A) [IsProbabilityMeasure ξ]
     (∑' s,∑' t,rootPairToll n ξ x s t b) ≤ reverseRefreshFactor ξ x * 2 := by
   have hsum : (∑' s,actualShapeMass n s) = 1 :=
     reportCell_mass_sum _ (readBareShape_measurable n)
-  refine (ENNReal.tsum_le_tsum fun s=>ENNReal.tsum_le_tsum fun t=>
+  refine ((_root_.tsum_le_tsum (α := ENNReal)) fun s=>(_root_.tsum_le_tsum (α := ENNReal)) fun t=>
     rootPairToll_le n ξ hx hH h8 s t b).trans_eq ?_
   have hinner (s : BareShape n) :
       (∑' t,actualShapeMass n s * actualShapeMass n t * (reverseRefreshFactor ξ x * 2)) =

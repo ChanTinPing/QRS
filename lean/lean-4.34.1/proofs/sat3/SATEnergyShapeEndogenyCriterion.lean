@@ -25,13 +25,13 @@ theorem readMean_variance_to_eLpNorm (n : ℕ)
   have hm : AEStronglyMeasurable g μ :=
     ((measurable_of_countable (finiteReadMean μ (read n) f)).comp (hr n)).aestronglyMeasurable.sub
       hf.aestronglyMeasurable
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hm]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hm]
   norm_num only [ENNReal.toReal_ofNat]
   congr 1
   rw [MeasureTheory.ofReal_integral_eq_lintegral_ofReal hg (.of_forall fun x => sq_nonneg _)]
   apply lintegral_congr
   intro x
-  simp only [ENNReal.rpow_ofNat,Real.enorm_eq_ofReal_abs,← ENNReal.ofReal_pow (abs_nonneg _),sq_abs]
+  simp only [ENNReal.rpow_ofNat,Real.eNorm_eq_ofReal_abs,← ENNReal.ofReal_pow (abs_nonneg _),sq_abs]
   rfl
 
 include hr hmore hf hf₁ in

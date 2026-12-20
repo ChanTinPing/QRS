@@ -17,9 +17,11 @@ variable (T : NorthRoundState Ω) (μ : Measure Ω) [IsProbabilityMeasure μ]
 theorem integrate_unit_marks (G : Ω → ℝ) (hm : Measurable G) (hunit : ∀ x s z,G x*T.pointwiseResponse (T.U x) s z ∈ Icc 0 1) :
     Boundary.rate*(∫ s,∫ p,T.twoMarks G (s,p) ∂μ.prod μ ∂μ) =
       ∫ x,G x*T.roundOperator μ x ∂μ := by
-  have hh (s : Ω) : Integrable (T.markWeight G s) (μ.prod μ) :=
-    integrable_unit_variable _ ((T.measurable_markWeight G hm).comp (measurable_const.prodMk measurable_id))
-      (fun p => hunit p.1 s p.2)
+  have hh (s : Ω) : Integrable (T.markWeight G s) (μ.prod μ) := by
+    have hp : Measurable (fun p : Ω × Ω => (s,p)) := measurable_const.prodMk measurable_id
+    have hf : Measurable (T.markWeight G s) := by
+      simpa only [Function.comp_def] using (T.measurable_markWeight G hm).comp hp
+    exact integrable_unit_variable _ hf (fun p => hunit p.1 s p.2)
   have hswap : MeasurePreserving (MeasurableEquiv.prodComm : Ω × Ω ≃ᵐ Ω × Ω) (μ.prod μ) (μ.prod μ) :=
     Measure.measurePreserving_swap
   have hpair (s : Ω) : (∫ p,T.twoMarks G (s,p) ∂μ.prod μ) =

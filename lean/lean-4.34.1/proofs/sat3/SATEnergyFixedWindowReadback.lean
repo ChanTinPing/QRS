@@ -38,34 +38,55 @@ theorem readback (n : ℕ) (i : Fin (n+1)) (s : Bool) :
   have he := congrArg (fun x => x.2.2) (hh.symm.trans hr)
   exact Prod.ext rfl (Prod.ext (restoredVariablePortBare n (z.1.2,z.2) z.1.1 i) he)
 
-theorem exact_flag (s : Bool) {f : Flag → ℝ≥0∞} (hf : Measurable f) :
-    (∫⁻ p,physTotal (fun i w=>f (s,(vFlag true i w).2)) p ∂wholeStarLaw) =
-    ENNReal.ofReal Boundary.rate * ∫⁻ w,f (flag (w,s)) ∂rootedClauseWarningLaw := by
-  let g := fun i w=>f (s,(vFlag true i w).2)
-  have hg (i) : Measurable (g i) := hf.comp (measurable_const.prodMk
-    (measurable_snd.comp (vFlag_m true i)))
-  have he : Measurable (fun w : LiteralEdgeWorld=>f (flag (w,s))) :=
-    hf.comp (flag_m.comp (measurable_id.prodMk measurable_const))
-  have hA : (fun w => addressAverage (fun _ w=>f (flag (w,s))) w) =
-      (fun w : LiteralEdgeWorld => f (flag (w,s))) := by
-    funext w
-    simp only [addressAverage,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
-    rw [←mul_assoc,ENNReal.inv_mul_cancel (by simp) (by simp),one_mul]
-  rw [physPalm g hg,← show (∫⁻ w,addressAverage (fun _ w=>f (flag (w,s))) w ∂rootedClauseWarningLaw) =
-      (∫⁻ w,f (flag (w,s)) ∂rootedClauseWarningLaw) from by rw [hA],
-    edge_uniform_address_unfold (F:=fun _ w=>f (flag (w,s))) (fun _ => he)]
-  congr 1
-  apply tsum_congr
-  intro n
-  congr 1
-  congr 1
+private theorem constant_address (G : LiteralEdgeWorld → ℝ≥0∞) :
+    (fun w => addressAverage (fun _ => G) w) = G := by
+  funext w
+  simp only [addressAverage,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  rw [←mul_assoc,ENNReal.inv_mul_cancel (by simp) (by simp),one_mul]
+
+private theorem flag_layer (s : Bool) (f : Flag → ℝ≥0∞) (n : ℕ) :
+    let μ := (wholeChildPrior.toMeasure.prod (piReport wholeChildPrior.toMeasure n)).prod wholeStarArm.toMeasure
+    (∫⁻ z, ∑ i : Fin (n+1), physRestore (fun i w => f (s,(vFlag true i w).2)) n i z ∂μ) =
+    ∫⁻ z, ∑ _i : Fin (n+1),
+      ∫⁻ r, f (flag ((restoredBareOfLayer n z, r),s))
+        ∂clauseLegalMeasure (restoredBareOfLayer n z) ∂μ := by
+  dsimp only
   apply lintegral_congr_ae
   filter_upwards [ae_all_iff.mpr (fun i => readback n i s)] with z hz
   apply Finset.sum_congr rfl
   intro i _
+  unfold physRestore
   apply lintegral_congr_ae
   filter_upwards [hz i] with r hr
   exact congrArg f hr
+
+theorem exact_flag (s : Bool) {f : Flag → ℝ≥0∞} (hf : Measurable f) :
+    (∫⁻ p,physTotal (fun i w=>f (s,(vFlag true i w).2)) p ∂wholeStarLaw) =
+    ENNReal.ofReal Boundary.rate * ∫⁻ w,f (flag (w,s)) ∂rootedClauseWarningLaw := by
+  let g : ℕ → RootVariableWorld → ℝ≥0∞ := fun i w => f (s,(vFlag true i w).2)
+  let G : LiteralEdgeWorld → ℝ≥0∞ := fun w => f (flag (w,s))
+  have hg (i : ℕ) : Measurable (g i) := hf.comp (measurable_const.prodMk
+    (measurable_snd.comp (vFlag_m true i)))
+  have hG : Measurable G := hf.comp (flag_m.comp (measurable_id.prodMk measurable_const))
+  let weight (n : ℕ) (v : ℝ≥0∞) : ℝ≥0∞ :=
+    ENNReal.ofReal (Response.ER.poissonMass Boundary.rate n) * (((n+1:ℕ):ℝ≥0∞)⁻¹ * v)
+  let μ (n : ℕ) :=
+    (wholeChildPrior.toMeasure.prod (piReport wholeChildPrior.toMeasure n)).prod wholeStarArm.toMeasure
+  let left (n : ℕ) : ℝ≥0∞ := ∫⁻ z, ∑ i : Fin (n+1), physRestore g n i z ∂μ n
+  let right (n : ℕ) : ℝ≥0∞ := ∫⁻ z, ∑ _i : Fin (n+1),
+    ∫⁻ r, G (restoredBareOfLayer n z, r) ∂clauseLegalMeasure (restoredBareOfLayer n z) ∂μ n
+  have hLeft : (∫⁻ p, physTotal g p ∂wholeStarLaw) =
+      ENNReal.ofReal Boundary.rate * (∑' n, weight n (left n)) := physPalm g hg
+  have hRight : (∫⁻ w, addressAverage (fun _ => G) w ∂rootedClauseWarningLaw) =
+      (∑' n, weight n (right n)) := edge_uniform_address_unfold (fun _ => hG)
+  have hA : (∫⁻ w, addressAverage (fun _ => G) w ∂rootedClauseWarningLaw) =
+      (∫⁻ w, G w ∂rootedClauseWarningLaw) :=
+    congrArg (fun H : LiteralEdgeWorld → ℝ≥0∞ => ∫⁻ w, H w ∂rootedClauseWarningLaw)
+      (constant_address G)
+  have hSeries : (∑' n, weight n (left n)) = ∑' n, weight n (right n) :=
+    tsum_congr (fun n => congrArg (weight n) (flag_layer s f n))
+  exact hLeft.trans (congrArg (fun b : ℝ≥0∞ => ENNReal.ofReal Boundary.rate * b)
+    (hSeries.trans (hRight.symm.trans hA)))
 
 #print axioms exact_flag
 end Response.SATModel.EnergyBridge.WindowTrace.FixedBank.Palm

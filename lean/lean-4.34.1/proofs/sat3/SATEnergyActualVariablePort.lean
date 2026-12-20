@@ -86,7 +86,17 @@ def variablePortBits (s : Bool) (j : ℕ) (w : RootVariableWorld) : Bool×Bool :
 
 theorem variablePortBits_measurable (s : Bool) (j : ℕ) : Measurable (variablePortBits s j) := by
   have hS := (previousArmSafe_measurable (!s) none).compl.inter (previousArmSafe_measurable s (some j))
-  exact (Measurable.ite hS measurable_const measurable_const).prodMk ((namedRootClauseHit_measurable s j).comp measurable_snd)
+  have hb : Measurable (fun w : RootVariableWorld =>
+      if ¬ previousArmSafe (!s) none w ∧ previousArmSafe s (some j) w then true else false) :=
+    Measurable.ite hS measurable_const measurable_const
+  have hd : Measurable (fun w : RootVariableWorld =>
+      decide (¬ previousArmSafe (!s) none w ∧ previousArmSafe s (some j) w)) := by
+    convert hb using 1
+    funext w
+    by_cases h : ¬ previousArmSafe (!s) none w ∧ previousArmSafe s (some j) w <;> simp [h]
+  have hh : Measurable (fun w : RootVariableWorld => namedRootClauseHit s j w.2) :=
+    (namedRootClauseHit_measurable s j).comp measurable_snd
+  exact hd.prodMk hh
 
 def variablePortSymbol (d : ℕ) (s : Bool) (j : ℕ) (w : RootVariableWorld) : SignedLiteralEdgeReport d :=
   (s,(fun k =>

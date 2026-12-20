@@ -25,6 +25,7 @@ def pay (n : ℕ) : ℝ := (inside n:ℝ)/cash
 theorem cash_pos : 0 < cash := by unfold cash;positivity
 theorem cash_real : (0:ℝ) < cash := by exact_mod_cast cash_pos
 
+set_option maxRecDepth 4096 in
 theorem opening_fee : pay 0 ≤ point (arm central trial) 0 := by
   have h0 : zeroCount pilot = 98516407864598636 := by decide +kernel
   have hd := pad_pos (rates_band central_rates)
@@ -40,7 +41,7 @@ theorem opening_fee : pay 0 ≤ point (arm central trial) 0 := by
   have hg : (1+x/2^96) ≤ exp (x/2^96) := by
     rw [add_comm];exact Real.add_one_le_exp _
   refine (pow_le_pow_left₀ (h.low.trans h.under) hg (2^96)).trans_eq ?_
-  rw [←Real.exp_nat_mul]
+  rw [←Real.exp_natCast_mul]
   push_cast
   change exp (_ * (x/2^96)) = exp x
   congr 1; ring

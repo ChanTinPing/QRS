@@ -96,6 +96,7 @@ theorem actual_fixedLeaf_path (n : ℕ) (s : BareShape n) (v : ShapeLeaves n s�
       conv_rhs => rw [fixedPhysicalLeafSlope]
       rw [← hv']
       dsimp only [j, ws] at hSlot hEnv hSub
+      dsimp only
       rw [hEnv,hSlot,hSub]
 
 #print axioms marked_environment_eval

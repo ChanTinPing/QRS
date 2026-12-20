@@ -35,7 +35,7 @@ theorem realization (ha : Measurable a) (f : Ω → ℝ) (hf : Measurable f)
     (hu : ∀ w, f w ∈ Set.Icc 0 1) :
     ∃ g : UnitProbe, Projects μ a f g := by
   have hm : Visible a ≤ M :=
-    Measurable.comap_le (measurable_subtype_coe.comp ha)
+    Measurable.comap_le (measurable_subtypeVal.comp ha)
   have hi : Integrable f μ := by
     refine (integrable_const (1:ℝ)).mono' hf.aestronglyMeasurable ?_
     exact Eventually.of_forall fun w => by
@@ -54,7 +54,7 @@ theorem realization (ha : Measurable a) (f : Ω → ℝ) (hf : Measurable f)
   let g : UnitProbe := fun x => ⟨max 0 (min 1 (b x.val)),le_max_left _ _,
     max_le zero_le_one (min_le_left _ _)⟩
   have hg : Measurable (fun x : Stream => max 0 (min 1 (b x.val))) :=
-    measurable_const.max (measurable_const.min (hb.measurable.comp measurable_subtype_coe))
+    measurable_const.max (measurable_const.min (hb.measurable.comp measurable_subtypeVal))
   refine ⟨g,hg.subtype_mk,?_⟩
   filter_upwards [hlo,hhi] with w hw h
   change (0:ℝ) ≤ μ[f | Visible a] w at hw
@@ -71,10 +71,10 @@ theorem agrees_of_elp (ha : Measurable a) (f : Ω → ℝ) (F : ℕ → UnitProb
   refine hLim.congr' (Eventually.of_forall fun n => ?_)
   have he := eLpNorm_congr_ae (μ:=μ) (p:=1)
     ((Filter.EventuallyEq.rfl (f:=fun w => (F n (a w)).val)).sub hg.2.symm)
-  rw [he,eLpNorm_one_eq_lintegral_enorm]
-  · simp only [Pi.sub_apply,Real.enorm_eq_ofReal_abs]
-  · exact ((measurable_subtype_coe.comp ((hF n).comp ha)).sub
-      (measurable_subtype_coe.comp (hg.1.comp ha))).aestronglyMeasurable
+  rw [he,eLpNorm_one_eq_lintegral_eNorm]
+  · simp only [Pi.sub_apply,Real.eNorm_eq_ofReal_abs]
+  · exact ((measurable_subtypeVal.comp ((hF n).comp ha)).sub
+      (measurable_subtypeVal.comp (hg.1.comp ha))).aestronglyMeasurable
 
 end
 

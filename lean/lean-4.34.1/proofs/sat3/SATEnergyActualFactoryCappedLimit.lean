@@ -4,6 +4,9 @@ import SATEnergyRandomizedRootRepair
 /-! Bound ordinary finite factory repairs by one ideal finite-word capped
 repair read, after fixed radius and finite factory tables are frozen. This
 does not replace the ideal finite-word read by the untruncated tree. -/
+-- The physical factory uses fixed powers up to 400.
+set_option exponentiation.threshold 512
+
 noncomputable section
 open scoped Classical Topology
 open Filter Finset Response.ER Response.ER.Pins Response.SATGraph Response.SATGraph.Bipartite Response.SATGraph.Slate

@@ -74,7 +74,7 @@ theorem shiftV {W : ℝ → ℝ} (hw : Measurable W)
   obtain ⟨δ,hδ,h⟩ := witness_shift variableCavityRecordLaw
     literalVariableLabel (fun n a=>(finiteShapeField n a.1).val)
     literalVariableLabel_measurable (show Measurable variableFieldLive from
-      measurable_subtype_coe.comp (interiorized_measurable variableFieldVal_measurable))
+      measurable_subtypeVal.comp (interiorized_measurable variableFieldVal_measurable))
     (fun z=>⟨(interiorized variableFieldVal z).property.1,(interiorized variableFieldVal z).property.2.le⟩)
     (fun n a=>(finiteShapeField n a.1).property) variableFieldLive_L1 hw hi hε
   refine ⟨δ,hδ,?_⟩
@@ -95,7 +95,7 @@ theorem shiftC {W : ℝ → ℝ} (hw : Measurable W)
   obtain ⟨δ,hδ,h⟩ := witness_shift clauseCavityRecordLaw
     literalClauseLabel clauseShapeEstimator literalClauseLabel_measurable
     (show Measurable clauseFieldLive from
-      measurable_subtype_coe.comp (interiorized_measurable clauseFieldVal_measurable))
+      measurable_subtypeVal.comp (interiorized_measurable clauseFieldVal_measurable))
     (fun z=>⟨(interiorized clauseFieldVal z).property.1,(interiorized clauseFieldVal z).property.2.le⟩)
     clauseShapeEstimator_range clauseFieldLive_L1 hw hi hε
   refine ⟨δ,hδ,?_⟩

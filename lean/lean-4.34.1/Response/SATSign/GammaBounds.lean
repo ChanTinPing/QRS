@@ -112,8 +112,7 @@ theorem gammaMeshStep_sound (n j : ℕ) (hnz : spectralZ n ((j:ℝ)/8) ≠ 0)
     push_cast
     have hn1 : (↑n : ℝ)+1 ≠ 0 := by positivity
     have hn2 : (↑n : ℝ)+2 ≠ 0 := by positivity
-    field_simp [hn1,hn2]
-    <;> ring
+    field_simp [hn1,hn2]; ring
   rw [← harg]
   exact hh
 

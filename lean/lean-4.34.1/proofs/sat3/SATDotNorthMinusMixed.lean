@@ -66,10 +66,18 @@ theorem y_sum (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) (p : Input) :
     HasSum (fun k => entry v s t k * y k p) (limit v s t p) := by
   have h := f_sub hv s p
   have g := price_sum hv p.1 t
-  convert! h.mul g (summable_mul_of_summable_norm h.summable.norm g.summable.norm) using 1
-  funext k
-  dsimp only [entry,po,y]
-  ring
+  let a (r : ℕ) := fi v s (r+2)*(p.2.val^(r+2) - p.1.val^(r+2))
+  let b (l : ℕ) := po v t l * p.1.val^l
+  have ha : HasSum a (v^s*(F v s p.2 - F v s p.1)-fi v s 1*(p.2.val-p.1.val)) := h
+  have hb : HasSum b (v^t*price v t p.1) := g
+  have hab : HasSum (fun k : ℕ × ℕ => a k.1 * b k.2) (limit v s t p) :=
+    ha.mul hb (summable_mul_of_summable_norm ha.summable.norm hb.summable.norm)
+  have he : (fun k => entry v s t k * y k p) = (fun k : ℕ × ℕ => a k.1 * b k.2) := by
+    funext k
+    dsimp only [entry,a,b,y]
+    ring
+  rw [he]
+  exact hab
 
 theorem entry_sum (hv : 0 ≤ v ∧ v < 1) (s t : ℕ) :
     Summable (fun k => ‖entry v s t k‖) := by

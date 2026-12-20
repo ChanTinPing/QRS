@@ -48,7 +48,7 @@ theorem gateR_m (P : RootGate) {G : Fin k → UnitProbe} (h : ∀ j, Measurable 
     apply Finset.measurable_prod
     intro j _
     refine Measurable.ite (measurable_const.eq (addrR_m s i)).setOf measurable_const ?_
-    exact measurable_subtype_coe.comp ((extendProbe_measurable h j.val).comp (streamR_m s j.val))
+    exact measurable_subtypeVal.comp ((extendProbe_measurable h j.val).comp (streamR_m s j.val))
   exact ht.comp (measurable_id.prodMk (lengthR_m s))
 
 theorem gateR_b (P : RootGate) (G : Fin k → UnitProbe) (s : Bool) (i : ℕ) (v : RootVariableWorld) :

@@ -90,9 +90,9 @@ theorem appendOpposite_fixedLayer_map (k : ℕ) :
   rw [he]
 
 theorem actualAppendBare_quasiMeasurePreserving :
-    Measure.QuasiMeasurePreserving actualAppendBare
+    QuasiMeasurePreserving actualAppendBare
       (wholeStarLaw.prod wholeChildPrior.toMeasure) wholeBareLaw := by
-  refine ⟨actualAppendBare_measurable,?_⟩
+  refine ⟨actualAppendBare_measurable.aemeasurable,?_⟩
   let w := fun k=>ENNReal.ofReal (Response.ER.poissonMass (max Response.SATModel.Boundary.rate 0) k)
   change Measure.map actualAppendBare
     (((Measure.sum (fun k=> w k • (arityLayer wholeChildPrior k).toMeasure)).prod wholeStarArm.toMeasure).prod
@@ -106,7 +106,7 @@ theorem actualAppendBare_quasiMeasurePreserving :
       (((w k • (arityLayer wholeChildPrior k).toMeasure).prod wholeStarArm.toMeasure).prod
         wholeChildPrior.toMeasure) T=0 := by
     rw [Measure.prod_smul_left,Measure.prod_smul_left,
-      Measure.map_smul _ actualAppendBare_measurable.aemeasurable,appendOpposite_fixedLayer_map,Measure.smul_apply]
+      Measure.map_smul _ actualAppendBare_measurable.aemeasurable,appendOpposite_fixedLayer_map,_root_.smul_apply]
     have hz := genuineLayer_absoluteContinuous (k+1) ht
     change Measure.map (reconstructBareOpp (k+1))
       ((piReport wholeChildPrior.toMeasure (k+1)).prod wholeStarArm.toMeasure) T=0 at hz

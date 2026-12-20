@@ -25,10 +25,15 @@ theorem smooth (h : ∀ x ∈ unit, ∀ y ∈ unit, 0 < plane a b c d x y)
   have hc : ContinuousOn (density p q a b c d) (unit ×ˢ unit) := by
     unfold density bend
     have hg (r : ℝ) : Continuous (kernel r) := by unfold kernel; fun_prop
+    have hpw : Continuous (fun z : ℝ × ℝ => (plane a b c d z.1 z.2) ^ 3) := by
+      unfold plane
+      fun_prop
+    have hnz (z : ℝ × ℝ) (hz : z ∈ unit ×ˢ unit) :
+        (plane a b c d z.1 z.2) ^ 3 ≠ 0 :=
+      pow_ne_zero 3 (h z.1 hz.1 z.2 hz.2).ne'
     exact (hg p |>.comp continuous_fst).continuousOn.mul
       ((hg q |>.comp continuous_snd).continuousOn.mul
-        (continuousOn_const.div (by unfold plane; fun_prop)
-          (fun z hz => pow_ne_zero _ (h z.1 hz.1 z.2 hz.2).ne')))
+        (continuousOn_const.div hpw.continuousOn hnz))
   have hi : Integrable (density p q a b c d) samples := by
     rw [samples,Measure.prod_restrict]
     exact (hc.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set

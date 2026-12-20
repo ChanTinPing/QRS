@@ -84,7 +84,7 @@ theorem physPalm (f : ℕ → RootVariableWorld → ℝ≥0∞) (hf : ∀ i, Mea
           (∫⁻ z,∑ i : Fin (n+1),physRestore f n i z
             ∂(wholeChildPrior.toMeasure.prod (piReport wholeChildPrior.toMeasure n)).prod wholeStarArm.toMeasure))) := by
   rw [actualStar_integral_positive_layers (physTotal_measurable f hf),
-    max_eq_left Boundary.rate_pos.le,tsum_eq_zero_add' ENNReal.summable]
+    max_eq_left Boundary.rate_pos.le,tsum_eq_zero_add' (CompleteLattice.summable (α := ℝ≥0∞))]
   have hz : (∫⁻ u : OldArmLayer 0,physTotal f (starFromLayer 0 u) ∂positiveArmLayerLaw 0)=0 := by
     simp [physTotal,starFromLayer]
   rw [show (∫⁻ u : OldArmLayer 0,physTotal f (⟨0,u.1⟩,u.2)

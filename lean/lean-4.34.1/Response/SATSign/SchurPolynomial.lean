@@ -94,6 +94,6 @@ theorem integral_bern (ρ : Law) {rate : ℝ} (hr : 0 ≤ rate)
     rw [integral_const_mul,show (∫ x, x.val^j ∂(Response.SAT.armPrior rate ρ).toMeasure) =
       lawMoment (Response.SAT.armPrior rate ρ) j from rfl,armPrior_power hr,bernPolynomial_coeff]
   · intro j _
-    exact Response.SAT.compact_int ((continuous_subtype_val.pow j).const_mul _)
+    exact Response.SAT.compact_int ((continuous_subtypeVal.pow j).const_mul _)
 
 end Response.SATSign.Schur

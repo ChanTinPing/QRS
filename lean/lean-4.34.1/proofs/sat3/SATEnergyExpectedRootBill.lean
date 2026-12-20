@@ -3,6 +3,9 @@ import SATEnergyFactoryNominalCompare
 /-! Spend the ordinary tape's histogram error only after the adaptive root read.
 Both color families use the actual prescribed macro marginal, so the expected
 denominator cost does not depend on the observed queue. -/
+-- The physical factory uses fixed powers up to 400.
+set_option exponentiation.threshold 512
+
 noncomputable section
 open scoped Classical BigOperators
 open Finset Response.ER Response.ER.Pins Response.SATGraph Response.SATGraph.Bipartite Response.SATGraph.Slate

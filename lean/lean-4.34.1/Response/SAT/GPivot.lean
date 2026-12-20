@@ -25,14 +25,15 @@ theorem den_pos (h : Live b.2) (i j : Domain) (Y Z : UnitInterval) :
 
 theorem cont_pair (h : Live b.2) (c : ℝ) (w : Domain → ℝ) (i j : Domain) :
     Continuous (Function.uncurry (fun Z Y => kernel c w i j (b,Z) Y)) := by
-  simp only [kernel,raw]
-  apply continuous_const.mul
-  apply Continuous.div_const
-  apply Continuous.div
-  · fun_prop
-  · unfold Green.Coeff.eval Green.plane
+  have hn : Continuous (fun z : UnitInterval × UnitInterval =>
+      Green.bend (post b).a (post b).b (post b).c (post b).d (u i) (u j) *
+        (z.2.val*z.1.val)) := by fun_prop
+  have hd : Continuous (fun z : UnitInterval × UnitInterval =>
+      (pre b).eval (1-v i*z.2.val) (1-v j*z.1.val)) := by
+    unfold Green.Coeff.eval Green.plane
     fun_prop
-  exact fun z => (den_pos h i j z.2 z.1).ne'
+  have he := hn.div hd (fun z : UnitInterval × UnitInterval => (den_pos h i j z.2 z.1).ne')
+  exact continuous_const.mul (he.div_const (w i*w j))
 
 def entry (ρ : Law) (c : ℝ) (w : Domain → ℝ) (i j : Domain) (b : Base) :=
   ∫ Z, (∫ Y, kernel c w i j (b,Z) Y ∂ρ.toMeasure) ∂ρ.toMeasure

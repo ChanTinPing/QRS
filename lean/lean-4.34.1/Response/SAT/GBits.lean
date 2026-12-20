@@ -39,7 +39,7 @@ theorem bits_fin (h : SafeArm M) : IsFiniteMeasure (bits M) := by
 
 theorem bits_live (h : SafeArm M) : LiveAt (bits M) := by
   apply (ae_map_iff measurable_fst.aemeasurable
-    (measurableSet_lt measurable_const measurable_subtype_coe)).mpr
+    (measurableSet_lt measurable_const measurable_subtypeVal)).mpr
   exact Filter.Eventually.filter_mono (Measure.AbsolutelyContinuous.ae_le (withDensity_absolutelyContinuous _ _)) h.1
 
 theorem bits_mass (M : ChannelLaw) :

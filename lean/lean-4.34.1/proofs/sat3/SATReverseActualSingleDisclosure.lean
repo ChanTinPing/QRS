@@ -45,7 +45,7 @@ theorem singleMasked_refresh_bill (ξ : Measure A) [IsProbabilityMeasure ξ]
   have hN : IsProbabilityMeasure (ProbabilityTheory.cond η S) := cond_isProbabilityMeasure hOld
   let _ : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff hl.measurable.aemeasurable).mp
     (by rw [hl.map_eq]; exact hN)
-  have hY : Measurable (cutRead (k+d)) := measurable_subtype_coe.comp (windowField_meas _)
+  have hY : Measurable (cutRead (k+d)) := measurable_subtypeVal.comp (windowField_meas _)
   exact reverseRefreshBill_bound ξ hx hH h8 hl hr hAC hY
     (fun z=>(windowField (k+d) z).property) b
 
@@ -67,7 +67,7 @@ theorem singleOldBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
   unfold singleOldBill fixedRootScalar
   rw [← refresh_paid_to_scalar k d s i]
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun lab=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun lab=>?_
   rw [mul_left_comm]
   by_cases hOld : (bareWindowLaw (k+d)).toMeasure (oldJointCell k d s lab)=0
   · rw [hOld,zero_mul]
@@ -84,7 +84,7 @@ theorem actualSingleReadBill_bound (ξ : Measure A) [IsProbabilityMeasure ξ]
     actualSingleReadBill ξ x k d b ≤ reverseRefreshFactor ξ x * actualPairedResample_byShape d := by
   unfold actualSingleReadBill actualPairedResample_byShape
   rw [← ENNReal.tsum_mul_left]
-  refine ENNReal.tsum_le_tsum fun s=>?_
+  refine (_root_.tsum_le_tsum (α := ENNReal)) fun s=>?_
   rw [Finset.mul_sum,Finset.mul_sum]
   exact Finset.sum_le_sum fun i _=>singleOldBill_bound ξ hx hH h8 k d s i b
 

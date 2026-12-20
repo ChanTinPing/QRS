@@ -65,8 +65,8 @@ theorem trueClauseRoot_product_small
         ∂actualClauseSignedWordBase) atTop (𝓝 0) := by
   let E := fun j : Fin 3=>fun n z=>ENNReal.ofReal |(F n j z).val-(G j z).val|
   have hE (j : Fin 3) (n : ℕ) : Measurable (E j n) :=
-    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtype_coe.comp (hF n j)).sub
-      (measurable_subtype_coe.comp (hG j))))
+    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp ((measurable_subtypeVal.comp (hF n j)).sub
+      (measurable_subtypeVal.comp (hG j))))
   have hh (j : Fin 3) := trueClauseRoot_stream_read_small (E j) (hE j) (hLim j)
   have hTot : Tendsto (fun n=>∑ j : Fin 3,∫⁻ w,∑ k : Fin 3,
     E j n (actualClauseNamedStream (w,k.val)) ∂actualClauseSignedWordBase) atTop (𝓝 0) := by

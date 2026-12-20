@@ -19,7 +19,7 @@ theorem rateMeasure_prod {U : Type} [MeasurableSpace U] (μ : Measure Q) (ν : M
     rateMeasure (μ.prod ν) (fun t=>SAT.mult (p t.1) (q t.2)) =
       (rateMeasure μ p).prod (rateMeasure ν q) := by
   unfold rateMeasure
-  rw [prod_withDensity hp.subtype_val.ennreal_ofReal hq.subtype_val.ennreal_ofReal]
+  rw [prod_withDensity hp.subtypeVal.ennreal_ofReal hq.subtypeVal.ennreal_ofReal]
   exact congrArg _ (funext fun z=>ENNReal.ofReal_mul (p z.1).property.1)
 
 def objective (n : ℕ) (μ τ : Measure Q) (a : Q → UnitInterval) :=
@@ -33,10 +33,10 @@ theorem objective_eq (n : ℕ) (μ : Measure Q) [IsFiniteMeasure μ]
   have h₀ := gain_integrable μ n (measurable_const (a:=p₀)) ha
   have h₁ := gain_integrable μ n (measurable_const (a:=p₁)) ha
   have hi : Integrable (fun q=>(p q).val * (gain n 1 (a q).val - gain n 0 (a q).val)) μ :=
-    (h₁.sub h₀).bdd_mul (c:=1) hp.subtype_val.aestronglyMeasurable
+    (h₁.sub h₀).bdd_mul (c:=1) hp.subtypeVal.aestronglyMeasurable
       (.of_forall fun q=>by rw [Real.norm_eq_abs,abs_of_nonneg (p q).property.1];exact (p q).property.2)
   unfold objective rateMeasure
-  rw [integral_withDensity_eq_integral_toReal_smul hp.subtype_val.ennreal_ofReal
+  rw [integral_withDensity_eq_integral_toReal_smul hp.subtypeVal.ennreal_ofReal
     (.of_forall fun _=>ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (p _).property.1,smul_eq_mul]
   rw [← integral_add h₀ hi]

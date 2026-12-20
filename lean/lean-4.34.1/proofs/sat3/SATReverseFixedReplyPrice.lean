@@ -35,15 +35,15 @@ theorem fixedReply_price (h : CountableFixed d Γ) (s : Bool) (r : ℕ) :
         samplerEnvelope d := by
   let W := nativeLiteralWordSides d
   let F := physicalPathCharge d s (ancestorCuts d)
-  refine (ENNReal.tsum_le_tsum (E.root_charge h s r)).trans ?_
+  refine ((_root_.tsum_le_tsum (α := ENNReal)) (E.root_charge h s r)).trans ?_
   change (∑' a,W.portMass a * ∑ k∈range (r+1),
     actualRouteRead W (nativeAlternating k s) a (F a)) ≤ _
   simp_rw [Finset.mul_sum]
-  rw [Summable.tsum_finsetSum (fun _ _=>ENNReal.summable)]
-  refine le_trans ?_ ((ENNReal.sum_le_tsum (range (r+1))).trans (paidAncestor_total d))
+  rw [Summable.tsum_finsetSum (fun _ _=>(CompleteLattice.summable (α := ℝ≥0∞)))]
+  refine le_trans ?_ (((_root_.sum_le_tsum (α := ENNReal)) (range (r+1))).trans (paidAncestor_total d))
   refine sum_le_sum (fun k _=>?_ )
   rw [actualRouteRead_paid_reversal W (nativeAlternating k s) F]
-  exact (ENNReal.tsum_le_tsum (physicalAddressBound d s (ancestorCuts d) k)).trans
+  exact ((_root_.tsum_le_tsum (α := ENNReal)) (physicalAddressBound d s (ancestorCuts d) k)).trans
     (actualAddressBill_sum d k s)
 
 #print axioms fixedReply_price

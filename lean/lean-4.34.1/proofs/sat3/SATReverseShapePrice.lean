@@ -21,7 +21,7 @@ theorem toll_sum (g : Tax n) :
     (∑' a,M.toll g a) =
     ∑' i,actualShapeMass n (M.shape i) * g (finiteBareCell n (M.shape i)) (M.cell i).law := by
   unfold toll
-  rw [ENNReal.tsum_comm]
+  rw [(_root_.tsum_comm (α := ENNReal))]
   apply tsum_congr
   intro i
   rw [tsum_eq_single (M.shape i)]
@@ -44,39 +44,39 @@ variable {A V : Type*} [MeasurableSpace A] [MeasurableSpace V]
 theorem even_toll (k d : ℕ) (ξ : Measure A) (x : A→InteriorField) (b : Bool) :
     (∑' a,(evenMenu k d).toll (fun ν τ=>reverseRefreshBill ξ x ν τ (cutRead (k+d)) b) a) =
     actualSingleReadBill ξ x k d b := by
-  rw [AddressMenu.toll_sum,ENNReal.tsum_sigma']
+  rw [AddressMenu.toll_sum,(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro s
-  rw [ENNReal.tsum_sigma',tsum_fintype]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_fintype]
   rfl
 
 theorem odd_toll (k d : ℕ) (ξ : Measure A) (x : A→InteriorField) (b : Bool) :
     (∑' a,(oddMenu k d).toll (fun ν τ=>reverseRefreshBill ξ x ν τ (cutRead (k+(d+1))) b) a) =
     actualJointReadBill ξ x k d b := by
-  rw [AddressMenu.toll_sum,ENNReal.tsum_sigma']
+  rw [AddressMenu.toll_sum,(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro s
-  rw [ENNReal.tsum_sigma',tsum_fintype]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_fintype]
   rfl
 
 theorem sibling_even_toll (k d : ℕ) (ξ : Measure A) (x : A→InteriorField) (θ : Measure V)
     (z : V→ℝ) (b : Bool) :
     (∑' a,(evenMenu k d).toll (fun ν τ=>siblingRefreshBill ξ x θ z ν τ (cutRead (k+d)) b) a) =
     sibling_actualSingleReadBill ξ x θ z k d b := by
-  rw [AddressMenu.toll_sum,ENNReal.tsum_sigma']
+  rw [AddressMenu.toll_sum,(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro s
-  rw [ENNReal.tsum_sigma',tsum_fintype]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_fintype]
   rfl
 
 theorem sibling_odd_toll (k d : ℕ) (ξ : Measure A) (x : A→InteriorField) (θ : Measure V)
     (z : V→ℝ) (b : Bool) :
     (∑' a,(oddMenu k d).toll (fun ν τ=>siblingRefreshBill ξ x θ z ν τ (cutRead (k+(d+1))) b) a) =
     sibling_actualJointReadBill ξ x θ z k d b := by
-  rw [AddressMenu.toll_sum,ENNReal.tsum_sigma']
+  rw [AddressMenu.toll_sum,(_root_.tsum_sigma' (α := ENNReal))]
   apply tsum_congr
   intro s
-  rw [ENNReal.tsum_sigma',tsum_fintype]
+  rw [(_root_.tsum_sigma' (α := ENNReal)),tsum_fintype]
   rfl
 
 #print axioms even_toll

@@ -25,7 +25,7 @@ theorem payment_int (P : RootGate) {G : Fin 3 → UnitProbe} (h : ∀ j, Measura
   let _ := base_prob
   have hm : Measurable (trueClauseRootProduct G) :=
     Finset.measurable_prod _ (fun j _ =>
-      measurable_subtype_coe.comp ((h j).comp
+      measurable_subtypeVal.comp ((h j).comp
         (actualClauseNamedStream_measurable.comp (measurable_id.prodMk measurable_const))))
   have hP : Measurable (fun w => P (nativeMarked 0 w)) :=
     (measurable_of_countable P).comp (nativeMarked_meas 0)
@@ -57,7 +57,7 @@ theorem root_limit (P : RootGate) (T : Fin 3 → Cyl) (G : Fin 3 → UnitProbe)
   intro w
   simp only [payment]
   split
-  · rw [Real.enorm_eq_ofReal_abs]
+  · rw [Real.eNorm_eq_ofReal_abs]
   simp
 
 def rootRead (n : ℕ) (P : RootGate) (T : Fin 3 → Cyl) (p : AtWordPort (Level n)) : ℝ≥0∞ :=
@@ -252,7 +252,7 @@ theorem weight_cons (r n : ℕ) (q : Queue (Level n)) (hq : q ≠ some [])
   rw [weight,complete_cons _ _ _ hq, Measure.sum_apply _ hm,lintegral_countable']
   apply tsum_congr
   intro z
-  rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _) hm,mul_comm]
+  rw [_root_.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable _) hm,mul_comm]
   by_cases hz : node n z = p
   · have he : List.cons z ⁻¹' (List.map (node n) ⁻¹' {p::l}) =
         List.map (node n) ⁻¹' {l} := by ext; simp [hz]

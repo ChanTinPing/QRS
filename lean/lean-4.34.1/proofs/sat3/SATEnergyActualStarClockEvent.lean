@@ -54,7 +54,7 @@ theorem actualFullHalf_event_same_labels :
       ((rawChildHistories p).prod ν).restrict (keptChildHistories p ×ˢ (Set.univ : Set Z)) := by
     simpa using Measure.prod_restrict (μ := rawChildHistories p) (ν := ν)
       (keptChildHistories p) (Set.univ : Set Z)
-  rw [hp,Measure.smul_apply,Measure.map_apply (withStarLabels_measurable p) hS,hprod,Measure.restrict_apply
+  rw [hp,_root_.smul_apply,Measure.map_apply (withStarLabels_measurable p) hS,hprod,Measure.restrict_apply
       (hS.preimage (withStarLabels_measurable p)),smul_eq_mul,div_eq_mul_inv,mul_comm]
 
 end ExtraLabels

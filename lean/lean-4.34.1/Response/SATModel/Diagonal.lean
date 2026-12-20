@@ -114,7 +114,7 @@ theorem Passive.merge {K : Form} (hk : Passive K) {u v w : Weight}
   have hw : u.mul x + v.mul x = β • w.mul x := by
     apply lp.ext
     funext i
-    simp only [lp.coeFn_add,Pi.add_apply,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,
+    simp only [FunLike.coe_add,Pi.add_apply,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,
       Weight.mul_apply,← add_mul,hs,mul_assoc]
   have hcost : u.size x^2 + v.size x^2 = β * w.size x ^ 2 := by
     rw [u.size_sq,v.size_sq,w.size_sq,← inner_add_right,hw,real_inner_smul_right]

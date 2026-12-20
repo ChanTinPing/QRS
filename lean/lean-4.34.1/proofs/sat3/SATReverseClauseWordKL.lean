@@ -34,7 +34,7 @@ theorem reachedSignedClause_cell_valid (d : ℕ) (s : Bool) (q : LiteralEdgeRepo
   have hP : rootedClauseWarningLaw (rootPublicCell d q)≠0 := by
     intro hz
     apply hLive
-    rw [actualClauseSigned_socket,Measure.smul_apply,smul_eq_mul,signedActualEdgeLaw,
+    rw [actualClauseSigned_socket,_root_.smul_apply,smul_eq_mul,signedActualEdgeLaw,
       Measure.map_apply (signedActualEdgeReport_measurable d) (measurableSet_singleton _)]
     have he : signedActualEdgeReport d ⁻¹' ({(s,q)} : Set (SignedLiteralEdgeReport d))=
         rootPublicCell d q ×ˢ {s} := by
@@ -59,7 +59,7 @@ theorem reachedSignedClause_cell_valid (d : ℕ) (s : Bool) (q : LiteralEdgeRepo
   have hZ := physicalLabel_rectangle_dead d (edgeLastVariable d q) (edgeLastClause d q) hD
   change 1=ProbabilityTheory.cond physicalEdgeJoint
     (variableLabelCell d (edgeLastVariable d q) ×ˢ clauseLabelCell d (edgeLastClause d q)) univ at hEq
-  rw [ProbabilityTheory.cond,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply_univ,hZ,mul_zero] at hEq
+  rw [ProbabilityTheory.cond,_root_.smul_apply,smul_eq_mul,Measure.restrict_apply_univ,hZ,mul_zero] at hEq
   exact one_ne_zero hEq
 
 theorem clause_word_positive_mark_support (s : Bool) :
@@ -76,7 +76,7 @@ theorem clause_word_positive_mark_support (s : Bool) :
     apply Finset.prod_ne_zero_iff.mpr
     intro j _
     have he : probeMeasure fairBitLaw {z j}=ENNReal.ofReal (1/2:ℝ) := by
-      rw [fairBitLaw_as_measure,Measure.smul_apply,smul_eq_mul,Measure.add_apply]
+      rw [fairBitLaw_as_measure,_root_.smul_apply,smul_eq_mul,_root_.add_apply]
       cases s <;> simp [z]
     rw [he]
     norm_num

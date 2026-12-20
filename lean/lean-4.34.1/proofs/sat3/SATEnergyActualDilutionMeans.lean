@@ -15,7 +15,7 @@ theorem stayMoment_eq_pairMoment (ρ : Law) (j : ℕ) :
     moment (pushScalar avoid_cont ρ ρ) j = Response.SATSign.pairMoment ρ j := by
   have hm : (pushScalar avoid_cont ρ ρ).toMeasure =
     (independent ρ ρ).map (Function.uncurry Response.SAT.avoid) := rfl
-  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtype_val.pow _
+  have hc : Continuous (fun x : UnitInterval => x.val^j) := continuous_subtypeVal.pow _
   unfold moment Response.SATSign.pairMoment
   rw [hm,integral_map avoid_cont.measurable.aemeasurable hc.aestronglyMeasurable]
   rfl

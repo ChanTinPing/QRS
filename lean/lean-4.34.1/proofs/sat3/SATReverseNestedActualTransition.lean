@@ -38,7 +38,6 @@ theorem rootCell_depth_suffices (n : ℕ) (q : LiteralEdgeReport n)
     rw [show rootedClauseWarningLaw (rootPublicCell n q)=rootedClauseWarningLaw ∅ from
       measure_congr (by
         filter_upwards [literalEdgeReportFromLast_ae n] with w hw
-        apply propext
         constructor
         · intro h
           have hEq : literalEdgeReport n w=q := h
@@ -49,7 +48,6 @@ theorem rootCell_depth_suffices (n : ℕ) (q : LiteralEdgeReport n)
                _ = _ := by rw [hEq]
         · simp),measure_empty]
   filter_upwards [literalEdgeReportFromLast_ae n] with w hw
-  apply propext
   have hel : edgeLastSymbol n (literalEdgeReport n w)=(literalEdgeBareRead n w,literalEdgeBits w) := rfl
   have heq :
       w ∈ (bipartiteSplit : LiteralEdgeWorld→VariableRecord×ClauseRecord) ⁻¹' splitPublicCell n q

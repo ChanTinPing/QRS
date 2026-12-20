@@ -14,7 +14,7 @@ def fixedRootScalar (n : ℕ) (s : BareShape n) (x : ShapeLeaves n s→UnitInter
 
 theorem fixedRootScalar_measurable (n : ℕ) (s : BareShape n) :
     Measurable (fixedRootScalar n s) :=
-  measurable_subtype_coe.comp ((windowField_meas n).comp (fixedWindow_measurable n s))
+  measurable_subtypeVal.comp ((windowField_meas n).comp (fixedWindow_measurable n s))
 
 theorem fixedRootScalar_bound (n : ℕ) (s : BareShape n) (x : ShapeLeaves n s→UnitInterval) :
     ‖fixedRootScalar n s x‖≤1 := by
@@ -29,7 +29,7 @@ def shapeFiniteMean (n : ℕ) (s : BareShape n) : ℝ :=
 theorem fixedShapeMean_eq (n : ℕ) (s : BareShape n) (hs : actualShapeMass n s≠0) :
     shapeFiniteMean n s = ∫ x,fixedRootScalar n s x ∂fixedFrontier n s := by
   have hW : Measurable (fun w : FieldWindow n => (windowField n w).val) :=
-    measurable_subtype_coe.comp (windowField_meas n)
+    measurable_subtypeVal.comp (windowField_meas n)
   unfold shapeFiniteMean finiteReadMean
   change (∫ w,(windowField n w).val ∂(bareWindowLaw n).toMeasure.restrict (reportFibre (readBareShape n) s))/
     (actualShapeMass n s).toReal=_
@@ -76,7 +76,7 @@ theorem true_shape_conditionalVariance {n : ℕ} :
   have hM : Measurable (shapeFiniteMean n) := measurable_of_countable _
   have hG : Measurable G := ENNReal.measurable_ofReal.comp
     (((hM.comp (readBareShape_measurable n)).sub
-      (measurable_subtype_coe.comp (windowField_meas n))).pow_const _)
+      (measurable_subtypeVal.comp (windowField_meas n))).pow_const _)
   change (∫⁻ w,G w ∂(bareWindowLaw n).toMeasure)=_
   rw [physical_shape_budget G hG]
   congr 1

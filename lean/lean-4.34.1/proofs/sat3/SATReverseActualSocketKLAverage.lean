@@ -78,18 +78,20 @@ theorem actualVariableSocketKL_le (n : ℕ) :
   have hQ : (∑' b,q b)=1 := reportCell_mass_sum _ (literalClauseLabel_measurable n)
   change _≤4*∑' a,v a
   rw [← ENNReal.tsum_mul_left]
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro a
+  dsimp only
   rw [← mul_one (4*v a),← hQ,← ENNReal.tsum_mul_left]
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro b
+  dsimp only
   by_cases h : ¬(a.2=true ∧ b.2=true) ∧
       variableCavityRecordLaw (variableLabelCell n a)≠0 ∧ clauseCavityRecordLaw (clauseLabelCell n b)≠0
   · let ξ := variableFixedCavity n a
     let _ : IsProbabilityMeasure ξ := cond_isProbabilityMeasure h.2.1
     have hx := interiorized_measurable variableFieldVal_measurable
     have hb : Measurable variableFieldInv := fieldInverse_measurable.comp hx
-    have hf : Measurable variableFieldLive := measurable_subtype_coe.comp hx
+    have hf : Measurable variableFieldLive := measurable_subtypeVal.comp hx
     have h8 : Integrable (fun p=>(variableFieldInv p)^8) ξ :=
       reportCavity_integrable variableCavityRecordLaw (variableInterior_moment 8) a
     have hP := cavityPairCharge_ofReal ξ hb hf (fun z=>fieldInverse_nonneg _) h8
@@ -131,18 +133,20 @@ theorem actualClauseSocketKL_le (n : ℕ) :
   have hQ : (∑' a,q a)=1 := reportCell_mass_sum _ (literalVariableLabel_measurable n)
   change _≤4*∑' b,v b
   rw [← ENNReal.tsum_mul_left]
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro b
+  dsimp only
   rw [← mul_one (4*v b),← hQ,← ENNReal.tsum_mul_left]
-  apply ENNReal.tsum_le_tsum
+  apply (_root_.tsum_le_tsum (α := ENNReal))
   intro a
+  dsimp only
   by_cases h : ¬(a.2=true ∧ b.2=true) ∧
       variableCavityRecordLaw (variableLabelCell n a)≠0 ∧ clauseCavityRecordLaw (clauseLabelCell n b)≠0
   · let ξ := clauseFixedCavity n b
     let _ : IsProbabilityMeasure ξ := cond_isProbabilityMeasure h.2.2
     have hx := interiorized_measurable clauseFieldVal_measurable
     have hb : Measurable clauseFieldInv := fieldInverse_measurable.comp hx
-    have hf : Measurable clauseFieldLive := measurable_subtype_coe.comp hx
+    have hf : Measurable clauseFieldLive := measurable_subtypeVal.comp hx
     have h8 : Integrable (fun p=>(clauseFieldInv p)^8) ξ :=
       reportCavity_integrable clauseCavityRecordLaw (clauseInterior_moment 8) b
     have hP := cavityPairCharge_ofReal ξ hb hf (fun z=>fieldInverse_nonneg _) h8

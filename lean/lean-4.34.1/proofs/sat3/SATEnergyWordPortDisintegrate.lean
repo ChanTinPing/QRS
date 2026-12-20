@@ -20,7 +20,7 @@ theorem atWordPort_integral_word (ν : Measure (CountedReport X)) (f : AtWordPor
   have hf : Measurable f := measurable_of_countable _
   have hg : Measurable g := measurable_of_countable _
   unfold atWordPortLaw
-  rw [lintegral_sum_measure,← (wordPortEquiv X).tsum_eq,ENNReal.tsum_sigma']
+  rw [lintegral_sum_measure,← (wordPortEquiv X).tsum_eq,(_root_.tsum_sigma' (α := ENNReal))]
   change (∑' w : CountedReport X,∑' i : Fin w.1,
     ∫⁻ p,f p ∂(ν {w} • Measure.dirac ⟨w,i⟩)) = _
   simp_rw [lintegral_smul_measure,lintegral_dirac' _ hf,smul_eq_mul,tsum_fintype,← Finset.mul_sum]

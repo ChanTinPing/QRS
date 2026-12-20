@@ -28,8 +28,8 @@ theorem head_integral_lim (μ : Measure X) (r : W → J) (a : X → W → ℝ≥
     simp only [finiteLikelihoodTotal,coe_tonn]
     have he : ∑ w : ↥T, (a x w).toReal = ∑ w ∈ T, (a x w).toReal :=
       sum_coe_sort T (fun w => (a x w).toReal)
-    rw [he,← ENNReal.toReal_sum (fun w _ => ((ENNReal.le_tsum (f:=a x) w).trans_lt hx).ne)]
-    exact ENNReal.toReal_mono hx.ne (ENNReal.sum_le_tsum T)
+    rw [he,← ENNReal.toReal_sum (fun w _ => ((_root_.le_tsum (α := ENNReal) (f:=a x) w).trans_lt hx).ne)]
+    exact ENNReal.toReal_mono hx.ne ((_root_.sum_le_tsum (α := ENNReal)) T)
   · exact (integrable_toReal_of_lintegral_ne_top hm.aemeasurable hi).mul_const _
   · filter_upwards [hfin] with x hx
     exact head_test_lim r (a x) hx.ne g

@@ -18,11 +18,10 @@ theorem damped_power_le {u d : ℝ} (hu : 0 ≤ u) (hd : 0 < d) {k : ℕ} (hk : 
     _ ≤ (((k:ℝ)/d)*Real.exp (t-1))^k * Real.exp (-d*u) :=
       mul_le_mul_of_nonneg_right hpow (Real.exp_pos _).le
     _ = _ := by
-      rw [mul_pow, mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
+      rw [mul_pow, mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]
       congr 2
       unfold t
-      field_simp [hk'.ne']
-      <;> ring
+      field_simp [hk'.ne']; ring
 
 /-- Pointwise majorant for differentiating a Mellin moment at a positive
 order. It remains valid at input zero, which has zero positive powers. -/

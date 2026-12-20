@@ -22,7 +22,7 @@ theorem moment_ext {P Q : Law} (he : ∀ j, moment P j = moment Q j) : P = Q := 
     | add p q hp hq =>
       have hi (v : Polynomial ℝ) (μ : Law) :
           Integrable (fun x => v.eval x.val) μ.toMeasure :=
-        SAT.compact_int (v.continuous.comp continuous_subtype_val)
+        SAT.compact_int (v.continuous.comp continuous_subtypeVal)
       simp only [Polynomial.eval_add]
       rw [integral_add (hi p P) (hi q P),integral_add (hi p Q) (hi q Q),hp,hq]
     | monomial n a =>
@@ -39,7 +39,7 @@ theorem moment_ext {P Q : Law} (he : ∀ j, moment P j = moment Q j) : P = Q := 
   obtain ⟨p,hp⟩ := exists_polynomial_near_continuousMap 0 1 f.toContinuousMap (ε/2) (by positivity)
   have ha (μ : Law) : |(∫ x, p.eval x.val ∂μ.toMeasure) - ∫ x, f x ∂μ.toMeasure| ≤ ε/2 := by
     have hint : Integrable (fun x => p.eval x.val) μ.toMeasure :=
-      SAT.compact_int (p.continuous.comp continuous_subtype_val)
+      SAT.compact_int (p.continuous.comp continuous_subtypeVal)
     rw [← integral_sub hint
       (SAT.compact_int f.continuous),← Real.norm_eq_abs]
     have hb : ∀ᵐ x ∂μ.toMeasure, ‖p.eval x.val - f x‖ ≤ ε/2 := by

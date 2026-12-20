@@ -10,12 +10,12 @@ not just for the continuous tests used to define calibrated laws. -/
 theorem highCalibrated_weighted_projection {ρ : Law} {Γ : ChannelLaw} (h : Calibrated ρ Γ)
     {g : UnitInterval→ℝ} (hg : Measurable g) :
     (∫ u:Input,u.2.val*g u.1 ∂Γ.toMeasure)=(∫ u:UnitInterval,u.val*g u ∂ρ.toMeasure) := by
-  have hF : Measurable (fun u:Input=>u.2.val) := measurable_subtype_coe.comp measurable_snd
-  have hS : Measurable (fun u:UnitInterval=>u.val) := measurable_subtype_coe
+  have hF : Measurable (fun u:Input=>u.2.val) := measurable_subtypeVal.comp measurable_snd
+  have hS : Measurable (fun u:UnitInterval=>u.val) := measurable_subtypeVal
   have inst₁ : IsFiniteMeasure (byWeight Γ.toMeasure (fun u:Input=>u.2.val)) :=
-    isFiniteMeasure_withDensity_ofReal (compact_int (continuous_subtype_val.comp continuous_snd)).2
+    isFiniteMeasure_withDensity_ofReal (compact_int (continuous_subtypeVal.comp continuous_snd)).2
   have inst₂ : IsFiniteMeasure (byWeight ρ.toMeasure (fun u:UnitInterval=>u.val)) :=
-    isFiniteMeasure_withDensity_ofReal (compact_int continuous_subtype_val).2
+    isFiniteMeasure_withDensity_ofReal (compact_int continuous_subtypeVal).2
   have hLaw : (byWeight Γ.toMeasure (fun u:Input=>u.2.val)).map Prod.fst=
       byWeight ρ.toMeasure (fun u:UnitInterval=>u.val) := by
     apply Measure.ext_of_integral_eq_on_compactlySupported

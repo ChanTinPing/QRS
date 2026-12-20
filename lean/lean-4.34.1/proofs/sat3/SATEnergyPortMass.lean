@@ -21,7 +21,7 @@ theorem univ_mass : (∑' p : RPort d, (nativeLiteralWordSides d).law s {p.1}) =
     let _ : IsProbabilityMeasure (signedActualEdgeLaw d) :=
       (Measure.isProbabilityMeasure_map_iff (signedActualEdgeReport_measurable d).aemeasurable).2 inferInstance
     change realSignedSocketIntensity d Set.univ = _
-    rw [realSignedSocketIntensity,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+    rw [realSignedSocketIntensity,_root_.smul_apply,smul_eq_mul,measure_univ,mul_one]
   have hh : (∑' p : RPort d, Z {p}) = Z Set.univ := by
     simpa using (lintegral_countable' (μ:=Z) (fun _ => 1)).symm
   refine Eq.trans ?_ (hh.trans (hz.trans he))
@@ -33,7 +33,7 @@ theorem seat_mass (hΓ : Prior Γ) (p : RPort d) :
     ((nativeLiteralWordSides d).law s {p.1} • seatRead Γ s (bayesReader Γ s) p) Set.univ =
       (nativeLiteralWordSides d).law s {p.1} := by
   rcases p with ⟨⟨n,w⟩,i⟩
-  rw [Measure.smul_apply,smul_eq_mul,seatRead,
+  rw [_root_.smul_apply,smul_eq_mul,seatRead,
     Measure.map_apply (bayesReader_meas _ _ _ _ _) MeasurableSet.univ,Set.preimage_univ]
   have h := charged_read hΓ s (publicSigns s ⟨n,w⟩) i w (g:=fun _ => 1)
     measurable_const MeasurableSet.univ
@@ -58,7 +58,7 @@ theorem le_of_all_finite (hΓ : Prior Γ) (g : ReadTest d) (hn : ∀ x, 0 ≤ g 
   rw [ofReal_integral_eq_lintegral_ofReal
     (g.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
     (Eventually.of_forall hn),total_sum s hΓ g hn]
-  rw [ENNReal.tsum_eq_iSup_sum]
+  rw [(_root_.tsum_eq_iSup_sum (α := ENNReal))]
   apply iSup_le
   intro U
   rw [← ENNReal.ofReal_sum_of_nonneg (fun z _ => full_nn s z Γ g hn)]
