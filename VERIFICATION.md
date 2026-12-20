@@ -14,7 +14,7 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 | [Zigzag](papers/zigzag/README.md) | [Concentration and anti-concentration exponents along the full sequence](papers/zigzag/zigzag.pdf#page=5) | [Zigzag replay](lean/lean-4.34.1/proofs/zigzag/REPLAY.md) |
 | [Regular graphs](papers/regular/README.md) | [The typical chromatic number for sufficiently large fixed degrees](papers/regular/attachments/VERIFICATION.md#full-original-model-research-theorem) | [Regular replay](lean/lean-4.34.1/proofs/regular/REPLAY.md) |
 | [Triangle removal](papers/triangle-removal/README.md) | [Maximum codegree and critical samples](lean/lean-4.19.0/README.md), [whole-graph separation](lean/lean-4.19.0/Continuation/checks/README.md) | [Two builds](#triangle-removal) |
-| [Sum-free process](papers/sumfree/README.md) | [Uniform legal choices](lean/lean-4.34.1/Response/SumFree/Core.lean) and [the leading constant](lean/lean-4.34.1/Response/SumFree.lean) | [Greedy processes](#greedy-processes) |
+| [Sum-free process](papers/sumfree/README.md) | [Uniform legal choices](lean/lean-4.34.1/Response/SumFree/Core/Process.lean) and [the leading constant](lean/lean-4.34.1/Response/SumFree/Final/Bennett.lean) | [Greedy processes](#greedy-processes) |
 | [Hypercube](papers/cube/README.md) | [The two-sided order bound for the original process](papers/cube/VERIFICATION.md) | [Commands](#endpoint-commands) |
 | [Long-range spin glasses](papers/spin-glass/README.md) | [All five theorems, Lemma 1, both corollaries and both appendices](papers/spin-glass/attachments/VERIFICATION.md) | [Clean builds and kernel replay](#long-range-spin-glasses) |
 
@@ -121,6 +121,8 @@ LEAN
 ```
 
 #### Recorded verification
+
+The sum-free endpoint has a [Lean 4.37.1 Lake build and axiom audit](lean/lean-4.34.1/proofs/sumfree-4.37.1/README.md).
 
 The checks cover `Response.SumFree.bennett : Response.SumFree.Bennett` and `Response.Cube.Sequential.johnson_pinto_steps : Response.Cube.Sequential.JohnsonPintoSteps`.
 
