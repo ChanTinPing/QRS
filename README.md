@@ -118,4 +118,4 @@ The [Lean verification guide](VERIFICATION.md) covers [verification and replay s
 
 ## Human–AI collaboration
 
-The nine papers are by **ChatGPT and CHAN TIN PING**. Each paper describes how AI contributed to the research and writing.
+The [long-range spin-glass paper](papers/spin-glass/README.md) lists **CHAN TIN PING** as its author and describes the contributions of ChatGPT and Codex on the first page. The other eight papers list **ChatGPT and CHAN TIN PING** as coauthors.

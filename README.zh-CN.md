@@ -118,4 +118,4 @@ $$
 
 ## 人机协作
 
-九篇论文均由 **ChatGPT 和 CHAN TIN PING** 共同署名。每篇论文都说明了 AI 在研究和写作中的具体用途。
+[一维长程自旋玻璃论文](papers/spin-glass/README.md)署名 **CHAN TIN PING**，首页说明了 ChatGPT 和 Codex 在研究、形式化与写作中的贡献。其余八篇论文由 **ChatGPT 和 CHAN TIN PING** 共同署名。

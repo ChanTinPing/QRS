@@ -2,7 +2,7 @@
 
 [Read the paper](../spin-glass.pdf) · [LaTeX source](spin-glass.tex) · [Lean verification](../attachments/VERIFICATION.md)
 
-Use a full TeX Live installation with pdfLaTeX, Latin Modern, AMS fonts and TikZ. The manuscript uses the [shared paper style](../../cube/standalone/qrs-paper.sty). Figure 1 is drawn in the source.
+Use a full TeX Live installation with pdfLaTeX, Latin Modern, AMS fonts and TikZ. The manuscript uses the [shared paper style](../../cube/standalone/qrs-paper.sty). Both figures are drawn directly in TikZ.
 
 From this directory, run
 

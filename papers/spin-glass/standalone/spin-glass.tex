@@ -1,4 +1,4 @@
-% Figure 1 is drawn directly in TikZ. The build needs no EPS conversion.
+% Both figures are drawn directly in TikZ. The build needs no EPS conversion.
 \newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt]{article}
 \usepackage{qrs-paper}
@@ -20,8 +20,9 @@
   \pdfglyphtounicode{vextendsingle}{007C}
 \fi
 \hypersetup{pdftitle={Low-temperature order in one-dimensional spin glasses with power-law interactions},
-            pdfsubject={Gaussian positivity, thermodynamic overlap and fixed boundary conditions},
-            pdfauthor={ChatGPT and CHAN TIN PING},
+            pdfsubject={Long-range Ising spin glasses and formal verification in Lean 4},
+            pdfkeywords={spin glass, long-range interactions, site overlap, Gibbs states, Lean 4},
+            pdfauthor={CHAN TIN PING},
             bookmarksopen=true,bookmarksnumbered=true}
 \allowdisplaybreaks[2]
 \widowpenalty=5000 \clubpenalty=5000 \displaywidowpenalty=3000
@@ -37,131 +38,186 @@
 \newcommand{\spn}{\{-1,1\}}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\question}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \newcommand{\sample}{\mathcal E_{\sigma}(\beta)}
 
 \title{Low-temperature order in one-dimensional spin glasses\\with power-law interactions}
-\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}
+\author{CHAN TIN PING\thanks{In response to an open-ended prompt from CHAN TIN PING, ChatGPT and Codex (OpenAI) developed the mathematical arguments and proofs, performed computational checks, formalized the results in Lean 4, and wrote and revised the manuscript.}}
 \date{}
 
 \begin{document}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\@title\par}\vskip .75em
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \end{center}\par}
+\makeatother
 \maketitle
+\vspace{-.65em}
 \begin{abstract}
-On a line or cycle we take couplings $d(i,j)^{-\sigma} X_{ij}$, where
-$1/2<\sigma<1$ and the $X_{ij}$ are independent copies of a centered random
-variable with finite positive variance. For Gaussian
-disorder the mean square of the site overlap tends to one at low temperature
-uniformly in the length of a segment or cycle. On the infinite line, opposite
-deterministic exteriors fail to coalesce at a fixed site. We prove a positivity
-principle for one linear Gaussian field and combine it with a partition
-whose number of children grows with the block size. The argument also gives
-order in the unperturbed hierarchical model. We extend the low-temperature
-test to every such law and identify distinct
-subsequential Gibbs laws for a fixed exterior under symmetric disorder.
-We also show that a typical asymmetric state of a joint limit has nonzero
-magnetization at every site.
+In an Ising chain with independent centered Gaussian couplings of standard deviation
+$r^{-\sigma}$ at distance $r$, $1/2<\sigma<1$, the mean squared site
+overlap tends to one as temperature tends to zero, uniformly in chain
+length. On the infinite line at low temperature, weak uniqueness fails.
+For almost every realization of the couplings, a fixed plus exterior
+yields two distinct Gibbs states related by spin reversal along
+subsequences that may depend on the realization. We extend the overlap result to centered i.i.d.
+bond variables of finite positive variance in a joint limit and to the
+hierarchical Edwards--Anderson model. We answer Panchenko's question on positivity for a single
+linear Gaussian field and use the result in a multiscale partition.
+The results are formalized in Lean 4.
 \end{abstract}
 
-\section{The two low-temperature tests}\label{sec:statements}
+\section{What persists in a long chain?}\label{sec:overview}
 
-On $V_L=\{1,\ldots,L\}$ use either $d(i,j)=|i-j|$ or the cycle distance
-$\min\{|i-j|,L-|i-j|\}$. Let $g_{ij}$ for $i<j$ be independent standard normal
-variables. For inverse temperature $\beta>0$ write
-\begin{equation}\label{eq:ising}
-  \mu(s)\ \propto\ W(s)\exp\left(\beta\sum_{i<j}d(i,j)^{-\sigma}g_{ij}s_i s_j\right),
-  \qquad s\in\spn^{V_L}.
-\end{equation}
-The zero-field model has $W=1$. More generally $W$ may be any finite nonnegative
-weight, not identically zero, independent of all internal couplings. Draw $s,t$
-independently from $\mu$ at fixed disorder. Set $q_i=s_it_i$, $q_A=|A|^{-1}\sum_{i\in A}q_i$
-and $q=q_{V_L}$. Brackets denote Gibbs averages and $\E$ averages all disorder,
-including any randomness in $W$.
+Pairs of spins can have conflicting preferences for equal or opposite
+signs. Draw two equilibrium configurations $s,t$ independently with the
+same couplings. Do we see the same pattern twice? The \emph{overlap} $q$
+averages $q_i=s_i t_i\in\{-1,+1\}$ over sites. In zero field a global flip
+costs no energy. Choosing the better of $t$ and $-t$ leaves a fraction
+$(1-|q|)/2$ of sites mismatched with $s$.
 
-\begin{theorem}[Site overlap]\label{th:order}
-For every $1/2<\sigma<1$, both distances and all such weights,
-\begin{equation}\label{eq:main}
- \lim_{\beta\to\infty}\inf_{L,W}\E\ang{|q|}
-   =\lim_{\beta\to\infty}\inf_{L,W}\E\ang{q^2}=1.
-\end{equation}
-For $W=1$ and every sufficiently small fixed $\beta>0$, $\E\ang{q^2}=O_\sigma(L^{-1})$.
-\end{theorem}
+\question{Can we choose the temperature before knowing the length?}
+In a finite Gaussian chain the ground state is almost surely unique up
+to reversal. Patterns unrelated by reversal differ on a pair product, so
+their energy difference is a nondegenerate Gaussian. The gap may shrink
+with length. Yet for any tolerance, Theorem~\ref{th:order} gives one positive
+temperature keeping the mean mismatch fraction below it at every length
+$L$ on segments and cycles. We average over couplings and both draws.
+At high temperature in zero field the mean squared overlap is $O(1/L)$.
 
-\begin{samepage}
-\begin{theorem}[Deterministic exteriors]\label{th:weak}
-Use the ordinary distance on $\Z$, no external field, and all interactions
-meeting the finite interval. For every $1/2<\sigma<1$ and every sufficiently
-large fixed $\beta$ there are deterministic nested intervals $I_n\uparrow\Z$
-such that, for the plus and minus exteriors on the same disorder,
-\begin{equation}\label{eq:origin}
-    \E\big(\ang{s_0}_{I_n,+}-\ang{s_0}_{I_n,-}\big)^2\ge 2
-                         \qquad(n\ge1).
-\end{equation}
-Almost surely the two laws do not approach one another on all local tests.
-\end{theorem}
-\end{samepage}
+\question{Can the origin feel a distant boundary?}
+At low temperature we can choose growing intervals in advance so that
+flipping the exterior from all $+1$ to all $-1$ changes the mean spin
+at the origin by an amount bounded away from zero in mean square
+(Theorem~\ref{th:weak}). Keep the exterior at $+1$. For symmetric disorder,
+this mean almost surely has positive limsup and negative liminf along
+these intervals
+(Theorem~\ref{th:subseq}).
 
-\medskip
-\noindent\textbf{Guide to the proofs}\par
-\noindent{\small The main chain of estimates is self-contained in
-Sections~\ref{sec:pair}--\ref{sec:weak}. The shift inequality
-\eqref{eq:shift} handles field-dependent normalizers. The change of scale
-\eqref{eq:local} bounds the negative overlap. The averaged loss
-\eqref{eq:loss} makes the sum \eqref{eq:series} uniform in $L$.
-For the stronger fixed-exterior conclusion see Theorem~\ref{th:subseq}.
-The hierarchical and finite-variance extensions in
-Sections~\ref{sec:hea}--\ref{sec:finite} may be read independently.\par}
-\medskip
-\noindent\textbf{Formal verification}\par
-\noindent{\small The accompanying \href{https://github.com/ChanTinPing/QRS/blob/main/papers/spin-glass/attachments/VERIFICATION.md}{Lean~4 proofs}
-cover all five theorems, Lemma~\ref{lem:pair},
-Corollaries~\ref{cor:hea} and~\ref{cor:sites} and both appendices. The \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean}{import file}
-collects the results. See \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/FiniteVariance.lean}{\texttt{FiniteVariance.lean}}
-for i.i.d. centered bond variables of finite positive variance and
-\href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/GibbsLimits.lean}{\texttt{GibbsLimits.lean}} for the limiting Gibbs laws.
-See also the \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/Metastate.lean}{joint limit theorem},
-\href{https://github.com/ChanTinPing/QRS/blob/main/papers/spin-glass/attachments/FORMALIZATION.md}{index of formulas}
-and \href{https://github.com/ChanTinPing/QRS/blob/main/lean/lean-4.34.1/proofs/spin-glass/REPLAY.md}{verification instructions}.\par}
+\question{How far does the result extend?}
+Take couplings $r^{-\sigma}X$ with i.i.d. copies of a centered variable
+$X$ of finite positive variance. Weak uniqueness still fails at low
+temperature. The mean squared overlap tends to one as $L\to\infty$ and
+temperature tends to zero jointly. For atomless laws the low-temperature
+limit is uniform in $L$ (Theorem~\ref{th:finite}).
+Corollary~\ref{cor:hea} proves order in the unperturbed hierarchical model.
 
-\section{Context and proof strategy}\label{sec:overview}
+\question{What drives the proof?}
+Tilt any distribution on the unit ball by a linear Gaussian field.
+For two independent draws given the field, the expected negative part
+of their inner product vanishes as the field grows stronger, uniformly in
+dimension and prior (Theorem~\ref{th:positivity}). This limits cancellation between block overlaps.
 
-\head{What the tests measure}
-The low-temperature bound holds first at a fixed positive temperature,
-then along the entire sequence of volumes, of either parity. In particular
-it bounds the usual spin-glass susceptibility divided by $L$,
+\newpage
+\subsection*{How local agreement can disappear}
+
+Let $q_A$ be the average of $q_i$ over a block $A$. Split the chain
+into equal halves $A,B$. The samples $s,t$ may agree on $A$ while
+$s,-t$ agree on $B$. No single choice of sign works for both halves.
+
+\begin{center}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\small]
+  \definecolor{agree}{HTML}{006761}
+  \definecolor{reverse}{HTML}{AA4019}
+  \definecolor{ink}{HTML}{243E53}
+  \fill[agree!7,rounded corners=3bp] (48,0) rectangle (191,60);
+  \fill[reverse!7,rounded corners=3bp] (199,0) rectangle (342,60);
+  \node[agree] at (119.5,72) {Same spins $\ (q_A=1)$};
+  \node[reverse] at (270.5,72) {Opposite spins $\ (q_B=-1)$};
+  \foreach \y/\val in {49/s_i,31/t_i,10/q_i} \node[ink] at (27,\y) {$\val$};
+  \foreach \i/\s/\t in {0/+/+,1/-/-,2/-/-,3/+/+,4/-/-,5/+/+,6/+/-,7/-/+,8/+/-,9/+/-,10/-/+,11/-/+}{
+    \pgfmathsetmacro{\xx}{62+23*\i+13*(\i>5)}
+    \node[ink] at (\xx,49) {$\s$};
+    \node[ink] at (\xx,31) {$\t$};
+    \ifnum\i<6 \node[agree] at (\xx,10) {$+1$};
+    \else \node[reverse] at (\xx,10) {$-1$};\fi
+  }
+  \draw[agree!40] (55,21)--(184,21);
+  \draw[reverse!40] (206,21)--(335,21);
+  \node[ink] at (383,10) {$q=0$};
+  \draw[->,ink] (346,10)--(361,10);
+\end{tikzpicture}
+\end{center}
+\nopagebreak
+\noindent{\small\textbf{Figure 1.} Both halves have absolute overlap one.
+Combining them loses the entire overlap.}\par
+
+At a single site $|q_i|=1$ automatically. As we join blocks, the only
+way to lose absolute overlap is cancellation between opposite signs.
+For a pair $A,B$ the quantity $(q_Aq_B)_-=\max\{-q_Aq_B,0\}$ detects
+exactly this conflict and gives it little weight if either overlap is
+small. How can random couplings of both signs suppress it?
+
+\head{The key identity for two blocks}
+Record a configuration by the products of spins across the two blocks.
+The resulting unit vector $u(s)$ satisfies
 \[
- \E\ang{q^2}=\frac{1}{L^2}\sum_{i,j}\E\ang{s_i s_j}^2 .
+ u(s)=\frac{(s_i s_j)_{i\in A,j\in B}}{\sqrt{|A||B|}},
+ \qquad
+ \boxed{\displaystyle u(s)\cdot u(t)
+ =\frac{\sum_{i\in A}\sum_{j\in B}q_iq_j}{|A||B|}=q_Aq_B.}
 \]
-The other test concerns weak uniqueness in the sense used by Gandolfi,
-Newman and Stein \cite[pp.~3--4]{GNS}. For prescribed boundaries and
-exhaustions independent of the couplings, a common almost sure limit
-would imply convergence to zero in probability of the difference in
-\eqref{eq:origin}. A moving observation point alone would leave this
-implication open. Our intervals may depend on $\beta,\sigma$ but are selected
-before sampling the disorder. Section~\ref{sec:limits} gives almost sure
-oscillations with a single fixed exterior.
+In Figure~1 the vectors point in exactly opposite directions.
+The same products $s_i s_j$ occur in the interaction energy. Thus the
+bonds between $A$ and $B$ provide a random linear field acting on
+\emph{the very vectors whose inner product measures cancellation}.
 
-\head{Earlier work}
-Kotliar, Anderson and Stein \cite{KAS} predicted a transition at positive
-temperature in this range. Read \cite[p.~1]{Read} states the centered Gaussian
-model and the cyclic metric. The two theorems above give concrete tests
-of the proposed low-temperature phase. Fr\"ohlich and Zegarlinski
-\cite{FZ} established high-temperature weak uniqueness and decay under
-moment assumptions covering Gaussian couplings. Coupling-dependent
-boundaries can produce many states even at high temperature \cite{GNS}.
-Okuyama and Ohzeki \cite[Thm.~2]{OO} proved a transition on the Nishimori
-line in a biased model with variance exponent between $1$ and $3/2$.
-Here the mean is zero and the variance exponent is $2\sigma$ throughout.
-
-\head{The key estimate}
-For $x_-=\max(-x,0)$, two disjoint nonempty blocks $A,B$ inside an interval of length $N$
-will satisfy
+\head{Why one field suffices}
+In an interval of $N$ sites the variance of each crossing bond is at
+least $N^{-2\sigma}$. We can generate each bond as the sum of two
+independent Gaussians, one with this variance and one with the remaining
+variance. Freeze the remainders and all other bonds. The first components
+supply a single random factor in the weight of $s$,
 \[
-    \E\ang{(q_A q_B)_-}
-       \le D\big(\beta N^{-\sigma}\sqrt{|A||B|}\big),\qquad
-       D(v)=O\!\left(\frac{\log\log v}{\log v}\right).
+             \exp\{vG\cdot u(s)\},\qquad
+             v=\beta N^{-\sigma}\sqrt{|A||B|},
 \]
-We extract a linear field from the actual crossing edges. The conditional
-prior absorbs every remaining interaction. Sections~\ref{sec:pair}
-and~\ref{sec:local} prove the uniform estimate for such a prior.
+where $\beta$ is inverse temperature and $G$ is a standard Gaussian vector.
+Both samples see the same $G$. For example, if the only choices were
+two equally weighted opposite vectors, one sign of $G\cdot u$ would favor
+one choice and the other sign would favor its opposite. At large $v$
+the two draws would usually take the same choice.
+
+The difficulty is that the number of choices can grow with $N$.
+We only need to suppress \emph{negative} inner products. We can allow
+orthogonal vectors. Theorem~\ref{th:positivity} shows that as $v$ grows, the expected
+negative part of their inner product goes to zero, uniformly over the
+dimension and all the weights held fixed.
+
+For two blocks of size proportional to $N$, the strength grows like
+$\beta N^{1-\sigma}$. This explains the role of $\sigma<1$.
+The remaining difficulty is to sum the losses from single sites to
+the entire chain.
+
+\newpage
+\subsection*{How to add the losses over all scales}
+
+If $I$ has children $A$ with weights $w_A=|A|/|I|$, define the loss by
+\[
+ \ell_I=\sum_A w_A|q_A|-\Big|\sum_A w_Aq_A\Big|.
+\]
+It is one in Figure~1 and zero when all children have the same sign.
+Pei \cite[Lemma~12.12 and pp.~151--152]{Pei} gives the binary telescoping
+identity and the vector representation of a product of overlaps in the
+hierarchical model.
+
+\head{Why repeated halving is too expensive}
+Our bound on the mean of $(q_Aq_B)_-$ is
+$D(v)=O(\log\log v/\log v)$ as $v\to\infty$. Converting it to a bound
+on the loss of absolute overlap costs a square root. At binary scales
+$N=2^j$ and fixed $\beta$, our resulting upper bounds decay only as
+$\sqrt{\log j/j}$. Their sum diverges. Even a very small error at each
+merge would then give us no useful estimate for arbitrarily long chains.
+
+\head{Fewer scales, more children}
+Instead split a parent of size $N$ into about $N^\delta$ children, where
+$\delta=(1-\sigma)/2$. Each has size about $N^{1-\delta}$. Two features
+make this choice work together. The field strength for a pair of children
+still grows like $\beta N^{1-\delta-\sigma}=\beta N^\delta$.
+Moving up the tree, $\log N$ now grows geometrically, so the upper bounds
+are summable. But there are many more pairs to control.
 
 \begin{center}
 \begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\small]
@@ -186,27 +242,184 @@ and~\ref{sec:local} prove the uniform estimate for such a prior.
 \end{tikzpicture}
 \end{center}
 \nopagebreak
-\noindent{\small\textbf{Figure 1.}
-One parent is partitioned into many children. The highlighted pair uses every
-crossing edge between its two children. The estimate is repeated separately for
-each pair, under the original disorder law.}\par
+\noindent{\small\textbf{Figure 2.} Each arc contributes one coordinate of
+$u(s)$. For each pair of children we expose just its crossing bonds,
+leaving the distribution of the whole system unchanged.}\par
 
-\head{Why the number of children grows}
-Pei \cite[Lemma~12.12 and Thm.~12.13]{Pei} gives binary telescoping and
-the tensor representation of a product of child overlaps in the hierarchical
-model. The square root of our bound would give a divergent upper sum along
-binary levels. Grouping many levels at once separates the logarithms of parent
-sizes geometrically. The loss is charged to an \emph{average} over child pairs.
-This also handles unequal child sizes on an ordinary line.
+\head{Why the number of pairs does not hurt}
+Choose two children independently, each with probability proportional
+to its size. The squared loss at a merge is bounded by twice the
+\emph{average} of $(q_Aq_B)_-$ over these choices
+(see \eqref{eq:loss}). The weights of the pairs add to one. We can
+therefore use the single-pair estimate separately for each pair, with
+no factor counting the pairs. Follow a uniformly chosen site up to the
+root. Averaged over the site, the losses on its path add up to exactly
+$1-|q|$, since the initial absolute overlap is one.
 
+\head{Why the same proof detects a boundary}
+With free ends and no field, each mean spin vanishes. Fix all exterior
+spins to $+1$ and pair the interval of length $L$ with the next $L$ sites
+to its right. This exterior block has overlap one. The pair estimate
+then controls $q_-$ with field strength $\beta 2^{-\sigma}L^{1-\sigma}$.
+Averaging independent draws at fixed couplings gives
+$\langle q\rangle=L^{-1}\sum_i\langle s_i\rangle^2$.
+Since $q=|q|-2q_-$, the average of $\langle s_i\rangle^2$ over sites and
+disorder is close to one at low temperature. Section~\ref{sec:weak}
+detects this effect at the origin.
 
+\head{Where to enter the proof}
+For the spin glass, read Section~\ref{sec:statements},
+Theorem~\ref{th:positivity} and Sections~\ref{sec:chain}--\ref{sec:weak}.
+Sections~\ref{sec:pair}--\ref{sec:local} prove the Gaussian estimate.
+
+\newpage
+\section{The model and the two tests for order}\label{sec:statements}
+
+\head{The finite chain}
+Fix $1/2<\sigma<1$. The lower endpoint ensures that the total variance
+of the interactions at one site stays bounded as the chain grows,
+since $\sum_{r\ge1}r^{-2\sigma}<\infty$.
+On $V_L=\{1,\ldots,L\}$ use either $d(i,j)=|i-j|$ or the cycle distance
+$\min\{|i-j|,L-|i-j|\}$. Let $g_{ij}$ for $i<j$ be independent standard normal
+variables. At temperature $T>0$ put $\beta=1/T$ and write
+\begin{equation}\label{eq:ising}
+  \mu(s)\ \propto\ W(s)\exp\left(\beta\sum_{i<j}d(i,j)^{-\sigma}g_{ij}s_i s_j\right),
+  \qquad s\in\spn^{V_L}.
+\end{equation}
+The zero-field model has $W=1$. We allow any finite nonnegative weight
+$W$, not identically zero, independent of the internal couplings. This
+includes the effect of fixed exterior spins through their bonds to the
+interval. Draw two replicas $s,t$ independently from $\mu$ at fixed
+disorder. Put $q_i=s_it_i$, $q_A=|A|^{-1}\sum_{i\in A}q_i$ and $q=q_{V_L}$.
+Brackets denote Gibbs averages and $\E$ averages all disorder, including $W$.
+
+\begin{theorem}[Site overlap]\label{th:order}
+For every $1/2<\sigma<1$, both distances and all such weights,
+\begin{equation}\label{eq:main}
+ \lim_{\beta\to\infty}\inf_{L,W}\E\ang{|q|}
+   =\lim_{\beta\to\infty}\inf_{L,W}\E\ang{q^2}=1.
+\end{equation}
+For $W=1$ and every sufficiently small fixed $\beta>0$, $\E\ang{q^2}=O_\sigma(L^{-1})$.
+\end{theorem}
+
+Conditional independence of the replicas gives, for every such $W$,
+\[
+ \E\ang{q^2}=\frac{1}{L^2}\sum_{i,j}\E\ang{s_i s_j}^2 .
+\]
+For $W=1$ the one-site means vanish, so the terms are squared covariances
+averaged over disorder. The sum divided by $L$ is the spin-glass susceptibility.
+A positive lower bound on $\E\ang{q^2}$ then detects correlations at
+macroscopic distances, since pairs at distance $o(L)$ contribute only $o(1)$.
+
+\head{A fixed observation site}
+On the infinite line, keep the spins outside a finite interval fixed
+at $+1$ or all at $-1$. Write $\ang{\cdot}_{I,+}$ and
+$\ang{\cdot}_{I,-}$ for the two Gibbs averages. We choose the growing
+intervals before seeing any couplings.
+If the exterior loses its influence as the endpoints recede, the
+difference between the two mean spins at the origin should vanish.
+The next result gives a lower bound on its mean square instead.
+\begin{samepage}
+\begin{theorem}[Deterministic exteriors]\label{th:weak}
+Use the ordinary distance on $\Z$, no external field, and all interactions
+meeting the finite interval. For every $1/2<\sigma<1$ and every sufficiently
+large fixed $\beta$ there are deterministic nested intervals $I_n\uparrow\Z$
+such that, for the plus and minus exteriors on the same disorder,
+\begin{equation}\label{eq:origin}
+    \E\big(\ang{s_0}_{I_n,+}-\ang{s_0}_{I_n,-}\big)^2\ge 2
+                         \qquad(n\ge1).
+\end{equation}
+Almost surely the two laws do not approach one another on all local tests.
+\end{theorem}
+\end{samepage}
+
+Weak uniqueness in the sense of Gandolfi, Newman and Stein
+\cite[p.~372]{GNS} would give a common almost sure limit for
+prescribed boundaries and exhaustions independent of the disorder.
+Here, almost surely, some local test has an expectation gap that fails
+to tend to zero. Section~\ref{sec:limits} studies oscillations at a fixed
+site even with a single exterior.
+
+\newpage
+\head{Predictions and a related transition}
+Kotliar, Anderson and Stein \cite{KAS} predicted a positive-temperature
+transition for $1/2<\sigma<1$. For Gaussian rings with normalized
+couplings and chord distance, Katzgraber and Young \cite[Fig.~2]{KY}
+observed zero-field finite-size crossings on both sides of $\sigma=2/3$.
+We use the shorter arc length on a cycle, as in Read
+\cite[p.~1]{Read} for odd $L$, and treat both parities. Our bounds
+separate two temperature regimes without locating the transition.
+
+A distinction between models is important here. On the Nishimori line
+studied by Okuyama and Ohzeki \cite[arXiv v2, Thms.~2--3 and Cor.~4]{OO},
+a bond at distance $r$ has mean $4\beta r^{-\alpha}$ and variance
+$4r^{-\alpha}$. They proved a transition for $1<\alpha<3/2$.
+Our bonds have mean zero and variance $r^{-\alpha}$ with
+$\alpha=2\sigma$.
+
+\head{The role of a fixed exterior}
+Gandolfi, Newman and Stein \cite[Sec.~2]{GNS} showed that boundaries
+chosen using the couplings can produce many states even at high
+temperature. For boundaries independent of the couplings, Fr\"ohlich
+and Zegarlinski \cite[Thm.~1, Prop.~2.1 and proof of Cor.~2.2]{FZ} obtained
+high-temperature decay of boundary effects on local expectations in
+mean square under moment assumptions covering Gaussians. Their almost
+sure convergence argument uses a suitable sequence of volumes. For a
+fixed exterior one can first remove the outer cutoff at fixed volume by
+square summability of the couplings and bounded convergence.
+
+Pei \cite[Open Problem~12.19(b)]{Pei} asks whether weak uniqueness
+fails at low temperature for some symmetric chain with $1<\alpha\le2$.
+Theorem~\ref{th:weak} proves failure for Gaussian couplings throughout
+$1<\alpha<2$. The two constant exteriors already suffice.
+
+\head{Two questions about the method}
+Does a linear Gaussian field alone suppress negative inner products
+of independent samples from the tilted law? Panchenko
+\cite[General remarks (i)]{Pan} asked this for arbitrary probability
+measures on a sphere. Theorem~\ref{th:positivity} gives a uniform
+bound on the expected negative part, including for measures on the ball.
+
+Can the overlap loss be controlled in the hierarchical model without
+adding a perturbation? Pei \cite[Open Problem~12.14]{Pei} asks for a
+low-temperature bound strictly below one on the limsup of the expected total loss.
+Corollary~\ref{cor:hea} shows that the expected total loss tends to zero
+uniformly in the number of levels as temperature tends to zero.
+
+\head{Two refinements}
+For bond laws with atoms, ties can persist in a short chain even at zero
+temperature. Section~\ref{sec:finite} explains why the joint limit in
+Theorem~\ref{th:finite} is needed. For the infinite line,
+Corollary~\ref{cor:sites} shows that for almost every state sampled
+from the conditional limit distribution, breaking spin-reversal
+symmetry is equivalent to having a nonzero mean spin at every site.
+
+\noindent\textbf{Formal verification in Lean 4}\par
+\noindent{\small The accompanying \href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/papers/spin-glass/attachments/VERIFICATION.md}{Lean~4 proofs}
+cover all five theorems, Lemma~\ref{lem:pair},
+Corollaries~\ref{cor:hea} and~\ref{cor:sites} and the conclusions of both appendices. The Lean 4.34.1 kernel replay covered 211 local modules. The \href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/SpinGlass.lean}{import file}
+collects the results. See \href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/FiniteVariance.lean}{\texttt{FiniteVariance.lean}}
+for i.i.d. centered bond variables of finite positive variance and
+\href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/GibbsLimits.lean}{\texttt{GibbsLimits.lean}} for the limiting Gibbs laws.
+See also the \href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/Metastate.lean}{joint limit theorem},
+\href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/papers/spin-glass/attachments/FORMALIZATION.md}{index of formulas},
+\href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/REPLAY.md}{verification instructions},
+and \href{https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md}{kernel replay logs}.\par}
+
+\newpage
 \section{Two replicas in one linear Gaussian field}\label{sec:pair}
 
 Let $\nu$ be any Borel probability on the closed unit ball of $\R^d$.
 Write $\nu_h(du)\propto e^{h\cdot u}\nu(du)$ for its normalized tilt.
-The field has its original Gaussian law. We first bound a signed
-quantity uniformly in $d$ and $\nu$. The next section uses this estimate
-to control the negative part.
+For two independent draws $u,v$ from $\nu_h$, their mean inner product
+is the squared norm of the mean vector. This is always nonnegative,
+yet for an equal mixture of two opposite unit vectors the inner product
+is $-1$ half the time. We need to detect such pairs even when positive
+pairs compensate for them in the mean.
+
+We give a pair an extra factor $e^{-a u\cdot v}$, which amplifies negative
+inner products. We first control the expected log of the resulting
+normalizing factor. Here $h=\lambda X$ and $X$ retains its Gaussian law.
 
 \begin{lemma}[Signed log moment]\label{lem:pair}
 For a standard Gaussian vector $X$, $\lambda>0$ and $a\ge0$,
@@ -216,6 +429,12 @@ For a standard Gaussian vector $X$, $\lambda>0$ and $a\ge0$,
 \end{equation}
 A deterministic field added to both inputs may be absorbed into $\nu$.
 \end{lemma}
+
+The two samples in the lemma use identical fields. The proof first
+allows the fields to differ. Swapping the partners of two pairs shows
+that reducing the correlation between fields gives an upper bound.
+This leaves enough independent noise for a Gaussian shift. Its cost
+will bound the curvature in $a$ after averaging over correlations.
 
 \subsection{The two pairings}
 First assume the support of $\nu$ is finite.
@@ -259,6 +478,12 @@ For $0\le r\le1/2$ and $0\le a\le\lambda/2$, let
    s^2=1-r^2,\qquad k=\lambda s^2>a,\qquad
    Z=-(X-rY)\cdot v-(Y-rX)\cdot u .
 \]
+Why pair each residual field with the other sample? Integration by
+parts in the next subsection will express $\E\ang Z_*$ in terms of $F_r$
+and bound $F_{aa}$ from above using $\E\ang{(1-q)Z}_*$.
+Since $(1-q)Z\le 2Z+2Z_-$, only the negative part needs a separate
+estimate.
+
 We claim $\E\ang{Z_-}_*\le 2\sqrt e$. To treat the first term in $-Z$,
 condition on $Y$ and denote by $p_X(v)$ the density of the tilted second
 marginal with respect to $\mu_Y$. Translating the conditional Gaussian
@@ -267,8 +492,8 @@ $X\sim N(rY,s^2 I_d)$ at each fixed label $v$ gives
  \E\left[\ang{e^{(X-rY)\cdot v}}_*\mid Y\right]
    =\E\left[\int e^{s^2\|v\|^2/2}\,p_{X+s^2v}(v)\,\mu_Y(dv)\ \middle|\ Y\right].
 \end{equation}
-The shifted densities under this integral do not have a common normalizer.
-Nevertheless, at every fixed $X,Y$,
+Each label $v$ now has its own normalizer. A single probability density
+will dominate all these shifted values, giving at every fixed $X,Y$
 \begin{equation}\label{eq:shift}
        \int p_{X+s^2v}(v)\,\mu_Y(dv)\le1 .
 \end{equation}
@@ -333,6 +558,12 @@ Lemma~\ref{lem:pair}. \hfill$\square$
 
 \section{From a signed estimate to positivity}\label{sec:local}
 
+The log moment in Lemma~\ref{lem:pair} can be negative for some
+fields and positive for others. To control negative overlaps we need
+an upper bound on its \emph{positive part} before averaging over fields.
+We now write $v$ for the full field strength and $u,w$ for the two
+sampled vectors.
+
 For $v>0$ put $R=\log v$ and define the nonincreasing function
 \begin{equation}\label{eq:D}
   D(v)=
@@ -350,9 +581,11 @@ standard Gaussian $G$,
 \end{equation}
 \end{theorem}
 
-In particular the probability of $u\cdot w\le-\epsilon$ is at most
-$D(v)/\epsilon$. This answers the question about a linear perturbation
-posed by Panchenko \cite[General remarks (i)]{Pan}. His Theorem~1 uses a
+For $\epsilon>0$, Markov's inequality gives
+$\E\nu_{vG}^{\otimes2}\{u\cdot w\le-\epsilon\}\le D(v)/\epsilon\le\epsilon$
+once $D(v)\le\epsilon^2$. On the sphere this answers Panchenko's
+question about a linear perturbation \cite[General remarks (i), p.~403]{Pan}.
+His Theorem~1 uses a
 series of Gaussian processes of different orders and random coefficients.
 The field here has a single deterministic strength. Appendix~\ref{app:rate}
 gives a power law for each fixed threshold.
@@ -366,6 +599,13 @@ This belongs to $[-1,1]$ and is nondecreasing in $a$ by convexity of the log
 moment through the origin. Its gradient in $h$ is bounded in norm by $4/a$.
 After multiplication by $a$, the gradient is a difference of two means of
 $u+w$.
+
+The two useful estimates for $A_a$ favor different values of $a$.
+For a Gaussian component of strength $\lambda$, the lemma gives a small
+upper bound on the mean when $a\ll\lambda$. The gradient bound gives
+small fluctuations when $a\gg\lambda$. We compare two parameters
+$a\ll\lambda\ll b$ in the same field. The cost is the increase from
+$A_a$ to $A_b$, which we can sum over consecutive choices of parameters.
 
 Let $H=B+\lambda X$ have law $vG$, where $0<\lambda\le v$, $X$ is standard
 normal and $B$ is an independent centered Gaussian of covariance
@@ -411,6 +651,10 @@ differentiation on $R\ge32$ and the cap at one.
 
 \section{Order on a line or cycle}\label{sec:chain}
 
+Theorem~\ref{th:positivity} lets us bound cancellation for one pair of blocks.
+Then a deterministic averaging argument converts the pair bounds into
+an estimate for the entire chain.
+
 \subsection{The full rectangle of crossing edges}
 
 Let $A,B$ be disjoint nonempty sets of $m,n$ sites in an interval of length
@@ -433,6 +677,10 @@ uses of \eqref{eq:cross} concern the same original law. They need no common
 choice of independent splittings.
 
 \subsection{Partition and loss}
+For two equal halves with opposite signs the loss is the smaller of
+$|q_A|$ and $|q_B|$, hence at most $\sqrt{(q_Aq_B)_-}$. We need a
+version of this fact for many children of possibly unequal sizes.
+
 Write $\delta=(1-\sigma)/2$ and $\rho=1-\delta/2$. Recursively split
 each interval $I$ of length $N\ge2$ into $b=\lceil N^\delta\rceil$
 consecutive children with sizes differing by at most one. Stop at
@@ -494,8 +742,8 @@ $\E\ang{q^2}$, hence
 \begin{equation}\label{eq:transitive}
   1-G_{xy}\le 2(1-\E\ang{q^2}) \quad\text{for every }x,y.
 \end{equation}
-In particular the squared correlation is bounded below at all distances
-at sufficiently low temperature, uniformly in the length.
+At sufficiently low temperature the disorder-averaged squared
+correlation thus has a positive lower bound uniform in distance and length.
 
 \subsection{A high-temperature estimate for the same observable}
 
@@ -517,8 +765,30 @@ Summing over $x\ne y$ and using $G_{yy}=1$ yields, for $\eta<1/4$,
 For the chain $\eta\le 2\beta^2\sum_{r\ge1}r^{-2\sigma}$. This proves the
 remaining assertion in Theorem~\ref{th:order}.
 
+A stronger row bound also follows from Pei's multigraph estimate
+\cite[Prop.~5.1, (31)]{Blue}. To see this, approximate edge $xj$ by
+$\lfloor w_{xj}/h\rfloor$ independent parallel Gaussian bonds of variance
+$h$ in the exponent. For the maximum degree $\Delta_h$ (raised to two
+if smaller), $h\Delta_h\to\eta$ as $h\downarrow0$. In Pei's notation
+$\beta=1$ and $F(2)=e^{2h}$. Bounded convergence on the fixed graph
+gives the row bound $2/(3-e^{2\eta})$ for $e^{2\eta}<3$. For $\eta<1/4$
+this implies \eqref{eq:hot} since $e^{2\eta}\le(1-2\eta)^{-1}$.
+The same approximation with standard Gaussians and inverse temperature
+$\sqrt h$ in \cite[Thm.~1]{Decay} gives a uniform row bound for
+$\eta\le0.617$. Indeed $h(\Delta_h-1)\le0.617$ for small $h$, so take
+graph distance at least one and add the diagonal term.
+
 
 \section{From a volume average to one fixed site}\label{sec:weak}
+
+A large absolute overlap leaves the relative sign of two replicas
+undetermined. A fixed exterior gives us a reference sign. Since
+$q=|q|-2q_-$, controlling $q_-$ will turn the absolute overlap bound
+into a statement about the signed overlap. By independence of the
+replicas, its mean is the spatial average of squared one-site means.
+For comparison, Pei \cite[Thm.~7]{Field} bounds the mean overlap in a
+common Gaussian field of equal site variances using the zero-field second
+moment. Here the variances can depend on the site.
 
 For a finite interval $I$ of length $L$ in $\Z$ fix all exterior spins to $+1$.
 The extra exponent is $\beta\sum_{i\in I}h_i s_i$ with
@@ -567,12 +837,18 @@ is $\mu(fw)/\mu(w)$. Convergence of all local differences implies convergence
 after reweighting, and the converse follows using $1/w$. The convergence
 set of the exterior series is likewise unchanged. Thus $E$ is a tail event
 up to null sets, and \eqref{eq:origin} excludes probability one. Kolmogorov's
-zero--one law proves Theorem~\ref{th:weak}.
+zero--one law proves Theorem~\ref{th:weak}. Compare the finite-change
+argument for convergence in Newman and Stein \cite[Thm.~1]{NS92}.
 
 \section{The unperturbed hierarchical model}\label{sec:hea}
 
+Here the interactions themselves have a binary hierarchy. We can
+group several levels when estimating the loss while leaving every
+interaction in the Hamiltonian unchanged.
+
 Consider $2^n$ spins with the Gibbs exponent of the hierarchical
-Edwards--Anderson model \cite[Def.~1]{CBG},
+Edwards--Anderson model of Franz, J\"org and Parisi
+\cite[Sec.~3]{FJP}, in the convention of \cite[Def.~1]{CBG},
 \[
  \beta\sum_{k=1}^n2^{-k\sigma}\sum_{I:\,|I|=2^k}
             \sum_{i<j,\ i,j\in I}g_{I,ij}s_i s_j .
@@ -581,7 +857,7 @@ Here $I$ runs over dyadic blocks at level $k$. The standard normals are
 independent even across occurrences of the same edge at different levels.
 For the two immediate halves $I_1,I_2$ of $I$ let its binary loss be
 $\min(|q_{I_1}|,|q_{I_2}|)\one_{\{q_{I_1}q_{I_2}<0\}}$, and let
-$\bar\ell_k$ average this loss over the $2^{n-k}$ blocks of level $k$.
+$\bar\ell_k$ average this loss over the $2^{n-k}$ blocks at level~$k$.
 
 \begin{corollary}\label{cor:hea}
 For every $1/2<\sigma<1$ the unperturbed model satisfies
@@ -630,9 +906,16 @@ $\beta^2\sum_{k=1}^n(2^k-1)2^{-2k\sigma}\le\beta^2/(1-r)$.
 For $|\beta|\le\sqrt{(1-r)/32}$, \eqref{eq:hot} gives
 $\E\ang{q^2}\le2\cdot2^{-n}$.
 \end{proof}
-This proves the last alternative of \cite[Open problem~12.14]{Pei}.
-The integral condition on a different perturbation in its first alternative
-is left open here. Label the leaves by the $n$ bits of $i-1$. Flipping
+Pei \cite[Thm.~12.13]{Pei} obtains order under an integrability
+hypothesis with a mixed perturbation added to the blocks. The corollary
+proves the unperturbed alternative in \cite[Open Problem~12.14]{Pei}.
+The integrability question for the mixed perturbation remains open here.
+In a related hierarchy with only cross edges added at each split,
+Franz, Parisi and Ricci-Tersenghi \cite[arXiv v2, p.~5, (20)]{FPR} identify
+the product of the two overlaps in the covariance and study the mean
+square of their difference.
+
+Label the leaves by the $n$ bits of $i-1$. Flipping
 the same subset of bits on every leaf preserves agreement of each prefix,
 hence every $w_{ij}$. These permutations act transitively, so
 \eqref{eq:transitive} holds here as well.
@@ -643,6 +926,13 @@ Replace $g_{ij}$ in \eqref{eq:ising} by independent copies of a real random
 variable $X$ with mean zero and finite positive variance. Constants in this
 section may depend on the law and on $\sigma$. Both segments and cycles
 retain the independent prior $W$ of \eqref{eq:ising}.
+
+Two features of the Gaussian proof need substitutes. On large
+intervals we can replace many weak bonds by variables with a Gaussian
+component, provided we control the total replacement error. On short
+intervals individual bonds can be strong. There we bound the overlap
+directly from the response of a spin pair to its own coupling. The
+partition in Section~\ref{sec:finite}.3 separates the two regimes.
 
 \begin{theorem}\label{th:finite}
 For either distance and $1/2<\sigma<1$,
@@ -683,6 +973,13 @@ We claim that
  \le D(\tau\beta R_1^{-\sigma}\sqrt M)
        + C M\beta^3 r^{-3\sigma}.
 \end{equation}
+
+Chatterjee's Lindeberg bound \cite[Thm.~1.1]{Ch} allows finite
+second moments by truncating the error estimate.
+The derivative bound below is the case $k=3$, $n=2$, $\gamma=1$ of
+Auffinger and Chen \cite[Lemma~2]{AC}. Here we compare the Taylor remainders of the two coupled
+inputs directly. This gives a cubic error in the bond strength with
+only two moments.
 
 Replace the crossing variables one at a time, using independent
 copies of $(X,Y)$. With all other inputs fixed, the expectation $F(u)$
@@ -783,6 +1080,11 @@ Use concavity in $\theta$ and $1-e^{-2a}\ge\tanh a$.
 
 \subsection{The larger scales}
 
+We want many weak edges between two children. Their combined Gaussian
+field must grow, while the sum of the cubic errors must shrink. Nearby
+children can violate the second requirement. We use the trivial bound for
+them because their total weight in \eqref{eq:loss} is small.
+
 Let $d=(1-\sigma)/32$, $y=\log\beta$ and $t=\log N$ for a parent
 of length $N$. Take $y$ sufficiently large. Stop when
 $y\ge 2\sigma t/3$. Otherwise set
@@ -817,10 +1119,10 @@ The last step uses $D(v)\le25/\sqrt{\log v}$ for $\log v\ge32$.
 If $\log L\ge y/12$, every child reached by a split has log length
 at least $y/12$, because the parent has $t>3y/(2\sigma)>y$.
 At a terminal log length $t$ the right side of \eqref{eq:terminal}
-is at most $(36/p)(e^{-t/2}+e^{-t/6})$. The bound decreases
-exponentially in $t$. Along any path read upwards, the logarithms
-increase by a factor at least $(1-d)^{-1}$. Thus the losses sum to at
-most $C'(y/12)^{-1/4}/(1-(1-d)^{1/4})$. For $\log L<y/12$, apply
+is at most $(36/p)(e^{-t/2}+e^{-t/6})$. Along each path towards the root, log
+lengths grow by a factor of at least $(1-d)^{-1}$. Thus the expected
+losses along that path, including the terminal deficit, sum to at most
+$C'(y/12)^{-1/4}/(1-(1-d)^{1/4})$. For $\log L<y/12$, apply
 \eqref{eq:terminal} directly using $L^\sigma\le\beta$. Averaging over
 the paths, and then over any independent prior, yields
 \begin{equation}\label{eq:joint}
@@ -852,11 +1154,13 @@ $\rho$ from $z$. In particular one may take $\rho=\theta^{-1/2}$.
 
 Atoms can obstruct uniformity even at $W=1$. On a three-cycle with
 independent fair sign couplings the sign product is negative with
-probability $1/2$. Then three patterns modulo reversal maximize the
-energy. Both signs of the first bond occur among maximizers, each
-with Gibbs probability at least $1/8$ at every $\beta\ge0$. Thus for
-this bond $1-m^2\ge7/16$ on that event, and the two orientations
-alone give $1-\E\ang{q^2}\ge 7/144$.
+probability $1/2$. In that case a ground state must leave exactly
+one of the three bonds unsatisfied. Each choice of that bond gives
+one energy-minimizing pattern up to reversal. Hence $s_1s_2$ takes both
+signs among the ground states. Each sign has Gibbs probability at least
+$1/8$ for every $\beta\ge0$, since a most probable configuration has
+mass at least $1/8$. Thus $1-\ang{s_1s_2}^2\ge7/16$ on that event, and
+the ordered pairs $(1,2)$ and $(2,1)$ alone give $1-\E\ang{q^2}\ge 7/144$.
 
 \head{Other choices of the block size}
 The counting argument also applies when $0<\epsilon<\min(1/3,1-\sigma)$,
@@ -911,6 +1215,23 @@ every fixed $i\in\Z$,
      \limsup_n\mu_n(s_i)=-\liminf_n\mu_n(s_i)>0 .
 \end{equation}
 \end{theorem}
+
+There are two distinct questions. With the plus exterior fixed, which
+laws can recur along subsequences? For symmetric disorder we study spin
+reversal of the set of limits and show how a discrepancy can be detected
+at a specified site. Which limits satisfy the Gibbs equations? For this
+we take a joint limit of the disorder and the finite-volume law. We
+prove the equations for almost every law sampled from the resulting
+conditional distribution. The long-range field needs separate control
+since the coefficients
+$r^{-\sigma}$ are not absolutely summable.
+
+Newman and Stein \cite[Thm.~3 and p.~977]{NS92} discussed size
+dependence for fixed boundary spins at zero temperature in the
+short-range Edwards--Anderson model and anticipated similar behavior at
+positive temperature. Their invariance result for metastates under
+flip-related boundaries \cite[Sec.~IV]{NS98} is related to the symmetry
+argument below, which concerns the entire set of subsequential limits.
 
 \subsection{Symmetry of the limit set}
 
@@ -1017,6 +1338,11 @@ at most one value of the last variable can give a zero.
 
 \subsection{A conditional distribution on actual limits}
 
+We adapt the joint-limit construction of Aizenman and Wehr
+\cite[Prop.~5.1 and Appendix~I]{AW} to our sequence of intervals with
+plus exterior. We use covariance under finite resampling and do not
+require translation covariance.
+
 Let $\mathcal M$ be the space of probability laws on $\Sigma$. The
 disorder space is a countable product of real lines with fixed marginal
 $\PP$, and $\mathcal M$ is compact. Thus the joint laws of
@@ -1025,7 +1351,9 @@ a weak limit and disintegrate it as
 \[
      \rho(\dd J,\dd\mu)=\PP(\dd J)\,\kappa_J(\dd\mu).
 \]
-We show the following for \emph{any} such subsequence. Almost surely
+At fixed disorder $J$, $\kappa_J$ describes the distribution of the
+random spin law $\mu$ in this joint limit. For \emph{any} such subsequence
+we prove the following. Almost surely
 every point of the support of $\kappa_J$ is reached along a further
 subsequence at that same $J$. The conditional Gibbs equations hold
 $\kappa_J$-almost surely. If $\mathcal A=\{\mu:R_0\mu\ne\mu\}$, then
@@ -1130,6 +1458,14 @@ Indeed take $r=r_{kit}$ with $t$ large enough that
 $e_t\le\min(\epsilon,\delta)$. This is the tail control used below.
 
 \subsection{Convergence of the long-range fields}
+
+Read \cite[Appendix~A.4, Thm.~1 and Prop.~3]{Read22} proved the
+Gibbs property at positive temperature for metastate samples in a
+class of mixed $p$-spin systems with translation-invariant disorder,
+using a suitable cofinal sequence of cutoffs. We control the maximum over all
+larger radii and retain a tail bound along subsequences realizing a
+sample at the same disorder. For the single-bond bound and comparison
+after deleting bonds, see also \cite[(3.44)--(3.47), (A18)--(A25)]{Read22}.
 
 Put $H_{ij}=\beta J_{ij}$, $v_{ij}=\E H_{ij}^2$,
 $V_r=\sum_{|j-i|>r}v_{ij}$ and
@@ -1266,8 +1602,11 @@ section puts its reversal in the limit set for the same plus exterior.
 This completes
 Theorem~\ref{th:subseq}. \hfill$\square$
 
-The summation convention matters for long-range models
-\cite{Read,Read22}. We make no assertion of purity, of a particular
+For the local-field convention compare \cite[Sec.~2]{GNS}
+and \cite[Sec.~II.B]{Read}. At fixed $i$ a cutoff about the origin
+and one about $i$ differ by at most $2|i|$ terms, which vanish almost
+surely since $\sum_j J_{ij}^2<\infty$.
+We make no assertion of purity, of a particular
 empirical frequency or of the Gibbs property of every subsequential
 limit. The oscillation assertion uses the selected intervals.
 
@@ -1328,9 +1667,12 @@ in the symmetric case to split the nonzero mass equally.
 \end{proof}
 
 \section{Scope of the results}\label{sec:scope}
-The two tests distinguish high and low temperatures without a monotonicity
-assumption on the order parameter. We do not locate a critical temperature,
-address the endpoint $\sigma=1$ or classify low-temperature states.
+In the zero-field Gaussian model, the overlap bounds separate high and
+low temperatures without assuming monotonicity. For the boundary test,
+the low-temperature bound \eqref{eq:origin} contrasts with the
+high-temperature mean-square decay in \cite[Thm.~1 and Prop.~2.1]{FZ}.
+We do not locate a critical
+temperature, address $\sigma=1$ or classify low-temperature states.
 The splitting in \eqref{eq:cross} uses independent interactions between
 \emph{every} pair of sites in two blocks. Nearest-neighbor edges across
 faces of three-dimensional boxes do not supply this field for the volume
@@ -1512,47 +1854,102 @@ inside the brackets vanishes when the indices agree, and there are at
 most two sites at each positive distance from a given site. Thus the
 probability is at least $a/(1024 C_\sigma\beta)$ for every $L\ge128$.
 
-\begin{thebibliography}{10}
+\newpage
+\begin{thebibliography}{20}
 \small
-\setlength{\itemsep}{5pt}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{AW}
+M. Aizenman and J. Wehr.
+\href{https://doi.org/10.1007/BF02096933}{Rounding effects of quenched randomness on first-order phase transitions}.
+\emph{Commun. Math. Phys.} \textbf{130} (1990), 489--528.
+\bibitem{AC}
+A. Auffinger and W.-K. Chen.
+\href{https://arxiv.org/abs/1410.8123v1}{Universality of chaos and ultrametricity in mixed $p$-spin models}.
+arXiv:1410.8123v1 (2014).
 \bibitem{CBG}
 M. Castellana, A. Barra and F. Guerra.
-\href{https://arxiv.org/abs/1312.2528}{Free-energy bounds for hierarchical spin models}.
-\emph{J. Stat. Phys.} (2014). Model in Definition~1, arXiv:1312.2528v2.
+\href{https://doi.org/10.1007/s10955-014-0951-9}{Free-energy bounds for hierarchical spin models}.
+\emph{J. Stat. Phys.} \textbf{155} (2014), 211--222.
+\href{https://arxiv.org/abs/1312.2528v2}{arXiv:1312.2528v2}.
+\bibitem{Ch}
+S. Chatterjee.
+\href{https://arxiv.org/abs/math/0508213v1}{A simple invariance theorem}.
+arXiv:math/0508213v1 (2005).
+\bibitem{FJP}
+S. Franz, T. J\"org and G. Parisi.
+\href{https://doi.org/10.1088/1742-5468/2009/02/P02002}{Overlap interfaces in hierarchical spin-glass models}.
+\emph{J. Stat. Mech.} (2009), P02002.
+\href{https://arxiv.org/abs/0809.0106v2}{arXiv:0809.0106v2}.
+\bibitem{FPR}
+S. Franz, G. Parisi and F. Ricci-Tersenghi.
+\href{https://doi.org/10.1073/pnas.2606171123}{Overlap locking and nonperturbative effects in spin glasses}.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{123} (2026), e2606171123.
+\href{https://arxiv.org/abs/2602.18399v2}{arXiv:2602.18399v2}.
 \bibitem{FZ}
 J. Fr\"ohlich and B. Zegarlinski.
 \href{https://doi.org/10.1007/BF01209020}{The high-temperature phase of long-range spin glasses}.
 \emph{Commun. Math. Phys.} \textbf{110} (1987), 121--155.
 \bibitem{GNS}
 A. Gandolfi, C. M. Newman and D. L. Stein.
-\href{https://digicoll.lib.berkeley.edu/record/85923/files/374.pdf}{Exotic states in long-range spin glasses}.
-Technical Report 374, Department of Statistics, University of California, Berkeley,
-May 1993. Manuscript dated 2 December 1992.
+\href{https://doi.org/10.1007/BF02099766}{Exotic states in long-range spin glasses}.
+\emph{Commun. Math. Phys.} \textbf{157} (1993), 371--387.
+\bibitem{KY}
+H. G. Katzgraber and A. P. Young.
+\href{https://doi.org/10.1103/PhysRevB.72.184416}{Probing the Almeida-Thouless line away from the mean-field model}.
+\emph{Phys. Rev. B} \textbf{72} (2005), 184416.
+\href{https://arxiv.org/abs/cond-mat/0507138}{arXiv:cond-mat/0507138}.
 \bibitem{KAS}
 G. Kotliar, P. W. Anderson and D. L. Stein.
 \href{https://doi.org/10.1103/PhysRevB.27.602}{One-dimensional spin-glass model with long-range random interactions}.
 \emph{Phys. Rev. B} \textbf{27} (1983), 602(R).
+\bibitem{NS92}
+C. M. Newman and D. L. Stein.
+\href{https://doi.org/10.1103/PhysRevB.46.973}{Multiple states and thermodynamic limits in short-ranged Ising spin-glass models}.
+\emph{Phys. Rev. B} \textbf{46} (1992), 973--982.
+\bibitem{NS98}
+C. M. Newman and D. L. Stein.
+\href{https://doi.org/10.1103/PhysRevE.57.1356}{Simplicity of state and overlap structure in finite-volume realistic spin glasses}.
+\emph{Phys. Rev. E} \textbf{57} (1998), 1356.
+\href{https://arxiv.org/abs/cond-mat/9711010}{arXiv:cond-mat/9711010}.
 \bibitem{OO}
 M. Okuyama and M. Ohzeki.
-\href{https://arxiv.org/abs/2604.07130v2}{Existence of a phase transition in the one-dimensional Ising spin glass model with long-range interactions on the Nishimori line}.
-arXiv:2604.07130v2 (2026).
+\href{https://doi.org/10.1088/1751-8121/ae8c95}{Existence of a phase transition in the one-dimensional Ising spin glass model with long-range interactions on the Nishimori line}.
+\emph{J. Phys. A: Math. Theor.} \textbf{59} (2026), 305204.
+\href{https://arxiv.org/abs/2604.07130v2}{arXiv:2604.07130v2}.
 \bibitem{Pan}
 D. Panchenko.
 \href{https://doi.org/10.1214/ECP.v12-1326}{A note on Talagrand's positivity principle}.
 \emph{Electron. Commun. Probab.} \textbf{12} (2007), 401--410.
-See also \href{https://arxiv.org/pdf/0708.2453}{arXiv:0708.2453}, p.~3.
+\href{https://arxiv.org/abs/0708.2453}{arXiv:0708.2453}, p.~3.
 \bibitem{Pei}
 Y. R. Pei.
-\href{https://peabrane.github.io/files/pei-2026-dancing-with-frustration.pdf}{Dancing with frustration. Short-range Ising spin glasses}.
+\href{https://peabrane.github.io/files/pei-2026-dancing-with-frustration.pdf}{Dancing with frustration. Short-range Ising spin glasses: what is proved, what is believed, and where proofs break}.
 Survey, November 2026, \S\S12.5--12.6.
 \href{https://doi.org/10.5281/zenodo.24061128}{doi:10.5281/zenodo.24061128}.
+\bibitem{Blue}
+Y. R. Pei.
+\href{https://arxiv.org/abs/2609.22301v2}{Towards the spin-glass transition in finite dimensions via blue percolation}.
+arXiv:2609.22301v2 (2026).
+\bibitem{Field}
+Y. R. Pei.
+\href{https://peabrane.github.io/files/papers/25120695.pdf}{Joint concavity of Gaussian spin glass pressure in the interaction variances}.
+Preprint, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25120695}{doi:10.5281/zenodo.25120695}.
+\bibitem{Decay}
+Y. R. Pei.
+\href{https://peabrane.github.io/files/papers/25165041.pdf}{Exponential decay of squared correlations in Gaussian Ising spin glasses}.
+Preprint, 13 December 2026.
+\href{https://doi.org/10.5281/zenodo.25165041}{doi:10.5281/zenodo.25165041}.
 \bibitem{Read}
 N. Read.
-\href{https://arxiv.org/abs/1709.05270}{Triviality of the ground-state metastate in long-range Ising spin glasses in one dimension}.
-arXiv:1709.05270v3 (2018).
+\href{https://doi.org/10.1103/PhysRevE.97.012134}{Triviality of the ground-state metastate in long-range Ising spin glasses in one dimension}.
+\emph{Phys. Rev. E} \textbf{97} (2018), 012134.
+\href{https://arxiv.org/abs/1709.05270v3}{arXiv:1709.05270v3}.
 \bibitem{Read22}
 N. Read.
-\href{https://arxiv.org/abs/2108.11849}{Complexity as information in spin-glass Gibbs states and metastates}.
-arXiv:2108.11849v3 (2022).
+\href{https://doi.org/10.1103/PhysRevE.105.054134}{Complexity as information in spin-glass Gibbs states and metastates: Upper bounds at nonzero temperature and long-range models}.
+\emph{Phys. Rev. E} \textbf{105} (2022), 054134.
+\href{https://arxiv.org/abs/2108.11849v3}{arXiv:2108.11849v3}.
 \end{thebibliography}
 \end{document}
