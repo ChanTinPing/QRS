@@ -16,14 +16,14 @@ theorem base_tends : Tendsto base atTop atTop := by
 
 theorem base_pow {d : ℕ} (hd : 0 < (d:ℝ)) : (d:ℝ) = base d ^ 3000 := by
   unfold base
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   norm_num
   rw [show (3000:ℝ) * (Real.log d/3000) = Real.log d by ring,Real.exp_log hd]
 
 theorem radius_cube {d : ℕ} (hd : 0 < (d:ℝ)) (hl : 0 < Real.log d) :
     radius d ^ 3 = (d:ℝ)^2 * Real.log d := by
   unfold radius
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   norm_num
   rw [show (3:ℝ)*((2*Real.log d + Real.log (Real.log d))/3) =
       2*Real.log d + Real.log (Real.log d) by ring,Real.exp_add,two_mul,Real.exp_add,

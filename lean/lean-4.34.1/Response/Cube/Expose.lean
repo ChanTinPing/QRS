@@ -128,7 +128,7 @@ theorem split (ρ : Ranking K) {D : Cell X} (state : D.set = a.condition (bin t 
   refine ⟨⟨_,D.meas.inter (u.active_meas' t),yes⟩,⟨_,D.meas.inter (u.active_meas' t).compl,no⟩,
     ⟨?_,?_,p⟩,rfl,?_⟩
   · exact Set.disjoint_left.mpr fun _ a b => b.2 a.2
-  · exact Filter.EventuallyEq.of_eq (inter_union_sdiff _ _).symm
+  · exact Filter.EventuallyEqSet.of_eq (inter_union_sdiff _ _).symm
   · change D.set \ u.active t = _
     rw [state,u.fail_eq]
 

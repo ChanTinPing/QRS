@@ -1,0 +1,15 @@
+✔ [6019/6038] Built Response.Cube.Resume (2.1s)
+✔ [6021/6038] Built Response.Cube.Loop (1.7s)
+✔ [6023/6038] Built Response.Cube.Solve (8.9s)
+✔ [6025/6038] Built Response.Cube.AtRoots (8.0s)
+✔ [6027/6038] Built Response.Cube.SeedPair (2.6s)
+✔ [6028/6038] Built Response.Cube.SeedOne (2.2s)
+✔ [6031/6038] Built Response.Cube.PrefixRun (3.2s)
+✔ [6033/6038] Built Response.Cube.StarRun (2.8s)
+✔ [6035/6038] Built Response.Cube.UniformStep (3.2s)
+✔ [6037/6038] Built Response.Cube (1.4s)
+Build completed successfully (6038 jobs).
+Response.Cube.Sequential.johnson_pinto_steps : Response.Cube.Sequential.JohnsonPintoSteps
+'Response.Cube.Sequential.johnson_pinto_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Cube.Sequential.free_iff_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Cube.Sequential.legal_iff_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

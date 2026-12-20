@@ -77,22 +77,30 @@ def counts (hd : 4 ≤ d) (ht : 0 < t) (hi : t ≤ 1) (x : (desc d n).Ω) :=
   let hρ : Draw (desc d n) (Route.rows d n) Prod.snd := measurePreserving_snd
   counter hd ht.le hi hπ x + counter hd ht.le hi hρ x
 
+private theorem counts_load_meas (F : Spine.Charges (desc d n) d t) :
+    Measurable (Spine.load F (n+1)) := by
+  unfold Spine.load
+  refine measurable_const.add (Finset.measurable_fun_sum (M := ℝ) (Finset.range (n+1)) ?_)
+  intro k _
+  refine Finset.measurable_fun_sum (M := ℝ) (Finset.univ : Finset (Spine.Code d k)) ?_
+  intro i _
+  unfold Spine.chargeAt Spine.bit
+  refine measurable_const.mul ((measurable_const.indicator (F.vm k i)).add ?_)
+  refine Finset.measurable_fun_sum (M := ℝ)
+    (f := fun a x => ∑ b : Fin d, (F.mark k i a b).indicator 1 x)
+    (Finset.univ : Finset (Fin 3)) ?_
+  intro a _
+  refine Finset.measurable_fun_sum (M := ℝ) (f := fun b x => (F.mark k i a b).indicator 1 x)
+    (Finset.univ : Finset (Fin d)) ?_
+  intro b _
+  exact measurable_const.indicator (F.mm k i a b)
+
 theorem counts_meas (hd : 4 ≤ d) (ht : 0 < t) (hi : t ≤ 1) (B : ℝ) :
     MeasurableSet {x : (desc d n).Ω | B-3 ≤ counts hd ht hi x} := by
-    apply measurableSet_le measurable_const
-    unfold counts counter Spine.load Spine.chargeAt Spine.bit
-    apply Measurable.add <;> apply measurable_const.add <;>
-      apply Finset.measurable_fun_sum <;> intro k _ <;>
-      apply Finset.measurable_fun_sum <;> intro i _ <;>
-      apply measurable_const.mul <;> apply Measurable.add
-    all_goals
-      first
-      | exact measurable_const.indicator (Spine.Charges.vm _ _ _)
-      | apply Finset.measurable_fun_sum
-        intro a _
-        apply Finset.measurable_fun_sum
-        intro b _
-        exact measurable_const.indicator (Spine.Charges.mm _ _ _ _ _)
+  apply measurableSet_le measurable_const
+  unfold counts counter
+  exact (counts_load_meas _).add (counts_load_meas _)
+
 
 theorem counts_cap (hd : 4 ≤ d) (ht : 0 < t) (hi : t ≤ 1) (small : t^3 ≤ 1/2)
     {B : ℝ} (large : 6 ≤ B) (E : Set (sample d n).Ω)

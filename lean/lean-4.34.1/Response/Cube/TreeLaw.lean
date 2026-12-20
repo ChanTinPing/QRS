@@ -130,10 +130,17 @@ theorem safe_meas (T : Tree) (n : ℕ) : MeasurableSet (safe T n) := by
 
 def layer (T : Tree) (n : ℕ) := node (iid n (iid 3 T.X)) (safe T n) (safe_meas T n)
 
+set_option maxHeartbeats 400000 in
 theorem layer_cdf (T : Tree) (n : ℕ) {t : ℝ} (lo : 0 ≤ t) (hi : t ≤ 1) :
     (layer T n).cdf t = ∫ s in (0:ℝ)..t, (1-T.cdf s^3)^n := by
-  apply node_cdf _ _ _ _ lo hi
-  exact fun s _ => survival T.X n (T.meas s)
+  refine node_cdf (iid n (iid 3 T.X)) (safe T n) (safe_meas T n)
+    (fun s => (1-T.cdf s^3)^n) lo hi ?_
+  intro s _
+  have eq : Prod.mk s ⁻¹' safe T n = pass T.X n (T.atTime s) := rfl
+  rw [eq]
+  change (iid n (iid 3 T.X)).μ.real (pass T.X n (T.atTime s)) =
+    (1-(T.X.μ.real (T.atTime s))^3)^n
+  exact survival T.X n (T.meas s)
 
 abbrev coin : Space := {Ω := ℝ, ms := inferInstance, μ := uniform, prob := uniform_prob}
 

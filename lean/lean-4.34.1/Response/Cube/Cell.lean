@@ -51,7 +51,7 @@ theorem Fork.average {L R : Cell X} {p : ℝ} (h : D.Fork L R p)
   have e : D.set ∩ A =ᵐ[X.μ] (L.set ∩ A) ∪ (R.set ∩ A) := by
     rw [← union_inter_distrib_right]
     filter_upwards [h.total] with x hx
-    exact congrArg (fun a : Prop => a ∧ x ∈ A) hx
+    exact and_congr hx Iff.rfl
   have pd := D.pos
   have pl := L.pos
   have pr := R.pos
@@ -68,7 +68,7 @@ theorem Split.average {ι : Type} {L : Finset ι} {f : ι → Cell X}
   have e : D.set ∩ A =ᵐ[X.μ] ⋃ i ∈ L, ((f i).set ∩ A) := by
     simp only [← iUnion_inter]
     filter_upwards [h.total] with x hx
-    exact congrArg (fun a : Prop => a ∧ x ∈ A) hx
+    exact and_congr hx Iff.rfl
   have dis : (L : Set ι).PairwiseDisjoint (fun i => (f i).set ∩ A) :=
     fun _ hi _ hj ne => (h.apart hi hj ne).mono inter_subset_left inter_subset_left
   have pd := D.pos

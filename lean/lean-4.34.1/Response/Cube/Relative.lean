@@ -55,7 +55,6 @@ theorem refinement_meas (sub : K ⊆ J) (ρ : Ranking K) (t : ℝ) :
 theorem refine_ae (sub : K ⊆ J) (ρ : Ranking K) (t : ℝ) :
     refinement sub ρ t =ᵐ[(clocks J).μ] ⋃ σ ∈ extensions ρ J, bin t σ := by
   filter_upwards [untied J] with x hx
-  apply propext
   constructor
   · intro h
     obtain ⟨σ,b⟩ := sorted hx

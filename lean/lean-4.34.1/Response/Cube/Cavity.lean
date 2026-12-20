@@ -34,7 +34,7 @@ theorem power_sandwich {y : ℝ} {n : ℕ} (hy : 0 ≤ y) (hu : y ≤ 1/2)
   have u : (n:ℝ) ≤ d := by exact_mod_cast h1
   have l : (d:ℝ) ≤ 2*n := by exact_mod_cast h2
   have eq : (1-y)^n = Real.exp (n*Real.log (1-y)) := by
-    rw [Real.exp_nat_mul,Real.exp_log p]
+    rw [Real.exp_natCast_mul,Real.exp_log p]
   rw [eq,Real.exp_le_exp,Real.exp_le_exp]
   obtain ⟨a,b⟩ := log_survival hy hu
   constructor <;> nlinarith [mul_le_mul_of_nonneg_left a (Nat.cast_nonneg n : (0:ℝ) ≤ n),
@@ -187,7 +187,7 @@ theorem time_small {γ : ℝ} (hg : γ ≤ 1/1000) (d : ℕ) :
     · exact Real.log_nonneg (by exact_mod_cast (show 1 ≤ d by omega))
   have e : windowTime γ d ≤ 1 / (base d)^999 := by
     unfold windowTime base
-    rw [one_div,← Real.exp_nat_mul,← Real.exp_neg,Real.exp_le_exp]
+    rw [one_div,← Real.exp_natCast_mul,← Real.exp_neg,Real.exp_le_exp]
     push_cast
     nlinarith
   exact ⟨e,e.trans ((div_le_one (by unfold base; positivity)).mpr

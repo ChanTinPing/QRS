@@ -13,7 +13,7 @@ theorem entropy_term {d t : ℕ} {a : ℝ} (hd : 0 < (d:ℝ))
   have h1 : (d.choose t : ℝ) ≤ (d:ℝ)^t := by exact_mod_cast Nat.choose_le_pow d t
   have h2 : (d:ℝ)^t * (d:ℝ)^2 ≤ Real.exp a := by
     apply le_trans _ (Real.exp_le_exp.mpr ha)
-    rw [add_mul, Real.exp_add, Real.exp_nat_mul, Real.exp_log hd,
+    rw [add_mul, Real.exp_add, Real.exp_natCast_mul, Real.exp_log hd,
       two_mul, Real.exp_add, Real.exp_log hd,sq]
   rw [Real.exp_neg,← div_eq_mul_inv,div_le_div_iff₀ (by positivity) (by positivity),one_mul]
   exact (mul_le_mul_of_nonneg_right h1 (by positivity)).trans h2

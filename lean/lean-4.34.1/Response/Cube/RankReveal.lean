@@ -53,9 +53,8 @@ theorem split {D : Cell X} {L : Finset (Ranking J)} {B : Set (J → ℝ)}
   · rw [state]
     have times : Draw X (clocks J) a.times := measurePreserving_fst.comp a.law
     filter_upwards [times.quasiMeasurePreserving.ae partition] with x hx
-    apply propext
     change (a.times x ∈ B ∧ a.other x ∈ a.event) ↔ _
-    rw [show a.times x ∈ B ↔ a.times x ∈ ⋃ σ ∈ L, bin t σ from iff_of_eq hx]
+    rw [show a.times x ∈ B ↔ a.times x ∈ ⋃ σ ∈ L, bin t σ from by simpa only [eq_iff_iff] using hx]
     constructor
     · rintro ⟨m,h⟩
       obtain ⟨σ,hσ,u⟩ := mem_iUnion₂.mp m

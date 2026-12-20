@@ -2,4 +2,4 @@
 
 Both Lake environments resolve Lean 4.37.1 and the exact Mathlib 4.37.1 package set. [QRS theory](lean-4.34.1/proofs/qrs-4.37.1/README.md) passed a clean 80-module project replay and an audit of all 1,019 theory theorems.
 
-[The sum-free endpoint](lean-4.34.1/proofs/sumfree-4.37.1/README.md) passed its Lake build and axiom audit. The remaining application replays are still being migrated. Their older receipts are historical, and this branch is not a complete Palomar submission.
+[The sum-free endpoint](lean-4.34.1/proofs/sumfree-4.37.1/README.md) passed its Lake build and axiom audit. The [hypercube endpoint and facade](lean-4.34.1/proofs/cube-4.37.1/README.md) also passed their Lake build and axiom checks. The remaining application replays are still being migrated. Their older receipts are historical, and this branch is not a complete Palomar submission.

@@ -13,7 +13,7 @@ theorem Runs.cap_ae {X : Space} {d : ℕ} {E : Experiment X} {S : Sampling d}
     Runs E S G D (transcript K ρ C) c := by
   have ae : D.set =ᵐ[X.μ] D.set ∩ E.excessive := by
     filter_upwards [over] with x hx
-    exact propext ⟨fun h => ⟨h,hx h⟩,fun h => h.1⟩
+    exact ⟨fun h => ⟨h,hx h⟩,fun h => h.1⟩
   have mass := measureReal_congr ae
   let F : Cell X := ⟨D.set ∩ E.excessive,D.meas.inter E.em,mass ▸ D.pos⟩
   have h : D.Split ({ρ} : Finset (Ranking K)) (fun _ => F) := by

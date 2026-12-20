@@ -43,7 +43,6 @@ theorem disjoint (t : ℝ) {σ ρ : Ranking K} (h : σ ≠ ρ) :
 theorem total (t : ℝ) (K : Finset (Edge d)) :
     activeAll K t =ᵐ[(clocks K).μ] ⋃ σ : Ranking K, bin t σ := by
   filter_upwards [untied K] with x hx
-  apply propext
   obtain ⟨σ,a⟩ := sorted hx
   exact ⟨fun b => mem_iUnion.mpr ⟨σ,b,a⟩, fun e =>
     let ⟨_,h⟩ := mem_iUnion.mp e

@@ -86,11 +86,13 @@ theorem step_section (t : ℝ) :
     Y.μ.real (Prod.mk t ⁻¹' P'.valid) =
       ∫ x, (P.below t).indicator (P.sectionMass d n m sib t) x ∂P.X.μ := by
   intro Y P'
-  have hm : MeasurableSet (Prod.mk t ⁻¹' P'.valid) :=
+  let A : Set (P.X.Ω × (branches (subtree d n) d m).Ω) := Prod.mk t ⁻¹' P'.valid
+  have hm : MeasurableSet A :=
     P'.valid_meas.preimage (measurable_const.prodMk measurable_id)
-  rw [← integral_indicator_one hm]
-  unfold Y pair
-  rw [integral_prod _ ((integrable_const _).indicator hm)]
+  change (P.X.μ.prod (branches (subtree d n) d m).μ).real A = _
+  have hf : Integrable (A.indicator (1 : P.X.Ω × (branches (subtree d n) d m).Ω → ℝ))
+      (P.X.μ.prod (branches (subtree d n) d m).μ) := (integrable_const (1 : ℝ)).indicator hm
+  rw [← integral_indicator_one hm, integral_prod _ hf]
   apply integral_congr_ae
   filter_upwards with x
   have h : MeasurableSet (checkStep (subtree d n) d m sib (P.first x) t) := step_joint (subtree d n) d m sib (measurable_const (a:=P.first x))
@@ -100,11 +102,11 @@ theorem step_section (t : ℝ) :
     apply integral_congr_ae
     filter_upwards with z
     have le : P.first x ≤ t := he.2
-    simp [P',extend,indicator,he.1,le]
+    simp [A,P',extend,indicator,he.1,le]
   · have hn : x ∈ P.valid → ¬ P.first x ≤ t := fun a b => he ⟨a,b⟩
     by_cases a : x ∈ P.valid
-    · simp [P',extend,indicator,he,a,hn a]
-    · simp [P',extend,indicator,he,a]
+    · simp [A,P',extend,indicator,he,a,hn a]
+    · simp [A,P',extend,indicator,he,a]
 
 theorem weighted_step (hm : d-2 ≤ m+1) {t r : ℝ}
     (hr : 0 < r) (lo : 0 ≤ t) (hi : t ≤ 1) (small : t^3 ≤ 1/2) :

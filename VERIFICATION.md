@@ -122,7 +122,7 @@ LEAN
 
 #### Recorded verification
 
-The sum-free endpoint has a [Lean 4.37.1 Lake build and axiom audit](lean/lean-4.34.1/proofs/sumfree-4.37.1/README.md).
+The sum-free endpoint has a [Lean 4.37.1 Lake build and axiom audit](lean/lean-4.34.1/proofs/sumfree-4.37.1/README.md). The hypercube endpoint and facade have a separate [Lean 4.37.1 Lake build and axiom audit](lean/lean-4.34.1/proofs/cube-4.37.1/README.md).
 
 The checks cover `Response.SumFree.bennett : Response.SumFree.Bennett` and `Response.Cube.Sequential.johnson_pinto_steps : Response.Cube.Sequential.JohnsonPintoSteps`.
 

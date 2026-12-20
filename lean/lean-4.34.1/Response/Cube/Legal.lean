@@ -32,7 +32,7 @@ theorem law (sub : legal s ⊆ K) (N : ℕ) :
   have bal : (∑ e ∈ legal s, v e) = (legal s).card * w := by
     by_cases h : legal s = ∅
     · simp [h]
-    have ne : ((legal s).card : ℝ) ≠ 0 := by exact_mod_cast card_ne_zero.mpr (nonempty_iff_ne_empty.mpr h)
+    have ne : ((legal s).card : ℝ) ≠ 0 := by exact_mod_cast card_ne_zero.mpr (ne_empty_iff_nonempty.mp h)
     unfold w v
     rw [expected,ite_eq_right h,mul_div_cancel₀ _ ne]
   have eq : K.filter (· ∈ legal s) = legal s := by
@@ -55,11 +55,11 @@ theorem average (sub : legal s ⊆ K) (dis : Disjoint s K) (N : ℕ) (enough : K
     · subst K
       rw [stopped f (Subset.antisymm sub (empty_subset _))]
       simp [lists]
-    have pos := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
+    have pos := card_pos.mpr (ne_empty_iff_nonempty.mp h)
     cases N with
     | zero => omega
     | succ N =>
-      rw [split K (nonempty_iff_ne_empty.mpr h)]
+      rw [split K (ne_empty_iff_nonempty.mp h)]
       have each (e : Edge d) (he : e ∈ K) :
           ∑ l ∈ lists (K.erase e), f ((e :: l).foldl step s) =
             ((K.card-1).factorial:ℝ) *

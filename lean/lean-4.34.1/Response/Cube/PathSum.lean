@@ -65,7 +65,7 @@ theorem sum_series {d : ℕ} (hd : 4 ≤ d) {r t : ℝ}
           (Real.exp_le_exp.mpr (primitive_log hd hr scale ht small)))
         (Finset.sum_nonneg fun _ _ => by positivity) (sq_nonneg _)
     _ = _ := by
-      rw [show (132:ℝ) = (↑(132:ℕ) : ℝ) by norm_num,Real.exp_nat_mul,
+      rw [show (132:ℝ) = (↑(132:ℕ) : ℝ) by norm_num,Real.exp_natCast_mul,
         Real.exp_log (by positivity),← pow_add]
 
 
@@ -80,22 +80,34 @@ theorem code_card (d k : ℕ) : (Fintype.card (Code d k) : ℝ) = (9*(d:ℝ))^k 
 def events (d : ℕ) (P : ∀ k, Code d k → Spine) (L : ℕ) (t : ℝ) :=
   ∑ k ∈ Finset.range L, ∑ i : Code d k, (P k i).X.μ.real ((P k i).below t)
 
+private theorem all_paths_at {d : ℕ} (hd : 4 ≤ d) {t : ℝ} (ht : 0 < t)
+    (hi : t ≤ 1) (small : t^3 ≤ 1/2) {r : ℝ} (hr : 0 < r) (scale : d*r^3 = 1) (L : ℕ)
+    (P : ∀ k, Code d k → Spine) (ok : ∀ k i, Built d k (P k i)) :
+    events d P L t ≤ (2+d*t^3)^134 := by
+  unfold events
+  calc
+    _ ≤ ∑ k ∈ Finset.range L, (9*(d:ℝ))^k*((r+t)^2 * series d r k t) := by
+      refine Finset.sum_le_sum ?_
+      intro k _
+      rw [← code_card d k]
+      calc
+        _ ≤ ∑ _i : Code d k, (r+t)^2 * series d r k t :=
+          Finset.sum_le_sum (fun i _ => path_bound (ok k i) hr ht.le hi small)
+        _ = _ := by simp
+    _ ≤ _ := sum_series (d := d) (r := r) (t := t) hd hr scale ht small L
+
 theorem all_paths {d : ℕ} (hd : 4 ≤ d) {t : ℝ} (ht : 0 < t)
     (hi : t ≤ 1) (small : t^3 ≤ 1/2) (L : ℕ)
     (P : ∀ k, Code d k → Spine) (ok : ∀ k i, Built d k (P k i)) :
     events d P L t ≤ (2+d*t^3)^134 := by
-  let r := 1/(base d)^1000
-  have hr : 0 < r := by unfold r base; positivity
-  have hd' : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
-  have scale : d*r^3 = 1 := by
-    unfold r
-    rw [one_div,inv_pow,← pow_mul,show (1000:ℕ)*3 = 3000 by decide,← base_pow hd']
-    exact mul_inv_cancel₀ hd'.ne'
-  apply le_trans _ (sum_series hd hr scale ht small L)
-  apply Finset.sum_le_sum
-  intro k _
-  rw [← code_card d k]
-  apply le_trans (Finset.sum_le_sum (fun i _ => path_bound (ok k i) hr ht.le hi small))
-  simp
+  have existsScale : ∃ r : ℝ, 0 < r ∧ (d:ℝ)*r^3 = 1 := by
+    have hd' : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
+    refine ⟨1/(base d)^1000, ?_, ?_⟩
+    · unfold base
+      positivity
+    · rw [one_div,inv_pow,← pow_mul,show (1000:ℕ)*3 = 3000 by decide,← base_pow hd']
+      exact mul_inv_cancel₀ hd'.ne'
+  obtain ⟨r,hr,scale⟩ := existsScale
+  exact all_paths_at (d := d) (t := t) hd ht hi small (r := r) hr scale L P ok
 
 end Response.Cube.Ideal.Spine

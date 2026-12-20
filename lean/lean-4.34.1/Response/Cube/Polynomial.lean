@@ -26,7 +26,7 @@ theorem polynomial_tail {C : ℕ} {γ : ℝ} (hp : 0 < γ) (slow : C*γ ≤ 1/10
     exact mul_nonneg hp.le (Real.log_pos p).le
   have yc : y^C ≤ (base d)^3 := by
     unfold base
-    rw [← Real.exp_nat_mul,← Real.exp_log (pow_pos y0 C),Real.log_pow,log,Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul,← Real.exp_log (pow_pos y0 C),Real.log_pow,log,Real.exp_le_exp]
     push_cast
     linarith [mul_le_mul_of_nonneg_right slow (Real.log_pos p).le]
   have ell : (C:ℝ) * (2+y)^C ≤ (base d)^24 := by

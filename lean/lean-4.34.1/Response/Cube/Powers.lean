@@ -147,7 +147,7 @@ theorem selection_cap (hx : 32 ≤ x) (ht : x^2000 ≤ (t:ℝ)) (ht' : (t:ℝ) �
   have tt : 8 ≤ t := by exact_mod_cast low
   change trials t + A + R*t < _
   rw [Nat.choose_two_right,Nat.mul_sub,Nat.mul_one,← pow_two]
-  have sq : 8*t ≤ t^2 := by nlinarith
+  have sq : 8*t ≤ t^2 := by simpa only [pow_two] using Nat.mul_le_mul_right t tt
   omega
 
 end Response.Cube

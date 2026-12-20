@@ -93,6 +93,6 @@ theorem polynomial_sum {T D : ℝ} (hT : 0 ≤ T) (hD : 0 < D) {a P : ℝ → �
     _ ≤ (1+T)^2 * Real.exp (K * Real.log (2+T)) :=
       mul_le_mul_of_nonneg_left ((Real.sum_le_exp_of_nonneg (by positivity) m).trans
         (Real.exp_le_exp.mpr hk)) (sq_nonneg _)
-    _ = _ := by rw [Real.exp_nat_mul,Real.exp_log (by positivity)]
+    _ = _ := by rw [Real.exp_natCast_mul,Real.exp_log (by positivity)]
 
 end Response.Cube

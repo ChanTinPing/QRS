@@ -37,7 +37,7 @@ theorem Progress.loop (ht : 0 < t) (hu : t < 1)
     by_cases empty : F = ∅
     · exact done v j c p.travel small paid (by simpa [empty,queue] using avail)
         true (p.clear empty)
-    obtain ⟨q,hq,first⟩ := p.earliest (nonempty_iff_ne_empty.mpr empty)
+    obtain ⟨q,hq,first⟩ := p.earliest (ne_empty_iff_nonempty.mp empty)
     have card : (kids q).card = 3 := children_card _ (event_mem.mp (p.sub hq)).2.1
     apply solve (W:=kids q) (m:=d-2) le_rfl (by omega) (by omega) (by omega) depth small
       (p.fit q hq) (p.supply hq avail) paid

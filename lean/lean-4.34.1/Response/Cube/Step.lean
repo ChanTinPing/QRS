@@ -45,6 +45,10 @@ theorem step_joint {α : Type} [MeasurableSpace α] (T : Tree) (d m : ℕ)
     (sib : Bool) {s t : α → ℝ} {x : α → (branches T d m).Ω}
     (hs : Measurable s) (ht : Measurable t) (hx : Measurable x) :
     MeasurableSet {p | x p ∈ checkStep T d m sib (s p) (t p)} := by
+  change MeasurableSet
+    ({p | (x p).1 ∈ pass (layer T (d-2)).X m ((layer T (d-2)).atTime (t p))} ∩
+      ({p | (x p).2.1 ∈ guard T (d-2) (s p) (t p)} ∩
+       {p | (x p).2.2 ∈ other T d sib (s p) (t p)}))
   apply (pass_joint (layer T (d-2)) m ht hx.fst).inter
   apply (guard_joint T (d-2) hs ht hx.snd.fst).inter
   cases sib

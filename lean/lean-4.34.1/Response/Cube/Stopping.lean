@@ -70,11 +70,11 @@ theorem exponential_bound {L N : ℕ} {p q z : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 
     z ≤ Real.exp (-(L:ℝ)*p) + Real.exp (-(2*Real.log 2-1)*L*q) := by
   apply (failure_bound hp hp' hq hq' h).trans
   apply add_le_add
-  · rw [neg_mul, ← mul_neg, Real.exp_nat_mul]
+  · rw [neg_mul, ← mul_neg, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (-p)]) _
   · calc
       _ ≤ Real.exp ((L:ℝ)*q) / Real.exp ((N:ℝ) * Real.log 2) := by
-        rw [Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]
+        rw [Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]
         exact div_le_div_of_nonneg_right
           (pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp q]) _) (by positivity)
       _ ≤ _ := by

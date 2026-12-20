@@ -19,8 +19,14 @@ def guard (T : Tree) (n : ℕ) (s t : ℝ) :=
 theorem guard_measure (T : Tree) (n : ℕ) (s t : ℝ) (lo : 0 ≤ t) (hi : t ≤ 1) :
     (timed (iid n (iid 3 T.X))).μ.real (guard T n s t) =
       ∫ z in (0:ℝ)..t, (1-T.cdf (min s z)^3)^n := by
-  exact node_cdf (iid n (iid 3 T.X)) _ (protected_meas T n s) _ lo hi
-    (fun z _ => survival T.X n (T.meas (min s z)))
+  refine node_cdf (iid n (iid 3 T.X)) (protectedAt T n s) (protected_meas T n s)
+    (fun z => (1-T.cdf (min s z)^3)^n) lo hi ?_
+  intro z _
+  have eq : Prod.mk z ⁻¹' protectedAt T n s = pass T.X n (T.atTime (min s z)) := rfl
+  rw [eq]
+  change (iid n (iid 3 T.X)).μ.real (pass T.X n (T.atTime (min s z))) =
+    (1-(T.X.μ.real (T.atTime (min s z)))^3)^n
+  exact survival T.X n (T.meas (min s z))
 
 def survivalAt (d : ℕ) (s : ℝ) := (1-cavityA d s ^ 3)^(d-2)
 def J (d : ℕ) (s t : ℝ) := cavityA d s + (t-s)*survivalAt d s
