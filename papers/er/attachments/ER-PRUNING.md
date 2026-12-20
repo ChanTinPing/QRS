@@ -1,6 +1,6 @@
 # ER III. Removing every noncentral overlap without uniform mixing of tiny history classes
 
-This note continues [ER II](ER-LOCAL.md). We assume only its first moment construction, not its central inequality. At the end, (8) of ER II is the sole remaining sufficient condition for the matching lower side. The trick for very small rearrangements is a self-bound on the **second moment** using an ordinary rare-graph probability. We never assert that an exponentially rare uncoloured dense-set obstruction is independently rare after planting the warnings.
+This note continues [ER II](ER-LOCAL.md). We assume only its first moment construction, not its central inequality. This chapter reduces the lower bound to ER II (8), established in ER IV–VI. The trick for very small rearrangements is a self-bound on the **second moment** using an ordinary rare-graph probability. We never assert that an exponentially rare uncoloured dense-set obstruction is independently rare after planting the warnings.
 
 Take the model, tolerances, $Q$, $Z_n$, $d,k,m,L,S$ in ER II, with $S>0$. Put $s_*=\log k+(d/2)\log(m/k)$; [ER I](ER-OPTIMIZER.md) gives
 $$
@@ -164,7 +164,7 @@ $$
  g_d(z)=\exp[d(z^{1/d}-1)]-z,
  \tag{13}
 $$
-for every $h$. This is [South, ER Additive Constant, §4](ER-ADDITIVE-CONSTANT.md) with zero extra price. Test entropy at degree $j$ by $(j/d)\log x_i$, centre the log-sum by $(j/d-1)h$, use $\log v\le v-1$ and the Poisson generating function. At $j=0$ the test is zero also at $x_i=0$, as accounted for by $g_d(0)=e^{-d}$. For $\max x_i\le1/3$ take $h=-\log k$ to get $O(D(x\|U_k)/k)$; for maximum $1-u\ge1/3$ take $h=0$ to get $O(uL/m+L/m^2)$. For instance $g_d(z)\le C(1+\log_+ z)(z\log z-z+1)/d$ on $[0,k]$ by Taylor on $z\ge1$ and by putting $z=e^{-v}$ on $z<1$, using $g_d\le e^{-v/2}v^2/(2d)$ for $0\le v\le d$ and $e^{-d/2}$ above. In the second case the maximum contributes $O(u^2/d)$; among the others $z\ge m^{-4}$ contributes $O(z L^2/d)$ and smaller coordinates cost $O(m^{-4})$ each.
+for every $h$. This is [ER Additive Constant, §4](ER-ADDITIVE-CONSTANT.md) with zero extra price. Test entropy at degree $j$ by $(j/d)\log x_i$, centre the log-sum by $(j/d-1)h$, use $\log v\le v-1$ and the Poisson generating function. At $j=0$ the test is zero also at $x_i=0$, as accounted for by $g_d(0)=e^{-d}$. For $\max x_i\le1/3$ take $h=-\log k$ to get $O(D(x\|U_k)/k)$; for maximum $1-u\ge1/3$ take $h=0$ to get $O(uL/m+L/m^2)$. For instance $g_d(z)\le C(1+\log_+ z)(z\log z-z+1)/d$ on $[0,k]$ by Taylor on $z\ge1$ and by putting $z=e^{-v}$ on $z<1$, using $g_d\le e^{-v/2}v^2/(2d)$ for $0\le v\le d$ and $e^{-d/2}$ above. In the second case the maximum contributes $O(u^2/d)$; among the others $z\ge m^{-4}$ contributes $O(z L^2/d)$ and smaller coordinates cost $O(m^{-4})$ each.
 
 Apply the elementary $G_0$ estimates of [Warning I, §6](../../regular/attachments/WARNING-REDUCTION.md) with these errors. They give the following upper bounds on (12)'s individual line:
 * for maximum $\le1/3$, both $-.9 L\|x-U_k\|^2$ and $-.44 k\sum_i(1/k-x_i)_+^2$;
@@ -195,6 +195,6 @@ since $1-\log2<.38$.
 $$
  M\le \exp(2nS+o(n))+\exp(o(n))\sqrt M .
 $$
-As $S>0$ this yields $M\le\exp(2nS+o(n))$. Cauchy and §3 give $\Pr(Z'_n>0)\ge\exp(-o(n))$. Every counted assignment has an extension with $o(n)$ conflicts. By the histogram cost in ER II, this event has subexponential probability in the independent-endpoint model. Bounded differences then yields $o_{\mathbb P}(n)$ optimum conflicts in that model. A bounded expected number of loops, and $o_{\mathbb P}(n)$ extra or removed pairs to couple the edge counts, make no density difference. [South, Window Transfer, §5](WINDOW-TRANSFER.md) gives colourability whp at any strictly smaller density.
+As $S>0$ this yields $M\le\exp(2nS+o(n))$. Cauchy and §3 give $\Pr(Z'_n>0)\ge\exp(-o(n))$. Every counted assignment has an extension with $o(n)$ conflicts. By the histogram cost in ER II, this event has subexponential probability in the independent-endpoint model. Bounded differences then yields $o_{\mathbb P}(n)$ optimum conflicts in that model. A bounded expected number of loops, and $o_{\mathbb P}(n)$ extra or removed pairs to couple the edge counts, make no density difference. [Window Transfer, §5](WINDOW-TRANSFER.md) gives colourability whp at any strictly smaller density.
 
-In particular, proving **only the central conditional information inequality** for all such parameters with $S>0$ would identify the true threshold with the unique zero from ER I. The present pruning and the first exponent do not assert that inequality.
+[ER VI](ER-PINS.md) proves ER II (8) using the estimates in ER IV and ER V. The [main text, §3](../erdos-renyi.pdf#page=5) combines these estimates with the transfer to smaller densities.

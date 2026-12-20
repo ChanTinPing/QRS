@@ -1,8 +1,13 @@
-\section{ER VI. Heterogeneous singleton expansions and the low-overlap inequality}\label{aux6-er-vi.-heterogeneous-singleton-expansions-and-the-low-overlap-inequality}
+\clearpage
+\phantomsection\hypertarget{proof6}{}
+\addcontentsline{toc}{section}{ER VI. Heterogeneous singleton expansions and the low-overlap inequality}
+\markright{\small\sffamily\color{linkink}ER VI / Word expansions}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER VI. Heterogeneous singleton expansions and the low-overlap inequality}\label{aux6-er-vi.-heterogeneous-singleton-expansions-and-the-low-overlap-inequality}
 
-We complete \href{attachments/ER-BUDGET.md}{ER V}, using its notation, inequalities and integral convention. The argument is conditional on the full unmarked tree throughout. The last section states exactly how the resulting information inequality combines with ER I--IV. We use \(O(\cdot)\) with constants allowed to depend on fixed gauges, and \(\preceq\) as in ER V for additional fixed powers of \(1+L\).
+We complete \hyperlink{proof5}{ER V}, using its notation, inequalities and integral convention. The argument is conditional on the full unmarked tree throughout. The last section states exactly how the resulting information inequality combines with ER I--IV. We use \(O(\cdot)\) with constants allowed to depend on fixed gauges, and \(\preceq\) as in ER V for additional fixed powers of \(1+L\).
 
-\subsection{1. Word expansion, including a designated parent}\label{aux6-word-expansion-including-a-designated-parent}
+\subsection*{1. Word expansion, including a designated parent}\label{aux6-word-expansion-including-a-designated-parent}
 
 Use the segment \(g_{i,a}(z)=P^0_{i,a}+z v_{i,a}\), \(0\le z\le1\), at internal sockets. Write \(G_p(z)\) for (18) of ER V at a fixed vertex, with \(p\) the conditioning state. Thus \(G_p(0)=1\). At each vertex separately, \[
  \sum_p \sigma_v^\circ(p)G_p'(0)=0:
@@ -11,7 +16,13 @@ Use the segment \(g_{i,a}(z)=P^0_{i,a}+z v_{i,a}\), \(0\le z\le1\), at internal 
 
 In the bulk \(V\), \(p=a\) is the centre pair. Before imposing the centre event, use independent internal inputs in each replica, conditioned to avoid the specified centre colour on a hard coordinate. Each hard coordinate must supply all other colours, and each soft one must miss at least two colours. These events have probabilities \(1-O(1/m)\) and \(\Theta(m^{-2})\), respectively, by ER I or direct factorial moments.
 
-On \(U\), \(p=(x,y)\) is the pair of outputs to and inputs from the core. By ER IV §2 the internal inputs are conditioned on having centre \(x\) \textbf{before putting back \(y\)}. Split into the following possibilities separately in each coordinate: * If \(x\) is hard, the full centre is \(a=x\). The internal inputs must avoid \(a\) and supply all alternatives. A singleton in them switches an output to \(*\) only when its letter differs from \(y\). * If \(x=*\) and the full centre remains \(*\), the internal inputs must miss at least two colours outside the possible hard letter \(y\). * Otherwise \(x=*\), \(y\) is hard, and the full centre is a hard \(a\ne y\). The internal inputs miss exactly \(\{a,y\}\). Use the product law avoiding \(a\), impose the extra \textbf{specified absence} of \(y\), and require every other alternative. A position of this last kind will be called an activated coordinate.
+On \(U\), \(p=(x,y)\) is the pair of outputs to and inputs from the core. By ER IV §2 the internal inputs are conditioned on having centre \(x\) \textbf{before putting back \(y\)}. We distinguish three cases in each coordinate.
+
+\noindent (i) If \(x\) is hard, the full centre is \(a=x\). The internal inputs must avoid \(a\) and supply all alternatives. A singleton in them switches an output to \(*\) only when its letter differs from \(y\).
+
+\noindent (ii) If \(x=*\) and the full centre remains \(*\), the internal inputs must miss at least two colours outside the possible hard letter \(y\).
+
+\noindent (iii) Otherwise \(x=*\), \(y\) is hard, and the full centre is a hard \(a\ne y\). The internal inputs miss exactly \(\{a,y\}\). Use the product law avoiding \(a\), impose the extra \textbf{specified absence} of \(y\), and require every other alternative. A position of this last kind will be called an activated coordinate.
 
 The last possibility cannot be dropped. If a subset of \(j\) coordinates is activated, sum over their \(a\) values, or equivalently average over their \(m^j\) choices and multiply by \(m^j\). For fixed resulting \(a\) let \(s=s(a)\) count the soft coordinates still remaining. The outside multiplier in the conditional expectation, apart from the \(m^j\) choices, is bounded by \(C m^{2s}\). Indeed a soft coordinate of \(x\) contributes the inverse of a two-miss probability, but when activated also contributes the product of the probabilities of avoiding \(a\), of order \(m^{-2}\). In the bulk there is just \(j=0\) and the same bound applies. All implied constants are uniform. In what follows an activated contribution means its term with this multiplier and the factor \(m^j\) \textbf{included}, to be averaged over the indicated choices. For \(j=0\) use the same convention, whether in \(V\) or \(U\).
 
@@ -30,7 +41,7 @@ At a position where the input pair \(b\) is allowed by the full centre \(a\), le
  \tag{4}
 \] with the above outside multiplier and inclusion coefficients. In \(D_{\rm pin}\) take the indicated cell of (3), or sum over the permissible other coordinate. This formula treats a pin in just one selected coordinate by \textbf{not} forcing any further singleton restrictions on the other coordinate. The selected letters in each coordinate are distinct.
 
-\subsection{2. Regular rows: estimates with the losses shown}\label{aux6-regular-rows-estimates-with-the-losses-shown}
+\subsection*{2. Regular rows: estimates with the losses shown}\label{aux6-regular-rows-estimates-with-the-losses-shown}
 
 Recall the row sizes \(b_a\) of ER V (21); define \[
  b_{a,1}=\sum_{|I|=1} b_{a^I},\qquad
@@ -78,7 +89,7 @@ For \(r>128\) use the Poisson interpretation of (8): its exponential factor is t
  \le O(m^{-31})
 \] by Cauchy and the one-coordinate tails (the second moments are bounded, and restricted to more than 64 misses are \(O(m^{-62})\)). This more than covers the allowed powers of \(m\) in (5)--(7), proving them in full.
 
-\subsection{3. The unactivated derivative and summation on regular rows}\label{aux6-the-unactivated-derivative-and-summation-on-regular-rows}
+\subsection*{3. The unactivated derivative and summation on regular rows}\label{aux6-the-unactivated-derivative-and-summation-on-regular-rows}
 
 There is a better bound for the first derivative of the \(j=0\) contribution, with \textbf{no regularity condition}: \[
  C(1+L)^6\left[
@@ -116,7 +127,7 @@ On \(U\) use unflagged vertices only (no hard--hard flags); every row there is r
 
 For the nonlinear error in (5) on regular bulk rows, the leading term in brackets costs \(\preceq(m^{-.3}+m^{-.9})\mathcal D\) by the soft and total estimates of ER V (22). The next term costs \(\preceq m^{-1}m^{(.1+1.1)/2}\mathcal D\) by Cauchy, and the last \(\preceq m^{-2}m^{1.1}\mathcal D\). Even after multiplication by \(m^\xi\) this is \(o(\mathcal D)\). For unflagged \(U\) apply (12) to (5) and (6); the leading term is at most \(\preceq m^{-.3}\mathcal D\) before \(m^\xi\), and the other terms smaller by Cauchy. Hence the same conclusion holds. We have used \(\log G(1)\le G(1)-1\) on these rows, summing all activated and unactivated contributions before subtracting the constant and first derivative. In particular an activated term is not being logged or normalized in isolation.
 
-\subsection{4. The irregular rows}\label{aux6-the-irregular-rows}
+\subsection*{4. The irregular rows}\label{aux6-the-irregular-rows}
 
 For these bounds use the actual singleton placements in (2) at \(z=1\), all terms nonnegative. After specifying the switching singletons, unpinned positions must still avoid these colours in the corresponding coordinate. Dropping the requirement that other singletons not occur is an upper bound. Thus the same summation over placements and shared pins as in §2 costs at most \(P^r\) for \(r\) designated letters, with \(P=C(1+L)^{12}\) enlarged for (8), now using nonnegative rows in (2). In a soft coordinate we may either drop the additional absence requirement for a crude bound or select a missing pair by a union bound when specified below. Hard all-hit requirements may be dropped. For \(U\) the possible multipliers for the four cases cost at most \(C m^4\) altogether, and in this crude estimate any additional specified absence can also be dropped.
 
@@ -165,17 +176,18 @@ By convexity and (18), the sums over letters of the factors \(m^{2mR_v(t,*)}\) a
  \tag{19}
 \] The soft mass is \(O(1/m)\); the derivative (10) is uniformly bounded. Choose \(\gamma\) sufficiently small relative to the fixed mixed flag threshold \(\theta\) so the total cost is at most \(A/8+o(\mathcal D)\). This use of a small \emph{additive} error in (18) is confined to the branch with \(A\ge c_\theta L/m\).
 
-\subsection{5. Conclusion}\label{aux6-conclusion}
+\subsection*{5. Conclusion}\label{aux6-conclusion}
 
 Choose the fixed mixed flag threshold small enough for the regularity criterion of ER V, then \(\gamma\) for (19), then \(\kappa\) and the hard--hard flag threshold small enough for (29) of ER V and regularity. Finally take the fixed cutoff \(\eta\) sufficiently small, also making the \(C\eta\) of (19) in ER V less than \(1/8\), and choose \(c_*\) for the hard rows. All choices are fixed before letting \(m\) be sufficiently large. Combining §§2--4 gives \[
  \int_{V\cup U}\sum_p\sigma_v(p)\log G_{v,p}
        \le A/8+o(\mathcal D).
 \] Therefore (19) in ER V implies \[
- 0\le -\tfrac34 A-\tau B-c_\kappa E-c\lambda F+o(\mathcal D).
+ 0\le\mathcal F\le -\tfrac34 A-\tau B-c_\kappa E-c\lambda F+o(\mathcal D).
 \] This forces \(\mathcal D=0\). By (5) of ER V also \(K=0\); equivalently one may return to the upper bound on the full \(\mathcal F\) before replacing its left side by zero in (19). We conclude \(\mathcal F\le0\), proving \textbf{ER II (8)}. No strictness is required. \(\square\)
 
-For each sufficiently large \textbf{fixed} \(k\), \href{attachments/ER-OPTIMIZER.md}{ER I} gives a unique crossing \(d_k^*\) of the small-mean fixed-point rate in the interval \(d=(2k-1)\log k-c\), \(0\le c\le2\), and identifies this with the published ACG upper criterion. In the positive part of this interval \href{attachments/ER-LOCAL.md}{ER II}, \href{attachments/ER-PRUNING.md}{ER III} and the estimate just proved yield colourability whp at every strictly smaller density. Take a density strictly between a desired \(d<d_k^*\) and the crossing, still in the positive interval. For \(d>d_k^*\) use \href{https://arxiv.org/pdf/1812.09691}{ACG Theorem 1.3}. Thus the proposed matching theorem is \[
+For each sufficiently large \textbf{fixed} \(k\), \hyperlink{proof1}{ER I} gives a unique crossing \(d_k^*\) of the small-mean fixed-point rate in the interval \(d=(2k-1)\log k-c\), \(0\le c\le2\), and identifies this with the published ACG upper criterion. In the positive part of this interval \hyperlink{proof2}{ER II}, \hyperlink{proof3}{ER III} and the estimate just proved yield colourability whp at every strictly smaller density. Take a density strictly between a desired \(d<d_k^*\) and the crossing, still in the positive interval. For \(d>d_k^*\) use \href{https://arxiv.org/pdf/1812.09691}{ACG Theorem 1.3}. Thus we obtain \[
  \boxed{\displaystyle
  \lim_{n\to\infty}\Pr\big(G(n,d/n)\text{ has a proper }k\text{-colouring}\big)
    =\begin{cases}1&d<d_k^*,\\0&d>d_k^*.\end{cases}}
-\] This does not assert the value at equality, any explicit lower cutoff on \(k\), or simultaneous growth of \(k\) with \(n\). The proof is a research draft for independent review.
+\] This does not assert the value at equality, any explicit lower cutoff on \(k\), or simultaneous growth of \(k\) with \(n\).
+

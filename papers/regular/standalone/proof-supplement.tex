@@ -1,16 +1,36 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt]{article}
 \usepackage{qrs-paper}
 \usepackage{longtable,booktabs,array,calc}
 \usepackage{fancyvrb,xurl,mathrsfs}
+\usepackage{tikz}
 \providecommand{\passthrough}[1]{#1}
 \DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \allowdisplaybreaks[2]
-\title{The pairing, overlap, and extension estimates}\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}\date{}
+\definecolor{accent}{RGB}{8,100,100}
+\definecolor{light}{RGB}{230,244,243}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries #1}\enspace}
+\newcommand{\diagram}[2]{\par\smallskip\noindent{\small\textbf{Figure #1.} #2\par}\smallskip}
+\newcommand{\kicker}[1]{\par\noindent{\sffamily\small\bfseries\color{accent}#1}\par}
+\newcommand{\partlink}[2]{\hyperlink{proof#1}{#2}}
+\setcounter{tocdepth}{1}
+\newcommand{\separatesupplement}{}
+\hypersetup{pdftitle={Proof supplement for The chromatic number of random regular graphs at every sufficiently large fixed degree},pdfauthor={CHAN TIN PING}}
 \begin{document}
-\maketitle
-This is the proof supplement to the \href{regular.pdf}{article}. The argument concerns actual uniform simple regular graphs. The three sections give the marked-pairing local construction, the comparison needed at the boundary candidate, and the global low-overlap estimate.
-\tableofcontents\newpage
+\begin{center}
+{\color{accent}\sffamily\small\bfseries PROOF SUPPLEMENT\par}
+\medskip
+{\Large The chromatic number of random regular graphs at every sufficiently large fixed degree\par}
+\medskip
+CHAN TIN PING
+\end{center}
+
+This companion contains the proof chapters from the \href{regular.pdf}{complete paper}. Main-text equation and section references refer to that paper. Each chapter has its own equation numbering.
+
+{\small ChatGPT and Codex (OpenAI) developed the arguments, proofs and Lean formalizations, performed computational checks and wrote and revised the manuscript. The main text describes the scope of formal verification.\par}
+\tableofcontents
+\pagestyle{myheadings}
 \input{proof-source/appendix-01.tex}
 \input{proof-source/appendix-02.tex}
 \input{proof-source/appendix-03.tex}

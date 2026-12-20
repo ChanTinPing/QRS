@@ -50,11 +50,11 @@ The first four problems concern random satisfiability and graph colouring. The n
 ### The colourability threshold for sparse Erdős–Rényi random graphs
 
 - **Question.** In the Erdős–Rényi model $G(n,d/n)$, each pair of vertices is joined independently with probability $d/n$. For which fixed $d$ can we colour the graph with $k$ colours so that adjacent vertices differ?
-- **Our result.** For each sufficiently large fixed $k$, we prove that the variational upper bound is exact and identify the threshold as the unique zero of a computable function on a specified interval. For fixed $d$ strictly below or above this value, the probability of $k$-colourability tends to one or zero, respectively.
+- **Our result.** For each sufficiently large fixed $k$, we prove that the variational upper bound is exact and identify the threshold as the unique zero of the score on the small-mean fixed-point branch in a specified interval. For fixed $d$ strictly below or above this value, the probability of $k$-colourability tends to one or zero, respectively.
 - **Key idea.** To prove colourability below the bound, we compare two sets of colouring messages on the same random neighbourhood tree. Their mutual information conditional on the tree controls the error in the second-moment estimate. Even a tiny fixed additive error would leave a gap near the threshold.
-- **Related work.** [Carenini](https://arxiv.org/abs/2611.21665) and [Aronow and Lopatto](https://hexagonmath.org/2610.00608v1) established existence for every fixed $k\ge3$, without determining the threshold's value. [Ayre, Coja-Oghlan and Greenhill](https://arxiv.org/pdf/1812.09691#page=3) gave the variational upper bound.
+- **Related work.** [Carenini](https://arxiv.org/abs/2611.21665) and [Aronow and Lopatto](https://hexagonmath.org/2610.00608v1) established existence for every fixed $k\ge3$, without determining the threshold's value. [Ayre, Coja-Oghlan and Greenhill](https://arxiv.org/pdf/1812.09691#page=3) gave the variational upper bound. [Liu](https://hexagonmath.org/pdf/2612.02289v1#page=29) gave another variational characterization and proved computability.
 
-[Exact Erdős–Rényi colourability thresholds for sufficiently large fixed numbers of colours (PDF)](papers/er/erdos-renyi.pdf) · [Lean verification](papers/er/attachments/VERIFICATION.md)
+[The exact Erdős–Rényi colourability threshold from a single fixed-point branch (PDF)](papers/er/erdos-renyi.pdf) · [Lean verification](papers/er/attachments/VERIFICATION.md)
 
 ### The Zigzag Conjecture for the chromatic number of random graphs
 
@@ -70,9 +70,9 @@ The first four problems concern random satisfiability and graph colouring. The n
 - **Question.** In a uniform simple graph on $n$ labelled vertices, each of degree $d$, how many colours are needed?
 - **Our result.** For every sufficiently large fixed $d$, one computable integer gives the chromatic number with high probability, along all orders $n$ with $nd$ even.
 - **Key idea.** For a fixed number of colours $k$, we locate the only degree that earlier bounds might leave undecided. The colours ruled out by neighbours give a scalar test that we prove never vanishes. A negative sign rules out $k$-colourability by earlier work. For a positive sign, we retain configurations whose remaining conflicts form a forest, so the colouring can be completed one tree at a time. A second-moment argument and small-subgraph conditioning show that such configurations exist with high probability.
-- **Related work.** For each sufficiently large colour count, [Coja-Oghlan, Efthymiou and Hetterich](https://arxiv.org/pdf/1308.4287) left at most one degree undecided. [Ayre, Coja-Oghlan and Greenhill](https://arxiv.org/pdf/1812.09691#page=2) gave a test for noncolourability.
+- **Related work.** For each sufficiently large colour count, [Coja-Oghlan, Efthymiou and Hetterich](https://arxiv.org/pdf/1308.4287) left at most one degree undecided. [Ayre, Coja-Oghlan and Greenhill](https://arxiv.org/pdf/1812.09691#page=2) gave a test for noncolourability. The scalar recursion and its complexity appear in the cavity calculation of [Krzakala, Pagnani and Weigt](https://arxiv.org/pdf/cond-mat/0403725#page=9).
 
-[The limiting chromatic number of random regular graphs (PDF)](papers/regular/regular.pdf) · [Lean verification](papers/regular/attachments/VERIFICATION.md)
+[The chromatic number of random regular graphs at every sufficiently large fixed degree (PDF)](papers/regular/regular.pdf) · [Lean verification](papers/regular/attachments/VERIFICATION.md)
 
 ### Random triangle removal and the structure of the terminal graph
 
@@ -118,4 +118,4 @@ The [Lean verification guide](VERIFICATION.md) covers [verification and replay s
 
 ## Human–AI collaboration
 
-The [long-range spin-glass paper](papers/spin-glass/README.md) lists **CHAN TIN PING** as its author and describes the contributions of ChatGPT and Codex on the first page. The other eight papers list **ChatGPT and CHAN TIN PING** as coauthors.
+The papers on [long-range spin glasses](papers/spin-glass/README.md), [Erdős–Rényi colouring](papers/er/README.md) and [regular graph colouring](papers/regular/README.md) list **CHAN TIN PING** as author. Their first pages credit ChatGPT and Codex for their contributions to the research, formalization and writing. The other six papers list **ChatGPT and CHAN TIN PING** as coauthors.

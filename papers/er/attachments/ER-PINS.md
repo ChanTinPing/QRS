@@ -242,10 +242,10 @@ $$
 $$
 This forces $\mathcal D=0$. By (5) of ER V also $K=0$; equivalently one may return to the upper bound on the full $\mathcal F$ before replacing its left side by zero in (19). We conclude $\mathcal F\le0$, proving **ER II (8)**. No strictness is required. $\square$
 
-For each sufficiently large **fixed** $k$, [ER I](ER-OPTIMIZER.md) gives a unique crossing $d_k^*$ of the small-mean fixed-point rate in the interval $d=(2k-1)\log k-c$, $0\le c\le2$, and identifies this with the published ACG upper criterion. In the positive part of this interval [ER II](ER-LOCAL.md), [ER III](ER-PRUNING.md) and the estimate just proved yield colourability whp at every strictly smaller density. Take a density strictly between a desired $d<d_k^*$ and the crossing, still in the positive interval. For $d>d_k^*$ use [ACG Theorem 1.3](https://arxiv.org/pdf/1812.09691). Thus the proposed matching theorem is
+For each sufficiently large **fixed** $k$, [ER I](ER-OPTIMIZER.md) gives a unique crossing $d_k^*$ of the small-mean fixed-point rate in the interval $d=(2k-1)\log k-c$, $0\le c\le2$, and identifies this with the published ACG upper criterion. In the positive part of this interval [ER II](ER-LOCAL.md), [ER III](ER-PRUNING.md) and the estimate just proved yield colourability whp at every strictly smaller density. Take a density strictly between a desired $d<d_k^*$ and the crossing, still in the positive interval. For $d>d_k^*$ use [ACG Theorem 1.3](https://arxiv.org/pdf/1812.09691). Thus we obtain
 $$
  \boxed{\displaystyle
  \lim_{n\to\infty}\Pr\big(G(n,d/n)\text{ has a proper }k\text{-colouring}\big)
    =\begin{cases}1&d<d_k^*,\\0&d>d_k^*.\end{cases}}
 $$
-This does not assert the value at equality, any explicit lower cutoff on $k$, or simultaneous growth of $k$ with $n$. The proof is a research draft for independent review.
+This does not assert the value at equality, any explicit lower cutoff on $k$, or simultaneous growth of $k$ with $n$.

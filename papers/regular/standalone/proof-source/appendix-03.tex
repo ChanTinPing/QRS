@@ -1,8 +1,15 @@
-\section{Warning II. The low-overlap information inequality}\label{aux3-warning-ii.-the-low-overlap-information-inequality}
+\clearpage
+\phantomsection\hypertarget{proof3}{}
+\addcontentsline{toc}{section}{Warning II. The low-overlap information inequality}
+\markright{\small\sffamily\color{linkink}Warning II / Information at low overlap}
+\kicker{PROOF SUPPLEMENT}
+\section*{Warning II. The low-overlap information inequality}\label{aux3-warning-ii.-the-low-overlap-information-inequality}
 
-We prove \href{attachments/WARNING-REDUCTION.md}{Warning I, (4)}. Together with its reduction and \href{attachments/MARKED-PAIRINGS.md}{Marked Pairings}, this gives the exact sign test at every sufficiently large fixed colour number in the critical regular-degree range. The main device here is a \emph{directional} square-root test: on a hard-to-soft pair move most of the testing power to the hard row. Product reversal keeps the entropy identity, while the low-frequency soft row can no longer save its cost by forcing the disappearance of a designated colour.
+\emph{Range.} This chapter starts in the narrower window. For the full candidate range see the estimates after (6) in \ifdefined\separatesupplement\href{regular.pdf}{§2 of the main text}\else\hyperref[proof-at-and-away-from-the-exceptional-degree]{§2 of the main text}\fi.
 
-\subsection{1. Notation and claim}\label{aux3-notation-and-claim}
+We prove \hyperlink{proof2}{Warning I, (4)}. Together with its reduction and \hyperlink{proof1}{Marked Pairings}, this gives the exact sign test at every sufficiently large fixed colour number in the critical regular-degree range. The main device here is a \emph{directional} square-root test: on a hard-to-soft pair move most of the testing power to the hard row. Product reversal keeps the entropy identity, while the low-frequency soft row can no longer save its cost by forcing the disappearance of a designated colour.
+
+\subsection*{1. Notation and claim}\label{aux3-notation-and-claim}
 
 Use the parameters of Warning I: \(m=k-1\), \(L=\log m\), \(d=(2k-1)\log k-1+O(L/m)\) integer, and the planted one-star law \(\pi\) there. Thus a star is a valid sequence of \(d\) incoming messages, its centre is its unique missing colour or \(*\) if it misses at least two, and the port output is the centre after omitting that position. A port can differ from the centre only in a hard coordinate and only when its incoming letter is the sole occurrence of an alternative colour.
 
@@ -29,7 +36,7 @@ Put \[
  W_a(b)=\mathbf1_{a\sim b}\frac{q^2 r_b}{l_a l_b}. \tag{2}
 \] In particular \(r_a W_a(b)\) is symmetric. For \(r_a=0\) use any \(h_a\) on the allowed support, for instance normalized \(W_a\). The one-coordinate margins of \(r\) and \(\mu\) agree, as do those of \(r^0\) and \(\mu^0\). Also \(r_a\le r^0_a\) on hard labels.
 
-\subsection{2. Port deviations and centre deviations}\label{aux3-port-deviations-and-centre-deviations}
+\subsection*{2. Port deviations and centre deviations}\label{aux3-port-deviations-and-centre-deviations}
 
 We first give three uniform estimates, with absolute constants, under (1). Put \(\delta_b=r_b-\mu_b\). Then \[
  D_1\le C(D_0+E),\qquad
@@ -63,16 +70,13 @@ For the entropy of the port table, write \[
 
 Finally \(D_1\le C D_0+C m^2\sum_a[\delta_a-(r^0_a-\mu^0_a)]^2\). This follows entrywise from comparability of \(\mu,\mu^0\): the function \(F(t)=(1+t)\log(1+t)-t\) on \([-1,\infty)\) satisfies \(F(u)\le C F(v)+C|u-\lambda v|^2\) for any \(\lambda\) bounded above and below by fixed positive constants (split according as \(|u|\) is at most twice the upper bound times \(|v|\) or not, and use \(F(t)\le t^2\)). Apply (5) and \(D_s\le(d/2)D(H\|H^\circ)\). The resulting coefficient of \(D_1\) is \(O(m/d)=o(1)\), and that of \(E\) is \(O(mL/d)=O(1)\). This proves (3).
 
-\subsection{3. A capped directional test}\label{aux3-a-capped-directional-test}
+\subsection*{3. A capped directional test}\label{aux3-a-capped-directional-test}
 
-For a given pair of words, a particular soft output may occur at just one site, where a singleton is deleted. Bounding a whole-word frequency therefore does not by itself bound the corresponding conditional input frequency on a soft row. We use the complementary cap of \href{../er/attachments/ER-BUDGET.md}{ER V §5} to avoid such a condition. Below we invoke only the finite estimates of ER V §§5--7 and the local word calculations of \href{../er/attachments/ER-PINS.md}{ER VI §§1--4}. They are proved there without invoking the regular-graph theorem. No Poisson-tree optimization, concentration theorem for random graphs or colourability conclusion from that argument is needed here.
+For a given pair of words, a particular soft output may occur at just one site, where a singleton is deleted. Bounding a whole-word frequency therefore does not by itself bound the corresponding conditional input frequency on a soft row. We cap the two entries together and preserve their product. Sections 4--5 give the local estimates for identical sockets. Their counterparts with nonidentical sockets appear in \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/ER-BUDGET.md}{ER V} and \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/ER-PINS.md}{ER VI}. All estimates used here are given below.
 
 Average the coupling over simultaneous permutations of the \(d\) sites. This preserves both one-word laws, the centre masses, and the uniform-port table. It weakly decreases \(D_s\) by convexity. Thus we may use a common incidence table \(H\) in every slot. If the conclusion holds for the averaged law then \(H=H^\circ\), and the original feasibility inequality gives \(D_s=0\) for the original law as well.
 
-In ER V take a single bulk type with unit weight, \(j_v=d=2mL+O(L)\), no boundary vertices and no core edges. At every slot take \(u=1-kp\) and \(\theta=\vartheta\). All input and output fields agree by the fixed point. The quantities \((\mu_i,P^0_{i,a},W_{i,a},e_{i,a})\) become \((\mu,P^0_a,W_a,e_a)\). Each incidence sum has \(d\) terms and each symmetric edge integral has weight \(d/2\). In particular the price dictionary in ER V (4) is \[
- A=D_0,\qquad B=F=0,\qquad E_{\rm ER}=dE/2,\qquad
- \mathcal D=D_0+dE/2 .
-\] Write \(J_{ab}=\mathbf1_{a\sim b}q^2/(l_a l_b)\), so \(W_a(b)=J_{ab}r_b\). For \(W_a(b)>0\) and positive row masses the ratio \(x=h_a(b)/W_a(b)=H_{ab}/(J_{ab}r_ar_b)\) is symmetric. Use ER V (15) on the four bulk cases, with \(0<\kappa<1/10\) fixed: \[
+Each incidence sum now has \(d\) identical terms. We count each edge once and use the total cost \(\mathcal D=D_0+dE/2\). Write \(J_{ab}=\mathbf1_{a\sim b}q^2/(l_a l_b)\), so \(W_a(b)=J_{ab}r_b\). For \(W_a(b)>0\) and positive row masses the ratio \(x=h_a(b)/W_a(b)=H_{ab}/(J_{ab}r_ar_b)\) is symmetric. Use the following four cases, with \(0<\kappa<1/10\) fixed: \[
  \frac{M_a(b)}{W_a(b)}
  =
  \begin{cases}
@@ -87,7 +91,7 @@ In ER V take a single bulk type with unit weight, \(j_v=d=2mL+O(L)\), no boundar
  M_a(b)M_b(a)=J_{ab}H_{ab}=O(m^{-2})
 \] before capping, because \(H_{ab}\) is bounded by the one-replica probability of the specified input and output at a uniform site. The latter is the corresponding entry of the planted one-copy edge table, hence \(O(m^{-2})\). Both entries cannot exceed the cap. Finally set \(M_a=W_a\) on rows with \(r_a<m^{-40}\).
 
-Put \(M_a^+=\sum_b M_a(b)\) and \(g_a=M_a/M_a^+\). As in ER V (16)--(17), the two opposite multipliers before the tiny-row replacement have product at least \(x\) and sum at most \(1+x-c_\kappa(\sqrt x-1)^2\). In the capped case activation forces \(x\gtrsim P_*^2\), and the increased entry is \(J_{ab}H_{ab}m/P_*\lesssim h_b(a)/P_*\) when the cut is on \(a\). These facts also give \(|\sqrt{M_a(b)}-\sqrt{W_a(b)}|\lesssim|\sqrt{h_a(b)}-\sqrt{W_a(b)}|\). All row masses are bounded above and below by fixed positive constants. For the lower bound use the hard targets, whose \(W\) mass is \(1-O(1/m)\), and the floor in the first two lines of (6). The upper bound uses \(M\lesssim W+h\). The replacements cost \(o(D_0)\) even after multiplying by \(d\), by the tiny-row argument of §2 with exponent \(40\).
+Put \(M_a^+=\sum_b M_a(b)\) and \(g_a=M_a/M_a^+\). The two opposite multipliers before the tiny-row replacement have product at least \(x\) and sum at most \(1+x-c_\kappa(\sqrt x-1)^2\). For mixed pairs subtract \(f_\kappa(x)+x/f_\kappa(x)\) from \(1+x\). The result is \(\kappa(x-1)^2[1-\kappa/(1+x)]/[(1+x)f_\kappa(x)]\). For equal types use the arithmetic-geometric mean inequality. In the capped case activation forces \(x\gtrsim P_*^2\), and the increased entry is \(J_{ab}H_{ab}m/P_*\lesssim h_b(a)/P_*\) when the cut is on \(a\). These facts also give \(|\sqrt{M_a(b)}-\sqrt{W_a(b)}|\lesssim|\sqrt{h_a(b)}-\sqrt{W_a(b)}|\). All row masses are bounded above and below by fixed positive constants. For the lower bound use the hard targets, whose \(W\) mass is \(1-O(1/m)\), and the floor in the first two lines of (6). The upper bound uses \(M\lesssim W+h\). The replacements cost \(o(D_0)\) even after multiplying by \(d\), by the tiny-row argument of §2 with exponent \(40\).
 
 For the independent reference law write \[
  G_a(z)=\mathbb E_{\pi^{\otimes2}}\left[
@@ -104,30 +108,226 @@ For the independent reference law write \[
  \tag{7}
 \]
 
-\subsection{4. Verifying the inputs to the local word calculation}\label{aux3-verifying-the-inputs-to-the-local-word-calculation}
+\subsection*{4. Verifying the inputs to the local word calculation}\label{aux3-verifying-the-inputs-to-the-local-word-calculation}
 
-We give the details of the specialization to check the hypotheses of ER VI. All averages over sockets in ER V §§6--7 are now constant. No estimate for a fluctuating neighbour field is needed.
+We need three bounds on the centre masses, the row errors and the probability of an individual letter.
 
 \begin{itemize}
 \item
   In \textbf{every} pair of words, at most \(2k\) sites change at least one output on omission. At all other sites the output equals the centre pair. Consequently \[(1-2k/d)r^0_a\le r_a\quad\text{for every label }a,\] including mixed labels and the double wildcard. For hard labels we additionally have \(r_a\le r^0_a\). For a mixed label the incoming extra mass is \(O(m^{-2})\), since a change in its wildcard coordinate is necessary and the expected fraction of changes in one copy is \(O(m^{-2})\).
 \item
-  In ER V (20)--(22) we have \(S_v=m\sum\delta_b^2\lesssim(D_0+E)/L\), \(b_a^2=S_v+e_a\) and \(e_a^*=0\). The \(b_a\) are uniformly bounded since \(\max r_a=O(1/m)\) and the row masses are bounded. Use \(r^0_a\le2r_a\), \(e_a\le3\) and \(\mu^0_a\le2r^0_a+2\operatorname{cost}(r^0_a,\mu^0_a)\) from the scalar Hellinger inequality. They give \[\sum r^0_a e_a\le2E,\qquad \sum(\mu^0_a+r^0_a)e_a\le6E+6D_0.\] In particular the soft sum of \(r^0_a b_a^2\) is \(O(S_v/m+E)\). These imply all bulk estimates in (22). See \href{attachments/WEIGHTS.md}{the all-label estimate}.
+  By (3) we have \(S_v=m\sum\delta_b^2\lesssim(D_0+E)/L\), and set \(b_a^2=S_v+e_a\). The \(b_a\) are uniformly bounded since \(\max r_a=O(1/m)\) and the row masses are bounded. Use \(r^0_a\le2r_a\), \(e_a\le3\) and \(\mu^0_a\le2r^0_a+2\operatorname{cost}(r^0_a,\mu^0_a)\) from the scalar Hellinger inequality, with \(\operatorname{cost}(u,v)=u\log(u/v)-u+v\) and zero first term at \(u=0\). They give \[\sum r^0_a e_a\le2E,\qquad \sum(\mu^0_a+r^0_a)e_a\le6E+6D_0.\] In particular the soft sum of \(r^0_a b_a^2\) is \(O(S_v/m+E)\). See \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/regular/attachments/WEIGHTS.md}{the all-label estimate}.
 \item
-  On a hard source row with \(r_a\ge m^{-40}\), any slot giving \(a\) requires centre pair \(a\). The number of occurrences of a given input letter in either word exceeds \(C d/m\) with probability at most \(m^{-45}\) for a sufficiently large absolute \(C\), by a binomial tail divided by the one-word validity probability. Hence each input marginal of \(h_a\) is at most \((C d\, r^0_a/m+d m^{-45})/(d r_a)=O(1/m)\). On a soft source row, hard targets contribute at most \((1+\kappa)W\), and for each fixed hard letter only one further mixed target is possible, capped at \(P_*/m\). The tiny-row replacement also meets the required bound. Thus the hard-letter caps hold. For wildcard perturbations on soft rows the uncapped square-root differences have absolute sum \(O(\sqrt{e_a/m})\) by Cauchy; increased entries add at most \(C e_a/P_*\) by the activation bound. These are exactly the inputs of ER V (24)--(25); its proof by Hellinger contraction and the zero marginal sums applies directly.
-\item
-  With the hard--hard threshold fixed above \(\eta\), no hard--hard cell is flagged, since \(r_a\le r^0_a\) there. When the mixed-cell condition ER V (26) holds, no mixed cell is flagged either by the \(O(m^{-2})\) incoming bound. Otherwise count only hard--hard flags and use \(D_0\gtrsim_\theta L/m\) from the single large mixed centre cell. Thus \(N_v=0\) in (27) throughout. The regularity tests (28)--(29) apply, with \(R_v=r\). In particular ER VI (15) on hard rows follows immediately from \(r_a^0\le (1-2m/d)^{-1}r_a\). The two inequalities ER VI (18) follow deterministically from the one-copy wildcard marginal \((1+O(L/m))/(2m)\).
+  On a hard source row with \(r_a\ge m^{-40}\), any slot giving \(a\) requires centre pair \(a\). The number of occurrences of a given input letter in either word exceeds \(C d/m\) with probability at most \(m^{-45}\) for a sufficiently large absolute \(C\), by a binomial tail divided by the one-word validity probability. Hence each input marginal of \(h_a\) is at most \((C d\, r^0_a/m+d m^{-45})/(d r_a)=O(1/m)\). On a soft source row, hard targets contribute at most \((1+\kappa)W\), and for each fixed hard letter only one further mixed target is possible, capped at \(P_*/m\). The tiny-row replacement also meets the required bound. Thus the hard-letter caps hold. For wildcard perturbations on soft rows the uncapped square-root differences have absolute sum \(O(\sqrt{e_a/m})\) by Cauchy; increased entries add at most \(C e_a/P_*\) by the activation bound. 
 \end{itemize}
 
-\subsection{5. Local expansion and conclusion}\label{aux3-local-expansion-and-conclusion}
+\subsection*{5. The conditional product for identical sockets}\label{reg-local-word-proof}
 
-Apply the bulk, no-parent calculation of \href{../er/attachments/ER-PINS.md}{ER VI §§1--4} with every socket law identical. The conditioning state is exactly the centre pair; there are no activated letters and no boundary contributions. Its expansion of the conditional product is the \(G_a(z)\) above. Its linear cancellation is \(\sum_a\mu^0_a G'_a(0)=0\), by the empirical port law and the normalization of each \(g_a\). For regular rows the two marked factors use the squared norms of ER V (24)--(25) just checked. Further placements use the polylogarithmic hard-letter cap. The hard-row exceptions use (28) with no flag term. The mixed-cell branch uses the deterministic version of ER VI (18), so no exceptional-vertex term is required. In the order of choices given in ER VI §5, first fix the mixed threshold, then the small error for its soft-row calculation, then \(\kappa\) and the hard--hard threshold, and finally \(\eta\). We obtain \[
+Our goal is to prove the estimate
+\[
  \sum_a r^0_a\log G_a(1)\le D_0/8+o(\mathcal D).
  \tag{8}
-\] Shrink \(\eta\) so \(C\eta\le1/8\) in (7). Then \(0\le-3D_0/4-c_\kappa dE+o(\mathcal D)\) forces \(D_0=E=0\). By (3), \(D_1=0\) as well. Hence \(r=\mu\) and \(H=H^\circ\). As observed at the start of §3, feasibility for the original coupling now forces \(\nu=\pi^{\otimes2}\). This proves (1). \(\square\)
+\]
+Write \(\mathcal D=D_0+dE/2\),
+\(v_a=g_a-P^0_a\), \(b_a^2=m\|\delta\|_2^2+e_a\), and let
+\(\preceq\) allow fixed powers of \(1+L\) in addition to a constant.
+All estimates are uniform over the couplings under consideration.
+A superscript in parentheses denotes a one-coordinate marginal.
 
-\textbf{Verification scope.} The \href{attachments/CAPPED-CRITERION.md}{capped criterion} verifies the complementary test, replacement, normalization and first-variation identities on actual planted word couplings. The \href{attachments/POINTWISE.md}{pointwise criterion} also checks the summation, allowing separate error terms for the exceptional hard and soft rows. The two analytic inequalities (P) and (Q) there remain open in Lean.
+\paragraph{Row bounds.}
+The estimates in \S4 give
+\[
+ m\left(\sum_{t,u\in[k]}v_a(t,u)^2+
+  \sum_{i=1,2}\sum_{t\in[k]}v_a^{(i)}(t)^2\right)\lesssim L^{10} b_a^2 .
+\]
+Indeed \(W_a-P^0_a=J_{a\cdot}\delta\) entrywise. For a first marginal the zero row sums leave only the excluded entry
+\(\delta(t,a_2)\) if \(a_2\ne *\), and a correction \(O(|\delta(t,*)|/m)\).
+Using both zero sums bounds the normalization error by \(C\|\delta\|_2\).
+The squared Hellinger distance from normalized \(W_a\) to \(g_a\) is \(O(e_a)\)
+by the square-root estimate in \S3. It decreases on taking marginals, whose
+hard entries are \(O(L^{10}/m)\) by \S4. Factoring each difference into
+the sum and difference of square roots proves the display. For a wildcard
+marginal or cell containing a wildcard the absolute difference is at most
+\(C(b_a/\sqrt m+e_a/L^{10})\) by the cap estimate of \S4. In particular
+\(\|v_a\|_1\preceq\sqrt m\,b_a\) by Cauchy on the hard cells and subtraction
+from the marginal sums.
 
-\subsubsection{Consequence with Warning I}\label{aux3-consequence-with-warning-i}
+Fix \(\epsilon=10^{-6}\). Call a row regular if all compatible hard
+marginals of \(g_a\) are at least \((1-\epsilon)/m\) and all hard pairs have mass
+at most \(\epsilon/(1000m)\). These inequalities then hold on the whole
+segment \(g_a(z)=P^0_a+zv_a\). For hard source rows, normalized \(W_a\) loses
+at most one hard cell of mass \(\eta/m\) in each compatible marginal,
+apart from \(O(m^{-2})\) errors, and its hard cells are at most
+\((1+O(1/m))\eta/m\). Here we used \(r_b\le r_b^0\) for hard \(b\).
+The hard-source marginal cap \(O(1/m)\) and the squared Hellinger estimate
+therefore imply regularity for \(e_a\le c_*/m\), and at most \(Cm e_a\)
+compatible hard marginals below \(.9/m\) in any hard row. Take \(\eta,c_*\)
+sufficiently small.
 
-For each sufficiently large fixed \(k\) and integer \(d=(2k-1)\log k-1+O((\log k)/k)\), solve Warning I (1) in \([.4/(k-1),.6/(k-1)]\) and evaluate \(\Sigma\) in (2) there. In the uniform simple regular model, through all \(dn\) even, \(\Sigma>0\) gives \(k\)-colourability whp and \(\Sigma<0\) excludes it whp. Equality is impossible by the finite-difference argument of Warning I. Any solution of the stated fixed-point equation in this range works: two opposite signs would give contradictory limiting probabilities. See the \href{README.md}{main theorem} for the extension to all sufficiently large fixed degrees. No simultaneous growth of \(k\) and \(n\) is asserted.
+On a soft source row, hard targets have multipliers in \(1\pm\kappa\).
+The remaining mass is \(O(m^{-1/2}+L^{-10})\) by Cauchy and the cap.
+Hence for arbitrarily small fixed \(\gamma>0\), taking \(\kappa,\eta\)
+sufficiently small, compatible hard letters satisfy
+\[
+ mg_a^{(1)}(t)\ge1-\gamma-mr_{(t,*)},\qquad
+ mg_a^{(2)}(u)\ge1-\gamma-mr_{(*,u)},\qquad
+ mg_a(t,u)\le\gamma .
+\]
+If every mixed centre mass is at most \(\theta/m\), for fixed sufficiently
+small \(\theta\), all soft rows are regular by \S4. Otherwise
+\(D_0\ge c_\theta L/m\) by the entropy of the single offending cell.
+
+\paragraph{Expansion on regular rows.}
+For the centre pair \(a\) let \(s=s(a)\). First condition each hard coordinate
+to avoid its centre colour. It must supply all alternatives, an event of
+probability \(1-O(1/m)\). Each soft coordinate must miss at least two colours,
+an event of probability \(\Theta(m^{-2})\). The conditioning thus contributes
+a factor \(O(m^{2s})\).
+Write \(a^I\) for replacing the hard coordinates in \(I\) by wildcards.
+If precisely the coordinates in \(I\) have singleton input letters at
+a site, its weight after cancellation is
+\((l_{a^I}/l_a)g_{a^I}(z)(b)\) on the allowed input \(b\). By Boolean
+inversion the unrestricted weight is \(g_a(z)(b)\), and requiring the
+coordinates of a nonempty \(J\) to be singletons at this site contributes
+\[
+ zD_J(b)=z\sum_{I\subseteq J}(-1)^{|J|-|I|}
+                     (l_{a^I}/l_a)v_{a^I}(b).
+\]
+The constant parts cancel since \((l_{a^I}/l_a)P^0_{a^I}=P^0_a\) on
+allowed inputs. Expand the all-hit events by inclusion-exclusion and
+use \(\mathbf1_{\{M\ge2\}}=\sum_{\ell\ge2}(-1)^\ell(\ell-1)\binom M\ell\)
+for the number \(M\) of missing colours in a soft coordinate.
+
+Let \(S_1,S_2\) collect the missing and designated singleton letters
+in each coordinate. A singleton is prescribed at one site and excluded
+at every other site. Both coordinates can prescribe letters at the same
+site. Let \(h\) count distinct prescribed sites and \(r=|S_1|+|S_2|\),
+so \(r\ge2s+h\). At a prescribed site take the indicated cell of \(D_J\)
+or sum over the other allowed coordinate outside its excluded set.
+The remaining sites contribute \(U(z)^{d-h}\), where
+\(U(z)=\Pr_{g_a(z)}(b_i\notin S_i,\ i=1,2)\).
+
+Put \(b_{a,j}=\sum_{|I|=j}b_{a^I}\), summing only over hard coordinates,
+and \(B_a=b_a+b_{a,1}+m^{-1/2}b_{a,2}\). We claim
+\[
+ |G_a(1)-1-G'_a(0)|\lesssim
+ m^{1/10}\left[(\mathbf1_{\{s>0\}}+m^{-1})b_a^2+
+ m^{-1}b_aB_a+m^{-2}B_a^2\right].
+\]
+For \(1\le r\le128\), after removing at most two further differentiated
+sites the unmarked product is bounded by
+\[
+ e^{h+2}\exp[-d(1-U(z))]\lesssim m^{-2r+4\epsilon r}.
+\]
+Indeed \(m(1-U)\ge(1-\epsilon)r-\epsilon |S_1||S_2|/1000\).
+There are \(O(m^r)\) letter choices. Over uniform distinct choices within
+each coordinate, independent between coordinates, the root mean squares
+of \(mU'\), \(mD_J\) for a single prescription and \(mD_J\) for a shared one
+are respectively \(\preceq b_a,\ \preceq b_a+b_{a,1}\) and
+\(\preceq m^{-1/2}(b_a+b_{a,1}+b_{a,2})\). The first two bounds use
+the marginal sums with finitely many cell corrections. The third uses
+both free indices in the joint squared sum. Use Cauchy for two such
+factors and the hard marginal caps for all others. Each placement costs
+at most \(d\), cancelling its \(1/m\) up to a logarithm. With \(h=0\)
+differentiate twice, with \(h=1\) difference the remaining product once,
+and with \(h\ge2\) retain two prescribed factors. The remaining power is
+\(m^{2s-r+4\epsilon r}\), giving the claim since \(r\ge2s+h\) and
+the empty exclusion with no prescriptions is constant.
+
+For \(r>128\), \(\exp[-d(1-U)]\) equals the probability that a Poisson
+sample of mean \(d\) from \(g_a(z)\) misses both sets. For fixed sets,
+summing prescriptions and placements costs at most \(P^r\),
+\(P=C(1+L)^{12}\), apart from the two selected factors. Indeed for each
+first-coordinate singleton sum over possible partners at a shared site
+using the hard marginal cap, then treat the remaining second-coordinate
+singletons. This allows repeated sites for an upper bound. The
+inclusion coefficients and \(e^{h+2}\) fit this bound. For the selected
+factors use \(\|v_a\|_1\preceq\sqrt m\,b_a\) and its masked versions.
+Even with the placement costs, the choice of two factors and \(m^{2s}\),
+this costs at most \(m^{16}(b_a+b_{a,1}+b_{a,2})^2\).
+The counts \(M_i\) of missed compatible letters in the sample satisfy
+\(\Pr(M_i\ge u)\le(Cm^{-1+2\epsilon})^u\) by Poisson independence
+within each coordinate. Cauchy therefore bounds
+\(\mathbb E[(1+P)^{M_1+M_2}\mathbf1_{\{\max M_i>64\}}]\)
+by \(O(m^{-31})\), sufficient for the claim.
+
+\paragraph{Summation and first derivative.}
+Write \(w_a=r_a^0+\mu_a^0\). By \S4,
+\(\sum w_ab_a^2\lesssim\mathcal D\) and
+\(\sum_{s>0}r_a^0 b_a^2\lesssim\mathcal D/m\).
+For one replacement the preimages of a given masked label have total
+weight \(O(1/m)\), and for two replacements \(O(1)\). Comparing with
+\(\mu_a^0\asymp m^{-2}\) gives \(\sum w_a B_a^2\lesssim m\mathcal D\).
+The displayed remainder thus sums against \(r^0\) to \(o(\mathcal D)\)
+on regular rows by Cauchy.
+
+For every row direct differentiation at zero gives
+\[
+ |G'_a(0)|\lesssim (1+L)^6
+ \left(b_a/\sqrt m+b_{a,1}/m+b_{a,2}/m^3+e_a/L^{10}\right).
+\]
+To see this, at an unswitched hard coordinate the remaining sites
+supply all alternatives regardless of the input letter. In a soft
+coordinate the coefficient distinguishes a wildcard from a hard
+letter by \(O(1/m)\), since missing exactly two letters including
+a specified one has probability \(O(m^{-3})\) before division by
+\(\Theta(m^{-2})\). Subtract the constant by zero signed mass and use
+the wildcard bounds above. Each switched coordinate has coefficient
+\(O(m^{-2})\), independent of its specified alternative. Its input
+sum is over all hard alternatives, so subtraction from the total
+reduces it to finitely many marginal and cell corrections. Multiplying
+by \(d\) gives the displayed bound. On a hard pair only switched terms
+remain, giving \(O((1+L)^6/m)\).
+Consequently \(\sum w_a |G'_a(0)|^2=o(\mathcal D)\) by the preceding
+weighted bounds and bounded \(e_a\). Removing the centre conditioning
+gives \(\sum\mu_a^0 G'_a(0)=d\sum_a\mu_a\sum_b v_a(b)=0\).
+Cauchy and the Hellinger bound for \(D_0\) now yield
+\(\sum r_a^0G'_a(0)=o(\mathcal D)\).
+
+\paragraph{Exceptional rows.}
+Use actual singleton positions at \(z=1\), with nonnegative weights.
+After prescribing them, drop the remaining all-hit and uniqueness
+conditions while excluding the designated letters at other sites.
+The placement bound \(P^r\) applies again. On a hard pair at most
+\(Cm e_a\) marginals are below \(.9/m\). All other letters have
+Poisson missing probability at most \(Cm^{-1.8}\). The exponential
+moment of the two missing counts is thus at most
+\((1+P)^{Cm e_a}(1+O((1+L)^{24}m^{-.8}))\)
+by Cauchy, keeping the empty term equal to one. The outside factor
+is \(1+O(1/m)\). The exceptional hard rows have total mass
+\(O(mE)\), since \(e_a>c_*/m\) and \(r^0_a\le2r_a\). Their weighted
+logarithms and derivative corrections cost
+\(O(mE\log(2+L))=o(\mathcal D)\).
+
+Exceptional soft rows require \(D_0\ge c_\theta L/m\). Designate
+two missing colours per soft coordinate by a union bound and include
+all switching singletons. Now \(|S_1||S_2|\le2r\). The soft marginal
+bounds give an avoidance factor at most
+\[
+ (Cm^{-2+6\gamma})^r
+ \prod_{t\in S_1}m^{2m r_{(t,*)}}
+ \prod_{u\in S_2}m^{2m r_{(*,u)}} .
+\]
+Each sum of mixed masses is at most \((1/2+\gamma)/m\) by the one-copy
+wildcard frequency. By convexity the corresponding sum of powers is
+at most \(Cm^{1+2\gamma}\). Thus each additional letter costs at most
+\(CPm^{-1+8\gamma}=o(1)\). With \(2s\) mandatory letters and the outside
+factor \(O(m^{2s})\), the logarithm is bounded above by
+\(32\gamma L+O(\log(2+L))\). The total soft mass is \(O(1/m)\) and
+the derivative is bounded. Choose \(\theta\) first, then \(\gamma\)
+small enough that this costs at most \(D_0/8+o(\mathcal D)\), then
+\(\kappa,\eta,c_*\) as required above. Using
+\(\log G_a(1)\le G_a(1)-1\) on the regular rows and adding the
+derivative and exception bounds proves Warning~II (8).
+
+
+\subsection*{6. Conclusion}\label{aux3-local-expansion-and-conclusion}
+
+Substitute (8) into (7). Shrink \(\eta\) so \(C\eta\le1/8\) in (7). Then \(0\le-3D_0/4-c_\kappa dE+o(\mathcal D)\) forces \(D_0=E=0\). By (3), \(D_1=0\) as well. Hence \(r=\mu\) and \(H=H^\circ\). As observed at the start of §3, feasibility for the original coupling now forces \(\nu=\pi^{\otimes2}\). This proves (1). \(\square\)
+
+\textbf{Formal statements.} The \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/regular/attachments/CAPPED-CRITERION.md}{capped} and \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/regular/attachments/POINTWISE.md}{pointwise} criteria are intermediate implications. The main theorem and its separate formal proof are described in §4 of the main text.
+
+\subsubsection*{Consequence with Warning I}\label{aux3-consequence-with-warning-i}
+
+For each sufficiently large fixed \(k\) and integer \(d=(2k-1)\log k-1+O((\log k)/k)\), solve Warning I (1) in \([.4/(k-1),.6/(k-1)]\) and evaluate \(\Sigma\) in (2) there. In the uniform simple regular model, through all \(dn\) even, \(\Sigma>0\) gives \(k\)-colourability whp and \(\Sigma<0\) excludes it whp. Equality is impossible by the finite-difference argument of Warning I. The derivative estimate in §2 of the main text proves uniqueness in the indicated interval. See the \ifdefined\separatesupplement\href{regular.pdf}{main theorem}\else\hyperref[the-limiting-integer-rule]{main theorem}\fi{} for the extension to all sufficiently large fixed degrees. No simultaneous growth of \(k\) and \(n\) is asserted.
+

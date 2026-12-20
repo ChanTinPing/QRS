@@ -166,7 +166,7 @@ $$
 $$
 Shrink $\eta$ so $C\eta\le1/8$ in (7). Then $0\le-3D_0/4-c_\kappa dE+o(\mathcal D)$ forces $D_0=E=0$. By (3), $D_1=0$ as well. Hence $r=\mu$ and $H=H^\circ$. As observed at the start of §3, feasibility for the original coupling now forces $\nu=\pi^{\otimes2}$. This proves (1). $\square$
 
-**Verification scope.** The [capped criterion](CAPPED-CRITERION.md) verifies the complementary test, replacement, normalization and first-variation identities on actual planted word couplings. The [pointwise criterion](POINTWISE.md) also checks the summation, allowing separate error terms for the exceptional hard and soft rows. The two analytic inequalities (P) and (Q) there remain open in Lean.
+**Verification scope.** The [capped criterion](CAPPED-CRITERION.md) verifies the complementary test, replacement, normalization and first-variation identities on actual planted word couplings. The [pointwise criterion](POINTWISE.md) also checks the summation, allowing separate error terms for the exceptional hard and soft rows. These intermediate implications have their own hypotheses. The [final Lean theorems](VERIFICATION.md#full-original-model-research-theorem) use a separate direct-pairing argument for the original graph model. The [proof in the paper](../regular.pdf#page=24) includes the calculation for identical sockets in Warning II §5.
 
 ### Consequence with Warning I
 

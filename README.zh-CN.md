@@ -50,11 +50,11 @@ $$
 ### 稀疏 Erdős–Rényi 随机图的可染色阈值
 
 - **问题**：在随机图 $G(n,d/n)$ 中，每对顶点独立地以概率 $d/n$ 连边。哪些固定的 $d$ 允许用 $k$ 种颜色给顶点染色，使相邻顶点颜色不同？
-- **我们的结果**：对每个充分大的固定 $k$，我们证明已有的变分上界恰好就是可染色阈值，并将其表示为一个可计算函数在指定区间内的唯一零点。对固定的 $d$，严格低于该值时，$k$-可染概率趋于 1，严格高于时趋于 0。
+- **我们的结果**：对每个充分大的固定 $k$，我们证明已有的变分上界恰好就是可染色阈值，并将其表示为小均值不动点分支上得分函数在指定区间内的唯一零点。对固定的 $d$，严格低于该值时，$k$-可染概率趋于 1，严格高于时趋于 0。
 - **关键技术**：为证明上界以下可染，我们在同一棵随机邻域树上比较两套局部染色消息。给定这棵树后，我们用两套消息之间的互信息控制二阶矩估计中的误差。哪怕留下极小的固定加法误差，也会在阈值附近留下缺口。
-- **相关工作**：[Carenini](https://arxiv.org/abs/2611.21665) 与 [Aronow、Lopatto](https://hexagonmath.org/2610.00608v1) 证明阈值对每个固定 $k\ge3$ 都存在，但没有确定其值。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=3) 给出了变分上界。
+- **相关工作**：[Carenini](https://arxiv.org/abs/2611.21665) 与 [Aronow、Lopatto](https://hexagonmath.org/2610.00608v1) 证明阈值对每个固定 $k\ge3$ 都存在，但没有确定其值。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=3) 给出了变分上界。 [Liu](https://hexagonmath.org/pdf/2612.02289v1#page=29) 给出了另一种变分刻画并证明了可计算性。
 
-[Exact Erdős–Rényi colourability thresholds for sufficiently large fixed numbers of colours（PDF）](papers/er/erdos-renyi.pdf) · [Lean 核验](papers/er/attachments/VERIFICATION.md)
+[The exact Erdős–Rényi colourability threshold from a single fixed-point branch（PDF）](papers/er/erdos-renyi.pdf) · [Lean 核验](papers/er/attachments/VERIFICATION.md)
 
 ### Zigzag 猜想与随机图色数的波动
 
@@ -70,9 +70,9 @@ $$
 - **问题**：从 $n$ 个带标号顶点、每点度数均为 $d$ 的简单图中均匀抽一张，最少需要几种颜色？
 - **我们的结果**：对每个充分大的固定 $d$，给出一个可计算的整数。当 $n$ 沿满足 $nd$ 为偶数的序列趋于无穷时，色数都以高概率等于这个整数。
 - **关键技术**：固定颜色数 $k$ 后，先找出已有上下界之间唯一可能未决的度数。根据邻居排除的颜色构造一个判据，并证明其值非零。若为负，已有结果排除 $k$-可染性。若为正，我们只保留剩余冲突构成森林的配置，使染色能逐棵树补全，再用二阶矩分析和小子图条件法证明这类配置以高概率存在。
-- **相关工作**：对每个充分大的颜色数，[Coja-Oghlan、Efthymiou 和 Hetterich](https://arxiv.org/pdf/1308.4287) 留下至多一个未决度数。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=2) 给出了不可染色的判据。
+- **相关工作**：对每个充分大的颜色数，[Coja-Oghlan、Efthymiou 和 Hetterich](https://arxiv.org/pdf/1308.4287) 留下至多一个未决度数。[Ayre、Coja-Oghlan 和 Greenhill](https://arxiv.org/pdf/1812.09691#page=2) 给出了不可染色的判据。 标量递推及相应的复杂度公式见 [Krzakala、Pagnani 和 Weigt](https://arxiv.org/pdf/cond-mat/0403725#page=9) 的空腔法分析。
 
-[The limiting chromatic number of random regular graphs（PDF）](papers/regular/regular.pdf) · [Lean 核验](papers/regular/attachments/VERIFICATION.md)
+[The chromatic number of random regular graphs at every sufficiently large fixed degree（PDF）](papers/regular/regular.pdf) · [Lean 核验](papers/regular/attachments/VERIFICATION.md)
 
 ### 随机删三角形过程与终图的结构
 
@@ -118,4 +118,4 @@ $$
 
 ## 人机协作
 
-[一维长程自旋玻璃论文](papers/spin-glass/README.md)署名 **CHAN TIN PING**，首页说明了 ChatGPT 和 Codex 在研究、形式化与写作中的贡献。其余八篇论文由 **ChatGPT 和 CHAN TIN PING** 共同署名。
+[一维长程自旋玻璃](papers/spin-glass/README.md)、[Erdős–Rényi 图染色](papers/er/README.md)和[随机正则图染色](papers/regular/README.md)三篇论文署名 **CHAN TIN PING**，各篇首页说明了 ChatGPT 和 Codex 在研究、形式化与写作中的贡献。其余六篇论文由 **ChatGPT 和 CHAN TIN PING** 共同署名。

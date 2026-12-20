@@ -1,6 +1,11 @@
-\section{ER IV. Removing the unbounded-degree obstruction in the central estimate}\label{aux4-er-iv.-removing-the-unbounded-degree-obstruction-in-the-central-estimate}
+\clearpage
+\phantomsection\hypertarget{proof4}{}
+\addcontentsline{toc}{section}{ER IV. Removing the unbounded-degree obstruction in the central estimate}
+\markright{\small\sffamily\color{linkink}ER IV / Exceptional degrees}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER IV. Removing the unbounded-degree obstruction in the central estimate}\label{aux4-er-iv.-removing-the-unbounded-degree-obstruction-in-the-central-estimate}
 
-We retain \href{attachments/ER-LOCAL.md}{ER II}, condition on the entire unmarked ordered Poisson tree, and take a joining with the prescribed single laws. This note is independent of the small-overlap cutoff. It removes the exceptional stars at \textbf{zero additive error} and supplies a quantitative entropy reserve on their boundary. The remaining bounded-degree star estimates are not asserted here.
+We retain \hyperlink{proof2}{ER II}, condition on the entire unmarked ordered Poisson tree, and take a joining with the prescribed single laws. This chapter is independent of the small-overlap cutoff. It removes the exceptional stars at \textbf{zero additive error} and supplies a quantitative entropy reserve on their boundary. The remaining bounded-degree star estimates are not asserted here.
 
 Write \(I_v=D(\nu_v\|\pi_v^{\otimes2})\) at a vertex and \(I_e=D(H_e\|\omega_e^{\otimes2})\) on an incident edge, with the conditional laws in ER II (4). They are mutual informations in this fixed tree. Port reversal identifies the values from the two ends. In particular \(I_e\le I_v\). Use \(m=k-1,L=\log m,d=2mL+O(L)\) in the range of ER I.
 
@@ -23,7 +28,7 @@ Write \(I_v=D(\nu_v\|\pi_v^{\otimes2})\) at a vertex and \(I_e=D(H_e\|\omega_e^{
 
 Consequently the remaining vertices can be partitioned into the outer boundary \(U\) and a bulk \(V\). Each \(u\in U\) is incident to just one edge into \(C\), no two vertices of \(U\) are adjacent, and every vertex of \(V\) has at most one neighbour in \(U\). In proving ER II (8) on the complement it suffices to pay the full internal edge charges there and \((1-m^{-1.1})I_e\) on each edge back to \(C\). Indeed sum (1) by mass transport on the ordered tree, sharing each finite component's sums uniformly over its vertices. Mass transport follows by counting paths and reversing them under the Poisson factorial identity, first at bounded length and then by monotone convergence. All the vertex and edge terms have finite means.
 
-\subsection{1. Building a finite shield}\label{aux4-building-a-finite-shield}
+\subsection*{1. Building a finite shield}\label{aux4-building-a-finite-shield}
 
 Call a degree bad when \(|D-d|>m/100\). Put \[
  b(v)=\mathbf1_{\{\rm bad\ degree\}}
@@ -50,7 +55,7 @@ One path property will be used repeatedly. Along any path \(v_0,\ldots,v_h\) end
  \tag{3}
 \] At a nonexceptional forward step the degree is good and all but at most one off-path incoming scalar lie in the regular band.
 
-\subsection{2. Entropy of a splitting error in one vertex}\label{aux4-entropy-of-a-splitting-error-in-one-vertex}
+\subsection*{2. Entropy of a splitting error in one vertex}\label{aux4-entropy-of-a-splitting-error-in-one-vertex}
 
 We use squared Hellinger distance \(h^2(P,Q)=\sum(\sqrt P-\sqrt Q)^2\le D(P\|Q)\). The following elementary tensorization allowance is enough. Let \(P\) be a product measure on \(j\le3mL\) positions, and \(Q=P(\cdot\mid E)\) with \(P(E)\ge m^{-6}\). Suppose every one- or two-position marginal has density \(1+O(1/m)\) against the corresponding product marginal, uniformly on the support. For arbitrary \(R\ll Q\), \[
  \sum_i h^2(R_i,Q_i)\le C L\, D(R\|Q).
@@ -66,9 +71,11 @@ Here is a proof. Set \(f_i=(R_i-Q_i)/(R_i+Q_i)\) pointwise with \(0/0=0\), \(V_i
 
 In the tree, fix an entering parent-edge state in one replica. If the output toward the parent is \(y\), the other inputs are independent with their given scalars, conditioned on having centre \(y\); the letter from the parent adds no further condition on them. For \(y\) hard, first condition each input to avoid \(y\), then ask that all other letters occur. At a good degree with at most three out-of-band scalars this event has probability \(1-O(1/m)\) even after prescribing two positions, by a union bound. For \(y=*\) the event of at least two missing colours has probability \(\Theta(m^{-2})\). Prescribing up to two positions changes the event probability relative to omitting those positions by a factor \(1+O(1/m)\): given at least two missing colours in the remaining inputs, a uniformly selected missing pair is symmetric, so it avoids the prescribed hard letters with probability \(1-O(1/m)\). These estimates also hold if no parent is given and the inputs are simply conditioned on validity (use a single symmetric missing colour). Consequently (4) applies to the two-replica product conditional law in every such vertex, including a root with no parent. This assertion requires no lower bound on the exceptional input probabilities.
 
-\subsection{3. Transmission through consecutive vertices}\label{aux4-transmission-through-consecutive-vertices}
+\subsection*{3. Transmission through consecutive vertices}\label{aux4-transmission-through-consecutive-vertices}
 
-Order a single incident state as \((x,y)\), with \(x\) coming from the preceding vertex and \(y\) sent back by the current vertex. The one-step kernel \(K\) in the reference law sends this to \((x',y')\) towards the next vertex in the same convention. Its second output \(y'\) has distribution depending only on \(y\). At a nonexceptional step: * The total variation distance of \(y'\) as \(y\) changes is \(O(1/m)\). Indeed §2 gives the one-position estimate, allowing for conditioning to avoid one forbidden letter of mass at most \(1/k\). * With \(y\) fixed, the variation in the full output law as \(x\) changes is \(O(1/m)\). Couple the other inputs identically. At hard \(y\), a change can matter only when \(y'\) is the unique occurrence of a colour specified by one of the two possible \(x\)'s. Its probability is at most \(C/m\) even without requiring uniqueness. At \(y=*\), removing \(y'\) leaves at least two missing letters. To cause a change, one of the specified \(x\)'s must be in a missing pair when just two letters are missing after this removal. The event of centre \(*\) of the original other inputs is colour symmetric, so that probability is \(O(1/m)\).
+Order a single incident state as \((x,y)\), with \(x\) coming from the preceding vertex and \(y\) sent back by the current vertex. The one-step kernel \(K\) in the reference law sends this to \((x',y')\) towards the next vertex in the same convention. Its second output \(y'\) has distribution depending only on \(y\). At a nonexceptional step the total variation distance of \(y'\) as \(y\) changes is \(O(1/m)\). Indeed §2 gives the one-position estimate, allowing for conditioning to avoid one forbidden letter of mass at most \(1/k\).
+
+With \(y\) fixed, the variation in the full output law as \(x\) changes is \(O(1/m)\). Couple the other inputs identically. At hard \(y\), a change can matter only when \(y'\) is the unique occurrence of a colour specified by one of the two possible \(x\)'s. Its probability is at most \(C/m\) even without requiring uniqueness. At \(y=*\), removing \(y'\) leaves at least two missing letters. To cause a change, one of the specified \(x\)'s must be in a missing pair when just two letters are missing after this removal. The event of centre \(*\) of the original other inputs is colour symmetric, so that probability is \(O(1/m)\).
 
 For a stochastic kernel \(K\) write \(\delta(K)\) for the maximum total variation distance between its rows on supported inputs. Along \(s\ge1\) consecutive nonexceptional steps, \[
  \delta(K_1\cdots K_s)\le (C/m)^{s-1}
@@ -85,9 +92,9 @@ At just one ordinary step, (5) by itself would be too wasteful. For arbitrary in
  h^2(PK^{\otimes2},QK^{\otimes2})
  \le C h^2(P_{yy},Q_{yy})+\frac C m h^2(P,Q).
  \tag{7}
-\] Keep the two second coordinates as extra outputs. Given them, the two-coordinate channel from the remaining letters has row variation \(O(1/m)\) by the second bullet and the product coupling. Decompose the joint squared Hellinger distance into the marginal squared Hellinger plus the conditional squared Hellingers weighted by the geometric means of the marginal masses. Apply the conditional contraction and then drop the extra outputs, proving (7).
+\] Keep the two second coordinates as extra outputs. Given them, the two-coordinate channel from the remaining letters has row variation \(O(1/m)\) by the fixed-\(y\) variation bound above and the product coupling. Decompose the joint squared Hellinger distance into the marginal squared Hellinger plus the conditional squared Hellingers weighted by the geometric means of the marginal masses. Apply the conditional contraction and then drop the extra outputs, proving (7).
 
-\subsection{4. Summing the splitting errors}\label{aux4-summing-the-splitting-errors}
+\subsection*{4. Summing the splitting errors}\label{aux4-summing-the-splitting-errors}
 
 Root a finite component \(A\) arbitrarily. At its root put \(J_v=I_v\), and elsewhere let \(J_v=I_v-I_{e_{\rm in}}\) for the edge entering from its parent. These are nonnegative and sum to the left side of (1). At a nonroot vertex, \(J_v\) is the conditional KL divergence of the two words, given the entering port pair, from the two independent reference words with these entering ports. At the root use the unconditional formula.
 
@@ -110,3 +117,4 @@ For \(h\ge3\) there are at most \((3mL)^h m^{(h+1)/1000}\) such paths from a fix
 \] Thus even with the \(2^h\) weights and the final factor \(C L\), their sum is at most \(m^{1.05}J_v\) for sufficiently large \(m\): the first term has power \(m^{1.02}\) times a power of \(L\) and the geometric ratio tends to zero. Including \(h=1,2\) bounds the total by \(m^{1.1}J_v\). Sum over \(v\) to prove (1). \(\square\)
 
 \textbf{What is left.} Outside \(C\), the vertex-specific fields are all in a constant-width band on scale \(1/m\) and the degrees are regular up to \(\pm m/100\), not exactly equal. A vertex in \(U\) can condition on its designated edge and subtract its full mutual information by the chain rule, retaining the \(m^{-1.1}I_e\) reserve of (1). In particular one must not simply discard an exceptional positive fraction or assume a uniform positive lower bound on every cavity letter probability throughout the Poisson tree.
+

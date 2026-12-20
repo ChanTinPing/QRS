@@ -1,10 +1,15 @@
-\section{ER II. The quenched warning exponent by finite trees and ordinary pairings}\label{aux2-er-ii.-the-quenched-warning-exponent-by-finite-trees-and-ordinary-pairings}
+\clearpage
+\phantomsection\hypertarget{proof2}{}
+\addcontentsline{toc}{section}{ER II. The quenched warning exponent by finite trees and ordinary pairings}
+\markright{\small\sffamily\color{linkink}ER II / Counting on a fixed tree}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER II. The quenched warning exponent by finite trees and ordinary pairings}\label{aux2-er-ii.-the-quenched-warning-exponent-by-finite-trees-and-ordinary-pairings}
 
 We obtain the exact first exponent and formulate the remaining low-overlap inequality. The other overlaps are handled separately. We do \textbf{not} assume a continuous scalar recursion can be imposed as an exact finite-graph constraint.
 
-Throughout \(m=k-1\), \(L=\log m\), \(k\) is sufficiently large and fixed, \(d=(2k-1)\log k-c\), \(0\le c\le2\). Use the small-mean law \(P_d\), update \(\beta\), vertex normalization \(Z\), edge normalization \(q\) and rate \(S=S(d)\) of \href{attachments/ER-OPTIMIZER.md}{ER I}. Put \(\vartheta_u(*)=u,\ \vartheta_u(i)=(1-u)/k\), and \(B(x,y)=1\) unless \(x=y\) is a hard colour, when \(B=0\). All logs are natural.
+Throughout \(m=k-1\), \(L=\log m\), \(k\) is sufficiently large and fixed, \(d=(2k-1)\log k-c\), \(0\le c\le2\). Use the small-mean law \(P_d\), update \(\beta\), vertex normalization \(Z\), edge normalization \(q\) and rate \(S=S(d)\) of \hyperlink{proof1}{ER I}. Put \(\vartheta_u(*)=u,\ \vartheta_u(i)=(1-u)/k\), and \(B(x,y)=1\) unless \(x=y\) is a hard colour, when \(B=0\). All logs are natural.
 
-\subsection{1. Reference process}\label{aux2-reference-process}
+\subsection*{1. Reference process}\label{aux2-reference-process}
 
 Take an ordered Poisson Galton--Watson tree. Its root has \(D\sim\mathrm{Po}(d)\) ordered sockets. At a vertex reached across a socket there are \(1+\mathrm{Po}(d)\) sockets with the back socket uniformly located, independently; the others have independent descendant trees. Thus the two sides of a directed edge under the socket-biased law are independent such cavity trees, each including the position of its back socket. The expectation of a directed-edge function is the expected sum over all root sockets divided by \(d\), by \(j\Pr(D=j)=d\Pr(D=j-1)\).
 
@@ -19,7 +24,7 @@ Conditional on the whole unmarked tree \(T\), let \(\pi_T\) at a root \(v\) be t
  \tag{1}
 \] Indeed excluding the socket gives the first factor conditionally on validity of the smaller list, and adding the input uses ER I (5). This port law agrees under reversal. Hence there is a consistent conditional Markov law on the whole tree: draw the root word, then independently the neighbouring words given the required reversed port, and continue. Zero-mass states are never required. Its conditional probability on a finite connected set is the product of star probabilities divided by those of the internal ports, on compatible states. This proves rerooting consistency and conditional independence across a cut given the port and unmarked tree. Call the resulting law \(Q\). It is invariant under colour permutations.
 
-\subsection{2. Two local entropy quantities}\label{aux2-two-local-entropy-quantities}
+\subsection*{2. Two local entropy quantities}\label{aux2-two-local-entropy-quantities}
 
 Let \(T_t\) contain the root degree and all incoming \textbf{unmarked} half-tree histories of depth \(t\). Depth zero is empty; depth \(t+1\) consists of a degree, a back-socket position, and the ordered depth-\(t\) histories of the other incoming branches. Let \(U_t,V_t\) be the two depth-\(t\) histories at an oriented edge. At a root socket its outgoing history is computable from \(T_t\). The same definitions apply to multigraphs by nonbacktracking unfolding.
 
@@ -42,11 +47,16 @@ For a consistent law \(\mathcal N\) with this unmarked tree marginal, recording 
  \tag{4}
 \] This is the conditional mutual information identity. In particular one cannot just take the divergence of a single averaged port table here.
 
-Moreover \(A_t\) is \textbf{nonincreasing} in \(t\). The \href{attachments/ENTROPY.md}{finite proof} uses an explicit reversal on pointed outcomes. It allows arbitrary dependence of the words across the replicas. Reveal the last layer of each incoming half-tree independently given \(T_t\). The vertex entropy drop is the information about all new layers given \(T_t\), at least the sum of the separate informations by conditional independence. In each summand retain just the corresponding port in place of the entire word. The old conditioning consists exactly of the old incoming history and the \emph{one-step-longer} outgoing history, since the back position is recorded. The edge entropy drop is the information about the two new layers given both old sides, at most the sum of the two informations each also conditioned on the other new layer, by independence of the sides. Socket averaging and reversal prove the claim. This monotonicity concerns the uncentred (2), \textbf{not} automatically the difference of the pair and two single expressions.
+Moreover \(A_t\) is \textbf{nonincreasing} in \(t\). The \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/ENTROPY.md}{finite proof} uses an explicit reversal on pointed outcomes. It allows arbitrary dependence of the words across the replicas. Reveal the last layer of each incoming half-tree independently given \(T_t\). The vertex entropy drop is the information about all new layers given \(T_t\), at least the sum of the separate informations by conditional independence. In each summand retain just the corresponding port in place of the entire word. The old conditioning consists exactly of the old incoming history and the \emph{one-step-longer} outgoing history, since the back position is recorded. The edge entropy drop is the information about the two new layers given both old sides, at most the sum of the two informations each also conditioned on the other new layer, by independence of the sides. Indeed, let \(A,B\) denote the two new layers, \(C\) the old sides and \(P\) the port. Since \(I(A;B\mid C)=0\), the chain rule gives
+\[
+ I(P;A\mid B,C)+I(P;B\mid A,C)-I(P;A,B\mid C)
+ =I(A;B\mid P,C)\ge0 .
+\]
+Socket averaging and reversal prove the claim. This monotonicity concerns the uncentred (2), \textbf{not} automatically the difference of the pair and two single expressions.
 
-\subsection{3. Exact counting and an upper bound for every pair limit}\label{aux2-exact-counting-and-an-upper-bound-for-every-pair-limit}
+\subsection*{3. Exact counting and an upper bound for every pair limit}\label{aux2-exact-counting-and-an-upper-bound-for-every-pair-limit}
 
-For a finite bound with explicit polynomial losses, see \href{attachments/TYPES.md}{Counting by replacing one label}.
+For a finite bound with explicit polynomial losses, see \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/TYPES.md}{Counting by replacing one label}.
 
 Use an ordered-socket configuration model on \(n\) vertices with prescribed degree frequencies \(f^{(n)}\) tending to \(\mathrm{Po}(d)\) with convergence of the first moment, and even total \(N\). The degrees may be assigned to labelled vertices in any fixed way. A vertex records \(T_t\) and its word(s), and hence also all outgoing histories at depth \(t\). A socket records both histories and both letters. The sole intervertex constraint is reversal of this socket record: the recursive histories then agree with the actual nonbacktracking unfolding by induction on depth. There is \textbf{no multiplicity of history assignments}.
 
@@ -62,7 +72,7 @@ At a Poisson tree limit the unmarked entropy cancels exactly: \[
 
 Here are details for using (5) as an upper bound with unbounded degrees. At fixed \(t\) truncate every positive-depth half-history rooted at degree \(>K\) to a special symbol; for a vertex of such degree keep the degree and its list of incoming truncated histories and letter(s). Its outgoing history is the special symbol at positive depth. The choices at these vertices are bounded by \(\exp(C_{K,t}\sum_{j>K} j n_j)\) where \(C_{K,t}\le C_{k,t}(K+1)^{t+1}\) by recursion on the finite alphabet size. The socket record alphabet remains fixed, so its factorial bound is unchanged. First let \(n\to\infty\) and then \(K\to\infty\): the limiting Poisson tail makes the allowance vanish. The unmarked entropies at fixed \(t\) are finite by (6), so the truncated entropies converge as well. Consequently the upper exponential rate of the number of assignments or pairs with any prescribed local limit is at most \(A_t\) for every \(t\), hence at most \(A_\infty\). For restrictions with several possible limits, extract one common maximizing subsequence by binning a slowly growing list of bounded local frequencies with shrinking mesh. The number of bins can be made \(\exp(o(n))\); tightness follows from the specified unmarked local limit and finite alphabets of decorations on each finite tree. Apply the fixed-\(t,K\) bounds within this subsequence. Extra restrictions not recorded in the histograms are permitted.
 
-\subsection{4. Attaining the planted single law}\label{aux2-attaining-the-planted-single-law}
+\subsection*{4. Attaining the planted single law}\label{aux2-attaining-the-planted-single-law}
 
 First replace \(\mathrm{Po}(d)\) by its truncation conditioned on \(D\le K\) for \(K\) large at fixed \(k,d\). The excess distribution is \(\mathrm{Po}(d)\) conditioned on being at most \(K-1\). Use this \textbf{excess} law for the scalar recursion only, and the original truncated degree law at the root. The small-mean invariant ball and contraction of ER I persist for sufficiently large \(K\): uniformly in the input law the mean error is bounded by the discarded probability, and the coupling estimate before the Poisson average in (15) is bounded by \(6mj(1-(1-1/m)/k)^{j-1}/k\) at positive length \(j\). Thus the fixed laws converge in \(W_1\) and the rooted processes converge locally to \(Q\). For the latter assertion first approximate the scalar fields by a common finite depth using the uniform geometric error in mean, and then pass to \(K\to\infty\) at that depth. On any bounded rooted exploration apply the conditional star and port formulas from §1, cutting off positive denominators away from zero; discarded small-mass ports have correspondingly small probability under the conditional law. The degrees in bounded-radius explorations are tight by the bounded moments. The single rates converge by the linear integrable bounds in (3).
 
@@ -81,7 +91,7 @@ Taking a slow diagonal in \(K,t\), rational accuracy, number of tested local pat
  \frac{n!}{\prod n_j!}\frac{N!}{n^N\prod(j!)^{n_j}},
 \] whose log rate tends to zero by the Poisson formula and moment convergence. Hence a subexponential success estimate in this model suffices for the ordinary sparse random graph. Degrees may equivalently be assigned by uniform permutation of this histogram.
 
-\subsection{5. Precise remaining central inequality}\label{aux2-precise-remaining-central-inequality}
+\subsection*{5. The information inequality proved in ER IV--VI}\label{aux2-precise-remaining-central-inequality}
 
 The desired statement at some fixed sufficiently small \(\eta>0\), for all sufficiently large \(k\), is \[
  \boxed{\quad
@@ -91,4 +101,5 @@ The desired statement at some fixed sufficiently small \(\eta>0\), for all suffi
  \quad} \tag{8}
 \] Here \(C_1,C_2\) are the two root centres, \(\mathcal N\) ranges over joint marked tree limits with the prescribed single laws \(Q\), and \(\mathcal F\) is (4). The overlap is \textbf{averaged over the tree}, not conditioned on a particular degree or history. Only actual joint local limits are needed. The independent coupling given the unmarked tree attains equality. By §3 this inequality, if established, gives the second-moment exponential rate bound \(2S\) in the low region, with no Gaussian or lattice-prefactor requirement.
 
-Separate pruning concerns the complementary region. In contrast to the regular model, it suffices here to obtain an approximate colouring with \(o(n)\) conflicts with probability \(\exp(-o(n))\): bounded differences gives vanishing conflict density, and \href{attachments/WINDOW-TRANSFER.md}{South, Window Transfer, §5} transfers this to colourability at every strictly smaller density. Formula (8), not the one-sided result in ER I or the mere appearance of the Gibbs recursion, is the central outstanding step of this approach.
+ER III handles the complementary region. ER IV--VI prove (8) by controlling the information shared by two warnings after conditioning on the tree. Section 3 of the main text then transfers approximate colourability with probability \(\exp(-o(n))\) to colourability with high probability at every strictly smaller density.
+

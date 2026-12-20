@@ -1,14 +1,41 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt]{article}
 \usepackage{qrs-paper}
 \usepackage{longtable,booktabs,array,calc}
 \usepackage{fancyvrb,xurl,mathrsfs}
+\usepackage{tikz}
 \providecommand{\passthrough}[1]{#1}
 \DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \allowdisplaybreaks[2]
-\title{Exact Erdős–Rényi colourability thresholds for sufficiently large fixed numbers of colours}\author{ChatGPT and CHAN TIN PING\thanks{Project AI contributions: ChatGPT and Codex (OpenAI) assisted with exploring mathematical arguments, developing proofs, implementing computational checks and Lean formalizations, and drafting and revising the manuscripts.}}\date{}
+\definecolor{accent}{RGB}{8,100,100}
+\definecolor{light}{RGB}{230,244,243}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries #1}\enspace}
+\newcommand{\diagram}[2]{\par\smallskip\noindent{\small\textbf{Figure #1.} #2\par}\smallskip}
+\newcommand{\kicker}[1]{\par\noindent{\sffamily\small\bfseries\color{accent}#1}\par}
+\newcommand{\partlink}[2]{\hyperlink{proof#1}{#2}}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={The exact Erdős–Rényi colourability threshold from a single fixed-point branch},pdfauthor={CHAN TIN PING},bookmarksopen=true,bookmarksnumbered=true}
+\title{The exact Erdős--Rényi colourability threshold\\from a single fixed-point branch}
+\author{CHAN TIN PING\thanks{CHAN TIN PING initiated the project. ChatGPT and Codex (OpenAI) developed the mathematical arguments and proofs, carried out computational checks, formalized results in Lean~4, and wrote and revised the manuscript.}}
+\date{}
 \begin{document}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\@title\par}\vskip .75em
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \end{center}\par}
+\makeatother
 \maketitle
-\begin{abstract}\input{abstract.tex}\end{abstract}
+\input{abstract.tex}
 \input{manuscript-body.tex}
+\input{proof-source/appendix-01.tex}
+\input{proof-source/appendix-02.tex}
+\input{proof-source/appendix-03.tex}
+\input{proof-source/appendix-04.tex}
+\input{proof-source/appendix-05.tex}
+\input{proof-source/appendix-06.tex}
+\input{proof-source/appendix-07.tex}
+\input{proof-source/appendix-08.tex}
 \end{document}

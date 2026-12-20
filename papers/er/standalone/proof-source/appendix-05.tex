@@ -1,10 +1,15 @@
-\section{ER V. The low-overlap budget, with the full unmarked tree retained}\label{aux5-er-v.-the-low-overlap-budget-with-the-full-unmarked-tree-retained}
+\clearpage
+\phantomsection\hypertarget{proof5}{}
+\addcontentsline{toc}{section}{ER V. The low-overlap budget, with the full unmarked tree retained}
+\markright{\small\sffamily\color{linkink}ER V / Conditional information}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER V. The low-overlap budget, with the full unmarked tree retained}\label{aux5-er-v.-the-low-overlap-budget-with-the-full-unmarked-tree-retained}
 
-In the setting of \href{attachments/ER-LOCAL.md}{ER II} and \href{attachments/ER-CORES.md}{ER IV}, we prove the global estimates needed for the low-overlap inequality, leaving local word expansions to ER VI. The tests are refinements of \href{../regular/attachments/WARNING-LOW.md}{Warning II}. In particular the entries below are conditional on the \textbf{entire} unmarked tree, not just on a vertex degree. All constants in \(\lesssim\) are independent of \(m\); \(\preceq\) permits an additional fixed power of \(1+L\), \(L=\log m\). Both permit dependence on fixed small parameters once chosen.
+In the setting of \hyperlink{proof2}{ER II} and \hyperlink{proof4}{ER IV}, we prove the global estimates needed for the low-overlap inequality, leaving local word expansions to ER VI. The proof below keeps the variation between sockets. With identical sockets its finite tests also apply to the regular model. In particular the entries below are conditional on the \textbf{entire} unmarked tree, not just on a vertex degree. All constants in \(\lesssim\) are independent of \(m\); \(\preceq\) permits an additional fixed power of \(1+L\), \(L=\log m\). Both permit dependence on fixed small parameters once chosen.
 
-\subsection{1. The integral convention and prices}\label{aux5-the-integral-convention-and-prices}
+\subsection*{1. The integral convention and prices}\label{aux5-the-integral-convention-and-prices}
 
-Write \(\int_V f\) for the expectation of a function at a random root, with the indicator that the root lies in the bulk \(V\) of ER IV; similarly for the boundary \(U\). An integral over edges counts each such edge once, i.e.~half the expected sum over root incidences with the symmetric integrand. For oriented integrands use the expected sum at the specified endpoint; these conventions agree by reversal. The scalar \(u_{v\to w}\) belongs to \([.4/m,.6/m]\) on every edge touching \(V\cup U\); their degrees are \(2mL+O(m)\). A bulk vertex touches at most one boundary vertex; a boundary vertex touches exactly one core vertex and otherwise only bulk vertices. Call edges \(VV,VU\) internal for this note. Assume \[
+Write \(\int_V f\) for the expectation of a function at a random root, with the indicator that the root lies in the bulk \(V\) of ER IV; similarly for the boundary \(U\). An integral over edges counts each such edge once, i.e.~half the expected sum over root incidences with the symmetric integrand. For oriented integrands use the expected sum at the specified endpoint; these conventions agree by reversal. The scalar \(u_{v\to w}\) belongs to \([.4/m,.6/m]\) on every edge touching \(V\cup U\); their degrees are \(2mL+O(m)\). A bulk vertex touches at most one boundary vertex; a boundary vertex touches exactly one core vertex and otherwise only bulk vertices. Call edges \(VV,VU\) internal for this chapter. Assume \[
  \mathcal F\ge0,\qquad
  \max_{a\ {\rm hard}}\mathbb E r^0_a\le\eta/m .
  \tag{1}
@@ -39,7 +44,7 @@ At incidence \(i=(v,w)\) let \(a\) denote the output pair from \(v\), \(b\) the 
  \tag{5}
 \]
 
-\subsection{2. Measuring port changes after subtracting the exceptional input}\label{aux5-measuring-port-changes-after-subtracting-the-exceptional-input}
+\subsection*{2. Measuring port changes after subtracting the exceptional input}\label{aux5-measuring-port-changes-after-subtracting-the-exceptional-input}
 
 By decreasing scalar divergence per squared deviation, with reference masses of order \(m^{-2}\) and actual masses at most \(C/m\), \[
  \|\delta_i\|_2^2\lesssim D_i/(mL),\qquad
@@ -66,7 +71,7 @@ For the contribution of \(P^*-P\) to the expectations of the \(Z_{i,a}\), condit
 
 For \(\nu_v-P^*\) use the following Gram observation. For nonnegative measure \(R\), the matrix \(\int ZZ^\top\,dR\) has operator norm at most \(\max_{i,a}\int |Z_{i,a}|\,2(J_1+J_2)\,dR\), by absolute row sums. Clipping \(J_1,J_2\) at ten costs \(o(m^{-5})\) under either measure by the factorial estimates. Thus under either measure the norm is \(O(m^{-2})\), and \(O(m^{-3})\) on the hard block since a change to or from that cell requires a specified hard centre and change. Under \(P^*\) the \textbf{full} bound improves to \(O(m^{-3})\) as well: condition on the distinguished input pair; besides a change in one replica a specified centre or output in the other is required, of probability \(O(1/m)\) independently. On \(\nu_v/P^*\le\sqrt m\) the squared norm of the expectation difference is therefore \(O(m^{-5/2}K_v)\) by factoring the square-root difference and using the Gram bound for the sum of the laws. On the complementary set both masses total \(O(K_v/L)\) by the scalar entropy integrand; ordinary Cauchy with the unrestricted Gram bound gives \(O(K_v/(m^2 L))\). For the hard block the unrestricted Hellinger argument suffices. This proves (8).
 
-\subsection{3. Closing the auxiliary estimate}\label{aux5-closing-the-auxiliary-estimate}
+\subsection*{3. Closing the auxiliary estimate}\label{aux5-closing-the-auxiliary-estimate}
 
 On an internal edge use \(i\) at a bulk endpoint. The entropy identity and a bound are \[
  \begin{split}
@@ -103,14 +108,14 @@ For the pairings in (9) use (6), (10), first with the ordinary quadratic bound o
  \end{array}\tag{12}
 \] In particular the sum in the lower left restricted to \(i\) going to \(U\) is \(\preceq m^{-.9}\mathcal D\) since there is at most one such incidence per \(v\).
 
-\subsection{4. Averaging a tree-dependent field without imposing pointwise low overlap}\label{aux5-averaging-a-tree-dependent-field-without-imposing-pointwise-low-overlap}
+\subsection*{4. Averaging a tree-dependent field without imposing pointwise low overlap}\label{aux5-averaging-a-tree-dependent-field-without-imposing-pointwise-low-overlap}
 
 For two finite-dimensional vector fields \(f,g\) of the \textbf{whole unmarked ordered tree} rooted at a vertex, square-integrable and supported on degrees \(\le2d\), we have \[
  \left|\mathbb E\sum_{w\sim v}\langle f(T_v),g(T_w)\rangle
       -d\langle\mathbb E f,\mathbb E g\rangle\right|
    \le C\sqrt d\,\|f\|_{L^2}\|g\|_{L^2}.
  \tag{13}
-\] See \href{attachments/REVEALS.md}{Alternating reveals across one edge} for a direct proof, with \(C=2\sqrt2+3\) for \(d\ge1\). Reveal one extra layer of the two half-trees in turn. At each reveal the change on the opposite side is a single-branch increment. At the root these increments are orthogonal across sockets and rounds, so summing them costs no degree factor. This proves (13) independently of any graph event under the planted law. In particular conditional distributions in a joint local limit define such fields: re-rooting the conditional laws is consistent almost surely by disintegration of the directed-edge reversal identity.
+\] See \hyperlink{proof7}{Alternating reveals across one edge} for a direct proof, with \(C=2\sqrt2+3\) for \(d\ge1\). Reveal one extra layer of the two half-trees in turn. At each reveal the change on the opposite side is a single-branch increment. At the root these increments are orthogonal across sockets and rounds, so summing them costs no degree factor. This proves (13) independently of any graph event under the planted law. In particular conditional distributions in a joint local limit define such fields: re-rooting the conditional laws is consistent almost surely by disintegration of the directed-edge reversal identity.
 
 We claim \[
  \int_{VV,VU}\langle\delta_i,J_i\delta_{i'}\rangle
@@ -122,7 +127,7 @@ For \(VU\) first discard the error in (10) and replace the bulk hard block by it
  \langle\delta^0,z\rangle\le\epsilon D_0+C_\epsilon m^{-2}\|z\|^2 .
 \] This follows by the exponential test \(z/\epsilon\) and the reference cell masses. There is at most one charge at each bulk vertex; (12) makes the second term \(o(\mathcal D)\). Send \(\epsilon\) to zero. This proves (14).
 
-\subsection{5. The test and its global budget}\label{aux5-the-test-and-its-global-budget}
+\subsection*{5. The test and its global budget}\label{aux5-the-test-and-its-global-budget}
 
 Choose a fixed small \(\kappa>0\) and put \(f_\rho(x)=1+\rho(x-1)/(x+1)\), with \(\rho=\kappa\) or \(\lambda\). At each internal incidence write \(x=h/W\) on positive \(W\); \((a,b)\) will always indicate the row and target at that incidence. Define \(M_{i,a}(b)\) by its multiplier on \(W\): \[
  \begin{array}{c|c}
@@ -136,7 +141,7 @@ Choose a fixed small \(\kappa>0\) and put \(f_\rho(x)=1+\rho(x-1)/(x+1)\), with 
  \end{array} \tag{15}
 \] Set \(M=0\) on zero \(W\). A row of zero actual mass may always be set to \(W\). In the soft--soft case on positive rows, cap either entry \(M\) at \(P_*/m\), \(P_*=L^{10}\), increasing its opposite entry to keep their product fixed. This is possible: the original product is \(J_i(a,b)H_i(a,b)\le C/m^2\) since either single-copy port state has such a probability bound. Thus at most one cap is needed. Finally on any \(VV\) row with \(r_i(a)<m^{-40}\) replace its test by \(M=W\). Put \(M^+_{i,a}=\sum_b M_{i,a}(b)\) and \(g_{i,a}=M_{i,a}/M^+_{i,a}\). All row masses are bounded above and below by positive constants. On the first line the \(\kappa W/2\) part on hard targets suffices; on soft rows use the hard-target part. On \(VU\) use the bounded factors relative to \(W\) or to \(h\). The upper bound follows from \(M\lesssim W+h\) also after the cap, as checked next.
 
-At an edge the two values of \(x\) agree by (3). The two multipliers have product at least \(x\) and their sum is at most \[
+At an edge the two values of \(x\) agree by (3). Before the tiny-row replacements, on compatible cells with both row masses positive, the two multipliers have product at least \(x\) and their sum is at most \[
  1+x-c\rho(\sqrt x-1)^2 ,
  \tag{16}
 \] where \(\rho=\kappa\) for \(VV\) and \(\lambda\) otherwise. For the complementary pair this follows from \(1+x-f_\rho(x)-x/f_\rho(x)=\rho(x-1)^2[1-\rho/(x+1)]/[(x+1)f_\rho(x)]\). For the two symmetric choices use arithmetic versus geometric means. For the cap, activation implies \(x\ge c P_*^2\) as \(W\le C/m\). The increased opposite entry equals \(J H m/P_*\), at most \(C h_{\rm opposite}/P_*\) by \(r_{\rm opposite}\le C/m\). Therefore the sum of multipliers is at most \(2\sqrt x+C x/P_*\), giving (16) as well. In particular entrywise \[
@@ -151,20 +156,20 @@ At a bulk vertex condition the product star law on the centre pair; at a boundar
                     \ \middle|\ p\right].
  \tag{18}
 \] The Gibbs inequality, (1), and ER IV (1) give \[
- 0\le -A-\tau B+
+ 0\le\mathcal F\le -A-\tau B+
       \int_{V\cup U}\sum_{i\ {\rm internal},a} r_i(a)\log M^+_{i,a}
        +\int_{V\cup U}\sum_p\sigma_v(p)\log G_{v,p}
        +o(A).
-\] Indeed the unnormalized log test \(\log(M/P^0)\) summed over both ends has expectation at least \(I_e\) by (3) and the product rule in (15). The conditioning costs \(A\) on \(V\) and \(B\) on \(U\), of which only \((1-\tau)B\) is needed for the core edges after ER IV. Use \(\log z\le z-1\), then (16) weighted by \(r_i W_i\) and summed over the two ends. The mass contribution is bounded by (14) minus \(c_\kappa E+c\lambda F\). We obtain \[
- 0\le -(1-C\eta)A-\tau B-c_\kappa E-c\lambda F
+\] Indeed the unnormalized log test \(\log(M/P^0)\) summed over both ends has expectation at least \(I_e\) by (3) and the product rule in (15) before replacement. The integrated loss after replacement is \(o(A)\) by (9), as above. The conditioning costs \(A\) on \(V\) and \(B\) on \(U\), of which only \((1-\tau)B\) is needed for the core edges after ER IV. Use \(\log z\le z-1\), then (16) weighted by \(r_i W_i\) and summed over the two ends. The mass contribution is bounded by (14) minus \(c_\kappa E+c\lambda F\). We obtain \[
+ 0\le\mathcal F\le -(1-C\eta)A-\tau B-c_\kappa E-c\lambda F
           +\int_{V\cup U}\sum_p \sigma_v(p)\log G_{v,p}
           +o(\mathcal D).
  \tag{19}
 \] The coefficient \(C\) of \(\eta\) is absolute. The \(VU\) orientation in (15) makes the interior tests at a boundary vertex very close to \(W\) at the price of the smaller gain \(\lambda F\).
 
-\subsection{6. Aggregated sizes needed for the word expansions}\label{aux5-aggregated-sizes-needed-for-the-word-expansions}
+\subsection*{6. Aggregated sizes needed for the word expansions}\label{aux5-aggregated-sizes-needed-for-the-word-expansions}
 
-In the rest of this note let \(j_v\) be the number of internal sockets, so \(j_v=2mL+O(m)\). An overline denotes their uniform average, inserting zeros when a subcollection is specified. Define \[
+In the rest of this chapter let \(j_v\) be the number of internal sockets, so \(j_v=2mL+O(m)\). An overline denotes their uniform average, inserting zeros when a subcollection is specified. Define \[
  S_v=m\left(\overline{\|\delta_{i'}\|}\right)^2.
 \] Do not confuse this local squared size with the exponent \(S(d)\). By (12), using the single possible boundary neighbour separately on \(V\), \[
  \int_V S_v\preceq m^{.1}\mathcal D,\qquad
@@ -197,7 +202,7 @@ At \(U\) write \(p=(x,y)\) with \(x\) the output pair toward the core. Its distr
  \tag{23}
 \] The same estimate holds if \(\rho\) is replaced by any subprobability with all entries bounded by \(C/m^2\). Indeed \(\rho_a\lesssim\mu^0_a\) except for cells charged by the divergence of \(\rho\) from its product reference, at most the core-edge \(I_e\). Compare \(\mu^0\) to each internal \(r_i\) as for (22), with \(D_0\le I_v\). The integrated average error with these weights is at most \(C(F/d+B+K)\); multiply by \(\lambda^2\) and apply (20).
 
-\subsection{7. Row norms and the list of exceptions}\label{aux5-row-norms-and-the-list-of-exceptions}
+\subsection*{7. Row norms and the list of exceptions}\label{aux5-row-norms-and-the-list-of-exceptions}
 
 Let \(v_{i,a}=g_{i,a}-P^0_{i,a}\); superscripts \((1),(2)\) indicate signed one-coordinate marginals. For each fixed row \(a\), \[
  m\Big[
@@ -249,3 +254,4 @@ For a soft row at \(V\), \(M\) at hard targets differs from \(W\) by at most the
 \] by the scalar divergence comparison for the mean as in §4, and can use (29) separately. In that case choose \(\gamma\) arbitrarily small compared to the fixed \textbf{mixed} threshold \(\theta\) and then reduce the hard--hard flag threshold independently, followed by \(\eta\). The estimates (27)--(28) allow separate fixed thresholds with constants depending on them. Even with flags, the number of soft-row hard marginals below \(.9/m\) is \(O(N_v+1)\), since total mixed-target mass in \(R_v\) is \(O(1/m)\), and the retained hard targets give the lower bound just used except for the excluded flagged cells. On \(U\) the same count for any row is \(O(N_v)\), with no mixed term needed since all targets use the small perturbation in (15).
 
 This finishes the global estimates. The remaining step in (19) is to bound the averaged logarithm of (18), not the logarithm of a separately averaged word law.
+

@@ -1,10 +1,15 @@
-\section{ER I. Eliminating the distributional optimization in the ACG bound}\label{aux1-er-i.-eliminating-the-distributional-optimization-in-the-acg-bound}
+\clearpage
+\phantomsection\hypertarget{proof1}{}
+\addcontentsline{toc}{section}{ER I. Eliminating the distributional optimization in the ACG bound}
+\markright{\small\sffamily\color{linkink}ER I / The optimizing branch}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER I. Eliminating the distributional optimization in the ACG bound}\label{aux1-er-i.-eliminating-the-distributional-optimization-in-the-acg-bound}
 
-Ordinary Erdős--Rényi, not the regular graph. This note evaluates the \emph{published upper criterion}, without asserting its positive side is sufficient for colourability. For all sufficiently large fixed \(k\) the threshold of that criterion is a computable single root on a contractive branch. A variational descent identity works at every \(k\ge3\). No finite-support restriction, replica-symmetry assumption, or population-dynamics experiment is needed.
+This chapter evaluates the upper criterion. The proof of colourability uses ER II--VI. The descent identity below holds for every \(k\ge3\), with no restriction on the support of the law.
 
-References: \href{https://arxiv.org/pdf/1812.09691}{Ayre, Coja-Oghlan and Greenhill (ACG), equations (1.9)--(1.10) and Theorem 1.3}; for the earlier physical predictions see the \href{https://arxiv.org/abs/cond-mat/0403725}{2004 analysis of Krzakala, Pagnani and Weigt}. Here \(d\) is the \textbf{real average degree} of \(G(n,d/n)\); the limit \(n\to\infty\) precedes any \(k\)-asymptotics.
+References: \href{https://arxiv.org/pdf/1812.09691}{Ayre, Coja-Oghlan and Greenhill (ACG), equations (1.9)--(1.10) and Theorem 1.3}; for the early prediction see Mulet et al.~\ifdefined\separatesupplement\href{https://arxiv.org/abs/cond-mat/0208460}{(2002)}\else\cite{ERMPWZ}\fi{} and the \href{https://arxiv.org/abs/cond-mat/0403725}{2004 analysis of Krzakala, Pagnani and Weigt}. Here \(d\) is the \textbf{real average degree} of \(G(n,d/n)\); the limit \(n\to\infty\) precedes any \(k\)-asymptotics.
 
-\subsection{1. Statement}\label{aux1-statement}
+\subsection*{1. Statement}\label{aux1-statement}
 
 Write \(m=k-1\), \(L=\log m\), and let \(P\) be a probability law on \([0,1]\). For a finite list \(\mathbf u=(u_1,\ldots,u_j)\), sample independent letters \(Y_i\) with wildcard probability \(u_i\) and probability \((1-u_i)/k\) of each hard colour. Write \(M\) for the number of missing hard colours and put \[
  \begin{gathered} Z(\mathbf u)=\Pr(M\ge1),\qquad
@@ -27,11 +32,11 @@ Write \(m=k-1\), \(L=\log m\), and let \(P\) be a probability law on \([0,1]\). 
  S'(d)&=\tfrac12\mathbb E_{P_d\otimes P_d}\log q(U,V)<0,&
  S(d)&=\frac{c-1}{2m}+O(L/m^2).
  \end{aligned} \tag{4}
-\] In particular \(d_k^*\) is exactly the unique zero of \(S\) in (3), not just bounded above by it. For \(d>d_k^*\) the published ACG theorem excludes \(k\) colours whp. The opposite implication for \(d<d_k^*\) is a separate problem.
+\] In particular \(d_k^*\) is exactly the unique zero of \(S\) in (3), not just bounded above by it. For \(d>d_k^*\) the published ACG theorem excludes \(k\) colours whp. For \(d<d_k^*\) the proof of colourability is given in §3 of the main text using ER II--VI.
 
-\subsection{2. Variational descent}\label{aux1-variational-descent}
+\subsection*{2. Variational descent}\label{aux1-variational-descent}
 
-The \href{attachments/FIRST-VARIATION.md}{exact finite difference argument} gives a Lean-checked alternative for the fixed-point conclusion of this section. It requires only the first moment of the Poisson degree.
+The \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/FIRST-VARIATION.md}{exact finite difference argument} gives a Lean-checked alternative for the fixed-point conclusion of this section. It requires only the first moment of the Poisson degree.
 
 The key identity is \[
  Z(\mathbf u,v)=Z(\mathbf u)\,q(\beta(\mathbf u),v).
@@ -55,7 +60,7 @@ The function \(\phi\) is nonincreasing on \([0,\infty)\). At fixed \(P\) the Poi
  \tag{8}
 \] These derivatives are uniformly bounded, so \(\phi\) is Lipschitz. At any positive differentiability point its derivative is bounded above by (8) at a minimizer, which is nonpositive by the fixed-point conclusion. Integrate. This step rules out an earlier negative interval outside (3).
 
-\subsection{3. Classification of relevant fixed points}\label{aux1-classification-of-relevant-fixed-points}
+\subsection*{3. Classification of relevant fixed points}\label{aux1-classification-of-relevant-fixed-points}
 
 For a list as in (1) put \(p_i=(1-u_i)/k\), \(V_h=\binom kh\prod_i(1-hp_i)\) and \[
  A=\prod_i\frac{1-2p_i}{1-p_i},\qquad V_2/V_1=m A/2.
@@ -89,18 +94,18 @@ In the middle \(1/4\le t\le3/4\) we have \(\Phi_d(P)>0\) even without a fixed-po
  \tag{13}
 \] Here \(\log Z\ge\min(0,\log V_1)-\log 2\), and \(-\log q\ge(1-u)(1-v)/k\). As \(\Phi_d(\delta_1)=0\), this proves the required exclusion.
 
-\subsubsection{An alternative bound with no variance estimate}\label{aux1-an-alternative-bound-with-no-variance-estimate}
+\subsubsection*{An alternative bound with no variance estimate}\label{aux1-an-alternative-bound-with-no-variance-estimate}
 
 There is also a direct argument for (13) which works for arbitrary input laws. Put \(t=1-\mathbb E U\) and \(b=\mathbb E V_1=k\exp(-dt/k)\). The factorial moment bound above gives \(Z\ge V_1/(1+V_1)\). Apply the tangent inequality \[
 \log(1+V_1)\le\log(1+b)+(V_1-b)/(1+b)
 \] before averaging. The linear term vanishes exactly. Also \(\log(1-(1-u)/k)\ge -(1-u)/(k-1)\), so \(\mathbb E\log V_1\ge\log k-dt/(k-1)\). Keeping the first term in the kernel expansion gives \[
 \Phi_d(P)\ge\log k-\frac{dt}{k-1}
    -\log(1+k\exp(-dt/k))+\frac{dt^2}{2k}.
-\] Write \(L'=\log k\) and \(z=L'-dt/k\). For \(L'\ge64\) in (3), the difference between \(dt/(k-1)\) and \(dt/k\) is at most one. If \(z\ge0\), the right side is at least \((L'-1)t^2-2\). If \(z<0\), it is at least \(L'(1-t)^2-2\). Both bounds are strictly positive on the stated middle interval. \href{../../lean/lean-4.34.1/Response/ER/Second.lean}{The finite missing-count bound}, \href{../../lean/lean-4.34.1/Response/ER/Jensen.lean}{tangent estimate}, \href{../../lean/lean-4.34.1/Response/ER/Lower.lean}{Poisson average} and \href{../../lean/lean-4.34.1/Response/ER/Middle.lean}{strict exclusion} have separate formal proofs. The large sufficient cutoff keeps the arithmetic short. It is only used in this estimate.
+\] Write \(L'=\log k\) and \(z=L'-dt/k\). For \(L'\ge64\) in (3), the difference between \(dt/(k-1)\) and \(dt/k\) is at most one. If \(z\ge0\), the right side is at least \((L'-1)t^2-2\). If \(z<0\), it is at least \(L'(1-t)^2-2\). Both bounds are strictly positive on the stated middle interval. \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/lean/lean-4.34.1/Response/ER/Second.lean}{The finite missing-count bound}, \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/lean/lean-4.34.1/Response/ER/Jensen.lean}{tangent estimate}, \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/lean/lean-4.34.1/Response/ER/Lower.lean}{Poisson average} and \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/lean/lean-4.34.1/Response/ER/Middle.lean}{strict exclusion} have separate formal proofs. The large sufficient cutoff keeps the arithmetic short. It is only used in this estimate.
 
-\subsection{4. Contraction, the derivative and the crossing}\label{aux1-contraction-the-derivative-and-the-crossing}
+\subsection*{4. Contraction, the derivative and the crossing}\label{aux1-contraction-the-derivative-and-the-crossing}
 
-An \href{attachments/SMALL-BRANCH.md}{explicit alternate proof} constructs the fixed point by minimization over an invariant mean ball and proves uniqueness by testing Lipschitz functions. The rest of this section gives the sharper asymptotic estimates used for the crossing.
+An \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/SMALL-BRANCH.md}{explicit alternate proof} constructs the fixed point by minimization over an invariant mean ball and proves uniqueness by testing Lipschitz functions. The rest of this section gives the sharper asymptotic estimates used for the crossing.
 
 For a distinguished input \(u\) with remaining list \(\mathbf w\), differentiation gives \(\partial_u Z=\Pr_{\mathbf w}(M=1)/k\) and \(\partial_u Y=2\Pr_{\mathbf w}(M=2)/k\). Since \(Z(\mathbf w,u)\ge(1-1/k)Z(\mathbf w)\) and \(\beta(\mathbf w,u)\le \beta(\mathbf w)/(1-1/k)\), it follows that \[
  |\partial_u\beta(\mathbf w,u)|\le\frac{6}{k}\beta(\mathbf w)
@@ -124,3 +129,4 @@ Finally put \(\bar u=\mathbb E_{P_d}U\). From (9)--(11), \(\mathbb E\log(Z/V_1)=
 \] The bracket is \(O(\bar u^2/m+\bar u/m^2)=O(m^{-3})\) by independence, \(0\le U,V\le1\) and Taylor's theorem. This proves (4); \(S\) is positive at \(c=2\) and negative at \(c=0\). As \(\phi\) is nonincreasing and \(S\) crosses zero strictly in (3), the identification of \(d_k^*\) follows.
 
 \textbf{Computability.} Iteration from \(\delta_0\) has geometric \(W_1\) error bounded by (15). One can truncate each Poisson distribution at any finite level, replacing the output on the tail by \(0\), and bound each iteration's additional \(W_1\) error by the tail probability (the approximating law remains in the mean ball). Evaluating (2) only needs the first moment of the discarded degree tail for its vertex error, and the law perturbation is bounded by (7) and the Lipschitz constant of \(K\). These give arbitrary-accuracy finite upper and lower enclosures; the rate in (4) has derivative in magnitude at least \((1-\bar u)^2/(2k)\). Thus interval subdivision locates the crossing to any desired precision without having to certify signs at an exact tie. The theorem does not supply a numerical starting value of \(k\).
+

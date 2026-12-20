@@ -1,8 +1,15 @@
-\section{Marked pairings: a star/edge local limit and cycle cancellation}\label{aux1-marked-pairings-a-staredge-local-limit-and-cycle-cancellation}
+\clearpage
+\phantomsection\hypertarget{proof1}{}
+\addcontentsline{toc}{section}{Marked pairings: a star/edge local limit and cycle cancellation}
+\markright{\small\sffamily\color{linkink}Marked pairings / Local limits}
+\kicker{PROOF SUPPLEMENT}
+\section*{Marked pairings: a star/edge local limit and cycle cancellation}\label{aux1-marked-pairings-a-staredge-local-limit-and-cycle-cancellation}
+
+In the application, ports must match by deterministic reversal. The positive interaction hypothesis below need not hold for that rule. Warning I §3 rechecks the lattice, spectral and self-reversal conditions when applying the local argument of §§3--5.
 
 The following local limit theorem decouples the global exponential-rate problem from the local lattice problem. Marks may be deterministic functions of an entire star, so the star covariance need not be nonsingular. Only the edge interaction on the allowed port states must be strictly positive.
 
-\subsection{1. Setting and result}\label{aux1-setting-and-result}
+\subsection*{1. Setting and result}\label{aux1-setting-and-result}
 
 Fix \(d\ge3\) and a connected, nonbipartite simple graph of compatible colours, regular of degree \(\ell\) on \(s\) vertices. For each colour \(i\) use an exchangeable, strictly positive probability law \(\pi_i\) on ordered words of \(d\) compatible colours, with uniform one-port law. Attach a deterministic mark to each port of a word by a permutation-equivariant rule. A directed port state is \(a=(i,j,t)\): source colour, requested colour and mark. Retain exactly the marks attainable at \((i,j)\). Denote their conditional law by \(p_{ij}\). Let \(\pi\) be the law of a uniform source and one word at that source; its random port has law \(\varpi_a=p_{ij}(t)/(s\ell)\).
 
@@ -32,7 +39,7 @@ Here is the global hypothesis to check in each moment. For any limiting empirica
  \det{}'(I-D\mathcal B_b)^{-1/2},\qquad b=1,2, \tag{4}
 \] where \(s,\ell\) on the right are the one-replica parameters and the prime removes the constant. If the colour graph also contains a triangle, then on conditioning the graph to be simple, \(Y>0\) with high probability. In particular, no additional integrality conditions on \(n\) occur. The implicit error is for fixed data throughout.
 
-\subsection{2. An exact ratio of lattice probabilities}\label{aux1-an-exact-ratio-of-lattice-probabilities}
+\subsection*{2. An exact ratio of lattice probabilities}\label{aux1-an-exact-ratio-of-lattice-probabilities}
 
 Use the notation of a single moment, absorbing all replicas into its alphabet. Let \(C\) be the vector of port counts from \(n\) iid stars of law \(\pi\). Write \(P_0\) for the law of counts in \(N\) iid single ports of law \(\varpi\), and \(P_e\) for the law of the two endpoint counts added over \(N/2\) iid ordered edges of law \(\mu(a,b)=\varpi_aR_{ab}\). Then \[
  \frac{\mathbb E Y}{s^n(\ell/s)^{N/2}}
@@ -42,7 +49,7 @@ Use the notation of a single moment, absorbing all replicas into its alphabet. L
 
 The exponential cost in (5) at empirical star law \(\nu\) is at most \(\mathcal F(\nu)\). To see this, let \(z_{ijt}=r_i h_{ij}A_{ij}(t)\). The denominator costs \(ND_{\rm KL}(z\|\varpi)\) in negative log probability, up to \(O(\log n)\). For the numerator minimize edge divergence from \(\mu\) with averaged endpoint law \(z\). One may symmetrize, giving both marginals \(z\) and enforcing reversal. The chain rule gives the colour pair divergence \(D_{\rm KL}(r\|U_s)+\sum r_iD_{\rm KL}(h_i\|U_\ell)\), plus the two mark marginal divergences and minus the average of \(\Phi_{ij}\). After multiplication by \(N/2\) and subtraction from the denominator cost the mark divergences cancel. The empirical stars cost \(nD_{\rm KL}(\nu\|\pi)\). All alphabets are fixed; all type counts are polynomial in \(n\). Equivalently work on the compact joint set of star and edge laws, using continuous entropies there. Thus outside any fixed neighbourhood of \(\pi\) the contribution is exponentially negligible. This also applies to a fixed number of prescribed stars and ports as in §5: any limiting profile has the same constraints and fixed-size perturbations do not affect the exponential rate.
 
-\subsection{3. Reversal lattice and conditional limit}\label{aux1-reversal-lattice-and-conditional-limit}
+\subsection*{3. Reversal lattice and conditional limit}\label{aux1-reversal-lattice-and-conditional-limit}
 
 Use the centred Hilbert space \(\mathcal H=L^2_0(\varpi)\); associate to counts \(c\) the standardized vector \[
  X_a=\frac{c_a-N\varpi_a}{\sqrt N\,\varpi_a}\in\mathcal H.
@@ -79,7 +86,7 @@ By item 2 the conditional iid count law and edge law have a common cell volume. 
     \exp(\langle X,WX\rangle/2) . \tag{8}
 \] For the iid law the conditional quadratic form is the identity on \(\mathcal K\); the normalization follows by summing the lattice Gaussian over the slice.
 
-\subsection{4. Quadratic stability and constants}\label{aux1-quadratic-stability-and-constants}
+\subsection*{4. Quadratic stability and constants}\label{aux1-quadratic-stability-and-constants}
 
 On \(\mathcal H\), the determinant identity is \[
  \det(I-DTR)=\det(S_{\mathcal A\mathcal A})\,\det(E_{\mathcal K})
@@ -93,7 +100,7 @@ Here is a tail justification for using the Gaussian integral. In a sufficiently 
  \exp[-\langle X,S^+X\rangle/2+\epsilon\|X\|^2]
 \] by the tilted estimate of §3 and (7). The ratio in (8) is bounded there by \(C\exp[\langle X,WX\rangle/2+\epsilon\|X\|^2]\). Choose \(\epsilon\) below one quarter of the strict quadratic margin. The product has uniformly negligible tails as \(\|X\|\to\infty\) by Gaussian summation on the lattice in item 3. Its translate may vary with \(n\), without affecting the bound. Outside the fixed neighbourhood use (2) and §2. The empirical star and centre restrictions can be dropped inside any bounded standardized window: failure of a separate restriction has probability at most \(C\exp(-c n^{2/5})\) by bounded differences under iid stars, and conditioning on zero differences costs only a polynomial. Combining (7), (8), the conditional Gaussian expectation and (9) proves (4), since \(TR\) and \(RT\) have the same characteristic polynomial.
 
-\subsection{5. Simple conditioning}\label{aux1-simple-conditioning}
+\subsection*{5. Simple conditioning}\label{aux1-simple-conditioning}
 
 For a fixed union of specified socket cycles on distinct vertices, with \(j\) prescribed edges in total, first draw the stars on those vertices. The factor for the prescribed pairings is \(\prod_{a=1}^j(N-2a+1)^{-1}\) in the original pairing, and the specified port pairs must be reverse-compatible. In the normalized expression (5), each such pair instead of entering the residual lattice ratio contributes its likelihood \[
  \frac{\mu(a,b)}{\varpi_a\varpi_b}
@@ -107,3 +114,4 @@ By tensoring and cancelling the single-replica determinants in (4), \[
  \lim_n\frac{\mathbb E Y^2}{(\mathbb E Y)^2}
    =\exp\left(\sum_{j\ge1}\lambda_j\delta_j^2\right).
 \] Here the log series needs expansion only on the products of two nonconstant modes, where it converges absolutely by the spectral hypothesis. This equality implies the usual small-subgraph conditioning conclusion directly: project \(Y/\mathbb E Y\) onto bounded functions of finitely many cycle counts. The limiting Poisson likelihood for the first \(J\) counts is \(\prod_{j\le J}e^{-\lambda_j\delta_j}(1+\delta_j)^{Z_j}\), whose squared norm is \(\exp(\sum_{j\le J}\lambda_j\delta_j^2)\). Truncate the counts to finite boxes before passing to limits, then let the boxes and \(J\) grow. The preceding second-moment equality makes the residual squared norm arbitrarily small. The limiting likelihood martingale converges in \(L^2\) and is strictly positive when loops and doubles are absent: the log tail converges by \(\sum\lambda_j\delta_j^2<\infty\), Taylor expansion and independence. Approximation by the finite likelihoods now gives \(\Pr(Y=0,\ \text{simple})\to0\), and simplicity has a positive limiting probability. This proves the theorem.
+

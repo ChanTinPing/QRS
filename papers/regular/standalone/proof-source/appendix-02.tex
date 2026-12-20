@@ -1,10 +1,17 @@
-\section{Warning I. A sharp regular-colourability reduction, including the equality case}\label{aux2-warning-i.-a-sharp-regular-colourability-reduction-including-the-equality-case}
+\clearpage
+\phantomsection\hypertarget{proof2}{}
+\addcontentsline{toc}{section}{Warning I. A sharp regular-colourability reduction, including the equality case}
+\markright{\small\sffamily\color{linkink}Warning I / Extending the warnings}
+\kicker{PROOF SUPPLEMENT}
+\section*{Warning I. A sharp regular-colourability reduction, including the equality case}\label{aux2-warning-i.-a-sharp-regular-colourability-reduction-including-the-equality-case}
 
-This part reduces the problem to the information inequality (4), proved in \href{attachments/WARNING-LOW.md}{Warning II}. The motivation is the \href{https://arxiv.org/abs/1812.09691}{ACG upper criterion} and the warning-cover approach to colouring, e.g.~\href{https://arxiv.org/abs/1305.0177}{Coja-Oghlan}. The local-limit input is \href{attachments/MARKED-PAIRINGS.md}{Marked Pairings}.
+\emph{Range.} This chapter starts in the narrower window. For the full candidate range see the estimates after (6) in \ifdefined\separatesupplement\href{regular.pdf}{§2 of the main text}\else\hyperref[proof-at-and-away-from-the-exceptional-degree]{§2 of the main text}\fi.
+
+This part reduces the problem to the information inequality (4), proved in \hyperlink{proof3}{Warning II}. The motivation is the \href{https://arxiv.org/abs/1812.09691}{ACG upper criterion} and the warning-cover approach to colouring, e.g.~\href{https://arxiv.org/abs/1305.0177}{Coja-Oghlan}. The local-limit input is \hyperlink{proof1}{Marked Pairings}.
 
 Fix \(k\) large, \(m=k-1\), \(L=\log m\), \(d=(2k-1)\log k-1+O(L/m)\) an integer. The graph has \(n\) labelled vertices of degree \(d\), \(N=dn\) even, and we first use a uniform pairing of its distinct sockets. The limit in \(n\) is always taken first. All entropy logarithms are natural.
 
-\subsection{1. Messages, first moment and an arithmetic exclusion}\label{aux2-messages-first-moment-and-an-arithmetic-exclusion}
+\subsection*{1. Messages, first moment and an arithmetic exclusion}\label{aux2-messages-first-moment-and-an-arithmetic-exclusion}
 
 The alphabet is \(\mathcal C=[k]\cup\{*\}\). Put \(\vartheta_*=\alpha\), \(\vartheta_i=p=(1-\alpha)/k\) for colours \(i\). For \(t\) iid inputs of law \(\vartheta\), write \(M_t\) for the number of missing \textbf{colours}, \(Z_t=\Pr(M_t\ge1)\). Choose \(\alpha\) solving \[
  \alpha=\Pr(M_{d-1}\ge2)/Z_{d-1},\qquad
@@ -19,14 +26,14 @@ A valid star is an ordered word \((y_1,\ldots,y_d)\) of incoming messages missin
  B_{xy}=\mathbf1_{\{x=y=*\ {\rm or}\ x\ne y\}}. \tag{3}
 \] We call a consistent configuration of stars a warning assignment. This is not by itself a colouring.
 
-\textbf{There is no zero case in (2).} Necessarily \(\Sigma\ne0\) at any solution (1) for integers \(k\ge3,d\ge3\). To see this put \(u=1/p\) and \[
+\textbf{There is no zero case in (2).} Necessarily \(\Sigma\ne0\) at any solution (1) with \(p>0\) for integers \(k\ge3,d\ge3\). To see this put \(u=1/p\) and \[
  R_j(u)=\sum_{i=1}^k(-1)^{i+1}\binom ki(u-i)^j,
  \qquad Z_j=u^{-j}R_j(u).
 \] By (3), \((u^2-k)R_{d-1}(u)-uR_d(u)=0\). Its leading term is \(-ku^{d-1}\) because \(R_j-u^j\) has degree at most \(j-k\) and coefficients divisible by \(k!\), by finite differences of monomials. If \(\Sigma=0\), also \(R_d(u)^2-(u^2-k)^d=0\). For any prime \(\ell\mid k-1\), the first polynomial reduces to \(-ku^{d-1}\) modulo \(\ell\), preserving its degree, while the second has nonzero constant term \(-(-k)^d\) there. Hence they cannot have a common algebraic root: e.g.~the root of the first is integral over \(\mathbb Z_{(\ell)}\) since its leading coefficient is a unit, and reducing above \(\ell\) makes it zero, contradicting the second. This argument uses the exact fixed-point relation, not an asymptotic approximation.
 
 If \(\Sigma<0\), the \href{https://arxiv.org/pdf/1812.09691}{published ACG Theorem 1.1, (1.5), (1.8)} already excludes \(k\) colours whp. The direction to prove is \(\Sigma>0\). Below we reduce it to one inequality.
 
-\subsection{2. The low-overlap question}\label{aux2-the-low-overlap-question}
+\subsection*{2. The low-overlap question}\label{aux2-the-low-overlap-question}
 
 For a joint law \(\nu\) on a pair of valid stars, assume both star marginals equal \(\pi\). Let \(H_{ab}\) be the probability at a uniform random port that the two outgoing messages are \(a\in\mathcal C^2\) and the two incoming messages \(b\in\mathcal C^2\). Assume \(H_{ab}=H_{ba}\). Put \(H^\circ=\varpi^{\otimes2}\) with this indexing; let \(r^0\) be the joint law of the two centres. For any sufficiently small fixed \(\eta>0\) the desired statement is
 
@@ -40,7 +47,7 @@ For a joint law \(\nu\) on a pair of valid stars, assume both star marginals equ
 
 We give details because (4) is \emph{not} a request to control all overlaps of arbitrary warnings. The observable will count only a typical subset of warning assignments; a small family of residual obstructions must also be removed at the level of the short-cycle calculation.
 
-\subsection{3. The exact local calculation}\label{aux2-the-exact-local-calculation}
+\subsection*{3. The exact local calculation}\label{aux2-the-exact-local-calculation}
 
 For one or two replicas draw independent planted stars at the vertices. Write \(C'\) for the counts of directed port states, \(P_0\) for the counts of \(N\) iid ports with law \(\varpi\) (or its replica product), and \(P_e\) for counts in \(N/2\) independent pairs each given by a fresh port of this law and its reversal. The expected number of warning assignments in one replica with any empirical star restrictions, divided by \(e^{n\Sigma}\), equals \[
  \mathbb E_{\pi^{\otimes n}}\left[\mathbf1_{\rm restrictions}
@@ -63,7 +70,7 @@ We impose the one-star empirical frequency restriction that each probability dif
 
 For one replica the full normalized moment therefore has constant \(C_1\) without assuming (4); this defines the \textbf{planted graph law} by biasing with the count and retaining a uniformly chosen counted assignment. Under this law all empirical star counts are typical by the imposed restriction. For events estimated using \emph{unconditioned iid stars}, restricting to a fixed sufficiently small neighbourhood of the planted frequencies gives a likelihood ratio in (5) bounded by \(e^{o(n)}\) if the neighbourhood shrinks to zero, by Stirling's formula. This observation will be used for exponentially unlikely events; for local graph events we instead condition on the stars and use their exact random matchings.
 
-\subsection{4. Extension, residual cycles and multiplicity}\label{aux2-extension-residual-cycles-and-multiplicity}
+\subsection*{4. Extension, residual cycles and multiplicity}\label{aux2-extension-residual-cycles-and-multiplicity}
 
 Every hard vertex has a colour, the unique missing one; each soft vertex has the list of all missing colours. A soft vertex sends only wildcards. A hard vertex sends its colour except towards an input that alone supplies one of the other colours, in which case it sends \(*\). In particular a hard vertex always sends its colour to a soft neighbour. Two adjacent hard vertices have different colours: if either sends a colour it cannot be the other's colour, and both sending \(*\) is impossible. Hard loops are impossible by the same argument.
 
@@ -89,7 +96,7 @@ We can therefore impose with probability loss \(o_n(1)\) under the planted law t
  \exp\left[n\left(\frac{\log2}{2m}-O(L/m^2)-o_n(1)\right)\right] \tag{6}
 \] proper extensions balanced within \(o(n)\) of \(n/k\) in every colour. For a detailed justification, choose a uniform proper list-colouring independently in each residual tree. Isolated soft vertices alone give the lower bound (6) on the total count. For components up to any fixed size, the expected colour proportions from these random choices converge in probability to colour-symmetric numbers. To see this, explore the bounded neighbourhoods of one and two random roots: conditional on typical star counts the successive partners are uniform among remaining self ports, the empirical law over those ports tends to the colour-symmetric law, and the chance of any collision in boundedly many draws is \(O_{k,d}(1/n)\). This gives the first and second moments of each such bounded local statistic, including the uniform colouring expectation on a component of bounded size. The discarded vertex mass tends to zero as the size cutoff increases, by the path estimate and bounded degree. Hard vertex counts are symmetric to \(o(n)\) already. Finally the independent colouring choices on bounded components concentrate by the sum of their variances; larger ones can again be discarded at negligible cost. Choosing a slowly growing cutoff and shrinking imbalance tolerance proves that with high probability on the forest event at least half the extensions are balanced as claimed. These estimates can be applied unconditionally to the bounded tree-component statistics, so no conditioning on an event of unknown probability is required.
 
-\subsection{5. No positive-density near changes under planting}\label{aux2-no-positive-density-near-changes-under-planting}
+\subsection*{5. No positive-density near changes under planting}\label{aux2-no-positive-density-near-changes-under-planting}
 
 There is an absolute \(\delta_0>0\) with the following property whp under the planted law. If \(S\) consists of hard vertices, has at most \(\delta_0 n/k\) vertices in each hard colour, and for every \(v\in S\) some other colour has \textbf{all} its incoming support at \(v\) from \(S\), then \(|S|=o(n)\). Here the support means ports with that incoming hard colour; at a hard vertex this set is nonempty for each other colour.
 
@@ -114,11 +121,11 @@ For each colour assignment sum the witness choices using \(\sum_b\rho_b=ks/n\). 
  \le e^{o(n)}[C' L m^{-1+C\delta_0}]^s. \tag{8}
 \] Choose \(\delta_0\) sufficiently small and \(m\) large. This is exponentially small uniformly for \(s\ge\epsilon n\), proving the assertion by a diagonal choice of a deterministic \(o(n)\) bound. The argument did not assume independence of the two ends of an internal edge.
 
-\subsection{6. Transferring the intermediate region to ordinary colourings}\label{aux2-transferring-the-intermediate-region-to-ordinary-colourings}
+\subsection*{6. Transferring the intermediate region to ordinary colourings}\label{aux2-transferring-the-intermediate-region-to-ordinary-colourings}
 
 Impose the good properties of §§4--5 and the residual forest condition on the observable. If balanced extensions of two counted assignments agree up to a permutation with at most \(\delta_0 n/(3k)\) exceptions in each colour of the first, then each hard colour of the first assignment has at most \(\delta_0 n/k\) hard vertices either changed or made soft by the second. Indeed even soft vertices of a given extension colour in the second number only \((\alpha_0+o_n(1))n/k\) by the fixed hard counts and balance. Call the union of changed or demoted hard vertices \(S\). For each \(v\in S\) some colour different from its first hard colour must be absent among the unchanged hard neighbours: if now hard use the new colour, and if now soft use a different colour in its list. An unchanged hard neighbour of this colour could not be adjacent to the new hard colour, and would have forbidden it to a new soft vertex. Consequently every first incoming support of this colour at \(v\) comes from \(S\). By §5, \(|S|=o(n)\). Since the total hard counts agree up to \(o(n)\), the entire second hard assignment has only \(e^{o(n)}\) possibilities, and the same holds for warnings by the short-cycle property of §4. This includes the finitely many permutations. The contribution of such pairs to the second moment is at most \(e^{n\Sigma+o(n)}=o(e^{2n\Sigma})\) since \(\Sigma>0\).
 
-For the rest we prove a uniform ordinary-colouring gap. Consider balanced proper extensions; limiting overlap matrices \(X\) are again doubly stochastic after multiplying the vertex proportions by \(k\). If some entry exceeds a fixed positive constant \(\eta'\) but the overlap is not within \(\delta_0/4\) of a permutation in \textbf{every row} (one entry \(\ge1-\delta_0/4\) per row), then the ordinary second moment rate above \(2s_*\), \(s_*=\log k+(d/2)\log(m/k)\), is at most \(-.39/k\) for large \(k\). To see this use the ordinary-pair bound derived in \href{README.md}{the main text, §2}, so the upper bound is the mean of the row values \[
+For the rest we prove a uniform ordinary-colouring gap. Consider balanced proper extensions; limiting overlap matrices \(X\) are again doubly stochastic after multiplying the vertex proportions by \(k\). If some entry exceeds a fixed positive constant \(\eta'\) but the overlap is not within \(\delta_0/4\) of a permutation in \textbf{every row} (one entry \(\ge1-\delta_0/4\) per row), then the ordinary second moment rate above \(2s_*\), \(s_*=\log k+(d/2)\log(m/k)\), is at most \(-.39/k\) for large \(k\). To see this use the ordinary-pair bound derived in \ifdefined\separatesupplement\href{regular.pdf}{the main text, §2}\else\hyperref[proof-at-and-away-from-the-exceptional-degree]{the main text, §2}\fi, so the upper bound is the mean of the row values \[
  G_0(v)=-D(v\|U_k)+\tfrac d2\sum_j v_j\log[k(m-1+v_j)/m^2]
 \] or the mean over columns. We derive the estimates as follows.
 
@@ -127,14 +134,18 @@ For the rest we prove a uniform ordinary-colouring gap. Consider balanced proper
 \item
   For \(\max v\le1/3\), \(G_0\le -L\|v-U_k\|^2\) and \(G_0\le-.45k\sum_j(1/k-v_j)_+^2\). Indeed the entrywise divergence divided by squared deviation decreases, and has values \(3\log k+O(1)\) at \(1/3\) and \(k/2\) at \(1/k\). The cost of the other term by \(\log(1+t)\le t\) is at most \(dk/(2m^2)\) times squared deviation. Similarly a maximum in any fixed compact subinterval of \((0,1)\) gives \(G_0\le-c L\) for a constant depending on that interval, by the same ratio at its upper endpoint.
 \item
-  For maximum \(1-u\ge1/3\) let \(w\) be the normalized remainder. Equalizing the remainder decreases the entropy loss by \(uD(w\|U_m)\) and can cost at most \((2/3+o(1))\) of this by the second derivative of the log term, as in the cited estimate. The equal-remainder upper bound is \(-s_*+u[1-\log(mu)+(1+1/m)u L]\), and \(s_*=1/(2m)+O(L/m^2)\). Thus for some absolute \(c>0\), \[
+  For maximum \(1-u\ge1/3\) let \(w\) be the normalized remainder. For \(u=0\) all remainder terms are zero. Replacing \(w\) by \(U_m\) increases entropy by \(uD(w\|U_m)\). The second derivative of \(t\mapsto (d/2)t\log[k(m-1+t)/m^2]\) is at most \(d/(m-1)\). The first-order terms cancel at the uniform vector, so the loss in the logarithmic term is at most
+  \[
+    \frac{du^2}{2(m-1)}\|w-U_m\|_2^2\le(2/3+o(1))uD(w\|U_m).
+  \]
+  Here the scalar divergence divided by squared deviation is decreasing and at one is at least \(L-1\). Use \(u\le2/3\). On the equalized vector, bound the entropy by \(u[1+\log(m/u)]\) and use \(\log(1-t)\le-t\) with \(d/(2m)\ge L\). The equal-remainder upper bound is \(-s_*+u[1-\log(mu)+(1+1/m)u L]\), and \(s_*=1/(2m)+O(L/m^2)\). Thus for some absolute \(c>0\), \[
    G_0\le .51/m-c uD(w\|U_m)-u\,\mathbf1_{\{mu>16\}}.
   \] For \(mu\le16\) use \(\max_{y\ge0}y(1-\log y)=1\); above this range the bracket plus one is negative by convexity and the two endpoints.
 \end{itemize}
 
 If any entry is in \([\min(\eta',1/3),1-\delta_0/4]\) and the maximum of its line is also in a compact subinterval of \((0,1)\) the \(-cL\) bound suffices, since positive gains from all other lines sum to at most \(.51 k/m\). In general choose a fixed \(\delta_1<\min(\eta',\delta_0/4,1/3)\). We may therefore assume every line either has a maximum above \(1-\delta_1\) or has all entries below \(\min(\eta',1/3)\), and at least one line of each kind exists. Let \(h\) be the number of large rows, equal to the number of large columns; the maxima form a partial permutation.
 
-A \href{../shared/overlap.md}{single-orientation proof} gives the stronger gap \(.4/k\) with smaller fixed line cutoffs. We give the two-orientation argument here as well.
+A \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/shared/overlap.md}{single-orientation proof} gives the stronger gap \(.4/k\) with smaller fixed line cutoffs. We give the two-orientation argument here as well.
 
 Suppose the asserted gap fails. Row and column sums of \(G_0\) must then each exceed \(-.39\). Apply the small-line bound at the \(h\) intersections with large lines of the other orientation, using \((1/k-z)_+^2\ge k^{-2}-2z/k\). For example the small columns cost at most \(-.45h(k-h)/k+.9\sum_{\rm large\ rows}u\). Summing both orientations and charging \(mu>16\) by its own negative term gives \[
  -.78< 2(.51+.9\cdot16)h/m-.90 h(k-h)/k .
@@ -142,9 +153,9 @@ Suppose the asserted gap fails. Row and column sums of \(G_0\) must then each ex
 
 If the pair of warnings violates the hard-overlap cutoff in (4), every pair of its extensions has an entry of \(X\) at least \(\eta/2\) for large \(k\). Unless already counted by the near-change argument, all these extensions fall into the ordinary gap, using the slack between \(\delta_0/4\) and \(\delta_0/3\). By §4 each pair has at least the square of (6) many such extensions and any given extension pair has at most \(e^{o(n)}\) preimages. Their expected contribution is at most \[
  \exp\{n[2s_*-.39/k-(\log2)/m+O(L/m^2)+o_n(1)]\}.
-\] This is exponentially small even absolutely since \(2s_*=1/m+O(L/m^2)\) and \(1-\log2<.39\). Thus only (4) remains for the global second moment.
+\] In the narrower window of this chapter this is exponentially small even absolutely since \(2s_*=1/m+O(L/m^2)\) and \(1-\log2<.39\). For the wider range at \(a(k)\), §2 of the main text compares the exponent directly to \(2\Sigma\), which suffices. Thus only (4) remains for the global second moment.
 
-\subsection{7. The forest condition in the cycle calculation}\label{aux2-the-forest-condition-in-the-cycle-calculation}
+\subsection*{7. The forest condition in the cycle calculation}\label{aux2-the-forest-condition-in-the-cycle-calculation}
 
 Write \(b_j\) for the part of the length-\(j\) trace \(a_j\) in §3 where the designated cycle lies entirely in the residual graph. This is a finite nonnegative weighted sum over designated stars. In the planted first-moment graph the ordinary and residual cycle counts converge jointly for fixed lengths by the factorial-moment argument in Marked Pairings §5: the residual cycles and their complements have independent Poisson limits with means \(\lambda_j b_j\) and \(\lambda_j(a_j-b_j)\). For the two-replica \textbf{low} contribution before the forest restriction, the product trace gives the analogous splitting by the two residual membership bits. In particular the mean for a cycle forbidden by at least one replica is \(\lambda_j[2a_j b_j-b_j^2]\). Overlapping prescriptions are negligible as before. The tail bound of §4 gives \(\sum\lambda_j b_j<\infty\); also \(a_j\) is bounded in \(j\) at fixed \(k,d\) by the spectral bound.
 
@@ -157,3 +168,4 @@ Let \(Y\) be the actual count, with good restrictions and the forest condition. 
 \] Consequently the second-moment ratio has limsup at most \(\exp[\sum_{j\ge1}\lambda_j(a_j-b_j-1)^2]\) by determinant cancellation. Equality follows also from the matching lower bound by finite Poisson likelihood projection. The series converges by §3 and the residual tail. For \(j\ge2\), \(a_j-b_j>0\): choose a proper hard colouring of the cycle and supply each other colour at least twice at each vertex using the remaining sockets. This works for all large \(k\) including a double edge. Loops are excluded by the forest condition. The same likelihood truncation as in Marked Pairings §5 proves \(Y>0\) whp on conditioning the pairing to be simple, and every counted assignment extends. This completes the reduction. \(\square\)
 
 \textbf{Boundary of the result.} Equation (4) is still required. Neither the large-overlap pruning nor the arithmetic exclusion implies it. This reduction is intended to isolate a precise central entropy estimate without a need to solve a global variational problem on arbitrary warning assignments.
+

@@ -1,13 +1,18 @@
-\section{ER III. Removing every noncentral overlap without uniform mixing of tiny history classes}\label{aux3-er-iii.-removing-every-noncentral-overlap-without-uniform-mixing-of-tiny-history-classes}
+\clearpage
+\phantomsection\hypertarget{proof3}{}
+\addcontentsline{toc}{section}{ER III. Removing every noncentral overlap without uniform mixing of tiny history classes}
+\markright{\small\sffamily\color{linkink}ER III / Noncentral overlaps}
+\kicker{PROOF SUPPLEMENT}
+\section*{ER III. Removing every noncentral overlap without uniform mixing of tiny history classes}\label{aux3-er-iii.-removing-every-noncentral-overlap-without-uniform-mixing-of-tiny-history-classes}
 
-This note continues \href{attachments/ER-LOCAL.md}{ER II}. We assume only its first moment construction, not its central inequality. At the end, (8) of ER II is the sole remaining sufficient condition for the matching lower side. The trick for very small rearrangements is a self-bound on the \textbf{second moment} using an ordinary rare-graph probability. We never assert that an exponentially rare uncoloured dense-set obstruction is independently rare after planting the warnings.
+This chapter continues \hyperlink{proof2}{ER II}. We assume only its first moment construction, not its central inequality. We reduce the lower side to ER II (8), proved in ER IV--VI. The trick for very small rearrangements is a self-bound on the \textbf{second moment} using an ordinary rare-graph probability. We never assert that an exponentially rare uncoloured dense-set obstruction is independently rare after planting the warnings.
 
-Take the model, tolerances, \(Q\), \(Z_n\), \(d,k,m,L,S\) in ER II, with \(S>0\). Put \(s_*=\log k+(d/2)\log(m/k)\); \href{attachments/ER-OPTIMIZER.md}{ER I} gives \[
+Take the model, tolerances, \(Q\), \(Z_n\), \(d,k,m,L,S\) in ER II, with \(S>0\). Put \(s_*=\log k+(d/2)\log(m/k)\); \hyperlink{proof1}{ER I} gives \[
  S=s_*-\frac1{2m}+O(L/m^2),\qquad c\ge1-O(L/m).
  \tag{1}
 \] A centre in a warning assignment is called hard when it is a colour, soft when it is \(*\). A soft vertex has the list of missing hard colours, of size at least two. Hard vertices send their colour except on ports receiving a singleton alternative; they send \(*\) on those. Soft vertices send only \(*\). Across any edge with a soft endpoint a hard neighbour sends its colour. Two hard vertices on an edge have different colours: either one sends its colour, or neither does, the latter impossible since a wildcard input is not a singleton colour. The residual graph consists of soft vertices and the edges between them with intersecting lists.
 
-\subsection{1. Local tree bounds}\label{aux3-local-tree-bounds}
+\subsection*{1. Local tree bounds}\label{aux3-local-tree-bounds}
 
 Fix the large absolute integer \(R=10^6\) before taking \(k\) sufficiently large. Draw a directed \textbf{weak arrow} \(v\to w\) if \(v\) is hard, receives a hard colour from \(w\), and receives that colour between one and \(R\) times in all. For a hard root \(v\) let \(W_v\) include \(v\) and all its weak predecessors along simple paths in the tree. For every soft neighbour \(w\) of \(W_v\), take \(w\) and all residual subtrees reached from its other soft neighbours, \textbf{without} requiring list intersection on the first soft--soft step out of \(w\). Let \(Y_v\) count the sizes of these attachments on the tree. For a soft root put both quantities zero. Under \(Q\) we have \[
  \begin{split}
@@ -40,20 +45,20 @@ What will be used in finite graphs is the following uniform consequence. If the 
  \tag{4}
 \] and the fraction in soft attachments reached in a further fixed number of steps is at most \(d^2 b(\log(1/b)+O(1))+o_n(1)\). Use the truncated versions of the variables in (2), Jensen on a set of mass \(b\), and local convergence. For unbounded finite-radius statistics with fixed depth, uniform integrability follows from convergence of all degree moments: counts of bounded-length walks and their squares are bounded in average by fixed higher degree moments, e.g.~write a walk sum using the stationary degree-biased walk and apply Hölder to the product of the visited degrees. Thus the assertions for each bounded range hold uniformly in the choice of seeds; for \(b\to0\) they give vanishing fractions. To use arbitrarily long paths below we separately discard vertices starting long weak paths and vertices in large residual components, in the order \(n\to\infty\), then the fixed cutoff to infinity. No empirical exponential-moment hypothesis is being assumed.
 
-\subsection{2. Extensions and multiplicity}\label{aux3-extensions-and-multiplicity}
+\subsection*{2. Extensions and multiplicity}\label{aux3-extensions-and-multiplicity}
 
 Among counted assignments, the vertices in residual components that contain a cycle form an \(o(n)\) set: large components have vanishing tails by §1, and a bounded cyclic component is locally visible and absent from the tree. Delete the residual edges of such components and greedily colour the remaining trees from their lists. This gives full colourings with \(o(n)\) conflicts, by degree uniform integrability. In fact an assignment has at least \[
  \exp\left\{n\left[\frac{\log 2}{2m}-O(L/m^2)-o_n(1)\right]\right\}
  \tag{5}
 \] such extensions that are balanced up to \(o(n)\) separately at each fixed degree. Each isolated soft vertex has at least two choices, and (2) gives their count. To see the balance assertion, sample independent uniform list colourings on tree components (and independent list choices on discarded cyclic components). The expected degreewise frequencies tend to the symmetric ones by local convergence, first restricting to bounded components. Independence on bounded components and the small fraction in the remaining ones imply concentration, by taking the size cutoff to infinity. Use a slow diagonal for degree tolerances.
 
-For finite balance tests, a multiplicity bound independent of the colour alphabet and the resulting pair-count inequality, see \href{attachments/BITS.md}{One bit per supported set}.
+For finite balance tests, a multiplicity bound independent of the colour alphabet and the resulting pair-count inequality, see \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/er/attachments/BITS.md}{One bit per supported set}.
 
 Conversely each such extension is compatible with only \(\exp(o(n))\) counted assignments on its graph. Indeed suppose a vertex soft in the first assignment is hard in the second with the common extension colour. It must now receive a hard message of some other colour from its first list. The sender was soft in the first assignment since any hard neighbour there forbade its colour. Thus the edge belongs to the first residual graph. Because the sender is sending a hard colour, its other inputs suffice to supply every other colour. Repeating gives a nonbacktracking walk and hence a cyclic residual component. By symmetry any two hard-centre assignments over that extension differ only on \(o(n)\) vertices, and this leaves \(\exp(o(n))\) choices.
 
 For fixed hard centres, all edges with a soft endpoint are determined. Within a hard bichromatic subgraph an oriented edge sends its colour iff some incoming edge of the opposite colour other than the reverse sends its colour. Thus the bits obey Boolean OR on the directed nonbacktracking edge graph. They are constant on each strongly connected component containing a directed cycle, and all other bits are then determined by topological order. Each cyclic component uses the directed edges of a graph cycle, by taking a shortest repeated-vertex segment of a closed nonbacktracking walk. Different components use disjoint directed edges. The number of short cycles of each fixed length is \(o(n)\) by the unmarked local limit and degree moments, and the number of disjoint directed cycles longer than \(g\) is at most \(N/g\). Taking \(g\to\infty\) gives \(\exp(o(n))\) choices, as claimed.
 
-\subsection{\texorpdfstring{3. First pruning: changes larger than \(m^{-3/2}n\)}{3. First pruning: changes larger than m\^{}\{-3/2\}n}}\label{aux3-first-pruning-changes-larger-than-m-32n}
+\subsection*{\texorpdfstring{3. First pruning: changes larger than \(m^{-3/2}n\)}{3. First pruning: changes larger than m\^{}\{-3/2\}n}}\label{aux3-first-pruning-changes-larger-than-m-32n}
 
 Call a set \(A\) of hard vertices supported if every \(v\in A\) has an alternative \(b(v)\) such that \textbf{all} ports receiving \(b(v)\) at \(v\) point into \(A\). There is an absolute \(\delta>0\) such that discarding assignments admitting such a set with \[
  |A|\ge m^{-3/2}n,\qquad
@@ -61,7 +66,9 @@ Call a set \(A\) of hard vertices supported if every \(v\in A\) has an alternati
  \tag{6}
 \] preserves (7) of ER II. We may pay a fixed error here only because of the lower cutoff on \(|A|\).
 
-To prove this statement temporarily use a homogeneous wildcard probability \(\alpha=1/(2m)\), \(\theta=\vartheta_\alpha\), \(p=(1-\alpha)/k\), \(q_0=1-kp^2\), and independently draw stars of degree \(j\) from iid \(\theta\) conditioned on validity of probability \(Z_j\). Ignoring high histories in the matching, the change of measure of \href{../regular/attachments/WARNING-REDUCTION.md}{Warning I, (5)} applies verbatim with vertex normalization \(\prod_v Z_{\deg(v)}\): the iid incoming factors on a compatible pair equal \(q_0\) times the reference port weight \(\omega^0(x,y)=\theta_x\theta_y B(x,y)/q_0\). The conditional matching within reversed classes is uniform. On any symmetric empirical table \(H\) its extra likelihood factor is at most \(\exp\{(N/2)D(H\|\omega^0)+o(n)\}\) by Stirling. Before this factor the rate is \[
+To prove this statement temporarily use a homogeneous wildcard probability \(\alpha=1/(2m)\), \(\theta=\vartheta_\alpha\), \(p=(1-\alpha)/k\), \(q_0=1-kp^2\), and independently draw stars of degree \(j\) from iid \(\theta\) conditioned on validity of probability \(Z_j\). Put \(\omega^0(x,y)=\theta_x\theta_y B(x,y)/q_0\). Discard the history restrictions for an upper bound. Let \(C\) count the directed port states of the sampled stars, \(P_0\) be the count law of \(N\) independent \(\omega^0\)-ports and \(P_e\) the count law of \(N/2\) independent \(\omega^0\)-ports each accompanied by its reversal. The expected count has prefactor
+\((\prod_v Z_{\deg v})q_0^{-N/2}\)
+and the remaining expectation over stars has weight \(P_e(C)/P_0(C)\). Indeed, on a compatible edge the incoming factors multiply to \(q_0\omega^0(x,y)\). After extracting the prefactor, the reciprocal port weight on reverse pairs, zero otherwise, is the density of a port and its reversal relative to two independent ports. A uniform permutation of the sockets puts their labels in uniform order conditional on the counts. Averaging this density over the permutation gives the stated ratio. The conditional matching within reversed classes is uniform. On any symmetric empirical table \(H\) its extra likelihood factor is at most \(\exp\{(N/2)D(H\|\omega^0)+o(n)\}\) by Stirling. Before this factor the rate is \[
  \sum_j f_j\log Z_j-\frac d2\log q_0
      =s_*-\frac1{2m}+O(L/m^2)=S+O(L/m^2),
  \qquad f_j=e^{-d}d^j/j!,
@@ -83,7 +90,7 @@ After summing the singles we pay \(\exp(C L\rho_{b(v)})\) and an extra \(\min(1,
  \tag{8}
 \] Choose \(\delta\) sufficiently small. The exponential saving for \(s\ge m^{-3/2}n\) dominates the entire \(O(L^3/m^2)n\) error above for large \(m\). This proves the discard assertion. Write \(Z'_n\) for the remaining count; \(\mathbb E Z'_n=\exp(nS+o(n))\).
 
-\subsection{4. Tiny changes: a bootstrap against an uncoloured dense set}\label{aux3-tiny-changes-a-bootstrap-against-an-uncoloured-dense-set}
+\subsection*{4. Tiny changes: a bootstrap against an uncoloured dense set}\label{aux3-tiny-changes-a-bootstrap-against-an-uncoloured-dense-set}
 
 Call a pair near if, after a colour permutation, at most \(\delta n/k\) hard vertices of the first in each colour change colour or become soft in the second. Write \(A\) for all these vertices. Every \(v\in A\) has an alternative \(b(v)\) absent among unchanged hard neighbours: take its new colour if hard, or any other colour than its old one in its second list if soft. An input of this colour in the first assignment comes from a hard neighbour of that colour. Thus \(A\) is supported, and \(x=|A|/n<m^{-3/2}\) by §3.
 
@@ -117,7 +124,7 @@ Let \(M=\mathbb E[(Z'_n)^2]\). We claim that the entire near contribution is at 
  e^{o(n)}\sqrt M . \tag{11}
 \] Group by \(|B_0|,|A|\) and use deterministic bounds for the number of second assignments per first. In each group the expected number of possible first assignments is at most \(\mathbb E[Z'_n\mathbf1_{\{(9)\ {\rm possible}\}}]\le\sqrt{M\,\Pr((9)\ {\rm possible})}\) by Cauchy. For positive limiting \(b\), half the graph saving more than covers the multiplicity; for limiting \(b=0\) use probability at most one. A maximizing subsequence among polynomially many sizes proves (11). This is why no uniform finite-size expansion inside a vanishingly small history class is needed.
 
-\subsection{5. Mixed overlaps and conclusion}\label{aux3-mixed-overlaps-and-conclusion}
+\subsection*{5. Mixed overlaps and conclusion}\label{aux3-mixed-overlaps-and-conclusion}
 
 The mixed region consists of pairs not near and with hard-centre overlap larger than \(\eta/m\) in some cell, for fixed \(\eta>0\). We show that their expected number is at most \(\exp(n[2S-\Omega(1/m)])\). We include details on the degree averaging because vertex and socket overlaps are different.
 
@@ -133,13 +140,26 @@ Here are the line estimates used in (12). Relative to \(G_0(x)=-D(x\|U_k)+(d/2)\
  \sum_i e^h g_d(x_i e^{-h}),\qquad
  g_d(z)=\exp[d(z^{1/d}-1)]-z,
  \tag{13}
-\] for every \(h\). This is \href{attachments/ER-ADDITIVE-CONSTANT.md}{South, ER Additive Constant, §4} with zero extra price. Test entropy at degree \(j\) by \((j/d)\log x_i\), centre the log-sum by \((j/d-1)h\), use \(\log v\le v-1\) and the Poisson generating function. At \(j=0\) the test is zero also at \(x_i=0\), as accounted for by \(g_d(0)=e^{-d}\). For \(\max x_i\le1/3\) take \(h=-\log k\) to get \(O(D(x\|U_k)/k)\); for maximum \(1-u\ge1/3\) take \(h=0\) to get \(O(uL/m+L/m^2)\). For instance \(g_d(z)\le C(1+\log_+ z)(z\log z-z+1)/d\) on \([0,k]\) by Taylor on \(z\ge1\) and by putting \(z=e^{-v}\) on \(z<1\), using \(g_d\le e^{-v/2}v^2/(2d)\) for \(0\le v\le d\) and \(e^{-d/2}\) above. In the second case the maximum contributes \(O(u^2/d)\); among the others \(z\ge m^{-4}\) contributes \(O(z L^2/d)\) and smaller coordinates cost \(O(m^{-4})\) each.
+\] for every \(h\). This is \hyperlink{proof8}{Appendix A}, (A.1)--(A.3), with \(\sigma=0\). Test entropy at degree \(j\) by \((j/d)\log x_i\), centre the log-sum by \((j/d-1)h\), use \(\log v\le v-1\) and the Poisson generating function. At \(j=0\) the test is zero also at \(x_i=0\), as accounted for by \(g_d(0)=e^{-d}\). For \(\max x_i\le1/3\) take \(h=-\log k\) to get \(O(D(x\|U_k)/k)\); for maximum \(1-u\ge1/3\) take \(h=0\) to get \(O(uL/m+L/m^2)\). For instance \(g_d(z)\le C(1+\log_+ z)(z\log z-z+1)/d\) on \([0,k]\) by Taylor on \(z\ge1\) and by putting \(z=e^{-v}\) on \(z<1\), using \(g_d\le e^{-v/2}v^2/(2d)\) for \(0\le v\le d\) and \(e^{-d/2}\) above. In the second case the maximum contributes \(O(u^2/d)\); among the others \(z\ge m^{-4}\) contributes \(O(z L^2/d)\) and smaller coordinates cost \(O(m^{-4})\) each.
 
-Apply the elementary \(G_0\) estimates of \href{../regular/attachments/WARNING-REDUCTION.md}{Warning I, §6} with these errors. They give the following upper bounds on (12)'s individual line: * for maximum \(\le1/3\), both \(-.9 L\|x-U_k\|^2\) and \(-.44 k\sum_i(1/k-x_i)_+^2\); * when the maximum stays in a compact subinterval of \((0,1)\), \(-c_2 L\) with \(c_2>0\) depending on that interval; * for maximum \(1-u\ge1/3\), writing \(w\) for the normalized remainder, \[
+The following upper bounds apply to each line of (12) including its errors.
+
+For a maximum at most \(1/3\) the two upper bounds are \(-.9 L\|x-U_k\|^2\) and \(-.44 k\sum_i(1/k-x_i)_+^2\). When the maximum stays in a compact subinterval of \((0,1)\), \(-c_2 L\) with \(c_2>0\) depending on that interval.
+
+For a maximum \(1-u\ge1/3\), writing \(w\) for the normalized remainder, the bound is \[
  .52/m-c_3 uD(w\|U_m)-.95u\,\mathbf1_{\{mu>16\}},\qquad c_3>0.
-\] Indeed the small-line proof uses the decreasing scalar divergence per squared deviation with values \(3\log k+O(1)\) at \(1/3\) and \(k/2\) at \(1/k\), versus a positive term at most \(dk/(2m^2)\) times squared deviation. For the large line the equalized-remainder upper bound there is \(-s_*+u[1-\log(mu)+(1+1/m)uL]\) with a negative remainder price \(-c_3uD(w\|U_m)\). It still applies because \(d/(2m)\ge L\) and (1) gives \(s_*\ge1/(2m)-O(L/m^2)\). The error in (13) is negligible at \(mu\le16\) and absorbed by the slack above it.
+\] Indeed the small-line proof uses the decreasing scalar divergence per squared deviation with values \(3\log k+O(1)\) at \(1/3\) and \(k/2\) at \(1/k\), versus a positive term at most \(dk/(2m^2)\) times squared deviation. For the large line write \(x=(1-u,uw)\), permuting entries if necessary. At \(u=0\) take the remainder terms to be zero. Equalizing the last \(m\) entries increases entropy by \(uD(w\|U_m)\). Since the second derivative of \(t\mapsto (d/2)t\log(m-1+t)\) is at most \(d/(m-1)\), the opposite change in the logarithmic term is at most
+\[
+ \frac{d u^2}{2(m-1)}\|w-U_m\|_2^2
+ \le (2/3+o(1))uD(w\|U_m).
+\]
+Indeed \(D(w\|U_m)\ge (L-1)\|w-U_m\|_2^2\) by evaluating the decreasing scalar ratio at one, and \(u\le2/3\). On the equalized line use \(\log(1-t)\le-t\) and \(d/(2m)\ge L\) to get
+\[
+ G_0(1-u,uU_m)\le -s_*+u[1-\log(mu)+(1+1/m)uL].
+\]
+For \(mu\le16\) use \(y(1-\log y)\le1\) and \(s_*\ge1/(2m)-O(L/m^2)\). For \(16/m\le u\le2/3\) the bracket is at most \(-1\) by convexity and its endpoint values. These estimates leave the stated slack for~(13).
 
-For a \href{../shared/overlap.md}{short proof using a fixed entropy test}, one can reduce the fixed cutoffs and obtain \(.4/k\) directly from rows. We retain the original two-orientation calculation below.
+For a \href{https://github.com/ChanTinPing/QRS/blob/8c508c798a4e56b6287da8539c1ddadb9ec8daf4/papers/shared/overlap.md}{short proof using a fixed entropy test}, one can reduce the fixed cutoffs and obtain \(.4/k\) directly from rows. We retain the original two-orientation calculation below.
 
 Consequently (12) is at most \(-.38/k\) in the mixed region. Indeed a maximum in a fixed compact subinterval already suffices as all other lines together contribute at most \(.52 k/m\). Otherwise split both orientations into small lines with maximum below \(\min(\eta/2,1/3)\) and large lines with maximum above \(1-\delta_1\) for a fixed \(\delta_1<\min(\delta/4,\eta/2,1/3)\). The large maxima form a partial permutation of size \(h\) with \(1\le h<k\). If both orientation sums exceeded \(-.38\), apply the small-line deficit bound at the intersections with the opposite large lines, using \((1/k-z)_+^2\ge1/k^2-2z/k\). Summing both orientations gives \[
  -.76<2(.52+.88\cdot16)h/m-.88h(k-h)/k ,
@@ -151,8 +171,7 @@ By (5) and the subexponential multiplicity in §2, the mixed rate is at most \[
  \tag{14}
 \] since \(1-\log2<.38\).
 
-\textbf{Conditional conclusion.} If (8) of ER II holds for this \(k,d\), then by (11), (14) and ER II §3, \[
+\textbf{Second moment.} If (8) of ER II holds for this \(k,d\), then by (11), (14) and ER II §3, \[
  M\le \exp(2nS+o(n))+\exp(o(n))\sqrt M .
-\] As \(S>0\) this yields \(M\le\exp(2nS+o(n))\). Cauchy and §3 give \(\Pr(Z'_n>0)\ge\exp(-o(n))\). Every counted assignment has an extension with \(o(n)\) conflicts. By the histogram cost in ER II, this event has subexponential probability in the independent-endpoint model. Bounded differences then yields \(o_{\mathbb P}(n)\) optimum conflicts in that model. A bounded expected number of loops, and \(o_{\mathbb P}(n)\) extra or removed pairs to couple the edge counts, make no density difference. \href{attachments/WINDOW-TRANSFER.md}{South, Window Transfer, §5} gives colourability whp at any strictly smaller density.
+\] As \(S>0\) this yields \(M\le\exp(2nS+o(n))\). Cauchy and §3 give \(\Pr(Z'_n>0)\ge\exp(-o(n))\). Every counted assignment has an extension with \(o(n)\) conflicts. By the histogram cost in ER II, this event has subexponential probability in the independent-endpoint model. The transfer at the end of §3 of the main text completes the proof at every smaller density. ER VI proves the required inequality ER II (8).
 
-In particular, proving \textbf{only the central conditional information inequality} for all such parameters with \(S>0\) would identify the true threshold with the unique zero from ER I. The present pruning and the first exponent do not assert that inequality.

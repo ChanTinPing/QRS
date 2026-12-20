@@ -1,15 +1,14 @@
 # LaTeX source and build
 
-- [Read the paper](../regular.pdf)
-- [Read the proof supplement](../proof-supplement.pdf): The marked-pairing, overlap, and extension estimates.
+[Complete paper](../regular.pdf) · [Main source](regular.tex) · [Proof supplement only](../proof-supplement.pdf) · [Lean verification](../attachments/VERIFICATION.md)
 
-It gives the limiting integer for sufficiently large fixed degree and every admissible vertex order; earlier results supply the off-boundary and negative-sign bounds.
+The [abstract](abstract.tex), [main text](manuscript-body.tex) and [proof chapters](proof-source/) form the 31-page paper. The [separate supplement](proof-supplement.tex) uses the same proof chapters. Both editions use the [shared style](../../cube/standalone/qrs-paper.sty).
 
-Use pdfLaTeX with a standard TeX Live installation providing AMS fonts, Latin Modern, RSFS and `xurl`. In this directory run:
+Use pdfLaTeX with Latin Modern, AMS fonts, RSFS, TikZ and xurl. From this directory run
 
-```sh
+~~~sh
 sh build.sh regular build-paper
 sh build.sh proof-supplement build-proof
-```
+~~~
 
-Place copies of the PDFs beside the [article entry](../README.md) to follow repository-relative links. The [verification record](../../../VERIFICATION.md) distinguishes research endpoints and release replays.
+The script runs three passes with shell escape disabled and checks the final log. It writes `build-paper/regular.pdf` and `build-proof/proof-supplement.pdf`. Keep both PDFs together for links from the separate supplement back to the paper. The complete paper can be read on its own.

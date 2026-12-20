@@ -2,7 +2,7 @@
 
 ## Claim being evaluated
 
-For every sufficiently large **fixed** integer $d$, the chromatic number of a uniform simple $d$-regular graph on $n$ labelled vertices equals the integer given in [the main theorem (5)](../regular.pdf#page=2) with probability tending to one, through **all** $n$ with $dn$ even. The stronger statement (4) is a classification for every sufficiently large fixed $k$ and every fixed integer $d\ge3$. No effective starting value or joint growth regime is asserted. The full Lean theorem passed at a pinned research commit. The release now includes the proof closure and its [replay instructions](../../../lean/lean-4.34.1/proofs/regular/REPLAY.md); an independent clean build of the export is pending.
+For every sufficiently large **fixed** integer $d$, the chromatic number of a uniform simple $d$-regular graph on $n$ labelled vertices equals the integer given in [the main theorem (5)](../regular.pdf#page=4) with probability tending to one, through **all** $n$ with $dn$ even. The stronger [statement (4)](../regular.pdf#page=4) is a classification for every sufficiently large fixed $k$ and every fixed integer $d\ge3$. No effective starting value or joint growth regime is asserted. The full Lean theorem passed at a pinned research commit. The release now includes the proof closure and its [replay instructions](../../../lean/lean-4.34.1/proofs/regular/REPLAY.md); an independent clean build of the export is pending.
 
 ## Full original-model research theorem
 
