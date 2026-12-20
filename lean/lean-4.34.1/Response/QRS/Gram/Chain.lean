@@ -28,6 +28,8 @@ def Guard (B : Matrix J J ℝ) (s : J → ℝ) := (vecMulVec s s - B).PosSemidef
 theorem Step.identity [DecidableEq I] (A : Matrix I I ℝ) : Step A A 1 1 := by
   exact ⟨zero_lt_one,by simpa using (PosSemidef.zero (n:=I) (R:=ℝ))⟩
 
+-- Keep the original implicit section parameters of this public declaration.
+set_option linter.unusedSectionVars false in
 theorem Step.comp (h : Step A B M r) (k : Step B C N t) : Step A C (N*M) (t*r) := by
   refine ⟨mul_pos k.pos h.pos,?_⟩
   have hx := k.order.conjTranspose_mul_mul_same M
@@ -58,6 +60,8 @@ theorem loss (h : Step A B M r) : (target M B r - A).PosSemidef := by
   rw [smul_sub,smul_smul,inv_mul_cancel₀ h.pos.ne',one_smul] at hz
   exact hz
 
+-- Keep the original implicit section parameters of this public declaration.
+set_option linter.unusedSectionVars false in
 theorem guard (h : Step A B M r) (g : Guard B s) : Guard (target M B r) (back M s r) := by
   unfold Guard at g ⊢
   have hx := g.conjTranspose_mul_mul_same M

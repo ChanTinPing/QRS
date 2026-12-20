@@ -68,6 +68,7 @@ theorem selected_series {z : ℝ} (hz : |z| ≤ 1) :
   rw [← hh]
   exact hsum z hz
 
+set_option maxHeartbeats 800000 in
 theorem pair_series {z a : ℝ} (hz : |z| ≤ 1) (ha : |a| < 1) :
     HasSum (fun i => point i z a) (adjusted z a) := by
   have hh := selected_series hz

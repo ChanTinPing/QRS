@@ -191,7 +191,7 @@ theorem MomentWT.exists_finite_separation (K : MomentWT ι κ) (q : Posterior ι
     rw [K.outputSquare_eq,K.outputSquare_eq,hP,hQ]
     rw [hF,halfAnchor_avg,halfAnchor_avg]
     intro H
-    have HH := (div_left_inj' (show K.mass q.val≠0 from ha.ne')).1 H
+    have HH := (div_left_inj₀ (show K.mass q.val≠0 from ha.ne')).1 H
     have Hraw := stencil_paid_square_averages_differ hm₂ hb hdet hs
     apply Hraw
     change avg P _=avg Q _

@@ -20,7 +20,7 @@ theorem unitMomentMatch_mono {k l : ℕ} {μ ν : Measure UnitInterval} (h : Uni
 
 private theorem unitMoment_integrable (r : ℕ) (μ : Measure UnitInterval) [IsFiniteMeasure μ] :
     Integrable (fun p : UnitInterval=>p.val^r) μ :=
-  (continuous_subtype_val.pow r).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  (continuous_subtypeVal.pow r).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 theorem unitMomentMatch_eval {k : ℕ} {μ ν : Measure UnitInterval} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : UnitMomentMatch k μ ν) (f : ℝ[X]) (hf : f.natDegree≤k) :

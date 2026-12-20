@@ -21,6 +21,8 @@ theorem congr_pull (a : C.IsHermitian) (M : Matrix J I ℝ) :
   rw [Matrix.IsHermitian,conjTranspose_eq_transpose_of_trivial] at *
   rw [transpose_mul,transpose_mul,transpose_transpose,a,Matrix.mul_assoc]
 
+-- Keep the original implicit section parameters of this public declaration.
+set_option linter.unusedSectionVars false in
 theorem pull_guard (g : Guard C s) (M : Matrix J I ℝ) :
     Guard (Mᵀ*C*M) (Mᵀ *ᵥ s) := by
   unfold Guard at g ⊢

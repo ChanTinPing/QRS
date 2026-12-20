@@ -31,8 +31,8 @@ theorem stencil (n : ℕ) : ∃ c, Stencil (fun i : Fin (n+1) => (i.val : ℝ)) 
   let k : Fin (n+1) := Fin.last n
   have e (j : Fin (n+1)) : moment v (W⁻¹ k) j.val = if k=j then 1 else 0 := by
     calc
-      _ = (W⁻¹ * W) k j := by simp only [moment,W,mul_apply,vandermonde_apply]
-      _ = _ := by rw [Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hW),one_apply]
+      _ = (W⁻¹ * W) k j := by simp only [moment,W,Matrix.mul_apply,vandermonde_apply]
+      _ = _ := by rw [Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hW),Matrix.one_apply]
   refine ⟨W⁻¹ k,?_,?_⟩
   · intro j hj
     exact (e ⟨j,by omega⟩).trans (ite_eq_right (by

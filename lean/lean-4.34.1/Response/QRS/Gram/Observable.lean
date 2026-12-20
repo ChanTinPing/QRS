@@ -80,7 +80,7 @@ theorem OutputFour.iff_step (a : A.IsHermitian) (k : C.IsHermitian) (mm : ∀ j 
   have p₂ : ∃ z, q ((1 : Matrix I I ℝ)ᵀ*(Mᵀ*C*M)*1) z < 0 := by simpa using pn
   have m : ∀ i j, 0 ≤ (1 : Matrix I I ℝ) i j := by
     intro i j
-    rw [one_apply]
+    rw [Matrix.one_apply]
     split <;> norm_num
   exact (exists_congr fun _ => trials_pull mm px xp).trans
     ((trials_iff_step a (congr_pull k M) g m hx p₁ p₂ xp ha).trans
@@ -100,7 +100,7 @@ theorem OutputFour.contracts (a : A.IsHermitian) (k : C.IsHermitian) (mm : ∀ j
   have hr := step_pull.mpr h₀
   have m : ∀ i j, 0 ≤ (1 : Matrix I I ℝ) i j := by
     intro i j
-    rw [one_apply]
+    rw [Matrix.one_apply]
     split <;> norm_num
   have hp := h₀.order.dotProduct_mulVec_nonneg y
   rw [star_trivial,sub_mulVec,smul_mulVec,dotProduct_sub,dotProduct_smul,

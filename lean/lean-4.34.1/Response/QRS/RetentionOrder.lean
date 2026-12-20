@@ -190,7 +190,7 @@ private theorem coord_injective (hs : ∀ a : Posterior ι, 0 < K.mass a.val)
   have h1 := sub_eq_zero.mp ((mul_eq_zero.mp h0).resolve_right hd)
   apply Fin.ext
   unfold ratio at h1
-  exact_mod_cast (div_left_inj' (by positivity : (k : ℝ) + 1 ≠ 0)).mp h1
+  exact_mod_cast (div_left_inj₀ (by positivity : (k : ℝ) + 1 ≠ 0)).mp h1
 
 private def center (o : κ) (z : ℝ) : κ → ℝ := fun j => (if j = o then 1 else 0) - z
 

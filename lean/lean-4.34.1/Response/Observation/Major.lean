@@ -7,6 +7,7 @@ namespace Response.Observation
 def adjusted (z u : ℝ) := (logCost (1-z) + z) / (1-u)
 def point (i : ℕ × ℕ) (z u : ℝ) := coeff i.1 * z^(i.1+2) * u^i.2
 
+set_option maxHeartbeats 800000 in
 theorem adjusted_series {z u : ℝ} (hz : z ∈ Set.Icc (0:ℝ) 1) (hu : u ∈ Set.Ico (0:ℝ) 1) :
     HasSum (fun i => point i z u) (adjusted z u) := by
   have hh := log_series hz

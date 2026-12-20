@@ -1,0 +1,195 @@
+qrs-all: 80 modules, 0 inherited warning exceptions
+[Response.QRS.Gram.Selected]
+'Response.QRS.Gram.centered_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.balance_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.center_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.selected_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Selected (20/80)
+[Response.QRS.Gram.Anchor]
+'Response.QRS.Gram.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.psd_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.psd_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.selected_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Anchor (21/80)
+[Response.QRS.Gram.Insertion]
+'Response.QRS.Gram.raw_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.response_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.normalized_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.response_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Insertion (22/80)
+[Response.QRS.Gram.Binary]
+'Response.QRS.Gram.Binary.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Binary (23/80)
+[Response.QRS.Gram.Exchange]
+'Response.QRS.Gram.Binary.exchange_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Binary.raw_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Binary.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Binary.no_reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Binary.selected_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Exchange (24/80)
+[Response.QRS.Gram.BinaryCall]
+'Response.QRS.Gram.Binary.Test.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Binary.Test.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.BinaryCall (25/80)
+FAIL Response.QRS.Gram.Chain
+lean/lean-4.34.1/Response/QRS/Gram/Chain.lean:31:0: error: automatically included section variable(s) unused in theorem `Response.QRS.Gram.Step.comp`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/lean-4.34.1/Response/QRS/Gram/Chain.lean:61:0: error: automatically included section variable(s) unused in theorem `Response.QRS.Gram.Step.guard`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Response.QRS.Gram.Step.update_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.weights_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.guard_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.MomentStencil (29/80)
+OK Response.QRS.MomentStencilLaw (30/80)
+OK Response.QRS.MomentQuotient (31/80)
+OK Response.QRS.MomentFinite (32/80)
+OK Response.QRS.MomentWitness (33/80)
+OK Response.QRS.MomentClosure (34/80)
+OK Response.QRS.MomentTwoCopy (36/80)
+OK Response.QRS.MomentFoundation (37/80)
+OK Response.QRS.RetentionOrder (38/80)
+[Response.QRS.Gram.Chain]
+'Response.QRS.Gram.Step.update_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.weights_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.guard_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Step.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Chain (39/80)
+[Response.QRS.Gram.Scale]
+'Response.QRS.Gram.Scale.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Scale.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Scale.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Scale.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Scale (40/80)
+[Response.QRS.Gram.Probe]
+'Response.QRS.Gram.Probe.Bounded.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.bounded_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Probe (41/80)
+FAIL Response.QRS.Gram.Stencil
+lean/lean-4.34.1/Response/QRS/Gram/Stencil.lean:34:27: error: unsolved goals
+n : ℕ
+v : Fin (n + 1) → ℝ := fun i => ↑↑i
+W : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := vandermonde v
+hW : W.det ≠ 0
+k : Fin (n + 1) := Fin.last n
+j : Fin (n + 1)
+⊢ ∑ x, (vandermonde v)⁻¹ k x * v x ^ ↑j = ((vandermonde v)⁻¹ * vandermonde v) k j
+lean/lean-4.34.1/Response/QRS/Gram/Stencil.lean:35:75: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 ?x
+in the target expression
+  1 k j = if k = j then 1 else 0
+
+n : ℕ
+v : Fin (n + 1) → ℝ := fun i => ↑↑i
+W : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := vandermonde v
+hW : W.det ≠ 0
+k : Fin (n + 1) := Fin.last n
+j : Fin (n + 1)
+⊢ 1 k j = if k = j then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    1 k
+lean/lean-4.34.1/Response/QRS/Gram/Stencil.lean:34:50: error: This simp argument is unused:
+  mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [moment, W, vandermonde_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean/lean-4.34.1/Response/QRS/Gram/Stencil.lean:34:60: error: This simp argument is unused:
+  vandermonde_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [moment, W, mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Response.QRS.Gram.Probe.stencil' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Stencil.feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.SeparatedGates (42/80)
+[Response.QRS.Gram.Stencil]
+'Response.QRS.Gram.Probe.stencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Stencil.feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Stencil (43/80)
+[Response.QRS.Gram.Limits]
+'Response.QRS.Gram.Probe.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.log_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.likelihood_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Limits (44/80)
+FAIL Response.QRS.Gram.RawConverse
+lean/lean-4.34.1/Response/QRS/Gram/RawConverse.lean:24:0: error: automatically included section variable(s) unused in theorem `Response.QRS.Gram.Probe.pull_guard`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Response.QRS.Gram.Probe.raw_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.LocalRaw.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.EvenStencil (45/80)
+OK Response.QRS.SeparatedWitness (46/80)
+[Response.QRS.Gram.RawConverse]
+'Response.QRS.Gram.Probe.raw_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.LocalRaw.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.RawConverse (47/80)
+[Response.QRS.Gram.Experiments]
+'Response.QRS.Gram.Probe.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Trials.pulled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Experiments (48/80)
+[Response.QRS.Gram.CalibratedConverse]
+'Response.QRS.Gram.Probe.trials_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Trials.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.raw_iff_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.CalibratedConverse (49/80)
+[Response.QRS.Gram.Reachable]
+'Response.QRS.Gram.Probe.normal_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Four.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.pair_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Reachable (50/80)
+[Response.QRS.Gram.Observable]
+'Response.QRS.Gram.Probe.output_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.Pair.iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.OutputFour.iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.QRS.Gram.Probe.OutputFour.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK Response.QRS.Gram.Observable (51/80)
+OK Response.QRS.SeparatedFreeze (52/80)
+OK Response.QRS.SeparatedTests (53/80)
+OK Response.QRS.SeparatedPath (54/80)
+OK Response.QRS.SeparatedCriterion (55/80)
+OK Response.QRS.SeparatedEquivalence (56/80)
+OK Response.QRS.SeparatedRows (57/80)
+OK Response.QRS (80/80)
+80/80 modules (35 compiled, 45 already current), 0 errors, 0 blocked

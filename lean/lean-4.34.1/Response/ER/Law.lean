@@ -81,7 +81,10 @@ theorem lower_le_threshold {k : ℕ} {a : ℝ}
     (hex : ∃ d : ℝ, 0 < d ∧ ∃ P : Law, phi k d P < 0)
     (h : ∀ d : ℝ, 0 < d → d < a → ∀ P : Law, 0 ≤ phi k d P) :
     a ≤ threshold k := by
-  apply le_csInf hex
+  have hs : {d : ℝ | 0 < d ∧ ∃ P : Law, phi k d P < 0}.Nonempty := by
+    obtain ⟨d, hd, P, hP⟩ := hex
+    exact ⟨d, hd, P, hP⟩
+  apply le_csInf hs
   rintro d ⟨hd,P,hP⟩
   exact le_of_not_gt fun ha => hP.not_ge (h d hd ha P)
 

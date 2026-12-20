@@ -12,7 +12,7 @@ needs to match unordered pairs. No algorithm for enumerating tables is assumed.
 
 namespace Response.QRS.Corner
 
-open FreeAbelianGroup
+open FreeAddCommGroup
 
 variable {A H : Type*} [AddCommGroup H]
 
@@ -34,12 +34,12 @@ def MovesPairs (P : Tables A) : Prop :=
       ((g x = a ∧ g y = b) ∨ (g x = b ∧ g y = a))
 
 /-- Free differences modulo the common four-corner relations. -/
-def relations (P : Tables A) (o : A) : AddSubgroup (FreeAbelianGroup A) :=
+def relations (P : Tables A) (o : A) : AddSubgroup (FreeAddCommGroup A) :=
   AddSubgroup.closure {w | w = of o ∨
     ∃ T, P T ∧ ∃ x x' y y', w =
       (of (T x y) - of (T x y')) - (of (T x' y) - of (T x' y'))}
 
-abbrev Space (P : Tables A) (o : A) := FreeAbelianGroup A ⧸ relations P o
+abbrev Space (P : Tables A) (o : A) := FreeAddCommGroup A ⧸ relations P o
 
 def encode (P : Tables A) (o : A) (x : A) : Space P o :=
   QuotientAddGroup.mk' (relations P o) (of x)
@@ -104,7 +104,7 @@ theorem encode_surjective (o : A) {T : A → A → A} (hT : P T) (ht : Latin T) 
     exact sub_eq_iff_eq_add.mp e
   intro u
   obtain ⟨w,rfl⟩ := QuotientAddGroup.mk'_surjective (relations P o) u
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero => exact ⟨o, by rw [map_zero, encode_origin]⟩
   | of a => exact ⟨a, rfl⟩
   | neg a _ =>

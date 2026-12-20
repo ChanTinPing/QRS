@@ -76,7 +76,7 @@ theorem additive_ray (f : ℝ≥0→ℝ≥0) (h : ∀ x y,f (x+y)=f x+f y) (x : 
   exact hh.not_ge hh'
 
 def multilinearOf [dec : DecidableEq J] (T : ((j : J)→Mass (A j))→Mass B) (h : MergeLaw T) :
-    MultilinearMap ℝ≥0 (fun j => Mass (A j)) (Mass B) where
+    MultilinearMap (RingHom.id ℝ≥0) (fun j => Mass (A j)) (Mass B) where
   toFun := T
   map_update_add' := @fun d x j u v => by
     have hd : d=dec := Subsingleton.elim _ _
@@ -91,7 +91,7 @@ def multilinearOf [dec : DecidableEq J] (T : ((j : J)→Mass (A j))→Mass B) (h
       unfold f
       rw [add_smul,h x j (s • y) (t • y)]
       rfl
-    simpa only [f,one_smul,Pi.smul_apply,smul_eq_mul] using additive_ray f h' r
+    simpa only [f,one_smul,RingHom.id_apply,Pi.smul_apply,smul_eq_mul] using additive_ray f h' r
 
 variable [Fintype J] [∀ j,Fintype (A j)] [DecidableEq J]
 
@@ -115,7 +115,7 @@ theorem merge_table_representation
     _ = ∑ a : (∀j,A j), M (fun j => x j (a j) • unit (a j)) := M.map_sum _
     _ = evalTable (tableOf T) x := by
       funext b
-      simp only [evalTable,MultilinearMap.map_smul_univ,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+      simp only [evalTable,MultilinearMap.map_smul_univ,RingHom.id_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
       rfl
 
 theorem table_pure (K : Table A B) (a : ∀ j,A j) :
