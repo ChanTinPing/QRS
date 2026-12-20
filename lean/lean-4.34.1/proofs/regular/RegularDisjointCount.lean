@@ -293,7 +293,7 @@ theorem maximal_card (C : Families I n d) (L k : I → ℕ) (r : I → ℝ)
   have aux (m : ℕ) : ∀ v : I → ℕ, (∑ i, v i) = m → totalSize L v ≤ n →
       ((maximal C L v).card : ℝ) = mainCount L v r n d := by
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro v hm hv
       by_cases h : ∀ i, v i = 0
       · rw [show v = fun _ => 0 from funext h]

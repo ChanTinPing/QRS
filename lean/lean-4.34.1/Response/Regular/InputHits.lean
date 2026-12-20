@@ -31,7 +31,7 @@ theorem input_hit_cap (x : TwoWords C d) {a : Labels C}
     have t : k^64 ≤ exp (hits i z) := by
       calc
         _ = exp ((64:ℝ)*log k) := by
-          simpa only [exp_log hp,Nat.cast_ofNat] using (exp_nat_mul (log k) 64).symm
+          simpa only [exp_log hp,Nat.cast_ofNat] using (exp_natCast_mul 64 (log k)).symm
         _ ≤ _ := exp_le_exp.mpr (not_le.mp b).le
     have v : hits i z ≤ ((d+1:ℕ):ℝ) := by
       refine le_trans (Finset.sum_le_sum (s:=Finset.univ) (g:=fun _ => (1:ℝ)) ?_) ?_

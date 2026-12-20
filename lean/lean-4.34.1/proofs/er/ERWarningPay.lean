@@ -31,7 +31,7 @@ theorem debit_cont (B : (Fin (n+1) → J) → J) (b : Fin (n+2)) (c : Fin (n+1))
     (p q z : J) (h : Fin (n+2) → J) : Continuous (debit k B b c p q z h) := by
   unfold debit
   split
-  · exact (continuous_subtype_val.comp (continuous_apply b)).mul (continuous_const.mul
+  · exact (continuous_subtypeVal.comp (continuous_apply b)).mul (continuous_const.mul
       ((child_cont hk _ _ _ _ _).comp (tail_cont b)))
   exact continuous_const
 
@@ -42,7 +42,7 @@ theorem debit_raw (B : (Fin (n+1) → J) → J) (b : Fin (n+2)) (c : Fin (n+1))
   let F (h : Fin (n+1) → J) (u : Inputs (n+1)) (t : UnitInterval) :=
     t.val * (4 * child k B c q z h u)
   have cf (h) : Continuous (fun x : Inputs (n+1) × UnitInterval => F h x.1 x.2) :=
-    (continuous_subtype_val.comp continuous_snd).mul (continuous_const.mul
+    (continuous_subtypeVal.comp continuous_snd).mul (continuous_const.mul
       ((child_cont hk B c q z h).comp continuous_fst))
   refine (raw_pick ν U b p F cf).trans ?_
   simp only [F,integral_mul_const,raw_scale,μ,wild]

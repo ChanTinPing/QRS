@@ -100,7 +100,7 @@ theorem rejection_exp {m : ℕ} (hm : 0 < m) (F : Family X C) :
      (mono μ (g := fun _ => 1) (fun x => by
        rcases reject_bit μ i m F x with h|h <;> simp [b,h])).trans_eq (avg_const μ _)⟩
   apply le_trans (b := (1-(avg μ b)^2)^m) (by linarith)
-  rw [mul_comm _ (m:ℝ),Real.exp_nat_mul]
+  rw [mul_comm _ (m:ℝ),Real.exp_natCast_mul]
   apply pow_le_pow_left₀ (by nlinarith [hb.1,hb.2])
   linarith [Real.add_one_le_exp (-(avg μ b)^2)]
 end Response.ER.Probe

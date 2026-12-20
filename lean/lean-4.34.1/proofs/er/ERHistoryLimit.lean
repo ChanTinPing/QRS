@@ -77,7 +77,7 @@ theorem scalar_limit :
   let cost (A : ER.Law) := |moment A n - moment (transform hk hd.le A) n|
   have cf : Continuous (fun t : UnitInterval => (1-t.val)^n) := by fun_prop
   have cm : Continuous (fun A => moment A n) :=
-    ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _ cf))
   have cc : Continuous cost := (cm.sub (continuous_transform hk hd.le cf)).abs
   apply sub_eq_zero.mp

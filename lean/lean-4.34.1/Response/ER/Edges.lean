@@ -123,7 +123,7 @@ theorem stay (v : V) {f g : Graph V → ℝ} (h : ∀ G ∈ clear v, f G ≤ g G
 def skip (v : V) : Step (Graph V) where
   L := rest v + chance V • (1 : Op (Graph V))
   mono := fun _ _ h G => add_le_add (rest_mono v h G)
-    (mul_le_mul_of_nonneg_left (h G) (by unfold chance; positivity))
+    (mul_le_mul_of_nonneg_left (h G) (show 0 ≤ chance V by unfold chance; positivity))
   total := by simp [rest,Step.total]
 
 theorem decomposition (v : V) : Split (skip v) (draw V) (star v).L (rest v) (chance V) where

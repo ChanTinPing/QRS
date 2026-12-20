@@ -15,7 +15,7 @@ theorem gap_convergence {P : Law} {R : ℕ → Law} {c : ℝ} (hc : 0 ≤ c) (hl
   rw [zero_mul,mul_zero]
   let H (A : Law) := |(∫ x, f x ∂A.toMeasure) - ∫ x, f x ∂P.toMeasure|
   have hcont : Continuous H :=
-    ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ((ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk f hf))).sub continuous_const).abs
   change H Q ≤ 0
   by_contra! hp

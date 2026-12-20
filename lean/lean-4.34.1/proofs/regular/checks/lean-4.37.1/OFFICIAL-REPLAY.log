@@ -1,0 +1,1333 @@
+0 updated, 96 frozen shared source paths
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+Cli 34f029c3662d55f9d83b8231c636030769aaa555
+EXPORT DotRegularActualFinal: 917 exact source modules, 759 hash-scoped warning exceptions
+EXPORT DotRegularActualFinal: 917 exact source modules, 759 hash-scoped warning exceptions
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+EXPORT
+<local replay path>
+Checking Response.Regular.Poisson
+Checking Response.Regular.Distribution
+Checking Response.Regular.Forest
+Checking Response.Regular.Trace
+Checking Response.Regular.Sieve
+Checking Response.Regular.Projection
+Checking Response.Regular.Missing
+Checking Response.Regular.Pairings
+Checking Response.Regular.Conditioning
+Checking Response.Regular.Sockets
+Checking Response.Regular.ProjectionLaw
+Checking Response.Regular.Lower
+Checking Response.Regular.Uniform
+Checking Response.Regular.CycleScale
+Checking Response.Regular.Factorial
+Checking Response.Regular.DotOutsideBlend
+Checking Response.Regular.FromCycles
+'Response.Regular.DotOuter.hybrid_accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.reweight_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideCoinTail
+'Response.Regular.DotOuter.fair_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularRaw
+Checking Response.Regular.DotOutsideTape
+'Response.Regular.PairingLimit.raw_conditioning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularSockets
+'Response.Regular.DotOuter.pricedBinomial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.pricedBinomial_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideDraw
+'Response.Regular.DotOuter.distinct_le_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.relative_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Star
+Checking Response.ER.Law
+'Response.Regular.PairingLimit.socket_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularShort
+'Response.Regular.PairingLimit.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.short_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPatterns
+Checking RegularBasePairing
+'Response.Regular.PairingLimit.base_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Inclusion
+'Response.Regular.PairingLimit.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.pin_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPatternLimit
+Checking RegularShortPins
+'Response.Regular.PairingLimit.factorial_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.moment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularSupport
+Checking Response.ER.Compact
+'Response.Regular.PairingLimit.factorial_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMaximal
+Checking RegularShortCount
+Checking RegularExcess
+Checking RegularDisjointCount
+'Response.Regular.PairingLimit.circuit_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPack
+Checking RegularShortCircuit
+'Response.Regular.PairingLimit.maximal_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Kernel
+Checking Response.ER.Transform
+Checking RegularCircuitLaw
+Checking Response.ER.Occupancy
+'Response.Regular.PairingLimit.short_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.uniform_simple_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Variation
+Response/ER/Variation.lean:13:15: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Checking Response.ER.Telescope
+Checking Response.ER.Lip
+Checking Response.ER.Mean
+Checking Response.ER.Slope
+Checking Response.Regular.DotOutsideRotation
+Checking Response.ER.Dual
+'Response.Regular.DotOuter.insertPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.perm_sum_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideSuffix
+Checking Response.ER.Replace
+'Response.Regular.DotOuter.uniform_suffix_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideSuffixDraw
+Checking Response.ER.Contract
+Checking Response.ER.Window
+'Response.Regular.DotOuter.suffix_single_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.suffix_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Coins
+Checking Response.Regular.DotOutsideCondition
+'Response.Regular.DotOuter.mateColouring_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.cdf_le_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsidePrice
+'Response.Regular.DotOuter.dummy_price_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.Arithmetic
+Checking Response.ER.Second
+Checking Response.ER.Jensen
+Checking Response.Regular.Occupancy
+Checking Response.Regular.DotOutsideACG
+'Response.Regular.DotOuter.one_sub_missedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.acgSigma_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.hit_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.acgSigma_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideTiltTail
+Checking Response.ER.Lower
+'Response.Regular.DotOuter.binWeight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.tilted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.Locator
+Checking Response.ER.Middle
+Checking Response.ER.Tilt
+Checking Response.Regular.Decay
+Checking Response.Regular.Bonferroni
+Checking Response.ER.Low
+Checking Response.Regular.Gaps
+Checking Response.ER.LowRange
+Checking Response.Regular.Bracket
+Checking Response.Regular.Speed
+Checking Response.Regular.Endpoint
+Checking Response.Regular.Critical
+Checking Response.ER.Classify
+Checking Response.Regular.Band
+Checking Response.Regular.Moving
+Checking Response.Regular.Loss
+Checking Response.Regular.Rate
+Checking Response.ER.Minimum
+Checking Response.Regular.Expansion
+Checking Response.Regular.PowerError
+Checking Response.ER.Density
+Checking Response.Regular.LossError
+Checking Response.ER.Early
+Checking Response.ER.Monotone
+Checking Response.Regular.Quantitative
+Checking Response.ER.Scalar
+Checking Response.ER.Sharp
+Checking Response.ER.Integrated
+Checking Response.ER.Endpoints
+Checking Response.Regular.RatioSeries
+Checking Response.ER.Schur
+Response/ER/Schur.lean:62:8: warning: `Matrix.posSemidef_is_closed` has been deprecated: Use `isClosed_setOfPred_posSemidef` instead
+
+Note: The updated constant has a different type:
+  ∀ {n : Type u_5} {R : Type u_8} [inst : Ring R] [inst_1 : TopologicalSpace R] [inst_2 : StarRing R]
+    [IsTopologicalRing R] [ContinuousStar R] [inst_5 : PartialOrder R] [OrderClosedTopology R],
+    IsClosed {A | A.PosSemidef}
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_3} [inst : RCLike 𝕜], IsClosed {A | A.PosSemidef}
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_is_closed` to `isClosed_setOfPred_posSemidef x`).
+Checking Response.ER.Gram
+Checking Response.Regular.DotOutsideParameters
+'Response.Regular.DotOuter.choose_reserve_and_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideExponents
+'Response.Regular.DotOuter.spare_socket_tail_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.retained_tape_tail_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.rounding_does_not_shift_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.LocatorBound
+Response/ER/Gram.lean:11:0: warning: automatically included section variable(s) unused in theorem `Response.ER.dotMean_psd`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.ER.Forced
+Checking Response.Regular.Window
+Checking Response.ER.Feature
+Checking Response.Regular.Boundary
+Checking Response.ER.Compare
+Checking Response.ER.Ensemble
+Checking Response.Regular.DotOutsidePersistence
+Checking Response.ER.Operator
+Checking Response.Regular.DotOutsideEnsemble
+'Response.Regular.DotOuter.one_socket_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideProgram
+'Response.Regular.DotOuter.deficit_test_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideSocketFibre
+'Response.Regular.DotOuter.lift_advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.lift_preserves_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Flow
+'Response.Regular.DotOuter.state_append_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.full_pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.state_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.state_append_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsidePhysical
+'Response.Regular.DotOuter.physical_hybrid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideNormalized
+'Response.Regular.DotOuter.normalized_hybrid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideSchedule
+Checking Response.ER.Slots
+'Response.Regular.DotOuter.mixPay_schedule_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideRealEndpoint
+'Response.Regular.DotOuter.mixPay_real_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.real_endpoint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Split
+Checking RegularMarkedShape
+Checking Response.ER.Simple
+Checking Response.ER.Free
+Checking Response.Regular.DotOutsideAdjacentPair
+Checking Response.Regular.DotOutsideCavity
+'Response.Regular.DotOuter.regular_vertex_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.cavity_vertex_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideCavityList
+'Response.Regular.DotOuter.adjacentPair_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.fullPairConstraints_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideLiteral
+'Response.Regular.DotOuter.cavity_product_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Words
+'Response.Regular.DotOuter.full_program_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.regular_fibre_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.cdf_le_literal_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarkedMoment
+Checking Response.Regular.DotOutsideUnaryEndpoint
+Checking RegularMarkedLimit
+'Response.Regular.DotOuter.mixPay_unary_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.full_unary_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.unary_erasure_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideBothEndpoints
+'Response.Regular.PairingLimit.Marked.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.Words
+'Response.Regular.DotOuter.fullPrice_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.finite_full_pair_colour_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideBudget
+Checking Response.Regular.Letter
+'Response.Regular.DotOuter.reserve_mult_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.hard_occupancy_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideDecay
+Checking Response.Regular.Kernel
+Checking Response.Regular.HeadTable
+Checking Response.Regular.Signal
+Checking Response.Regular.Entropy
+Checking Response.Regular.Gauge
+Checking Response.Regular.Gibbs
+Checking Response.Regular.Reversal
+Checking Response.Regular.StarLaw
+'Response.Regular.DotOuter.effective_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotOutsideAsymEndpoint
+Checking Response.Regular.InputMenu
+Checking Response.Regular.PrescribedTape
+'Response.Regular.DotOuter.regularPairingPay_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.regular_negative_from_simplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularNegative
+'Response.Regular.DotOuter.regular_negative_by_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularLocator
+'Response.Regular.DotOuter.negative_warning_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.negative_locator_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularHigh
+'Response.Regular.DotOuter.regular_negative_all_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularHighExterior
+Checking RegularMarkedLocal
+'Response.Regular.DotOuter.regular_high_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularAssemble
+Checking RegularMarkedPins
+'Response.Regular.PairingLimit.Marked.factorial_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarkedAtoms
+'Response.Regular.PairingLimit.Marked.pinLaw_of_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPortSwitch
+Checking RegularEmbeddingCount
+'Response.Regular.DotOuter.anchor_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.exact_chromatic_of_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.ProbeLaw
+Checking Response.ER.Iid
+'Response.Regular.PairingLimit.avoiding_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.socket_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularTapeSwitch
+Checking Response.ER.Transversal
+'Response.Regular.PairingLimit.Planted.tape_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Planted.matches_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPairCoordinates
+Checking Response.ER.Histogram
+Checking Response.Regular.EndpointMarks
+Checking Response.ER.Mode
+Checking Response.ER.Empirical
+Checking Response.Regular.MarkedFamilies
+Checking Response.Regular.JoinedCounts
+Response/Regular/MarkedFamilies.lean:30:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.marked_families`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.ER.Paired
+Checking RegularPlantedAtom
+Checking Response.Regular.PivotProject
+Checking Response.Regular.PivotWays
+Checking Response.Regular.PivotOrbits
+Checking Response.Regular.PivotRatio
+'Response.Regular.PairingLimit.Planted.atom_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPlantedTemplates
+Checking Response.Regular.PivotClasses
+Checking Response.Regular.PivotRealize
+Checking Response.Regular.PivotFactorial
+Checking Response.Regular.TwoMarks
+Checking Response.Regular.Proposal
+Checking RegularPlantedScale
+Checking Response.ER.Rescale
+Checking RegularPlantedLimit
+Checking Response.ER.Double
+'Response.Regular.PairingLimit.Planted.atomLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Circuit
+Checking Response.ER.Balance
+Checking Response.ER.Pack
+Checking Response.ER.Net
+Checking Response.ER.SendBit
+Checking Response.Regular.WitnessSum
+Checking Response.ER.ManyBits
+Checking Response.ER.Shared
+Checking Response.Regular.SupportSubsets
+Checking Response.ER.Distinguish
+Checking Response.ER.Multiplicity
+Response/ER/Multiplicity.lean:12:0: warning: automatically included section variable(s) unused in theorem `Response.ER.Warning.Net.mem_exceptional`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.ER.Leaf
+Checking Response.Regular.SupportTotal
+Checking Response.ER.Choices
+Checking Response.Regular.SupportRate
+Checking Response.ER.Component
+Checking Response.ER.Fair
+Checking Response.Regular.SupportTail
+Checking Response.ER.Fibre
+Checking Response.Regular.LostSupport
+Checking Response.Regular.SupportData
+Checking Response.Regular.ForestPairs
+Checking Response.ER.ShuffleBound
+Checking Response.ER.Symmetric
+Checking Response.Regular.SupportCover
+'Response.ER.Profile.symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.ER.Clash
+Checking Response.ER.Joint
+Checking Response.Regular.DisjointRecord
+Checking Response.Regular.RecordMenu
+Checking Response.ER.ExtensionPairs
+Checking Response.Regular.SlotNet
+Response/Regular/RecordMenu.lean:53:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Checking Response.Regular.Classify
+Checking Response.Regular.ProperExtensions
+Checking Response.Regular.SocketType
+Checking Response.Overlap.Across
+Checking Response.Regular.Excess
+Checking Response.Regular.Planted
+Checking Response.Overlap.Charge
+Checking Response.Regular.ProductStars
+Checking Response.Overlap.Debt
+Checking Response.Overlap.Flat
+Checking Response.Overlap.Quad
+Checking Response.Overlap.Row
+Checking Response.Overlap.Peak
+Checking Response.Overlap.UnitCost
+Checking Response.Overlap.RowBound
+Checking Response.Overlap.Wall
+Checking Response.Overlap.TailCost
+Checking Response.Overlap.ScalarBounds
+Checking Response.Overlap.HeadCost
+Checking Response.Overlap.HeadGain
+Checking Response.Overlap.Band
+Checking Response.Overlap.WindowCost
+Checking Response.Overlap.Mixed
+Checking Response.Regular.Sparse
+Checking Response.Overlap.CostCases
+Checking Response.Overlap.CostPrice
+Checking Response.Overlap.MatrixRate
+Checking Response.Overlap.SelectBand
+Checking Response.Regular.Clip
+Checking Response.Overlap.FullGap
+Checking Response.Regular.Transfer
+Checking Response.Regular.Sites
+Checking Response.Regular.Move
+Checking Response.Regular.SiteMoments
+Checking Response.Regular.Singleton
+Checking Response.Regular.HardMoments
+Checking Response.Regular.RootTransfer
+Checking Response.Regular.Changes
+Checking Response.Regular.GoodWord
+Checking Response.Regular.EdgeEntropy
+Checking Response.Regular.Displacement
+Checking Response.Regular.PortDivergence
+Checking Response.Regular.Marginal
+Checking Response.Regular.Coupling
+Checking Response.Regular.FallingCost
+Checking Response.Regular.Hellinger
+Checking Response.Regular.CoupledEstimate
+Checking Response.Regular.MomentScale
+Checking Response.Regular.TableSupport
+Checking Response.Regular.PlantedLog
+Checking Response.Regular.CoupledDivergence
+Checking Response.Regular.CentreLaw
+Checking Response.Regular.Balance
+Checking Response.Regular.Rare
+Checking Response.Regular.LogScale
+Checking Response.Regular.CellBounds
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Checking Response.Regular.SizeLimit
+Checking Response.Regular.AbsorptionLimit
+Checking Response.Regular.FiniteDirectional
+Checking Response.Regular.Absorb
+Checking Response.Regular.PortComparison
+Checking Response.Regular.ComparisonLimit
+Checking Response.Regular.LowUnique
+Checking Response.Regular.StarSum
+Checking Response.Regular.OrdinaryWindow
+Checking Response.Regular.WordMargins
+Checking Response.Regular.CellExponent
+Checking Response.Regular.PolynomialPayment
+Checking Response.Regular.MiddleExponent
+Checking Response.Regular.EnergyAbs
+Checking Response.Regular.BalancedMatrix
+Checking Response.Regular.CellGap
+Checking Response.Regular.SquareCost
+Checking Response.Regular.OrdinaryPairBound
+Checking Response.Regular.PortSquares
+Checking Response.Regular.LawSubsequence
+Checking Response.Regular.AlmostUnit
+Checking Response.Regular.NearMiddle
+Checking Response.Regular.MiddleTypes
+Checking Response.Regular.OrdinaryMiddle
+Checking Response.Regular.SquaresLimit
+Checking Response.Regular.Out
+Checking Response.Regular.OverlapLift
+Checking Response.Regular.LostDistance
+Checking Response.Regular.NearDistance
+Checking Response.Regular.StepMass
+Checking Response.Regular.ChangesCertificate
+Checking Response.Regular.StepNorm
+Checking Response.Regular.LargeChanges
+Checking Response.Regular.LocalFactor
+Checking Response.Regular.PairTape
+Checking Response.Regular.FixedRecord
+Checking Response.Regular.ExchangeStep
+Checking Response.Regular.LowCriterion
+Checking Response.Regular.RemainingBound
+Checking Response.Regular.PenaltyScale
+Response/Regular/PenaltyScale.lean:39:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Response/Regular/PenaltyScale.lean:39:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Response.Regular.ScaleReady
+Checking Response.Regular.FreeProduct
+Checking Response.Regular.LocalCriterion
+Checking Response.Regular.PrescribedPairs
+Checking Response.Regular.LocalLimit
+Response/Regular/PrescribedPairs.lean:9:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.free_cost`:
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.OrientedPairs
+Response/Regular/OrientedPairs.lean:27:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [L, R, dir, l]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking Response.Regular.TypicalTapes
+Checking Response.Regular.HitMoment
+Checking Response.Regular.HardOrigin
+Checking Response.Regular.ExpansionBound
+Checking Response.Regular.TapeSignals
+Checking Response.Regular.PivotHard
+Checking Response.Regular.InputHits
+Checking Response.Regular.WeightedHits
+Checking Response.Regular.PivotSoft
+Checking Response.Regular.HardInput
+Checking Response.Regular.PivotStock
+Checking Response.Regular.WeightedRows
+Checking Response.Regular.Preimage
+Checking Response.Regular.RowError
+Checking Response.Regular.Capped
+Checking Response.Regular.CentreEnergy
+Checking Response.Regular.CappedGain
+Checking Response.Regular.CappedGauge
+Checking Response.Regular.CentreBounds
+Checking Response.Regular.CapCorrection
+Checking Response.Regular.MaskSize
+Checking Response.Regular.CentreMargins
+Checking Response.Regular.BasicWeights
+Checking Response.Regular.PortCell
+Checking Response.Regular.PortCaps
+Checking Response.Regular.RowCosts
+Checking Response.Regular.DerivativePrice
+Checking Response.Regular.SummedPrice
+Checking Response.Regular.JointCaps
+Checking Response.Regular.PriceLimit
+Checking Response.Regular.PolylogRate
+Checking Response.Regular.UnitDerivative
+Checking Response.Regular.PairBudget
+Checking Response.Regular.UniformJointCaps
+Checking Response.Regular.Compatible
+Checking Response.Regular.CappedTable
+Response/Regular/Compatible.lean:46:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Checking Response.Regular.TestNormal
+Checking Response.Regular.BudgetScale
+Checking Response.Regular.BudgetReversal
+Checking Response.Regular.FirstCancellation
+Checking Response.Regular.SoftCorrection
+Checking Response.Regular.BudgetEntropy
+Checking Response.Regular.WordCosts
+Checking Response.Regular.RawRow
+Checking Response.Regular.CappedSoftRow
+Checking Response.Regular.TwoMissing
+Checking Response.Regular.SwitchRate
+Checking Response.Regular.SwitchedMass
+Checking Response.Regular.HardNormalizer
+Checking Response.Regular.ShiftedRestriction
+Checking Response.Regular.ShiftedVariation
+Checking Response.Regular.LineResponse
+Checking Response.Regular.TensorLines
+Checking Response.Regular.NormalizedLine
+Checking Response.Regular.RestrictedSquares
+Checking Response.Regular.HardJoint
+Checking Response.Regular.TensorSquares
+Checking Response.Regular.NormalizedGroupSq
+Checking Response.Regular.NormalizedSquares
+Checking Response.Regular.JointFactor
+Checking Response.Regular.HardProfile
+Checking Response.Regular.BudgetCancel
+Checking Response.Regular.PinTail
+Checking Response.Regular.PairedJoint
+Checking Response.Regular.SingleColourPins
+Response/Regular/SingleColourPins.lean:33:6: warning: `Finset.singleton_ne_empty` has been deprecated: Use `Finset.singleton_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} (a : α), {a}.Nonempty
+instead of
+  ∀ {α : Type u_1} (a : α), {a} ≠ ∅
+Checking Response.Regular.AllColourPins
+Checking Response.Regular.PinSlots
+Checking Response.Regular.TwoMissInversion
+Response/Regular/TwoMissInversion.lean:22:8: warning: `Finset.insert_ne_empty` has been deprecated: Use `Finset.insert_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), (insert a s).Nonempty
+instead of
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), insert a s ≠ ∅
+Checking Response.Regular.PinRule
+Checking Response.Regular.PinView
+Checking Response.Regular.HardView
+Checking Response.Regular.PairedPinExpansion
+Checking Response.Regular.AffinePins
+Checking Response.Regular.PairedSlots
+Checking Response.Regular.StarRule
+Checking Response.Regular.StarMark
+Checking Response.Regular.SourceWeight
+Checking Response.Regular.SecondRemainder
+Checking Response.Regular.PinRemainder
+Checking Response.Regular.PairWeight
+Checking Response.Regular.StarTestFactor
+Checking Response.Regular.TransferDeriv
+Checking Response.Regular.StarPinMoment
+Checking Response.Regular.PinScaleBound
+Checking Response.Regular.TestedEndpoints
+Checking Response.Regular.SoftLines
+Checking Response.Regular.PinCost
+Checking Response.Regular.DiscountedEmbeddings
+Checking Response.Regular.RawProfile
+Checking Response.Regular.DiscountedSite
+Checking Response.Regular.RawHardLine
+Checking Response.Regular.UnmarkedCharge
+Checking Response.Regular.TwiceProduct
+Checking Response.Regular.DiscountedTwice
+Checking Response.Regular.TwoCharge
+Checking Response.Regular.FullNormalizer
+Checking Response.Regular.ChargedBlock
+Checking Response.Regular.RawHellinger
+Checking Response.Regular.ReferenceProfile
+Checking Response.Regular.ScaleProfile
+Checking Response.Regular.Frozen
+Checking Response.Regular.ShiftProfile
+Checking Response.Regular.CoversCodes
+Checking Response.Regular.FrozenBound
+Checking Response.Regular.SelectionSum
+Checking Response.Regular.SingleMark
+Checking Response.Regular.StarSetCost
+Checking Response.Regular.SingleBlock
+Checking Response.Regular.StarSinglePin
+Checking Response.Regular.TestCaps
+Checking Response.Regular.RefinedCost
+Checking Response.Regular.MaskedBase
+Checking Response.Regular.ActiveBound
+Checking Response.Regular.PinActivity
+Checking Response.Regular.DiscountedStar
+Checking Response.Regular.BudgetUnique
+Checking Response.Regular.SingleJump
+Checking Response.Regular.CappedCriterion
+Checking Response.Regular.DoubleJump
+Checking Response.Regular.SelectedBounds
+Checking Response.Regular.SwitchCoefficients
+Checking Response.Regular.DerivativeSum
+Checking Response.Regular.SplitTransfer
+Checking Response.Regular.TransferBound
+Checking Response.Regular.DerivativeEstimate
+Checking Response.Regular.CappedLimit
+Checking Response.Regular.PointwiseSum
+Checking Response.Regular.BoundedSizes
+Checking Response.Regular.FiniteWordCosts
+Checking Response.Regular.UniformWordCosts
+Checking Response.Regular.PointwiseCriterion
+Checking Response.Regular.UniformDerivative
+Checking Response.Regular.EndpointBlock
+Checking Response.Regular.RemainderCriterion
+Checking Response.Regular.UniformSelected
+Checking Response.Regular.ScaleData
+Checking Response.Regular.Void
+Checking Response.Regular.OmitSubsets
+Checking Response.Regular.MarkSquare
+Checking Response.Regular.NoHardPin
+Checking Response.Regular.BitPair
+Checking Response.Regular.GradedMark
+Checking Response.Regular.ExpPinTail
+Checking Response.Regular.NearOneKernel
+Checking Response.Regular.BareLaw
+Checking Response.Regular.BadSubsetPair
+Checking Response.Regular.DefectiveAvoidance
+Checking Response.Regular.TwoMass
+Checking Response.Regular.SmallAvoid
+Checking Response.Regular.EndpointSets
+Checking Response.Regular.HardOutSmall
+Checking Response.Regular.DiscountRate
+Checking Response.Regular.ShortMark
+Checking Response.Regular.InputFloor
+Checking Response.Regular.WeightedAvoid
+Checking Response.Regular.MarkedProduct
+Checking Response.Regular.RegularTransfer
+Checking Response.Regular.RegularSegment
+Checking Response.Regular.DiffuseStrip
+Checking Response.Regular.ScarceBound
+Checking Response.Regular.ScarceAvoidance
+Checking Response.Regular.HardEndpointLog
+Response/Regular/DiffuseStrip.lean:20:82: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Response.Regular.DiffuseInput
+Checking Response.Regular.PenaltySmall
+Checking Response.Regular.DiffuseActual
+Checking Response.Regular.HardInputRows
+Checking Response.Regular.TwoActivities
+Checking Response.Regular.EndpointInputs
+Checking Response.Regular.UniformHardRows
+Checking Response.Regular.SoftEnvelope
+Checking Response.Regular.UniformHardLog
+Checking Response.Regular.UniformHardLarge
+Checking Response.Regular.SoftActivity
+Checking Response.Regular.CountTransfer
+Checking Response.Regular.SoftDecay
+Checking Response.Regular.RegularDecay
+Checking Response.Regular.WeightedSelections
+Checking Response.Regular.SubMean
+Checking Response.Regular.UniformSoftRates
+Checking Response.Regular.WildEndpointLog
+Checking Response.Regular.UniformWildLog
+Checking Response.Regular.CellWeight
+Checking Response.Regular.FineBalance
+Checking Response.Regular.MixedProfile
+Checking Response.Regular.PortCentreUpper
+Checking Response.Regular.ProfileRatios
+Checking Response.Regular.HeavyCost
+Checking Response.Regular.ChargeDual
+Checking Response.Regular.MixedCharge
+Checking Response.Regular.ExteriorBound
+Checking Response.Regular.GradientCrude
+Checking Response.Regular.SignedCharge
+Checking Response.Regular.RegularTailSmall
+Checking Response.Regular.NormalizedMixed
+Checking Response.Regular.SwitchLines
+Checking Response.Regular.SetTailPoint
+Checking Response.Regular.SwitchLineBound
+Checking Response.Regular.SwitchedCells
+Checking Response.Regular.SetTail
+Checking Response.Regular.GradedHard
+Checking Response.Regular.PricedGradients
+Checking Response.Regular.MeanCells
+Checking Response.Regular.ShortRules
+Checking Response.Regular.ShortSum
+Checking Response.Regular.SelectionMoments
+Checking Response.Regular.ShortCross
+Checking Response.Regular.RegularShort
+Checking Response.Regular.ShortHardMark
+Checking Response.Regular.RegularSum
+Checking Response.Regular.ShortHardSum
+Checking Response.Regular.ProfileMoments
+Checking Response.Regular.ReferenceRegular
+Checking Response.Regular.SharpActual
+Checking Response.Regular.MomentCoefficient
+Checking Response.Regular.MaskMoments
+Checking Response.Regular.RegularScales
+Checking Response.Regular.ProfileVariation
+Checking Response.Regular.WildRawHard
+Checking Response.Regular.RegularEnergy
+Checking Response.Regular.WildUpper
+Checking Response.Regular.BothMoments
+Checking Response.Regular.SoftPriceSmall
+Checking Response.Regular.HardShortEnergy
+Checking Response.Regular.RawMixedProfile
+Checking Response.Regular.HardEnergy
+Checking Response.Regular.UniformWildRows
+Checking Response.Regular.HardPriceSmall
+Checking Response.Regular.UniformRegularRows
+Checking Response.Regular.Residue
+Checking Response.Regular.ScalePrice
+Checking Response.Regular.RawCount
+Checking Response.Regular.BalancedInteger
+Checking Response.Regular.UniformRegularLocal
+Checking Response.Regular.BalancedType
+Checking Response.Regular.ExceptionalCriterion
+Checking Response.Regular.LowOverlap
+Checking Response.Regular.HalfType
+Checking Response.Regular.ValidTape
+Checking Response.Regular.WarningRatio
+Checking Response.Regular.GroupedNet
+Checking Response.Regular.BalancedWords
+Checking Response.Regular.TapeSwitch
+Checking Response.Regular.ReversalEstimate
+Response/Regular/BalancedWords.lean:21:13: warning: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+Checking Response.Regular.TypePayment
+Response/Regular/ReversalEstimate.lean:38:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.reversal_weight`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.TapeMass
+Checking Response.Regular.ReversalLower
+Response/Regular/TapeMass.lean:30:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.tape_star_eq`:
+  [DecidableEq V]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.StarDist
+Response/Regular/ReversalLower.lean:11:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.compatible_fit`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.PivotSpread
+Checking Response.Regular.StarProfile
+Checking Response.Regular.WordLog
+Checking Response.Regular.LowInduced
+Response/Regular/WordLog.lean:54:21: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Response.Regular.LowCosts
+Checking Response.Regular.PivotBalance
+Checking Response.Regular.PivotCoordinates
+Response/Regular/PivotCoordinates.lean:16:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Checking Response.Regular.PivotIntegral
+Checking Response.Regular.LowExact
+Checking Response.Regular.MeshLinear
+Checking Response.Regular.LowRobust
+Checking Response.Regular.LowTypes
+Checking Response.Regular.PivotStirling
+Checking Response.Regular.PivotScale
+Checking Response.Regular.PivotEnergy
+Checking Response.Regular.PivotDiagonal
+Checking Response.Regular.MeshCell
+Checking Response.Regular.PivotProbability
+Checking Response.Regular.MeshBell
+Checking Response.Regular.PivotCoefficient
+Checking Response.Regular.MeshRiemann
+Checking RegularLongPins
+Checking Response.Regular.PivotTypes
+Checking Response.Regular.PivotRatioIdentity
+Checking Response.Regular.Schur
+Checking Response.Regular.PivotAction
+Checking Response.Regular.Positive
+Checking Response.Regular.PivotFactor
+Checking Response.Regular.PivotPortScale
+Checking Response.Regular.PivotCounts
+Checking Response.Regular.SplitMatrix
+Checking Response.Regular.PivotLeading
+Checking Response.Regular.SplitExchange
+Checking Response.Regular.PivotQuadratic
+Checking Response.Regular.SplitVolume
+Checking Response.Regular.PivotDivergence
+Checking Response.Regular.SplitProject
+Checking Response.Regular.SplitSchur
+Checking Response.Regular.PivotTally
+Checking Response.Regular.SplitKernel
+Checking Response.Regular.PivotBase
+Checking Response.Regular.SplitShift
+Checking Response.Regular.PivotReference
+Checking Response.Regular.PivotShift
+Checking Response.Regular.SplitUnimodular
+Checking Response.Regular.PivotProjectLaw
+Checking Response.Regular.SplitFrame
+Checking Response.Regular.SplitCompute
+Checking Response.Regular.PivotSupport
+Response/Regular/SplitCompute.lean:11:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.Split.con_pos`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.PivotLone
+Checking Response.Regular.PivotActive
+Checking Response.Regular.SplitAction
+Checking Response.Regular.PivotGaussian
+Checking Response.Regular.LowIsolation
+Checking Response.Regular.PivotEdges
+Checking Response.Regular.PivotSlots
+Checking Response.Regular.MeshChart
+Checking Response.Regular.PivotSandwich
+Response/Regular/MeshChart.lean:44:40: warning: `LinearEquiv.coe_coe` has been deprecated: Use `LinearEquiv.coe_toLinearMap` instead
+
+Hint: Replace the deprecated name:
+  L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵c̵o̵e̵L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
+Checking Response.Regular.MeshOffset
+Checking Response.Regular.PivotRelative
+Checking Response.Regular.MeshTypes
+Checking Response.Regular.PivotWindowScale
+Checking Response.Regular.MeshMotion
+Checking Response.Regular.PivotPenalty
+Checking Response.Regular.MeshWindow
+Checking Response.Regular.LowSample
+Checking RegularPlantedWindow
+Checking Response.Regular.MeshIntegrate
+Checking Response.Regular.SelfClass
+Checking Response.Regular.SelfTilt
+Checking Response.Regular.MeshUniform
+Checking Response.Regular.MeshStable
+Checking Response.Regular.MeshBound
+Checking Response.Regular.MeshLimit
+Checking Response.Regular.SelfPin
+Checking Response.Regular.MeshModel
+Checking Response.Regular.Coloured
+Checking Response.Regular.MeshOrient
+Checking Response.Regular.ColouredPins
+Checking Response.Regular.PlantedTypical
+Checking Response.Regular.MeshSlotMap
+Checking Response.Regular.ProfilePorts
+Checking Response.Regular.SupportInputs
+Checking Response.Regular.UniformExpansion
+Response/Regular/MeshSlotMap.lean:40:47: warning: `LinearEquiv.coe_coe` has been deprecated: Use `LinearEquiv.coe_toLinearMap` instead
+
+Hint: Replace the deprecated name:
+  L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵c̵o̵e̵L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
+Checking Response.Regular.MeshSlotAct
+Response/Regular/UniformExpansion.lean:43:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Response/Regular/UniformExpansion.lean:43:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Response.Regular.ProfileFloor
+Checking Response.Regular.MeshNorm
+Checking Response.Regular.SelfGrowth
+Checking Response.Regular.MeshPath
+Checking Response.Regular.MeshStock
+Checking Response.Regular.MeshPrice
+Checking Response.Regular.MeshGaussian
+Checking Response.Regular.SelfVariance
+Checking Response.Regular.TwinMean
+Checking Response.Regular.MeshMass
+Checking Response.Regular.TwinMenus
+Response/Regular/TwinMenus.lean:57:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Checking Response.Regular.TwinSelect
+Checking Response.Regular.TwinForest
+Checking Response.Regular.TwinCoins
+Response/Regular/TwinCoins.lean:23:13: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mean, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Checking Response.Regular.TwinAssign
+Checking Response.Regular.TwinLaw
+Checking Response.Regular.Twin
+Checking Response.Regular.TwinCompare
+Checking Response.Regular.BitSaving
+Checking Response.Regular.TwinPairs
+Checking Response.Regular.ForestCover
+Checking Response.Regular.BallCount
+Checking Response.Regular.ForestMiddle
+Checking Response.Regular.PermutationBalls
+Checking Response.Regular.LiftedMiddle
+Checking Response.Regular.NearPairs
+Checking Response.Regular.NearPayment
+Checking Response.Regular.TestedFrequency
+Checking Response.Regular.TwinFrequency
+Checking Response.Regular.WarningMiddle
+Checking Response.Regular.TwinCentres
+Checking Response.Regular.UniformNear
+Checking Response.Regular.SplitPairs
+Checking Response.Regular.TwinLimits
+Checking Response.Regular.SelfRegion
+Checking Response.Regular.TwinCut
+Checking Response.Regular.TwinSites
+Response/Regular/SelfRegion.lean:24:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.SelfClass.region_sub`:
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.SelfPartition
+Checking Response.Regular.ResidualClass
+Checking Response.Regular.SelfLoad
+Checking Response.Regular.SelfDescend
+Checking Response.Regular.SelfLabel
+Checking Response.Regular.ColouredProfile
+Checking Response.Regular.SelfSquares
+Checking Response.Regular.SelfHit
+Checking Response.Regular.SelfTarget
+Checking Response.Regular.SelfTargetBound
+Checking Response.Regular.PlantedExpansion
+Checking Response.Regular.TapeMean
+Checking Response.Regular.SelfCycle
+Checking Response.Regular.ProfileMean
+Checking Response.Regular.ResidualTransfer
+Checking Response.Regular.ResidualScale
+Checking Response.Regular.ResidualWeightScale
+Checking Response.Regular.SelfShrink
+Checking Response.Regular.ColouredRoute
+Checking Response.Regular.SelfCycleMean
+Checking Response.Regular.ColouredStep
+Checking Response.Regular.SelfSupported
+Checking Response.Regular.ColouredBudget
+Checking Response.Regular.RepairMove
+Checking Response.Regular.RepairProject
+Checking Response.Regular.RepairMass
+Checking Response.Regular.ColouredTail
+Checking Response.Regular.RepairLeaf
+Checking Response.Regular.RepairFresh
+Checking Response.Regular.RepairDecrease
+Checking Response.Regular.ColouredLoss
+Checking Response.Regular.RepairReserve
+Checking Response.Regular.RepairSupply
+Checking Response.Regular.RepairChoices
+Checking Response.Regular.RepairScales
+Response/Regular/RepairChoices.lean:30:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.Repair.choice_bound`:
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.RepairInject
+Checking Response.Regular.ResidualScore
+Checking Response.Regular.RepairStep
+Checking Response.Regular.ResidualMean
+Checking Response.Regular.RepairFinite
+Checking Response.Regular.RepairMassMean
+Checking Response.Regular.ResidualCharge
+Checking Response.Regular.RepairTriple
+Checking Response.Regular.RepairCount
+Checking Response.Regular.ResidualTail
+Checking Response.Regular.TwinNear
+Checking Response.Regular.ResidualUse
+Checking Response.Regular.TwinCover
+Checking Response.Regular.ResidualBlanks
+Checking Response.Regular.ResidualCounts
+Checking Response.Regular.ResidualWeighted
+Checking Response.Regular.ResidualScalar
+Checking Response.Regular.ResidualLoad
+Checking Response.Regular.ResidualWeightPayment
+Checking Response.Regular.ResidualIsolated
+Checking Response.Regular.IsolationLoss
+Checking Response.Regular.ResidualLight
+Checking Response.Regular.ResidualProfileLight
+Checking Response.Regular.ResidualStable
+Checking Response.Regular.ResidualCycles
+Checking Response.Regular.RepairPenalty
+Checking Response.Regular.RepairScalar
+Checking Response.Regular.ResidualBlockLoss
+Checking Response.Regular.Pruned
+Checking Response.Regular.PrunedSecond
+Checking Response.Regular.TwinSecond
+Checking Response.Regular.RepairPenaltyBound
+Checking Response.Regular.LowCount
+Checking Response.Regular.RepairTape
+Checking RegularLongCount
+'Response.Regular.PairingLimit.long_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.long_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.long_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.ForestLower
+Checking RegularScreen
+Checking Response.Regular.TwinKeep
+'Response.Regular.screen_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.screen_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.screen_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.screen_tail_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruned
+'Response.Regular.PairingLimit.Ensemble.biased_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Ensemble.second_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularRates
+'Response.Regular.PairingLimit.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPairLimit
+Checking Response.Regular.LowProjection
+Checking Response.Regular.LowCover
+'Response.Regular.PairingLimit.colourable_of_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularOrdinary
+'Response.Regular.PairingLimit.base_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.conditional_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarkedCycles
+Checking Response.Regular.LowAverage
+'Response.Regular.PairingLimit.Marked.cycle_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarks
+Checking Response.Regular.LowCentre
+Checking Response.Regular.LowTail
+'Response.Regular.PairingLimit.Marked.single_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Marked.pair_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarkedReplica
+Checking Response.Regular.LowDiagonal
+'Response.Regular.PairingLimit.Marked.pair_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMarkLaw
+Checking Response.Regular.LowSharp
+Checking Response.Regular.LowBroad
+Checking Response.Regular.LowFull
+Checking Response.Regular.MeshEndpoint
+'Response.Regular.PairingLimit.Marked.moments_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Marked.joint_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularLength
+Checking Response.Regular.SlotRotate
+Checking Response.Regular.SlotMetric
+Checking Response.Regular.SlotCentred
+'Response.Regular.PairingLimit.Ensemble.ban_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Ensemble.summable_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Ensemble.tail_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.SlotSign
+Checking Response.Regular.SlotIdentity
+Checking Response.Regular.SlotFlip
+Checking RegularNear
+Checking Response.Regular.SlotSylvester
+Checking Response.Regular.SlotCovariance
+Checking RegularNearSecond
+Checking Response.Regular.SlotStep
+Checking RegularNearWindow
+Checking RegularNearPairCost
+Checking Response.Regular.SlotRows
+Checking Response.Regular.SlotStationary
+'Response.Regular.PairingLimit.pairCost_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.pairCost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularWindow
+'Response.Regular.PairingLimit.colourable_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularTapeGraph
+'Response.Regular.PairingLimit.tape_warnings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMenuRule
+Checking Response.Regular.SlotRank
+Response/Regular/SlotRank.lean:26:0: warning: automatically included section variable(s) unused in theorem `Response.Regular.Slot.idempotent`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking Response.Regular.SlotFactor
+'Response.Regular.PairingLimit.retained_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularCyclicBudget
+Checking Response.Regular.SlotPath
+Checking RegularCyclicLength
+Checking Response.Regular.SlotLimit
+Checking RegularCyclicMean
+Checking Response.Regular.SlotReorder
+Checking Response.Regular.SlotAverage
+Checking Response.Regular.SlotPermutation
+Checking Response.Regular.SlotJoint
+Checking Response.Regular.SlotReplica
+Checking Response.Regular.SlotOrdered
+Checking RegularTraceWords
+Checking Response.Regular.SlotPowers
+Checking Response.Regular.SlotFlag
+'Response.Regular.PairingLimit.Marked.trace_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Marked.trace_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.SlotRankProduct
+Checking Response.Regular.SlotRead
+Checking Response.Regular.SlotProjection
+Checking Response.Regular.ChannelTails
+Checking Response.Regular.SlotProduct
+Checking Response.Regular.ChannelConditional
+Checking Response.Regular.SlotDouble
+Checking Response.Regular.ChannelRest
+Checking Response.Regular.ChannelHardDelta
+Checking Response.Regular.ChannelRows
+Checking Response.Regular.ChannelHardStep
+Checking Response.Regular.SlotDetect
+Checking Response.Regular.SlotLaws
+Checking Response.Regular.SlotFlagDet
+Checking Response.Regular.ChannelRates
+Checking Response.Regular.ChannelSeen
+Checking Response.Regular.ChannelRare
+Checking Response.Regular.ChannelHardInput
+Checking Response.Regular.ChannelSoftInput
+Checking Response.Regular.ChannelMarker
+Checking Response.Regular.ChannelLift
+Checking Response.Regular.ChannelSoftDelta
+Checking Response.Regular.ChannelSoftStep
+Checking Response.Regular.SlotSafe
+Checking RegularDensityLength
+Checking Response.Regular.ProfileFirst
+Checking Response.Regular.SlotTrace
+Response/Regular/ProfileFirst.lean:21:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Response/Regular/ProfileFirst.lean:24:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Response/Regular/ProfileFirst.lean:21:50: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Response/Regular/ProfileFirst.lean:21:54: warning: Unused tactic linter: `positivity` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Response/Regular/ProfileFirst.lean:24:70: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Response.Regular.ExpansionCost
+Checking Response.Regular.ExpansionLoss
+Checking Response.Regular.SlotEstimates
+Checking Response.Regular.ProfileExpansion
+Checking Response.Regular.TwinSettings
+Checking Response.Regular.ChannelLaws
+Checking Response.Regular.TwinErrors
+Checking Response.Regular.ChannelScale
+Checking RegularLiftCycle
+Checking RegularRetained
+Checking Response.Regular.ChannelBounds
+'Response.Regular.PairingLimit.retained_colourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMeanMap
+'Response.Regular.PairingLimit.Marked.mean_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularRootInput
+Checking Response.Regular.ChannelSpectrum
+Checking Response.Regular.TwinColouring
+Checking DotRegularBadTransfer
+Checking RegularStarTrace
+'Response.Regular.PairingLimit.Marked.ring_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.actualBadMass_as_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.cdf_down_two_from_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularActualPort
+Checking RegularSpectrum
+'Response.Regular.PairingLimit.planted_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.planted_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.ChannelSharp
+Checking RegularPlantedSingle
+Checking RegularDensityLaw
+'Response.Regular.PairingLimit.Planted.law_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPlantedAtoms
+'Response.Regular.PairingLimit.colourable_of_star_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularTourTrace
+Checking RegularPlantedMass
+'Response.Regular.PairingLimit.Marked.rings_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPlantedCentral
+'Response.Regular.PairingLimit.Planted.single_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Planted.pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularSlotChange
+'Response.Regular.PairingLimit.Marked.linked_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularBanTrace
+Checking RegularPlantedTotal
+'Response.Regular.PairingLimit.Marked.cycle_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularHardRing
+'Response.Regular.PairingLimit.Planted.single_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Planted.pair_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruneProfile
+'Response.Regular.PairingLimit.Marked.hard_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularResidualBounds
+'Response.Regular.PairingLimit.Marked.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularDensityLengthLaw
+Checking RegularPruneFrequency
+'Response.Regular.PairingLimit.Planted.law_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularDensityData
+'Response.Regular.PairingLimit.Planted.colourable_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularDensityFibre
+'Response.Regular.PairingLimit.Planted.fibre_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularDecodeTapes
+Checking RegularTiltLight
+'Response.Regular.PairingLimit.Planted.tape_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.PairingLimit.Planted.clear_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruneDefs
+Checking RegularPruneTails
+Checking RegularDisjoint
+Checking RegularPruneAverage
+'Response.Regular.PairingLimit.Planted.disjoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularSurvivorsForest
+Checking RegularPruneCut
+'Response.Regular.PairingLimit.Planted.mixed_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruneIdentity
+'Response.Regular.PairingLimit.Planted.local_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularRejected
+Checking RegularPruneScale
+'Response.Regular.PairingLimit.Planted.rejected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularLowError
+Checking RegularPairTiltSupport
+'Response.Regular.PairingLimit.Planted.error_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruneLoss
+Checking RegularBroad
+'Response.Regular.PairingLimit.Planted.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPackedLow
+'Response.Regular.PairingLimit.Planted.packed_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularCentralLow
+'Response.Regular.PairingLimit.Planted.central_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularInnerParameters
+'Response.Regular.PairingLimit.Planted.inner_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruningCriterion
+'Response.Regular.PairingLimit.Planted.colourable_of_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularSwitchCounts
+'Response.Regular.DotOuter.defectZero_positive_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularBlueSwitch
+'Response.Regular.DotOuter.Blue.clean_from_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularRawCore
+'Response.Regular.DotOuter.permutation_law_on_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularBlueMean
+'Response.Regular.DotOuter.Blue.actual_mean_from_pair_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.Blue.clean_avoids_from_pair_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking DotRegularBluePins
+'Response.Regular.DotOuter.Blue.first_pin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.Blue.second_pin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.Blue.clean_avoids_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularBlueGraph
+'Response.Regular.DotOuter.Blue.join_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularBlueAverage
+'Response.Regular.DotOuter.bad_red_le_independent_augmentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking DotRegularRawTransfer
+'Response.Regular.DotOuter.actualBadMass_as_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowStirling
+'Response.Regular.PairingLimit.Planted.loss_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularPruning
+Checking Response.Regular.DotRegularLowCount
+'Response.Regular.LowDegree.pairingFibre_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.pairingFibre_empty_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.pairing_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowOverlapMGF
+Checking Response.Regular.DotRegularLowActualRow
+'Response.Regular.PairingLimit.Planted.pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularAnchorApply
+'Response.Regular.DotOuter.positive_outer_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.positive_at_locator_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.regular_chromatic_of_degree_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking Response.Regular.DotRegularLowKL
+'Response.Regular.LowDegree.berKL_thinning_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.berKL_thinning_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowTail
+'Response.Regular.LowDegree.actual_layout_overlap_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowCompat
+'Response.Regular.LowDegree.finite_exponential_moment_of_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Response.Regular.LowDegree.finite_berKL_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowRate
+'Response.Regular.LowDegree.actual_pairing_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowUniform
+'Response.Regular.LowDegree.compatible_joint_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.compatible_joint_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowPorts
+'Response.Regular.LowDegree.actual_overlap_uniform_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.blueSockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.redSockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowDensity
+'Response.Regular.LowDegree.density_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.density_second_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.actual_density_second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.true_planted_mass_contiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowJoin
+'Response.Regular.LowDegree.redBlue_inverse_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.redBluePairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.redBlue_inverse_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.LowDegree.redBlue_inverse_blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowMixture
+'Response.Regular.LowDegree.planted_as_layout_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.Regular.DotRegularLowJoinMean
+'Response.Regular.LowDegree.conditionalLayout_join_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularDescent
+'Response.Regular.DotOuter.degree_descent_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DotRegularActualFinal
+'Response.Regular.DotOuter.regular_sides_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Regular.DotOuter.regular_chromatic_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiled 917 modules. Checking independent import.
+Checking AuditRelease
+Checked 6628 theorem declarations in 916 modules. Axioms [Quot.sound, Classical.choice, propext].
+Response.Regular.DotOuter.regular_sides_actual :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (d : ℕ),
+      3 ≤ d →
+        (d < Response.Regular.locator k ∨ d = Response.Regular.locator k ∧ Response.Regular.positiveAt k →
+            Filter.Tendsto (Response.Regular.cdf d k) (Response.Regular.admissible d) (nhds 1)) ∧
+          (Response.Regular.locator k < d ∨ d = Response.Regular.locator k ∧ ¬Response.Regular.positiveAt k →
+            Filter.Tendsto (Response.Regular.cdf d k) (Response.Regular.admissible d) (nhds 0))
+'Response.Regular.DotOuter.regular_sides_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Response.Regular.DotOuter.regular_chromatic_actual :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    Filter.Tendsto (Response.Regular.mass d (Response.Regular.DotOuter.exactAnswer d)) (Response.Regular.admissible d)
+      (nhds 1)
+'Response.Regular.DotOuter.regular_chromatic_actual' depends on axioms: [propext, Classical.choice, Quot.sound]

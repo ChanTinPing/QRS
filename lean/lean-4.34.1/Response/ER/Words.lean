@@ -86,8 +86,7 @@ theorem power_on_site (hk : 2 ≤ k) {s : Finset V} {i : V} (hi : i ∉ s)
   | succ n ih =>
     rw [pow_succ',mul_apply_eq_comp,words,mul_sum]
     change (∑ a, r a • act (unary hk i (u a))) (((vertexAction hk i r u)^n) f) E = _
-    simp only [_root_.sum_apply,_root_.smul_apply,BoundedContinuousFunction.sum_apply,
-      BoundedContinuousFunction.smul_apply,smul_eq_mul,act_apply]
+    simp only [_root_.sum_apply,_root_.smul_apply,smul_eq_mul,act_apply]
     apply sum_congr rfl
     intro a _
     have ht (t : State k) : 0 ≤ step (u a).val F t := by

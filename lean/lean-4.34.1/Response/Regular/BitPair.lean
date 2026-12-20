@@ -12,7 +12,7 @@ theorem bit_missing_bound {S : Finset C} (π : D → C) (p : D → ℝ)
       exp (-d*b)^I.card := by
   by_cases hi : I ⊆ S
   · simp_rw [bitMissing_iff π hi]
-    rw [void_exact d p (fun a => π a ∈ I), ← exp_nat_mul]
+    rw [void_exact d p (fun a => π a ∈ I), ← exp_natCast_mul]
     apply exp_le_exp.mpr
     have cost : (I.card:ℝ)*b ≤ ∑ a, if π a ∈ I then p a else 0 := by
       have l := Finset.sum_le_sum (s := I) fun i h => lm i (hi h)

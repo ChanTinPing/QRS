@@ -55,9 +55,9 @@ theorem fixed_unique (hk : 3 ≤ k) (hd : 0 ≤ d)
   rw [hP,hQ]
   exact transform_gap hk hd hg hc hp hq
 theorem wild_cont : Continuous wild :=
-  ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact
-      (ContinuousMap.mk (fun x : UnitInterval => x.val) continuous_subtype_val))
+      (ContinuousMap.mk (fun x : UnitInterval => x.val) continuous_subtypeVal))
 
 theorem restricted_min (hk : 2 ≤ k) (hd : 0 < d) (hr : 0 ≤ r)
     (hb : ((k:ℝ)-1) * exp (-d*(1-r)/k) ≤ r) :
@@ -75,7 +75,7 @@ theorem restricted_min (hk : 2 ≤ k) (hd : 0 < d) (hr : 0 ≤ r)
   change wild (mix P (transform hk hd.le P) t) ≤ r
   have hw : wild (mix P (transform hk hd.le P) t) =
       (1-t.val) * wild P + t.val * wild (transform hk hd.le P) :=
-    mix_integral _ _ _ (show Continuous (fun u : UnitInterval => u.val) from continuous_subtype_val)
+    mix_integral _ _ _ (show Continuous (fun u : UnitInterval => u.val) from continuous_subtypeVal)
   rw [hw]
   nlinarith only [mul_le_mul_of_nonneg_left hp (sub_nonneg.mpr t.property.2),
     mul_le_mul_of_nonneg_left (invariant hk hd.le hb hp) t.property.1]

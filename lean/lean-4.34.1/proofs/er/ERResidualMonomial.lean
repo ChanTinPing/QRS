@@ -62,7 +62,7 @@ theorem independent_unscaled (root : J) :
   rw [← Probe.scale]
   apply congrArg (avg _)
   funext x
-  simp only [massTest,scaledMonomial,BoundedContinuousFunction.smul_apply,smul_eq_mul]
+  simp only [massTest,scaledMonomial,_root_.smul_apply,smul_eq_mul]
   rw [mul_left_comm,← mul_assoc (testSize j),mul_inv_cancel₀ (testSize_pos j).ne',one_mul]
 
 #print axioms real_unscaled

@@ -15,7 +15,7 @@ theorem hit_power {k n w Z : ℝ} (k5 : 5 ≤ k) (hn : 0 ≤ n)
     nlinarith only [mul_le_mul_of_nonneg_left mass hn,high]
   have v : exp (n*(2*w)) ≤ k^12 := by
     refine (exp_le_exp.mpr u).trans_eq ?_
-    simpa only [exp_log hk,Nat.cast_ofNat] using exp_nat_mul (log k) 12
+    simpa only [exp_log hk,Nat.cast_ofNat] using exp_natCast_mul 12 (log k)
   rw [div_le_iff₀ a]
   refine v.trans (le_trans ?_ (mul_le_mul_of_nonneg_left den (by positivity : 0 ≤ k^23)))
   field_simp

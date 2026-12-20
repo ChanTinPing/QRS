@@ -12,16 +12,16 @@ theorem win_high (j : ℕ) : win C j ≤ (1 : Graph V → ℝ) :=
   sub_le_self _ (fun G => (lost_bit C j G).1)
 
 theorem win_order (G : Graph V) {i j : ℕ} (h : i ≤ j) : win C i G ≤ win C j G := by
-  apply sub_le_sub_left
-  unfold lost
-  split
-  · split <;> norm_num
-  · rename_i hn
-    split
-    · rename_i he
-      obtain ⟨σ,hc,hσ⟩ := he
-      exact False.elim (hn ⟨σ,hc.trans h,hσ⟩)
-    · exact le_rfl
+  have hLost : lost C j G ≤ lost C i G := by
+    by_cases hi : ∃ σ : V → Option C, (gone σ).card ≤ i ∧ proper G σ
+    · obtain ⟨σ, hc, hσ⟩ := hi
+      have hj : ∃ τ : V → Option C, (gone τ).card ≤ j ∧ proper G τ :=
+        ⟨σ, hc.trans h, hσ⟩
+      have hi' : ∃ τ : V → Option C, (gone τ).card ≤ i ∧ proper G τ := ⟨σ, hc, hσ⟩
+      simp [lost, hi', hj]
+    · by_cases hj : ∃ τ : V → Option C, (gone τ).card ≤ j ∧ proper G τ <;>
+        simp [lost, hi, hj]
+  exact sub_le_sub_left hLost 1
 
 theorem pivot (j : ℕ) :
     ((j:ℝ)+1) • (win C (j+1) - win C j) ≤ (∑ v : V, live C v j) := by
@@ -61,16 +61,17 @@ variable [DecidableEq V] [Nontrivial V]
 theorem shrinking (j : ℕ) : (draw V).L (win C j) ≤ win C j := by
   intro G
   have he (x y : V) : win C j (edge x y G) ≤ win C j G := by
-    apply sub_le_sub_left
-    unfold lost
-    split
-    · split <;> norm_num
-    · rename_i hn
-      split
-      · rename_i h
-        obtain ⟨σ,hc,hσ⟩ := h
-        exact False.elim (hn ⟨σ,hc,((proper_edge _ _ _ _).mp hσ).1⟩)
-      · exact le_rfl
+    have hLost : lost C j G ≤ lost C j (edge x y G) := by
+      by_cases he : ∃ σ : V → Option C, (gone σ).card ≤ j ∧ proper (edge x y G) σ
+      · obtain ⟨σ, hc, hσ⟩ := he
+        have he' : ∃ τ : V → Option C, (gone τ).card ≤ j ∧ proper (edge x y G) τ :=
+          ⟨σ, hc, hσ⟩
+        have hg : ∃ τ : V → Option C, (gone τ).card ≤ j ∧ proper G τ :=
+          ⟨σ, hc, ((proper_edge _ _ _ _).mp hσ).1⟩
+        simp [lost, he', hg]
+      · by_cases hg : ∃ τ : V → Option C, (gone τ).card ≤ j ∧ proper G τ <;>
+          simp [lost, he, hg]
+    exact sub_le_sub_left hLost 1
   exact (Probe.mono (Probe.uniform V) (g := fun _ => win C j G)
     (fun x => (Probe.mono (off x) (g := fun _ => win C j G) (he x)).trans_eq
       (Probe.avg_const _ _))).trans_eq (Probe.avg_const _ _)
@@ -94,5 +95,5 @@ theorem prescribed_sum (j r : ℕ) :
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     apply sub_le_sub_left
     have hh := H_anti (draw V) _ (shrinking C j) (Nat.zero_le r) G
-    simpa only [win,H,pow_zero,Module.End.one_apply,Pi.sub_apply,Pi.one_apply,hz] using hh
+    simpa only [win,H,pow_zero,_root_.one_apply_eq_self,Pi.sub_apply,Pi.one_apply,hz] using hh
 end Response.ER.Delay

@@ -51,8 +51,7 @@ theorem action_raw (k m : ℕ) (G : Edges n) :
     change _ = Probe.avg (Probe.uniform (Fin n)) (fun i =>
       Probe.avg (Probe.uniform (Fin n)) (fun j =>
         H (raw (Fin n)) (win (Fin k) 0) m (edge i j G)))
-    simp only [edgeAction,_root_.sum_apply,_root_.smul_apply,BoundedContinuousFunction.sum_apply,
-      BoundedContinuousFunction.smul_apply,smul_eq_mul,act_apply,advance_edge,← legal_edge]
+    simp only [edgeAction,_root_.sum_apply,_root_.smul_apply,smul_eq_mul,act_apply,advance_edge,← legal_edge]
     simp only [edgeAction] at ih
     simp only [ih]
     simp only [Probe.avg,uniform,Probe.uniform,Fintype.card_fin,one_div]

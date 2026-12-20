@@ -39,7 +39,7 @@ theorem fixed_by_gap (T : ER.Law → ER.Law) (ct : Continuous T)
   rw [zero_mul,mul_zero]
   let H (A : ER.Law) := |(∫ x, f x ∂(T A).toMeasure) - ∫ x, f x ∂A.toMeasure|
   have rd : Continuous (fun A : ER.Law => ∫ x, f x ∂A.toMeasure) :=
-    ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk f hf))
   have ch : Continuous H := ((rd.comp ct).sub rd).abs
   change H P ≤ 0

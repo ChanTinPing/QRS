@@ -20,7 +20,7 @@ theorem refined_mark (p : ℝ) (d : ℕ) (T : Labels C → Labels C → ℝ) (a 
       exp 2*n^2 * ((2*M*exp 1)^r * exp (-n*(1-U))) * markSquare h E D := by
   intro n r h U E D
   have e : (2*M*exp 1)^r = (2:ℝ)^r * M^r * exp (r:ℝ) := by
-    rw [mul_pow,mul_pow,← exp_nat_mul,mul_one]
+    rw [mul_pow,mul_pow,← exp_natCast_mul,mul_one]
   rw [e]
   by_cases h1 : h = 1
   · have l : refinedCost p d T a z M I J ≤ mixedCost p d T a z M I J := by

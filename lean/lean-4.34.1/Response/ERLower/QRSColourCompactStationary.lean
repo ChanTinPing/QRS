@@ -73,11 +73,11 @@ omit [CompactSpace T] [T2Space T] [MeasurableSpace T] [BorelSpace T]
 theorem compact_colour_kernel_swap (hk : 2≤k) (P : ColourFamily T k) (u : C(T,UnitInterval))
     (x y : T) : compactColourKernel hk P u (x,y)=compactColourKernel hk P u (y,x) := by
   have hz : compactDot P.P (x,y)=compactDot P.P (y,x) := by
-    simp only [compactDot,ContinuousMap.coe_sum,Finset.sum_apply,pairTensor,ContinuousMap.mul_apply,
+    simp only [compactDot,FunLike.coe_sum,Finset.sum_apply,pairTensor,_root_.mul_apply,
       ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply]
     exact sum_congr rfl (fun a _ => mul_comm _ _)
   have hg : geometricArg k (scaledPrior (1/k) u) (x,y)=geometricArg k (scaledPrior (1/k) u) (y,x) := by
-    simp only [geometricArg,pairTensor,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
+    simp only [geometricArg,pairTensor,_root_.smul_apply,_root_.mul_apply,
       ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,mul_comm]
   change entropyMass ((1-compactDot P.P (x,y))/(1-geometricArg k (scaledPrior (1/k) u) (x,y)))=
     entropyMass ((1-compactDot P.P (y,x))/(1-geometricArg k (scaledPrior (1/k) u) (y,x)))

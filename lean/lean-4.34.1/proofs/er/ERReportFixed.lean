@@ -19,24 +19,24 @@ private theorem coord_le_one {A : Type} [Fintype A] (x : Posterior A) (a : A) :
 
 instance posteriorCompact {A : Type} [Fintype A] : CompactSpace (Posterior A) := by
   classical
-  apply isCompact_iff_compactSpace.mp
   have seq : {x : A → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a = 1} =
       (⋂ a : A, {x | 0 ≤ x a}) ∩ {x | ∑ a, x a = 1} := by
     ext x
     simp
-  apply IsCompact.of_isClosed_subset (isCompact_Icc (a := (0 : A → ℝ)) (b := 1))
-  · change IsClosed {x : A → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a = 1}
-    rw [seq]
-    exact (isClosed_iInter fun a => isClosed_le continuous_const (continuous_apply a)).inter
-      (isClosed_eq (continuous_finsetSum _ (fun a _ => continuous_apply a)) continuous_const)
-  · intro x hx
-    exact ⟨hx.1, fun a => coord_le_one ⟨x,hx⟩ a⟩
+  have hc : IsCompact {x : A → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a = 1} := by
+    apply IsCompact.of_isClosed_subset (isCompact_Icc (a := (0 : A → ℝ)) (b := 1))
+    · rw [seq]
+      exact (isClosed_iInter fun a => isClosed_le continuous_const (continuous_apply a)).inter
+        (isClosed_eq (continuous_finsetSum _ (fun a _ => continuous_apply a)) continuous_const)
+    · intro x hx
+      exact ⟨hx.1, fun a => coord_le_one ⟨x,hx⟩ a⟩
+  exact isCompact_iff_compactSpace.mp hc
 
 
 variable {A T : Type} [Fintype A] [Fintype T]
 variable {I : T → Type} [∀ t, Fintype (I t)]
 
-def subtypeRead : C(Posterior A, A → ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+def subtypeRead : C(Posterior A, A → ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 def clippedCoord (a : A) : (A → ℝ) →ᵇ ℝ :=
   BoundedContinuousFunction.mkOfBound
@@ -51,7 +51,7 @@ def clippedCoord (a : A) : (A → ℝ) →ᵇ ℝ :=
     all_goals linarith [le_max_left 0 (min 1 (x a)), le_max_left 0 (min 1 (y a))])
 
 def coordinates (a : A) : C(Posterior A, ℝ) :=
-  ⟨fun x => x.val a, (continuous_apply a).comp continuous_subtype_val⟩
+  ⟨fun x => x.val a, (continuous_apply a).comp continuous_subtypeVal⟩
 
 def clippedMonomial (j : A →₀ ℕ) : (A → ℝ) →ᵇ ℝ :=
   ∏ a ∈ j.support, clippedCoord a ^ j a

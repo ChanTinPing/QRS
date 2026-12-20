@@ -58,7 +58,7 @@ theorem low_validity_numeric (μ : Probe.Law X) (Q W : X → Letter k)
     have h : 3500 ≤ exp (0.008*L) := by
       have h' : 21 ≤ exp (0.002*L) := by linarith [add_one_le_exp (0.002*L)]
       have h'' := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤21) h' 4
-      rw [← exp_nat_mul] at h''
+      rw [← exp_natCast_mul] at h''
       calc
         (3500:ℝ) ≤ 194481 := by norm_num
         _ ≤ _ := by convert h'' using 1 <;> ring
@@ -92,11 +92,11 @@ theorem low_validity_numeric (μ : Probe.Law X) (Q W : X → Letter k)
       have hML : 0.01*L ≤ exp (0.016*L) := by linarith [add_one_le_exp (0.016*L)]
       have hpow := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤100) hM 5
       have hprod := mul_le_mul hpow hML (show 0≤0.01*L by positivity) (show 0≤exp (0.016*L)^5 by positivity)
-      rw [← pow_succ,← exp_nat_mul] at hprod
+      rw [← pow_succ,← exp_natCast_mul] at hprod
       norm_num at hprod ⊢
       convert hprod using 1 <;> ring
     have hEL : x*exp (0.9*L)*exp (0.096*L) = (exp (0.998*L))^2 := by
-      rw [← exp_log hx,← exp_add,← exp_add,← exp_nat_mul]
+      rw [← exp_log hx,← exp_add,← exp_add,← exp_natCast_mul]
       congr 1
       push_cast
       change L+0.9*L+0.096*L = _

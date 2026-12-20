@@ -14,11 +14,15 @@ def exteriorFee (k : ℕ) (u : Inputs n) :=
 
 include hk in
 theorem fee_cont : Continuous (@exteriorFee n k) := by
-  refine Continuous.div ?_ (continuous_Z hk n) fun u => (z_pos hk u).ne'
-  simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
-  apply continuous_finsetProd
-  intro i _
-  fun_prop
+  have hv : Continuous (fun u : Inputs n => avoiding k 2 (inputs u)) := by
+    simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
+    refine continuous_finsetProd
+      (f := fun x (u : Fin n → UnitInterval) =>
+        1 - ((2 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin n)) ?_
+    intro i _
+    fun_prop
+  exact Continuous.div hv (continuous_Z hk n) fun u => (z_pos hk u).ne'
 
 theorem tail_cont (b : Fin (n+1)) : Continuous (fun u : Inputs (n+1) => tail b u) :=
   continuous_pi fun i => continuous_apply (b.succAbove i)
@@ -32,7 +36,7 @@ theorem child_cont (B : (Fin (n+1) → J) → J) (c : Fin (n+1)) (q z : J)
     (h : Fin (n+1) → J) : Continuous (child k B c q z h) := by
   unfold child
   split
-  · exact (continuous_subtype_val.comp (continuous_apply c)).mul ((fee_cont hk).comp (tail_cont c))
+  · exact (continuous_subtypeVal.comp (continuous_apply c)).mul ((fee_cont hk).comp (tail_cont c))
   exact continuous_const
 
 include hk in
@@ -53,7 +57,7 @@ theorem child_sum {P : ER.Law} (mix : Mixture ν U P)
       ν.w z * (wild (U z) * Macro.outsideCost k P n) := by
   let F (_ : Fin n → J) (u : Inputs n) (t : UnitInterval) := t.val * exteriorFee k u
   have cf (h) : Continuous (fun x : Inputs n × UnitInterval => F h x.1 x.2) :=
-    (continuous_subtype_val.comp continuous_snd).mul ((fee_cont hk).comp continuous_fst)
+    (continuous_subtypeVal.comp continuous_snd).mul ((fee_cont hk).comp continuous_fst)
   rw [← raw_sum ν U univ _ (fun i h => child_cont hk B c i z h)]
   refine Eq.trans ?_ ((raw_pick ν U c z F cf).trans ?_)
   · apply congrArg (raw ν U)

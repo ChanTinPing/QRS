@@ -46,7 +46,7 @@ theorem finite_upper (hk : 2 ≤ k) (hd : 0 ≤ d) (A : Atomic P) (m : ℕ) (hn 
   rw [mul_left_comm]
   apply he.trans
   unfold rate
-  rw [← Real.exp_nat_mul,← Real.exp_nat_mul,← exp_add,← exp_add,← exp_add]
+  rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul,← exp_add,← exp_add,← exp_add]
   exact le_of_eq (congrArg exp (by unfold a b; ring))
 
 theorem atomic_decay (hk : 2 ≤ k) (hd : 0 ≤ d) (A : Atomic P) (hn : phi k d P < 0) :

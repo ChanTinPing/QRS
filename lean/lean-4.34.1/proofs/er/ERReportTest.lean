@@ -80,7 +80,7 @@ private theorem monomial_variation (j : A →₀ ℕ) (x y : A → ℝ) (S : Fin
 
 theorem clippedMonomial_variation (j : A →₀ ℕ) (x y : A → ℝ) :
     |clippedMonomial j x - clippedMonomial j y| ≤ testSize j * ∑ a, |x a - y a| := by
-  simp only [clippedMonomial, BoundedContinuousFunction.prod_apply, BoundedContinuousFunction.pow_apply]
+  simp only [clippedMonomial, _root_.prod_apply, _root_.pow_apply]
   refine (monomial_variation j x y j.support).trans ?_
   rw [mul_sum]
   refine (sum_le_sum (fun a ha => (coord_power_abs j x y a).trans ?_)).trans
@@ -96,7 +96,7 @@ def unitMonomial (j : A →₀ ℕ) : UnitTest A where
   bounded x := by
     rw [abs_div, abs_of_pos (testSize_pos j), div_le_one (testSize_pos j)]
     refine le_trans (b := (1 : ℝ)) ?_ (testSize_ge_one j)
-    simp only [clippedMonomial, BoundedContinuousFunction.prod_apply, BoundedContinuousFunction.pow_apply]
+    simp only [clippedMonomial, _root_.prod_apply, _root_.pow_apply]
     have hp (a : A) := clippedCoord_range x a
     rw [abs_of_nonneg (prod_nonneg (fun a _ => pow_nonneg (hp a).1 _))]
     exact report_prod01 (fun a _ => pow_nonneg (hp a).1 _) (fun a _ => pow_le_one₀ (hp a).1 (hp a).2)

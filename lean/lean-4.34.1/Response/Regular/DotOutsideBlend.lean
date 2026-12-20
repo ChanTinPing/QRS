@@ -34,7 +34,7 @@ theorem hybrid_accumulate (F : ℕ → ℝ) {c δ : ℝ} (hc : 1 ≤ c) (hδ : 0
 
 theorem hybrid_exp_factor {x : ℝ} (hx : 0 ≤ x) (T : ℕ) :
     (1+x)^T ≤ exp ((T:ℝ)*x) := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (by linarith) (by linarith [add_one_le_exp x]) _
 
 def binWeight (a : ℝ) (n j : ℕ) : ℝ :=

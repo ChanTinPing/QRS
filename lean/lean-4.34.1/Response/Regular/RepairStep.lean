@@ -45,7 +45,7 @@ theorem step (app : Applicable src R) {d K : ℕ} (deg : ∀ v, (sockets src U v
   let Y := good src R U t r d K μ (B+4)
   have h := inject D src R app (s:=X \ F) (h:=Y)
     (fun ω hw => (mem_filter.mp (mem_sdiff.mp hw).1).1)
-    (fun ω hw => nonempty_iff_ne_empty.mpr fun e => (mem_sdiff.mp hw).2
+    (fun ω hw => ne_empty_iff_nonempty.mp fun e => (mem_sdiff.mp hw).2
       (mem_filter.mpr ⟨(mem_filter.mp (mem_sdiff.mp hw).1).1,e⟩))
     (fun ω hw _ _ m => next_move D src R app deg (mem_sdiff.mp hw).1 m)
   have lower (ω) (hw : ω ∈ X \ F) :

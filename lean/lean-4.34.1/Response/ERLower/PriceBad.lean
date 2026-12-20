@@ -24,7 +24,7 @@ theorem floor_price_upper {k : ℕ} (hk : 2≤k) : floorPrice k ≤ exp (4/(k:�
   have hE' : floorPrice k = exp ((-2:ℝ)*log α) := by
     unfold floorPrice
     change α⁻¹ ^ 2 = _
-    rw [show (-2:ℝ)*log α = -((2:ℕ)*log α) by push_cast; ring, exp_neg,exp_nat_mul,exp_log hα,inv_pow]
+    rw [show (-2:ℝ)*log α = -((2:ℕ)*log α) by push_cast; ring, exp_neg,exp_natCast_mul,exp_log hα,inv_pow]
   rw [hE']
   refine exp_le_exp.mpr ?_
   rw [show 2/(x-1)=2*(1/(x-1)) by ring] at h₂
@@ -52,10 +52,10 @@ theorem bad_price_numeric {k j : ℕ} (hk : 2≤k) (hL : 10000≤log k)
     have h' := mul_le_mul_of_nonneg_left h (show 0≤32*x by positivity)
     have h32 : 32≤x := by linarith
     have h'' := mul_le_mul_of_nonneg_right h32 (show 0≤x^5 by positivity)
-    rw [show 6*L=(6:ℕ)*L by push_cast; ring,exp_nat_mul,← hE]
+    rw [show 6*L=(6:ℕ)*L by push_cast; ring,exp_natCast_mul,← hE]
     nlinarith only [h',h'']
   have hfloor := pow_le_pow_left₀ (floorPrice_nn k) (floor_price_upper hk) j
-  rw [← exp_nat_mul] at hfloor
+  rw [← exp_natCast_mul] at hfloor
   have hF : (floorPrice k)^j≤exp (8.004*L) := by
     refine hfloor.trans (exp_le_exp.mpr ?_)
     have H := mul_le_mul_of_nonneg_right hj (show 0≤4/x by positivity)

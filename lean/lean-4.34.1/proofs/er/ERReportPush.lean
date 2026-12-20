@@ -78,7 +78,7 @@ theorem starPush_read {K : Type} [Fintype K] (Γ : Channel A)
   unfold starPush
   rw [integral_map_of_stronglyMeasurable (f:=fun x : Posterior A => f x.val)
     (posterior_measurable raw hn fallback)
-    (f.continuous.comp continuous_subtype_val).stronglyMeasurable,
+    (f.continuous.comp continuous_subtypeVal).stronglyMeasurable,
     integral_withDensity_eq_integral_toReal_smul
       (starMass_continuous raw).measurable.ennreal_ofReal
         (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) _]

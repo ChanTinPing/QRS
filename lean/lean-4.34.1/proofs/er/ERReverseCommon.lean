@@ -50,14 +50,14 @@ theorem wild_positive (hs : Stationary hk H.ν H.U hd H.build) (big : 3 ≤ k)
   have pc : 0 < c := pow_pos (sub_pos.mpr ((div_lt_iff₀ kp).mpr (by linarith))) l
   have le : H.ν.w z * c ≤ H.ν.w z * wild (H.U z) := by
     have left := hs z (fun _ => c) continuous_const
-    have right := hs z (fun u => u.val) continuous_subtype_val
+    have right := hs z (fun u => u.val) continuous_subtypeVal
     simp only [integral_const,probReal_univ,one_smul] at left
     rw [← left,wild,← right]
     refine Probe.mono _ fun j => raw_mono _ _
       (fun h => ?_) (fun h => ?_) (fun h u => ?_)
     · split <;> exact continuous_const
     · split
-      · exact continuous_subtype_val.comp (continuous_message hk _)
+      · exact continuous_subtypeVal.comp (continuous_message hk _)
       exact continuous_const
     split
     · exact message_lower hk big j u
@@ -74,7 +74,7 @@ theorem common_reverse {P : ER.Law} (good : Exact hk hd P H)
   obtain ⟨z,hz,h⟩ : ∃ z, 0 < H.ν.w z ∧ wild (H.U z) < 1 := by
     by_contra! h
     apply lt.not_ge
-    have eq : avg H.ν (fun i => wild (H.U i)) = wild P := good.1 _ continuous_subtype_val
+    have eq : avg H.ν (fun i => wild (H.U i)) = wild P := good.1 _ continuous_subtypeVal
     rw [← eq,← H.ν.total,avg]
     refine sum_le_sum fun i _ => ?_
     rcases (H.ν.nonneg i).eq_or_lt with he|he
@@ -88,7 +88,7 @@ theorem common_reverse {P : ER.Law} (good : Exact hk hd P H)
   | some a =>
     change 0 < ∫ t : UnitInterval, (1-t.val)/(k:ℝ) ∂(H.U z).toMeasure
     have int : Integrable (fun s : UnitInterval => s.val) (H.U z).toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     rw [integral_div,integral_sub (integrable_const _) int]
     simp only [integral_const,probReal_univ,one_smul]
     exact div_pos (sub_pos.mpr h) (by exact_mod_cast (show 0 < k by omega))

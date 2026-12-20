@@ -57,10 +57,10 @@ theorem compact_tensor_expansion (K : ℝ) (p : C(T,ℝ)) (P : A → C(T,ℝ)) (
     (compactDot P)^m*(geometricArg K p)^t =
       K^t • ∑ w : Fin m → A,pairTensor (compactMixedTerm p P t w) (compactMixedTerm p P t w) := by
   ext z
-  simp only [compactDot,geometricArg,pairTensor,compactMixedTerm,ContinuousMap.mul_apply,
-    ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.pow_apply,ContinuousMap.smul_apply,
+  simp only [compactDot,geometricArg,pairTensor,compactMixedTerm,_root_.mul_apply,
+    FunLike.coe_sum,Finset.sum_apply,_root_.pow_apply,_root_.smul_apply,
     ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,
-    ContinuousMap.prod_apply,smul_eq_mul]
+    _root_.prod_apply,smul_eq_mul]
   rw [Fintype.sum_pow,Finset.sum_mul,Finset.mul_sum]
   apply sum_congr rfl
   intro w _
@@ -76,12 +76,12 @@ theorem compact_reciprocal_series (K : ℝ) (p : C(T,ℝ)) (P : A → C(T,ℝ)) 
   apply continuous_uniform_hasSum _ _ (fun t=> r^t)
     (summable_geometric_of_abs_lt_one (by rwa [abs_of_nonneg hr0])) (fun t => pow_nonneg hr0 t)
   · intro t z
-    simp only [ContinuousMap.mul_apply,ContinuousMap.pow_apply,Real.norm_eq_abs,abs_mul,
+    simp only [_root_.mul_apply,_root_.pow_apply,Real.norm_eq_abs,abs_mul,
       abs_of_nonneg (pow_nonneg (hz z).1 _),abs_of_nonneg (pow_nonneg (hg z).1 _)]
     exact mul_le_of_le_one_left (pow_nonneg (hg z).1 _) (pow_le_one₀ (hz z).1 (hz z).2)
       |>.trans (pow_le_pow_left₀ (hg z).1 (hg z).2 _)
   · intro z
-    simpa only [ContinuousMap.mul_apply,ContinuousMap.pow_apply,inverseMap,ContinuousMap.coe_mk] using
+    simpa only [_root_.mul_apply,_root_.pow_apply,inverseMap,ContinuousMap.coe_mk] using
       (hasSum_geometric_of_abs_lt_one
         (show |geometricArg K p z|<1 by rw [abs_of_nonneg (hg z).1]; exact (hg z).2.trans_lt hr)).mul_left ((compactDot P z)^m)
 
@@ -93,7 +93,7 @@ theorem compact_entropy_series (Z : C(T×T,ℝ))
   apply continuous_uniform_hasSum _ _ (fun j=> entropyMonomial j 1*w) (he.summable.mul_right _)
     (fun j => mul_nonneg (by unfold entropyMonomial; positivity) hw0)
   · intro j z
-    simp only [ContinuousMap.smul_apply,ContinuousMap.pow_apply,ContinuousMap.mul_apply,
+    simp only [_root_.smul_apply,_root_.pow_apply,_root_.mul_apply,
       smul_eq_mul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (hw z).1,
       abs_of_nonneg (pow_nonneg (hZ z).1 _),abs_of_nonneg (by positivity : 0≤1/(((j:ℝ)+1)*((j:ℝ)+2)))]
     have hh : Z z^(j+2)≤1 := pow_le_one₀ (hZ z).1 (hZ z).2
@@ -105,7 +105,7 @@ theorem compact_entropy_series (Z : C(T×T,ℝ))
     have h := (entropy_series (hZ z).1 (hZ z).2).mul_right (U z)
     apply h.congr_fun
     intro j
-    simp only [ContinuousMap.mul_apply,ContinuousMap.pow_apply,ContinuousMap.smul_apply,smul_eq_mul,
+    simp only [_root_.mul_apply,_root_.pow_apply,_root_.smul_apply,smul_eq_mul,
       entropyMonomial,div_eq_mul_inv,one_mul]
     ring
 

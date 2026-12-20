@@ -14,13 +14,13 @@ theorem support_rate {A B k w N : ℝ} {d : ℕ} (ha : 0 < A) (hk : 0 < k) (hn :
   have le : L ≤ exp L := by linarith only [add_one_le_exp L]
   have small : 8*exp 2*A^2 ≤ exp L := by unfold L at *; linarith only [large,le]
   have eq : exp (1 + log k / 2) * exp 1 = exp 2 * exp L ^ 2 := by
-    rw [← exp_add,← exp_nat_mul,← exp_add]
+    rw [← exp_add,← exp_natCast_mul,← exp_add]
     congr 1
     unfold L
     push_cast
     ring
   have ke : k = exp L ^ 4 := by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     unfold L
     push_cast
     rw [show 4*(log k / 4) = log k by ring,exp_log hk]

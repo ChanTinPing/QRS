@@ -77,8 +77,8 @@ theorem clipped_small (hk : 10000 ≤ k) (hl : 128 ≤ log k)
     change _ ≤ expectedMissing k (ER.left k) P/2 + expectedMissing k (ER.left k) P^2/2
     gcongr
   have h := mean_transform hk' hd.le P
-    (show Continuous (fun t : UnitInterval => t.val) from continuous_subtype_val)
-  rw [wild,clipped_sum hk' hd l P continuous_subtype_val,div_le_iff₀ (normalizer_pos hd l)]
+    (show Continuous (fun t : UnitInterval => t.val) from continuous_subtypeVal)
+  rw [wild,clipped_sum hk' hd l P continuous_subtypeVal,div_le_iff₀ (normalizer_pos hd l)]
   refine (h.summable.sum_le_tsum _ (fun j _ => mul_nonneg (mass_nonneg hd.le j)
     (integral_nonneg (fun u => (message hk' u).property.1)))).trans ?_
   rw [h.tsum_eq]

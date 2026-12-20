@@ -22,7 +22,7 @@ def momentRead (j : A →₀ ℕ) (Γ : Channel A) : ℝ :=
   ∫ x, clippedMonomial j x.val ∂Γ.val
 
 theorem momentRead_continuous (j : A →₀ ℕ) : Continuous (momentRead j) :=
-  ProbabilityMeasure.continuous_integral_boundedContinuousFunction ((clippedMonomial j).compContinuous subtypeRead)
+  ProbabilityMeasure.continuous_integral ((clippedMonomial j).compContinuous subtypeRead)
 
 theorem momentRead_ext {Γ Γ' : Channel A} (h : ∀ j, momentRead j Γ = momentRead j Γ') : Γ = Γ' := by
   apply QRSColour.compact_report_ext _ _ (coordinates (A := A))

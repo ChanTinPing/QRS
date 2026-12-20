@@ -49,7 +49,7 @@ theorem rate_bound (hn : Tendsto n atTop atTop)
     have hh := (lt_div_iff₀ hni).mp hmi
     simpa using hh
   apply (hz t ht i).trans
-  rw [← Real.exp_log (show 0 < m i * 2 + 1 by positivity),← exp_nat_mul,← exp_add,exp_le_exp]
+  rw [← Real.exp_log (show 0 < m i * 2 + 1 by positivity),← exp_natCast_mul,← exp_add,exp_le_exp]
   apply le_of_lt
   rw [mul_comm (n i),← div_lt_iff₀ hni]
   change j * (log (m i * 2 + 1) / n i) + (L i / n i + m i / n i *

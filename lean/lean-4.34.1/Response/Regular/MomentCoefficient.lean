@@ -13,7 +13,7 @@ theorem subMass_unit (hk : 0 < k) (card : (Fintype.card C:ℝ) = k) :
   have m : (1+1/k)^(Fintype.card C) ≤ exp 1 := by
     refine (pow_le_pow_left₀ (by positivity : 0 ≤ 1+1/k)
       (show 1+1/k ≤ exp (1/k) by linarith only [add_one_le_exp (1/k)]) _).trans_eq ?_
-    rw [← exp_nat_mul,card,mul_one_div,div_self hk.ne']
+    rw [← exp_natCast_mul,card,mul_one_div,div_self hk.ne']
   rw [subMass,hard_card]
   refine (mul_le_mul m m (by positivity) (exp_pos _).le).trans_eq ?_
   rw [← exp_add,one_add_one_eq_two]

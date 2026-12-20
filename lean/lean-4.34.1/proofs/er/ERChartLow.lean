@@ -70,8 +70,9 @@ theorem low_flat {P : ER.Law} {μ : ProbabilityMeasure (T k)}
     (lo : 1.9999*(k:ℝ)*Real.log k ≤ d) (hi : d ≤ 2.0001*(k:ℝ)*Real.log k)
     (hw : wild P ≤ 1/((k:ℝ)-1)) (h : Balanced P μ) (hp : Push hk d μ μ) (low : Low μ) :
     ∀ᵐ t ∂μ.toMeasure, ∀ a, t.2.val a = (1-t.1.val)/(k:ℝ) := by
-  have good (a : Fin k) : moment μ a ∈ Set.Iio (0.0001:ℝ) :=
-    (low a).trans_lt (by norm_num)
+  have good (a : Fin k) : moment μ a ∈ Set.Iio (0.0001:ℝ) := by
+    have hsmall : (0.000001:ℝ) < 0.0001 := by norm_num
+    exact (low a).trans_lt hsmall
   have hc : Real.exp (-0.8*Real.log k) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   filter_upwards [contraction hk hd hw h hp isOpen_Iio good (lowTest k) low_nn hc
     (fun G gw => G.low_step hk hL gw lo hi)] with t ht

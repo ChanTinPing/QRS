@@ -68,7 +68,7 @@ theorem lattice_line (S : Finset ℤ) (u : ℝ) {L c : ℝ} (hl : 1 ≤ L) (hc :
         have t := div_le_div_of_nonneg_right b h.le
         rw [add_div] at t
         linarith [one_div_le_one_div_of_le zero_lt_one hl]
-      rw [← exp_nat_mul,← exp_add,exp_le_exp,conv]
+      rw [← exp_natCast_mul,← exp_add,exp_le_exp,conv]
       have e := mul_le_mul_of_nonneg_left k hc.le
       field_simp at e ⊢
       linarith

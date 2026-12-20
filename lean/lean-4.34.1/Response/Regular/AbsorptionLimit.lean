@@ -57,7 +57,7 @@ theorem floor_cap (hr : Tendsto r f atTop) (h : InBand r p f) :
   filter_upwards [g,hr.eventually (eventually_ge_atTop 32)] with i k m
   have l : 32 ≤ (r i:ℝ) := by exact_mod_cast m
   have a : 0 < (r i:ℝ) := by linarith
-  rw [exp_neg, show 6*log (r i) = ((6:ℕ):ℝ)*log (r i) by norm_num,exp_nat_mul,exp_log a]
+  rw [exp_neg, show 6*log (r i) = ((6:ℕ):ℝ)*log (r i) by norm_num,exp_natCast_mul,exp_log a]
   have t : 16 ≤ (r i:ℝ)*q (p i) (r i) := by nlinarith
   unfold minimumMass
   field_simp

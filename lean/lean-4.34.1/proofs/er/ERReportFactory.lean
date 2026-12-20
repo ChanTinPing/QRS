@@ -26,7 +26,7 @@ def factoryRaw (p : Probe.Law A) (rev : A → A) (π : Probe.Law (J → A)) (i :
     reportWord p rev word i rows,
     continuous_pi (fun _a => continuous_finsetSum _ (fun word _ => continuous_const.mul
       (continuous_finsetProd _ (fun j _ => ((continuous_apply (rev (word j.val))).comp
-        (continuous_subtype_val.comp (continuous_apply j))).div_const _))))⟩
+        (continuous_subtypeVal.comp (continuous_apply j))).div_const _))))⟩
 
 theorem factoryRaw_nonneg (p : Probe.Law A) (rev : A → A) (π : Probe.Law (J → A))
     (i : J) (rows : OtherPorts i → Posterior A) (a : A) :
@@ -69,7 +69,7 @@ theorem factoryRaw_read (Γ : Channel A) (p : Probe.Law A) (cal : Calibrated Γ 
     apply Continuous.integrable_of_hasCompactSupport _ (HasCompactSupport.of_compactSpace _)
     exact continuous_const.mul (continuous_finsetProd _ (fun j _ =>
       ((continuous_apply (rev (word j.val))).comp
-        (continuous_subtype_val.comp (continuous_apply j))).div_const _))
+        (continuous_subtypeVal.comp (continuous_apply j))).div_const _))
 
 theorem clippedCoord_posterior_massTest {X : Type} (raw : X → A → ℝ)
     (hn : ∀ x a, 0 ≤ raw x a) (fallback : Posterior A) (x : X) (a : A) :

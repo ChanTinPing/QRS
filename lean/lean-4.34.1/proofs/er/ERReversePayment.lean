@@ -30,7 +30,7 @@ omit [Fintype J] in
 theorem inputBill_cont (a : J) (h : Fin n → J) : Continuous (inputBill hk U B a h) := by
   unfold inputBill
   split
-  · exact ((continuous_subtype_val.comp (continuous_message hk n)).sub continuous_const).abs
+  · exact ((continuous_subtypeVal.comp (continuous_message hk n)).sub continuous_const).abs
   exact continuous_const
 
 theorem cavity_compare (u : Inputs n) (x : Option (Fin k)) (f g W : Word k n → ℝ)

@@ -11,7 +11,7 @@ theorem exp_quarter {x : ℝ} (h : 128 ≤ x) : 16*x ≤ exp (x/4) := by
     16*x ≤ (x/16)^4 := by
       nlinarith only [h,mul_le_mul_of_nonneg_left h₃ (show 0 ≤ x/16 by linarith)]
     _ ≤ exp (x/16)^4 := pow_le_pow_left₀ (by linarith) he _
-    _ = _ := by rw [← exp_nat_mul];congr 1;push_cast;ring
+    _ = _ := by rw [← exp_natCast_mul];congr 1;push_cast;ring
 
 theorem cover_tail {k : ℕ} {a t : ℝ} (hk : 4 ≤ k) (hl : 128 ≤ log k)
     (ha : 0 ≤ a) (hu : a ≤ 3*log k) (ht : 0 ≤ t) (ht' : t ≤ 1/4) :
@@ -32,7 +32,7 @@ theorem cover_tail {k : ℕ} {a t : ℝ} (hk : 4 ≤ k) (hl : 128 ≤ log k)
     nlinarith [exp_quarter hl]
   have h₅ : (1-p)^(k-2) ≤ exp (-(8*log k)) := by
     apply (pow_le_pow_left₀ h₁ h₃ _).trans
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     exact exp_le_exp.mpr (by linarith)
   have h₆ : exp a * a^2 * exp (-(8*log k)) ≤ 1/2 := by
     have h : a ≤ exp (log k) := by
@@ -66,7 +66,7 @@ theorem low_nonnegative {k : ℕ} {d : ℝ} (hk : 4 ≤ k) (hl : 128 ≤ log k)
   have ha : d/((k:ℝ)-1) ≤ 3*log k := by rw [div_le_iff₀ hm];nlinarith
   have hw : wild P ≤ 1 := by
     have h : Integrable (fun u : UnitInterval => u.val) P.toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     simpa [wild] using (integral_mono h (integrable_const (1:ℝ)) (fun u => u.property.2))
   have hb := cover_tail hk hl (by positivity) ha (sub_nonneg.mpr hw) ht
   have hk' : 2 ≤ k := by omega

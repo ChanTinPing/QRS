@@ -55,7 +55,7 @@ theorem pruned_bound (w z : Ω → ℝ) (hw : ∀ i, 0 ≤ w i)
       ((support_bound w z hw).trans (mul_le_mul_of_nonneg_left h hp))
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (2*exp (s+r))^2)
   refine le_trans (le_of_eq ?_) hx
-  rw [mul_pow, ← exp_nat_mul, ← exp_nat_mul]
+  rw [mul_pow, ← exp_natCast_mul, ← exp_natCast_mul]
   calc
     _ = exp (-(4*r)) * exp (2*(s+r)) := by norm_num; ring
     _ = _ := by rw [← exp_add]; congr 1; push_cast; ring

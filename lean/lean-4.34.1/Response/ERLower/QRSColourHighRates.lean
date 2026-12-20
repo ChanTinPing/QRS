@@ -38,7 +38,7 @@ private theorem high_exponential_common {k : ℕ} (hk : 256≤k) (hL : 100≤log
   have hRs : 0<starR k := by linarith
   have hE : exp L=k := exp_log hK
   have h1 : (k:ℝ)^2*exp (-(7/2:ℝ)*L)=exp (-(3/2:ℝ)*L) := by
-    rw [← hE,←exp_nat_mul,←exp_add]
+    rw [← hE,←exp_natCast_mul,←exp_add]
     congr 1
     ring
   have h2 : (k:ℝ)*exp (-(9/5:ℝ)*L)=exp (-(4/5:ℝ)*L) := by
@@ -126,7 +126,7 @@ theorem highDegreeFactor_lt_one {k n : ℕ} (hk : 256≤k) (hL : 100≤log (k:�
     rw [he] at hh
     linarith
   have e (x : ℝ) (hx : 0≤x) : x^n≤exp ((n:ℝ)*(x-1)) := by
-    rw [exp_nat_mul]
+    rw [exp_natCast_mul]
     exact pow_le_pow_left₀ hx (by linarith [add_one_le_exp (x-1)]) _
   have hsplit : highDegreeFactor k n (highR k) =
       k*((n:ℝ)+1)*(highR k)^n+(((n:ℝ)+1)/starR k)*(highR k/starR k)^n := by

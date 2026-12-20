@@ -12,7 +12,7 @@ theorem falling_cost {M r : ℕ} (h : r ≤ M) : (M/exp 1)^r ≤ (M.descFactoria
   have p : 0 < (r:ℝ) := by positivity
   have e : ((r:ℝ) / exp 1)^r ≤ (r.factorial:ℝ) := by
     have b := Real.pow_div_factorial_le_exp _ p.le r
-    rw [div_pow,← exp_nat_mul,mul_one]
+    rw [div_pow,← exp_natCast_mul,mul_one]
     exact (div_le_iff₀ (exp_pos _)).mpr
       (((div_le_iff₀ (by positivity)).mp b).trans_eq (mul_comm _ _))
   apply le_of_mul_le_mul_left _ (pow_pos p r)

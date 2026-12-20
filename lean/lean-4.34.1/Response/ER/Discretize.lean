@@ -22,7 +22,7 @@ def discretize (P : Law) (g : SimpleFunc UnitInterval UnitInterval) : Atomic (P.
     hf.aestronglyMeasurable]
   unfold R
   rw [ProbabilityMeasure.toMeasure_map,integral_map (f := fun i : I => f i.val) hproj.aemeasurable
-    (hf.comp continuous_subtype_val).aestronglyMeasurable]
+    (hf.comp continuous_subtypeVal).aestronglyMeasurable]
   rfl
 
 theorem atomic_approx (P : Law) :

@@ -44,13 +44,13 @@ theorem actual_compact_edge_strict (μ ν : ProbabilityMeasure T) (K b : ℝ)
   let δ := reportDifference μ ν
   have hpow (t : ℕ) : δ (p^t)=0 := by
     let f : C(UnitInterval,ℝ) := ⟨fun y => (b*(y:ℝ))^t,
-      (continuous_const.mul continuous_subtype_val).pow t⟩
+      (continuous_const.mul continuous_subtypeVal).pow t⟩
     have h : p^t=f.comp u := by ext x; rfl
     rw [h]
     exact hc.mass f
   have hlin (t : ℕ) (a : A) : δ (p^t*P a)=0 := by
     let f : C(UnitInterval,ℝ) := ⟨fun y => (b*(y:ℝ))^t,
-      (continuous_const.mul continuous_subtype_val).pow t⟩
+      (continuous_const.mul continuous_subtypeVal).pow t⟩
     have h : p^t=f.comp u := by ext x; rfl
     rw [h]
     exact hc.colour f a
@@ -80,7 +80,7 @@ theorem actual_compact_edge_strict (μ ν : ProbabilityMeasure T) (K b : ℝ)
   have h (x : T) : monomialRead (reportCoordinate p P) d x =
       (p^(d none)*(L.map P).prod) x := by
     have H := congrArg (fun f : C(T,ℝ) => f x) hmon
-    simpa only [ContinuousMap.prod_apply,ContinuousMap.pow_apply,monomialRead] using H
+    simpa only [_root_.prod_apply,_root_.pow_apply,monomialRead] using H
   simp_rw [h]
   exact sub_eq_zero.mp (hword _ _)
 

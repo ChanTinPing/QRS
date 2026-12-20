@@ -54,18 +54,27 @@ theorem Balanced.pair (h : Balanced P μ)
     (g : UnitInterval → UnitInterval → ℝ) (cg : Continuous (Function.uncurry g)) :
     (∫ z, g z.1.1 z.2.1 * livePair z.1.2.val z.2.2.val ∂μ.toMeasure.prod μ.toMeasure) =
       ∫ z, g z.1 z.2 * q k z.1 z.2 ∂P.toMeasure.prod P.toMeasure := by
+  have hl : Continuous (fun z : T k × T k => ∑ a, z.1.2.val a * z.2.2.val a) :=
+    continuous_finsetSum (Finset.univ : Finset (Fin k)) fun a _ =>
+      ((Mask.hard_cont a).comp continuous_fst).mul ((Mask.hard_cont a).comp continuous_snd)
+  have hl' : Continuous (fun z : T k × T k => livePair z.1.2.val z.2.2.val) :=
+    continuous_const.sub hl
   have left : Continuous (fun z : T k × T k =>
       g z.1.1 z.2.1 * livePair z.1.2.val z.2.2.val) :=
-    (cg.comp ((continuous_fst.comp continuous_fst).prodMk (continuous_fst.comp continuous_snd))).mul
-      (continuous_const.sub (continuous_finsetSum _ fun a _ =>
-        ((Mask.hard_cont a).comp continuous_fst).mul ((Mask.hard_cont a).comp continuous_snd)))
+    (cg.comp ((continuous_fst.comp continuous_fst).prodMk (continuous_fst.comp continuous_snd))).mul hl'
   have right : Continuous (fun z : UnitInterval × UnitInterval => g z.1 z.2 * q k z.1 z.2) :=
     cg.mul (by unfold q; fun_prop)
+  have hs (a : Fin k) : Continuous (fun z : T k × UnitInterval => symVec k z.2 a) := by
+    unfold symVec
+    fun_prop
+  have hm : Continuous (fun z : T k × UnitInterval => ∑ a, z.1.2.val a * symVec k z.2 a) :=
+    continuous_finsetSum (Finset.univ : Finset (Fin k)) fun a _ =>
+      ((Mask.hard_cont a).comp continuous_fst).mul (hs a)
+  have hm' : Continuous (fun z : T k × UnitInterval => livePair z.1.2.val (symVec k z.2)) :=
+    continuous_const.sub hm
   have mid : Continuous (fun z : T k × UnitInterval =>
       g z.1.1 z.2 * livePair z.1.2.val (symVec k z.2)) :=
-    (cg.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)).mul
-      (continuous_const.sub (continuous_finsetSum _ fun a _ =>
-        ((Mask.hard_cont a).comp continuous_fst).mul (by unfold symVec; fun_prop)))
+    (cg.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)).mul hm'
   rw [integral_prod _ (left.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)),
     integral_prod_symm _ (right.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))]
   have sw : (∫ x, ∫ t, g x.1 t * livePair x.2.val (symVec k t) ∂P.toMeasure ∂μ.toMeasure) =

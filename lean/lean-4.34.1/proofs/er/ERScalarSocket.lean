@@ -40,10 +40,14 @@ def otherTest (s : UnitInterval) :=
 
 include cf in
 theorem other_cont : Continuous (otherTest H F) := by
-  unfold otherTest avg
-  refine continuous_finsetSum _ fun i _ => continuous_const.mul ?_
-  simpa using continuous_parametric_integral_of_continuous (μ:=(H.U i).toMeasure)
-    (f:=fun s t => F i (s,t)) (cf i) isCompact_univ
+  change Continuous (fun s : UnitInterval => ∑ i, H.ν.w i *
+    (∫ t, F i (s,t) ∂(H.U i).toMeasure))
+  apply continuous_finsetSum
+  intro i _
+  have hc : Continuous (fun s : UnitInterval => ∫ t, F i (s,t) ∂(H.U i).toMeasure) := by
+    simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
+      (μ:=(H.U i).toMeasure) (f:=fun s t => F i (s,t)) (cf i) isCompact_univ
+  exact continuous_const.mul hc
 
 include cf in
 theorem socket_test (b : Fin (n+1)) :

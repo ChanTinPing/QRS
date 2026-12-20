@@ -19,11 +19,11 @@ private def flipU (x : UnitInterval) : UnitInterval :=
   ⟨1-x.val, sub_nonneg.mpr x.property.2, sub_le_self _ x.property.1⟩
 
 private theorem cflip : Continuous flipU :=
-  Continuous.subtype_mk (continuous_const.sub continuous_subtype_val) _
+  Continuous.subtype_mk (continuous_const.sub continuous_subtypeVal) _
 
 private theorem poly_integrable (P : Law) (p : Polynomial ℝ) :
     Integrable (fun u : UnitInterval => p.eval (1-u.val)) P.toMeasure :=
-  (p.continuous.comp (continuous_const.sub continuous_subtype_val)).integrable_of_hasCompactSupport
+  (p.continuous.comp (continuous_const.sub continuous_subtypeVal)).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 theorem moment_ext {P Q : Law} (h : ∀ n, moment P n = moment Q n) : P = Q := by
@@ -55,7 +55,7 @@ theorem moment_ext {P Q : Law} (h : ∀ n, moment P n = moment Q n) : P = Q := b
     have hb : ∀ u : UnitInterval, |p.eval (1-u.val) - f u| ≤ ε/2 := by
       intro u
       have h' := ((p.toContinuousMapOn (Set.Icc 0 1) - g).norm_coe_le_norm (flipU u)).trans hp.le
-      simp only [ContinuousMap.sub_apply, Polynomial.toContinuousMapOn_apply, Polynomial.toContinuousMap_apply] at h'
+      simp only [_root_.sub_apply, Polynomial.toContinuousMapOn_apply, Polynomial.toContinuousMap_apply] at h'
       change ‖p.eval (1-u.val) - f (flipU (flipU u))‖ ≤ ε/2 at h'
       rwa [show flipU (flipU u) = u by ext; simp [flipU],Real.norm_eq_abs] at h'
     exact (integral_mono ((poly_integrable R p).sub hf).abs (integrable_const (ε/2)) hb).trans

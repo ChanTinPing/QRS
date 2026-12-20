@@ -7,8 +7,14 @@ namespace Response.ER
 variable {k j : ℕ}
 
 theorem loss_mix (hk : 2 ≤ k) (P Q : Law) (t : UnitInterval) (u : UnitInterval) :
-    loss k (mix P Q t) u = (1-t.val) * loss k P u + t.val * loss k Q u :=
-  mix_integral _ _ _ ((logq_cont hk).comp (continuous_const.prodMk continuous_id))
+    loss k (mix P Q t) u = (1-t.val) * loss k P u + t.val * loss k Q u := by
+  unfold loss
+  refine mix_integral P Q t (f := fun v : UnitInterval => -log (q k u v)) ?_
+  have hu : Continuous (fun v : UnitInterval => (u, v)) :=
+    continuous_const.prodMk continuous_id
+  change Continuous ((fun p : UnitInterval × UnitInterval => -log (q k p.1 p.2)) ∘
+    (fun v : UnitInterval => (u, v)))
+  exact (logq_cont hk).comp hu
 
 theorem impact_mix (hk : 2 ≤ k) (R : ArrayLaw j) (P Q : Law) (t : UnitInterval) :
     impact hk R (mix P Q t) = (1-t.val) * impact hk R P + t.val * impact hk R Q := by

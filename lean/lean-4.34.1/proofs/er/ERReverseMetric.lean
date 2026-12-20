@@ -47,7 +47,10 @@ theorem one_gap (hk : 3 ≤ k) (R : ArrayLaw n) (P Q : ER.Law)
       variationFactor k L (distortion P Q) * avoiding k 1 (inputs u)) := by
     simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin n → UnitInterval) =>
+        1 - ((1 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin n)) ?_
     intro i _
     fun_prop
   rw [← integral_sub (hi P) (hi Q)]

@@ -67,7 +67,7 @@ theorem close {f : T k → ℝ} (hf : Continuous f) {a b : ℝ}
 
 def base : UnitInterval :=
   if h : M.mass μ = 0 then ⟨1,zero_le_one,le_rfl⟩ else
-    let b := M.bdd μ (continuous_subtype_val.comp continuous_fst) (fun t => t.1.property.1)
+    let b := M.bdd μ (continuous_subtypeVal.comp continuous_fst) (fun t => t.1.property.1)
       (fun t => t.1.property.2)
     ⟨_, div_nonneg b.1 (M.nn_mass μ),
       (div_le_one ((M.nn_mass μ).lt_of_ne (Ne.symm h))).mpr b.2⟩
@@ -81,7 +81,7 @@ theorem base_eq : M.mass μ * (M.base μ).val = M.read μ (fun t => t.1.val) := 
   exact h
 
 @[fun_prop] theorem hard_cont (a : Fin k) : Continuous (fun t : T k => t.2.val a) :=
-  (continuous_apply a).comp (continuous_subtype_val.comp continuous_snd)
+  (continuous_apply a).comp (continuous_subtypeVal.comp continuous_snd)
 
 def hard : Hard k := by
   refine ⟨fun a => M.read μ (fun t => t.2.val a) / M.mass μ,fun a =>

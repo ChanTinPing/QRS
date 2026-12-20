@@ -77,7 +77,7 @@ theorem typical_prior_valid (ps : List (Letter k)) (hk : 2≤k) (hL : 10000≤lo
     linarith only [h₁,h₂,hLp]
   have hA (a : Fin k) : exp (-2.004*L) ≤ Channel.A ps a := by
     have h := exp_le_exp.mpr hmul
-    rw [exp_nat_mul,exp_log hα] at h
+    rw [exp_natCast_mul,exp_log hα] at h
     exact h.trans (A_floor ps a hα.le (fun p hp => sub_le_sub_left (hq p hp a) _))
   have hS := sum_le_sum (s:=univ) (fun a _ => hA a)
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hS
@@ -119,7 +119,7 @@ theorem typical_prior_norm (ps : List (Letter k)) (hk : 2≤k) (hL : 10000≤log
         rw [← exp_log hx,← exp_add]; congr 1
         change L + -1.998*L = _
         ring
-      rw [e,← exp_nat_mul]
+      rw [e,← exp_natCast_mul]
       norm_num
       convert (div_le_self (exp_pos (-1.996*L)).le (by norm_num : (1:ℝ)≤2)) using 1 <;> ring
   have h := prior_norm_bound ps hA (exp_pos _).le hnrm (exp_pos _) (typical_prior_valid ps hk hL hn hq)

@@ -24,7 +24,7 @@ theorem price_vanishes (C : ℝ) :
     filter_upwards [large_size (show Tendsto (fun k : ℕ => k) atTop atTop from tendsto_id)] with k h
     have t : 0 < (k:ℝ) := by simpa using lt_trans (by norm_num : (0:ℝ)<1) h
     simp only [derivativeBase,reciprocalRoot,div_pow,
-      rpow_def_of_pos t,exp_sqrt t,← exp_nat_mul]
+      rpow_def_of_pos t,exp_sqrt t,← exp_natCast_mul]
     norm_num
     rw [show 6*(log k*(1/12)) = log k/2 by ring]
     ring

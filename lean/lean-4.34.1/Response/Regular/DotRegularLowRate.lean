@@ -15,7 +15,7 @@ theorem evenPairScale_exp (m : ℕ) :
   · have hm : 0 < (m:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero h
     have hx : 0 < ((2*m : ℕ) : ℝ) := by push_cast; positivity
     unfold evenPairScale socketExponent
-    rw [← Real.exp_log (div_pos hx (exp_pos _)), ← Real.exp_nat_mul,Real.log_div hx.ne' (exp_pos _).ne',
+    rw [← Real.exp_log (div_pos hx (exp_pos _)), ← Real.exp_natCast_mul,Real.log_div hx.ne' (exp_pos _).ne',
       Real.log_exp]
     congr 1
     push_cast

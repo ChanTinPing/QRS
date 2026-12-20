@@ -57,7 +57,7 @@ theorem one_selected_prior_tail (μ : Probe.Law X) (U F : X → ℝ)
     (exp_input_mean μ U hu) n
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hpow (Probe.nonneg _ hF))
     (exp_pos (1-T)).le).trans_eq ?_
-  rw [← exp_nat_mul,← mul_assoc,← exp_add]
+  rw [← exp_natCast_mul,← mul_assoc,← exp_add]
   ring_nf
 
 theorem selected_prior_tail (μ : Probe.Law X) (U F : X → ℝ)

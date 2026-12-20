@@ -14,7 +14,7 @@ theorem penalty_power {k m A : ℝ} (hk : 0 < k) (hl : 0 ≤ log k)
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ ha h 2) (exp_pos _).le) hk.le).trans ?_
   conv_lhs => lhs; rw [← exp_log hk]
-  rw [← exp_nat_mul,← exp_add,← exp_add,exp_le_one_iff]
+  rw [← exp_natCast_mul,← exp_add,← exp_add,exp_le_one_iff]
   push_cast
   linarith only [hl,a]
 

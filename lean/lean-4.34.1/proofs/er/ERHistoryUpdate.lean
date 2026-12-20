@@ -48,7 +48,7 @@ theorem clipped_cont : Continuous (clipped hk hd l) := by
   have h : Continuous (fun P : ER.Law => ProbabilityMeasure.pi
       (α := fun _ : Fin j.val => UnitInterval) (fun _ => P)) :=
     ProbabilityMeasure.continuous_pi.comp (continuous_pi fun _ => continuous_id)
-  exact continuous_const.mul ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  exact continuous_const.mul ((ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _
       (f.continuous.comp (continuous_message hk j.val))))).comp h)
 

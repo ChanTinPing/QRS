@@ -58,7 +58,7 @@ theorem regularPairingPay_tendsto_zero {k d : ℕ} (hk : 2 ≤ k) (hd : 0 < d)
   have E₁ : Tendsto (fun n : ℕ => exp (-c₁*n)) atTop (𝓝 0) := by
     have L := tendsto_pow_atTop_nhds_zero_of_lt_one (exp_pos (-c₁)).le
       (exp_lt_one_iff.mpr (neg_neg_of_pos H₁))
-    simpa only [← exp_nat_mul,mul_comm] using L
+    simpa only [← exp_natCast_mul,mul_comm] using L
   have E₂ : Tendsto (fun n : ℕ => (n:ℝ)*(d:ℝ)*exp (-c₂*n)) atTop (𝓝 0) := by
     have cT : Tendsto (fun n : ℕ => c₂*(n:ℝ)) atTop atTop :=
       (tendsto_const_mul_atTop_of_pos H₂).mpr nT

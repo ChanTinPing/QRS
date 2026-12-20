@@ -79,7 +79,7 @@ theorem fixed_of_segment (hk : 2 ≤ k) (hd : 0 < d) (P : Law)
   let Q := transform hk hd.le P
   have hs : Continuous (slope hk d P Q) :=
     (slope_continuous hk hd.le P Q).add (continuous_const.mul
-      (continuous_const.add (continuous_subtype_val.mul continuous_const)))
+      (continuous_const.add (continuous_subtypeVal.mul continuous_const)))
   let one : UnitInterval := ⟨1,zero_le_one,le_rfl⟩
   have hh : Set.Ioc origin one ⊆ {t | 0 ≤ slope hk d P Q t} := by
     intro t ht

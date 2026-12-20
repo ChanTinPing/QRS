@@ -12,7 +12,7 @@ theorem huge (h : 128 ≤ L) : 10000000*L^3 ≤ exp L := by
   have hu : 10000000 ≤ L^5 := le_trans (by norm_num : (10000000:ℝ) ≤ 128^5)
     (pow_le_pow_left₀ (by norm_num) h _)
   have hh := pow_le_pow_left₀ hl.le he 8
-  rw [← Real.exp_nat_mul,show ((8:ℕ):ℝ)*(L/8) = L by push_cast; ring] at hh
+  rw [← Real.exp_natCast_mul,show ((8:ℕ):ℝ)*(L/8) = L by push_cast; ring] at hh
   apply le_trans _ hh
   rw [show L^8 = L^5*L^3 by ring]
   exact mul_le_mul_of_nonneg_right hu (by positivity)
@@ -31,7 +31,7 @@ theorem setup (H : Window k d) (hδ : 0 < δ) (hu : δ ≤ 0.001) (hb : 512 ≤ 
   have hs : 8*(4*log k)^2 ≤ d := by
     linarith [mul_le_mul_of_nonneg_right hL (sq_nonneg (log k)),sq_nonneg (log k)]
   have hi : exp (-(4*log k)) = (k^4)⁻¹ := by
-    rw [exp_neg,show 4*log k = ((4:ℕ):ℝ)*log k by norm_num,exp_nat_mul,exp_log hp]
+    rw [exp_neg,show 4*log k = ((4:ℕ):ℝ)*log k by norm_num,exp_natCast_mul,exp_log hp]
   have hh : 8*exp (-(4*log k)) ≤ 0.0001/log k := by
     rw [hi,← div_eq_mul_inv,div_le_div_iff₀ (by positivity) hl]
     have hk4 : k ≤ k^4 := le_self_pow₀ (by linarith [H.size]) (by decide)

@@ -30,7 +30,7 @@ def travel (H : History l) (h : Fin n → H.J) (u : Inputs n) :=
 theorem travel_cont (H : History l) (h : Fin n → H.J) : Continuous (travel H h) := by
   unfold travel
   exact continuous_finsetSum _ fun i _ =>
-    ((continuous_subtype_val.comp (continuous_apply i)).sub continuous_const).abs
+    ((continuous_subtypeVal.comp (continuous_apply i)).sub continuous_const).abs
 
 theorem travel_avg (H : History l) :
     raw H.ν H.U (fun h : Fin n → H.J => travel H h) = (n:ℝ) * spread H := by
@@ -75,7 +75,7 @@ theorem iid_limit {P : ER.Law} (h : Tendsto (scalar hd hk) atTop (𝓝 P))
       (α := fun _ : Fin n => UnitInterval) (fun _ => Q)) :=
     ProbabilityMeasure.continuous_pi.comp (continuous_pi fun _ => continuous_id)
   have read : Continuous (fun Q : ER.Law => ∫ u, f u ∂listLaw Q n) :=
-    (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    (ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _ cf))).comp cont
   exact (read.tendsto P).comp (centres_limit hd hk size hl hw D grows h)
 

@@ -22,7 +22,7 @@ theorem set_tail_point (hp : 0 < p) (hl : p ≤ 1/2) (small : Fintype.card C*p <
   next h' =>
     unfold setCost
     dsimp only
-    rw [bare_avoid T a np I J,mul_pow (2*M) (exp 1),mul_pow (2:ℝ) M,← exp_nat_mul,mul_one,
+    rw [bare_avoid T a np I J,mul_pow (2*M) (exp 1),mul_pow (2:ℝ) M,← exp_natCast_mul,mul_one,
       sub_eq_add_neg,exp_add,exp_add,neg_mul]
     convert mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (mul_nonneg (Nat.cast_nonneg (d+1)) v)

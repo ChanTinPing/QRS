@@ -21,7 +21,7 @@ theorem ratio_identity (p : A → B) (s : Function.Surjective p)
   have f : (∏ b, (histogram p b:ℝ) ^ u b) =
       exp (∑ b, u b * log (histogram p b)) := by
     rw [Real.exp_sum]
-    exact prod_congr rfl fun b _ => by rw [exp_nat_mul,exp_log (pos _)]
+    exact prod_congr rfl fun b _ => by rw [exp_natCast_mul,exp_log (pos _)]
   rw [f]
   calc
     _ = ((m.factorial:ℝ) / ∏ b, ((u b).factorial:ℝ)) /

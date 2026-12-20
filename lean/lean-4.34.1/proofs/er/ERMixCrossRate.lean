@@ -31,7 +31,7 @@ theorem product_rate (m : ℕ) (hm : m ≤ 2)
   have q := mul_le_mul_of_nonneg_left le (div_nonneg h.pos.le kp.le)
   rw [← mul_assoc,div_mul_cancel₀ _ kp.ne',mul_add,mul_sub,div_mul_cancel₀ _ kp.ne'] at q
   have exp_b : exp (d*(avg G.joint f - 1)) * (k:ℝ)^(2*m) ≤ 2 * exp (2*log k*e) := by
-    conv_lhs => rhs; rw [← h.exp_log,← Real.exp_nat_mul]
+    conv_lhs => rhs; rw [← h.exp_log,← Real.exp_natCast_mul]
     rw [← Real.exp_add,← div_le_iff₀ (exp_pos _),← Real.exp_sub]
     apply exp_small h
     push_cast

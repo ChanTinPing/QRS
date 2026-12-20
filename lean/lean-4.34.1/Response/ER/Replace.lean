@@ -8,7 +8,7 @@ theorem background_product (k : ℕ) (R : ArrayLaw j) :
     (∫ u, avoiding k 1 (inputs u) ∂joint R) = ∏ i, missOne k (R i) := by
   have e (P : Law) : (∫ u, 1 - (1-(u:ℝ))/k ∂P.toMeasure) = missOne k P := by
     have hf : Integrable (fun u : UnitInterval => (u:ℝ)) P.toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     have hi : Integrable (fun u : UnitInterval => (1-u.val)/(k:ℝ)) P.toMeasure :=
       ((integrable_const (1:ℝ)).sub hf).div_const _
     rw [integral_sub (integrable_const (1:ℝ)) hi, integral_div, integral_sub (integrable_const (1:ℝ)) hf]
@@ -78,7 +78,10 @@ theorem one_background (hk : 3 ≤ k) (hf : Continuous f) (hL : 0 ≤ L) (hl : L
       variationFactor k L C * avoiding k 1 (inputs u)) := by
     simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin j → UnitInterval) =>
+        1 - ((1 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin j)) ?_
     intro i _
     fun_prop
   have hv : 0 ≤ variationFactor k L C :=

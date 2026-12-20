@@ -11,7 +11,7 @@ def missOne (k : ℕ) (P : Law) := 1 - (1-wild P)/k
 theorem expected_product (k j : ℕ) (P : Law) :
     (∫ u, avoiding k 1 (inputs u) ∂listLaw P j) = (missOne k P) ^ j := by
   have hf : Integrable (fun u : UnitInterval => (u:ℝ)) P.toMeasure :=
-    continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have e : (∫ u, 1 - (1-(u:ℝ))/k ∂P.toMeasure) = missOne k P := by
     have hi : Integrable (fun u : UnitInterval => (1-u.val)/(k:ℝ)) P.toMeasure :=
       ((integrable_const (1:ℝ)).sub hf).div_const _
@@ -27,11 +27,14 @@ theorem conditional_mean (hk : 2 ≤ k) (P : Law) (j : ℕ) :
     (∫ u, (message hk u).val ∂(listLaw P j)) ≤ ((k:ℝ)-1) * (missOne k P) ^ j := by
   have : IsProbabilityMeasure (listLaw P j) := by unfold listLaw; infer_instance
   have h₁ : Continuous (fun u : Fin j → UnitInterval => (message hk u).val) :=
-    continuous_subtype_val.comp (continuous_message hk j)
+    continuous_subtypeVal.comp (continuous_message hk j)
   have h₂ : Continuous (fun u : Fin j → UnitInterval => (k-1:ℝ) * avoiding k 1 (inputs u)) := by
     simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin j → UnitInterval) =>
+        1 - ((1 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin j)) ?_
     intro i _
     fun_prop
   rw [← expected_product,← integral_const_mul]
@@ -47,7 +50,7 @@ theorem poisson_pgf (d x : ℝ) :
 
 theorem mean_upper (hk : 2 ≤ k) (hd : 0 ≤ d) (P : Law) :
     wild (transform hk hd P) ≤ ((k:ℝ)-1) * exp (-d*(1-wild P)/k) := by
-  have h₁ := mean_transform hk hd P (show Continuous (fun x : UnitInterval => x.val) from continuous_subtype_val)
+  have h₁ := mean_transform hk hd P (show Continuous (fun x : UnitInterval => x.val) from continuous_subtypeVal)
   have h₂ := (poisson_pgf d (missOne k P)).mul_left ((k:ℝ)-1)
   rw [show -d*(1-wild P)/k = d*(missOne k P-1) by unfold missOne; ring]
   unfold wild

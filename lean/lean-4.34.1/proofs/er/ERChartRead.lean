@@ -43,7 +43,7 @@ theorem test_eq (inj : ∀ x y, (∀ i, e i x = e i y) → x = y)
     rw [← Probe.add]
     apply congrArg (avg _)
     funext i
-    simp only [ContinuousMap.add_apply,mul_add,integral_add (ih i g) (ih i h)]
+    simp only [_root_.add_apply,mul_add,integral_add (ih i g) (ih i h)]
   · exact fun g h le => integral_mono (ig g) (ig h) le
   · intro g h le
     exact Probe.mono p fun i => integral_mono (ih i g) (ih i h)

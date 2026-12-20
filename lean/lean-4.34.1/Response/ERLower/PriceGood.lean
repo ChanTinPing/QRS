@@ -11,7 +11,7 @@ theorem power_absorbed_exp {L a b : ℝ} (hL : 0≤L) (hb : 0≤b) (m : ℕ)
     (b*L)^m≤exp (a*L) := by
   have h := pow_le_pow_left₀ (mul_nonneg hb hL)
     (show b*L≤exp (b*L) by linarith [add_one_le_exp (b*L)]) m
-  rw [← exp_nat_mul] at h
+  rw [← exp_natCast_mul] at h
   exact h.trans (exp_le_exp.mpr (by nlinarith only [mul_le_mul_of_nonneg_right hm hL]))
 
 theorem huge_k_real {k : ℕ} (hk : 2≤k) (hL : 10000≤log k) : (10^12:ℝ)≤k := by
@@ -32,7 +32,7 @@ theorem good_price_numeric {k j : ℕ} (hk : 2≤k) (hL : 10000≤log k)
   have hK : (0:ℝ)<k := by exact_mod_cast (show 0<k by omega)
   have eK : (k:ℝ)=exp L := (exp_log hK).symm
   have e₁ : (k:ℝ)^3*exp (-7.96*L)=exp (-4.96*L) := by
-    rw [eK,← exp_nat_mul,← exp_add]
+    rw [eK,← exp_natCast_mul,← exp_add]
     congr 1
     norm_num
     ring
@@ -84,7 +84,7 @@ theorem good_price_numeric {k j : ℕ} (hk : 2≤k) (hL : 10000≤log k)
     have H := mul_le_mul_of_nonneg_left hj (show 0≤ (2/exp (-1.01*L))*(k:ℝ)^4*exp (-exp (0.9*L)) by positivity)
     have e : (2/exp (-1.01*L))*(k:ℝ)^4*exp (-exp (0.9*L))*(2.001*(k:ℝ)*L) =
         4.002*L*exp (6.01*L-exp (0.9*L)) := by
-      rw [eK,← exp_nat_mul,div_eq_mul_inv,← exp_neg,show -(-1.01*L)=1.01*L by ring]
+      rw [eK,← exp_natCast_mul,div_eq_mul_inv,← exp_neg,show -(-1.01*L)=1.01*L by ring]
       have e' : exp (1.01*L)*exp ((4:ℝ)*L)*exp (-exp (0.9*L))*exp L =
           exp (6.01*L-exp (0.9*L)) := by
         rw [← exp_add,← exp_add,← exp_add]; congr 1; ring

@@ -1,5 +1,7 @@
 # Random regular graph colouring: replay
 
+[Lean 4.37.1 replay and axiom receipt](checks/lean-4.37.1/README.md).
+
 [Manuscript](../../../../papers/regular/README.md) · [Lean endpoint](DotRegularActualFinal.lean) · [Shared verifier](../README.md)
 
 The sample space is the uniform simple labelled regular graph. The degree stays fixed as the graph order tends to infinity through values for which the degree times the order is even. The first theorem gives the four locator/sign cases for all sufficiently large fixed colour counts; the second gives the integer chromatic number with high probability for all sufficiently large fixed degrees.

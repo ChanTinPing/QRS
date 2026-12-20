@@ -41,7 +41,7 @@ theorem bill_avg (H : History l) (i : Fin (n+1)) :
 
 theorem mix_read {P : ER.Law} (H : History l) (mix : Mixture H.ν H.U P) :
     avg H.ν (fun p => missOne k (H.U p)) = missOne k P := by
-  have eq : avg H.ν (fun i => wild (H.U i)) = wild P := mix _ continuous_subtype_val
+  have eq : avg H.ν (fun i => wild (H.U i)) = wild P := mix _ continuous_subtypeVal
   have step (Q : ER.Law) :
       missOne k Q = (1-1/(k:ℝ)) + (k:ℝ)⁻¹ * wild Q := by unfold missOne; ring
   simp only [step,Probe.add,Probe.scale,avg_const,eq]

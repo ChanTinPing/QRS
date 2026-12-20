@@ -29,7 +29,7 @@ theorem pgf (hd : 0 ≤ d) (t : ℝ) :
   rw [mul_one] at hh
   apply hh.congr_fun
   intro j
-  have he : exp (j/d*t) = exp (t/d)^j := by rw [← exp_nat_mul]; congr 1; ring
+  have he : exp (j/d*t) = exp (t/d)^j := by rw [← exp_natCast_mul]; congr 1; ring
   have hv : adjust d t * exp (-(d*exp (t/d))) = exp (-d) := by
     unfold adjust; rw [← exp_add]; congr 1; ring
   rw [poissonMass,poissonMass,he,mul_pow,← hv]

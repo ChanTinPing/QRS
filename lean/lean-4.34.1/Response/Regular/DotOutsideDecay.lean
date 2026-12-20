@@ -102,7 +102,7 @@ theorem effective_decay {z a q : ℝ} (hz : 0 < z) (ha : 0 < a) (ha1 : a ≤ 1)
     exact h
   have Ba : B/M^T ≤ (N:ℝ)*exp (-c₂*n) := by
     have E := spare_socket_tail_exponent hδ tTop rTop hn.le
-    have powM : M^T = exp ((T:ℝ)*log M) := by rw [exp_nat_mul,exp_log Mpos]
+    have powM : M^T = exp ((T:ℝ)*log M) := by rw [exp_natCast_mul,exp_log Mpos]
     unfold B
     rw [powM,mul_div_assoc,←exp_sub]
     refine (mul_le_mul_of_nonneg_right tN (exp_pos _).le).trans ?_

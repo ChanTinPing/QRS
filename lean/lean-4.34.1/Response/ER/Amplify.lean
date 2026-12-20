@@ -9,13 +9,13 @@ theorem lower_base {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1) (j : ℕ) :
     apply le_trans _ (one_sub_inv_le_log_of_pos (by positivity))
     rw [le_sub_comm,inv_le_iff_one_le_mul₀ (by positivity)]
     nlinarith
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (exp_pos _).le
     ((exp_le_exp.mpr hl).trans_eq (exp_log (by positivity))) _
 
 theorem upper_base (m : ℕ) {s : ℝ} (hs : 0 ≤ s) :
     (1+s)^m ≤ exp (m*s) := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp s]) _
 
 theorem amplify (B ε : ℝ) (hb : 0 < B) (he : 0 < ε) :

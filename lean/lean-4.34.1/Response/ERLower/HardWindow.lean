@@ -252,7 +252,7 @@ theorem overlap_window_of_score {k : ℕ} {d : ℝ} (hk : 100000000 ≤ k)
   have hp := hard_pressure_upper (show 4 ≤ k by omega) hd0
   have hu : score k d ≤ phi k d hard := hom hard hhard
   have hbase : 0.495/m ≤ ordinary k d := by
-    have hsq : exp (-2*d/m) = A^2 := by unfold A; rw [← exp_nat_mul]; congr 1; push_cast; ring
+    have hsq : exp (-2*d/m) = A^2 := by unfold A; rw [← exp_natCast_mul]; congr 1; push_cast; ring
     change phi k d hard ≤ ordinary k d-m/2*A + m*(x-2)/6*exp (-2*d/m) at hp
     rw [show x-2=m-1 by unfold m; ring,hsq] at hp
     linarith only [hS,hu,hp,hbnd]

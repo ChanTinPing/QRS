@@ -21,7 +21,7 @@ def bias (p : Probe.Law A) (a : A) (Γ : Channel A) :=
 
 theorem bias_continuous (p : Probe.Law A) (a : A) : Continuous (bias p a) := by
   let f : Posterior A →ᵇ ℝ := BoundedContinuousFunction.mkOfCompact
-    ⟨fun x => x.val a,(continuous_apply a).comp continuous_subtype_val⟩
+    ⟨fun x => x.val a,(continuous_apply a).comp continuous_subtypeVal⟩
   apply Continuous.abs
   apply Continuous.sub _ continuous_const
   apply continuous_iff_continuousAt.mpr

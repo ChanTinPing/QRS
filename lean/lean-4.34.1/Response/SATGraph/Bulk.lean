@@ -98,7 +98,7 @@ theorem volume_bad (p : Probe.Law X) (u : X → ℝ) (ho : ∀ x y, |u x - u y| 
   by_cases h : |volume u v - (n:ℝ)*avg p u| ≤ r
   · simp only [h,↓reduceIte]; split_ifs <;> norm_num
   · rw [abs_le,not_and_or] at h
-    split_ifs <;> try norm_num
+    split_ifs <;> norm_num
     rcases h with h|h <;> linarith
 
 def Band (p : Probe.Law A) (m : ℕ) (r : ℝ) (s : A → ℕ) :=

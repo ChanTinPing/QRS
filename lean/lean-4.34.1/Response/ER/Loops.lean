@@ -59,7 +59,7 @@ theorem neighbours (v : V) (f : Graph V → ℝ) (hf : 0 ≤ f) (G : Graph V) (k
   induction k generalizing G with
   | zero => simp [graft]
   | succ k ih =>
-    rw [cons_avg,pow_succ' (rho V),pow_succ',Module.End.mul_apply,mul_assoc]
+    rw [cons_avg,pow_succ' (rho V),pow_succ',_root_.mul_apply_eq_comp,mul_assoc]
     change rho V * (rho V^k * avg (off v) (fun y =>
       (((star v).L : Op _)^k) f (edge v y G))) ≤ _
     rw [← scale]

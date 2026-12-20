@@ -20,16 +20,13 @@ theorem single_apply (hk : 2 ≤ k) (p : V → ℝ) (r : I → ℝ) (u : I → U
     ⇑(singleAction hk p r u f) = singleOp hk p r u f := by
   funext E
   simp only [singleAction,vertexAction,singleOp,_root_.sum_apply,
-    _root_.smul_apply,BoundedContinuousFunction.sum_apply,
-    BoundedContinuousFunction.smul_apply,smul_eq_mul,act_apply]
+    _root_.smul_apply,smul_eq_mul,act_apply]
 
 theorem pair_apply (hk : 2 ≤ k) (p : V → ℝ) (r : I → ℝ) (u : I → UnitInterval) (f : Obs V k) :
     ⇑(pairAction hk p r u f) = pairOp hk p r u f := by
   funext E
   simp only [pairAction,edgeAction,scalarAction,pairOp,_root_.sum_apply,
-    _root_.smul_apply,_root_.add_apply,
-    BoundedContinuousFunction.sum_apply,BoundedContinuousFunction.add_apply,
-    BoundedContinuousFunction.smul_apply,smul_eq_mul,act_apply]
+    _root_.smul_apply,_root_.add_apply,smul_eq_mul,act_apply]
   ring
 
 omit [Fintype V] in
@@ -104,8 +101,7 @@ theorem scalar_power (hk : 2 ≤ k) (r : I → ℝ) (u : I → UnitInterval)
     rw [pow_succ',mul_apply_eq_comp]
     change (∑ a, r a • ∑ b, r b • act (scalarTrial V hk (u a) (u b)))
       (((scalarAction V hk r u)^n) (payoff V k m)) E = _
-    simp only [_root_.sum_apply,_root_.smul_apply,
-      BoundedContinuousFunction.sum_apply,BoundedContinuousFunction.smul_apply,smul_eq_mul,act_apply]
+    simp only [_root_.sum_apply,_root_.smul_apply,smul_eq_mul,act_apply]
     simp_rw [ih,he]
     rw [pow_succ]
     simp only [meanScalar,mul_sum,sum_mul]

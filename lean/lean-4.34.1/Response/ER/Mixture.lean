@@ -20,7 +20,7 @@ include s
 theorem peel (b : X → ℝ) (k : ℕ) :
     (A^k) (P.L b) = B ((A^k) b) + p • ((A^(k+1)) b) := by
   rw [s.full,LinearMap.add_apply,LinearMap.smul_apply,map_add,map_smul,
-    ← Module.End.mul_apply,(s.commute.pow_left k).eq,pow_succ]
+    ← _root_.mul_apply_eq_comp,(s.commute.pow_left k).eq,pow_succ]
   rfl
 
 variable (S : Set X)
@@ -35,8 +35,8 @@ theorem lift (b g h : X → ℝ) {M : ℕ}
   induction m generalizing k with
   | zero => simpa using ha k (by omega)
   | succ m ih =>
-    rw [pow_succ' (P.L : Op X),Module.End.mul_apply,s.peel,
-      pow_succ' (weight T p),Module.End.mul_apply,pow_succ' (T.L : Op X),Module.End.mul_apply]
+    rw [pow_succ' (P.L : Op X),_root_.mul_apply_eq_comp,s.peel,
+      pow_succ' (weight T p),_root_.mul_apply_eq_comp,pow_succ' (T.L : Op X),_root_.mul_apply_eq_comp]
     intro x hx
     apply le_trans (add_le_add (stay (ih k (by omega)) x hx)
       (mul_le_mul_of_nonneg_left (ih (k+1) (by omega) x hx) s.pos))

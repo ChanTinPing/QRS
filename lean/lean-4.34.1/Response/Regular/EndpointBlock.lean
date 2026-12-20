@@ -35,11 +35,11 @@ theorem endpoint_block (V : PinView R) (W : PinView S) (I : Finset A) (J : Finse
   simp only [Finset.abs_prod]
   refine (mul_le_mul_of_nonneg_left e (by positivity : 0 ≤ (2:ℝ)^r)).trans ?_
   have l := (pow_le_pow_left₀ n q (Fintype.card ι)).trans (by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     exact exp_le_exp.mpr u : _ ≤ exp ((r:ℝ)+ -(Fintype.card ι:ℝ)*(1-U)))
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left l
     (pow_nonneg p.le r)) (by positivity : 0 ≤ (2:ℝ)^r)).trans_eq ?_
-  rw [exp_add,mul_pow (2*M) (exp 1),mul_pow (2:ℝ) M,← exp_nat_mul,mul_one]
+  rw [exp_add,mul_pow (2*M) (exp 1),mul_pow (2:ℝ) M,← exp_natCast_mul,mul_one]
   ring
 
 end Response.Regular

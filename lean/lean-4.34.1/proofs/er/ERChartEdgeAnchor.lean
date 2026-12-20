@@ -17,8 +17,8 @@ theorem kernel_read (z : T k × T k) :
   have hn : (k:ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
   change entropyMass ((1 - compactDot (col k).P z) /
     (1 - geometricArg k (scaledPrior (1/k) (u k)) z)) = _
-  simp only [compactDot,geometricArg,pairTensor,ContinuousMap.coe_sum,Finset.sum_apply,
-    ContinuousMap.smul_apply,ContinuousMap.mul_apply,ContinuousMap.comp_apply,
+  simp only [compactDot,geometricArg,pairTensor,FunLike.coe_sum,Finset.sum_apply,
+    _root_.smul_apply,_root_.mul_apply,ContinuousMap.comp_apply,
     ContinuousMap.fst_apply,ContinuousMap.snd_apply,smul_eq_mul,scaled]
   refine congrArg (fun a => entropyMass (livePair z.1.2.val z.2.2.val / a)) ?_
   unfold q

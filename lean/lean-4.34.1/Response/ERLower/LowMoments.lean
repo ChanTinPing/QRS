@@ -81,7 +81,7 @@ theorem A_second_exponential (n : ℕ) (μ : Probe.Law X) (Q : X → Letter k)
   rw [A_second_exact]
   have h := first_letter_factor μ Q hp hσ
   have hh := add_one_le_exp (-2*p+σ)
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (Probe.nonneg μ (fun _ => sq_nonneg _))
     (by linarith only [h,hh]) _
 
@@ -96,7 +96,7 @@ theorem both_second_exponential (n : ℕ) (μ : Probe.Law X) (Q : X → Letter k
   rw [both_second_exact _ μ Q hab]
   have h := second_letter_factor μ Q ha hb hσa hσb
   have hh := add_one_le_exp (-4*p+4*σ)
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (Probe.nonneg μ (fun _ => sq_nonneg _))
     (by linarith only [h,hh]) _
 

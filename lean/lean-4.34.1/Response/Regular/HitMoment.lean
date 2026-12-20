@@ -27,7 +27,7 @@ theorem hit_moment {w : A → ℝ} (pos : ∀ a, 0 ≤ w a) (unit : ∑ a, w a =
     exact Finset.sum_congr rfl fun x _ => by
       unfold hits wordMass
       rw [exp_sum,← Finset.prod_mul_distrib]
-  rw [r,exp_nat_mul]
+  rw [r,exp_natCast_mul]
   exact pow_le_pow_left₀ (Finset.sum_nonneg fun b _ => mul_nonneg (pos b) (exp_pos _).le) m d
 
 variable {C : Type*} [Fintype C] [DecidableEq C]

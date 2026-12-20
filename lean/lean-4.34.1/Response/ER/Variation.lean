@@ -10,7 +10,7 @@ variable {k : ℕ}
 def mix (P Q : Law) (t : UnitInterval) : Law :=
   ⟨ENNReal.ofReal (1-t.val) • P.toMeasure + ENNReal.ofReal t.val • Q.toMeasure, by
     constructor
-    simp only [Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+    simp only [Measure.add_apply, _root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
     rw [← ENNReal.ofReal_add (sub_nonneg.mpr t.property.2) t.property.1,sub_add_cancel,
         ENNReal.ofReal_one]⟩
 
@@ -101,7 +101,7 @@ def impact (hk : 2 ≤ k) {j : ℕ} (R : ArrayLaw j) (P : Law) :=
 
 theorem impact_cont (hk : 2 ≤ k) (j : ℕ) (P : Law) :
     Continuous (fun R : ArrayLaw j => impact hk R P) :=
-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  (ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _
       ((loss_cont hk P).comp (continuous_message hk j))))).comp ProbabilityMeasure.continuous_pi
 

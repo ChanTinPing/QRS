@@ -53,7 +53,7 @@ theorem kernel_eq (x y : Chart.T k) :
     unfold ER.q
     field_simp
   rw [den]
-  simp only [compactDot,ContinuousMap.sum_apply]
+  simp only [compactDot,_root_.sum_apply]
   rfl
 
 #print axioms kernel_eq

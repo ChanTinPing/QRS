@@ -146,7 +146,7 @@ theorem actual_layout_overlap_exp {D n : ℕ} (hd : 2 ≤ D) (a : Layout D n) (t
       (∑ j : Choice D, f i j) ≤ (1-2/(D:ℝ)+(2/(D:ℝ))*Real.exp t)^2 := by
     unfold f
     rw [← Finset.sum_div]
-    simp only [mul_comm t,Real.exp_nat_mul]
+    simp only [mul_comm t,Real.exp_natCast_mul]
     have e := Finset.sum_subtype ((univ : Finset (Fin D)).powersetCard 2)
       (p := fun j => j ∈ (univ : Finset (Fin D)).powersetCard 2)
       (F := inferInstanceAs (Fintype (Choice D))) (fun _ => Iff.rfl)
@@ -167,7 +167,7 @@ theorem actual_layout_overlap_exp {D n : ℕ} (hd : 2 ≤ D) (a : Layout D n) (t
       refine Finset.prod_le_prod₀ ?_ (fun i _ => gg i)
       exact fun i _ => Finset.sum_nonneg (fun j _ => by dsimp [f]; positivity)
     _ = _ := by
-      simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,Real.exp_nat_mul,Real.exp_log pos]
+      simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,Real.exp_natCast_mul,Real.exp_log pos]
       rw [← pow_mul]
 
 #print axioms actual_layout_overlap_exp

@@ -111,7 +111,7 @@ theorem product (v : V) {f : Graph V → ℝ} (h : Stable v f) (d : Graph V → 
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [pow_succ',Module.End.mul_apply,ih,Module.End.mul_apply]
+    rw [pow_succ',_root_.mul_apply_eq_comp,ih,_root_.mul_apply_eq_comp]
     ext G
     let r := (((star v).L : Op _)^k) d
     change avg (off v) (fun y => r (edge v y G) * f (edge v y G)) = _

@@ -60,7 +60,7 @@ theorem avoid_limit (hr : Tendsto r f atTop)
   rw [exp_zero] at e
   refine e.congr' ?_
   filter_upwards [pos,xp] with i p q
-  rw [exp_add,show (2*a:ℝ) = ((2*a:ℕ):ℝ) by norm_num,exp_nat_mul,exp_nat_mul,
+  rw [exp_add,show (2*a:ℝ) = ((2*a:ℕ):ℝ) by norm_num,exp_natCast_mul,exp_natCast_mul,
     exp_log p,exp_log (sub_pos.mpr q)]
 
 end Response.Regular

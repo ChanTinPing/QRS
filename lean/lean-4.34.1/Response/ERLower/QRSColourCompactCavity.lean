@@ -45,14 +45,14 @@ theorem compact_fresh_calibrated (hk : 2≤k) (P : ColourFamily T k) (u : C(T,Un
     ⟨fun z => (base k ((1/k)*(z:ℝ)) q)⁻¹,by
       unfold base
       exact (continuous_const.sub ((continuous_const.mul
-        (continuous_const.mul continuous_subtype_val)).mul continuous_const)).inv₀
+        (continuous_const.mul continuous_subtypeVal)).mul continuous_const)).inv₀
         (fun z => (axis_base_pos hk (mul_nonneg (by positivity) z.property.1)
           (mul_le_of_le_one_right (by positivity) z.property.2) hq hq').ne')⟩
   have he : freshRatioC hk P u q R hq hq' =
       f.comp u-∑ a,R a • ((f.comp u)*P.P a) := by
     ext x
-    simp only [freshRatioC,edgeRatio,dot,base,ContinuousMap.coe_mk,ContinuousMap.sub_apply,
-      ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
+    simp only [freshRatioC,edgeRatio,dot,base,ContinuousMap.coe_mk,_root_.sub_apply,
+      FunLike.coe_sum,Finset.sum_apply,_root_.smul_apply,_root_.mul_apply,
       ContinuousMap.comp_apply,smul_eq_mul,ColourFamily.letter,scaledPrior,f,div_eq_mul_inv]
     rw [sub_mul,one_mul,Finset.sum_mul]
     congr 1

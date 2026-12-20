@@ -21,24 +21,26 @@ theorem soften_star (j : Z l) :
   unfold scalarStar raw avg
   apply continuous_finsetSum
   intro i _
-  apply continuous_const.mul
-  simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
-    (μ:=ER.joint (H.U ∘ i))
-    (f:=fun s u => Information.bill (K.soften s)
-      (Information.observe (direct hd hk H t i) (conditional hk u)))
-    (soften_cont K (conditional hk) (word_cont hk) (direct hd hk H t i)) isCompact_univ
+  let f (s : UnitInterval) u := Information.bill (K.soften s)
+    (Information.observe (direct hd hk H t i) (conditional hk u))
+  have hc : Continuous (fun s => ∫ u, f s u ∂ER.joint (H.U ∘ i)) := by
+    simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
+      (μ:=ER.joint (H.U ∘ i)) (f:=f)
+      (soften_cont K (conditional hk) (word_cont hk) (direct hd hk H t i)) isCompact_univ
+  exact continuous_const.mul hc
 
 theorem soften_edge :
     Continuous (fun s => scalarEdge hd hk H t (K.soften s)) := by
   unfold scalarEdge fullEdge avg
   apply continuous_finsetSum
   intro i _
-  apply continuous_const.mul
-  simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
-    (μ:=scalarPair H i)
-    (f:=fun s z => Information.bill (K.soften s)
-      (Information.observe (directPair hd hk H t i) (edgeLaw hk z)))
-    (soften_cont K (edgeLaw hk) (edgeLaw_cont hk) (directPair hd hk H t i)) isCompact_univ
+  let f (s : UnitInterval) z := Information.bill (K.soften s)
+    (Information.observe (directPair hd hk H t i) (edgeLaw hk z))
+  have hc : Continuous (fun s => ∫ z, f s z ∂scalarPair H i) := by
+    simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
+      (μ:=scalarPair H i) (f:=f)
+      (soften_cont K (edgeLaw hk) (edgeLaw_cont hk) (directPair hd hk H t i)) isCompact_univ
+  exact continuous_const.mul hc
 
 theorem soften_score :
     Continuous (fun s => experimentScore hd hk H t (K.soften s)) := by

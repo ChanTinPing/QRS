@@ -24,10 +24,10 @@ omit [MeasurableSingletonClass X] in
 theorem atoms_apply (p : Probe.Law I) (r : I → X) (s : Set X) (hs : MeasurableSet s) :
     atoms p r s = (by classical exact ∑ i, if r i ∈ s then ENNReal.ofReal (p.w i) else 0) := by
   classical
-  rw [atoms, Measure.finsetSum_apply]
+  rw [atoms, _root_.sum_apply]
   apply Finset.sum_congr rfl
   intro i _
-  rw [Measure.smul_apply, Measure.dirac_apply' _ hs]
+  rw [_root_.smul_apply, Measure.dirac_apply' _ hs]
   by_cases h : r i ∈ s
   · simp [h]
   · simp [h]
@@ -86,11 +86,15 @@ def packetTest (B : Packet A U k) (p : A → ℝ) (q : Fin k → Posterior A) : 
 
 theorem packetTest_continuous (B : Packet A U k) (p : A → ℝ) :
     Continuous (packetTest B p) := by
-  unfold packetTest Probe.avg cash
-  exact Real.continuous_mul_log.comp
-    (continuous_finsetSum _ fun u _ => continuous_const.mul
-      (continuous_const.mul (continuous_finsetProd _ fun j _ =>
-        (continuous_apply (B.request u j)).comp (continuous_subtype_val.comp (continuous_apply j)))))
+  have hprod (u : U) :
+      Continuous (fun q : Fin k → Posterior A => ∏ j, (q j).val (B.request u j)) := by
+    refine continuous_finsetProd (Finset.univ : Finset (Fin k)) ?_
+    intro j _
+    exact (continuous_apply (B.request u j)).comp (continuous_subtypeVal.comp (continuous_apply j))
+  have hmean : Continuous (fun q : Fin k → Posterior A =>
+      Probe.avg B.law fun u => normalizer p (B.request u) * ∏ j, (q j).val (B.request u j)) :=
+    continuous_finsetSum _ fun u _ => continuous_const.mul (continuous_const.mul (hprod u))
+  exact Real.continuous_mul_log.comp hmean
 
 def packetPrice (B : Packet A U k) (p : A → ℝ) (Γ : Channel A) : ℝ :=
   ∫ q, packetTest B p q ∂(ProbabilityMeasure.pi fun _ : Fin k => Γ).val

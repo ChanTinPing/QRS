@@ -43,7 +43,7 @@ theorem binomial {k : ℕ} {d : ℝ} (hk : 3 ≤ k) (hd : 0 ≤ d) (h : Rare k d
       (a := a) (b := m) (r := r) (by simpa using hm') (by simpa using hgap)
       (by simpa using hr) (by simpa using hs)
     have he' : exp (-(u*n)) < η := by
-      rw [mul_comm u,← mul_neg,exp_nat_mul]
+      rw [mul_comm u,← mul_neg,exp_natCast_mul]
       exact hx
     have hh := hl.trans (hc' n k a hN' ha)
     unfold η at he' hh

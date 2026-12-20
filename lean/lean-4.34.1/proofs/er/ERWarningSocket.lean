@@ -11,11 +11,12 @@ variable {k n l : ℕ} {d : ℝ} {J : Type} (hk : 2 ≤ k)
 
 theorem omega_cont (x y : Option (Fin k)) :
     Continuous (fun z : UnitInterval × UnitInterval => omega hk z.1 z.2 x y) := by
-  refine Continuous.div (((theta_cont hk x).comp continuous_fst).mul
+  have hq : Continuous (fun z : UnitInterval × UnitInterval => ER.q k z.1 z.2) := by
+    unfold ER.q
+    fun_prop
+  exact Continuous.div (((theta_cont hk x).comp continuous_fst).mul
     ((theta_cont hk y).comp continuous_snd) |>.mul continuous_const)
-    ?_ (fun z => (q_pos hk z.1 z.2).ne')
-  unfold ER.q
-  fun_prop
+    hq (fun z => (q_pos hk z.1 z.2).ne')
 
 def shoulder (P : ER.Law) (x y : Option (Fin k)) (s : UnitInterval) :=
   ∫ t, omega hk s t x y ∂P.toMeasure

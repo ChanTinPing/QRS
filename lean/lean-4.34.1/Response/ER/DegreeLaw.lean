@@ -56,7 +56,7 @@ theorem poisson_degree (I : Type) [Fintype I] [DecidableEq I]
   obtain ⟨y⟩ := ‹Nonempty A›
   generalize hn : Fintype.card I - h y = n
   induction n using Nat.strong_induction_on generalizing h with
-  | h n ih =>
+  | ind n ih =>
     by_cases hz : ∀ a, a ≠ y → h a = 0
     · have hy : h y = Fintype.card I := by rw [← hs,sum_eq_single y]; exact fun a _ ha => hz a ha; simp
       have he : h = (fun a => if y = a then Fintype.card I else 0) := by
@@ -71,7 +71,7 @@ theorem poisson_degree (I : Type) [Fintype I] [DecidableEq I]
         rw [he,concentrated]
       rw [hu]
       simp only [poissonMass,mul_div_assoc,prod_mul_distrib,prod_const,card_univ,hh,hy]
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       have hp : (Fintype.card A:ℝ) ≠ 0 := by positivity
       rw [mul_pow,inv_pow,mul_neg]
       field_simp

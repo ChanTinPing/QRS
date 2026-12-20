@@ -26,7 +26,7 @@ theorem tensor_read (f : C(Fin n → Chart.T k,ℝ)) :
       raw H.ν H.U (fun i u => ∫ q, starDensity hd hk H t K i (u,q) *
         f (viewWord hd hk H t K strict i (u,q)) ∂Draw Γ n) := by
   have nn (i : Fin n → H.J) (z) : 0 ≤ starDensity hd hk H t K i z := by
-    rw [starDensity,ContinuousMap.prod_apply]
+    rw [starDensity,_root_.prod_apply]
     exact prod_nonneg fun b _ => (slot_pos hd hk H t K strict (i b) _ _).le
   have inj : ∀ x y, (∀ b, atSlot k n b x = atSlot k n b y) → x = y :=
     fun x y h => funext h
@@ -36,7 +36,7 @@ theorem tensor_read (f : C(Fin n → Chart.T k,ℝ)) :
 theorem density_word (i : Fin n → H.J) (z : StarSamples hd hk H n) :
     starDensity hd hk H t K i z =
       baseDensity (fun b => slot hd hk H t K (i b) (z.1 b)) z.2 := by
-  rw [starDensity,ContinuousMap.prod_apply]
+  rw [starDensity,_root_.prod_apply]
   rfl
 
 set_option maxHeartbeats 650000 in

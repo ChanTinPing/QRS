@@ -14,7 +14,7 @@ theorem polylog_rate (C : ℝ) {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 0 < n) :
   filter_upwards [r.eventually (gt_mem_nhds (show (0:ℝ)<1 by norm_num)),
     eventually_ge_atTop (1:ℕ)] with k m hk
   have p : 0 < (k:ℝ) := by exact_mod_cast hk
-  simp only [Function.comp_apply,rpow_def_of_pos p,div_pow,← exp_nat_mul] at m
+  simp only [Function.comp_apply,rpow_def_of_pos p,div_pow,← exp_natCast_mul] at m
   rw [show (n:ℝ)*(log k*(a/n)) = log k*a by field_simp,
     ← mul_div_assoc,div_lt_iff₀ (exp_pos _),one_mul] at m
   exact m.le

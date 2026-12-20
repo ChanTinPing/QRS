@@ -41,7 +41,7 @@ theorem shoulder_bounds (P : ER.Law) (s : UnitInterval) :
 
 theorem scalar_bounds (P : ER.Law) : 0 ≤ wild P ∧ wild P ≤ 1 := by
   have int : Integrable (fun s : UnitInterval => s.val) P.toMeasure :=
-    continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   exact ⟨integral_nonneg (fun s => s.property.1),by
     simpa [wild] using integral_mono int (integrable_const 1) fun s => s.property.2⟩
 

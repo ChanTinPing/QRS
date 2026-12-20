@@ -76,7 +76,7 @@ theorem cancel {C₁ C₂ : ℝ} (hC : 0 < C₁)
     simp only [charge, allowed, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
     exact sum_congr rfl fun i _ => by ring
   rw [div_eq_iff (by positivity)] at hr
-  rw [hr, simpleExponent, he, mul_pow, ← exp_nat_mul, mul_div_assoc, ← exp_sub,
+  rw [hr, simpleExponent, he, mul_pow, ← exp_natCast_mul, mul_div_assoc, ← exp_sub,
     mul_assoc, ← exp_add, mul_comm _ (C₁ ^ 2), mul_assoc, ← exp_add]
   congr 2
   push_cast

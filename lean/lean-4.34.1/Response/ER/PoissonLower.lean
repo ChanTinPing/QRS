@@ -21,7 +21,7 @@ theorem dilute {t ρ z : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ ρ) (hz : 1 ≤ z)
   · exact le_trans (ha hi) (le_add_of_nonneg_right (by positivity))
   apply le_trans (hu a)
   apply le_trans _ (le_add_of_nonneg_left (hn i))
-  rw [Real.exp_neg,exp_nat_mul,exp_log hz0,← div_eq_mul_inv]
+  rw [Real.exp_neg,exp_natCast_mul,exp_log hz0,← div_eq_mul_inv]
   exact (one_le_div (by positivity)).mpr (pow_le_pow_right₀ hz (by omega))
 
 theorem flow_lower {d z : ℝ} (hd : 0 ≤ d) (hz : 1 ≤ z) (a k n : ℕ) [Nontrivial (Fin n)] :

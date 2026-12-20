@@ -29,7 +29,7 @@ theorem expected_hard (P : Law) (j : ℕ) :
     have he : MeasurePreserving (fun u : Fin j → UnitInterval => u i) (listLaw P j) P.toMeasure :=
       measurePreserving_eval (α := fun _ => UnitInterval) (fun _ => P.toMeasure) i
     have hm := integral_map_of_stronglyMeasurable (μ := listLaw P j) he.measurable
-      (show StronglyMeasurable (fun x : UnitInterval => x.val) from continuous_subtype_val.stronglyMeasurable)
+      (show StronglyMeasurable (fun x : UnitInterval => x.val) from continuous_subtypeVal.stronglyMeasurable)
     rw [he.map_eq] at hm
     rw [integral_sub (integrable_const _) ((h i).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _))]
@@ -52,7 +52,10 @@ theorem degree_lower (hk : 2 ≤ k) {b : ℝ} (hb : 0 ≤ b) (P : Law) (j : ℕ)
   have cv : Continuous v := by
     simp only [v,vOne,avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin j → UnitInterval) =>
+        1 - ((1 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin j)) ?_
     intro i _
     fun_prop
   have hg : Integrable g (listLaw P j) := cg.integrable_of_hasCompactSupport

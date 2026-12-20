@@ -33,13 +33,15 @@ def integrateFirst (F : (Fin (n+1) → J) → Inputs (n+1) → ℝ)
 omit [Fintype K] in
 theorem integrateFirst_cont (F : (Fin (n+1) → J) → Inputs (n+1) → ℝ)
     (cf : ∀ h, Continuous (F h)) (h : Fin n → J) : Continuous (integrateFirst ν U F h) := by
-  unfold integrateFirst avg
+  change Continuous (fun u : Inputs n => ∑ p, ν.w p *
+    (∫ t, F (first p h) (first t u) ∂(U p).toMeasure))
   apply continuous_finsetSum
   intro p _
-  apply continuous_const.mul
-  simpa using continuous_parametric_integral_of_continuous
-    (μ := (U p).toMeasure) (f := fun u t => F (first p h) (first t u))
-    ((cf _).comp first_cont) isCompact_univ
+  have hc : Continuous (fun u : Inputs n => ∫ t, F (first p h) (first t u) ∂(U p).toMeasure) := by
+    simpa only [Measure.restrict_univ] using continuous_parametric_integral_of_continuous
+      (μ := (U p).toMeasure) (f := fun u t => F (first p h) (first t u))
+      ((cf _).comp first_cont) isCompact_univ
+  exact continuous_const.mul hc
 
 omit [Fintype K] in
 theorem raw_cons (F : (Fin (n+1) → J) → Inputs (n+1) → ℝ) (cf : ∀ h, Continuous (F h)) :

@@ -19,9 +19,9 @@ theorem bell_integral :
 
 theorem transport (U : Matrix J J ℝ) (pos : 0 < U.det) :
     (∫ x, bell (1/2) (U *ᵥ x)) = (U.det)⁻¹ * √(2*π)^Fintype.card J := by
-  have m := (Matrix.toLin' U).continuous_of_finiteDimensional.measurable
+  have m := (Matrix.mulVecLin U).continuous_of_finiteDimensional.measurable
   have b : Continuous (bell (J:=J) (1/2)) := by unfold bell; fun_prop
-  have t := integral_map m.aemeasurable (b.aestronglyMeasurable (μ:=Measure.map (Matrix.toLin' U) volume))
+  have t := integral_map m.aemeasurable (b.aestronglyMeasurable (μ:=Measure.map (Matrix.mulVecLin U) volume))
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi pos.ne',integral_smul_measure,
     ENNReal.toReal_ofReal (by positivity),abs_of_pos (inv_pos.mpr pos),
     smul_eq_mul,bell_integral] at t

@@ -14,11 +14,14 @@ def freeBill (f : Word k n → ℝ) (u : Inputs n) :=
   avg (product hk u) f / ER.Z k (inputs u)
 
 theorem free_cont (f : Word k n → ℝ) : Continuous (freeBill hk f) := by
-  refine Continuous.div ?_ (continuous_Z hk n) fun u => (z_pos hk u).ne'
-  unfold avg
-  refine continuous_finsetSum _ fun w _ => Continuous.mul ?_ continuous_const
-  change Continuous (fun u : Inputs n => ∏ i, (theta hk (u i)).w (w i))
-  exact continuous_finsetProd _ fun i _ => (theta_cont hk (w i)).comp (continuous_apply i)
+  have hprod (w : Word k n) : Continuous (fun u : Inputs n => (product hk u).w w) := by
+    change Continuous (fun u : Inputs n => ∏ i, (theta hk (u i)).w (w i))
+    exact continuous_finsetProd (Finset.univ : Finset (Fin n)) fun i _ =>
+      (theta_cont hk (w i)).comp (continuous_apply i)
+  have havg : Continuous (fun u : Inputs n => avg (product hk u) f) :=
+    continuous_finsetSum (Finset.univ : Finset (Word k n)) fun w _ =>
+      (hprod w).mul continuous_const
+  exact Continuous.div havg (continuous_Z hk n) fun u => (z_pos hk u).ne'
 
 theorem free_sum {X : Type} (s : Finset X) (f : X → Word k n → ℝ) (u : Inputs n) :
     freeBill hk (fun w => ∑ x ∈ s, f x w) u = ∑ x ∈ s, freeBill hk (f x) u := by

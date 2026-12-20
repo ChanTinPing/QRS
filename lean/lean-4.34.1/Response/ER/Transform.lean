@@ -25,7 +25,7 @@ theorem continuous_payoff (j : ℕ) (f : State k → ℝ) :
       exact linear _ _ _ f g
     simp_rw [eq]
     have c : Continuous (fun u : Fin (j+1) → UnitInterval => (u 0).val) :=
-      continuous_subtype_val.comp (continuous_apply _)
+      continuous_subtypeVal.comp (continuous_apply _)
     exact (c.mul ((ih f).comp ct)).add
       (((continuous_const.sub c).div_const _).mul ((ih g).comp ct))
 
@@ -52,7 +52,7 @@ theorem output_prob (hk : 2 ≤ k) (hd : 0 ≤ d) (P : Law) :
   have one (j : ℕ) : ((listLaw P j).map (@message k hk j)) Set.univ = 1 := by
     rw [Measure.map_apply (continuous_message hk j).measurable MeasurableSet.univ]
     simp
-  simp only [Measure.smul_apply, one, smul_eq_mul, mul_one]
+  simp only [_root_.smul_apply, one, smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_tsum_of_nonneg (mass_nonneg hd) (mass_total hd).summable,
     (mass_total hd).tsum_eq,ENNReal.ofReal_one]
 
@@ -83,7 +83,7 @@ theorem continuous_transform (hk : 2 ≤ k) (hd : 0 ≤ d) {f : UnitInterval →
     have h : Continuous (fun P : Law => ProbabilityMeasure.pi
         (α := fun _ : Fin j => UnitInterval) (fun _ => P)) :=
       ProbabilityMeasure.continuous_pi.comp (continuous_pi fun _ => continuous_id)
-    exact continuous_const.mul ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    exact continuous_const.mul ((ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _
         (hf.comp (continuous_message hk j))))).comp h)
   · intro j P

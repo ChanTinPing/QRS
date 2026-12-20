@@ -13,7 +13,7 @@ theorem cross_lower (hk : 2 ≤ k) (P Q : Law) :
     mul_nonneg (by unfold coeff; positivity) (mul_nonneg (hm P _) (hm Q _))
   have he (R : Law) : moment R 1 = 1 - wild R := by
     have hi : Integrable (fun u : UnitInterval => u.val) R.toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     simp only [moment,pow_one]
     rw [integral_sub (integrable_const _) hi]
     simp [wild]

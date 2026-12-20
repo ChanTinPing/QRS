@@ -41,7 +41,7 @@ theorem r_rate (hw : avg G.u G.bare ≤ 1/((k:ℝ)-1)) :
 theorem star_decay (hw : avg G.u G.bare ≤ 1/((k:ℝ)-1)) {x : ℝ}
     (hx : x ≤ 1 - avg G.joint (p G)) : exp (d*(x-1)) ≤ 2/(k:ℝ)^2 := by
   rw [le_div_iff₀ (sq_pos_of_pos w.kp)]
-  conv_lhs => rhs; rw [← w.exp_log,← Real.exp_nat_mul]
+  conv_lhs => rhs; rw [← w.exp_log,← Real.exp_natCast_mul]
   rw [← Real.exp_add]
   apply exp_small w
   have e := r_rate G w hw

@@ -10,7 +10,7 @@ variable {T A : Type} [TopologicalSpace T] [CompactSpace T] [MeasurableSpace T] 
     [BorelSpace (T×T)] [Fintype A]
 
 def scaledPrior (b : ℝ) (u : C(T,UnitInterval)) : C(T,ℝ) :=
-  b • ⟨fun x => (u x:ℝ),continuous_subtype_val.comp u.continuous⟩
+  b • ⟨fun x => (u x:ℝ),continuous_subtypeVal.comp u.continuous⟩
 
 omit [CompactSpace T] [MeasurableSpace T] [BorelSpace T] [BorelSpace (T×T)] in
 theorem scaled_prior_mem (b : ℝ) (hb : 0≤b) (u : C(T,UnitInterval)) (x : T) :
@@ -22,7 +22,7 @@ omit [CompactSpace T] [MeasurableSpace T] [BorelSpace T] [BorelSpace (T×T)] in
 theorem scaled_geometric_mem (K b : ℝ) (hK : 0≤K) (hb : 0≤b) (u : C(T,UnitInterval))
     (z : T×T) : 0≤geometricArg K (scaledPrior b u) z ∧
     geometricArg K (scaledPrior b u) z≤K*b*b := by
-  simp only [geometricArg,pairTensor,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
+  simp only [geometricArg,pairTensor,_root_.smul_apply,_root_.mul_apply,
     ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,smul_eq_mul]
   obtain ⟨h1,h2⟩ := scaled_prior_mem b hb u z.1
   obtain ⟨h3,h4⟩ := scaled_prior_mem b hb u z.2
@@ -71,7 +71,7 @@ theorem actual_calibration_cancels (μ ν : ProbabilityMeasure T) (K b : ℝ)
   have H (x : T) : reportDifference μ ν (sectionRead F x)=0 := by
     let B : C(UnitInterval,ℝ) :=
       ⟨fun y => 1-K*p x*(b*(y:ℝ)),continuous_const.sub (continuous_const.mul
-          (continuous_const.mul continuous_subtype_val))⟩
+          (continuous_const.mul continuous_subtypeVal))⟩
     have hb1 (y : UnitInterval) : 0<B y := by
       change 0<1-K*p x*(b*(y:ℝ))
       have hp := scaled_prior_mem b hb u x
@@ -93,8 +93,8 @@ theorem actual_calibration_cancels (μ ν : ProbabilityMeasure T) (K b : ℝ)
       change entropyMass ((1-Z (x,y))/(1-G (x,y))) -
         (entropyMass (1-Z (x,y))+Z (x,y))*(1-G (x,y))⁻¹ = _
       rw [hh]
-      simp only [ContinuousMap.add_apply,ContinuousMap.comp_apply,ContinuousMap.coe_sum,
-        Finset.sum_apply,ContinuousMap.smul_apply,ContinuousMap.mul_apply,smul_eq_mul]
+      simp only [_root_.add_apply,ContinuousMap.comp_apply,FunLike.coe_sum,
+        Finset.sum_apply,_root_.smul_apply,_root_.mul_apply,smul_eq_mul]
       have hBb : B (u y)=1-G (x,y) := by
         change 1-K*p x*(b*(u y:ℝ))=1-K*(p x*p y)
         change 1-K*p x*(b*(u y:ℝ))=1-K*(p x*(b*(u y:ℝ)))
@@ -103,7 +103,7 @@ theorem actual_calibration_cancels (μ ν : ProbabilityMeasure T) (K b : ℝ)
         -(log (B (u y))/B (u y)) + ∑ a,P a x * (((log (B (u y))-1)/B (u y))*P a y)
       rw [hBb]
       congr 1
-      simp only [Z,compactDot,ContinuousMap.coe_sum,Finset.sum_apply,pairTensor,ContinuousMap.mul_apply,
+      simp only [Z,compactDot,FunLike.coe_sum,Finset.sum_apply,pairTensor,_root_.mul_apply,
         ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,Finset.sum_mul]
       apply sum_congr rfl
       intro a _
@@ -126,7 +126,7 @@ theorem actual_compact_edge_positive_moment (μ ν : ProbabilityMeasure T) (K b 
   apply compact_gram_strict_moment _ _ (report_product_rankOne μ ν) K hK (scaledPrior b u)
     P (K*b*b) (by positivity) hr (scaled_geometric_mem K b hK.le hb u)
   · intro z
-    simp only [compactDot,ContinuousMap.coe_sum,Finset.sum_apply,pairTensor,ContinuousMap.mul_apply,
+    simp only [compactDot,FunLike.coe_sum,Finset.sum_apply,pairTensor,_root_.mul_apply,
       ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply]
     exact dot_unit (fun a => hP a z.1) (fun a => hP a z.2) (hPs z.1) (hPs z.2)
   · exact hn

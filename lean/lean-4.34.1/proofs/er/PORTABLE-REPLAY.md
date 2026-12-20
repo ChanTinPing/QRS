@@ -1,5 +1,7 @@
 # Erdős–Rényi colouring: replay
 
+[Lean 4.37.1 replay and axiom receipt](checks/lean-4.37.1/README.md).
+
 [Manuscript](../../../../papers/er/README.md) · [Lean endpoint](ERThreshold.lean) · [Shared verifier](../README.md)
 
 The theorem concerns sufficiently large **fixed** colour counts. It gives the two strict sides of the threshold in both random-graph models and the large-density location statement. It does not settle three colours or colour counts growing with graph order.

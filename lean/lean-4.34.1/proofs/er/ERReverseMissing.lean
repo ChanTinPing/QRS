@@ -30,7 +30,7 @@ theorem hard_legal (i : Fin (n+1)) (x : Option (Fin k)) (b : Fin k)
     intro he
     simp [he,ER.live] at h
     exact hit h.symm
-  obtain ⟨c,hc⟩ := nonempty_iff_ne_empty.mpr nz
+  obtain ⟨c,hc⟩ := ne_empty_iff_nonempty.mp nz
   exact ⟨c,(mem_erase.mp hc).1.symm,(mem_erase.mp hc).2⟩
 
 theorem transmission (i : Fin (n+1)) (j : Fin n) (b : Fin k) (w : Word k n)

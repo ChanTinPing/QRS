@@ -24,13 +24,13 @@ theorem K_budget (a : Fin k) (ha : 1-0.000001 ≤ t G a a) :
   have eu : e ≤ 0.000001 := by unfold e loss; linarith [(r_unit G h.hk).2]
   have e1 : √e ≤ 0.001 := sqrt_le_iff.mpr ⟨by norm_num,by linarith⟩
   have hl := h.Lpos
-  rw [K,← Real.exp_nat_mul]
+  rw [K,← Real.exp_natCast_mul]
   push_cast
   change exp (2 * (4 * log k * √e)) ≤ 10000 + exp _ * e ^ 2
   by_cases u : log k * √e ≤ 1
   · have hex : exp 8 ≤ 10000 := by
       have x := pow_le_pow_left₀ (exp_pos 1).le exp_one_lt_three.le 8
-      rw [← Real.exp_nat_mul] at x
+      rw [← Real.exp_natCast_mul] at x
       norm_num at x
       linarith
     exact (exp_le_exp.mpr (by linarith : 2 * (4 * log k * √e) ≤ 8)).trans

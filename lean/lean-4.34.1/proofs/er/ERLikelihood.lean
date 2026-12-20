@@ -20,7 +20,7 @@ structure Reader (Γ : Channel A) where
 def Reader.original {p : Probe.Law A} (cal : Calibrated Γ p)
     (pos : ∀ a, 0 < p.w a) : Reader Γ where
   read a := ⟨fun q => q.val a / p.w a,
-    ((continuous_apply a).comp continuous_subtype_val).div_const _⟩
+    ((continuous_apply a).comp continuous_subtypeVal).div_const _⟩
   nonneg a q := div_nonneg (q.property.1 _) (pos a).le
   scale a := by
     change (∫ q, q.val a / p.w a ∂Γ.val) = 1

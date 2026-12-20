@@ -140,6 +140,38 @@ theorem soft_list_lower {k : ℕ} (hk : 3 ≤ k) (us : List ℝ)
         mul_le_mul_of_nonneg_left htr (show 0≤x*m*(x-2) by positivity)]
     _ ≤ _ := div_le_div_of_nonneg_left (bounds hk' us hu).1 hz0 hZ
 
+private theorem soft_mass_pointwise {k : ℕ} (hk : 3 ≤ k) (P : Law) (j : ℕ) :
+    ((k:ℝ)-1)/2 * (1-1/((k:ℝ)-1))^j -
+      ((k:ℝ)-1)*((k:ℝ)-2)/3 * (1-2*(1-wild P)/(k:ℝ))^j ≤
+      ∫ u, beta k (inputs u) ∂listLaw P j := by
+  let m : ℝ := (k:ℝ)-1
+  let b : ℝ := 1-1/m
+  let c : ℝ := m*((k:ℝ)-2)/3
+  let M : Measure (Fin j → UnitInterval) := listLaw P j
+  let v : (Fin j → UnitInterval) → ℝ := fun u => avoiding k 2 (inputs u)
+  let g : (Fin j → UnitInterval) → ℝ := fun u => beta k (inputs u)
+  let f : (Fin j → UnitInterval) → ℝ := fun u => m/2*b^j-c*v u
+  let : IsProbabilityMeasure M := by dsimp [M, listLaw]; infer_instance
+  have hk' : 2 ≤ k := by omega
+  have hv : Continuous v := V_cont k j 2
+  have hg : Continuous g :=
+    (continuous_payoff j (@many k)).div (continuous_Z hk' j) (fun u => (z_pos hk' u).ne')
+  have ht : Continuous (fun u => c * v u) := continuous_const.mul hv
+  have hf : Continuous f := continuous_const.sub ht
+  have hfI : Integrable f M := hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hgI : Integrable g M := hg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have heb (u : Fin j → UnitInterval) : f u ≤ g u := by
+    simpa only [f,g,v,c,m,b,inputs,List.length_ofFn] using
+      (soft_list_lower hk (inputs u) (inputs_mem u))
+  have h : (∫ u, f u ∂M) ≤ ∫ u, g u ∂M := integral_mono hfI hgI heb
+  have hi : Integrable (fun u => c * v u) M :=
+    ht.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  change (∫ u, m/2*b^j-c*v u ∂M) ≤ ∫ u, g u ∂M at h
+  rw [integral_sub (integrable_const _) hi, integral_const, integral_const_mul] at h
+  have hx : (∫ u, v u ∂M) = (1 - 2*(1-wild P)/k)^j := expected_two k j P
+  rw [hx] at h
+  simpa only [m,b,c,g,M,measureReal_def,measure_univ,ENNReal.toReal_one,one_smul] using h
+
 theorem soft_mass_lower {k : ℕ} (hk : 3 ≤ k) {d : ℝ} (hd : 0 ≤ d) (P : Law) :
     ((k:ℝ)-1)/2 * exp (-d/((k:ℝ)-1)) -
       ((k:ℝ)-1)*((k:ℝ)-2)/3 * exp (-2*d*(1-wild P)/k) ≤
@@ -152,22 +184,7 @@ theorem soft_mass_lower {k : ℕ} (hk : 3 ≤ k) {d : ℝ} (hd : 0 ≤ d) (P : L
   have hj (j : ℕ) : poissonMass d j * (m/2*b^j-m*(x-2)/3*a^j) ≤
       poissonMass d j * ∫ u, beta k (inputs u) ∂listLaw P j := by
     apply mul_le_mul_of_nonneg_left _ (mass_nonneg hd j)
-    have : IsProbabilityMeasure (listLaw P j) := by unfold listLaw; infer_instance
-    have hv := V_cont k j 2
-    have hg := (continuous_payoff j (@many k)).div (continuous_Z hk' j)
-      (fun u => (z_pos hk' u).ne')
-    have heb (u : Fin j → UnitInterval) : m/2*b^j-m*(x-2)/3*avoiding k 2 (inputs u) ≤
-        beta k (inputs u) := by
-      simpa only [inputs,List.length_ofFn,x,m,b] using (soft_list_lower hk (inputs u) (inputs_mem u))
-    have h := integral_mono ((continuous_const.sub (continuous_const.mul hv)).integrable_of_hasCompactSupport (μ:=listLaw P j)
-        (HasCompactSupport.of_compactSpace _)) (hg.integrable_of_hasCompactSupport (μ:=listLaw P j)
-        (HasCompactSupport.of_compactSpace _)) heb
-    change (∫ u, m/2*b^j - m*(x-2)/3*avoiding k 2 (inputs u) ∂listLaw P j) ≤
-      ∫ u, beta k (inputs u) ∂listLaw P j at h
-    have hi : Integrable (fun u => m*(x-2)/3*avoiding k 2 (inputs u)) (listLaw P j) :=
-      (continuous_const.mul hv).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    rw [integral_sub (integrable_const _) hi,integral_const,integral_const_mul,expected_two] at h
-    simpa [x,a] using h
+    exact soft_mass_pointwise hk P j
   have h1 := (poisson_pgf d b).mul_left (m/2)
   have h2 := (poisson_pgf d a).mul_left (m*(x-2)/3)
   rw [show d*(b-1) = -d/m by unfold b; ring] at h1
@@ -175,7 +192,10 @@ theorem soft_mass_lower {k : ℕ} (hk : 3 ≤ k) {d : ℝ} (hd : 0 ≤ d) (P : L
   have hs : HasSum (fun j => poissonMass d j * (m/2*b^j-m*(x-2)/3*a^j))
       (m/2*exp (-d/m)-m*(x-2)/3*exp (-2*d*(1-wild P)/x)) :=
     (h1.sub h2).congr_fun (fun _ => by ring)
-  exact hasSum_le hj hs (mean_transform hk' hd P continuous_subtype_val)
+  have hm : HasSum (fun j => poissonMass d j * ∫ u, beta k (inputs u) ∂listLaw P j)
+      (wild (transform hk' hd P)) :=
+    mean_transform hk' hd P (f := fun x : UnitInterval => (x:ℝ)) continuous_subtypeVal
+  exact hasSum_le hj hs hm
 
 end Response.ERLower
 

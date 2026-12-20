@@ -33,7 +33,7 @@ theorem refined_message (hk : 2 ≤ k) {j : ℕ} (u : Fin j → UnitInterval) :
 theorem refined_mean (hk : 2 ≤ k) (hd : 0 ≤ d) (P : Law) :
     let a := expectedMissing k d P
     wild (transform hk hd P) ≤ a/2 + a^2/2 := by
-  have ht := mean_transform hk hd P (show Continuous (fun x : UnitInterval => x.val) from continuous_subtype_val)
+  have ht := mean_transform hk hd P (show Continuous (fun x : UnitInterval => x.val) from continuous_subtypeVal)
   have ha := (poisson_pgf d (missOne k P)).mul_left (k:ℝ)
   have hb := (poisson_pgf d (1-2*(1-wild P)/k)).mul_left ((k:ℝ)^2)
   rw [show d*(missOne k P-1) = -d*(1-wild P)/k by unfold missOne;ring] at ha
@@ -42,7 +42,7 @@ theorem refined_mean (hk : 2 ≤ k) (hd : 0 ≤ d) (P : Law) :
   apply hasSum_le _ ht ((ha.div_const 2).add (hb.div_const 2))
   intro j
   have : IsProbabilityMeasure (listLaw P j) := by unfold listLaw; infer_instance
-  have hi := (continuous_subtype_val.comp (continuous_message hk j)).integrable_of_hasCompactSupport
+  have hi := (continuous_subtypeVal.comp (continuous_message hk j)).integrable_of_hasCompactSupport
     (μ := listLaw P j) (HasCompactSupport.of_compactSpace _)
   have hv := ((V_cont k j 1).integrable_of_hasCompactSupport (μ := listLaw P j)
     (HasCompactSupport.of_compactSpace _)).const_mul (k:ℝ)

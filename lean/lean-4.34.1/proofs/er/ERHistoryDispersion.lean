@@ -42,7 +42,7 @@ theorem deviation_le (P : ER.Law) (a : ℝ) :
       (HasCompactSupport.of_compactSpace _)
   have av : |wild P - a| ≤ ∫ t, |t.val-a| ∂P.toMeasure := by
     have int : Integrable (fun t : UnitInterval => t.val) P.toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     have h := abs_integral_le_integral_abs (μ:=P.toMeasure) (f:=fun t : UnitInterval => t.val-a)
     rw [integral_sub int (integrable_const a)] at h
     simpa [wild] using h
@@ -77,7 +77,10 @@ theorem background_charge (hk : 3 ≤ k) (R : ArrayLaw n) (P : ER.Law)
       variationFactor k 1 (deviation P) * avoiding k 1 (inputs u)) := by
     simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin n → UnitInterval) =>
+        1 - ((1 : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin n)) ?_
     intro i _
     fun_prop
   rw [← integral_sub (hi P) (hi (crushed P))]

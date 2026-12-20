@@ -36,7 +36,7 @@ theorem hard_occupancy_rate_bound {z a q γ δ : ℝ} (hz : 0 < z) (ha : 0 < a) 
       exp (γ*(n:ℝ)*reserveRate z a q d δ γ - γ*log a) := by
   have hp : 0 < dummyWeight q γ := by unfold dummyWeight; positivity
   have powa : (a^γ)^(n*d-T) = exp (γ*((n:ℝ)*(d:ℝ)-T)*log a) := by
-    rw [rpow_def_of_pos ha, ← exp_nat_mul]
+    rw [rpow_def_of_pos ha, ← exp_natCast_mul]
     congr 1
     push_cast [Nat.cast_sub hT]
     ring
@@ -45,7 +45,7 @@ theorem hard_occupancy_rate_bound {z a q γ δ : ℝ} (hz : 0 < z) (ha : 0 < a) 
     congr 1
     ring
   have powM : dummyWeight q γ ^ T = exp ((T:ℝ)* log (dummyWeight q γ)) := by
-    rw [exp_nat_mul,exp_log hp]
+    rw [exp_natCast_mul,exp_log hp]
   rw [zpow,powa,powM,← exp_sub,← exp_sub]
   exact exp_le_exp.mpr (rounding_does_not_shift_rate hg cut1 cut2 hal hql)
 

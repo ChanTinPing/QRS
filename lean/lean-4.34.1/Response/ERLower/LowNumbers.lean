@@ -58,7 +58,7 @@ theorem low_single_mean (μ : Probe.Law X) (Q : X → Letter k) (a : Fin k)
     rw [neg_div]
     linarith
   have hExp : exp (-0.002*L) ≤ α^n := by
-    rw [← exp_log hs,← exp_nat_mul]
+    rw [← exp_log hs,← exp_natCast_mul]
     apply exp_le_exp.mpr
     have h := mul_le_mul_of_nonneg_left hLog (Nat.cast_nonneg n)
     rw [neg_div,mul_neg] at h

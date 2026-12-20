@@ -16,7 +16,7 @@ variable {I B T : Type} [Fintype I] [DecidableEq I] [Fintype B] [MeasurableSpace
 
 def selectorLaw (w : Probe.Law B) (M : B → ProbabilityMeasure T) : ProbabilityMeasure T :=
   ⟨∑ b, ENNReal.ofReal (w.w b) • (M b).toMeasure, ⟨by
-    simp only [Measure.finsetSum_apply,Measure.smul_apply,
+    simp only [Measure.finsetSum_apply,_root_.smul_apply,
       measure_univ,smul_eq_mul,mul_one]
     rw [← ENNReal.ofReal_sum_of_nonneg (fun b _ => w.nonneg b),w.total,ENNReal.ofReal_one]⟩⟩
 
@@ -38,7 +38,7 @@ theorem product_selectors_exact (w : I → Probe.Law B) (M : I → B → Probabi
       ∑ x : I → B, ENNReal.ofReal (selectorWeight w x) • (selectedPhysical M x).toMeasure := by
   apply Measure.pi_eq
   intro s _
-  simp only [Measure.finsetSum_apply,Measure.smul_apply,selected_physical_measure,
+  simp only [Measure.finsetSum_apply,_root_.smul_apply,selected_physical_measure,
     Measure.pi_pi,selector_measure,selectorWeight,smul_eq_mul]
   simp_rw [Fintype.prod_sum]
   apply sum_congr rfl

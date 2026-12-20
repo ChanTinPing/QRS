@@ -15,8 +15,8 @@ theorem correction_zero : correction 0 = 1 := by simp [correction,energy]
 theorem correction_formula {n : ℕ} (h : 0 < n) :
     correction n = √(2*(n:ℝ)) * stirlingSeq n := by
   have a : exp (energy n - n) = ((n:ℝ)/exp 1)^n := by
-    rw [energy,exp_sub,exp_nat_mul,exp_log (by positivity)]
-    rw [div_pow,← exp_nat_mul,mul_one]
+    rw [energy,exp_sub,exp_natCast_mul,exp_log (by positivity)]
+    rw [div_pow,← exp_natCast_mul,mul_one]
   rw [correction,a,stirlingSeq]
   have z : 0 < √(2*(n:ℝ)) := by positivity
   field_simp

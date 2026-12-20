@@ -73,7 +73,7 @@ theorem pure_star (r : ℝ) (f : Fin n → C(Chart.T k,ℝ)) :
       starDensity hd hk H t K i (u,q) *
       Chart.productTest (atSlot k n) r f (viewWord hd hk H t K strict i (u,q)) =
         r * ∏ b, R (i b) (f b) (u b) (q b) := by
-    simp only [R,readTest,starDensity,ContinuousMap.prod_apply,factorAt,starSlotMap,ContinuousMap.comp_apply,Chart.productTest,viewWord,atSlot,ContinuousMap.coe_mk,
+    simp only [R,readTest,starDensity,_root_.prod_apply,factorAt,starSlotMap,ContinuousMap.comp_apply,Chart.productTest,viewWord,atSlot,ContinuousMap.coe_mk,
       prod_mul_distrib]
     ring
   unfold Chart.observeTest

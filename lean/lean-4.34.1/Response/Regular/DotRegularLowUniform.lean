@@ -22,7 +22,7 @@ theorem degreeGap_bounds {D : ℝ} (hd : 4 < D) : 0 < degreeGap D ∧ degreeGap 
   · have h : (1-2/(D-2))^2 ≤ 1 := by nlinarith [mul_nonneg hs.le (show 0 ≤ 1-2/(D-2) by linarith)]
     have b : (2/(D-2))*(1-2/(D-2))^2*(2/D)*(1-2/D) ≤ 1*1*1*1 := by
       gcongr
-      all_goals first | positivity | exact h | linarith
+      linarith
     linarith
 
 theorem actual_overlap_uniform_moment (D : ℕ) (hd : 4 < D) :

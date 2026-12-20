@@ -231,7 +231,7 @@ theorem finite_exponential_moment_of_tail {Ω : Type*} [Fintype Ω]
       apply Finset.sum_congr rfl
       intro u _
       unfold r
-      rw [← exp_nat_mul, mul_assoc 2,← exp_add,mul_assoc 2,← exp_add]
+      rw [← exp_natCast_mul, mul_assoc 2,← exp_add,mul_assoc 2,← exp_add]
       congr 2
       ring
     _ ≤ _ := by

@@ -34,7 +34,7 @@ theorem Balanced.mix (hμ : Balanced P μ) (hν : Balanced P ν)
 
 def reflect : C(UnitInterval,UnitInterval) :=
   ⟨fun x => ⟨1-x.val,sub_nonneg.mpr x.property.2,sub_le_self _ x.property.1⟩,
-    (continuous_const.sub continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.sub continuous_subtypeVal).subtype_mk _⟩
 
 theorem Balanced.difference (hμ : Balanced P μ) (hν : Balanced P ν) :
     CompactBalance (u k) (col k).P (reportDifference ν μ) := by
@@ -61,7 +61,7 @@ theorem separates ⦃x y : T k⦄ (ne : x ≠ y) :
   have e := h none
   rw [reportCoordinate,scaled,scaled] at e
   have kp : (k:ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
-  exact sub_right_inj.mp ((div_left_inj' kp).mp e)
+  exact sub_right_inj.mp ((div_left_inj₀ kp).mp e)
 
 theorem mix_zero (μ ν : ProbabilityMeasure (T k)) : mixPhysical μ ν 0 = μ := by
   apply ProbabilityMeasure.toMeasure_injective

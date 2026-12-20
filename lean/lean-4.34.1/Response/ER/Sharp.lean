@@ -14,7 +14,10 @@ theorem hard_energy (hk : 2 ≤ k) :
 theorem V_cont (k j a : ℕ) :
     Continuous (fun u : Fin j → UnitInterval => avoiding k a (inputs u)) := by
   simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
-  apply continuous_finsetProd
+  refine continuous_finsetProd
+    (f := fun x (u : Fin j → UnitInterval) =>
+      1 - ((a : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+    (Finset.univ : Finset (Fin j)) ?_
   intro i _
   fun_prop
 

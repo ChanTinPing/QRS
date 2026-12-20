@@ -28,8 +28,8 @@ theorem monomial_test (j : (I × Option (Fin k)) →₀ ℕ) (r : ℝ) :
   refine ⟨f,?_⟩
   ext y
   rw [MvPolynomial.aeval_monomial]
-  simp only [Finsupp.prod,ContinuousMap.mul_apply,ContinuousMap.prod_apply,
-    ContinuousMap.pow_apply,productTest,ContinuousMap.coe_mk,f,coordinate,ContinuousMap.comp_apply]
+  simp only [Finsupp.prod,_root_.mul_apply,_root_.prod_apply,
+    _root_.pow_apply,productTest,ContinuousMap.coe_mk,f,coordinate,ContinuousMap.comp_apply]
   rw [prod_comm (s:=univ) (t:=j.support)]
   congr 1
   apply prod_congr rfl
@@ -81,7 +81,7 @@ theorem product_ext (inj : ∀ x y, (∀ i, e i x = e i y) → x = y)
     rw [← hp]
     exact polynomial_test e L R addL addR pure p
   have est (x) : |g.val x - f x| ≤ ε/2 := by
-    simpa only [ContinuousMap.sub_apply,Real.norm_eq_abs] using
+    simpa only [_root_.sub_apply,Real.norm_eq_abs] using
       ((g.val - f).norm_coe_le_norm x).trans hg.le
   have h₁ : g.val ≤ f + ContinuousMap.const _ (ε/2) :=
     fun x => by simpa [sub_le_iff_le_add',add_comm] using (abs_le.mp (est x)).2

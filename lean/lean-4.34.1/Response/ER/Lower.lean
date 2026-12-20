@@ -34,7 +34,7 @@ theorem energy_lower (hk : 2 ≤ k) (P : Law) :
     have h : 0 ≤ coeff k n := by unfold coeff; positivity
     exact mul_nonneg h (mul_self_nonneg _)
   have hi : Integrable (fun u : UnitInterval => u.val) P.toMeasure :=
-    continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have he : moment P 1 = 1 - wild P := by
     simp only [moment,pow_one]
     rw [integral_sub (integrable_const _) hi]

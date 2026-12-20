@@ -74,9 +74,9 @@ theorem actual_compact_signed_push_at_degree (hk : 2≤k) (P : ColourFamily T k)
       (P.letter x).p (fun a => P.P a (out y))) =
       entropyMass ((1-compactDot P.P (x,out y))/(1-geometricArg k (scaledPrior (1/k) u) (x,out y)))
     unfold edgeRatio dot base
-    simp only [compactDot,ContinuousMap.coe_sum,Finset.sum_apply,pairTensor,geometricArg,
-      ContinuousMap.mul_apply,ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,
-      ContinuousMap.smul_apply,smul_eq_mul,ColourFamily.letter]
+    simp only [compactDot,FunLike.coe_sum,Finset.sum_apply,pairTensor,geometricArg,
+      _root_.mul_apply,ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,
+      _root_.smul_apply,smul_eq_mul,ColourFamily.letter]
     ring
   simp_rw [he]
   rfl

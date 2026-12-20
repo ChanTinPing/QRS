@@ -15,26 +15,26 @@ abbrev Hard (k : ℕ) := {x : Fin k → ℝ // (∀ a, 0 ≤ x a) ∧ ∑ a, x a
 abbrev T (k : ℕ) := UnitInterval × Hard k
 
 instance hardCompact : CompactSpace (Hard k) := by
-  apply isCompact_iff_compactSpace.mp
   have eq : {x : Fin k → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a ≤ 1} =
       (⋂ a : Fin k, {x | 0 ≤ x a}) ∩ {x | ∑ a, x a ≤ 1} := by
     ext x
     simp
-  apply IsCompact.of_isClosed_subset (isCompact_Icc (a := (0 : Fin k → ℝ)) (b := 1))
-  · change IsClosed {x : Fin k → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a ≤ 1}
-    rw [eq]
-    exact (isClosed_iInter fun a => isClosed_le continuous_const (continuous_apply a)).inter
-      (isClosed_le (continuous_finsetSum _ (fun a _ => continuous_apply a)) continuous_const)
-  · intro x hx
-    exact ⟨hx.1,fun a => (single_le_sum (f:=x) (fun b _ => hx.1 b) (mem_univ a)).trans hx.2⟩
+  have hc : IsCompact {x : Fin k → ℝ | (∀ a, 0 ≤ x a) ∧ ∑ a, x a ≤ 1} := by
+    apply IsCompact.of_isClosed_subset (isCompact_Icc (a := (0 : Fin k → ℝ)) (b := 1))
+    · rw [eq]
+      exact (isClosed_iInter fun a => isClosed_le continuous_const (continuous_apply a)).inter
+        (isClosed_le (continuous_finsetSum _ (fun a _ => continuous_apply a)) continuous_const)
+    · intro x hx
+      exact ⟨hx.1,fun a => (single_le_sum (f:=x) (fun b _ => hx.1 b) (mem_univ a)).trans hx.2⟩
+  exact isCompact_iff_compactSpace.mp hc
 
 def u (k : ℕ) : C(T k,UnitInterval) :=
   ⟨fun x => ⟨1-x.1.val,sub_nonneg.mpr x.1.property.2,sub_le_self _ x.1.property.1⟩,
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).subtype_mk _⟩
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).subtype_mk _⟩
 
 def col (k : ℕ) : ColourFamily (T k) k where
   P a := ⟨fun t => t.2.val a,(continuous_apply a).comp
-    (continuous_subtype_val.comp continuous_snd)⟩
+    (continuous_subtypeVal.comp continuous_snd)⟩
   nn a t := t.2.property.1 a
   sub t := t.2.property.2
 

@@ -13,8 +13,8 @@ theorem bit_saving {m n k b c : ℕ} {z : ℝ} (hz : 0 ≤ z) (hk : 0 < k)
   have e : (m:ℝ) * ((2:ℝ)^b)^2 ≤ n * ((2:ℝ)^c)^2 := by exact_mod_cast h
   have l : (0.69:ℝ) ≤ log 2 := by linarith only [Real.log_two_gt_d9]
   have h2 (i : ℕ) : exp (2*((i:ℝ)*log 2)) = ((2:ℝ)^i)^2 := by
-    have e2 := exp_nat_mul ((i:ℝ)*log 2) 2
-    rw [Nat.cast_ofNat,exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)] at e2
+    have e2 := exp_natCast_mul 2 ((i:ℝ)*log 2)
+    rw [Nat.cast_ofNat,exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)] at e2
     exact e2
   have r : (m:ℝ) ≤ exp (2*((c:ℝ)-b)*log 2) * n := by
     rw [show 2*((c:ℝ)-b)*log 2 = 2*((c:ℝ)*log 2)-2*((b:ℝ)*log 2) by ring,

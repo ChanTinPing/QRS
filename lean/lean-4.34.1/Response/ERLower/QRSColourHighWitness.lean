@@ -107,7 +107,11 @@ theorem valid_competitor_bound (ps : List (Letter k)) (a : Fin k) :
   by_cases hz : s.card=0
   · have he := card_eq_zero.mp hz
     subst s
-    simp [live,exactOne,absHit]
+    have hne : (∅ : Finset (Fin k)) ≠ {a} := by
+      intro h
+      have hh : a ∈ (∅ : Finset (Fin k)) := h.symm ▸ mem_singleton_self a
+      simpa using hh
+    simp [live,exactOne,absHit,hne]
   · by_cases he : s={a}
     · subst s
       simp [live,exactOne,absHit]

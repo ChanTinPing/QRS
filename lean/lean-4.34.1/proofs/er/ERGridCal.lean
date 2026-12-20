@@ -20,7 +20,7 @@ include h
 theorem row_cal (i : C.I) (a : Fin k) :
     (C.row i).read μ (fun t => t.2.val a) =
       ((C.row i).mass μ - (C.row i).read μ (fun t => t.1.val))/(k:ℝ) := by
-  let g : C(UnitInterval,ℝ) := ⟨fun s => C.w i s * s.val,(C.w i).continuous.mul continuous_subtype_val⟩
+  let g : C(UnitInterval,ℝ) := ⟨fun s => C.w i s * s.val,(C.w i).continuous.mul continuous_subtypeVal⟩
   change (∫ t, C.w i t.1 * t.2.val a ∂μ.toMeasure) =
     ((∫ t, C.w i t.1 ∂μ.toMeasure) - (∫ t, g t.1 ∂μ.toMeasure))/(k:ℝ)
   rw [h.2 (C.w i) a,h.1 (C.w i),h.1 g,
@@ -59,7 +59,7 @@ theorem grid_wild :
   change ∑ i, (C.row i).mass μ * ((C.row i).base μ).val = wild P
   simp only [Mask.base_eq]
   rw [C.rows μ (f:=fun t => t.1.val) (by fun_prop)]
-  exact h.1 ⟨fun s => s.val,continuous_subtype_val⟩
+  exact h.1 ⟨fun s => s.val,continuous_subtypeVal⟩
 
 theorem grid_read (f : C(T k,ℝ)) :
     (∫ t, f t ∂(C.grid E μ h).law.toMeasure) =

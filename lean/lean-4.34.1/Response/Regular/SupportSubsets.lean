@@ -24,10 +24,10 @@ theorem support_subsets {V : Type} [DecidableEq V] (u : Finset V) (s : ℕ) :
         simpa using (prod_one_add (f:=fun _ => t) u).symm
       _ ≤ (exp t)^u.card := pow_le_pow_left₀ (by positivity)
         (by rw [add_comm]; exact add_one_le_exp t) _
-      _ = _ := by rw [← exp_nat_mul]; unfold t; rw [mul_div_cancel₀ _ p.ne']
+      _ = _ := by rw [← exp_natCast_mul]; unfold t; rw [mul_div_cancel₀ _ p.ne']
   unfold t at b
   rw [div_pow,← mul_div_assoc] at b
-  rw [mul_pow,← exp_nat_mul,mul_one]
+  rw [mul_pow,← exp_natCast_mul,mul_one]
   exact (div_le_iff₀ (pow_pos p _)).mp b
 
 end Response.Regular

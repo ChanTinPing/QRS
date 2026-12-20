@@ -29,7 +29,7 @@ theorem total (p : ℝ) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,ih,map_smul,pow_succ]
+    rw [pow_succ',_root_.mul_apply_eq_comp,ih,map_smul,pow_succ]
     have ht : weight T p 1 = (1+p) • (1 : X → ℝ) := by
       simp [weight,T.total,add_smul]
     rw [ht,mul_smul]
@@ -52,7 +52,7 @@ theorem weighted {p : ℝ} (hp : 0 ≤ p) {f : X → ℝ} (hf : 0 ≤ f) (hf' : 
     induction n with
     | zero => simpa using hf' x
     | succ n ih =>
-      rw [sum_range_succ,pow_succ (weight T p),Module.End.mul_apply,pow_succ]
+      rw [sum_range_succ,pow_succ (weight T p),_root_.mul_apply_eq_comp,pow_succ]
       have he : weight T p f = T.L f + p • f := rfl
       rw [he,map_sub,map_add,map_smul,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
       linarith [mul_le_mul_of_nonneg_left (upper T hp hf' n x) hp]
@@ -69,7 +69,7 @@ theorem unweighted {f : X → ℝ} (hf : 0 ≤ f) (hf' : f ≤ 1)
     have h1 : g ≤ 1 := fun y => by simpa [g] using upper T le_rfl hf' u y
     have h : ∑ m ∈ range M, ((T.L : Op X)^m) (g - T.L g) x ≤ 1 := by
       simpa using weighted T le_rfl h0 h1 M x
-    rw [pow_succ',Module.End.mul_apply,show f - T.L (((T.L : Op X)^u) f) =
+    rw [pow_succ',_root_.mul_apply_eq_comp,show f - T.L (((T.L : Op X)^u) f) =
       (f-g)+(g-T.L g) by simp [g],Nat.cast_add,Nat.cast_one]
     simp only [map_add,Pi.add_apply,sum_add_distrib]
     exact add_le_add ih h

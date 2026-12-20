@@ -16,7 +16,7 @@ theorem fair_mgf (n : ℕ) (t : ℝ) :
   refine sum_congr rfl fun j hj => ?_
   have hle : j ≤ n := Nat.le_of_lt_succ (mem_range.mp hj)
   have hex : exp (t*(2*(j:ℝ)-n)) = (exp t)^j*(exp (-t))^(n-j) := by
-    rw [← exp_nat_mul,← exp_nat_mul,← exp_add]
+    rw [← exp_natCast_mul,← exp_natCast_mul,← exp_add]
     congr 1
     push_cast [Nat.cast_sub hle]
     ring
@@ -43,7 +43,7 @@ theorem fair_tail (n : ℕ) (R t : ℝ) (ht : 0 ≤ t) :
   apply le_of_mul_le_mul_right _ (exp_pos (t*R))
   rw [← exp_add,sub_add_cancel]
   refine comp.trans ?_
-  rw [show (n:ℝ)*t^2/2 = (n:ℝ)*(t^2/2) by ring,exp_nat_mul]
+  rw [show (n:ℝ)*t^2/2 = (n:ℝ)*(t^2/2) by ring,exp_natCast_mul]
   exact pow_le_pow_left₀ (cosh_pos _).le (cosh_le_exp_half_sq _) _
 
 #print axioms fair_tail

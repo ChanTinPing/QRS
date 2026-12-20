@@ -16,10 +16,10 @@ theorem exterior_bound (I : Finset A) (J : Finset B) (f : A × B → ℝ)
     refine Finset.sum_congr rfl fun x _ => ?_
     by_cases h : x.1 ∈ I <;> by_cases k : x.2 ∈ J <;> simp [h,k]
   rw [e,n,zero_sub,abs_neg]
-  exact (abs_sub _ _).trans (add_le_add ((abs_add_le _ _).trans
-    (add_le_add (selected_line_bound I f _ (fun _ => abs_one.le))
-      (selected_column_bound J f _ (fun _ => abs_one.le))))
-      (selected_cells_bound I J f _ (fun _ => abs_one.le)))
+  have row := selected_line_bound I f (fun _ : A => (1 : ℝ)) (fun _ => abs_one.le)
+  have col := selected_column_bound J f (fun _ : B => (1 : ℝ)) (fun _ => abs_one.le)
+  have cell := selected_cells_bound I J f (fun _ : A × B => (1 : ℝ)) (fun _ => abs_one.le)
+  exact (abs_sub _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add row col)) cell)
 
 theorem selected_row_only (I : Finset A) (J : Finset B) (f : A × B → ℝ)
     (u : A → ℝ) (m : ∀ i, |u i| ≤ 1) :

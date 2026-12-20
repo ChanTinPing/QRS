@@ -27,7 +27,7 @@ theorem cash_modulus {ε : ℝ} (he : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {X : Type} [Fintype X] (p r : Probe.Law X) (x : X),
       |cash (p.w x) - cash (r.w x)| ≤ ε + C * |p.w x - r.w x| := by
   have c : Continuous (fun t : UnitInterval => cash t.val) :=
-    Real.continuous_mul_log.comp continuous_subtype_val
+    Real.continuous_mul_log.comp continuous_subtypeVal
   obtain ⟨C,nn,h⟩ := compact_modulus c he
   refine ⟨C,nn,fun {X} _ p r x => ?_⟩
   let v (q : Probe.Law X) : UnitInterval :=

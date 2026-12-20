@@ -110,7 +110,7 @@ theorem window_absence_main {m d s : ℝ} (h : SoftWindow m d) (hs : s ≤ 1/m) 
       linarith only [h₁,hL,window_log_small h])
     _ = _ := by
       rw [exp_sub,exp_log (by norm_num : (0:ℝ)<2),show 4*log m=(4:ℕ)*log m by norm_num,
-        exp_nat_mul,exp_log hm]
+        exp_natCast_mul,exp_log hm]
 
 theorem window_absence_aux {m d s : ℝ} (h : SoftWindow m d) (hs : s ≤ 1/m) :
     exp (-d*(1-2*s)/m) ≤ 2/m^2 := by
@@ -138,7 +138,7 @@ theorem window_absence_aux {m d s : ℝ} (h : SoftWindow m d) (hs : s ≤ 1/m) :
       linarith only [hh,hL,window_log_small h])
     _ = _ := by
       rw [exp_sub,exp_log (by norm_num : (0:ℝ)<2),show 2*log m=(2:ℕ)*log m by norm_num,
-        exp_nat_mul,exp_log hm]
+        exp_natCast_mul,exp_log hm]
 
 end Response.ERLower
 

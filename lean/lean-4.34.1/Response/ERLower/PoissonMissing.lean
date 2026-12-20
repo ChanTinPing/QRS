@@ -92,7 +92,7 @@ theorem poissonMissing_soft {k : ℕ} (hk : 2 ≤ k) {d : ℝ} (hd : 0 ≤ d)
     avg (poissonMissing hk hd P) many = wild (transform hk hd P) := by
   have h := poissonMissing_read hk hd P (@many k)
   apply h.unique
-  apply (mean_transform hk hd P (f:=fun u => (u:ℝ)) continuous_subtype_val).congr_fun
+  apply (mean_transform hk hd P (f:=fun u => (u:ℝ)) continuous_subtypeVal).congr_fun
   intro j
   congr 1
   apply integral_congr_ae

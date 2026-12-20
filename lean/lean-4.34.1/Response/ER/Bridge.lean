@@ -17,7 +17,7 @@ theorem inflation {B : ℝ} {M : ℕ} (h : (M:ℝ) ≤ B * Fintype.card V) :
   have hv : (1 + chance V)^M ≤ exp (2*B) := by
     apply (pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp (chance V)] :
       1 + chance V ≤ exp (chance V)) M).trans
-    rw [← exp_nat_mul,exp_le_exp,chance,← mul_div_assoc]
+    rw [← exp_natCast_mul,exp_le_exp,chance,← mul_div_assoc]
     exact (div_le_iff₀ (by positivity)).mpr (by linarith)
   refine ⟨hv,fun u hu => ?_⟩
   have hr := rho_pos (V := V)
@@ -91,7 +91,7 @@ theorem query_bound (T : Finset C) (hc : T.card = 3) {B : ℝ} {M : ℕ}
         rw [mul_assoc,mul_comm 4,mul_assoc]; exact mul_le_mul_of_nonneg_left he (by positivity))
     apply hl.trans
     apply le_trans _ (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (by positivity))
-    rw [← Real.exp_log (by norm_num : (0:ℝ) < 2),← exp_nat_mul,exp_log (by norm_num),← exp_add]
+    rw [← Real.exp_log (by norm_num : (0:ℝ) < 2),← exp_natCast_mul,exp_log (by norm_num),← exp_add]
     exact Real.one_le_exp_iff.mpr (by nlinarith [Real.log_pos (by norm_num : (1:ℝ) < 2)])
   · simpa using hl.trans h2
 end Response.ER.Delay

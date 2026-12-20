@@ -35,7 +35,8 @@ theorem ready {t p q : ℕ} (hx : 18 ≤ x) (ht : (t:ℝ) = x^480)
   have hv : 4*x^(p+2) ≤ ((x^q)⁻¹)^2 * b := by
     have hk : 8*x^(p+2) ≤ x^(p+4) := by
       rw [show p+4 = p+2+2 by omega,pow_add x (p+2),mul_comm (x^(p+2))]
-      exact mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
+      have he : 8 ≤ x^2 := by nlinarith only [hx, sq_nonneg (x - 18)]
+      exact mul_le_mul_of_nonneg_right he (pow_nonneg hx0.le _)
     have hq : (t:ℝ) = (x^q)^2*x^(p+4) := by
       rw [ht,← pow_mul,← pow_add,show q*2+(p+4)=480 by omega]
     rw [inv_pow,inv_mul_eq_div]
@@ -48,7 +49,7 @@ theorem ready {t p q : ℕ} (hx : 18 ≤ x) (ht : (t:ℝ) = x^480)
   refine ⟨by positivity,b,by omega,hb,?_⟩
   apply le_trans _ hs
   apply (le_div_iff₀ (by norm_num : (0:ℝ) < 9)).mpr
-  have hw : (4*t:ℝ)^N = exp (N*log (4*t)) := by rw [exp_nat_mul,exp_log (by positivity)]
+  have hw : (4*t:ℝ)^N = exp (N*log (4*t)) := by rw [exp_natCast_mul,exp_log (by positivity)]
   rw [hw]
   have hk : 18 ≤ exp x := by linarith [add_one_le_exp x]
   calc

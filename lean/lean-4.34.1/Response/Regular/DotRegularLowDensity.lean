@@ -67,13 +67,10 @@ theorem density_second_mean {D n : ℕ} :
   rw [Finset.sum_comm,Finset.sum_div]
   apply Finset.sum_congr rfl
   intro b _
-  have e (f : Pairing (Sockets D n)) :
-      (layoutWeight D n * layoutIndicator a f) * (layoutWeight D n * layoutIndicator b f) =
-        layoutWeight D n * (layoutWeight D n * (layoutIndicator a f * layoutIndicator b f)) := by ring
   have e' (f : Pairing (Sockets D n)) :
       (layoutWeight D n * layoutIndicator b f) * (layoutWeight D n * layoutIndicator a f) =
         layoutWeight D n * (layoutWeight D n * (layoutIndicator a f * layoutIndicator b f)) := by ring
-  first | simp_rw [e] | simp_rw [e']
+  simp_rw [e']
   rw [← Finset.mul_sum,← Finset.mul_sum,mul_div_assoc,mul_div_assoc]
   exact congrArg (fun r => layoutWeight D n * (layoutWeight D n * r)) (joint_layoutAvg a b)
 

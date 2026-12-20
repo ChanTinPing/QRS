@@ -82,7 +82,7 @@ theorem two_degree_prices {k : ℕ} {d : ℝ} (hk : 2≤k) (hL : 10000≤log k)
   have hE : x=exp L := (exp_log hx).symm
   have hLX : L≤x := by rw [hE]; linarith [add_one_le_exp L]
   have hXpol : 640*x*N^2≤exp (6*L) := by
-    rw [show 6*L=(6:ℕ)*L by push_cast; ring,exp_nat_mul,← hE]
+    rw [show 6*L=(6:ℕ)*L by push_cast; ring,exp_natCast_mul,← hE]
     have hN' : N≤x^2 := by unfold N; nlinarith only [mul_le_mul_of_nonneg_left hLX hx.le]
     have hp := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hN₀ hN' 2) (show 0≤640*x by positivity)
     have h₁ := mul_le_mul_of_nonneg_right (show 640≤x by linarith) (show 0≤x^5 by positivity)

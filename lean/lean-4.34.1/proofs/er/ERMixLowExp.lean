@@ -76,7 +76,7 @@ theorem miss_rate (hw : avg G.u G.bare ≤ 1/((k:ℝ)-1)) (a b : Fin k) (m : ℕ
     E G d (fun s => A G a s * A G b s) ≤ W k / (k:ℝ)^m := by
   rw [E_AA G h,div_eq_mul_inv (W k)]
   have e : ((k:ℝ)^m)⁻¹ = exp (-(m:ℝ) * log k) := by
-    rw [neg_mul,Real.exp_neg,Real.exp_nat_mul,h.exp_log]
+    rw [neg_mul,Real.exp_neg,Real.exp_natCast_mul,h.exp_log]
   rw [e,W,← Real.exp_add]
   apply exp_le_exp.mpr
   have u := mul_le_mul_of_nonneg_right (rate h) (t_nn G a b)

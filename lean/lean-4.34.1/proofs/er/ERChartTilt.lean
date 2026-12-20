@@ -29,7 +29,7 @@ theorem Balanced.degree_prob (h : Balanced P μ) (n : ℕ) :
   have eq := h.scalar hk n (1 : C(UnitInterval,ℝ))
   have : IsProbabilityMeasure (listLaw P n) := by unfold listLaw; infer_instance
   have e := degree_read hk μ n (1 : C(T k,ℝ))
-  simp only [ContinuousMap.one_apply,mul_one] at eq e
+  simp only [_root_.one_apply,mul_one] at eq e
   have m : (degree hk μ n Set.univ).toReal = 1 := by
     simpa [Measure.real] using e.trans eq
   exact ⟨(ENNReal.toReal_eq_one_iff _).mp m⟩
@@ -42,7 +42,7 @@ theorem Balanced.mixture_prob (hd : 0 < d) (h : Balanced P μ) :
   constructor
   have unit (n : ℕ) : degree hk μ n Set.univ = 1 := (h.degree_prob hk n).measure_univ
   rw [mixture,Measure.sum_apply _ MeasurableSet.univ]
-  simp only [Measure.smul_apply,unit,smul_eq_mul,mul_one]
+  simp only [_root_.smul_apply,unit,smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_tsum_of_nonneg (mass_nonneg hd.le) (mass_total hd.le).summable,
     (mass_total hd.le).tsum_eq,ENNReal.ofReal_one]
 

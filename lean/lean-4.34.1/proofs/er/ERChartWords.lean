@@ -14,7 +14,10 @@ def observe (a : Option (Fin k)) (x : T k) := (letterLaw ((col k).letter x)).w a
 
 theorem observe_cont (a : Option (Fin k)) : Continuous (observe a) := by
   cases a with
-  | none => exact continuous_const.sub (continuous_finsetSum _ fun b _ => ((col k).P b).continuous)
+  | none =>
+    have hs : Continuous (fun x : T k => ∑ b, (col k).P b x) :=
+      continuous_finsetSum (Finset.univ : Finset (Fin k)) fun b _ => ((col k).P b).continuous
+    exact continuous_const.sub hs
   | some b => exact ((col k).P b).continuous
 
 theorem blank_read {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]

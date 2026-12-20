@@ -38,7 +38,7 @@ theorem soft_decay (hk : 0 < k) (hl : 0 ≤ log k) (ha : 0 ≤ A)
     linarith only [bound _ (sub_nonneg.mpr hc)]
   refine ⟨hz,hy,?_,?_,?_,?_,w⟩
   · unfold softZ softY
-    rw [← exp_nat_mul,← exp_nat_mul]
+    rw [← exp_natCast_mul,← exp_natCast_mul]
     apply exp_le_exp.mpr
     push_cast
     linarith only [hl]
@@ -50,7 +50,7 @@ theorem soft_decay (hk : 0 < k) (hl : 0 ≤ log k) (ha : 0 ≤ A)
   · refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (by positivity) w 2) (exp_pos _).le) hk.le).trans ?_
     unfold softY
-    rw [← exp_nat_mul,← exp_nat_mul,← exp_add]
+    rw [← exp_natCast_mul,← exp_natCast_mul,← exp_add]
     conv_lhs => lhs; rw [← exp_log hk]
     rw [← exp_add]
     apply exp_le_one_iff.mpr

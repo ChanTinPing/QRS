@@ -37,7 +37,7 @@ theorem missing_moment [DecidableEq C] (S : Finset C) (M : Ω → Finset C) (w :
       rw [← Finset.sum_mul,mul_pow,mul_comm (A^T.card)]
       exact mul_le_mul_of_nonneg_right (avoid T hT) (pow_nonneg hA _)
     _ ≤ _ := by
-      rw [subset_poly,exp_nat_mul]
+      rw [subset_poly,exp_natCast_mul]
       exact pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp (A*r)]) _
 
 def weightTail (A : ℝ) (n i j : ℕ) : ℝ :=
@@ -132,7 +132,7 @@ theorem avoid_bound (π : D → C) (p : D → ℝ) (hp : ∀ a, 0 ≤ p a)
     _ ≤ exp (-(T.card:ℝ)*b)^d := by
       apply pow_le_pow_left₀ (Finset.sum_nonneg fun a _ => by split <;> simp [hp])
       linarith only [cost,total,add_one_le_exp (-(T.card:ℝ)*b)]
-    _ = _ := by rw [← exp_nat_mul, ← exp_nat_mul]; congr 1; ring
+    _ = _ := by rw [← exp_natCast_mul, ← exp_natCast_mul]; congr 1; ring
 
 
 theorem avoid_allowed {S U T : Finset C} (π : D → C) (p : D → ℝ)

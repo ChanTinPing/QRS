@@ -22,7 +22,7 @@ theorem expected_avoid (k r j : ℕ) (P : Law) :
       (1-r*(1-wild P)/(k:ℝ))^j := by
   have e : (∫ u, 1-r*(1-(u:ℝ))/(k:ℝ) ∂P.toMeasure) = 1-r*(1-wild P)/(k:ℝ) := by
     have hf : Integrable (fun u : UnitInterval => (u:ℝ)) P.toMeasure :=
-      continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+      continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     have hi : Integrable (fun u : UnitInterval => r*(1-u.val)/(k:ℝ)) P.toMeasure :=
       (((integrable_const (1:ℝ)).sub hf).const_mul (r:ℝ)).div_const _
     rw [integral_sub (integrable_const (1:ℝ)) hi,integral_div,integral_const_mul,
@@ -41,7 +41,10 @@ theorem invalid_average (hk : 2 ≤ k) (P : Law) (j : ℕ) :
     apply Continuous.integrable_of_hasCompactSupport _ (HasCompactSupport.of_compactSpace _)
     simp only [avoiding,inputs,List.map_ofFn,List.prod_ofFn,Function.comp_apply]
     apply continuous_const.mul
-    apply continuous_finsetProd
+    refine continuous_finsetProd
+      (f := fun x (u : Fin j → UnitInterval) =>
+        1 - ((r : ℕ) : ℝ) * (1 - (u x : ℝ)) / k)
+      (Finset.univ : Finset (Fin j)) ?_
     intro _ _
     fun_prop
   simp_rw [inclusion_bad hk]
@@ -59,7 +62,7 @@ theorem tilt (hk : 2 ≤ k) (P : Law) (d a : ℝ) :
       (exp (d*(a-1)) * ((-z)^r * (1:ℝ)^(k-r) * k.choose r)) := by
     have he : exp (d*(a*b r-1)) = exp (d*(a-1))*z^r := by
       unfold z b
-      rw [← exp_nat_mul,← exp_add];congr 1;ring
+      rw [← exp_natCast_mul,← exp_add];congr 1;ring
     have h := (poisson_pgf d (a*b r)).mul_left ((-1:ℝ)^r * k.choose r)
     rw [he] at h
     rw [show exp (d*(a-1)) * ((-z)^r * (1:ℝ)^(k-r) * k.choose r) =

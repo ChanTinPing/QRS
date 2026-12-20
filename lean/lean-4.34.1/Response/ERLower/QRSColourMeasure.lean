@@ -47,7 +47,7 @@ omit [BorelSpace T] in
 theorem report_product_rankOne (μ ν : ProbabilityMeasure T) :
     rankOneLaw (reportDifference μ ν) (doubleReportDifference μ ν) := by
   intro f g
-  simp only [double_report_apply,report_difference_apply,pairTensor,ContinuousMap.mul_apply,
+  simp only [double_report_apply,report_difference_apply,pairTensor,_root_.mul_apply,
     ContinuousMap.comp_apply,ContinuousMap.fst_apply,ContinuousMap.snd_apply,integral_prod_mul]
   ring
 

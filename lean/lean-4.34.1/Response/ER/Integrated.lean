@@ -7,7 +7,7 @@ variable {k : ℕ} {d : ℝ}
 theorem expected_two (k j : ℕ) (P : Law) :
     (∫ u, avoiding k 2 (inputs u) ∂listLaw P j) = (1 - 2*(1-wild P)/k)^j := by
   have hf : Integrable (fun u : UnitInterval => (u:ℝ)) P.toMeasure :=
-    continuous_subtype_val.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    continuous_subtypeVal.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have e : (∫ u, 1 - 2*(1-(u:ℝ))/k ∂P.toMeasure) = 1 - 2*(1-wild P)/k := by
     have hi : Integrable (fun u : UnitInterval => 2*(1-u.val)/(k:ℝ)) P.toMeasure :=
       (((integrable_const (1:ℝ)).sub hf).const_mul _).div_const _

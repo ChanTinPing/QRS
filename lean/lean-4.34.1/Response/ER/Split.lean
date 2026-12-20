@@ -49,6 +49,6 @@ theorem flow_of_eigen {V : Type} {k : â„•} (A : Action V k) (f : Obs V k) {x : â
   apply (flow_apply _ _ _ _).unique
   apply ((poisson_pgf t x).mul_right (f E)).congr_fun
   intro n
-  rw [hn,BoundedContinuousFunction.smul_apply,smul_eq_mul,mul_assoc]
+  rw [hn,_root_.smul_apply,smul_eq_mul,mul_assoc]
 
 end Response.ER

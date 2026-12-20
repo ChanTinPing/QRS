@@ -101,11 +101,18 @@ theorem buffer_splice_parameters
     exact div_pos (by exact_mod_cast (by omega : 0 < 2*H))
       (by exact_mod_cast (by have := B_pos l; have := b.blocks; positivity : 0 < 2*(j*B l)))
   have hε : 0 ≤ reportBufferEps l j H t a p₀ L := by
-    have hR := b.radius
-    have hη' := sub_pos.mpr hη
-    unfold reportBufferEps reportRemainderTol reportSlotTol
-    dsimp only
-    positivity
+    have hR : 0 ≤ a := b.radius
+    have hs : 0 ≤ reportSlotTol l j a := by
+      unfold reportSlotTol
+      exact div_nonneg hR (by positivity)
+    have hr' : 0 ≤ reportRemainderTol H a := by
+      unfold reportRemainderTol
+      exact div_nonneg hR (Nat.cast_nonneg _)
+    have hd' : 0 ≤ p₀ - reportSlotTol l j a := sub_nonneg.mpr hη.le
+    have hδ : 0 ≤ (reportRemainderTol H a + reportSlotTol l j a) /
+        (p₀ - reportSlotTol l j a) := div_nonneg (add_nonneg hr' hs) hd'
+    have hτ : 0 ≤ (t:ℝ) * (((2*H+t:ℕ):ℝ)/L) := by positivity
+    exact add_nonneg hδ (mul_nonneg (add_nonneg zero_le_one hδ) hτ)
   have hrel (z : b.trial.Prefix) :
       |stageRootRate b.trial R r z-num/den| ≤ (num/den)*reportBufferEps l j H t a p₀ L :=
     actual_stage_rate_of_stock b.trial R r hr e hb z (demand z)

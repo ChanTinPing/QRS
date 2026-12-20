@@ -13,7 +13,7 @@ variable {k n : ℕ} {d : ℝ} (hk : 2 ≤ k)
 theorem read_cont {X : Type} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] {f : X → ℝ} (cf : Continuous f) :
     Continuous (fun μ : ProbabilityMeasure X => ∫ x, f x ∂μ.toMeasure) :=
-  ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk f cf))
 
 theorem star_cont (n : ℕ) : Continuous (star hk n) := by

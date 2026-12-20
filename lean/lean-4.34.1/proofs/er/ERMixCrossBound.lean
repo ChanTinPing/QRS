@@ -73,7 +73,7 @@ theorem group (a : Fin k) (B : Finset (Fin k)) (ha : a ∉ B) :
   · subst B
     simp [TG,radius,E_const G h.pos.le]
   have kp := h.kp
-  have cp : 0 < (B.card:ℝ) := by exact_mod_cast (Finset.card_pos.mpr (nonempty_iff_ne_empty.mpr hb))
+  have cp : 0 < (B.card:ℝ) := by exact_mod_cast (Finset.card_pos.mpr (ne_empty_iff_nonempty.mp hb))
   have rp : 0 < radius B := by unfold radius; positivity
   let f s := √(A G a s) / Z₀ h.hk G s
   let g (b) s := √(A G a s) * A G b s / Z₀ h.hk G s

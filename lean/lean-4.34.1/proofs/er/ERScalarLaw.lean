@@ -50,7 +50,7 @@ theorem single_prob (i : H.J) : IsProbabilityMeasure (singleMeasure hd hk H t K 
   have e := single_read hd hk H t K strict i (1 : C(Chart.T k,ℝ))
   have m : (singleMeasure hd hk H t K strict i Set.univ).toReal = 1 := by
     have one (s) : (∫ q, readTest hd hk H t K strict i 1 s q ∂Γ.val) = 1 := by
-      simp only [readTest,ContinuousMap.one_apply,mul_one]
+      simp only [readTest,_root_.one_apply,mul_one]
       exact slot_mass hd hk H t K i s
     have a : (∫ s, ∫ q, readTest hd hk H t K strict i 1 s q ∂Γ.val ∂(H.U i).toMeasure) = 1 :=
       (integral_congr_ae (Eventually.of_forall one)).trans (by simp)
@@ -64,7 +64,7 @@ theorem input_prob : IsProbabilityMeasure (inputMeasure hd hk H t K strict) := b
   constructor
   have unit (i) := (single_prob hd hk H t K strict i).measure_univ
   rw [inputMeasure,Measure.sum_apply _ MeasurableSet.univ,tsum_fintype]
-  simp only [Measure.smul_apply,unit,smul_eq_mul,mul_one]
+  simp only [_root_.smul_apply,unit,smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => H.ν.nonneg i),H.ν.total,ENNReal.ofReal_one]
 
 def inputLaw : ProbabilityMeasure (Chart.T k) :=

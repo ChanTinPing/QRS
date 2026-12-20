@@ -14,7 +14,7 @@ def centreLaw (H : History l) : ER.Law := by
     ENNReal.ofReal (H.ν.w i) • (crushed (H.U i)).toMeasure
   refine ⟨Measure.sum Q,⟨?_⟩⟩
   rw [Measure.sum_apply _ MeasurableSet.univ,tsum_fintype]
-  simp only [Q,Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+  simp only [Q,_root_.smul_apply,measure_univ,smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => H.ν.nonneg i),Probe.Law.total,
     ENNReal.ofReal_one]
 
@@ -55,7 +55,7 @@ theorem gap_limit {Q P : ℕ → ER.Law} {A : ER.Law} {δ : ℕ → ℝ}
   intro C _ _ f L hL cf hl
   rw [zero_mul,mul_zero]
   let read (R : ER.Law) := ∫ t, f t ∂R.toMeasure
-  have cr : Continuous read := ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  have cr : Continuous read := ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk f cf))
   let a := |read B - read A|
   change a ≤ 0

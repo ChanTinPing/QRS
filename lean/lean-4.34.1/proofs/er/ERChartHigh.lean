@@ -66,8 +66,9 @@ theorem high_pure {P : ER.Law} {μ : ProbabilityMeasure (T k)}
     (lo : 1.9999*(k:ℝ)*Real.log k ≤ d) (hi : d ≤ 2.0001*(k:ℝ)*Real.log k)
     (hw : wild P ≤ 1/((k:ℝ)-1)) (h : Balanced P μ) (hp : Push hk d μ μ) (high : High μ) :
     ∀ᵐ t ∂μ.toMeasure, ∃ b, (col k).letter t = revealedLetter b := by
-  have good (a : Fin k) : moment μ a ∈ Set.Ioi (9999/10000:ℝ) :=
-    lt_of_lt_of_le (by norm_num) (high a)
+  have good (a : Fin k) : moment μ a ∈ Set.Ioi (9999/10000:ℝ) := by
+    have hsmall : (9999:ℝ)/10000 < 1 - 0.000001 := by norm_num
+    exact lt_of_lt_of_le hsmall (high a)
   have hk' : 256 ≤ k := by exact_mod_cast (show (256:ℝ) ≤ k by linarith [huge_k_real hk hL])
   have hl : 0 ≤ (k:ℝ) * Real.log k := mul_nonneg (Nat.cast_nonneg _) (by linarith)
   have hc := highPoissonFactor_lt_one hk' (by linarith) hd.le (by linarith) (by linarith)

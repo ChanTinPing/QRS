@@ -18,7 +18,7 @@ theorem small_avoid (π σ : D → C) (p : D → ℝ) (norm : ∑ a, p a = 1)
     rw [Nat.cast_add] at few ⊢
     nlinarith only [sq_nonneg ((I.card:ℝ)-J.card),
       mul_le_mul_of_nonneg_left few (show (0:ℝ) ≤ (I.card:ℝ)+J.card by positivity)]
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   apply exp_le_exp.mpr
   refine (mul_le_mul_of_nonpos_left m (neg_nonpos.mpr hd)).trans ?_
   linarith only [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right u hn) hd]

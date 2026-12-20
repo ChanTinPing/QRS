@@ -7,7 +7,7 @@ variable {X : Type} (T : Step X) (f : X → ℝ)
 def H (u : ℕ) := ((T.L : Op X)^u) f
 
 theorem H_step (u : ℕ) : H T f (u+1) = T.L (H T f u) := by
-  rw [H,pow_succ',Module.End.mul_apply]; rfl
+  rw [H,pow_succ',_root_.mul_apply_eq_comp]; rfl
 
 theorem H_nonneg (hf : 0 ≤ f) (u : ℕ) : 0 ≤ H T f u := by
   simpa [H] using plain_mono T u hf
@@ -18,7 +18,7 @@ theorem H_le (hf : f ≤ 1) (u : ℕ) : H T f u ≤ 1 :=
 theorem H_anti (hm : T.L f ≤ f) : Antitone (H T f) := by
   apply antitone_nat_of_succ_le
   intro u
-  rw [H,pow_succ,Module.End.mul_apply]
+  rw [H,pow_succ,_root_.mul_apply_eq_comp]
   exact plain_mono T u hm
 
 abbrev Test (X : Type) := (X → ℝ) →ₗ[ℝ] ℝ

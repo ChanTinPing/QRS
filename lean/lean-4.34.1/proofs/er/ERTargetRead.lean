@@ -32,14 +32,29 @@ theorem target_prefix {n h t : ℕ} [Nonempty A] [Nonempty (Slots (n*B l))]
     apply (Pairing.has_attachment _ _).mpr
     intro a
     exact (Nat.le_add_right _ _).trans (bands_buffer hd π rev hw room a)
-  have bound := Probe.mono (originalPrefix hd π h n)
-    (fun w => order_display hr w (G w) (fits w) hc F hf)
+  let q : Probe.Law (History l A k n h) := originalPrefix hd π h n
+  let T (w : History l A k n h) := orderRead hr (labels w.1) w.2 (publicRead F w.1)
+  let R (w : History l A k n h) := avg (pinKernel rev h n t w) (fun o => F (displayLog o))
+  let C : ℝ := Fintype.card (Digits l A n t) * c
+  have bound : avg q T ≤ avg q (fun w => R w + (if G w then 0 else 1) * C) :=
+    Probe.mono q (fun w => order_display hr w (G w) (fits w) hc F hf)
   rw [Probe.add,scale_right,← bad_avg] at bound
-  erw [← pinned_view,avg_mix]
-  have low := bands_bad hd π rev hr sym hn hm hr₀
-  refine le_trans ?_ (bound.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right low
-    (by positivity))))
-  simp only [originalPrefix,prefixLaw,avg_mix,avg_push,le_refl]
+  have low : bad q G ≤ exposure A l n (n*B l-h) r := bands_bad hd π rev hr sym hn hm hr₀
+  have hbound : avg q T ≤ avg q R + exposure A l n (n*B l-h) r * C :=
+    bound.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right low (by dsimp [C]; positivity)))
+  have htarget : avg q T = avg (inventory hd π n) (fun x =>
+      avg (iid (marginal hd π) (Fin (n*B l-h))) (fun a =>
+        orderRead hr (labels x) a (publicRead F x))) := by
+    simp only [q,T,originalPrefix,prefixLaw,avg_mix,avg_push]
+  have hpins : avg q R = avg (withPins (tag hd l) (starStage hd π rev h)
+      (publicPins hd π rev h) n t) (fun o => F (displayLog o)) := by
+    calc
+      avg q R = avg (SATGraph.mix q (pinKernel rev h n t)) (fun o => F (displayLog o)) :=
+        (SATGraph.avg_mix q (pinKernel rev h n t) (fun o => F (displayLog o))).symm
+      _ = _ := congrArg (fun P => avg P (fun o => F (displayLog o)))
+        (pinned_view hd π rev h n t)
+  rw [htarget,hpins] at hbound
+  exact hbound
 
 theorem target_read {i n t : ℕ} [Nonempty A] [Nonempty (Slots ((n+1)*B l))]
     (lo : start (B l) (earlyPairs l i) ≤ n) (b : LateRow hd π rev i n)

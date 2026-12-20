@@ -55,7 +55,10 @@ theorem continuous_Z (hk : 2 ≤ k) (j : ℕ) :
   apply continuous_finsetSum
   intro i _
   apply continuous_const.mul
-  apply continuous_finsetProd
+  refine continuous_finsetProd
+    (f := fun x (a : Fin j → UnitInterval) =>
+      1 - ((i+1 : ℕ) : ℝ) * (1 - (a x : ℝ)) / k)
+    (Finset.univ : Finset (Fin j)) ?_
   intro l _
   fun_prop
 
@@ -64,7 +67,7 @@ theorem continuous_vertex (hk : 2 ≤ k) (j : ℕ) :
   have h : Continuous (fun P : Law => ProbabilityMeasure.pi
       (α := fun _ : Fin j => UnitInterval) (fun _ => P)) :=
     ProbabilityMeasure.continuous_pi.comp (continuous_pi fun _ => continuous_id)
-  exact (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  exact (ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _
       ((continuous_Z hk j).log fun u => (z_pos hk u).ne')))).comp h
 
@@ -95,7 +98,7 @@ theorem continuous_edge (hk : 2 ≤ k) :
     ProbabilityMeasure.continuous_prod.comp (continuous_id.prodMk continuous_id)
   have hq : Continuous (fun z : UnitInterval × UnitInterval => q k z.1 z.2) := by
     unfold q; fun_prop
-  exact (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  exact (ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.mkOfCompact (ContinuousMap.mk _
       (hq.log (fun z => (q_pos hk _ _).ne'))))).comp h
 

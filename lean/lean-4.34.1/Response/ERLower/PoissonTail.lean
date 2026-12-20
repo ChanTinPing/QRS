@@ -41,7 +41,7 @@ theorem poisson_signed_degree_tail {d r : ℝ} (hd : 0≤d) (hr : 0≤r) (θ b :
     unfold u v
     split
     · rename_i hh
-      rw [mul_pow,← exp_nat_mul]
+      rw [mul_pow,← exp_natCast_mul]
       have e : exp (-b)*(poissonMass d n*(r^n*exp ((n:ℝ)*θ))*(n:ℝ)^2) =
           (poissonMass d n*r^n*(n:ℝ)^2)*exp ((n:ℝ)*θ-b) := by
         rw [exp_sub,div_eq_mul_inv,← exp_neg]

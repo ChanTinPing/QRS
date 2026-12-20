@@ -19,7 +19,7 @@ theorem type_payment {p l : Probe.Law X} {t : X → ℕ} {η : ℝ}
   rw [e,mul_sum]
   refine sum_le_sum fun y _ => ?_
   have h := prod_le_prod₀ (s:=univ) (fun i _ => l.nonneg (y i)) (fun i _ => cap (y i))
-  rwa [prod_mul_distrib,prod_const,card_univ,← exp_nat_mul] at h
+  rwa [prod_mul_distrib,prod_const,card_univ,← exp_natCast_mul] at h
 
 theorem type_support {p l : Probe.Law X} {t : X → ℕ} {η : ℝ}
     (typ : Typical V l t) (cap : ∀ x, l.w x ≤ exp η * p.w x)
