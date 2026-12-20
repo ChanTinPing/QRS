@@ -123,8 +123,11 @@ theorem value_law {c : Idx → ℝ} (hc : Summable (fun i => c i ^ 2)) :
       gaussianReal 0 (∑ i ∈ s n, c i ^ 2).toNNReal :=
     (Measure.map_congr (approx_ae c _)).trans (trunc_law c _)
   simp only [Function.comp_apply, hf, charFun_gaussianReal]
+  have hvar : Continuous (fun v : ℝ => (↑(v.toNNReal : ℝ) : ℂ)) :=
+    Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp continuous_real_toNNReal)
   have hcont : Continuous (fun v : ℝ => Complex.exp ((t : ℂ) * (↑(0 : ℝ)) * Complex.I -
-      ↑(v.toNNReal : ℝ) * (t : ℂ) ^ 2 / 2)) := by fun_prop
+      ↑(v.toNNReal : ℝ) * (t : ℂ) ^ 2 / 2)) :=
+    Complex.continuous_exp.comp (continuous_const.sub ((hvar.mul continuous_const).div_const 2))
   exact (hcont.tendsto _).comp (hc.hasSum.comp hs)
 
 end

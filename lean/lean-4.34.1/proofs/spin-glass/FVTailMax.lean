@@ -94,7 +94,7 @@ theorem pair_integrable (hv : Integrable (fun x => x^2) ν) (i j : I) :
       (memLp_two_iff_integrable_sq measurable_id.aestronglyMeasurable).mpr hv
     have hg : MemLp (fun g => g k) 2 (iid ν I) :=
       h₂.comp_measurePreserving (measurePreserving_eval (fun _ : I => ν) k)
-    exact (hg.const_mul (d k)).indicator (measurable_alive t d ε k)
+    exact (hg.const_mul (d k)).indicator (measurable_alive t d ε k).nullMeasurableSet
   exact (h i).integrable_mul (h j)
 
 theorem off_diag [DecidableEq I] (hm : (∫ x, x ∂ν) = 0)

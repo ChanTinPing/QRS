@@ -30,7 +30,7 @@ theorem design (hL : 128 ≤ L) : Nonempty (Design L) := by
     push_cast
     have he : (2:ℝ) ≤ exp 1 := by linarith [add_one_le_exp 1]
     refine (pow_le_pow_left₀ (by norm_num) he (L/128)).trans ?_
-    rw [← exp_nat_mul,exp_le_exp]
+    rw [← exp_natCast_mul,exp_le_exp]
     have : (128:ℝ)*(L/128:ℕ) ≤ L := by exact_mod_cast (show 128*(L/128) ≤ L by omega)
     linarith
   obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le hc

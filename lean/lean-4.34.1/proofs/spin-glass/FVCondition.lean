@@ -86,6 +86,7 @@ theorem split_gibbs {e : I → Edge L} (he : Function.Injective e)
   unfold gibbs Covariance.law Covariance.norm
   rw [hr]
 
+set_option maxHeartbeats 400000 in
 theorem condition {e : I → Edge L} (he : Function.Injective e)
     (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
     {f : Spin L × Spin L → ℝ} {c : ℝ}
@@ -136,9 +137,10 @@ theorem condition {e : I → Edge L} (he : Function.Injective e)
   rw [← integral_map ((FVExterior.measurable_erase key).prodMk
     (FVExterior.measurable_chosen key)).aemeasurable hhi.aestronglyMeasurable, hmap,
     integral_prod F hi]
-  refine (integral_mono hi.integral_prod_left (integrable_const c) ?_).trans_eq ?_
-  · exact fun w => h _ (prior_nn hp _ _ _ _) (prior_sum hp hn _ _ _ _)
-  · simp [P]
+  have hbound (w : Ω) : (∫ g, F (w, g) ∂iid ν I) ≤ c :=
+    h (prior p per β σ w) (prior_nn hp per β σ w) (prior_sum hp hn per β σ w)
+  refine (integral_mono hi.integral_prod_left (integrable_const c) hbound).trans_eq ?_
+  simp [P]
 
 end
 end FVCondition

@@ -231,7 +231,7 @@ theorem extract_path (hm : ∀ i < L, Measurable (fun ω => X ω i))
       (∀ j, j + 1 = k → N j = n) ∧
       deficit μ X s n ≤ ∑ j ∈ Finset.range k, √(2 * D (β / 4 * (N j : ℝ)^d)) := by
   induction n using Nat.strong_induction_on generalizing s with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : n = 1
     · subst n
       refine ⟨0, fun _ => 0, by simp, by simp, by simp, ?_⟩

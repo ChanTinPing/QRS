@@ -119,7 +119,7 @@ private theorem pay (ν : Measure ℝ) [IsProbabilityMeasure ν]
   have hc : (Fintype.card (Spin n) : ℝ) ≤ exp n := by
     rw [show Fintype.card (Spin n) = 2^n by simp [Spin]]
     push_cast
-    rw [← mul_one (n:ℝ), Real.exp_nat_mul]
+    rw [← mul_one (n:ℝ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith [add_one_le_exp (1:ℝ)]) _
   rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hc (exp_pos _).le)

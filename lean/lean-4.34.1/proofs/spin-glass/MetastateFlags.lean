@@ -48,7 +48,7 @@ theorem choose_radii_small (hb : TailBound ν β σ j) (k : ℕ) :
     obtain ⟨i,hi,t,_,ht⟩ := h
     exact Set.mem_iUnion.mpr ⟨(i,t),hi,by simpa using ht.le⟩
   exact (measure_mono sub).trans ((measure_iUnion_le A).trans
-    ((ENNReal.tsum_le_tsum badprob).trans hs.le))
+    ((tsum_le_tsum badprob).trans hs.le))
 abbrev Marked := State × (ℕ → Bool)
 abbrev MarkLaw := ProbabilityMeasure (Ω × Marked)
 

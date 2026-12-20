@@ -103,7 +103,7 @@ private theorem entropy (c : Spin m → Spin L) (s : Spin L) (hs : prior c s = 1
   have hc : (Fintype.card (Spin L) : ℝ) ≤ exp L := by
     rw [show Fintype.card (Spin L) = 2^L by simp [Spin]]
     push_cast
-    rw [← mul_one (L:ℝ),exp_nat_mul]
+    rw [← mul_one (L:ℝ),exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith [add_one_le_exp 1]) _
   have ht := mul_le_mul_of_nonneg_right hc (exp_pos (-(L:ℝ))).le
   rw [← exp_add,add_neg_cancel,exp_zero] at ht

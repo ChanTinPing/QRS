@@ -16,9 +16,9 @@ private theorem codeMeas : Measurable code := by
     (μ := (p : Measure Config)) (.of_compactSpace _)
   simp only [code, integral_eq_lintegral_pos_part_sub_lintegral_neg_part (h _)]
   exact ((Measure.measurable_lintegral (continuous_word w).measurable.ennreal_ofReal).comp
-    measurable_subtype_coe).ennreal_toReal.sub
+    measurable_subtypeVal).ennreal_toReal.sub
     (((Measure.measurable_lintegral (continuous_word w).measurable.neg.ennreal_ofReal).comp
-      measurable_subtype_coe).ennreal_toReal)
+      measurable_subtypeVal).ennreal_toReal)
 
 private theorem coeMeas :
     @Measurable State (Measure Config) (borel State) _ ProbabilityMeasure.toMeasure := by

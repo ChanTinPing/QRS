@@ -74,9 +74,13 @@ theorem w_total (x : Space I) : ∑ u, m.w x u = 1 :=
   Covariance.law_total m.hp (by rw [m.ht]; exact one_ne_zero) _ _
 
 theorem w_cont (u : U) : Continuous fun x => m.w x u := by
-  unfold w FiniteField.tilt Covariance.law
-  exact Continuous.div (by unfold Covariance.ray; fun_prop)
-    (by unfold Covariance.norm Covariance.ray; fun_prop) (fun x => (m.B_pos x).ne')
+  have hRay (v : U) : Continuous (fun x : Space I => Covariance.ray m.p (m.dot x) m.v v) := by
+    unfold Covariance.ray dot
+    fun_prop
+  have hB : Continuous (m.B) := by
+    change Continuous (fun x : Space I => ∑ v, Covariance.ray m.p (m.dot x) m.v v)
+    fun_prop
+  exact (hRay u).div hB (fun x => (m.B_pos x).ne')
 
 theorem w_meas (u : U) : Measurable fun x => m.w x u := (m.w_cont u).measurable
 
@@ -116,9 +120,14 @@ theorem prob (a : ℝ) (z : Pair I) (s : U × U) :
   exact div_div_div_cancel_right₀ (mul_pos (m.B_pos _) (m.B_pos _)).ne' _ _
 
 theorem prob_cont (a : ℝ) (s : U × U) : Continuous fun z => m.P a z s := by
+  have hRaw (u : U × U) : Continuous (fun z : Pair I => m.raw a z u) := by
+    unfold raw dot
+    fun_prop
+  have hTotal : Continuous (m.total a) := by
+    change Continuous (fun z : Pair I => ∑ u, m.raw a z u)
+    fun_prop
   simp_rw [m.prob]
-  exact Continuous.div (by unfold raw dot; fun_prop)
-    (by unfold total raw dot; fun_prop) (fun z => (m.total_pos a z).ne')
+  exact (hRaw s).div hTotal (fun z => (m.total_pos a z).ne')
 
 theorem free_eq (a : ℝ) (z : Pair I) :
     Covariance.free (m.w z.1) (m.w z.2) m.q a =
@@ -347,12 +356,20 @@ theorem mean_swap (a : ℝ) (z : Pair I) (f : U × U → ℝ) :
   simp_rw [m.prob_swap]
   rfl
 
-theorem K_weighted (a : ℝ) (z : Pair I) :
-    -(m.K a m.phi z + m.K a m.phi z.swap) =
-      m.v * (GaussianPairLaw.curvature m.w m.q a z - m.wt a z / 2) := by
-  have hb := Covariance.response_weighted (m.pos a z) (m.sum_one a z) m.A m.A m.v m.q m.q_dot
-  refine Eq.trans ?_ hb
-  apply congrArg Neg.neg
+private theorem phi_response_swap (a : ℝ) (z : Pair I) (i : I) :
+    m.response a m.phi i z.swap =
+      Covariance.cov (m.P a z) (fun s => m.phi s * m.A s.1 i)
+        (fun s => m.v * m.A s.2 i) := by
+  have e (s : U × U) : m.obs m.phi i s.swap = m.phi s * m.A s.1 i := by
+    unfold obs phi
+    rw [Prod.fst_swap, Prod.snd_swap, m.q_symm]
+  unfold response Covariance.cov
+  simp only [m.mean_swap, e, Prod.fst_swap]
+
+set_option maxHeartbeats 400000 in
+private theorem K_weighted_response (a : ℝ) (z : Pair I) :
+    m.K a m.phi z + m.K a m.phi z.swap =
+      Covariance.response (m.P a z) m.A m.A m.v m.phi := by
   have hd (f g : U × U → ℝ) :
       deriv (fun t => Covariance.mean (Covariance.law (m.P a z) g t) f) 0 =
         Covariance.cov (m.P a z) f g := by
@@ -361,19 +378,17 @@ theorem K_weighted (a : ℝ) (z : Pair I) :
   unfold K Covariance.response
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hd, hd]
-  congr 1
-  · unfold response Covariance.cov
-    simp only [m.mean_swap]
-    have he : (fun s : U × U => m.obs m.phi i s.swap) =
-        fun s => (1 - Covariance.overlap m.q s) * m.A s.1 i := by
-      funext s
-      unfold obs phi Covariance.overlap
-      rw [Prod.fst_swap, Prod.snd_swap, m.q_symm]
-    simp only [he]
-    have hphi (s : U × U) : m.obs m.phi i s.swap =
-        (1 - Covariance.overlap m.q s) * m.A s.1 i := congrFun he s
-    simp only [hphi, Prod.fst_swap]
+  rw [hd, hd, m.phi_response_swap]
+  rfl
+
+theorem K_weighted (a : ℝ) (z : Pair I) :
+    -(m.K a m.phi z + m.K a m.phi z.swap) =
+      m.v * (GaussianPairLaw.curvature m.w m.q a z - m.wt a z / 2) := by
+  calc
+    _ = -Covariance.response (m.P a z) m.A m.A m.v m.phi :=
+      congrArg Neg.neg (m.K_weighted_response a z)
+    _ = _ := Covariance.response_weighted (m.pos a z) (m.sum_one a z) m.A m.A m.v m.q m.q_dot
+
 
 end Model
 end

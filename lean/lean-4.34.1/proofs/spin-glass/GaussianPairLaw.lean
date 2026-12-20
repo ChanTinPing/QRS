@@ -219,7 +219,9 @@ theorem left_ae {r : ℝ} (hr : r ∈ Set.Icc (0 : ℝ) 1)
     ∀ᵐ y ∂centered 1, Integrable (fun x => f (x, y)) (conditional r y) := by
   have hs : MeasurePreserving (Prod.swap : Pair I → Pair I) (law r) (law r) :=
     ⟨measurable_swap, swap_law hr⟩
-  exact right_ae r (hs.integrable_comp_of_integrable hf)
+  have hsInt : Integrable (fun p : Pair I => f p.swap) (law r) :=
+    hs.integrable_comp_of_integrable hf
+  exact right_ae r (f := fun p : Pair I => f p.swap) hsInt
 
 /-- Common noise gives a conditional square for a single scalar statistic. -/
 theorem square {r : ℝ} (hr : r ∈ Set.Icc (0 : ℝ) 1) (f : Space I → ℝ)

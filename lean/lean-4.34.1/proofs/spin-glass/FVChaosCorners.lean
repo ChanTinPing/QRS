@@ -47,7 +47,7 @@ private theorem replace_law (i : I) :
       (Measure.infinitePi P) := by
   refine ⟨replace_meas i, Measure.eq_infinitePi P ?_⟩
   intro s t ht
-  rw [Measure.map_apply (replace_meas i) (.pi s.countable_toSet (fun k _ => ht k))]
+  rw [Measure.map_apply (replace_meas i) (.pi s.countable_toSet (fun k hk => ht k hk))]
   by_cases hi : i ∈ s
   · have h : replace i ⁻¹' ((s : Set I).pi t) =
         ((s.erase i : Finset I) : Set I).pi t ×ˢ t i := by
@@ -63,13 +63,14 @@ private theorem replace_law (i : I) :
         · subst k
           simpa [replace] using hpi
         · exact hp k ⟨hki, hk⟩
-    rw [h, Measure.prod_prod, Measure.infinitePi_pi _ (fun k _ => ht k)]
+    rw [h, Measure.prod_prod, Measure.infinitePi_pi _
+      (fun k hk => ht k (Finset.mem_of_mem_erase hk))]
     exact Finset.prod_erase_mul _ _ hi
   · have h : replace i ⁻¹' ((s : Set I).pi t) =
         ((s : Set I).pi t) ×ˢ Set.univ := by
       ext p
       simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, replace_mem hi]
-    rw [h, Measure.prod_prod, measure_univ, mul_one, Measure.infinitePi_pi _ (fun k _ => ht k)]
+    rw [h, Measure.prod_prod, measure_univ, mul_one, Measure.infinitePi_pi _ ht]
 
 end
 

@@ -51,9 +51,13 @@ theorem gibbs_total (g : Input L) : ∑ s, gibbs c g s = 1 := by
   exact div_self (total_pos c g).ne'
 
 private theorem gibbs_cont (s : Spin L) : Continuous fun g => gibbs c g s := by
-  unfold gibbs
-  exact Continuous.div (by unfold raw; fun_prop) (by unfold total raw; fun_prop)
-    (fun g => (total_pos c g).ne')
+  have hraw (u : Spin L) : Continuous (fun g => raw c g u) := by
+    unfold raw
+    fun_prop
+  have htotal : Continuous (total c) := by
+    change Continuous (fun g => ∑ u, raw c g u)
+    fun_prop
+  exact (hraw s).div htotal (fun g => (total_pos c g).ne')
 
 def corr (g : Input L) :=
   Covariance.mean (gibbs c g) (fun s => bond s (x,y))

@@ -74,12 +74,12 @@ private theorem bounded_l1 {f : ℕ → Ω → ℝ} {g : Ω → ℝ}
   have hg : eLpNorm g 1 (μ ν) < ∞ := calc
     _ = eLpNorm (f n - (f n - g)) 1 (μ ν) := by rw [sub_sub_cancel]
     _ ≤ eLpNorm (f n) 1 (μ ν) + eLpNorm (f n - g) 1 (μ ν) := eLpNorm_sub_le le_rfl
-    _ < ∞ := ENNReal.add_lt_top.mpr ⟨(memLp_one_iff_integrable.mpr (hi n)), hn⟩
+    _ < ∞ := ENNReal.add_lt_top.mpr ⟨(memLp_one_iff_integrable.mpr (hi n)).eLpNorm_lt_top, hn⟩
   obtain ⟨B, hB⟩ := ((ENNReal.tendsto_toNNReal ENNReal.zero_ne_top).comp ht').bddAbove_range
   refine ⟨B + (eLpNorm g 1 (μ ν)).toNNReal, fun m => ?_⟩
   have hm : eLpNorm (f m - g) 1 (μ ν) < ∞ :=
     (eLpNorm_sub_le le_rfl).trans_lt
-      (ENNReal.add_lt_top.mpr ⟨(memLp_one_iff_integrable.mpr (hi m)), hg⟩)
+      (ENNReal.add_lt_top.mpr ⟨(memLp_one_iff_integrable.mpr (hi m)).eLpNorm_lt_top, hg⟩)
   have hB' : eLpNorm (f m - g) 1 (μ ν) ≤ ↑B := by
     rw [← ENNReal.coe_toNNReal hm.ne]
     exact ENNReal.coe_le_coe.mpr (hB (Set.mem_range_self m))
@@ -116,7 +116,9 @@ private theorem partial_ae {X : ℕ → Ω → ℝ} {g : Ω → ℝ}
   obtain ⟨R, hR⟩ := bounded_l1 hfi ht'
   obtain ⟨ns, hns, ha⟩ :=
     (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num : (2 : ℝ≥0∞) ≠ 0) ht').exists_seq_tendsto_ae
-  filter_upwards [hmart.submartingale.ae_tendsto_limitProcess hR, ha] with ω hω hω'
+  have hfin : (⨆ n, eLpNorm (f n) 1 (μ ν)) < ∞ :=
+    (iSup_le hR).trans_lt ENNReal.coe_lt_top
+  filter_upwards [hmart.submartingale.ae_tendsto_limitProcess hfin, ha] with ω hω hω'
   have he := tendsto_nhds_unique (hω.comp hns.tendsto_atTop) hω'
   apply (tendsto_add_atTop_iff_nat 1).mp
   rw [← he]

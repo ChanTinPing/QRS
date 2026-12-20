@@ -1,5 +1,7 @@
 # Replaying the long-range spin-glass proofs
 
+[Lean 4.37.1 cold replay and kernel receipt](checks/lean-4.37.1/README.md).
+
 [Paper](../../../../papers/spin-glass/README.md) · [Theorems](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Formula index](../../../../papers/spin-glass/attachments/FORMALIZATION.md) · [Lean import](SpinGlass.lean) · [Verification records](checks/windows-2026-12-17-full/README.md)
 
 ## Run the verifier

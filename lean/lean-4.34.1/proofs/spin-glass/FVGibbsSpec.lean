@@ -47,7 +47,7 @@ def plus (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) : State :=
   ⟨Measure.sum fun x => ENNReal.ofReal (mass β σ j n ω x) • Measure.dirac (extend (left j n) x),
     ⟨by
       rw [Measure.sum_apply _ MeasurableSet.univ, tsum_fintype]
-      simp only [Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+      simp only [_root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
       rw [← ENNReal.ofReal_sum_of_nonneg (fun x _ => mass_nonneg β σ j n ω x),
         mass_total, ENNReal.ofReal_one]⟩⟩
 

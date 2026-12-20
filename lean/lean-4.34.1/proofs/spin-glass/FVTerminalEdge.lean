@@ -18,34 +18,49 @@ theorem withEdge_le {I : Type} [Fintype I] [DecidableEq I]
     (e : I) {f : (I → ℝ) → ℝ} {a : ℝ} (hf : Integrable f (iid ν I))
     (h : ∀ g, (∫ u, f (Function.update g e u) ∂ν) ≤ a) :
     (∫ g, f g ∂iid ν I) ≤ a := by
-  let A := {i : I // i = e}
-  let E := MeasurableEquiv.piEquivPiSubtypeProd (fun _ : I => ℝ) (fun i => i = e)
-  have he := (measurePreserving_piEquivPiSubtypeProd (fun _ : I => ν) (fun i => i = e)).symm
-  let ρ := iid ν A
-  let : Unique A := ⟨⟨⟨e,rfl⟩⟩, fun i => Subtype.ext i.prop⟩
-  have hu : MeasurePreserving (MeasurableEquiv.piUnique (fun _ : A => ℝ)) ρ ν := by
-    convert! measurePreserving_piUnique (fun _ : A => ν) using 1
-  have hg := he.integrable_comp_of_integrable hf
-  erw [← he.integral_comp' f, integral_prod_symm _ hg]
-  refine le_trans (integral_mono hg.integral_prod_right (integrable_const a) (fun y => ?_))
-    (by simp)
-  let g := E.symm (fun _ => 0, y)
-  have hh := h g
-  rw [← hu.integral_comp' (fun u => f (Function.update g e u))] at hh
-  refine le_trans ?_ hh
-  apply le_of_eq
-  congr 1
-  case e_μ => unfold ρ iid; congr 1; apply Subsingleton.elim
-  funext x
-  apply congrArg f
-  funext j
-  by_cases hj : j = e
-  · subst j
-    rw [Function.update_self]
-    exact congrFun (congrArg Prod.fst (E.apply_symm_apply (x,y))) ⟨e, rfl⟩
-  · rw [Function.update_of_ne hj]
-    exact (congrFun (congrArg Prod.snd (E.apply_symm_apply (x,y))) ⟨j,hj⟩).trans
-      (congrFun (congrArg Prod.snd (E.apply_symm_apply (fun _ => 0,y))) ⟨j,hj⟩).symm
+  let μ : Measure (I → ℝ) := iid ν I
+  let : IsProbabilityMeasure μ := by
+    change IsProbabilityMeasure (Measure.pi (fun _ : I => ν))
+    infer_instance
+  let T : ((I → ℝ) × ℝ) → (I → ℝ) := fun p => Function.update p.1 e p.2
+  have hT : Measurable T := measurable_update' (a := e)
+  have hmap : Measure.map T (μ.prod ν) = μ := by
+    change Measure.map T (μ.prod ν) = Measure.pi (fun _ : I => ν)
+    symm
+    refine Measure.pi_eq (μ := fun _ : I => ν) ?_
+    intro s hs
+    have rect : T ⁻¹' Set.univ.pi s =
+        ((↑(Finset.univ.erase e) : Set I).pi s) ×ˢ s e := by
+      ext p
+      simp only [Set.mem_preimage, Set.mem_univ_pi, Set.mem_prod, T]
+      rw [Set.mem_pi]
+      simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_univ, and_true]
+      constructor
+      · intro H
+        refine ⟨fun j hj => ?_, ?_⟩
+        · simpa only [Function.update_of_ne hj] using H j
+        · simpa only [Function.update_self] using H e
+      · rintro ⟨H, he⟩ j
+        by_cases hj : j = e
+        · subst j
+          simpa only [Function.update_self] using he
+        · simpa only [Function.update_of_ne hj] using H j hj
+    rw [Measure.map_apply hT (.univ_pi hs), rect, Measure.prod_prod]
+    change (Measure.pi fun _ : I => ν) ((↑(Finset.univ.erase e) : Set I).pi s) * ν (s e) = _
+    rw [Measure.pi_pi_finset]
+    exact Finset.prod_erase_mul Finset.univ (fun j : I => ν (s j)) (Finset.mem_univ e)
+  have mT : MeasurePreserving T (μ.prod ν) μ := ⟨hT,hmap⟩
+  have hfm : AEStronglyMeasurable f (Measure.map T (μ.prod ν)) := by
+    rw [hmap]
+    exact hf.aestronglyMeasurable
+  let F : (I → ℝ) × ℝ → ℝ := fun p => f (T p)
+  have hfF : Integrable F (μ.prod ν) := mT.integrable_comp_of_integrable hf
+  calc
+    (∫ g, f g ∂iid ν I) = ∫ g, f g ∂Measure.map T (μ.prod ν) := by rw [hmap]
+    _ = ∫ z, F z ∂μ.prod ν := integral_map hT.aemeasurable hfm
+    _ = ∫ g, ∫ u, f (Function.update g e u) ∂ν ∂μ := integral_prod F hfF
+    _ ≤ ∫ _g, a ∂μ := integral_mono hfF.integral_prod_left (integrable_const a) h
+    _ = a := by simp
 
 def kernel (t : ℝ) (p : ℝ × ℝ) : ℝ := 9 / (1 + t * |p.2-p.1|)
 

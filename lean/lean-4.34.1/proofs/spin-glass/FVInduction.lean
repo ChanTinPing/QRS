@@ -94,7 +94,7 @@ theorem sum_scales {L : ℕ} {T : ℝ}
     {n s : ℕ} (hn : 0 < n) (he : s+n ≤ L) (hbase : T ≤ log n) :
     deficit μ X s n + reserve σ C (log n) ≤ ε := by
   induction n using Nat.strong_induction_on generalizing s with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨hr, hsmall⟩ := hT _ hbase
     rcases le_total (2 * σ / 3 * log n) (log β) with hstop | hlarge
     · refine le_trans (add_le_add (le_trans (hend hn he) ?_) le_rfl) hsmall

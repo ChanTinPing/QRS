@@ -89,6 +89,7 @@ private theorem hybrid_new [DecidableEq I] (S : Finset I) (i : I)
   · simp [h, hybrid]
   · simp [h, hybrid]
 
+set_option maxHeartbeats 400000 in
 private theorem telescope [DecidableEq I] (hr : Shrink ν r τ K)
     (hi : Integrable id ν) (hm : (∫ x, x ∂ν) = 0) (hv : 0 < ∫ x, x^2 ∂ν)
     {H : (I → ℝ) → ℝ} (hH : Measurable H) (hB : ∀ x, |H x| ≤ 1)
@@ -116,17 +117,22 @@ private theorem telescope [DecidableEq I] (hr : Shrink ν r τ K)
       exact compare_one hr hi hm hv
         (H := fun t => H (Function.update (hybrid r τ S z) i t))
         (hH.comp (by fun_prop)) (fun _ => hB _) (hc i).1 (hc i).2 (hs _ i)
-    have hstep' := integral_mono (hR S)
-      ((hR (insert i S)).add (integrable_const (price ν r τ * b^3))) hstep
+    have hstep' : (∫ z, R S z ∂Measure.pi μ) ≤
+        (∫ z, R (insert i S) z + price ν r τ * b^3 ∂Measure.pi μ) :=
+      integral_mono (hR S)
+        ((hR (insert i S)).add (integrable_const (price ν r τ * b^3))) hstep
     have hu : (∫ z, G S z ∂Measure.pi μ) ≤
         (∫ z, G (insert i S) z ∂Measure.pi μ) + price ν r τ * b^3 := by
       rw [integral_resample μ i (hG S), integral_resample μ i (hG (insert i S))]
       change (∫ z, R S z ∂Measure.pi μ) ≤ (∫ z, R (insert i S) z ∂Measure.pi μ) + _
-      change _ ≤ (∫ z, R (insert i S) z + price ν r τ * b^3 ∂Measure.pi μ) at hstep'
       rwa [integral_add (hR _) (integrable_const _), integral_const, probReal_univ,
         one_smul] at hstep'
     rw [Finset.card_insert_of_notMem his, Nat.cast_add, Nat.cast_one]
-    exact ih.trans ((add_le_add_left hu _).trans (le_of_eq (by unfold G μ; ring)))
+    let C := price ν r τ * b^3
+    let newIntegral := ∫ z, G (insert i S) z ∂Measure.pi μ
+    have hsum : (newIntegral + C) + (S.card : ℝ) * C =
+        newIntegral + ((S.card : ℝ) + 1) * C := by ring
+    exact ih.trans ((add_le_add_left hu _).trans_eq hsum)
 
 theorem replace_all [DecidableEq I] (hr : Shrink ν r τ K)
     (hi : Integrable id ν) (hm : (∫ x, x ∂ν) = 0) (hv : 0 < ∫ x, x^2 ∂ν)

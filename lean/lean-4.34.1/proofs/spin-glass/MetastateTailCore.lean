@@ -37,7 +37,7 @@ private theorem approx_open [TopologicalSpace.MetrizableSpace X]
       constructor <;> linarith [(hg n x).1,(hg n x).2,(hg n y).1,(hg n y).2])
   let F (n : ℕ) (y : Y) := 1 - ∫ x, g n x ∂(A y : Measure X)
   have hf (n) : Continuous (F n) :=
-    continuous_const.sub ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    continuous_const.sub ((ProbabilityMeasure.continuous_integral
       (G n)).comp hA)
   have hb (n y) : 0 ≤ F n y ∧ F n y ≤ (A y : Measure X).real E := by
     have hi : Integrable (g n) (A y : Measure X) := integrable_thickenedIndicator _ _

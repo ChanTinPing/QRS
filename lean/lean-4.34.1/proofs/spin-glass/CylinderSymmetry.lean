@@ -40,7 +40,7 @@ theorem restrict_eq {A B : Set (I → ℝ)} (ha : MeasurableSet A)
         rw [Measure.map_apply hT.measurable (hm.inter ha)]
         apply measure_congr
         filter_upwards [ht] with x hx
-        exact propext (and_congr (hf x) hx)
+        exact and_congr (hf x) hx
   exact ext_of_generate_finite _ generateFrom_measurableCylinders.symm
     isPiSystem_measurableCylinders test (test _ (univ_mem_measurableCylinders _))
 

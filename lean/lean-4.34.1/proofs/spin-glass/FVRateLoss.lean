@@ -16,6 +16,7 @@ noncomputable section
 variable {ν : Measure ℝ} [IsProbabilityMeasure ν] {σ β τ C : ℝ}
   {Ω : Type*} [MeasurableSpace Ω] {κ : Measure Ω} [IsProbabilityMeasure κ]
 
+set_option maxHeartbeats 450000 in
 theorem independent {U I : Type} [Fintype U] [Fintype I]
     {p : Ω → U → ℝ} (hp : ∀ x, Measurable (fun ω => p ω x))
     (hv : ∀ᵐ ω ∂κ, (∀ x, 0 ≤ p ω x) ∧ ∑ x, p ω x ≠ 0)
@@ -52,8 +53,9 @@ theorem independent {U I : Type} [Fintype U] [Fintype I]
       exact mul_le_of_le_one_left (abs_nonneg _) ((Finset.single_le_sum
         (fun w _ => hb w) hz).trans_eq (Covariance.base_total ht ht))
     exact (norm_integral_le_of_norm_le_const (ae_of_all _ hh)).trans (by simp)
-  exact (integral_mono_ae hi (integrable_const b) (hv.mono fun ω hω =>
-    h _ hω.1 hω.2)).trans_eq (by simp)
+  have hle : ∀ᵐ ω ∂κ, (∫ g, F (ω, g) ∂Measure.pi (fun _ : I => ν)) ≤ b :=
+    hv.mono fun ω hω => h (p ω) hω.1 hω.2
+  exact (integral_mono_ae hi (integrable_const b) hle).trans_eq (by simp)
 
 /-- The crossing distances can be any real numbers in [r,R]. For
 instance one sign array may be identically one for a fixed exterior.

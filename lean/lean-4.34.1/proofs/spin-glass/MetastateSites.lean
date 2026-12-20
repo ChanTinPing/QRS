@@ -119,7 +119,7 @@ theorem statistics (hi : Integrable id ν) (hm : (∫ x, x ∂ν) = 0)
   have he : conditional ρ ω {p | code p [i] ≠ 0} = a := by
     refine Eq.trans (measure_congr ?_) hm
     filter_upwards [hp] with p h
-    exact propext (h i)
+    exact h i
   exact ⟨he,fun hy => halves i he (hr hy)⟩
 
 /-- A low-temperature entry point with a deterministic exhaustion and

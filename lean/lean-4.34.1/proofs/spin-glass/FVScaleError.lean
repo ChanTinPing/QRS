@@ -42,7 +42,7 @@ theorem cubic (hs : 1/2 < σ) (hu : σ < 1) (ht : 0 ≤ t)
     (hlarge : y ≤ 2 * σ / 3 * t) :
     size σ y t ^ 2 * top σ y t ^ 3 ≤ exp (-(gap σ*t)) := by
   unfold size top
-  rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add, exp_le_exp]
+  rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, exp_le_exp]
   push_cast
   have hd := gap_pos hu
   have hd' : 6 * gap σ ≤ σ / 3 := by unfold gap; linarith

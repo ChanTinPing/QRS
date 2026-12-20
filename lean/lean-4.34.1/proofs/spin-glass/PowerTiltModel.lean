@@ -81,9 +81,14 @@ private theorem prob_total (x : Space I) : ∑ s, prob m a x s = 1 := by
   rw [← Finset.sum_div]
   exact div_self (total_pos m a x).ne'
 
-private theorem prob_cont (s : U × U) : Continuous fun x => prob m a x s :=
-  Continuous.div (by unfold raw Model.dot; fun_prop) (by unfold total raw Model.dot; fun_prop)
-    (fun x => (total_pos m a x).ne')
+private theorem prob_cont (s : U × U) : Continuous fun x => prob m a x s := by
+  have hRaw (u : U × U) : Continuous (fun x : Space I => raw m a x u) := by
+    unfold raw Model.dot
+    fun_prop
+  have hTotal : Continuous (total m a) := by
+    change Continuous (fun x : Space I => ∑ u, raw m a x u)
+    fun_prop
+  exact (hRaw s).div hTotal (fun x => (total_pos m a x).ne')
 
 private def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
 

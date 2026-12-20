@@ -82,7 +82,7 @@ theorem choose_radii (hb : TailBound ν β σ j) :
     obtain ⟨i,hi,t,_,ht⟩ := h
     exact Set.mem_iUnion.mpr ⟨(i,t),hi,by simpa using ht.le⟩
   have h := (measure_mono sub).trans ((measure_iUnion_le A).trans
-    ((ENNReal.tsum_le_tsum badprob).trans hs.le))
+    ((tsum_le_tsum badprob).trans hs.le))
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq
     (ENNReal.toReal_ofReal (by norm_num))
 

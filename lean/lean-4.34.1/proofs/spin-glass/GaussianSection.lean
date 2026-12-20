@@ -45,7 +45,7 @@ private theorem replace_law (i : I) :
       (Measure.infinitePi P) := by
   refine ⟨replace_meas i, Measure.eq_infinitePi P ?_⟩
   intro s t ht
-  rw [Measure.map_apply (replace_meas i) (.pi s.countable_toSet (fun k _ => ht k))]
+  rw [Measure.map_apply (replace_meas i) (.pi s.countable_toSet (fun k hk => ht k hk))]
   by_cases hi : i ∈ s
   · have h : replace i ⁻¹' ((s : Set I).pi t) =
         ((s.erase i : Finset I) : Set I).pi t ×ˢ t i := by
@@ -61,13 +61,14 @@ private theorem replace_law (i : I) :
         · subst k
           simpa [replace] using hpi
         · exact hp k ⟨hki, hk⟩
-    rw [h, Measure.prod_prod, Measure.infinitePi_pi _ (fun k _ => ht k)]
+    rw [h, Measure.prod_prod, Measure.infinitePi_pi _
+      (fun k hk => ht k (Finset.mem_of_mem_erase hk))]
     exact Finset.prod_erase_mul _ _ hi
   · have h : replace i ⁻¹' ((s : Set I).pi t) =
         ((s : Set I).pi t) ×ˢ Set.univ := by
       ext p
       simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, replace_mem hi]
-    rw [h, Measure.prod_prod, measure_univ, mul_one, Measure.infinitePi_pi _ (fun k _ => ht k)]
+    rw [h, Measure.prod_prod, measure_univ, mul_one, Measure.infinitePi_pi _ ht]
 
 /-- Filling a coordinate if its section contains two distinct values. -/
 def FullSections (E : Set (I → ℝ)) : Prop :=
@@ -103,15 +104,17 @@ private theorem resample (i : I) {B : Set (I → ℝ)} (hm : MeasurableSet B) :
 
 private theorem cylinder (ha : ∀ (i : I) (a : ℝ), P i {a} = 0)
     (hm : MeasurableSet E) (hs : FullSections E) (s : Finset I)
-    (t : I → Set ℝ) (ht : ∀ i, MeasurableSet (t i)) :
+    (t : I → Set ℝ) (ht : ∀ i ∈ s, MeasurableSet (t i)) :
     Measure.infinitePi P (((s : Set I).pi t) ∩ E) =
       Measure.infinitePi P E * ∏ i ∈ s, P i (t i) := by
   induction s using Finset.induction_on with
   | empty => simp
   | @insert i s hi ih =>
-    have h₁ := MeasurableSet.pi (insert i s).countable_toSet (fun j _ => ht j)
-    have h₂ := MeasurableSet.pi s.countable_toSet (fun j _ => ht j)
-    rw [Finset.prod_insert hi, mul_comm (P i _), ← mul_assoc, ← ih,
+    have ht' : ∀ j ∈ s, MeasurableSet (t j) := fun j hj =>
+      ht j (Finset.mem_insert_of_mem hj)
+    have h₁ := MeasurableSet.pi (insert i s).countable_toSet (fun j hj => ht j hj)
+    have h₂ := MeasurableSet.pi s.countable_toSet (fun j hj => ht' j hj)
+    rw [Finset.prod_insert hi, mul_comm (P i _), ← mul_assoc, ← ih ht',
       resample P i (h₁.inter hm), resample P i (h₂.inter hm),
       ← lintegral_mul_const' _ _ (measure_ne_top _ _)]
     refine lintegral_congr fun x => ?_
@@ -144,11 +147,11 @@ theorem product_zero_one (ha : ∀ (i : I) (a : ℝ), P i {a} = 0)
   have he : (Measure.infinitePi P E)⁻¹ • (Measure.infinitePi P).restrict E =
       Measure.infinitePi P := by
     refine Measure.eq_infinitePi P fun s t ht => ?_
-    rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply
-      (.pi s.countable_toSet (fun i _ => ht i)), cylinder P ha hm hs s t ht,
+    rw [_root_.smul_apply, smul_eq_mul, Measure.restrict_apply
+      (.pi s.countable_toSet (fun i hi => ht i hi)), cylinder P ha hm hs s t ht,
       ENNReal.inv_mul_cancel_left h (measure_ne_top _ _)]
   have ht := congrArg (fun ν : Measure (I → ℝ) => ν E) he
-  rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply hm, Set.inter_self,
+  rw [_root_.smul_apply, smul_eq_mul, Measure.restrict_apply hm, Set.inter_self,
     ENNReal.inv_mul_cancel h (measure_ne_top _ _)] at ht
   exact ht.symm
 

@@ -50,7 +50,7 @@ theorem mgf (x : Spin L) (t : ℝ) :
   rw [← Fintype.prod_sum F]
   refine (Finset.prod_le_prod₀ (fun _ _ => Finset.sum_nonneg fun _ _ => (exp_pos _).le)
     (fun i _ => mgf_entry (x i) t)).trans ?_
-  rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,exp_nat_mul]
+  rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,exp_natCast_mul]
 
 def cost (x y : Spin L) : ℝ :=
   exp ((1/4)*raw y x) + exp ((-1/4)*raw y x)
@@ -80,7 +80,7 @@ private theorem extend (hL : 128 ≤ L) (hm : 128*m ≤ L) (S : Finset (Spin m))
       linarith
     refine lt_of_le_of_lt (pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2)
       (show 2 ≤ exp 1 by linarith [add_one_le_exp 1]) (m+1)) ?_
-    rw [← exp_nat_mul,exp_lt_exp]
+    rw [← exp_natCast_mul,exp_lt_exp]
     push_cast
     linarith
   by_contra! h

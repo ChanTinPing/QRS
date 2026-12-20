@@ -87,7 +87,9 @@ python3 proofs/verify.py spin-glass --plan-only
 python3 proofs/verify.py spin-glass -j 2
 ```
 
-The [recorded runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
+The [Lean 4.37.1 cold replay](lean/lean-4.34.1/proofs/spin-glass/checks/lean-4.37.1/README.md) compiled all 211 modules, audited all 186 named endpoints, and matched 3,708 local declarations in the kernel.
+
+The [historical Windows runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
 
 <a id="triangle-removal-lean-419"></a>
 

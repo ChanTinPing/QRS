@@ -112,7 +112,7 @@ theorem path (H : ∀ f : Replicas n → ℝ, (∫ w, f w ∂ν) = expect β σ 
       deficit ν site s (size k) ≤ ∑ j ∈ Finset.range m,
         √(2 * Scales.D (2*β/4 * (N j:ℝ)^d)) := by
   induction k using Nat.strong_induction_on generalizing s with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : k = 0
     · subst k
       refine ⟨0,fun _ => 0,by simp,by simp,by simp,?_⟩

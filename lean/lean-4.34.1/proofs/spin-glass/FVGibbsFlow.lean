@@ -40,10 +40,11 @@ private def rate (β σ : ℝ) (ω : Ω) (i : ℤ) (r : ℕ) (s : Config) :=
 
 private theorem rate_cont (β σ : ℝ) (ω : Ω) (i : ℤ) (r : ℕ) :
     Continuous (rate β σ ω i r) := by
-  unfold rate logistic
-  exact continuous_const.div (continuous_const.add
-    (((continuous_const.mul (continuous_spin i)).mul (continuous_trunc β σ ω i r)).rexp))
-    (fun _ => by positivity)
+  have hc : Continuous (fun s : Config => exp (2 * spin s i * trunc β σ ω i r s)) :=
+    ((continuous_const.mul (continuous_spin i)).mul (continuous_trunc β σ ω i r)).rexp
+  have hn (s : Config) : 1 + exp (2 * spin s i * trunc β σ ω i r s) ≠ 0 :=
+    (add_pos zero_lt_one (exp_pos _)).ne'
+  exact continuous_const.div (continuous_const.add hc) hn
 
 private theorem rate_approx {s : Config} {i : ℤ} {r : ℕ} {ε : ℝ}
     (h : s ∉ bad β σ ω i r ε) :

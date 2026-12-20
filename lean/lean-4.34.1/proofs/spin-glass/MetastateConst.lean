@@ -65,9 +65,9 @@ theorem ae_constant (hf : Measurable f) (hb : ∀ ω, f ω ≤ 1)
     isPiSystem_measurableCylinders ?_ ?_
   · intro A hA
     rw [withDensity_apply _ (MeasurableSet.of_mem_measurableCylinders hA),
-      Measure.smul_apply, smul_eq_mul]
+      _root_.smul_apply, smul_eq_mul]
     exact factorization hf h hA
-  · rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, Measure.smul_apply,
+  · rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, _root_.smul_apply,
       smul_eq_mul, measure_univ, mul_one]
 
 end
