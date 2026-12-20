@@ -113,7 +113,7 @@ private theorem cross_bound (a : Nat) (xs : List Nat) :
     by_cases hx : x = 0
     · simpa [firstSum, squareSum, positiveCount, hx] using ih
     · have hh := two_mul_le_add_sq x a
-      simp only [firstSum, squareSum, positiveCount, if_neg hx,
+      simp only [firstSum, squareSum, positiveCount, ite_eq_right hx,
         Nat.add_mul, Nat.one_mul]
       omega
 
@@ -129,7 +129,7 @@ theorem second_moment (xs : List Nat) :
     · simpa [firstSum, squareSum, positiveCount, hx] using ih
     · have hh := cross_bound x xs
       have hcomm : x * firstSum xs = firstSum xs * x := Nat.mul_comm _ _
-      simp only [firstSum, squareSum, positiveCount, if_neg hx,
+      simp only [firstSum, squareSum, positiveCount, ite_eq_right hx,
         Nat.add_mul, Nat.mul_add, Nat.one_mul]
       omega
 
@@ -161,10 +161,10 @@ private theorem countP_or_of_disjoint {V : Type} (xs : List V) (f g : V → Bool
     cases hf : f x <;> cases hg : g x
     · simpa [List.countP_cons, hf, hg] using ih
     · simp only [List.countP_cons, hf, hg, Bool.false_or, Bool.false_eq_true,
-        if_false, if_true, Nat.add_zero]
+        ite_false, ite_true, Nat.add_zero]
       omega
     · simp only [List.countP_cons, hf, hg, Bool.true_or, Bool.false_eq_true,
-        if_false, if_true, Nat.add_zero]
+        ite_false, ite_true, Nat.add_zero]
       omega
     · exact (h x hf hg).elim
 
@@ -177,7 +177,7 @@ private theorem countP_orientedPairs {V : Type} (xs ys : List V) (f g : V → Bo
     simp only [orientedPairs, List.flatMap_cons, List.countP_append, List.countP_map,
       Function.comp_def] at ih ⊢
     rw [ih, List.countP_cons]
-    cases h : f x <;> simp [h, Nat.add_mul, Nat.add_comm]
+    cases h : f x <;> simp [Nat.add_mul, Nat.add_comm]
 
 /-- If the two first-book role lists have no repetition and are disjoint,
 the left side counts distinct unordered common spokes; orientation
@@ -395,8 +395,8 @@ theorem chooseOverlap_length {V : Type} (p : V → Bool) (xs : List V) (i j : Na
   | nil => cases i <;> cases j <;> simp [chooseOverlap, chooseCount]
   | cons x xs ih =>
     cases h : p x
-    · cases j <;> simp [chooseOverlap, h, ih, List.countP_cons, chooseCount, Nat.mul_add]
-    · cases i <;> simp [chooseOverlap, h, ih, List.countP_cons, chooseCount, Nat.add_mul]
+    · cases j <;> simp [chooseOverlap, h, ih, chooseCount, Nat.mul_add]
+    · cases i <;> simp [chooseOverlap, h, ih, chooseCount, Nat.add_mul]
 
 theorem mem_chooseOverlap {V : Type} (p : V → Bool) (xs ys : List V) (i j : Nat) :
     ys ∈ chooseOverlap p xs i j ↔
@@ -415,42 +415,42 @@ theorem mem_chooseOverlap {V : Type} (p : V → Bool) (xs ys : List V) (i j : Na
         · cases j with
           | zero => simp [h] at hm
           | succ j =>
-            simp only [h, Bool.false_eq_true, if_false, List.mem_map] at hm
+            simp only [h, Bool.false_eq_true, ite_false, List.mem_map] at hm
             obtain ⟨tail, ht, rfl⟩ := hm
             obtain ⟨hs, h₁, h₂⟩ := (ih _ _ _).mp ht
-            refine ⟨hs.cons₂ x, ?_, ?_⟩
-            · simp [List.countP_cons, h, h₁]
-            · simp [List.countP_cons, h, h₂]
+            refine ⟨hs.cons_cons x, ?_, ?_⟩
+            · simp [h, h₁]
+            · simp [h, h₂]
         · cases i with
           | zero => simp [h] at hm
           | succ i =>
-            simp only [h, if_true, List.mem_map] at hm
+            simp only [h, ite_true, List.mem_map] at hm
             obtain ⟨tail, ht, rfl⟩ := hm
             obtain ⟨hs, h₁, h₂⟩ := (ih _ _ _).mp ht
-            refine ⟨hs.cons₂ x, ?_, ?_⟩
-            · simp [List.countP_cons, h, h₁]
-            · simp [List.countP_cons, h, h₂]
+            refine ⟨hs.cons_cons x, ?_, ?_⟩
+            · simp [h, h₁]
+            · simp [h, h₂]
     · rintro ⟨hs, h₁, h₂⟩
       simp only [chooseOverlap, List.mem_append]
       rcases List.sublist_cons_iff.mp hs with hskip | ⟨tail, rfl, htail⟩
       · exact Or.inl ((ih _ _ _).mpr ⟨hskip, h₁, h₂⟩)
       · right
         cases h : p x
-        · simp only [List.countP_cons, h, Bool.false_eq_true, if_false, Nat.add_zero,
-            Bool.not_false, if_true] at h₁ h₂
+        · simp only [List.countP_cons, h, Bool.false_eq_true, ite_false, Nat.add_zero,
+            Bool.not_false, ite_true] at h₁ h₂
           cases j with
           | zero => omega
           | succ j =>
             have ht : tail.countP (fun x => !p x) = j := by omega
-            simp only [h, Bool.false_eq_true, if_false, List.mem_map]
+            simp only [Bool.false_eq_true, ite_false, List.mem_map]
             exact ⟨tail, (ih _ _ _).mpr ⟨htail, h₁, ht⟩, rfl⟩
-        · simp only [List.countP_cons, h, if_true, Bool.not_true, Bool.false_eq_true,
-            if_false, Nat.add_zero] at h₁ h₂
+        · simp only [List.countP_cons, h, ite_true, Bool.not_true, Bool.false_eq_true,
+            ite_false, Nat.add_zero] at h₁ h₂
           cases i with
           | zero => omega
           | succ i =>
             have ht : tail.countP p = i := by omega
-            simp only [h, if_true, List.mem_map]
+            simp only [ite_true, List.mem_map]
             exact ⟨tail, (ih _ _ _).mpr ⟨htail, ht, h₂⟩, rfl⟩
 
 end JSP960.Codegree
@@ -495,7 +495,7 @@ private theorem countP_partition {V : Type} (p : V → Bool) (xs : List V) :
   | nil => simp
   | cons x xs ih =>
     cases h : p x <;> simp only [List.countP_cons, h, Bool.false_eq_true, Bool.not_false,
-      Bool.not_true, if_false, if_true, List.length_cons] <;> omega
+      Bool.not_true, ite_false, ite_true, List.length_cons] <;> omega
 
 private theorem filter_mem_eq_of_sublist {V : Type} [DecidableEq V] (old univ : List V)
     (h : old.Sublist univ) (hn : univ.Nodup) :
@@ -514,7 +514,7 @@ private theorem filter_mem_eq_of_sublist {V : Type} [DecidableEq V] (old univ : 
           intro y hy
           have hne : y ≠ x := fun e => hx (e ▸ hy)
           simp [List.mem_cons, hne])
-      rw [List.filter_cons, if_pos (decide_eq_true (List.mem_cons_self)), hFilt, ih tail ht hxs]
+      rw [List.filter_cons, ite_eq_left (decide_eq_true (List.mem_cons_self)), hFilt, ih tail ht hxs]
 
 /-- The same-anchor numerator with the old tip set specified by a canonical
 sublist. The selected lists are duplicate-free as a family, and their exact

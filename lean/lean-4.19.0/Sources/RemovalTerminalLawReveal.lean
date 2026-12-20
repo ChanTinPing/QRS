@@ -134,7 +134,7 @@ theorem unread_given_adaptive_transcript {Y : Type*}
       (Measure.pi (fun _ : {i : I // ¬read i} => μ)) B := by
   have h := unread_given_read_cell μ read _ B hA hB hpos
   convert h using 3 <;> ext x <;>
-    simp only [Set.mem_setOf_eq, runReader_local_cell query obs k tr read hread x]
+    simp only [Set.mem_ofPred_eq, runReader_local_cell query obs k tr read hread x]
 
 
 section Prefix
@@ -145,7 +145,7 @@ noncomputable def lateClock (s : ℝ) : Measure ℝ :=
   (μ (Ioi s))⁻¹ • μ.restrict (Ioi s)
 
 theorem lateClock_univ (s : ℝ) (hpos : μ (Ioi s) ≠ 0) : lateClock μ s Set.univ = 1 := by
-  rw [lateClock, Measure.smul_apply, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
+  rw [lateClock, smul_apply, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
     smul_eq_mul, ENNReal.inv_mul_cancel hpos (measure_ne_top _ _)]
 
 /-- Normalizing the all-unopened event gives the product of the normalized
@@ -155,13 +155,13 @@ theorem late_product (s : ℝ) (hpos : μ (Ioi s) ≠ 0) :
       (clockMeasure μ).restrict (Set.univ.pi (fun _ : I => Ioi s)) =
         Measure.pi (fun _ : I => lateClock μ s) := by
   classical
-  letI : IsProbabilityMeasure (lateClock μ s) := ⟨lateClock_univ μ s hpos⟩
+  let : IsProbabilityMeasure (lateClock μ s) := ⟨lateClock_univ μ s hpos⟩
   symm
   apply Measure.pi_eq
   intro T hT
-  rw [Measure.smul_apply, Measure.restrict_apply (MeasurableSet.univ_pi hT),
+  rw [smul_apply, Measure.restrict_apply (MeasurableSet.univ_pi hT),
     ← Set.pi_inter_distrib]
-  simp only [clockMeasure, Measure.pi_pi, lateClock, Measure.smul_apply,
+  simp only [clockMeasure, Measure.pi_pi, lateClock, smul_apply,
     Measure.restrict_apply (hT _), smul_eq_mul]
   -- Rewrite the product of denominators and numerators separately.
   rw [ENNReal.prod_inv_distrib (fun _ _ _ _ _ => Or.inl hpos), ← Finset.prod_mul_distrib]
@@ -188,8 +188,8 @@ theorem unread_given_time_prefix (s : ℝ) (hpos : μ (Ioi s) ≠ 0)
       read_unread_factor μ read A late hA hlate]
   have hprod := congrArg (fun (ν : Measure ({i : I // ¬read i} → ℝ)) => ν B)
     (late_product (I := {i : I // ¬read i}) μ s hpos)
-  dsimp only at hprod
-  rw [Measure.smul_apply, Measure.restrict_apply hB, smul_eq_mul] at hprod
+
+  rw [smul_apply, Measure.restrict_apply hB, smul_eq_mul] at hprod
   rw [← hprod]
   change (_ * clockMeasure μ (B ∩ late)) / (_ * clockMeasure μ late) =
     (clockMeasure μ late)⁻¹ * clockMeasure μ (B ∩ late)
@@ -234,7 +234,7 @@ theorem measurable_runReader_cell (query : List (I × Y) → Option I)
           ⋃ y : Y, {ω : Ω | obs i (clock ω i) = y} ∩
             {ω : Ω | runReader query obs (clock ω) k ((i,y) :: tr) = final} := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, runReader, hq]
+        simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, runReader, hq]
         constructor
         · intro h
           exact ⟨_, rfl, h⟩
@@ -298,7 +298,7 @@ theorem unread_given_thin_transcript (s : ℝ) (hpos : μ (Ioi s) ≠ 0)
       · exact iff_of_true hi (hl ⟨i, hi⟩)
       · exact iff_of_false hi (not_le_of_gt (hh ⟨i, hi⟩))
   convert h using 3 <;> ext x <;>
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, he, openedTranscriptCell, Set.mem_pi,
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, he, openedTranscriptCell, Set.mem_pi,
       Set.mem_univ, forall_true_left, Set.mem_Iic, Set.mem_Ioi,
       ← runReader_local_cell query obs k tr read hread x] <;> tauto
 

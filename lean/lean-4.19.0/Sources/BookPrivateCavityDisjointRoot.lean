@@ -82,6 +82,7 @@ noncomputable def eagerDisjointEquiv (hw : ∀ a ∈ os.toFinset, Eligible g a)
     (eagerDisjointEquiv hw c hc p).1 = (c,p.2.1) := rfl
 
 
+set_option maxHeartbeats 500000 in
 theorem physical_eager_probability_of_disjoint [Fintype Root]
     (hw : ∀ a ∈ os.toFinset, Eligible g a) (n : ℕ) :
     ∀ (c : Call Root g os L), DisjointFocus hw c →
@@ -141,7 +142,15 @@ theorem physical_eager_probability_of_disjoint [Fintype Root]
       rw [ih d (by intro e f he hf hn; exact hostPrivateOffers_disjoint hw d (eager_child_supported c a) he hf hn) hcapNext x hx'] at hh
       calc
         _ = physicalTapePass hw d n x := by
-          convert hh using 3
+          rw [← hh]
+          let S := {q : Address Root g os L // q ≠ (c,a)}
+          have hpi (i j : Fintype S) :
+              @Measure.pi S (fun _ => ℝ) i _ (fun _ => clockMeasure) =
+                @Measure.pi S (fun _ => ℝ) j _ (fun _ => clockMeasure) := by
+            cases Subsingleton.elim i j
+            rfl
+          refine congrArg (fun μ : Measure (S → ℝ) => μ {rest | childPass (c,a) n x rest}) ?_
+          apply hpi
         _ = _ := by
           unfold physicalTapePass
           rw [hfocus, hp, Finset.prod_insert (by simpa using hne), Finset.prod_singleton]
@@ -149,17 +158,24 @@ theorem physical_eager_probability_of_disjoint [Fintype Root]
 
   
     have heq := Fintype.prod_equiv (eagerDisjointEquiv hw c hc).symm A B h
-    convert heq using 1
+    refine Eq.trans ?_ heq
     apply Finset.prod_congr
     · ext o; simp only [Finset.mem_univ]
     · intro o _
       unfold A
-      congr 1
+      refine congrArg (fun y : ℝ≥0∞ => 1 - y) ?_
       apply lintegral_congr
       intro x
-      congr 1
-      congr 1
-      exact Subsingleton.elim _ _
+      let S := {q : Address Root g os L // q ≠ o.1}
+      have hpi (i j : Fintype S) :
+          @Measure.pi S (fun _ => ℝ) i _ (fun _ => clockMeasure) =
+            @Measure.pi S (fun _ => ℝ) j _ (fun _ => clockMeasure) := by
+        cases Subsingleton.elim i j
+        rfl
+      refine congrArg (fun μ : Measure (S → ℝ) => μ {rest | childPass o.1 n x rest}) ?_
+      apply hpi
+
+
 
 
 theorem physical_disjoint_pair_exact [Fintype Root]

@@ -20,7 +20,7 @@ theorem ladderForwardCandidates_some (s : LadderState) {N : ℕ}
       bflHostNeighbors g (f (Fin.last s.last)) ∩ bflHostNeighbors g (f ⟨x,by omega⟩) := by
   classical
   ext y
-  have h : x < s.last+1 := by omega
+  have h : x ≤ s.last := hx.le
   simp [ladderForwardCandidates,bflHostNeighbors,bflVertex,Fin.last,h]
 
 structure BFLForwardHostBounds {N : ℕ} (g : Graph) (dLo dHi cLo cHi : ℕ) : Prop where

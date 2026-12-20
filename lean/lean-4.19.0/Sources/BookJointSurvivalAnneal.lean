@@ -68,7 +68,7 @@ theorem anneal_with_prefix_support {H : Type*} {W : H → Type*}
         · have h := hSupport h hh w hw he
           simp [hp] at h
       simp [hb,bit]
-    simp [hp,bit,hZero]
+    simp [bit,hZero]
   · simpa [hp,bit] using hCond h hh hp
 
 /-- In particular the raw-depth branch carries the full bare-seed

@@ -55,8 +55,9 @@ theorem eventually_sharedBFL_aux_before_strips
        show -(1/2:ℝ)+1/(M:ℝ)=1/(M:ℝ)-1/2 by ring,mul_div_assoc] using hRows e he)
   have hQevt : trackingHit T ∅ stop (sharedBFLQBad N M γ a) H s≤x^(-(q+1)) := by
     unfold sharedBFLQBad
-    simpa only [sharedBFLH,sharedBFLD,sharedBFLζ,sharedBFLp,bflNoiseDensity,bflNoiseZeta,
-      show -(1/2:ℝ)+1/(M:ℝ)=1/(M:ℝ)-1/2 by ring,mul_div_assoc] using hQstep
+    simp only [sharedBFLH,sharedBFLD,sharedBFLζ,sharedBFLp,bflNoiseDensity,bflNoiseZeta,
+      show -(1/2:ℝ)+1/(M:ℝ)=1/(M:ℝ)-1/2 by ring,mul_div_assoc] at hQstep ⊢
+    exact hQstep
   have hOevt := hON good (x^(-γ')) (Real.rpow_nonneg hx.le _) le_rfl (by
     intro i G hG
     obtain ⟨hNo,hMass,hNon,hLabel,hRows⟩ := sharedBFL_state_live hN hM hMcut hG

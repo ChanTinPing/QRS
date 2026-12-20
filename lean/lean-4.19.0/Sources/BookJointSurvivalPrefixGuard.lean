@@ -23,28 +23,28 @@ theorem guardedSeedSurvival_eq_prefixValue (T : Finset Offer) (good : ℕ → Gr
     by_cases hg : good i g
     · by_cases hF : F ⊆ g.toFinset
       · have h : good i g ∧ ∀ e ∈ F, e ∈ g := ⟨hg,fun e he => List.mem_toFinset.mp (hF he)⟩
-        rw [guardedSeedSurvival,if_pos h]
+        rw [guardedSeedSurvival,ite_eq_left h]
         simp [prefixValue,guardedQueryMass,hg,hF,bit]
       · have h' : ¬∀ e ∈ F, e ∈ g := fun h => hF (fun e he => List.mem_toFinset.mpr (h e he))
-        rw [guardedSeedSurvival,if_neg (fun h => h' h.2)]
+        rw [guardedSeedSurvival,ite_eq_right (fun h => h' h.2)]
         simp [prefixValue,guardedQueryMass,hg,hF,bit]
     · simp [guardedSeedSurvival,prefixValue,guardedQueryMass,hg]
   | succ s ih =>
     by_cases hg : good i g
     · by_cases hF : ∀ e ∈ F, e ∈ g
-      · rw [guardedSeedSurvival,if_pos (And.intro hg hF)]
+      · rw [guardedSeedSurvival,ite_eq_left (And.intro hg hF)]
         simp only [guardedQueryMass,prefixValue,hg,
-          Finset.not_mem_empty,false_implies,implies_true,and_true,if_true]
+          Finset.notMem_empty,false_implies,implies_true,and_true,ite_true]
         apply congrArg (fun x : ℝ => x/((liveProposals T g).card:ℝ))
         exact Finset.sum_congr rfl (fun t _ => ih (i+1) (removeOffer g t))
-      · rw [guardedSeedSurvival,if_neg (fun h => hF h.2)]
+      · rw [guardedSeedSurvival,ite_eq_right (fun h => hF h.2)]
         have hV : ∀ u, prefixValue T good (fun H => bit (decide (F ⊆ H.toFinset)))
             s (i+1) (removeOffer g u) = 0 := by
           intro u
           rw [← ih]
           apply guardedSeedSurvival_failed
           exact fun h => hF (fun e he => mem_of_mem_remove (h.2 e he))
-        simp only [prefixValue,guardedQueryMass,hg,Finset.not_mem_empty,false_implies,implies_true,if_true]
+        simp only [prefixValue,guardedQueryMass,hg,Finset.notMem_empty,false_implies,implies_true]
         change 0 = (∑ u ∈ liveProposals T g,prefixValue T good _ s (i+1) (removeOffer g u)) /
           ((liveProposals T g).card:ℝ)
         simp [hV]

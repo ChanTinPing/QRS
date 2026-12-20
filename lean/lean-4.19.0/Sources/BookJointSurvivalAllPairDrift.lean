@@ -14,7 +14,7 @@ theorem ordinary_empty_incidence_eq_wedges (T : Finset Offer) (g : Graph) (e : E
     ordinaryIncidence (ordinaryChoices T g ∅) e = (trackingWedges T g e).card := by
   apply congrArg Finset.card
   ext t
-  simp [ordinaryIncidence,ordinaryChoices,trackingWedges,touches,Finset.mem_filter,and_assoc]
+  simp [ordinaryChoices,trackingWedges,touches,Finset.mem_filter,and_assoc]
 
 set_option maxHeartbeats 900000 in
 theorem allPair_drift_from_live_corridor (T : Finset Offer) (g : Graph) (e : Edge)
@@ -119,7 +119,7 @@ theorem allPair_budget_from_live_corridor_numeric {C D δ m p pp N d : ℝ}
         _ ≤ (24*δ+6/D)*C/m+9*C/m^2 := by
           have h9 : 0 ≤ 9*C/m^2 := by positivity
           simp only [abs_neg,abs_of_nonneg h9]
-          exact add_le_add_right h _
+          exact add_le_add_left h _
         _ = _ := by ring
     have hPP := pow_le_pow_left₀ (show 0 ≤ p/2 by positivity) hpp 2
     calc

@@ -48,7 +48,7 @@ theorem raw_product_envelope_at {x N L A C ε θ : ℝ} {r s : ℕ}
       _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hx (mul_le_mul_of_nonneg_left hr hε)
   have hS : (1/2:ℝ)^s ≤ Real.exp (-Real.log 2 * x^θ) := by
     rw [show (1/2:ℝ) = Real.exp (-Real.log 2) by rw [Real.exp_neg,Real.exp_log (by norm_num),one_div],
-      ← Real.exp_nat_mul]
+      ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     rw [mul_comm (s:ℝ)]
     exact mul_le_mul_of_nonpos_left hs (by linarith)

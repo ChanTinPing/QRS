@@ -29,7 +29,7 @@ theorem ResourceForest.step_route_reverse {A : Type*} (T : ResourceForest A) {a 
   induction h with
   | refl => exact .refl
   | tail y he ih =>
-    exact ih.head ⟨he.2.1,he.1,Finset.not_mem_empty _,Finset.not_mem_empty _,he.2.2⟩
+    exact ih.head ⟨he.2.1,he.1,Finset.notMem_empty _,Finset.notMem_empty _,he.2.2⟩
 
 theorem ResourceForest.is_outsideRoot_of_root {A : Type*} (T : ResourceForest A) {r : A}
     (hr : r ∈ roots T.nodes T.parent) : T.outsideRoot ∅ r := by
@@ -37,9 +37,9 @@ theorem ResourceForest.is_outsideRoot_of_root {A : Type*} (T : ResourceForest A)
   have h : r ∈ T.nodes ∧ T.parent r = none := by
     simp only [roots,Finset.mem_filter] at hr
     exact hr
-  refine ⟨h.1,Finset.not_mem_empty _,?_⟩
+  refine ⟨h.1,Finset.notMem_empty _,?_⟩
   intro y hy
-  exact Option.noConfusion (h.2.symm.trans hy.2.2.2.2)
+  exact (by simp : (none : Option A) ≠ some y) (h.2.symm.trans hy.2.2.2.2)
 
 theorem ResourceForest.root_ancestry_unique {A : Type*} (T : ResourceForest A)
     {r q x : A} (hr : r ∈ roots T.nodes T.parent) (hq : q ∈ roots T.nodes T.parent)
@@ -107,7 +107,7 @@ theorem ResourceForest.pathComponent_pairwise {A : Type*} (T : ResourceForest A)
   have hTot : ∀ a b : A, (decide (T.depth a ≤ T.depth b) || decide (T.depth b ≤ T.depth a)) = true := by
     simp only [Bool.or_eq_true,decide_eq_true_eq]
     exact fun _ _ => le_total ..
-  simpa only [decide_eq_true_eq] using List.sorted_mergeSort hTr hTot _
+  simpa only [decide_eq_true_eq] using List.pairwise_mergeSort hTr hTot _
 
 theorem ResourceForest.pathComponent_nodup {A : Type*} (T : ResourceForest A)
     (keep : Finset A) (r : A) : (T.pathComponent keep r).Nodup := by

@@ -86,7 +86,7 @@ theorem eventually_sharedBFL_sideChart_before_strips {j : ℕ} (F : ForwardSideF
         field_simp [hPos.ne']
       rw [he,abs_mul,abs_of_pos hPos]
     rw [hA,mul_comm (x^(-η)) (Scale z)] at hz
-    exact (mul_le_mul_left hPos).mp hz
+    exact le_of_mul_le_mul_left hz hPos
   · have hH' : ((H:ℝ)+1)≤x^2 := by
       change ((H:ℝ)+1)≤(N:ℝ)^2
       exact_mod_cast hH
@@ -103,11 +103,11 @@ theorem eventually_sharedBFL_sideChart_before_strips {j : ℕ} (F : ForwardSideF
       push_cast
       ring
     change x^(-(q'+2)-1)+((H:ℝ)+1)*((j+1:ℕ):ℝ)*x*x^(-(q'+2)-4)≤x^(-q')
-    refine (add_le_add_left (mul_le_mul_of_nonneg_right hB (by positivity)) _).trans ?_
+    refine (add_le_add_right (mul_le_mul_of_nonneg_right hB (by positivity)) _).trans ?_
     rw [hE,show -(q'+2)-1= -q'-2-1 by ring]
     have hExp : x^(-q'-2-1)≤x^(-q'-2) := Real.rpow_le_rpow_of_exponent_le
         (show 1≤x by linarith) (by linarith)
-    refine (add_le_add_right hExp _).trans ?_
+    refine (add_le_add_left hExp _).trans ?_
     rw [show -q'-2= -q'+ -2 by ring,Real.rpow_add hx,←two_mul,
       show 2*(x^(-q')*x^(-2:ℝ))=(2*x^(-2:ℝ))*x^(-q') by ring]
     refine (mul_le_mul_of_nonneg_right ?_ (by positivity)).trans_eq (one_mul _)

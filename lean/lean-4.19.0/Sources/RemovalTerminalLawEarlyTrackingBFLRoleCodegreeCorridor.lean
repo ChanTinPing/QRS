@@ -66,9 +66,9 @@ theorem bflRole_actual_live_rows_before_exit
   have h := bflRole_actual_pairs_before_exit hM p ζ z a b hab T hT
     (fun ed h => (hg ed h).1) hp hζ hGood
   rw [hE,allPairWedges_eq_live T z.graph e he] at h
-  have h1 := abs_add (((trackingWedges T z.graph e).card:ℝ)-(N:ℝ)*(p z.index)^2)
+  have h1 := abs_add_le (((trackingWedges T z.graph e).card:ℝ)-(N:ℝ)*(p z.index)^2)
     ((N:ℝ)*(p z.index)^2-κ)
   rw [sub_add_sub_cancel] at h1
-  exact h1.trans (add_le_add_right h _)
+  exact h1.trans (add_le_add_left h _)
 
 end JSP960.RemovalTerminalLaw

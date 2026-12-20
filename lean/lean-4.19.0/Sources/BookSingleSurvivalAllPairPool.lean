@@ -14,13 +14,13 @@ theorem offer_exists_on_three (u v x : ℕ)
   · by_cases b : x < u
     · exact ⟨⟨x,u,v,b,a⟩,by ext y; simp [or_comm,or_left_comm]⟩
     · by_cases c : x < v
-      · exact ⟨⟨u,x,v,by omega,c⟩,by ext y; simp [or_comm,or_left_comm]⟩
+      · exact ⟨⟨u,x,v,by omega,c⟩,by ext y; simp [or_comm]⟩
       · exact ⟨⟨u,v,x,a,by omega⟩,rfl⟩
   · by_cases b : x < v
     · exact ⟨⟨x,v,u,b,by omega⟩,by ext y; simp [or_comm,or_left_comm]⟩
     · by_cases c : x < u
       · exact ⟨⟨v,x,u,by omega,c⟩,by ext y; simp [or_comm,or_left_comm]⟩
-      · exact ⟨⟨v,u,x,by omega,by omega⟩,by ext y; simp [or_comm,or_left_comm]⟩
+      · exact ⟨⟨v,u,x,by omega,by omega⟩,by ext y; simp [or_left_comm]⟩
 
 theorem face_edges_three (t : Offer) (u v x : ℕ)
     (huv : u ≠ v) (hxu : x ≠ u) (hxv : x ≠ v)
@@ -28,8 +28,8 @@ theorem face_edges_three (t : Offer) (u v x : ℕ)
     faceEdges t = {edge u v,edge u x,edge v x} := by
   symm
   apply Finset.eq_of_subset_of_card_le
-  · show _ ⊆ _
-    intro e he
+  · intro e he
+
     exact Finset.mem_insert.mp he |>.elim
       (fun he => he ▸ edge_mem_faceEdges_iff.mpr ⟨h.symm ▸ (by simp),h.symm ▸ (by simp),huv⟩)
       (fun he => (Finset.mem_insert.mp he).elim
@@ -40,7 +40,7 @@ theorem face_edges_three (t : Offer) (u v x : ℕ)
     have e₁ : edge u v ≠ edge u x := fun h => by rcases edge_eq_iff.mp h with h|h <;> omega
     have e₂ : edge u v ≠ edge v x := fun h => by rcases edge_eq_iff.mp h with h|h <;> omega
     have e₃ : edge u x ≠ edge v x := fun h => by rcases edge_eq_iff.mp h with h|h <;> omega
-    simp [e₁,e₂,e₃,Finset.card_insert_of_not_mem]
+    simp [e₁,e₂,e₃,Finset.card_insert_of_notMem]
 
 theorem allPair_mem_at_face (T : Finset Offer) (G : Graph) (t : Offer) (u v x : ℕ)
     (huv : u ≠ v) (hxu : x ≠ u) (hxv : x ≠ v)
@@ -83,7 +83,7 @@ theorem allPairWedges_card_eq_commonNeighbors
   classical
   let C := commonNeighbors U {u,v} (fun a b => edge a b ∈ G)
   have hC (x : ℕ) : x ∈ C ↔ x ∈ U ∧ x ≠ u ∧ x ≠ v ∧ edge u x ∈ G ∧ edge v x ∈ G := by
-    simp [C,commonNeighbors,Finset.forall_mem_insert,and_assoc]
+    simp [C,commonNeighbors,and_assoc]
   let f (x : ℕ) (hx : x ∈ C) := Classical.choose
     (offer_exists_on_three u v x huv ((hC x).mp hx).2.1 ((hC x).mp hx).2.2.1)
   have hF (x : ℕ) (hx : x ∈ C) : faceVerts (f x hx) = {u,v,x} :=
@@ -105,12 +105,12 @@ theorem allPairWedges_card_eq_commonNeighbors
     have hUV := edge_mem_faceEdges_iff.mp (mem_faceEdges.mpr hAll.2.1)
     have hSub : ({u,v} : Finset ℕ) ⊆ faceVerts t := by simp [Finset.insert_subset_iff,hUV]
     have hh : ((faceVerts t) \ ({u,v} : Finset ℕ)).card = 1 := by
-      rw [Finset.card_sdiff hSub,faceVerts_card]; simp [huv]
+      rw [Finset.card_sdiff_of_subset hSub,faceVerts_card]; simp [huv]
     obtain ⟨x,hx⟩ := Finset.card_eq_one.mp hh
     have hFace : faceVerts t = {u,v,x} := by
       rw [←Finset.sdiff_union_of_subset hSub,hx]
       ext j
-      simp [or_comm,or_left_comm,eq_comm]
+      simp [or_comm,eq_comm]
     have hx' : x ∈ faceVerts t \ ({u,v} : Finset ℕ) := hx.symm ▸ (by simp)
     have hk := Finset.mem_sdiff.mp hx'
     have hxu : x ≠ u := fun he => hk.2 (by simp [he])

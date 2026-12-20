@@ -47,10 +47,10 @@ theorem bfl_oneescape_gain (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
         exact ⟨H.2.2,hprior v (Finset.mem_of_mem_erase hv) _ (by omega)⟩) hV
   by_cases hh : e∈F
   · have hf := Finset.card_erase_add_one hh
-    rw [if_pos hh]
+    rw [ite_eq_left hh]
     omega
-  · rw [Finset.erase_eq_of_not_mem hh] at H
-    rw [if_neg hh]
+  · rw [Finset.erase_eq_of_notMem hh] at H
+    rw [ite_eq_right hh]
     omega
 
 end JSP960.RemovalTerminalLaw

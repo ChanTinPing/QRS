@@ -22,7 +22,7 @@ theorem incidence_eq_edgeHitChoices (T : Finset Offer) (e : Edge) :
 
 theorem live_incidence_of_absent (T : Finset Offer) (G : Graph) (e : Edge)
     (he : e ∉ G.toFinset) : incidence (liveProposals T G) e = ∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro t ht
   obtain ⟨hE,hF⟩ := Finset.mem_filter.mp ht
   exact he (List.mem_toFinset.mpr ((eligible_iff_edges.mp (Finset.mem_filter.mp hE).2) e (mem_faceEdges.mp hF)))

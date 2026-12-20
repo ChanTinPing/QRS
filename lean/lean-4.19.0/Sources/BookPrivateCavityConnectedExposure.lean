@@ -31,7 +31,7 @@ theorem connected_extension_card (hconn : G.Connected) {Δ : ℕ}
   classical
   generalize hk : Fintype.card V - S.card = k
   induction k using Nat.strong_induction_on generalizing S with
-  | h k ih =>
+  | ind k ih =>
     by_cases htop : S = Finset.univ
     · have hS (x : V) : x ∈ S := by simp [htop]
       have hsub : Subsingleton (constrainedMap G adj S f) := ⟨fun u v => by
@@ -66,7 +66,7 @@ theorem connected_extension_card (hconn : G.Connected) {Δ : ℕ}
       have hinj : Function.Injective encode := by
         intro u v huv
         exact Subtype.ext (congrArg (fun z => z.2.1) huv)
-      have hc' : S'.card = S.card+1 := Finset.card_insert_of_not_mem hb
+      have hc' : S'.card = S.card+1 := Finset.card_insert_of_notMem hb
       have hcbd : S'.card ≤ Fintype.card V :=
         (Finset.card_le_card (Finset.subset_univ _)).trans_eq Finset.card_univ
       have hk' : Fintype.card V - S'.card = k-1 := by omega
@@ -107,7 +107,7 @@ theorem connected_anchored_card (hconn : G.Connected) {Δ : ℕ}
       calc
         _ ≤ ∑ _a : A, Δ^(Fintype.card V-S.card) :=
           Finset.sum_le_sum (fun a _ => connected_extension_card hconn hdegree S hne a.1)
-        _ = _ := by simp [nsmul_eq_mul]
+        _ = _ := by simp
 
 end JSP960.BookPrivateCavity
 

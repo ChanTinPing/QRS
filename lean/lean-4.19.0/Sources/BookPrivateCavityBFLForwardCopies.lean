@@ -96,18 +96,20 @@ theorem ladderAppend_fiber_iff (s : LadderState) (v : Option ℕ)
   have hb' (i : ℕ) (hi : i ≤ s.last) : bflVertex t u i = bflVertex s f i := by
     have harg := congrFun hu (⟨i,by omega⟩ : Fin (s.last+1))
     unfold bflVertex
-    rw [dif_pos (by change i < s.last+1+1; omega),dif_pos (by omega)]
+    rw [dite_eq_left (by change i < s.last+1+1; omega),dite_eq_left (by omega)]
     exact congrArg Fin.val harg
   have hl : bflVertex t u (s.last+1) = (u (Fin.last (s.last+1))).val := by
     unfold bflVertex
-    rw [dif_pos (by change s.last+1 < s.last+1+1; omega)]
+    rw [dite_eq_left (by change s.last+1 < s.last+1+1; omega)]
     rfl
   have hmem := (bflRootedCopies_mem_iff s hs.1 N a b g f).mp hf
   have h0 : u (⟨0,by omega⟩ : Fin (s.last+1+1)) = a :=
     (congrFun hu (⟨0,by omega⟩ : Fin (s.last+1))).trans hmem.2.1
   have h1 : u (⟨1,by have := hs.1; omega⟩ : Fin (s.last+1+1)) = b :=
     (congrFun hu (⟨1,by have := hs.1; omega⟩ : Fin (s.last+1))).trans hmem.2.2.1
-  rw [bflRootedCopies_mem_iff (ladderAppend s v) htr]
+  change (show Fin (t.last+1) → Fin N from u) ∈
+    liveRootedExtensions (bflEmbeddingRoster t htr N a b) (bflTestEdges t) g ↔ _
+  rw [bflRootedCopies_mem_iff t htr N a b g (show Fin (t.last+1) → Fin N from u)]
   have hA (e : Edge) (he : e ∈ s.edges) :
       canonicalEdge (bflVertex t u e.1) (bflVertex t u e.2) ∈ g := by
     rw [hb' _ ((hs.2.1 e he).1.le.trans (hs.2.1 e he).2), hb' _ (hs.2.1 e he).2]
@@ -119,7 +121,9 @@ theorem ladderAppend_fiber_iff (s : LadderState) (v : Option ℕ)
     refine ⟨hu,⟨?_,?_⟩,hi⟩
     · rw [← hb' _ le_rfl, ← hl]
       apply hed (s.last,s.last+1)
-      cases v <;> simp [ladderAppend]
+      cases v with
+      | none => exact Finset.mem_insert_self _ _
+      | some y => exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
     · intro x hx
       rw [← hb' _ (hv x hx).le, ← hl]
       apply hed (x,s.last+1)
@@ -127,7 +131,8 @@ theorem ladderAppend_fiber_iff (s : LadderState) (v : Option ℕ)
       | none => simp at hx
       | some y =>
         have he : y = x := by simpa using hx
-        simp [ladderAppend,he]
+        subst y
+        exact Finset.mem_insert_self _ _
   · rintro ⟨_,⟨hp,ho⟩,hi⟩
     refine ⟨hi,h0,h1,?_⟩
     have hP : canonicalEdge (bflVertex t u s.last) (bflVertex t u (s.last+1)) ∈ g := by

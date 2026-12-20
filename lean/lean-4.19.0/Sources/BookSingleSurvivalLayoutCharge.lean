@@ -41,7 +41,9 @@ theorem path_union_eq_clock_image (X : Layout Root os L)
       · let j : Fin X.lenStem := ⟨i.1,hs⟩
         have hEq : addressAt_prefix_append X.stem X.left j = i := Fin.ext rfl
         refine ⟨Sum.inl (Sum.inl j.rev),Finset.mem_univ _,?_⟩
-        rw [hi,Layout.clock,Fin.rev_rev,addressAtAppend,hEq]
+        rw [hi,Layout.clock,Fin.rev_rev]
+        exact (addressAtAppend (rootCall X.r (focus X.r)) X.stem X.left j).trans
+          (congrArg (addressAt (rootCall X.r (focus X.r)) (X.stem ++ X.left)) hEq)
       · have hlen : i.1 < X.stem.length + X.left.length := by
           simpa only [List.length_append] using i.2
         let j : Fin X.lenLeft := ⟨i.1-X.lenStem, by
@@ -64,7 +66,9 @@ theorem path_union_eq_clock_image (X : Layout Root os L)
         let j : Fin X.lenStem := ⟨i.1,hs⟩
         have hEq : addressAt_prefix_append X.stem X.right j = i := Fin.ext rfl
         refine ⟨Sum.inl (Sum.inl j.rev),Finset.mem_univ _,?_⟩
-        rw [hi,Layout.clock,Fin.rev_rev,hRoots,addressAtAppend,hEq]
+        rw [hi,Layout.clock,Fin.rev_rev,hRoots]
+        exact (addressAtAppend (rootCall X.s (focus X.s)) X.stem X.right j).trans
+          (congrArg (addressAt (rootCall X.s (focus X.s)) (X.stem ++ X.right)) hEq)
       · have hlen : i.1 < X.stem.length + X.right.length := by
           simpa only [List.length_append] using i.2
         let j : Fin X.lenRight := ⟨i.1-X.lenStem, by

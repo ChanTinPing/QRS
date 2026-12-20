@@ -27,7 +27,10 @@ theorem scalar_duhamel_gronwall {f : ℝ → ℝ} (hf : Continuous f)
   have hFD (t : ℝ) :
       HasDerivAt F (Real.exp (-(K*t))*K*(f t - G t)) t := by
     have hE := (((hasDerivAt_id t).const_mul K).neg).exp
-    convert hE.mul (hGD t) using 1; simp [F]; ring
+    convert hE.mul (hGD t) using 1
+    · rfl
+    · simp
+      ring
   have hAnti : AntitoneOn F (Icc 0 S) := by
     apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
       (continuous_iff_continuousAt.mpr (fun x => (hFD x).continuousAt)).continuousOn
@@ -68,51 +71,54 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 /-- Variation of constants in a noncommutative real Banach algebra,
 with the two exponentials in the correct order. -/
 theorem op_duhamel_identity (a b : A) (t : ℝ) :
-    exp ℝ (t • b) = exp ℝ (t • a) +
-      ∫ s in (0 : ℝ)..t, exp ℝ ((t-s) • a) * (b-a) * exp ℝ (s • b) := by
-  let u : ℝ → A := fun s => exp ℝ ((t-s) • a) * exp ℝ (s • b)
-  let v : ℝ → A := fun s => exp ℝ ((t-s) • a) * (b-a) * exp ℝ (s • b)
+    exp (t • b) = exp (t • a) +
+      ∫ s in (0 : ℝ)..t, exp ((t-s) • a) * (b-a) * exp (s • b) := by
+  let +nondep : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let u : ℝ → A := fun s => exp ((t-s) • a) * exp (s • b)
+  let v : ℝ → A := fun s => exp ((t-s) • a) * (b-a) * exp (s • b)
   have hDeriv (s : ℝ) : HasDerivAt u (v s) s := by
     have hLin : HasDerivAt (fun x : ℝ => t-x) (-1 : ℝ) s := (hasDerivAt_id s).const_sub t
     have hL := (hasDerivAt_exp_smul_const a (t-s)).scomp s hLin
     have hR := hasDerivAt_exp_smul_const' b s
     have h := hL.mul hR
     convert h using 1
-    change exp ℝ ((t-s) • a) * (b-a) * exp ℝ (s • b) =
-      ((-1 : ℝ) • (exp ℝ ((t-s) • a) * a))*exp ℝ (s • b) +
-        exp ℝ ((t-s) • a) * (b*exp ℝ (s • b))
-    rw [neg_one_smul]
-    noncomm_ring
-  have hCL : Continuous (fun s : ℝ => exp ℝ ((t-s) • a)) :=
+    · rfl
+    · change exp ((t-s) • a) * (b-a) * exp (s • b) =
+        ((-1 : ℝ) • (exp ((t-s) • a) * a))*exp (s • b) +
+          exp ((t-s) • a) * (b*exp (s • b))
+      rw [neg_one_smul]
+      noncomm_ring
+  have hCL : Continuous (fun s : ℝ => exp ((t-s) • a)) :=
     exp_continuous.comp ((continuous_const.sub continuous_id).smul continuous_const)
-  have hCR : Continuous (fun s : ℝ => exp ℝ (s • b)) :=
+  have hCR : Continuous (fun s : ℝ => exp (s • b)) :=
     exp_continuous.comp (continuous_id.smul continuous_const)
   have hInt : Continuous v := (hCL.mul continuous_const).mul hCR
   have hD := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun s _ => hDeriv s) (hInt.intervalIntegrable 0 t)
-  have hEndpoints : u t - u 0 = exp ℝ (t • b) - exp ℝ (t • a) := by simp [u]
+  have hEndpoints : u t - u 0 = exp (t • b) - exp (t • a) := by simp [u]
   rw [hEndpoints] at hD
   exact (sub_eq_iff_eq_add.mp hD.symm).trans (add_comm _ _)
 
 /-- The real maximal row operator norm bound follows after taking the
 actual operator norm on the algebra of bounded linear maps. -/
 theorem op_duhamel_semigroup_bound (a b : A) {P ε S : ℝ} (hP : 0 ≤ P) (hε : 0 ≤ ε)
-    (hNear : ‖b-a‖ ≤ ε) (hOrig : ∀ t ∈ Icc 0 S, ‖exp ℝ (t • a)‖ ≤ P) :
-    ∀ t ∈ Icc 0 S, ‖exp ℝ (t • b)‖ ≤ P*Real.exp (P*S*ε) := by
-  let f : ℝ → ℝ := fun t => ‖exp ℝ (t • b)‖
-  have hCR : Continuous (fun s : ℝ => exp ℝ (s • b)) :=
+    (hNear : ‖b-a‖ ≤ ε) (hOrig : ∀ t ∈ Icc 0 S, ‖exp (t • a)‖ ≤ P) :
+    ∀ t ∈ Icc 0 S, ‖exp (t • b)‖ ≤ P*Real.exp (P*S*ε) := by
+  let +nondep : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let f : ℝ → ℝ := fun t => ‖exp (t • b)‖
+  have hCR : Continuous (fun s : ℝ => exp (s • b)) :=
     exp_continuous.comp (continuous_id.smul continuous_const)
   have hf : Continuous f := hCR.norm
   apply bounded_disabled_semigroup hf hP hε
   intro t ht
-  let K : ℝ → A := fun s => exp ℝ ((t-s) • a) * (b-a) * exp ℝ (s • b)
-  have hCL : Continuous (fun s : ℝ => exp ℝ ((t-s) • a)) :=
+  let K : ℝ → A := fun s => exp ((t-s) • a) * (b-a) * exp (s • b)
+  have hCL : Continuous (fun s : ℝ => exp ((t-s) • a)) :=
     exp_continuous.comp ((continuous_const.sub continuous_id).smul continuous_const)
   have hKc : Continuous K := (hCL.mul continuous_const).mul hCR
   have hMon (s : ℝ) (hs : s ∈ Icc 0 t) : ‖K s‖ ≤ P*ε*f s := by
     have hTs : t-s ∈ Icc 0 S := ⟨sub_nonneg.mpr hs.2,(sub_le_self _ hs.1).trans ht.2⟩
     have hProd :
-        ‖exp ℝ ((t-s) • a) * (b-a)‖ ≤ P*ε := by
+        ‖exp ((t-s) • a) * (b-a)‖ ≤ P*ε := by
       exact (norm_mul_le ..).trans
         (mul_le_mul (hOrig _ hTs) hNear (by positivity) hP)
     exact (norm_mul_le ..).trans (mul_le_mul_of_nonneg_right hProd (by positivity))
@@ -120,15 +126,15 @@ theorem op_duhamel_semigroup_bound (a b : A) {P ε S : ℝ} (hP : 0 ≤ P) (hε 
       (∫ s in (0 : ℝ)..t, ‖K s‖) ≤ (∫ s in (0 : ℝ)..t, (P*ε)*f s) :=
     intervalIntegral.integral_mono_on ht.1
       (hKc.norm.intervalIntegrable 0 t) ((continuous_const.mul hf).intervalIntegrable 0 t) hMon
-  change ‖exp ℝ (t • b)‖ ≤ _
-  have hEq : exp ℝ (t • b) = exp ℝ (t • a) + ∫ s in (0 : ℝ)..t, K s :=
+  change ‖exp (t • b)‖ ≤ _
+  have hEq : exp (t • b) = exp (t • a) + ∫ s in (0 : ℝ)..t, K s :=
     op_duhamel_identity a b t
   rw [hEq]
   calc
-    _ ≤ ‖exp ℝ (t • a)‖ + ‖∫ s in (0 : ℝ)..t, K s‖ := norm_add_le ..
+    _ ≤ ‖exp (t • a)‖ + ‖∫ s in (0 : ℝ)..t, K s‖ := norm_add_le ..
     _ ≤ P + (∫ s in (0 : ℝ)..t, ‖K s‖) :=
       add_le_add (hOrig t ht) (intervalIntegral.norm_integral_le_integral_norm ht.1)
-    _ ≤ P + (∫ s in (0 : ℝ)..t, (P*ε)*f s) := add_le_add_left hInt P
+    _ ≤ P + (∫ s in (0 : ℝ)..t, (P*ε)*f s) := add_le_add_right hInt P
     _ = _ := by rw [intervalIntegral.integral_const_mul]
 
 end Operator

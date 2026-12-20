@@ -47,7 +47,7 @@ theorem dynamic_scanner_event_measurable {X : Type*} [MeasurableSpace X]
   have he : {x | event ((scanner children fuel (get x a) os).run (get x))} =
       {x | event ((book children fuel [(0, os)]).run (shifted x))} := by
     ext x
-    simp only [Set.mem_setOf_eq, hb, hs]
+    simp only [Set.mem_ofPred_eq, hb, hs]
   rw [he]
   exact book_run_event_measurable children fuel [(0, os)] shifted
     (fun o => (hg o).sub (hg a)) event
@@ -109,7 +109,7 @@ theorem failureAt_measurable (o : Address Root g os L) (fuel : Nat) (cutoff : �
       {y | ((callScan (nextCall o) fuel (extendBlock (firstBlock o) y o)).run
         (extendBlock (firstBlock o) y)).2 = false} := by
     ext y
-    simp only [failureAt, Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff]
+    simp only [failureAt, Set.mem_ofPred_eq, Set.mem_union, Set.mem_compl_iff]
     tauto
   rw [hset]
   exact hlt.compl.union hrun
@@ -137,9 +137,9 @@ theorem blockKeep_measurable (tags : List Root) (focus : Root → Finset (HostEd
     change MeasurableSet (if r ∈ tags ∧ o ∈ catalog (rootCall r (focus r))
       then failureAt o fuel cutoff else univ)
     by_cases hroot : r ∈ tags ∧ o ∈ catalog (rootCall r (focus r))
-    · rw [if_pos hroot]
+    · rw [ite_eq_left hroot]
       exact failureAt_measurable _ _ _
-    · rw [if_neg hroot]
+    · rw [ite_eq_right hroot]
       exact MeasurableSet.univ
 
 omit [Fintype Root] in
@@ -191,18 +191,20 @@ theorem book_positive_iff_blockKeep
       change x (r, some T) ∈ (if r ∈ tags ∧ o ∈ catalog (rootCall r (focus r))
         then failureAt o fuel cutoff else univ)
       by_cases hroot : r ∈ tags ∧ o ∈ catalog (rootCall r (focus r))
-      · rw [if_pos hroot]
+      · rw [ite_eq_left hroot]
         exact (failureAt_eval r (focus r) T fuel hf cutoff x).mpr (ha r hroot.1 _ hroot.2)
-      · rw [if_neg hroot]
+      · rw [ite_eq_right hroot]
         exact Set.mem_univ _
   · intro ha r hr o ho
     rcases o with ⟨c, T⟩
     have hc : c = rootCall r (focus r) := (catalog_mem.mp ho).1
     subst c
     have hk := ha (r, some T)
-    unfold blockKeep at hk
-    simp only [if_pos (show r ∈ tags ∧ (rootCall r (focus r), T) ∈
-      catalog (rootCall r (focus r)) from ⟨hr, ho⟩)] at hk
+    change x (r, some T) ∈ (if r ∈ tags ∧ (rootCall r (focus r), T) ∈
+      catalog (rootCall r (focus r)) then failureAt (rootCall r (focus r), T) fuel cutoff else univ) at hk
+    have hroot : r ∈ tags ∧ (rootCall r (focus r), T) ∈
+      catalog (rootCall r (focus r)) := ⟨hr, ho⟩
+    rw [ite_eq_left hroot] at hk
     exact (failureAt_eval r (focus r) T fuel hf cutoff x).mp hk
 
 abbrev Arm (Root : Type u) (os : List Offer) := Root × OfferType os
@@ -262,26 +264,34 @@ theorem armPairHit_measurable (focus : Root → Finset (HostEdge g))
     else ∅
   have he : {x : Y | armPairHit focus fuel a d x} = ⋃ q, ⋃ r, s q r := by
     ext x
-    simp only [armPairHit, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [armPairHit, Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨q, hq, r, hr, h⟩
-      exact ⟨q, r, by simp [s, h]; exact ⟨hq, hr⟩⟩
+      refine ⟨q, r, ?_⟩
+      dsimp only [s]
+      rw [ite_eq_left h]
+      exact ⟨hq, hr⟩
     · rintro ⟨q, r, h⟩
       by_cases he' : q.2.1 = r.2.1 ∧ q ≠ r
-      · have hs : q ∈ armReads focus fuel a (x (armSlot₁ a d)) ∧
-            r ∈ armReads focus fuel d (x (armSlot₂ a d)) := by
-          simpa [s, he'] using h
-        exact ⟨q, hs.1, r, hs.2, he'⟩
-      · simp [s, he'] at h
+      · dsimp only [s] at h
+        rw [ite_eq_left he'] at h
+
+
+        exact ⟨q, h.1, r, h.2, he'⟩
+      · dsimp only [s] at h
+        rw [ite_eq_right he'] at h
+        exact False.elim h
   rw [he]
   refine MeasurableSet.iUnion (fun q => MeasurableSet.iUnion (fun r => ?_))
   by_cases he' : q.2.1 = r.2.1 ∧ q ≠ r
-  · simp only [s, if_pos he']
+  · simp only [s, ite_eq_left he']
     exact ((armReads_measurable focus fuel a q).preimage
       (measurable_pi_apply (X := fun i : {i // i ∈ armPairSupport a d} => TapeAt i.1) (armSlot₁ a d))).inter
       ((armReads_measurable focus fuel d r).preimage
         (measurable_pi_apply (X := fun i : {i // i ∈ armPairSupport a d} => TapeAt i.1) (armSlot₂ a d)))
-  · simp [s, he']
+  · dsimp only [s]
+    rw [ite_eq_right he']
+    exact MeasurableSet.empty
 
 def armWitness (focus : Root → Finset (HostEdge g)) (fuel : Nat)
     (ad : Arm Root os × Arm Root os) :
@@ -342,7 +352,7 @@ theorem armWitness_covers (tags : List Root) (focus : Root → Finset (HostEdge 
     ∃ ad ∈ usedPairs (L := L) tags focus, x ∈ (armWitness focus fuel ad).event := by
   classical
   unfold NoConflict at hbad
-  push_neg at hbad
+  push Not at hbad
   obtain ⟨a, haa, d, hdd, hk, hne⟩ := hbad
   obtain ⟨⟨r, T⟩, hr, ha⟩ := valid_replay_cover tags focus cutoff fuel (flatten firstBlock x) a haa
   obtain ⟨⟨s, U⟩, hs, hd⟩ := valid_replay_cover tags focus cutoff fuel (flatten firstBlock x) d hdd

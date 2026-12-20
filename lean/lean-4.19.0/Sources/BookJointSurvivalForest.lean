@@ -76,10 +76,10 @@ theorem sum_children_card_add_roots {A : Type*} (K : Finset A) (parent : A → O
   let L := K.image some
   have hL (x : A) (hx : x ∈ K) : parent x ∈ L ↔ ¬parent x = none := by
     cases hP : parent x with
-    | none => simp [L, hP]
+    | none => simp [L]
     | some y =>
       have hy := hClosed x hx y hP
-      simp [L,hP,hy]
+      simp [L, hy]
   have hSplit : (K.filter fun x => parent x ∈ L).card+(roots K parent).card = K.card := by
     rw [roots,Finset.card_filter,Finset.card_filter,← Finset.sum_add_distrib]
     have hK : K.card = ∑ _x ∈ K, 1 := by simp
@@ -88,9 +88,9 @@ theorem sum_children_card_add_roots {A : Type*} (K : Finset A) (parent : A → O
     intro x hx
     by_cases he : parent x = none
     · have hn : parent x ∉ L := fun hh => (hL x hx).mp hh he
-      simp only [if_neg hn,if_pos he,zero_add]
+      simp only [ite_eq_right hn,ite_eq_left he,zero_add]
     · have hh := (hL x hx).mpr he
-      simp only [if_pos hh,if_neg he,add_zero]
+      simp only [ite_eq_left hh,ite_eq_right he,add_zero]
   rw [← hSplit,← Finset.sum_card_fiberwise_eq_card_filter K L parent]
   congr 1
   unfold children

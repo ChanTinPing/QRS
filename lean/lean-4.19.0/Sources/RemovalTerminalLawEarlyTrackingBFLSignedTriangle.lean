@@ -35,7 +35,9 @@ theorem bflRole_append_triangle_error (s : LadderState) (hs : LadderGood s)
     exact hu ▸ hx
   have hfib := ladderAppend_roster_fiber_sum s (some x) hs hv N a b g
   have hsum : (bflRootedCopies t htr N a b g:ℝ)=∑ f∈F,A f := by
-    simpa only [Nat.cast_sum] using congrArg (fun n : ℕ => (n:ℝ)) hfib
+    have hc := congrArg (fun n : ℕ => (n:ℝ)) hfib
+    simp only [Nat.cast_sum] at hc
+    exact hc
   have hY (f) (hf : f∈F) :
       Y f=((ladderForwardCandidates s (some x) g f).card:ℝ) := by
     have H := (bflRootedCopies_mem_iff s hs.1 N a b g f).mp hf
@@ -50,10 +52,10 @@ theorem bflRole_append_triangle_error (s : LadderState) (hs : LadderGood s)
     rw [ladderForwardCandidates_some s g f x hx,hb]
     have hOne : bflVertex s f x=(f ⟨x,by omega⟩).val := by
       unfold bflVertex
-      rw [dif_pos (by omega : x<s.last+1)]
+      rw [dite_eq_left (by omega : x<s.last+1)]
     have hOther : bflVertex s f s.last=(f (Fin.last s.last)).val := by
       unfold bflVertex
-      rw [dif_pos (by omega : s.last<s.last+1)]
+      rw [dite_eq_left (by omega : s.last<s.last+1)]
       rfl
     have hsymmetric : canonicalEdge (f (Fin.last s.last)).val (f ⟨x,by omega⟩).val =
         canonicalEdge (bflVertex s f x) (bflVertex s f s.last) := by

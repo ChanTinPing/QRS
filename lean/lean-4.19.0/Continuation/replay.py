@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinated Lean 4.19 replay of the original graph coefficient and comparison endpoints."""
+"""Coordinated Lean 4.37 replay of the original graph coefficient and comparison endpoints."""
 import argparse
 import csv
 import concurrent.futures
@@ -23,7 +23,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-SCHEMA = "jsp960-strict-replay-v1"
+SCHEMA = "jsp960-strict-replay-v2"
 MOD = re.compile(r"^[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*$")
 STRICT = ["--threads=1", "-DwarningAsError=true"]
 
@@ -47,60 +47,54 @@ def module_path(module, suffix):
     return Path(*module.split(".")).with_suffix(suffix)
 
 
+IMPORT = re.compile(
+    r"^(?:public[ 	]+)?(?:meta[ 	]+)?import[ 	]+(?:all[ 	]+)?(.+)$"
+)
+
+
 def imports(text, path):
     # Lean nested comments are allowed in the header. Once a normal command
     # is reached, stop, rather than accidentally scanning an example string.
-    pos = 1 if text.startswith("\ufeff") else 0
-    stop = len(text)
-    header = []
-    while pos < stop:
-        if text.startswith("--", pos):
-            nxt = text.find("\n", pos)
-            if nxt < 0:
-                break
-            pos = nxt
-        elif text.startswith("/-", pos):
-            depth = 1
-            pos += 2
-            while pos < stop and depth:
-                if text.startswith("/-", pos):
-                    depth += 1
-                    pos += 2
-                elif text.startswith("-/", pos):
-                    depth -= 1
-                    pos += 2
-                else:
-                    if text[pos] == "\n":
-                        header.append("\n")
-                    pos += 1
-            if depth:
-                raise ReplayError(f"unterminated Lean header comment: {path}")
-            header.append(" ")
-        else:
-            # Stop after the first non-import command line, before a string
-            # body containing comment delimiters. Only header requires lexing.
-            if text[pos] == "\n":
-                line = "".join(header).rsplit("\n", 1)[-1].strip()
-                if line and line != "prelude" and not line.startswith(("import ", "import\t")):
-                    break
-            header.append(text[pos])
-            pos += 1
+    text = text.removeprefix("\ufeff")
+    pos, depth = 0, 0
+    line = []
     result = []
-    for line in "".join(header).splitlines():
-        words = line.split()
-        if not words or words == ["prelude"]:
-            continue
-        if words[0] != "import":
-            if words[0] in {"public", "private"} and "import" in words[:2]:
-                raise ReplayError(f"unsupported Lean import modifier: {path}: {line.strip()}")
-            break
-        if len(words) < 2:
-            raise ReplayError(f"empty/multiline Lean import not supported: {path}: {line.strip()}")
-        for name in words[1:]:
-            if not MOD.fullmatch(name):
-                raise ReplayError(f"unsupported Lean import syntax: {path}: {line.strip()}")
-            if name not in result:
-                result.append(name)
+    while pos <= len(text):
+        if pos < len(text) and text.startswith("/-", pos):
+            if not depth:
+                line.append(" ")
+            depth += 1
+            pos += 2
+        elif depth:
+            if text.startswith("-/", pos):
+                depth -= 1
+                pos += 2
+            elif pos == len(text):
+                raise ReplayError(f"unterminated Lean header comment: {path}")
+            else:
+                pos += 1
+        elif text.startswith("--", pos):
+            newline = text.find("\n", pos)
+            pos = len(text) if newline < 0 else newline
+        elif pos == len(text) or text[pos] == "\n":
+            command = "".join(line).strip()
+            line.clear()
+            pos += 1
+            if not command or command in {"prelude", "module"}:
+                continue
+            matched = IMPORT.fullmatch(command)
+            if matched is None:
+                if re.match(r"^(?:public|meta|private|import)\b", command) and "import" in command.split():
+                    raise ReplayError(f"unsupported Lean import modifier: {path}: {command}")
+                break
+            for name in matched[1].split():
+                if not MOD.fullmatch(name):
+                    raise ReplayError(f"unsupported Lean import syntax: {path}: {command}")
+                if name not in result:
+                    result.append(name)
+        else:
+            line.append(text[pos])
+            pos += 1
     return result
 
 
@@ -119,19 +113,29 @@ def lock_at(path):
         yield
 
 
+PARTS = (".olean", ".olean.server", ".olean.private", ".ir.sig", ".ir")
+
+
+def artifact_hashes(path):
+    available = {ext: sha_file(path.with_suffix(ext)) for ext in PARTS if path.with_suffix(ext).is_file()}
+    if ".olean" not in available or len(available) not in {1, len(PARTS)}:
+        raise ReplayError(f"incomplete compiler artifact set at {path}")
+    return available
+
+
 def external_fingerprint(lean, external):
     # Hash file contents, not merely the root Git commits or mtimes. A stale
     # transitive public object must not validate a private cached object.
     pack = hashlib.sha256()
     for idx, base in enumerate(external):
-        for p in sorted(base.rglob("*.olean")):
+        for p in sorted(p for p in base.rglob("*") if p.is_file() and p.name.endswith(PARTS)):
             pack.update(f"{idx}:{p.relative_to(base).as_posix()}:{sha_file(p)}\n".encode())
     lib = lean.parent.parent / "lib/lean"
     dynamic = [(p.name, sha_file(p)) for p in sorted(lib.glob("*.so"))]
     if os.name == "nt":
         dynamic = [(p.name, sha_file(p)) for p in sorted(lean.parent.glob("*.dll"))]
     version = subprocess.run([str(lean), "--version"], check=True, capture_output=True, text=True).stdout.strip()
-    if "4.19.0" not in version or "6caaee842e94" not in version:
+    if "4.37.1" not in version or "6be762c4573d467cf3159beda61a8e74cc269a36" not in version:
         raise ReplayError(f"unexpected Lean version: {version}")
     return hash_json([SCHEMA, STRICT, version, sha_file(lean), dynamic, pack.hexdigest()])
 
@@ -205,8 +209,8 @@ def reusable(plan, name, objects, fingerprint):
             return (isinstance(old, dict) and valid_compiler(old) and old.get("schema") == SCHEMA
                     and old.get("fingerprint") == fingerprint and old.get("flags") == STRICT
                     and old.get("deps") == deps and old.get("source_sha256") == source_digest
-                    and sha_file(source) == source_digest and old.get("object_sha256") == sha_file(dest))
-        except (OSError, ValueError, TypeError):
+                    and sha_file(source) == source_digest and old.get("artifacts") == artifact_hashes(dest))
+        except (OSError, ValueError, TypeError, ReplayError):
             pass
     return False
 
@@ -287,13 +291,21 @@ def compile_one(p, name, lean, objects, env, timeout, memory, fingerprint, slot=
         if sha_file(source) != source_digest:
             raise ReplayError(f"source changed during compile: {name}: {source}")
         receipt = {"schema": SCHEMA, "fingerprint": fingerprint, "object_sha256": sha_file(staged),
+                   "artifacts": artifact_hashes(staged),
                    "source_sha256": source_digest, "source_path": str(source), "flags": STRICT,
                    "rss_limit_mib": memory, "observed_rss_kib": peak_kib, "deps": mod_deps}
         if warm:
             receipt["worker_sha256"] = slot.pool.digest
         state_tmp = Path(temp) / "receipt.json"
         state_tmp.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        os.replace(staged, dest)
+        # A receipt is published only after all dependent artifacts are in place.
+        for ext in PARTS:
+            existing = dest.with_suffix(ext)
+            found = staged.with_suffix(ext)
+            if found.is_file():
+                os.replace(found, existing)
+            elif existing.exists():
+                existing.unlink()
         os.replace(state_tmp, state)
         return "BUILD", compiler_log, f"{time.monotonic() - started:.2f}s {fingerprint} rss={peak_kib / 1024:.0f}MiB"
 
@@ -336,13 +348,20 @@ def available_mib():
     return None
 
 
-def reload_failures(plan, receipt, requested, objects, failed, verified):
+def replay_snapshot():
     manifest = HERE / "MODULES.tsv"
-    if sha_file(manifest) != requested:
-        raise ReplayError("unexpected replacement manifest")
-    fresh = Closure()
-    if sha_file(manifest) != requested or fresh.local.keys() != plan.local.keys():
-        raise ReplayError("repair changed manifest during validation or changed module set")
+    digest = sha_file(manifest)
+    plan = Closure()
+    if sha_file(manifest) != digest:
+        raise ReplayError("manifest changed during validation")
+    return plan, digest
+
+
+def reload_failures(plan, receipt, requested, objects, failed, verified, read_snapshot=replay_snapshot,
+                    public=()):
+    fresh, digest = read_snapshot()
+    if digest != requested or fresh.local.keys() != plan.local.keys():
+        raise ReplayError("unexpected replacement manifest or changed module set")
     dirty = {m for m in fresh.local if fresh.local[m] != plan.local[m]}
     # A failed vertex never released any of its descendants. A correction
     # to one of those blocked sources is safe in the same transaction if
@@ -364,8 +383,17 @@ def reload_failures(plan, receipt, requested, objects, failed, verified):
         if m in dirty:
             old_imports, new_imports = plan.local[m][3], fresh.local[m][3]
             added = set(new_imports) - set(old_imports)
-            if not added.issubset(verified) or [d for d in new_imports if d not in added] != old_imports:
-                raise ReplayError(f"only already-verified imports may be added at {m}; restart the driver")
+            # Public objects are already covered by the runner's full external
+            # fingerprint, which is rechecked at completion. No project
+            # vertex may be added before its own verified receipt.
+            for dep in added:
+                if dep in fresh.local:
+                    if dep not in verified:
+                        raise ReplayError(f"unverified added project import {dep} at {m}; restart the driver")
+                elif not any((root / module_path(dep, ".olean")).is_file() for root in public):
+                    raise ReplayError(f"missing added public import {dep} at {m}; restart the driver")
+            if [d for d in new_imports if d not in added] != old_imports:
+                raise ReplayError(f"removed or reordered imports at {m}; restart the driver")
         for dep in fresh.local[m][3]:
             if dep in fresh.local and dep not in ancestors:
                 ancestors.add(dep)
@@ -382,7 +410,8 @@ def reload_failures(plan, receipt, requested, objects, failed, verified):
     return fresh, sorted(retry)
 
 
-def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, repair, warm=False):
+def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, repair, warm=False,
+             read_snapshot=replay_snapshot):
     external = receipt["external"]
     request = objects / ".retry-manifest"
     env = os.environ.copy()
@@ -425,7 +454,7 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
             if failed and repair and not halt and request.is_file():
                 requested = request.read_text(encoding="ascii").strip()
                 if requested != receipt["source_manifest"]:
-                    fresh, retry = reload_failures(plan, receipt, requested, objects, failed, verified)
+                    fresh, retry = reload_failures(plan, receipt, requested, objects, failed, verified, read_snapshot, public)
                     for name in retry:
                         failed.remove(name)
                         print("REPAIR", name, plan.local[name][2], fresh.local[name][2], file=log, flush=True)
@@ -488,8 +517,8 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
     if len(verified) != n:
         raise ReplayError(f"paused after {len(verified)} modules")
     if repair:
-        fresh = Closure()
-        if plan.local != fresh.local or sha_file(HERE / "MODULES.tsv") != receipt["source_manifest"]:
+        fresh, digest = read_snapshot()
+        if plan.local != fresh.local or digest != receipt["source_manifest"]:
             raise ReplayError("changed inputs before final check")
         for name in fresh.order:
             if not reusable(fresh, name, objects, verified[name]):
@@ -499,8 +528,8 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
     print(f"Strict closure verified for {len(verified)} modules.", flush=True)
 
 
-PIN = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
-MANIFEST = "5c6421b650bc87a2427a892a39e5522dc44543ca4ac1bd6e9f08d536c044a752"
+PIN = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+MANIFEST = "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527"
 ROOT = "ActualThinPathAxiomAudit"
 HERE = Path(__file__).resolve().parent
 TARGETS = ("uniformDeletion_C4_coefficient_eight_thirds",
@@ -533,7 +562,7 @@ def package_sources(path, rev, archive):
 
 def public_environment(lean, mathlib, archives):
     version = subprocess.check_output([str(lean), "--version"], text=True).strip()
-    if "4.19.0" not in version or "6caaee842e94" not in version:
+    if "4.37.1" not in version or "6be762c4573d467cf3159beda61a8e74cc269a36" not in version:
         raise ReplayError(f"unexpected compiler {version}")
     pin = mathlib / "lake-manifest.json"
     if sha_file(pin) != MANIFEST:
@@ -567,7 +596,7 @@ class Closure:
             if name in active:
                 raise ReplayError(f"import cycle at {name}")
             if name not in manifest:
-                if name.split(".")[0] not in {"Lean", "Mathlib", "Init", "Batteries", "Aesop", "Qq", "ProofWidgets", "Std"}:
+                if name.split(".")[0] not in {"Lean", "Mathlib", "Init", "Batteries", "Aesop", "Qq", "ProofWidgets", "Std", "ImportGraph", "LeanSearchClient", "Plausible", "Cli"}:
                     raise ReplayError(f"unlisted private source {name}")
                 self.remote.add(name)
                 return

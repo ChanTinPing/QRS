@@ -79,7 +79,7 @@ theorem bfl_noescape_older_predecessor_span (M : ℕ) (hM : 3≤M)
     have hword : w=[.one]++[.zero]++List.replicate (z-1) .zero := by
       rw [hw]
       conv_lhs => rw [hz']
-      simp [List.replicate_add,List.append_assoc]
+      simp [List.replicate_add]
     exact hB.1.1 ⟨[.one],List.replicate (z-1) .zero,by simp,hword⟩
   have hpne : ¬(3≤p.length ∧ p[p.length-3]?=some .escape) := by
     intro hh
@@ -90,7 +90,7 @@ theorem bfl_noescape_older_predecessor_span (M : ℕ) (hM : 3≤M)
   have hz' : z=(M-1)+(z-(M-1)) := by omega
   have hfan : containsLadderFan w M := by
     refine ⟨p,List.replicate (z-(M-1)) .zero,hp,?_⟩
-    rw [hw,fanBlock,if_neg hpne,hz',List.replicate_add]
+    rw [hw,fanBlock,ite_eq_right hpne,hz',List.replicate_add]
     simp [List.append_assoc]
   exact hB.2.1 hfan
 

@@ -39,7 +39,7 @@ theorem paired_hit_mass (μ : Measure ℝ) (ν : Measure A) (η : Measure B)
       simp only [hx, true_and]
       rfl
     rw [hh, Measure.prod_prod]
-  · rw [indicator_of_not_mem hx]
+  · rw [indicator_of_notMem hx]
     have hh : Prod.mk x ⁻¹' pairedEvent S R t = ∅ := by
       ext y
       change (x ∈ Ioc 0 t ∧ (x, y.1) ∈ S ∧ (x, y.2) ∈ R) ↔ False

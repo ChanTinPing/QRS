@@ -59,7 +59,7 @@ theorem canonical_capped_numeric_certificate
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -138,7 +138,8 @@ theorem canonical_capped_numeric_certificate
   refine ⟨(L.retainedBirths M).card,L.extra.card,new.card,code,G,M,E,hJ,hk,hMC,?_ ,?_ ,?_ ,ht1,ht2⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · rw [← hK]
+    exact hBounds.2
   · exact hBounds.1
 
 end JSP960.BookJointSurvival.Timeline

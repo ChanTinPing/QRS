@@ -38,7 +38,7 @@ theorem physical_complete_allPair_card {n : ℕ} {e : Edge} (he : e ∈ physical
     intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
     rcases hx with rfl | rfl <;> exact Finset.mem_range.mpr (by assumption)
-  rw [show Finset.range n=U from rfl,h,Finset.card_sdiff hS]
+  rw [show Finset.range n=U from rfl,h,Finset.card_sdiff_of_subset hS]
   simp [U,Finset.card_pair hUV.ne]
 
 def commonPrefixDensity (n i : ℕ) : ℝ := wheelCutMass (lowerCommonM₀ n) i/lowerCommonM₀ n

@@ -27,9 +27,10 @@ theorem normalizedTime_inverse {D t : ℝ} (hD : 0 < D) (ht : t ∈ Icc 0 1) :
     change (Real.exp (2*s)-1)/(2*D) = t
     rw [show 2*s = Real.log (1+2*D*t) by dsimp [s]; ring,Real.exp_log ha]
     field_simp [hD.ne']
+    ring
   · rw [benchmark_eq_exp ha]
     congr 1
-    dsimp [s]
+
     ring
 
 theorem benchmark_decreasing_to_final {D t : ℝ} (hD : 0 ≤ D) (ht : t ∈ Icc 0 1) :
@@ -202,6 +203,7 @@ theorem physical_pair_calibrated (hw : ∀ a ∈ os.toFinset, Eligible g a)
       exact mul_le_mul_of_nonneg_right hγsq (sq_nonneg _)
 
 
+set_option maxHeartbeats 500000 in
 theorem physical_fail_exact (hw : ∀ a ∈ os.toFinset, Eligible g a)
     (c : Call Root g os L) (e : CutEdge g) (a : CutFace os.toFinset)
     (hSup : supportedFocus c) (he : e ∈ c.focus) (ha : a ∈ hostPrivateOffers hw c e)
@@ -212,6 +214,12 @@ theorem physical_fail_exact (hw : ∀ a ∈ os.toFinset, Eligible g a)
   classical
   let C := physicalCatalog g os.toFinset hw
   let d := nextCall (c,a)
+  let S := {q : Address Root g os L // q ≠ (c,a)}
+  have hpi (i j : Fintype S) :
+      @Measure.pi S (fun _ => ℝ) i _ (fun _ => clockMeasure) =
+        @Measure.pi S (fun _ => ℝ) j _ (fun _ => clockMeasure) := by
+    cases Subsingleton.elim i j
+    rfl
   have hfocus : d.focus = {C.left e a, C.right e a} := eager_child_focus hw c hSup e he a ha
   have hp : d.parent = some a := rfl
   have hne : C.left e a ≠ C.right e a :=
@@ -243,7 +251,10 @@ theorem physical_fail_exact (hw : ∀ a ∈ os.toFinset, Eligible g a)
     have hmass := physical_eager_probability hw n d (eager_child_supported c a) hcapNext x hx'
     rw [hmass] at hh
     calc
-      _ = physicalTapePass hw d n x := by convert hh using 3
+      _ = physicalTapePass hw d n x := by
+        rw [← hh]
+        refine congrArg (fun μ : Measure (S → ℝ) => μ {rest | childPass (c,a) n x rest}) ?_
+        apply hpi
       _ = _ := by
         unfold physicalTapePass
         rw [hfocus,hp,Finset.prod_insert (by simpa using hne), Finset.prod_singleton]
@@ -257,11 +268,14 @@ theorem physical_fail_exact (hw : ∀ a ∈ os.toFinset, Eligible g a)
     · rw [← ENNReal.ofReal_one]
       exact ENNReal.ofReal_le_ofReal ((depthHit_bounds C (n+1) e a t ht).2.trans ht.2)
     · exact ENNReal.one_ne_top
-  convert hh' using 4
-  funext x
-  congr 1
-  congr 1
-  exact Subsingleton.elim _ _
+  refine Eq.trans ?_ hh'
+  refine congrArg (fun μ : Measure (S → ℝ) =>
+    (1 - (∫⁻ x in Ioc 0 t, μ {rest | childPass (c,a) n x rest} ∂clockMeasure)).toReal) ?_
+  apply hpi
+
+
+
+
 
 theorem physical_fail_calibrated (hw : ∀ a ∈ os.toFinset, Eligible g a)
     (c : Call Root g os L) (e : CutEdge g) (a : CutFace os.toFinset)

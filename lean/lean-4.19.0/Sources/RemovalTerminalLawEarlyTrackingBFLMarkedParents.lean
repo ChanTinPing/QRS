@@ -57,7 +57,7 @@ theorem bfl_marked_incoming (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
     have hidx : x-3 < v-1 := by omega
     have hm : p[x-3]?=w[x-3]? := by
       change (w.take (v-1))[x-3]?=_
-      simp [List.getElem?_take,hidx]
+      simp [hidx]
     have hspan := bfl_older_predecessor_span_marked M hM p s hs hpB x hx
     exact ⟨hlow,by simpa only [hsv,hm] using hspan⟩
 
@@ -99,7 +99,7 @@ theorem bfl_marked_step (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
   | one =>
     simp [hc,ladderRun,ladderStep,Option.some.injEq] at ht
     subst t
-    simp [hc,ladderAppend,hsf]
+    simp [ladderAppend,hsf]
   | zero =>
     cases ho : s.other with
     | none => simp [hc,ladderRun,ladderStep,ho] at ht
@@ -107,7 +107,7 @@ theorem bfl_marked_step (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
       simp [hc,ladderRun,ladderStep,ho,Option.some.injEq] at ht
       replace ht := ht.2
       subst t
-      simp [hc, ladderAppend,ho]
+      simp [ladderAppend,ho]
 
 /-- The escape-created row a cuts every later true edge at a-1. -/
 theorem bfl_marked_cut (w : List LadderLetter) (t : LadderState)

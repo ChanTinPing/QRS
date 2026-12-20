@@ -79,7 +79,7 @@ theorem static_plan_mass_upper
     (ban : Finset Offer) (key : (Σ j, Fin (lengths j)) ↪ OfferType os)
     (hBan : ∀ T : OfferType os, T.val ∈ ban ↔ T ∈ Set.range key)
     (B D : ℕ) (t : ℝ) (slot : J → StaticAssaySlot lengths g)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (cert : Set (OfferType os → ℝ))
     (hActual : ∀ x ∈ cert,
       let u := packCore lengths (fun a => x (key a))

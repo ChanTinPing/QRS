@@ -103,8 +103,9 @@ theorem canonical_actual_decoded_checks {Root : Type*} {g : Graph} {os : List Of
         have hj := ((V.asResourceForest.mem_chainNodes_iff M _).mp hL.1).1
         exact Finset.mem_image.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,d,hj⟩,rfl⟩
       refine ⟨ev,hSub,?_ ,Or.inr ⟨ty j,hParBan,hRoot.symm ▸ hParent⟩,?_ ,?_,?_⟩
-      · simpa only [shapeRequestFocus,V.canonical_spoke_recovery j false (hOrient j),
-          V.canonical_spoke_recovery j true (hOrient j)] using hFocus
+      · rw [shapeRequestFocus,V.canonical_spoke_recovery j false (hOrient j),
+          V.canonical_spoke_recovery j true (hOrient j)]
+        exact hFocus
       · rwa [hRoot,hTime]
       · intro u o hIn
         rw [hBan]

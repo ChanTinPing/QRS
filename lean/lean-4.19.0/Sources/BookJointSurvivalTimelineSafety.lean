@@ -135,14 +135,14 @@ theorem timedBatch_safe
     by_cases ht : v < t
     · have hC := hr o ho v _ (timeline_child_covered P ho hSeen)
       cases hB : (runChild o v).2
-      · simp only [timedBatch,ht,if_true,hB,if_false,Bool.false_eq_true]
+      · simp only [timedBatch,ht,ite_true,hB,ite_false,Bool.false_eq_true]
         apply Chronology.next (Or.inr rfl) ho hSeen
         apply hC.append
         apply ih hTail
         exact hSeen.mono ((Finset.subset_insert _ _).trans (advance_extends P _ _))
-      · simp only [timedBatch,ht,if_true,hB]
+      · simp only [timedBatch,ht,ite_true,hB]
         exact .next (Or.inr rfl) ho hSeen hC
-    · simp only [timedBatch,ht,if_false]
+    · simp only [timedBatch,ht,ite_false]
       exact ih hTail seen hSeen
 
 theorem timed_safe (get : O → V) (j : ℕ) (c : C) (t : V) (seen : Finset ℕ)
@@ -166,8 +166,8 @@ theorem timedBook_safe (get : O → V) (j : ℕ) (t : V)
   | cons c cs ih =>
     have hFirst := timed_safe P get j c t seen (hRoots c (by simp))
     cases hRes : (timed get P.catalog P.next j c t).2
-    · simpa only [timedBook,hRes,Bool.false_eq_true,if_false] using hFirst
-    · simp only [timedBook,hRes,if_true]
+    · simpa only [timedBook,hRes,Bool.false_eq_true,ite_false] using hFirst
+    · simp only [timedBook,hRes,ite_true]
       apply hFirst.append
       apply ih
       intro q hq

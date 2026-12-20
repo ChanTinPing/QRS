@@ -16,11 +16,12 @@ theorem measure_five_cover {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsF
     (h : ∀ᵐ x ∂μ, x ∈ A → x ∈ Z ∨ x ∈ N ∨ x ∈ C ∨ x ∈ I ∨ x ∈ R) :
     (μ A).toReal ≤ (μ Z).toReal+(μ N).toReal+(μ C).toReal+(μ I).toReal+(μ R).toReal := by
   have hS : A ≤ᵐ[μ] ((Z ∪ (N ∪ (C ∪ (I ∪ R)))) : Set X) := by
+    change ∀ᵐ x ∂μ, x ∈ A → x ∈ Z ∪ (N ∪ (C ∪ (I ∪ R)))
     simpa only [Set.mem_union] using h
   have hU : μ A ≤ μ Z+(μ N+(μ C+(μ I+μ R))) := (measure_mono_ae hS).trans
-    ((measure_union_le Z _).trans (add_le_add_left
-      ((measure_union_le N _).trans (add_le_add_left
-        ((measure_union_le C _).trans (add_le_add_left (measure_union_le I R) _)) _)) _))
+    ((measure_union_le Z _).trans (add_le_add_right
+      ((measure_union_le N _).trans (add_le_add_right
+        ((measure_union_le C _).trans (add_le_add_right (measure_union_le I R) _)) _)) _))
   have hF : μ Z+(μ N+(μ C+(μ I+μ R))) ≠ ⊤ := by simp [measure_ne_top]
   have ht := ENNReal.toReal_mono hF hU
   rw [ENNReal.toReal_add (measure_ne_top μ Z) (by simp [measure_ne_top]),
@@ -40,7 +41,7 @@ theorem mixed_five_cover {H : Type*} (Q : OutcomeLaw H) (os : H → List Offer)
   unfold mixedClockMass
   simp only [← Finset.sum_add_distrib,← mul_add]
   refine Finset.sum_le_sum fun u hu => mul_le_mul_of_nonneg_left ?_ (Q.weight_nonneg u hu)
-  letI : IsFiniteMeasure (offerClock (os u)) := by
+  let : IsFiniteMeasure (offerClock (os u)) := by
     unfold offerClock PriorityClockLaw.clockMeasure
     infer_instance
   exact measure_five_cover (offerClock (os u)) (A u) (Z u) (N u) (C u) (I u) (R u) (h u hu)

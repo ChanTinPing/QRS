@@ -85,13 +85,13 @@ theorem eventually_bflTriangle_all_indices {a γ b C : ℝ}
       unfold S E
       rw [hpEq]
       field_simp
-      ring
+
     have hPos : 0<3*(p w.index)^2/m₀ := by positivity
     rw [hEq,abs_mul,abs_of_nonneg hPos.le] at hQ
     have hEq' : 2*ξ w.index*(x*(p w.index)^2) =
-        (3*(p w.index)^2/m₀)*(2*ξ w.index*x*m₀/3) := by field_simp; ring
+        (3*(p w.index)^2/m₀)*(2*ξ w.index*x*m₀/3) := by field_simp
     rw [hEq'] at hQ
-    exact (mul_le_mul_left hPos).mp hQ
+    exact le_of_mul_le_mul_left hQ hPos
   refine (trackingHit_mono T ∅ stop _ _ hIncl H s).trans ?_
   refine (trackingHit_union (Finset.range (H+1)) T ∅ stop P H s).trans ?_
   calc

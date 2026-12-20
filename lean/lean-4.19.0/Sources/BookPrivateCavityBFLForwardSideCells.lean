@@ -16,14 +16,14 @@ noncomputable def sideAssignment {k N : ℕ} (F : ForwardSideFan k)
     sideAssignment F root f (F.label i)=f i := by
   unfold sideAssignment
   have h : ∃ j, F.label j=F.label i := ⟨i,rfl⟩
-  rw [dif_pos h,F.label.injective (Classical.choose_spec h)]
+  rw [dite_eq_left h,F.label.injective (Classical.choose_spec h)]
 
 theorem sideAssignment_root {k N : ℕ} (F : ForwardSideFan k)
     (I : Finset ℕ) (hI : F.RootCompatible I) (root : ℕ→Fin N)
     (f : Fin (k+1)→Fin N) (i : ℕ) (hi : i∈I) :
     sideAssignment F root f i=root i := by
   unfold sideAssignment
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨j,rfl⟩
   exact hI.2.2.2 j hi
 
@@ -79,7 +79,7 @@ theorem pinned_side_overlap_cell {k N : ℕ} (F : ForwardSideFan k)
         exact (Finset.mem_filter.mp hi).2)
     have hJc : J.card≤k+1 := by simpa using Finset.card_le_card (Finset.subset_univ J)
     have hComp : (Finset.univ \ ((∅ : Finset (Fin (k+1)))∪J)).card=k+1-J.card := by
-      rw [Finset.empty_union,Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+      rw [Finset.empty_union,Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
     have hAcard' : A.card ≤ V.card^J.card*N^(k+1-J.card) := by
       simpa only [hComp,Fintype.card_fin] using hAcard
     have hPin : pin∈J := by

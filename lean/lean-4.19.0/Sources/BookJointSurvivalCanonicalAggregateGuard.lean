@@ -34,7 +34,7 @@ theorem actual_guard_missing_refine_by_live (T : Finset Offer) (steps : ℕ) (g 
       prob (actualRankLaw T) (fun r => actualRankGate T steps g live r &&
         !actualRankGate T steps g (fun i H => live i H ∧ ¬bad i H) r) := by
   apply (sharedEnhancedGuard_missing_probability T steps g strong bad).trans
-  apply add_le_add_left _ _
+  apply add_le_add_right _ _
   apply prob_mono_on
   intro r _ h
   simp only [Bool.and_eq_true,Bool.not_eq_true'] at h ⊢
@@ -102,12 +102,12 @@ theorem eventually_canonical_allPair_loss {a : ℝ} (ha : 0 < a) (haThin : a ≤
   apply hQ.trans
   have hExpEq : Real.exp (-3*Real.log (n:ℝ)) = ((n:ℝ)^3)⁻¹ := by
     rw [show -3*Real.log (n:ℝ) = -(3*Real.log (n:ℝ)) by ring,Real.exp_neg,
-      show (3:ℝ)=(3:ℕ) by norm_num,Real.exp_nat_mul,Real.exp_log hn0]
+      show (3:ℝ)=(3:ℕ) by norm_num,Real.exp_natCast_mul,Real.exp_log hn0]
   have hEx' : Real.exp (-((n:ℝ)^(1-b))^2*p^2/(64*(64*(n:ℝ)))) ≤ Real.exp (-3*Real.log (n:ℝ)) := by
     convert hEx using 1
     ring
   exact (mul_le_mul (mul_le_mul_of_nonneg_left hCard (show (0:ℝ) ≤ 2 by norm_num)) hEx'
-    (Real.exp_nonneg _) (by positivity)).trans_eq (by rw [hExpEq]; field_simp; ring)
+    (Real.exp_nonneg _) (by positivity)).trans_eq (by rw [hExpEq]; field_simp)
 
 set_option maxHeartbeats 1000000 in
 theorem canonical_terminal_pool_corridor {n : ℕ} (hn : 12 ≤ n) (a : ℝ) (G : Graph)
@@ -148,11 +148,11 @@ theorem canonical_terminal_pool_corridor {n : ℕ} (hn : 12 ≤ n) (a : ℝ) (G 
   have hAbs : |C/P^2-(n:ℝ)| ≤ S+2 := by
     rw [show C/P^2-(n:ℝ)=(C/P^2-((n:ℝ)-2))+(-2) by ring]
     simpa only [abs_neg,abs_of_nonneg (show 0 ≤ (2:ℝ) by norm_num)] using
-      (abs_add_le (C/P^2-((n:ℝ)-2)) (-2)).trans (add_le_add_right hh (|(-2:ℝ)|))
+      (abs_add_le (C/P^2-((n:ℝ)-2)) (-2)).trans (add_le_add_left hh (|(-2:ℝ)|))
   have hEq : D = (n:ℝ)*P^2 := rfl
   have hC : |C-D| ≤ canonicalLowerPoolError n a*D := by
     have h := mul_le_mul_of_nonneg_right hAbs (sq_nonneg P)
-    have hh : (C/P^2-(n:ℝ))*P^2 = C-(n:ℝ)*P^2 := by field_simp [hp.ne']; ring
+    have hh : (C/P^2-(n:ℝ))*P^2 = C-(n:ℝ)*P^2 := by field_simp [hp.ne']
     have h' : |C-(n:ℝ)*P^2| ≤ (S+2)*P^2 := by
       rw [←hh,abs_mul,abs_of_nonneg (sq_nonneg P)]
       exact h
@@ -164,7 +164,7 @@ theorem canonical_terminal_pool_corridor {n : ℕ} (hn : 12 ≤ n) (a : ℝ) (G 
     have hScalar : canonicalLowerPoolError n a*((n:ℝ)*P^2) = (S+2)*P^2 := by
       unfold canonicalLowerPoolError
       change ((n:ℝ)^(-b)+2/(n:ℝ))*((n:ℝ)*P^2) = _
-      rw [←hPow]; field_simp [hn0.ne']; ring
+      rw [←hPow]; field_simp [hn0.ne']
     exact h'.trans_eq hScalar.symm
   exact ⟨by linarith only [(abs_le.mp hC).1],by linarith only [(abs_le.mp hC).2]⟩
 

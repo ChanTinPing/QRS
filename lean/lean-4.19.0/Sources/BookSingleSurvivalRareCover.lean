@@ -51,7 +51,7 @@ theorem stopBefore_eq_of_no_target {A : Type*} (hit : A → Bool) (xs : List A)
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    rw [stopBefore,h x List.mem_cons_self,if_neg (by decide : false ≠ true),
+    rw [stopBefore,h x List.mem_cons_self,ite_eq_right (by decide : false ≠ true),
       ih (fun x hx => h x (List.mem_cons_of_mem _ hx))]
 
 def longAt (depth : Nat) : Event (Address Root g os L) → Bool
@@ -89,7 +89,7 @@ theorem book_conflict_root_subset (tags : List Root) (focus : Root → Finset (H
           (canonicalVisits (rootCall s (focus s)) fuel t get).1))) := by
   classical
   unfold NoConflict at hb
-  push_neg at hb
+  push Not at hb
   obtain ⟨p,hp,q,hq,he,hn⟩ := hb
   obtain ⟨r,hr,hPr⟩ := root_log_contains tags focus t fuel get p hp
   obtain ⟨s,hs,hQs⟩ := root_log_contains tags focus t fuel get q hq

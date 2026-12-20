@@ -13,7 +13,7 @@ theorem factorial_power_lower (n : ℕ) : ((n:ℝ)/Real.exp 1)^n ≤ (n.factoria
   have hf : 0 < (n.factorial:ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos n)
   have hE := Real.pow_div_factorial_le_exp (n:ℝ) (show (0:ℝ) ≤ n by positivity) n
   have hExp : Real.exp (n:ℝ) = (Real.exp 1)^n := by
-    rw [show (n:ℝ) = (n:ℝ)*1 by ring,Real.exp_nat_mul]
+    rw [show (n:ℝ) = (n:ℝ)*1 by ring,Real.exp_natCast_mul]
   have h := (div_le_iff₀ hf).mp hE
   rw [hExp] at h
   rw [div_pow]
@@ -47,7 +47,7 @@ theorem canonical_private_book_calibrated_linear
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
+      ‖NormedSpace.exp ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
         (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D| ≤ δ)
@@ -66,7 +66,7 @@ theorem canonical_private_book_calibrated_linear
     (1 - ε)^J.card ≤ mass / benchmark D 1 ^ J.card ∧
       mass / benchmark D 1 ^ J.card ≤ (1 + ε)^J.card := by
   apply canonical_private_book_calibrated hw tags e n hn hD hr0 hr hδ hB hP hE hCount hForce hmin hSmall _ hε1
-  exact (add_le_add_left (mul_le_mul_of_nonneg_left
+  exact (add_le_add_right (mul_le_mul_of_nonneg_left
     (depthEnvelope_linear (B*D) n (by positivity) hDepth) (by positivity)) _).trans hε
 
 end JSP960.BookPrivateCavity

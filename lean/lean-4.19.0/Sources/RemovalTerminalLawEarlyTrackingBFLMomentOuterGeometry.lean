@@ -98,8 +98,9 @@ theorem bflTypedImage_outer_eq (s : LadderState) (hs : LadderGood s) (y N : ℕ)
   have h (e : Fin (s.last+1) × Fin (s.last+1)) :
       bflTypedImage f e=canonicalEdge (bflVertex s f (bflEdgePairEmbedding s e).1)
         (bflVertex s f (bflEdgePairEmbedding s e).2) := by
-    dsimp [bflTypedImage,bflEdgePairEmbedding,bflVertex]
-    rw [if_pos e.1.isLt,if_pos e.2.isLt]
+    have hV (i : Fin (s.last+1)) : bflVertex s f i.val = (f i).val := by
+      rw [bflVertex,dite_eq_left i.isLt]
+    exact congrArg₂ canonicalEdge (hV e.1).symm (hV e.2).symm
   unfold bflOuterTestEdges bflTestEdges
   change _=(bflOuterEdges s y).image _
   rw [←bflTypedOuterEdges_map s hs y,Finset.map_eq_image,Finset.image_image]

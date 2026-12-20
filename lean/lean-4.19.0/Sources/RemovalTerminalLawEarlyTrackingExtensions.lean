@@ -55,7 +55,7 @@ theorem rootedExtension_loss_sum {I : Type*} (R : Finset I) (S : I → Finset Ed
     rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
     have hs : ((W.filter (fun x => ¬touches (S x).toList u=true)).card:ℝ)+
         ((W.filter (fun x => touches (S x).toList u=true)).card:ℝ) = W.card := by
-      have hN := Finset.filter_card_add_filter_neg_card_eq_card (s := W) (fun x => touches (S x).toList u=true)
+      have hN := Finset.card_filter_add_card_filter_not (s := W) (fun x => touches (S x).toList u=true)
       have hN' : ((W.filter (fun x => ¬touches (S x).toList u=true)).card +
           (W.filter (fun x => touches (S x).toList u=true)).card)=W.card := by omega
       exact_mod_cast hN'

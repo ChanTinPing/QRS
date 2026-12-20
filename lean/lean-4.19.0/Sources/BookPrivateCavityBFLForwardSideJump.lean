@@ -112,7 +112,7 @@ theorem side_actual_deletion_jump_bound {k N : ℕ} (F : ForwardSideFan k) (root
     exact_mod_cast (by simpa [Nat.mul_comm] using
       Nat.mul_le_mul_left (k+1) (card_truncatedOfferVerts N t) : (k+1)*(truncatedOfferVerts N t).card≤3*(k+1))
   change (L.card:ℝ)-(R.card:ℝ) ≤ _
-  rw [← Nat.cast_sub (Finset.card_le_card hSub),← Finset.card_sdiff hSub]
+  rw [← Nat.cast_sub (Finset.card_le_card hSub),← Finset.card_sdiff_of_subset hSub]
   calc
     _ ≤ _ := hCr
     _ ≤ ∑ v∈pins,B := Finset.sum_le_sum fun v hv => hPins v.1 v.2 (Finset.mem_product.mp hv).2

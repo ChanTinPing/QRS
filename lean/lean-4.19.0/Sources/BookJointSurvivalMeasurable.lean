@@ -19,7 +19,7 @@ theorem MeasurableFibers.event {X Y : Type*} [MeasurableSpace X] [Countable Y]
     MeasurableSet {x | P (f x)} := by
   have h : {x | P (f x)} = ⋃ y : {y // P y}, {x | f x = y.val} := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,Subtype.exists]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,Subtype.exists]
     exact ⟨fun h => ⟨f x,h,rfl⟩,fun ⟨y,hy,he⟩ => he.symm ▸ hy⟩
   rw [h]
   exact MeasurableSet.iUnion fun y => hf y.val
@@ -36,7 +36,7 @@ theorem MeasurableFibers.select {X Y Z : Type*} [MeasurableSpace X] [Countable Y
   intro z
   have h : {x | g (f x) x = z} = ⋃ y, {x | f x = y} ∩ {x | g y x = z} := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_iUnion,Set.mem_inter_iff]
+    simp only [Set.mem_ofPred_eq,Set.mem_iUnion,Set.mem_inter_iff]
     exact ⟨fun h => ⟨f x,rfl,h⟩,fun ⟨y,he,hy⟩ => he.symm ▸ hy⟩
   rw [h]
   exact MeasurableSet.iUnion fun y => (hf y).inter (hg y z)
@@ -69,7 +69,7 @@ private theorem sorted_from_values_measurable (os : List O) :
   let q : X → (O × O → Bool) := fun x ij => decide (get x ij.1 ≤ get x ij.2)
   have hQ : MeasurableFibers q := by
     intro v
-    simp only [q,funext_iff,Set.setOf_forall]
+    simp only [q,funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro ij
     cases hv : v ij
@@ -104,8 +104,8 @@ private theorem try_measurable_fixed_order
     funext x
     by_cases h : get x o < t x
     · cases he : (p x).2 <;>
-        (simp only [p] at he; simp [tryChronological,h,run_bind,Program.run,comb,p,q,he])
-    · simp [tryChronological,h,q]
+        (simp only [p] at he; simp [tryChronological,h,run_bind,Program.run,comb,q,he])
+    · simp [tryChronological,h]
 
 private theorem eager_measurable
     (call : O → ℝ → Program O ℝ Bool) (t : X → ℝ) (ht : Measurable t)
@@ -182,7 +182,7 @@ theorem decode_as_trace_permutation (kind : O → K) (P : Program O ℝ A)
   | ask o cont ih =>
     cases h : s (kind o) with
     | none =>
-      simp only [decode,h,Program.run,traceInversePerm,exchange,Function.comp_def,
+      simp only [decode,h,Program.run,traceInversePerm,Function.comp_def,
         Equiv.trans_apply]
       rw [ih (x (.inr (kind o))) (remember s (kind o) o)]
       rfl
@@ -199,14 +199,14 @@ theorem decode_measurable_of_trace (kind : O → K) (P : Program O ℝ A)
     (hTrace : MeasurableFibers (fun x : Tape O K ℝ =>
       (P.run (fun o => x (.inr (kind o)))).1)) :
     Measurable (decode kind P s) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i B hB
   let trace := fun x : Tape O K ℝ => (P.run (fun o => x (.inr (kind o)))).1
   have he : (fun x => decode kind P s x i) ⁻¹' B =
       ⋃ os : List O, {x | trace x = os} ∩
         ((fun x : Tape O K ℝ => x (traceInversePerm kind s os i)) ⁻¹' B) := by
     ext x
-    simp only [Set.mem_preimage,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [Set.mem_preimage,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_ofPred_eq]
     rw [decode_as_trace_permutation]
     change x (traceInversePerm kind s (trace x) i) ∈ B ↔ _
     refine ⟨fun h => ⟨trace x,rfl,h⟩,?_⟩

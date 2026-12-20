@@ -10,7 +10,7 @@ private theorem log_mass_one_step (m : ℝ) (hm : 3<m) :
   have hm0 : 0<m := by linarith
   have hm3 : 0<m-3 := by linarith
   have h := Real.log_le_sub_one_of_pos (div_pos hm3 hm0)
-  rw [Real.log_div hm3.ne' hm0.ne',show (m-3)/m-1= -(3/m) by field_simp] at h
+  rw [Real.log_div hm3.ne' hm0.ne',show (m-3)/m-1= -(3/m) by field_simp; ring] at h
   linarith only [h]
 
 /-- Reciprocal accepted-edge mass is bounded by a true harmonic

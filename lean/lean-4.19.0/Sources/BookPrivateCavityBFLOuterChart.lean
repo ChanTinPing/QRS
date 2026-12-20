@@ -23,7 +23,7 @@ theorem outerFourLabel_inj {last y : ℕ} (hy : 2≤y) (hyl : y<last) :
   have hv := congrArg Fin.val h
   rcases ha with ha|ha|ha|ha <;> rcases hb with hb|hb|hb|hb <;>
     rw [ha,hb] at hv ⊢ <;>
-    simp [outerFourLabel,h0,h1,hL,hy0,hy1,show ((3:Fin 4):ℕ)=3 by decide] at hv ⊢
+    simp [outerFourLabel,h0,h1,hL,hy0,hy1] at hv ⊢
 
 theorem outerFourLabel_extend {N last y : ℕ} (rho : ℕ→Fin N) (hy : 2≤y) (hyl : y<last)
     (hρ : Set.InjOn rho (bflOuterRoots last y)) :

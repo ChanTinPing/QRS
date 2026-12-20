@@ -26,8 +26,8 @@ theorem ResourceForest.chainUp_iff {A : Type*} (T : ResourceForest A)
   | none => simp [ResourceForest.chainUp,h]
   | some q =>
     by_cases hh : q ∈ T.cutpoints marks
-    · simp [ResourceForest.chainUp,h,hh,show ¬(q = p ∧ p ∉ T.cutpoints marks) by rintro ⟨rfl,hn⟩; exact hn hh]
-    · simp [ResourceForest.chainUp,h,hh,show (q = p ∧ p ∉ T.cutpoints marks) ↔ q = p by
+    · simp [ResourceForest.chainUp,h,show ¬(q = p ∧ p ∉ T.cutpoints marks) by rintro ⟨rfl,hn⟩; exact hn hh]
+    · simp [ResourceForest.chainUp,h,show (q = p ∧ p ∉ T.cutpoints marks) ↔ q = p by
         constructor
         · exact And.left
         · rintro rfl; exact ⟨rfl,hh⟩]
@@ -92,7 +92,7 @@ theorem ResourceForest.chain_children_eq {A : Type*} (T : ResourceForest A)
   ext y
   by_cases h : x ∈ T.cutpoints marks
   · simp [children,T.chainUp_iff,h]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     simp only [children,Finset.mem_filter,T.chainUp_iff,T.mem_chainNodes_iff, h,
       not_false_eq_true,and_true]
     exact ⟨fun hh => ⟨hh.1.1,hh.2⟩,fun hh => ⟨⟨hh.1,by simp [hh.2]⟩,hh.2⟩⟩
@@ -106,7 +106,7 @@ theorem ResourceForest.chain_degree_at_most_one {A : Type*} (T : ResourceForest 
   by_cases h : x ∈ T.cutpoints marks
   · simp [h]
   · have hx' := ((T.mem_chainNodes_iff marks x).mp hx).1
-    rw [if_neg h,(T.root_or_branch_cutpoint hx' h).2]
+    rw [ite_eq_right h,(T.root_or_branch_cutpoint hx' h).2]
 
 theorem ResourceForest.chain_leaves_cutpoints {A : Type*} (T : ResourceForest A)
     (marks : Finset A) :
@@ -118,7 +118,7 @@ theorem ResourceForest.chain_leaves_cutpoints {A : Type*} (T : ResourceForest A)
   have hZ := (Finset.mem_filter.mp hx).2
   change (children (T.chainNodes marks) (T.chainUp marks) x).card = 0 at hZ
   have hR := ((T.mem_chainNodes_iff marks x).mp hX).1
-  rw [T.chain_children_eq,if_neg hN,(T.root_or_branch_cutpoint hR hN).2] at hZ
+  rw [T.chain_children_eq,ite_eq_right hN,(T.root_or_branch_cutpoint hR hN).2] at hZ
   omega
 
 theorem ResourceForest.chain_count_le_cutpoints {A : Type*} (T : ResourceForest A)

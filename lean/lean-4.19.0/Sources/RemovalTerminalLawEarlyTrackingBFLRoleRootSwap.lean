@@ -17,7 +17,7 @@ def bflSwapPairRoot : Equiv.Perm (Fin 3) := Equiv.swap 0 1
 @[simp] theorem bflPairLadder_vertex {N : ℕ} (f : Fin 3→Fin N) (v : ℕ) (h : v<3) :
     bflVertex bflPairLadder f v=(f ⟨v,h⟩).val := by
   unfold bflVertex
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem bflPairLadder_live_swap {N : ℕ} (a b : Fin N) (g : Graph) (f : Fin 3→Fin N)
     (hf : f∈ladderLiveRoster bflPairLadder (by decide) N a b g) :
@@ -26,26 +26,30 @@ theorem bflPairLadder_live_swap {N : ℕ} (a b : Fin N) (g : Graph) (f : Fin 3�
   apply (bflRootedCopies_mem_iff bflPairLadder (by decide) N b a g _).mpr
   refine ⟨hf.comp bflSwapPairRoot.injective,?_,?_,?_⟩
   · change f (bflSwapPairRoot 0)=b
-    simpa using hb
+    rw [bflSwapPairRoot_zero]
+    exact hb
   · change f (bflSwapPairRoot 1)=a
-    simpa using ha
+    rw [bflSwapPairRoot_one]
+    exact ha
   · intro e he
     have hE' : e=(0,2) ∨ e=(1,2) := by simpa [ladderAppend,emptyLadder] using he
     rcases hE' with rfl | rfl
     · have H := hE (1,2) (by simp [ladderAppend,emptyLadder])
-      change canonicalEdge (bflVertex bflPairLadder (f ∘ bflSwapPairRoot) 0)
-        (bflVertex bflPairLadder (f ∘ bflSwapPairRoot) 2) ∈ g
-      simpa only [bflPairLadder_vertex _ _ (by decide : 0<3),
-        bflPairLadder_vertex _ _ (by decide : 1<3),
-        bflPairLadder_vertex _ _ (by decide : 2<3),Function.comp_apply,
-        bflSwapPairRoot_zero,bflSwapPairRoot_two,Prod.fst,Prod.snd] using H
+      change canonicalEdge (f (bflSwapPairRoot 0)).val
+        (f (bflSwapPairRoot 2)).val ∈ g
+      rw [bflSwapPairRoot_zero,bflSwapPairRoot_two]
+      exact H
+
+
+
     · have H := hE (0,2) (by simp [ladderAppend,emptyLadder])
-      change canonicalEdge (bflVertex bflPairLadder (f ∘ bflSwapPairRoot) 1)
-        (bflVertex bflPairLadder (f ∘ bflSwapPairRoot) 2) ∈ g
-      simpa only [bflPairLadder_vertex _ _ (by decide : 0<3),
-        bflPairLadder_vertex _ _ (by decide : 1<3),
-        bflPairLadder_vertex _ _ (by decide : 2<3),Function.comp_apply,
-        bflSwapPairRoot_one,bflSwapPairRoot_two,Prod.fst,Prod.snd] using H
+      change canonicalEdge (f (bflSwapPairRoot 1)).val
+        (f (bflSwapPairRoot 2)).val ∈ g
+      rw [bflSwapPairRoot_one,bflSwapPairRoot_two]
+      exact H
+
+
+
 
 set_option maxHeartbeats 1200000 in
 theorem bflPairLadder_hazard_swap {N : ℕ} (a b : Fin N) (T : Finset Offer) (g : Graph) :
@@ -58,17 +62,18 @@ theorem bflPairLadder_hazard_swap {N : ℕ} (a b : Fin N) (T : Finset Offer) (g 
     (fun f hf => bflPairLadder_live_swap b a g f hf) ?_ ?_ ?_
   · intro f _
     funext i
-    simp [bflSwapPairRoot]
+    exact congrArg f (Equiv.swap_apply_self (0 : Fin 3) 1 i)
   · intro f _
     funext i
-    simp [bflSwapPairRoot]
+    exact congrArg f (Equiv.swap_apply_self (0 : Fin 3) 1 i)
   · intro f _
-    simp only [Prod.fst,Prod.snd,bflPairLadder_vertex _ _ (by decide : 0<3),
-      bflPairLadder_vertex _ _ (by decide : 1<3),bflPairLadder_vertex _ _ (by decide : 2<3),
-      Function.comp_apply,bflSwapPairRoot_one,bflSwapPairRoot_two]
+
+
+
     change ((trackingWedges T g (canonicalEdge (f 0).val (f 2).val)).card:ℝ) =
       ((trackingWedges T g (canonicalEdge (f (bflSwapPairRoot 1)).val (f (bflSwapPairRoot 2)).val)).card:ℝ)
     rw [bflSwapPairRoot_one,bflSwapPairRoot_two]
+    rfl
 
 theorem bflPairLadder_true_firstRoot_feedback {N : ℕ}
     (a b : Fin N) (hab : a≠b) (T : Finset Offer) (g : Graph)

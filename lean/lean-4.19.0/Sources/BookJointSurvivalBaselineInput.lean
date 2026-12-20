@@ -16,7 +16,7 @@ noncomputable local instance : DecidableEq Offer := Classical.decEq _
 theorem trimmed_enabled_set (full : Finset Offer) (F : Finset Edge) (ban : Finset Offer) :
     (trimOffers (full.toList.filter (enabled F)) ban).toFinset = enabledList F full \ ban := by
   ext T
-  simp [trimOffers,enabledList,and_assoc,and_comm,and_left_comm]
+  simp [trimOffers,enabledList,and_comm,and_left_comm]
 
 theorem trimmed_enabled_eligible {g : Graph} (full : Finset Offer) (F : Finset Edge)
     (hW : ∀ t ∈ full, Eligible g t) (ban : Finset Offer) :
@@ -38,7 +38,7 @@ theorem physical_calibration_from_base {u : ℝ} (hu : 0 < u) (hu₁ : u ≤ 1) 
       ((F.card^2+J:ℕ):ℝ) ≤ x^(u/4) →
       8*Real.exp 1*d ≤ D → D ≤ B+1 →
       (∀ t ∈ Icc 0 (normalizedFinalTime d),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g full hw d)‖ ≤ P) →
+        ‖NormedSpace.exp ((-t) • physicalTransition g full hw d)‖ ≤ P) →
       (∀ e : CutEdge g, |((incidence full e.1).card:ℝ)-d| ≤ δ*d) →
       let os := full.toList.filter (enabled F)
       let eta := 3*x^(-u/4)

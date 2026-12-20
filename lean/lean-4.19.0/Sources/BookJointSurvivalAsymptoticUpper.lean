@@ -55,7 +55,7 @@ structure LoggedUpperTracker (n m a D L B N steps : ℕ) (u d δ P m₀ Ymin ε 
     (liveProposals T G).card ≤ N ∧
     (∀ e : Edge, (incidence (liveProposals T G) e).card ≤ B) ∧
     (∀ t ∈ Icc 0 (normalizedFinalTime d),
-      ‖NormedSpace.exp ℝ ((-t) • physicalTransition G (liveProposals T G)
+      ‖NormedSpace.exp ((-t) • physicalTransition G (liveProposals T G)
         (fun _v hv => (Finset.mem_filter.mp hv).2) d)‖ ≤ P) ∧
     (∀ e : CutEdge G, |((incidence (liveProposals T G) e.1).card:ℝ)-d| ≤ δ*d)
 

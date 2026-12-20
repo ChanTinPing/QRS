@@ -62,7 +62,7 @@ theorem bflRole_actual_far_terminal
       simp [bflRole_initialSeed,ladderAppend]
       ring
     rw [hL]
-    apply add_le_add_left
+    apply add_le_add_right
     apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
     linarith
   · simpa [List.append_assoc] using hb

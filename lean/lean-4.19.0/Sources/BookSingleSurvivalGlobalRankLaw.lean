@@ -31,7 +31,7 @@ theorem host_length {steps : ℕ} (g : Graph) (w : PrefixTrace steps) :
     change (host (advance g w.1) w.2).length ≤ g.length
     refine (ih _ _).trans ?_
     cases ha : w.1 with
-    | none => simp [advance,ha]
+    | none => simp [advance]
     | some a =>
       rw [advance]
       unfold removeOffer
@@ -81,17 +81,21 @@ theorem prefix_then_greedy (T : Finset Offer) (q : Graph → ℝ) (fuel steps : 
     mean (prefixLaw T steps g) (fun w => greedyMean T q fuel (host g w)) =
       greedyMean T q (fuel+steps) g := by
   induction steps generalizing g with
-  | zero => simp [mean,prefixLaw,host]
+  | zero =>
+    simp [mean,prefixLaw,host]
+    have hc : ({(show PrefixTrace 0 from ())} : Finset (PrefixTrace 0)).card = 1 :=
+      Finset.card_singleton _
+    exact (congrArg (fun n : ℕ => (n:ℝ) * greedyMean T q fuel g) hc).trans (one_mul _)
   | succ k ih =>
     let f (t : Option Offer) (w : PrefixTrace k) := greedyMean T q fuel (host (advance g t) w)
     change mean (compoundLaw (liveChoice T g) (fun a => prefixLaw T k (advance g a)))
       (fun x => f x.1 x.2) = _
     rw [compound_mean _ _ f,liveChoice_mean,show fuel+(k+1)=fuel+k+1 by omega,greedyMean]
     by_cases h : (liveProposals T g).Nonempty
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       apply congrArg (fun z : ℝ => z / _)
       exact Finset.sum_congr rfl (fun t _ => ih _)
-    · simp only [if_neg h,f,advance]
+    · simp only [ite_eq_right h,f,advance]
       rw [ih,greedy_dead T q g h]
 
 theorem suffixCatalog_nodup (T : Finset Offer) (g : Graph) :

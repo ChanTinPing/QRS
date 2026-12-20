@@ -110,7 +110,7 @@ theorem encode_preserves_seen (kind : O → K) (P : Program O V A)
         (ih (x (.inl o)) _ (exchange o (kind o) x) hus)
     | some p =>
       by_cases eq : p = o
-      · simpa only [encode, hcur, eq, if_true] using
+      · simpa only [encode, hcur, eq, ite_true] using
           (ih (x (.inr (kind o))) s x h)
       · simp [encode, hcur, eq]
 
@@ -128,7 +128,7 @@ theorem decode_preserves_seen (kind : O → K) (P : Program O V A)
         (ih (y (.inr (kind o))) _ y hus)
     | some p =>
       by_cases eq : p = o
-      · simpa only [decode, hcur, eq, if_true] using
+      · simpa only [decode, hcur, eq, ite_true] using
           (ih (y (.inr (kind o))) s y h)
       · simp [decode, hcur, eq]
 
@@ -154,7 +154,7 @@ theorem decode_encode (kind : O → K) (P : Program O V A)
       by_cases eq : p = o
       · have hr := encode_preserves_seen kind (cont (x (.inr (kind o)))) s x
           (kind o) (by simp [hcur])
-        simp only [encode, hcur, eq, if_true, decode]
+        simp only [encode, hcur, eq, ite_true, decode]
         rw [hr]
         exact ih (x (.inr (kind o))) s x
       · simp [encode, decode, hcur, eq]
@@ -179,7 +179,7 @@ theorem encode_decode (kind : O → K) (P : Program O V A)
       by_cases eq : p = o
       · have hr := decode_preserves_seen kind (cont (y (.inr (kind o)))) s y
           (kind o) (by simp [hcur])
-        simp only [encode, hcur, eq, if_true, decode]
+        simp only [encode, hcur, eq, ite_true, decode]
         rw [hr]
         exact ih (y (.inr (kind o))) s y
       · simp [encode, decode, hcur, eq]
@@ -331,7 +331,7 @@ theorem encode_weight (kind : O → K) (P : Program O V A)
       exact (ih (x (.inl o)) _ _).trans (exchange_weight q x o (kind o))
     | some p =>
       by_cases h : p = o
-      · simpa only [encode, hcur, h, if_true] using ih (x (.inr (kind o))) s x
+      · simpa only [encode, hcur, h, ite_true] using ih (x (.inr (kind o))) s x
       · simp [encode, hcur, h]
 
 /-- Marginals of the encoded tape are exactly the original marginals:
@@ -378,9 +378,9 @@ theorem shared_success_ge_independent_on_noConflict [Fintype V]
   by_cases h : good (P.run (fun o => x (.inl o))).2 ∧
       NoConflict kind (P.run (fun o => x (.inl o))).1
   · have he := encode_run_eq_of_noConflict kind P x h.2
-    simp only [h, if_true, he]
-    simp [h.1]
-  · simp only [h, if_false]
+    simp only [h, ite_true, he]
+    simp
+  · simp only [h, ite_false]
     split
     · exact Finset.prod_nonneg (fun a _ => hq (x a))
     · exact le_rfl

@@ -58,7 +58,7 @@ theorem pinned_side_actual_cutoff_tail {k N : ℕ} (F : ForwardSideFan k)
     unfold B
     congr 2
     field_simp [ha0.ne',hs0.ne']
-    ring
+
   · intro W hw hV
     apply guarded_union_spread_uniform_size T (Finset.range N) good g m₀ delta κ n _ hm hδ hκ hg W hw
     intro ed he

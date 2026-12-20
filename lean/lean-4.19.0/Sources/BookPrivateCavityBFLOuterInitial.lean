@@ -49,13 +49,13 @@ noncomputable def anchoredEmbeddingEquiv {X Y : Type*} [Fintype X] [Fintype Y]
     apply Subtype.ext
     funext i
     by_cases hi : i∈I
-    · exact (dif_pos hi).trans (f.2.2 _ hi).symm
-    · exact dif_neg hi
+    · exact (dite_eq_left hi).trans (f.2.2 _ hi).symm
+    · exact dite_eq_right hi
   · intro f
     apply Function.Embedding.ext
     intro i
     apply Subtype.ext
-    exact dif_neg (Finset.mem_sdiff.mp i.2).2
+    exact dite_eq_right (Finset.mem_sdiff.mp i.2).2
 
 noncomputable def outerFiniteRoots (s : LadderState) (y : ℕ) : Finset (Fin (s.last+1)) :=
   Finset.univ.filter (fun i => i.val ∈ bflOuterRoots s.last y)
@@ -90,7 +90,7 @@ theorem outerFiniteRoots_card (s : LadderState) (y : ℕ) (hy : 2≤y) (hy' : y<
         omega
       exact ⟨⟨j,hh⟩,hj,rfl⟩
   rw [← Finset.card_image_of_injective _ Fin.val_injective,H]
-  simp [bflOuterRoots,Finset.card_insert_of_not_mem,show y≠s.last by omega,
+  simp [bflOuterRoots,Finset.card_insert_of_notMem,show y≠s.last by omega,
     show (1:ℕ)≠y by omega,show (1:ℕ)≠s.last by omega,
     show (0:ℕ)≠y by omega,show (0:ℕ)≠s.last by omega]
 
@@ -117,7 +117,7 @@ theorem outerEmbeddings_card (s : LadderState) (y N : ℕ) (rho : ℕ→Fin N)
       exact h ⟨j,hj⟩ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hRoot⟩)
   have h := Fintype.card_congr (E.trans (anchoredEmbeddingEquiv I r hr'))
   rw [Fintype.card_coe,Fintype.card_embedding_eq,Fintype.card_coe,Fintype.card_coe,
-    outerFiniteRoot_compl_card,Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,
+    outerFiniteRoot_compl_card,Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,
     Fintype.card_fin,Finset.card_image_of_injOn hr',outerFiniteRoots_card s y hy hy'] at h
   exact h
 
@@ -144,7 +144,7 @@ theorem outerCopies_complete_count (s : LadderState) (hS : LadderGood s)
     let j : Fin (s.last+1) := ⟨e.2,by omega⟩
     have hij : i≠j := fun h => h12.ne (congrArg Fin.val h)
     have hF := physicalCompleteGraph_pair N (f i) (f j) (hI.ne hij)
-    simpa only [bflVertex,show e.1<s.last+1 by omega,show e.2<s.last+1 by omega,dif_pos] using hF
+    simpa only [bflVertex,show e.1<s.last+1 by omega,show e.2<s.last+1 by omega,dite_eq_left] using hF
 
 end JSP960.BookPrivateCavity
 

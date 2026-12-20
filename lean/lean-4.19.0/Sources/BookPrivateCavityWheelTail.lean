@@ -63,7 +63,7 @@ theorem wheel_tracking_first_exit
     by_cases hi : i < n
     · obtain ⟨hm,_,hd,hξ0,hξ1,hY,_,_,_⟩ := hnum i hi
       dsimp [q]
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       exact wheelScoreBudget_nonneg hθ hm hd hξ0 hξ1 hY
     · simp [q,hi]
   have hstep (z : TrackingState) (hz : ¬stop z) (hi : z.index < n) (hscore : score z < a)
@@ -133,7 +133,7 @@ theorem wheel_tracking_first_exit
   have H := trackingHit_score_budget T ∅ stop score q hq0 θ a hθ n s h0 hstep
   have hSum : (∑ i ∈ Finset.range n,q i) =
       ∑ i ∈ Finset.range n,wheelScoreBudget r θ (mass i) (D i) (ξ i) (Ymax i) (Δ i) :=
-    Finset.sum_congr rfl fun i hi => if_pos (Finset.mem_range.mp hi)
+    Finset.sum_congr rfl fun i hi => ite_eq_left (Finset.mem_range.mp hi)
   exact hSum ▸ H
 
 end JSP960.BookPrivateCavity

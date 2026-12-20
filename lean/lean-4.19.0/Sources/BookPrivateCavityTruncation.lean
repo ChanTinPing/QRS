@@ -63,7 +63,7 @@ theorem depthHit_limit_error (C : Catalog (E := E) (T := T))
             have hn : (n : ℝ) + 1 + 1 ≠ 0 := by positivity
             have hf : (Nat.factorial (n+1) : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos (n+1)).ne'
             field_simp [hn, hf]
-            exact Or.inl (mul_comm _ _)
+
 
 
 /-- Finite-depth independent-clock probability error at the actual root. -/

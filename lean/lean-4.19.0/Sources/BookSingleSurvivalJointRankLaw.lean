@@ -84,8 +84,11 @@ theorem conditional_joint_mean (book : List Offer) (hb : book.Nodup) (g : Graph)
         (fun w => greedyMean book.toFinset (q w) n (host (replay g hist) w)) := by
   induction steps generalizing hist with
   | zero =>
-    simpa only [acceptedTrace,host,prefixLaw,mean,Finset.sum_singleton,one_mul] using
-      fiberMean_eq_greedy book hb g hg (q ()) n hist hHist hn
+    simp only [acceptedTrace,host,prefixLaw,mean,one_mul]
+    refine (fiberMean_eq_greedy book hb g hg (q ()) n hist hHist hn).trans ?_
+    exact (Finset.sum_singleton
+      (fun w : PrefixTrace 0 => greedyMean book.toFinset (q w) n (replay g hist))
+      (show PrefixTrace 0 from ())).symm
   | succ k ih =>
     let G := replay g hist
     let T := book.toFinset
@@ -95,7 +98,7 @@ theorem conditional_joint_mean (book : List Offer) (hb : book.Nodup) (g : Graph)
     rw [compound_mean _ _ qf,liveChoice_mean]
     by_cases hLive : (liveOffers book G).Nonempty
     · have hT := live_roster_list book G
-      rw [←hT,if_pos hLive,orderMean_step book hb g hg hist hLive]
+      rw [←hT,ite_eq_left hLive,orderMean_step book hb g hg hist hLive]
       apply congrArg (fun x : ℝ => x / _)
       apply Finset.sum_congr rfl
       intro t ht
@@ -115,7 +118,7 @@ theorem conditional_joint_mean (book : List Offer) (hb : book.Nodup) (g : Graph)
           rw [graph_replay_append] at he
           exact he
     · have hT := live_roster_list book G
-      rw [←hT,if_neg hLive]
+      rw [←hT,ite_eq_right hLive]
       have he := ih hist hHist hn (fun w => q ⟨none,w⟩)
       change _ = mean (prefixLaw T k G) (fun w => greedyMean T (q ⟨none,w⟩) n (host G w))
       rw [←he]

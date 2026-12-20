@@ -95,7 +95,7 @@ theorem BirthLog.actual_capped_certificate_mass_by_pair {m : ℕ} (L : BirthLog 
     (hOrient : ∀ i, L.parent i false ≤ L.parent i true)
     (ty : Fin m → Offer) (hTy : ∀ i, faceVerts (ty i) = L.birthVertices i)
     {g : Graph} {os : List Offer} (hTyHost : ∀ i, ty i ∈ os)
-    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (W : Set ℝ) (hW : MeasurableSet W)
     (hSupport : ∀ᵐ x : OfferType os → ℝ ∂PriorityClockLaw.clockMeasure μ, ∀ T, x T ∈ W)
     (w : ℝ → ℝ) (hMeas : Measurable w) (floor : ℝ)
@@ -126,7 +126,7 @@ theorem BirthLog.actual_capped_certificate_mass_by_pair {m : ℕ} (L : BirthLog 
       (L.asResourceForest.cutpoints_card_le M)).trans (Nat.mul_le_mul_left 2 hMark)
   have hVolume := ennreal_chain_volumes_le N.length Z hFin.ne b (2*Cmark) hN (by simpa using hc)
   let RHS := (((2*Cmark : ℕ) : ℝ)*A)^b/(b.factorial : ℝ)
-  have hBoth := hMass.trans (mul_le_mul_left' hVolume _)
+  have hBoth := hMass.trans (mul_le_mul_right hVolume _)
   have hNN : 0 ≤ β := by unfold β; positivity
   have hNN' : 0 ≤ RHS := by unfold RHS A; positivity
   rw [← ENNReal.ofReal_mul hNN] at hBoth

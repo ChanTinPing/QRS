@@ -82,7 +82,9 @@ theorem shared_integer_width_conditions {c u : ℝ} (hc : 0 < c) (hu : 0 < u)
       have hh := mul_le_mul (pow_le_pow_left₀ hS₀ hS₂' 2) hdu (show 0 ≤ lowerCommonD n from zero_le_one.trans hd₀) (by positivity)
       rw [←Real.rpow_mul_natCast hn'.le,show sharedCutEta*(2:ℕ)=2*sharedCutEta by push_cast; ring] at hh
       convert hh using 1
-      ring
+      · rfl
+      · ring
+
     have hs : 1 ≤ (n:ℝ)^(2*sharedCutEta) := Real.one_le_rpow hn₁ (by positivity)
     exact (show 1+2*commonPaddedD c δ n ≤ 33*(n:ℝ)^(2*sharedCutEta) by linarith).trans hdr
   have hCapScale : (sharedUpperRoots c n+1:ℝ)*commonPaddedD c δ n*commonPaddedP c δ n ≤ (n:ℝ)^(-(1/4):ℝ) := by

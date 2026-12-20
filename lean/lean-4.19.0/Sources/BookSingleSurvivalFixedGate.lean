@@ -34,7 +34,7 @@ theorem guard_exists (code : Code n v₀ a b c) (physical : Fin 4 → Finset Edg
       ∀ E, code.Supports physical seed uLabels E → F ⊆ E := by
   obtain ⟨E,hE,hCard⟩ := h
   have hSeed := support_has_seed code physical seed uLabels E hE
-  have hN : 2*(a+b+c)+1 ≤ (E \ seed).card := by rw [Finset.card_sdiff hSeed]; omega
+  have hN : 2*(a+b+c)+1 ≤ (E \ seed).card := by rw [Finset.card_sdiff_of_subset hSeed]; omega
   obtain ⟨F,hF,hFC⟩ := Finset.exists_subset_card_eq hN
   refine ⟨seed ∪ F,Finset.subset_union_left,?_,?_⟩
   · rw [Finset.card_union_of_disjoint ((Finset.disjoint_sdiff (s:=seed) (t:=E)).mono_right hF),hFC]
@@ -54,7 +54,7 @@ theorem guard_spec (code : Code n v₀ a b c) (physical : Fin 4 → Finset Edge)
     (guard code physical seed uLabels).card = seed.card+2*(a+b+c)+1 ∧
      ∀ E, code.Supports physical seed uLabels E → guard code physical seed uLabels ⊆ E := by
   classical
-  rw [guard,dif_pos h]
+  rw [guard,dite_eq_left h]
   exact Classical.choose_spec (guard_exists _ _ _ _ h)
 
 section Events
@@ -125,13 +125,15 @@ theorem actual_short_guarded
     (code.endpoints uLabels).1 (code.endpoints uLabels).2
   have hSupp : code.Supports physical seed uLabels E := by
     refine ⟨X.stem.map Subtype.val,X.left.map Subtype.val,X.right.map Subtype.val,?_,?_⟩
-    · simpa only [hPhysical] using hD
+    · change PhysicalDecodes S physical (fun i => (labels i).val)
+        (X.stem.map Subtype.val) (X.left.map Subtype.val) (X.right.map Subtype.val)
+      simpa only [hPhysical] using hD
     · simp only [E,List.map_append]
   have hE : Enabled code physical seed uLabels := ⟨E,hSupp,hSupport.1⟩
   have hG : guard code physical seed uLabels ⊆ g.toFinset :=
     ((guard_spec code physical seed uLabels hE).2.2 E hSupp).trans hSupport.2
   refine ⟨a,b,c,code,?_⟩
-  rw [guardedEvent,if_pos ⟨hE,hG⟩]
+  rw [guardedEvent,ite_eq_left ⟨hE,hG⟩]
   exact event_of_actual_paths code roots focus fuel d hCap t X hf ⟨hPL,hQL⟩ get hL hR' hUnit
 
 /-- A tracked scan of the true pair has exactly the three cover

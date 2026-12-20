@@ -12,7 +12,7 @@ theorem eventually_two_exp_rpow_le_rpow {u : ℝ} (hu : 0<u) (k : ℝ) :
   have H' := (tendsto_rpow_atTop hu).eventually H
   filter_upwards [H',eventually_gt_atTop (0:ℝ)] with x h hx
   rw [Real.norm_of_nonneg (exp_nonneg _), Real.norm_of_nonneg (Real.rpow_nonneg (Real.rpow_nonneg hx.le _) _),
-    ← Real.rpow_mul hx.le, show u*(-k/u) = -k by field_simp; ring] at h
+    ← Real.rpow_mul hx.le, show u*(-k/u) = -k by field_simp] at h
   have he : -(x^u/131072)= -(1/131072:ℝ)*x^u := by ring
   rw [he]
   linarith only [h]
@@ -120,12 +120,12 @@ theorem eventually_bflTriangle_horizon_actual {a γ b C : ℝ}
     rw [hStart]
     have hh : A≤2*A+E-(m₀*(x-2)/3) := by dsimp [E]; linarith only [hRoundA,hm₀]
     have hnθ := mul_le_mul_of_nonpos_left hh (neg_nonpos.mpr hBudget.1)
-    exact (add_le_add_right (add_le_add_right hnθ (θ*B)) V).trans hBudget.2.2))
+    exact (add_le_add_left (add_le_add_left hnθ (θ*B)) V).trans hBudget.2.2))
   have hN'' : _ ≤ exp ex := hN'.trans (exp_le_exp.mpr (by
     rw [hStart]
     have hh : A≤2*A-E-(-(m₀*(x-2)/3)) := by dsimp [E]; linarith only [hRoundA]
     have hnθ := mul_le_mul_of_nonpos_left hh (neg_nonpos.mpr hBudget.1)
-    exact (add_le_add_right (add_le_add_right hnθ (θ*B)) V).trans hBudget.2.2))
+    exact (add_le_add_left (add_le_add_left hnθ (θ*B)) V).trans hBudget.2.2))
   have H := bflRole_Q_absolute_from_signed T (fun w => stop w ∨ n≤w.index) S E (2*A)
     (exp ex) n s hP' hN''
   have hEq : 2*A=2*ξ*x*m₀/3 := by dsimp [A]; ring

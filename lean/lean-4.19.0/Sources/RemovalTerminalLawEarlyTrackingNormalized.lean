@@ -25,7 +25,7 @@ theorem allPair_normalized_step (T : Finset Offer)
     simp only [allPairWedges,Finset.mem_filter] at hw ⊢
     exact ⟨hw.1,hw.2.1,mem_of_mem_remove hw.2.2.1,mem_of_mem_remove hw.2.2.2⟩
   have hLoss := congrArg (fun x : ℕ => (x:ℝ)) hA
-  simp only at hLoss
+
   rw [Nat.cast_sub hc] at hLoss
   change trackedLoss T g e u=C-((allPairWedges T (removeOffer g u) e).card:ℝ) at hLoss
   change _/((m-3)/m₀)^2-C/(m/m₀)^2 =
@@ -58,7 +58,7 @@ theorem allPair_inverse_square_budget (m₀ : ℝ) (n : ℕ)
       rw [he]
       have hf : 3/(m*m'^2)=3*m/(m^2*m'^2) := by
         field_simp [hp.ne',hp'.ne']
-        ring
+
       rw [hf]
       exact div_le_div_of_nonneg_right (by linarith) (by positivity)
     rw [Finset.sum_range_succ,hn]

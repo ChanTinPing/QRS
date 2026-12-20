@@ -56,7 +56,7 @@ theorem bflRole_full_mass_drift
   dsimp only at ht'
   have hA : -(x*Q*(t.edges.card:ℝ)*X+∑ ed∈U,F ed)/Q =
        -x*(t.edges.card:ℝ)*X-(∑ ed∈U,F ed)/Q := by field_simp [hQ'.ne']; ring
-  have hC : x*Q*(U.card:ℝ)*q/Q=(U.card:ℝ)*x*q := by field_simp [hQ'.ne']; ring
+  have hC : x*Q*(U.card:ℝ)*q/Q=(U.card:ℝ)*x*q := by field_simp [hQ'.ne']
   change |Δ-(-(x*Q*(t.edges.card:ℝ)*X+∑ ed∈U,F ed)/Q+
        (((q-q')-x*Q*(U.card:ℝ)*q/Q)*B g+(q'-q)*H/Q+O/Q))|≤_ at ht'
   rw [hA,hC] at ht'

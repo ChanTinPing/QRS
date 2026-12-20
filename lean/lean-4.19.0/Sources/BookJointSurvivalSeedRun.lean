@@ -63,8 +63,9 @@ theorem seed_calls_complete (hF : F ⊆ g.toFinset) (e : Edge) (he : e ∈ F) :
   exact ⟨c,hc,(seed_calls_focus hF c hc).1,(seed_calls_focus hF c hc).2.1⟩
 
 theorem seed_calls_nodup (hF : F ⊆ g.toFinset) : ((seedCalls os B hF).map Call.root).Nodup := by
-  simpa [seedCalls,rootCall,List.map_map,Function.comp_def] using
-    (Finset.nodup_toList (Finset.univ : Finset (SeedTag F)))
+  have hTags : (seedTags F).Nodup :=
+    Finset.nodup_toList (Finset.univ : Finset (SeedTag F))
+  simpa [seedCalls,rootCall,List.map_map,Function.comp_def] using hTags
 
 theorem seed_calls_depth (hF : F ⊆ g.toFinset) (D : ℕ) (hD : D ≤ B+1)
     (c : Call (SeedTag F) g os B) (hc : c ∈ seedCalls os B hF) : D+c.history.back.length ≤ B+1 := by

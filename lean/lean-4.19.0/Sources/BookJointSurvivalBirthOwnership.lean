@@ -14,10 +14,10 @@ theorem firstIntroductions_sublist (seen : Finset ℕ) (xs : List PivotVisit) :
   | nil => rfl
   | cons v vs ih =>
     by_cases h : v.third ∈ seen
-    · rw [firstIntroductions,if_pos h]
+    · rw [firstIntroductions,ite_eq_left h]
       exact (ih _).cons _
-    · rw [firstIntroductions,if_neg h]
-      exact (ih _).cons₂ _
+    · rw [firstIntroductions,ite_eq_right h]
+      exact (ih _).cons_cons _
 
 theorem BirthLog.birthFace_index {m : ℕ} (L : BirthLog m) {t : Offer}
     (hb : L.asEnrollment.birthFace t) :

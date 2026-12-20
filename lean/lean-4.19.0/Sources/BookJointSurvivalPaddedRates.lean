@@ -67,7 +67,7 @@ theorem padded_spread_rate_at {n m₀ δ ell σ β A : ℝ}
 theorem log_nat_pow_div_rpow_zero (k : ℕ) {β : ℝ} (hβ : 0 < β) :
     Tendsto (fun n : ℕ => (Real.log (n:ℝ))^k/(n:ℝ)^β) atTop (𝓝 0) := by
   have h := (isLittleO_log_rpow_rpow_atTop (k:ℝ) hβ).tendsto_div_nhds_zero
-  simpa only [Function.comp_apply,Real.rpow_natCast] using
+  simpa only [Function.comp_def,Real.rpow_natCast] using
     h.comp (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop)
 
 theorem padded_log_root_error_tends_zero
@@ -112,7 +112,7 @@ theorem padded_cavity_error_product_tends_zero {I : Type*} {l : Filter I}
       (hpos.mono fun _ h => h.2.2)
     exact hpos.mono (fun _ h => le_mul_of_one_le_left h.2.2 h.1)
   have hE : Tendsto (fun i => Real.exp (ξ i)) l (𝓝 1) := by
-    simpa only [Real.exp_zero,Function.comp_apply] using
+    simpa only [Real.exp_zero,Function.comp_def] using
       Real.continuous_exp.continuousAt.tendsto.comp ht
   have hu := (he.add hξ).mul hE
   simp only [zero_add,zero_mul] at hu

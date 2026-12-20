@@ -36,7 +36,7 @@ theorem ResourceForest.retained_child_count {A : Type*} (T : ResourceForest A)
     · rw [(T.root_or_branch_cutpoint hR hC).2]
       omega
   · have hE : children (T.retain marks) T.parent x = ∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro e he
       have hh : e ∈ T.retain marks ∧ T.parent e = some x := by
         simp only [children,Finset.mem_filter] at he
@@ -88,13 +88,16 @@ theorem BirthLog.retained_birth_incidence_le {m : ℕ} (L : BirthLog m) (marks :
     apply Finset.card_le_card_of_injOn port
     · intro i hi
       change i ∈ Pivot at hi
-      simp only [port,dif_pos hi,children,Finset.mem_filter]
+      simp only [port,dite_eq_left hi,Finset.mem_coe,children,Finset.mem_filter]
+
+
+
       exact ⟨Classical.choose_spec (hSpoke i hi),
         (L.resourceParent_birth i _).trans (congrArg some (Finset.mem_filter.mp hi).2)⟩
     · intro i hi j hj hij
       change i ∈ Pivot at hi
       change j ∈ Pivot at hj
-      simp only [port,dif_pos hi,dif_pos hj] at hij
+      simp only [port,dite_eq_left hi,dite_eq_left hj] at hij
       have he : (i,Classical.choose (hSpoke i hi)) = (j,Classical.choose (hSpoke j hj)) :=
         L.birth_code_injective hij
       exact congrArg Prod.fst he

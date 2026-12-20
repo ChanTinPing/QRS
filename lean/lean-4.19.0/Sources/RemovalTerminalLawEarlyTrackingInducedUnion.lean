@@ -64,7 +64,7 @@ theorem inducedTracking_hit_vertex_sets (T : Finset Offer) (V : Finset ℕ)
     exact (inducedTracking_hit_exponential T (inducedGuardEdges U) stop m₀ δ a n s
       hm₀ hm h0 hδ hδ' ha hδlog hi hgood).trans (Real.exp_le_exp.mpr hb)
   have hc : ((V.powersetCard x).card:ℝ) ≤ Real.exp ((x:ℝ)*Real.log V.card) := by
-    rw [Finset.card_powersetCard, Real.exp_nat_mul,
+    rw [Finset.card_powersetCard, Real.exp_natCast_mul,
       Real.exp_log (show 0 < (V.card:ℝ) by linarith)]
     exact_mod_cast Nat.choose_le_pow V.card x
   calc

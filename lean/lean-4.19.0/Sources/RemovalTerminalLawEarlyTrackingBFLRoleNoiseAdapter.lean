@@ -36,13 +36,14 @@ theorem bflPhysicalStripScore_noise_eq (N M : ℕ) (γ m₀ : ℝ)
   have hV : 0<bflTemplateScale N (bflNoiseDensity m₀ z.index) (bflWordState w.dropLast) :=
     bflTemplateScale_pos _ _ hN hp _
   cases σ <;>
-    simp only [bflSignedLadderLeft,bflSignedLadderRight,Bool.false_eq_true,if_false,if_true,
+    simp only [bflSignedLadderLeft,bflSignedLadderRight,Bool.false_eq_true,ite_false,ite_true,
       bflNoiseScore,bflPhysicalStripScore,bflPhysicalWordCount,bflPhysicalWordScale,bflStripSign]
   all_goals
     have hs (u : List LadderLetter) : bflNoiseScale (bflWordState u) N m₀ z.index =
         bflTemplateScale N (bflNoiseDensity m₀ z.index) (bflWordState u) := rfl
     rw [hs w,hs w.dropLast]
     field_simp [hW.ne',hZ.ne',hS.ne',hV.ne']
-    ring
+  ring
+
 
 end JSP960.RemovalTerminalLaw

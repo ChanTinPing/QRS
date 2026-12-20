@@ -47,7 +47,7 @@ theorem allPair_normalized_stopped_tail (T : Finset Offer) (F : Finset Edge) (e 
     · have hm1 := hmpos (i+1) hi
       have hm0 := hmpos i hi.le
       have hb0 := hB i
-      simp only [q,hi,if_true]
+      simp only [q,hi,ite_true]
       positivity
     · simp [q,hi]
   have H := trackingHit_score_budget T F stop score q hq θ a hθ n s h0 ?_
@@ -58,7 +58,7 @@ theorem allPair_normalized_stopped_tail (T : Finset Offer) (F : Finset Edge) (e 
       rw [Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro i hi
-      simp only [q,Finset.mem_range.mp hi,if_true]
+      simp only [q,Finset.mem_range.mp hi,ite_true]
       ring
     rw [hsum]
     have hh := allPair_inverse_square_budget m₀ n (by linarith)
@@ -161,7 +161,7 @@ theorem allPair_normalized_stopped_tail (T : Finset Offer) (F : Finset Edge) (e 
         rw [div_pow,mul_pow,neg_sq,hsig,one_mul,←pow_mul]
       rw [hvp]
       field_simp [hM,hP]
-      ring
+
     exact heaux (m z.index) p' (p z.index) hmj.ne' hp'.ne'
   rw [heq] at hbound
   have hh := hbound.trans (mul_le_mul_of_nonneg_left hvarsq
@@ -173,7 +173,7 @@ theorem allPair_normalized_stopped_tail (T : Finset Offer) (F : Finset Edge) (e 
     field_simp [hm₀.ne',hmj.ne',hmj'.ne']
     ring
   rw [he] at hh
-  simp only [q,hi,if_true]
+  simp only [q,hi,ite_true]
   have hbia := mul_le_mul_of_nonneg_left hσbias hθ
   rw [←mul_assoc] at hbia
   exact add_le_add hbia hh

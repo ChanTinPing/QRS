@@ -10,16 +10,16 @@ two of the stars. No sign assumption on the individual link errors. -/
 theorem two_star_operator_norm (P : X → F →L[ℝ] F) (T : X → F →L[ℝ] F)
     (hcount : ∀ v : F, (∑ i, ‖P i v‖^2) ≤ 2*‖v‖^2)
     {δ : ℝ} (hδ : 0 ≤ δ) (hT : ∀ i, ‖T i‖ ≤ δ)
-    (hsupp : ∀ i x y, (inner x (T i y) : ℝ) = inner (P i x) (T i (P i y))) :
+    (hsupp : ∀ i x y, (inner ℝ x (T i y) : ℝ) = inner ℝ (P i x) (T i (P i y))) :
     ‖(∑ i, T i)‖ ≤ 2*δ := by
   let S : F →L[ℝ] F := ∑ i, T i
-  have hpair (x y : F) : (inner x (S y) : ℝ) ≤ 2*δ*‖x‖*‖y‖ := by
+  have hpair (x y : F) : (inner ℝ x (S y) : ℝ) ≤ 2*δ*‖x‖*‖y‖ := by
     unfold S
-    rw [ContinuousLinearMap.sum_apply,inner_sum]
+    rw [sum_apply,inner_sum]
     rw [Finset.sum_congr rfl (fun i _ => hsupp i x y)]
-    have hb (i : X) : (inner (P i x) (T i (P i y)) : ℝ) ≤ δ*(‖P i x‖*‖P i y‖) := by
+    have hb (i : X) : (inner ℝ (P i x) (T i (P i y)) : ℝ) ≤ δ*(‖P i x‖*‖P i y‖) := by
       calc
-        _ ≤ ‖inner (P i x) (T i (P i y))‖ := Real.le_norm_self _
+        _ ≤ ‖inner ℝ (P i x) (T i (P i y))‖ := Real.le_norm_self _
         _ ≤ ‖P i x‖ * ‖T i (P i y)‖ := norm_inner_le_norm _ _
         _ ≤ ‖P i x‖ * (δ * ‖P i y‖) := by
           apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
@@ -91,7 +91,7 @@ theorem two_star_masks (l r : R → Y) (f : EuclideanSpace ℝ R) :
 
 omit [Fintype Y] in
 theorem starMask_inner (l r : R → Y) (x : Y) (a b : EuclideanSpace ℝ R) :
-    (inner a (starMask l r x b) : ℝ) = inner (starMask l r x a) b := by
+    (inner ℝ a (starMask l r x b) : ℝ) = inner ℝ (starMask l r x a) b := by
   simp only [PiLp.inner_apply,starMask_coord,RCLike.inner_apply,RCLike.conj_to_real]
   apply Finset.sum_congr rfl
   intro i _
@@ -131,7 +131,7 @@ omit [Fintype Y] in
 theorem maxStarMean_coord (l r : R → Y) (x : Y) (f : R → ℝ) (e : R) :
     maxStarMean l r x f e = starMark l r x e *
       ((incidenceDegree l r x)⁻¹ * ∑ j, (starMark l r x j) * f j) := by
-  simp [maxStarMean, ContinuousLinearMap.sum_apply, smul_eq_mul]
+  simp [maxStarMean, sum_apply, smul_eq_mul]
 
 omit [Fintype R] [Fintype Y] in
 theorem starMark_eq_add (l r : R → Y) (hno : ∀ e, l e ≠ r e) (e : R) (x : Y) :
@@ -142,7 +142,7 @@ theorem starMark_eq_add (l r : R → Y) (hno : ∀ e, l e ≠ r e) (e : R) (x : 
 theorem starMean_decompose (l r : R → Y) (hno : ∀ e, l e ≠ r e) :
     (∑ x, maxStarMean l r x) = (incidenceU l r).comp (incidenceV l r) := by
   ext f e
-  simp only [ContinuousLinearMap.sum_apply, Finset.sum_apply, maxStarMean_coord,
+  simp only [sum_apply, Finset.sum_apply, maxStarMean_coord,
     ContinuousLinearMap.comp_apply, incidenceU_apply]
   simp_rw [starMark_eq_add l r hno, ← incidenceV_apply]
   simp only [add_mul,Finset.sum_add_distrib,lhit,ite_mul,one_mul,zero_mul]
@@ -174,7 +174,7 @@ theorem localLinkDiscrepancy_support (C : (R → ℝ) →L[ℝ] (R → ℝ)) (l 
       ((localLinkDiscrepancy C l r x).comp (starMask l r x)) := by
   ext f e
   simp only [localLinkDiscrepancy,ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.sub_apply,ContinuousLinearMap.map_sub,starMask_idem]
+    sub_apply,ContinuousLinearMap.map_sub,starMask_idem]
   have h := congrArg (fun T : EuclideanSpace ℝ R →L[ℝ] EuclideanSpace ℝ R => T f e)
     (starMask_mean_support l r x)
   simp only [ContinuousLinearMap.comp_apply] at h
@@ -206,7 +206,7 @@ theorem transition_star_decompose {T I : Type*} [Fintype I] (C : PrivateIncidenc
     (∑ x, (maxStarMask l r x).comp ((C.transition D).comp (maxStarMask l r x))) =
       C.transition D := by
   ext f e
-  simp only [ContinuousLinearMap.sum_apply,Finset.sum_apply,ContinuousLinearMap.comp_apply,
+  simp only [sum_apply,Finset.sum_apply,ContinuousLinearMap.comp_apply,
     maxStarMask_coord,C.transition_apply]
   simp only [div_eq_mul_inv, ← mul_assoc,Finset.mul_sum,Finset.sum_mul]
   rw [Finset.sum_comm]
@@ -241,8 +241,8 @@ theorem face_edges_share_unique (a : Offer) {e f : Edge}
   have hac := hab.trans hbc
   simp only [mem_faceEdges, Offer.edges, List.mem_cons,List.not_mem_nil,or_false] at he hf
   rcases he with rfl | rfl | rfl <;> rcases hf with rfl | rfl | rfl
-  all_goals first | exact (hne rfl).elim | skip
-  all_goals simp only [endpointOf,Prod.fst,Prod.snd]
+  all_goals try exact (hne rfl).elim
+  all_goals simp only [endpointOf]
   · refine ⟨b,⟨Or.inr rfl,Or.inl rfl⟩,?_⟩
     intro y h
     omega
@@ -264,7 +264,13 @@ theorem face_edges_share_unique (a : Offer) {e f : Edge}
 
 theorem graphStarMark (g : Graph) (e : CutEdge g) (x : GraphVertex g) :
     starMark (graphLeft g) (graphRight g) x e = if endpointOf e.1 x.1 then 1 else 0 := by
-  simp [starMark, endpointOf, graphLeft, graphRight, Subtype.ext_iff]
+  have h : (graphLeft g e = x ∨ graphRight g e = x) ↔ endpointOf e.1 x.1 := by
+    unfold endpointOf
+    exact or_congr Subtype.ext_iff Subtype.ext_iff
+  unfold starMark
+  by_cases hx : endpointOf e.1 x.1
+  · rw [ite_eq_left (h.mpr hx), ite_eq_left hx]
+  · rw [ite_eq_right (fun hy => hx (h.mp hy)), ite_eq_right hx]
 
 theorem physical_star_share_one (g : Graph) (a : Offer) (e f : CutEdge g)
     (he : e.1 ∈ faceEdges a) (hf : f.1 ∈ faceEdges a) (hne : e ≠ f) :
@@ -281,12 +287,12 @@ theorem physical_star_share_one (g : Graph) (a : Offer) (e f : CutEdge g)
       exact (graphRight g e).2
   let v : GraphVertex g := ⟨u,hm⟩
   rw [Finset.sum_eq_single v]
-  · rw [graphStarMark, graphStarMark,if_pos hu.1,if_pos hu.2,one_mul]
+  · rw [graphStarMark, graphStarMark,ite_eq_left hu.1,ite_eq_left hu.2,one_mul]
   · intro x _ hx
     rw [graphStarMark, graphStarMark]
     by_cases he' : endpointOf e.1 x.1
-    · rw [if_pos he',one_mul,if_neg (fun hf' => hx (Subtype.ext (hUnique _ ⟨he',hf'⟩)))]
-    · rw [if_neg he',zero_mul]
+    · rw [ite_eq_left he',one_mul,ite_eq_right (fun hf' => hx (Subtype.ext (hUnique _ ⟨he',hf'⟩)))]
+    · rw [ite_eq_right he',zero_mul]
   · simp
 
 

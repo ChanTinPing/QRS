@@ -61,7 +61,7 @@ theorem bfl_side_step_numeric {m D S S' eps xi : ℝ}
       ring
     rw [hExp]
     exact add_le_add
-      (div_le_div_of_nonneg_right (add_le_add_left
+      (div_le_div_of_nonneg_right (add_le_add_right
         (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hQ (by norm_num)) hD.le) _) hm.le)
       (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hQ (by norm_num)) (sq_nonneg _))
   · have hPow := pow_le_pow_left₀ (show 0≤S/2 by positivity) hRat 2

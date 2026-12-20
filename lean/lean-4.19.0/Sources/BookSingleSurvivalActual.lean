@@ -32,7 +32,7 @@ theorem accepted_mem_offers (g : Graph) (offers : List Offer) {T : Offer}
   | nil => simp [accepted, scan] at h
   | cons U os ih =>
     by_cases hu : Eligible g U
-    · simp only [accepted, scan, if_pos hu, List.mem_cons] at h
+    · simp only [accepted, scan, ite_eq_left hu, List.mem_cons] at h
       exact h.elim (fun hT => List.mem_cons.mpr (Or.inl hT))
         (fun hm => List.mem_cons_of_mem _ (ih _ hm))
     · exact List.mem_cons_of_mem _ (ih _ (by simpa [accepted, scan, hu] using h))
@@ -58,7 +58,7 @@ theorem mem_scan_iff_no_accepted_touch (g : Graph) (hg : g.Nodup)
   | nil => simp [scan]
   | cons T rest ih =>
     by_cases ht : Eligible g T
-    · simp only [scan, if_pos ht, List.forall_mem_cons]
+    · simp only [scan, ite_eq_left ht, List.forall_mem_cons]
       rw [ih _ (remove_nodup hg T), mem_remove_iff_survives g hg]
       tauto
     · simpa [scan, ht] using ih g hg

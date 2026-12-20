@@ -76,7 +76,7 @@ theorem original_rank_seed_le_physical (T : Finset Offer) (steps : ℕ) (g : Gra
       (orderedEvent (os.filter (enabled F)) (fun l => survives F (scan H l).1))) ≠ ∞ := by
       unfold offerClock PriorityClockLaw.clockMeasure
       exact measure_ne_top _ _
-    simpa only [suffixQuery,h,if_true,H,prefixEnabled,os] using ENNReal.toReal_mono hFin hh
+    simpa only [suffixQuery,h,ite_true,H,prefixEnabled,os] using ENNReal.toReal_mono hFin hh
   · have he : M = ∅ := by
       ext x
       rw [orderedEvent_mem_iff]

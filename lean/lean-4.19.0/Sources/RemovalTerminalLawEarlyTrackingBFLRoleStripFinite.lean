@@ -11,7 +11,7 @@ theorem bflRole_terminal_edge_count (s t : LadderState) (hs : LadderGood s)
       (t.edges \ s.edges).card≤2 := by
   have hmono := ladderStep_edges_mono s t c hr
   have hC := (ladderStep_good_count s t c hs hr).2.2
-  rw [Finset.card_sdiff hmono,hC,Nat.add_sub_cancel_left]
+  rw [Finset.card_sdiff_of_subset hmono,hC,Nat.add_sub_cancel_left]
   cases c <;> decide
 
 /-- Actual two-child frontier budget. The signed lower bound includes both
@@ -39,7 +39,7 @@ theorem bflRole_strip_drift_bound {ι : Type*} (P : Finset ι) (hP : P.card≤2)
   have hX' : (e-1/4)*B≤e*(σ*X) := by
     convert mul_le_mul_of_nonneg_left hX he.le using 1
     field_simp [he.ne']
-    ring
+
   have hF'' : -(1+η)*rate*B*(2/3)≤(σ*(∑ j∈P,F j))/Q := by
     rw [le_div_iff₀ hQ]
     nlinarith only [hF']

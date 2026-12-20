@@ -17,7 +17,7 @@ theorem ordered_pairwise (get : O → V) (xs : List O) :
   have hTot : ∀ a b : O×V, (decide (a.2 ≤ b.2) || decide (b.2 ≤ a.2)) = true := by
     simp only [Bool.or_eq_true,decide_eq_true_eq]
     exact fun _ _ => le_total ..
-  simpa [ordered] using List.sorted_mergeSort hTr hTot (xs.map fun o => (o,get o))
+  simpa [ordered] using List.pairwise_mergeSort hTr hTot (xs.map fun o => (o,get o))
 
 theorem timedBatch_nil_of_no_before (rc : O → V → List (Action C O) × Bool)
     (c : C) (s : V) (xs : List (O×V)) (h : ∀ p ∈ xs, s ≤ p.2) :
@@ -43,7 +43,7 @@ theorem timedBatch_lower_prefix (rc : O → V → List (Action C O) × Bool)
       cases hb : (rc o v).2
       · obtain ⟨zs,hz⟩ := hTail
         refine ⟨zs,?_⟩
-        simp only [timedBatch,hs,ht,if_true,hb,Bool.false_eq_true,if_false]
+        simp only [timedBatch,hs,ht,ite_true,hb,Bool.false_eq_true,ite_false]
         rw [List.cons_append,List.append_assoc,hz]
       · simp [timedBatch,hs,ht,hb]
     · have hNo : ∀ p ∈ (o,v)::xs, s ≤ p.2 := by
@@ -80,7 +80,7 @@ theorem invocation_in_timedBatch (rc : O → V → List (Action C O) × Bool)
     rcases a with ⟨a,s⟩
     by_cases hs : s < t
     · cases hb : (rc a s).2
-      · simp only [timedBatch,hs,if_true,hb,Bool.false_eq_true,if_false,
+      · simp only [timedBatch,hs,ite_true,hb,Bool.false_eq_true,ite_false,
           List.mem_cons,List.mem_append] at h
         rcases h with h | h | h
         · obtain ⟨rfl,rfl⟩ := Action.invoke.inj h
@@ -91,9 +91,9 @@ theorem invocation_in_timedBatch (rc : O → V → List (Action C O) × Bool)
           · exact Or.inl ⟨he,v,List.mem_cons_of_mem _ hv,ht⟩
           · exact Or.inr ⟨q,List.mem_cons_of_mem _ hq,ht,hEv,
               Action.invoke c a :: ((rc a s).1++u),v,by
-                simp only [timedBatch,hs,if_true,hb,Bool.false_eq_true,if_false,he,
+                simp only [timedBatch,hs,ite_true,hb,Bool.false_eq_true,ite_false,he,
                   List.cons_append,List.append_assoc]⟩
-      · simp only [timedBatch,hs,if_true,hb,List.mem_cons] at h
+      · simp only [timedBatch,hs,ite_true,hb,List.mem_cons] at h
         rcases h with h | h
         · obtain ⟨rfl,rfl⟩ := Action.invoke.inj h
           exact Or.inl ⟨rfl,s,List.mem_cons_self,hs⟩
@@ -153,13 +153,13 @@ theorem timedBook_local_block
     · obtain ⟨j,hj,s,hs,ho,u,v,he⟩ := timed_invocation_local_block get catalog next fuel c t
         (by simpa [timedBook,hb] using h)
       exact ⟨j,hj,s,hs,ho,u,v,by simpa [timedBook,hb] using he⟩
-    · simp only [timedBook,hb,if_true,List.mem_append] at h
+    · simp only [timedBook,hb,ite_true,List.mem_append] at h
       rcases h with h | h
       · obtain ⟨j,hj,s,hs,ho,u,v,he⟩ := timed_invocation_local_block get catalog next fuel c t h
         exact ⟨j,hj,s,hs,ho,u,v++(timedBook get catalog next fuel t cs).1,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc]⟩
       · obtain ⟨j,hj,s,hs,ho,u,v,he⟩ := ih h
         exact ⟨j,hj,s,hs,ho,(timed get catalog next fuel c t).1++u,v,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc]⟩
 
 end JSP960.BookJointSurvival.Timeline

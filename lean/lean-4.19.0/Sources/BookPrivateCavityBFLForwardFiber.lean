@@ -25,7 +25,11 @@ noncomputable def ladderAppendFiberEquiv (s : LadderState) (v : Option ℕ)
   have hfi := ((bflRootedCopies_mem_iff s hs.1 N a b g f).mp hf).1
   refine (Equiv.subtypeEquivRight (fun u => ?_)).trans
     (forwardExtensionEquiv f hfi (ladderForwardCandidates s v g f)).symm
-  simp only [ladderAppendFiber, Finset.mem_filter]
+  let A : Finset (Fin (s.last+1+1) → Fin N) :=
+    ladderLiveRoster (ladderAppend s v) (by have := hs.1; change 1≤s.last+1; omega) N a b g
+  let p (w : Fin (s.last+1+1) → Fin N) := Fin.init w = f
+  change u ∈ A.filter p ↔ _
+  refine (Finset.mem_filter (s := A) (p := p) (a := u)).trans ?_
   constructor
   · rintro ⟨h,hU⟩
     exact (ladderAppend_fiber_iff s v hs hv N a b g f hf u hU).mp h
@@ -54,10 +58,10 @@ theorem ladderAppend_roster_fiber_sum (s : LadderState) (v : Option ℕ)
     intro e he
     cases v <;> simp [t,ladderAppend,he]
   have hl : s.last ≤ t.last := Nat.le_succ _
-  have hP (u : Fin (t.last+1) → Fin N) : bflRestrict s t hl u = Fin.init u := rfl
+
   apply Finset.card_eq_sum_card_fiberwise
   intro u hu
-  rw [← hP]
+
   exact bflLiveCopy_restrict s t hs ht hl hsub N a b g u hu
 
 /-- Uniform degree/codegree intervals survive injectivity by at most the

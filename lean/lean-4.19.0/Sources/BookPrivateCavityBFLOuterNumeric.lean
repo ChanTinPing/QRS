@@ -116,7 +116,7 @@ theorem eventually_outer_signed_numeric (M k h : ℕ) (hM : 3≤M)
     refine (Real.rpow_le_rpow_of_exponent_le hN ?_).trans hKmin
     dsimp [P]
     push_cast
-    rw [show 2/(6*(M:ℝ))=(2/(M:ℝ))/6 by field_simp; ring]
+    rw [show 2/(6*(M:ℝ))=(2/(M:ℝ))/6 by field_simp]
     have hh : (0:ℝ)≤2/M := by positivity
     linarith only [hh]
   have hEqA : N^(-1/(P:ℝ))=A⁻¹ := by
@@ -139,7 +139,7 @@ theorem eventually_outer_signed_numeric (M k h : ℕ) (hM : 3≤M)
     have hEq : θ*(v*U*S i/A)=ϑ*v*A⁻¹*S i := by
       dsimp [θ]
       field_simp
-      ring
+
     have hh' : θ*J i≤ϑ*v*A⁻¹*S i := hh.trans_eq hEq
     exact hh'.trans ((mul_le_mul_of_nonneg_right HM.1 (hS0 i).le).trans (by linarith only [hS2 i hi]))
   have hStepB (i : ℕ) (hi : i<n) :
@@ -159,7 +159,7 @@ theorem eventually_outer_signed_numeric (M k h : ℕ) (hM : 3≤M)
     refine (add_le_add h1 h2).trans_eq ?_
     dsimp [θ,adv,v]
     field_simp [hU.ne',hA.ne',(hmi i).ne']
-    ring
+
   have hHarm := bflNoise_harmonic_mass m₀ n (show 0<m₀-3*(n:ℝ) by
     have HH : m n=m₀-3*(n:ℝ) := by simp [m]
     rw [←HH]
@@ -178,7 +178,7 @@ theorem eventually_outer_signed_numeric (M k h : ℕ) (hM : 3≤M)
     _ = (ϑ*drift+ϑ^2*(adv*A⁻¹))*(∑ i∈Finset.range n,1/m i) := by rw [Finset.mul_sum]
     _ ≤ (ϑ*drift+ϑ^2*(adv*A⁻¹))*(ℓ/3) := mul_le_mul_of_nonneg_left hHar hco
     _ ≤ θ*β/4 := by
-      have hEq : θ*β=ϑ*N^(-η) := by dsimp [θ,β]; field_simp; ring
+      have hEq : θ*β=ϑ*N^(-η) := by dsimp [θ,β]; field_simp
       rw [hEq,←mul_div_assoc]
       exact HM.2
 

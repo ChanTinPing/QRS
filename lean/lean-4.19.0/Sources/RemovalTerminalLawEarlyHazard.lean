@@ -17,8 +17,8 @@ theorem mem_offerEdges (t : Offer) (e : Edge) : e ∈ offerEdges t ↔ e ∈ t.e
 
 theorem card_offerEdges (t : Offer) : (offerEdges t).card = 3 := by
   obtain ⟨a,b,c,hab,hbc⟩ := t
-  have hac : a < c := hab.trans hbc
-  simp [offerEdges, Offer.edges, ne_of_lt hab, ne_of_lt hbc, ne_of_lt hac, ne_of_gt hab, ne_of_gt hbc, ne_of_gt hac]
+
+  simp [offerEdges, Offer.edges, ne_of_lt hab, ne_of_lt hbc, ne_of_gt hab]
 
 theorem targetMultiplicity_le_two (F : Finset Edge)
     (hF : ∀ t, ¬offerEdges t ⊆ F) (t : Offer) : targetMultiplicity F t ≤ 2 := by
@@ -129,18 +129,18 @@ theorem protectedHazard_wedge_integral (μ : Measure ℝ) [IsProbabilityMeasure 
       (∫ a, liveSeedWedges F T g clock ordinary s a ∂μ) -
       (∫ a, liveDoubleCharge F T g clock ordinary s a ∂μ) := by
   unfold liveSeedWedges liveDoubleCharge
-  rw [integral_finset_sum, integral_finset_sum]
+  rw [integral_finsetSum, integral_finsetSum]
   · have hw (e : Edge) : (∫ a, ∑ t ∈ T.filter (fun t => e ∈ offerEdges t),
           activeBit g clock ordinary s t a ∂μ) =
         ∑ t ∈ T.filter (fun t => e ∈ offerEdges t), protectedHazard μ g clock ordinary s t := by
-      rw [integral_finset_sum]
+      rw [integral_finsetSum]
       · simp only [protectedHazard_integral]
       · exact fun t _ => integrable_activeBit μ g clock ordinary s t
     simp_rw [hw, ← protectedHazard_integral]
     rw [triangleFree_hazard_decomposition F hF, add_sub_cancel_right]
   · exact fun t _ => integrable_activeBit μ g clock ordinary s t
   · intro e _
-    exact integrable_finset_sum _ fun t _ => integrable_activeBit μ g clock ordinary s t
+    exact integrable_finsetSum _ fun t _ => integrable_activeBit μ g clock ordinary s t
 
 end Integration
 
@@ -196,8 +196,8 @@ private theorem targetMultiplicity_formula (F : Finset Edge) (t : Offer) :
   by_cases hAB : (t.a,t.b) ∈ F <;>
     by_cases hBC : (t.b,t.c) ∈ F <;>
     by_cases hAC : (t.a,t.c) ∈ F <;>
-    simp [Finset.filter_insert, Finset.card_insert_of_not_mem, Finset.filter_singleton, h₁, h₂, hAB, hBC, hAC,
-      hab, hac, hbc, Ne.symm hab, Ne.symm hbc]
+    simp [Finset.filter_insert, Finset.card_insert_of_notMem, Finset.filter_singleton, h₁, h₂, hAB, hBC, hAC,
+      hab, hbc]
 
 /-- A two-seed triangle is either a book page with hidden anchor chord,
     or a page completed by the edge between two tips. -/
@@ -215,9 +215,9 @@ theorem book_double_iff (a b : ℕ) (tips : Finset ℕ)
     by_cases hB : t.b ∈ ({a,b} : Finset ℕ) <;>
     by_cases hC : t.c ∈ ({a,b} : Finset ℕ) <;>
     by_cases hAt : t.a ∈ tips <;> by_cases hBt : t.b ∈ tips <;> by_cases hCt : t.c ∈ tips <;>
-    simp_all only [hA, hB, hC, hAt, hBt, hCt, and_true, and_false, true_and, false_and,
-      or_true, or_false, true_or, false_or, if_true, if_false, Nat.reduceAdd, Nat.reduceEqDiff,
-      iff_true, iff_false, not_false_eq_true, hdis]
+    simp_all only [and_true, and_false, or_true, or_false, ite_true, ite_false,
+      Nat.reduceAdd, Nat.reduceEqDiff, not_false_eq_true]
+
 
 
 private theorem anchorChord {a b x y : ℕ} (hxy : x < y)
@@ -338,13 +338,13 @@ theorem book_doubleCharge_chords (a b : ℕ) (tips : Finset ℕ)
       activeBit g clock ordinary s t z =
         (if z ≤ s ∧ canonicalEdge a b ∈ (scan g (beforeClock clock ordinary z)).1 then 1 else 0) := by
     unfold activeBit
-    simp only [indicator_apply, activeHazardSet, Set.mem_setOf_eq]
+    simp only [indicator_apply, activeHazardSet, Set.mem_ofPred_eq]
     simp [anchorPage_live_iff a b tips _ t h hs]
   have ht (t : Offer) (h : tipPage {a,b} tips t) :
       activeBit g clock ordinary s t z =
         (if z ≤ s ∧ tipChord tips t ∈ (scan g (beforeClock clock ordinary z)).1 then 1 else 0) := by
     unfold activeBit
-    simp only [indicator_apply, activeHazardSet, Set.mem_setOf_eq]
+    simp only [indicator_apply, activeHazardSet, Set.mem_ofPred_eq]
     simp [tipPage_live_iff a b tips ha hb _ t h hs]
   have hc : ((anchorPages a b tips T).card : ℝ) *
         (if z ≤ s ∧ canonicalEdge a b ∈ (scan g (beforeClock clock ordinary z)).1 then 1 else 0) =
@@ -369,11 +369,11 @@ private theorem offer_eq_of_vertices {u v : Offer} (h : vertexFinset u = vertexF
     simp [ne_of_lt t.ab, ne_of_lt t.bc, ne_of_lt (t.ab.trans t.bc)]
   have hsorted (t : Offer) : ([t.a,t.b,t.c] : List ℕ).Pairwise (· ≤ ·) := by
     simp [t.ab.le, t.bc.le, (t.ab.trans t.bc).le]
-  have he := List.eq_of_perm_of_sorted
+  have hp : ([u.a,u.b,u.c] : List ℕ).Perm [v.a,v.b,v.c] :=
     ((List.perm_ext_iff_of_nodup (hnd u) (hnd v)).mpr fun i => by
       have hi := congrArg (fun s : Finset ℕ => i ∈ s) h
       simpa [vertexFinset] using iff_of_eq hi)
-    (hsorted u) (hsorted v)
+  have he := hp.eq_of_pairwise' (hsorted u) (hsorted v)
   obtain ⟨a,b,c,hab,hbc⟩ := u
   obtain ⟨x,y,z,hxy,hyz⟩ := v
   simp only [List.cons.injEq] at he
@@ -451,7 +451,7 @@ theorem liveDoubleCharge_integral_eq_sum (μ : Measure ℝ) [IsProbabilityMeasur
     (∫ a, liveDoubleCharge F T g clock ordinary s a ∂μ) =
       ∑ t ∈ T.filter (fun t => targetMultiplicity F t = 2), protectedHazard μ g clock ordinary s t := by
   unfold liveDoubleCharge
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · simp only [protectedHazard_integral]
   · exact fun t _ => integrable_activeBit μ g clock ordinary s t
 
@@ -519,7 +519,7 @@ theorem protected_wedge_log_sandwich (μ : Measure ℝ) [IsProbabilityMeasure μ
 /-- The actual accepted-index probability section, expressed as inequalities
     on its log likelihood from the ordinary wedge observable. -/
 theorem acceptedIndex_true_wedge_log_sandwich {J : Type*} [Fintype J]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (F : Finset Edge) (hF : ∀ t, ¬offerEdges t ⊆ F)
     (g : Graph) (hg : g.Nodup) (hinit : ∀ e ∈ F.toList, e ∈ g)
     (roster : List Offer) (hr : roster.Nodup) (fixed : Offer → ℝ)
@@ -629,17 +629,17 @@ private theorem pageTip_vertices (a b : ℕ) (tips : Finset ℕ)
     · ext i; simp [or_comm]
     · omega
   rcases h with ⟨hA,hB,hC⟩ | ⟨hA,hC,hB⟩ | ⟨hB,hC,hA⟩
-  · simp only [pageTip, hnot _ hA, hnot _ hB, if_false]
+  · simp only [pageTip, hnot _ hA, hnot _ hB, ite_false]
     refine ⟨hC, ?_⟩
     rw [← hp _ _ t.ab hA hB]
     ext i
     simp [vertexFinset, or_left_comm, or_comm]
-  · simp only [pageTip, hnot _ hA, hB, if_false, if_true]
+  · simp only [pageTip, hnot _ hA, hB, ite_false, ite_true]
     refine ⟨trivial, ?_⟩
     rw [← hp _ _ (t.ab.trans t.bc) hA hC]
     ext i
-    simp [vertexFinset, or_left_comm, or_comm]
-  · simp only [pageTip, hA, if_true]
+    simp [vertexFinset, or_left_comm]
+  · simp only [pageTip, hA, ite_true]
     refine ⟨trivial, ?_⟩
     rw [← hp _ _ t.bc hB hC]
     rfl

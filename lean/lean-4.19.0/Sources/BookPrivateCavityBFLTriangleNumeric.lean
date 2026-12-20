@@ -14,7 +14,7 @@ theorem bflTriangle_exp_budget {N m p δ ℓ ξ : ℝ}
   dsimp only
   let θ := ξ*p/(4096*N)
   have hθ : 0<θ := by dsimp [θ]; positivity
-  have heq : θ*N=ξ*p/4096 := by dsimp [θ]; field_simp ; ring
+  have heq : θ*N=ξ*p/4096 := by dsimp [θ]; field_simp
   have hv : 384*θ^2*N^2*m/p = (3/32)*(θ*(ξ*N*m)) := by
     dsimp [θ]
     field_simp
@@ -46,14 +46,14 @@ theorem bflTriangle_bias_shift {x m p δ z ℓ ξ p₀ C : ℝ}
       (4/3)/(x*p)+16*C^2*z^2*ℓ/p+24/m := by
     rw [hδ]
     field_simp
-    ; ring
+
   have h₁ : (4/3)/(x*p) ≤ (4/3)/(x*p₀) := by gcongr
   have h₂ : 16*C^2*z^2*ℓ/p ≤ 16*C^2*z^2*ℓ/p₀ := by gcongr
   have h₃ : 24/m ≤ 96/(x^2*p₀) := by
     have h := div_le_div_of_nonneg_left (show (0:ℝ)≤24 by norm_num)
       (show 0 < x^2*p₀/4 by positivity) ((by gcongr : x^2*p₀/4≤x^2*p/4).trans hm)
     convert h using 1
-    field_simp ; ring
+    field_simp; ring
   have h := (add_le_add (add_le_add h₁ h₂) h₃).trans hS
   rw [← he] at h
   have hh := (div_le_iff₀ (show 0<x*m by positivity)).mp h
@@ -126,7 +126,7 @@ theorem eventually_bflTriangle_exp_at_density {a γ b C : ℝ} (ha : 0<a)
     have hR : x^(γ-a)*z^2/p₀ = y := by
       dsimp [y,z,p₀]
       field_simp
-      simp only [sq]
+
       repeat rw [← Real.rpow_add hx0]
       congr 1 ; ring
     rw [Real.norm_of_nonneg (Real.log_nonneg hx),Real.norm_of_nonneg (by positivity)] at h2
@@ -156,7 +156,7 @@ theorem eventually_bflTriangle_exp_at_density {a γ b C : ℝ} (ha : 0<a)
     congr 1 ; push_cast ; ring
   have hQ : ξ^2*p*m ≥ x^2*y^2/4 := calc
     _ ≥ ξ^2*p*(x^2*p/4) := mul_le_mul_of_nonneg_left hm (by positivity)
-    _ = _ := by dsimp [ξ]; field_simp ; ring
+    _ = _ := by dsimp [ξ]; field_simp
   rw [hScale]
   linarith only [hQ]
 

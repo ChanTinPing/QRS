@@ -103,7 +103,7 @@ theorem eventually_side_forward_real {j : ℕ} (F : ForwardSideFan j)
       side_physical_scale_budget F hM hSz hN1 (by linarith only [hm]) hp i hi)
     hScale hθsmall (fun z hz _ _ => hGuard z hz) ((N:ℝ)^(-k-4))
     (fun i hi p t => (hPin i hi p t).trans (by simpa only [neg_add_rev,add_comm, sub_eq_add_neg] using hhpin))
-  refine hε.trans (add_le_add_right ?_ _)
+  refine hε.trans (add_le_add_left ?_ _)
   have hΔ := Real.exp_le_exp.mpr (show -θ*(a-a/4)+
       (θ*(48*(F.edges.card:ℝ)*eps+24*(F.edges.card:ℝ)^2/D+36*(F.edges.card:ℝ)^2/m)+
         θ^2*(72*(F.edges.card:ℝ)*(3*((j+1:ℕ):ℝ)+1)*xi))*(Real.log m₀-Real.log m)/3≤

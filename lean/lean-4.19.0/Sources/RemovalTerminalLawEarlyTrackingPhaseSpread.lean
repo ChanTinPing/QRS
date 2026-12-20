@@ -22,6 +22,7 @@ theorem spread_reciprocal_cube_sum (m₀ : ℝ) (n : ℕ)
     have hB : 3/m^2 ≤ 1/(m-3)-1/m := by
       have he : 1/(m-3)-1/m = 3/((m-3)*m) := by
         field_simp [hm'.ne',hp.ne']
+        ring
       rw [he]
       apply (div_le_div_iff₀ (sq_pos_of_pos hp) (mul_pos hm' hp)).mpr
       nlinarith
@@ -36,7 +37,7 @@ theorem spread_reciprocal_cube_sum (m₀ : ℝ) (n : ℕ)
           1/(m-3)^2-1/m^2 := by
         calc
           _ = (1/(m-3))^2-(1/m)^2 := by ring
-          _ = _ := by simp [div_pow]
+          _ = _ := by simp
       rw [he'] at hC
       linarith
     change (∑ i ∈ Finset.range n, 3/(m₀-3*(i:ℝ))^3) ≤
@@ -85,7 +86,7 @@ theorem guarded_seed_spread_phase_errors (T : Finset Offer) (F : Finset Edge)
       have hratio : 0 < (m+3)/m := div_pos (by linarith [hmp]) hmp
       have h := Real.log_le_sub_one_of_pos hratio
       rw [Real.log_div (by linarith [hmp] : m+3 ≠ 0) hmp.ne',
-        show (m+3)/m-1 = 3/m by field_simp [hmp.ne']] at h
+        show (m+3)/m-1 = 3/m by field_simp [hmp.ne']; ring] at h
       have h0' := Real.log_le_log h0 (show m₀ ≤ m₀+3 by linarith)
       linarith
     have hκ := mul_le_mul_of_nonneg_left hj (Nat.cast_nonneg (α := ℝ) F.card)
@@ -135,7 +136,7 @@ theorem guarded_seed_spread_integrated_overlap (T : Finset Offer) (F : Finset Ed
   have h := guarded_seed_spread_phase_errors T F good g m₀ n η hm hη ?_
   · refine h.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity))
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-    apply add_le_add_right
+    apply add_le_add_left
     have he : (∑ i ∈ Finset.range n, 3*η i/m i) =
         (2*δ)*(∑ i ∈ Finset.range n, 3/m i)+(2*D/K)*(∑ i ∈ Finset.range n, 3/(m i)^3) := by
       rw [Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
@@ -145,7 +146,7 @@ theorem guarded_seed_spread_integrated_overlap (T : Finset Offer) (F : Finset Ed
       have hp : 0 < m i := by dsimp [m]; linarith
       dsimp [η]
       field_simp [hK.ne',hp.ne']
-      ring
+
     rw [he]
     have h1 := mul_le_mul_of_nonneg_left (tracking_reciprocal_edge_sum m₀ n hm)
       (show 0 ≤ 2*δ by positivity)
@@ -155,7 +156,7 @@ theorem guarded_seed_spread_integrated_overlap (T : Finset Offer) (F : Finset Ed
       have he' : (2*D/K)*(1/2*(1/(m n)^2-1/m₀^2)) =
           D/(K*(m n)^2) - D/(K*m₀^2) := by
         field_simp [hK.ne',hmn.ne',h0.ne']
-        ring
+
       rw [he']
       exact sub_le_self _ (by positivity)
     exact add_le_add h1 (h2.trans h3)
@@ -171,9 +172,9 @@ theorem guarded_seed_spread_integrated_overlap (T : Finset Offer) (F : Finset Ed
       dsimp [η]
       have hKP : K*m i^2 ≠ 0 := (by positivity : 0 < K*m i^2).ne'
       field_simp [hKP]
-      ring
+
     rw [he]
-    exact add_le_add_left hov _
+    exact add_le_add_right hov _
 
 
 theorem actual_seed_overlap_max_degree (T : Finset Offer) (F : Finset Edge)

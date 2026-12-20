@@ -82,7 +82,7 @@ theorem Shape.needs_measurable
     rawFailed_measurable _ _ (fun (x : Address Root g os L → ℝ) => x) measurable_pi_apply
   convert h1.compl.union h2 using 1
   ext x
-  simp only [Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+  simp only [Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
   tauto
 
 def Shape.blockSet

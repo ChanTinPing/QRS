@@ -58,7 +58,7 @@ theorem inducedTracking_hit_vertex_sets_slack (T : Finset Offer) (V : Finset ℕ
   have hc : ((V.powersetCard x).card:ℝ) ≤ Real.exp ((x:ℝ)*τ) := by
     calc
       _ ≤ Real.exp ((x:ℝ)*Real.log V.card) := by
-        rw [Finset.card_powersetCard, Real.exp_nat_mul,
+        rw [Finset.card_powersetCard, Real.exp_natCast_mul,
           Real.exp_log (show 0 < (V.card:ℝ) by linarith)]
         exact_mod_cast Nat.choose_le_pow V.card x
       _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hτ (Nat.cast_nonneg _))

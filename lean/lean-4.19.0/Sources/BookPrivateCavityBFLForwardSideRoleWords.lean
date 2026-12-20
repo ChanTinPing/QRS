@@ -41,11 +41,11 @@ private theorem fanBlock_long_last (p : List LadderLetter) {M : ℕ} (hM : 3≤M
   split
   · have h : M-2≠0 := by omega
     change ([LadderLetter.one]++List.replicate (M-2) LadderLetter.zero).getLast?=some LadderLetter.zero
-    rw [List.getLast?_append,List.getLast?_replicate,if_neg h]
+    rw [List.getLast?_append,List.getLast?_replicate,ite_eq_right h]
     rfl
   · have h : M-1≠0 := by omega
     change ([LadderLetter.one]++List.replicate (M-1) LadderLetter.zero).getLast?=some LadderLetter.zero
-    rw [List.getLast?_append,List.getLast?_replicate,if_neg h]
+    rw [List.getLast?_append,List.getLast?_replicate,ite_eq_right h]
     rfl
 
 private theorem no_long_fan_append (u : List LadderLetter) (x : LadderLetter) (hx : x≠LadderLetter.zero)
@@ -69,7 +69,9 @@ private theorem no_escape_one_escape_append (p : List LadderLetter)
   · exact h ⟨l,t,by simpa only [List.append_assoc] using ht⟩
   · apply hEnd
     refine ⟨l,List.append_cancel_right (bs:=[LadderLetter.escape]) ?_⟩
-    simpa only [List.append_nil,List.append_assoc] using hq
+    simp only [List.append_nil] at hq
+    rw [List.append_assoc]
+    exact hq
 
 /-- Both side proxy corrections stay within the tracked BFL family.  The
 shortening preserves forbidden patterns; adding e,1 introduces no full fan.
@@ -83,7 +85,7 @@ theorem side_proxy_escape_one_word (p : List LadderLetter) {M : ℕ}
   let q := p++[LadderLetter.escape]
   have heq : q++[LadderLetter.one]=p++[LadderLetter.escape,LadderLetter.one] := by simp [q,List.append_assoc]
   have hC : escapeCount q=escapeCount p+1 := by
-    simp [q,escapeCount_append,escapeCount]
+    simp [q,escapeCount]
   have hC' : escapeCount (q++[LadderLetter.one])=escapeCount p+1 := by
     rw [escapeCount_append,hC]
     simp [escapeCount]
@@ -167,7 +169,7 @@ theorem exceptional_side_proxy_words (p tail : List LadderLetter) {M : ℕ}
   have hq := BFLBoundedWord_prefix M hM q tail hW
   have hE : escapeCount q=1 := by
     have he' : escapeCount (q++tail)=escapeCount q+escapeCount tail := escapeCount_append _ _
-    have he'' : escapeCount q=escapeCount p+1 := by simp [q,escapeCount_append,escapeCount]
+    have he'' : escapeCount q=escapeCount p+1 := by simp [q,escapeCount]
     change escapeCount (q++tail)=1 at he
     omega
   have hEnd : ¬endsEscapeOne q := by

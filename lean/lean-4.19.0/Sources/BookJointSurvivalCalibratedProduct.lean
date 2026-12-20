@@ -35,7 +35,7 @@ theorem finite_calibrated_slot_product {J R P C : Type*}
   have hRem : (∏ j ∈ Finset.univ \ (A∪B), factor j) ≤ 1 := by
     calc
       _ ≤ ∏ _j ∈ (Finset.univ : Finset J) \ (A∪B), (1 : ℝ) :=
-        Finset.prod_le_prod (fun j _ => (hFact j).1) (fun j _ => (hFact j).2)
+        Finset.prod_le_prod₀ (fun j _ => (hFact j).1) (fun j _ => (hFact j).2)
       _ = 1 := by simp
   have hMain : (∏ j, factor j) ≤ (∏ a ∈ A, factor a)*(∏ b ∈ B, factor b) := by
     rw [← Finset.prod_sdiff (Finset.subset_univ (A∪B)),Finset.prod_union hAB]
@@ -45,13 +45,13 @@ theorem finite_calibrated_slot_product {J R P C : Type*}
   have hA : (∏ a ∈ A, factor a) ≤ q^need := by
     rw [show A = Finset.univ.map rootSlot by rfl,Finset.prod_map]
     calc
-      _ ≤ ∏ _ : R, q := Finset.prod_le_prod (fun r _ => (hFact _).1) (fun r _ => hRoot r)
+      _ ≤ ∏ _ : R, q := Finset.prod_le_prod₀ (fun r _ => (hFact _).1) (fun r _ => hRoot r)
       _ = q^(Fintype.card R) := by simp
       _ ≤ _ := pow_le_pow_of_le_one hq hq1 hNeed
   have hB : (∏ b ∈ B,factor b) ≤ ∏ a ∈ T,w a := by
     dsimp [B,T]
     rw [Finset.prod_map,Finset.prod_map]
-    exact Finset.prod_le_prod (fun p _ => (hFact (pairSlot p)).1) (fun p _ => hPair p)
+    exact Finset.prod_le_prod₀ (fun p _ => (hFact (pairSlot p)).1) (fun p _ => hPair p)
   have hPay : (∏ a ∈ T,w a) ≤ floor⁻¹^loss * ∏ a,w a := by
     apply paid_subset_full_weight Finset.univ T (Finset.subset_univ T) w hf hf1
       (fun a _ => hw a) loss
@@ -70,8 +70,8 @@ noncomputable def BirthLog.decodedRootSlot {m : ℕ} (L : BirthLog m) (M : Finse
       {q // q ∈ (F.mapNodes L.visibleShapeNode).shapeRequests L.seed M} := by
   classical
   refine ⟨fun e => ⟨.inl e.val,?_⟩,?_⟩
-  · simpa [LabelledPlane.shapeRequests,L.visibleResources_eq M F hT] using
-      (Finset.mem_sdiff.mp e.property)
+  · simp [LabelledPlane.shapeRequests,L.visibleResources_eq M F hT]
+
   · intro a b hh
     exact Subtype.ext (Sum.inl.inj (congrArg Subtype.val hh))
 

@@ -66,7 +66,7 @@ theorem BirthLog.actual_capped_mass_calibrated {m : ℕ} (L : BirthLog m)
     exact ENNReal.toReal_one
   have hLoc := L.local_shape_inputs_from_canonical_call M F hT hOrient ty hTy hHost B n 1
     (Icc (0:ℝ) 1) 1 w hSingle hPair
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hRaw := L.actual_capped_certificate_mass_by_pair M Cmark hMark F hT hOrient ty hTy
     hTyHost B n 1 clockMeasure (Icc (0:ℝ) 1)
     measurableSet_Icc ((iid_clock_coordinates_unit (I := OfferType os)).mono (fun _ h T => ⟨(h T).1.le,(h T).2⟩))

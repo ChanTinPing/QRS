@@ -25,7 +25,7 @@ theorem bounded_average_mgf_any_jump {I : Type*} (A : Finset I) (hA : A.Nonempty
       (sub_nonneg.mpr ((div_le_iff₀ hJ).mpr (by simpa using hx3))) (div_nonneg hx0 hJ.le)
       (show (1-X u/J) + X u/J = 1 by ring)
     simp only [smul_eq_mul, mul_zero, zero_add, Real.exp_zero, mul_one] at hf
-    have ha : X u / J * (θ * J) = θ * X u := by field_simp [hJ.ne']; ring
+    have ha : X u / J * (θ * J) = θ * X u := by field_simp [hJ.ne']
     rw [ha] at hf
     exact hf.trans_eq (by dsimp [c]; ring)
   have hs := Finset.sum_le_sum (s := A) he
@@ -71,12 +71,12 @@ theorem bounded_average_mgf_small_jump {I : Type*} (A : Finset I) (hA : A.Nonemp
   have C : 3/J*trackedPsi (v*J/3)=((Real.exp (v*J)-1)/J-v) := by
     unfold trackedPsi
     have he : 3*(v*J/3)=v*J := by ring
-    have he' : (v*J/3)*3=v*J := by ring
-    simp only [he,he']
+
+    simp only [he]
     field_simp [hJ.ne']
-    ring
+
   rw [←C]
   have H' := mul_le_mul_of_nonneg_left hψ (show 0≤3/J by positivity)
-  exact H'.trans_eq (by field_simp [hJ.ne']; ring)
+  exact H'.trans_eq (by field_simp [hJ.ne'])
 
 end JSP960.RemovalTerminalLaw

@@ -30,8 +30,9 @@ theorem liveRootedExtensions_arm_eq (T : Finset Offer) (g : Graph) (e : Edge)
   classical
   ext tu
   obtain ⟨t,u⟩ := tu
-  simp only [liveRootedExtensions,armWitnessRoster,Finset.mem_filter,Finset.mem_product,
-    allPairWedges,liveProposals,armWitnessEdges]
+  simp only [liveRootedExtensions,Finset.mem_filter]
+  simp only [armWitnessRoster,Finset.mem_filter,Finset.mem_product,allPairWedges,liveProposals]
+  simp only [armWitnessEdges]
   have he : (∀ ed ∈ insert (wedgeArm₁ e t) (insert (wedgeArm₂ e t) (offerEdges u)), ed∈g) ↔
       wedgeArm₁ e t∈g ∧ wedgeArm₂ e t∈g ∧ Eligible g u := by
     simp only [Finset.mem_insert]
@@ -91,17 +92,17 @@ theorem armWitness_card_classify (e : Edge) (t u : Offer)
   · have hdis : ¬(wedgeArm₁ e t∈u.edges ∧ wedgeArm₂ e t∈u.edges) :=
       fun hh => hu (offer_eq_of_two_edges hne h₁ h₂ hh.1 hh.2)
     unfold armWitnessEdges
-    simp only [hu,if_false]
+    simp only [hu,ite_false]
     rcases ha with ha|ha
     · have hb : wedgeArm₂ e t ∉ offerEdges u := fun h =>
         hdis ⟨ha,(mem_offerEdges u _).mp h⟩
       have ham : wedgeArm₁ e t ∈ insert (wedgeArm₂ e t) (offerEdges u) :=
         Finset.mem_insert_of_mem ((mem_offerEdges u _).mpr ha)
-      rw [Finset.insert_eq_of_mem ham,Finset.card_insert_of_not_mem hb,card_offerEdges]
+      rw [Finset.insert_eq_of_mem ham,Finset.card_insert_of_notMem hb,card_offerEdges]
     · have hb : wedgeArm₁ e t ∉ offerEdges u := fun h =>
         hdis ⟨(mem_offerEdges u _).mp h,ha⟩
       rw [Finset.insert_eq_of_mem ((mem_offerEdges u _).mpr ha),
-        Finset.card_insert_of_not_mem hb,card_offerEdges]
+        Finset.card_insert_of_notMem hb,card_offerEdges]
 
 /-- Rooted arm live-occurrences split into an exactly known diagonal and
 genuine four-tested-edge occurrences; this is the one-root-extension
@@ -135,7 +136,7 @@ theorem armWitness_offdiag_count (T : Finset Offer) (g : Graph) (e : Edge)
       rw [liveRootedExtensions_arm_eq]
       exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨h₁,h₂⟩,
         h t (Finset.mem_filter.mp h₁).2.1⟩
-  have hadd := Finset.filter_card_add_filter_neg_card_eq_card (s:=W)
+  have hadd := Finset.card_filter_add_card_filter_not (s:=W)
     (fun tu => tu.1=tu.2)
   rw [hdiag] at hadd
   change W.card = (W.filter fun tu => tu.1≠tu.2).card + ((allPairWedges T g e)∩(liveProposals T g)).card

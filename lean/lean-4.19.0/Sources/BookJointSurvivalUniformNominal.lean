@@ -25,11 +25,11 @@ theorem uniform_shock_factor_le {r m : ℕ} (hr : r ≤ m)
     rw [div_le_div_iff₀ (by linarith : 0 < 1-X) (by linarith : 0 < 1-X₀)]
     nlinarith only [hXX]
   have hFirst := mul_le_mul (pow_le_pow_right₀ (by linarith : 1 ≤ 1+eta) hr)
-    (add_le_add_left hF 1) (add_nonneg zero_le_one (div_nonneg hX (by linarith))) (by positivity)
+    (add_le_add_right hF 1) (add_nonneg zero_le_one (div_nonneg hX (by linarith))) (by positivity)
   have hSecond : (r+1:ℝ)*Q*Y^(r+1) ≤ (m+1:ℝ)*Q*Y₀ := by
     have hp := (nonnegative_variable_power_le_base hY (hYY.trans hY₀) r).trans hYY
     have hR : (r:ℝ) ≤ m := by exact_mod_cast hr
-    exact mul_le_mul (mul_le_mul_of_nonneg_right (add_le_add_right hR 1) hQ) hp
+    exact mul_le_mul (mul_le_mul_of_nonneg_right (add_le_add_left hR 1) hQ) hp
       (pow_nonneg hY _) (by positivity)
   have hThird := (nonnegative_variable_power_le_base hZ (hZZ.trans hZ₀) r).trans hZZ
   exact add_le_add (add_le_add (add_le_add hFirst hSecond) hThird) hR
@@ -94,20 +94,22 @@ theorem uniform_nominal_bracket_tends_one {I : Type*} {l : Filter I}
     Tendsto (fun i => C i*((1+eta i)^(r i)*(1+X i/(1-X i))+(r i+1:ℝ)*Q i*Y i+Z i+R i))
       l (𝓝 1) := by
   have hE : Tendsto (fun i => Real.exp ((r i:ℝ)*eta i)) l (𝓝 1) := by
-    simpa only [Real.exp_zero,Function.comp_apply] using
-      (Real.continuous_exp.continuousAt.tendsto.comp hηr)
+    rw [← Real.exp_zero]
+    exact Real.continuous_exp.continuousAt.tendsto.comp hηr
   have hP : Tendsto (fun i => (1+eta i)^(r i)) l (𝓝 1) := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hE
     · filter_upwards [hη] with i hi
       exact one_le_pow₀ (by linarith) 
     · filter_upwards [hη] with i hi
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (by linarith) (by simpa only [add_comm] using Real.add_one_le_exp (eta i)) _
   have h1 : Tendsto (fun i => 1-X i) l (𝓝 (1:ℝ)) := by
     simpa only [sub_zero] using ((tendsto_const_nhds (x := (1:ℝ))).sub hX)
   have hT : Tendsto (fun i => 1+X i/(1-X i)) l (𝓝 (1:ℝ)) := by
-    simpa only [zero_div,add_zero] using ((tendsto_const_nhds (x := (1:ℝ))).add
+    have hRaw := ((tendsto_const_nhds (x := (1:ℝ))).add
       (hX.div h1 (by norm_num)))
+    simp only [zero_div,add_zero] at hRaw
+    exact hRaw
   simpa only [mul_one,add_zero] using hC.mul ((((hP.mul hT).add hQY).add hZ).add hR)
 
 end JSP960.BookJointSurvival.Timeline

@@ -30,8 +30,8 @@ theorem restricted_roster_append_counts (s : LadderState) (v : Option ℕ)
   rw [Finset.card_eq_sum_card_fiberwise (f:=fun u => Fin.init u) (t:=B) (s:=W')
     (by
       intro u hu
-      obtain ⟨hL,hQ⟩ := Finset.mem_filter.mp hu
-      apply Finset.mem_filter.mpr
+      obtain ⟨hL,hQ⟩ := (Finset.mem_filter (s := W) (p := fun u => Q (Fin.init u))).mp hu
+      apply (Finset.mem_filter (s := ladderLiveRoster s hs.1 N a b g) (p := Q)).mpr
       have hR := bflLiveCopy_restrict s t hs ht hl hsub N a b g u hL
       rw [hP] at hR
       exact ⟨hR,hQ⟩)]
@@ -39,13 +39,26 @@ theorem restricted_roster_append_counts (s : LadderState) (v : Option ℕ)
   intro f hf
   congr 1
   ext u
-  have hq : Q f := (Finset.mem_filter.mp hf).2
-  simp only [W',restrictedRoster,ladderAppendFiber, Finset.mem_filter]
+  have hq : Q f := ((Finset.mem_filter (s := ladderLiveRoster s hs.1 N a b g) (p := Q)).mp hf).2
+  have hLeft : u ∈ W'.filter (fun z => Fin.init z = f) ↔ u ∈ W' ∧ Fin.init u = f :=
+    Finset.mem_filter
+  have hRestricted : u ∈ W' ↔ u ∈ W ∧ Q (Fin.init u) :=
+    Finset.mem_filter
+  have hRight : u ∈ ladderAppendFiber s v hs.1 N a b g f ↔ u ∈ W ∧ Fin.init u = f := by
+    let A : Finset (Fin (s.last+1+1) → Fin N) :=
+      ladderLiveRoster (ladderAppend s v) (by have := hs.1; change 1≤s.last+1; omega) N a b g
+    let p (z : Fin (s.last+1+1) → Fin N) := Fin.init z = f
+    unfold ladderAppendFiber
+    exact @Finset.mem_filter (Fin (s.last+1+1) → Fin N) p
+      (fun z => Fintype.decidablePiFintype (Fin.init z) f) A u
+
   constructor
-  · rintro ⟨⟨hL,_⟩,hEq⟩
-    exact ⟨hL,hEq⟩
-  · rintro ⟨hL,hEq⟩
-    exact ⟨⟨hL,hEq.symm ▸ hq⟩,hEq⟩
+  · intro hu
+    obtain ⟨hL,hEq⟩ := hLeft.mp hu
+    exact hRight.mpr ⟨(hRestricted.mp hL).1,hEq⟩
+  · intro hu
+    obtain ⟨hL,hEq⟩ := hRight.mp hu
+    exact hLeft.mpr ⟨hRestricted.mpr ⟨hL,hEq.symm ▸ hq⟩,hEq⟩
 
 theorem restricted_roster_append_bounds (s : LadderState) (v : Option ℕ)
     (hs : LadderGood s) (hv : ∀ x∈v,x<s.last) {N : ℕ}

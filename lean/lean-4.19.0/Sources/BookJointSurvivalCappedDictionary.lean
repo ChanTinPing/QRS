@@ -14,10 +14,10 @@ theorem fresh_extra_encoded_as_star {z : ℕ} {e : Edge} (hC : e.1 < e.2)
     (h : e.1 = z ∨ e.2 = z) :
     edge z (otherAt z e) = e ∧ otherAt z e ≠ z := by
   by_cases hh : e.1 = z
-  · rw [otherAt,if_pos hh]
+  · rw [otherAt,ite_eq_left hh]
     have hZ : z < e.2 := hh ▸ hC
     exact ⟨(edge_of_le hZ.le).trans (Prod.ext hh.symm rfl),hZ.ne'⟩
-  · rw [otherAt,if_neg hh]
+  · rw [otherAt,ite_eq_right hh]
     have hZ := h.resolve_left hh
     exact ⟨(edge_comm z e.1).trans ((edge_of_le (hZ ▸ hC.le)).trans (Prod.ext rfl hZ.symm)),hh⟩
 

@@ -34,7 +34,7 @@ theorem catalogue_neighbor_card_le (os : List Offer) (B : ℕ)
 set_option maxHeartbeats 1000000 in
 theorem global_offer_walk_mass (os : List Offer) (B : ℕ) (hB : 0 < B)
     (h : ∀ e : Edge, (incidence os.toFinset e).card ≤ B)
-    (d : ℕ) (hd : 0 < d) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
+    (d : ℕ) (hd : 0 < d) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     PriorityClockLaw.clockMeasure μ {x : OfferType os → ℝ |
       rawOfferWalkWithin os.toFinset (physicalTapeExtend os x) d} ≤
       (((os.toFinset.card)*(3*B)^d : ℕ) : ℝ≥0∞) * (d.factorial : ℝ≥0∞)⁻¹ := by
@@ -50,7 +50,7 @@ theorem global_offer_walk_mass (os : List Offer) (B : ℕ) (hB : 0 < B)
   have hProj : zs.map Subtype.val = ls := by
     simp [zs,funT,List.map_map,Function.comp_def]
   refine ⟨zs,by simpa only [List.length_map] using (congrArg List.length hProj).trans hLen,?_ ,?_⟩
-  · rw [← hProj,List.chain'_map] at hChain
+  · rw [← hProj,List.isChain_map] at hChain
     exact hChain
   · rw [← hProj,List.pairwise_map] at hP
     simpa only [physicalTapeExtend_apply] using hP
@@ -62,7 +62,7 @@ variable (P : Presentation O C g os)
 
 theorem invocation_path_is_offer_walk {c : C} {ls : List Offer}
     (h : invocationPath P.catalog P.kind P.next c ls) :
-    (∀ T ∈ ls, T ∈ os) ∧ ls.Chain' OfferAdj := by
+    (∀ T ∈ ls, T ∈ os) ∧ ls.IsChain OfferAdj := by
   induction ls generalizing c with
   | nil => simp
   | cons T l ih =>
@@ -82,7 +82,7 @@ theorem invocation_path_is_offer_walk {c : C} {ls : List Offer}
         obtain ⟨e,hocus,hOffer⟩ := (P.sound (P.next o) p hp).2.2
         have he : e ∈ faceEdges (P.kind o) :=
           (Finset.mem_sdiff.mp (P.childFocus c o ho ▸ hocus)).1
-        exact List.chain'_cons.mpr ⟨⟨e,he,mem_faceEdges.mpr hOffer⟩,hChain⟩
+        exact List.isChain_cons_cons.mpr ⟨⟨e,he,mem_faceEdges.mpr hOffer⟩,hChain⟩
 
 theorem genuine_rawReach_excluded_by_offer_cap {V : Type*} [LinearOrder V] (prio : Offer → V)
     (d : ℕ) (c : C) (t : V) (hCap : ¬ rawOfferWalkWithin os.toFinset prio d) :
@@ -110,7 +110,7 @@ theorem BirthLog.total_retained_under_raw_offer_cap {m : ℕ} (L : BirthLog m) (
   calc
     _ ≤ ∑ _r : L.chainRootType M, d := Finset.sum_le_sum fun r _ =>
       (L.chain_length_under_raw_offer_cap M ty hTy catalogue hT prio hClock d hCap r).le
-    _ = _ * d := by simp [nsmul_eq_mul]
+    _ = _ * d := by simp
     _ ≤ _ := Nat.mul_le_mul_right _ hK
 
 end JSP960.BookJointSurvival

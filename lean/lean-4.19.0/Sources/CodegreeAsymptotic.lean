@@ -75,7 +75,7 @@ private theorem tipCount_ratio_scale {c : ℝ} (hc : 0 < c) :
   filter_upwards [scale_atTop.eventually (eventually_gt_atTop (0 : ℝ))] with n hn
   have hn' : h n ≠ 0 := ne_of_gt hn
   change (tipCount c n : ℝ) / (c * h n) * c = (tipCount c n : ℝ) / h n
-  field_simp [hc.ne', hn']; ring
+  field_simp [hc.ne', hn']
 
 private theorem tipCountNat_atTop {c : ℝ} (hc : 0 < c) :
     Tendsto (tipCount c) atTop atTop :=
@@ -92,7 +92,7 @@ theorem tipCount_div_log {c : ℝ} (hc : 0 < c) :
   change 0 < Real.log (Real.log (n : ℝ)) at h1
   change 0 < Real.log (n : ℝ) at h2
   dsimp
-  field_simp [h1.ne', h2.ne']; ring
+  field_simp [h1.ne', h2.ne']
 
 private theorem log_tipCount_div_loglog {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n : ℕ => Real.log (tipCount c n : ℝ) /
@@ -135,7 +135,7 @@ theorem tipCount_mul_log_div_log {c : ℝ} (hc : 0 < c) :
     logNat_atTop.eventually (eventually_gt_atTop (0 : ℝ))] with n h1 h2
   change 0 < Real.log (Real.log (n : ℝ)) at h1
   change 0 < Real.log (n : ℝ) at h2
-  field_simp [h1.ne', h2.ne']; ring
+  field_simp [h1.ne', h2.ne']
 
 end
 
@@ -165,7 +165,7 @@ theorem log_factorial_bounds (m : ℕ) :
       have hh := mul_le_mul_of_nonneg_left h hM.le
       calc
         _ ≤ (m : ℝ) * (((m : ℝ) + 1) / m - 1) := hh
-        _ = 1 := by field_simp [hM.ne']
+        _ = 1 := by field_simp [hM.ne']; ring
     rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, Real.log_mul hM1.ne' hF]
     have h₂ := mul_le_mul_of_nonneg_left hLog hM.le
     constructor
@@ -326,7 +326,7 @@ theorem distinct_anchor_budget_vanishes {c : ℝ} (hc : 0 < c)
     have hnlog' := (Real.log_pos hn1).ne'
     rw [Real.log_div (mul_ne_zero hL'.ne' (pow_ne_zero _ hk'.ne')) hn'.ne',
       Real.log_mul hL'.ne' (pow_ne_zero _ hk'.ne'), Real.log_pow]
-    field_simp [hnlog']
+    field_simp [hnlog']; ring
 
 /-- Same-anchor overlap budget: the Bessel-series overhead has already been
 bounded by exp(C sqrt k); it is subpolynomial, whereas the first moment
@@ -378,7 +378,7 @@ theorem failure_le_of_relative_moments
   have hSq : ((1 - lowerErr) * mass)^2 ≤ first^2 := by
     simpa only [pow_two] using mul_le_mul hLower hLower hlow0 hfirst0
   have hNorm : (1 - lowerErr)^2 ≤ prob * (1 + upperErr) := by
-    apply (mul_le_mul_right (by positivity : 0 < mass^2)).mp
+    apply (mul_le_mul_iff_left₀ (by positivity : 0 < mass^2)).mp
     calc
       (1 - lowerErr)^2 * mass^2 = ((1 - lowerErr) * mass)^2 := by ring
       _ ≤ first^2 := hSq
@@ -559,7 +559,7 @@ theorem exactBookMass_relative {c lambda0 : ℝ} (hc : 0 < c) (hLam : 0 < lambda
     (n.choose 2 : ℝ) * ((n - 2).choose k : ℝ) * (lambda0 / n)^k /
       ((n : ℝ)^2 * lambda0^k / (2 * (k.factorial : ℝ)))
   rw [Nat.cast_choose_two, hDesc, div_pow]
-  field_simp [hN, hFact, hLam.ne']; ring
+  field_simp [hN, hFact, hLam.ne']
 
 end
 
@@ -582,7 +582,7 @@ theorem sameAnchor_series_bound {lambda0 : ℝ} (hl : 0 ≤ lambda0) (k : ℕ) :
     unfold a
     positivity
   have hCastFact (j : ℕ) : (j.factorial : ℝ) > 0 := by exact_mod_cast Nat.factorial_pos j
-  have hSummable : Summable a := NormedSpace.expSeries_div_summable ℝ y
+  have hSummable : Summable a := NormedSpace.expSeries_div_summable y
   have hSumExp : (∑' j, a j) = Real.exp y := by
     rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
   have hPartial : (∑ j ∈ Finset.range (k + 1), a j) ≤ Real.exp y := by
@@ -652,6 +652,6 @@ theorem sameAnchor_hypergeometric_sum_bound {lambda0 : ℝ} (hl : 0 ≤ lambda0)
     _ = (k.choose j : ℝ) * lambda0^j / j.factorial := by
       rw [div_pow]
       have hPow := (pow_pos hN' j).ne'
-      field_simp [hPow, hFac.ne']; ring
+      field_simp [hPow, hFac.ne']
 
 end JSP960.CodegreeAsymptotic

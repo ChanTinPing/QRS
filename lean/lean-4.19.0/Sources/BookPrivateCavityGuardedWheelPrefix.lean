@@ -25,7 +25,7 @@ theorem trackingHit_refined_union (T : Finset Offer) (F : Finset Edge)
       · by_cases hs : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
         · rw [trackingHit_stop T F stop _ _ _ (not_or.mpr ⟨ha,hb⟩) hs]
           exact add_nonneg (trackingHit_nonneg T F _ _ _ _) (trackingHit_nonneg T F _ _ _ _)
-        · push_neg at hs
+        · push Not at hs
           rw [trackingHit_go T F stop _ n s (not_or.mpr ⟨ha,hb⟩) hs.1 hs.2,
             trackingHit_go T F stop A n s ha hs.1 hs.2,
             trackingHit_go T F (fun z => stop z ∨ A z) B n s hb
@@ -54,7 +54,7 @@ theorem guarded_unit_prefix_complement (T : Finset Offer)
     · by_cases hA : (ordinaryChoices T s.graph ∅).Nonempty
       · have hb : ¬guardFailure T good H s := by simp [guardFailure,hg,hA]
         rw [trackingHit_go T ∅ (fun z => H ≤ z.index) _ n s hb (not_le.mpr hi) hA]
-        simp only [guardedQueryMass,hg,Finset.not_mem_empty,false_implies,true_and,forall_const,if_true]
+        simp only [guardedQueryMass,hg,Finset.notMem_empty,false_implies,true_and,forall_const,ite_true]
         rw [← ordinary_choices_empty_eq_live T s.graph,← add_div,← Finset.sum_add_distrib]
         have hD : ((ordinaryChoices T s.graph ∅).card:ℝ) ≠ 0 :=
           Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr hA)
@@ -140,7 +140,7 @@ theorem guarded_unit_prefix_wheel_lower
   refine (trackingHit_mono T ∅ (fun z => H ≤ z.index ∨ guardFailure T good H z) _ _ ?_ H s).trans hh
   intro z hz
   unfold wheelGuard at hz
-  push_neg at hz
+  push Not at hz
   obtain ⟨hi,u,r,hr,hw⟩ := hz
   exact ⟨u,r,hr,hi,hw⟩
 

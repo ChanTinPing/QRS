@@ -53,7 +53,7 @@ theorem marked_pair_prefix_risk
     funext H
     by_cases h : seed ⊆ H.toFinset
     · have hh : ∀ e ∈ seed, e ∈ H := fun e he => List.mem_toFinset.mp (h he)
-      rw [if_pos h,pay,if_pos hh]
+      rw [ite_eq_left h,pay,ite_eq_left hh]
       simp only [extr,true_and,h]
       rfl
     · have hh : ¬∀ e ∈ seed, e ∈ H := fun hf => h (fun e he => List.mem_toFinset.mpr (hf e he))
@@ -62,9 +62,9 @@ theorem marked_pair_prefix_risk
         have hnot (a b c : Fin d) (code : CodeEvent.Code n (marks.card+2) a.1 b.1 c.1) :
             ¬PairScore.isLive code phy seed labs H :=
           fun hLive => h ((FixedGate.guard_spec code phy seed labs hLive.1).1.trans hLive.2)
-        simp only [if_neg (hnot _ _ _ _),Finset.sum_const_zero]
-      rw [if_neg h,pay,if_neg hh,hShort]
-      simp only [extr,h,false_and,if_false,add_zero]
+        simp only [ite_eq_right (hnot _ _ _ _),Finset.sum_const_zero]
+      rw [ite_eq_right h,pay,ite_eq_right hh,hShort]
+      simp only [extr,h,false_and,ite_false,add_zero]
   have hShort := prefix_all_short_codes (marks.card+2) n d marks.card hV phy seed labs
     hSeed T good steps i g D p S hD hp hS hDcal hSpread
   have hExtra := prefix_seed_extra_score seed U T good steps i g p S hp hS

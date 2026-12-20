@@ -96,7 +96,7 @@ theorem lower_integer_cut_padding_rates
   have hη : Tendsto (fun n => (m n+1:ℝ)*η n) atTop (𝓝 0) := by
     apply padded_cavity_error_product_tends_zero (m := fun n => (m n+1:ℝ))
       (e := fun n => 3*(n:ℝ)^(-u/4)) (ξ := ξ) ?_ he hξ
-    exact hξN.mono (fun n hh => ⟨by change (1:ℝ) ≤ (m n:ℝ)+1; linarith [Nat.cast_nonneg (α:=ℝ) (m n)],by positivity,hh⟩)
+    exact hξN.mono (fun n hh => ⟨by linarith [Nat.cast_nonneg (α:=ℝ) (m n)],by positivity,hh⟩)
   have hη' : Tendsto (fun n => (m n:ℝ)*η n) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hη ?_ ?_
     · filter_upwards [hξN] with n hn
@@ -107,7 +107,7 @@ theorem lower_integer_cut_padding_rates
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hξ hξN ?_
     exact hξN.mono (fun n hn => le_mul_of_one_le_left hn (by linarith [Nat.cast_nonneg (α:=ℝ) (m n)]))
   have hS : Tendsto (fun n => Real.exp (ξ n)) atTop (𝓝 1) := by
-    simpa only [Real.exp_zero,Function.comp_apply] using Real.continuous_exp.continuousAt.tendsto.comp hξ'
+    simpa only [Real.exp_zero,Function.comp_def] using Real.continuous_exp.continuousAt.tendsto.comp hξ'
   exact ⟨hξ,hη,hη',hS⟩
 
 end JSP960.BookJointSurvival.Timeline

@@ -80,7 +80,7 @@ theorem actual_codegree_thresholds_from_base {cLow cHigh u : ℝ} (hcLow : 0 < c
   have hM : Tendsto (fun n : ℕ => Real.log (1+e n)/Real.log (n:ℝ)) atTop (𝓝 0) := by
     have hA : Tendsto (fun n => 1+e n) atTop (𝓝 1) := by simpa only [add_zero] using hEt.const_add 1
     have h0 := (Real.continuousAt_log (show (1:ℝ)≠0 by norm_num)).tendsto.comp hA
-    simp only [add_zero,Real.log_one,Function.comp_def] at h0
+    simp only [Real.log_one,Function.comp_def] at h0
     have h1 := tendsto_inv_atTop_zero.comp
       (Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop))
     simpa only [div_eq_mul_inv,Function.comp_def,mul_zero] using h0.mul h1
@@ -130,7 +130,7 @@ theorem actual_codegree_thresholds_from_base {cLow cHigh u : ℝ} (hcLow : 0 < c
           (base n) (sharedInducedBad n)
         have hx := hcst 0 (Nat.zero_le _)
         rw [pow_zero,mul_one] at hx
-        exact h.trans (add_le_add_left hx _)
+        exact h.trans (add_le_add_right hx _)
     exact upper_threshold_of_relative_survival hcHigh (show 0 < (1/2:ℝ) by norm_num)
       D U Finset.card_range G hit p e' (nominal_terminal_calibration.mono fun _ h => h.2.1) he't hBad he's
 

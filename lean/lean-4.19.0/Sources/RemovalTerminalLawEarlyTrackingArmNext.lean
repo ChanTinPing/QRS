@@ -74,7 +74,7 @@ theorem strictArm_third_ordinary_card_six (u v : Offer) (r old : Edge)
     · rintro rfl
       exact ⟨Finset.mem_insert_of_mem hr,(mem_offerEdges v _).mpr hrv⟩
   have h := Finset.card_union_add_card_inter (insert old (offerEdges u)) (offerEdges v)
-  rw [hi,Finset.card_singleton,Finset.card_insert_of_not_mem ho,card_offerEdges,card_offerEdges] at h
+  rw [hi,Finset.card_singleton,Finset.card_insert_of_notMem ho,card_offerEdges,card_offerEdges] at h
   omega
 
 
@@ -97,7 +97,7 @@ theorem ordinaryThirdArm_defect_le_two (T : Finset Offer) (g : Graph)
   constructor
   · exact (Finset.card_le_card (Finset.filter_subset _ _)).trans
       (Finset.card_le_card (Finset.erase_subset _ _))
-  have hpart := Finset.filter_card_add_filter_neg_card_eq_card (s:=B) p
+  have hpart := Finset.card_filter_add_card_filter_not (s:=B) p
   have hbad : (B.filter fun v => ¬p v).card≤1 := by
     refine (Finset.card_le_card ?_).trans (strictArm_third_exceptional_le_one T g u r old hr ho)
     intro v hv
@@ -105,13 +105,13 @@ theorem ordinaryThirdArm_defect_le_two (T : Finset Offer) (g : Graph)
     obtain ⟨hne,hA⟩ := Finset.mem_erase.mp hv
     refine Finset.mem_filter.mpr ⟨hA,hne,?_⟩
     change ¬ (∀ f∈insert old (offerEdges u), f≠r → f∉v.edges) at hvp
-    push_neg at hvp
+    push Not at hvp
     exact hvp
   have hc : A.card≤B.card+1 := by
     by_cases h : u∈A
     · exact le_of_eq (Finset.card_erase_add_one h).symm
     · change A.card≤(A.erase u).card+1
-      rw [Finset.erase_eq_of_not_mem h]
+      rw [Finset.erase_eq_of_notMem h]
       omega
   omega
 

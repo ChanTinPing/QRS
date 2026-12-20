@@ -52,7 +52,7 @@ theorem bflVertex_restrict_eq (s t : LadderState) (h : s.last≤t.last) {N : ℕ
     (f : Fin (t.last+1)→Fin N) (i : ℕ) (hi : i≤s.last) :
     bflVertex s (bflRestrict s t h f) i=bflVertex t f i := by
   unfold bflVertex
-  rw [dif_pos (by omega : i<s.last+1),dif_pos (by omega : i<t.last+1)]
+  rw [dite_eq_left (by omega : i<s.last+1),dite_eq_left (by omega : i<t.last+1)]
   rfl
 
 /-- The actual live-copy restriction; the root labels and tested-edge

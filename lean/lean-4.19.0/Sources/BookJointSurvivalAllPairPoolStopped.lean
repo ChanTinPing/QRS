@@ -109,7 +109,7 @@ theorem eventually_allPair_bad_from_live_rows {a b : ℝ} (ha : 0 < a)
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i hi
-      simp only [B,Finset.mem_range.mp hi,if_true]
+      simp only [B,Finset.mem_range.mp hi,ite_true]
       ring
     have hlog0 : 0 ≤ Real.log (n:ℝ) := Real.log_nonneg hn1
     have hprod : 52*(n:ℝ)*δ*Real.log (n:ℝ) ≤ Q/2 := by
@@ -183,7 +183,7 @@ theorem eventually_allPair_bad_from_live_rows {a b : ℝ} (ha : 0 < a)
     refine ⟨hNd,hM,?_,?_⟩
     · rw [hM']
       exact hNum.1
-    · rw [hM',show B z.index=(n:ℝ)/m z.index*C by simp only [B,hi,if_true]]
+    · rw [hM',show B z.index=(n:ℝ)/m z.index*C by simp only [B,hi,ite_true]]
       apply hNum.2.trans
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       unfold C

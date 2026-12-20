@@ -21,7 +21,7 @@ private theorem trackingHit_congr_under_invariant
     · have hQ : ¬Q s := fun h => hP ((hAgree _ hI).mpr h)
       by_cases hS : S s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
       · rw [trackingHit_stop T F S P _ _ hP hS,trackingHit_stop T F S Q _ _ hQ hS]
-      · push_neg at hS
+      · push Not at hS
         rw [trackingHit_go T F S P _ _ hP hS.1 hS.2,trackingHit_go T F S Q _ _ hQ hS.1 hS.2]
         congr 1
         exact Finset.sum_congr rfl fun u hu => ih (trackingNext T F s u) (hNext s hI u hu)

@@ -62,7 +62,7 @@ theorem bfl_oneescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
   have vc (h : b≠e) : V.card=2 := by
     have H := (span h).1
     dsimp [V]
-    rw [Finset.card_insert_of_not_mem,Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem,Finset.card_singleton]
     simp only [Finset.mem_singleton,Prod.mk.injEq]
     omega
   have gain (T : Finset Edge) (hT : ∀ ed∈T,ed∈E ∧ ed.1∈F ∧ ed.2∈C ∧ ed.2=b) :=
@@ -74,7 +74,7 @@ theorem bfl_oneescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
     by_cases hPB : P b∈F
     · by_cases hshort : b-a≤M-1
       · have H := gain V (vs hbe hPB)
-        rw [vc hbe,if_pos hE] at H
+        rw [vc hbe,ite_eq_left hE] at H
         exact ⟨F,hn,hd,hf,Or.inl ⟨by omega,by omega⟩⟩
       · have hbl : b<z := by
           apply Classical.byContradiction
@@ -119,7 +119,7 @@ theorem bfl_oneescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
       exact q₁
     by_cases hshort : b-a≤M-1
     · have H := gain _ hs
-      rw [if_neg hE,Finset.card_singleton] at H
+      rw [ite_eq_right hE,Finset.card_singleton] at H
       exact ⟨F,hn,hd,hf,Or.inl ⟨by omega,by omega⟩⟩
     · by_cases hbe : b=e
       · apply bfl_oneescape_more M hM w t ht hB hc e he hee C hz a b ha hab
@@ -131,7 +131,7 @@ theorem bfl_oneescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
       · have H := span hbe
         have hm : P b∈F := Finset.mem_Ico.mpr ⟨by omega,by omega⟩
         have hG := gain V (vs hbe hm)
-        rw [vc hbe,if_neg hE] at hG
+        rw [vc hbe,ite_eq_right hE] at hG
         exact ⟨F,hn,hd,hf,Or.inr (by omega)⟩
 
 /-- The one-escape outer backward branch of BFL's balance lemma.

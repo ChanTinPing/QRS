@@ -45,7 +45,7 @@ theorem trackingExpect_zero (T : Finset Offer) (F : Finset Edge)
 theorem trackingExpect_stop (T : Finset Offer) (F : Finset Edge)
     (stop : TrackingState → Prop) (f : TrackingState → ℝ) (n : ℕ) (s : TrackingState)
     (hs : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty) :
-    trackingExpect T F stop f (n+1) s = f s := by simp only [trackingExpect, if_pos hs]
+    trackingExpect T F stop f (n+1) s = f s := by simp only [trackingExpect, ite_eq_left hs]
 
 theorem trackingExpect_go (T : Finset Offer) (F : Finset Edge)
     (stop : TrackingState → Prop) (f : TrackingState → ℝ) (n : ℕ) (s : TrackingState)
@@ -65,7 +65,7 @@ theorem trackingExpect_mono (T : Finset Offer) (F : Finset Edge)
   | succ n ih =>
     by_cases h : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · simpa only [trackingExpect_stop T F stop _ _ _ h] using hfg s
-    · push_neg at h
+    · push Not at h
       rw [trackingExpect_go T F stop _ _ _ h.1 h.2, trackingExpect_go T F stop _ _ _ h.1 h.2]
       exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun u _ => ih _) (Nat.cast_nonneg _)
 
@@ -79,7 +79,7 @@ theorem trackingExpect_scale (T : Finset Offer) (F : Finset Edge)
   | succ n ih =>
     by_cases h : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · simp only [trackingExpect_stop T F stop _ _ _ h]
-    · push_neg at h
+    · push Not at h
       rw [trackingExpect_go T F stop _ _ _ h.1 h.2, trackingExpect_go T F stop _ _ _ h.1 h.2]
       simp_rw [ih]
       rw [← Finset.mul_sum, mul_div_assoc]
@@ -134,7 +134,7 @@ theorem trackingPotential_stopped (T : Finset Offer) (F : Finset Edge)
   | succ n ih =>
     by_cases h : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · rw [trackingExpect_stop T F stop _ _ _ h]
-    · push_neg at h
+    · push Not at h
       rw [trackingExpect_go T F stop _ _ _ h.1 h.2]
       exact (div_le_div_of_nonneg_right (Finset.sum_le_sum fun u _ => ih _)
         (Nat.cast_nonneg _)).trans (trackingPotential_one_step T F s e θ h.2)
@@ -199,7 +199,7 @@ theorem trackingHit_bennett (T : Finset Offer) (F : Finset Edge)
   change trackingExpect T F eStop (trackingBit P) n s ≤ c * trackingPotential θ e s
   have hp (z : TrackingState) : trackingBit P z ≤ c * trackingPotential θ e z := by
     by_cases h : P z
-    · simp only [trackingBit, h, if_true, c, trackingPotential, ← Real.exp_add, ← Real.exp_zero]
+    · simp only [trackingBit, h, ite_true, c, trackingPotential, ← Real.exp_add, ← Real.exp_zero]
       apply Real.exp_le_exp.mpr
       have hh := mul_le_mul_of_nonneg_left h.2 (trackedPsi_nonneg θ)
       linarith [h.1]
@@ -244,7 +244,7 @@ theorem trackingHit_union {I : Type*} (S : Finset I)
     by_cases hh : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · rw [trackingHit_stop T F stop U _ _ h hh]
       exact Finset.sum_nonneg fun i _ => hn i _ _
-    push_neg at hh
+    push Not at hh
     have hsingle (i : I) (hi : i ∈ S) : ¬P i s := fun hx => h ⟨i,hi,hx⟩
     rw [trackingHit_go T F stop U _ _ h hh.1 hh.2]
     have hsum : (∑ i ∈ S, trackingHit T F stop (P i) (n+1) s) =
@@ -312,7 +312,7 @@ theorem trackingExpect_mono_invariant (T : Finset Offer) (F : Finset Edge)
   | succ n ih =>
     by_cases h : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · simpa only [trackingExpect_stop T F stop _ _ _ h] using hfg s hs
-    · push_neg at h
+    · push Not at h
       rw [trackingExpect_go T F stop _ _ _ h.1 h.2, trackingExpect_go T F stop _ _ _ h.1 h.2]
       exact div_le_div_of_nonneg_right
         (Finset.sum_le_sum fun u _ => ih _ (hinv s u hs)) (Nat.cast_nonneg _)
@@ -341,7 +341,7 @@ theorem trackingHit_compensator_cap (T : Finset Offer) (F : Finset Edge)
   have hbound (z : TrackingState) (hz : trackingInvariant T C z) :
       trackingBit P z ≤ Real.exp (-a) * trackingPotential θ e z := by
     by_cases h : P z
-    · simp only [trackingBit,h,if_true,trackingPotential,← Real.exp_add,← Real.exp_zero]
+    · simp only [trackingBit,h,ite_true,trackingPotential,← Real.exp_add,← Real.exp_zero]
       apply Real.exp_le_exp.mpr
       have hn : z.centered e + z.compensator e ≤ N := by
         rw [hz.2 e]
@@ -392,7 +392,7 @@ theorem trackingHit_mono (T : Finset Offer) (F : Finset Edge) (stop P Q : Tracki
           by_cases hz : stop z ∨ ¬(ordinaryChoices T z.graph F).Nonempty
           · rw [trackingHit_stop T F stop P _ _ h hz]
             norm_num
-          push_neg at hz
+          push Not at hz
           rw [trackingHit_go T F stop P _ _ h hz.1 hz.2]
           have hc : 0 < ((ordinaryChoices T z.graph F).card : ℝ) := by
             exact_mod_cast Finset.card_pos.mpr hz.2
@@ -404,7 +404,7 @@ theorem trackingHit_mono (T : Finset Offer) (F : Finset Edge) (stop P Q : Tracki
       simpa using hle (n+1) s
     by_cases hs : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · rw [trackingHit_stop T F stop P _ _ h hs, trackingHit_stop T F stop Q _ _ hq hs]
-    push_neg at hs
+    push Not at hs
     rw [trackingHit_go T F stop P _ _ h hs.1 hs.2, trackingHit_go T F stop Q _ _ hq hs.1 hs.2]
     exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun u _ => ih _)
       (Nat.cast_nonneg _)

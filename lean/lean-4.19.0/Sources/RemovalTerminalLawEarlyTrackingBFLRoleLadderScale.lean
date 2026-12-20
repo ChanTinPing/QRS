@@ -33,6 +33,6 @@ theorem bflTemplateBarrier_p_change (n p x L : ℝ) (s : LadderState)
     rw [←pow_succ,show s.edges.card-1+1=s.edges.card by omega]
   rw [H]
   field_simp [hp,hn]
-  ring
+
 
 end JSP960.RemovalTerminalLaw

@@ -98,7 +98,7 @@ theorem triangleBlock_coord (g : Graph) (os : Finset Offer)
     triangleBlock g os hw a z e = if e ∈ physicalFace g os hw a then
       ∑ f ∈ (physicalFace g os hw a).erase e, z f else 0 := by
   simp only [triangleBlock, ContinuousLinearMap.pi_apply]
-  split <;> simp [ContinuousLinearMap.sum_apply]
+  split <;> simp [sum_apply]
 
 theorem physicalTransition_by_triangles (g : Graph) (os : Finset Offer)
     (hw : ∀ a ∈ os, Eligible g a) (D : ℝ) :
@@ -108,8 +108,8 @@ theorem physicalTransition_by_triangles (g : Graph) (os : Finset Offer)
   ext z e
   change A.transition D z e = _
   rw [A.transition_apply]
-  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
-    Finset.sum_apply,smul_eq_mul,triangleBlock_coord]
+  simp only [smul_apply,sum_apply]
+
   rw [div_eq_inv_mul]
   congr 1
   have h := Finset.sum_attach (C.offers e) (fun a => z (C.left e a) + z (C.right e a))
@@ -142,11 +142,11 @@ theorem triangleBlock_coeff (g : Graph) (os : Finset Offer)
   rw [triangleBlock_coord]
   rw [← Finset.sum_filter]
   by_cases he : e ∈ physicalFace g os hw a
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     congr 1
     ext f
     simp [he,Finset.mem_erase,and_comm]
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     simp [he]
 
 theorem triangleBlock_symmetric (g : Graph) (os : Finset Offer)
@@ -174,14 +174,25 @@ set_option maxHeartbeats 700000 in
 theorem physicalTransition_symmetric (g : Graph) (os : Finset Offer)
     (hw : ∀ a ∈ os, Eligible g a) (D : ℝ) :
     cavitySymmetric (resourceOpEuclidean (physicalTransition g os hw D)) := by
-  rw [physicalTransition_by_triangles, map_smul, map_sum]
+  let T (a : CutFace os) : EucOp (CutEdge g) :=
+    resourceOpEuclidean (triangleBlock g os hw a)
+  have hmap : resourceOpEuclidean (physicalTransition g os hw D) =
+      D⁻¹ • ∑ a : CutFace os, T a := by
+    dsimp only [T]
+    rw [physicalTransition_by_triangles, map_smul, map_sum]
   intro x y
-  simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right,
-    ContinuousLinearMap.sum_apply,inner_sum,sum_inner]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro a _
-  exact triangleBlock_symmetric g os hw a x y
+  have hsum : (∑ a : CutFace os, inner ℝ x (T a y)) =
+      ∑ a : CutFace os, inner ℝ (T a x) y :=
+    Finset.sum_congr rfl (fun a _ => triangleBlock_symmetric g os hw a x y)
+  rw [hmap]
+  simpa only [smul_apply,real_inner_smul_left,real_inner_smul_right,
+    sum_apply,inner_sum,sum_inner]
+    using congrArg (fun z : ℝ => D⁻¹ * z) hsum
+
+
+
+
+
 
 theorem physical_link_symmetric (g : Graph) (os : Finset Offer)
     (hw : ∀ a ∈ os, Eligible g a) (D : ℝ) (x : GraphVertex g) :

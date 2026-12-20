@@ -59,7 +59,7 @@ theorem failureAt_mass (r : Root) (focus : Finset (HostEdge g))
     have hAeq : A = {get : Address Root g os L → ℝ | get o < t}ᶜ ∪
       {get : Address Root g os L → ℝ | rawFailed o fuel get} := by
       ext get
-      simp only [A,Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+      simp only [A,Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
       tauto
     rw [hAeq]
     exact (measurableSet_lt (measurable_pi_apply o) measurable_const).compl.union
@@ -69,7 +69,7 @@ theorem failureAt_mass (r : Root) (focus : Finset (HostEdge g))
   have he : flatten (firstBlock (Root:=Root) (g:=g) (os:=os) (L:=L)) ⁻¹' A =
       {x | x (r,some a) ∈ failureAt o fuel t} := by
     ext x
-    simpa only [Set.mem_preimage,A,Set.mem_setOf_eq,rawFailed,o] using
+    exact
       (failureAt_eval r focus a fuel hf t x).symm
   rw [he]
   exact (pi_coordinate_mass (fun i : Owner Root os => law (g:=g) (L:=L) i)
@@ -104,17 +104,21 @@ theorem all_blocks_retained
   | none => simp [blockKeep]; norm_num
   | some a =>
     let c : Call Root g os L := rootCall r (focus r)
+    let X : Set (TapeAt (g:=g) (L:=L) (r,some a)) := failureAt (c,a) fuel t
     change ENNReal.ofReal ((3:ℝ)/4) ≤ law (g:=g) (L:=L) (r,some a)
-      (if r ∈ tags ∧ (c,a) ∈ Catalog.catalog c then failureAt (c,a) fuel t else univ)
+      (if r ∈ tags ∧ (c,a) ∈ Catalog.catalog c then X else univ)
     by_cases hr : r ∈ tags ∧ (c,a) ∈ Catalog.catalog c
-    · rw [if_pos hr, failureAt_mass r (focus r) a fuel hf t]
+    · rw [ite_eq_left hr]
+      have hm := failureAt_mass r (focus r) a fuel hf t
+      change law (g:=g) (L:=L) (r,some a) X = _ at hm
+      rw [hm]
       obtain ⟨e,he,ha⟩ := (candidate_exact_union hw c a).mp hr.2
       have hs := root_supported (L:=L) (os:=os) r (focus r) (hfoc r hr.1)
       apply (ENNReal.ofReal_le_ofReal (physical_fail_calibrated hw c e a hs he ha fuel
         (by simpa [c,rootCall,History.empty] using hf) C hC M hM hV hD hB₀ hB
         hwin hdepth ht)).trans
       exact ENNReal.ofReal_toReal_le
-    · rw [if_neg hr]; simp; norm_num
+    · rw [ite_eq_right hr]; simp; norm_num
 
 end
 end JSP960.BookSingleSurvival.FirstKeep

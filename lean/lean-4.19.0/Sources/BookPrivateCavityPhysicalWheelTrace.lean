@@ -80,10 +80,11 @@ theorem physical_nondegenerate_trace_bound
     have he : Function.Injective enc := fun a b h => Subtype.ext (linkEndpointFin_inj hSorted hBounds u
       (Finset.mem_filter.mp a.2).2 (Finset.mem_filter.mp b.2).2 h)
     simpa using Fintype.card_le_of_injective enc he
-  have hSym : Symmetric adj := by
+  have hSym : Std.Symm adj := by
+    constructor
     rintro e f ⟨he,hf,hne,a,ha,hb⟩
     exact ⟨hf,he,hne.symm,a,hb,ha⟩
-  have hLoop : Irreflexive adj := fun _ h => h.2.2.1 rfl
+  have hLoop : Std.Irrefl adj := ⟨fun _ h => h.2.2.1 rfl⟩
   have hCyc (b : ℕ) (hb : b+3 < r+3) :
       (Fintype.card (SimpleCycleTuple adj b):ℝ) ≤ C*D^(b+3) := by
     rw [show Fintype.card (SimpleCycleTuple adj b) = _ from
@@ -95,10 +96,10 @@ theorem physical_nondegenerate_trace_bound
     Nat.cast_add, inv_pow,mul_comm, ← div_eq_mul_inv,add_div]
   constructor
   · exact le_add_of_nonneg_right (by positivity)
-  · apply add_le_add_left
+  · apply add_le_add_right
     apply div_le_div_of_nonneg_right _ (by positivity)
     refine hDeg.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-    exact add_le_add_right (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hActN) (by positivity)) _
+    exact add_le_add_left (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hActN) (by positivity)) _
 
 theorem max_square_lower (x : ℝ) : 1-2*x ≤ (max 0 (1-x))^2 := by
   by_cases hx : x ≤ 1

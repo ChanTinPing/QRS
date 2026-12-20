@@ -73,7 +73,7 @@ theorem bflOuter_pin_uniform_real
   have heq : C*((N:ℝ)^h*(p i)^r/(A^2))/cap i=1/A := by
     dsimp only [cap]
     field_simp [hC.ne',hS.ne',hA₀.ne']
-    ring
+
   change Real.exp ((j*r:ℕ)*_)*(C*((N:ℝ)^h*(p i)^r/(A^2))/cap i)^j≤_
   rw [heq]
   apply mul_le_mul_of_nonneg_right _ (pow_nonneg (one_div_nonneg.mpr hA₀.le) _)

@@ -42,7 +42,7 @@ theorem canonical_private_book_calibrated_even
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
+      ‖NormedSpace.exp ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
         (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D| ≤ δ)
@@ -64,7 +64,7 @@ theorem canonical_private_book_calibrated_even
       mass / benchmark D 1 ^ J.card ≤ (1 + ε)^J.card := by
   apply canonical_private_book_calibrated hw tags e (2*m) hn hD hr0 hr hδ hB hP
     hE hCount hForce hmin hSmall _ hε1
-  exact (add_le_add_left (mul_le_mul_of_nonneg_left
+  exact (add_le_add_right (mul_le_mul_of_nonneg_left
     (factorial_even_tail (2 * (B * D)) m hm) (mul_nonneg hB hD.le)) _).trans hε
 
 end JSP960.BookPrivateCavity

@@ -225,7 +225,7 @@ theorem canonical_conflict_has_two_replays
         a.2.1 = d.2.1 ∧ a ≠ d := by
   classical
   unfold NoConflict at hb
-  push_neg at hb
+  push Not at hb
   obtain ⟨a, ha, d, hd, hk, hne⟩ := hb
   obtain ⟨r, hr, T, h₁⟩ := canonical_book_read_replay tags focus t fuel get a ha
   obtain ⟨s, hs, U, h₂⟩ := canonical_book_read_replay tags focus t fuel get d hd

@@ -32,7 +32,7 @@ theorem clock_subselection_preserves (μ : Measure A) [IsProbabilityMeasure μ]
   have hU (j : J) : U (f j) = S j := by
     have h : ∃ k, f k = f j := ⟨j,rfl⟩
     have hEq : Classical.choose h = j := hf (Classical.choose_spec h)
-    simpa only [U,dif_pos h] using congrArg S hEq
+    simpa only [U,dite_eq_left h] using congrArg S hEq
   have hPre : project ⁻¹' univ.pi S = univ.pi U := by
     ext x
     simp only [mem_preimage,mem_univ_pi,project]
@@ -78,9 +78,11 @@ theorem threePick_preserves (a b c : ℕ) :
     MeasurePreserving.id _
   exact (hh.prod hi).comp h
 
+omit [DecidableEq I] in
 /-- The integral over the unused tape can now be replaced by the joint
 law of exactly the three lists of selected coordinates, if the bound
 depends only on those. -/
+
 theorem selected_complement_preserves (a b c : ℕ)
     (off : I → Address Root g os L)
     (wordAt : Slots a b c → Address Root g os L) (hinj : Function.Injective wordAt)
@@ -149,7 +151,7 @@ theorem actual_likelihood_bound (a b c : ℕ)
       · have hm' : x ∈ observe ⁻¹' G := hm
         rw [Set.indicator_of_mem hm',Set.indicator_of_mem hm]
       · have hm' : x ∉ observe ⁻¹' G := hm
-        rw [Set.indicator_of_not_mem hm',Set.indicator_of_not_mem hm]
+        rw [Set.indicator_of_notMem hm',Set.indicator_of_notMem hm]
     exact (lintegral_congr hh).trans
       (hoc.lintegral_comp ((measurable_const.mul (threeWeight_measurable D a b c)).indicator hG))
   rw [heq]

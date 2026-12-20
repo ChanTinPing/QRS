@@ -37,11 +37,13 @@ theorem orderedEvent_mem_iff (os : List Offer) (P : List Offer → Prop) (x : Of
 theorem rankList_strictly_ordered {os : List Offer} {r : Fin (Fintype.card (OfferType os)) ≃ OfferType os}
     {x : OfferType os → ℝ} (hx : x ∈ PriorityClockLaw.chamber r) :
     (rankList r).Pairwise (fun U T => physicalTapeExtend os x U < physicalTapeExtend os x T) := by
-  change List.Sorted (fun U T => physicalTapeExtend os x U < physicalTapeExtend os x T)
-    (List.ofFn (fun i => (r i).val))
-  rw [List.sorted_ofFn_iff]
+  change (List.ofFn (fun i => (r i).val)).Pairwise
+    (fun U T => physicalTapeExtend os x U < physicalTapeExtend os x T)
+
+  rw [List.pairwise_ofFn]
   intro i j hij
-  simpa only [physicalTapeExtend_apply] using (show StrictMono (x ∘ r) from hx) hij
+  simp only [physicalTapeExtend_apply]
+  exact (show StrictMono (x ∘ r) from hx) hij
 
 theorem rankList_perm_roster {os : List Offer} (hn : os.Nodup)
     (r : Fin (Fintype.card (OfferType os)) ≃ OfferType os) : (rankList r).Perm os := by
@@ -71,7 +73,7 @@ theorem orderedEvent_mass_eq_uniform_rank (os : List Offer) (P : List Offer → 
       prob (rankOutcomeLaw (Fintype.equivFin (OfferType os)).symm)
         (fun r => P (rankList r)) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let e := (Fintype.equivFin (OfferType os)).symm
   have h := outcome_prob_eq_clock e clockMeasure (fun r => P (rankList r))
   have hOut := rank_all e
@@ -133,7 +135,7 @@ theorem orderedEvent_pullback_of_filter (os : List Offer) (hn : os.Nodup)
     have hh : (q.map f).Perm (t.map f) := (hQ.trans hT.symm).map f
     have hSorted₁ : (q.map f).Pairwise (· ≤ ·) := List.pairwise_map.mpr (hq.imp le_of_lt)
     have hSorted₂ : (t.map f).Pairwise (· ≤ ·) := List.pairwise_map.mpr (ht.imp le_of_lt)
-    have hMapping := List.eq_of_perm_of_sorted hh hSorted₁ hSorted₂
+    have hMapping := List.Perm.eq_of_pairwise' hSorted₁ hSorted₂ hh
     apply List.ext_getElem
     · simpa only [List.length_map] using congrArg List.length hMapping
     · intro i hi hj

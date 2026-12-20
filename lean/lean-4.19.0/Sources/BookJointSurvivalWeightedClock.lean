@@ -1,5 +1,6 @@
 import BookJointSurvivalRawClock
 import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.MeasureTheory.Measure.WithDensity
 
 /-! Weighted private-order chamber weights. -/
 
@@ -11,7 +12,7 @@ open scoped BigOperators ENNReal
 is the total product mass divided by the factorial. Equivalently, take the
 base clock measure with any common integrable density as the finite measure.
 This is a numerical chamber integral, not off-core independence. -/
-theorem weighted_ordered_simplex (ν : Measure ℝ) [IsFiniteMeasure ν] [NoAtoms ν]
+theorem weighted_ordered_simplex (ν : Measure ℝ) [IsFiniteMeasure ν] [NullSingletonClass ν]
     (hPos : ν Set.univ ≠ 0) (m : ℕ) :
     (Measure.pi (fun _ : Fin m => ν)) {x : Fin m → ℝ | StrictMono x} =
       (ν Set.univ)^m * (m.factorial : ℝ≥0∞)⁻¹ := by
@@ -19,38 +20,38 @@ theorem weighted_ordered_simplex (ν : Measure ℝ) [IsFiniteMeasure ν] [NoAtom
   let a := ν Set.univ
   let μ : Measure ℝ := a⁻¹ • ν
   have ha : a ≠ ⊤ := measure_ne_top _ _
-  letI : IsProbabilityMeasure μ := ⟨by
+  let : IsProbabilityMeasure μ := ⟨by
     dsimp only [μ]
-    rw [Measure.smul_apply,smul_eq_mul]
+    rw [smul_apply,smul_eq_mul]
     exact ENNReal.inv_mul_cancel hPos ha⟩
-  letI : NoAtoms μ := ⟨by
+  let : NullSingletonClass μ := ⟨by
     intro x
     dsimp only [μ]
-    rw [Measure.smul_apply,measure_singleton,smul_zero]⟩
+    rw [smul_apply,measure_singleton,smul_zero]⟩
   have hScale : a • μ = ν := by
     dsimp only [μ]
     rw [smul_smul,ENNReal.mul_inv_cancel hPos ha,one_smul]
   have hPi : (Measure.pi (fun _ : Fin m => ν)) = a^m • clockMeasure μ := by
     apply Measure.pi_eq
     intro s _
-    rw [Measure.smul_apply,smul_eq_mul,clockMeasure,Measure.pi_pi]
-    conv_rhs => arg 2; ext i; rw [← hScale,Measure.smul_apply,smul_eq_mul]
+    rw [smul_apply,smul_eq_mul,clockMeasure,Measure.pi_pi]
+    conv_rhs => arg 2; ext i; rw [← hScale,smul_apply,smul_eq_mul]
     rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-  rw [hPi,Measure.smul_apply,smul_eq_mul]
+  rw [hPi,smul_apply,smul_eq_mul]
   have h := uniform_rank μ (Equiv.refl (Fin m))
   simpa [chamber] using congrArg (fun x : ℝ≥0∞ => a^m*x) h
 
 /-- The same weighted simplex for a common measurable density, in terms
 of the one-step integral, not a normalized conditional law. -/
-theorem density_ordered_simplex (μ : Measure ℝ) [NoAtoms μ] (f : ℝ → ℝ≥0∞)
+theorem density_ordered_simplex (μ : Measure ℝ) [NullSingletonClass μ] (f : ℝ → ℝ≥0∞)
     (hPos : (∫⁻ t, f t ∂μ) ≠ 0) (hFin : (∫⁻ t, f t ∂μ) < ⊤) (m : ℕ) :
     (Measure.pi (fun _ : Fin m => μ.withDensity f)) {x : Fin m → ℝ | StrictMono x} =
       (∫⁻ t, f t ∂μ)^m * (m.factorial : ℝ≥0∞)⁻¹ := by
   let ν := μ.withDensity f
   have hMass : ν Set.univ = ∫⁻ t, f t ∂μ := by
     simp [ν,withDensity_apply _ MeasurableSet.univ]
-  letI : IsFiniteMeasure ν := ⟨by rwa [hMass]⟩
-  letI : NoAtoms ν := ⟨fun x =>
+  let : IsFiniteMeasure ν := ⟨by rwa [hMass]⟩
+  let : NullSingletonClass ν := ⟨fun x =>
     withDensity_absolutelyContinuous μ f (measure_singleton x)⟩
   rw [← hMass]
   exact weighted_ordered_simplex ν (by rwa [hMass]) m
@@ -66,7 +67,7 @@ theorem factorial_sum_le_chains_pow_prod {ι : Type*} (S : Finset ι) (m : ι �
   induction S using Finset.induction_on with
   | empty => simp
   | @insert i S hi ih =>
-    simp only [Finset.sum_insert hi,Finset.prod_insert hi,Finset.card_insert_of_not_mem hi]
+    simp only [Finset.sum_insert hi,Finset.prod_insert hi,Finset.card_insert_of_notMem hi]
     let A := m i
     let B := ∑ j ∈ S, m j
     let C := S.card
@@ -81,7 +82,7 @@ theorem factorial_sum_le_chains_pow_prod {ι : Type*} (S : Finset ι) (m : ι �
         (f := fun j => C^j * 1^((A+B)-j) * (A+B).choose j)
         (fun j _ => Nat.zero_le _) (a := B)
         (Finset.mem_range.mpr (show B < A+B+1 by omega))
-      simpa only [one_pow,mul_one] using hh
+      simpa only [one_pow,mul_one,Nat.cast_id] using hh
     calc
       _ = ((A+B).choose B * B.factorial) * A.factorial := hChoose.symm
       _ ≤ ((A+B).choose B * (C^B*P)) * A.factorial :=

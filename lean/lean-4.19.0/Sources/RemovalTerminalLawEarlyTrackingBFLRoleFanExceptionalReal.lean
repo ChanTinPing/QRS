@@ -48,7 +48,7 @@ theorem bflRole_exceptional_terminal_fan_data
   · simp [exceptionalRoleTargetLabel]
     omega
   · simp [exceptionalRoleTargetLabel,exceptionalRoleProxy,ladderAppend]
-    split <;> omega
+    exact htL.symm
   · simp
     omega
   · rw [escapeCount_append,hC]

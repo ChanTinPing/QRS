@@ -207,6 +207,7 @@ theorem clock_restrict_strict_eq (t : ℝ) (ht : t ∈ Icc 0 1) :
     · exact fun h => ⟨h.2,h.1,h.2.le.trans ht.2⟩
   rw [h, Measure.restrict_congr_set Ioo_ae_eq_Ioc]
 
+set_option maxHeartbeats 450000 in
 theorem physical_eager_probability [Fintype Root]
     (hw : ∀ a ∈ os.toFinset, Eligible g a) (n : ℕ) :
     ∀ (c : Call Root g os L), supportedFocus c →
@@ -226,15 +227,35 @@ theorem physical_eager_probability [Fintype Root]
     let C := physicalCatalog g os.toFinset hw
     rw [private_call_recursion clockMeasure c n hcap', physicalTapePass_product hw c _ _ ht]
     rw [← Fintype.prod_sigma']
+    let K (o : Address Root g os L) (x : ℝ) : ℝ≥0∞ :=
+      (Measure.pi (fun _ : {q : Address Root g os L // q ≠ o} =>
+        clockMeasure)) {rest | childPass o n x rest}
+    have hKernel (o : Address Root g os L) (hxCap : o.1.history.back.length + n ≤ L)
+        (x : ℝ) : K o x =
+        (Measure.pi (fun _ : Address Root g os L => clockMeasure))
+          {get | ((callScan (nextCall o) n x).run get).2 = true} := by
+      dsimp only [K]
+      have h0 := child_full_tape_marginal clockMeasure o n hxCap x
+      rw [← h0]
+      let S := {q : Address Root g os L // q ≠ o}
+      have hpi (i j : Fintype S) :
+          @Measure.pi S (fun _ => ℝ) i _ (fun _ => clockMeasure) =
+          @Measure.pi S (fun _ => ℝ) j _ (fun _ => clockMeasure) := by
+        cases Subsingleton.elim i j
+        rfl
+      refine congrArg (fun μ : Measure (S → ℝ) => μ {rest | childPass o n x rest}) ?_
+      apply hpi
     let A (o : {o // o ∈ catalog c}) : ℝ≥0∞ :=
-      1 - ∫⁻ x in Iio t, (Measure.pi (fun _ : {q : Address Root g os L // q ≠ o.1} =>
-        clockMeasure)) {rest | childPass o.1 n x rest} ∂clockMeasure
+      1 - ∫⁻ x in Iio t, K o.1 x ∂clockMeasure
+
+
     let B (p : Σ e : c.focus, hostPrivateOffers hw c e.1) : ℝ≥0∞ :=
       1 - ENNReal.ofReal (C.depthHit (n+1) p.1.1 p.2.1 t)
     have h (o : {o // o ∈ catalog c}) : A o = B ((eagerCatalogEquiv hw c hc).symm o) := by
       obtain ⟨p,rfl⟩ := (eagerCatalogEquiv hw c hc).surjective o
       rw [Equiv.symm_apply_apply]
-      simp only [A, B, eagerCatalogEquiv_address]
+      simp only [A, B]
+      rw [eagerCatalogEquiv_address]
       apply congrArg (fun y : ℝ≥0∞ => 1 - y)
       let e := p.1.1
       let a := p.2.1
@@ -262,29 +283,44 @@ theorem physical_eager_probability [Fintype Root]
       apply lintegral_congr_ae
       filter_upwards [ae_restrict_mem (μ := clockMeasure) (measurableSet_Ioc (a := (0:ℝ)) (b := t))] with x hx
       have hx' : x ∈ Icc (0 : ℝ) 1 := ⟨hx.1.le,hx.2.trans ht.2⟩
-      have hh := child_full_tape_marginal clockMeasure (c,a) n hcap' x
+      have hh := hKernel (c,p.2.1) hcap' x
       rw [ih d (eager_child_supported c a) hcapNext x hx'] at hh
-      calc
-        _ = physicalTapePass hw d n x := by
-          convert hh using 3
-        _ = _ := by
-          unfold physicalTapePass
-          rw [hfocus, hp, Finset.prod_insert (by simpa using hne), Finset.prod_singleton]
-          rfl
 
-  
+
+
+      rw [hh]
+
+
+
+
+
+      unfold physicalTapePass
+      rw [hfocus, hp, Finset.prod_insert (by simpa using hne), Finset.prod_singleton]
+      rfl
+
+
     have heq := Fintype.prod_equiv (eagerCatalogEquiv hw c hc).symm A B h
-    convert heq using 1
+    refine Eq.trans ?_ heq
+
+
+
     apply Finset.prod_congr
     · ext o; simp only [Finset.mem_univ]
+
     · intro o _
-      unfold A
-      congr 1
+      unfold A K
+      refine congrArg (fun y : ℝ≥0∞ => 1 - y) ?_
       apply lintegral_congr
       intro x
-      congr 1
-      congr 1
-      exact Subsingleton.elim _ _
+
+      let S := {q : Address Root g os L // q ≠ o.1}
+      have hpi (i j : Fintype S) :
+          @Measure.pi S (fun _ => ℝ) i _ (fun _ => clockMeasure) =
+          @Measure.pi S (fun _ => ℝ) j _ (fun _ => clockMeasure) := by
+        cases Subsingleton.elim i j
+        rfl
+      refine congrArg (fun μ : Measure (S → ℝ) => μ {rest | childPass o.1 n x rest}) ?_
+      apply hpi
 
 
 end JSP960.BookPrivateCavity

@@ -21,7 +21,7 @@ theorem thinTime_hasDerivAt {D : ℝ} (hD : D ≠ 0) (s : ℝ) :
     simpa using (hasDerivAt_id s).const_mul (2 : ℝ)
   convert (ha.exp.sub_const 1).div_const (2 * D) using 1
   field_simp [hD]
-  ring
+
 
 omit [DecidableEq T] in
 theorem exp_logRatio (C : Catalog (E := E) (T := T))
@@ -60,8 +60,9 @@ theorem logTime_hit_deriv_local (C : Catalog (E := E) (T := T))
   have hd := (paired_hit_deriv_div_local C hit hh e a (thinTime D s) h hL hR hL0 hR0).comp s
     (thinTime_hasDerivAt hD s)
   convert hd using 1
-  rw [exp_logRatio_pair C hit D _ _ s hLpos hRpos]
-  ring
+  · rfl
+  · rw [exp_logRatio_pair C hit D _ _ s hLpos hRpos]
+    ring
 
 /-- The exact heterogeneous log-time cavity equation. Its denominator
 accounts separately for the root and both paired-child omissions. -/
@@ -82,16 +83,17 @@ theorem logTime_ratio_deriv_local (C : Catalog (E := E) (T := T))
   have hd := ((log_survive_deriv_local C hit hh e (thinTime D s) h (hnz e)).comp s
       (thinTime_hasDerivAt hD s)).add (hasDerivAt_id s)
   convert hd using 1
-  rw [neg_mul, Finset.sum_mul, sub_eq_neg_add, Finset.mul_sum]
-  congr 2
-  apply Finset.sum_congr rfl
-  intro a ha
-  have hl := (hmem a ha).1
-  have hr := (hmem a ha).2
-  rw [exp_logRatio_pair C hit D _ _ s (hp _) (hp _),
-    survive_eq_mul_omit C hit hl, survive_eq_mul_omit C hit hr]
-  field_simp [hD, hnz _ _ ha, hnz _ _ hl, hnz _ _ hr]
-  ring
+  · rfl
+  · rw [neg_mul, Finset.sum_mul, sub_eq_neg_add, Finset.mul_sum]
+    congr 2
+    apply Finset.sum_congr rfl
+    intro a ha
+    have hl := (hmem a ha).1
+    have hr := (hmem a ha).2
+    rw [exp_logRatio_pair C hit D _ _ s (hp _) (hp _),
+      survive_eq_mul_omit C hit hl, survive_eq_mul_omit C hit hr]
+    field_simp [hD, hnz _ _ ha, hnz _ _ hl, hnz _ _ hr]
+
 
 theorem logTime_hit_deriv (C : Catalog (E := E) (T := T))
     (hit : E → T → ℝ → ℝ) (hh : ∀ e a, Continuous (hit e a)) (h : C.pairedODE hit)

@@ -48,7 +48,9 @@ theorem exceptionalForwardSide_labels_partition (b k : ℕ) :
       · by_cases h₂ : x=b+k+4
         · exact Or.inl (Or.inr (Or.inr h₂))
         · by_cases h₃ : x=b+1
-          · exact Or.inr ⟨0,by simpa [exceptionalForwardSideFan,exceptionalSideLabel] using h₃.symm⟩
+          · exact Or.inr ⟨0,by
+              have hZero : exceptionalSideLabel b k 0 = b+1 := by simp [exceptionalSideLabel]
+              exact hZero.trans h₃.symm⟩
           · let i : Fin (k+2) := ⟨x-(b+2),by omega⟩
             have hi : i ≠ 0 := by
               intro he
@@ -57,7 +59,7 @@ theorem exceptionalForwardSide_labels_partition (b k : ℕ) :
               omega
             refine Or.inr ⟨i,?_⟩
             change exceptionalSideLabel b k i=x
-            rw [exceptionalSideLabel,if_neg hi]
+            rw [exceptionalSideLabel,ite_eq_right hi]
             change b+2+(x-(b+2))=x
             omega
 

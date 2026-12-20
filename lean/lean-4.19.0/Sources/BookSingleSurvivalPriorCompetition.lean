@@ -32,13 +32,13 @@ private theorem selected_with_prefix
     by_cases hLt : b < t
     · cases hB : (call a b).2
       · have he' : e ∈ (.enter a :: (call a b).1) ++ (orderedVisits call t rest).1 := by
-          simpa only [orderedVisits,hLt,if_true,hB,Bool.false_eq_true,if_false] using he
+          simpa only [orderedVisits,hLt,ite_true,hB,Bool.false_eq_true,ite_false] using he
         rcases List.mem_append.mp he' with he' | he'
         · refine ⟨[],(a,b),rest,rfl,hLt,by simp,?_⟩
           rcases List.mem_cons.mp he' with h | h
           · exact Or.inl h
           · exact Or.inr ⟨h,by
-              simpa only [orderedVisits,hLt,if_true,hB,Bool.false_eq_true,if_false] using
+              simpa only [orderedVisits,hLt,ite_true,hB,Bool.false_eq_true,ite_false] using
                 List.sublist_append_left (.enter a :: (call a b).1) (orderedVisits call t rest).1⟩
         · obtain ⟨pre,q,post,hs,hq,hfail,hcase⟩ := ih he'
           refine ⟨(a,b)::pre,q,post,by simp [hs],hq,?_,?_⟩
@@ -49,23 +49,23 @@ private theorem selected_with_prefix
           · rcases hcase with h | ⟨h,hh⟩
             · exact Or.inl h
             · exact Or.inr ⟨h,hh.trans (by
-                simpa only [orderedVisits,hLt,if_true,hB,Bool.false_eq_true,if_false] using
+                simpa only [orderedVisits,hLt,ite_true,hB,Bool.false_eq_true,ite_false] using
                   List.sublist_append_right (.enter a :: (call a b).1) (orderedVisits call t rest).1)⟩
       · have he' : e ∈ .enter a :: (call a b).1 := by
-          simpa only [orderedVisits,hLt,if_true,hB] using he
+          simpa only [orderedVisits,hLt,ite_true,hB] using he
         refine ⟨[],(a,b),rest,rfl,hLt,by simp,?_⟩
         rcases List.mem_cons.mp he' with h | h
         · exact Or.inl h
         · exact Or.inr ⟨h,by simp [orderedVisits,hLt,hB]⟩
     · have he' : e ∈ (orderedVisits call t rest).1 := by
-        simpa only [orderedVisits,hLt,if_false] using he
+        simpa only [orderedVisits,hLt,ite_false] using he
       obtain ⟨pre,q,post,hs,hq,hfail,hcase⟩ := ih he'
       refine ⟨(a,b)::pre,q,post,by simp [hs],hq,?_,?_⟩
       · intro p hp hpLt
         rcases List.mem_cons.mp hp with rfl | hp
         · exact (hLt hpLt).elim
         · exact hfail p hp hpLt
-      · simpa only [orderedVisits,hLt,if_false] using hcase
+      · simpa only [orderedVisits,hLt,ite_false] using hcase
 
 /-- At a reached candidate, every strictly earlier candidate in the
 full *sorted* list has genuinely been tried and returned false. -/
@@ -117,7 +117,7 @@ theorem actual_path_with_competitor_losses (c : Call Root g os L)
     let ord := ((catalog c).map (fun p => (p, get p))).mergeSort fun x y => decide (x.2 ≤ y.2)
     let recCall := fun p v => canonicalVisits (nextCall p) j v get
     have hs : ord.Pairwise (fun p q => p.2 ≤ q.2) := by
-      have hh := List.sorted_mergeSort
+      have hh := List.pairwise_mergeSort
         (le := fun (x y : Address Root g os L × V) => decide (x.2 ≤ y.2))
         (fun a b c hab hbc => decide_eq_true (le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc)))
         (fun a b => by
@@ -152,7 +152,7 @@ theorem actual_path_with_competitor_losses (c : Call Root g os L)
       · change ((c,T) :: ancestryAddresses (nextCall (c,T)) path).getLast? = some o
         rw [List.getLast?_cons, hFinal]
         rfl
-      · exact ((hSub.cons₂ _).trans hBlock).trans (List.sublist_append_right _ _)
+      · exact ((hSub.cons_cons _).trans hBlock).trans (List.sublist_append_right _ _)
 
 end
 end JSP960.BookSingleSurvival.PriorCompetition

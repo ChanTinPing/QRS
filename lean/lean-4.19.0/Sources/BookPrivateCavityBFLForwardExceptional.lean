@@ -50,31 +50,31 @@ theorem exceptionalForwardSide_mem_iff (b k : ℕ) (e : Edge) :
       if i=0 then (b+1,b+2) else (b+2,b+2+i.1) := by
     change edge (b+2) (exceptionalSideLabel b k i) = _
     by_cases hi : i=0
-    · simp only [exceptionalSideLabel,if_pos hi]
+    · simp only [exceptionalSideLabel,ite_eq_left hi]
       rw [edge_comm,edge_of_le (by omega)]
-    · simp only [exceptionalSideLabel,if_neg hi]
+    · simp only [exceptionalSideLabel,ite_eq_right hi]
       rw [edge_of_le (by omega)]
   have hIn (i : Fin (k+2)) : P.incoming i =
       if i=0 then (b,b+1) else if i.1=1 then (b+1,b+3) else (b+1+i.1,b+2+i.1) := by
     unfold ForwardSideFan.incoming ForwardSideFan.predecessor
     by_cases hi : i=0
-    · simp only [if_pos hi]
+    · simp only [ite_eq_left hi]
       change edge b (exceptionalSideLabel b k i) = _
-      simp only [exceptionalSideLabel,if_pos hi]
+      simp only [exceptionalSideLabel,ite_eq_left hi]
       rw [edge_of_le (by omega)]
-    · simp only [if_neg hi]
+    · simp only [ite_eq_right hi]
       change edge (exceptionalSideLabel b k (fanPrevious i)) (exceptionalSideLabel b k i) = _
-      simp only [exceptionalSideLabel,if_neg hi]
+      simp only [exceptionalSideLabel,ite_eq_right hi]
       by_cases hh : i.1=1
       · have hp : fanPrevious i=0 := Fin.ext (by change i.1-1=0; omega)
-        rw [if_pos hp,if_pos hh,edge_of_le (by omega)]
+        rw [ite_eq_left hp,ite_eq_left hh,edge_of_le (by omega)]
         exact Prod.ext rfl (by omega)
       · have hpos : i.1 ≠ 0 := fun h => hi (Fin.ext h)
         have hp : fanPrevious i ≠ 0 := fun h => by
           have h := congrArg Fin.val h
           change i.1-1=0 at h
           omega
-        rw [if_neg hp,if_neg hh,edge_of_le (by change b+2+(i.1-1) ≤ b+2+i.1; omega)]
+        rw [ite_eq_right hp,ite_eq_right hh,edge_of_le (by change b+2+(i.1-1) ≤ b+2+i.1; omega)]
         apply Prod.ext
         · change b+2+(i.1-1) = b+1+i.1; omega
         · rfl
@@ -84,7 +84,7 @@ theorem exceptionalForwardSide_mem_iff (b k : ℕ) (e : Edge) :
       have h := congrArg Fin.val h
       change k+1=0 at h
       omega
-    rw [exceptionalSideLabel,if_neg hh,edge_of_le (by change b+2+(k+1) ≤ b+k+4; omega)]
+    rw [exceptionalSideLabel,ite_eq_right hh,edge_of_le (by change b+2+(k+1) ≤ b+k+4; omega)]
     exact Prod.ext (by change b+2+(k+1)=b+k+3; omega) rfl
   change e ∈ P.edges ↔ _
   constructor
@@ -93,31 +93,31 @@ theorem exceptionalForwardSide_mem_iff (b k : ℕ) (e : Edge) :
     · rcases Finset.mem_union.mp h with hs | hi
       · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
         by_cases hh : i=0
-        · rw [hSp,if_pos hh]
+        · rw [hSp,ite_eq_left hh]
           exact Or.inr (Or.inl rfl)
-        · rw [hSp,if_neg hh]
+        · rw [hSp,ite_eq_right hh]
           have hp : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hh (Fin.ext h))
           have hi := i.2
-          left; simp only [Prod.fst,Prod.snd,true_and]
+          left; simp only [true_and]
           omega
       · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hi
         by_cases hh : i=0
-        · rw [hIn,if_pos hh]
+        · rw [hIn,ite_eq_left hh]
           exact Or.inr (Or.inr (Or.inl rfl))
-        · rw [hIn,if_neg hh]
+        · rw [hIn,ite_eq_right hh]
           by_cases hi : i.1=1
-          · rw [if_pos hi]
+          · rw [ite_eq_left hi]
             exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-          · rw [if_neg hi]
+          · rw [ite_eq_right hi]
             have hpos : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hh (Fin.ext h))
             have hb := i.2
             right; right; right; right
-            simp only [Prod.fst,Prod.snd]
+            
             omega
     · obtain rfl := Finset.mem_singleton.mp h
       rw [hEnd]
       right; right; right; right
-      simp only [Prod.fst,Prod.snd]
+      
       omega
   · rintro (⟨h₁,h₂,h₃⟩ | rfl | rfl | rfl | ⟨h₁,h₂,h₃⟩)
     · let i : Fin (k+2) := ⟨e.2-(b+2),by omega⟩
@@ -128,19 +128,19 @@ theorem exceptionalForwardSide_mem_iff (b k : ℕ) (e : Edge) :
       apply Finset.mem_union_left
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,by
-        rw [hSp,if_neg hi]
+        rw [hSp,ite_eq_right hi]
         exact Prod.ext h₁.symm (by dsimp [i]; omega)⟩
     · apply Finset.mem_union_left
       apply Finset.mem_union_left
-      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hSp,if_pos rfl]⟩
+      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hSp,ite_eq_left rfl]⟩
     · apply Finset.mem_union_left
       apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hIn,if_pos rfl]⟩
+      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hIn,ite_eq_left rfl]⟩
     · let i : Fin (k+2) := ⟨1,by omega⟩
       have hi : i ≠ 0 := fun h => by have hh := congrArg Fin.val h; simp [i] at hh
       apply Finset.mem_union_left
       apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,by rw [hIn,if_neg hi,if_pos rfl]⟩
+      exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,by rw [hIn,ite_eq_right hi,ite_eq_left rfl]⟩
     · by_cases hz : e.2=b+k+4
       · apply Finset.mem_union_right
         exact Finset.mem_singleton.mpr ((show e = (b+k+3,b+k+4) from Prod.ext (by omega) hz).trans hEnd.symm)
@@ -150,7 +150,7 @@ theorem exceptionalForwardSide_mem_iff (b k : ℕ) (e : Edge) :
         apply Finset.mem_union_left
         apply Finset.mem_union_right
         exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,by
-          rw [hIn,if_neg hi,if_neg hOne]
+          rw [hIn,ite_eq_right hi,ite_eq_right hOne]
           exact Prod.ext (by dsimp [i]; omega) (by dsimp [i]; omega)⟩
 
 theorem exceptionalForwardSide_actual_core
@@ -172,9 +172,9 @@ theorem exceptionalForwardSide_actual_core
   have hW := (ladderStep_good_count v w .one hV hw).1
   have hwl : w.last=b+3 := rfl
   have hRest : ladderRun w (.one :: List.replicate k .zero) = some t := by
-    simpa only [ladderRun,hu,hv,hw,Option.some_bind] using hr
+    simpa only [ladderRun,hu,hv,hw,Option.bind_some] using hr
   obtain ⟨ht,H⟩ := ladder_one_zero_tail_edges w t k hW (by rw [hwl]; omega) hRest
-  have hI (x : ℕ) : x ∈ I ↔ x≤b ∨ x=b+2 ∨ x=b+k+4 := by simp [I,Nat.lt_succ_iff,or_comm,or_left_comm,or_assoc]
+  have hI (x : ℕ) : x ∈ I ↔ x≤b ∨ x=b+2 ∨ x=b+k+4 := by simp [I,or_comm,or_left_comm]
   have hOld (e : Edge) : e∈w.edges ↔ e=(b+1,b+3) ∨ e=(b+2,b+3) ∨
       e=(b,b+2) ∨ e=(b+1,b+2) ∨ e=(b,b+1) ∨ e∈s.edges := by
     change e∈insert (b+1,b+3) (insert (b+2,b+3) (insert (b,b+2)
@@ -188,7 +188,7 @@ theorem exceptionalForwardSide_actual_core
   · rintro ⟨h | ⟨h₁,h₂,h₃⟩,hNR⟩
     · rcases h with rfl | rfl | rfl | rfl | rfl | he
       · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-      · left; simp only [Prod.fst,Prod.snd,true_and]; omega
+      · left; omega
       · exfalso; apply hNR; simp
       · exact Or.inr (Or.inl rfl)
       · exact Or.inr (Or.inr (Or.inl rfl))
@@ -203,13 +203,13 @@ theorem exceptionalForwardSide_actual_core
       · exact Or.inl (Or.inr (Or.inl (Prod.ext h₁ heq)))
       · exact Or.inr ⟨by omega,by omega,Or.inr (by omega)⟩
     · refine ⟨Or.inl (Or.inr (Or.inr (Or.inr (Or.inl rfl)))),?_⟩
-      simp only [Prod.fst,Prod.snd]
+      
       omega
     · refine ⟨Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))),?_⟩
-      simp only [Prod.fst,Prod.snd]
+      
       omega
     · refine ⟨Or.inl (Or.inl rfl),?_⟩
-      simp only [Prod.fst,Prod.snd]
+      
       omega
     · exact ⟨Or.inr ⟨h₁,by omega,Or.inl h₃⟩,by omega⟩
 

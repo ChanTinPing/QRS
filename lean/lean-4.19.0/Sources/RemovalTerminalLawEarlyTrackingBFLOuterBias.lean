@@ -82,7 +82,7 @@ theorem rootedExtNormalized_bias_of_codegree {I : Type*} (R : Finset I) (S : I�
   have h₁ : W*(k*(3*Q/m-r)-a)/Q = W*k*x-W*(k*r+a)/Q := by
     dsimp [x]; field_simp [hm'.ne',hQ.ne']; ring
   have h₂ : W*k*(3*Q/m+r)/Q = W*k*x+W*k*r/Q := by
-    dsimp [x]; field_simp [hm'.ne',hQ.ne']; ring
+    dsimp [x]; field_simp [hm'.ne',hQ.ne']
   rw [h₁,h₂] at H
   have hbin := binomial_decay_second k x hx hx'.le
   change 0≤k*x-b ∧ k*x-b≤a*x^2 at hbin
@@ -112,7 +112,7 @@ theorem rootedExtNormalized_bias_of_codegree {I : Type*} (R : Finset I) (S : I�
     · have hc' : W*(k*r+a)/Q = W*k*r/Q+W*a/Q := by ring
       rw [hc']
       calc
-        _ ≤ -(W*k*r/Q+W*a*x^2) := neg_le_neg (add_le_add_right (le_add_of_nonneg_right hc) _)
+        _ ≤ -(W*k*r/Q+W*a*x^2) := neg_le_neg (add_le_add_left (le_add_of_nonneg_right hc) _)
         _ = (W*k*x-(W*k*x+W*k*r/Q))-W*a*x^2 := by ring
         _ ≤ (W*k*x-d)-(W*k*x-W*b) :=
           sub_le_sub (sub_le_sub_left H.2 _) hb₂'

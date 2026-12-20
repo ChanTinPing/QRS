@@ -29,7 +29,9 @@ theorem traceGood_final_guard (good : ℕ → Graph → Prop) {s : ℕ}
   | zero => exact h
   | succ s ih =>
     have H : good (i+1+s) (host (PrefixMixture.advance g w.1) w.2) := ih (i+1) _ w.2 h.2.2
-    simpa only [show i+1+s=i+(s+1) by omega] using H
+    change good (i+(s+1)) (host (PrefixMixture.advance g w.1) w.2)
+    rw [← show i+1+s=i+(s+1) by omega]
+    exact H
 
 set_option maxHeartbeats 950000 in
 theorem eventual_real_rank_two_book_finite_from_tracker {u : ℝ} (hu : 0 < u) (hu₁ : u ≤ 1) :
@@ -54,7 +56,7 @@ theorem eventual_real_rank_two_book_finite_from_tracker {u : ℝ} (hu : 0 < u) (
         (liveProposals T G).card ≤ N ∧
         (∀ e : Edge, (incidence (liveProposals T G) e).card ≤ B) ∧
         (∀ t ∈ Icc 0 (normalizedFinalTime d),
-          ‖NormedSpace.exp ℝ ((-t) • physicalTransition G (liveProposals T G)
+          ‖NormedSpace.exp ((-t) • physicalTransition G (liveProposals T G)
             (fun _v hv => (Finset.mem_filter.mp hv).2) d)‖ ≤ P) ∧
         (∀ e : CutEdge G, |((incidence (liveProposals T G) e.1).card:ℝ)-d| ≤ δ*d)) →
       ∀ {m : ℕ} (e : Fin m ≃ OfferType T.toList),

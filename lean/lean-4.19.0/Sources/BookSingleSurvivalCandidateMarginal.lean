@@ -41,7 +41,7 @@ theorem child_full_tape_marginal (μ : Measure ℝ) [IsProbabilityMeasure μ]
     Measure.prod_apply (hE.preimage (withClock_measurable o))]
   have hSlice (x : ℝ) : Prod.mk x ⁻¹' (withClock o ⁻¹' E) = {rest | childPass o fuel t rest} := by
     ext rest
-    simp only [E,Set.mem_preimage,Set.mem_setOf_eq,childPass]
+    simp only [E,Set.mem_preimage,Set.mem_ofPred_eq,childPass]
     rw [child_ignores_parent_clock o fuel hCap t x 0 rest]
   simp [hSlice]
 

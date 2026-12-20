@@ -46,8 +46,8 @@ theorem physical_children_in_star_one (g : Graph) (os : Finset Offer)
   change C.left e a ≠ C.right e a at hne
   have h := Finset.sum_erase_add (physicalFace g os hw a)
     (fun f => starMark (graphLeft g) (graphRight g) x f) he
-  dsimp only at h
-  rw [physical_face_star_count g os hw a x e he hx,graphStarMark,if_pos hx,
+
+  rw [physical_face_star_count g os hw a x e he hx,graphStarMark,ite_eq_left hx,
     hpair,Finset.sum_insert (by simpa using hne),Finset.sum_singleton] at h
   linarith only [h]
 
@@ -79,7 +79,7 @@ theorem physicalLink_starUnit_coord (g : Graph) (os : Finset Offer)
     m (J.right a) * u (J.right a)))/D) = b * m e * ((C.offers e).card : ℝ) / D
   simp_rw [hmul]
   by_cases hx : endpointOf e.1 x.1
-  · have hm : m e = 1 := by dsimp [m,l,r]; rw [graphStarMark,if_pos hx]
+  · have hm : m e = 1 := by dsimp [m,l,r]; rw [graphStarMark,ite_eq_left hx]
     rw [hm,one_mul,mul_one]
     have hf (a : C.Mark) (ha : a ∈ J.faces e) :
         b * m (J.left a) + b * m (J.right a) = b := by
@@ -91,8 +91,10 @@ theorem physicalLink_starUnit_coord (g : Graph) (os : Finset Offer)
       change b * (m (C.left e p.1) + m (C.right e p.1)) = b
       rw [physical_children_in_star_one g os hw p.1 x e he hx, mul_one]
     rw [Finset.sum_congr rfl hf]
-    simp [J,toPrivateIncidence_card, nsmul_eq_mul, mul_comm]
-  · have hm : m e = 0 := by dsimp [m,l,r]; rw [graphStarMark,if_neg hx]
+    have hcard : (J.faces e).card = (C.offers e).card :=
+      toPrivateIncidence_card C (cutCatalog_incidence _ _ _) e
+    rw [Finset.sum_const,nsmul_eq_mul,hcard,mul_comm]
+  · have hm : m e = 0 := by dsimp [m,l,r]; rw [graphStarMark,ite_eq_right hx]
     simp [hm]
 
 theorem physicalLink_starUnit_drift (g : Graph) (os : Finset Offer)
@@ -135,10 +137,10 @@ theorem euclidean_coordinate_expansion (f : EuclideanSpace ℝ R) :
   change _ = PiLp.proj (𝕜 := ℝ) 2 (fun _ : R => ℝ) j (∑ i, f i • EuclideanSpace.single i 1)
   rw [map_sum]
   change f j = ∑ i, (f i • EuclideanSpace.single i (1:ℝ)) j
-  simp only [PiLp.smul_apply,smul_eq_mul,EuclideanSpace.single_apply,mul_ite,mul_one,mul_zero]
+  simp only [PiLp.smul_apply,smul_eq_mul,PiLp.single_apply,mul_ite,mul_one,mul_zero]
   rw [Finset.sum_eq_single j]
   · simp
-  · intro b _ hb; rw [if_neg (Ne.symm hb)]
+  · intro b _ hb; rw [ite_eq_right (Ne.symm hb)]
   · simp
 
 theorem eucOperator_expand (A : EucOp R) (f : EuclideanSpace ℝ R) (i : R) :
@@ -237,16 +239,16 @@ theorem physicalLink_row_bound (g : Graph) (os : Finset Offer)
   apply symmetric_nonnegative_row_bound A (physical_link_symmetric g os hw D x) hH
   · intro i j
     exact physicalLink_nonneg g os hw hD x _ (fun e => by
-      rw [EuclideanSpace.single_apply]; split <;> norm_num) i
+      rw [PiLp.single_apply]; split <;> norm_num) i
   · intro i
     have h := eucOperator_expand A one i
     change A one i = ∑ j, (A (EuclideanSpace.single j 1)) i * 1 at h
     simp only [mul_one] at h
     rw [← h,hh]
     by_cases hx : endpointOf i.1 x.1
-    · have hm : m i = 1 := by dsimp [m]; rw [graphStarMark,if_pos hx]
+    · have hm : m i = 1 := by dsimp [m]; rw [graphStarMark,ite_eq_left hx]
       simpa [hm] using hCount i
-    · have hm : m i = 0 := by dsimp [m]; rw [graphStarMark,if_neg hx]
+    · have hm : m i = 0 := by dsimp [m]; rw [graphStarMark,ite_eq_right hx]
       simpa [hm] using hH
 
 

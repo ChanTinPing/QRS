@@ -30,7 +30,7 @@ theorem zigzagLadder_mem (k : ℕ) (e : Edge) :
   | succ k ih =>
     obtain ⟨x,y⟩ := e
     simp only [zigzagLadder,ladderAppend,zigzagLadder_last,Finset.mem_insert,Prod.mk.injEq,
-      Prod.fst,Prod.snd,Nat.add_sub_cancel,ih]
+      Nat.add_sub_cancel,ih]
     omega
 
 def zigzagInternal (k : ℕ) : Finset ℕ := Finset.Icc 2 (k-1)
@@ -43,7 +43,7 @@ theorem zigzagBackwardEdges_eq_erase (k : ℕ) (hk : 4≤k) :
   ext e
   obtain ⟨x,y⟩ := e
   simp only [zigzagBackwardEdges,zigzagInternal,Finset.mem_filter,Finset.mem_Icc,Finset.mem_erase,
-    zigzagLadder_mem,Prod.mk.injEq,Prod.fst,Prod.snd]
+    zigzagLadder_mem]
   simp only [ne_eq,Prod.mk.injEq]
   omega
 
@@ -54,7 +54,7 @@ theorem zigzagBackwardEdges_card (k : ℕ) (hk : 4≤k) :
     omega
   have hstep := ladder_count_exponents (zigzagLadder k) (List.replicate k .one) (zigzagLadder_run k)
   have hj : ((List.replicate k LadderLetter.one).filter (·=.escape)) = [] := by
-    simp [List.filter_replicate]
+    simp
   rw [hj,List.length_nil,Nat.add_zero,List.length_replicate] at hstep
   rw [zigzagBackwardEdges_eq_erase k hk,Finset.card_erase_of_mem hlast,hstep.2]
   change 2*k-1=2*(Finset.Icc 2 (k-1)).card+3
@@ -69,7 +69,7 @@ theorem zigzagBackward_degree_four (k : ℕ) (x : ℕ)
   have hA : (zigzagBackwardEdges k).filter (fun e => e.1=x ∨ e.2=x)=A := by
     ext ed
     obtain ⟨u,v⟩ := ed
-    simp only [zigzagBackwardEdges,Finset.mem_filter,zigzagLadder_mem,Prod.fst,Prod.snd,A,
+    simp only [zigzagBackwardEdges,Finset.mem_filter,zigzagLadder_mem,A,
       Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq]
     constructor
     · omega
@@ -91,8 +91,8 @@ theorem zigzagBackward_degree_four (k : ℕ) (x : ℕ)
     simp only [Finset.mem_singleton,Prod.mk.injEq]
     omega
   rw [show A={(x-2,x),(x-1,x),(x,x+1),(x,x+2)} by rfl,
-    Finset.card_insert_of_not_mem hn1,Finset.card_insert_of_not_mem hn2,
-    Finset.card_insert_of_not_mem hn3,Finset.card_singleton]
+    Finset.card_insert_of_notMem hn1,Finset.card_insert_of_notMem hn2,
+    Finset.card_insert_of_notMem hn3,Finset.card_singleton]
 
 /-- The actual BFL four-root backward balance for the all-one ladder and
 adjacent terminal roots. Other escape words and root types are separate. -/

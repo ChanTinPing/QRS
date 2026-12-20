@@ -64,7 +64,7 @@ theorem bflOuter_exact_root_edge (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
     · have hn : ∃ e∈bflDefectRows w,e≠2 := by
         apply Classical.byContradiction
         intro H
-        push_neg at H
+        push Not at H
         have hsub : bflDefectRows w⊆({2} : Finset ℕ) := by
           intro e he
           exact Finset.mem_singleton.mpr (H e he)

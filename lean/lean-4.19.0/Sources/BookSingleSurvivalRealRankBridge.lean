@@ -114,7 +114,13 @@ theorem actual_clock_book_on_chamber
   have hGraph := eager_book_terminal_iff P hg prio hOrder fuel m hf hCut R hRoots
   rw [show ((book (fun (o : Address Root g os L) => Catalog.catalog (nextCall o)) fuel
       (rootInput tags focus (1:ℝ))).run (fun o => x o.2 )).2 = _ from by simpa only [P,reordered,R,actualPresentation,rootInput,List.map_map,Function.comp_def] using hEq]
-  simpa [P,reordered,R,actualPresentation,physicalCall,rootCall] using hGraph
+  simp [P,reordered,R,actualPresentation,physicalCall,rootCall] at hGraph
+  refine hGraph.trans ?_
+  constructor
+  · rintro h r hr ⟨a,b⟩ hab
+    exact h r hr a b hab
+  · intro h r hr a b hab
+    exact h r hr (a,b) hab
 
 theorem iid_clocks_below_one {I : Type*} [Fintype I] :
     ∀ᵐ x ∂(Measure.pi (fun _ : I => clockMeasure)), ∀ i, x i < (1:ℝ) := by
@@ -136,7 +142,7 @@ theorem iid_clocks_below_one {I : Type*} [Fintype I] :
   rw [ae_iff]
   have he : {x : I → ℝ | ¬∀ i, x i < (1:ℝ)} = Uᶜ := by
     ext x
-    simp only [U,Set.mem_setOf_eq,Set.mem_compl_iff,Set.mem_univ_pi,Set.mem_Iio]
+    simp only [U,Set.mem_ofPred_eq,Set.mem_compl_iff,Set.mem_univ_pi,Set.mem_Iio]
   rw [he]
   rw [measure_compl hU (measure_ne_top _ _),measure_univ,hm,tsub_self]
 
@@ -166,14 +172,14 @@ theorem actual_positive_mass_eq_rank_graph
       = PriorityClockLaw.clockMeasure clockMeasure
           (RemovalTerminalLaw.graphRankEvent e g Subtype.val (terminalTest u v tip)) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hm : m = Fintype.card (OfferType os) := by simpa only [Fintype.card_fin] using Fintype.card_congr e
   subst m
   apply measure_congr
   filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure,
     iid_clocks_below_one (I:=OfferType os)] with x hx hOne
-  apply propext
-  change _ ↔ x ∈ RemovalTerminalLaw.graphRankEvent e g Subtype.val (terminalTest u v tip)
+
+
   rw [RemovalTerminalLaw.mem_graphRankEvent]
   obtain ⟨f,hf'⟩ := PriorityClockLaw.exists_chamber hx
   have hEvaluate (q : Fin (Fintype.card (OfferType os)) ≃ OfferType os) (hQ : x ∈ PriorityClockLaw.chamber q) :
@@ -221,11 +227,11 @@ theorem ranked_terminal_book_lower
     CodegreeMomentAssembly.prob (RemovalTerminalLaw.rankOutcomeLaw e)
       (fun rank => terminalTest u v tip (RemovalTerminalLaw.terminalGraph g Subtype.val rank)) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have h := MarkedLoss.shared_book_lower_of_marked_budget u v huv tip hInj away hBook hinit
     fuel d n hf 1 hVert hKeep budget hBudget
   rw [actual_positive_mass_eq_rank_graph hinit hg e (fuel+1) hfRank u v tip hBook] at h
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=OfferType os) clockMeasure) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=OfferType os) clockMeasure) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   have ht := ENNReal.toReal_mono (measure_ne_top _ _) h

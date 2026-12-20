@@ -38,7 +38,7 @@ theorem actual_induced_seed_overlap (T : Finset Offer) (F : Finset Edge)
       have hh := mul_le_mul_of_nonneg_left hm (show 0 ≤ 2*p by positivity)
       exact (hind U hsub hU).trans (by nlinarith only [hh])
     · have hzero : inducedGuardEdges U = ∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro e he
         have ⟨heU,helt⟩ := Finset.mem_filter.mp he
         have ⟨h1,h2⟩ := Finset.mem_product.mp heU
@@ -81,6 +81,6 @@ theorem guarded_seed_spread_upper_induced (T : Finset Offer) (F : Finset Edge)
   intro i G hg
   obtain ⟨hn,he,hne,hG,Y,δ,p,hY,hδ,hp,hcal,hind,hrel⟩ := hgood i G hg
   have h := actual_induced_seed_overlap T F V G p ell D hF hG hp hell hdegree hind
-  exact ⟨hn,he,hne,Y,δ,hY,hδ,hcal,(add_le_add_left h _).trans hrel⟩
+  exact ⟨hn,he,hne,Y,δ,hY,hδ,hcal,(add_le_add_right h _).trans hrel⟩
 
 end JSP960.RemovalTerminalLaw

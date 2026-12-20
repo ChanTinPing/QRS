@@ -179,7 +179,7 @@ theorem fiberMean_eq_greedy (book : List Offer) (hb : book.Nodup)
     by_cases hLive : (liveOffers book (replay g hist)).Nonempty
     · have hh : (liveProposals book.toFinset (replay g hist)).Nonempty :=
         live_roster_list book (replay g hist) ▸ hLive
-      rw [fiberMean_step book hb g hg hist hHist hLive,greedyMean,if_pos hh,live_roster_list]
+      rw [fiberMean_step book hb g hg hist hHist hLive,greedyMean,ite_eq_left hh,live_roster_list]
       apply congrArg (fun z : ℝ => z / _)
       apply Finset.sum_congr rfl
       intro t ht
@@ -194,7 +194,7 @@ theorem fiberMean_eq_greedy (book : List Offer) (hb : book.Nodup)
       rfl
     · have hh : ¬(liveProposals book.toFinset (replay g hist)).Nonempty :=
         live_roster_list book (replay g hist) ▸ hLive
-      rw [greedyMean,if_neg hh]
+      rw [greedyMean,ite_eq_right hh]
       exact fiberMean_at_dead book g hist hHist hLive q
 
 theorem root_history_nonempty (book : List Offer) (g : Graph) :

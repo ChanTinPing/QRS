@@ -92,7 +92,7 @@ theorem prefix_induced_spread_padded (T : Finset Offer) (g : Graph) (good : ℕ 
       refine hSpread.trans_eq ?_
       change p^F.card*Real.exp ((F.card:ℝ)*(E*(Real.log m₀-Real.log m)+3/m)) =
         (p*Real.exp (E*(Real.log m₀-Real.log m)+3/m))^F.card
-      rw [mul_pow,Real.exp_nat_mul]
+      rw [mul_pow,Real.exp_natCast_mul]
     · intro i G hg
       obtain ⟨hi,hG,hCard,hNE,heG,hCode,hInd⟩ := hGuard.point i G hg
       let q := (m₀-3*(i:ℝ))/m₀
@@ -126,7 +126,7 @@ theorem prefix_induced_spread_padded (T : Finset Offer) (g : Graph) (good : ℕ 
           simp only [bareSeed,Bool.and_eq_true,decide_eq_true_eq] at hh
           exact hh.2
         exact (hIn (fun e he => List.mem_toFinset.mpr (host_subset g w e (List.mem_toFinset.mp (hS he))))).elim
-    simp only [prob,hNone,bit,Bool.false_eq_true,if_false,mul_zero,Finset.sum_const_zero]
+    simp only [prob,hNone,bit,Bool.false_eq_true,ite_false,mul_zero,Finset.sum_const_zero]
     exact pow_nonneg hp' _
 
 end JSP960.BookJointSurvival.Timeline

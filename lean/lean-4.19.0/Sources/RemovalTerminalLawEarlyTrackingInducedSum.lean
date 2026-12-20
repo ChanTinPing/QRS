@@ -55,7 +55,7 @@ theorem inducedTracking_exp_budget (m₀ δ a : ℝ) (n : ℕ)
     have hp : 0 < m (i+1) := by dsimp [m]; linarith [hmn]
     dsimp [p]
     field_simp [hm₀.ne',hp.ne']
-    ring
+
   rw [hre]
   have h1 := mul_le_mul_of_nonneg_left (induced_reciprocal_right_sum m₀ n hm)
     (show 0 ≤ 12*θ*δ*a by positivity)

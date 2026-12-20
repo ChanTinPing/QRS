@@ -40,7 +40,7 @@ theorem bflRole_ledger_error_envelope
   calc
     _ ≤ rate*(ωζ*S)/128+2*S*(L^2*(rate^2+rate*K/Q))+4*S*L^2/Q := add_le_add (add_le_add h1 h2) h3
     _ = rate*(ωζ*S)/128+S*(2*L^2*(rate^2+rate*K/Q)+4*L^2/Q) := by ring
-    _ ≤ rate*(ωζ*S)/128+S*(rate*ωζ/128) := add_le_add_left h4 _
+    _ ≤ rate*(ωζ*S)/128+S*(rate*ωζ/128) := add_le_add_right h4 _
     _ = _ := by ring
 
 end JSP960.RemovalTerminalLaw

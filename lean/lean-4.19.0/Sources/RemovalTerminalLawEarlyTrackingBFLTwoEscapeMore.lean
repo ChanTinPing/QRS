@@ -38,7 +38,7 @@ theorem bfl_twoescape_more (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
       · exact hq
       · exact ⟨(hV _ hv).1,hsub (hV _ hv).2.1,(hV _ hv).2.2.1⟩)
     obtain ⟨x,p⟩ := q
-    rw [Finset.card_insert_of_not_mem (notV x p hqb)] at H
+    rw [Finset.card_insert_of_notMem (notV x p hqb)] at H
     rcases hneed with ⟨heq,hm⟩|hm
     · have hf := bflTwoEscape_defects_of_selected w hc C F hD b hb heq
       omega

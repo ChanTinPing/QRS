@@ -17,7 +17,7 @@ theorem canonical_private_root_calibrated
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
+      ‖NormedSpace.exp ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
         (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D| ≤ δ)

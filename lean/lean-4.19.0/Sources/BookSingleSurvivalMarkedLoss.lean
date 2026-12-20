@@ -96,7 +96,7 @@ theorem shared_book_lower_of_marked_budget
   have hOK : allKeep ret \ bad =
       {x | (W.run (flatten firstBlock x)).2 = true ∧ NoConflict kind (W.run (flatten firstBlock x)).1} := by
     ext x
-    simp [Set.mem_diff,bad, ← book_positive_iff_blockKeep allTags focus t fuel hf x,W,ret]
+    simp [bad, ← book_positive_iff_blockKeep allTags focus t fuel hf x,W,ret]
   have hmass := good_mass_ge_relative (fun i : Owner (Tags J) os => law (g:=g) (L:=L) i)
     ret hKeep (fun i => blockKeep_measurable allTags focus fuel t i) bad hbad budget hProb
   rw [hOK] at hmass

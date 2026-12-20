@@ -138,7 +138,7 @@ theorem eventual_integer_cut_long_budget {eta : ℝ} (hEta : 0 ≤ eta) (hThin :
     change Real.log 9*1 ≤ Real.log 9*l at hLL
     nlinarith only [hsl,hLL]
   have hp := Real.log_le_log (Real.rpow_pos_of_pos hn' (eta-(1:ℝ)/2)) hpLo
-  unfold polynomialTarget at hp
+
   rw [Real.log_rpow hn'] at hp
   have hB2 : -Real.log (actualFraction eta n) ≤ (1:ℝ)/2*l := by
     nlinarith only [hp,mul_nonneg hEta hl0]

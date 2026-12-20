@@ -44,7 +44,7 @@ theorem extraSnapshot_old_invoke (seed : Finset Edge) (seen : Finset ℕ)
   simp only [extraSnapshot,advance_append,advance_cons,advance_nil,stepSeen_invoke,
     Finset.insert_eq_of_mem hOld,timelineVisits_append]
   have hl : timelineVisits P [Action.invoke c o] = [visit P c o] := rfl
-  rw [hl,firstIntroductions_append,firstIntroductions,if_pos hOld',firstIntroductions,List.append_nil]
+  rw [hl,firstIntroductions_append,firstIntroductions,ite_eq_left hOld',firstIntroductions,List.append_nil]
 
 theorem extraSnapshot_monotone_append
     (hHost : ∀ T ∈ os, faceEdges T ⊆ g.toFinset)
@@ -106,7 +106,7 @@ theorem keep_exactly_at_crossing {old fresh : Finset Edge} (q : ℕ)
     (hsub : old ⊆ fresh) (hOld : old.card ≤ q) (hQ : q ≤ fresh.card) :
     ∃ keep, old ⊆ keep ∧ keep ⊆ fresh ∧ keep.card = q := by
   have hh : q-old.card ≤ (fresh \ old).card := by
-    rw [Finset.card_sdiff hsub]
+    rw [Finset.card_sdiff_of_subset hsub]
     omega
   obtain ⟨added,ha,hn⟩ := Finset.exists_subset_card_eq hh
   refine ⟨old ∪ added,Finset.subset_union_left,Finset.union_subset hsub

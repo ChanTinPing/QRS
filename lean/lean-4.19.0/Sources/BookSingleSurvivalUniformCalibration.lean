@@ -39,7 +39,7 @@ theorem depth_mono_after {B : ℝ} (hB : 0 ≤ B) {m n : ℕ}
   | base => exact le_rfl
   | succ n hmn ih =>
     exact (depth_step hB n (hm.trans (by
-      exact add_le_add_right (Nat.cast_le.mpr hmn) 2))).trans ih
+      exact add_le_add_left (Nat.cast_le.mpr hmn) 2))).trans ih
 
 /-- Past the stated count cutoff, every extra unit of raw query fuel
 improves the deterministic truncation bound by a factor at least two. -/
@@ -112,9 +112,9 @@ theorem all_sites_depth_margin [Fintype Root] [DecidableEq Root]
   intro c hc
   have hh := depth_mono_after hB hN (site_residual_ge X focus fuel R hL hW c hc)
   have hbb := benchmark_pos hD.le (by norm_num : (0:ℝ) ≤ 1)
-  exact ⟨(add_le_add_left (div_le_div_of_nonneg_right
+  exact ⟨(add_le_add_right (div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left hh hB) hbb.le) _).trans hPair,
-    (add_le_add_left hh _).trans hFail⟩
+    (add_le_add_right hh _).trans hFail⟩
 
 /-- One cavity budget validates every short retained template and
 each long cutoff path at its exact full-scanner remaining depth, and
@@ -153,7 +153,7 @@ theorem all_actual_calibration [Fintype Root] [DecidableEq Root]
         all_sites_depth_margin X f fuel d hL hR hB₀ hD hN hPair hFail c hc)
   · have hdepth := depth_mono_after hB₀ hN (show fuel-d+1 ≤ fuel-1+1 by omega)
     have hFinal : α + depthEnvelope B (fuel-1+1) ≤ 1/4 :=
-      (add_le_add_left hdepth _).trans hFail
+      (add_le_add_right hdepth _).trans hFail
     exact FirstKeep.all_blocks_retained hw tags f (fun r _ => (hf r).le)
       (fuel-1) (by omega) C hC M hM hV hD hB₀ hB hwin hFinal ht
 

@@ -77,7 +77,9 @@ theorem retained_assay_trim_reset {Root₁ Root₂ : Type*} {L₁ L₂ : ℕ}
         by_cases ho : o.2.val ∈ ban
         · simpa [keep,retainAction,ho] using ih
         · simpa [keep,retainAction,ho] using congrArg (List.cons o) ih
-      | invoke c o => simp [retainAction,ih]
+      | invoke c o =>
+        rw [List.filter_cons]
+        split <;> simpa only [reads,List.filterMap_cons] using ih
   exact ⟨(hf old.1 ▸ hNew.1).symm,hNew.2.symm⟩
 
 end JSP960.BookJointSurvival.Timeline

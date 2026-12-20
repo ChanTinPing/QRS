@@ -256,7 +256,7 @@ theorem scale_cost_le_three (X : Layout Root os L) (focus : Root → Finset (Hos
         intro c hc
         rw [(Finset.mem_filter.mp hc).2]
         unfold OffPathEnvelope.penalty
-        simp only [Bool.false_eq_true,if_false]
+        simp only [Bool.false_eq_true,ite_false]
         by_cases hh : c = C
         · simp [hh]
           have := childrenOf_card_le X focus C

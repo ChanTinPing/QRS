@@ -52,7 +52,7 @@ theorem side_real_pin_uniform_numeric {j N : ℕ} (F : ForwardSideFan j)
   · intro H
     split
     · rename_i hhit
-      rw [if_pos hhit.le]
+      rw [ite_eq_left hhit.le]
     · split <;> norm_num
   · rw [div_eq_mul_inv ((2*(K:ℝ))^(j+1)),
       show ((N:ℝ)^(1/(M:ℝ)))⁻¹=(N:ℝ)^(-1/(M:ℝ)) by

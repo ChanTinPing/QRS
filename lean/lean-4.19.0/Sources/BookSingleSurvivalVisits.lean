@@ -43,7 +43,7 @@ def words (tr : List (Event O)) : List O := tr.filterMap Event.readAddress
     words (.read o :: tr) = o :: words tr := by simp [words, Event.readAddress]
 
 @[simp] theorem words_enter_cons (o : O) (tr : List (Event O)) :
-    words (.enter o :: tr) = words tr := by simp [words, Event.readAddress]
+    words (.enter o :: tr) = words tr := by simp [words, List.filterMap_cons, Event.readAddress]
 
 @[simp] theorem words_read_map (os : List O) : words (os.map Event.read) = os := by
   induction os <;> simp [*]
@@ -72,12 +72,12 @@ theorem orderedVisits_replays (p : O → V → Program O V Bool)
   | cons pair rest ih =>
     rcases pair with ⟨o,v⟩
     by_cases hv : v < t
-    · simp only [orderedVisits, tryChronological, if_pos hv, run_bind, ← hc o v]
-      cases hb : (call o v).2
-      · simp only [hb, Bool.false_eq_true, if_false, words_append, words_enter_cons]
+    · simp only [orderedVisits, tryChronological, ite_eq_left hv, run_bind, ← hc o v]
+      cases (call o v).2
+      · simp only [Bool.false_eq_true, ite_false, words_append, words_enter_cons]
         rw [← ih]
-      · simp [hb, Program.run]
-    · simpa only [orderedVisits, tryChronological, hv, if_false] using ih
+      · simp [Program.run]
+    · simpa only [orderedVisits, tryChronological, hv, ite_false] using ih
 
 /-- Every event in the chronological part is either an immediate child
 entry, or is below a genuinely entered child. In the latter case the
@@ -96,23 +96,23 @@ theorem orderedVisits_event_origin (call : O → V → List (Event O) × Bool)
     by_cases hv : v < t
     · cases hb : (call o v).2
       · have hp : e ∈ (.enter o :: (call o v).1) ++ (orderedVisits call t rest).1 := by
-          simpa only [orderedVisits, hv, if_true, hb, Bool.false_eq_true, if_false] using he
+          simpa only [orderedVisits, hv, ite_true, hb, Bool.false_eq_true, ite_false] using he
         rcases List.mem_append.mp hp with hh | hh
         · rcases List.mem_cons.mp hh with rfl | hh
           · exact ⟨(o,v), List.mem_cons_self, hv, Or.inl rfl⟩
           · exact ⟨(o,v), List.mem_cons_self, hv, Or.inr ⟨hh, by
-              simpa only [orderedVisits, hv, if_true, hb, Bool.false_eq_true, if_false] using
+              simpa only [orderedVisits, hv, ite_true, hb, Bool.false_eq_true, ite_false] using
                 (List.sublist_append_left (.enter o :: (call o v).1) (orderedVisits call t rest).1)⟩⟩
         · obtain ⟨p, hp, ht, hh⟩ := ih hh
           refine ⟨p, List.mem_cons_of_mem _ hp, ht, ?_⟩
           rcases hh with h | ⟨h, hs⟩
           · exact Or.inl h
           · refine Or.inr ⟨h, hs.trans ?_⟩
-            simpa only [orderedVisits, hv, if_true, hb, Bool.false_eq_true, if_false] using
+            simpa only [orderedVisits, hv, ite_true, hb, Bool.false_eq_true, ite_false] using
               List.sublist_append_right (.enter o :: (call o v).1)
                 (orderedVisits call t rest).1
       · have hp : e ∈ .enter o :: (call o v).1 := by
-          simpa only [orderedVisits, hv, if_true, hb] using he
+          simpa only [orderedVisits, hv, ite_true, hb] using he
         rcases List.mem_cons.mp hp with rfl | h
         · exact ⟨(o,v), List.mem_cons_self, hv, Or.inl rfl⟩
         · exact ⟨(o,v), List.mem_cons_self, hv, Or.inr ⟨h, by simp [orderedVisits, hv, hb]⟩⟩
@@ -212,7 +212,7 @@ theorem event_has_entered_ancestry (c : Call Root g os L) (fuel : Nat) (t : V)
         refine ⟨T :: path, Nat.succ_lt_succ hlen, hpath, ⟨ht, hdec⟩, ?_⟩
         change (.enter (c,T) :: (ancestryEntries (nextCall (c,T)) path ++ [e])) <+
           (catalog c).map Event.read ++ (orderedVisits call t ord).1
-        exact ((hs.cons₂ _).trans hsub).trans (List.sublist_append_right _ _)
+        exact ((hs.cons_cons _).trans hsub).trans (List.sublist_append_right _ _)
 
 /-- Logical addresses paid by an entered ancestry. The final eager-only
 read is not itself counted as a visited child. -/

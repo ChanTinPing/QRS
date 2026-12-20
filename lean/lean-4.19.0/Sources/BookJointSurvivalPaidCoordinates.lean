@@ -84,10 +84,10 @@ theorem paid_subset_full_weight {ι : Type*} [DecidableEq ι]
     Finset.prod_nonneg (fun i hi => hQ.le.trans (hMin i (hSub hi)))
   have hMiss : q^((all \ paid).card) ≤ ∏ i ∈ all \ paid,w i := by
     rw [← Finset.prod_const]
-    exact Finset.prod_le_prod (fun _ _ => hQ.le)
+    exact Finset.prod_le_prod₀ (fun _ _ => hQ.le)
       (fun i hi => hMin i (Finset.mem_sdiff.mp hi).1)
   have hC : (all \ paid).card ≤ loss := by
-    rw [Finset.card_sdiff hSub]
+    rw [Finset.card_sdiff_of_subset hSub]
     exact hLoss
   have hPow := pow_le_pow_of_le_one hQ.le hQ1 hC
   have hProd : q^loss * (∏ i ∈ paid,w i) ≤ ∏ i ∈ all,w i := by

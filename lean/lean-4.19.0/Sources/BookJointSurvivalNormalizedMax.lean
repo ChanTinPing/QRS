@@ -26,11 +26,11 @@ theorem actual_codegree_prob_eq_max (T : Finset Offer) (g : Graph) (n k : ℕ) (
         k ≤ (commonNeighbors (Finset.range n) A (fun x y => edge x y ∈ actualRankTerminal T g r)).card :=
     Finset.le_sup_iff hk
   by_cases hp : k ≤ maximumCodegree (Finset.range n) (actualRankTerminal T g r)
-  · rw [if_pos (ha.mp hp)]
-    simp only [hp,decide_true,bit,if_true,mul_one]
+  · rw [ite_eq_left (ha.mp hp)]
+    simp only [hp,decide_true,bit,ite_true,mul_one]
   · have hh := (not_congr ha).mp hp
-    rw [if_neg hh]
-    simp only [hp,decide_false,bit,Bool.false_eq_true,if_false,mul_zero]
+    rw [ite_eq_right hh]
+    simp only [hp,decide_false,bit,Bool.false_eq_true,ite_false,mul_zero]
 
 def codegreeScale (n : ℕ) : ℝ := Real.log n / Real.log (Real.log n)
 
@@ -135,7 +135,7 @@ theorem physical_normalized_max_codegree_tendsto_two_from_live_rows {a : ℝ}
     have hLo : cL*codegreeScale n < (X n r:ℝ)+1 := by
       have hf := Nat.lt_floor_add_one (cL*codegreeScale n)
       change cL*codegreeScale n < (tipCount cL n:ℝ)+1 at hf
-      exact hf.trans_le (add_le_add_right (by exact_mod_cast hL') _)
+      exact hf.trans_le (add_le_add_left (by exact_mod_cast hL') _)
     have hHi : (X n r:ℝ) < cH*codegreeScale n := by
       have hh : (X n r:ℝ) < (tipCount cH n:ℝ) := by exact_mod_cast hH'
       exact hh.trans_le (Nat.floor_le (mul_nonneg hcH.le hpos.le))

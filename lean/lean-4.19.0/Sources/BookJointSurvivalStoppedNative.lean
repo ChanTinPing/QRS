@@ -16,7 +16,7 @@ theorem prefix_through_unique_event {A : Type*} {p q xs : List A} {a : A}
     (hN : (p++a::q).Nodup) (hP : xs <+: p++a::q) (hm : a ∈ xs) :
     p++[a] <+: xs := by
   have hn : a ∉ p := fun ha =>
-    (List.disjoint_left.mp (List.nodup_append.mp hN).2.2) ha List.mem_cons_self
+    (List.nodup_append.mp hN).2.2 _ ha _ List.mem_cons_self rfl
   have hl : p.length+1 ≤ xs.length := by
     by_contra hB
     have hx : xs.length ≤ p.length := by omega

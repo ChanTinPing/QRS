@@ -18,7 +18,7 @@ theorem bookSupportCap_mono {r m : ℕ} (h : r ≤ m) (a D : ℕ) :
 theorem spreadLoss_mono_cap {m n : ℕ} (h : m ≤ n) {Y δ : ℝ} (hY : 0 < Y) :
     spreadLoss m Y δ ≤ spreadLoss n Y δ := by
   unfold spreadLoss
-  exact add_le_add_left (div_le_div_of_nonneg_right (by exact_mod_cast h) (by positivity)) _
+  exact add_le_add_right (div_le_div_of_nonneg_right (by exact_mod_cast h) (by positivity)) _
 
 theorem uniformSpreadMultiplier_mono_cap {m n : ℕ} (h : m ≤ n) (steps : ℕ) {Y δ m₀ : ℝ}
     (hY : 0 < Y) (hδ : 0 ≤ δ) (hm : 0 < m₀-3*(steps:ℝ)) :
@@ -30,7 +30,7 @@ theorem uniformSpreadMultiplier_mono_cap {m n : ℕ} (h : m ≤ n) (steps : ℕ)
     exact sub_nonneg.mpr (Real.log_le_log hm (by linarith))
   have hε : 0 ≤ spreadLoss m Y δ := by unfold spreadLoss; positivity
   refine mul_le_mul (by exact_mod_cast h) ?_ (by positivity) (Nat.cast_nonneg _)
-  exact add_le_add_right (mul_le_mul_of_nonneg_right (spreadLoss_mono_cap h hY) hL) _
+  exact add_le_add_left (mul_le_mul_of_nonneg_right (spreadLoss_mono_cap h hY) hL) _
 
 noncomputable def actualFiniteLedger (n r a D B N : ℕ) (C p d eta : ℝ) : ℝ :=
   C*p^r*((1+eta)*benchmark d 1)^r +

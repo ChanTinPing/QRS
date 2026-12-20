@@ -69,7 +69,8 @@ private theorem pairwise_ofFn_clock {n : ℕ} (x : I → ℝ) (f : Fin n → I)
     (h : StrictMono (x ∘ f)) : (List.ofFn f).Pairwise (fun i j => x i < x j) := by
   rw [List.pairwise_iff_getElem]
   intro i j hi hj hij
-  simpa only [List.getElem_ofFn] using h (show (⟨i, by simpa using hi⟩ : Fin n) <
+  rw [List.getElem_ofFn, List.getElem_ofFn]
+  exact h (show (⟨i, by simpa using hi⟩ : Fin n) <
     ⟨j, by simpa using hj⟩ from hij)
 
 /-- Given a full chronological order and the two side rankings, every early
@@ -91,7 +92,7 @@ theorem chronological_split (x : I → ℝ) (hx : Function.Injective x)
     exact (mem_suffixOrder read u i).mp hj ((mem_prefixOrder read r i).mp hi)
   have hperm : (List.ofFn fun j => full j).Perm (prefixOrder read r ++ suffixOrder read u) := by
     apply (List.perm_ext_iff_of_nodup (List.nodup_ofFn.mpr full.injective)
-      (List.nodup_append.mpr ⟨hp, hs, hd⟩)).mpr
+      (List.nodup_append.mpr ⟨hp, hs, fun a ha b hb hab => hd ha (hab ▸ hb)⟩)).mpr
     intro i
     rw [List.mem_ofFn, List.mem_append, mem_prefixOrder, mem_suffixOrder]
     exact ⟨fun _ => em (read i), fun _ => ⟨full.symm i, by simp⟩⟩
@@ -100,9 +101,9 @@ theorem chronological_split (x : I → ℝ) (hx : Function.Injective x)
     intro i hi j hj
     exact lt_of_le_of_lt ((hcut i).mp ((mem_prefixOrder read r i).mp hi))
       (lt_of_not_ge fun hh => (mem_suffixOrder read u j).mp hj ((hcut j).mpr hh))
-  letI : LinearOrder I := LinearOrder.lift' x hx
-  letI : IsAntisymm I (· ≤ ·) := ⟨fun _ _ => le_antisymm⟩
-  apply List.eq_of_perm_of_sorted (r := (· ≤ ·)) hperm
+  apply List.Perm.eq_of_pairwise (le := fun i j => x i ≤ x j) ?_ ?_ ?_ hperm
+  · exact fun i j _ _ hij hji => hx (le_antisymm hij hji)
+
   · exact (pairwise_ofFn_clock x _ hf).imp fun h => le_of_lt h
   · exact hsorted.imp fun h => le_of_lt h
 
@@ -164,7 +165,7 @@ theorem graph_event_on_checkpoint (s : ℝ) (read : I → Prop) [DecidablePred r
           graphRankEvent u (prefixGraph g label read r) (fun i => label i.val) P} := by
   classical
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, and_congr_right_iff]
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, and_congr_right_iff]
   intro hc
   have he := (hA hc.1).1
   have hcut : ∀ i : I, read i ↔ x i ≤ s := by
@@ -214,7 +215,7 @@ theorem measurable_graphRankEvent {m : ℕ} (e : Fin m ≃ I) (g : Graph)
     order, and any extra measurable opened-side information in `A`.
     After restarting from the resulting remaining graph, a uniform ordering
     of the unopened offers gives exactly the original conditional output law. -/
-theorem terminal_prob_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem terminal_prob_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : ℝ) (hpos : μ (Ioi s) ≠ 0)
     (read : I → Prop) [DecidablePred read]
     {m k n : ℕ} (e : Fin m ≃ I) (r : Fin k ≃ {i : I // read i})
@@ -231,8 +232,8 @@ theorem terminal_prob_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure 
   let gₛ := prefixGraph g label read r
   let labelₛ : {i : I // ¬read i} → Offer := fun i => label i.val
   let B := graphRankEvent u gₛ labelₛ P
-  letI : IsProbabilityMeasure ν := ⟨lateClock_univ μ s hpos⟩
-  letI : NoAtoms ν := ⟨fun x => by simp [ν, lateClock, Measure.smul_apply]⟩
+  let : IsProbabilityMeasure ν := ⟨lateClock_univ μ s hpos⟩
+  let : NullSingletonClass ν := ⟨fun x => by simp [ν, lateClock, smul_apply]⟩
   have hB := measurable_graphRankEvent u gₛ labelₛ P
   have h := unread_given_time_prefix μ s hpos read A B hmA hB hApos
   dsimp only at h
@@ -249,7 +250,7 @@ theorem terminal_prob_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure 
       {x : I → ℝ | (fun (i : {i : I // read i}) => x i) ∈ A ∧
         (fun (i : {i : I // ¬read i}) => x i) ∈ B ∩ Set.univ.pi (fun _ => Ioi s)} := by
     ext x
-    simp only [checkpointCell, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_pi,
+    simp only [checkpointCell, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_pi,
       Set.mem_univ, forall_true_left, Set.mem_Ioi]
     tauto
   rw [hnum, h]
@@ -265,7 +266,7 @@ theorem accepted_initially_eligible (g : Graph) (order : List Offer) :
   | cons u us ih =>
     intro t ht
     by_cases hu : Eligible g u
-    · rw [scan, if_pos hu, List.mem_cons] at ht
+    · rw [scan, ite_eq_left hu, List.mem_cons] at ht
       rcases ht with rfl | ht
       · exact hu
       · exact eligible_iff_edges.mpr fun e he =>
@@ -320,9 +321,9 @@ theorem live_clocks_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure μ
   dsimp only
   intro B hB
   let p := fun i : {i : I // ¬ read i} => Eligible (prefixGraph g label read r) (label i.val)
-  letI : DecidablePred p := fun _ => inferInstanceAs (Decidable (Eligible _ _))
+  let : DecidablePred p := fun _ => inferInstanceAs (Decidable (Eligible _ _))
   let ν := lateClock μ s
-  letI : IsProbabilityMeasure ν := ⟨lateClock_univ μ s hpos⟩
+  let : IsProbabilityMeasure ν := ⟨lateClock_univ μ s hpos⟩
   let proj := fun (x : {i : I // ¬read i} → ℝ) (i : {i // p i}) => x i.val
   have hp := project_clock_measure ν p
   have h := unread_given_time_prefix μ s hpos read A (proj ⁻¹' B)
@@ -333,9 +334,10 @@ theorem live_clocks_given_checkpoint (μ : Measure ℝ) [IsProbabilityMeasure μ
     hp.measure_preimage hB.nullMeasurableSet
   rw [hpB] at h
   convert h using 3 <;> ext x <;>
-    simp only [checkpointCell, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_pi,
+    simp only [checkpointCell, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_pi,
       Set.mem_univ, forall_true_left, Set.mem_Ioi, proj, Set.mem_preimage]
-  all_goals tauto
+  tauto
+
 
 end LiveProjection
 end JSP960.RemovalTerminalLaw

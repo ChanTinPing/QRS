@@ -48,7 +48,7 @@ theorem bflRole_append_one_not_fan (M : ℕ) (hM : 3≤M)
         (if 3≤p.length ∧ p[p.length-3]?=some .escape then M-2 else M-1) .zero := rfl
     have hN : (if 3≤p.length ∧ p[p.length-3]?=some .escape then M-2 else M-1) ≠ 0 := by split_ifs <;> omega
     have hNe : List.replicate (if 3≤p.length ∧ p[p.length-3]?=some .escape then M-2 else M-1) LadderLetter.zero ≠ [] := by simpa using hN
-    rw [hZ,List.getLast?_append_of_ne_nil [.one] hNe,List.getLast?_replicate,if_neg hN] at hLast
+    rw [hZ,List.getLast?_append_of_ne_nil [.one] hNe,List.getLast?_replicate,ite_eq_right hN] at hLast
     simp at hLast
   · exact hW ⟨p,v,hp,hv⟩
 

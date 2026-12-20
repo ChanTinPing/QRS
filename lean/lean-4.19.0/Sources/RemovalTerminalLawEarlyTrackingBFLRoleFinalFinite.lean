@@ -113,7 +113,9 @@ theorem bflRole_actual_drift_from_small_scalars
   have htJ : t.last+1≤J := by unfold J; omega
   have hS : 0<S := bflTemplateScale_pos _ _ hN0 hp _
   have hS₀ : 0<S₀ := bflTemplateScale_pos _ _ hN0 hp _
-  have hq : 0≤q := by unfold q bflStripRelativeCount; positivity
+  have hq : 0≤q := by
+    change 0 ≤ (N:ℝ)*(p z.index)^c.edgeCount
+    exact mul_nonneg hN0.le (pow_nonneg hp.le _)
   have hSc : S=q*S₀ := bflTemplateScale_step N (p z.index) s t c hs hc
   have hWt := bflRole_actual_count_ratios_before_exit hM p A z a b hab (u++[c]) hW hp hζ (hWidth _ hW) hGood
   have hVt := bflRole_actual_count_ratios_before_exit hM p A z a b hab u hPrev hp hζ (hWidth _ hPrev) hGood
@@ -129,10 +131,10 @@ theorem bflRole_actual_drift_from_small_scalars
   have hF₃ : r*(4*(N:ℝ)^(-ηO)+
       ((degree z.graph a.val+degree z.graph b.val:ℕ):ℝ)/(bflOuterRoleEdges a b z.graph).card)
         ≤κ*ζ/(16384*L) :=
-    (mul_le_mul_of_nonneg_left (add_le_add_left hFrac _) hr).trans hE₃
+    (mul_le_mul_of_nonneg_left (add_le_add_right hFrac _) hr).trans hE₃
   have hC' : (t.last+1:ℝ)+|κ-D|≤κ*ζ/(16384*L) := by
     have h : (t.last+1:ℝ)≤L := by unfold L; exact_mod_cast htJ
-    exact (add_le_add_right h _).trans hE₄
+    exact (add_le_add_left h _).trans hE₄
   have hNum := bflRole_local_error_small L κ ζ S W r η ((N:ℝ)^(-ηS)) ((N:ℝ)^(-ηO))
     (((degree z.graph a.val+degree z.graph b.val:ℕ):ℝ)/(bflOuterRoleEdges a b z.graph).card)
     ((t.last+1:ℝ)+|κ-D|) hL hκ0.le hζ.le hS.le hW₂ hr (by positivity) (by positivity)
@@ -140,7 +142,7 @@ theorem bflRole_actual_drift_from_small_scalars
   have hω : 1≤ω := by unfold ω bflSignedWeight; exact one_le_pow₀ (by norm_num)
   have hCurv := bflRole_curvature_error_small L rate K Q ζ κ ω hL hr0 hQ0 hζ hω rfl le_rfl hRate hKζ
   have hRf : L*R/Q≤rate*(ω*ζ*S)/128 := by
-    have H : L*R/Q=rate*(ζ*S)/128 := by unfold R κ; field_simp [hL.ne',hQ0.ne']; ring
+    have H : L*R/Q=rate*(ζ*S)/128 := by unfold R κ; field_simp [hL.ne',hQ0.ne']
     rw [H]
     have HR := mul_le_mul_of_nonneg_right hω (show 0≤rate*ζ*S/128 by positivity)
     nlinarith only [HR]

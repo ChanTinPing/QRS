@@ -22,12 +22,12 @@ theorem extension_collision_count (T : Finset Offer) (g : Graph)
     (fun v => if hv : v∈A then Classical.choose (h v hv) else r) ?_ ?_
   · intro v hv
     change v∈A at hv
-    simp only [dif_pos hv]
+    simp only [dite_eq_left hv]
     exact (Classical.choose_spec (h v hv)).1
   · intro v hv u hu heq
     change v∈A at hv
     change u∈A at hu
-    simp only [dif_pos hv,dif_pos hu] at heq
+    simp only [dite_eq_left hv,dite_eq_left hu] at heq
     let f := Classical.choose (h v hv)
     have hf := Classical.choose_spec (h v hv)
     have hu' := Classical.choose_spec (h u hu)
@@ -52,9 +52,9 @@ theorem extension_advance_count (T : Finset Offer) (g : Graph)
   have he : (A.filter (fun v => ¬p v)) = A.filter (fun v => ∃ f∈M,f≠r ∧ f∈v.edges) := by
     ext v
     simp only [Finset.mem_filter,p]
-    push_neg
+    push Not
     rfl
-  have h := Finset.filter_card_add_filter_neg_card_eq_card (s:=A) p
+  have h := Finset.card_filter_add_card_filter_not (s:=A) p
   rw [he] at h
   have hb := extension_collision_count T g M r
   change (A.filter (fun v => ∃ f∈M,f≠r ∧ f∈v.edges)).card ≤ (M.erase r).card at hb

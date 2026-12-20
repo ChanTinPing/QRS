@@ -114,10 +114,10 @@ theorem trackingHit_critical_interval (T : Finset Offer) (F : Finset Edge)
         linarith only [hbudget,hscore]
       have ht : core z≤f z := by
         have hg := mul_nonneg (Nat.cast_nonneg (α:=ℝ) (n-z.index)) hK
-        simp only [f,killed,hb',if_true]
+        simp only [f,killed,hb',ite_true]
         linarith only [hg]
       have hr := he.trans (mul_le_mul_of_nonneg_left ht (show 0≤c by positivity))
-      simpa only [trackingBit,h,if_true] using hr
+      simpa only [trackingBit,h,ite_true] using hr
     · rw [show trackingBit P z=0 by simp [trackingBit,h]]
       exact mul_nonneg (Real.exp_nonneg _) (hnon z)
   change trackingExpect T F S (trackingBit P) n s≤_
@@ -127,7 +127,7 @@ theorem trackingHit_critical_interval (T : Finset Offer) (F : Finset Edge)
     (Real.exp_nonneg _)).trans ?_)
   have hf : f s≤(n:ℝ)*K := by
     have hh : ¬b≤score s := not_le.mpr hinitial
-    simp only [f,killed,hh,if_false,zero_add]
+    simp only [f,killed,hh,ite_false,zero_add]
     apply mul_le_mul_of_nonneg_right _ hK
     exact_mod_cast Nat.sub_le n s.index
   refine (mul_le_mul_of_nonneg_left hf (show 0≤c by positivity)).trans_eq ?_

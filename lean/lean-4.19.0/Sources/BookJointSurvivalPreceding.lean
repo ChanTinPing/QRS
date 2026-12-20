@@ -54,9 +54,9 @@ theorem tryChronological_append_of_preceding (get : O → V)
       fun p hp => h p (List.mem_cons_of_mem _ hp)
     by_cases hv : v < threshold
     · have hFail := h (o,v) (by simp) hv
-      simp only [tryChronological,List.cons_append,hv,if_true,run_bind,hFail,Bool.false_eq_true,
-        if_false,ih ht,List.append_assoc]
-    · simp only [tryChronological,List.cons_append,hv,if_false,ih ht]
+      simp only [tryChronological,List.cons_append,hv,ite_true,run_bind,hFail,Bool.false_eq_true,
+        ite_false,ih ht,List.append_assoc]
+    · simp only [tryChronological,List.cons_append,hv,ite_false,ih ht]
 
 /-- The positive condition used by the timed cut is the correct side
 of the real chronological scanner: its output on the prefix is survival

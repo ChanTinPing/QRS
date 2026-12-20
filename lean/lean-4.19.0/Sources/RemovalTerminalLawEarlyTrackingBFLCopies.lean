@@ -23,7 +23,7 @@ theorem bflVertex_injective_restrict (s : LadderState) {N : ℕ} (f : Fin (s.las
     (hf : Function.Injective f) (x y : ℕ) (hx : x≤s.last) (hy : y≤s.last)
     (h : bflVertex s f x=bflVertex s f y) : x=y := by
   unfold bflVertex at h
-  rw [dif_pos (by omega : x<s.last+1),dif_pos (by omega : y<s.last+1)] at h
+  rw [dite_eq_left (by omega : x<s.last+1),dite_eq_left (by omega : y<s.last+1)] at h
   have he := hf (Fin.ext h)
   exact congrArg Fin.val he
 

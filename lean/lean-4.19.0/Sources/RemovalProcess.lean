@@ -94,7 +94,7 @@ theorem accepted_avoids_target (ts : List Offer) (g : Graph) (hg : g.Nodup)
         intro e he
         simpa [scan, h] using hkeep e he
       intro u hu e he htarget
-      simp only [scan, dif_pos, if_pos h, List.mem_cons] at hu
+      simp only [scan, ite_eq_left h, List.mem_cons] at hu
       rcases hu with rfl | hu
       · exact not_mem_remove_of_touched hg he (mem_of_mem_scan ts _ (hkeep' e htarget))
       · exact ih _ (remove_nodup hg t) hkeep' u hu e he htarget
@@ -113,10 +113,10 @@ theorem scan_filter_of_rejected (ts : List Offer) (g : Graph) (keep : Offer → 
       have hs : ∀ u ∈ (scan (removeOffer g t) ts).2, keep u = true := by
         intro u hu
         exact hgood u (by simp [scan, h, hu])
-      simp [List.filter_cons, ht, scan, h, ih _ hs]
+      simp [ht, scan, h, ih _ hs]
     · have hs : ∀ u ∈ (scan g ts).2, keep u = true := by
         simpa [scan, h] using hgood
-      cases ht : keep t <;> simp [List.filter_cons, ht, scan, h, ih _ hs]
+      cases ht : keep t <;> simp [ht, scan, h, ih _ hs]
 
 /-- On the event all target edges survive, disabling any offers containing
     a target edge (in particular two target edges) preserves the accepted path. -/

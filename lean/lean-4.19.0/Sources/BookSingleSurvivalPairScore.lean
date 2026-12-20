@@ -119,7 +119,7 @@ theorem marked_pair_score
   have hRet : ∀ i : Owner (Tags J) os, law (g:=g) (L:=L) i
       (blockKeep allTags f (fuel-1) t i) ≠ 0 := fun i =>
     ((ENNReal.ofReal_pos.mpr (by norm_num : (0:ℝ) < 3/4)).trans_le (hKeep i)).ne'
-  letI : IsProbabilityMeasure ν := afterAll_probability _ hRet
+  let : IsProbabilityMeasure ν := afterAll_probability _ hRet
   have hWhole : markedPairEvent (os:=os) u v huv tip hInj away hBook r s fuel d n hCap t ⊆
       ((A ∪ B') ∪ C) ∪ S := by
     intro x hx
@@ -127,7 +127,7 @@ theorem marked_pair_score
     · exact Or.inl (Or.inl (Or.inl h))
     · exact Or.inl (Or.inl (Or.inr h))
     · have hh : seedExtra g seed U := h
-      exact Or.inl (Or.inr (by simp only [C,if_pos hh,Set.mem_univ]))
+      exact Or.inl (Or.inr (by simp only [C,ite_eq_left hh,Set.mem_univ]))
     · exact Or.inr (Set.mem_iUnion.mpr ⟨a,Set.mem_iUnion.mpr ⟨b,
           Set.mem_iUnion.mpr ⟨c,Set.mem_iUnion.mpr ⟨code,h⟩⟩⟩⟩)
   have hDeep (j : Tags J) : (ν (LongBin.deepUnrestricted j f fuel t d)).toReal ≤ Q := by
@@ -165,13 +165,13 @@ theorem marked_pair_score
     intro c _
     exact (real_measure_iUnion_le ν _).trans (Finset.sum_le_sum (fun code _ => hShort a b c code))
   have hBound := (ENNReal.toReal_mono (measure_ne_top ν _) (measure_mono hWhole)).trans
-      ((real_measure_union_le ν _ _).trans (add_le_add_right
-        ((real_measure_union_le ν _ _).trans (add_le_add_right
+      ((real_measure_union_le ν _ _).trans (add_le_add_left
+        ((real_measure_union_le ν _ _).trans (add_le_add_left
           (real_measure_union_le ν A B') _)) _))
   rw [hC] at hBound
   have hA : (ν A).toReal ≤ Q := hDeep r
   have hB' : (ν B').toReal ≤ Q := hDeep s
-  have hsum := add_le_add (add_le_add_right (add_le_add hA hB') (if seedExtra g seed U then 1 else 0)) hS
+  have hsum := add_le_add (add_le_add_left (add_le_add hA hB') (if seedExtra g seed U then 1 else 0)) hS
   rw [← two_mul] at hsum
   exact hBound.trans hsum
 
@@ -224,7 +224,7 @@ theorem actual_terminal_with_marked_risk {m : ℕ}
   let ν := afterAll (fun i : Owner (Tags J) os => law (g:=g) (L:=L) i) ret
   have hRet (i : Owner (Tags J) os) : law (g:=g) (L:=L) i (ret i) ≠ 0 :=
     ((ENNReal.ofReal_pos.mpr (by norm_num : (0:ℝ) < 3/4)).trans_le (hKeep i)).ne'
-  letI : IsProbabilityMeasure ν := afterAll_probability ret hRet
+  let : IsProbabilityMeasure ν := afterAll_probability ret hRet
   have hPair (r s : Tags J) :
       (ν (markedPairEvent (os:=os) u v huv tip hInj away hBook r s (fuel+1) d n
         (Nat.succ_le_succ hf) 1)).toReal ≤ markedRisk u v huv tip hInj away r s g d n B D := by

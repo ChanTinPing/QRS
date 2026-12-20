@@ -33,20 +33,22 @@ theorem stopped_ledger_bracket_tends_one {I : Type*} {l : Filter I}
     Tendsto (fun i => C i *((1+eta i)^(r i)*(1+ X i/(1-X i))+
       M i*(Y i)^(r i+1)+(Z i)^(r i+1)+R i)) l (𝓝 1) := by
   have hE : Tendsto (fun i => Real.exp ((r i:ℝ)*eta i)) l (𝓝 1) := by
-    simpa only [Real.exp_zero,Function.comp_apply] using
-      (Real.continuous_exp.continuousAt.tendsto.comp hηr)
+    rw [← Real.exp_zero]
+    exact Real.continuous_exp.continuousAt.tendsto.comp hηr
   have hP : Tendsto (fun i => (1+eta i)^(r i)) l (𝓝 1) := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hE
     · filter_upwards [hη] with i hi
       exact one_le_pow₀ (by linarith) 
     · filter_upwards [hη] with i hi
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (by linarith) (by simpa only [add_comm] using Real.add_one_le_exp (eta i)) _
   have h1 : Tendsto (fun i => 1-X i) l (𝓝 (1:ℝ)) := by
     simpa only [sub_zero] using ((tendsto_const_nhds (x := (1:ℝ))).sub hX)
   have hT : Tendsto (fun i => 1+X i/(1-X i)) l (𝓝 (1:ℝ)) := by
-    simpa only [zero_div,add_zero] using ((tendsto_const_nhds (x := (1:ℝ))).add
+    have hRaw := ((tendsto_const_nhds (x := (1:ℝ))).add
       (hX.div h1 (by norm_num)))
+    simp only [zero_div,add_zero] at hRaw
+    exact hRaw
   have hY' := germ_variable_powers_to_zero (r:=r) hY hM hMY
   have hZ' : Tendsto (fun i => (Z i)^(r i+1)) l (𝓝 0) := by
     have h := germ_variable_powers_to_zero (r:=r) (A := fun _ => (1:ℝ)) hZ

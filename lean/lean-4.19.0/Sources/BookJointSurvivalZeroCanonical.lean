@@ -56,7 +56,7 @@ theorem timedBook_action_source (get : O → V) (catalog : C → List O) (next :
   | cons c cs ih =>
     cases hr : (timed get catalog next fuel c t).2
     · exact ⟨c,List.mem_cons_self,by simpa [timedBook,hr] using h⟩
-    · simp only [timedBook,hr,if_true,List.mem_append] at h
+    · simp only [timedBook,hr,ite_true,List.mem_append] at h
       rcases h with h | h
       · exact ⟨c,List.mem_cons_self,h⟩
       · obtain ⟨d,hd,h⟩ := ih h
@@ -115,7 +115,7 @@ theorem timed_canonical_book_nodup
     obtain ⟨hNot,hTail⟩ := List.nodup_cons.mp hDistinct
     cases hr : (timed get catalog nextCall fuel c t).2
     · simpa [timedBook,hr] using hHere
-    · simp only [timedBook,hr,if_true]
+    · simp only [timedBook,hr,ite_true]
       apply hHere.append (ih hTail (fun d hd => hDepth d (List.mem_cons_of_mem _ hd)))
       apply List.disjoint_left.mpr
       intro a ha hb

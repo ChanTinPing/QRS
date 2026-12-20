@@ -27,7 +27,7 @@ theorem sharedBFL_oriented_score_append {N : ℕ} (M : ℕ) (γ m₀ : ℝ)
     simp [ladderRun,hc]
   cases σ <;>
     simp only [bflOrientedRawScore,bflSignedLadderLeft,bflSignedLadderRight,List.dropLast_concat,
-      Bool.false_eq_true,if_true,if_false,bflWordState_of_actual _ _ hrun,
+      Bool.false_eq_true,ite_true,ite_false,bflWordState_of_actual _ _ hrun,
       bflWordState_of_actual _ _ hw,bflStripSign,one_mul,neg_one_mul]
   simp only [bflNoiseScore,neg_sub]
 

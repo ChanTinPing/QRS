@@ -32,13 +32,13 @@ theorem wheelTrace_degenerate_budget (j : ℕ) {X D C : ℝ}
   have hDk : D^k = D^(k-1)*D := by rw [← pow_succ,hkill']
   calc
     _ ≤ (k:ℝ)^k*(2^l*D^(k-1)+C*2^k*D^(k-1)) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right htree _) (by positivity)
+      mul_le_mul_of_nonneg_left (add_le_add_left htree _) (by positivity)
     _ = _ := by
       unfold wheelTraceConstant
       change _ = (k:ℝ)^k*(2^l+C*2^k)/D * D^k
       rw [hDk]
       field_simp [hD.ne']
-      ring
+
 
 theorem wheelTrace_row_decay (j : ℕ) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) :
     2*δ*(∑ i ∈ Finset.range (2^j),(1+δ)^i) ≤ 2*((2^j:ℕ):ℝ)*2^(2^j)*δ := by
@@ -98,7 +98,7 @@ theorem eventually_wheel_trace_budget (j : ℕ) {C a s : ℝ}
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
     congr 1
     field_simp [hk0.ne']
-    ring
+
   rw [hkPow]
   change _ ≤ x^(-a/2)
   refine le_trans ?_ hb

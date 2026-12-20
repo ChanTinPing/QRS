@@ -38,7 +38,7 @@ theorem physicalTransition_eq_incidenceOp (g : Graph) (os : Finset Offer)
   classical
   ext z e
   rw [physicalTransition_by_triangles,incidenceOp_apply]
-  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
+  simp only [smul_apply,sum_apply,
     Finset.sum_apply,Pi.smul_apply,smul_eq_mul,triangleBlock_coord,linearRow,rawRow,div_eq_inv_mul]
   congr 1
   rw [← Finset.sum_filter]
@@ -58,7 +58,7 @@ theorem physicalTransition_eq_incidenceOp (g : Graph) (os : Finset Offer)
   apply Finset.sum_congr rfl
   intro q hq
   change z q = edgeValue (cutLocation g) z q.1
-  rw [edgeValue,cutLocation,dif_pos q.2]
+  rw [edgeValue,cutLocation,dite_eq_left q.2]
   rfl
 
 theorem incidence_cut_subset {os sub : Finset Offer} (h : sub ⊆ os) (e : Edge) :
@@ -78,7 +78,7 @@ theorem rawRow_abs_bound (os : Finset Offer) (z : Edge → ℝ) (e : Edge) {M : 
       |∑ f ∈ faceEdges t \ {e}, z f| ≤ 2*M := by
     have he := (Finset.mem_filter.mp ht).2
     have hc : (faceEdges t \ {e}).card = 2 := by
-      rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr he),faceEdges_card]
+      rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr he),faceEdges_card]
       simp
     exact (Finset.abs_sum_le_sum_abs ..).trans
       ((Finset.sum_le_sum (fun f _ => hz f)).trans_eq (by rw [Finset.sum_const,hc,nsmul_eq_mul]; norm_num))
@@ -97,7 +97,7 @@ theorem incidenceOp_removed_norm (g : Graph) {os sub : Finset Offer} (hSub : sub
   intro v
   apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
   intro e
-  rw [ContinuousLinearMap.sub_apply]
+  rw [sub_apply]
   change ‖incidenceOp Subtype.val (cutLocation g) sub D v e -
     incidenceOp Subtype.val (cutLocation g) os D v e‖ ≤ _
   rw [incidenceOp_apply,incidenceOp_apply,Real.norm_eq_abs,linearRow,linearRow,← sub_div]
@@ -152,8 +152,8 @@ theorem physical_banned_semigroup_bound
     (sub : Finset Offer) (hSub : sub ⊆ os) (hwS : ∀ a ∈ sub, Eligible g a)
     {D J P S : ℝ} (hD : 0 < D) (hJ : 0 ≤ J) (hP : 0 ≤ P)
     (hPer : ∀ e : CutEdge g, ((incidence (os \ sub) e.1).card:ℝ) ≤ J)
-    (hOrig : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ℝ ((-t) • physicalTransition g os hw D)‖ ≤ P) :
-    ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ℝ ((-t) • physicalTransition g sub hwS D)‖ ≤
+    (hOrig : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ((-t) • physicalTransition g os hw D)‖ ≤ P) :
+    ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ((-t) • physicalTransition g sub hwS D)‖ ≤
       P*Real.exp (P*S*(2*J/D)) := by
   let a := -physicalTransition g os hw D
   let b := -physicalTransition g sub hwS D
@@ -163,13 +163,13 @@ theorem physical_banned_semigroup_bound
     rw [he,norm_neg,physicalTransition_eq_incidenceOp g sub hwS D,
       physicalTransition_eq_incidenceOp g os hw D]
     exact incidenceOp_removed_norm g hSub hD hJ hPer
-  have hOld (t : ℝ) (ht : t ∈ Icc 0 S) : ‖NormedSpace.exp ℝ (t • a)‖ ≤ P := by
-    change ‖NormedSpace.exp ℝ (t • -physicalTransition g os hw D)‖ ≤ P
+  have hOld (t : ℝ) (ht : t ∈ Icc 0 S) : ‖NormedSpace.exp (t • a)‖ ≤ P := by
+    change ‖NormedSpace.exp (t • -physicalTransition g os hw D)‖ ≤ P
     rw [smul_neg, ← neg_smul]
     exact hOrig t ht
   intro t ht
   have hh := op_duhamel_semigroup_bound a b hP (show 0 ≤ 2*J/D by positivity) hNear hOld t ht
-  change ‖NormedSpace.exp ℝ (t • -physicalTransition g sub hwS D)‖ ≤ _ at hh
+  change ‖NormedSpace.exp (t • -physicalTransition g sub hwS D)‖ ≤ _ at hh
   rw [smul_neg,← neg_smul] at hh
   exact hh
 
@@ -187,7 +187,7 @@ theorem physical_banned_counts (g : Graph) (os sub : Finset Offer) (hSub : sub �
   apply physical_counts_from_live_guard g sub hwS hD hδ hDmin
   intro e he
   let f : CutEdge g := ⟨e,he⟩
-  have h := Finset.card_sdiff (incidence_cut_subset hSub e)
+  have h := Finset.card_sdiff_of_subset (incidence_cut_subset hSub e)
   rw [← incidence_removed_parts] at h
   have heq : ((incidence os e).card:ℝ) =
       ((incidence (os \ sub) e).card:ℝ) + ((incidence sub e).card:ℝ) := by

@@ -43,14 +43,14 @@ theorem timedBatch_invocation_cut
     intro d z hm
     by_cases hv : v < t
     · cases hb : (rc o v).2
-      · simp only [timedBatch,hv,if_true,hb,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append] at hm
+      · simp only [timedBatch,hv,ite_true,hb,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append] at hm
         rcases hm with h | h | h
         · exact hLocal h hv
         · exact hRec (o,v) List.mem_cons_self d z h
         · exact ih hV hC d z h
-      · simp only [timedBatch,hv,if_true,hb,List.mem_cons] at hm
+      · simp only [timedBatch,hv,ite_true,hb,List.mem_cons] at hm
         exact hm.elim (fun h => hLocal h hv) (hRec (o,v) List.mem_cons_self d z)
-    · exact ih hV hC d z (by simpa only [timedBatch,hv,if_false] using hm)
+    · exact ih hV hC d z (by simpa only [timedBatch,hv,ite_false] using hm)
 
 theorem timed_invocation_cut
     (prio : Offer → V) (rootTime : V) (fuel : ℕ) (c : C) (t : V)

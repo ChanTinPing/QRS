@@ -67,11 +67,11 @@ theorem bflNoise_actual_rescale_jump (e : ℕ) (m S ζ W : ℝ)
   · exact (le_div_iff₀ hr).mpr (by nlinarith only [mul_le_mul_of_nonneg_left hr1 hζ.le])
   · change |W/((ζ/r)*(S*r^e))-W/(ζ*S)|≤_
     rw [show W/((ζ/r)*(S*r^e))-W/(ζ*S)=
-      (W/(ζ*S))*(r/r^e-1) by field_simp [hr.ne', hS.ne', hζ.ne']; ring,
+      (W/(ζ*S))*(r/r^e-1) by field_simp [hr.ne', hS.ne', hζ.ne'],
       abs_mul,abs_of_nonneg (by positivity : 0≤W/(ζ*S))]
     have hB : W/(ζ*S)≤2/ζ := by
       apply (div_le_iff₀ (show 0<ζ*S by positivity)).mpr
-      rwa [show 2/ζ*(ζ*S)=2*S by field_simp; ring]
+      rwa [show 2/ζ*(ζ*S)=2*S by field_simp]
     refine (mul_le_mul hB hU (abs_nonneg _) (by positivity)).trans_eq ?_
     field_simp
     ring

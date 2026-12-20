@@ -184,7 +184,7 @@ theorem eventually_sharedBFL_signed_family_of_physical
         1≤bflPhysicalStripScore N M (sharedBFLp N) (sharedBFLζ N M γ) j z := by
     unfold P sharedBFLStripe
     classical
-    push_neg
+    push Not
     constructor
     · rintro ⟨j,hj,hb⟩
       exact ⟨j,hj,hi,hb⟩
@@ -208,7 +208,7 @@ theorem eventually_sharedBFL_signed_family_of_physical
     by_cases hh : H≤z.index
     · tauto
     · have hT : z.index≤H := by omega
-      simp [stopFull,hh,hP,hT]
+      simp [stopFull,hh,hP]
       tauto
   change trackingHit T ∅ stopFull P H s≤x^(-q)
   rw [hStopEq,hCong]

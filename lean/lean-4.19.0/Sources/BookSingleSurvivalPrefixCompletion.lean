@@ -66,13 +66,13 @@ theorem complete_filtered_risk {J : Type*} [DecidableEq J] [Fintype J]
   rw [←Finset.sum_filter]
   change (∑ _ ∈ MarkedAverage.completeBooks V (markedTips x) k, score x) ≤ _
   by_cases h : markedTips x ⊆ V
-  · rw [if_pos h, Finset.sum_const, nsmul_eq_mul]
+  · rw [ite_eq_left h, Finset.sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (MarkedAverage.completion_count_real V (markedTips x) k hV) (hn x)
   · have hempty : MarkedAverage.completeBooks V (markedTips x) k = ∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro C hc
       exact h ((Finset.mem_filter.mp hc).2.trans (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hc).1).1)
-    rw [hempty,Finset.sum_empty,if_neg h]
+    rw [hempty,Finset.sum_empty,ite_eq_right h]
 
 /-- No enumeration or clock events from distinct completed full
 books are identified. Only the fixed physical upper score associated
@@ -210,8 +210,8 @@ theorem completed_risk_prefix
     have hh := available_iff_seed u v tip (markedTips x) H
     dsimp only [mscore,mulC]
     by_cases h : markedTips x ⊆ availableTips u v tip H
-    · rw [if_pos h,if_pos (hh.mp h)]
-    · rw [if_neg h,if_neg (fun h' => h (hh.mpr h')),mul_zero]
+    · rw [ite_eq_left h,ite_eq_left (hh.mp h)]
+    · rw [ite_eq_right h,ite_eq_right (fun h' => h (hh.mpr h')),mul_zero]
   refine hInit.trans ?_
   rw [prefix_sum]
   apply Finset.sum_le_sum
@@ -233,14 +233,14 @@ theorem completed_risk_prefix
   refine hh.trans ?_
   have hL := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hTail hS)
     (show 0 ≤ p^(2*(markedTips x).card) by positivity)
-  exact (add_le_add_left hL _).trans_eq (by unfold baseBudget; rw [pow_succ]; ring)
+  exact (add_le_add_right hL _).trans_eq (by unfold baseBudget; rw [pow_succ]; ring)
 
 
 theorem card_markedTips {J : Type*} [DecidableEq J] (x : OrderedMarks J) :
     (markedTips x).card = if x.1.2=x.2.2 then 1 else 2 := by
   by_cases h : x.1.2=x.2.2
   · simp [markedTips,h]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Finset.card_pair h
 
 theorem sum_mark_card {J : Type*} [DecidableEq J] [Fintype J]
@@ -327,7 +327,7 @@ theorem completed_book_budget {J : Type*} [DecidableEq J] [Fintype J]
       rw [←hpow]
       calc
         _ = (n^m*p^(2*m+1))*(R*C*S*(D^(k-m)/((k-m).factorial:ℝ))) := by ring
-        _ = _ := by rw [hcon]; field_simp; ring
+        _ = _ := by rw [hcon]; field_simp
     rw [he]
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left (factorial_completion_ratio k m hmk) (by positivity))

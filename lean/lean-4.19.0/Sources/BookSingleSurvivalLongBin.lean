@@ -214,7 +214,7 @@ theorem deep_event_mass
     _ ≤ ∑ _ : {p // p ∈ P}, F := Finset.sum_le_sum (fun p _ => hF p)
     _ = (P.card:ℝ≥0∞)*F := by
       rw [Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
-    _ ≤ _ := mul_le_mul_right'
+    _ ≤ _ := mul_le_mul_left
       (by exact_mod_cast route_count hw _ hR B hB d) F
 
 def unitTapes : Set (∀ i : Owner Root os, TapeAt (g:=g) (L:=L) i) :=
@@ -232,7 +232,7 @@ theorem flat_unit_conull :
   have h1 : MeasurableSet U1 := MeasurableSet.pi Set.countable_univ (fun _ _ => measurableSet_Icc)
   have hU : U = f ⁻¹' U1 := by
     ext x
-    simp only [U,U1,f,unitTapes,Set.mem_setOf_eq,Set.mem_preimage,Set.mem_univ_pi]
+    simp only [U,U1,f,unitTapes,Set.mem_ofPred_eq,Set.mem_preimage,Set.mem_univ_pi]
   have hM : MeasurableSet U := hU ▸ (h1.preimage hMf.measurable)
   have hInt : clockMeasure (Icc (0:ℝ) 1) = 1 := by
     have ht : clockMeasure (Ioc (0:ℝ) 1) = 1 := by
@@ -249,11 +249,11 @@ theorem unit_conull_afterAll (keep : ∀ i : Owner Root os, Set (TapeAt (g:=g) (
       (unitTapes (Root:=Root) (g:=g) (os:=os) (L:=L))ᶜ = 0 := by
   classical
   unfold afterAll
-  rw [Measure.smul_apply]
+  rw [smul_apply]
   have h := Measure.restrict_le_self (μ := Measure.pi (fun i : Owner Root os => law (g:=g) (L:=L) i))
     (s := allKeep keep) ((unitTapes (Root:=Root) (g:=g) (os:=os) (L:=L))ᶜ)
   rw [flat_unit_conull] at h
-  rw [le_zero_iff.mp h,smul_zero]
+  rw [nonpos_iff_eq_zero.mp h,smul_zero]
 
 def deepUnrestricted (r : Root) (focus : Root → Finset (HostEdge g))
     (fuel : ℕ) (t : ℝ) (d : ℕ) :
@@ -307,7 +307,7 @@ theorem deep_unrestricted_mass_real
   have hh := timing_toReal hD 0 d 0
   simp only [Nat.zero_add,Nat.add_zero] at hh
   rw [hh]
-  simp only [Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,Nat.zero_add,Nat.add_zero,
+  simp only [Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,
     Nat.factorial_zero,Nat.cast_one,one_mul,mul_one,coeff]
   rw [show 4*(B:ℝ)*timeBudget D = (2*(B:ℝ))*(2*timeBudget D) by ring,mul_pow]
   ring_nf

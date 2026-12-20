@@ -21,7 +21,7 @@ theorem bflRole_weighted_companion_budget
   have hC : |A-κ*B|≤(b+e)*κ*B := by
     linarith only [hAB,hBscale,mul_le_mul_of_nonneg_right hK hB.le]
   have hD := mul_le_mul_of_nonneg_left hC (div_nonneg hW₀ hB.le)
-  have hRes : (W/B)*((b+e)*κ*B)=W*(κ*(b+e)) := by field_simp [hB.ne']; ring
+  have hRes : (W/B)*((b+e)*κ*B)=W*(κ*(b+e)) := by field_simp [hB.ne']
   rw [hRes] at hD
   have hNon : 0≤κ*(b+e) := by
     have h1 := (abs_nonneg _).trans hC

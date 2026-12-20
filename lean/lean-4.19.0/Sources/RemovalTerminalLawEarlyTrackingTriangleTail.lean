@@ -81,7 +81,7 @@ theorem actualTriangle_normalized_hit (T : Finset Offer)
     intro i
     by_cases hi : i<n
     · have hb := hB i
-      simp only [q,hi,if_true]
+      simp only [q,hi,ite_true]
       positivity
     · simp [q,hi]
   have H := trackingHit_score_budget T ∅ stop score q hq θ a hθ n s h0 ?_
@@ -162,7 +162,7 @@ theorem actualTriangle_normalized_hit (T : Finset Offer)
   have heq : ((-θ*σ)*U/p'^3)^2 = (θ*K*(p z.index)^2/p'^3)^2 := by
     have hh : σ^2=1 := by rw [←sq_abs,hσ]; norm_num
     dsimp [U]
-    simp [div_pow,mul_pow,neg_sq,hh]
+    simp [div_pow,mul_pow,hh]
     ring
   change (∑ u ∈ A, Real.exp ((-θ*σ)*(X u-d)/p'^3))/(A.card:ℝ) ≤
     Real.exp (9*((-θ*σ)*U/p'^3)^2) at hmgf
@@ -177,9 +177,9 @@ theorem actualTriangle_normalized_hit (T : Finset Offer)
   apply (mul_le_mul_of_nonneg_left hmgf (Real.exp_nonneg _)).trans
   rw [←Real.exp_add]
   apply Real.exp_le_exp.mpr
-  simp only [q,hi,if_true]
+  simp only [q,hi,ite_true]
   have hh := mul_le_mul_of_nonneg_left hσbias hθ
   rw [←mul_assoc] at hh
-  exact add_le_add_right hh _
+  exact add_le_add_left hh _
 
 end JSP960.RemovalTerminalLaw

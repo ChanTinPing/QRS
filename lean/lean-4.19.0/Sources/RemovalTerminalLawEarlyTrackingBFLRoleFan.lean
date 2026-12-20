@@ -22,7 +22,7 @@ theorem bflRole_zero_run_preserves_other (s t : LadderState) (k : ℕ)
           | some j =>
             have hJ : ladderAppend s (some j)=u := by simpa [ladderStep,hs',hx] using hu
             subst u
-            simp [ladderAppend,hx]
+            simp [ladderAppend]
         · simp [ladderStep,hs'] at hu
       exact (ih u hR).trans hs
 
@@ -66,7 +66,7 @@ theorem bflRole_noninitial_no_escape_one_suffix (w : List LadderLetter) (s : Lad
   | none => simp [hu] at hr
   | some t =>
     simp only [hu,Option.bind_some,ladderRun,ladderStep,Option.some.injEq] at hr
-    have hs : ladderAppend t (some (t.last-1))=s := Option.some.inj hr
+    have hs : ladderAppend t (some (t.last-1))=s := hr
     subst s
     have hlast := (ladder_count_exponents t (p++[.escape]) hu).1
     simp only [List.length_append,List.length_singleton] at hlast

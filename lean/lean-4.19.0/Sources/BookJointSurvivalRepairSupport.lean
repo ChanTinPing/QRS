@@ -51,7 +51,7 @@ noncomputable def pathLabels (ps : List (OfferType os)) : Finset ℕ :=
 
 theorem pathLabels_card_le (ps : List (OfferType os)) :
     (pathLabels ps).card ≤ 3 * ps.length := by
-  letI : DecidableEq (OfferType os) := Classical.decEq _
+  let : DecidableEq (OfferType os) := Classical.decEq _
   have hh : (pathLabels ps).card ≤ 3 * ps.toFinset.card := by
     unfold pathLabels
     calc

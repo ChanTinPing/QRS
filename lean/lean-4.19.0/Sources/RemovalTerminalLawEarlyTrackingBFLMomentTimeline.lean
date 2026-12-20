@@ -32,7 +32,7 @@ theorem guardedHostMean_eq_hit_exact_index (T : Finset Offer)
     by_cases hn : good s.index s.graph
     · by_cases hA : (ordinaryChoices T s.graph ∅).Nonempty
       · rw [trackingHit_go T ∅ stop hit n s hno (by simpa [stop] using hn) hA,
-          guardedHostMean,if_pos hn]
+          guardedHostMean,ite_eq_left hn]
         simp only [unprotected_choices_exact]
         congr 1
         apply Finset.sum_congr rfl
@@ -44,9 +44,9 @@ theorem guardedHostMean_eq_hit_exact_index (T : Finset Offer)
       · have hE : liveProposals T s.graph=∅ := by
           apply Finset.not_nonempty_iff_eq_empty.mp
           rwa [←unprotected_choices_exact]
-        rw [trackingHit_stop T ∅ stop hit (n+1) s hno (Or.inr hA),guardedHostMean,if_pos hn,hE]
+        rw [trackingHit_stop T ∅ stop hit (n+1) s hno (Or.inr hA),guardedHostMean,ite_eq_left hn,hE]
         simp
-    · rw [trackingHit_stop T ∅ stop hit (n+1) s hno (Or.inl hn),guardedHostMean,if_neg hn]
+    · rw [trackingHit_stop T ∅ stop hit (n+1) s hno (Or.inl hn),guardedHostMean,ite_eq_right hn]
 
 theorem guardedHostMean_union_time_pin {I : Type*} (T : Finset Offer)
     (good : ℕ→Graph→Prop) (P : ℕ→I→Graph→Prop) (C : Finset I)

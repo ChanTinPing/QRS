@@ -36,7 +36,9 @@ theorem benchmark_eq_exp {D t : ℝ} (ha : 0 < 1 + 2 * D * t) :
 theorem benchmark_hasDerivAt {D t : ℝ} (ha : 0 < 1 + 2 * D * t) :
     HasDerivAt (benchmark D) (-D * benchmark D t ^ 3) t := by
   have ha' : HasDerivAt (fun t : ℝ => 1 + 2 * D * t) (2 * D) t := by
-    simpa using (hasDerivAt_const t (1 : ℝ)).add ((hasDerivAt_id t).const_mul (2 * D))
+    have hd := ((hasDerivAt_id t).const_mul (2 * D)).const_add (1 : ℝ)
+    rw [mul_one] at hd
+    exact hd
   have hd := ((ha'.log ha.ne').const_mul (-1 / 2)).exp
   have he : (fun x => Real.exp ((-1 / 2) * Real.log (1 + 2 * D * x))) =ᶠ[nhds t]
       benchmark D := by
@@ -61,8 +63,9 @@ theorem cubic_reciprocal_square {q d : ℝ → ℝ} {t : ℝ} (hq : 0 < q t)
     HasDerivAt (fun s => (q s ^ 2)⁻¹) (2 * d t) t := by
   have hp := hd.pow 2
   convert hp.inv (pow_ne_zero _ hq.ne') using 1
-  field_simp [hq.ne']
-  ring
+  simp only [Pi.pow_apply]
+  field_simp [hq.ne']; ring
+
 
 theorem cubic_integrated {q d : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (h0 : q 0 = 1)
     (hp : ∀ x ∈ Icc 0 t, 0 < q x)

@@ -121,8 +121,8 @@ theorem crossing_exact_scaffold {O C : Type*} {g : Graph} {os : List Offer}
     rw [Finset.card_union_of_disjoint hAll,Finset.card_union_of_disjoint hKOld]
     have hWold : Wold.card = seed.card+2*births.card := by
       change (L.seed ∪ L.selectedBirthResources births).card = L.seed.card+2*births.card
-      rw [Finset.card_union_of_disjoint (L.selectedBirthResources_disjoint_seed births),
-        L.selectedBirthResources_card]
+      rw [Finset.card_union_of_disjoint (L.selectedBirthResources_disjoint_seed births)]
+      exact congrArg (fun k : ℕ => L.seed.card + k) (L.selectedBirthResources_card births)
     rw [hWold,show Wnew.card = 2 from crossingSpokes_card _]
     omega
 

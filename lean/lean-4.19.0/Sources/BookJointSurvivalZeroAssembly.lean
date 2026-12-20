@@ -57,7 +57,7 @@ theorem actual_zero_extra_mass_le_product
       exact hDis tag ht other hu (fun he => hnd (he ▸ rfl)))
   have hf : PriorityClockLaw.clockMeasure μ (canonicalZeroEvent (L:=L) hinit tags focus fuel t seed seen) ≤
       PriorityClockLaw.clockMeasure μ ((fun (x : Tape O K ℝ) o => x (e o)) ⁻¹' A) := by
-    simpa [canonicalZeroEvent,cs,rootInput,A,e] using h
+    simpa [canonicalZeroEvent,cs,rootInput,A,e,Function.comp_def] using h
   rw [(clock_marginal_embedding μ e).measure_preimage hA.nullMeasurableSet] at hf
   rw [← canonical_private_book_product μ tags focus fuel t]
   exact hf
@@ -77,7 +77,7 @@ theorem actual_zero_extra_calibrated
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Set.Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
+      ‖NormedSpace.exp ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
         (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ f, (((physicalCatalog g os.toFinset hw).offers f).card : ℝ)/D ≤ B)
     (hForce : ∀ f, |1 - (((physicalCatalog g os.toFinset hw).offers f).card : ℝ)/D| ≤ δ)

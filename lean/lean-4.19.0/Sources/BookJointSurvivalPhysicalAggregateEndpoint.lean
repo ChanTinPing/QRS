@@ -143,7 +143,7 @@ theorem physical_complete_maximum_codegree_from_live_rows
   have hM : Tendsto (fun n : ℕ => Real.log (1+e n)/Real.log (n:ℝ)) atTop (𝓝 0) := by
     have hA : Tendsto (fun n => 1+e n) atTop (𝓝 1) := by simpa only [add_zero] using hEt.const_add 1
     have h0 := (Real.continuousAt_log (show (1:ℝ)≠0 by norm_num)).tendsto.comp hA
-    simp only [add_zero,Real.log_one,Function.comp_def] at h0
+    simp only [Real.log_one,Function.comp_def] at h0
     have h1 := tendsto_inv_atTop_zero.comp
       (Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop))
     simpa only [div_eq_mul_inv,Function.comp_def,mul_zero] using h0.mul h1
@@ -151,7 +151,11 @@ theorem physical_complete_maximum_codegree_from_live_rows
     (show (1:ℝ) ≤ 2 by norm_num) I U Finset.card_range (fun n => gateHit (gate n) (B n)) p err e
     (fun n => 1+e n) nominal_terminal_calibration (Eventually.of_forall fun n => (hE0 n).le)
     (Eventually.of_forall fun n => add_pos (by norm_num) (hE0 n)) hErr hEt hM
-    (by simpa only [U,Finset.card_range] using hFirst) hEs
+    (by
+      unfold graphBookHit at hFirst
+      dsimp only [p,I,gate,B,T,H,g]
+      unfold gateHit actualTerminalBook
+      simpa only [U,Finset.card_range] using hFirst) hEs
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hL tendsto_const_nhds
   · exact Eventually.of_forall fun n => gated_hitProb_le (I n) _ (gate n) (B n)
   · exact Eventually.of_forall fun n => (hitProb_mem_Icc (I n) _ (B n)).2

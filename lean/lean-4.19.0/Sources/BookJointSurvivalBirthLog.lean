@@ -44,7 +44,7 @@ theorem BirthLog.backSlots_card {m : ℕ} (L : BirthLog m) (x : ℕ) :
     (L.backSlots x).card ≤ 2 := by
   classical
   by_cases h : ∃ i, L.label i = x
-  · rw [backSlots,dif_pos h]
+  · rw [backSlots,dite_eq_left h]
     exact Finset.card_le_two
   · simp [backSlots,h]
 
@@ -188,7 +188,7 @@ private theorem BirthLog.parent_coordinates {m : ℕ} (L : BirthLog m) {g e : Ed
   by_cases hg : ∃ p : Fin m × Bool, edge (L.label p.1) (L.parent p.1 p.2) = g
   · let p := Classical.choose hg
     have hEq : edge (L.label p.1) (L.parent p.1 p.2) = g := Classical.choose_spec hg
-    rw [resourceParent,dif_pos hg] at h
+    rw [resourceParent,dite_eq_left hg] at h
     exact ⟨p.1,p.2,hEq.symm,(Option.some.inj h).symm⟩
   · simp [resourceParent,hg] at h
 

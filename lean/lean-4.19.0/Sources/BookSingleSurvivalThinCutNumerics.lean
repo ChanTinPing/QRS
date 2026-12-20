@@ -32,7 +32,7 @@ theorem completion_power_corridor (D delta : ℝ) (hD : 0 ≤ D) (hδ : 0 ≤ de
   apply mul_le_mul_of_nonneg_right _ (by positivity)
   calc
     _ ≤ (Real.exp delta)^(k-m) := hpow
-    _ = Real.exp (((k-m:ℕ):ℝ)*delta) := by rw [Real.exp_nat_mul]
+    _ = Real.exp (((k-m:ℕ):ℝ)*delta) := by rw [Real.exp_natCast_mul]
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hKm hδ)
 
 /-- Direct log budget for the genuine long-branch witness; choosing

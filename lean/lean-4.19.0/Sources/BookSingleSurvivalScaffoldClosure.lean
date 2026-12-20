@@ -79,7 +79,9 @@ theorem chronological_bornOver
   refine ⟨z,hz,hEq,B.a,B.b,?_ ,?_⟩
   · have hv := (spec hinit roots).pivotIn q
     rw [← hEq,B.pivot] at hv
-    simpa only [hEq] using hv
+    change edge B.a B.b ∈ (spec hinit roots).focus ((spec hinit roots).ownerCall q)
+    rw [← hEq]
+    exact hv
   · have hv := B.vertices
     change faceVerts ((spec hinit roots).kind q) = {B.a,B.b,z}
     rwa [hEq] at hv
@@ -89,7 +91,8 @@ theorem defective_bornOver
     {rev : List (Event (Op Root g os L))} {q : Op Root g os L}
     (G : ExtraAt (spec hinit roots) rev q) : BornOver q.1 G.z := by
   refine ⟨G.a,G.b,?_,G.vertices⟩
-  simpa only [← G.pivot] using (spec hinit roots).pivotIn q
+  rw [← G.pivot]
+  exact (spec hinit roots).pivotIn q
 
 /-- All entries preceding a unique observed barrier on a selected
 sublist lie in the chronological prefix. -/
@@ -228,7 +231,7 @@ theorem selected_ancestors_before_last
   have hA : a ∈ us := (List.mem_append.mp (hUs ▸ ha)).resolve_right
     (fun h => hn (List.mem_singleton.mp h))
   exact before_barrier
-    (fun hh => List.disjoint_left.mp (List.nodup_append.mp hN).2.2 hh List.mem_cons_self)
+    (fun hh => (List.nodup_append.mp hN).2.2 _ hh _ List.mem_cons_self rfl)
     (List.nodup_cons.mp (List.nodup_append.mp hN).2.1).1 hSub
     (List.mem_map.mpr ⟨a,hA,rfl⟩)
 

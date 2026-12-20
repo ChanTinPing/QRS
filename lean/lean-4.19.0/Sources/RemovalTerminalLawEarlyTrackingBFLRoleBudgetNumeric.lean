@@ -50,12 +50,12 @@ theorem bflRole_curvature_error_small
     apply (div_le_iff₀ hQ).mpr
     rw [←hκ] at hK
     nlinarith only [mul_le_mul_of_nonneg_left hK hx.le]
-  have hH := mul_le_mul_of_nonneg_left (add_le_add_left hK' (rate^2)) (show 0≤2*L^2 by positivity)
+  have hH := mul_le_mul_of_nonneg_left (add_le_add_right hK' (rate^2)) (show 0≤2*L^2 by positivity)
   have hR := mul_le_mul_of_nonneg_left hRate (show 0≤6*L^2*rate by positivity)
   have hI := mul_le_mul_of_nonneg_left hInv (show 0≤4*L^2*rate by positivity)
-  have hEq : 4*L^2*rate*(1/κ)=4*L^2/Q := by rw [←hκ]; field_simp; ring
-  have hR' : 6*L^2*rate*(ζ/(8192*L^2))=6*rate*ζ/8192 := by field_simp [hL.ne']; ring
-  have hI' : 4*L^2*rate*(ζ/(8192*L^2))=4*rate*ζ/8192 := by field_simp [hL.ne']; ring
+  have hEq : 4*L^2*rate*(1/κ)=4*L^2/Q := by rw [←hκ]; field_simp
+  have hR' : 6*L^2*rate*(ζ/(8192*L^2))=6*rate*ζ/8192 := by field_simp [hL.ne']
+  have hI' : 4*L^2*rate*(ζ/(8192*L^2))=4*rate*ζ/8192 := by field_simp [hL.ne']
   rw [hR'] at hR
   rw [hI',hEq] at hI
   have hZ : 0≤rate*ζ := mul_nonneg hx.le hζ.le

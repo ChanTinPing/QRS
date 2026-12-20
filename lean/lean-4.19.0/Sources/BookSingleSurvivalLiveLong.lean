@@ -83,7 +83,7 @@ theorem deep_live_event_mass
     _ ≤ ∑ _ : {p // p ∈ P}, F := Finset.sum_le_sum (fun p _ => hF p)
     _ = (P.card:ℝ≥0∞)*F := by
       rw [Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
-    _ ≤ _ := mul_le_mul_right'
+    _ ≤ _ := mul_le_mul_left
       (by exact_mod_cast (show P.card ≤ (2*B)^d from
         (Finset.card_filter_le _ _).trans (route_count hw _ hR B hB d))) F
 
@@ -122,7 +122,7 @@ theorem deep_live_unrestricted_mass_real
   have hh := timing_toReal hD 0 d 0
   simp only [Nat.zero_add,Nat.add_zero] at hh
   rw [hh]
-  simp only [Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,Nat.zero_add,Nat.add_zero,
+  simp only [Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,
     Nat.factorial_zero,Nat.cast_one,one_mul,mul_one,coeff]
   rw [show 4*(B:ℝ)*timeBudget D = (2*(B:ℝ))*(2*timeBudget D) by ring,mul_pow]
   ring_nf

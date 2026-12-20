@@ -19,9 +19,13 @@ theorem graphVertex_lt_of_bounded {N : ℕ} {g : Graph}
   · obtain ⟨e,he,hu⟩ := Finset.mem_image.mp h
     exact hu ▸ hbound e he
 
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 1000000 in
 /-- Deterministic endpoint of the thin-prefix route for the manuscript
 cut ε=1/2000. All wheel lengths up to 8192 suffice, and the output uses
 actual canonical finite private books at linear depth. -/
+
+
 theorem eventually_manuscript_thin_private_book
     {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1/1000) (k : ℕ)
     (hk : 8 ≤ ((a/4)/16384)*(k:ℝ)) :
@@ -89,10 +93,18 @@ theorem eventually_manuscript_thin_private_book
       exact Real.rpow_le_rpow_of_exponent_le hX1 (by linarith)
     exact h.le.trans (mul_le_mul_of_nonneg_right (by linarith) (by
       exact pow_nonneg ((Real.rpow_pos_of_pos (by linarith) _).le.trans hDlo) _))
+  have hAt (u : GraphVertex g) (b K : ℕ) (hb : b ≤ 8189) (hK : b+3 = K) :
+      ((motifLive (Finset.univ : Finset (WheelEmbedding N b u.1))
+        wheelRequired g).card:ℝ) ≤ (1+η)*D^K := by
+    rw [← hK]
+    exact (hWheel' ⟨u.1,graphVertex_lt_of_bounded hsort hbound u⟩ b hb).le
   have hm (u : GraphVertex g) :
       ((motifLive (Finset.univ : Finset (WheelEmbedding N (2^(12+1)-3) u.1))
-        wheelRequired g).card:ℝ) ≤ (1+η)*D^(2^(12+1)) :=
-    (hWheel' ⟨u.1,graphVertex_lt_of_bounded hsort hbound u⟩ 8189 le_rfl).le
+        wheelRequired g).card:ℝ) ≤ (1+η)*D^(2^(12+1)) := by
+    exact hAt u (2^(12+1)-3) (2^(12+1)) (by norm_num) (by norm_num)
+
+
+
   have hh := hbaseN g os hw D δ η hDlo hB.2.2.2 hδ0 hδ hη hpool hsort hbound hguard hl hm
     w Root L n hn hDepth tags e
   dsimp only at hh

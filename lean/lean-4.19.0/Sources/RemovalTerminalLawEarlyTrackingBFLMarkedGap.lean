@@ -159,7 +159,7 @@ theorem bfl_escape_hinge_repair (M a b d : ℕ) (E : Finset Edge) (C : Finset �
     · exact ⟨by simpa only [show b-1=a by omega] using hchain b (by omega) (by omega),haF,hbC⟩
     · exact ⟨hchain d (by omega) le_rfl,hdF,hdC⟩
   have htwo : ({(a,b),(d-1,d)} : Finset Edge).card=2 := by
-    rw [Finset.card_insert_of_not_mem,Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem,Finset.card_singleton]
     simp only [Finset.mem_singleton,Prod.mk.injEq,not_and]
     omega
   refine ⟨⟨a,haF⟩,hdis,?_⟩
@@ -189,7 +189,7 @@ theorem bfl_escape_hinge_repair (M a b d : ℕ) (E : Finset Edge) (C : Finset �
     let V : Finset Edge := insert (par d,d) {(a,b),(d-1,d)}
     have hthree : V.card=3 := by
       dsimp [V]
-      rw [Finset.card_insert_of_not_mem,htwo]
+      rw [Finset.card_insert_of_notMem,htwo]
       simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq,not_or]
       omega
     have H := finish V (by

@@ -61,7 +61,7 @@ theorem strictArmWitness_card_four (T : Finset Offer) (g : Graph) (e : Edge)
     rcases harms tu.1 with h|h
     · exact Or.inl (h ▸ hm)
     · exact Or.inr (h ▸ hm)
-  rw [armWitness_card_classify e tu.1 tu.2 he ha,if_neg hd]
+  rw [armWitness_card_classify e tu.1 tu.2 he ha,ite_eq_right hd]
 
 /-- Real two-root arm feedback on a genuine expected blend: centered
 four-test-edge occurrences contract at the nominal rate 12/m. The two

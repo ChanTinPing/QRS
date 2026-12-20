@@ -34,7 +34,7 @@ theorem cutCatalog_children (offs : Finset T) (face : T → Finset E)
     let C := cutCatalog offs face hface
     (face a).erase e = {C.left e a, C.right e a} ∧ C.left e a ≠ C.right e a := by
   dsimp [cutCatalog]
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   exact ⟨(faceCut _ _ _ h).exactPair,(faceCut _ _ _ h).distinct⟩
 
 omit [DecidableEq T] in

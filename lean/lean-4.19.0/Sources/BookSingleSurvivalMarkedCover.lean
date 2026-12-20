@@ -85,7 +85,7 @@ theorem marked_verts_card (u v : Nat) (huv : u ≠ v) (tip : J → Nat)
     rcases Finset.mem_insert.mp h with h|h
     · exact huv h
     · exact (hAway u h).1 rfl
-  rw [markedVerts,Finset.card_insert_of_not_mem hu,Finset.card_insert_of_not_mem hv,
+  rw [markedVerts,Finset.card_insert_of_notMem hu,Finset.card_insert_of_notMem hv,
     Finset.card_image_of_injective _ hInj]
 
 /-- A canonical enumeration of the marked seed labels indexed by only
@@ -184,7 +184,8 @@ theorem marked_pair_covers (u v : Nat) (huv : u ≠ v) (tip : J → Nat)
       (watchedCall_regular u v tip s (hBook s)) hNe fuel hCap t get hUnit seed U hSeed
       (marked_canonical u v tip away T) (marked_edges_known u v tip T)
       (marked_seed_triangle_free u v tip away T) owner hOwnerL hOwnerR d uLabels hU hVert hBad
-  simpa only [markedPairEvent,hi₁,hi₂,T,seed,U,physical,focus,uLabels] using hCover
+  simp only [hi₁,hi₂] at hCover
+  exact hCover
 
 /-- All bad ideal book tapes are covered by the finite family of
 one/two-tip witnesses. When the conflict was within one root's tape,

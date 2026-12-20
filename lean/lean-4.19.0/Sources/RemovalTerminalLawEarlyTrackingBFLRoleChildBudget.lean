@@ -18,7 +18,7 @@ theorem bflRole_child_signed_budget
   have hRatio : (W/V)*S₀≤W*C := by
     calc
       _ ≤ (W/V)*(C*V) := mul_le_mul_of_nonneg_left hVRel (div_nonneg hW₀ hV.le)
-      _ = _ := by field_simp [hV.ne']; ring
+      _ = _ := by field_simp [hV.ne']
   have hA : |(W/V)*X|≤W*C*(ωc*ζ*q) := by
     rw [abs_mul,abs_of_nonneg (div_nonneg hW₀ hV.le)]
     calc

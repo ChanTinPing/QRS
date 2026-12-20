@@ -40,8 +40,9 @@ theorem weight_intervalIntegral {D : ℝ} (hD : 0 < D) :
     have hLin := ((hasDerivAt_id t).const_mul (2*D)).const_add 1
     have h := ((Real.hasDerivAt_log hV).comp t hLin).div_const (2*D)
     convert h using 1
-    unfold weight
-    field_simp [show 2 * D ≠ 0 by positivity]
+    · rfl
+    · unfold weight
+      field_simp [show 2 * D ≠ 0 by positivity]
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hDer hInt]
   simp [F,timeBudget]
 
@@ -75,7 +76,7 @@ theorem weightLaw_univ_pos {D : ℝ} (hD : 0 < D) : 0 < weightLaw D univ := by
 theorem weightLaw_finite {D : ℝ} (hD : 0 < D) : IsFiniteMeasure (weightLaw D) :=
   ⟨by rw [weightLaw_univ hD]; exact ENNReal.ofReal_lt_top⟩
 
-instance (D : ℝ) : NoAtoms (weightLaw D) :=
+instance (D : ℝ) : NullSingletonClass (weightLaw D) :=
   ⟨fun x => withDensity_absolutelyContinuous _ _ (show clockMeasure {x} = 0 by
     unfold clockMeasure
     exact measure_singleton x)⟩
@@ -91,7 +92,7 @@ theorem three_weighted_chain_mass {D : ℝ} (hD : 0 < D) (a b c : Nat) :
         PriorityClockLaw.chamber (Equiv.refl (Fin c))) =
       ENNReal.ofReal (timeBudget D) ^ (a+b+c) *
         ((a.factorial : ℝ≥0∞)⁻¹ * (b.factorial : ℝ≥0∞)⁻¹ * (c.factorial : ℝ≥0∞)⁻¹) := by
-  letI : IsFiniteMeasure (weightLaw D) := weightLaw_finite hD
+  let : IsFiniteMeasure (weightLaw D) := weightLaw_finite hD
   simpa only [weightLaw_univ hD] using three_independent_chambers (weightLaw D)
     (weightLaw_univ_pos hD).ne' a b c
 
@@ -112,7 +113,7 @@ theorem finite_pi_withDensity (μ : Measure A) [IsFiniteMeasure μ]
     -- General finite-dimensional version, inducting without identifying
     -- different coordinate measures.
     induction n with
-    | zero => simp [Measure.pi_univ]
+    | zero => simp
     | succ n ih =>
       let z : Fin (n+1) := 0
       let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n+1) => A) z
@@ -172,7 +173,7 @@ theorem three_density_identity {D : ℝ} (hD : 0 < D) (a b c : Nat) :
       (Measure.pi (fun _ : Fin b => weightLaw D))).prod
       (Measure.pi (fun _ : Fin c => weightLaw D)) =
     (threeRaw a b c).withDensity (threeWeight D) := by
-  letI : IsFiniteMeasure (clockMeasure.withDensity (weightENN D)) := weightLaw_finite hD
+  let : IsFiniteMeasure (clockMeasure.withDensity (weightENN D)) := weightLaw_finite hD
   have h₁ (n : Nat) := finite_pi_withDensity clockMeasure (weightENN D) (weightENN_measurable D) n
   have hh (n : Nat) : Measurable (fun x : Fin n → ℝ => ∏ i, weightENN D (x i)) :=
     Finset.measurable_prod _ (fun i _ => (weightENN_measurable D).comp (measurable_pi_apply i))
@@ -203,7 +204,7 @@ theorem three_path_likelihood_bound {D : ℝ} (hD : 0 < D) (a b c : Nat)
     (Measure.pi (fun _ : Fin b => weightLaw D))).prod
     (Measure.pi (fun _ : Fin c => weightLaw D)))) hOrd
   rw [threeOrders,three_weighted_chain_mass hD] at hm
-  exact hl.trans (by rw [mul_assoc]; exact mul_le_mul_left' hm _)
+  exact hl.trans (by rw [mul_assoc]; exact mul_le_mul_right hm _)
 
 end
 end JSP960.BookSingleSurvival.OffPathTiming

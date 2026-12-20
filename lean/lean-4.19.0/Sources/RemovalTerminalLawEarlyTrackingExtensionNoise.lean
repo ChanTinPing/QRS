@@ -29,7 +29,7 @@ theorem rootedExtension_jump_bound {I : Type*} (R : Finset I) (S : I → Finset 
   have he : X = ((W.filter fun x => ¬∀ e ∈ S x, e∉u.edges).card:ℝ) := by
     rw [show X=(W.card:ℝ)-((liveRootedExtensions R S (removeOffer g u)).card:ℝ) by rfl,
       liveRootedExtensions_after R S g hnd u]
-    have H := Finset.filter_card_add_filter_neg_card_eq_card (s:=W)
+    have H := Finset.card_filter_add_card_filter_not (s:=W)
       (fun x => ∀ e ∈ S x, e∉u.edges)
     have H' : ((W.filter (fun x => ∀ e ∈ S x, e∉u.edges)).card:ℝ)+
         ((W.filter (fun x => ¬∀ e ∈ S x, e∉u.edges)).card:ℝ)=W.card := by exact_mod_cast H
@@ -38,7 +38,7 @@ theorem rootedExtension_jump_bound {I : Type*} (R : Finset I) (S : I → Finset 
       (offerEdges u).biUnion (fun e => W.filter (fun x => e∈S x)) := by
     intro x hx
     obtain ⟨hx,hbad⟩ := Finset.mem_filter.mp hx
-    push_neg at hbad
+    push Not at hbad
     obtain ⟨e,he,htu⟩ := hbad
     exact Finset.mem_biUnion.mpr ⟨e,(mem_offerEdges u e).mpr htu,Finset.mem_filter.mpr ⟨hx,he⟩⟩
   have hsum : X ≤ ∑ e ∈ offerEdges u, f e := by

@@ -31,7 +31,7 @@ theorem mixed_clock_cover {H : Type*} {X : H → Type*} [∀ h, MeasurableSpace 
       intro x hx
       rcases hCover h hh x hx with ⟨c,hc⟩
       exact mem_iUnion.mpr ⟨c,hc⟩)).trans (measure_iUnion_fintype_le (clock h) (fun c => covered c h))
-    letI : IsFiniteMeasure (clock h) := hFinite h
+    let : IsFiniteMeasure (clock h) := hFinite h
     have hFin : (∑ c, clock h (covered c h)) ≠ ⊤ :=
       ENNReal.sum_ne_top.mpr (fun c _ => measure_ne_top _ _)
     have hToReal := ENNReal.toReal_mono hFin hMass
@@ -40,10 +40,10 @@ theorem mixed_clock_cover {H : Type*} {X : H → Type*} [∀ h, MeasurableSpace 
     refine Finset.sum_le_sum fun c _ => ?_
     cases hc : ok c h
     · have hEmpty : covered c h = ∅ := by
-        apply Set.eq_empty_iff_forall_not_mem.mpr
+        apply Set.eq_empty_iff_forall_notMem.mpr
         intro x hx
         simpa [hc] using hSupport c h x hx
-      simp [hEmpty,bit,hc]
+      simp [hEmpty,bit]
     · simpa [bit,hc] using hBound c h hh hc
   calc
     _ ≤ ∑ h ∈ prefixes.outcomes, prefixes.weight h * (∑ c, bit (ok c h)*upper c) :=

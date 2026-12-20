@@ -33,7 +33,7 @@ theorem canonical_seed_empty_guarded_eq_pass (T : Finset Offer) (steps : ℕ) (G
     guardedSeedSurvival T ∅ good steps 0 G =
     prob (actualRankLaw T) (actualRankGate T steps G good) := by
   rw [guardedSeedSurvival_eq_prefixValue,actual_rank_gate_prob_eq_guarded_unit T steps G hG]
-  simp only [Finset.empty_subset,decide_true,bit,if_true,prefixValue]
+  simp only [Finset.empty_subset,decide_true,bit,ite_true,prefixValue]
 
 set_option maxHeartbeats 1550000 in
 theorem actual_aggregate_first_from_enhanced_pool {c u b : ℝ}

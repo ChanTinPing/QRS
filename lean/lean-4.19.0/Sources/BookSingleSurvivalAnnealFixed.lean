@@ -28,16 +28,16 @@ theorem guarded_query_le_survival (T : Finset Offer) (F : Finset Edge)
   induction steps generalizing i g with
   | zero =>
     by_cases h : good i g ∧ (∀ e ∈ F, e ∈ g)
-    · simp only [guardedQueryMass,guardedSeedSurvival,if_pos h,mul_one]
+    · simp only [guardedQueryMass,guardedSeedSurvival,ite_eq_left h,mul_one]
       exact hLast i g h.1 h.2
-    · simp only [guardedQueryMass,guardedSeedSurvival,if_neg h,mul_zero,le_refl]
+    · simp only [guardedQueryMass,guardedSeedSurvival,ite_eq_right h,mul_zero,le_refl]
   | succ j ih =>
     by_cases h : good i g ∧ (∀ e ∈ F, e ∈ g)
-    · simp only [guardedQueryMass,guardedSeedSurvival,if_pos h]
+    · simp only [guardedQueryMass,guardedSeedSurvival,ite_eq_left h]
       rw [← mul_div_assoc,Finset.mul_sum]
       apply div_le_div_of_nonneg_right _ (by positivity)
       exact Finset.sum_le_sum fun u _ => ih (i+1) (removeOffer g u)
-    · simp only [guardedQueryMass,guardedSeedSurvival,if_neg h,mul_zero,le_refl]
+    · simp only [guardedQueryMass,guardedSeedSurvival,ite_eq_right h,mul_zero,le_refl]
 
 theorem guarded_query_actual_spread (T : Finset Offer) (F : Finset Edge)
     (good : ℕ → Graph → Prop) (g : Graph) (m₀ ε : ℝ) (n : ℕ)
@@ -90,7 +90,7 @@ theorem one_shape_bin
   have hS1 := hS0.trans (mul_le_mul_of_nonneg_right hCount hB)
   apply hS1.trans
   apply le_of_eq
-  change _ * bnd = _
+
   unfold bnd coeff
   have hh : p^(2*m+2*j+1) = p^(2*m+1)*(p^2)^j := by
     rw [← pow_mul,← pow_add]

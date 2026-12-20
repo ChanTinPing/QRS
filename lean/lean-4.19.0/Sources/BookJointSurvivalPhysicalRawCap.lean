@@ -10,13 +10,14 @@ open scoped BigOperators List
 
 theorem ResourceForest.full_component_chain {A : Type*} (T : ResourceForest A)
     (hS : ∀ x ∈ T.nodes, (children T.nodes T.parent x).card ≤ 1) (r : A) :
-    (T.pathComponent T.nodes r).Chain' T.step := by
+    (T.pathComponent T.nodes r).IsChain T.step := by
   let l := T.pathComponent T.nodes r
   have hL := T.pathComponent_pairwise T.nodes r
   have hN := T.pathComponent_nodup T.nodes r
-  rw [List.chain'_iff_get]
+  change l.IsChain T.step
+  rw [List.isChain_iff_getElem]
   intro i hi
-  change i < l.length - 1 at hi
+
   let a := l.get ⟨i,by omega⟩
   let b := l.get ⟨i+1,by omega⟩
   change T.step a b
@@ -84,7 +85,7 @@ theorem BirthLog.raw_offer_link {m : ℕ} (L : BirthLog m) (M : Finset Edge)
 def rawOfferWalkWithin {V : Type*} [LinearOrder V] (catalogue : Finset Offer)
     (prio : Offer → V) (d : ℕ) : Prop :=
   ∃ l : List Offer, l.length = d ∧ (∀ T ∈ l, T ∈ catalogue) ∧
-    l.Chain' (fun A B => ∃ e ∈ faceEdges A, e ∈ faceEdges B) ∧
+    l.IsChain (fun A B => ∃ e ∈ faceEdges A, e ∈ faceEdges B) ∧
     l.Pairwise (fun A B => prio B < prio A)
 
 set_option maxHeartbeats 900000 in
@@ -114,13 +115,15 @@ theorem BirthLog.chain_length_under_raw_offer_cap {m : ℕ} (L : BirthLog m) (M 
   let ts := ls.map (L.resourceType ty)
   have hTSize : ts.length = ls.length := List.length_map _
   have hChain := T.full_component_chain (fun _ h => L.asResourceForest.chain_degree_at_most_one M h) r.val
-  have hLink : ts.Chain' (fun A B => ∃ e ∈ faceEdges A, e ∈ faceEdges B) := by
-    rw [List.chain'_map]
-    exact hChain.imp (fun _ _ h => L.raw_offer_link M ty hTy h)
+  have hLink : ts.IsChain (fun A B => ∃ e ∈ faceEdges A, e ∈ faceEdges B) := by
+    exact List.isChain_map_of_isChain (L.resourceType ty)
+      (fun _ _ h => L.raw_offer_link M ty hTy h) hChain
   have hOrd : ts.Pairwise (fun A B => prio B < prio A) := by
     have h := T.pathComponent_clock_order (fun _ h => L.asResourceForest.chain_degree_at_most_one M h)
       T.nodes r.val (prio ∘ L.resourceType ty) hClock
-    simpa only [ts,List.pairwise_map] using h
+    change (ls.map (L.resourceType ty)).Pairwise _
+    rw [List.pairwise_map] at h ⊢
+    exact h
   apply hCap
   refine ⟨ts.take d,by simp [hTSize,min_eq_left (hLarge.trans hRealLen)],?_ ,
     hLink.take d,hOrd.take⟩

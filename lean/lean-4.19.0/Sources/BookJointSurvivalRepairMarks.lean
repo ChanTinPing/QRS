@@ -109,7 +109,7 @@ theorem BirthLog.seed_is_root {m : ℕ} (L : BirthLog m) {e : Edge} (he : e ∈ 
   have h : ¬ ∃ p : Fin m × Bool, edge (L.label p.1) (L.parent p.1 p.2) = e := by
     rintro ⟨p,h⟩
     exact Finset.disjoint_left.mp hd he (Finset.mem_image.mpr ⟨p,Finset.mem_univ _,h⟩)
-  exact dif_neg h
+  exact dite_eq_right h
 
 /-- Since one root is allocated per distinct seed resource, at most the
 number of marks can lose the full root survival factor. -/

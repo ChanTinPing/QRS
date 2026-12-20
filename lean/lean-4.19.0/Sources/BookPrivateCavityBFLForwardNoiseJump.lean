@@ -17,7 +17,7 @@ theorem bflNoise_free_card (s : LadderState) (hs : LadderGood s) :
       exact ⟨⟨i,by have H:=hs.1; omega⟩,by change i≤1; omega,rfl⟩
   have hC := congrArg Finset.card hI
   rw [Finset.card_map,Finset.card_range] at hC
-  rw [Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,hC]
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,hC]
   omega
 
 /-- Every killed ladder has a free template label on a triangle vertex,
@@ -90,7 +90,7 @@ theorem bflNoise_actual_deletion_jump (s : LadderState) (hs : LadderGood s)
       exact Nat.mul_le_mul_left (s.last-1) (card_truncatedOfferVerts N t))
   change 0≤((L.card:ℕ):ℝ)-((V.card:ℕ):ℝ) ∧
     ((L.card:ℕ):ℝ)-((V.card:ℕ):ℝ)≤3*((s.last-1:ℕ):ℝ)*B
-  rw [← Nat.cast_sub (Finset.card_le_card hSub),← Finset.card_sdiff hSub]
+  rw [← Nat.cast_sub (Finset.card_le_card hSub),← Finset.card_sdiff_of_subset hSub]
   exact ⟨Nat.cast_nonneg _,hCr.trans (hU.trans (mul_le_mul_of_nonneg_right hCard hB))⟩
 
 end JSP960.BookPrivateCavity

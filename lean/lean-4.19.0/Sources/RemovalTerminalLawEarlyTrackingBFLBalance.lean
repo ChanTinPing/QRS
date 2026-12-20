@@ -42,7 +42,7 @@ theorem ladderAppend_incoming_two (s : LadderState) (o : Option ℕ)
   by_cases hy : y=s.last+1
   · subst y
     have hz : ladderIncoming s (s.last+1)=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨he,he'⟩ := Finset.mem_filter.mp he
       have hb := (hs.2.1 _ he).2
@@ -228,7 +228,7 @@ theorem ladderRun_forward_noescape_balanced (s t : LadderState) (w : List Ladder
     omega
   refine ⟨?_,?_⟩
   · change (t.edges \ s.edges).card=2*U.card
-    rw [Finset.card_sdiff hmono,hU,hrun.2.2,hw]
+    rw [Finset.card_sdiff_of_subset hmono,hU,hrun.2.2,hw]
     omega
   · intro U₀ _ E₀ hE₀ hU₀
     exact ladder_new_edge_density_le_two t hi' U₀ E₀ (fun e he =>

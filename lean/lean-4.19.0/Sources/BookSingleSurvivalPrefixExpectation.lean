@@ -28,7 +28,7 @@ theorem prefix_mono (T : Finset Offer) (good : ℕ → Graph → Prop)
   induction steps generalizing i g with
   | zero =>
     simp only [prefixValue,guardedQueryMass]
-    split <;> simp only [ite_false,le_refl,h]
+    split <;> simp only [le_refl,h]
   | succ n ih =>
     simp only [prefixValue,guardedQueryMass]
     split
@@ -72,18 +72,20 @@ theorem prefix_pay (T : Finset Offer) (F : Finset Edge) (good : ℕ → Graph �
   induction steps generalizing i g with
   | zero =>
     simp only [prefixValue,guardedQueryMass,guardedSeedSurvival,pay]
-    by_cases hG : good i g <;> by_cases hF : ∀ e ∈ F, e ∈ g <;> simp [hG,hF]
+    by_cases hG : good i g
+    · simp [hG, mul_ite]
+    · simp [hG]
   | succ n ih =>
     simp only [prefixValue,guardedQueryMass,guardedSeedSurvival]
     by_cases hG : good i g
     · have hG₀ : good i g ∧ ∀ e ∈ (∅ : Finset Edge), e ∈ g := ⟨hG,by simp⟩
-      rw [if_pos hG₀]
+      rw [ite_eq_left hG₀]
       by_cases hF : ∀ e ∈ F, e ∈ g
-      · rw [if_pos ⟨hG,hF⟩,← mul_div_assoc,Finset.mul_sum]
+      · rw [ite_eq_left ⟨hG,hF⟩,← mul_div_assoc,Finset.mul_sum]
         congr 1
         apply Finset.sum_congr rfl
         exact fun a _ => ih (i+1) (removeOffer g a)
-      · rw [if_neg (fun h : good i g ∧ ∀ e ∈ F, e ∈ g => hF h.2),mul_zero]
+      · rw [ite_eq_right (fun h : good i g ∧ ∀ e ∈ F, e ∈ g => hF h.2),mul_zero]
         have hZero (a : Offer) :
             guardedQueryMass T ∅ good (pay F w) n (i+1) (removeOffer g a) = 0 := by
           change prefixValue T good (pay F w) n (i+1) (removeOffer g a) = 0
@@ -92,7 +94,7 @@ theorem prefix_pay (T : Finset Offer) (F : Finset Edge) (good : ℕ → Graph �
           · intro h
             exact hF (fun e he => mem_of_mem_remove (h.2 e he))
         simp [hZero]
-    · rw [if_neg (fun h => hG h.1),if_neg (fun h => hG h.1),mul_zero]
+    · rw [ite_eq_right (fun h => hG h.1),ite_eq_right (fun h => hG h.1),mul_zero]
 
 /-- Deterministic support requirements can be summed before or after
 the real prefixValue expectation. This applies to code requirements of
@@ -177,15 +179,15 @@ theorem prefix_seed_extra_score
         · exact List.mem_toFinset.mp he
         · exact List.mem_toFinset.mp (hsub hm)
       have hb := Finset.single_le_sum (fun a _ => hnon a) hX
-      rw [pay,if_pos hh] at hb
-      exact (if_pos (show seed ⊆ H.toFinset ∧ PairScore.seedExtra H seed U from
+      rw [pay,ite_eq_left hh] at hb
+      exact (ite_eq_left (show seed ⊆ H.toFinset ∧ PairScore.seedExtra H seed U from
         ⟨hsub,x,hx,y,hy,hxy,he,hn⟩)).trans_le hb
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact Finset.sum_nonneg (fun a _ => hnon a)
   have hG (a : Nat × Nat) (ha : a ∈ X) :
       guardedSeedSurvival T (F a) good steps i g ≤ S*p^(seed.card+1) := by
     have hc : (F a).card = seed.card+1 :=
-      Finset.card_insert_of_not_mem (Finset.mem_filter.mp ha).2.2
+      Finset.card_insert_of_notMem (Finset.mem_filter.mp ha).2.2
     simpa only [hc] using hSpread (F a) hc
   have h := prefix_sum_pay_bound X T good steps i g F (fun _ => 1) (fun _ => S*p^(seed.card+1))
     (fun H => if seed ⊆ H.toFinset ∧ PairScore.seedExtra H seed U then 1 else 0) hQ
@@ -240,9 +242,9 @@ theorem prefix_all_short_codes
       (fun F hF => hSpread F (by rw [hF]; omega))
     rw [hSeed] at hh
     change codeMass a b c code ≤ _
-    unfold PairScore.clockCoef at hh
-    convert hh using 1
-    ring
+
+    simpa only [codeMass, PairScore.clockCoef, ← mul_div_assoc] using hh
+
   have hEach : ∀ a ∈ Finset.range d, ∀ b ∈ Finset.range d, ∀ c ∈ Finset.range d,
       let j := a+b+c
       bins a b c ≤ ((16:ℝ)/((3:ℝ)/4)^2) * S * p^(2*m+1) * (OffPathEnvelope.scale D)^3 *

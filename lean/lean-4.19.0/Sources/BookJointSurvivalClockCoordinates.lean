@@ -66,7 +66,7 @@ theorem BirthLog.resourceType_born {m : ℕ} (L : BirthLog m) (birthType : Fin m
   obtain ⟨a,ha⟩ := Classical.choose_spec h
   have hCode : (i,b) = (Classical.choose h,a) := L.birth_code_injective ha
   have hi := congrArg Prod.fst hCode
-  rw [BirthLog.resourceType,dif_pos h]
+  rw [BirthLog.resourceType,dite_eq_left h]
   exact congrArg birthType hi.symm
 
 theorem BirthLog.resourceType_owned_on_chain {m : ℕ} (L : BirthLog m) (marks : Finset Edge)

@@ -102,7 +102,7 @@ theorem event_eq (code : Code n v₀ a b c) (root : Fin 4 → Root)
   have hh : ∃ X : Layout Root os L, code.Fits root focus X ∧ CanRealize X focus fuel d t :=
     ⟨X,hFit,hX⟩
   unfold event
-  rw [dif_pos hh,code_layout_unique code root focus _ X (Classical.choose_spec hh).1 hFit]
+  rw [dite_eq_left hh,code_layout_unique code root focus _ X (Classical.choose_spec hh).1 hFit]
 
 theorem event_of_actual_paths
     (code : Code n v₀ a b c) (root : Fin 4 → Root)
@@ -159,7 +159,7 @@ theorem chosen_code_mass
     refine hh.trans_eq ?_
     rw [hFit.2.2.1,hFit.2.2.2.1,hFit.2.2.2.2.1]
   · unfold event
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     simp only [measure_empty,ENNReal.toReal_zero]
     have hscale := OffPathEnvelope.scale_pos hD.le
     have hbudget := AnnealedBudget.timeBudget_nonneg hD

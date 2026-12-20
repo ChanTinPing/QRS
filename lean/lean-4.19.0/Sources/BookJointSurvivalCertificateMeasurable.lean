@@ -26,7 +26,7 @@ theorem measurable_certifiedFiber (run : (j : J) → X → List (Addr j) × Bool
   classical
   have hArray : MeasurableFibers (fun x j => run j x) := by
     intro v
-    simp only [funext_iff,Set.setOf_forall]
+    simp only [funext_iff,Set.ofPred_forall]
     exact MeasurableSet.iInter fun j => hr j (v j)
   exact hArray.event (fun v =>
     (∀ j, (v j).2 = true) ∧
@@ -36,7 +36,7 @@ theorem measurable_certifiedFiber (run : (j : J) → X → List (Addr j) × Bool
 
 theorem ordered_core_measurable {N : ℕ} (lengths : Fin N → ℕ) :
     MeasurableSet {u : CoreTimeArray lengths | ∀ j, StrictMono (u j)} := by
-  simp only [StrictMono,Set.setOf_forall]
+  simp only [StrictMono,Set.ofPred_forall]
   refine MeasurableSet.iInter fun j => MeasurableSet.iInter fun a =>
     MeasurableSet.iInter fun b => MeasurableSet.iInter fun (_ : a < b) => ?_
   exact measurableSet_lt ((measurable_pi_apply a).comp (measurable_pi_apply j))
@@ -53,8 +53,12 @@ theorem replay_certificate_measurable {N : ℕ} (lengths : Fin N → ℕ)
       (∀ j, StrictMono (z.1 j)) ∧ certifiedFiber
         (fun j (z : CoreTimeArray lengths × (K → ℝ)) => (Eager.scanner (children j) (depth j) (cut j z.1) (roots j)).run
           (fun a => z.2 (kind ⟨j,a⟩))) kind z} := by
-  apply (ordered_core_measurable lengths |>.preimage measurable_fst).inter
-  exact measurable_certifiedFiber _ kind fun j =>
+  let run (j : J) (z : CoreTimeArray lengths × (K → ℝ)) :=
+    (Eager.scanner (children j) (depth j) (cut j z.1) (roots j)).run (fun a => z.2 (kind ⟨j,a⟩))
+  change MeasurableSet ((Prod.fst ⁻¹' {u : CoreTimeArray lengths | ∀ j, StrictMono (u j)}) ∩
+    {z | certifiedFiber run kind z})
+  refine (ordered_core_measurable lengths |>.preimage measurable_fst).inter ?_
+  exact measurable_certifiedFiber run kind fun j =>
     scanner_measurable (fun (z : CoreTimeArray lengths × (K → ℝ)) a => z.2 (kind ⟨j,a⟩)) (fun a => (measurable_pi_apply (kind ⟨j,a⟩)).comp measurable_snd)
       (children j) (depth j) (fun (z : CoreTimeArray lengths × (K → ℝ)) => cut j z.1) ((hCut j).comp measurable_fst) (roots j)
 

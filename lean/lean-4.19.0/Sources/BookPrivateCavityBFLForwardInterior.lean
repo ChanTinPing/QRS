@@ -34,10 +34,10 @@ theorem restrictLadderTests_step (b : ℕ) (s t : LadderState) (c : LadderLetter
     rw [restrictLadderTests_append b s _ hb]
   | zero =>
     by_cases hS : 3 ≤ s.last
-    · simp only [ladderStep,hS,if_true] at h
+    · simp only [ladderStep,hS,ite_true] at h
       change (if 3 ≤ s.last then
         s.other.map (fun x => ladderAppend (restrictLadderTests b s) (some x)) else none) = _
-      rw [if_pos hS]
+      rw [ite_eq_left hS]
       cases ho : s.other with
       | none => simp [ho] at h
       | some x =>
@@ -45,7 +45,7 @@ theorem restrictLadderTests_step (b : ℕ) (s t : LadderState) (c : LadderLetter
         change some (ladderAppend s (some x)) = some t at h
         simp only [Option.some.injEq] at h
         subst t
-        simp [ho,restrictLadderTests_append b s _ hb]
+        simp [restrictLadderTests_append b s _ hb]
     · simp [ladderStep,hS] at h
 
 theorem restrictLadderTests_run (b : ℕ) (s t : LadderState) (w : List LadderLetter)
@@ -95,10 +95,13 @@ theorem fixed_prefix_empty_tests_roster_card (s : LadderState) (hs : LadderGood 
   let b := f (⟨1,by have := hs.1; omega⟩ : Fin (s.last+1))
   have hR : restrictedRoster ss hs.1 N a b g (fun u => u=f) = {f} := by
     ext z
-    simp only [restrictedRoster,Finset.mem_filter,Finset.mem_singleton]
+    simp only [restrictedRoster,Finset.mem_filter]
     constructor
-    · exact And.right
+    · intro hz
+      exact (Finset.mem_singleton (a := (show Fin (ss.last+1) → Fin N from f)) (b := z)).mpr hz.2
     · intro he
+      have he' : z = f :=
+        (Finset.mem_singleton (a := (show Fin (ss.last+1) → Fin N from f)) (b := z)).mp he
       subst z
       refine ⟨(bflRootedCopies_mem_iff ss hs.1 N a b g f).mpr ⟨hf,rfl,rfl,?_⟩,rfl⟩
       intro e he
@@ -107,7 +110,8 @@ theorem fixed_prefix_empty_tests_roster_card (s : LadderState) (hs : LadderGood 
       rw [hE] at he
       simp at he
   change (restrictedRoster ss hs.1 N a b g _).card = 1
-  rw [hR,Finset.card_singleton]
+  rw [hR]
+  exact Finset.card_singleton (show Fin (ss.last+1) → Fin N from f)
 
 
 /-- Actual Cor. 4.12 interior count for a pinned injective root mapping;

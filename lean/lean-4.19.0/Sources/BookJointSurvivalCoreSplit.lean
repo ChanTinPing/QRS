@@ -28,7 +28,7 @@ theorem split_independent_core_clocks (μ : Measure ℝ) [IsProbabilityMeasure �
         (PriorityClockLaw.clockMeasure μ : Measure (freeIndices key → ℝ))) := by
   classical
   let S := {i : I // i ∈ Set.range key}
-  letI : Fintype S := Subtype.fintype _
+  let : Fintype S := Subtype.fintype _
   let f := Equiv.ofInjective (⇑key) key.injective
   let e := MeasurableEquiv.piEquivPiSubtypeProd (fun _ : I => ℝ) (fun i => i ∈ Set.range key)
   let c := MeasurableEquiv.piCongrLeft (fun _ : A => ℝ) f.symm

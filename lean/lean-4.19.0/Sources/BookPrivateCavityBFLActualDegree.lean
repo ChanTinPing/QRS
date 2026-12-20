@@ -15,7 +15,7 @@ theorem physicalCompleteGraph_degree (N v : ℕ) (hv : v<N) :
       (List.Nodup.filter _ (Finset.nodup_toList (physicalCompleteEdges N)))]
     congr 1
     ext e
-    simp [physicalCompleteGraph,S]
+    simp [S]
   rw [hS,←show ((Finset.range N).erase v).card=N-1 by
     rw [Finset.card_erase_of_mem (Finset.mem_range.mpr hv),Finset.card_range]]
   let f (e : Edge) := if e.1=v then e.2 else e.1
@@ -36,7 +36,7 @@ theorem physicalCompleteGraph_degree (N v : ℕ) (hv : v<N) :
   · intro e he g hg H
     obtain ⟨h1,h2,h3⟩ := hh e he
     obtain ⟨h4,h5,h6⟩ := hh g hg
-    by_cases h : e.1=v <;> by_cases hg' : g.1=v <;> simp only [f,h,hg',if_true,if_false] at H <;>
+    by_cases h : e.1=v <;> by_cases hg' : g.1=v <;> simp only [f,h,hg',ite_true,ite_false] at H <;>
       exact Prod.ext (by omega) (by omega)
   · intro a ha
     obtain ⟨hne,ha⟩ := Finset.mem_erase.mp ha
@@ -97,7 +97,7 @@ theorem eventually_sharedBFL_degree_before_strips
     change (degree (physicalCompleteGraph N) v:ℝ)≤(N:ℝ)
     rw [physicalCompleteGraph_degree N v (Finset.mem_range.mp hv)]
     exact_mod_cast (Nat.sub_le N 1)
-  have hStep := hDN T (Finset.range N) stop m₀ (x^(-γ')) H s (by simp [x])
+  have hStep := hDN T (Finset.range N) stop m₀ (x^(-γ')) H s (by simp)
     (physicalCompleteStateOK_start N).1 hm₀ hm rfl hp (Real.rpow_nonneg hx.le _) le_rfl
     hInit (by
       intro z hstop hH
@@ -132,11 +132,11 @@ theorem eventually_sharedBFL_degree_before_strips
       p z.index * |(degree z.graph v:ℝ)/p z.index-x| := by
       have he : (degree z.graph v:ℝ)-x*p z.index =
           p z.index * ((degree z.graph v:ℝ)/p z.index-x) := by
-        field_simp [hp0.ne']; ring
+        field_simp [hp0.ne']
       rw [he,abs_mul,abs_of_pos hp0]
     change 2*x^(-η)*(x*p z.index)≤|(degree z.graph v:ℝ)-x*p z.index| at hD
     rw [hAbs,show 2*x^(-η)*(x*p z.index)=p z.index*(2*(x*x^(-η))) by ring,hE] at hD
-    have hD' := (mul_le_mul_left hp0).mp hD
+    have hD' := le_of_mul_le_mul_left hD hp0
     have hc : (degree s.graph v:ℝ)=x-1 := by
       change (degree (physicalCompleteGraph N) v:ℝ)=(N:ℝ)-1
       rw [physicalCompleteGraph_degree N v (Finset.mem_range.mp hv),Nat.cast_sub (by omega : 1≤N)]

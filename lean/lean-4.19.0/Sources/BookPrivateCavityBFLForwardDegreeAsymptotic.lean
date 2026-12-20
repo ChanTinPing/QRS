@@ -54,7 +54,7 @@ theorem eventually_degree_cut_budget {gamma eta : ℝ} (heta : 0 < eta)
       (by positivity))
     apply le_of_eq
     symm
-    change (N^(1-eta))^2*N^(-(1/2:ℝ))/(144*(2*N)) = _
+
     rw [← Real.rpow_natCast (N^(1-eta)),← Real.rpow_mul hNp.le,← Real.rpow_add hNp]
     norm_num only [Nat.cast_ofNat]
     rw [show (1-eta)*2 + -(1/2:ℝ) = (1/2-2*eta)+1 by ring,Real.rpow_add hNp,Real.rpow_one]
@@ -80,7 +80,7 @@ theorem eventually_degree_error_is_superpoly {eta K : ℝ} (heta : eta < 1/4) :
     have hh := mul_le_mul_of_nonneg_left hL (show 0 ≤ |K+1|+1 by positivity)
     have he : (|K+1|+1)*(1/(288*(|K+1|+1))*N^(1/2-2*eta)) = N^(1/2-2*eta)/288 := by
       field_simp [show |K+1|+1≠0 by positivity]
-      ring
+
     rw [he] at hh
     exact (mul_le_mul_of_nonneg_right (by linarith [le_abs_self (K+1)]) hNl).trans hh
   have hExp := Real.exp_le_exp.mpr (show -N^(1/2-2*eta)/288 ≤ (-(K+1))*Real.log N by linarith only [hx])

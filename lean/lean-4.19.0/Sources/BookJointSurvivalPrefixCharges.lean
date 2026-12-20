@@ -13,8 +13,8 @@ theorem firstIntroductions_seenAfter {seen : Finset ℕ} (vs : List PivotVisit) 
   | nil => rfl
   | cons v vs ih =>
     by_cases hv : v.third ∈ seen
-    · rw [firstIntroductions,if_pos hv,seenAfter_cons,Finset.insert_eq_of_mem hv,ih]
-    · rw [firstIntroductions,if_neg hv,seenAfter_cons,seenAfter_cons,ih]
+    · rw [firstIntroductions,ite_eq_left hv,seenAfter_cons,Finset.insert_eq_of_mem hv,ih]
+    · rw [firstIntroductions,ite_eq_right hv,seenAfter_cons,seenAfter_cons,ih]
 
 theorem IntroductionTrace.enrolled_eq_seenAfter {host seed : Finset Edge} {seen : Finset ℕ}
     {vs : List PivotVisit} (h : IntroductionTrace host seen vs)

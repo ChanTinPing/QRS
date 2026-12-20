@@ -27,25 +27,25 @@ theorem physicalTransition_entry (g : Graph) (os : Finset Offer)
     (resourceOpEuclidean (physicalTransition g os hw D)) (EuclideanSpace.single f 1) e =
       if sharePhysicalOffer g os hw e f then D⁻¹ else 0 := by
   classical
-  rw [physicalTransition_by_triangles,map_smul,map_sum]
+  rw [physicalTransition_by_triangles,map_smul]
   let z := resourceEuclidean.symm (EuclideanSpace.single f 1)
   change D⁻¹ * ((∑ a : CutFace os, triangleBlock g os hw a) z) e = _
-  simp only [ContinuousLinearMap.sum_apply,Finset.sum_apply,triangleBlock_coeff]
+  simp only [sum_apply,Finset.sum_apply,triangleBlock_coeff]
   have h (a : CutFace os) :
       (∑ i : CutEdge g, if e ∈ physicalFace g os hw a ∧ i ∈ physicalFace g os hw a ∧ i ≠ e
         then z i else 0) =
       (if e ∈ physicalFace g os hw a ∧ f ∈ physicalFace g os hw a ∧ f ≠ e then (1:ℝ) else 0) := by
     rw [Finset.sum_eq_single f]
-    · simp [z,EuclideanSpace.single_apply]
+    · simp [z]
     · intro j _ hj
-      simp [z,EuclideanSpace.single_apply,hj,Ne.symm hj]
+      simp [z,hj]
     · simp
   simp_rw [h]
   by_cases hE : sharePhysicalOffer g os hw e f
   · obtain ⟨hne,a,ha,hf⟩ := hE
-    rw [Finset.sum_eq_single a,if_pos ⟨ha,hf,Ne.symm hne⟩,if_pos ⟨hne,a,ha,hf⟩,mul_one]
+    rw [Finset.sum_eq_single a,ite_eq_left ⟨ha,hf,Ne.symm hne⟩,ite_eq_left ⟨hne,a,ha,hf⟩,mul_one]
     · intro b _ hba
-      apply if_neg
+      apply ite_eq_right
       rintro ⟨hb,hb',_⟩
       apply hba
       apply Subtype.ext
@@ -53,7 +53,7 @@ theorem physicalTransition_entry (g : Graph) (os : Finset Offer)
         ((mem_physicalFace g os hw b e).mp hb) ((mem_physicalFace g os hw b f).mp hb')
         ((mem_physicalFace g os hw a e).mp ha) ((mem_physicalFace g os hw a f).mp hf)
     · simp
-  · rw [if_neg hE]
+  · rw [ite_eq_right hE]
     have hz (a : CutFace os) : ¬ (e ∈ physicalFace g os hw a ∧ f ∈ physicalFace g os hw a ∧ f ≠ e) :=
       fun h => hE ⟨Ne.symm h.2.2,a,h.1,h.2.1⟩
     simp [hz]
@@ -68,7 +68,7 @@ theorem physicalLink_entry (g : Graph) (os : Finset Offer)
   let b (i : CutEdge g) := starMark l r x i
   have hmask : starMask l r x (EuclideanSpace.single f 1) = b f • EuclideanSpace.single f 1 := by
     ext j
-    simp only [starMask_coord,b, PiLp.smul_apply, smul_eq_mul, EuclideanSpace.single_apply]
+    simp only [starMask_coord,b, PiLp.smul_apply, smul_eq_mul, PiLp.single_apply]
     split
     · subst j; simp
     · simp
@@ -98,11 +98,11 @@ theorem eucPow_walk (A : EucOp R) (q : ℝ)
     ((A^k) (EuclideanSpace.single j 1)) i = q^k * (closedWalkCone adj k i j : ℝ) := by
   induction k generalizing i with
   | zero =>
-    simp only [pow_zero,ContinuousLinearMap.one_apply,EuclideanSpace.single_apply,
+    simp only [pow_zero,one_apply_eq_self,PiLp.single_apply,
       closedWalkCone,one_mul]
     split <;> simp_all
   | succ k ih =>
-    rw [pow_succ', ContinuousLinearMap.mul_apply,eucOperator_expand]
+    rw [pow_succ', mul_apply_eq_comp,eucOperator_expand]
     simp only [hA,ih,closedWalkCone,pow_succ',Nat.cast_sum,Nat.cast_ite,Nat.cast_zero,Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro v _

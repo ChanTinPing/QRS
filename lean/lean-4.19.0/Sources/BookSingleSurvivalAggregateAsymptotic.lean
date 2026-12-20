@@ -154,6 +154,7 @@ theorem lower_threshold_of_aggregate_first
     have hCal : ((U n).card : ℝ)*(p n)^2 ≤ lambda0 := by
       rw [hCard, hp.2.1]
       field_simp [hn'.ne']
+      exact le_rfl
     have hSplit := (book_moments_from_relative_survival (D n) (U n) (K n) (hit n)
       hp.1 hs hm.le ha hInv hk.1 hSize hSparse hCal hv).2
     rw [hf, he, hCard] at hSplit
@@ -186,7 +187,7 @@ theorem lower_threshold_of_aggregate_first
           (mul_le_mul_of_nonneg_right (add_le_add hSepn hDR) (sq_nonneg _))
           (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hLR hmu.le)
             (Real.exp_nonneg _))
-      _ = _ := by dsimp [d, distinctCost, E]; field_simp [hmu.ne']; ring
+      _ = _ := by dsimp [d, distinctCost, E]; field_simp [hmu.ne'] ; ring
   exact lower_probability_tendsto_one_of_book_moments hc hc2 hl C
     (show 0 ≤ (13312*a^4*Real.exp 1) by positivity) L F H Q low sep
     hLN hLR hLT hST (Filter.Eventually.of_forall fun _ => abs_nonneg _)

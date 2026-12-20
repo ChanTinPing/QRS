@@ -17,6 +17,7 @@ theorem finite_sq_recenter {I : Type*} (S : Finset I) (hS : S.Nonempty)
     rw [Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul]
     change (∑ i ∈ S,x i)-M*((∑ i ∈ S,x i)/M)=0
     field_simp [hM.ne']
+    simp
   change (∑ i ∈ S,(x i-x₀)^2) = (∑ i ∈ S,(x i-μ)^2)+M*(μ-x₀)^2
   calc
     _ = ∑ i ∈ S, ((x i-μ)^2+2*(μ-x₀)*(x i-μ)+(μ-x₀)^2) := by

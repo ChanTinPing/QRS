@@ -41,7 +41,7 @@ theorem bflRole_complete_append_exact
   have hf' (f : Fin (s.last+1)→Fin N) (hf : f∈R) :
       (ladderAppendFiber s v hs.1 N a b g f).card=N-(s.last+1) := by
     rw [ladderAppendFiber_card s v hs hv N a b g f hf,bflRole_complete_candidates s g f v hv hG,
-      Finset.card_sdiff (Finset.subset_univ _)]
+      Finset.card_sdiff_of_subset (Finset.subset_univ _)]
     have hin := ((bflRootedCopies_mem_iff s hs.1 N a b g f).mp hf).1
     rw [Finset.card_image_of_injective _ hin]
     simp

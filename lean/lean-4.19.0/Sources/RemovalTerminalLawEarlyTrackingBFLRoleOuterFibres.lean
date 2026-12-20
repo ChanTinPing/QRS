@@ -26,10 +26,10 @@ theorem bflOuterRole_key_mem (s : LadderState) (hs : LadderGood s)
   have hE := hed (y,s.last) hy
   have hY : bflVertex s f y=(f ⟨y,by omega⟩).val := by
     unfold bflVertex
-    rw [dif_pos (by omega : y<s.last+1)]
+    rw [dite_eq_left (by omega : y<s.last+1)]
   have hZ : bflVertex s f s.last=(f (Fin.last s.last)).val := by
     unfold bflVertex
-    rw [dif_pos (by omega : s.last<s.last+1)]
+    rw [dite_eq_left (by omega : s.last<s.last+1)]
     rfl
   rw [show (y,s.last).1=y by rfl,show (y,s.last).2=s.last by rfl,hY,hZ] at hE
   have H (u v : Fin (s.last+1)) (hne : u.val≠v.val) : f u≠f v :=
@@ -59,10 +59,10 @@ theorem bflOuterRole_fibre_eq (s : LadderState) (hs : LadderGood s)
   rw [Finset.mem_filter,bflRootedCopies_mem_iff,bflOuter_live_mem_iff]
   have hY : bflVertex s f y=(f ⟨y,by omega⟩).val := by
     unfold bflVertex
-    rw [dif_pos (by omega : y<s.last+1)]
+    rw [dite_eq_left (by omega : y<s.last+1)]
   have hZ : bflVertex s f s.last=(f (Fin.last s.last)).val := by
     unfold bflVertex
-    rw [dif_pos (by omega : s.last<s.last+1)]
+    rw [dite_eq_left (by omega : s.last<s.last+1)]
     rfl
   constructor
   · rintro ⟨⟨hin,ha,hb,hed⟩,hkey⟩
@@ -73,16 +73,17 @@ theorem bflOuterRole_fibre_eq (s : LadderState) (hs : LadderGood s)
     · simpa [bflOuterRoleAnchors] using ha
     · simpa [bflOuterRoleAnchors] using hb
     · simpa [bflOuterRoleAnchors,bflOuterRoleKey,show j≠0 by omega,show j≠1 by omega] using congrArg Prod.fst hkey
-    · simpa [bflOuterRoleAnchors,show s.last≠0 by omega,show s.last≠1 by omega,show s.last≠y by omega]
-        using congrArg Prod.snd hkey
+    · simp [bflOuterRoleAnchors,show s.last≠0 by omega,show s.last≠1 by omega,show s.last≠y by omega]
+      exact congrArg Prod.snd hkey
   · rintro ⟨hin,hfix,hed⟩
     have hA := hfix 0 (by omega) (by simp [bflOuterRoots])
     have hB := hfix 1 (by omega) (by simp [bflOuterRoots])
     have hY' : f ⟨y,by omega⟩=u.1 := by
       simpa [bflOuterRoleAnchors,show y≠0 by omega,show y≠1 by omega] using hfix y (by omega) (by simp [bflOuterRoots])
     have hZ' : f (Fin.last s.last)=u.2 := by
-      simpa [bflOuterRoleAnchors,show s.last≠0 by omega,show s.last≠1 by omega,show s.last≠y by omega]
-        using hfix s.last (by omega) (by simp [bflOuterRoots])
+      have hh := hfix s.last (by omega) (by simp [bflOuterRoots])
+      simp [bflOuterRoleAnchors,show s.last≠0 by omega,show s.last≠1 by omega,show s.last≠y by omega] at hh
+      exact hh
     refine ⟨⟨hin,by simpa [bflOuterRoleAnchors] using hA,by simpa [bflOuterRoleAnchors] using hB,?_⟩,
       Prod.ext hY' hZ'⟩
     intro ed he
@@ -117,11 +118,11 @@ theorem bflOuterRole_weighted_sum (s : LadderState) (hs : LadderGood s)
       have hkey := (Finset.mem_filter.mp hf).2
       have fY : bflVertex s f y=u.1.val := by
         unfold bflVertex
-        rw [dif_pos (by have := (hs.2.1 _ hy).1; omega : y<s.last+1)]
+        rw [dite_eq_left (by have := (hs.2.1 _ hy).1; omega : y<s.last+1)]
         exact congrArg (fun v : Fin N => v.val) (congrArg Prod.fst hkey)
       have fZ : bflVertex s f s.last=u.2.val := by
         unfold bflVertex
-        rw [dif_pos (by omega : s.last<s.last+1)]
+        rw [dite_eq_left (by omega : s.last<s.last+1)]
         exact congrArg (fun v : Fin N => v.val) (congrArg Prod.snd hkey)
       dsimp [D,c]
       rw [fY,fZ]

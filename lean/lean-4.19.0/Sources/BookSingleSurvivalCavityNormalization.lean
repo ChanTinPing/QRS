@@ -47,7 +47,7 @@ theorem terminal_rate_calibration
     have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
     have hNN : ((n-2:ℕ):ℝ) ≤ (n:ℝ) := by exact_mod_cast Nat.sub_le n 2
     rw [mul_one_div]
-    exact (div_le_div_of_nonneg_right hNN (by positivity)).trans_eq (by field_simp; ring)
+    exact (div_le_div_of_nonneg_right hNN (by positivity)).trans_eq (by field_simp)
   let f : ℝ := (k.factorial:ℝ)
   have hM : (((n-2).choose k:ℕ):ℝ)*p^(2*k) ≤ ((1:ℝ)/2)^k/f := by
     have hh := mul_le_mul_of_nonneg_right (MarkedAverage.choose_real_upper (n-2) k)

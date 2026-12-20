@@ -44,6 +44,6 @@ theorem bflRole_terminal_side_quantitative {N : ℕ} (P U : LadderState)
       (P.last+1:ℝ)*(bflRootedCopies U hU.1 N a b g:ℝ)+
        (bflRootedCopies U hU.1 N a b g:ℝ)*|κ-q| := by ring
   rw [E]
-  simpa only [add_assoc] using add_le_add_right (add_le_add_right H'' _) _
+  simpa only [add_assoc] using add_le_add_left (add_le_add_left H'' _) _
 
 end JSP960.RemovalTerminalLaw

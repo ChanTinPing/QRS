@@ -64,7 +64,7 @@ theorem decoded_certificate_mass_with_fixed_numbering
     (G : LabelledPlane PhysicalShapeNode) (seed M : Finset Edge)
     (hMap : ∀ T, T ∈ G.shapeBan → ∃ a, (key a).val = T)
     (hBan : ∀ T : OfferType os, T.val ∈ G.shapeBan ↔ T ∈ Set.range key)
-    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (β : ℝ≥0∞) (w : ℝ → ℝ≥0∞) (hw : Measurable w)
     (hPos : (∫⁻ v,w v ∂μ) ≠ 0) (hFin : (∫⁻ v,w v ∂μ) < ⊤)
     (hStrict : ∀ x : OfferType os → ℝ, G.shapeClockOrder M (physicalTapeExtend os x) →

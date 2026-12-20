@@ -63,7 +63,7 @@ theorem bfl_escape_later_parent_ge (M : ℕ) (hM : 3≤M) (w : List LadderLetter
       (by simpa only [show a+1-2=a-1 by omega] using hnext) x v hE (by omega)
     omega
   induction v using Nat.strong_induction_on generalizing x with
-  | h v ih =>
+  | ind v ih =>
     by_cases H : v=a+2
     · subst v
       have hh := (bfl_escape_next_parents M hM w hB a ha he (by omega) hnext).2 (by omega)

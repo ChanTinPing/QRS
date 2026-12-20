@@ -89,7 +89,7 @@ theorem bflRole_fan_regular_proxies_tracked (M : ℕ) (hM : 3≤M)
   have hN := bflRole_fan_count_and_length M hM w p hW hmax hP hFan
   have hw := bflRole_fan_terminal_strip M hM w p hFan
   dsimp only at hw
-  rw [if_neg hMark] at hw
+  rw [ite_eq_right hMark] at hw
   cases p using List.reverseRecOn with
   | nil => simp at hP
   | append_singleton u c =>

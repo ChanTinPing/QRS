@@ -41,7 +41,7 @@ private theorem prefix_event_le_one {X : Type*} (Q : OutcomeLaw X) (f : X → Bo
   unfold prob
   rw [← Q.total]
   refine Finset.sum_le_sum fun a ha => ?_
-  have h : bit (f a) ≤ 1 := by cases hf : f a <;> simp [bit,hf]
+  have h : bit (f a) ≤ 1 := by cases hf : f a <;> simp [bit]
   simpa only [mul_one] using mul_le_mul_of_nonneg_left h (Q.weight_nonneg a ha)
 
 set_option maxHeartbeats 750000 in
@@ -55,7 +55,7 @@ theorem prefix_tree_bad_le_tracking_hit (T : Finset Offer) (base bad : ℕ → G
     by_cases hb : bad z.index z.graph
     · rw [trackingHit_now T ∅ _ _ 0 z hb]
       exact prefix_event_le_one _ _
-    · simpa only [traceVisits,hb,and_false,decide_false,prob,bit,Bool.false_eq_true,if_false,
+    · simpa only [traceVisits,hb,and_false,decide_false,prob,bit,Bool.false_eq_true,ite_false,
         mul_zero,Finset.sum_const_zero] using trackingHit_nonneg T ∅
           (fun v => ¬base v.index v.graph) (fun v => bad v.index v.graph) 0 z
   | succ h ih =>
@@ -73,7 +73,7 @@ theorem prefix_tree_bad_le_tracking_hit (T : Finset Offer) (base bad : ℕ → G
         (fun x => F x.1 x.2) ≤ _
       rw [compound_mean _ _ F,liveChoice_mean]
       by_cases hLive : (liveProposals T z.graph).Nonempty
-      · rw [if_pos hLive,trackingHit_go T ∅ _ _ h z hb (by simpa only [not_not] using ha)
+      · rw [ite_eq_left hLive,trackingHit_go T ∅ _ _ h z hb (by simpa only [not_not] using ha)
           (hChoices.symm ▸ hLive),hChoices]
         apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
         apply Finset.sum_le_sum
@@ -86,11 +86,11 @@ theorem prefix_tree_bad_le_tracking_hit (T : Finset Offer) (base bad : ℕ → G
           simp [F,traceGood,traceVisits,ha,hb,PrefixMixture.advance]
         rw [funext hh]
         exact hI
-      · rw [if_neg hLive,trackingHit_stop T ∅ _ _ (h+1) z hb (Or.inr (by rwa [hChoices]))]
+      · rw [ite_eq_right hLive,trackingHit_stop T ∅ _ _ (h+1) z hb (Or.inr (by rwa [hChoices]))]
         simp [F,mean,traceGood,bit]
     · have hz : ∀ w : PrefixTrace (h+1), ¬(traceGood base z.index z.graph w ∧
           traceVisits bad z.index z.graph w) := fun w hw => ha hw.1.1
-      simpa only [prob,hz,decide_false,bit,Bool.false_eq_true,if_false,mul_zero,Finset.sum_const_zero]
+      simpa only [prob,hz,decide_false,bit,Bool.false_eq_true,ite_false,mul_zero,Finset.sum_const_zero]
         using trackingHit_nonneg T ∅ (fun v => ¬base v.index v.graph)
           (fun v => bad v.index v.graph) (h+1) z
 

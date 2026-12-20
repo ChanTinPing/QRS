@@ -12,11 +12,11 @@ theorem bflRole_κ_from_normalized_Q (m₀ p Q D ε : ℝ)
   have hEq : 3*Q/(m₀*p)-D*p^2 =
       (3*p^2/m₀)*(Q/p^3-m₀*D/3) := by
     field_simp [hm.ne',hp.ne']
-    ring
+
   rw [hEq,abs_mul,abs_of_nonneg (by positivity : 0≤3*p^2/m₀)]
   refine (mul_le_mul_of_nonneg_left h (by positivity)).trans_eq ?_
   field_simp [hm.ne']
-  ring
+
 
 theorem bflRole_κ_correct_initial_rounding (N p Q m₀ ε : ℝ)
     (hN : 2≤N) (hm : 0<m₀) (hp : 0<p) (hε : 0≤ε)
@@ -28,7 +28,7 @@ theorem bflRole_κ_correct_initial_rounding (N p Q m₀ ε : ℝ)
   rw [abs_of_nonneg (by positivity : 0≤2*p^2)]
   have h2 := mul_nonneg hε (sq_nonneg p)
   have hN' : N≠0 := by linarith only [hN]
-  have hh : (ε+2/N)*N*p^2=ε*N*p^2+2*p^2 := by field_simp [hN']; ring
+  have hh : (ε+2/N)*N*p^2=ε*N*p^2+2*p^2 := by field_simp [hN']
   rw [hh]
   linarith only [h1,h2]
 

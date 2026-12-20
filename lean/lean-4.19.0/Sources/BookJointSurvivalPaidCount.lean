@@ -35,12 +35,12 @@ theorem BirthLog.cutBirths_card {m : ℕ} (L : BirthLog m) (marks : Finset Edge)
   refine Finset.card_le_card_of_injOn image ?_ ?_
   · intro i hi
     change i ∈ L.cutBirths marks at hi
-    simp only [image,dif_pos hi]
+    simp only [image,dite_eq_left hi]
     exact Classical.choose_spec (hB i hi)
   · intro i hi j hj hij
     change i ∈ L.cutBirths marks at hi
     change j ∈ L.cutBirths marks at hj
-    simp only [image,dif_pos hi,dif_pos hj] at hij
+    simp only [image,dite_eq_left hi,dite_eq_left hj] at hij
     have hPair : (i,Classical.choose (hB i hi)) = (j,Classical.choose (hB j hj)) :=
       L.birth_code_injective hij
     exact congrArg Prod.fst hPair

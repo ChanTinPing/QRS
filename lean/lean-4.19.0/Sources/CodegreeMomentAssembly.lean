@@ -197,10 +197,9 @@ private theorem fiber_membership {V : Type} [DecidableEq V] (U A S : Finset V) (
     (b : Book V) :
     (b ∈ overlapAt U A S k t ∧ (overlapCoordinates A S b).2 = (u,v,ell)) ↔
       b ∈ countedBookProfile U A S k t u v ell ∧ 0 < t+u+v+ell := by
-  rw [countedBookProfile_is_fiber]
-  simp only [overlapAt, Finset.mem_filter, overlapSize]
+  rw [countedBookProfile_is_fiber, overlapAt, Finset.mem_filter, Finset.mem_filter, overlapSize]
   rcases h : overlapCoordinates A S b with ⟨t',u',v',ell'⟩
-  simp only [Prod.fst, Prod.snd, Prod.mk.injEq] at *
+  simp only [Prod.mk.injEq] at *
   constructor
   · rintro ⟨⟨hb, ht, hp⟩, hu, hv, he⟩
     exact ⟨⟨hb, ht, hu, hv, he⟩, by simpa [ht, hu, hv, he] using hp⟩
@@ -245,7 +244,7 @@ theorem overlapAt_weight_sum {V : Type} [DecidableEq V] (U A S : Finset V)
       simp [hpos]
     have hCard : ((allSecondBooks U k).card : ℝ) = (U.card.choose 2 : ℝ) * ((U.card-2).choose k : ℝ) := by
       exact_mod_cast card_books U k
-    rw [hSet, countedOverlapWeight, if_pos hpos, ← hCard]
+    rw [hSet, countedOverlapWeight, ite_eq_left hpos, ← hCard]
     calc
       _ = ∑ b ∈ countedBookProfile U A S k t u v ell,
             q^(t*ell+u*v) / ((allSecondBooks U k).card : ℝ) := by
@@ -479,7 +478,7 @@ private theorem distinct_shared_edges_le {V : Type} [DecidableEq V] (U A S : Fin
   have hT' : (b.1 ∩ A).card = t := hT
   have hTE := Nat.mul_le_mul ht hEll
   unfold sharedEdges overlapCoordinates
-  simp only [Prod.fst, Prod.snd]
+  simp only []
   rw [hT']
   omega
 
@@ -541,7 +540,7 @@ theorem book_moments_from_relative_survival {W : Type*} {V : Type} [DecidableEq 
       rw [pow_rescale hp (distinct_shared_edges_le U b.1 b.2 hA hk ht c hc)]
       change mult * (p^(4*k) * p⁻¹^(sharedEdges b.1 b.2 c)) =
         mult*p^(4*k)*M*(p⁻¹^(sharedEdges b.1 b.2 c)/M)
-      field_simp [hM.ne']; ring
+      field_simp [hM.ne']
     have hSame : (∑ c ∈ sameAnchorAt U b.1 k, f c) ≤ mult*p^(2*k)*E := by
       have hh := sameAnchor_weight_bound U b.1 b.2 hAU hSU hAS hA hS (show 2 < U.card by omega)
         hp.le hLam
@@ -576,15 +575,15 @@ theorem book_moments_from_relative_survival {W : Type*} {V : Type} [DecidableEq 
         have hpQ : prob D (fun w => hit w b && hit w c) ≤ f c := h.overlap b hb c hc hz'
         apply hpQ.trans
         by_cases hs : c.1 = b.1
-        · rw [if_pos hs]
+        · rw [ite_eq_left hs]
           linarith
         · have hC := (mem_books.mp hc).1.2
           have hT : T ≤ 1 := other_anchor_bound b.1 hA c hC hs
           rcases Nat.eq_zero_or_pos T with he | he
-          · rw [if_pos (show T=0 ∧ 0<z from ⟨he,hz'⟩)]
+          · rw [ite_eq_left (show T=0 ∧ 0<z from ⟨he,hz'⟩)]
             linarith
           · have he' : T=1 := by omega
-            rw [if_pos (show T=1 ∧ 0<z from ⟨he',hz'⟩)]
+            rw [ite_eq_left (show T=1 ∧ 0<z from ⟨he',hz'⟩)]
             linarith
     calc
       _ ≤ ∑ c ∈ books,
@@ -755,6 +754,7 @@ theorem lower_threshold_of_relative_survival
     have hCal : ((U n).card : ℝ)*(p n)^2 ≤ lambda0 := by
       rw [hCard, hp.2.1]
       field_simp [hn'.ne']
+      exact le_rfl
     have hSplit := (book_moments_from_relative_survival (D n) (U n) (K n) (hit n)
       hp.1 hs hm.le ha hInv hk.1 hSize hSparse hCal hv).2
     rw [hf, he, hCard] at hSplit
@@ -818,13 +818,13 @@ theorem hitProb_le_gated_plus_bad {W B : Type*} (D : OutcomeLaw W) (books : Fins
   refine Finset.sum_le_sum fun w hw => ?_
   have h0 := D.weight_nonneg w hw
   cases hw' : good w
-  · simp only [gateHit, hw', Bool.not_false, Bool.false_and, bit, Bool.true_eq,
-      if_true, mul_one]
+  · simp only [hw', Bool.not_false, bit,
+      ite_true, mul_one]
     have hh : score books (gateHit good hit) w = 0 := by
       unfold score gateHit
       simp [hw', bit]
     rw [hh]
-    simp only [lt_self_iff_false, if_false, add_zero]
+    simp only [lt_self_iff_false, ite_false, add_zero]
     split
     · exact le_rfl
     · exact h0
@@ -843,7 +843,7 @@ theorem gated_hitProb_le {W B : Type*} (D : OutcomeLaw W) (books : Finset B)
   · have hh : score books (gateHit good hit) w = 0 := by
       simp [score, gateHit, hw', bit]
     rw [hh]
-    simp only [lt_self_iff_false, if_false]
+    simp only [lt_self_iff_false, ite_false]
     split
     · exact h0
     · exact le_rfl
@@ -886,7 +886,7 @@ theorem upper_threshold_of_relative_survival
     have hi := hitProb_le_gated_plus_bad (D n) (allSecondBooks (U n) (K n)) (good n) (hit n)
     have hf := first_mass_upper (D n) (U n) (K n) (gateHit (good n) (hit n)) hu
     rw [hCard, mass_eq_exact_bookMass K hp] at hf
-    exact hi.trans (add_le_add_left
+    exact hi.trans (add_le_add_right
       ((hitProb_le_first (D n) (allSecondBooks (U n) (K n)) (gateHit (good n) (hit n))).trans hf) _)
 
 end
@@ -970,8 +970,8 @@ theorem hitProb_eq_graph_threshold {W : Type*} {V : Type} [DecidableEq V]
     have hEq := (score_pos_iff_exists_book (allSecondBooks U k) (fun z => bookPresent (edge z)) w).trans
       (book_hit_iff_codegree_threshold U k (edge w))
     by_cases hp : 0 < score (allSecondBooks U k) (fun z => bookPresent (edge z)) w
-    · rw [if_pos hp, if_pos (hEq.mp hp)]
-    · rw [if_neg hp, if_neg (fun hh => hp (hEq.mpr hh))]
+    · rw [ite_eq_left hp, ite_eq_left (hEq.mp hp)]
+    · rw [ite_eq_right hp, ite_eq_right (fun hh => hp (hEq.mpr hh))]
 
 end
 

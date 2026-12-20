@@ -18,7 +18,7 @@ theorem physical_singleton_uniform
     {D r δ B P ε : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P) (hε : 2*r ≤ ε)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • physicalTransition g os.toFinset hw D)‖ ≤ P)
+      ‖NormedSpace.exp ((-s) • physicalTransition g os.toFinset hw D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D ≤ B)
     (hForce : ∀ e, |1-(((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D| ≤ δ)
     (hmin : ∀ e, 2 ≤ ((physicalCatalog g os.toFinset hw).offers e).card)
@@ -66,7 +66,7 @@ theorem eventually_banned_singleton_from_base_semigroup {a : ℝ} (ha : 0 < a) (
       x^a ≤ D → D ≤ x → 0 ≤ δ → δ ≤ x^(-a) → 0 ≤ J → J ≤ x^(a/4) →
       0 ≤ P → P ≤ x^(a/16) →
       (∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g full _hwF D)‖ ≤ P) →
+        ‖NormedSpace.exp ((-t) • physicalTransition g full _hwF D)‖ ≤ P) →
       (∀ e : CutEdge g, ((incidence (full \ sub.toFinset) e.1).card:ℝ) ≤ J) →
       (∀ e : CutEdge g, |((incidence full e.1).card:ℝ)-D| ≤ δ*D) →
       ∀ (Root : Type*) [Fintype Root] (L n : ℕ),

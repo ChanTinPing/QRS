@@ -33,7 +33,7 @@ theorem wheel_budget_relative {r Δ : ℕ} {τ c m D ξ Y U J : ℝ}
     change b^2*(3/m)^2+(3/m)*((2*b*ξ+b^2/D)/(1-ξ)) ≤ _
     have hh := mul_le_mul_of_nonneg_left hhalf (show 0 ≤ 3/m by positivity)
     calc
-      _ ≤ b^2*(3/m)^2+(3/m)*(4*b*ξ+2*b^2/D) := add_le_add_left hh _
+      _ ≤ b^2*(3/m)^2+(3/m)*(4*b*ξ+2*b^2/D) := add_le_add_right hh _
       _ = _ := by ring
   have hZ : 0 ≤ wheelLossCap r Δ := by unfold wheelLossCap; positivity
   have hF : 0 ≤ Y/q := div_nonneg hY hq.le
@@ -65,7 +65,7 @@ theorem wheel_budget_relative {r Δ : ℕ} {τ c m D ξ Y U J : ℝ}
       (τ/c)^2*(J*c/D*(U*c)*(3*b*(3/m))) := add_le_add hBias hVariance
     _ = (3/m)*(τ*U*(3*b^2/m + 4*b*ξ + 2*b^2/D) + 3*b*U*J*τ^2/D) := by
       field_simp [hc.ne',hD.ne',hm0.ne']
-      ring
+
 
 theorem wheel_half_shifted_power (b : ℕ) {m : ℝ} (hm : 3 < m)
     (hb : 6*(b:ℝ) ≤ m) : m^b/2 ≤ (m-3)^b := by
@@ -216,7 +216,7 @@ theorem wheel_tracking_relative_upper
         (τ/c)*wheelLossCap r (Δ i)/(mass i-3)^b =
             (τ/c)*(wheelLossCap r (Δ i)/(mass i-3)^b) := by ring
         _ ≤ (τ/c)*(normalizedWheelJump r*c/D i) := mul_le_mul_of_nonneg_left hs.2 hhθ
-        _ = τ*normalizedWheelJump r/D i := by field_simp [hc.ne']; ring
+        _ = τ*normalizedWheelJump r/D i := by field_simp [hc.ne']
         _ ≤ 1 := (div_le_one hD).mpr (hτd.trans hdd)
   have hState' (z : TrackingState) (hz : ¬stop z) (hi : z.index < n)
       (hscore : (1:ℝ)*normalizedMotif all wheelRequired mass b z < (1+η)*c) :
@@ -255,7 +255,7 @@ theorem wheel_tracking_relative_upper
       change normalizedMotif all wheelRequired mass b s ≤ c at hInit
       linarith
     have hh' := mul_le_mul_of_nonneg_left hh hhθ
-    have he : τ/c*(η*c) = τ*η := by field_simp [hc.ne']; ring
+    have he : τ/c*(η*c) = τ*η := by field_simp [hc.ne']
     rw [he] at hh'
     linarith
   exact add_le_add hs0 hSum

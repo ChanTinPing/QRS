@@ -89,7 +89,7 @@ theorem bfl_older_predecessor_span_marked (M : ℕ) (hM : 3≤M)
     have hword : w=[.one]++[.zero]++List.replicate (z-1) .zero := by
       rw [hw]
       conv_lhs => rw [hz']
-      simp [List.replicate_add,List.append_assoc]
+      simp [List.replicate_add]
     exact hB.1.1 ⟨[.one],List.replicate (z-1) .zero,by simp,hword⟩
   have hz' : z=r+(z-r) := by omega
   have hfan : containsLadderFan w M := by
@@ -101,7 +101,7 @@ theorem bfl_older_predecessor_span_marked (M : ℕ) (hM : 3≤M)
       p ++ .one :: List.replicate z .zero =
           p ++ .one :: List.replicate (r+(z-r)) .zero := by
         exact congrArg (fun k => p ++ .one :: List.replicate k .zero) hz'
-      _ = _ := by simp only [List.replicate_add,List.cons_append,List.append_assoc]
+      _ = _ := by simp only [List.replicate_add,List.cons_append]
   exact hB.2.1 hfan
 
 end JSP960.RemovalTerminalLaw

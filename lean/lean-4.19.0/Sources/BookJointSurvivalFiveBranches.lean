@@ -56,20 +56,20 @@ theorem five_branch_cover (h : H) (hg : (host h).Nodup) (hos : (os h).Nodup) :
       x ∈ initialBranch host os good F h ∨ x ∈ rawBranch host os good F D h := by
   classical
   have hUnit : ∀ᵐ x ∂offerClock (os h), ∀ i : OfferType (os h), x i < 1 := by
-    letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+    let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
     have hu : ∀ᵐ q : ℝ ∂clockMeasure,q ∈ Ioc (0:ℝ) 1 := by
       unfold clockMeasure
       exact ae_restrict_mem measurableSet_Ioc
     have hs : ∀ᵐ q : ℝ ∂clockMeasure,q < 1 := by
       filter_upwards [hu, (Ioo_ae_eq_Ioc (μ := clockMeasure) (a := (0:ℝ)) (b := 1))] with q hq he
-      exact (show q ∈ Ioo (0:ℝ) 1 from Eq.mp he.symm hq).2
+      exact (show q ∈ Ioo (0:ℝ) 1 from he.mpr hq).2
     unfold offerClock PriorityClockLaw.clockMeasure
     apply Filter.eventually_all.2
     intro i
     exact (Measure.tendsto_eval_ae_ae (i := i) (μ := fun _ : OfferType (os h) => clockMeasure)).eventually hs
   filter_upwards [hUnit] with x hx hS
   by_cases hGood : good h = true
-  · simp only [suffixQuery,hGood,if_true] at hS
+  · simp only [suffixQuery,hGood,ite_true] at hS
     obtain ⟨r,hr,hS⟩ := (orderedEvent_mem_iff (os h) _ x).mp hS
     have hF : F ⊆ (host h).toFinset := by
       intro e he

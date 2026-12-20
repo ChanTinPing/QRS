@@ -53,10 +53,10 @@ theorem combinedChecks_read_source {J V : Type*} {O : J → Type*}
       run_readdress _ _ _
     simp only [combinedChecks,run_bind,hre] at h
     cases hp : ((program j).run g).2
-    · simp only [hp,Bool.false_eq_true,if_false,Program.run,List.append_nil] at h
+    · simp only [hp,Bool.false_eq_true,ite_false,Program.run,List.append_nil] at h
       obtain ⟨o,ho,rfl⟩ := List.mem_map.mp h
       exact ⟨List.mem_cons_self,ho⟩
-    · simp only [hp,if_true,List.mem_append] at h
+    · simp only [hp,ite_true,List.mem_append] at h
       rcases h with h | h
       · obtain ⟨o,ho,rfl⟩ := List.mem_map.mp h
         exact ⟨List.mem_cons_self,ho⟩

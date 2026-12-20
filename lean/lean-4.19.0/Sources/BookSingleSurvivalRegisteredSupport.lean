@@ -143,7 +143,7 @@ theorem register_entered {rev : List (Event O)} (S : Snapshot A rev) (o : O)
   classical
   let T := A.kind o
   have hCard : (A.focus (A.nextCall o)).card = 2 := by
-    rw [A.childFocus,Finset.card_sdiff (Finset.singleton_subset_iff.mpr (A.pivotFace o)),faceEdges_card]
+    rw [A.childFocus,Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr (A.pivotFace o)),faceEdges_card]
     simp
   obtain ⟨a,ha,b,hb,hab⟩ := Finset.one_lt_card.mp (by omega : 1 < (A.focus (A.nextCall o)).card)
   have haOrd := S.active _ _ ha (Or.inr ⟨o,he,rfl⟩)
@@ -221,7 +221,7 @@ theorem selected_defect_scaffold {rev : List (Event O)} {o : O}
           if h : 0 < S.state.data.rank w then some (S.owners.birth w h).occ else none
         have hh := congrArg origin heq
         apply Option.some.inj
-        simpa only [origin,dif_pos (hz i),dif_pos (hz j)] using hh
+        simpa only [origin,dite_eq_left (hz i),dite_eq_left (hz j)] using hh
       _ = chosen j := hOcc j
   have hinj (i : Fin m) : Function.Injective (parent i) := by
     intro a b hh
@@ -274,11 +274,11 @@ theorem selected_defect_scaffold {rev : List (Event O)} {o : O}
   have hzy : G.z ≠ G.y := fun h => G.zNew (h.symm ▸ G.yOld)
   have hN : new.card = 3 := by
     have h₁ : edge G.z G.a ≠ edge G.z G.b := by
-      simp [edge_eq_iff,G.ab,G.za,G.zb]
+      simp [edge_eq_iff,G.ab,G.zb]
     have h₂ : edge G.z G.a ≠ edge G.z G.y := by
-      simp [edge_eq_iff,G.ya.symm,G.za,hzy]
+      simp [edge_eq_iff,G.ya.symm,hzy]
     have h₃ : edge G.z G.b ≠ edge G.z G.y := by
-      simp [edge_eq_iff,G.yb.symm,G.zb,hzy]
+      simp [edge_eq_iff,G.yb.symm,hzy]
     simp [new,h₁,h₂,h₃]
   refine ⟨z,parent,hzI,hzi,hc,?_ ,?_⟩
   · change old ∪ new ⊆ A.H

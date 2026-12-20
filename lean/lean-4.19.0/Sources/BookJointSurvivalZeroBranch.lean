@@ -30,7 +30,7 @@ theorem first_physical_conflict {xs : List (Action C O)} (h : ¬ PhysicalReadInj
   | append_singleton xs a ih =>
     by_cases hPre : PhysicalReadInjective P xs
     · unfold PhysicalReadInjective at h
-      push_neg at h
+      push Not at h
       obtain ⟨c,o,d,p,hc,hd,hSame,hNe⟩ := h
       rcases List.mem_append.mp hc with hc | hc <;> rcases List.mem_append.mp hd with hd | hd
       · exact (hNe (hPre c o d p hc hd hSame)).elim
@@ -61,8 +61,8 @@ theorem fresh_of_unique_reads
     rw [hZero] at hSub
     exact Finset.subset_empty.mp hSub
   have hAddr : Action.invoke c o ∉ a :=
-    fun hMem => (List.disjoint_left.mp (List.nodup_append.mp hNodup).2.2)
-      hMem List.mem_cons_self
+    fun hMem => (List.nodup_append.mp hNodup).2.2 _ hMem _
+      List.mem_cons_self rfl
   obtain ⟨d,p,hRead,hRead',hne,hK⟩ := old_invoke_forces_repeat_before P hHost h hc hCanon hSeed
     hEm (hEnabled c o (h.at_invoke P).1) hAddr hOld
   exact hne (hQuiet d p c o (List.mem_append_left _ hRead') (List.mem_append_left _ hRead) hK)

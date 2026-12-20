@@ -131,7 +131,7 @@ theorem weighted_balanced_pin_attachments {L H G : Type*}
     ext d
     simp only [U,Finset.mem_sdiff,Finset.mem_union,not_or]
     tauto
-  rw [hdiff,Finset.card_sdiff hD]
+  rw [hdiff,Finset.card_sdiff_of_subset hD]
   exact balanced_overlap_quotient_scale n p a hn hp hp' ha U.card E.card D.card _
     (Finset.card_pos.mpr hne) (Finset.card_le_card hD) (Finset.card_filter_le _ _) (hBal D hD) hScale
 

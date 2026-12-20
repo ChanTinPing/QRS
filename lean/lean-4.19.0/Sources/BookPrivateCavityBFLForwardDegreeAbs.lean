@@ -28,7 +28,7 @@ theorem signed_inducedTracking_exp_budget (m₀ δ a A : ℝ) (n : ℕ)
     have hp : 0 < m (i+1) := by dsimp [m]; linarith [hmn]
     dsimp [p]
     field_simp [hm₀.ne',hp.ne']
-    ring
+
   rw [hre]
   have h1 := mul_le_mul_of_nonneg_left (induced_reciprocal_right_sum m₀ n hm)
     (show 0 ≤ 12*θ*δ*A by positivity)
@@ -47,7 +47,7 @@ theorem signed_inducedTracking_exp_budget (m₀ δ a A : ℝ) (n : ℕ)
   change 27*θ^2*A*m₀*(∑ i ∈ Finset.range n, 1/(m (i+1))^2) ≤
     27*θ^2*A*m₀*((2/3)*(1/m n-1/m₀)) at h2
   have h1'' : 8*θ*A*(a/(32*A)) = θ*a/4 := by
-    field_simp [hA.ne']; ring
+    field_simp [hA.ne'] ; ring
   rw [h1''] at h1'
   nlinarith only [h1,h1',h2,h2']
 

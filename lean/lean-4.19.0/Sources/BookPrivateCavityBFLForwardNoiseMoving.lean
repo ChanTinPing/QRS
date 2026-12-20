@@ -32,14 +32,14 @@ theorem bflNoise_moving_density_power (M : ℕ) {N p ε γ : ℝ}
   have hζ : 0<ζ := by unfold ζ; positivity
   constructor
   · change A/ζ^2=_
-    have H : A/ζ^2=N^ε/(N*pc^2*(N^(-γ))^2) := by unfold A ζ; field_simp; ring
+    have H : A/ζ^2=N^ε/(N*pc^2*(N^(-γ))^2) := by unfold A ζ; field_simp
     rw [H,hpow,← Real.rpow_natCast (N^(-γ)),←Real.rpow_mul hN.le,
       ←Real.rpow_add hN,← Real.rpow_sub hN]
     norm_num only [Nat.cast_ofNat]
     congr 1
     ring
   · change A/ζ≤_
-    have H : A/ζ=N^ε/(N*pc*p*N^(-γ)) := by unfold A ζ; field_simp; ring
+    have H : A/ζ=N^ε/(N*pc*p*N^(-γ)) := by unfold A ζ; field_simp
     rw [H]
     have hcomp : N*pc^2*N^(-γ)≤N*pc*p*N^(-γ) := by
       rw [pow_two,←mul_assoc N pc pc]

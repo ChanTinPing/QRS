@@ -75,7 +75,7 @@ theorem eventually_physical_lower_input_from_enhanced {c u : ℝ} (hc : 0 < c)
     apply (Nat.le_floor_iff (show 0 ≤ 2*D by exact mul_nonneg (by norm_num) hm.hD.le)).mpr
     exact (div_le_iff₀ hm.hD).mp (hRow e)
   have hSem' : ∀ t ∈ Set.Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-t) • physicalTransition G os.toFinset hw D)‖ ≤ P := by
+      ‖NormedSpace.exp ((-t) • physicalTransition G os.toFinset hw D)‖ ≤ P := by
     intro t ht
     simpa only [hos] using hSem t ht
   exact local_book_input_of_physical_stability T G hGG v w tip hBook fuel dep n B hFuel hd hd0 hLab

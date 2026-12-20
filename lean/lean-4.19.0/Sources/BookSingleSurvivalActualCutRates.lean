@@ -21,8 +21,10 @@ theorem actual_cut_spread_loss_tendsto_zero {b : ℝ} (hb : 0 < b)
     tendsto_inv_atTop_zero.comp ((tendsto_rpow_atTop hb).comp tendsto_natCast_atTop_atTop)
   have hlogReal := (isLittleO_log_rpow_rpow_atTop (2:ℝ) hb).tendsto_div_nhds_zero
   have hlogSq : Tendsto (fun n : ℕ => (Real.log (n:ℝ))^2/(n:ℝ)^b) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (2:ℝ) = ((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] using
-      hlogReal.comp tendsto_natCast_atTop_atTop
+    have hCast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+    have hComp := hlogReal.comp hCast
+    simp only [Function.comp_def,show (2:ℝ) = ((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] at hComp
+    exact hComp
   have hU := (hInv.const_mul 2).add (hlogSq.const_mul ((17:ℝ)/2))
   simp only [mul_zero,add_zero] at hU
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hU ?_ ?_

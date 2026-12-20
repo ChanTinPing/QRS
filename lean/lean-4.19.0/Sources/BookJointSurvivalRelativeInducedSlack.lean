@@ -36,10 +36,10 @@ theorem slack_loss_relative_at {n steps r : ℕ} (hn : 0 < (n:ℝ))
       Real.exp (-((r:ℝ)*Real.log (2*(n:ℝ))/2)) := by
     rw [show -((r:ℝ)*Real.log (2*(n:ℝ))/2) =
         (r:ℝ)*(-Real.log (Real.sqrt (2*(n:ℝ)))) by rw [Real.log_sqrt (by positivity)]; ring,
-      Real.exp_nat_mul,Real.exp_neg,Real.exp_log hSQ]
+      Real.exp_natCast_mul,Real.exp_neg,Real.exp_log hSQ]
   have hInv : (n:ℝ)⁻¹ = Real.exp (-q) := by unfold q; rw [Real.exp_neg,Real.exp_log hn]
   have hCube : (n:ℝ)^3 = Real.exp (3*q) := by
-    rw [show (3:ℝ)=(3:ℕ) by norm_num,Real.exp_nat_mul]
+    rw [show (3:ℝ)=(3:ℕ) by norm_num,Real.exp_natCast_mul]
     unfold q
     rw [Real.exp_log hn]
   apply le_trans (mul_le_mul_of_nonneg_right hSteps (Real.exp_nonneg _))
@@ -112,7 +112,9 @@ theorem eventually_shared_induced_gate_relative {c u : ℝ} (hc : 0 < c) (hu : 0
     (g n) hb.startNodup (base n) (lowerCommonM₀ n) (δ n) ((Real.log (n:ℝ))^2)
     (by simpa only [Finset.card_range] using (show 1 ≤ n by omega)) hτ hm₀ hm hdel.1 hd2 hgδ hGood
   refine le_trans ?_ (slack_loss_relative_at hn0 hln hStep hrv)
-  simpa only [Finset.card_range] using h
+  simp only [Finset.card_range] at h
+  unfold sharedEnhancedGuard sharedInducedBad
+  exact h
 
 end
 end JSP960.BookJointSurvival.Timeline

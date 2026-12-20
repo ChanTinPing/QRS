@@ -39,31 +39,31 @@ theorem boundedNeighborSlots_exists {I : Type*} [Fintype I]
   have hQ : i.val < S.card := q.isLt
   change (if hb : i.val < S.card then
     some ((S.equivFin.symm ⟨i.val,hb⟩).val,(Sum.inr (S.equivFin.symm ⟨i.val,hb⟩).val : I ⊕ I)) else none) = _
-  rw [dif_pos hQ]
+  rw [dite_eq_left hQ]
   have hq : (⟨i.val,hQ⟩ : Fin S.card) = q := rfl
   rw [hq,Equiv.symm_apply_apply]
 
 theorem encode_adjacency_walk {I : Type*} [Fintype I]
     (adj : I → I → Prop) {B : ℕ} (bpos : 0 < B)
     (bound : ∀ a, (adjNeighborhood adj a).card ≤ B)
-    (x : I) (xs : List I) (hChain : (x::xs).Chain' adj) :
+    (x : I) (xs : List I) (hChain : (x::xs).IsChain adj) :
     ∃ labels : List (Fin B), labels.length = xs.length ∧
       rawWalk (boundedNeighborSlots adj bpos) (.inr x) labels = some xs := by
   induction xs generalizing x with
   | nil => exact ⟨[],rfl,rfl⟩
   | cons y ys ih =>
-    obtain ⟨hxy,hRest⟩ := List.chain'_cons.mp hChain
+    obtain ⟨hxy,hRest⟩ := List.isChain_cons_cons.mp hChain
     obtain ⟨i,hi⟩ := boundedNeighborSlots_exists adj bpos bound x y hxy
     obtain ⟨js,hj,hWalk⟩ := ih y hRest
     exact ⟨i::js,by simp [hj],by simp [rawWalk,hi,hWalk]⟩
 
 theorem raw_adjacency_walk_mass {I : Type*} [Fintype I]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (adj : I → I → Prop) {B : ℕ} (bpos : 0 < B)
     (bound : ∀ a, (adjNeighborhood adj a).card ≤ B)
     (d : ℕ) (hd : 0 < d) :
     PriorityClockLaw.clockMeasure μ {x : I → ℝ | ∃ ls : List I,
-      ls.length = d ∧ ls.Chain' adj ∧ ls.Pairwise (fun a b => x b < x a)} ≤
+      ls.length = d ∧ ls.IsChain adj ∧ ls.Pairwise (fun a b => x b < x a)} ≤
       (((Fintype.card I)*B^d : ℕ) : ℝ≥0∞) * (d.factorial : ℝ≥0∞)⁻¹ := by
   classical
   let E := Fintype.equivFin I

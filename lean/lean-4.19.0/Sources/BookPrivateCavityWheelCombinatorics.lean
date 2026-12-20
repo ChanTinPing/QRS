@@ -21,7 +21,7 @@ theorem rimNext_twice_ne {r : ℕ} (i : Fin (r+3)) : rimNext (rimNext i) ≠ i :
   have he := congrArg Fin.val h
   have hi := i.2
   by_cases hi1 : i.1+1 < r+3
-  · have hn : rimNext i = ⟨i.1+1,hi1⟩ := dif_pos hi1
+  · have hn : rimNext i = ⟨i.1+1,hi1⟩ := dite_eq_left hi1
     rw [hn] at he
     unfold rimNext at he
     split at he
@@ -31,7 +31,7 @@ theorem rimNext_twice_ne {r : ℕ} (i : Fin (r+3)) : rimNext (rimNext i) ≠ i :
       rename_i hs
       change ¬ i.1+1+1 < r+3 at hs
       omega
-  · have hn : rimNext i = ⟨0,by omega⟩ := dif_neg hi1
+  · have hn : rimNext i = ⟨0,by omega⟩ := dite_eq_right hi1
     rw [hn] at he
     change 1 = i.1 at he
     omega
@@ -138,7 +138,7 @@ theorem anchoredPath_card {Δ : ℕ}
         rw [Fintype.card_sigma]
         calc
           _ ≤ ∑ _w : {w // adj v w}, Δ^n := Finset.sum_le_sum (fun w _ => ih w.1)
-          _ = _ := by simp [nsmul_eq_mul]
+          _ = _ := by simp
       _ ≤ Δ^(n+1) := by
         rw [pow_succ']
         exact Nat.mul_le_mul_right _ (hDegree v)
@@ -271,7 +271,7 @@ theorem wheel_single_edge_load {u : ℕ} (g : Graph)
         intro p hp
         obtain ⟨hp,he⟩ := Finset.mem_filter.mp hp
         exact ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp hp).1).2,he⟩
-      _ = _ := by simp [nsmul_eq_mul]
+      _ = _ := by simp
   · rw [Finset.not_nonempty_iff_eq_empty.mp hNE,Finset.card_empty]
     exact Nat.zero_le _
 
@@ -292,7 +292,7 @@ theorem wheel_step_max_loss {u : ℕ} (g : Graph)
     _ ≤ ∑ e ∈ faceEdges offer, (A e).card := card_biUnion_upper _ _
     _ ≤ ∑ _e ∈ faceEdges offer, ((r+3)*Δ^(r+2)) :=
       Finset.sum_le_sum (fun e _ => wheel_single_edge_load g all e hDegree)
-    _ = _ := by simp [faceEdges_card, nsmul_eq_mul, Nat.mul_assoc]
+    _ = _ := by simp [faceEdges_card, Nat.mul_assoc]
 
 
 theorem physical_offer_on_three (u x y : ℕ) (hux : u ≠ x) (huy : u ≠ y) (hxy : x ≠ y) :
@@ -309,13 +309,13 @@ theorem physical_offer_on_three (u x y : ℕ) (hux : u ≠ x) (huy : u ≠ y) (h
           rw [edge_comm x y]
           ext z
           simp [faceEdges,Offer.edges,edge_of_le hux.le,edge_of_le huy.le,edge_of_le hyx.le,
-            Finset.insert_comm,Finset.pair_comm]
+            Finset.pair_comm]
           tauto⟩
       · exact ⟨⟨y,u,x,hyu,hux⟩,by ext z; simp [faceVerts]; tauto,by
           rw [edge_comm u y,edge_comm x y]
           ext z
           simp [faceEdges,Offer.edges,edge_of_le hux.le,edge_of_le hyu.le,edge_of_le hyx.le,
-            Finset.insert_comm,Finset.pair_comm]
+            Finset.pair_comm]
           tauto⟩
   · rcases lt_or_gt_of_ne huy with huy | hyu
     · have hxy := hxu.trans huy
@@ -328,8 +328,8 @@ theorem physical_offer_on_three (u x y : ℕ) (hux : u ≠ x) (huy : u ≠ y) (h
       · exact ⟨⟨x,y,u,hxy,hyu⟩,by ext z; simp [faceVerts]; tauto,by
           rw [edge_comm u x,edge_comm u y]
           ext z
-          simp [faceEdges,Offer.edges,edge_of_le hxu.le,edge_of_le hyu.le,edge_of_le hxy.le,
-            Finset.insert_comm,Finset.pair_comm]
+          simp [faceEdges,Offer.edges,edge_of_le hxu.le,edge_of_le hyu.le,edge_of_le hxy.le]
+
           tauto⟩
       · exact ⟨⟨y,x,u,hyx,hxu⟩,by ext z; simp [faceVerts]; tauto,by
           rw [edge_comm u x,edge_comm u y,edge_comm x y]
@@ -397,7 +397,7 @@ theorem wheel_degree_from_actual_codegree {u : ℕ} (g : Graph)
     (x : Fin N) : Fintype.card {y // wheelLink g u x y} ≤ Δ := by
   by_cases h : edge u x.1 ∈ g.toFinset
   · exact (wheelLinkDegree_le_edgeHits g os hpool hno x).trans (hHi _ h)
-  · letI : IsEmpty {y // wheelLink g u x y} := ⟨fun y => h y.2.1⟩
+  · let : IsEmpty {y // wheelLink g u x y} := ⟨fun y => h y.2.1⟩
     simp
 
 theorem wheel_actual_step_max_loss {u : ℕ} (g : Graph)

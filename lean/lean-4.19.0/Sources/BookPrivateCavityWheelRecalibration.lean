@@ -88,7 +88,7 @@ theorem physical_counts_from_live_guard (g : Graph) (os : Finset Offer)
     linarith [ (hb e).2 ]
   · rw [physical_offer_count_eq_edgeHits g os hw e]
     have he : 1-((edgeHitChoices os e.1).card:ℝ)/D =
-        -( ((edgeHitChoices os e.1).card:ℝ)-D)/D := by field_simp [hD.ne']
+        -( ((edgeHitChoices os e.1).card:ℝ)-D)/D := by field_simp [hD.ne']; ring
     rw [he,abs_div,abs_neg,abs_of_pos hD]
     exact (div_le_iff₀ hD).mpr (hCount _ e.2)
   · rw [physical_offer_count_eq_edgeHits g os hw e]

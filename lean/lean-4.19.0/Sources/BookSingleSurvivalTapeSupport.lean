@@ -64,7 +64,7 @@ theorem entry_or_root (c : Call Root g os L) (fuel : Nat) (t : V)
       rcases hb with rfl | ⟨hbelow,hsub⟩
       · exact Or.inl ((catalog_mem.mp ho).1)
       · rcases ih (nextCall o) (get o) hbelow with hs | ⟨q,hq,hqOrder⟩
-        · exact Or.inr ⟨o,hs.symm,(((List.singleton_sublist.mpr hbelow).cons₂
+        · exact Or.inr ⟨o,hs.symm,(((List.singleton_sublist.mpr hbelow).cons_cons
               (Event.enter o)).trans hsub).trans (List.sublist_append_right _ _)⟩
         · exact Or.inr ⟨q,hq,(hqOrder.trans ((List.sublist_cons_self _ _).trans hsub)).trans
               (List.sublist_append_right _ _)⟩

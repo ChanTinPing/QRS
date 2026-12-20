@@ -61,7 +61,7 @@ theorem exposedTuple_card {Δ : ℕ}
         rw [Fintype.card_sigma]
         calc
           _ ≤ ∑ _s : S, Δ := Finset.sum_le_sum (fun s _ => hDegree (p s))
-          _ = _ := by simp [nsmul_eq_mul]
+          _ = _ := by simp
       _ ≤ _ := by
         simpa [S,pow_succ,mul_assoc] using Nat.mul_le_mul_right Δ (ih preLay)
 
@@ -149,12 +149,12 @@ theorem walkTuple_card (n : ℕ) (v w : V) :
       have h : i = 0 := Fin.ext (by have hi := i.2; change i.1 = 0; omega)
       rw [h,y.2.1]
     by_cases h : v = w
-    · letI : Unique (WalkTuple adj 0 v w) :=
+    · let : Unique (WalkTuple adj 0 v w) :=
         ⟨⟨⟨fun _ => v,rfl, (fun i => Fin.elim0 i), h⟩⟩,fun a => Subtype.ext (funext (hu a))⟩
-      rw [closedWalkCone,if_pos h]
+      rw [closedWalkCone,ite_eq_left h]
       exact Fintype.card_unique
-    · letI : IsEmpty (WalkTuple adj 0 v w) := ⟨fun a => h ((hu a _).symm.trans a.2.2.2)⟩
-      rw [closedWalkCone,if_neg h]
+    · let : IsEmpty (WalkTuple adj 0 v w) := ⟨fun a => h ((hu a _).symm.trans a.2.2.2)⟩
+      rw [closedWalkCone,ite_eq_right h]
       exact Fintype.card_of_isEmpty
   | succ n ih =>
     rw [Fintype.card_congr (walkTupleSplit adj n v w),Fintype.card_sigma,closedWalkCone]
@@ -179,7 +179,7 @@ noncomputable def splitClosedWalk (r : ℕ) :
       change adj (w.2.1 i.castSucc) (w.2.1 ((rimNext i).castSucc))
       rw [hu]
       exact h
-    · have hu : rimNext i = 0 := dif_neg hi
+    · have hu : rimNext i = 0 := dite_eq_right hi
       have hl : i.succ = Fin.last (r+3) := Fin.ext (by
         have := i.2
         change i.1+1 = r+3
@@ -201,7 +201,7 @@ noncomputable def splitClosedWalk (r : ℕ) :
       · have hu : (rimNext i).castSucc = i.succ := Fin.ext (by simp [rimNext,hi])
         rw [← hu]
         simpa only [w,Fin.snoc_castSucc] using h
-      · have hu : rimNext i = 0 := dif_neg hi
+      · have hu : rimNext i = 0 := dite_eq_right hi
         have hl : i.succ = Fin.last (r+3) := Fin.ext (by
           have := i.2
           change i.1+1 = r+3

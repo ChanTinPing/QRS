@@ -203,7 +203,9 @@ theorem encode_actual_layout {v₀ n a b c : Nat}
   change Fin.addCases seed lab (Fin.cast hEqNat.symm iO) = old
   rcases iOld with i | i
   · simpa [iO,finSumFinEquiv,endpointTag,Fin.addCases] using hiOld
-  · simpa [iO,finSumFinEquiv,endpointTag,Fin.addCases,Fin.natAdd] using hiOld
+  · have hI : Fin.cast hEqNat.symm iO = Fin.natAdd v₀ i := Fin.ext rfl
+    rw [hI, Fin.addCases_right]
+    exact hiOld
 
 end
 end JSP960.BookSingleSurvival.EncodedBudget

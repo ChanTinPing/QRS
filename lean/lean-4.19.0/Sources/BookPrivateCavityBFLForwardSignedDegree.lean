@@ -39,7 +39,7 @@ theorem signed_inducedTracking_hit_bound (T : Finset Offer) (F : Finset Edge)
     intro i
     by_cases hi : i<n
     · have hp := hpos (i+1) hi
-      simp only [q,hi,if_true]
+      simp only [q,hi,ite_true]
       positivity
     · simp [q,hi]
   have hqsum : (∑ i ∈ Finset.range n, q i) =
@@ -135,7 +135,7 @@ theorem signed_inducedTracking_hit_bound (T : Finset Offer) (F : Finset Edge)
   apply (mul_le_mul_of_nonneg_left hmgf (Real.exp_nonneg _)).trans
   rw [← Real.exp_add]
   apply Real.exp_le_exp.mpr
-  simp only [q,hi,if_true]
+  simp only [q,hi,ite_true]
   have hψ := trackedPsi_le_square (-σ*θ/p') hscaled
   have hs1 := mul_le_mul_of_nonneg_left hmean hθ
   have hs2 := (mul_le_mul_of_nonneg_right hψ hd0).trans

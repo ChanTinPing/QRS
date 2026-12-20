@@ -125,7 +125,7 @@ theorem BirthLog.visibleChainLink_iff {m : ℕ} (L : BirthLog m) (marks : Finset
       (∃ g, (F.mapNodes L.visibleShapeNode).visibleLink e g) ↔ L.resourceParent e ≠ none := by
     simp only [L.visibleLink_iff marks F hT]
     change (∃ g, e ∈ R ∧ L.resourceParent e = some g) ↔ _
-    cases hh : L.resourceParent e <;> simp [hh,he]
+    cases L.resourceParent e <;> simp [he]
   rw [LabelledPlane.visibleChainLink,L.visibleResources_eq marks F hT,L.visibleSuccessors_eq marks F hT,
     L.visibleLink_iff marks F hT,ResourceForest.step]
   change (e ∈ R ∧ f ∈ R ∧ (f ∈ R ∧ L.resourceParent f = some e) ∧ _) ↔

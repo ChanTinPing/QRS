@@ -177,7 +177,7 @@ private theorem beforeProtected_eq (target : List Edge) (clock : Offer → ℝ)
       (beforeClock clock ordinary (clock t)) := by
     apply (List.perm_ext_iff_of_nodup (hp.filter _) (hno.filter _)).mpr
     intro u
-    simp only [beforeClock, List.mem_filter, Bool.not_eq_true', decide_eq_true_eq, hord]
+    simp only [List.mem_filter, Bool.not_eq_true', decide_eq_true_eq, hord]
     constructor
     · rintro ⟨hu, hut⟩
       have hc := (horder u).mp (h.symm ▸ List.mem_append_left _ hu)
@@ -284,7 +284,7 @@ theorem safe_clock_product_lower {J : Type*} [Fintype J] (μ : Measure ℝ) [IsP
   calc
     (μ (Ioi s)) ^ Fintype.card J = ∏ _ : J, μ (Ioi s) := by simp
     _ ≤ _ := ?_
-  exact Finset.prod_le_prod' fun j _ => measure_mono fun _ ha => Or.inl ha
+  exact Finset.prod_le_prod fun j _ => measure_mono fun _ ha => Or.inl ha
 
 
 /-- Actual chronological scan of the offers whose clocks have opened. -/
@@ -307,7 +307,7 @@ theorem openedOrder_sorted {roster : List Offer} (hr : roster.Nodup)
   have hle : (openedOrder roster clock s).Pairwise (fun u v => clock u ≤ clock v) := by
     unfold openedOrder
     simpa only [decide_eq_true_eq] using
-      (List.sorted_mergeSort (le := fun u v => decide (clock u ≤ clock v))
+      (List.pairwise_mergeSort (le := fun u v => decide (clock u ≤ clock v))
         (fun a b c hab hbc => decide_eq_true (le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc)))
         (fun a b => by simp [le_total]) (roster.filter fun u => decide (clock u ≤ s)))
   have hn := openedOrder_nodup hr clock s
@@ -354,7 +354,7 @@ theorem early_seed_probability_given_fixed_ordinary
     apply List.filter_congr
     intro t ht
     rw [hfix x _ ((hord _).mp ht).2.2]
-  apply propext
+
   change (∀ e ∈ target, e ∈ (scan g (openedOrder roster (assemble x) s)).1) ↔
       ∀ j, x j ∈ safeClockSet g fixed ordinary s (label j)
   rw [target_survives_iff_safe_clocks target g hg hinit (assemble x) roster _ ordinary
@@ -381,7 +381,7 @@ theorem assembleProtected_label {J : Type*} (fixed : Offer → ℝ)
   classical
   unfold assembleProtected
   have h : ∃ i, label i = label j := ⟨j, rfl⟩
-  rw [dif_pos h, (hl h.choose_spec)]
+  rw [dite_eq_left h, (hl h.choose_spec)]
 
 theorem assembleProtected_ordinary {J : Type*} (fixed : Offer → ℝ)
     (label : J → Offer) (x : J → ℝ) (t : Offer) (ht : ¬ ∃ j, label j = t) :
@@ -393,7 +393,7 @@ theorem assembleProtected_ordinary {J : Type*} (fixed : Offer → ℝ)
     any finite ordinary roster with distinct clocks can be held fixed.
     This avoids taking ratios of zero-mass continuous history points. -/
 theorem ae_assembleProtected_no_ties {J : Type*} [Fintype J]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (roster : List Offer) (target : List Edge) (fixed : Offer → ℝ)
     (label : J → Offer) (hl : Function.Injective label)
     (hprot : ∀ t, (t ∈ roster ∧ touches target t = true) ↔ ∃ j, label j = t)
@@ -433,7 +433,7 @@ theorem ae_assembleProtected_no_ties {J : Type*} [Fintype J]
     roster. This is a finite likelihood identity for the true early graph,
     not an independence assertion about the target edges. -/
 theorem early_seed_atomless_likelihood {J : Type*} [Fintype J]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (target : List Edge) (g : Graph) (hg : g.Nodup) (hinit : ∀ e ∈ target, e ∈ g)
     (roster : List Offer) (hr : roster.Nodup) (fixed : Offer → ℝ)
     (s : ℝ) (label : J → Offer) (hl : Function.Injective label)
@@ -447,7 +447,7 @@ theorem early_seed_atomless_likelihood {J : Type*} [Fintype J]
   have hnodup := hr.filter (fun t => !touches target t)
   have hi : Set.InjOn fixed {t | t ∈ roster.filter (fun t => !touches target t)} := by
     intro t ht u hu he
-    simp only [Set.mem_setOf_eq, List.mem_filter, Bool.not_eq_true'] at ht hu
+    simp only [Set.mem_ofPred_eq, List.mem_filter, Bool.not_eq_true'] at ht hu
     exact hfixed ht hu he
   apply early_seed_probability_given_fixed_ordinary μ target g hg hinit roster hr _
     (openedOrder_nodup hnodup _ _) fixed s label (assembleProtected fixed label) hprot
@@ -457,7 +457,7 @@ theorem early_seed_atomless_likelihood {J : Type*} [Fintype J]
       have he := ((hprot t).mpr h).2
       simp [ht] at he
   · intro t
-    simp [mem_openedOrder, and_assoc, and_left_comm, and_comm]
+    simp [mem_openedOrder, and_left_comm, and_comm]
   · exact openedOrder_sorted hnodup fixed hi s
   · exact ae_assembleProtected_no_ties μ roster target fixed label hl hprot hfixed
 
@@ -469,7 +469,7 @@ theorem protected_log_product_sandwich {J : Type*} [Fintype J] (q : J → ℝ)
     -(∑ j, q j) - 2 * (∑ j, q j ^ 2) ≤ Real.log (∏ j, (1 - q j)) ∧
     Real.log (∏ j, (1 - q j)) ≤ -(∑ j, q j) := by
   have hp (j : J) : 0 < 1 - q j := by linarith [hq1 j]
-  rw [Real.log_prod _ _ (fun j _ => (hp j).ne')]
+  rw [Real.log_prod (fun j _ => (hp j).ne')]
   constructor
   · have hl (j : J) : -q j - 2 * q j ^ 2 ≤ Real.log (1 - q j) := by
       apply le_trans _ (Real.one_sub_inv_le_log_of_pos (hp j))
@@ -528,7 +528,7 @@ theorem openedOrder_prefix {roster : List Offer} (hr : roster.Nodup) (clock : Of
   have hm : (openedOrder roster clock t).Perm (early ++ late) := by
     apply (List.perm_ext_iff_of_nodup (openedOrder_nodup hr _ _)
       (List.nodup_append.mpr ⟨openedOrder_nodup hr _ _,
-        (openedOrder_nodup hr clock t).filter _, hd⟩)).mpr
+        (openedOrder_nodup hr clock t).filter _, fun a ha b hb hab => hd ha (hab ▸ hb)⟩)).mpr
     intro u
     rw [List.mem_append, he, hl, mem_openedOrder]
     constructor
@@ -679,7 +679,7 @@ theorem target_at_ordinary_stop_iff (target : List Edge) (g : Graph) (hg : g.Nod
       simp [protectedSafe, hu, ho]
     · intro _
       simp only [List.filter_nil, scan, List.length_nil, List.nil_append,
-        acceptedIndexedGraph, if_pos ho, List.take_succ_cons, List.take_zero, replay]
+        acceptedIndexedGraph, ite_eq_left ho, List.take_succ_cons, List.take_zero, replay]
       intro e he
       apply remove_preserves_untouched (hi e he)
       intro hut
@@ -695,7 +695,7 @@ theorem target_at_ordinary_stop_iff (target : List Edge) (g : Graph) (hg : g.Nod
         · intro hkeep
           have hk := hkeep e he
           simp only [List.filter_cons, ht, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-            List.cons_append, acceptedIndexedGraph, scan, if_pos h, List.take_succ_cons, replay] at hk
+            List.cons_append, acceptedIndexedGraph, scan, ite_eq_left h, List.take_succ_cons, replay] at hk
           exact False.elim (not_mem_remove_of_touched hg hte (replay_mem_mono _ _ hk))
         · simp [protectedSafe, ht, h]
       · simpa [ht, h, protectedSafe, acceptedIndexedGraph, scan, List.filter_cons] using ih g hg hi hl
@@ -796,7 +796,7 @@ theorem seeds_acceptedIndex_at_ordinary_cut
     ordinary acceptance may depend on all fixed ordinary clock values,
     and no concentration-based stopping-time substitution is needed. -/
 theorem acceptedIndex_seed_atomless_likelihood {J : Type*} [Fintype J]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (target : List Edge) (g : Graph) (hg : g.Nodup) (hinit : ∀ e ∈ target, e ∈ g)
     (roster : List Offer) (hr : roster.Nodup) (fixed : Offer → ℝ)
     (label : J → Offer) (hl : Function.Injective label)
@@ -833,7 +833,7 @@ theorem acceptedIndex_seed_atomless_likelihood {J : Type*} [Fintype J]
   have hnodup := hr.filter (fun t => !touches target t)
   have hi : Set.InjOn fixed {t | t ∈ roster.filter (fun t => !touches target t)} := by
     intro t ht v hv he
-    simp only [Set.mem_setOf_eq, List.mem_filter, Bool.not_eq_true'] at ht hv
+    simp only [Set.mem_ofPred_eq, List.mem_filter, Bool.not_eq_true'] at ht hv
     exact hfixed ht hv he
   have hso : ordinary.Pairwise (fun t v => a t < a v) :=
     (openedOrder_sorted hnodup fixed hi (fixed u)).imp_of_mem fun ht hv h => by
@@ -842,7 +842,7 @@ theorem acceptedIndex_seed_atomless_likelihood {J : Type*} [Fintype J]
     apply List.filter_congr
     intro t ht
     rw [hfx _ ((hord _).mp ht).2.2]
-  apply propext
+
   exact seeds_acceptedIndex_at_ordinary_cut target g hg hinit roster hr a hx
     (fixed u) final huf u hur hu (hfx u hu) ordinary (openedOrder_nodup hnodup _ _) hso hord k
     (hb.symm ▸ hk) (hb.symm ▸ hlive)
@@ -863,7 +863,7 @@ theorem protectedSafe_scan_eq (target : List Edge) (g : Graph) (order : List Off
     · by_cases he : Eligible g t
       · have hh : protectedSafe target (removeOffer g t) ts := by
           simpa [protectedSafe, ht, he] using h
-        simp [List.filter_cons, ht, scan, he, ih _ hh]
+        simp [ht, scan, he, ih _ hh]
       · have hh : protectedSafe target g ts := by simpa [protectedSafe, ht, he] using h
         simpa [List.filter_cons, ht, scan, he] using ih g hh
 
@@ -888,7 +888,7 @@ theorem ordinary_reaches_of_true_survival (target : List Edge) (g : Graph)
       · by_cases ht : touches target t = true
         · obtain ⟨e, het, heF⟩ := touches_iff.mp ht
           have hh := hs e heF
-          simp only [acceptedIndexedGraph, scan, if_pos he, List.take_succ_cons, replay] at hh
+          simp only [acceptedIndexedGraph, scan, ite_eq_left he, List.take_succ_cons, replay] at hh
           exact False.elim (not_mem_remove_of_touched hg het (replay_mem_mono _ _ hh))
         · have hreach' : k ≤ (scan (removeOffer g t) ts).2.length := by
             simpa [scan, he] using hreach

@@ -73,11 +73,12 @@ theorem real_choice_interval_product (w : List LadderLetter) (d c dL cL dU cU ε
     have hP₁ := hP hd hc w
     have h₁ := mul_le_mul hl ih.1 (mul_nonneg (pow_nonneg (sub_nonneg.mpr hε1) _) hP₁) hL0
     have h₂ := mul_le_mul hu ih.2 (hP hUd0 hUc0 w) (mul_nonneg (by linarith) hN)
+    simp only [List.length_cons,List.map_cons,List.prod_cons,pow_succ]
     constructor
-    · convert h₁ using 1; simp only [List.length_cons,List.map_cons,List.prod_cons,pow_succ]
-      ring
-    · convert h₂ using 1; simp only [List.length_cons,List.map_cons,List.prod_cons,pow_succ]
-      ring
+    · convert h₁ using 1; ring
+
+    · convert h₂ using 1; ring
+
 
 theorem side_core_scale_at_BFL_cutoff (M : ℕ) (hM : 3 ≤ M) {N p : ℝ}
     (hN : 1 ≤ N) (hp : N^(- (1/2:ℝ)+1/(M:ℝ)) ≤ p) :

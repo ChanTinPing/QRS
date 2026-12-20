@@ -184,8 +184,8 @@ private theorem tracked_suffix (tr : List (Event O)) (hs : Supported A tr)
       have he : (revDone.reverse ++ .enter o :: todo).Nodup := hSplit ▸ hUnique
       have hn : .enter o ∉ revDone := by
         intro h
-        exact (List.disjoint_left.mp (List.nodup_append.mp he).2.2 (List.mem_reverse.mpr h))
-          List.mem_cons_self
+        exact (List.nodup_append.mp he).2.2 _ (List.mem_reverse.mpr h) _
+          List.mem_cons_self rfl
       rcases tracked_fresh_step A S o hAct hn hOrigin with h | h
       · obtain ⟨S',hOrigin'⟩ := h
         exact ih _ hAfter S' hOrigin'
@@ -233,7 +233,7 @@ theorem first_tracked_defect_or_no_repeat (tr : List (Event O))
     · exact Or.inr (Or.inr h)
   · apply Or.inr ∘ Or.inl
     simp only [HostAgreement, S, initialState] at hAg
-    push_neg at hAg
+    push Not at hAg
     obtain ⟨x,hx,y,hy,hxy,hnot⟩ := hAg
     have hback : edge x y ∈ seed → edge x y ∈ A.H := fun h => hSeed h
     exact ⟨x,hx,y,hy,hxy,by tauto, by tauto⟩

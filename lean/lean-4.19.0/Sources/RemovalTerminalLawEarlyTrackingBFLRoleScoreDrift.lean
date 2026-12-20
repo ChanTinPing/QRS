@@ -40,7 +40,7 @@ theorem bflRole_noise_barrier_ratio (N M : ℕ) (γ m₀ ω : ℝ) (i : ℕ) (t 
     (ω*bflNoiseZeta N M γ m₀ i*bflNoiseScale t N m₀ i)*r^(t.edges.card-1)
   rw [hP]
   field_simp [hr.ne']
-  ring
+
 
 theorem bflRole_noise_ratio_succ (N : ℕ) (m₀ : ℝ) (i k : ℕ)
     (h0 : 0<m₀) (hm : 0<m₀-3*(i:ℝ)) :

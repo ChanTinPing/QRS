@@ -116,7 +116,7 @@ theorem bflOuterRole_average_center {N : ℕ} (a b : Fin N) (g : Graph)
   rw [bflOuterRole_oriented_sum a b g hg c,hPC]
   have HD : 2*(∑ e∈E,c e)/(2*(E.card:ℝ))=(∑ e∈E,c e)/(E.card:ℝ) := by
     field_simp [hN'.ne']
-    ring
+
   rw [HD]
   exact finite_complement_mean_error g.toFinset E hsub hG c μ r hμ hrow
 

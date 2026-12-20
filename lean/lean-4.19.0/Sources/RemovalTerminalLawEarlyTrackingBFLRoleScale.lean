@@ -26,11 +26,11 @@ theorem bflRole_scale_curvature (k : ℕ) (q x B H O Q : ℝ)
   change |(q-q'-(k:ℝ)*x*q)*B+(q'-q)*H/Q+O/Q|≤_
   calc
     _ ≤ (|(q-q'-(k:ℝ)*x*q)*B|+|(q'-q)*H/Q|)+|O/Q| :=
-      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ _ := by
       rw [hEq]
       simp only [abs_mul,abs_neg,abs_of_nonneg hq,abs_of_nonneg h.1,abs_of_nonneg hB,
-        abs_div,abs_mul,abs_of_nonpos (sub_nonpos.mpr hq'),abs_of_nonneg hH,abs_of_pos hQ,
+        abs_div,abs_mul,abs_of_nonpos (sub_nonpos.mpr hq'),abs_of_nonneg hH,
         abs_div,abs_of_pos hQ,neg_sub]
       exact add_le_add (add_le_add
         (by simpa only [mul_assoc q _ _] using mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h.2 hq) hB)

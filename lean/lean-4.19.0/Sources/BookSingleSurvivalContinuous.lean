@@ -151,7 +151,7 @@ theorem encode_equals_plan (kind : O → K) (P : Program O V A) (s : Seen O K)
       exact ih (x (.inl o)) _ (exchange o (kind o) x) a
     | some p =>
       by_cases hp : p = o
-      · simpa only [encode, encodePlan, hh, hp, if_true] using ih (x (.inr (kind o))) s x a
+      · simpa only [encode, encodePlan, hh, hp, ite_true] using ih (x (.inr (kind o))) s x a
       · simp [encode, encodePlan, hh, hp]
 
 variable [Fintype O] [Fintype K]

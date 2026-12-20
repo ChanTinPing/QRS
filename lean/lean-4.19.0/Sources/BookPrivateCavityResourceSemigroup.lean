@@ -36,8 +36,12 @@ noncomputable def resourceOpEuclidean :
     ((R → ℝ) →L[ℝ] (R → ℝ)) →ₐ[ℝ] (EuclideanSpace ℝ R →L[ℝ] EuclideanSpace ℝ R) where
   toFun T := resourceEuclidean.toContinuousLinearMap.comp (T.comp resourceEuclidean.symm.toContinuousLinearMap)
   map_one' := by ext x i; simp [ContinuousLinearMap.comp_apply]
-  map_mul' T S := by ext x i; simp [ContinuousLinearMap.comp_apply,ContinuousLinearMap.mul_apply]
-  map_zero' := by ext x i; simp [ContinuousLinearMap.comp_apply]
+  map_mul' T S := by
+    ext x i
+    change (resourceEuclidean (T (S (resourceEuclidean.symm x)))) i =
+      (resourceEuclidean (T (resourceEuclidean.symm (resourceEuclidean (S (resourceEuclidean.symm x)))))) i
+    rw [resourceEuclidean.symm_apply_apply]
+  map_zero' := by ext x i; simp
   map_add' T S := by ext x i; simp [ContinuousLinearMap.comp_apply]
   commutes' r := by ext x i; simp [ContinuousLinearMap.comp_apply,Algebra.algebraMap_eq_smul_one]
 
@@ -46,8 +50,12 @@ theorem resourceOpEuclidean_continuous :
   change Continuous (fun T : (R → ℝ) →L[ℝ] (R → ℝ) =>
     resourceEuclidean.toContinuousLinearMap.comp
       (T.comp resourceEuclidean.symm.toContinuousLinearMap))
-  exact (ContinuousLinearMap.compL ℝ _ _ _ _).continuous.comp
-    ((ContinuousLinearMap.compL ℝ _ _ _).continuous.clm_apply continuous_const)
+  have hR : Continuous (fun T : (R → ℝ) →L[ℝ] (R → ℝ) =>
+      ContinuousLinearMap.compL ℝ (EuclideanSpace ℝ R) (R → ℝ) (R → ℝ) T
+        resourceEuclidean.symm.toContinuousLinearMap) :=
+    (ContinuousLinearMap.compL ℝ (EuclideanSpace ℝ R) (R → ℝ) (R → ℝ)).continuous.clm_apply continuous_const
+  exact (ContinuousLinearMap.compL ℝ _ _ _ _).continuous.comp hR
+
 
 theorem resourceOpEuclidean_norm_ge (T : (R → ℝ) →L[ℝ] (R → ℝ)) :
     ‖T‖ ≤ Real.sqrt (Fintype.card R) * ‖resourceOpEuclidean T‖ := by
@@ -69,23 +77,23 @@ theorem resourceOpEuclidean_norm_ge (T : (R → ℝ) →L[ℝ] (R → ℝ)) :
 section PSD
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-theorem dissipative_exp_norm (T : F →L[ℝ] F) (hT : ∀ x : F, (0:ℝ) ≤ inner x (T x))
-    {s : ℝ} (hs : 0 ≤ s) : ‖exp ℝ ((-s) • T)‖ ≤ 1 := by
+theorem dissipative_exp_norm (T : F →L[ℝ] F) (hT : ∀ x : F, (0:ℝ) ≤ inner ℝ x (T x))
+    {s : ℝ} (hs : 0 ≤ s) : ‖exp ((-s) • T)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro x
   rw [one_mul]
-  let u (t : ℝ) := (exp ℝ (t • (-T))) x
+  let u (t : ℝ) := (exp (t • (-T))) x
   have hu (t : ℝ) : HasDerivAt u (-(T (u t))) t := by
-    simpa only [u, ContinuousLinearMap.mul_apply, ContinuousLinearMap.neg_apply,
-      map_zero, add_zero] using
-      (hasDerivAt_exp_smul_const' (-T) t).clm_apply (hasDerivAt_const t x)
+    have hd := (hasDerivAt_exp_smul_const' (-T) t).clm_apply (hasDerivAt_const t x)
+    simp only [map_zero, add_zero] at hd
+    exact hd
   let J : F →L[ℝ] F →L[ℝ] ℝ := innerSL ℝ
-  have hder (t : ℝ) : HasDerivAt (fun t => ‖u t‖^2) (-2 * inner (u t) (T (u t))) t := by
+  have hder (t : ℝ) : HasDerivAt (fun t => ‖u t‖^2) (-2 * inner ℝ (u t) (T (u t))) t := by
     have hd := ((J.hasFDerivAt.comp_hasDerivAt t (hu t)).clm_apply (hu t))
     convert hd using 1
     · funext v
       exact (real_inner_self_eq_norm_sq _).symm
-    · change _ = inner (-(T (u t))) (u t) + inner (u t) (-(T (u t)))
+    · change _ = inner ℝ (-(T (u t))) (u t) + inner ℝ (u t) (-(T (u t)))
       rw [inner_neg_left,inner_neg_right,real_inner_comm (u t) (T (u t))]
       ring
   have hc : Antitone (fun t => ‖u t‖^2) := by
@@ -97,7 +105,7 @@ theorem dissipative_exp_norm (T : F →L[ℝ] F) (hT : ∀ x : F, (0:ℝ) ≤ in
       rw [(hder t).deriv]
       linarith [hT (u t)]
   have hh := hc hs
-  have h0 : u 0 = x := by simp [u, ContinuousLinearMap.one_apply]
+  have h0 : u 0 = x := by simp [u, one_apply_eq_self]
   dsimp only at hh
   rw [h0] at hh
   simpa [u,smul_neg,neg_smul] using
@@ -113,21 +121,21 @@ theorem resource_star_semigroup_bound {X : Type*} [NormedAddCommGroup X]
     (C : (R → ℝ) →L[ℝ] (R → ℝ))
     (U : X →L[ℝ] (R → ℝ)) (V : (R → ℝ) →L[ℝ] X)
     (W : X →L[ℝ] X) (hM : V.comp U = 1 + W) (hW : ‖W‖ ≤ 1)
-    (hPos : ∀ x : EuclideanSpace ℝ R, (0:ℝ) ≤ inner x (resourceOpEuclidean (U.comp V) x))
+    (hPos : ∀ x : EuclideanSpace ℝ R, (0:ℝ) ≤ inner ℝ x (resourceOpEuclidean (U.comp V) x))
     {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 ≤ δ)
     (hsmall : ‖resourceOpEuclidean C - resourceOpEuclidean (U.comp V)‖ ≤ δ) (k : ℕ) :
     let P := 1 + ‖U‖ * ‖V‖ * S
-    ∀ t ∈ Icc 0 S, ‖exp ℝ ((-t) • C)‖ ≤
+    ∀ t ∈ Icc 0 S, ‖exp ((-t) • C)‖ ≤
       (∑ j ∈ Finset.range k, (S * P * ‖C-U.comp V‖)^j * P) +
          Real.sqrt (Fintype.card R) * (S * δ)^k * Real.exp (S * δ) := by
   let P := 1 + ‖U‖ * ‖V‖ * S
   have hP : 0 ≤ P := by dsimp [P]; positivity
-  have hA : ∀ s ∈ Icc 0 S, ‖exp ℝ (s • (-(U.comp V)))‖ ≤ P := by
+  have hA : ∀ s ∈ Icc 0 S, ‖exp (s • (-(U.comp V)))‖ ≤ P := by
     intro s hs
     rw [smul_neg, ← neg_smul]
     refine (star_exp_norm_markov U V W hM hW hs.1).trans ?_
-    exact add_le_add_left (mul_le_mul_of_nonneg_left hs.2 (by positivity)) _
-  have hB : ∀ s ∈ Icc 0 S, ‖exp ℝ (s • resourceOpEuclidean (-(U.comp V)))‖ ≤ 1 := by
+    exact add_le_add_right (mul_le_mul_of_nonneg_left hs.2 (by positivity)) _
+  have hB : ∀ s ∈ Icc 0 S, ‖exp (s • resourceOpEuclidean (-(U.comp V)))‖ ≤ 1 := by
     intro s hs
     rw [map_neg, smul_neg, ← neg_smul]
     exact dissipative_exp_norm _ hPos hs.1

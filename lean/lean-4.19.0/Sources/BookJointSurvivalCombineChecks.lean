@@ -37,8 +37,8 @@ theorem combinedChecks_pass_iff {J V : Type*} {C : J → Type*}
   | nil => simp [combinedChecks,Program.run]
   | cons j js ih =>
     cases h : ((program j).run (fun c => get ⟨j,c⟩)).2 <;>
-      simp [combinedChecks,run_bind,run_readdress,Function.comp_def,h,ih,Program.run,
-        List.forall_mem_cons]
+      simp [combinedChecks,run_bind,run_readdress,Function.comp_def,h,ih,Program.run]
+
 
 theorem combinedChecks_measurable {X J : Type*} [MeasurableSpace X] {C : J → Type*}
     [Fintype J] [∀ j, Fintype (C j)]
@@ -64,7 +64,7 @@ theorem combinedChecks_measurable {X J : Type*} [MeasurableSpace X] {C : J → T
     funext x
     cases hp : (p x).2 <;>
       (simp only [p] at hp; simp [combinedChecks,run_bind,run_readdress,Function.comp_def,
-        hp,join,p,q,Program.run])
+        hp,join,q,Program.run])
 
 set_option maxHeartbeats 650000 in
 /-- Restriction of a product clock tape to an injected sublist is still
@@ -74,7 +74,7 @@ theorem clock_marginal_embedding {O I : Type*} [Fintype O] [Fintype I]
     MeasurePreserving (fun x : I → ℝ => (fun o => x (e o)))
       (PriorityClockLaw.clockMeasure μ) (PriorityClockLaw.clockMeasure μ) := by
   have hM : Measurable (fun (x : I → ℝ) (o : O) => x (e o)) :=
-    measurable_pi_lambda _ (fun o => measurable_pi_apply (e o))
+    Measurable.of_eval (fun o => measurable_pi_apply (e o))
   refine ⟨hM,?_⟩
   symm
   apply Measure.pi_eq
@@ -82,10 +82,10 @@ theorem clock_marginal_embedding {O I : Type*} [Fintype O] [Fintype I]
   rw [Measure.map_apply hM (MeasurableSet.univ_pi hS)]
   classical
   let A := {i : I // i ∈ Set.range e}
-  letI : Fintype A := Subtype.fintype _
+  let : Fintype A := Subtype.fintype _
   let e' : O ≃ A := Equiv.ofInjective (⇑e) e.injective
   let B := {i : I // i ∉ Set.range e}
-  letI : Fintype B := Subtype.fintype _
+  let : Fintype B := Subtype.fintype _
   let b := MeasurableEquiv.piEquivPiSubtypeProd
       (fun _ : I => ℝ) (fun i => i ∈ Set.range e)
   let c := MeasurableEquiv.piCongrLeft (fun _ : O => ℝ) e'.symm
@@ -104,7 +104,8 @@ theorem clock_marginal_embedding {O I : Type*} [Fintype O] [Fintype I]
       change (Equiv.piCongrLeft (fun _ : O => ℝ) e'.symm) (fun i => x i.val) o = x (e o)
       have h := Equiv.piCongrLeft_apply_apply (fun _ : O => ℝ) e'.symm
         (fun i => x i.val) (e' o)
-      simpa only [Equiv.symm_apply_apply,e',Equiv.ofInjective_apply,Subtype.coe_mk] using h
+      rw [Equiv.symm_apply_apply] at h
+      exact h
     rw [hh]
   rw [show Set.univ.pi S = OBox by rfl, hEq]
   calc
@@ -132,15 +133,15 @@ theorem private_checks_product {J K : Type*} [Fintype J] [Fintype K]
   have hA : MeasurableSet A := by
     change MeasurableSet {x : (Σ j, C j) → ℝ |
       ∀ j, ((program j).run (fun c => x ⟨j,c⟩)).2 = true}
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun j => (hM j).preimage
-      (measurable_pi_lambda (fun (x : (Σ j, C j) → ℝ) (c : C j) => x ⟨j,c⟩)
+      (Measurable.of_eval
         (fun c => measurable_pi_apply (⟨j,c⟩ : Σ j, C j)))
   have hE : {x : Tape (Σ j, C j) K ℝ |
       ((combinedChecks program checks).run (fun c => x (.inl c))).2 = true} =
       (fun (x : Tape (Σ j, C j) K ℝ) c => x (e c)) ⁻¹' A := by
     ext x
-    simp only [Set.mem_preimage,Set.mem_setOf_eq,A,combinedChecks_pass_iff]
+    simp only [Set.mem_preimage,Set.mem_ofPred_eq,A,combinedChecks_pass_iff]
     exact ⟨fun h j => h j (hAll j),fun h j _ => h j⟩
   rw [hE,(clock_marginal_embedding μ e).measure_preimage hA.nullMeasurableSet]
   exact block_probability_product μ C (fun j => {x | ((program j).run x).2 = true}) hM
@@ -171,8 +172,8 @@ theorem genuine_required_assays_le_product {J K : Type*} [Fintype J] [Fintype K]
   have hMeas : ∀ j, MeasurableFibers (fun (x : Tape (Σ j, C j) K ℝ) =>
       (program j).run (fun c => x (.inl ⟨j,c⟩))) := by
     intro j result
-    exact (hPrivateMeas j result).preimage (measurable_pi_lambda
-      (fun (x : Tape (Σ j, C j) K ℝ) c => x (.inl ⟨j,c⟩))
+    exact (hPrivateMeas j result).preimage (Measurable.of_eval
+
       (fun c => measurable_pi_apply (Sum.inl ⟨j,c⟩ : (Σ j, C j) ⊕ K)))
   have hP := (combinedChecks_measurable
       (fun (x : Tape (Σ j, C j) K ℝ) c => x (.inl c)) program checks hMeas).event

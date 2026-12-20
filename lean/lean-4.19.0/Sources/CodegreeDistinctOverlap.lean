@@ -37,7 +37,7 @@ def profileWeight (n k a : ℝ) (t u v ell : ℕ) : ℝ :=
 
 private theorem sum_tipWeight_le_exp {r : ℝ} (hr : 0 ≤ r) (m : ℕ) :
     (∑ ell ∈ Finset.range m, tipWeight r ell) ≤ Real.exp r := by
-  have hs : Summable (tipWeight r) := NormedSpace.expSeries_div_summable ℝ r
+  have hs : Summable (tipWeight r) := NormedSpace.expSeries_div_summable r
   rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
   exact hs.sum_le_tsum _ (fun i _ => by unfold tipWeight; positivity)
 
@@ -45,7 +45,7 @@ private theorem sum_positive_tipWeight_le {r : ℝ} (hr : 0 ≤ r) (m : ℕ) :
     (∑ ell ∈ Finset.range (m + 1), if 0 < ell then tipWeight r ell else 0)
       ≤ r * Real.exp r := by
   rw [Finset.sum_range_succ']
-  simp only [Nat.succ_pos, if_true, lt_self_iff_false, if_false, add_zero]
+  simp only [Nat.succ_pos, ite_true, lt_self_iff_false, ite_false, add_zero]
   calc
     _ ≤ ∑ ell ∈ Finset.range m, r * tipWeight r ell := by
       refine Finset.sum_le_sum (fun i _ => ?_)
@@ -126,7 +126,7 @@ theorem disjoint_anchor_weight_bound {n k a : ℝ} (hn : 1 ≤ n) (hk : 1 ≤ k)
         congr 1
         omega
       rw [hpow]
-      field_simp [hn'.ne']; ring
+      field_simp [hn'.ne']
 
 /-- Once one anchor is already shared, the full cross-role factor is at
 most 1/n, under the same small-range hypothesis as the common-tip sum. -/
@@ -143,13 +143,13 @@ theorem shared_anchor_weight_bound {n k a : ℝ}
     apply (div_le_iff₀ (pow_pos hn' _)).2
     calc
       k ≤ n := hKn
-      _ = 1 / n * n^2 := by field_simp [hn'.ne']; ring
+      _ = 1 / n * n^2 := by field_simp [hn'.ne']
   have hK3 : k^2 * (a * Real.sqrt n) / n^3 ≤ 1 / n := by
     apply (div_le_iff₀ (pow_pos hn' _)).2
     calc
       k^2 * (a * Real.sqrt n) ≤ n := hMul
       _ ≤ n^2 := by nlinarith
-      _ = 1 / n * n^3 := by field_simp [hn'.ne']; ring
+      _ = 1 / n * n^3 := by field_simp [hn'.ne']
   interval_cases u <;> interval_cases v
   · simp [anchorWeight]
   · simpa [anchorWeight] using hK2
@@ -304,8 +304,8 @@ theorem distinct_anchor_aggregate {n k a : ℝ}
   have hR := div_le_div_of_nonneg_right hAK hn'.le
   calc
     _ ≤ 9 * (a^4*k^4/n)*Real.exp 1 + 4 * (a^4*k^4/n)*Real.exp 1 :=
-      add_le_add_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hR (by norm_num))
-        (Real.exp_nonneg 1)) _
+      add_le_add le_rfl (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hR (by norm_num : 0 ≤ (4 : ℝ)))
+        (Real.exp_nonneg 1))
     _ = _ := by ring
 
 end
@@ -430,7 +430,7 @@ theorem choose_inclusion_ratio_bound {N k m : ℕ} (hk : k ≤ N) (hm : m ≤ k)
   have hBase : (0 : ℝ) < ((N+1-m : ℕ) : ℝ) := by
     exact_mod_cast (show 0 < N+1-m by omega)
   have hId : (N.choose k : ℝ) * (k.choose m : ℝ) =
-      (N.choose m : ℝ) * ((N-m).choose (k-m) : ℝ) := by exact_mod_cast Nat.choose_mul hk hm
+      (N.choose m : ℝ) * ((N-m).choose (k-m) : ℝ) := by exact_mod_cast Nat.choose_mul hm
   have hNEd : (N.descFactorial m : ℝ) =
       (m.factorial : ℝ) * (N.choose m : ℝ) := by
     exact_mod_cast Nat.descFactorial_eq_factorial_mul_choose N m
@@ -439,9 +439,9 @@ theorem choose_inclusion_ratio_bound {N k m : ℕ} (hk : k ≤ N) (hm : m ≤ k)
     exact_mod_cast Nat.descFactorial_eq_factorial_mul_choose k m
   have hRatio : ((N-m).choose (k-m) : ℝ) / (N.choose k : ℝ) =
       (k.descFactorial m : ℝ) / (N.descFactorial m : ℝ) := by
-    rw [hNEd, hKEd]
-    field_simp [hChooseN.ne', hChooseS.ne', hFact.ne']
-    linear_combination -(m.factorial : ℝ) * hId
+    rw [hNEd, hKEd, mul_div_mul_left _ _ hFact.ne']
+    apply (div_eq_div_iff hChooseN.ne' hChooseS.ne').2
+    linear_combination -hId
   rw [hRatio]
   have hLo : (((N+1-m : ℕ) : ℝ)^m) ≤ (N.descFactorial m : ℝ) :=
     by exact_mod_cast Nat.pow_sub_le_descFactorial N m
@@ -575,7 +575,7 @@ theorem distinct_anchor_binomial_aggregate {n k : ℕ} {q a : ℝ}
     unfold feasibleBinomialOverlap
     split
     · rename_i h
-      rw [profileOverlap, if_pos h.1]
+      rw [profileOverlap, ite_eq_left h.1]
       exact binomialProfile_le_majorant hn h.2.1 hu h.2.2 hq hqa
     · unfold profileOverlap
       split
@@ -759,8 +759,8 @@ theorem countedOverlapWeight_le_binomial {V : Type} [DecidableEq V] (U A S : Fin
   · by_cases hNonempty : (countedBookProfile U A S k t u v ell).Nonempty
     · obtain ⟨w, hw⟩ := hNonempty
       obtain ⟨ha, hb, hc, hd⟩ := countedBookProfile_feasible U A S hAS hA hS hw
-      rw [countedOverlapWeight, if_pos hOverlap, feasibleBinomialOverlap,
-          if_pos ⟨hOverlap, ha, hb⟩, binomialProfile]
+      rw [countedOverlapWeight, ite_eq_left hOverlap, feasibleBinomialOverlap,
+          ite_eq_left ⟨hOverlap, ha, hb⟩, binomialProfile]
       have h := countedBookProfile_card_le U A S hAU hSU hAS hA hS hc hd
       have hR : ((countedBookProfile U A S k t u v ell).card : ℝ) ≤
         (((2 : ℕ).choose t : ℝ) * (k.choose v : ℝ) *
@@ -772,7 +772,7 @@ theorem countedOverlapWeight_le_binomial {V : Type} [DecidableEq V] (U A S : Fin
     · have he : countedBookProfile U A S k t u v ell = ∅ :=
         Finset.not_nonempty_iff_eq_empty.mp hNonempty
       simp only [countedOverlapWeight, he, Finset.card_empty, Nat.cast_zero, zero_div,
-        zero_mul, if_pos hOverlap]
+        zero_mul, ite_eq_left hOverlap]
       unfold feasibleBinomialOverlap
       split
       · unfold binomialProfile

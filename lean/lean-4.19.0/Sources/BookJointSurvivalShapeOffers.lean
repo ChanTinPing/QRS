@@ -19,7 +19,7 @@ theorem shapeBirthOffer_eq (x : ℕ × Edge) (T : Offer)
   classical
   let a : ∃ Q : Offer, faceVerts Q = shapeBirthVerts x := ⟨T,h⟩
   unfold shapeBirthOffer
-  rw [dif_pos a]
+  rw [dite_eq_left a]
   exact offer_eq_of_verts_eq ((Classical.choose_spec a).trans h.symm)
 
 theorem BirthLog.shapeBorn_offer_eq {m : ℕ} (L : BirthLog m) (ty : Fin m → Offer)
@@ -70,7 +70,7 @@ theorem requestHostFocus_eq {Root : Type*} {g : Graph} {os : List Offer} {B : �
   ext e
   simp only [requestHostFocus,Finset.mem_filter,Finset.mem_univ,true_and,← h]
   change e.val ∈ physicalFocus a.focus ↔ e ∈ a.focus
-  simp [physicalFocus,List.mem_toFinset.mp e.property]
+  simp [physicalFocus]
 
 end Timeline
 end JSP960.BookJointSurvival

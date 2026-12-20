@@ -31,7 +31,7 @@ theorem bfl_twoescape_hinge_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
   by_cases hs : a+2∈C
   · let F := Finset.Ico a (a+1)
     have haF : a∈F := Finset.mem_Ico.mpr ⟨le_rfl,by omega⟩
-    have hcard : F.card=1 := by simp [F,Nat.card_Ico]
+    have hcard : F.card=1 := by simp [F]
     have hf : ∀ v∈F,2≤v ∧ v<t.last := by
       intro v hv
       have H := Finset.mem_Ico.mp hv
@@ -83,7 +83,7 @@ theorem bfl_twoescape_hinge_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
         apply H
         simpa using Finset.card_le_card HS
       rw [Finset.subset_iff] at hNot
-      push_neg at hNot
+      push Not at hNot
       obtain ⟨e,heF,hea⟩ := hNot
       obtain ⟨heF,heD⟩ := Finset.mem_inter.mp heF
       have he₀ : a+2≤e ∧ e<d := by
@@ -109,7 +109,7 @@ theorem bfl_twoescape_hinge_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
         rcases Finset.mem_insert.mp he with rfl|he
         · exact ⟨hEx,hxF,hd⟩
         · exact hVs ed he)
-      rw [Finset.card_insert_of_not_mem hnV,hV] at HG
+      rw [Finset.card_insert_of_notMem hnV,hV] at HG
       have H' := bflTwoEscape_defects_all w hc F
       omega
 

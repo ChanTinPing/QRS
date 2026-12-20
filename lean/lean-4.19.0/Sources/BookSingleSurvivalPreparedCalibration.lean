@@ -97,7 +97,7 @@ theorem offAt_root_empty (c : Call Root g os L) (h : rootSite c = true) :
     offAt X focus c = ∅ := by
   classical
   ext i
-  simp only [Finset.not_mem_empty,iff_false]
+  simp only [Finset.notMem_empty,iff_false]
   intro hi
   exact i.2.2.1 (((offAt_spec X focus c i).mp hi).symm ▸ (rootSite_spec _).mp h)
 
@@ -148,7 +148,7 @@ theorem siteCut_eq_maxCut (y : Triple X.lenStem X.lenLeft X.lenRight)
     ext j
     rw [childrenOf_spec,siblingSlots_spec,(offAt_spec X focus c o).mp ho]
   unfold siteCut maxCut
-  rw [dif_pos (childrenOf_nonempty X focus c hc)]
+  rw [dite_eq_left (childrenOf_nonempty X focus c hc)]
   exact Finset.sup'_congr _ he (fun _ _ => rfl)
 
 omit [Fintype Root] [DecidableEq Root] in
@@ -159,7 +159,7 @@ theorem siteCut_of_max (y : Triple X.lenStem X.lenLeft X.lenRight)
     siteCut X focus y c = slotTime y i := by
   classical
   unfold siteCut
-  rw [dif_pos (childrenOf_nonempty X focus c hc)]
+  rw [dite_eq_left (childrenOf_nonempty X focus c hc)]
   exact le_antisymm ((Finset.sup'_le_iff _ _).mpr hm) (Finset.le_sup' _ hi)
 
 def siteMass (fuel : Nat) (y : Triple X.lenStem X.lenLeft X.lenRight)
@@ -175,7 +175,7 @@ omit [DecidableEq Root] in
 theorem siteMass_le_one (fuel : Nat) (y : Triple X.lenStem X.lenLeft X.lenRight)
     (c : Call Root g os L) : siteMass X focus fuel y c ≤ 1 := by
   unfold siteMass
-  apply Finset.prod_le_one (fun _ _ => ENNReal.toReal_nonneg)
+  apply Finset.prod_le_one₀ (fun _ _ => ENNReal.toReal_nonneg)
   intro i _
   rw [← ENNReal.toReal_one]
   apply ENNReal.toReal_mono ENNReal.one_ne_top
@@ -267,7 +267,7 @@ theorem prepared_calibrated {D : ℝ} (hD : 0 ≤ D) (fuel : Nat) (hCap : fuel �
         (fun o => childFuel o.1.1 fuel) (maxCut X focus y))
   have hf : ∀ i, f₀ i ≤ 1 := fun _ => prob_le_one
   have hFT : (∏ i, f₀ i) ≠ ⊤ :=
-    ((Finset.prod_le_one (fun _ _ => zero_le _) (fun i _ => hf i)).trans_lt
+    ((Finset.prod_le_one (fun i _ => hf i)).trans_lt
       ENNReal.one_lt_top).ne
   have hU : ∀ i ∈ (Finset.univ : Finset (Ind X)), 0 ≤ slotTime y i := fun i _ => (hUnit i).1
   have hP : ∀ c ∈ sites X focus, siteMass X focus fuel y c ≤

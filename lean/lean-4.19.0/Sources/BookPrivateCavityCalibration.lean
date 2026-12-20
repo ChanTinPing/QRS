@@ -16,7 +16,7 @@ theorem tape_law_calibrated (C : Catalog (E := E) (T := T))
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • (C.toPrivateIncidence hi).transition D)‖ ≤ P)
+      ‖NormedSpace.exp ((-s) • (C.toPrivateIncidence hi).transition D)‖ ≤ P)
     (hCount : ∀ e, ((C.offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - ((C.offers e).card : ℝ)/D| ≤ δ)
     (hSmall : P * normalizedFinalTime D *

@@ -81,7 +81,7 @@ theorem bfl_oneescape_after_second (M : ℕ) (hM : 3≤M) (w : List LadderLetter
     (he : w[a-2]?=some .escape) (v : ℕ) (hv : a+2≤v) (hw : v≤w.length+1)
     (x : ℕ) (hx : olderLadderPred? w v=some x) : a≤x := by
   induction v using Nat.strong_induction_on generalizing x with
-  | h v ih =>
+  | ind v ih =>
     by_cases h₀ : v=a+2
     · subst v
       have H := (bfl_oneescape_successor_parents M hM w hB hcount a ha he).2 (by omega)
@@ -130,7 +130,7 @@ theorem bfl_oneescape_real_hinge (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
     have H := (hspan d (by omega) le_rfl).2
     rw [hp] at H
     simpa only [show a+1-3=a-2 by omega,he,show 3≤a+1 by omega,true_and,
-      if_true] using H
+      ite_true] using H
   · intro v hv hv'
     exact (bfl_marked_incoming M hM w t ht hB v (by omega) (by omega)).1 _ |>.mpr (Or.inl rfl)
   · intro v hv hv'
@@ -148,7 +148,7 @@ theorem oneescape_unique_index (w : List LadderLetter) (hcount : escapeCount w=1
   have contra (u v : ℕ) (huv : u<v) (hu : w[u]?=some .escape) (hv : w[v]?=some .escape) :
       False := by
     have L : LadderLetter.escape∈w.take v := List.mem_of_getElem? (i := u) (by
-      rwa [List.getElem?_take,if_pos huv])
+      rwa [List.getElem?_take,ite_eq_left huv])
     have R : LadderLetter.escape∈w.drop v := List.mem_of_getElem? (i := 0) (by
       simpa only [List.getElem?_drop,Nat.add_zero] using hv)
     have hsplit := escapeCount_append (w.take v) (w.drop v)

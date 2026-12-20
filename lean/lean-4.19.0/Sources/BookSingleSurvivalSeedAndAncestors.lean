@@ -153,9 +153,9 @@ theorem commonStem_spec {T : Type*} [DecidableEq T] (a b p : List T) :
       | cons z zs =>
         by_cases he : x = y
         · subst y
-          simp only [commonStem, if_true, List.cons_prefix_cons, ih]
+          simp only [commonStem, ite_true, List.cons_prefix_cons, ih]
           tauto
-        · simp only [commonStem, if_neg he, List.cons_prefix_cons, List.prefix_nil]
+        · simp only [commonStem, ite_eq_right he, List.cons_prefix_cons, List.prefix_nil]
           simp only [List.cons_ne_nil, false_iff]
           intro hh
           exact he (hh.1.1.symm.trans hh.2.1)

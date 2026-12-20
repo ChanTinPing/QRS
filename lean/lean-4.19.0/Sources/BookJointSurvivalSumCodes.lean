@@ -27,7 +27,7 @@ private theorem finite_exponential_series (K : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     (∑ b : Fin K,x^b.val/(b.val.factorial:ℝ)) ≤ Real.exp x := by
   rw [Fin.sum_univ_eq_sum_range (fun b : ℕ => x^b/(b.factorial:ℝ)),
     Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum_div]
-  exact (NormedSpace.expSeries_div_summable ℝ x).sum_le_tsum _
+  exact (NormedSpace.expSeries_div_summable x).sum_le_tsum _
     (fun _ _ => by positivity)
 
 private theorem sum_card_weighted {K : ℕ} (J : Fin K → Type*) [∀ k,Fintype (J k)]
@@ -117,7 +117,7 @@ theorem normal_code_sum_upper (n r a D : ℕ) {C p d eta : ℝ}
     unfold τ V W normalExtraFactor
     have hk : (Real.exp ((27:ℝ)^3*n*p^2*((4*a+24):ℕ)*jointTime d eta))^k =
         Real.exp ((27:ℝ)^3*n*p^2*↑((4*a+24)*k)*jointTime d eta) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -143,7 +143,15 @@ theorem normal_code_sum_upper (n r a D : ℕ) {C p d eta : ℝ}
     have hU : 0 ≤ U := by unfold U q; positivity
     calc
       _ = (Fintype.card (NumericShapeCode n r b.val k (2*a+12)) : ℝ)*U := by
-        simp [normalSize,normalPrice,k,q,U,jointTime,mul_div_assoc,mul_assoc]
+        have hWeight (z : NumericShapeCode n r b.val k (2*a+12)) :
+            (C*p^normalSize (n:=n) (r:=r) (a:=a) (D:=D) ⟨j,⟨b,z⟩⟩) *
+              normalPrice (n:=n) (r:=r) (a:=a) (D:=D) d eta ⟨j,⟨b,z⟩⟩ = U := by
+          dsimp only [normalSize,normalPrice,k,q,U,jointTime]
+          ring
+        calc
+          _ = ∑ _ : NumericShapeCode n r b.val k (2*a+12), U :=
+            Finset.sum_congr rfl (fun z _ => hWeight z)
+          _ = _ := by rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       _ ≤ _ * U := mul_le_mul_of_nonneg_right hCount hU
       _ = _ := by
         have hhτ : τ = f*p^2*(↑((4*a+24)*k)*jointTime d eta) := by unfold τ f; ring
@@ -193,7 +201,15 @@ theorem capped_code_sum_upper (n r a D : ℕ) {C p d eta : ℝ}
     have hU : 0 ≤ U := by unfold U; positivity
     calc
       _ = (Fintype.card (CappedShapeCode n r b.val j.val (q-j.val) (c*q)) : ℝ)*U := by
-        simp [cappedSize,cappedPrice,c,q,U,jointTime,mul_div_assoc,mul_assoc]
+        have hWeight (z : CappedShapeCode n r b.val j.val (q-j.val) (c*q)) :
+            (C*p^cappedSize (n:=n) (r:=r) (a:=a) (D:=D) (q:=q) ⟨j,⟨b,z⟩⟩) *
+              cappedPrice (n:=n) (r:=r) (a:=a) (D:=D) (q:=q) d eta ⟨j,⟨b,z⟩⟩ = U := by
+          dsimp only [cappedSize,cappedPrice,c,q,U,jointTime]
+          ring
+        calc
+          _ = ∑ _ : CappedShapeCode n r b.val j.val (q-j.val) (c*q), U :=
+            Finset.sum_congr rfl (fun z _ => hWeight z)
+          _ = _ := by rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       _ ≤ _ * U := mul_le_mul_of_nonneg_right hCount hU
       _ = _ := by
         have hhτ : τ = f*p^2*(↑(2*(c*q))*jointTime d eta) := by unfold τ f; ring
@@ -208,7 +224,7 @@ theorem capped_code_sum_upper (n r a D : ℕ) {C p d eta : ℝ}
       unfold V τ W capExtraFactor
       have hk : (Real.exp ((27:ℝ)^3*n*p^2*(2*(2*a+15):ℕ)*jointTime d eta))^q =
           Real.exp ((27:ℝ)^3*n*p^2*↑(2*(c*q))*jointTime d eta) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         unfold c
         push_cast

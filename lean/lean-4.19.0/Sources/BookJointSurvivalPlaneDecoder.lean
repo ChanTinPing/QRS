@@ -66,7 +66,7 @@ theorem shapeRead_entries {α N R V : Type*}
       exact h y p' rest' (List.mem_cons_of_mem _ (List.mem_append_right _ hy))
     have hX := h x p ((c.streams word).cat ((s.streams word).cat rest)) List.mem_cons_self
     simp only [LabelledPlane.shape,LabelledPlane.streams,ShapeStreams.cat_assoc,
-      shapeRead,hX,Option.bind_some]
+      shapeRead,hX]
     have hCC := hc (some x) ((s.streams word).cat rest) hC
     change shapeRead step c.shape (some (g x)) ((c.streams word).cat ((s.streams word).cat rest)) =
       some (c.mapNodes g,(s.streams word).cat rest) at hCC

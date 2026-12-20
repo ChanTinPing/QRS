@@ -75,7 +75,7 @@ theorem normalized_linear_row_loss (seed : Finset Edge) (offers : Finset Offer)
       |∑ f ∈ faceEdges t \ {e}, v f| ≤ 2*M := by
     have he := (Finset.mem_filter.mp ht).2
     have hCard : (faceEdges t \ {e}).card = 2 := by
-      rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr he),faceEdges_card]
+      rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr he),faceEdges_card]
       simp
     calc
       _ ≤ ∑ f ∈ faceEdges t \ {e}, |v f| := Finset.abs_sum_le_sum_abs ..

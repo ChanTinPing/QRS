@@ -45,7 +45,7 @@ theorem triangle_loss_one (T : Finset Offer) (g : Graph) (hnd : g.Nodup)
   let S := offerEdges u
   let H := seedHitChoices T S g
   have hsub : H ⊆ A := Finset.filter_subset _ _
-  rw [live_after_eq_nonhit T g hnd u, Finset.card_sdiff hsub,
+  rw [live_after_eq_nonhit T g hnd u, Finset.card_sdiff_of_subset hsub,
     Nat.cast_sub (Finset.card_le_card hsub)]
   have hL (e : Edge) :
       ((trackingWedges T g e).card:ℝ) = ∑ _t ∈ A.filter (fun t => e∈offerEdges t), (1:ℝ) := by
@@ -145,6 +145,7 @@ theorem actualTriangleCodegreeVariation_recenter (T : Finset Offer) (g : Graph)
     rw [Finset.sum_sub_distrib,h1,Finset.sum_const,nsmul_eq_mul]
     change 3*Q-m*(3*Q/m)=0
     field_simp [hmp.ne']
+    ring
   change (∑ e ∈ g.toFinset, (c e-Y)^2) =
     (∑ e ∈ g.toFinset, (c e-μ)^2) + m*(μ-Y)^2
   calc

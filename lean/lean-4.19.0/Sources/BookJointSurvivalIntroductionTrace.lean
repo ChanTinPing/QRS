@@ -54,9 +54,9 @@ theorem VisitTrace.first_legal {host : Finset Edge} {seen : Finset ℕ}
   | nil => exact .nil _
   | @cons seen V vs hF hP _ ih =>
     by_cases h : V.third ∈ seen
-    · rw [firstIntroductions,if_pos h,Finset.insert_eq_of_mem h] at *
+    · rw [firstIntroductions,ite_eq_left h,Finset.insert_eq_of_mem h] at *
       exact ih
-    · rw [firstIntroductions,if_neg h]
+    · rw [firstIntroductions,ite_eq_right h]
       exact .cons hF hP h ih
 
 def introductionLabels (vs : List PivotVisit) : List ℕ := vs.map PivotVisit.third
@@ -117,9 +117,9 @@ theorem IntroductionTrace.rank_of_get {host : Finset Edge} {seen : Finset ℕ}
   have hi : i.val < (introductionLabels vs).length := by simp [introductionLabels]
   have he : (introductionLabels vs)[i.val] = (vs.get i).third := by simp [introductionLabels]
   have hm := List.getElem_mem (l:=introductionLabels vs) hi
-  have hIdx := List.idxOf_getElem h.nodup_labels i.val hi
+  have hIdx := h.nodup_labels.idxOf_getElem i.val hi
   rw [he] at hm hIdx
-  rw [introductionRank,if_pos hm,hIdx]
+  rw [introductionRank,ite_eq_left hm,hIdx]
 
 theorem IntroductionTrace.rank_inj_positive {host : Finset Edge} {seen : Finset ℕ}
     {vs : List PivotVisit} (_h : IntroductionTrace host seen vs)
@@ -132,7 +132,7 @@ theorem IntroductionTrace.rank_inj_positive {host : Finset Edge} {seen : Finset 
   have hyM : y ∈ introductionLabels vs := by
     by_contra hN
     simp [introductionRank,hN] at hy
-  apply (List.idxOf_inj hxM hyM).mp
+  apply (List.idxOf_inj hxM).mp
   simpa [introductionRank,hxM,hyM] using heq
 
 /-- A physical trace gives an actual enrollment and its acyclic resource
@@ -165,7 +165,7 @@ def IntroductionTrace.toBirthLog {host seed : Finset Edge} {seen : Finset ℕ}
     rw [h.rank_of_get]
     rcases h.earlier_label i.val i.isLt b with hm | ⟨j,hj,hjlt,heq⟩
     · change (vs.get i).pivot b ∈ seen at hm
-      rw [introductionRank,if_neg (h.excluded _ hm)]
+      rw [introductionRank,ite_eq_right (h.excluded _ hm)]
       omega
     · change (vs.get ⟨j,hj⟩).third = (vs.get i).pivot b at heq
       rw [← heq,h.rank_of_get]

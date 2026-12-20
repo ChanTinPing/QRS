@@ -11,7 +11,7 @@ abbrev SimpleCycleTuple (adj : W → W → Prop) [DecidableRel adj] (r : ℕ) :=
     {f : CycleTuple adj r // Function.Injective f.1}
 
 theorem pattern_tree_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
-    (hSym : Symmetric adj) (hΔ : 1 ≤ Δ)
+    (hSym : Std.Symm adj) (hΔ : 1 ≤ Δ)
     (hD : ∀ w : W, Fintype.card {z // adj w z} ≤ Δ)
     (active : Finset W) (hAct : ∀ x y, adj x y → x ∈ active)
     (hl : ∀ i, p i ≠ p (rimNext i)) (hA : (patternGraph p hl).IsAcyclic) :
@@ -20,7 +20,7 @@ theorem pattern_tree_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
   let G := patternGraph p hl
   obtain ⟨z,w,hw,hv,he⟩ := patternWalk p hl
   have hCon : G.Connected := by
-    letI : Nonempty (PatternVertex p) := ⟨z⟩
+    let : Nonempty (PatternVertex p) := ⟨z⟩
     exact ⟨fun x y => ((w.takeUntil x (hv x)).reverse.append (w.takeUntil y (hv y))).reachable⟩
   have hsize := acyclic_support_size hA w hv (fun e hm => he e (mem_edgeFinset.mp hm))
   let a := patternVertex p 0
@@ -44,7 +44,7 @@ theorem pattern_tree_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
   exact Nat.mul_le_mul ha (Nat.pow_le_pow_right hΔ (by omega))
 
 theorem pattern_cycle_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
-    (hSym : Symmetric adj)
+    (hSym : Std.Symm adj)
     (hD : ∀ w : W, Fintype.card {z // adj w z} ≤ Δ)
     (hl : ∀ i, p i ≠ p (rimNext i)) (hA : ¬ (patternGraph p hl).IsAcyclic) :
     ∃ b : ℕ, b+3 ≤ Fintype.card (PatternVertex p) ∧
@@ -54,7 +54,7 @@ theorem pattern_cycle_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
   let G := patternGraph p hl
   obtain ⟨z,w,_,hv,_⟩ := patternWalk p hl
   have hCon : G.Connected := by
-    letI : Nonempty (PatternVertex p) := ⟨z⟩
+    let : Nonempty (PatternVertex p) := ⟨z⟩
     exact ⟨fun x y => ((w.takeUntil x (hv x)).reverse.append (w.takeUntil y (hv y))).reachable⟩
   obtain ⟨u,q,hq⟩ : ∃ (u : PatternVertex p) (q : G.Walk u u), q.IsCycle := by
     simpa [SimpleGraph.IsAcyclic,not_forall] using hA
@@ -89,7 +89,7 @@ theorem pattern_cycle_bound {r : ℕ} {p : Pattern r} {Δ : ℕ}
   exact Nat.mul_le_mul_right _ ha
 
 theorem pattern_degenerate_count {r : ℕ} {Δ : ℕ} {D C : ℝ}
-    (hSym : Symmetric adj) (hLoop : Irreflexive adj) (hΔpos : 1 ≤ Δ) (hDpos : 1 ≤ D)
+    (hSym : Std.Symm adj) (hLoop : Std.Irrefl adj) (hΔpos : 1 ≤ Δ) (hDpos : 1 ≤ D)
     (hΔ : (Δ:ℝ) ≤ 2*D)
     (hDegree : ∀ w : W, Fintype.card {z // adj w z} ≤ Δ)
     (active : Finset W) (hAct : ∀ x y, adj x y → x ∈ active)
@@ -147,7 +147,7 @@ theorem pattern_degenerate_count {r : ℕ} {Δ : ℕ} {D C : ℝ}
             · exact pow_le_pow_right₀ hDpos (by omega)
             · positivity
             · positivity
-    · letI : IsEmpty (T p) := not_nonempty_iff.mp he
+    · let : IsEmpty (T p) := not_nonempty_iff.mp he
       simpa using hb0
   have hc := Fintype.card_le_of_injective enc hinj
   have hok : (Fintype.card {f : CycleTuple adj r // ¬ Function.Injective f.1}:ℝ) ≤
@@ -157,7 +157,7 @@ theorem pattern_degenerate_count {r : ℕ} {Δ : ℕ} {D C : ℝ}
   calc
     _ ≤ ∑ _p : Pattern r, bound := Finset.sum_le_sum (fun p _ => localB p)
     _ = _ := by
-      simp [bound, nsmul_eq_mul,Fintype.card_fun]
+      simp [bound, nsmul_eq_mul]
       ring
 
 end JSP960.BookPrivateCavity

@@ -21,7 +21,7 @@ private theorem abs_mul_le_mul {x y A B : ℝ} (hx : |x| ≤ A) (hy : |y| ≤ B)
   exact mul_le_mul hx hy (abs_nonneg _) ((abs_nonneg _).trans hx)
 
 private theorem abs_sum_two {x y R : ℝ} (hx : |x| ≤ R) (hy : |y| ≤ R) :
-    |x+y| ≤ 2*R := (abs_add _ _).trans (by linarith)
+    |x+y| ≤ 2*R := (abs_add_le _ _).trans (by linarith)
 
 /-- The finite-dimensional second-order remainder in the z equation.
 Constants are deliberately crude, uniform in the host and root. -/
@@ -34,10 +34,10 @@ theorem cavityFace_linear_error {r x y a b c : ℝ} (hr0 : 0 ≤ r) (hr : r ≤ 
   let U := a*b*c
   let D := (1-a)*(1-b)*(1-c)
   have hX : |X| ≤ 2*r := abs_sum_two hx hy
-  have hS : |S| ≤ 3*r := (abs_add _ _).trans (by
-    linarith [abs_add a b])
-  have hT : |T| ≤ 3*r^2 := (abs_add _ _).trans (by
-    linarith [abs_add (a*b) (a*c),abs_mul_le_mul ha hb,abs_mul_le_mul ha hc,
+  have hS : |S| ≤ 3*r := (abs_add_le _ _).trans (by
+    linarith [abs_add_le a b])
+  have hT : |T| ≤ 3*r^2 := (abs_add_le _ _).trans (by
+    linarith [abs_add_le (a*b) (a*c),abs_mul_le_mul ha hb,abs_mul_le_mul ha hc,
       abs_mul_le_mul hb hc])
   have hU : |U| ≤ r^2 := by
     have h := abs_mul_le_mul (abs_mul_le_mul ha hb) hc
@@ -45,8 +45,8 @@ theorem cavityFace_linear_error {r x y a b c : ℝ} (hr0 : 0 ≤ r) (hr : r ≤ 
     refine h.trans ?_
     nlinarith [mul_nonneg (sq_nonneg r) (show 0 ≤ 1-r by linarith)]
   have hTU : |T-U| ≤ 4*r^2 := (abs_sub _ _).trans (by linarith)
-  have hXD : |X+S| ≤ 5*r := (abs_add _ _).trans (by linarith)
-  have hOne : |1+X+S| ≤ 3 := (abs_add _ _).trans (by linarith [abs_add 1 X,abs_one (α := ℝ)])
+  have hXD : |X+S| ≤ 5*r := (abs_add_le _ _).trans (by linarith)
+  have hOne : |1+X+S| ≤ 3 := (abs_add_le _ _).trans (by linarith [abs_add_le 1 X,abs_one (α := ℝ)])
   have hTa : (1/2 : ℝ) ≤ 1-a := by linarith [le_abs_self a]
   have hTb : (1/2 : ℝ) ≤ 1-b := by linarith [le_abs_self b]
   have hTc : (1/2 : ℝ) ≤ 1-c := by linarith [le_abs_self c]
@@ -72,7 +72,7 @@ theorem cavityFace_linear_error {r x y a b c : ℝ} (hr0 : 0 ≤ r) (hr : r ≤ 
   have hNum : |Real.exp X - D*(1+X+S)| ≤ 31*r^2 := by
     rw [show Real.exp X - D*(1+X+S) =
         (Real.exp X - 1 - X)+(1+X-D*(1+X+S)) by ring]
-    exact (abs_add _ _).trans (by linarith)
+    exact (abs_add_le _ _).trans (by linarith)
   have hEq : cavityFaceWeight x y a b c - (1+x+y+a+b+c) =
       (Real.exp X - D*(1+X+S))/D := by
     unfold cavityFaceWeight

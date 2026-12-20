@@ -54,7 +54,7 @@ theorem tracking_reciprocal_edge_sum (m₀ : ℝ) (n : ℕ)
       have hratio : 0 < m/(m-3) := div_pos hpos (hnext ▸ hm')
       have H := Real.one_sub_inv_le_log_of_pos hratio
       rw [Real.log_div hpos.ne' (hnext ▸ hm').ne', inv_div] at H
-      rw [show 1 - (m-3)/m = 3/m by field_simp [hpos.ne']] at H
+      rw [show 1 - (m-3)/m = 3/m by rw [sub_div, div_self (show m ≠ 0 from hpos.ne'), sub_sub_cancel]] at H
       exact H
     rw [Finset.sum_range_succ, Nat.cast_succ, hnext]
     linarith [ih hpos]
@@ -139,7 +139,7 @@ theorem tracking_meanField_drift_error
     have h2 : |9*y/m^2| ≤ 9/m := by
       rw [abs_of_nonneg (by positivity)]
       apply (div_le_iff₀ (sq_pos_of_pos hm)).mpr
-      have h' : 9/m*m^2 = 9*m := by field_simp [hm.ne']; ring
+      have h' : 9/m*m^2 = 9*m := by field_simp [hm.ne']
       rw [h']
       linarith
     calc
@@ -151,7 +151,7 @@ theorem tracking_meanField_drift_error
   rw [hEq]
   calc
     _ ≤ (|(J-2*C*y)/A| + |2*C*y/A-6*C/m|) + |6*C/m-(6*y/m-9*y/m^2)| :=
-      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ ((18*Δ+(36*r+12))/m + (18*Δ+72*r)/m) + (6*Δ+9)/m :=
       add_le_add (add_le_add hbound1 hbound2) hbound3
     _ ≤ _ := by
@@ -387,7 +387,7 @@ theorem actual_tracking_history_close (T : Finset Offer) (F : Finset Edge)
     ∀ i ≤ n, D i ≤ y i/4 := by
   intro i
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     intro hi
     have hpos : 0 < m₀-3*(i:ℝ) := by
       have hc : (i:ℝ) ≤ (n:ℝ) := by exact_mod_cast hi
@@ -439,7 +439,7 @@ theorem ordinaryIncidence_sum_eq (T : Finset Offer) (F : Finset Edge) (g : Graph
     of its two arms' deviations from global allowed incidence. -/
 theorem actual_tracking_signed_drift (T : Finset Offer) (F : Finset Edge)
     (g : Graph) (e : Edge)
-    (hm : g.toFinset.Nonempty) (hA : (ordinaryChoices T g F).Nonempty) :
+    (_hm : g.toFinset.Nonempty) (hA : (ordinaryChoices T g F).Nonempty) :
     trackedDrift T g F e =
       6*((allPairWedges T g e).card:ℝ)/(g.toFinset.card:ℝ) +
         signedArmCorrection T F g e / ((ordinaryChoices T g F).card:ℝ) := by
@@ -468,7 +468,7 @@ theorem actual_tracking_signed_drift (T : Finset Offer) (F : Finset Edge)
         Finset.card_pos.mpr ⟨t,Finset.mem_filter.mpr ⟨h,hs0⟩⟩
       have hIs : 1 ≤ ordinaryIncidence A (wedgeArm₁ e t) + ordinaryIncidence A (wedgeArm₂ e t) := by omega
       simp only [A] at h hIs
-      simp only [R,A,h,if_true, Nat.cast_sub hIs, Nat.cast_add, Nat.cast_one]
+      simp only [R,A,h,ite_true, Nat.cast_sub hIs, Nat.cast_add, Nat.cast_one]
     · simp [R,A,h]
   have hc : (∑ t ∈ B, R t) = signedArmCorrection T F g e + (B.card:ℝ)*(2*c) := by
     change _ = (∑ t ∈ B, _ ) + (B.card:ℝ)*(2*c)

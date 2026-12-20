@@ -54,7 +54,7 @@ theorem outer_exponent_scale {M k h : ℕ} (hM : 3≤M)
           2*(M:ℝ)*h-(M-2)*k := by field_simp; ring
       rw [H']
       linarith only [he']
-    exact (mul_le_mul_left (show 0<2*(M:ℝ) by positivity)).mp H
+    exact le_of_mul_le_mul_left H (show 0<2*(M:ℝ) by positivity)
   calc
     x = x^(1:ℝ) := by rw [Real.rpow_one]
     _ ≤ x^((h:ℝ)+(-(1/2:ℝ)+1/(M:ℝ))*(k:ℝ)) := Real.rpow_le_rpow_of_exponent_le hx hh

@@ -26,7 +26,7 @@ theorem exceptional_role_target_label_image (b k : ℕ) :
   · rintro (h | rfl | rfl)
     · exact ⟨i,by omega,by simp [exceptionalRoleTargetLabel,show i≤b by omega]⟩
     · exact ⟨b+1,by omega,by simp [exceptionalRoleTargetLabel]⟩
-    · exact ⟨b+2,by omega,by simp [exceptionalRoleTargetLabel,show ¬b+2≤b by omega,show b+2≠b+1 by omega]⟩
+    · exact ⟨b+2,by omega,by simp [exceptionalRoleTargetLabel,show ¬b+2≤b by omega]⟩
 
 theorem exceptional_role_target_label_injective (b k : ℕ) :
     Set.InjOn (exceptionalRoleTargetLabel b k) ↑(Finset.range (b+3)) := by
@@ -54,7 +54,7 @@ theorem exceptional_role_root_edges (s t : LadderState) (k : ℕ) (hs : LadderGo
   have hW := (ladderStep_good_count v w .one hV hw).1
   have hwl : w.last=b+3 := rfl
   have hRest : ladderRun w (.one :: List.replicate k .zero)=some t := by
-    simpa only [ladderRun,hu,hv,hw,Option.some_bind] using hr
+    simpa only [ladderRun,hu,hv,hw,Option.bind_some] using hr
   obtain ⟨ht,H⟩ := ladder_one_zero_tail_edges w t k hW (by rw [hwl]; omega) hRest
   have hI (x : ℕ) : x∈I ↔ x≤b ∨ x=b+2 ∨ x=b+k+4 := by simp only [I,exceptionalRoleRoots,Finset.mem_union,Finset.mem_range,
       Nat.lt_succ_iff,Finset.mem_insert,Finset.mem_singleton]
@@ -71,15 +71,15 @@ theorem exceptional_role_root_edges (s t : LadderState) (k : ℕ) (hs : LadderGo
   constructor
   · rintro ⟨he,h₁,h₂⟩
     rcases he with (rfl|rfl|rfl|rfl|rfl|he) | ⟨hL,hU,hE|hE⟩
-    · simp only [Prod.fst,Prod.snd] at h₁ h₂
-      omega
-    · simp only [Prod.fst,Prod.snd] at h₁ h₂
-      omega
+    · omega
+
+    · omega
+
     · exact Or.inr (Or.inl rfl)
-    · simp only [Prod.fst,Prod.snd] at h₁ h₂
-      omega
-    · simp only [Prod.fst,Prod.snd] at h₁ h₂
-      omega
+    · omega
+
+    · omega
+
     · exact Or.inr (Or.inr he)
     · omega
     · exact Or.inl (Prod.ext (by omega) (by omega))
@@ -148,10 +148,10 @@ theorem exceptionalRoleProxy_edge_map (s : LadderState) (hs : LadderGood s) (k :
   have hId (i : ℕ) (hi : i≤b) : f i=i := by simp [f,exceptionalRoleTargetLabel,hi]
   have h1 : f (b+1)=b+2 := by
     dsimp [f]
-    rw [exceptionalRoleTargetLabel,if_neg (by omega),if_pos rfl]
+    rw [exceptionalRoleTargetLabel,ite_eq_right (by omega),ite_eq_left rfl]
   have h2 : f (b+2)=b+k+4 := by
     dsimp [f]
-    rw [exceptionalRoleTargetLabel,if_neg (by omega),if_neg (by omega)]
+    rw [exceptionalRoleTargetLabel,ite_eq_right (by omega),ite_eq_right (by omega)]
   have hOld : s.edges.image (fun e : Edge => (f e.1,f e.2)) = s.edges := by
     rw [show (s.edges.image fun e : Edge => (f e.1,f e.2))=s.edges.image id by
       apply Finset.image_congr

@@ -87,7 +87,7 @@ theorem sharedBFL_physical_scalar_at {N M i : ℕ} (hN : 16 ≤ N) (hi : i ≤ s
   have hζEq : ζ=q/p := rfl
   have hDζ : x^(2/(M:ℝ)-γ) ≤ D*ζ := by
     have hD : D=x*p^2 := rfl
-    rw [hD,hζEq,show x*p^2*(q/p)=x*p*q by field_simp [hp.ne']; ring]
+    rw [hD,hζEq,show x*p^2*(q/p)=x*p*q by field_simp [hp.ne']]
     have hh := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpLo hn₀.le) hq.le
     calc
       _ = x^((1+α)+(-γ+α)) := by congr 1; unfold α; ring
@@ -96,7 +96,7 @@ theorem sharedBFL_physical_scalar_at {N M i : ℕ} (hN : 16 ≤ N) (hi : i ≤ s
   have hRate : (3/m)/ζ ≤ 12*x^(-(3/2+1/(M:ℝ)-γ)) := by
     have hqEq : q = x^(-γ+α) := (Real.rpow_add hn₀ (-γ) α).symm
     calc
-      _ = 3/(m₀*q) := by rw [hmEq,hζEq]; field_simp [hm₀.ne',hp.ne',hq.ne']; ring
+      _ = 3/(m₀*q) := by rw [hmEq,hζEq]; field_simp [hm₀.ne',hp.ne',hq.ne']
       _ ≤ 3/((x^2/4)*q) := div_le_div_of_nonneg_left (by norm_num) (by positivity)
         (mul_le_mul_of_nonneg_right hML hq.le)
       _ = _ := by

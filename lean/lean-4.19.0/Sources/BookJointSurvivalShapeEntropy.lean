@@ -41,7 +41,7 @@ theorem readBoundedList_code {α : Type*} {k : ℕ} (xs : List α) (h : xs.lengt
         rw [List.ofFn_succ]
         simp only [Fin.val_zero,List.getElem?_cons_zero,List.filterMap_cons,id_eq,
           Fin.val_succ,List.getElem?_cons_succ]
-        rw [ih l hl]
+        exact congrArg (List.cons a) (ih l hl)
   exact readAux xs k h
 
 def shortPlaneCode {w : ℕ} (F : {T : PlaneForest // T.size ≤ w}) : Fin (2*w) → Option Bool :=

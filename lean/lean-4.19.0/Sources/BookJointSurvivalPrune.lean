@@ -51,7 +51,7 @@ theorem ordered_filter_of_local_inj (get : O → V) (os : List O) (keep : O → 
     have hTot : ∀ a b : O×V, (decide (a.2 ≤ b.2) || decide (b.2 ≤ a.2)) = true := by
       simp only [Bool.or_eq_true,decide_eq_true_eq]
       exact fun _ _ => le_total ..
-    simpa [ordered,key] using (List.sorted_mergeSort hTrans hTot (W.map fun o => (o,get o)))
+    simpa [ordered,key] using (List.pairwise_mergeSort hTrans hTot (W.map fun o => (o,get o)))
   have perm (W : List O) : (ordered get W).Perm (W.map fun o => (o,get o)) :=
     List.mergeSort_perm _ _
   have hf : (os.filter keep).map (fun o => (o,get o)) =
@@ -102,8 +102,8 @@ theorem timedBatch_prune_of_keep_invoked
       change child o v = ((full o v).1.filter (retainAction keep),(full o v).2) at hSame
       cases hc : (full o v).2
       · have hr := ih (fun d z hz => hkeep d z (by simp [timedBatch,hv,hc,hz])) hh
-        simp [timedBatch,hv,hk,hc,hSame,hr,retainAction]
-      · simp [timedBatch,hv,hk,hc,hSame,retainAction]
+        simp [timedBatch,hv,hk,hc,hSame,hr,List.filter_cons,retainAction]
+      · simp [timedBatch,hv,hk,hc,hSame,List.filter_cons,retainAction]
     · have hs : ∀ d z, Action.invoke d z ∈ (timedBatch full c t xs).1 → keep d z = true := by
         intro d z hz
         exact hkeep d z (by simpa [timedBatch,hv] using hz)

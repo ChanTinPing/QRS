@@ -47,7 +47,7 @@ theorem BirthLog.parent_is_code {m : ℕ} (L : BirthLog m) (e : Edge) :
     L.resourceParent e = (L.birthCode e).map (fun p => L.pivot p.1) := by
   classical
   unfold BirthLog.resourceParent BirthLog.birthCode BirthLog.bornEdge
-  split <;> rename_i h <;> simp [h,BirthLog.pivot]
+  split <;> simp [BirthLog.pivot]
 
 def edgeNodeEmbedding {m : ℕ} : Edge ↪ (Edge ⊕ Fin m) := ⟨Sum.inl,Sum.inl_injective⟩
 

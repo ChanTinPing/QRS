@@ -85,12 +85,12 @@ theorem noescape_outer_find_batch (M z : ℕ) (E : Finset Edge) (C : Finset ℕ)
   have hbon (y d : ℕ) (hd : d≠b) :
       ({(b-1,b),(par b,b),(y,d)} : Finset Edge).card=3 := by
     have he1 : (b-1,b)∉({(par b,b),(y,d)} : Finset Edge) := by
-      simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq,ne_eq]
+      simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq]
       omega
     have he2 : (par b,b)∉({(y,d)} : Finset Edge) := by
-      simp only [Finset.mem_singleton,Prod.mk.injEq,ne_eq]
+      simp only [Finset.mem_singleton,Prod.mk.injEq]
       omega
-    rw [Finset.card_insert_of_not_mem he1,Finset.card_insert_of_not_mem he2,Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem he1,Finset.card_insert_of_notMem he2,Finset.card_singleton]
   by_cases hc : b+1∈C
   · have hOldC : par (b+1)∈F₁ := by
       rcases hnext b (by omega) hbl with hh|hh

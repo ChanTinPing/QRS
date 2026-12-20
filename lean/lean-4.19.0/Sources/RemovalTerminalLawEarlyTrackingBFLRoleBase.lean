@@ -19,21 +19,26 @@ theorem bflRole_empty_exact {N : ℕ} (a b : Fin N) (h : a≠b) (g : Graph) :
     ladderLiveRoster emptyLadder (by decide) N a b g={bflBaseMap a b} := by
   classical
   ext f
-  simp only [ladderLiveRoster,bflRootedCopies_mem_iff,Finset.mem_singleton]
+  simp only [ladderLiveRoster,bflRootedCopies_mem_iff]
   constructor
   · rintro ⟨_,ha,hb,_⟩
+    apply (Finset.mem_singleton (a := (show Fin (emptyLadder.last+1) → Fin N from bflBaseMap a b))).mpr
     funext i
     fin_cases i
     · exact ha
     · exact hb
-  · rintro rfl
+  · intro hf
+    have he : f = bflBaseMap a b :=
+      (Finset.mem_singleton (a := (show Fin (emptyLadder.last+1) → Fin N from bflBaseMap a b))).mp hf
+    subst f
     refine ⟨bflBaseMap_injective a b h,rfl,rfl,?_⟩
     simp [emptyLadder]
 
 theorem bflRole_empty_count {N : ℕ} (a b : Fin N) (h : a≠b) (g : Graph) :
     bflRootedCopies emptyLadder (by decide) N a b g = 1 := by
   change (ladderLiveRoster emptyLadder (by decide) N a b g).card=_
-  simp [bflRole_empty_exact a b h g]
+  rw [bflRole_empty_exact a b h g]
+  exact Finset.card_singleton (show Fin (emptyLadder.last+1) → Fin N from bflBaseMap a b)
 
 theorem bflBaseMap_images {N : ℕ} (a b : Fin N) :
     Finset.univ.image (bflBaseMap a b) = {a,b} := by
@@ -59,9 +64,14 @@ theorem bflRole_one_count {N : ℕ} (a b : Fin N) (hab : a≠b) (g : Graph)
   have hs : LadderGood emptyLadder := by simp [LadderGood,emptyLadder]
   have hv : ∀ x ∈ (some 0 : Option ℕ),x<emptyLadder.last := by simp [emptyLadder]
   have hF : f∈ladderLiveRoster emptyLadder hs.1 N a b g := by
-    simp [bflRole_empty_exact a b hab g,f]
+    rw [bflRole_empty_exact a b hab g]
+    exact Finset.mem_singleton_self (show Fin (emptyLadder.last+1) → Fin N from f)
   have hCard := ladderAppend_roster_fiber_sum emptyLadder (some 0) hs hv N a b g
-  rw [bflRole_empty_exact a b hab g,Finset.sum_singleton] at hCard
+  rw [bflRole_empty_exact a b hab g] at hCard
+  have hSum := Finset.sum_singleton
+    (fun z : Fin (emptyLadder.last+1) → Fin N => (ladderAppendFiber emptyLadder (some 0) hs.1 N a b g z).card)
+    (show Fin (emptyLadder.last+1) → Fin N from f)
+  replace hCard := hCard.trans hSum
   change (ladderLiveRoster (ladderAppend emptyLadder (some 0)) (by decide) N a b g).card=_
   rw [hCard, ladderAppendFiber_card emptyLadder (some 0) hs hv N a b g f hF,
     ladderForwardCandidates_some emptyLadder g f 0 (by decide)]

@@ -55,7 +55,7 @@ theorem actual_seed_zero_upper (hinit : ∀ T ∈ os, Eligible g T)
     have hz := congrArg Prod.snd (timedBook_reads (fun (o : O) => z (.inr o.2))
       catalog nextCall D 1 (seedCalls os B hF))
     simp only [seedCalls,List.map_map,Function.comp_def] at hz
-    simp only [Set.mem_preimage,Set.mem_setOf_eq,A,seedClockZero,seedTrace,physicalTapeExtend_apply,
+    simp only [Set.mem_preimage,A,seedClockZero,seedTrace,physicalTapeExtend_apply,
       canonicalZeroEvent,rootInput,seedCalls,seedExtra,p]
     let Y := (timedBook (fun (o : O) => z (.inr o.2)) catalog nextCall D 1 (seedCalls os B hF))
     let W := ((Eager.book (fun (o : O) => catalog (nextCall o)) D
@@ -87,8 +87,8 @@ theorem actual_seed_zero_upper (hinit : ∀ T ∈ os, Eligible g T)
   calc
     _ ≤ _ := h
     _ ≤ ∏ _tag ∈ (seedTags F).toFinset, (1+eta)*benchmark d 1 :=
-      Finset.prod_le_prod (fun _ _ => ENNReal.toReal_nonneg) (fun tag _ => hLocal tag)
-    _ = _ := by simp [seedTags,Fintype.card_coe]
+      Finset.prod_le_prod₀ (fun _ _ => ENNReal.toReal_nonneg) (fun tag _ => hLocal tag)
+    _ = _ := by simp [seedTags]
 
 end Zero
 end JSP960.BookJointSurvival.Timeline

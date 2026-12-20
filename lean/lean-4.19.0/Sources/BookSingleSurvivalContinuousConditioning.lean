@@ -45,7 +45,7 @@ noncomputable def afterAll (μ : ∀ i, Measure (X i)) (K : ∀ i, Set (X i)) :
 theorem afterAll_apply (μ : ∀ i, Measure (X i)) (K : ∀ i, Set (X i))
     (E : Set (∀ i, X i)) (hE : MeasurableSet E) :
     afterAll μ K E = (Measure.pi μ) (E ∩ allKeep K) / (Measure.pi μ) (allKeep K) := by
-  rw [afterAll, Measure.smul_apply, Measure.restrict_apply hE,
+  rw [afterAll, smul_apply, Measure.restrict_apply hE,
     ENNReal.div_eq_inv_mul, smul_eq_mul]
 
 /-- Select finitely many complete tape blocks. -/
@@ -75,7 +75,7 @@ theorem afterAll_select_eq (μ : ∀ i, Measure (X i)) [∀ i, IsFiniteMeasure (
   have hpres := measurePreserving_piEquivPiSubtypeProd ν p
   have hset : select p ⁻¹' B = e ⁻¹' (B ×ˢ (univ : Set (∀ i : T, X i))) := by
     ext x
-    simp [select, e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd]
+    simp [e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd]
     rfl
   have hnum : (Measure.pi ν) (select p ⁻¹' B) =
       (Measure.pi (fun i : S => ν i)) B * ∏ i : T, μ i (K i) := by
@@ -115,7 +115,7 @@ theorem measure_select (μ : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure 
   let T := {i // ¬p i}
   have hset : select p ⁻¹' B = e ⁻¹' (B ×ˢ (univ : Set (∀ i : T, X i))) := by
     ext x
-    simp [select, e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd]
+    simp [e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd]
     rfl
   rw [hset,
     (measurePreserving_piEquivPiSubtypeProd μ p).measure_preimage (hB.prod MeasurableSet.univ).nullMeasurableSet,
@@ -156,7 +156,7 @@ theorem afterAll_two_blocks_le
   have hpow : b ^ 2 ≤ b ^ s.card := pow_le_pow_of_le_one (by positivity) hb hs
   have hprod : b ^ s.card ≤ ∏ i ∈ s, μ i (K i) := by
     rw [← Finset.prod_const]
-    exact Finset.prod_le_prod (fun _ _ => by positivity) hkeep
+    exact Finset.prod_le_prod hkeep
   exact hpow.trans (by
     convert hprod using 1
     exact (Finset.prod_subtype s (fun _ => Iff.rfl) (fun i : I => μ i (K i))).symm)
@@ -210,15 +210,15 @@ theorem good_mass_ge_relative (μ : ∀ i, Measure (X i))
     rw [allKeep, Measure.pi_pi]
     exact Finset.prod_ne_zero_iff.mpr (fun i _ => hp i)
   have ht : M A ≠ ⊤ := measure_ne_top M A
-  have h := mul_le_mul_left' herr (M A)
+  have h := mul_le_mul_right herr (M A)
   rw [afterAll_apply μ K bad hbad] at h
   change M A * (M (bad ∩ A) / M A) ≤ M A * budget at h
   rw [ENNReal.mul_div_cancel hz ht, Set.inter_comm bad A] at h
   have hm : M (A \ bad) = M A - M (A ∩ bad) := by
-    change M (A \ bad) = M A - M (A ∩ bad)
+
     have he : A \ bad = A \ (A ∩ bad) := by ext x; simp
     rw [he]
-    apply measure_diff Set.inter_subset_left
+    apply measure_sdiff Set.inter_subset_left
     · exact ((measurableSet_allKeep K hK).inter hbad).nullMeasurableSet
     · exact measure_ne_top _ _
   rw [ENNReal.mul_sub (fun _ _ => ht), mul_one]

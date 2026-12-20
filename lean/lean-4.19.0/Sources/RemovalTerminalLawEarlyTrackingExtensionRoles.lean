@@ -48,7 +48,7 @@ theorem extension_all_roles_signed {I J : Type*} (R : Finset I) (S : I→Finset 
     have H : (∑ x ∈ W, ∑ e ∈ S x,C e)=∑ x ∈ W, ∑ j ∈ K,C (role j x) :=
       Finset.sum_congr rfl hperm
     rw [H,Finset.sum_comm (s:=W) (t:=K)]
-    exact Finset.sum_sub_distrib.symm
+    simp only [F, Finset.sum_sub_distrib]
   change 0 ≤ _ ∧ _ ≤ (K.card:ℝ)*((K.card-1:ℕ):ℝ)*(W.card:ℝ)
   rw [hE]
   constructor

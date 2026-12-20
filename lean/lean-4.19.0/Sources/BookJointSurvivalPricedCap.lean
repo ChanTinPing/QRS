@@ -72,7 +72,7 @@ theorem canonical_capped_priced_certificate
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -172,7 +172,8 @@ theorem canonical_capped_priced_certificate
     ⟨ht1,ht2⟩,hDB,?_⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · rw [← hK]
+    exact hBounds.2
   · exact hBounds.1
   · simpa only [mul_assoc] using hMass
 

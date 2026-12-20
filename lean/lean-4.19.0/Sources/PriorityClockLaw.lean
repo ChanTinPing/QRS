@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Fintype.Perm
@@ -18,13 +19,13 @@ theorem exchangeable (e : Equiv.Perm I) :
       (clockMeasure μ) (clockMeasure μ) :=
   measurePreserving_piCongrLeft (fun _ : I => μ) e
 
-theorem tie_null [NoAtoms μ] {i j : I} (hij : i ≠ j) :
+theorem tie_null [NullSingletonClass μ] {i j : I} (hij : i ≠ j) :
     clockMeasure μ {x : I → ℝ | x i = x j} = 0 := by
   classical
   let A := {k : I // k = i}
   let B := {k : I // ¬ k = i}
-  letI : Fintype A := Subtype.fintype (· = i)
-  letI : Fintype B := Subtype.fintype (· ≠ i)
+  let : Fintype A := Subtype.fintype (· = i)
+  let : Fintype B := Subtype.fintype (· ≠ i)
   let ii : A := ⟨i, rfl⟩
   let jj : B := ⟨j, Ne.symm hij⟩
   let S : Set ((A → ℝ) × (B → ℝ)) := {z | z.1 ii = z.2 jj}
@@ -46,7 +47,7 @@ theorem tie_null [NoAtoms μ] {i j : I} (hij : i ≠ j) :
     exact measure_singleton (a ii)
   exact (hm.measure_preimage hs.nullMeasurableSet).trans hzero
 
-theorem ae_injective [NoAtoms μ] :
+theorem ae_injective [NullSingletonClass μ] :
     ∀ᵐ x : I → ℝ ∂clockMeasure μ, Function.Injective x := by
   change ∀ᵐ x : I → ℝ ∂clockMeasure μ, ∀ i j : I, x i = x j → i = j
   classical
@@ -68,7 +69,7 @@ def chamber {n : ℕ} (e : Fin n ≃ I) : Set (I → ℝ) :=
 omit [Fintype I] in
 theorem measurable_chamber {n : ℕ} (e : Fin n ≃ I) : MeasurableSet (chamber e) := by
   classical
-  simp only [chamber, StrictMono, Function.comp_apply, Set.setOf_forall]
+  simp only [chamber, StrictMono, Function.comp_apply, Set.ofPred_forall]
   exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
     (MeasurableSet.iInter fun _ : i < j =>
       measurableSet_lt (measurable_pi_apply _) (measurable_pi_apply _))
@@ -79,7 +80,7 @@ theorem chamber_equal {n : ℕ} (e f : Fin n ≃ I) :
   have h := (exchangeable μ p).measure_preimage (measurable_chamber e).nullMeasurableSet
   have hpre : (MeasurableEquiv.piCongrLeft (fun _ : I => ℝ) p) ⁻¹' chamber e = chamber f := by
     ext x
-    simp [chamber, p, Function.comp_def, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply]
+    simp [chamber, p, Function.comp_def, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
   rw [hpre] at h
   exact h.symm
 
@@ -95,7 +96,7 @@ theorem injective_of_chamber {n : ℕ} {e : Fin n ≃ I} {x : I → ℝ}
 
 theorem exists_chamber {x : I → ℝ} (hx : Function.Injective x) :
     ∃ e : Fin (Fintype.card I) ≃ I, x ∈ chamber e := by
-  letI : LinearOrder I := LinearOrder.lift' x hx
+  let : LinearOrder I := LinearOrder.lift' x hx
   let e := Fintype.orderIsoFinOfCardEq I rfl
   exact ⟨e.toEquiv, e.strictMono⟩
 
@@ -120,7 +121,7 @@ theorem chamber_partition {n : ℕ} (e : Fin n ≃ I) :
     (⋃ f : Fin n ≃ I, chamber f) = {x | Function.Injective x} := by
   classical
   ext x
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨f,hf⟩
     exact injective_of_chamber hf
@@ -131,13 +132,13 @@ theorem chamber_partition {n : ℕ} (e : Fin n ≃ I) :
 
 /-- Any particular ranking of the independent atomless clocks has mass
     exactly the reciprocal factorial of the number of clocks. -/
-theorem uniform_rank [NoAtoms μ] {n : ℕ} (e : Fin n ≃ I) :
+theorem uniform_rank [NullSingletonClass μ] {n : ℕ} (e : Fin n ≃ I) :
     clockMeasure μ (chamber e) = (n.factorial : ℝ≥0∞)⁻¹ := by
   classical
   have hcover : clockMeasure μ (⋃ f : Fin n ≃ I, chamber f) = 1 := by
     rw [chamber_partition e]
     have h : {x : I → ℝ | Function.Injective x} =ᵐ[clockMeasure μ] Set.univ :=
-      (ae_injective μ).mono fun _ hx => propext (iff_true_intro hx)
+      (ae_injective μ).mono fun _ hx => iff_true_intro hx
     rw [measure_congr h, clockMeasure, measure_univ]
   have hd : Pairwise (fun (e f : Fin n ≃ I) => Disjoint (chamber e) (chamber f)) := by
     intro f g hfg
@@ -164,7 +165,7 @@ def rankingEvent {n : ℕ} (S : Finset (Fin n ≃ I)) : Set (I → ℝ) :=
 
 /-- Uniformity holds for arbitrary discrete events, in particular the
     inverse image of an accepted-history event under a deterministic scan. -/
-theorem measure_rankingEvent [NoAtoms μ] {n : ℕ} (S : Finset (Fin n ≃ I)) :
+theorem measure_rankingEvent [NullSingletonClass μ] {n : ℕ} (S : Finset (Fin n ≃ I)) :
     clockMeasure μ (rankingEvent S) = (S.card : ℝ≥0∞) * (n.factorial : ℝ≥0∞)⁻¹ := by
   classical
   have hd : Pairwise (fun (e f : S) => Disjoint (chamber e.val) (chamber f.val)) := by

@@ -50,10 +50,10 @@ theorem liveChoice_mean (T : Finset Offer) (g : Graph) (f : Option Offer → ℝ
   unfold liveChoice
   split
   · rename_i h
-    simp only [dif_pos h,mean]
+    simp only [dite_eq_left h,mean]
     rw [Finset.sum_image (fun _ _ _ _ h => Option.some_injective Offer h),←Finset.mul_sum,div_eq_mul_inv,mul_comm]
   · rename_i h
-    simp [dif_neg h,mean]
+    simp [dite_eq_right h,mean]
 
 def PrefixTrace : ℕ → Type
   | 0 => Unit
@@ -86,6 +86,9 @@ theorem prefixValue_eq_mixed_expectation (T : Finset Offer) (good : ℕ → Grap
       mean (prefixLaw T h g) (fun w => if traceGood good i g w then q (host g w) else 0) := by
   induction h generalizing i g with
   | zero => simp [prefixValue, AnnealFixed.guardedQueryMass, mean, prefixLaw, traceGood, host]
+            exact (Finset.sum_singleton
+              (fun _ : PrefixTrace 0 => if good i g then q g else 0)
+              (show PrefixTrace 0 from ())).symm
   | succ h ih =>
     let F (a : Option Offer) (w : PrefixTrace h) : ℝ :=
       if traceGood good (h:=h+1) i g ⟨a,w⟩ then q (host (n:=h+1) g ⟨a,w⟩) else 0
@@ -93,10 +96,10 @@ theorem prefixValue_eq_mixed_expectation (T : Finset Offer) (good : ℕ → Grap
       (fun x => F x.1 x.2)
     rw [compound_mean _ _ F,liveChoice_mean]
     by_cases hg : good i g
-    · simp only [prefixValue,AnnealFixed.guardedQueryMass,hg,Finset.not_mem_empty, false_implies,
-      implies_true, and_self, if_true]
+    · simp only [prefixValue,AnnealFixed.guardedQueryMass,hg,Finset.notMem_empty, false_implies,
+      implies_true, and_self, ite_true]
       by_cases hn : (liveProposals T g).Nonempty
-      · rw [if_pos hn]
+      · rw [ite_eq_left hn]
         apply congrArg (fun u : ℝ => u / _)
         apply Finset.sum_congr rfl
         intro a _
@@ -107,7 +110,7 @@ theorem prefixValue_eq_mixed_expectation (T : Finset Offer) (good : ℕ → Grap
         intro w _
         simp [F,traceGood,host,advance,hg]
       · have hEmpty := Finset.not_nonempty_iff_eq_empty.mp hn
-        rw [if_neg hn,hEmpty,Finset.sum_empty,zero_div]
+        rw [ite_eq_right hn,hEmpty,Finset.sum_empty,zero_div]
         simp [F,mean,traceGood]
     · have hzero (a : Option Offer) :
           mean (prefixLaw T h (advance g a)) (fun w => if traceGood good (h:=h+1) i g ⟨a,w⟩

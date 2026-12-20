@@ -35,11 +35,11 @@ theorem firstIntro_actual_birth
     | invoke c o =>
       by_cases hOld : (visit P c o).third ∈ seen
       · have hV : v ∈ firstIntroductions (insert (visit P c o).third seen) (timelineVisits P xs) := by
-          simpa only [timelineVisits_invoke_cons,firstIntroductions,if_pos hOld] using hv
+          simpa only [timelineVisits_invoke_cons,firstIntroductions,ite_eq_left hOld] using hv
         obtain ⟨early,late,d,p,he,hv',hn⟩ := ih hV
         exact ⟨Action.invoke c o::early,late,d,p,by rw [List.cons_append,he],hv',hn⟩
       · have hV : v = visit P c o ∨ v ∈ firstIntroductions (insert (visit P c o).third seen) (timelineVisits P xs) := by
-          simpa only [timelineVisits_invoke_cons,firstIntroductions,if_neg hOld,List.mem_cons] using hv
+          simpa only [timelineVisits_invoke_cons,firstIntroductions,ite_eq_right hOld,List.mem_cons] using hv
         rcases hV with rfl | ht
         · exact ⟨[],xs,c,o,rfl,rfl,hOld⟩
         · obtain ⟨early,late,d,p,he,hv',hn⟩ := ih ht

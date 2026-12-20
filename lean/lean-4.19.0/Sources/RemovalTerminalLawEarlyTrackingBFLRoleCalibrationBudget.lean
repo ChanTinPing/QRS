@@ -19,7 +19,7 @@ theorem bflRole_triangle_and_row_calibration (D κ ζ A C : ℝ)
     nlinarith only [hQ,h]
   refine ⟨hH,hh,hK,?_⟩
   intro x hx
-  have hX := abs_add (x-D) (D-κ)
+  have hX := abs_add_le (x-D) (D-κ)
   rw [sub_add_sub_cancel,abs_sub_comm D κ] at hX
   have hY := mul_le_mul_of_nonneg_left h2 (mul_nonneg hC hζ.le)
   have hκ : 0≤κ := by linarith only [hh,hD]

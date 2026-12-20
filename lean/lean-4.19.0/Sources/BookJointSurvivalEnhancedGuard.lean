@@ -30,7 +30,7 @@ theorem induced_count_within_label_set (U V : Finset ℕ) (G : Graph)
 theorem induced_count_zero_of_singleton_or_empty {U : Finset ℕ} (G : Graph) (hU : U.card < 2) :
     inducedTrackCount (inducedGuardEdges U) G = 0 := by
   apply Finset.card_eq_zero.mpr
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro e he
   obtain ⟨hm,hlt⟩ := Finset.mem_filter.mp (Finset.mem_inter.mp he).2
   obtain ⟨h1,h2⟩ := Finset.mem_product.mp hm

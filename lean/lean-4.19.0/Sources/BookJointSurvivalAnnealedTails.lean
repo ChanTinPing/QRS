@@ -44,11 +44,11 @@ theorem mixed_clock_gate_upper {H : Type*} (Q : OutcomeLaw H)
   rw [mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
   cases hc : gate h
-  · have hE : A h = ∅ := Set.eq_empty_iff_forall_not_mem.mpr (fun x hx => by
+  · have hE : A h = ∅ := Set.eq_empty_iff_forall_notMem.mpr (fun x hx => by
       have hp := hGate h hh x hx
       simp [hc] at hp)
-    simp [hE,bit,hc]
-  · simpa only [bit,hc,if_true,one_mul] using hPrice h hh hc
+    simp [hE,bit]
+  · simpa only [bit,hc,ite_true,one_mul] using hPrice h hh hc
 
 theorem mixed_initial_extra_bound {H : Type*} (Q : OutcomeLaw H)
     (host : H → Graph) (os : H → List Offer) (good : H → Bool) (F : Finset Edge) (q : ℕ)
@@ -65,7 +65,7 @@ theorem mixed_initial_extra_bound {H : Type*} (Q : OutcomeLaw H)
   have hM := mixed_clock_gate_upper Q os gate A 1 zero_le_one
     (fun h hh x hx => by simpa [gate] using hGate h hh x hx)
     (fun h _ _ => by
-      letI : IsProbabilityMeasure (offerClock (os h)) := by
+      let : IsProbabilityMeasure (offerClock (os h)) := by
         unfold offerClock PriorityClockLaw.clockMeasure
         infer_instance
       apply (show (offerClock (os h) (A h)).toReal ≤ (1 : ℝ≥0∞).toReal from
@@ -122,14 +122,19 @@ theorem mixed_raw_depth_bound {H : Type*} (Q : OutcomeLaw H)
     mixedClockMass Q (fun h => offerClock (os h)) A ≤
       C*p^F.card*((N:ℝ)*(3*(B:ℝ))^D/(D.factorial:ℝ)) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let U : ℝ := (N:ℝ)*(3*(B:ℝ))^D/(D.factorial : ℝ)
   have hU : 0 ≤ U := by unfold U; positivity
   refine (mixed_clock_gate_upper Q os _ A U hU hGate ?_).trans
     (mul_le_mul_of_nonneg_right hSpread hU)
   intro h hh hg
   obtain ⟨hN,hInc⟩ := hRoster h hh hg
-  have hMass := (measure_mono (hA h hh)).trans (global_offer_walk_mass (os h) B hB hInc D hD clockMeasure)
+  have hSub : A h ⊆ {x : OfferType (os h) → ℝ |
+    rawOfferWalkWithin (os h).toFinset (physicalTapeExtend (os h) x) D} := by
+    intro x hx
+    exact hA h hh x hx
+  have hMass := (measure_mono (μ := offerClock (os h)) hSub).trans
+    (global_offer_walk_mass (os h) B hB hInc D hD clockMeasure)
   have hFin : (((((os h).toFinset.card)*(3*B)^D : ℕ) : ℝ≥0∞) *
       (D.factorial : ℝ≥0∞)⁻¹) ≠ ∞ :=
     ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) (by simp [Nat.factorial_ne_zero])

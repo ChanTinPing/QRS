@@ -92,7 +92,7 @@ theorem disjoint_physical_pair_uniform
     {D r δ B P ε : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P) (hε : 2*r ≤ ε) (hε1 : ε ≤ 1)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • physicalTransition g os.toFinset hw D)‖ ≤ P)
+      ‖NormedSpace.exp ((-s) • physicalTransition g os.toFinset hw D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D ≤ B)
     (hForce : ∀ e, |1-(((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D| ≤ δ)
     (hmin : ∀ e, 2 ≤ ((physicalCatalog g os.toFinset hw).offers e).card)

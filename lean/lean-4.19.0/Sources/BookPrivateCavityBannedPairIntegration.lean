@@ -31,7 +31,7 @@ theorem eventually_banned_pair_from_base_semigroup {a : ℝ} (ha : 0 < a) (ha1 :
       x^a ≤ D → D ≤ x → 0 ≤ δ → δ ≤ x^(-a) → 0 ≤ J → J ≤ x^(a/4) →
       0 ≤ P → P ≤ x^(a/16) →
       (∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g full _hwF D)‖ ≤ P) →
+        ‖NormedSpace.exp ((-t) • physicalTransition g full _hwF D)‖ ≤ P) →
       (∀ e : CutEdge g, ((incidence (full \ sub.toFinset) e.1).card:ℝ) ≤ J) →
       (∀ e : CutEdge g, |((incidence full e.1).card:ℝ)-D| ≤ δ*D) →
       ∀ (Root : Type*) [Fintype Root] (L n : ℕ),
@@ -98,7 +98,7 @@ theorem eventually_wheels_to_base_semigroup
         ((motifLive (Finset.univ : Finset (WheelEmbedding N (2^(j+1)-3) u.1))
           wheelRequired g).card:ℝ) ≤ (1+η)*D^(2^(j+1))) →
       ∀ (_w : CutEdge g), ∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g os hw D)‖ ≤ (N:ℝ)^(a/16) := by
+        ‖NormedSpace.exp ((-t) • physicalTransition g os hw D)‖ ≤ (N:ℝ)^(a/16) := by
   classical
   let γ := a/(2*((2^(j+1):ℕ):ℝ))
   have hγ : 0 < γ := by unfold γ; positivity
@@ -155,7 +155,7 @@ theorem eventually_wheels_to_base_semigroup
   have hGlobal := physical_local_link_to_resource g os hw D hNo (add_nonneg hδ0 hβ) hLoc
   let S := normalizedFinalTime D
   let A := (physicalCatalog g os hw).toPrivateIncidence (cutCatalog_incidence _ _ _)
-  letI : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
+  let : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
   have hEta : 2*(δ+β) ≤ (N:ℝ)^(-(γ/2)) := by
     have hδ' := hδ.trans (Real.rpow_le_rpow_of_exponent_le hN1 (by linarith : -a ≤ -γ))
     have hh := mul_le_mul_of_nonneg_right hGammaN (Real.rpow_nonneg hNp.le (-γ))
@@ -165,7 +165,10 @@ theorem eventually_wheels_to_base_semigroup
     linarith only [hδ',hβ',hh]
   have hS := (normalizedFinalTime_pos hDpos).le
   have hCount (i : CutEdge g) : (((A.faces i).card:ℝ)/D ≤ 2) := by
-    simpa only [A,toPrivateIncidence_card] using hc i
+    have hcard : (A.faces i).card = ((physicalCatalog g os hw).offers i).card :=
+      toPrivateIncidence_card (physicalCatalog g os hw) (cutCatalog_incidence _ _ _) i
+    rw [hcard]
+    exact hc i
   have hSem := transition_spectral_semigroup A (graphLeft g) (graphRight g) (graphDegree_pos g)
     hS hDpos (show (0:ℝ) ≤ 2 by norm_num) (show 0 ≤ 2*(δ+β) by positivity) hCount hGlobal k t ht
   refine hSem.trans ?_

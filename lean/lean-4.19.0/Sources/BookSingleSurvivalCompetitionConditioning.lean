@@ -134,7 +134,7 @@ private theorem cone_fill_flatten (a : I → Address Root g os L)
     (hq : q ∈ Cone (a i)) : fillCone a i (x (some i)) q = flatten (assignCone a) x q := by
   have he := assignCone_of_mem a hide i q hq
   unfold fillCone flatten
-  simp only [dif_pos he]
+  simp only [dite_eq_left he]
   let left : {j : Option I // assignCone a q = j} := ⟨some i,he⟩
   let right : {j : Option I // assignCone a q = j} := ⟨assignCone a q,rfl⟩
   exact congrArg (fun j : {j : Option I // assignCone a q = j} =>
@@ -177,7 +177,7 @@ theorem dynamic_cutoff_factorization (μ : Measure ℝ) [IsProbabilityMeasure μ
       rawFailed_measurable _ _ _ (fun _ => (fillCone_measurable _ _ _).comp measurable_snd)
     convert hh1.compl.union hh2 using 1
     ext z
-    simp only [K,Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+    simp only [K,Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
     tauto
   let E : Set (Address Root g os L → ℝ) :=
     {get | other a get ∈ G ∧ ∀ i,
@@ -195,7 +195,7 @@ theorem dynamic_cutoff_factorization (μ : Measure ℝ) [IsProbabilityMeasure μ
       rawFailed_measurable _ _ (fun (x : Address Root g os L → ℝ) => x) measurable_pi_apply
     convert hh1.compl.union hh2 using 1
     ext z
-    simp only [Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+    simp only [Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
     tauto
   have heq : (flatten (assignCone a)) ⁻¹' E =
       {x : ∀ i, B i | x none ∈ G ∧ ∀ i, (x none, x (some i)) ∈ K i} := by

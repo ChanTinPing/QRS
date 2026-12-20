@@ -20,7 +20,16 @@ theorem bflRole_interior_exact_roster
   classical
   have hF := (bflRootedCopies_mem_iff s hs.1 N a b g f).mp hf
   ext u
-  simp only [restrictedRoster,ladderLiveRoster,Finset.mem_filter,bflRootedCopies_mem_iff]
+  let A := ladderLiveRoster (restrictLadderTests s.last t) ht.1 N a b g
+  let p (z : Fin (t.last+1) → Fin N) := bflRestrict s t hl z = f
+  have hM : u ∈ restrictedRoster (restrictLadderTests s.last t) ht.1 N a b g p ↔ u ∈ A ∧ p u := by
+    unfold restrictedRoster
+    exact @Finset.mem_filter (Fin (t.last+1) → Fin N) p (fun z => Classical.propDecidable (p z)) A u
+  have hBase := bflRootedCopies_mem_iff (restrictLadderTests s.last t) ht.1 N a b g u
+  change u ∈ A ↔ _ at hBase
+  refine Iff.trans ?_ hM.symm
+  rw [hBase]
+  simp only [Finset.mem_filter,bflRootedCopies_mem_iff,p]
   constructor
   · rintro ⟨⟨hin,ha,hb,hg⟩,hEq⟩
     exact ⟨⟨hin,ha,hb,fun e he => hg e (Finset.mem_filter.mp he).1⟩,hEq⟩

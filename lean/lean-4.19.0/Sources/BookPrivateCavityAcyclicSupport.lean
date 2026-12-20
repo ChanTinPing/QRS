@@ -24,7 +24,7 @@ theorem acyclic_closed_edge_occurs_twice [DecidableEq V] (hA : G.IsAcyclic)
     2 ≤ p.edges.count e := by
   obtain ⟨v,w,hvw,c,d,rfl,hcut⟩ := walk_edges_cut p he
   have hBridge := (isAcyclic_iff_forall_adj_isBridge.mp hA) hvw
-  have hm := (isBridge_iff_adj_and_forall_walk_mem_edges.mp hBridge).2 (d.append c).reverse
+  have hm := (isBridge_iff_forall_walk_mem_edges.mp hBridge) (d.append c).reverse
   rw [edges_reverse, List.mem_reverse, edges_append, List.mem_append] at hm
   have hn : 1 ≤ d.edges.count s(v,w) + c.edges.count s(v,w) := by
     rcases hm with hd | hc
@@ -42,7 +42,7 @@ theorem acyclic_support_size [Fintype V] [DecidableEq V] [Fintype G.edgeSet]
     (hedges : ∀ e ∈ G.edgeFinset, e ∈ p.edges) :
     Fintype.card V ≤ p.length / 2 + 1 := by
   have hConn : G.Connected := by
-    letI : Nonempty V := ⟨a⟩
+    let : Nonempty V := ⟨a⟩
     apply Connected.mk
     intro u v
     exact ((p.takeUntil u (hvertices u)).reverse.append (p.takeUntil v (hvertices v))).reachable
@@ -53,7 +53,7 @@ theorem acyclic_support_size [Fintype V] [DecidableEq V] [Fintype G.edgeSet]
       fun h => List.mem_toFinset.mpr (hedges e h)⟩
   have hTwice : 2 * G.edgeFinset.card ≤ p.length := by
     calc
-      _ = ∑ _e ∈ G.edgeFinset, 2 := by simp [nsmul_eq_mul,Nat.mul_comm]
+      _ = ∑ _e ∈ G.edgeFinset, 2 := by simp [Nat.mul_comm]
       _ ≤ ∑ e ∈ G.edgeFinset, p.edges.count e :=
         Finset.sum_le_sum (fun e he => acyclic_closed_edge_occurs_twice hA p (hedges e he))
       _ = _ := by rw [← hEq,List.sum_toFinset_count_eq_length,length_edges]

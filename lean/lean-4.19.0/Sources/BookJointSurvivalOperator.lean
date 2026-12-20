@@ -33,8 +33,8 @@ noncomputable def incidenceOp (lab : I → Edge) (loc : Edge → Option I)
 theorem incidenceOp_apply (lab : I → Edge) (loc : Edge → Option I)
     (offers : Finset Offer) (h : ℝ) (v : I → ℝ) (i : I) :
     incidenceOp lab loc offers h v i = linearRow offers h (edgeValue loc v) (lab i) := by
-  simp only [incidenceOp,ContinuousLinearMap.pi_apply,ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.sum_apply,edgeEval_eq,linearRow,rawRow,smul_eq_mul]
+  simp only [incidenceOp,ContinuousLinearMap.pi_apply,smul_apply,
+    sum_apply,edgeEval_eq,linearRow,rawRow,smul_eq_mul]
   ring
 
 theorem disabled_op_sub_norm (lab : I → Edge) (loc : Edge → Option I)
@@ -45,7 +45,7 @@ theorem disabled_op_sub_norm (lab : I → Edge) (loc : Edge → Option I)
   intro v
   apply (pi_norm_le_iff_of_nonneg (by positivity)).2
   intro i
-  rw [ContinuousLinearMap.sub_apply]
+
   change ‖incidenceOp lab loc (enabledList seed offers) h v i -
       incidenceOp lab loc offers h v i‖ ≤ _
   rw [incidenceOp_apply,incidenceOp_apply,Real.norm_eq_abs]
@@ -64,9 +64,9 @@ operator and the precise row perturbation 2r²/h. -/
 theorem disabled_incidence_semigroup (lab : I → Edge) (loc : Edge → Option I)
     (seed : Finset Edge) (offers : Finset Offer) (h : ℝ) (hh : 0 < h)
     (P S : ℝ) (hP : 0 ≤ P)
-    (hOrig : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ℝ ((-t) • incidenceOp lab loc offers h)‖ ≤ P) :
+    (hOrig : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ((-t) • incidenceOp lab loc offers h)‖ ≤ P) :
     ∀ t ∈ Icc 0 S,
-      ‖NormedSpace.exp ℝ ((-t) • incidenceOp lab loc (enabledList seed offers) h)‖ ≤
+      ‖NormedSpace.exp ((-t) • incidenceOp lab loc (enabledList seed offers) h)‖ ≤
         P*Real.exp (P*S*(2 * (seed.card : ℝ)^2 / h)) := by
   let a := -incidenceOp lab loc offers h
   let b := -incidenceOp lab loc (enabledList seed offers) h
@@ -75,14 +75,14 @@ theorem disabled_incidence_semigroup (lab : I → Edge) (loc : Edge → Option I
         incidenceOp lab loc offers h) := by simp [a,b,sub_eq_add_neg,add_comm]
     rw [he,norm_neg]
     exact disabled_op_sub_norm lab loc seed offers h hh
-  have hOld : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp ℝ (t • a)‖ ≤ P := by
+  have hOld : ∀ t ∈ Icc 0 S, ‖NormedSpace.exp (t • a)‖ ≤ P := by
     intro t ht
-    change ‖NormedSpace.exp ℝ (t • -incidenceOp lab loc offers h)‖ ≤ P
+    change ‖NormedSpace.exp (t • -incidenceOp lab loc offers h)‖ ≤ P
     rw [smul_neg,← neg_smul]
     exact hOrig t ht
   intro t ht
   have hBound := op_duhamel_semigroup_bound a b hP (by positivity) hNear hOld t ht
-  change ‖NormedSpace.exp ℝ (t • -incidenceOp lab loc (enabledList seed offers) h)‖ ≤ _ at hBound
+  change ‖NormedSpace.exp (t • -incidenceOp lab loc (enabledList seed offers) h)‖ ≤ _ at hBound
   rw [smul_neg,← neg_smul] at hBound
   exact hBound
 

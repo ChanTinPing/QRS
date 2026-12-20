@@ -13,7 +13,7 @@ abbrev ClockWindow := Icc (0 : ℝ) 1
 noncomputable def Catalog.depthMap (C : Catalog (E := E) (T := T)) (m : ℕ) :
     C(ClockWindow, (E × T) → ℝ) where
   toFun := fun t i => C.depthHit m i.1 i.2 t
-  continuous_toFun := continuous_pi fun i => (depthHit_continuous C m i.1 i.2).comp continuous_subtype_val
+  continuous_toFun := continuous_pi fun i => (depthHit_continuous C m i.1 i.2).comp continuous_subtypeVal
 
 noncomputable def clipTime (t : ℝ) : ClockWindow :=
   ⟨max 0 (min t 1), le_max_left .., max_le (by norm_num) (min_le_right ..)⟩

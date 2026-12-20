@@ -58,7 +58,7 @@ theorem canonical_complete_base_data {n : ℕ} (hn : 12 ≤ n) (u δ : ℝ) :
     have h := (show (i:ℝ) ≤ (lowerCommonSteps n:ℝ) by exact_mod_cast hi)
     have hm : 0 < (G.toFinset.card:ℝ) := by rw [hM]; linarith
     by_contra! h0
-    rw [Finset.not_nonempty_iff_eq_empty.mp h0,Finset.card_empty,Nat.cast_zero] at hm
+    rw [h0,Finset.card_empty,Nat.cast_zero] at hm
     linarith
   · intro G hG
     apply completeTriangleRoster_covers
@@ -82,11 +82,11 @@ theorem complete_traceGood_iff_raw_criterion {n i : ℕ} {G : Graph}
     · cases h with
       | zero => simp [traceGood,hReach]
       | succ h =>
-        simp only [scan,if_pos hE,acceptedTrace,traceGood,Option.isSome_some,true_and,
+        simp only [scan,ite_eq_left hE,acceptedTrace,traceGood,Option.isSome_some,true_and,
           PrefixMixture.advance]
         rw [ih (CompleteAcceptedAt.step hReach hE)]
         tauto
-    · simp only [scan,if_neg hE]
+    · simp only [scan,ite_eq_right hE]
       exact ih hReach h
 
 theorem complete_actual_gate_iff_criterion (n : ℕ) (u δ : ℝ) (r : ActualRank (completeTriangleRoster n)) :
@@ -95,7 +95,7 @@ theorem complete_actual_gate_iff_criterion (n : ℕ) (u δ : ℝ) (r : ActualRan
     actualRankGate (completeTriangleRoster n) (lowerCommonSteps n) (completeInitialList n)
       (canonicalTrackCriterion n u δ) r := by
   apply Bool.eq_iff_iff.mpr
-  simp only [actualRankGate,decide_eq_true_eq,canonicalBaseGuard]
+  simp only [actualRankGate,decide_eq_true_eq]
   exact complete_traceGood_iff_raw_criterion (CompleteAcceptedAt.start (n:=n)) _ _ _
 
 end

@@ -51,8 +51,7 @@ def faceVerts (t : Offer) : Finset ℕ := {t.a,t.b,t.c}
 
 theorem faceEdges_card (t : Offer) : (faceEdges t).card = 3 := by
   rcases t with ⟨a,b,c,hab,hbc⟩
-  have hac : a < c := hab.trans hbc
-  simp [faceEdges, Offer.edges, ne_of_lt hab,ne_of_lt hbc,ne_of_lt hac, ne_of_gt hbc, ne_of_gt hab]
+  simp [faceEdges, Offer.edges, ne_of_lt hab, ne_of_lt hbc, ne_of_gt hab]
 
 theorem faceVerts_card (t : Offer) : (faceVerts t).card = 3 := by
   rcases t with ⟨a,b,c,hab,hbc⟩
@@ -67,7 +66,7 @@ theorem edge_mem_faceEdges_iff {t : Offer} {x y : ℕ} :
     edge x y ∈ faceEdges t ↔ x ∈ faceVerts t ∧ y ∈ faceVerts t ∧ x ≠ y := by
   rcases t with ⟨a,b,c,hab,hbc⟩
   have hac : a < c := hab.trans hbc
-  simp only [mem_faceEdges,Offer.edges,List.mem_cons,List.mem_singleton,mem_faceVerts]
+  simp only [mem_faceEdges,Offer.edges,List.mem_cons,mem_faceVerts]
   rw [← edge_of_le hab.le, ← edge_of_le hbc.le, ← edge_of_le hac.le]
   simp only [edge_eq_iff]
   aesop
@@ -103,7 +102,8 @@ theorem disable_preserves_real_positive (seed : Finset Edge) (g : Graph)
   apply scan_filter_of_targets_survive order g hg (· ∈ seed) (enabled seed) _ h
   intro t ht
   have h2 : 2 ≤ (faceEdges t ∩ seed).card := by
-    simpa [enabled] using ht
+    have hh : 1 < (faceEdges t ∩ seed).card := by simpa [enabled] using ht
+    omega
   obtain ⟨e,he⟩ := Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) h2)
   exact ⟨e,mem_faceEdges.mp (Finset.mem_inter.mp he).1,(Finset.mem_inter.mp he).2⟩
 
@@ -128,7 +128,7 @@ theorem third_vertex {t : Offer} {x y : ℕ} (hx : x ∈ faceVerts t) (hy : y �
     simp at hv
     rcases hv with rfl | rfl <;> assumption
   have hcard : ((faceVerts t) \ {x,y}).card = 1 := by
-    rw [Finset.card_sdiff hSub, faceVerts_card]
+    rw [Finset.card_sdiff_of_subset hSub, faceVerts_card]
     simp [hne]
   obtain ⟨z,hz⟩ := Finset.card_pos.mp (by omega : 0 < ((faceVerts t) \ {x,y}).card)
   obtain ⟨hzt,hzs⟩ := Finset.mem_sdiff.mp hz
@@ -220,11 +220,16 @@ theorem disable_card_le_square (seed : Finset Edge) (offers : Finset Offer) :
     (fun t => if ht : t ∈ D then (e t ht,f t ht) else ((0,0),(0,0))) ?_ ?_
   · simpa [D,Finset.card_product,pow_two] using hCard
   · intro t ht
-    simpa [ht] using ⟨(Finset.mem_inter.mp (he t ht)).2,(Finset.mem_inter.mp (hf t ht)).2⟩
+    have hs : e t ht ∈ seed ∧ f t ht ∈ seed :=
+      ⟨(Finset.mem_inter.mp (he t ht)).2, (Finset.mem_inter.mp (hf t ht)).2⟩
+    change t ∈ D at ht
+    change (if hm : t ∈ D then (e t hm, f t hm) else ((0,0),(0,0))) ∈ (seed ×ˢ seed)
+    rw [dite_eq_left ht]
+    exact Finset.mem_product.mpr hs
   · intro t ht u hu hEq
     change t ∈ D at ht
     change u ∈ D at hu
-    simp only [dif_pos ht,dif_pos hu,Prod.mk.injEq] at hEq
+    simp only [dite_eq_left ht,dite_eq_left hu,Prod.mk.injEq] at hEq
     apply offer_eq_of_verts_eq
     rw [← union_eq t (Finset.mem_inter.mp (he t ht)).1 (Finset.mem_inter.mp (hf t ht)).1
         (hne t ht), ← union_eq u (Finset.mem_inter.mp (he u hu)).1
@@ -410,7 +415,7 @@ theorem one_extra_faces_card (E : Enrollment) (offers : Finset Offer) (x y : ℕ
         by simp [edge_eq_iff,hxy,hzy]⟩)
     have hoy : edge y z ∈ E.ordinary :=
       hh.2.1 (Finset.mem_sdiff.mpr ⟨edge_mem_faceEdges_iff.mpr ⟨hy,hz,hyz⟩,
-        by simp [edge_eq_iff,hxy,Ne.symm hxy,hzx]⟩)
+        by simp [edge_eq_iff,Ne.symm hxy,hzx]⟩)
     exact ⟨z,one_extra_backwards hx hy hz hxy hxz hyz hRank hh.2.2.1 hh.2.2.2 hox hoy,hSet⟩
   choose z hz hVerts using select
   have hCard := Finset.card_le_card_of_injOn (s := F) (t := E.parents y)
@@ -422,7 +427,7 @@ theorem one_extra_faces_card (E : Enrollment) (offers : Finset Offer) (x y : ℕ
   · intro t ht u hu huv
     change t ∈ F at ht
     change u ∈ F at hu
-    simp only [dif_pos ht,dif_pos hu] at huv
+    simp only [dite_eq_left ht,dite_eq_left hu] at huv
     apply offer_eq_of_verts_eq
     rw [hVerts t ht,hVerts u hu,huv]
 
@@ -567,7 +572,7 @@ theorem one_extra_contacts_card (E : Enrollment) (offers : Finset Offer)
           apply Finset.sum_le_sum
           intro t ht
           have hm := (Finset.mem_filter.mp ht).2.1
-          rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr hm),faceEdges_card]
+          rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr hm),faceEdges_card]
           simp
         _ = 2 * (oneExtraFaces E offers e).card := by simp [mul_comm]
         _ ≤ 4 := by omega

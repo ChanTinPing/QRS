@@ -72,7 +72,7 @@ theorem two_tips_determine_marked_risk {J J' : Type*} [DecidableEq J] [Decidable
   have pp : pr = pr' := by
     funext i
     unfold pr pr' watchedEdge indexedRoots
-    by_cases hi : i.val < 2 <;> simp only [hi,if_true,if_false,hr,hs]
+    by_cases hi : i.val < 2 <;> simp only [hi,ite_true,ite_false,hr,hs]
   change physicalRisk n d B (M.card+2) D H pr (markedSeed u v tip M)
     (markedVerts u v tip M) (marked_verts_card u v huv tip inj away M) =
     physicalRisk n d B (M'.card+2) D H pr' (markedSeed u v tip' M')

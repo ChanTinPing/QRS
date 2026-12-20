@@ -35,7 +35,7 @@ theorem card_biUnion_pair_lower {I J : Type*} [DecidableEq J] (s : Finset I)
         simpa using Finset.sum_le_sum (fun j hj => hpair i (Finset.mem_insert_self _ _)
           j (Finset.mem_insert_of_mem hj) (fun h => hi (h ▸ hj))))
     have hCards := Finset.card_union_add_card_inter (A i) (s.biUnion A)
-    rw [Finset.biUnion_insert,Finset.sum_insert hi,Finset.card_insert_of_not_mem hi]
+    rw [Finset.biUnion_insert,Finset.sum_insert hi,Finset.card_insert_of_notMem hi]
     nlinarith only [hCards,hInt,hrest,Nat.zero_le s.card]
 
 def edgeHitChoices (os : Finset Offer) (e : Edge) : Finset Offer :=
@@ -86,8 +86,8 @@ theorem motifLive_after (all : Finset U) (req : U → Finset Edge)
   have h : motifLive all req (removeOffer g offer) =
       (motifLive all req g).filter (fun a => ¬∃ e ∈ req a, e ∈ offer.edges) := by
     ext a
-    simp only [motifLive, Finset.mem_filter, Finset.subset_iff,List.mem_toFinset,removed_edge_mem_iff g hg,
-      forall_exists_index,not_and]
+    simp only [motifLive, Finset.mem_filter, Finset.subset_iff,List.mem_toFinset,removed_edge_mem_iff g hg]
+
     constructor
     · rintro ⟨ha,hr⟩
       exact ⟨⟨ha,fun e h => (hr h).1⟩,fun ⟨e,he,ht⟩ => (hr he).2 ht⟩
@@ -95,7 +95,7 @@ theorem motifLive_after (all : Finset U) (req : U → Finset Edge)
       exact ⟨ha,fun e h => ⟨hr h,fun ht => hh ⟨e,h,ht⟩⟩⟩
   rw [h,motifLoss]
   rw [Nat.add_comm]
-  exact Finset.filter_card_add_filter_neg_card_eq_card
+  exact Finset.card_filter_add_card_filter_not
     (s := motifLive all req g) (fun a => ∃ e ∈ req a, e ∈ offer.edges)
 
 omit [DecidableEq U] in
@@ -181,7 +181,7 @@ theorem motif_loss_mgf (all : Finset U) (req : U → Finset Edge) (g : Graph) (o
       θ*((motifLoss all req g t : ℝ)-d) := by
     unfold X
     field_simp [hJ.ne']
-    ring
+
   simp_rw [hArg] at hb
   change _ ≤ _
   apply hb.trans_eq

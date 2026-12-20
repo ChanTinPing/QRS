@@ -52,8 +52,8 @@ theorem addressAt_word (r : Root) (f : Finset (HostEdge g)) (p : List (OfferType
     rw [List.length_take]
     have := i.2
     omega
-  rw [addressAt,word_on_path _ _ _ hCap,List.take_succ]
-  simp [List.getElem?_eq_getElem i.2]
+  rw [addressAt,word_on_path _ _ _ hCap,List.take_add_one]
+  simp
 
 theorem addressAt_word_length (r : Root) (f : Finset (HostEdge g)) (p : List (OfferType os))
     (hp : p.length ≤ L + 1) (i : Fin p.length) :
@@ -126,7 +126,9 @@ theorem Layout.clock_selected (X : Layout Root os L) (focus : Root → Finset (H
     rw [List.length_append] at h
     omega
   rcases i with (i|i) | i
-  · simp only [Layout.clock,addressAt_root,addressAt_word _ _ _ hSt]
+  · simp only [Layout.clock]
+    rw [addressAt_root (rootCall X.r (focus X.r)) X.stem i.rev,
+      addressAt_word X.r (focus X.r) X.stem hSt i.rev]
     refine ⟨?_,Or.inl ⟨rfl,(List.take_prefix ..).trans (List.prefix_append ..)⟩⟩
     intro hz
     have hLen := congrArg List.length hz

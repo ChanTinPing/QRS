@@ -15,7 +15,14 @@ theorem bflRole_root_filtered_exact (t : LadderState) (ht : LadderGood t)
       restrictedRoster (rootFilteredLadder I t) ht.1 N a b g P := by
   classical
   ext u
-  simp only [restrictedRoster,ladderLiveRoster,Finset.mem_filter,bflRootedCopies_mem_iff]
+  let W : Finset (Fin (t.last+1) → Fin N) := ladderLiveRoster t ht.1 N a b g
+  let W' : Finset (Fin (t.last+1) → Fin N) := ladderLiveRoster (rootFilteredLadder I t) ht.1 N a b g
+  have hB := bflRootedCopies_mem_iff t ht.1 N a b g u
+  have hB' := bflRootedCopies_mem_iff (rootFilteredLadder I t) ht.1 N a b g u
+  change u ∈ W ↔ _ at hB
+  change u ∈ W' ↔ _ at hB'
+  change u ∈ W.filter P ↔ u ∈ W'.filter P
+  rw [Finset.mem_filter (s:=W),Finset.mem_filter (s:=W'),hB,hB']
   constructor
   · rintro ⟨⟨hin,ha,hb,hg⟩,hP⟩
     exact ⟨⟨hin,ha,hb,fun e he => hg e (Finset.mem_filter.mp he).1⟩,hP⟩
@@ -65,8 +72,8 @@ theorem bflRole_initial_exact (s t : LadderState) (w : List LadderLetter)
   dsimp only
   refine bflRole_root_filtered_exact t (ladderRun_good_count _ _ _ (bflRole_initialSeed_good s hs) hr).1 _ N a b g _ ?_
   intro u hu e he h₁ h₂
-  have h₁' : e.1≤s.last ∨ e.1=s.last+2 := by simpa [Nat.lt_succ_iff] using h₁
-  have h₂' : e.2≤s.last ∨ e.2=s.last+2 := by simpa [Nat.lt_succ_iff] using h₂
+  have h₁' : e.1≤s.last ∨ e.1=s.last+2 := by simpa [Nat.lt_succ_iff,or_comm] using h₁
+  have h₂' : e.2≤s.last ∨ e.2=s.last+2 := by simpa [Nat.lt_succ_iff,or_comm] using h₂
   let ss := bflRole_initialSeed s
   have h1 : e.1≤ss.last := by change e.1≤s.last+2; omega
   have h2 : e.2≤ss.last := by change e.2≤s.last+2; omega
@@ -74,12 +81,18 @@ theorem bflRole_initial_exact (s t : LadderState) (w : List LadderLetter)
   have q₁ := bflRole_initialHole_agree _ _ hu e.1 h₁'
   have q₂ := bflRole_initialHole_agree _ _ hu e.2 h₂'
   have hLive := hv e hS h₁' h₂'
-  rw [←bflVertex_restrict_eq ss t _ u e.1 h1,←bflVertex_restrict_eq ss t _ u e.2 h2]
+  have hl : (bflRole_initialSeed s).last ≤ t.last := by
+    rw [(ladderRun_good_count _ _ _ (bflRole_initialSeed_good s hs) hr).2.1]
+    omega
+  rw [←bflVertex_restrict_eq (bflRole_initialSeed s) t hl u e.1 h1,
+    ←bflVertex_restrict_eq (bflRole_initialSeed s) t hl u e.2 h2]
   unfold bflVertex at hLive ⊢
-  rw [dif_pos (by omega : e.1<ss.last+1),dif_pos (by omega : e.2<ss.last+1),q₁,q₂]
-  rw [dif_pos (by change e.1<s.last+2+1; omega : e.1<(bflRole_initialSeed s).last+1),
-    dif_pos (by change e.2<s.last+2+1; omega : e.2<(bflRole_initialSeed s).last+1)] at hLive
-  exact hLive
+  rw [dite_eq_left (by change e.1<s.last+2+1; omega : e.1<(bflRole_initialSeed s).last+1),
+    dite_eq_left (by change e.2<s.last+2+1; omega : e.2<(bflRole_initialSeed s).last+1)]
+  rw [dite_eq_left (by change e.1<s.last+2+1; omega : e.1<(bflRole_initialSeed s).last+1),
+    dite_eq_left (by change e.2<s.last+2+1; omega : e.2<(bflRole_initialSeed s).last+1)] at hLive
+  have hEdge := congrArg₂ (fun (x y : Fin N) => canonicalEdge x.val y.val) q₁ q₂
+  exact hEdge.symm ▸ hLive
 
 set_option maxHeartbeats 1800000 in
 theorem bflRole_initial_fiber_bounds (s t : LadderState) (w : List LadderLetter)

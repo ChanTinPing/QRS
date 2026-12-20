@@ -47,7 +47,7 @@ theorem actual_triangle_centered_mgf (T : Finset Offer) (g : Graph)
     rw [hd]
     dsimp [Y,θ]
     field_simp [hU.ne',hp.ne']
-    ring
+
   simp_rw [he] at h
   refine h.trans (Real.exp_le_exp.mpr ?_)
   have hψ := trackedPsi_le_square θ hε
@@ -83,7 +83,7 @@ theorem actual_triangle_noise_budget (m₀ K θ : ℝ) (n : ℕ)
         9*(θ*K*P^2/Q^3)^2 ≤ 144*θ^2*K^2/Q^2 := by
       have he : 9*(θ*K*P^2/Q^3)^2 = 9*θ^2*K^2/Q^6*P^4 := by
         field_simp [hQ.ne']
-        ring
+
       rw [he]
       have h := mul_le_mul_of_nonneg_left hpow (show 0 ≤ 9*θ^2*K^2/Q^6 by positivity)
       refine h.trans_eq ?_

@@ -32,7 +32,7 @@ theorem timedBatch_capture_or_descendant
       · exact hLow p hm)
     by_cases hv : v < t
     · cases hb : (rc a v).2
-      · simp only [timedBatch,hv,if_true,hb,Bool.false_eq_true,if_false,
+      · simp only [timedBatch,hv,ite_true,hb,Bool.false_eq_true,ite_false,
           List.mem_cons,List.mem_append] at h
         rcases h with h | h | h
         · obtain ⟨rfl,rfl⟩ := Action.invoke.inj h
@@ -45,18 +45,18 @@ theorem timedBatch_capture_or_descendant
           · refine Or.inl ⟨rfl,s,hs,List.mem_cons_of_mem _ hS,?_,?_⟩
             · by_cases hvs : v < s <;> simp [timedBatch,hvs,hb,hPass]
             · by_cases hvs : v < s
-              · exact ⟨w,z,by simp only [timedBatch,hv,hvs,hb,if_true,Bool.false_eq_true,
-                  if_false,hEq,List.cons_append,List.append_assoc]⟩
+              · exact ⟨w,z,by simp only [timedBatch,hv,hvs,hb,ite_true,Bool.false_eq_true,
+                  ite_false,hEq,List.cons_append,List.append_assoc]⟩
               · have hh := timedBatch_nil_of_no_before rc d s xs fun q hq =>
                   (le_of_not_gt hvs).trans (hLow q hq)
                 refine ⟨Action.invoke d a::((rc a v).1++w),z,?_⟩
-                simp only [timedBatch,hv,hvs,hb,hh,hEq,if_true,Bool.false_eq_true,if_false,
+                simp only [timedBatch,hv,hvs,hb,hh,hEq,ite_true,Bool.false_eq_true,ite_false,
                   List.nil_append,List.cons_append,List.append_assoc]
           · exact Or.inr ⟨p,List.mem_cons_of_mem _ hp,hpt,hm,
               Action.invoke c a::((rc a v).1++u),w,
-              by simp only [timedBatch,hv,hb,if_true,Bool.false_eq_true,if_false,hEq,
+              by simp only [timedBatch,hv,hb,ite_true,Bool.false_eq_true,ite_false,hEq,
                 List.cons_append,List.append_assoc]⟩
-      · simp only [timedBatch,hv,if_true,hb,List.mem_cons] at h
+      · simp only [timedBatch,hv,ite_true,hb,List.mem_cons] at h
         rcases h with h | h
         · obtain ⟨rfl,rfl⟩ := Action.invoke.inj h
           exact Or.inl ⟨rfl,v,hv,List.mem_cons_self,by rw [he],
@@ -129,13 +129,13 @@ theorem timedBook_reached_preceding_block
     · obtain ⟨j,hj,u,v,w,hPass,he⟩ := timed_reached_preceding_block get catalog next fuel c t
         (by simpa [timedBook,hb] using h)
       exact ⟨j,hj,u,v,w,hPass,by simpa [timedBook,hb] using he⟩
-    · simp only [timedBook,hb,if_true,List.mem_append] at h
+    · simp only [timedBook,hb,ite_true,List.mem_append] at h
       rcases h with h | h
       · obtain ⟨j,hj,u,v,w,hPass,he⟩ := timed_reached_preceding_block get catalog next fuel c t h
         exact ⟨j,hj,u,v,w++(timedBook get catalog next fuel t cs).1,hPass,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc,List.cons_append]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc,List.cons_append]⟩
       · obtain ⟨j,hj,u,v,w,hPass,he⟩ := ih h
         exact ⟨j,hj,(timed get catalog next fuel c t).1++u,v,w,hPass,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc]⟩
 
 end JSP960.BookJointSurvival.Timeline

@@ -39,7 +39,7 @@ theorem bflRole_side_scale_factor (P U : LadderState) (hP : LadderGood P)
     refine Finset.disjoint_left.mpr ?_
     intro e he hf
     exact (Finset.mem_filter.mp hf).2 (Finset.mem_filter.mp he).2
-  have hUnion : R∪F=U.edges := Finset.filter_union_filter_neg_eq _ _
+  have hUnion : R∪F=U.edges := Finset.filter_union_filter_not_eq _ _
   have hEC : P.edges.card+F.card=U.edges.card := by
     rw [←hUnion,Finset.card_union_of_disjoint hDJ,hRI]
   have hLC : P.last-1+(U.last-P.last)=U.last-1 := by have := hP.1; omega

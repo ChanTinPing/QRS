@@ -86,12 +86,12 @@ theorem hostSeedIndicator_union (F W : Finset Edge) (g : Graph) :
       · exact H.2 e h
   by_cases hF : ∀ e∈F,e∈g
   · by_cases hW : ∀ e∈W,e∈g
-    · rw [hostSeedIndicator,if_pos (he.mpr ⟨hF,hW⟩),hostSeedIndicator,if_pos hF,
-        hostSeedIndicator,if_pos hW,mul_one]
-    · rw [hostSeedIndicator,if_neg (fun H => hW (he.mp H).2),
-        hostSeedIndicator,if_pos hF,hostSeedIndicator,if_neg hW,mul_zero]
-  · rw [hostSeedIndicator,if_neg (fun H => hF (he.mp H).1),
-      hostSeedIndicator,if_neg hF,zero_mul]
+    · rw [hostSeedIndicator,ite_eq_left (he.mpr ⟨hF,hW⟩),hostSeedIndicator,ite_eq_left hF,
+        hostSeedIndicator,ite_eq_left hW,mul_one]
+    · rw [hostSeedIndicator,ite_eq_right (fun H => hW (he.mp H).2),
+        hostSeedIndicator,ite_eq_left hF,hostSeedIndicator,ite_eq_right hW,mul_zero]
+  · rw [hostSeedIndicator,ite_eq_right (fun H => hF (he.mp H).1),
+      hostSeedIndicator,ite_eq_right hF,zero_mul]
 
 theorem hostSeedIndicator_sum_live {I : Type*} (A : Finset I) (S : I→Finset Edge) (g : Graph) :
     (∑ f∈A,hostSeedIndicator (S f) g)=rootedExtCount A S g := by

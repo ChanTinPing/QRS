@@ -33,7 +33,7 @@ private theorem orderedVisits_nodup
     by_cases hlt : b < t
     · have hsingle := hchild (a,b) List.mem_cons_self hlt
       cases hb : (call a b).2
-      · simp only [orderedVisits, hlt, if_true, hb, Bool.false_eq_true, if_false]
+      · simp only [orderedVisits, hlt, ite_true, hb, Bool.false_eq_true, ite_false]
         apply hsingle.append hhrest
         refine List.disjoint_left.mpr ?_
         intro e he he'
@@ -44,8 +44,8 @@ private theorem orderedVisits_nodup
           · exact List.mem_cons_of_mem _ hh
         exact (List.disjoint_left.mp (hdis (a,b) List.mem_cons_self q
           (List.mem_cons_of_mem _ hq) (fun heq => hnot (heq.symm ▸ hq)) hlt hqLt) he) hqMem
-      · simpa only [orderedVisits, hlt, if_true, hb] using hsingle
-    · simpa only [orderedVisits, hlt, if_false] using hhrest
+      · simpa only [orderedVisits, hlt, ite_true, hb] using hsingle
+    · simpa only [orderedVisits, hlt, ite_false] using hhrest
 
 variable {Root : Type u} {g : Graph} {os : List Offer} {L : Nat}
 

@@ -8,7 +8,7 @@ open MeasureTheory Set JSP960.PriorityClockLaw
 open scoped BigOperators ENNReal
 
 variable {I : Type*} [Fintype I]
-variable (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+variable (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
 
 /-- Restrict any injective path to its own clocks: outside clocks do not
 change the factorial order probability. This is not independence between
@@ -19,8 +19,8 @@ theorem ordered_path_probability {d : ℕ} (path : Fin d ↪ I) :
   classical
   let A := {i : I // i ∈ Set.range path}
   let B := {i : I // i ∉ Set.range path}
-  letI : Fintype A := Subtype.fintype _
-  letI : Fintype B := Subtype.fintype _
+  let : Fintype A := Subtype.fintype _
+  let : Fintype B := Subtype.fintype _
   let e : Fin d ≃ A := Equiv.ofInjective (⇑path) path.injective
   let S : Set ((A → ℝ) × (B → ℝ)) := chamber e ×ˢ (Set.univ : Set (B → ℝ))
   have hS : MeasurableSet S := (measurable_chamber e).prod MeasurableSet.univ
@@ -29,7 +29,7 @@ theorem ordered_path_probability {d : ℕ} (path : Fin d ↪ I) :
       {x : I → ℝ | StrictMono (x ∘ path)} := by
     ext x
     simp only [S,Set.mem_preimage,MeasurableEquiv.piEquivPiSubtypeProd_apply,Set.mem_prod,
-      Set.mem_univ,and_true,chamber,Set.mem_setOf_eq]
+      Set.mem_univ,and_true,chamber,Set.mem_ofPred_eq]
     rfl
   rw [← hpre]
   calc
@@ -61,13 +61,15 @@ theorem branching_raw_depth_union_bound {d r B : ℕ}
     clockMeasure μ (⋃ p : {s // valid s}, {x : I → ℝ | StrictMono (x ∘ clocks p)}) ≤
       ((r*B^d : ℕ) : ℝ≥0∞) * (d.factorial : ℝ≥0∞)⁻¹ := by
   classical
-  letI : Fintype {s // valid s} := Subtype.fintype _
+  let : Fintype {s // valid s} := Subtype.fintype _
   have h := raw_depth_union_bound μ (Finset.univ : Finset {s // valid s}) clocks
   simp only [Finset.mem_univ, Set.iUnion_true, Finset.card_univ] at h
   have hC := Fintype.card_le_of_injective Subtype.val
     (Subtype.val_injective : Function.Injective (Subtype.val : {s // valid s} → _))
   rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin,Fintype.card_fin] at hC
-  exact h.trans (mul_le_mul_right' (by exact_mod_cast hC) _)
+  apply h.trans
+  gcongr
+
 
 
 /-- A deterministic candidate table at the handoff: each step selects

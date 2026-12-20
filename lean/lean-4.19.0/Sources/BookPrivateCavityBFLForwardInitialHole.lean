@@ -28,13 +28,13 @@ def insertInitialHole {y N : ℕ} (f : Fin (y+2) → Fin N) (x : Fin N) :
     insertInitialHole f x ⟨j,by omega⟩ = f ⟨j,by omega⟩ := by
   have h₁ : (⟨j,by omega⟩ : Fin (y+2+1)) ≠ ⟨y+1,by omega⟩ := by
     intro h
-    have h' := congrArg Fin.val h
-    simp only [Fin.val_mk] at h'
+    have h' : j = y+1 := congrArg Fin.val h
+
     omega
   have h₂ : (⟨j,by omega⟩ : Fin (y+2+1)) ≠ ⟨y+2,by omega⟩ := by
     intro h
-    have h' := congrArg Fin.val h
-    simp only [Fin.val_mk] at h'
+    have h' : j = y+2 := congrArg Fin.val h
+
     omega
   rw [insertInitialHole,swapInitialHole,Equiv.swap_apply_of_ne_of_ne h₁ h₂]
   exact Fin.snoc_castSucc (α := fun _ : Fin (y+2+1) => Fin N) x f ⟨j,by omega⟩
@@ -81,7 +81,7 @@ theorem bflInitialHole_pretest (s : LadderState) (hs : LadderGood s) :
   let y := s.last
   let I : Finset ℕ := Finset.range (y+1) ∪ {y+2}
   change forwardCoreTests (ladderAppend (ladderAppend s none) (some y)) I = _
-  have hm (i : ℕ) : i ∈ I ↔ i ≤ y ∨ i = y+2 := by simp [I,Nat.lt_succ_iff]
+  have hm (i : ℕ) : i ∈ I ↔ i ≤ y ∨ i = y+2 := by simp [I,or_comm]
   ext e
   simp only [forwardCoreTests,bflInitialHole,ladderAppend,Finset.mem_filter,Finset.mem_insert,
     Finset.mem_singleton,hm]
@@ -127,16 +127,16 @@ theorem bflInitialHole_insert_iff {y N : ℕ} (hy : 1 ≤ y)
   have hP (j : ℕ) (hj : j ≤ y) : bflVertex (bflInitialHole y) (insertInitialHole f x) j =
       (f ⟨j,by omega⟩).val := by
     unfold bflVertex
-    rw [dif_pos (by change j < y+2+1; omega)]
+    rw [dite_eq_left (by change j < y+2+1; omega)]
     exact congrArg Fin.val (insertInitialHole_early f x j hj)
   have hX : bflVertex (bflInitialHole y) (insertInitialHole f x) (y+1) = x.val := by
     unfold bflVertex
-    rw [dif_pos (by change y+1 < y+2+1; omega)]
+    rw [dite_eq_left (by change y+1 < y+2+1; omega)]
     exact congrArg Fin.val (insertInitialHole_hole f x)
   have hR : bflVertex (bflInitialHole y) (insertInitialHole f x) (y+2) =
       (f (Fin.last (y+1))).val := by
     unfold bflVertex
-    rw [dif_pos (by change y+2 < y+2+1; omega)]
+    rw [dite_eq_left (by change y+2 < y+2+1; omega)]
     exact congrArg Fin.val (insertInitialHole_last f x)
   have hC : canonicalEdge x.val (f (Fin.last (y+1))).val =
       canonicalEdge (f (Fin.last (y+1))).val x.val := by unfold canonicalEdge; rw [min_comm,max_comm]
@@ -146,18 +146,30 @@ theorem bflInitialHole_insert_iff {y N : ℕ} (hy : 1 ≤ y)
       canonicalEdge (f ⟨y,by omega⟩).val x.val ∈ g ∧
       canonicalEdge (f (Fin.last (y+1))).val x.val ∈ g := by
     simp [initialHoleCommon,bflHostNeighbors]
-  simp only [restrictedRoster, Finset.mem_filter, ladderLiveRoster,
-    bflRootedCopies_mem_iff, hRoot0,hRoot1,insertInitialHole_roots,
-    true_and,and_true,forwardCandidates,Finset.mem_sdiff,hChoices,hInj,Finset.mem_image,
+  let A := ladderLiveRoster (bflInitialHole y) bflInitialHole_good.1 N
+    (f ⟨0,by omega⟩) (f ⟨1,by omega⟩) g
+  have hMem : insertInitialHole f x ∈ restrictedRoster (bflInitialHole y) bflInitialHole_good.1 N
+      (f ⟨0,by omega⟩) (f ⟨1,by omega⟩) g (fun u => initialHoleRoots u=f) ↔
+      insertInitialHole f x ∈ A ∧ initialHoleRoots (insertInitialHole f x) = f := by
+    unfold restrictedRoster
+    exact @Finset.mem_filter (Fin (y+2+1) → Fin N) (fun u => initialHoleRoots u = f)
+      (fun u => Classical.propDecidable (initialHoleRoots u = f)) A (insertInitialHole f x)
+  have hBase := bflRootedCopies_mem_iff (bflInitialHole y) bflInitialHole_good.1 N
+    (f ⟨0,by omega⟩) (f ⟨1,by omega⟩) g (insertInitialHole f x)
+  change insertInitialHole f x ∈ A ↔ _ at hBase
+  rw [hMem,hBase]
+  simp only [
+    insertInitialHole_roots,
+    true_and,and_true,forwardCandidates,Finset.mem_sdiff,hChoices,Finset.mem_image,
     Finset.mem_univ, true_and,not_exists]
   constructor
-  · rintro ⟨hIn,he⟩
+  · rintro ⟨hIn,_,_,he⟩
     have h₁ := he (y,y+1) (by simp [bflInitialHole])
     have h₂ := he (y+1,y+2) (by simp [bflInitialHole])
     exact ⟨⟨by simpa only [hP y le_rfl,hX] using h₁,
-        by simpa only [hX,hR,hC] using h₂⟩,hIn⟩
+        by simpa only [hX,hR,hC] using h₂⟩,hInj.mp hIn⟩
   · rintro ⟨⟨hL,hR'⟩,hn⟩
-    refine ⟨hn,?_⟩
+    refine ⟨hInj.mpr hn,hRoot0,hRoot1,?_⟩
     intro e he
     simp only [bflInitialHole,Finset.mem_insert,Finset.mem_singleton] at he
     rcases he with rfl|rfl

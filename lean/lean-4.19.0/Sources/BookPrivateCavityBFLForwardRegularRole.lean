@@ -64,7 +64,7 @@ theorem regular_role_root_edges_whole_suffix (s t u v : LadderState)
   have hb : t.last=b+1 := ht.2.1
   have htg := (ladderRun_good_count _ _ _ ht.1 h).1
   obtain ⟨hu,hE⟩ := ladder_one_zero_tail_edges t u k ht.1 (by have H:=hs.1; omega) h
-  have hI (i : ℕ) : i∈I ↔ i≤b ∨ i=b+k+2 := by simp [I,regularRoleRoots,Nat.lt_succ_iff]
+  have hI (i : ℕ) : i∈I ↔ i≤b ∨ i=b+k+2 := by simp [I,regularRoleRoots,or_comm]
   dsimp only
   ext e
   change e∈v.edges.filter (fun e => e.1∈I ∧ e.2∈I) ↔ _

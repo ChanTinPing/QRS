@@ -15,7 +15,7 @@ branching function is silently assumed.
 
 namespace JSP960.BookSingleSurvival.Observable
 
-open Continuous Eager MeasureTheory Set
+open _root_.JSP960.BookSingleSurvival.Continuous Eager MeasureTheory Set
 
 universe u v
 
@@ -50,7 +50,7 @@ theorem encodePlan_eq_tracePlan_aux {V A : Type*} (kind : O → K)
       by_cases hp : p = o
       · subst p
         have hv := (ha o).2 hcur
-        simp only [encodePlan, hcur, Program.run, tracePlan, if_true, hv]
+        simp only [encodePlan, hcur, Program.run, tracePlan, ite_true, hv]
         exact ih (original o) s x ha
       · simp [encodePlan, tracePlan, Program.run, hcur, hp]
 
@@ -83,11 +83,11 @@ theorem chronological_congr (call : O → V → Program O V Bool)
     have ht := hbelow o (by simp)
     by_cases hb : g₁ o < t₁
     · have hb' := ht.mp hb
-      simp only [List.map_cons, tryChronological, hb, hb', if_true, run_bind]
+      simp only [List.map_cons, tryChronological, hb, hb', ite_true, run_bind]
       rw [hcall o (by simp)]
-      cases hh : ((call o (g₂ o)).run g₂).2 <;> simp [htail, hh, Program.run]
+      cases ((call o (g₂ o)).run g₂).2 <;> simp [htail, Program.run]
     · have hb' : ¬g₂ o < t₂ := fun hh => hb (ht.mpr hh)
-      simpa only [List.map_cons, tryChronological, hb, hb', if_false] using htail
+      simpa only [List.map_cons, tryChronological, hb, hb', ite_false] using htail
 
 /-- Common comparisons on all tape addresses and against the root
 threshold force the same eager read log and answer. -/
@@ -134,7 +134,7 @@ theorem book_congr (children : O → List O) (g₁ g₂ : O → V)
     have htail := ih (fun root hm => hbelow root (List.mem_cons_of_mem _ hm))
     simp only [book, run_bind]
     rw [ht]
-    cases hb : ((scanner children fuel t os).run g₂).2 <;> simp [htail, hb, Program.run]
+    cases ((scanner children fuel t os).run g₂).2 <;> simp [htail, Program.run]
 
 end Scanner
 
@@ -186,7 +186,7 @@ private theorem fiber_event_measurable {X S : Type*} [MeasurableSpace X] [Counta
   let T := fun s => if ∃ x, summary x = s ∧ event x then {x | summary x = s} else ∅
   have hT : {x | event x} = ⋃ s, T s := by
     ext x
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · intro hx
       exact ⟨summary x, by simp [T, show ∃ y, summary y = summary x ∧ event y from

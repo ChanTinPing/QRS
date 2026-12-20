@@ -97,7 +97,7 @@ theorem eventually_bflOuter_physical_tail
     rw [←Real.rpow_natCast,←Real.rpow_natCast,←Real.rpow_mul hx.le,←Real.rpow_add hx]
     rw [Nat.cast_sub (show 2≤M by omega)]
     push_cast
-    rw [show (M:ℝ)-2+(-(1/2:ℝ)+1/(M:ℝ))*(2*M)=0 by field_simp,Real.rpow_zero]
+    rw [show (M:ℝ)-2+(-(1/2:ℝ)+1/(M:ℝ))*(2*M)=0 by field_simp; ring,Real.rpow_zero]
   have hnume := hNumeN m₀ δ K μ n
     (by simpa only [m,min_self] using hm) (by simpa only [m,min_self] using hm6)
     (by simpa only [m,min_self] using hmN) hK (by simpa only [m,min_self] using hD)
@@ -140,7 +140,7 @@ theorem eventually_bflOuter_physical_tail
     rw [show x^(1/(12*(M:ℝ)))/U*(U*x^(-η)) = x^(1/(12*(M:ℝ)))*x^(-η) by
       have hU : 0<U := by dsimp [U]; positivity
       field_simp [hU.ne']
-      ring]
+]
     rw [←Real.rpow_add hx,sub_eq_add_neg]
   have hExpAbs : 2*Real.exp (-(3/4)*(θ*β))≤(1/2)*x^(-q) := by
     let u := 1/(12*(M:ℝ))-η

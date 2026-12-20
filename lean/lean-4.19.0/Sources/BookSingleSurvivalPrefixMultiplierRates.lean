@@ -26,7 +26,8 @@ theorem completion_multiplier_tendsto_one {c b : ℝ} (hc : 0 < c) (hb : 0 < b) 
         _ ≤ _ := by
           rw [div_eq_mul_inv]
           exact mul_le_mul_of_nonneg_right hk (by positivity)
-  simpa only [Real.exp_zero] using (Real.continuous_exp.continuousAt.tendsto.comp ht)
+  rw [← Real.exp_zero]
+  exact Real.continuous_exp.continuousAt.tendsto.comp ht
 
 theorem uniform_spread_multiplier_tendsto_one {b : ℝ} (hb : 0 < b)
     (cap steps : ℕ → ℕ) (Ymin delta m₀ : ℕ → ℝ) (C L : ℝ)
@@ -45,8 +46,10 @@ theorem uniform_spread_multiplier_tendsto_one {b : ℝ} (hb : 0 < b)
   let W := C*((2+C/2)*L+3)
   have hLogReal := (isLittleO_log_rpow_rpow_atTop (5:ℝ) hb).tendsto_div_nhds_zero
   have hLog : Tendsto (fun n : ℕ => (Real.log (n:ℝ))^5/(n:ℝ)^b) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (5:ℝ) = ((5:ℕ):ℝ) by norm_num,Real.rpow_natCast] using
-      hLogReal.comp tendsto_natCast_atTop_atTop
+    have hCast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+    have hComp := hLogReal.comp hCast
+    simp only [Function.comp_def,show (5:ℝ) = ((5:ℕ):ℝ) by norm_num,Real.rpow_natCast] at hComp
+    exact hComp
   have hVal : Tendsto a atTop (𝓝 0) := by
     have hBound := hLog.const_mul W
     rw [mul_zero] at hBound
@@ -106,7 +109,9 @@ theorem uniform_spread_multiplier_tendsto_one {b : ℝ} (hb : 0 < b)
       convert hFinal' using 1
       unfold f W l
       ring
-  simpa only [uniformSpreadMultiplier,Real.exp_zero] using (Real.continuous_exp.continuousAt.tendsto.comp hVal)
+  rw [← Real.exp_zero]
+  change Tendsto (Real.exp ∘ a) atTop (𝓝 (Real.exp 0))
+  exact Real.continuous_exp.continuousAt.tendsto.comp hVal
 
 end
 end JSP960.BookSingleSurvival.PrefixMultiplierRates

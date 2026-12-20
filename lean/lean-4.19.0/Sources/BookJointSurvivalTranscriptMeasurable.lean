@@ -23,7 +23,7 @@ theorem activation_order_measurable (os : List O) :
   let q : X → (O × O → Bool) := fun x ij => decide (get x ij.1 ≤ get x ij.2)
   have hQ : MeasurableFibers q := by
     intro v
-    simp only [q,funext_iff,Set.setOf_forall]
+    simp only [q,funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro ij
     cases hv : v ij

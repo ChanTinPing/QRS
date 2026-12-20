@@ -51,7 +51,7 @@ theorem remove_at_most_two {I : Type*} [DecidableEq I]
     (∏ i ∈ all \ chosen, f i) ≤ 2*b := by
   have hL : (3/4:ℝ)^chosen.card ≤ ∏ i ∈ chosen, f i := by
     rw [← Finset.prod_const]
-    exact Finset.prod_le_prod (fun _ _ => by norm_num) hKeep
+    exact Finset.prod_le_prod₀ (fun _ _ => by norm_num) hKeep
   have hL2 : (9/16:ℝ) ≤ ∏ i ∈ chosen, f i := by
     calc
       _ = (3/4:ℝ)^2 := by norm_num
@@ -109,11 +109,11 @@ theorem local_allocation {I : Type*} [DecidableEq I] (J : Finset I)
         exact hh
       rcases le_total (points i) (points j) with hle | hle
       · have hw := hNonroot rfl j (by simp) (by simp [hle])
-        simp only [Finset.card_pair hij,penalty,Bool.false_eq_true,if_false,
+        simp only [Finset.card_pair hij,penalty,Bool.false_eq_true,ite_false,
           Nat.reduceSubDiff,pow_one,Finset.prod_pair hij]
         nlinarith [mul_nonneg (sub_nonneg.mpr hsi) hjP.le, hjP.le]
       · have hw := hNonroot rfl i (by simp) (by simp [hle])
-        simp only [Finset.card_pair hij,penalty,Bool.false_eq_true,if_false,
+        simp only [Finset.card_pair hij,penalty,Bool.false_eq_true,ite_false,
           Nat.reduceSubDiff,pow_one,Finset.prod_pair hij]
         nlinarith [mul_nonneg (sub_nonneg.mpr hsj) hiP.le, hiP.le]
   · have hlocal (i : I) (hi : i ∈ J) : 1 ≤ scale D * weight D (points i) := by
@@ -121,10 +121,10 @@ theorem local_allocation {I : Type*} [DecidableEq I] (J : Finset I)
       rw [mul_inv_cancel₀ hPos.ne'] at hh
       exact hh
     have hprod : 1 ≤ (∏ i ∈ J, scale D * weight D (points i)) := by
-      simpa using Finset.prod_le_prod (f:=fun _ => (1:ℝ)) (by intros; norm_num) hlocal
+      simpa using Finset.prod_le_prod₀ (f:=fun _ => (1:ℝ)) (by intros; norm_num) hlocal
     rw [Finset.prod_mul_distrib,Finset.prod_const] at hprod
     have h2 : 1 ≤ (2:ℝ)^J.card := one_le_pow₀ (by norm_num)
-    simp only [penalty, if_true]
+    simp only [penalty, ite_true]
     nlinarith [mul_le_mul_of_nonneg_right h2 (zero_le_one.trans hprod),
       hprod]
 
@@ -142,7 +142,7 @@ theorem assemble_allocation {I J : Type*} [DecidableEq J]
     (hCost : (∑ i ∈ sites, penalty (root i) (children i).card) ≤ 3) :
     (∏ i ∈ sites, mass i) ≤
       scale D ^ 3 * (2:ℝ)^marked.card * (∏ j ∈ marked, weight D (t j)) := by
-  have hm := Finset.prod_le_prod hnon hLocal
+  have hm := Finset.prod_le_prod₀ hnon hLocal
   rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_pow_eq_pow_sum,
     Finset.prod_pow_eq_pow_sum,← Finset.prod_biUnion had,← hs,← Finset.card_biUnion had,← hs] at hm
   apply hm.trans

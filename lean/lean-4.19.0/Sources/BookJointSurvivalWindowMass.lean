@@ -13,7 +13,7 @@ theorem fixed_chain_certificate_mass_on
     {J K : Type*} [Fintype J] [Fintype K] [DecidableEq K]
     {Addr : J → Type*} [∀ j, Fintype (Addr j)] [DecidableEq (Σ j, Addr j)]
     {N : ℕ} (lengths : Fin N → ℕ)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (program : CoreTimeArray lengths → (j : J) → Program (Addr j) ℝ Bool)
     (checks : List J) (hAll : ∀ j, j ∈ checks)
     (kind : (Σ j, Addr j) → K)
@@ -38,13 +38,13 @@ theorem fixed_chain_certificate_mass_on
     ((coreTimeMeasure μ lengths).prod (PriorityClockLaw.clockMeasure μ)) F ≤
       β * ∏ j, (∫⁻ t, w t ∂μ)^(lengths j) * ((lengths j).factorial : ℝ≥0∞)⁻¹ := by
   let ν : Measure (Tape (Σ j, Addr j) K ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
-  letI : SFinite ν := inferInstance
+  let : SFinite ν := inferInstance
   apply multiple_chain_clock_mass μ ν lengths w hw hPos hFin hF β
   · intro u hNo
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     exact hNo (hOrder (u,x) hx)
   · intro u hU
@@ -52,7 +52,7 @@ theorem fixed_chain_certificate_mass_on
     · exact (fixed_assay_certificate_clock_bound μ (program u) checks hAll kind
         (Prod.mk u ⁻¹' F) (hT u) (hP u) (fun x hx => hTrue _ hx)
         (fun x hx => hWords _ hx)).trans (hPriv u hU hW)
-    · have hEmpty : Prod.mk u ⁻¹' F = ∅ := Set.eq_empty_iff_forall_not_mem.mpr
+    · have hEmpty : Prod.mk u ⁻¹' F = ∅ := Set.eq_empty_iff_forall_notMem.mpr
           (fun x hx => hW (hWin (u,x) hx))
       rw [hEmpty,measure_empty]
       exact bot_le
@@ -64,7 +64,7 @@ variable {Addr : J → Type*} [∀ j, Fintype (Addr j)]
 theorem physical_fixed_certificate_upper_on
     [DecidableEq (Σ j, Addr j)] {N : ℕ} (lengths : Fin N → ℕ)
     (key : (Σ j, Fin (lengths j)) ↪ I)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (children : (j : J) → Addr j → List (Addr j))
     (roots : (j : J) → List (Addr j)) (depth : J → ℕ)
     (cut : J → CoreTimeArray lengths → ℝ) (hCut : ∀ j, Measurable (cut j))
@@ -98,28 +98,28 @@ theorem physical_fixed_certificate_upper_on
         (P u.1 j).run (fun a => u.2 (kind ⟨j,a⟩))) kind z} :=
     replay_certificate_measurable lengths kind children roots depth cut hCut
   have hWin : MeasurableSet {z : Y × (K → ℝ) | ∀ j i, z.1 j i ∈ W} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun j => MeasurableSet.iInter fun i => hW.preimage
       ((measurable_pi_apply i).comp ((measurable_pi_apply j).comp measurable_fst))
   have hF : MeasurableSet F := by
     convert hFS.inter hWin using 1
     ext z
-    simp only [F,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [F,Set.mem_inter_iff,Set.mem_ofPred_eq]
     tauto
   let π : Tape (Σ j, Addr j) K ℝ → (K → ℝ) := fun x k => x (.inr k)
   let η : Y × Tape (Σ j, Addr j) K ℝ → Y × (K → ℝ) := fun z => (z.1,π z.2)
   have hπ : MeasurePreserving π (PriorityClockLaw.clockMeasure μ) (PriorityClockLaw.clockMeasure μ) :=
     clock_marginal_embedding μ ⟨Sum.inr,Sum.inr_injective⟩
   let ξ : Measure Y := coreTimeMeasure μ lengths
-  letI : IsProbabilityMeasure ξ := by
+  let : IsProbabilityMeasure ξ := by
     unfold ξ coreTimeMeasure
     infer_instance
   let ν : Measure (K → ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
   let ν' : Measure (Tape (Σ j, Addr j) K ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν' := by
+  let : IsProbabilityMeasure ν' := by
     unfold ν' PriorityClockLaw.clockMeasure
     infer_instance
   have hη : MeasurePreserving η (ξ.prod ν') (ξ.prod ν) :=
@@ -170,7 +170,7 @@ theorem static_plan_mass_upper_on
     (ban : Finset Offer) (key : (Σ j, Fin (lengths j)) ↪ OfferType os)
     (hBan : ∀ T : OfferType os, T.val ∈ ban ↔ T ∈ Set.range key)
     (B D : ℕ) (t : ℝ) (slot : J → StaticAssaySlot lengths g)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (W : Set ℝ) (hW : MeasurableSet W) (cert : Set (OfferType os → ℝ))
     (hActual : ∀ x ∈ cert,
       let u := packCore lengths (fun a => x (key a))
@@ -206,7 +206,7 @@ theorem decoded_certificate_mass_with_fixed_numbering_on
     (G : LabelledPlane PhysicalShapeNode) (seed M : Finset Edge)
     (hMap : ∀ T, T ∈ G.shapeBan → ∃ a, (key a).val = T)
     (hBan : ∀ T : OfferType os, T.val ∈ G.shapeBan ↔ T ∈ Set.range key)
-    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (B D : ℕ) (t : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (W : Set ℝ) (hW : MeasurableSet W)
     (hSupport : ∀ᵐ x : OfferType os → ℝ ∂PriorityClockLaw.clockMeasure μ, ∀ a, x a ∈ W)
     (β : ℝ≥0∞) (w : ℝ → ℝ≥0∞) (hw : Measurable w)
@@ -230,7 +230,7 @@ theorem decoded_certificate_mass_with_fixed_numbering_on
   let Qw : Set (OfferType os → ℝ) := Q ∩ {x | ∀ a : OfferType os, x a ∈ W}
   have hAE : Q =ᵐ[PriorityClockLaw.clockMeasure μ] Qw := by
     filter_upwards [hSupport] with x hx
-    exact propext ⟨fun h => ⟨h,hx⟩,And.left⟩
+    exact ⟨fun h => ⟨h,hx⟩,And.left⟩
   change PriorityClockLaw.clockMeasure μ Q ≤ _
   rw [measure_congr hAE]
   refine static_plan_mass_upper_on lengths G.shapeBan key hBan B D t slot μ W hW Qw ?_ β w hw hPos hFin ?_

@@ -30,17 +30,19 @@ theorem bflRole_initial_pin_live {N : ℕ} (s : LadderState) (hs : LadderGood s)
   have hG := bflRole_initial_proxy_geometry s S [] hs rfl
   have hF := (bflRootedCopies_mem_iff P (regularRoleProxy_good s hs).1 N a b g f).mp hf
   have hI (i : ℕ) : i∈J ↔ i≤s.last ∨ i=s.last+2 := by
-    simp [J,regularRoleRoots,Nat.lt_succ_iff]
+    simp [J,regularRoleRoots,or_comm]
   have hB (i : ℕ) (hi : i≤s.last) :
       bflVertex S (insertInitialHole f d) i=bflVertex P f i := by
     unfold bflVertex
-    rw [dif_pos (by change i<s.last+2+1; omega : i<S.last+1),
-      dif_pos (by change i<s.last+1+1; omega : i<P.last+1),insertInitialHole_early f d i hi]
+    rw [dite_eq_left (by change i<s.last+2+1; omega : i<S.last+1),
+      dite_eq_left (by change i<s.last+1+1; omega : i<P.last+1)]
+    exact congrArg (fun x : Fin N => x.val) (insertInitialHole_early f d i hi)
   have hLast : bflVertex S (insertInitialHole f d) (s.last+2)=bflVertex P f (s.last+1) := by
     unfold bflVertex
-    rw [dif_pos (by change s.last+2<s.last+2+1; omega : s.last+2<S.last+1),
-      dif_pos (by change s.last+1<s.last+1+1; omega : s.last+1<P.last+1),insertInitialHole_last]
-    rfl
+    rw [dite_eq_left (by change s.last+2<s.last+2+1; omega : s.last+2<S.last+1),
+      dite_eq_left (by change s.last+1<s.last+1+1; omega : s.last+1<P.last+1)]
+    exact congrArg (fun x : Fin N => x.val) (insertInitialHole_last f d)
+
   intro e he h₁ h₂
   have hroot : e∈S.edges.filter (fun x => x.1∈J ∧ x.2∈J) :=
     Finset.mem_filter.mpr ⟨he,(hI _).mpr h₁,(hI _).mpr h₂⟩
@@ -83,23 +85,38 @@ theorem bflRole_initial_proxy_fiber_bounds (s t : LadderState) (w : List LadderL
   have ⟨hin,ha,hb,_⟩ := (bflRootedCopies_mem_iff P (regularRoleProxy_good s hs).1 N a b g f).mp hf
   have hLive := bflRole_initial_pin_live s hs a b a g f hf
   have H' := bflRole_initial_fiber_bounds s t w hs hr g (insertInitialHole f a)
-    (by simpa only [insertInitialHole_roots] using hin) hLive dLo dHi cLo cHi B hB H
+    (by rw [insertInitialHole_roots]; exact hin) hLive dLo dHi cLo cHi B hB H
   dsimp only at H' ⊢
-  simp only [insertInitialHole_roots,ha,hb] at H'
+  simp only [insertInitialHole_roots] at H'
+  let R (x y : Fin N) := restrictedRoster t ht.1 N x y g
+    (fun u => initialHoleRoots (bflRestrict S t hl u)=f)
+  change (cLo-B)*(w.map (choiceFactor (dLo-B) (cLo-B))).prod ≤ (R (f ⟨0,by omega⟩) (f ⟨1,by omega⟩)).card ∧
+    (R (f ⟨0,by omega⟩) (f ⟨1,by omega⟩)).card ≤ cHi*(w.map (choiceFactor dHi cHi)).prod at H'
+  have hfa : f ⟨0,by omega⟩ = a := ha
+  have hfb : f ⟨1,by omega⟩ = b := hb
+  rw [hfa,hfb] at H'
   have hEq := sideRole_fiber_eq_forward P t (regularRoleProxy_good s hs) ht σ hG.bound hG.root0
     hG.root1 J hG.rootImage hG.edges a b g f hf (sideRoleChooseRoot P σ f)
     (sideRoleChooseRoot_spec P σ hG.injective f)
-  have hF :
-      (ladderLiveRoster t ht.1 N a b g).filter (fun u => sideRoleRestrict P t σ hG.bound u=f) =
-        restrictedRoster t ht.1 N a b g
-          (fun u => initialHoleRoots (bflRestrict S t hl u)=f) := by
+  have hEq' : R a b = fullSideLadderRoster t ht J (sideRoleChooseRoot P σ f) g := by
+    refine Eq.trans ?_ hEq
+    unfold R restrictedRoster
     ext u
-    simp only [restrictedRoster,Finset.mem_filter]
-    rw [bflRole_initialHole_proxy_restrict s t hl u]
-  rw [hF] at hEq
+    simp only [Finset.mem_filter]
+
+
+
+    have hP : initialHoleRoots (bflRestrict S t hl u) = sideRoleRestrict P t σ hG.bound u :=
+      bflRole_initialHole_proxy_restrict s t hl u
+    constructor
+    · rintro ⟨hu, hv⟩
+      exact ⟨hu, hP.symm.trans hv⟩
+    · rintro ⟨hu, hv⟩
+      exact ⟨hu, hP.trans hv⟩
+
   change _≤(fullSideLadderRoster t ht J (sideRoleChooseRoot P σ f) g).card ∧
     (fullSideLadderRoster t ht J (sideRoleChooseRoot P σ f) g).card≤_
-  rw [←hEq]
+  rw [←hEq']
   exact H'
 
 end JSP960.RemovalTerminalLaw

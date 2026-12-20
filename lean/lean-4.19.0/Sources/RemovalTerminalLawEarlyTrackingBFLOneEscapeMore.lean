@@ -40,10 +40,10 @@ theorem bfl_oneescape_more (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
       · exact hq
       · exact ⟨(hV _ hv).1,hsub (hV _ hv).2.1,(hV _ hv).2.2.1⟩)
     obtain ⟨x,p⟩ := q
-    rw [Finset.card_insert_of_not_mem (notV x p hqb)] at H
+    rw [Finset.card_insert_of_notMem (notV x p hqb)] at H
     rcases hneed with ⟨heq,hm⟩|hm
     · have heF : e∉F := fun hh => Finset.disjoint_left.mp hD (heq.symm ▸ hb) hh
-      rw [if_neg heF] at H
+      rw [ite_eq_right heF] at H
       omega
     · split at H <;> omega
   by_cases hs : b+1∈C
@@ -93,7 +93,7 @@ theorem bfl_oneescape_hinge_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
   by_cases hs : a+2∈C
   · let F := Finset.Ico a (a+1)
     have haF : a∈F := Finset.mem_Ico.mpr ⟨le_rfl,by omega⟩
-    have hcard : F.card=1 := by simp [F,Nat.card_Ico]
+    have hcard : F.card=1 := by simp [F]
     have hf : ∀ v∈F,2≤v ∧ v<t.last := by
       intro v hv
       have H := Finset.mem_Ico.mp hv
@@ -111,7 +111,7 @@ theorem bfl_oneescape_hinge_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
             |>.mpr (Or.inl (by omega)),haF,hbC⟩
         · exact ⟨(bfl_marked_incoming M hM w t ht hB (a+2) (by omega) (by omega)).1 _
             |>.mpr (Or.inr hp),haF,hs⟩)
-    rw [if_pos haF,hV] at H
+    rw [ite_eq_left haF,hV] at H
     exact ⟨F,⟨a,haF⟩,hD,hf,Or.inl ⟨by omega,by omega⟩⟩
   · have hh : a+2<t.last := by
       by_contra hh

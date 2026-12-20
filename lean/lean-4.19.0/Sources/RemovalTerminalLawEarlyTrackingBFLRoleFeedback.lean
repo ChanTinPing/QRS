@@ -19,7 +19,7 @@ theorem bflRole_terminal_with_append
         (mul_le_mul_of_nonneg_right hA (abs_nonneg W)) hB.le)
 
 theorem bflRole_append_feedback_identity (A κ B W : ℝ) (hB : B≠0) :
-    (A/B)*W-κ*W=(W/B)*(A-κ*B) := by field_simp [hB]; ring
+    (A/B)*W-κ*W=(W/B)*(A-κ*B) := by field_simp [hB]
 
 theorem bflRole_append_feedback_bound
     (R W B A κ C L E : ℝ) (hB : 0<B)
@@ -49,7 +49,7 @@ theorem bflRole_criticalStrip_drift
     have hh := mul_le_mul_of_nonneg_left hb he.le
     convert hh using 1
     field_simp [he.ne']
-    ring
+
   nlinarith only [hd,mul_le_mul_of_nonneg_left hX hr,mul_nonneg hr hl]
 
 end JSP960.RemovalTerminalLaw

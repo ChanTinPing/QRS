@@ -10,7 +10,7 @@ theorem bflRole_fan_regular_chart (M : ℕ) (hM : 3≤M) (w p : List LadderLette
       w=u++[c,.one]++List.replicate (M-2) .zero := by
   have hF := bflRole_fan_terminal_strip M hM w p hFan
   dsimp only at hF
-  rw [if_neg hMark] at hF
+  rw [ite_eq_right hMark] at hF
   induction p using List.reverseRecOn with
   | nil => simp at hP
   | append_singleton u c _ =>
@@ -56,7 +56,7 @@ theorem bflRole_fan_exceptional_chart (M : ℕ) (hM : 3≤M) (w p : List LadderL
   obtain ⟨u,a,b,hu,hlen⟩ := bflRole_escape_three_from_end_split p hMark.1 hMark.2
   have hw := bflRole_fan_terminal_strip M hM w p hFan
   dsimp only at hw
-  rw [if_pos hMark] at hw
+  rw [ite_eq_left hMark] at hw
   have hW' : w=u++[.escape,a,b]++(.one::List.replicate (M-3) .zero) := by rw [hw,hu]
   have he := (bflRole_fan_count_and_length M hM w p hW hmax (by have := hMark.1; omega) hFan).1
   have hA : a≠.escape := by

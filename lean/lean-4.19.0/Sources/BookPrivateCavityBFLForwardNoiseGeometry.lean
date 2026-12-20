@@ -28,8 +28,9 @@ theorem bflNoise_test_eq (s : LadderState) (hs : LadderGood s) {N : ℕ}
   have H (e : Fin (s.last+1)×Fin (s.last+1)) :
       bflTypedImage f e=canonicalEdge (bflVertex s f (bflEdgePairEmbedding s e).1)
         (bflVertex s f (bflEdgePairEmbedding s e).2) := by
-    dsimp [bflTypedImage,bflEdgePairEmbedding,bflVertex]
-    rw [if_pos e.1.isLt,if_pos e.2.isLt]
+    have hV (i : Fin (s.last+1)) : bflVertex s f i.val = (f i).val := by
+      rw [bflVertex,dite_eq_left i.isLt]
+    exact congrArg₂ canonicalEdge (hV e.1).symm (hV e.2).symm
   unfold bflTestEdges
   rw [←bflNoiseEdges_map s hs,Finset.map_eq_image,Finset.image_image]
   exact Finset.image_congr (fun e _ => H e)
@@ -113,7 +114,7 @@ theorem bflNoise_weighted_pin (s : LadderState) (hs : LadderGood s) (hi : Ladder
       ext x
       simp only [Finset.mem_sdiff,Finset.mem_union,not_or]
       tauto
-    rw [hDiff,Finset.card_sdiff hD,Fintype.card_fin]
+    rw [hDiff,Finset.card_sdiff_of_subset hD,Fintype.card_fin]
     exact bflNoise_finite_quotient_scale hN0 hp hp1 hCut (Finset.card_pos.mpr hNe)
       (Finset.card_le_card hD) (Finset.card_filter_le ..) (bflNoise_density_two s hi hRoot D)
 

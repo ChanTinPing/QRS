@@ -54,7 +54,7 @@ theorem actualTriangle_driftNumerator_of_codegrees (T : Finset Offer) (G : Graph
       rw [div_mul_eq_mul_div]
       apply (div_le_iff₀ (sq_pos_of_pos hm')).mpr
       have hh := mul_le_mul_of_nonneg_left hhigh (show 0 ≤ (9:ℝ) by norm_num)
-      have he : 18*Y/m*m^2=18*m*Y := by field_simp [hm'.ne']; ring
+      have he : 18*Y/m*m^2=18*m*Y := by field_simp [hm'.ne']
       rw [he]
       linarith only [hh]
     rw [sub_mul]
@@ -62,7 +62,7 @@ theorem actualTriangle_driftNumerator_of_codegrees (T : Finset Offer) (G : Graph
   have hV0 : 0 ≤ V/Q := div_nonneg hV.1 hq.le
   have hcurve0 : 0 ≤ (27/m^2-27/m^3)*Q := by
     apply mul_nonneg _ hq.le
-    rw [show 27/m^2-27/m^3=27*(m-1)/m^3 by field_simp [hm'.ne']; ring]
+    rw [show 27/m^2-27/m^3=27*(m-1)/m^3 by field_simp [hm'.ne']]
     exact div_nonneg (mul_nonneg (by norm_num) (by linarith [hm])) (by positivity)
   change |2-V/Q-(27/m^2-27/m^3)*Q| ≤ 2+6*δ^2*Y+18*Y/m
   apply abs_le.mpr
@@ -99,7 +99,7 @@ theorem actualTriangle_weighted_drift_of_codegrees (T : Finset Offer) (G : Graph
   rw [add_div,add_div]
   have hB : 6*δ^2*(N*p^2)/p'^3 ≤ 24*δ^2*N/p' := by
     apply (div_le_iff₀ (pow_pos hp' _)).mpr
-    have he : (24*δ^2*N/p')*p'^3=24*δ^2*N*p'^2 := by field_simp [hp'.ne']; ring
+    have he : (24*δ^2*N/p')*p'^3=24*δ^2*N*p'^2 := by field_simp [hp'.ne']
     rw [he]
     have h := mul_le_mul_of_nonneg_left hsq (show 0 ≤ 6*δ^2*N by positivity)
     linarith only [h]
@@ -108,11 +108,11 @@ theorem actualTriangle_weighted_drift_of_codegrees (T : Finset Offer) (G : Graph
     apply (div_le_iff₀ (mul_pos hm' (pow_pos hp' _))).mpr
     have he : 72*N/(m*p')*(m*p'^3)=72*N*p'^2 := by
       field_simp [hm'.ne',hp'.ne']
-      ring
+
     rw [he]
     have h := mul_le_mul_of_nonneg_left hsq (show 0 ≤ 18*N by positivity)
     linarith only [h]
-  exact add_le_add (add_le_add_left hB _) hC
+  exact add_le_add (add_le_add_right hB _) hC
 
 
 
@@ -167,9 +167,9 @@ theorem triangle_weighted_drift_budget (m₀ N δ : ℝ) (n : ℕ)
       have hm2 : 24*δ^2*N/(Q/m₀)=(24*δ^2*N*m₀)*(1/Q) := by
         rw [div_div_eq_mul_div]; ring
       have hm3 : 72*N/(P*(Q/m₀))=(24*N*m₀)*(3/(P*Q)) := by
-        field_simp [hm₀.ne',hP.ne',hQ.ne']; ring
+        field_simp [hm₀.ne',hP.ne',hQ.ne'] ; ring
       rw [hm2,hm3]
-      exact add_le_add_right (add_le_add_right hfirst _) _
+      exact add_le_add_left (add_le_add_left hfirst _) _
     have hip : ((i+1:ℕ):ℝ) ≤ (n:ℝ) := by exact_mod_cast Nat.succ_le_of_lt (Finset.mem_range.mp hi)
     have hm' : 3 ≤ m (i+1) := by dsimp [m];linarith
     have he' : m i=m (i+1)+3 := by dsimp [m];push_cast;ring
@@ -236,7 +236,7 @@ theorem actualTriangle_hit_from_codegree_guard (T : Finset Offer)
     by_cases hi : i<n
     · have hm0 := hp i hi.le
       have hm1 := hp (i+1) hi
-      simp only [B,hi,if_true,b,p]
+      simp only [B,hi,ite_true,b,p]
       positivity
     · simp [B,hi]
   have hsum : (∑ i ∈ Finset.range n, B i) = ∑ i ∈ Finset.range n, b i := by
@@ -277,6 +277,6 @@ theorem actualTriangle_hit_from_codegree_guard (T : Finset Offer)
     dsimp only at hstep
     change (z.graph.toFinset.card:ℝ)=m z.index at hme
     rw [hme,show (m z.index-3)/m₀=p (z.index+1) by rw [hincr]; dsimp [p]; ring]
-    simpa only [B,hi,if_true,b,←hme,←show (m z.index-3)/m₀=p (z.index+1) by rw [hincr]; dsimp [p]; ring] using hstep
+    simpa only [B,hi,ite_true,b,←hme,←show (m z.index-3)/m₀=p (z.index+1) by rw [hincr]; dsimp [p]; ring] using hstep
 
 end JSP960.RemovalTerminalLaw

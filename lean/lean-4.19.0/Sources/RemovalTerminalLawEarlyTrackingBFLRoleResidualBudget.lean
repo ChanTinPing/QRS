@@ -77,7 +77,7 @@ theorem bflRole_mass_remainder_le (s t : LadderState) (hs : LadderGood s) (ht : 
     _ ≤ q*(U.card.choose 2:ℝ)*x^2*V+
         q*(U.card:ℝ)*x*((s.edges.card:ℝ)*(V*K))/Q+
         (W*(t.edges.card.choose 2:ℝ)+q*V*(s.edges.card.choose 2:ℝ))/Q :=
-      add_le_add (add_le_add_left (div_le_div_of_nonneg_right
+      add_le_add (add_le_add_right (div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_left hH (by positivity)) hQ₀.le) _)
         (div_le_div_of_nonneg_right hO hQ₀.le)
     _ = _ := by dsimp only [W,V,Q,U]; ring

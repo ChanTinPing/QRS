@@ -16,7 +16,7 @@ open scoped BigOperators
 private theorem sum_power_factorial_le_exp {x : ℝ} (hx : 0 ≤ x) (M : ℕ) :
     (∑ j ∈ Finset.range M, x^j / (j.factorial : ℝ)) ≤ Real.exp x := by
   rw [Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum_div]
-  exact (NormedSpace.expSeries_div_summable ℝ x).sum_le_tsum _
+  exact (NormedSpace.expSeries_div_summable x).sum_le_tsum _
     (fun _ _ => by positivity)
 
 /-- Pay a polynomial of degree b in the total skeleton size, without
@@ -50,7 +50,7 @@ theorem polynomial_exponential_envelope {R x : ℝ} (hR : 1 ≤ R) (hx : 0 ≤ x
             (mul_le_mul_of_nonneg_right (hCmp m) (pow_nonneg hx _)) (by positivity)
         _ = _ := by
           rw [Real.exp_add,show Real.exp (m : ℝ) = (Real.exp 1)^m by
-            simpa only [mul_one] using Real.exp_nat_mul 1 m,mul_pow]
+            simpa only [mul_one] using Real.exp_natCast_mul m 1,mul_pow]
           ring
     _ = _ * (∑ m ∈ Finset.range M, (Real.exp 1*x)^m/(m.factorial : ℝ)) :=
       (Finset.mul_sum _ _ _).symm

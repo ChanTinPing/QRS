@@ -100,7 +100,7 @@ theorem encode_is_coordinate_permutation (kind : O → K) (P : Program O V A)
       simpa only [encode,hCur,exchange,Function.comp_def,Equiv.trans_apply,sw] using hσ
     | some p =>
       by_cases h : p = o
-      · simpa only [encode,hCur,h,if_true] using ih (x (.inr (kind o))) s x
+      · simpa only [encode,hCur,h,ite_true] using ih (x (.inr (kind o))) s x
       · exact ⟨Equiv.refl _,by simp [encode,hCur,h]⟩
 
 variable [Fintype O] [Fintype K]
@@ -128,7 +128,7 @@ theorem coordinate_equiv_preserves {I : Type*} [Fintype I] (F : (I → ℝ) ≃ 
     change F x = _
     rw [hσ]
     funext j
-    simp [tr,MeasurableEquiv.coe_piCongrLeft,Equiv.piCongrLeft_apply,Function.comp_def]
+    simp [tr,MeasurableEquiv.coe_piCongrLeft,Equiv.piCongrLeft_apply]
   let pieces : J → Set (I → ℝ) := fun σ =>
     agree σ ∩ ⋂ ρ : J, ⋂ _ : e ρ < e σ, (agree ρ)ᶜ
   apply measurePreserving_piecewise (PriorityClockLaw.clockMeasure μ) F pieces tr
@@ -148,7 +148,7 @@ theorem coordinate_equiv_preserves {I : Type*} [Fintype I] (F : (I → ℝ) ≃ 
     intro ρ hlt hx
     have hρ : e ρ ∈ S := by simpa [S] using hx
     have hl := Finset.min'_le S (e ρ) hρ
-    exact (not_lt_of_ge hl) (by simpa [σ] using hlt)
+    exact (not_lt_of_ge hl) (by simpa only [σ, Equiv.apply_symm_apply] using hlt)
   · intro σ ρ hne
     apply Set.disjoint_left.mpr
     intro x hσ hρ
@@ -204,14 +204,14 @@ theorem block_probability_product {J : Type*} (C : J → Type*) [Fintype J]
       ∏ j, PriorityClockLaw.clockMeasure μ (events j) := by
   classical
   let ν : (j : J) → Measure (C j → ℝ) := fun _ => PriorityClockLaw.clockMeasure μ
-  letI : ∀ j, IsProbabilityMeasure (ν j) := fun j => by
+  let : ∀ j, IsProbabilityMeasure (ν j) := fun j => by
     change IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ (I := C j))
     unfold PriorityClockLaw.clockMeasure
     infer_instance
-  letI : ∀ j, SigmaFinite (ν j) := fun _ => inferInstance
+  let : ∀ j, SigmaFinite (ν j) := fun _ => inferInstance
   let U : ((j : J) → C j → ℝ) → ((Σ j, C j) → ℝ) := Sigma.uncurry
-  have hU : Measurable U := measurable_pi_lambda _ (fun _ =>
-    (measurable_pi_apply _).comp (measurable_pi_apply _))
+  have hU : Measurable U := Measurable.of_eval (fun p =>
+    (measurable_pi_apply p.2).comp (measurable_pi_apply p.1))
   have hEq : Measure.map U (Measure.pi ν) =
       PriorityClockLaw.clockMeasure μ (I := Σ j, C j) := by
     symm
@@ -230,12 +230,12 @@ theorem block_probability_product {J : Type*} (C : J → Type*) [Fintype J]
   · have hPre : U ⁻¹' {x : (Σ j, C j) → ℝ | ∀ j, (fun c => x ⟨j,c⟩) ∈ events j} =
         Set.univ.pi events := by
       ext x
-      simp only [Set.mem_preimage,Set.mem_setOf_eq,Set.mem_univ_pi]
+      simp only [Set.mem_preimage,Set.mem_ofPred_eq,Set.mem_univ_pi]
       rfl
     rw [hPre,Measure.pi_pi]
-  · simp only [Set.setOf_forall]
+  · simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun j => (hE j).preimage
-      (measurable_pi_lambda (fun (x : (Σ j, C j) → ℝ) (c : C j) => x ⟨j,c⟩)
+      (Measurable.of_eval
         (fun c => measurable_pi_apply (⟨j,c⟩ : Σ j, C j)))
 
 

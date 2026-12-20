@@ -38,8 +38,8 @@ theorem Catalog.pairedOnUnit.hit_lt_one_at_end {C : Catalog (E := E) (T := T)}
     (g := fun _ => 1) (zero_lt_one' ℝ)
     ((continuous_omit C hit hc _ _).mul (continuous_omit C hit hc _ _)).continuousOn
     continuousOn_const
-    (fun x hx => mul_le_one₀ (hCmp x ⟨hx.1.le,hx.2⟩ _).2
-        (hCmp x ⟨hx.1.le,hx.2⟩ _).1 (hCmp x ⟨hx.1.le,hx.2⟩ _).2)
+    (fun x hx => (mul_le_mul_of_nonneg_right (hCmp x ⟨hx.1.le,hx.2⟩ _).2
+        (hCmp x ⟨hx.1.le,hx.2⟩ _).1).trans (by simpa only [one_mul] using (hCmp x ⟨hx.1.le,hx.2⟩ _).2))
   have hstrict : ∃ x ∈ Icc (0 : ℝ) 1,
       C.omit hit (C.left e a) a x * C.omit hit (C.right e a) a x < 1 := by
     rcases hchild with ⟨b,hb'⟩
@@ -51,7 +51,7 @@ theorem Catalog.pairedOnUnit.hit_lt_one_at_end {C : Catalog (E := E) (T := T)}
       rw [← Finset.mul_prod_erase _ _ hb']
       have hpo : (∏ j ∈ ((C.offers (C.left e a)).erase a).erase b,
                        (1 - hit (C.left e a) j x)) ≤ 1 :=
-        Finset.prod_le_one (fun j _ => sub_nonneg.mpr ((hb _ j x hx).2.trans hx.2))
+        Finset.prod_le_one₀ (fun j _ => sub_nonneg.mpr ((hb _ j x hx).2.trans hx.2))
           (fun j _ => by linarith [(hb (C.left e a) j x hx).1])
       exact (mul_le_of_le_one_right (sub_nonneg.mpr ((hb _ _ x hx).2.trans hx.2)) hpo).trans_lt (by linarith)
     exact ⟨x, hx, (mul_le_of_le_one_right (hCmp x hx _).1 (hCmp x hx _).2).trans_lt hL⟩

@@ -54,7 +54,7 @@ theorem wheel_choose_tilt (r : ℕ) {M d δ η L ℓ : ℝ}
   have hv : (A*τ^2/d)*L = τ*(η/4) := by
     dsimp [τ]
     field_simp [hA.ne',hL0.ne',hd.ne']
-    ring
+
   have hE : τ*η/2 = d*η^2/(8*A*L) := by
     dsimp [τ]
     field_simp [hA.ne',hL0.ne']

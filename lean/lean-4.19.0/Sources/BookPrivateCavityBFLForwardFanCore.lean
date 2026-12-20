@@ -28,7 +28,7 @@ theorem fan_side_slots_proper {k : ℕ} (A : Finset (Fin (k+1)))
   by_cases hlast : Fin.last k ∈ A
   · let B := Finset.univ \ A
     have hB : B.Nonempty := by
-      apply Finset.nonempty_iff_ne_empty.mpr
+      apply Finset.ne_empty_iff_nonempty.mp
       intro h
       exact hA (Finset.eq_univ_iff_forall.mpr (fun i => by
         by_contra hn
@@ -62,9 +62,9 @@ theorem fan_side_slots_proper {k : ℕ} (A : Finset (Fin (k+1)))
       apply Finset.ssubset_iff_subset_ne.mpr
       exact ⟨hsub,fun h => hiN (h.symm ▸ hi)⟩
     have hc := Finset.card_lt_card hstrict
-    rw [fanSideSlots,if_pos hlast]
+    rw [fanSideSlots,ite_eq_left hlast]
     omega
-  · rw [fanSideSlots,if_neg hlast]
+  · rw [fanSideSlots,ite_eq_right hlast]
     omega
 
 /-- A side core on distinct free vertices, with separated spoke hub and
@@ -154,9 +154,9 @@ theorem ForwardSideFan.incoming_injective : Function.Injective P.incoming := by
     · by_cases hj : j=0
       · exact (P.free_ne_left i (by simpa [ForwardSideFan.predecessor,hj] using h₂)).elim
       · have h' := congrArg Fin.val (P.label.injective
-          (by simpa only [ForwardSideFan.predecessor,if_neg hi] using h₁))
+          (by simpa only [ForwardSideFan.predecessor,ite_eq_right hi] using h₁))
         have h'' := congrArg Fin.val (P.label.injective
-          (by simpa only [ForwardSideFan.predecessor,if_neg hj] using h₂))
+          (by simpa only [ForwardSideFan.predecessor,ite_eq_right hj] using h₂))
         change (fanPrevious i).1 = j.1 at h'
         change i.1 = (fanPrevious j).1 at h''
         have hip : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hi (Fin.ext h))
@@ -226,7 +226,7 @@ theorem ForwardSideFan.card_subEdges_le (A : Finset (Fin (k+1))) :
           by_cases h0 : i=0
           · exact Or.inl h0
           · exact Or.inr (P.label_mem_vertices.mp
-              (by simpa only [ForwardSideFan.predecessor,if_neg h0] using h.1))
+              (by simpa only [ForwardSideFan.predecessor,ite_eq_right h0] using h.1))
         exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hp))
     · obtain rfl := Finset.mem_singleton.mp h
       have hA : Fin.last k ∈ A := P.label_mem_vertices.mp ((edge_endpoints_mem _).mp hEnds).1

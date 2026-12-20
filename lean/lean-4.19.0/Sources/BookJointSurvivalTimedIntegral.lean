@@ -40,9 +40,9 @@ theorem pi_fin_withDensity {n : ℕ} (X : Fin n → Type*)
     funext i
     exact Fin.elim0 i
   | succ n ih =>
-    letI : ∀ i, IsFiniteMeasure ((μ i).withDensity (f i)) := fun i =>
+    let : ∀ i, IsFiniteMeasure ((μ i).withDensity (f i)) := fun i =>
       isFiniteMeasure_withDensity (hfin i)
-    letI : ∀ i, SigmaFinite ((μ i).withDensity (f i)) := fun i => inferInstance
+    let : ∀ i, SigmaFinite ((μ i).withDensity (f i)) := fun i => inferInstance
     let e := MeasurableEquiv.piFinSuccAbove X 0
     let tailμ := fun j => μ ((0 : Fin (n+1)).succAbove j)
     let tailf := fun j => f ((0 : Fin (n+1)).succAbove j)
@@ -89,7 +89,7 @@ theorem pinned_sections_weighted_upper {X Y : Type*} [MeasurableSpace X] [Measur
       by_cases hx : x ∈ C
       · rw [Set.indicator_of_mem hx]
         exact hFixed x hx
-      · rw [Set.indicator_of_not_mem hx]
+      · rw [Set.indicator_of_notMem hx]
         change ν (Prod.mk x ⁻¹' F) ≤ 0
         rw [hOutside x hx,measure_empty]
     _ = _ := by
@@ -100,7 +100,7 @@ theorem pinned_sections_weighted_upper {X Y : Type*} [MeasurableSpace X] [Measur
 density per paid birth, the true conforming mass in a full-length
 ordered chain is at most β a^m/m!. -/
 theorem single_chain_clock_mass {Y : Type*} [MeasurableSpace Y]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (ν : Measure Y) [SFinite ν] (m : ℕ) (w : ℝ → ℝ≥0∞)
     (hw : Measurable w) (hPos : (∫⁻ t, w t ∂μ) ≠ 0) (hFin : (∫⁻ t, w t ∂μ) < ⊤)
     {F : Set ((Fin m → ℝ) × Y)} (hF : MeasurableSet F) (β : ℝ≥0∞)
@@ -127,7 +127,7 @@ conditional genuine tests can depend arbitrarily on those values.
 After the pointwise domination is proved, the true mass integrates
 with exactly one factorial for each chain. -/
 theorem multiple_chain_clock_mass {Y : Type*} [MeasurableSpace Y]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (ν : Measure Y) [SFinite ν] {J : ℕ} (d : Fin J → ℕ) (w : ℝ → ℝ≥0∞)
     (hw : Measurable w) (hPos : (∫⁻ t, w t ∂μ) ≠ 0) (hFin : (∫⁻ t, w t ∂μ) < ⊤)
     {F : Set (((j : Fin J) → Fin (d j) → ℝ) × Y)} (hF : MeasurableSet F) (β : ℝ≥0∞)
@@ -143,11 +143,11 @@ theorem multiple_chain_clock_mass {Y : Type*} [MeasurableSpace Y]
   let W : (j : Fin J) → X j → ℝ≥0∞ := fun j x => ∏ i : Fin (d j), w (x i)
   let A : (j : Fin J) → Set (X j) := fun j => {x | StrictMono x}
   let C : Set ((j : Fin J) → X j) := Set.univ.pi A
-  letI : ∀ j, IsProbabilityMeasure (H j) := fun j => by
+  let : ∀ j, IsProbabilityMeasure (H j) := fun j => by
     dsimp [H]
     infer_instance
-  letI : ∀ j, SigmaFinite (H j) := fun _ => inferInstance
-  letI : IsFiniteMeasure (μ.withDensity w) := isFiniteMeasure_withDensity hFin.ne
+  let : ∀ j, SigmaFinite (H j) := fun _ => inferInstance
+  let : IsFiniteMeasure (μ.withDensity w) := isFiniteMeasure_withDensity hFin.ne
   have hA (j : Fin J) : MeasurableSet (A j) := by
     simpa [A,PriorityClockLaw.chamber] using
       PriorityClockLaw.measurable_chamber (Equiv.refl (Fin (d j)))
@@ -163,9 +163,9 @@ theorem multiple_chain_clock_mass {Y : Type*} [MeasurableSpace Y]
     rw [hDensity j,Measure.restrict_univ] at he
     rw [← he]
     exact measure_ne_top _ _
-  letI : ∀ j, IsFiniteMeasure ((H j).withDensity (W j)) := fun j =>
+  let : ∀ j, IsFiniteMeasure ((H j).withDensity (W j)) := fun j =>
     isFiniteMeasure_withDensity (hFinW j)
-  letI : ∀ j, SigmaFinite ((H j).withDensity (W j)) := fun _ => inferInstance
+  let : ∀ j, SigmaFinite ((H j).withDensity (W j)) := fun _ => inferInstance
   have hU := pinned_sections_weighted_upper (Measure.pi H) ν hF hC
     (fun x => ∏ j,W j (x j)) (Finset.measurable_prod _ (fun j _ => (hM j).comp (measurable_pi_apply j))) β
     (fun x hx => hOutside x (by simpa [C,A] using hx))

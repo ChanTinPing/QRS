@@ -52,6 +52,7 @@ theorem thinTime_final {D : ℝ} (hD : 0 < D) : thinTime D (normalizedFinalTime 
   rw [thinTime, normalizedFinalTime, show 2 * (Real.log (1 + 2 * D) / 2) =
     Real.log (1 + 2 * D) by ring, Real.exp_log (by linarith)]
   field_simp
+  ring
 
 theorem thinTime_inside {D s : ℝ} (hD : 0 < D) (hs : s ∈ Ioo 0 (normalizedFinalTime D)) :
     thinTime D s ∈ Ioo (0 : ℝ) 1 := by
@@ -90,7 +91,7 @@ theorem true_incidence_directed_deriv (C : Catalog (E := E) (T := T))
   have hd := logTime_hit_deriv_local C (extendMap M) (continuous_extendMap M) hD.ne'
     i.1.1 i.1.2 s (pairedOnUnit.eventually_eq hV _ _ hx)
     (hi _ _ i.2).1 (hi _ _ i.2).2 (hnz _ _) (hnz _ _) (hpos _) (hpos _)
-  convert hd using 1
+  convert hd using 1 <;> try rfl
   unfold PrivateIncidence.inside cavityChildWeight incZ incU Catalog.toPrivateIncidence
   ring
 
@@ -117,9 +118,9 @@ theorem true_incidence_root_deriv (C : Catalog (E := E) (T := T))
   have hd := logTime_ratio_deriv_local C (extendMap M) (continuous_extendMap M) hD.ne'
     e s (fun a _ => pairedOnUnit.eventually_eq hV _ _ hx)
     (hi e) hnz hpos
-  convert hd using 1
+  convert hd using 1 <;> try rfl
   simp only [Catalog.toPrivateIncidence, Finset.sum_map, Catalog.attachAt,
-    Function.Embedding.coeFn_mk, cavityFaceWeight, incZ, incU]
+    cavityFaceWeight, incZ, incU]
   let g (a : T) := Real.exp (C.logRatio (extendMap M) D (C.left e a) s +
       C.logRatio (extendMap M) D (C.right e a) s) /
       ((1 - extendMap M e a (thinTime D s)) * (1 - extendMap M (C.left e a) a (thinTime D s)) *
@@ -166,7 +167,7 @@ theorem true_cavity_logtime_stable (C : Catalog (E := E) (T := T))
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • (C.toPrivateIncidence hi).transition D)‖ ≤ P)
+      ‖NormedSpace.exp ((-s) • (C.toPrivateIncidence hi).transition D)‖ ≤ P)
     (hCount : ∀ e, ((C.offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - ((C.offers e).card : ℝ)/D| ≤ δ)
     (hSmall : P * normalizedFinalTime D *
@@ -184,7 +185,7 @@ theorem true_cavity_logtime_stable (C : Catalog (E := E) (T := T))
     apply continuous_pi
     intro e
     have hq : Continuous (C.survive (extendMap M) e) :=
-      continuous_finset_prod _ fun j _ => continuous_const.sub (continuous_extendMap M e j)
+      continuous_finsetProd _ fun j _ => continuous_const.sub (continuous_extendMap M e j)
     exact ((hq.comp htime).log (fun s =>
       (extendMap_survive_positive C M hM hV hchild e (thinTime D s)).ne')).add continuous_id
   have hUc : Continuous U :=
@@ -213,10 +214,11 @@ theorem true_cavity_logtime_stable (C : Catalog (E := E) (T := T))
     unfold PrivateIncidence.forcing
     apply continuous_const.sub
     apply Continuous.div_const
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro v _
     apply Continuous.sub
-    · unfold cavityFaceWeight
+    · change Continuous (fun s => Real.exp (Z s (A.left v) + Z s (A.right v)) /
+        ((1 - U s (A.selfMark v)) * (1 - U s (A.leftMark v)) * (1 - U s (A.rightMark v))))
       apply Continuous.div
       · exact Real.continuous_exp.comp ((hcZ _).add (hcZ _))
       · exact ((hcU _).mul (hcU _)).mul (hcU _)
@@ -229,13 +231,17 @@ theorem true_cavity_logtime_stable (C : Catalog (E := E) (T := T))
   · intro s hs
     apply hasFDerivAt_pi''
     intro e
-    convert (true_incidence_root_deriv C hi M hM hD hs hV e).hasFDerivAt using 1
+    convert (true_incidence_root_deriv C hi M hM hD hs hV e).hasFDerivAt using 1; rfl
+
+
   · intro s hs i
     exact true_incidence_directed_deriv C hi M hM hD hs hV i
   · intro t _ i
     exact (hcontInside i).intervalIntegrable _ _
   · intro t _
-    have he : Continuous (fun s : ℝ => NormedSpace.exp ℝ ((-(t-s)) • A.transition D)) :=
+    let +nondep : NormedAlgebra ℚ ((E → ℝ) →L[ℝ] (E → ℝ)) :=
+      NormedAlgebra.restrictScalars ℚ ℝ _
+    have he : Continuous (fun s : ℝ => NormedSpace.exp ((-(t-s)) • A.transition D)) :=
       NormedSpace.exp_continuous.comp (by fun_prop)
     exact (he.clm_apply hcontForce).intervalIntegrable _ _
   · exact hSmall

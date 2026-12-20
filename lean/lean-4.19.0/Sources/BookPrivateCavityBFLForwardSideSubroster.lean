@@ -14,7 +14,7 @@ theorem rootedExtLoss_roster_mono {X : Type*} (A B : Finset X) (S : X→Finset E
       (((liveRootedExtensions R S g).filter (fun f => ∃ e∈S f,e∈t.edges)).card:ℝ) := by
     unfold rootedExtLoss rootedExtCount
     rw [liveRootedExtensions_after R S g hNd t]
-    have he := Finset.filter_card_add_filter_neg_card_eq_card (s := liveRootedExtensions R S g)
+    have he := Finset.card_filter_add_card_filter_not (s := liveRootedExtensions R S g)
       (fun f => ∀ e∈S f,e∉t.edges)
     have he' : ((liveRootedExtensions R S g).filter (fun f => ∀ e∈S f,e∉t.edges)).card +
       ((liveRootedExtensions R S g).filter (fun f => ∃ e∈S f,e∈t.edges)).card =

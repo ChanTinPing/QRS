@@ -41,7 +41,7 @@ theorem paired_hit_hasDerivAt_local (C : Catalog (E := E) (T := T))
       C.omit hit (C.right e a) a t) t := by
   have hc (b : E) : Continuous (C.omit hit b a) := by
     unfold Catalog.omit
-    exact continuous_finset_prod _ fun j _ => continuous_const.sub (hh b j)
+    exact continuous_finsetProd _ fun j _ => continuous_const.sub (hh b j)
   have hint := ((hc (C.left e a)).mul (hc (C.right e a))).integral_hasStrictDerivAt 0 t
   exact h.hasDerivAt_iff.mpr hint.hasDerivAt
 
@@ -71,14 +71,14 @@ theorem log_survive_deriv_local (C : Catalog (E := E) (T := T))
       intro a ha
       exact (continuous_const.sub (hh e a)).continuousAt.eventually_ne (hp a ha)
     filter_upwards [(Filter.eventually_all_finset _).2 he] with x hx
-    exact Real.log_prod _ _ hx
+    exact Real.log_prod hx
   apply hEq.hasDerivAt_iff.mpr
-  rw [Finset.sum_neg_distrib.symm]
-  apply HasDerivAt.sum
+  rw [← Finset.sum_neg_distrib]
+  apply HasDerivAt.fun_sum
   intro a ha
   have hd := (hasDerivAt_const t (1 : ℝ)).sub (paired_hit_hasDerivAt_local C hit hh e a t (h a ha))
   convert (Real.hasDerivAt_log (hp a ha)).comp t hd using 1
-  simp [div_eq_mul_inv, mul_comm]
+  all_goals first | rfl | (simp only [zero_sub, div_eq_mul_inv]; ring)
 
 
 /-- The physical clock is supported on [0,1]; only local equality is

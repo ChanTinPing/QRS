@@ -73,7 +73,9 @@ theorem Chronology.native_pair_at_chain_link
   obtain ⟨early,late,c,o,heq,hVisit,hFresh⟩ := firstIntro_actual_birth P hv
   have hLab : (visit P c o).third = L.label i := congrArg PivotVisit.third hVisit.symm
   have hCoord : (visit P c o).pivot = L.parent i := congrArg PivotVisit.pivot hVisit.symm
-  have hFresh' : L.label i ∉ advance P seen early := by simpa only [hLab] using hFresh
+  have hFresh' : L.label i ∉ advance P seen early := by
+    rw [← hLab, ← hVisit]
+    exact hFresh
   have hCall := (heq ▸ h : Chronology P seen (early++Action.invoke c o::late))
   have hcCall := (heq ▸ hc : Causal P.next (roots,∅) (early++Action.invoke c o::late))
   have hSpec := visit_spec P (hCall.at_invoke P).1
@@ -131,7 +133,7 @@ theorem Chronology.native_pair_at_chain_link
     intro hf
     have hD (r : Bool) (hxE : x = L.bornEdge k r) : False := by
       have hXRet := spokeEntered r (hxE ▸ hX)
-      have hz : L.label k ∈ faceVerts (P.kind p) := by rw [hSet]; simp [BirthLog.birthVertices]
+      have hz : L.label k ∈ faceVerts (P.kind p) := by rw [hSet]; simp
       have hOld := hPrev.2 hz
       have hNe : e ≠ L.bornEdge k r := by
         intro hEq

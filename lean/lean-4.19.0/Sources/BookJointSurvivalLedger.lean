@@ -29,12 +29,12 @@ theorem prob_cover {W I : Type*} (D : OutcomeLaw W) (s : Finset I)
   simp only [Finset.sum_comm (s := s), ← Finset.mul_sum]
   refine Finset.sum_le_sum fun w hw => mul_le_mul_of_nonneg_left ?_ (D.weight_nonneg w hw)
   cases hP : P w
-  · simp only [bit, if_false, Bool.false_eq_true]
+  · simp only [bit, ite_false, Bool.false_eq_true]
     exact Finset.sum_nonneg (fun i _ => by cases Q i w <;> simp)
   · obtain ⟨i,hi,hQ⟩ := h w hw hP
     simpa [bit,hQ] using
       (Finset.single_le_sum (f := fun i => bit (Q i w))
-        (fun j _ => by cases hq : Q j w <;> simp [bit,hq]) hi)
+        (fun j _ => by cases hq : Q j w <;> simp [bit]) hi)
 
 /-- Removing at most `c*j` root charges costs at most `L^(c*j)`.
     This also covers the overshoot branch, where all `r` charges are lost:
@@ -129,7 +129,7 @@ theorem stopped_ledger_bound {W : Type*} (D : OutcomeLaw W) (P : W → Bool)
       apply Finset.sum_le_sum
       intro j hj
       have hj' := Finset.mem_range.mp hj
-      simpa only [F,if_neg (show j ≠ r by omega),if_neg (show j ≠ r+1 by omega),x] using
+      simpa only [F,ite_eq_right (show j ≠ r by omega),ite_eq_right (show j ≠ r+1 by omega),x] using
         (ledger.defectBound (j+1) (by omega) (by omega)).trans
           (completed_branch_normalized hp hq hL hqL hB hδ r c (j+1))
     have hCover : prob D P ≤
@@ -154,8 +154,8 @@ theorem stopped_ledger_bound {W : Type*} (D : OutcomeLaw W) (P : W → Bool)
         rw [show ((∑ j ∈ Finset.range r,x^(j+1))+(1+ε₀)+x^(r+1)) =
           (1+ε₀)+((∑ j ∈ Finset.range r,x^(j+1))+x^(r+1)) by ring, mul_assoc, ← mul_add]
         apply mul_le_mul_of_nonneg_left _ (by positivity)
-        apply add_le_add_right
-        exact mul_le_mul_of_nonneg_left (add_le_add_left hSum _) (by positivity)
+        apply add_le_add_left
+        exact mul_le_mul_of_nonneg_left (add_le_add_right hSum _) (by positivity)
   · intro w hw hP
     rcases ledger.cover w hw hP with h | ⟨j,hj,h⟩ | h | h
     · exact ⟨0,Finset.mem_range.mpr (by omega),h⟩

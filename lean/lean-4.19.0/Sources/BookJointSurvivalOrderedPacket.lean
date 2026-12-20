@@ -60,7 +60,7 @@ theorem fixed_chain_certificate_mass
     {J K : Type*} [Fintype J] [Fintype K] [DecidableEq K]
     {Addr : J → Type*} [∀ j, Fintype (Addr j)] [DecidableEq (Σ j, Addr j)]
     {N : ℕ} (lengths : Fin N → ℕ)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (program : CoreTimeArray lengths → (j : J) → Program (Addr j) ℝ Bool)
     (checks : List J) (hAll : ∀ j, j ∈ checks)
     (kind : (Σ j, Addr j) → K)
@@ -84,13 +84,13 @@ theorem fixed_chain_certificate_mass
     ((coreTimeMeasure μ lengths).prod (PriorityClockLaw.clockMeasure μ)) F ≤
       β * ∏ j, (∫⁻ t, w t ∂μ)^(lengths j) * ((lengths j).factorial : ℝ≥0∞)⁻¹ := by
   let ν : Measure (Tape (Σ j, Addr j) K ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
-  letI : SFinite ν := inferInstance
+  let : SFinite ν := inferInstance
   apply multiple_chain_clock_mass μ ν lengths w hw hPos hFin hF β
   · intro u hNo
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     exact hNo (hOrder (u,x) hx)
   · intro u hU

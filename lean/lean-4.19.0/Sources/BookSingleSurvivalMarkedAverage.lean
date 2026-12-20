@@ -23,7 +23,7 @@ theorem completion_count {A : Type*} [DecidableEq A]
     obtain ⟨hm,hsub⟩ := Finset.mem_filter.mp hs
     obtain ⟨ha,hc⟩ := Finset.mem_powersetCard.mp hm
     exact Finset.mem_powersetCard.mpr ⟨Finset.sdiff_subset.trans ha,by
-      rw [Finset.card_sdiff hsub,hc]⟩
+      rw [Finset.card_sdiff_of_subset hsub,hc]⟩
   have hInj : Set.InjOn (fun s : Finset A => s \ marked) ↑(completeBooks available marked k) := by
     intro a ha b hb heq
     have hA := (Finset.mem_filter.mp (show a ∈ completeBooks available marked k from ha)).2
@@ -103,7 +103,7 @@ theorem completed_marked_loss
     have h : (1:ℝ) ≤ (k:ℝ) := by exact_mod_cast (by omega : 1 ≤ k)
     nlinarith
   have hP := mul_le_mul_of_nonneg_left hK hZ
-  norm_num only [pow_one] at hh1
+
   have hL : a₁*(D^(k-1)/((k-1).factorial:ℝ)) ≤ Z*(k:ℝ) := by
     convert hh1 using 1
     dsimp [Z]; ring

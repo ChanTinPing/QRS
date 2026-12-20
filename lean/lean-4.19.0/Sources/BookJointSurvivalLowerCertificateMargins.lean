@@ -88,13 +88,13 @@ theorem eventually_shared_lower_certificate_margins {u : ℝ} (hu : 0 < u) (huTh
     rw [Real.norm_of_nonneg (Real.log_nonneg hn1),Real.norm_of_nonneg hp0,one_mul] at hLog
     exact (normalizedFinalTime_le_log (by exact_mod_cast (show 3 ≤ n by omega)) hD hp.hdhi).trans hLog
   obtain ⟨_,hδHalf,_,_,hSt⟩ := hSmallN D S P (δ n) 0 hp.hdlo hS0 hSB hp0 le_rfl hp.hδ₀ hp.hδ le_rfl (by positivity)
-  simp only [zero_div,add_zero,zero_mul,mul_zero,Real.exp_zero,mul_one] at hδHalf hSt
+  simp only [zero_div,add_zero,mul_zero,Real.exp_zero,mul_one] at hδHalf hSt
   have hB : (B:ℝ) ≤ 2*D := Nat.floor_le (by positivity)
   have hB₂ : (B:ℝ)/D ≤ 2 := (div_le_iff₀ hD).mpr (by simpa only [mul_comm] using hB)
   have hC : P*S*(δ n+((B:ℝ)/D)*(3*(8*S/D)+400*r^2))+8*S/D < r := by
     have hBterm := mul_le_mul_of_nonneg_right hB₂
       (show 0 ≤ 3*(8*S/D)+400*r^2 by positivity)
-    exact (add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add_left hBterm (δ n))
+    exact (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_right hBterm (δ n))
       (mul_nonneg hp0 hS0)) _).trans_lt hSt
   have hExp : 1 ≤ Real.exp 1 := Real.one_le_exp (by norm_num)
   have hRaw : 8*Real.exp 1*D ≤ (n:ℝ)^3 := by
@@ -135,10 +135,10 @@ theorem eventually_shared_lower_certificate_margins {u : ℝ} (hu : 0 < u) (huTh
     have h := mul_le_mul_of_nonneg_right hExp (Nat.cast_nonneg (α:=ℝ) B)
     nlinarith
   have hErr : 2*r*q+(B:ℝ)*depthEnvelope B (F+1) ≤ 3*r*q := by
-    exact (add_le_add_left (mul_le_mul hB hhalfF (depth_nonneg (Nat.cast_nonneg _) _)
+    exact (add_le_add_right (mul_le_mul hB hhalfF (depth_nonneg (Nat.cast_nonneg _) _)
       (show 0 ≤ 2*D by positivity)) _).trans hCutF.2.2
   exact ⟨hD,hD4,hp.hdhi,hp.hδ₀,hδHalf,hCutR.1,hCutR.2.1,hB,hC,hN,
-    (add_le_add_left hRatioR _).trans hRat.le,by change r < 1/8 at hRsm; linarith,hErr,by
+    (add_le_add_right hRatioR _).trans hRat.le,by change r < 1/8 at hRsm; linarith,hErr,by
       unfold sharedLowerCavityError; have h : r ≤ 1/4 := hCutR.2.1; change 3*r ≤ 1; linarith⟩
 
 end

@@ -53,9 +53,9 @@ theorem uniform_spread_from_tracking
         (show 0 ≤ (cap:ℝ)-(F.card:ℝ)+1 by linarith)]
     have hqh : (cap:ℝ)*(F.card:ℝ)/2 ≤ (cap:ℝ)/(2*Ymin)*(F.card:ℝ)*Y := by
       calc
-        _ = ((cap:ℝ)/(2*Ymin)*(F.card:ℝ))*Ymin := by field_simp; ring
+        _ = ((cap:ℝ)/(2*Ymin)*(F.card:ℝ))*Ymin := by field_simp
         _ ≤ _ := mul_le_mul_of_nonneg_left hY (by positivity)
-    apply (add_le_add_left (hq.trans hqh) (2*delta*(F.card:ℝ)*Y)).trans_eq
+    apply (add_le_add_right (hq.trans hqh) (2*delta*(F.card:ℝ)*Y)).trans_eq
     unfold e spreadLoss
     ring
   have hs := hh hRel

@@ -82,10 +82,14 @@ theorem bflRole_actual_signed_mean_from_raw {N : ℕ}
     unfold S
     rw [bflRole_noiseScore_as_centered s t hs ht c hc a b M γ m₀ z hp,mul_div_assoc]
     rfl
-  have hNext (u) : S (trackingNext T ∅ z u)=σ*Y u/(C (z.index+1)) := by
-    unfold S
-    rw [bflRole_noiseScore_as_centered s t hs ht c hc a b M γ m₀ _ hp',mul_div_assoc]
-    rfl
+  have hNext (u : Offer) : S (trackingNext T ∅ z u)=σ*Y u/(C (z.index+1)) := by
+    let z' : TrackingState := trackingNext T ∅ z u
+    have hi : z'.index = z.index+1 := rfl
+    have hDensity : 0 < bflNoiseDensity m₀ z'.index := by rw [hi]; exact hp'
+    have hScore : bflNoiseScore t s ht hs a b M γ m₀ z' = Y u / C (z.index+1) :=
+      bflRole_noiseScore_as_centered s t hs ht c hc a b M γ m₀ z' hDensity
+    change σ * bflNoiseScore t s ht hs a b M γ m₀ z' = _
+    rw [hScore, mul_div_assoc]
   have hXL : (1-1/(4*(t.edges.card:ℝ)))*B≤σ*X := by
     change (1-1/(4*(t.edges.card:ℝ)))*ω≤S z at hLo
     rw [hNow,le_div_iff₀ hC₀] at hLo

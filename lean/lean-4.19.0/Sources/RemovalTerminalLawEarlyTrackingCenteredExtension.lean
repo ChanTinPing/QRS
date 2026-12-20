@@ -79,7 +79,9 @@ theorem rootedExtension_centered_twoEdge_drift {I J : Type*}
       (3*((l:ℝ)+2)/m)*W g+rootedExtensionDriftError R S T g at hfull'
   change (∑ u ∈ A, (B g-B (removeOffer g u)))/Q =
       (3*(l:ℝ)/m)*B g+rootedExtensionDriftError R₀ S₀ T g at hbase'
-  change (∑ u ∈ A, ((W (removeOffer g u)-qp*B (removeOffer g u))-(W g-q*B g)))/Q = _
+  change (∑ u ∈ A, ((W (removeOffer g u)-qp*B (removeOffer g u))-(W g-q*B g)))/Q =
+    -(3*((l:ℝ)+2)/m)*(W g-q*B g) - rootedExtensionDriftError R S T g +
+      qp*rootedExtensionDriftError R₀ S₀ T g + q*(-(9+18*(l:ℝ))/m^2+27*(l:ℝ)/m^3)*B g
   simp_rw [hstep]
   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_neg_distrib,←Finset.mul_sum,
     Finset.sum_const,nsmul_eq_mul,add_div,add_div,neg_div,mul_div_assoc,hfull',hbase']

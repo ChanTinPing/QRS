@@ -26,7 +26,7 @@ theorem local_book_input_of_physical_stability
     (hDelta : 0 ≤ delta) (hP : 0 ≤ P)
     (hE : let C := physicalCatalog G (suffixCatalog T G).toFinset (suffixCatalog_eligible T G)
       ∀ s ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-s) • (C.toPrivateIncidence
+        ‖NormedSpace.exp ((-s) • (C.toPrivateIncidence
           (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ e : HostEdge G, ((physicalCatalog G (suffixCatalog T G).toFinset
       (suffixCatalog_eligible T G)).offers e).card ≤ B)

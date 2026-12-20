@@ -73,7 +73,7 @@ theorem decode_run_eq_of_noConflict_aux (kind : O → K) (P : Program O V A)
       have hD : decode kind (Program.ask o cont) s y = exchange o k (decode kind p s' y) := by
         simp [decode,k,v,p,s',hCur]
       have hHead : replayFrom kind (Program.ask o cont) s y o = v := by
-        simp only [replayFrom,show kind o = k by rfl,hCur,if_true,hD,exchange_left,v]
+        simp only [replayFrom,show kind o = k by rfl,hCur,ite_true,hD,exchange_left,v]
         exact decode_preserves_seen kind p s' y k (by simp [s'])
       have hmixed : (p.run (replayFrom kind p s' y)).1 = (p.run g).1 :=
         congrArg Prod.fst hx
@@ -115,8 +115,12 @@ theorem decode_run_eq_of_noConflict (kind : O → K) (P : Program O V A)
     (h : NoConflict kind (P.run (fun o => y (.inr (kind o)))).1) :
     P.run (fun o => decode kind P (fun _ => none) y (.inl o)) =
       P.run (fun o => y (.inr (kind o))) := by
-  simpa [replayFrom] using decode_run_eq_of_noConflict_aux kind P (fun _ => none) y
-    (fun _ _ _ hn => by cases hn) h
+  have hF : (fun o : O => decode kind P (fun _ => none) y (.inl o)) =
+      replayFrom kind P (fun _ => none) y := by
+    funext o
+    simp [replayFrom]
+  rw [hF]
+  exact decode_run_eq_of_noConflict_aux kind P (fun _ => none) y (fun _ _ _ hn => by cases hn) h
 
 omit [DecidableEq O] [DecidableEq K] in
 /-- A fixed list of selected physical clocks is substituted as constants
@@ -161,7 +165,10 @@ theorem conflict_free_exact_mass (kind : O → K) (P : Program O V A)
   intro x _
   dsimp only
   by_cases h : NoConflict kind (P.run (fun o => x (.inl o))).1
-  · rw [encode_run_eq_of_noConflict kind P x h]
+  · exact @ite_cond_congr ℝ _ _ (Classical.propDecidable _) (Classical.propDecidable _) _ _
+      (congrArg (fun r : List O × A =>
+      good r ∧ NoConflict kind r.1)
+      (encode_run_eq_of_noConflict kind P x h))
   · have hr : ¬NoConflict kind
         (P.run (fun o => encode kind P (fun _ => none) x (.inr (kind o)))).1 := by
       intro hbad
@@ -187,7 +194,7 @@ theorem shared_success_on_noConflict_le_private
   apply Finset.sum_le_sum
   intro x _
   by_cases hy : good (P.run (fun o => x (.inl o)))
-  · simp only [hy, if_true, true_and]
+  · simp only [hy, ite_true, true_and]
     split
     · exact le_rfl
     · exact Finset.prod_nonneg (fun a _ => hq (x a))

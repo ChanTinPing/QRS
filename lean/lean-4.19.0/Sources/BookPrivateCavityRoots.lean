@@ -69,17 +69,17 @@ theorem root_mass_on_tags [DecidableEq Root]
       rootPass_measurable _ _ _ id measurable_pi_apply
   have hPre : flatten (@rootOwner Root g os L) ⁻¹' E = univ.pi K := by
     ext x
-    simp only [Set.mem_preimage, E, Set.mem_setOf_eq, Set.mem_univ_pi]
+    simp only [Set.mem_preimage, E, Set.mem_ofPred_eq, Set.mem_univ_pi]
     have hs (tag : Root) :
         flatten (@rootOwner Root g os L) x ∈ rootPass (c tag) n t ↔
           fillRoot tag (x tag) ∈ rootPass (c tag) n t := by
       unfold rootPass
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [rootScan_uses_owner (c tag) n t _ _]
       intro o ho
       rw [hc tag] at ho
       unfold fillRoot
-      rw [dif_pos ho]
+      rw [dite_eq_left ho]
       let left : {i : Root // rootOwner o = i} := ⟨rootOwner o,rfl⟩
       let right : {i : Root // rootOwner o = i} := ⟨tag,ho⟩
       exact congrArg (fun i : {i : Root // rootOwner o = i} => x i.1 ⟨o,i.2⟩)
@@ -115,7 +115,7 @@ theorem canonical_private_book_product
       ((book (fun o => catalog (nextCall o)) n (rootInput tags focus t)).run get).2 = true} =
       {get | ∀ tag ∈ tags.toFinset, get ∈ rootPass (c tag) n t} by
     ext get
-    simp only [Set.mem_setOf_eq,book_survives_iff,rootInput,List.forall_mem_map,
+    simp only [Set.mem_ofPred_eq,book_survives_iff,rootInput,List.forall_mem_map,
       List.mem_toFinset,rootPass,c,callScan]]
   rw [root_mass_on_tags μ tags.toFinset c (fun _ => rfl) n t]
   apply Finset.prod_congr rfl

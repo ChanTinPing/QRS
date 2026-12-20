@@ -23,7 +23,7 @@ theorem guardedSeedSurvival_failed (T : Finset Offer) (F : Finset Edge)
     (good : ℕ → Graph → Prop) (n i : ℕ) (g : Graph)
     (h : ¬(good i g ∧ ∀ e ∈ F, e ∈ g)) :
     guardedSeedSurvival T F good n i g = 0 := by
-  cases n <;> rw [guardedSeedSurvival, if_neg h]
+  cases n <;> rw [guardedSeedSurvival, ite_eq_right h]
 
 noncomputable def seedHitChoices (T : Finset Offer) (F : Finset Edge) (g : Graph) : Finset Offer :=
   (liveProposals T g).filter fun u => touches F.toList u = true
@@ -95,13 +95,13 @@ theorem guardedSeedSurvival_exp_bound (T : Finset Offer) (F : Finset Edge)
         calc
           _ ≤ ∑ _ ∈ A \ K, c := Finset.sum_le_sum fun u _ => ih (i+1) (removeOffer g u)
           _ = _ := by rw [Finset.sum_const,nsmul_eq_mul]
-      rw [guardedSeedSurvival, if_pos hh]
+      rw [guardedSeedSurvival, ite_eq_left hh]
       change (∑ u ∈ A, guardedSeedSurvival T F good n (i+1) (removeOffer g u))/A.card ≤ _
       by_cases ha : A.Nonempty
       · have hApos : 0 < (A.card:ℝ) := by exact_mod_cast Finset.card_pos.mpr ha
         have hcK : K.card ≤ A.card := Finset.card_le_card hle
         have hdiv := div_le_div_of_nonneg_right hsum hApos.le
-        rw [Finset.card_sdiff hle, Nat.cast_sub hcK] at hdiv
+        rw [Finset.card_sdiff_of_subset hle, Nat.cast_sub hcK] at hdiv
         apply hdiv.trans
         have hx : ((A.card:ℝ)-(K.card:ℝ))*c/A.card = (1-(K.card:ℝ)/A.card)*c := by
           field_simp [hApos.ne']
@@ -226,7 +226,7 @@ theorem good_state_seed_hit_relative (T : Finset Offer) (F : Finset Edge) (g : G
     exact (sub_le_sub_right hh k).trans (seedHit_card_lower_general T F g)
   have hmul := mul_le_mul_of_nonneg_left hc (div_nonneg (mul_nonneg hr (sub_nonneg.mpr hε')) hmp.le)
   have hfact : (r*(1-ε)/m)*(m*((1+δ)*Y)) = r*(1-ε)*((1+δ)*Y) := by
-    field_simp [hmp.ne']; ring
+    field_simp [hmp.ne']
   have h1 : r*(1-ε)*((1+δ)*Y) ≤ r*((1-δ)*Y)-k := by
     have he := mul_nonneg (mul_nonneg (mul_nonneg hr hδ) hε) hY.le
     change 2*δ*r*Y+k ≤ ε*r*Y at hrel
@@ -256,7 +256,7 @@ theorem stoppedSpread_log_lower (m₀ : ℝ) (n : ℕ)
     have hratio : 0 < (m+3)/m := div_pos (by linarith [hpos]) hpos
     have H := Real.log_le_sub_one_of_pos hratio
     rw [Real.log_div (by linarith [hpos] : m+3 ≠ 0) hpos.ne',
-      show (m+3)/m-1 = 3/m by field_simp [hpos.ne']] at H
+      show (m+3)/m-1 = 3/m by rw [add_div, div_self (show m ≠ 0 from hpos.ne'), add_sub_cancel_left]] at H
     rw [Finset.sum_range_succ, Nat.cast_succ,hnext]
     have hh := ih hpos
     change Real.log (m₀+3)-Real.log (m+3) ≤ _ at hh
@@ -305,7 +305,7 @@ theorem guarded_seed_spread_upper (T : Finset Offer) (F : Finset Edge)
       have hratio : 0 < (m+3)/m := div_pos (by linarith [hmp]) hmp
       have h := Real.log_le_sub_one_of_pos hratio
       rw [Real.log_div (by linarith [hmp] : m+3 ≠ 0) hmp.ne',
-        show (m+3)/m-1 = 3/m by field_simp [hmp.ne']] at h
+        show (m+3)/m-1 = 3/m by rw [add_div, div_self (show m ≠ 0 from hmp.ne'), add_sub_cancel_left]] at h
       have h0' := Real.log_le_log h0 (show m₀ ≤ m₀+3 by linarith)
       linarith
     have hκ := mul_le_mul_of_nonneg_left hj (mul_nonneg ((Nat.cast_nonneg F.card)) (sub_nonneg.mpr hε'))
@@ -400,7 +400,7 @@ theorem good_state_seed_hit_relative_liveOverlap (T : Finset Offer) (F : Finset 
     exact (sub_le_sub_right hh k).trans (by simpa [H,k,liveSeedOverlap,Nat.cast_sum] using seedHit_card_lower_liveOverlap T F g)
   have hmul := mul_le_mul_of_nonneg_left hc (div_nonneg (mul_nonneg hr (sub_nonneg.mpr hε')) hmp.le)
   have hfact : (r*(1-ε)/m)*(m*((1+δ)*Y)) = r*(1-ε)*((1+δ)*Y) := by
-    field_simp [hmp.ne']; ring
+    field_simp [hmp.ne']
   have h1 : r*(1-ε)*((1+δ)*Y) ≤ r*((1-δ)*Y)-k := by
     have he := mul_nonneg (mul_nonneg (mul_nonneg hr hδ) hε) hY.le
     change 2*δ*r*Y+k ≤ ε*r*Y at hrel
@@ -454,7 +454,7 @@ theorem guarded_seed_spread_upper_liveOverlap (T : Finset Offer) (F : Finset Edg
       have hratio : 0 < (m+3)/m := div_pos (by linarith [hmp]) hmp
       have h := Real.log_le_sub_one_of_pos hratio
       rw [Real.log_div (by linarith [hmp] : m+3 ≠ 0) hmp.ne',
-        show (m+3)/m-1 = 3/m by field_simp [hmp.ne']] at h
+        show (m+3)/m-1 = 3/m by rw [add_div, div_self (show m ≠ 0 from hmp.ne'), add_sub_cancel_left]] at h
       have h0' := Real.log_le_log h0 (show m₀ ≤ m₀+3 by linarith)
       linarith
     have hκ := mul_le_mul_of_nonneg_left hj (mul_nonneg ((Nat.cast_nonneg F.card)) (sub_nonneg.mpr hε'))
@@ -500,7 +500,7 @@ private theorem corner_geometry (t : Offer) (j : Fin 3) :
   fin_cases j <;> simp [cornerV,cornerClose,Offer.edges,canonicalEdge, min_eq_left hab,
     min_eq_left hbc,min_eq_left hac,min_eq_right hab,min_eq_right hbc,min_eq_right hac,
     max_eq_left hab,max_eq_left hbc,max_eq_left hac,max_eq_right hab,max_eq_right hbc,max_eq_right hac,
-    ne_of_lt t.ab,ne_of_lt t.bc,ne_of_lt (t.ab.trans t.bc)]
+    ne_of_lt t.ab,ne_of_lt t.bc]
 
 private theorem cornerV_inj (t : Offer) : Function.Injective (cornerV t) := by
   have hab := t.ab
@@ -514,21 +514,21 @@ private theorem seed_corner_count (F : Finset Edge) (t : Offer) :
       (targetMultiplicity F t).choose 2 := by
   have hab := ne_of_lt t.ab
   have hbc := ne_of_lt t.bc
-  have hac := ne_of_lt (t.ab.trans t.bc)
+
   have ht : targetMultiplicity F t = (if (t.a,t.b) ∈ F then 1 else 0) +
       (if (t.b,t.c) ∈ F then 1 else 0) + (if (t.a,t.c) ∈ F then 1 else 0) := by
     unfold targetMultiplicity offerEdges
     simp only [Offer.edges,List.toFinset_cons,List.toFinset_nil,← Finset.filter_mem_eq_inter]
     by_cases hAB : (t.a,t.b) ∈ F <;> by_cases hBC : (t.b,t.c) ∈ F <;>
       by_cases hAC : (t.a,t.c) ∈ F <;>
-      simp [Finset.filter_insert,Finset.card_insert_of_not_mem,Finset.filter_singleton,
-        hAB,hBC,hAC,hab,hbc,hac,Ne.symm hab,Ne.symm hbc]
+      simp [Finset.filter_insert,Finset.card_insert_of_notMem,Finset.filter_singleton,
+        hAB,hBC,hAC,hab,hbc,Ne.symm hab]
   rw [Fin.sum_univ_three,ht]
   have ab := t.ab.le
   have bc := t.bc.le
   have ac := (t.ab.trans t.bc).le
   simp only [cornerV,cornerClose,show (1:Fin 3) ≠ 0 by decide,
-    show (2:Fin 3) ≠ 0 by decide,show (2:Fin 3) ≠ 1 by decide,if_true,if_false,
+    show (2:Fin 3) ≠ 0 by decide,show (2:Fin 3) ≠ 1 by decide,ite_true,ite_false,
     canonicalEdge,min_eq_left ab,min_eq_left bc,min_eq_left ac,
     min_eq_right ab,min_eq_right bc,min_eq_right ac,max_eq_left ab,max_eq_left bc,
     max_eq_left ac,max_eq_right ab,max_eq_right bc,max_eq_right ac]
@@ -645,7 +645,7 @@ theorem seedNeighborSet_handshake (F : Finset Edge) (V : Finset ℕ)
         · rintro (rfl | rfl)
           · exact ⟨h1,Or.inl rfl⟩
           · exact ⟨h2,Or.inr rfl⟩
-      rw [hset, Finset.card_insert_of_not_mem (by simp [ne_of_lt hlt]), Finset.card_singleton]
+      rw [hset, Finset.card_insert_of_notMem (by simp [ne_of_lt hlt]), Finset.card_singleton]
       norm_num
     _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,mul_comm]; norm_num
 
@@ -716,7 +716,7 @@ theorem guarded_seed_spread_upper_sparse_links (T : Finset Offer) (F : Finset Ed
   intro i G hg
   obtain ⟨hn,he,hne,Y,δ,p,ℓ,C,hY,hδ,hp,hC,hcal,hlink,hrel⟩ := hgood i G hg
   have h := liveSeedOverlap_sparse_links T F G V hF p ℓ C hp hC hlink
-  exact ⟨hn,he,hne,Y,δ,hY,hδ,hcal,(add_le_add_left h _).trans hrel⟩
+  exact ⟨hn,he,hne,Y,δ,hY,hδ,hcal,(add_le_add_right h _).trans hrel⟩
 
 end Link
 end JSP960.RemovalTerminalLaw

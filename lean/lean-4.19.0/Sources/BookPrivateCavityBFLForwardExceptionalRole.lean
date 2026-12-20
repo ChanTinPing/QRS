@@ -16,7 +16,7 @@ theorem sideRoleChooseRoot_spec {N : ℕ} (s : LadderState) (σ : ℕ→ℕ)
   classical
   unfold sideRoleChooseRoot
   let h : ∃ j : Fin (s.last+1),σ j.val=σ i.val := ⟨i,rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   congr 1
   apply Fin.ext
   exact hIn (Finset.mem_range.mpr (Classical.choose h).isLt)
@@ -89,10 +89,10 @@ theorem exceptional_side_role_numerator_exact {N : ℕ} (s t u : LadderState) (k
     (sideRoleChooseRoot P f) (sideRoleChooseRoot_spec P f hIn) (s.last+1,s.last+2) hE
   have hf1 : f (s.last+1)=s.last+2 := by
     dsimp [f]
-    rw [exceptionalRoleTargetLabel,if_neg (by omega),if_pos rfl]
+    rw [exceptionalRoleTargetLabel,ite_eq_right (by omega),ite_eq_left rfl]
   have hf2 : f (s.last+2)=s.last+k+4 := by
     dsimp [f]
-    rw [exceptionalRoleTargetLabel,if_neg (by omega),if_neg (by omega)]
+    rw [exceptionalRoleTargetLabel,ite_eq_right (by omega),ite_eq_right (by omega)]
   rwa [hf1,hf2] at H
 
 end JSP960.BookPrivateCavity

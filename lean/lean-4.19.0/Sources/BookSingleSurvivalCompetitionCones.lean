@@ -117,7 +117,7 @@ theorem assignCone_of_mem (a : I → Address Root g os L)
     (i : I) (q : Address Root g os L) (hq : q ∈ Cone (a i)) :
     assignCone a q = some i := by
   let h : ∃ j, q ∈ Cone (a j) := ⟨i,hq⟩
-  rw [assignCone, dif_pos h]
+  rw [assignCone, dite_eq_left h]
   congr
   by_contra hn
   exact Set.disjoint_left.mp (hide (Classical.choose h) i hn) (Classical.choose_spec h) hq
@@ -154,7 +154,7 @@ theorem allowedCompetitor_measurable (a : I → Address Root g os L) (i : I)
       {x | fillCone a i x (a i) < cut i}ᶜ ∪
       {x | ((callScan (nextCall (a i)) (fuel i) (fillCone a i x (a i))).run (fillCone a i x)).2 = false} := by
     ext x
-    simp only [allowedCompetitor,Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+    simp only [allowedCompetitor,Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
     tauto
   rw [he]
   exact hs.compl.union hh
@@ -188,12 +188,12 @@ theorem fixed_cutoff_factorization (μ : Measure ℝ) [IsProbabilityMeasure μ]
     · exact allowedCompetitor_measurable a _ fuel cut
   have hPre : F ⁻¹' E = Set.univ.pi K := by
     ext x
-    simp only [Set.mem_preimage, E, Set.mem_setOf_eq,Set.mem_univ_pi]
+    simp only [Set.mem_preimage, E, Set.mem_ofPred_eq,Set.mem_univ_pi]
     have hf (i : I) (q : Address Root g os L) (hq : q ∈ Cone (a i)) :
         fillCone a i (x (some i)) q = F x q := by
       have he := assignCone_of_mem a hide i q hq
       unfold fillCone F flatten
-      simp only [dif_pos he]
+      simp only [dite_eq_left he]
       let left : {j : Option I // assignCone a q = j} := ⟨some i,he⟩
       let right : {j : Option I // assignCone a q = j} := ⟨assignCone a q,rfl⟩
       have hr : left = right := Subtype.ext he.symm
@@ -237,7 +237,7 @@ theorem fixed_cutoff_factorization (μ : Measure ℝ) [IsProbabilityMeasure μ]
       {get : Address Root g os L → ℝ | get (a i) < cut i}ᶜ ∪
       {get | ((callScan (nextCall (a i)) (fuel i) (get (a i))).run get).2 = false} := by
         ext x
-        simp only [Set.mem_setOf_eq,Set.mem_union,Set.mem_compl_iff]
+        simp only [Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff]
         tauto
     rw [he]
     exact hs.compl.union hh

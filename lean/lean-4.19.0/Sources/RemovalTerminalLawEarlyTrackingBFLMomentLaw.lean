@@ -24,11 +24,11 @@ theorem guardedHostMean_seed_failed (T : Finset Offer) (good : ℕ→Graph→Pro
   | zero =>
     rw [guardedHostMean]
     split
-    · rw [hostSeedIndicator,if_neg h]
+    · rw [hostSeedIndicator,ite_eq_right h]
     · rfl
   | succ n ih =>
     by_cases H : good i g
-    · rw [guardedHostMean,if_pos H]
+    · rw [guardedHostMean,ite_eq_left H]
       have hw (u : Offer) : ¬∀ e∈F,e∈removeOffer g u := by
         intro h'
         exact h (fun e he => mem_of_mem_remove (h' e he))
@@ -41,15 +41,15 @@ theorem guardedHostMean_seed (T : Finset Offer) (good : ℕ→Graph→Prop)
   induction n generalizing i g with
   | zero =>
     by_cases H : good i g <;> by_cases h : ∀ e∈F,e∈g <;>
-      simp [guardedHostMean,hostSeedIndicator,guardedSeedSurvival,H,h]
+      simp [guardedHostMean,hostSeedIndicator,guardedSeedSurvival,H]
   | succ n ih =>
     by_cases H : good i g
     · by_cases h : ∀ e∈F,e∈g
-      · rw [guardedHostMean,if_pos H,guardedSeedSurvival,if_pos ⟨H,h⟩]
+      · rw [guardedHostMean,ite_eq_left H,guardedSeedSurvival,ite_eq_left ⟨H,h⟩]
         simp only [ih]
       · rw [guardedHostMean_seed_failed T good F (n+1) i g h,
           guardedSeedSurvival_failed T F good (n+1) i g (fun hh => h hh.2)]
-    · rw [guardedHostMean,if_neg H,
+    · rw [guardedHostMean,ite_eq_right H,
         guardedSeedSurvival_failed T F good (n+1) i g (fun hh => H hh.1)]
 
 theorem guardedHostMean_finite_sum {I : Type*} (T : Finset Offer) (good : ℕ→Graph→Prop)
@@ -61,7 +61,7 @@ theorem guardedHostMean_finite_sum {I : Type*} (T : Finset Offer) (good : ℕ→
     by_cases H : good i g <;> simp [guardedHostMean,H]
   | succ n ih =>
     by_cases H : good i g
-    · simp only [guardedHostMean,if_pos H,ih]
+    · simp only [guardedHostMean,ite_eq_left H,ih]
       rw [←Finset.sum_div]
       congr 1
       exact Finset.sum_comm
@@ -75,7 +75,7 @@ theorem guardedHostMean_mono (T : Finset Offer) (good : ℕ→Graph→Prop)
     by_cases hg : good i g <;> simp [guardedHostMean,hg,H g]
   | succ n ih =>
     by_cases hg : good i g
-    · simp only [guardedHostMean,if_pos hg]
+    · simp only [guardedHostMean,ite_eq_left hg]
       exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun u _ => ih _ _) (Nat.cast_nonneg _)
     · simp [guardedHostMean,hg]
 
@@ -87,7 +87,7 @@ theorem guardedHostMean_mul (T : Finset Offer) (good : ℕ→Graph→Prop)
     by_cases hh : good i g <;> simp [guardedHostMean,hh]
   | succ n ih =>
     by_cases hh : good i g
-    · simp only [guardedHostMean,if_pos hh,ih,←Finset.mul_sum,mul_div_assoc]
+    · simp only [guardedHostMean,ite_eq_left hh,ih,←Finset.mul_sum,mul_div_assoc]
     · simp [guardedHostMean,hh]
 
 end JSP960.RemovalTerminalLaw

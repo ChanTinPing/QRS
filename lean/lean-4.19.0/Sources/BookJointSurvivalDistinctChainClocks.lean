@@ -60,7 +60,9 @@ theorem BirthLog.twins_paid_by_chains {m : ℕ} (L : BirthLog m) (marks : Finset
       · obtain ⟨hE,hCut⟩ := (U.chainUp_iff marks _ _).mp hp
         have hz := Option.some.inj (hSome.symm.trans hE)
         exact (hCut (hz ▸ L.twin_pivot_is_cut marks i hi)).elim
-    simp only [roots,Finset.mem_filter]
+    change L.bornEdge i false ∈ (U.chainForest marks).nodes.filter
+      (fun x => (U.chainForest marks).parent x = none)
+    rw [Finset.mem_filter]
     exact ⟨hNode,hP⟩
   · intro i _ j _ h
     have hh : (i,false) = (j,false) := L.birth_code_injective h

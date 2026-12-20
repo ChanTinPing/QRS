@@ -79,11 +79,11 @@ theorem eventually_bflOuter_physical_relative
     have ht0 : 0<(p z.index)^k := pow_pos (hPall _) _
     have hA : count z-ref z = (p z.index)^k*(score z-U) := by
       unfold score ref
-      field_simp [ht0.ne']; ring
+      field_simp [ht0.ne']
     rw [hA,abs_mul,abs_of_pos ht0] at h
     have hAA : 2*x^(-η)*ref z=(p z.index)^k*(2*(U*x^(-η))) := by unfold ref; ring
     rw [hAA] at h
-    have hrel := (mul_le_mul_left ht0).mp h
+    have hrel := le_of_mul_le_mul_left h ht0
     have hh : |score z-U|≤|score z-score s|+|score s-U| := by
       rw [show score z-U=(score z-score s)+(score s-U) by ring]
       exact abs_add_le _ _

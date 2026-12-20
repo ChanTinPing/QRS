@@ -90,7 +90,7 @@ theorem exceptionalForwardSide_roots_compatible (b k : ℕ) :
   · simp [exceptionalSideLabel,he] at h
     omega
   · have hp : 0 < i.val := Nat.pos_of_ne_zero (fun h => he (Fin.ext h))
-    simp only [exceptionalSideLabel,he,if_false] at h
+    simp only [exceptionalSideLabel,he,ite_false] at h
     rcases h with h | h | h <;> omega
 
 theorem bfl_forward_side_strict_from_fanBlock (M : ℕ) (hM : 3≤M)
@@ -106,7 +106,7 @@ theorem bfl_forward_side_strict_from_fanBlock (M : ℕ) (hM : 3≤M)
     obtain ⟨s,hs⟩ := ladderWordAllowed_constructor p₀ hP₀
     have hsg := (ladderRun_good_count _ _ _ (by simp [LadderGood,emptyLadder]) hs).1
     have hB : fanBlock p (M-1) = .one :: List.replicate (M-3) .zero := by
-      rw [fanBlock,if_pos hMark,show M-1-2=M-3 by omega]
+      rw [fanBlock,ite_eq_left hMark,show M-1-2=M-3 by omega]
     have hRun' : ladderRun s (.escape :: .one :: .one :: .one :: List.replicate (M-3) .zero) =
         some t := by
       rw [hB,he,List.append_assoc,ladderRun_append,hs] at hRun
@@ -118,7 +118,7 @@ theorem bfl_forward_side_strict_from_fanBlock (M : ℕ) (hM : 3≤M)
     obtain ⟨ℓ,hℓ⟩ := ladderRun_present_other_of_last_not_escape p s hp hs hLast
     have hStrict := ladderRun_other_lt_penultimate p s hs hℓ
     have hBin : fanBlock p (M-1) = .one :: List.replicate (M-2) .zero := by
-      rw [fanBlock,if_neg hMark,show M-1-1=M-2 by omega]
+      rw [fanBlock,ite_eq_right hMark,show M-1-1=M-2 by omega]
     have hRun' : ladderRun s (.one :: List.replicate (M-2) .zero)=some t := by
       rw [hBin,ladderRun_append,hs] at hRun
       exact hRun

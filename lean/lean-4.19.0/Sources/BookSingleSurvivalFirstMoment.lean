@@ -25,13 +25,15 @@ theorem bookHit_eq_terminalTest
   classical
   apply Bool.eq_iff_iff.mpr
   rw [RealRankBridge.terminalTest_spec]
-  simp only [bookHit,decide_eq_true_eq,markedSeed]
+  simp only [bookHit,markedSeed]
   constructor
   · intro h r
     apply List.mem_toFinset.mp
-    apply h
+    apply (of_decide_eq_true h)
     exact Finset.mem_biUnion.mpr ⟨r.2.1,r.2.2,by cases hr : r.1 <;> simp [tipSpokes,watchedEdge,hr]⟩
-  · intro h e he
+  · intro h
+    apply decide_eq_true
+    intro e he
     obtain ⟨j,hj,he⟩ := Finset.mem_biUnion.mp he
     simp only [tipSpokes,Finset.mem_insert,Finset.mem_singleton] at he
     rcases he with rfl|rfl
@@ -195,7 +197,7 @@ theorem lower_population_from_guard
   apply prefix_mono_good
   intro G hG
   have hh : ∀ e ∈ (∅ : Finset Edge), e ∈ G := by simp
-  rw [pay,if_pos hh]
+  rw [pay,ite_eq_left hh]
   unfold anchoredPopulation
   exact_mod_cast Nat.choose_le_choose k (hC G hG)
 

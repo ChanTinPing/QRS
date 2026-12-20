@@ -54,17 +54,17 @@ theorem LabelledPlane.insertChild_entries {α : Type u} [DecidableEq α] (F : La
   | cons x c s hc hs =>
     by_cases hx : target = x
     · subst x
-      simp only [LabelledPlane.insertChild,if_pos rfl,LabelledPlane.entries,
-        List.nil_append,List.cons_append]
+      simp only [LabelledPlane.insertChild,LabelledPlane.entries]
+
       exact List.Perm.swap _ _ _
     · by_cases hm : target ∈ c.preorder
-      · simp only [LabelledPlane.insertChild,if_neg hx,if_pos hm,LabelledPlane.entries]
+      · simp only [LabelledPlane.insertChild,ite_eq_right hx,ite_eq_left hm,LabelledPlane.entries]
         have hA := (hc (some x) hm).append_right (s.entries p)
         simp only [List.cons_append] at hA
         exact (hA.cons (x,p)).trans (List.Perm.swap _ _ _)
       · have hS : target ∈ s.preorder := by
           simpa [LabelledPlane.preorder,hx,hm] using hTarget
-        simp only [LabelledPlane.insertChild,if_neg hx,if_neg hm,LabelledPlane.entries]
+        simp only [LabelledPlane.insertChild,ite_eq_right hx,ite_eq_right hm,LabelledPlane.entries]
         have hA := (hs p hS).append_left (c.entries (some x))
         exact (hA.cons (x,p)).trans
           (((List.perm_middle).cons (x,p)).trans (List.Perm.swap _ _ _))
@@ -82,7 +82,7 @@ theorem labelled_plane_realizes_forest {α : Type u} (T : ResourceForest α) :
       by_cases hEmpty : S = ∅
       · subst S
         exact ⟨.nil,by simp [LabelledPlane.preorder],by simp [LabelledPlane.entries]⟩
-      obtain ⟨z,hz,hMax⟩ := Finset.exists_max_image S T.depth (Finset.nonempty_iff_ne_empty.mpr hEmpty)
+      obtain ⟨z,hz,hMax⟩ := Finset.exists_max_image S T.depth (Finset.ne_empty_iff_nonempty.mp hEmpty)
       let Q := S.erase z
       have hCloseQ : ∀ x ∈ Q, ∀ y, T.parent x = some y → y ∈ Q := by
         intro x hx y hP
@@ -122,7 +122,7 @@ theorem labelled_plane_realizes_forest {α : Type u} (T : ResourceForest α) :
             · exact Or.inr ⟨Finset.mem_erase.mpr ⟨he,hx⟩,hP⟩
       cases hP : T.parent z with
       | none =>
-        exact ⟨.cons z .nil F,by simp [LabelledPlane.entries,hP]⟩
+        exact ⟨.cons z .nil F,by simp [LabelledPlane.entries]⟩
       | some a =>
         have haS := hClose z hz a hP
         have ha : a ∈ Q := Finset.mem_erase.mpr ⟨

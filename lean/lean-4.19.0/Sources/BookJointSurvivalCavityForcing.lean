@@ -43,13 +43,13 @@ theorem PrivateIncidence.forcing_bound {R T I : Type*} (C : PrivateIncidence R T
     let c := u (C.rightMark v)
     have hE := cavityFace_linear_error hr0 hr (hz (C.left v)) (hz (C.right v))
       (hu (C.selfMark v)) (hu (C.leftMark v)) (hu (C.rightMark v))
-    have hsum : |a+b+c| ≤ 3*η := (abs_add _ _).trans (by
-      linarith [abs_add a b,hU (C.selfMark v),hU (C.leftMark v),hU (C.rightMark v)])
+    have hsum : |a+b+c| ≤ 3*η := (abs_add_le _ _).trans (by
+      linarith [abs_add_le a b,hU (C.selfMark v),hU (C.leftMark v),hU (C.rightMark v)])
     change |cavityFaceWeight x y a b c - (1+x+y)| ≤ _
     rw [show cavityFaceWeight x y a b c - (1+x+y) =
       (cavityFaceWeight x y a b c - (1+x+y+a+b+c))+(a+b+c) by ring]
     have hE' : |cavityFaceWeight x y a b c - (1+x+y+a+b+c)| ≤ 400*r^2 := hE
-    exact (abs_add _ _).trans (by linarith)
+    exact (abs_add_le _ _).trans (by linarith)
   have hs : |(∑ v ∈ C.faces e, w v)| ≤ ((C.faces e).card : ℝ)*(3*η+400*r^2) := by
     calc
       _ ≤ (∑ v ∈ C.faces e, |w v|) := Finset.abs_sum_le_sum_abs ..
@@ -62,7 +62,7 @@ theorem PrivateIncidence.forcing_bound {R T I : Type*} (C : PrivateIncidence R T
       rw [abs_div,abs_of_pos hh]
       exact add_le_add hForce (div_le_div_of_nonneg_right hs hh.le)
     _ = δ + (((C.faces e).card : ℝ)/h)*(3*η+400*r^2) := by ring
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right hCount (by positivity)) _
+    _ ≤ _ := add_le_add_right (mul_le_mul_of_nonneg_right hCount (by positivity)) _
 
 
 section Stability
@@ -105,11 +105,15 @@ theorem private_cavity_stability (C : PrivateIncidence R T I)
   have hZabs (s : ℝ) (hs : s ∈ Icc 0 t) (e : R) : |Z s e| ≤ r := by
     have h := norm_le_pi_norm (Z s) e
     rw [Real.norm_eq_abs] at h
-    linarith [hShell s hs,norm_nonneg (U s)]
+    have hBnd := hShell s hs
+    change ‖Z s‖ + ‖U s‖ ≤ r at hBnd
+    linarith [hBnd,norm_nonneg (U s)]
   have hUabs (s : ℝ) (hs : s ∈ Icc 0 t) (i : I) : |U s i| ≤ r := by
     have h := norm_le_pi_norm (U s) i
     rw [Real.norm_eq_abs] at h
-    linarith [hShell s hs,norm_nonneg (Z s)]
+    have hBnd := hShell s hs
+    change ‖Z s‖ + ‖U s‖ ≤ r at hBnd
+    linarith [hBnd,norm_nonneg (Z s)]
   have hUbound (s : ℝ) (hs : s ∈ Icc 0 t) (i : I) :
       0 ≤ U s i ∧ U s i ≤ η := by
     have hs' : s ∈ Icc 0 S := ⟨hs.1,hs.2.trans ht.2⟩

@@ -48,6 +48,7 @@ theorem prefix_bad_trace_eq_tracking_no_exhaustion (T : Finset Offer)
   | zero =>
     rw [trackingHit_zero]
     by_cases h : good z.index z.graph <;> simp [trackingBit,traceGood,h,prefixLaw,prob,bit]
+    exact Finset.card_singleton ()
   | succ steps ih =>
     by_cases h : good z.index z.graph
     · let Q (a : Option Offer) (w : PrefixTrace steps) : ℝ :=
@@ -55,7 +56,7 @@ theorem prefix_bad_trace_eq_tracking_no_exhaustion (T : Finset Offer)
       have hl := hLive z.index z.graph hr h
       change mean (compoundLaw (liveChoice T z.graph) (fun a => prefixLaw T steps (PrefixMixture.advance z.graph a)))
         (fun x => Q x.1 x.2) = _
-      rw [compound_mean _ _ Q,liveChoice_mean,if_pos hl,
+      rw [compound_mean _ _ Q,liveChoice_mean,ite_eq_left hl,
         trackingHit_go T ∅ _ _ steps z (by simpa only [not_not] using h) (by simp) ((hEq z.graph).symm ▸ hl),hEq]
       apply congrArg (fun a : ℝ => a/((liveProposals T z.graph).card:ℝ))
       apply Finset.sum_congr rfl
@@ -71,7 +72,7 @@ theorem prefix_bad_trace_eq_tracking_no_exhaustion (T : Finset Offer)
     · rw [trackingHit_now T ∅ _ _ (steps+1) z h]
       have h0 : ∀ w : PrefixTrace (steps+1), ¬traceGood good z.index z.graph w :=
         fun w hw => h hw.1
-      simp only [prob,h0,decide_false,Bool.not_false,bit,if_true,mul_one,(prefixLaw T (steps+1) z.graph).total]
+      simp only [prob,h0,decide_false,Bool.not_false,bit,ite_true,mul_one,(prefixLaw T (steps+1) z.graph).total]
 
 theorem canonical_criterion_cannot_stall {n i : ℕ} {u δ : ℝ} {G : Graph} (hn : 12 ≤ n)
     (hδ : δ < 1) (hR : CompleteAcceptedAt n i G)
@@ -88,7 +89,7 @@ theorem canonical_criterion_cannot_stall {n i : ℕ} {u δ : ℝ} {G : Graph} (h
   have hp : 0 < (lowerCommonM₀ n-3*(i:ℝ))/lowerCommonM₀ n := div_pos (by linarith) hm₀
   have hg : G.toFinset.Nonempty := by
     by_contra! hh
-    rw [Finset.not_nonempty_iff_eq_empty.mp hh,Finset.card_empty,Nat.cast_zero] at hM
+    rw [hh,Finset.card_empty,Nat.cast_zero] at hM
     linarith
   obtain ⟨e,he⟩ := hg
   have hPos : 0 < ((trackingWedges (completeTriangleRoster n) G e).card:ℝ) :=

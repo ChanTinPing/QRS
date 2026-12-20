@@ -37,7 +37,7 @@ theorem invocation_encodes_walk {C O : Type*} (catalog : C → List O)
     simp [rawWalk,hs,hWalk,hx]
 
 theorem catalog_invocation_raw_depth_bound [Fintype I]
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     {C O : Type*} (catalog : C → List O) (kind : O → I) (next : O → C)
     {r B : ℕ} (roots : Fin r → C) (hCap : ∀ c, (catalog c).length ≤ B) (d : ℕ) :
     clockMeasure μ {x : I → ℝ | ∃ j : Fin r, ∃ xs : List I,

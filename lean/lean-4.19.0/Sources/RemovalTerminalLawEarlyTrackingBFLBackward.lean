@@ -29,7 +29,7 @@ theorem ladder_induced_card_le_two_sub_three (s : LadderState) (hs : LadderGood 
     obtain ⟨hE,hy⟩ := Finset.mem_filter.mp he
     exact Finset.mem_filter.mpr ⟨(h e hE).1,hy⟩
   have ha0 : F a=∅ := by
-    apply Finset.eq_empty_iff_forall_not_mem.mpr
+    apply Finset.eq_empty_iff_forall_notMem.mpr
     intro e he
     obtain ⟨he,hee⟩ := Finset.mem_filter.mp he
     have h₁ := (hs.2.1 _ (h _ he).1).1
@@ -96,8 +96,8 @@ theorem selectedLoss_degree_double_count (W : Finset ℕ) (E : Finset Edge)
       (if x=e.1 then 1 else 0)+(if x=e.2 then 1 else 0) := by
     by_cases hx : x=e.1 <;> by_cases hy : x=e.2
     · exact (hne (hx.symm.trans hy)).elim
-    · simp [hx,hy,hne]
-    · simp [hx,hy,Ne.symm hne]
+    · simp [hx,hne]
+    · simp [hy,Ne.symm hne]
     · simp [hx,hy,eq_comm]
   simp_rw [h1]
   rw [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.sum_ite_eq']
@@ -105,7 +105,7 @@ theorem selectedLoss_degree_double_count (W : Finset ℕ) (E : Finset Edge)
 
 theorem selectedRemaining_add_lost (W : Finset ℕ) (E : Finset Edge) :
     (selectedRemaining W E).card+(selectedLost W E).card=E.card := by
-  have h := Finset.filter_card_add_filter_neg_card_eq_card (s:=E) (fun e => e.1∈W ∨ e.2∈W)
+  have h := Finset.card_filter_add_card_filter_not (s:=E) (fun e => e.1∈W ∨ e.2∈W)
   exact (Nat.add_comm _ _).trans h
 
 /-- Exact backward balance for four-root tested graphs in a two-incoming
@@ -145,7 +145,7 @@ theorem backward_balance_four_regular (s : LadderState) (hs : LadderGood s)
   by_cases hq1 : q=1
   · have hb0 : b=0 := by
       have hnot : selectedInside W E=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro e he
         obtain ⟨hE',h1,h2⟩ := Finset.mem_filter.mp he
         have hh : W.card≤1 := by omega

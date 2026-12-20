@@ -117,7 +117,7 @@ theorem time_budget_exp_pow (D : ℝ) (hD : 0 < D) (m : Nat) :
   have h : 2 * D * timeBudget D = Real.log (1 + 2 * D) := by
     unfold timeBudget
     field_simp
-  rw [h, Real.exp_nat_mul, Real.exp_log (by positivity)]
+  rw [h, Real.exp_natCast_mul, Real.exp_log (by positivity)]
 
 /-- Summing the two types of charged witnesses while preserving the extra
 initial edge factor: the long path has no extra edge, so its clock tail
@@ -171,7 +171,7 @@ theorem complete_marked_tips (n p D loss : ℝ)
     rw [hcon, ← hpow]
     have hk : (k.factorial : ℝ) ≠ 0 := by positivity
     field_simp
-    ring
+
   rw [heq]
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (factorial_completion_ratio k m hm) (mul_nonneg hp hloss))

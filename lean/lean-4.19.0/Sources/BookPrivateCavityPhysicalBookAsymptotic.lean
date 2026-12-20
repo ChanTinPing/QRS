@@ -170,7 +170,7 @@ theorem eventually_wheels_to_canonical_private_book
   dsimp only at hSmall
   obtain ⟨hr,hr4,hε⟩ := hcutN D n hDa hDm hDepth
   have hε1 : 3*r ≤ 1 := by change r ≤ 1/4 at hr4; linarith
-  letI : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
+  let : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
   let A := (physicalCatalog g os.toFinset hw).toPrivateIncidence (cutCatalog_incidence _ _ _)
   have hS := (normalizedFinalTime_pos hDpos).le
   have hNon := spectralBudget_nonneg (CutEdge g) hS (show (0:ℝ) ≤ 2 by norm_num)
@@ -180,7 +180,10 @@ theorem eventually_wheels_to_canonical_private_book
   · apply transition_spectral_semigroup A (graphLeft g) (graphRight g) (graphDegree_pos g)
       hS hDpos (by norm_num) (by positivity) _ hGlobal k
     intro i
-    simpa only [A,toPrivateIncidence_card] using hc i
+    have hcard : (A.faces i).card = ((physicalCatalog g os.toFinset hw).offers i).card :=
+      toPrivateIncidence_card (physicalCatalog g os.toFinset hw) (cutCatalog_incidence _ _ _) i
+    rw [hcard]
+    exact hc i
   · linarith
 
 end JSP960.BookPrivateCavity

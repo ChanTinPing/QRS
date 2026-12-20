@@ -81,7 +81,7 @@ theorem physical_side_role_terminal_drift {N : ℕ} (P U : LadderState)
   have hEq : ((P.last+1:ℝ)*R)*|W|/R=(P.last+1:ℝ)*W := by
     rw [abs_of_nonneg hW]
     field_simp
-    ring
+
   simpa only [hEq] using hF
 
 end JSP960.BookPrivateCavity

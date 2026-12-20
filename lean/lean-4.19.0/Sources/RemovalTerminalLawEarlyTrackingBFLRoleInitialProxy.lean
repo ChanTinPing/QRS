@@ -39,12 +39,16 @@ theorem bflRole_initialHole_proxy_restrict
           split <;> omega) u := by
   funext i
   by_cases h : i.val≤s.last
-  · rw [bflRole_initialHole_roots_early _ _ h]
+  · refine (bflRole_initialHole_roots_early (y := s.last)
+      (bflRestrict (bflRole_initialSeed s) t hl u) i h).trans ?_
     simp [sideRoleRestrict,bflRestrict,regularRoleTargetLabel,h]
+    exact congrArg u (Fin.ext rfl)
   · have hi : i=Fin.last (s.last+1) := by ext; simp; omega
     subst i
-    rw [bflRole_initialHole_roots_last]
+    refine (bflRole_initialHole_roots_last (y := s.last)
+      (bflRestrict (bflRole_initialSeed s) t hl u)).trans ?_
     simp [sideRoleRestrict,bflRestrict,regularRoleTargetLabel]
+    exact congrArg u (Fin.ext rfl)
 
 set_option maxHeartbeats 1500000 in
 theorem bflRole_initial_nonadjacent_numerator {N : ℕ}

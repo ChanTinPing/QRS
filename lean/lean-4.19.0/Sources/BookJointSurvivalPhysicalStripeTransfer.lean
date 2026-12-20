@@ -27,7 +27,7 @@ theorem trackingHit_congr_on_reached_prefix (T : Finset Offer) (F : Finset Edge)
     have h' : ¬Q s := fun hq => h (hSame.mpr hq)
     by_cases hx : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · rw [trackingHit_stop T F stop P _ _ h hx,trackingHit_stop T F stop Q _ _ h' hx]
-    push_neg at hx
+    push Not at hx
     rw [trackingHit_go T F stop P d s h hx.1 hx.2,
         trackingHit_go T F stop Q d s h' hx.1 hx.2]
     congr 1

@@ -28,10 +28,17 @@ noncomputable def sideFull_roster_ladder_equiv {j N : ℕ} (F : ForwardSideFan j
       bflVertex T u i = (u ⟨i,hi⟩).val := by
     change bflVertex t u i = _
     unfold bflVertex
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
+    rfl
   have hV' (u : Fin (t.last+1)→Fin N) (i : ℕ) (hi : i<t.last+1) :
-      bflVertex t u i = (u ⟨i,hi⟩).val := by unfold bflVertex; rw [dif_pos hi]
+      bflVertex t u i = (u ⟨i,hi⟩).val := by unfold bflVertex; rw [dite_eq_left hi]
   have hTE : T.edges = F.edges := hEdges
+  let A := ladderLiveRoster T ht.1 N (root 0) (root 1) g
+  let p (u : Fin (t.last+1) → Fin N) := ∀ i ∈ I, bflVertex t u i = (root i).val
+  have hMem (u : Fin (t.last+1) → Fin N) :
+      u ∈ fullSideLadderRoster t ht I root g ↔ u ∈ A ∧ p u := by
+    unfold fullSideLadderRoster restrictedRoster
+    exact @Finset.mem_filter (Fin (t.last+1) → Fin N) p (fun u => Classical.propDecidable (p u)) A u
   let Fwd (f : {f // f∈liveRootedExtensions (sideFullRoster F I root) (sideImageTests F root) g}) :
       {z // z∈fullSideLadderRoster t ht I root g} := by
     let z (i : Fin (t.last+1)) := sideAssignment F root f.val i.val
@@ -46,7 +53,7 @@ noncomputable def sideFull_roster_ladder_equiv {j N : ℕ} (F : ForwardSideFan j
       apply Fin.ext
       exact hIn (hCov.symm ▸ Finset.mem_range.mpr a.2) (hCov.symm ▸ Finset.mem_range.mpr b.2) hc
     refine ⟨z,?_⟩
-    simp only [fullSideLadderRoster,restrictedRoster,Finset.mem_filter]
+    apply (hMem z).mpr
     refine ⟨(bflRootedCopies_mem_iff T ht.1 N (root 0) (root 1) g z).mpr
       ⟨hInj,hZ _ h0,hZ _ h1,?_⟩,?_⟩
     · intro ed hed
@@ -68,8 +75,8 @@ noncomputable def sideFull_roster_ladder_equiv {j N : ℕ} (F : ForwardSideFan j
   let Rev (z : {z // z∈fullSideLadderRoster t ht I root g}) :
       {f // f∈liveRootedExtensions (sideFullRoster F I root) (sideImageTests F root) g} := by
     let f (i : Fin (j+1)) := z.val ⟨F.label i,hLabel i⟩
-    have hz := z.2
-    simp only [fullSideLadderRoster,restrictedRoster,Finset.mem_filter] at hz
+    have hz := (hMem z.val).mp z.2
+
     have hZ := (bflRootedCopies_mem_iff T ht.1 N (root 0) (root 1) g z.val).mp hz.1
     have heq (i : ℕ) (hi : i<t.last+1) :
         sideAssignment F root f i = z.val ⟨i,hi⟩ := by
@@ -98,7 +105,8 @@ noncomputable def sideFull_roster_ladder_equiv {j N : ℕ} (F : ForwardSideFan j
       have hf₂ : ed.2<t.last+1 := by omega
       have hE := hZ.2.2.2 _ hh
       rw [hV z.val _ hf₁,hV z.val _ hf₂] at hE
-      simpa only [heq _ hf₁,heq _ hf₂] using hE
+      simp only [heq _ hf₁,heq _ hf₂]
+      exact hE
   refine ⟨Fwd,Rev,?_,?_⟩
   · intro f
     apply Subtype.ext
@@ -112,8 +120,8 @@ noncomputable def sideFull_roster_ladder_equiv {j N : ℕ} (F : ForwardSideFan j
     rcases Finset.mem_union.mp hM with h | h
     · rw [sideAssignment_root F I hI root _ _ h]
       apply Fin.ext
-      have hz := z.2
-      simp only [fullSideLadderRoster,restrictedRoster,Finset.mem_filter] at hz
+      have hz := (hMem z.val).mp z.2
+
       have hh := hz.2 i.val h
       rw [hV' z.val _ i.2] at hh
       exact hh.symm

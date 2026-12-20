@@ -51,6 +51,6 @@ theorem bflRole_scale_and_overlap_budget
     linarith only [mul_le_mul_of_nonneg_right hT he,mul_le_mul_of_nonneg_right hV hf]
   refine (add_le_add hA hB).trans_eq ?_
   field_simp [hQ.ne',hx.ne']
-  ring
+
 
 end JSP960.RemovalTerminalLaw

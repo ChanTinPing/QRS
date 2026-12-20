@@ -33,12 +33,12 @@ omit [Fintype X] in
 @[simp] theorem incidenceV_apply (l r : R → X) (f : R → ℝ) (x : X) :
     incidenceV l r f x = (incidenceDegree l r x)⁻¹ *
       ∑ e, (lhit l x e + lhit r x e) * f e := by
-  simp [incidenceV,ContinuousLinearMap.sum_apply,smul_eq_mul]
+  simp [incidenceV,sum_apply,smul_eq_mul]
 
 @[simp] theorem incidenceW_apply (l r : R → X) (f : X → ℝ) (x : X) :
     incidenceW l r f x = (incidenceDegree l r x)⁻¹ *
       ∑ e, (lhit l x e * f (r e) + lhit r x e * f (l e)) := by
-  simp [incidenceW,ContinuousLinearMap.sum_apply,smul_eq_mul]
+  simp [incidenceW,sum_apply,smul_eq_mul]
 
 omit [Fintype R] [Fintype X] in
 theorem lhit_nonneg (l : R → X) (x : X) (e : R) : 0 ≤ lhit l x e := by
@@ -52,8 +52,8 @@ theorem incidenceDegree_nonneg (l r : R → X) (x : X) : 0 ≤ incidenceDegree l
 theorem incidenceVU (l r : R → X) (hD : ∀ x, 0 < incidenceDegree l r x) :
     (incidenceV l r).comp (incidenceU l r) = 1 + incidenceW l r := by
   ext f x
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.one_apply,Pi.add_apply,incidenceV_apply,incidenceU_apply,incidenceW_apply]
+  simp only [ContinuousLinearMap.comp_apply, add_apply, Pi.add_apply,
+    one_apply_eq_self,incidenceV_apply,incidenceU_apply,incidenceW_apply]
   have he (e : R) : (lhit l x e + lhit r x e) * (f (l e) + f (r e)) =
       (lhit l x e + lhit r x e) * f x +
         (lhit l x e * f (r e) + lhit r x e * f (l e)) := by
@@ -139,10 +139,10 @@ theorem incidenceUV_quadratic (l r : R → X) (z : R → ℝ) :
   ring
 
 theorem incidenceUV_dissipative (l r : R → X) (x : EuclideanSpace ℝ R) :
-    (0:ℝ) ≤ inner x (resourceOpEuclidean ((incidenceU l r).comp (incidenceV l r)) x) := by
+    (0:ℝ) ≤ inner ℝ x (resourceOpEuclidean ((incidenceU l r).comp (incidenceV l r)) x) := by
   let z := resourceEuclidean.symm x
   rw [PiLp.inner_apply]
-  change (0:ℝ) ≤ ∑ e, inner (x e)
+  change (0:ℝ) ≤ ∑ e, inner ℝ (x e)
     (resourceEuclidean (((incidenceU l r).comp (incidenceV l r)) z) e)
   simp only [resourceEuclidean_coord, RCLike.inner_apply, RCLike.conj_to_real, mul_comm]
   change (0:ℝ) ≤ ∑ e, z e * ((incidenceU l r).comp (incidenceV l r)) z e
@@ -159,7 +159,7 @@ theorem incidence_semigroup [Nonempty X]
     (hlink : ‖resourceOpEuclidean C -
       resourceOpEuclidean ((incidenceU l r).comp (incidenceV l r))‖ ≤ δ)
     (k : ℕ) :
-    ∀ t ∈ Icc 0 S, ‖exp ℝ ((-t) • C)‖ ≤
+    ∀ t ∈ Icc 0 S, ‖exp ((-t) • C)‖ ≤
       (∑ j ∈ Finset.range k, (S * (1+2*S) * ρ)^j * (1+2*S)) +
          Real.sqrt (Fintype.card R) * (S * δ)^k * Real.exp (S * δ) := by
   have h := resource_star_semigroup_bound C (incidenceU l r) (incidenceV l r)
@@ -170,9 +170,9 @@ theorem incidence_semigroup [Nonempty X]
     have hh := mul_le_mul (incidenceU_norm l r) (incidenceV_norm l r)
       (norm_nonneg _) (by norm_num : (0:ℝ) ≤ 2)
     dsimp [P]
-    simpa using add_le_add_left (mul_le_mul_of_nonneg_right hh hS) 1
+    simpa using add_le_add_right (mul_le_mul_of_nonneg_right hh hS) 1
   intro t ht
-  refine (h t ht).trans (add_le_add_right (Finset.sum_le_sum ?_) _)
+  refine (h t ht).trans (add_le_add_left (Finset.sum_le_sum ?_) _)
   intro j _
   have ha : 0 ≤ S * P := by dsimp [P]; positivity
   have hg : S * P * ‖C-(incidenceU l r).comp (incidenceV l r)‖ ≤ S * (1+2*S) * ρ :=

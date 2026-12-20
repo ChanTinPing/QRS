@@ -96,7 +96,7 @@ theorem bfl_densityProfile_exists (E : Finset Edge) (R U : Finset ℕ)
   classical
   generalize hK : U.card=k
   induction k using Nat.strong_induction_on generalizing E R U with
-  | h k ih =>
+  | ind k ih =>
     by_cases hU : U.Nonempty
     · obtain ⟨C,hCU,hC,hmax,hstrict⟩ := bfl_strict_dense_layer E R U hU
       have hlt : (U \ C).card<k := by
@@ -108,7 +108,7 @@ theorem bfl_densityProfile_exists (E : Finset Edge) (R U : Finset ℕ)
         have H : c∈U \ C := hh.symm ▸ hCU hc
         exact (Finset.mem_sdiff.mp H).2 hc
       have hnil : selectedInside (R∪C) (bflLayerQuotient E R C)=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro e he
         obtain ⟨he',h₁,h₂⟩ := Finset.mem_filter.mp he
         obtain ⟨hg,hn⟩ := Finset.mem_sdiff.mp he'
@@ -229,14 +229,14 @@ theorem bfl_densityProfile_last_small (E : Finset Edge) (R U : Finset ℕ) (l : 
     | nil =>
       have hCU : C=U := by
         have hk := (bfl_densityProfile_cardinals _ _ _ _ tail).1
-        simp only [List.map_nil,List.sum_nil,eq_comm,Finset.card_eq_zero] at hk
+        simp only [List.map_nil,List.sum_nil] at hk
         apply Finset.Subset.antisymm hC
         intro x hx
         by_contra hN
         have hh : x∈U \ C := Finset.mem_sdiff.mpr ⟨hx,hN⟩
         have hk' : U \ C=∅ := Finset.card_eq_zero.mp hk.symm
         rw [hk'] at hh
-        exact Finset.not_mem_empty x hh
+        exact Finset.notMem_empty x hh
       have hy : bflLayerQuotient E R ∅=E := by simp [bflLayerQuotient,hR]
       simp only [List.getLast?_singleton,Option.some.injEq] at hd
       subst d
@@ -244,7 +244,7 @@ theorem bfl_densityProfile_last_small (E : Finset Edge) (R U : Finset ℕ) (l : 
       simpa [hy] using H ∅ (Finset.empty_subset _)
     | cons d' l =>
       apply ih ?_ ?_ d (by simpa using hd)
-      · apply Finset.eq_empty_iff_forall_not_mem.mpr
+      · apply Finset.eq_empty_iff_forall_notMem.mpr
         intro e he
         obtain ⟨he',h₁,h₂⟩ := Finset.mem_filter.mp he
         obtain ⟨hg,hn⟩ := Finset.mem_sdiff.mp he'

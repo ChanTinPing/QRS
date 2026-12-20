@@ -31,7 +31,7 @@ theorem bflRole_bound_weight_arithmetic (M : ℕ) (hM : 3≤M) (w : List LadderL
     (hW : BFLBoundedWord M w) :
     w.length+1+(M-1)*escapeCount w≤3*M := by
   rcases hW.2.2 with ⟨h,L⟩|⟨h,L,_⟩|⟨h,L,_⟩ <;> rw [h] <;>
-    simp only [Nat.mul_zero,Nat.add_zero,Nat.mul_one,Nat.mul_succ] <;> omega
+    simp only [Nat.mul_zero,Nat.add_zero,Nat.mul_succ] <;> omega
 
 theorem bflRole_fan_proxy_weight (M : ℕ) (hM : 3≤M) (w v : List LadderLetter)
     (hW : BFLBoundedWord M w) (hL : M≤w.length)

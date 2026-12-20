@@ -66,7 +66,7 @@ theorem sideFullRoster_card_descFactorial {j N : ℕ} (F : ForwardSideFan j)
   classical
   have h := Fintype.card_congr (sideFullRosterEquiv F I hI root hR)
   rw [Fintype.card_coe,Fintype.card_embedding_eq,Fintype.card_fin,Fintype.card_coe] at h
-  rw [sideUnoccupied,Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,
+  rw [sideUnoccupied,Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,
     Finset.card_image_of_injOn hR] at h
   exact h
 

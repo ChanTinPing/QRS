@@ -18,7 +18,7 @@ theorem continuous_omit (C : Catalog (E := E) (T := T))
     (f : E → T → ℝ → ℝ) (hf : ∀ e a, Continuous (f e a)) (e : E) (a : T) :
     Continuous (C.omit f e a) := by
   unfold Catalog.omit
-  exact continuous_finset_prod _ fun j _ => continuous_const.sub (hf e j)
+  exact continuous_finsetProd _ fun j _ => continuous_const.sub (hf e j)
 
 theorem depthHit_continuous (C : Catalog (E := E) (T := T)) (n : ℕ) :
     ∀ e a, Continuous (C.depthHit n e a) := by
@@ -28,14 +28,14 @@ theorem depthHit_continuous (C : Catalog (E := E) (T := T)) (n : ℕ) :
     intro e a
     exact continuous_iff_continuousAt.mpr fun x =>
       (((continuous_omit C _ ih _ _).mul
-        (continuous_omit C _ ih _ _)).integral_hasStrictDerivAt 0 x).continuousAt
+        (continuous_omit C _ ih _ _)).integral_hasStrictDerivAt 0 x).hasDerivAt.continuousAt
 
 theorem omit_bounds (C : Catalog (E := E) (T := T)) (f : E → T → ℝ → ℝ)
     (t : ℝ) (hf : ∀ e a, 0 ≤ f e a t ∧ f e a t ≤ 1) (e : E) (a : T) :
     0 ≤ C.omit f e a t ∧ C.omit f e a t ≤ 1 := by
   unfold Catalog.omit
   exact ⟨Finset.prod_nonneg fun j _ => sub_nonneg.mpr (hf e j).2,
-    Finset.prod_le_one (fun j _ => sub_nonneg.mpr (hf e j).2) (fun j _ => by linarith [(hf e j).1])⟩
+    Finset.prod_le_one₀ (fun j _ => sub_nonneg.mpr (hf e j).2) (fun j _ => by linarith [(hf e j).1])⟩
 
 theorem depthHit_bounds (C : Catalog (E := E) (T := T)) (n : ℕ) :
     ∀ e a t, t ∈ Icc (0 : ℝ) 1 → 0 ≤ C.depthHit n e a t ∧ C.depthHit n e a t ≤ t := by
@@ -54,10 +54,10 @@ theorem depthHit_bounds (C : Catalog (E := E) (T := T)) (n : ℕ) :
       (omit_bounds C _ x (fun b => hm x hx b) _ _).1
       (omit_bounds C _ x (fun b => hm x hx b) _ _).1, ?_⟩
     have hcomp := integral_mono_on (μ := volume) ht.1 (((hc (C.left e a)).mul (hc (C.right e a))).intervalIntegrable (0 : ℝ) t)
-      intervalIntegrable_const (fun x hx => mul_le_one₀
+      intervalIntegrable_const (fun x hx => (mul_le_mul_of_nonneg_right
         (omit_bounds C _ x (fun b => hm x hx b) (C.left e a) a).2
-        (omit_bounds C _ x (fun b => hm x hx b) (C.right e a) a).1
-        (omit_bounds C _ x (fun b => hm x hx b) (C.right e a) a).2)
+        (omit_bounds C _ x (fun b => hm x hx b) (C.right e a) a).1).trans (by simpa only [one_mul] using
+        (omit_bounds C _ x (fun b => hm x hx b) (C.right e a) a).2))
     simpa [intervalIntegral.integral_const] using hcomp
 
 /-- A product of numbers in [0,1] cannot amplify telescoping errors. -/
@@ -71,7 +71,7 @@ theorem abs_prod_sub_prod_le (s : Finset T) (f g : T → ℝ)
     have hgs : ∀ j ∈ s, 0 ≤ g j ∧ g j ≤ 1 := fun j hj => hg j (Finset.mem_insert_of_mem hj)
     have hfa := hf a (Finset.mem_insert_self a s)
     have hprod0 : 0 ≤ ∏ j ∈ s, g j := Finset.prod_nonneg fun j hj => (hgs j hj).1
-    have hprod1 : (∏ j ∈ s, g j) ≤ 1 := Finset.prod_le_one
+    have hprod1 : (∏ j ∈ s, g j) ≤ 1 := Finset.prod_le_one₀
       (fun j hj => (hgs j hj).1) (fun j hj => (hgs j hj).2)
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Finset.sum_insert ha]
     calc
@@ -131,8 +131,9 @@ theorem integral_nat_monomial (n : ℕ) (t : ℝ) :
     (∫ x in (0 : ℝ)..t, x ^ n) = t ^ (n + 1) / (n + 1 : ℝ) := by
   have hd (x : ℝ) : HasDerivAt (fun y : ℝ => y ^ (n + 1) / (n + 1 : ℝ)) (x ^ n) x := by
     convert ((hasDerivAt_id x).pow (n + 1)).div_const (n + 1 : ℝ) using 1
-    push_cast
-    field_simp
+    · rfl
+    · simp only [id_eq, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, mul_one]
+      field_simp
   have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
     ((continuous_id.pow n).intervalIntegrable (0 : ℝ) t)
   simpa using hi
@@ -192,7 +193,7 @@ theorem successive_depthHit_le (C : Catalog (E := E) (T := T))
             have hn : (n : ℝ) + 1 + 1 ≠ 0 := by positivity
             have hf : (Nat.factorial (n+1) : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos (n+1)).ne'
             field_simp [hn, hf]
-            exact Or.inl (mul_comm _ _)
+
 
 
 end JSP960.BookPrivateCavity

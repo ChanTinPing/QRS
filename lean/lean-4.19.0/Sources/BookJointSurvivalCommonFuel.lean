@@ -52,7 +52,7 @@ theorem timedBatch_congr_eligible
     by_cases ht : v < t
     · have he := h (o,v) List.mem_cons_self ht
       change x o v = y o v at he
-      simp only [timedBatch,ht,if_true,he,hr]
+      simp only [timedBatch,ht,ite_true,he,hr]
     · simp [timedBatch,ht,hr]
 
 theorem timed_agrees_above_raw_bound (get : O → V) (catalog : C → List O) (next : O → C)
@@ -147,13 +147,13 @@ theorem timedBook_common_fuel_preceding_block
     cases hb : (timed get catalog next D c t).2
     · obtain ⟨u,v,w,hh,he⟩ := here (by simpa [timedBook,hb] using h)
       exact ⟨u,v,w,hh,by simpa [timedBook,hb] using he⟩
-    · simp only [timedBook,hb,if_true,List.mem_append] at h
+    · simp only [timedBook,hb,ite_true,List.mem_append] at h
       rcases h with h | h
       · obtain ⟨u,v,w,hh,he⟩ := here h
         exact ⟨u,v,w++(timedBook get catalog next D t cs).1,hh,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc,List.cons_append]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc,List.cons_append]⟩
       · obtain ⟨u,v,w,hh,he⟩ := ih hRest h
         exact ⟨(timed get catalog next D c t).1++u,v,w,hh,
-          by simp only [timedBook,hb,if_true,he,List.append_assoc]⟩
+          by simp only [timedBook,hb,ite_true,he,List.append_assoc]⟩
 
 end JSP960.BookJointSurvival.Timeline

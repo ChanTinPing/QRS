@@ -57,7 +57,7 @@ theorem bfl_twoescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
   have vc (h : b∉bflDefectRows w) : V.card=2 := by
     have H := span h
     dsimp [V]
-    rw [Finset.card_insert_of_not_mem,Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem,Finset.card_singleton]
     simp only [Finset.mem_singleton,Prod.mk.injEq]
     omega
   have gain (T : Finset Edge) (hT : ∀ ed∈T,ed∈E ∧ ed.1∈F ∧ ed.2∈C ∧ ed.2=b) :=
@@ -93,7 +93,7 @@ theorem bfl_twoescape_find_batch (M : ℕ) (hM : 3≤M) (w : List LadderLetter)
         simp only [Finset.mem_insert,Finset.mem_singleton] at hx
         rcases hx with rfl|rfl|rfl <;> assumption
       have hh : ({b,b+1,v} : Finset ℕ).card=3 := by
-        simp [show b≠b+1 by omega,show b≠v by omega,show b+1≠v by omega]
+        simp [show b≠v by omega,show b+1≠v by omega]
       have hd := Finset.card_le_card hsub
       rw [hh,bflDefectRows_card,hc] at hd
       omega

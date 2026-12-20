@@ -149,7 +149,7 @@ theorem bflOuter_two_sided_real_at_cutoff
     rw [h,←mul_pow]
     congr 1
     field_simp [hm₀.ne',hmi.ne']
-    ring
+
   have hsm (i : ℕ) (hi : i<n) : θ*(3*k*P i+1)≤scale (i+1) := by
     simpa only [P,scale,p,m,min_eq_left hi.le,min_eq_left (Nat.succ_le_of_lt hi)] using hsmall i hi
   have hgood (i G) (H : good i G) := by

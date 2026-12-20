@@ -16,8 +16,8 @@ theorem packCore_preserving {N : ℕ} (lengths : Fin N → ℕ)
     (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     MeasurePreserving (packCore lengths) (PriorityClockLaw.clockMeasure μ) (coreTimeMeasure μ lengths) := by
   classical
-  have hM : Measurable (packCore lengths) := measurable_pi_lambda _ fun j =>
-    measurable_pi_lambda _ fun i => measurable_pi_apply (⟨j,i⟩ : Σ j, Fin (lengths j))
+  have hM : Measurable (packCore lengths) := Measurable.of_eval fun j =>
+    Measurable.of_eval fun i => measurable_pi_apply (⟨j,i⟩ : Σ j, Fin (lengths j))
   refine ⟨hM,?_⟩
   symm
   unfold coreTimeMeasure
@@ -27,7 +27,7 @@ theorem packCore_preserving {N : ℕ} (lengths : Fin N → ℕ)
   have hE : packCore lengths ⁻¹' (Set.univ.pi A) =
       {x : (Σ j, Fin (lengths j)) → ℝ | ∀ j, (fun c => x ⟨j,c⟩) ∈ A j} := by
     ext x
-    simp only [Set.mem_preimage,Set.mem_pi,Set.mem_univ,true_implies,Set.mem_setOf_eq]
+    simp only [Set.mem_preimage,Set.mem_pi,Set.mem_univ,true_implies,Set.mem_ofPred_eq]
     rfl
   rw [hE]
   exact block_probability_product μ (fun j => Fin (lengths j)) A hA
@@ -44,11 +44,11 @@ theorem physicalReplay_preserving {N : ℕ} (lengths : Fin N → ℕ) (key : (Σ
     MeasurePreserving (physicalReplay lengths key) (PriorityClockLaw.clockMeasure μ)
       ((coreTimeMeasure μ lengths).prod (PriorityClockLaw.clockMeasure μ)) := by
   let ν : Measure (freeIndices key → ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
   let ξ : Measure ((Σ j, Fin (lengths j)) → ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ξ := by
+  let : IsProbabilityMeasure ξ := by
     unfold ξ PriorityClockLaw.clockMeasure
     infer_instance
   have hPack : MeasurePreserving (packCore lengths) ξ (coreTimeMeasure μ lengths) :=
@@ -62,7 +62,7 @@ are typed by the complement of the selected core. -/
 theorem physical_fixed_certificate_upper
     [DecidableEq (Σ j, Addr j)] {N : ℕ} (lengths : Fin N → ℕ)
     (key : (Σ j, Fin (lengths j)) ↪ I)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (children : (j : J) → Addr j → List (Addr j))
     (roots : (j : J) → List (Addr j)) (depth : J → ℕ)
     (cut : J → CoreTimeArray lengths → ℝ) (hCut : ∀ j, Measurable (cut j))
@@ -97,15 +97,15 @@ theorem physical_fixed_certificate_upper
   have hπ : MeasurePreserving π (PriorityClockLaw.clockMeasure μ) (PriorityClockLaw.clockMeasure μ) :=
     clock_marginal_embedding μ ⟨Sum.inr,Sum.inr_injective⟩
   let ξ : Measure Y := coreTimeMeasure μ lengths
-  letI : IsProbabilityMeasure ξ := by
+  let : IsProbabilityMeasure ξ := by
     unfold ξ coreTimeMeasure
     infer_instance
   let ν : Measure (K → ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
   let ν' : Measure (Tape (Σ j, Addr j) K ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν' := by
+  let : IsProbabilityMeasure ν' := by
     unfold ν' PriorityClockLaw.clockMeasure
     infer_instance
   have hη : MeasurePreserving η (ξ.prod ν') (ξ.prod ν) :=

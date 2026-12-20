@@ -62,9 +62,9 @@ theorem rankList_surj_fiber {m : ℕ} {os : List Offer} (e : Fin m ≃ OfferType
   apply List.ext_getElem
   · simpa [rankList] using hm
   · intro i hi₁ hi₂
-    change (List.ofFn (fun j => (f j).1))[i] = order[i]
-    rw [List.getElem_ofFn]
-    rfl
+    exact (List.getElem_ofFn (f := fun j => (f j).1) hi₁).trans (by rfl)
+
+
 
 /-- No bias is introduced by replacing an actual uniform finite rank
 with its induced list permutation: the push-forward mean is exact. -/

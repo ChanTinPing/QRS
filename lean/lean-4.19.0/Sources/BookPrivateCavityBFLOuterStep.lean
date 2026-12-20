@@ -63,7 +63,7 @@ theorem outer_one_step_numerical {A C U s t m Y d δ : ℝ} {k : ℕ}
   have hB : B≤U*(48*k*δ+24*q/d+36*q/m)/m := by
     have he : B=Y*(s/t)*((k*r+q)/L+q*(3/m)^2) := by dsimp [B,H]; ring
     rw [he]
-    have hh := mul_le_mul hYt (add_le_add_right hPair (q*(3/m)^2))
+    have hh := mul_le_mul hYt (add_le_add_left hPair (q*(3/m)^2))
       (by dsimp [q,r]; positivity) (by positivity)
     refine hh.trans_eq ?_
     field_simp
@@ -75,7 +75,7 @@ theorem outer_one_step_numerical {A C U s t m Y d δ : ℝ} {k : ℕ}
     have hHr' := hHr.trans (mul_le_mul_of_nonneg_left
       (div_le_div_of_nonneg_right (show 12*δ≤(6:ℝ) by linarith only [hδ1]) hm.le) (show 0≤H*k by positivity))
     have he : 3*k*H/m+H*k*(6/m)=9*k*H/m := by ring
-    have hh := (add_le_add_left hHr' (3*k*H/m)).trans_eq he
+    have hh := (add_le_add_right hHr' (3*k*H/m)).trans_eq he
     refine hh.trans ?_
     have hHH := mul_le_mul_of_nonneg_right hY hs.le
     apply div_le_div_of_nonneg_right _ hm.le
@@ -90,7 +90,7 @@ theorem outer_one_step_numerical {A C U s t m Y d δ : ℝ} {k : ℕ}
     have he : ((3*(k:ℝ)*C+1)*U*s/A)*(18*k*U*s/m)/t^2 =
         ((3*k*C+1)*18*k)*U^2/(A*m)*(s/t)^2 := by
       field_simp
-      ring
+
     rw [he]
     refine (mul_le_mul_of_nonneg_left hTT (show 0≤((3*(k:ℝ)*C+1)*18*k)*U^2/(A*m) by positivity)).trans_eq ?_
     ring

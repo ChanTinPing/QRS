@@ -30,10 +30,10 @@ theorem regularForwardSide_mem_iff {b ℓ k : ℕ} (hb : 2 ≤ b) (hℓ : ℓ<b-
     unfold ForwardSideFan.incoming ForwardSideFan.predecessor
     by_cases hi : i=0
     · subst i
-      simp only [if_true]
+      simp only [ite_true]
       change edge ℓ (b+0) = _
       rw [edge_of_le (by omega),Nat.add_zero]
-    · simp only [if_neg hi]
+    · simp only [ite_eq_right hi]
       change edge (b+(i.1-1)) (b+i.1) = _
       rw [edge_of_le (by omega)]
       have hpos : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hi (Fin.ext h))
@@ -50,21 +50,21 @@ theorem regularForwardSide_mem_iff {b ℓ k : ℕ} (hb : 2 ≤ b) (hℓ : ℓ<b-
     · rcases Finset.mem_union.mp h with h | h
       · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp h
         rw [hSp]
-        left; simp only [Prod.fst,Prod.snd,true_and]
+        left; simp only [true_and]
         have := i.2
         omega
       · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp h
         by_cases hi : i=0
-        · rw [hIn,if_pos hi]
+        · rw [hIn,ite_eq_left hi]
           exact Or.inr (Or.inl rfl)
-        · rw [hIn,if_neg hi]
+        · rw [hIn,ite_eq_right hi]
           have hpos : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hi (Fin.ext h))
           have := i.2
-          right; right; simp only [Prod.fst,Prod.snd]
-          exact ⟨Nat.lt_add_of_pos_right hpos,Nat.add_le_add_left i.2.le b,True.intro⟩
+          right; right
+          exact ⟨Nat.lt_add_of_pos_right hpos,Nat.add_le_add_left i.2.le b,rfl⟩
     · obtain rfl := Finset.mem_singleton.mp h
       rw [hEnd]
-      right; right; simp only [Prod.fst,Prod.snd]
+      right; right
       omega
   · rintro (⟨h₁,h₂,h₃⟩ | rfl | ⟨h₁,h₂,h₃⟩)
     · let i : Fin (k+1) := ⟨e.2-b,by omega⟩
@@ -74,7 +74,7 @@ theorem regularForwardSide_mem_iff {b ℓ k : ℕ} (hb : 2 ≤ b) (hℓ : ℓ<b-
         rw [hSp]; exact Prod.ext h₁.symm (by dsimp [i]; omega)⟩
     · apply Finset.mem_union_left
       apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hIn,if_pos rfl]⟩
+      exact Finset.mem_image.mpr ⟨0,Finset.mem_univ _,by rw [hIn,ite_eq_left rfl]⟩
     · by_cases hz : e.2 = b+k+1
       · apply Finset.mem_union_right
         exact Finset.mem_singleton.mpr ((show e = (b+k,b+k+1) from Prod.ext (by omega) hz).trans hEnd.symm)
@@ -83,7 +83,7 @@ theorem regularForwardSide_mem_iff {b ℓ k : ℕ} (hb : 2 ≤ b) (hℓ : ℓ<b-
         apply Finset.mem_union_left
         apply Finset.mem_union_right
         exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,by
-          rw [hIn,if_neg hi]; exact Prod.ext (by dsimp [i]; omega) (by dsimp [i]; omega)⟩
+          rw [hIn,ite_eq_right hi]; exact Prod.ext (by dsimp [i]; omega) (by dsimp [i]; omega)⟩
 
 def forwardCoreTests (t : LadderState) (I : Finset ℕ) : Finset Edge :=
   t.edges.filter (fun e => ¬(e.1 ∈ I ∧ e.2 ∈ I))
@@ -108,7 +108,7 @@ theorem regularForwardSide_actual_core
     omega
   have hs := (ladderRun_good_count _ _ _ (by simp [LadderGood,emptyLadder]) hp).1
   obtain ⟨ht,H⟩ := ladder_one_zero_tail_edges s t k hs hb hr
-  have hI (x : ℕ) : x ∈ I ↔ x < b ∨ x=b+k+1 := by simp [I]
+  have hI (x : ℕ) : x ∈ I ↔ x < b ∨ x=b+k+1 := by simp [I,or_comm]
   have hp' (x : ℕ) : (x,b) ∈ s.edges ↔ x=b-1 ∨ x=ℓ := by
     simpa [b,hother,eq_comm] using ladderRun_last_predecessors p s hp hpn x
   ext e
@@ -140,7 +140,7 @@ theorem regularForwardSide_actual_core
       · right
         exact ⟨by omega,by omega,Or.inr h₁⟩
     · refine ⟨Or.inl ((hp' ℓ).mpr (Or.inr rfl)),?_⟩
-      simp only [Prod.fst,Prod.snd]
+
       omega
     · refine ⟨Or.inr ⟨h₁,h₂,Or.inl h₃⟩,?_⟩
       omega

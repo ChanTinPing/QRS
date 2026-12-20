@@ -35,7 +35,7 @@ theorem ordered_kind_eq (prio : K → V) (hk : Function.Injective prio)
       (ordered (prio ∘ kind₂) ys).map (fun p => kind₂ p.1) := by
   rw [ordered_kind_map,ordered_kind_map]
   let R := fun a b : K => prio a ≤ prio b
-  letI : IsAntisymm K R := ⟨fun _ _ a b => hk (le_antisymm a b)⟩
+
   have hTr : ∀ a b c : K, decide (prio a ≤ prio b) → decide (prio b ≤ prio c) →
       decide (prio a ≤ prio c) := by
     simp only [decide_eq_true_eq]
@@ -43,10 +43,12 @@ theorem ordered_kind_eq (prio : K → V) (hk : Function.Injective prio)
   have hTot : ∀ a b : K, (decide (prio a ≤ prio b) || decide (prio b ≤ prio a)) = true := by
     simp only [Bool.or_eq_true,decide_eq_true_eq]
     exact fun _ _ => le_total ..
-  apply List.eq_of_perm_of_sorted (r:=R)
+  apply List.Perm.eq_of_pairwise (le := R)
+  · exact fun _ _ _ _ a b => hk (le_antisymm a b)
+
+  · simpa only [decide_eq_true_eq] using List.pairwise_mergeSort hTr hTot (xs.map kind₁)
+  · simpa only [decide_eq_true_eq] using List.pairwise_mergeSort hTr hTot (ys.map kind₂)
   · exact (List.mergeSort_perm _ _).trans (hp.trans (List.mergeSort_perm _ _).symm)
-  · simpa only [decide_eq_true_eq] using List.sorted_mergeSort hTr hTot (xs.map kind₁)
-  · simpa only [decide_eq_true_eq] using List.sorted_mergeSort hTr hTot (ys.map kind₂)
 
 def physResult {O C : Type*} (kind : O → K) (run : List (Action C O) × Bool) : List K × Bool :=
   ((reads run.1).map kind,run.2)
@@ -86,13 +88,13 @@ theorem timedBatch_phys_congr {O₁ O₂ C₁ C₂ K V : Type*} [LinearOrder V]
       · cases hc : (A a v).2
         · have hd : (B b v).2 = false := hyp.2.symm.trans hc
           have hv := hyp.1.append hr.1
-          exact ⟨by simpa only [physResult,timedBatch,h,if_true,hc,hd,Bool.false_eq_true,if_false,
+          exact ⟨by simpa only [physResult,timedBatch,h,ite_true,hc,hd,Bool.false_eq_true,ite_false,
             reads_invoke,reads_append,List.map_append] using hv,
-            by simpa only [timedBatch,h,if_true,hc,hd,Bool.false_eq_true,if_false] using hr.2⟩
+            by simpa only [timedBatch,h,ite_true,hc,hd,Bool.false_eq_true,ite_false] using hr.2⟩
         · have hd : (B b v).2 = true := hyp.2.symm.trans hc
-          exact ⟨by simpa only [physResult,timedBatch,h,if_true,hc,hd,reads_invoke] using hyp.1,
-            by simp only [timedBatch,h,if_true,hc,hd]⟩
-      · simpa only [timedBatch,h,if_false] using hr
+          exact ⟨by simpa only [physResult,timedBatch,h,ite_true,hc,hd,reads_invoke] using hyp.1,
+            by simp only [timedBatch,h,ite_true,hc,hd]⟩
+      · simpa only [timedBatch,h,ite_false] using hr
 
 theorem timed_physical_relabel
     (prio : K → V) (hPrio : Function.Injective prio) (k : O₁ → K) (l : O₂ → K)

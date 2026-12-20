@@ -28,7 +28,7 @@ theorem sideRole_vertex_restrict {N : ℕ} (s t : LadderState) (σ : ℕ→ℕ)
     (hσ : ∀ i≤s.last,σ i≤t.last) (f : Fin (t.last+1)→Fin N) (i : ℕ) (hi : i≤s.last) :
     bflVertex s (sideRoleRestrict s t σ hσ f) i=bflVertex t f (σ i) := by
   unfold bflVertex
-  rw [dif_pos (by omega : i<s.last+1),dif_pos (Nat.lt_succ_iff.mpr (hσ i hi))]
+  rw [dite_eq_left (by omega : i<s.last+1),dite_eq_left (Nat.lt_succ_iff.mpr (hσ i hi))]
   rfl
 
 /-- The proxy lives on exactly the root-root tests, and any live target
@@ -94,25 +94,34 @@ theorem sideRole_fiber_eq_forward {N : ℕ} (s t : LadderState) (hs : LadderGood
       have hj' := Finset.mem_range.mp hj
       rw [← sideRole_vertex_restrict s t σ hσ u j (by omega), hu]
       unfold bflVertex
-      rw [dif_pos hj',hr ⟨j,hj'⟩]
+      rw [dite_eq_left hj',hr ⟨j,hj'⟩]
     · intro hu
       funext i
       have HH := hu (σ i.val) (hI ▸ Finset.mem_image_of_mem σ (Finset.mem_range.mpr i.isLt))
       have hσi := hσ i.val (Nat.lt_succ_iff.mp i.isLt)
       unfold bflVertex at HH
-      rw [dif_pos (by omega : σ i.val<t.last+1),hr i] at HH
+      rw [dite_eq_left (by omega : σ i.val<t.last+1),hr i] at HH
       exact Fin.ext HH
   ext u
-  unfold fullSideLadderRoster restrictedRoster
+  unfold fullSideLadderRoster
   rw [hR0,hR1]
-  simp only [Finset.mem_filter]
+  let A := ladderLiveRoster (rootFilteredLadder I t) ht.1 N a b g
+  let p (z : Fin (t.last+1) → Fin N) := ∀ i∈I,bflVertex t z i=(r i).val
+  have hM : u ∈ restrictedRoster (rootFilteredLadder I t) ht.1 N a b g p ↔ u ∈ A ∧ p u := by
+    unfold restrictedRoster
+    exact @Finset.mem_filter (Fin (t.last+1) → Fin N) p (fun z => Classical.propDecidable (p z)) A u
+  refine Iff.trans ?_ hM.symm
+  simp only [Finset.mem_filter,A,p]
   rw [hPin]
   constructor <;> rintro ⟨hL,hP⟩ <;> refine ⟨?_,hP⟩
-  · rw [roleLiveMem] at hL ⊢
+  · have hL := (roleLiveMem t ht.1 a b g u).mp hL
+    apply (roleLiveMem (rootFilteredLadder I t) ht.1 a b g u).mpr
     refine ⟨hL.1,hL.2.1,hL.2.2.1,?_⟩
     intro e he
     exact hL.2.2.2 e (Finset.mem_filter.mp he).1
-  · rw [roleLiveMem] at hL hf ⊢
+  · have hL := (roleLiveMem (rootFilteredLadder I t) ht.1 a b g u).mp hL
+    have hf := (roleLiveMem s hs.1 a b g f).mp hf
+    apply (roleLiveMem t ht.1 a b g u).mpr
     refine ⟨hL.1,hL.2.1,hL.2.2.1,?_⟩
     intro e he
     by_cases hp : e.1∈I ∧ e.2∈I

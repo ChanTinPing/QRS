@@ -55,7 +55,7 @@ theorem bflHostNeighbors_inter_card_wedges {N : ℕ} (g : Graph) (u v : Fin N)
   have hmem (x : Fin N) : x ∈ bflHostNeighbors g u ∩ bflHostNeighbors g v ↔ x.val ∈ C := by
     simp only [bflHostNeighbors,C,JSP960.CodegreeMomentAssembly.commonNeighbors,
       Finset.mem_inter,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_range,x.isLt,
-      Finset.mem_insert,Finset.mem_singleton,not_or,Finset.forall_mem_insert]
+      Finset.mem_insert,Finset.mem_singleton,not_or]
     have hD (a : ℕ) (ha : canonicalEdge a x.val ∈ g) : x.val ≠ a := by
       intro eq
       rw [eq] at ha

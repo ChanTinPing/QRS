@@ -18,7 +18,7 @@ theorem fresh_actual_entry_mem_firstIntro {seen : Finset ℕ}
   rw [advance_eq_seenAfter] at hNew
   change (visit P c o).third ∉ seenAfter seen (timelineVisits P u) at hNew
   simp only [timelineVisits_append,firstIntroductions_append,timelineVisits_invoke_cons,
-    firstIntroductions,if_neg hNew,List.mem_append,List.mem_cons]
+    firstIntroductions,ite_eq_right hNew,List.mem_append,List.mem_cons]
   exact Or.inr (Or.inl trivial)
 
 theorem Chronology.actual_fresh_owner_type
@@ -37,11 +37,12 @@ theorem Chronology.actual_fresh_owner_type
   have hJ : (firstIntroductions seen (timelineVisits P full)).get ⟨j,hj⟩ = visit P c o := hjV
   have hEq : L.label ⟨j,hj⟩ = L.label i := (congrArg PivotVisit.third hJ).trans hLab
   have hFin := L.labelInj hEq
-  rw [hFin] at hJ
+  have hJi : (firstIntroductions seen (timelineVisits P full)).get i = visit P c o :=
+    (congrArg (fun k => (firstIntroductions seen (timelineVisits P full)).get k) hFin.symm).trans hJ
   have hCall := (heq ▸ h : Chronology P seen (u++Action.invoke c o::w)).at_invoke P
   have hSpec := visit_spec P hCall.1
   refine ⟨i,b,rfl,?_⟩
-  rw [← hSpec.1,← hJ]
+  rw [← hSpec.1,← hJi]
   exact PivotVisit.verts _
 
 theorem canonical_catalog_type_injective {Root : Type*} {L : ℕ}

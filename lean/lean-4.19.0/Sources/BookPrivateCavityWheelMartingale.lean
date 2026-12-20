@@ -69,11 +69,11 @@ theorem motifPsi_small {J θ : ℝ} (hJ : 0 < J) (hθ : |θ| *J ≤ 1) :
   have hd : motifPsi J θ = (3/J)*trackedPsi (θ*J/3) := by
     rw [motifPsi,trackedPsi,show 3*(θ*J/3) = θ*J by ring]
     field_simp [hJ.ne']
-    ring
+
   rw [hd]
   refine (mul_le_mul_of_nonneg_left hh (by positivity)).trans_eq ?_
   field_simp [hJ.ne']
-  ring
+
 
 theorem motifDrift_between
     (all : Finset U) (req : U → Finset Edge) (g : Graph) (os : Finset Offer)
@@ -151,7 +151,7 @@ theorem live_edgeHit_mass (T : Finset Offer) (g : Graph) :
   classical
   have h (e : Edge) : edgeHitChoices (liveProposals T g) e = trackingWedges T g e := by
     ext t
-    simp [edgeHitChoices, liveProposals,trackingWedges,mem_offerEdges,and_assoc]
+    simp [edgeHitChoices, liveProposals,trackingWedges,and_assoc]
   simp_rw [h]
   exact liveProposals_card_via_codegrees T g
 

@@ -36,7 +36,7 @@ theorem terminalGraph_runs {n : ℕ} (g : Graph) (label : I → Offer) (r : Fin 
 /-- A finite OutcomeLaw event agrees exactly with its continuous clock
     event, after converting the measure to a real probability. -/
 theorem outcome_prob_eq_clock {n : ℕ} (e : Fin n ≃ I) (μ : Measure ℝ)
-    [IsProbabilityMeasure μ] [NoAtoms μ] (P : (Fin n ≃ I) → Bool) :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (P : (Fin n ≃ I) → Bool) :
     prob (rankOutcomeLaw e) P =
       (clockMeasure μ (rankingEvent ((rankOutcomeLaw e).outcomes.filter fun r => P r = true))).toReal := by
   classical
@@ -70,7 +70,7 @@ theorem targetHit_iff {n : ℕ} (g : Graph) (label : I → Offer) (target : List
   simp [targetHit]
 
 theorem target_prob_eq_clock {n : ℕ} (e : Fin n ≃ I) (μ : Measure ℝ)
-    [IsProbabilityMeasure μ] [NoAtoms μ] (g : Graph) (label : I → Offer) (target : List Edge) :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (g : Graph) (label : I → Offer) (target : List Edge) :
     prob (rankOutcomeLaw e) (targetHit g label target) =
       (clockMeasure μ
         (rankingEvent ((rankOutcomeLaw e).outcomes.filter (fun r => targetHit g label target r = true)))).toReal :=

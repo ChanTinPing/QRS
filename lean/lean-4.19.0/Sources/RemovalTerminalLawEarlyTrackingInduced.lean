@@ -31,7 +31,7 @@ theorem inducedTrackCount_after (F : Finset Edge) (g : Graph) (hg : g.Nodup)
     exact Finset.mem_inter.mpr ⟨List.mem_toFinset.mpr (eligible_iff_edges.mp ht e
       ((mem_offerEdges t e).mp h1)),h2⟩
   unfold inducedTrackCount inducedTrackLoss
-  rw [hset, Finset.card_sdiff hs]
+  rw [hset, Finset.card_sdiff_of_subset hs]
   have hh := Finset.card_le_card hs
   omega
 
@@ -129,13 +129,13 @@ theorem inducedTrackDrift_relative (T : Finset Offer) (F : Finset Edge)
     exact abs_le.mpr ⟨by nlinarith [h1,h4],by nlinarith [h2,h3]⟩
   rw [inducedTrackDrift,inducedTrackLoss_sum]
   change |J/A-3*Y/m| ≤ _
-  rw [show J/A-3*Y/m = (m*J-3*A*Y)/(A*m) by field_simp [hap.ne',hmp.ne']; ring,
+  rw [show J/A-3*Y/m = (m*J-3*A*Y)/(A*m) by field_simp [hap.ne',hmp.ne'],
     abs_div, abs_of_pos (mul_pos hap hmp)]
   apply (div_le_iff₀ (mul_pos hap hmp)).mpr
   apply hnum.trans
   have hbound := mul_le_mul_of_nonneg_right hDlow
     (show 0 ≤ 4*δ*Y by positivity)
-  have heq : 12*δ*Y/m*(A*m)=12*δ*Y*A := by field_simp [hmp.ne']; ring
+  have heq : 12*δ*Y/m*(A*m)=12*δ*Y*A := by field_simp [hmp.ne']
   rw [heq]
   nlinarith
 
@@ -304,7 +304,7 @@ theorem induced_normalized_centered_mgf (T : Finset Offer) (F : Finset Edge)
       ((liveProposals T g).card:ℝ) ≤ Real.exp (trackedPsi (-θ/p')*inducedTrackDrift T F g) := by
   have h := bounded_three_average_mgf (liveProposals T g) hA
     (fun t => (inducedTrackLoss F t:ℝ)) (fun t _ => ⟨Nat.cast_nonneg _,by
-      change (inducedTrackLoss F t:ℝ) ≤ (3:ℝ)
+
       exact_mod_cast inducedTrackLoss_le_three F t⟩) (-θ/p')
   change (∑ t ∈ liveProposals T g,
       Real.exp ((-θ/p')*((inducedTrackLoss F t:ℝ)-inducedTrackDrift T F g))) /
@@ -333,6 +333,7 @@ theorem induced_reciprocal_square_sum (m₀ : ℝ) (n : ℕ)
       have hm1 : 0 < m+3 := by linarith
       have he : (2/3)*(1/m-1/(m+3)) = 2/(m*(m+3)) := by
         field_simp [hp.ne',hm1.ne']
+        ring
       rw [he]
       apply (div_le_div_iff₀ (sq_pos_of_pos hp) (mul_pos hp hm1)).mpr
       nlinarith [mul_le_mul_of_nonneg_left hm3 hp.le]
@@ -359,7 +360,7 @@ theorem trackingExpect_super_bound (T : Finset Offer) (F : Finset Edge)
   | succ n ih =>
     by_cases hh : stop s ∨ ¬(ordinaryChoices T s.graph F).Nonempty
     · rw [trackingExpect_stop T F stop _ _ _ hh]
-    · push_neg at hh
+    · push Not at hh
       rw [trackingExpect_go T F stop _ _ _ hh.1 hh.2]
       exact (div_le_div_of_nonneg_right (Finset.sum_le_sum fun u _ => ih _)
         (Nat.cast_nonneg _)).trans (h s hh.1 hh.2)
@@ -408,7 +409,7 @@ theorem trackingHit_score_budget (T : Finset Offer) (F : Finset Edge)
       _ = _ := by rw [mul_assoc,← Real.exp_add,neg_add_cancel,Real.exp_zero,mul_one]
   have hp (z : TrackingState) : trackingBit P z ≤ c*f z := by
     by_cases hz : P z
-    · simp only [trackingBit,hz,if_true,c,f,← Real.exp_add,← Real.exp_zero]
+    · simp only [trackingBit,hz,ite_true,c,f,← Real.exp_add,← Real.exp_zero]
       apply Real.exp_le_exp.mpr
       have hbudget : B z.index ≤ B n :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hz.1) fun i _ _ => hQ i
@@ -466,7 +467,7 @@ theorem inducedTracking_hit_bound (T : Finset Offer) (F : Finset Edge)
     intro i
     by_cases hi : i<n
     · have hp := hpos (i+1) hi
-      simp only [q,hi,if_true]
+      simp only [q,hi,ite_true]
       positivity
     · simp [q,hi]
   have hqsum : (∑ i ∈ Finset.range n, q i) =
@@ -515,7 +516,7 @@ theorem inducedTracking_hit_bound (T : Finset Offer) (F : Finset Edge)
     change Y/(p z.index) < a at hscore
     rw [hpcur, div_div_eq_mul_div] at hscore
     have hs := div_le_div_of_nonneg_right hscore.le hm₀.le
-    have he : (Y*m₀/m)/m₀ = Y/m := by field_simp [hm₀.ne']; ring
+    have he : (Y*m₀/m)/m₀ = Y/m := by field_simp [hm₀.ne']
     simpa only [he] using hs
   have hmean : (3*Y/m-d)/p' ≤ 12*δ*a/(m₀*p') := by
     rw [← div_div]
@@ -561,7 +562,7 @@ theorem inducedTracking_hit_bound (T : Finset Offer) (F : Finset Edge)
   apply (mul_le_mul_of_nonneg_left hmgf (Real.exp_nonneg _)).trans
   rw [← Real.exp_add]
   apply Real.exp_le_exp.mpr
-  simp only [q,hi,if_true]
+  simp only [q,hi,ite_true]
   have hψ := trackedPsi_le_square (-θ/p') hscaled
   have hs1 := mul_le_mul_of_nonneg_left hmean hθ
   have hs2 := (mul_le_mul_of_nonneg_right hψ hd0).trans

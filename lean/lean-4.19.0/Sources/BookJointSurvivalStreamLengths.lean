@@ -98,9 +98,9 @@ theorem BirthLog.streams_lengths {m : ℕ} (L : BirthLog m) {N R : Type*}
         LabelledPlane.preorder,LabelledPlane.shape,PlaneForest.size,List.filter_cons,List.filter_append]
       refine ⟨?_,?_,by omega⟩
       · rw [hNw,hc.1,hs.1]
-        cases h : BirthPred x <;> simp [h,List.length_append,Nat.add_comm]
+        cases h : BirthPred x <;> simp [List.length_append,Nat.add_comm]
       · rw [hRw,hc.2.1,hs.2.1]
-        cases h : RPred x <;> simp [h,List.length_append,Nat.add_comm]
+        cases h : RPred x <;> simp [List.length_append,Nat.add_comm]
   have hV : ∀ x, x ∈ F.preorder ↔ x ∈ (L.bipartiteRetention marks).nodes := by
     intro x
     rw [F.mem_preorder_iff none x]

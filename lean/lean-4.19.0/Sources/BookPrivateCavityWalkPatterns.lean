@@ -29,11 +29,11 @@ def patternAdjacent (p : Pattern r) (a b : PatternVertex p) : Prop :=
 def patternGraph (p : Pattern r) (hl : ∀ i, p i ≠ p (rimNext i)) :
     SimpleGraph (PatternVertex p) where
   Adj := patternAdjacent p
-  symm := fun _ _ ⟨i,h⟩ => ⟨i,h.symm⟩
-  loopless := fun _ ⟨i,h⟩ => by
+  symm := ⟨fun _ _ ⟨i,h⟩ => ⟨i,h.symm⟩⟩
+  loopless := ⟨fun _ ⟨i,h⟩ => by
     have he : patternVertex p i = patternVertex p (rimNext i) :=
       h.elim (fun h => h.1.symm.trans h.2) (fun h => h.1.symm.trans h.2)
-    exact hl i (congrArg Subtype.val he)
+    exact hl i (congrArg Subtype.val he)⟩
 
 theorem patternWalk (p : Pattern r) (hl : ∀ i, p i ≠ p (rimNext i)) :
     let G := patternGraph p hl
@@ -62,7 +62,7 @@ theorem patternWalk (p : Pattern r) (hl : ∀ i, p i ≠ p (rimNext i)) :
         have := i.2
         change i.1+1 = r+3
         omega)
-      rw [hh,he,rimNext,dif_neg h]
+      rw [hh,he,rimNext,dite_eq_right h]
       exact hf 0
   refine ⟨f 0,w,wl,?_,?_⟩
   · intro v
@@ -128,20 +128,20 @@ theorem patternLabel_unique {p : Pattern r} :
   rw [← patternLabel_vertex a i,← patternLabel_vertex b i,h]
 
 omit [Fintype W] [DecidableEq W] in
-theorem patternLabel_adj {p : Pattern r} (hSym : Symmetric adj)
+theorem patternLabel_adj {p : Pattern r} (hSym : Std.Symm adj)
     (c : PatternClass adj p) {a b : PatternVertex p}
     (h : patternAdjacent p a b) : adj (patternLabel c a) (patternLabel c b) := by
   obtain ⟨i,h⟩ := h
   rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   · simpa only [patternLabel_vertex] using c.1.2 i
-  · simpa only [patternLabel_vertex] using hSym (c.1.2 i)
+  · simpa only [patternLabel_vertex] using hSym.symm _ _ (c.1.2 i)
 
 omit [Fintype W] [DecidableEq W] in
-theorem pattern_has_no_loop {p : Pattern r} (hLoop : Irreflexive adj)
+theorem pattern_has_no_loop {p : Pattern r} (hLoop : Std.Irrefl adj)
     (c : PatternClass adj p) (i : Position r) : p i ≠ p (rimNext i) := by
   intro h
   have hh := (c.2 i (rimNext i)).mpr h
-  exact hLoop _ (hh ▸ c.1.2 i)
+  exact hLoop.irrefl _ (hh ▸ c.1.2 i)
 
 end Pattern
 end JSP960.BookPrivateCavity

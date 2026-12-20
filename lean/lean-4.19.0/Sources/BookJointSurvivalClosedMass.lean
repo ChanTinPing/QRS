@@ -81,7 +81,7 @@ theorem BirthLog.actual_completed_mass_calibrated {m : ℕ} (L : BirthLog m)
     have hh := ENNReal.toReal_mono ENNReal.one_ne_top
       (replayPrivateMass_le_one (g := g) (os := os) G B n (.inl e) 1 clockMeasure)
     simpa using hh
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hRaw := L.actual_decoded_certificate_mass_by_seed_pair offers a hSparse F hT hOrient ty hTy
     hTyHost B n 1 clockMeasure (Icc (0:ℝ) 1)
     measurableSet_Icc ((iid_clock_coordinates_unit (I := OfferType os)).mono (fun _ h T => ⟨(h T).1.le,(h T).2⟩))

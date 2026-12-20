@@ -35,8 +35,8 @@ theorem bflRole_true_host_rounding {N : ℕ} (g : Graph)
   have hcu : 0≤(1+ε)*c := by positivity
   refine ⟨⌊(1-ε)*d⌋₊,⌊(1+ε)*d⌋₊,⌊(1-ε)*c⌋₊,⌊(1+ε)*c⌋₊,?_,
     bflRole_host_rounded_lower d ε η j hpayd,bflRole_host_rounded_lower c ε η j hpayc,
-    (Nat.floor_le hdu).trans (mul_le_mul_of_nonneg_right (add_le_add_left hδη 1) hd),
-    (Nat.floor_le hcu).trans (mul_le_mul_of_nonneg_right (add_le_add_left hδη 1) hc)⟩
+    (Nat.floor_le hdu).trans (mul_le_mul_of_nonneg_right (add_le_add_right hδη 1) hd),
+    (Nat.floor_le hcu).trans (mul_le_mul_of_nonneg_right (add_le_add_right hδη 1) hc)⟩
   apply bflHostBounds_of_actual_prefix g hNodup hg T hT
   · intro u
     have ⟨hl,hu⟩ := abs_le.mp (hD u)

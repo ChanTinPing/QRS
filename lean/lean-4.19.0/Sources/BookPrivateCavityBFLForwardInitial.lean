@@ -32,10 +32,10 @@ theorem rootFilteredLadder_step (I : Finset ℕ) (s t : LadderState) (c : Ladder
     rw [rootFilteredLadder_append I s _ hb]
   | zero =>
     by_cases hS : 3 ≤ s.last
-    · simp only [ladderStep,hS,if_true] at h
+    · simp only [ladderStep,hS,ite_true] at h
       change (if 3 ≤ s.last then
         s.other.map (fun x => ladderAppend (rootFilteredLadder I s) (some x)) else none) = _
-      rw [if_pos hS]
+      rw [ite_eq_left hS]
       cases ho : s.other with
       | none => simp [ho] at h
       | some x =>
@@ -43,7 +43,7 @@ theorem rootFilteredLadder_step (I : Finset ℕ) (s t : LadderState) (c : Ladder
         change some (ladderAppend s (some x)) = some t at h
         simp only [Option.some.injEq] at h
         subst t
-        simp [ho,rootFilteredLadder_append I s _ hb]
+        simp [rootFilteredLadder_append I s _ hb]
     · simp [ladderStep,hS] at h
 
 theorem rootFilteredLadder_run (I : Finset ℕ) (s t : LadderState) (w : List LadderLetter)

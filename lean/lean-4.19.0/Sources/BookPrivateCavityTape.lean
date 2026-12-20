@@ -49,21 +49,23 @@ noncomputable def Catalog.privateTapeLaw (C : Catalog (E := E) (T := T)) :
 
 instance Catalog.privateTapeLaw_probability (C : Catalog (E := E) (T := T)) :
     ∀ n e p, IsProbabilityMeasure (C.privateTapeLaw n e p)
-  | 0, e, p => by rw [Catalog.privateTapeLaw]; infer_instance
+  | 0, e, p => by
+    rw [Catalog.privateTapeLaw]
+    exact ⟨Measure.dirac_apply_of_mem (Set.mem_univ _)⟩
   | n+1, e, p => by
     rw [Catalog.privateTapeLaw]
-    simp only [id_eq]
+
     let law := fun (a : C.privateOffers e p) => clockMeasure.prod
       ((C.privateTapeLaw n (C.left e a.1) (some a.1)).prod
        (C.privateTapeLaw n (C.right e a.1) (some a.1)))
     change IsProbabilityMeasure (Measure.pi law)
-    letI instProb : ∀ a, IsProbabilityMeasure (law a) := fun a => by
-      letI := C.privateTapeLaw_probability n (C.left e a.1) (some a.1)
-      letI := C.privateTapeLaw_probability n (C.right e a.1) (some a.1)
+    let instProb : ∀ a, IsProbabilityMeasure (law a) := fun a => by
+      let := C.privateTapeLaw_probability n (C.left e a.1) (some a.1)
+      let := C.privateTapeLaw_probability n (C.right e a.1) (some a.1)
       dsimp [law]
       infer_instance
-    letI : ∀ a, SigmaFinite (law a) := fun a => by
-      letI := instProb a
+    let : ∀ a, SigmaFinite (law a) := fun a => by
+      let := instProb a
       infer_instance
     exact Measure.pi.instIsProbabilityMeasure law
 
@@ -83,19 +85,28 @@ theorem measurable_tape_survival (C : Catalog (E := E) (T := T)) (n : ℕ) :
   induction n with
   | zero =>
     intro e p
-    simpa only [Catalog.tapeSurvives, Set.setOf_true] using
+    simpa only [Catalog.tapeSurvives, Set.ofPred_true] using
       (MeasurableSet.univ : MeasurableSet (univ : Set (ℝ × C.PrivateTape 0 e p)))
   | succ n ih =>
     intro e p
-    simp only [Catalog.tapeSurvives, id_eq, Set.setOf_forall]
+    change MeasurableSet {x : ℝ × C.PrivateTape (n+1) e p |
+      ∀ a : C.privateOffers e p, ¬ ((x.2 a).1 ∈ Ioc 0 x.1 ∧
+        C.tapeSurvives n (C.left e a.1) (some a.1) (x.2 a).1 (x.2 a).2.1 ∧
+        C.tapeSurvives n (C.right e a.1) (some a.1) (x.2 a).1 (x.2 a).2.2)}
+    rw [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro a
     have hm : Measurable (fun x : ℝ × C.PrivateTape (n+1) e p => x.2 a) :=
       (measurable_pi_apply a).comp measurable_snd
     have hclk : Measurable (fun x : ℝ × C.PrivateTape (n+1) e p => (x.2 a).1) :=
       measurable_fst.comp hm
+    change MeasurableSet ({x : ℝ × C.PrivateTape (n+1) e p |
+      (x.2 a).1 ∈ Ioc 0 x.1 ∧
+        C.tapeSurvives n (C.left e a.1) (some a.1) (x.2 a).1 (x.2 a).2.1 ∧
+        C.tapeSurvives n (C.right e a.1) (some a.1) (x.2 a).1 (x.2 a).2.2}ᶜ)
     apply MeasurableSet.compl
-    refine ((measurableSet_lt measurable_const hclk).inter
+    simp only [Set.mem_Ioc, Set.ofPred_and]
+    refine ((measurableSet_lt (measurable_const (a := (0 : ℝ))) hclk).inter
       (measurableSet_le hclk measurable_fst)).inter ?_
     exact ((ih (C.left e a.1) (some a.1)).preimage
        (hclk.prodMk (measurable_fst.comp (measurable_snd.comp hm)))).inter
@@ -189,8 +200,9 @@ theorem tape_survival_product (C : Catalog (E := E) (T := T)) (n : ℕ) :
       ext x
       change C.tapeSurvives (n+1) e p t x ↔
         ∀ a ∈ (univ : Set (C.privateOffers e p)), x a ∈ (H a)ᶜ
-      simp only [Set.mem_setOf_eq, Set.mem_univ, true_implies,
-        Set.mem_compl_iff, Catalog.tapeSurvives, id_eq, H, pairedEvent, Catalog.childEvent]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, true_implies,
+        Set.mem_compl_iff, Catalog.tapeSurvives, H, pairedEvent, Catalog.childEvent]
+      rfl
     rw [hEvent, Catalog.privateTapeLaw]
     change (Measure.pi (fun a : C.privateOffers e p => C.branchLaw n e a.1))
         (univ.pi (fun a => (H a)ᶜ)) = _

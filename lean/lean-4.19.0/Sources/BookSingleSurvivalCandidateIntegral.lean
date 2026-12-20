@@ -121,14 +121,14 @@ theorem raw_acceptance_integral (μ : Measure ℝ) [IsProbabilityMeasure μ]
   by_cases hx : x < s
   · have hP : Prod.mk x ⁻¹' (withClock o ⁻¹' E) = {rest | childPass o fuel x rest} := by
       ext rest
-      simp only [Set.mem_preimage,E,Set.mem_setOf_eq,withClock_self,hx,true_and, rawFailed,childPass]
+      simp only [Set.mem_preimage,E,Set.mem_ofPred_eq,withClock_self,hx,true_and, rawFailed,childPass]
       rw [child_ignores_parent_clock o fuel hCap x x 0 rest]
       simp
     rw [hP,Set.indicator_of_mem (show x ∈ Set.Iio s from hx)]
   · have hP : Prod.mk x ⁻¹' (withClock o ⁻¹' E) = ∅ := by
       ext rest
       simp [E,hx]
-    rw [hP,measure_empty,Set.indicator_of_not_mem (show x ∉ Set.Iio s from hx)]
+    rw [hP,measure_empty,Set.indicator_of_notMem (show x ∉ Set.Iio s from hx)]
 
 /-- One competitor's factor is exactly one minus that clock integral,
 not an independent pair of guesses for its two resources. -/
@@ -145,7 +145,7 @@ theorem raw_failure_complement (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (rawFailed_measurable o fuel (fun x => x) measurable_pi_apply).compl
   have he : {get : Address Root g os L → ℝ | get o < s → rawFailed o fuel get} = Eᶜ := by
     ext x
-    simp only [E,Set.mem_setOf_eq,Set.mem_compl_iff]
+    simp only [E,Set.mem_ofPred_eq,Set.mem_compl_iff]
     tauto
   rw [he,measure_compl hE (measure_lt_top _ _).ne,measure_univ,raw_acceptance_integral μ o fuel hCap s]
 
@@ -158,7 +158,7 @@ private theorem pi_single_event {J : Type*} [Fintype J] {B : J → Type*}
   have hi : K i = U := by simp [K]
   have hEq : {x : ∀ j, B j | x i ∈ U} = Set.univ.pi K := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_univ_pi]
+    simp only [Set.mem_ofPred_eq,Set.mem_univ_pi]
     constructor
     · intro hi j
       by_cases h : j = i
@@ -196,7 +196,7 @@ theorem local_failure_integral {I : Type*} [Fintype I] [DecidableEq I]
         fillCone a i (x (some i)) q = F x q := by
       have he := assignCone_of_mem a hide i q hq
       unfold fillCone F BlockAssembly.flatten
-      simp only [dif_pos he]
+      simp only [dite_eq_left he]
       let left : {j : Option I // assignCone a q = j} := ⟨some i,he⟩
       let right : {j : Option I // assignCone a q = j} := ⟨assignCone a q,rfl⟩
       exact congrArg (fun j : {j : Option I // assignCone a q = j} =>

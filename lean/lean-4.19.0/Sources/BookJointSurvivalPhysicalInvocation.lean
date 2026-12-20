@@ -15,12 +15,12 @@ theorem seenAfter_extends (seen : Finset ℕ) (vs : List PivotVisit) :
 @[simp] theorem seenAfter_cons (seen : Finset ℕ) (v : PivotVisit) (vs : List PivotVisit) :
     seenAfter seen (v::vs) = seenAfter (insert v.third seen) vs := by
   ext x
-  simp [seenAfter,or_left_comm,or_assoc]
+  simp [seenAfter]
 
 @[simp] theorem seenAfter_append (seen : Finset ℕ) (xs ys : List PivotVisit) :
     seenAfter seen (xs++ys) = seenAfter (seenAfter seen xs) ys := by
   ext x
-  simp [seenAfter,or_assoc]
+  simp [seenAfter]
 
 theorem VisitTrace.append {host : Finset Edge} {seen : Finset ℕ} {xs ys : List PivotVisit}
     (hx : VisitTrace host seen xs) (hy : VisitTrace host (seenAfter seen xs) ys) :
@@ -127,7 +127,7 @@ theorem visit_spec {c : C} {o : O} (h : o ∈ P.catalog c) :
   obtain ⟨v,hV,hE⟩ := exists_visit_for_edge hT
   have hEx : ∃ v : PivotVisit, v.face = P.kind o ∧
       (v.pivot false,v.pivot true) ∈ (P.data c).focus := ⟨v,hV,hE ▸ hf⟩
-  rw [visit,dif_pos hEx]
+  rw [visit,dite_eq_left hEx]
   exact Classical.choose_spec hEx
 
 private theorem visit_pivot_seen {c : C} {o : O} {seen : Finset ℕ}
@@ -171,14 +171,14 @@ theorem batch_legal (hHost : ∀ T ∈ os, faceEdges T ⊆ g.toFinset)
       have hC := hr o ho v (insert (visit P c o).third seen) (visit_child_covered P ho hSeen)
       have hF := visit_host P hHost ho
       cases hB : (runChild o v).2
-      · simp only [runBatch,ht,if_true,hB,if_false,Bool.false_eq_true,List.map_cons,List.map_append]
+      · simp only [runBatch,ht,ite_true,hB,ite_false,Bool.false_eq_true,List.map_cons,List.map_append]
         apply VisitTrace.cons hF hP
         apply hC.append
         apply ih hTail
         exact hSeen.mono ((Finset.subset_insert _ _).trans (seenAfter_extends _ _))
-      · simp only [runBatch,ht,if_true,hB,List.map_cons]
+      · simp only [runBatch,ht,ite_true,hB,List.map_cons]
         exact .cons hF hP hC
-    · simp only [runBatch,ht,if_false]
+    · simp only [runBatch,ht,ite_false]
       exact ih hTail seen hSeen
 
 theorem run_legal (hHost : ∀ T ∈ os, faceEdges T ⊆ g.toFinset) (get : O → V)
@@ -205,8 +205,8 @@ theorem runBook_legal (hHost : ∀ T ∈ os, faceEdges T ⊆ g.toFinset) (get : 
   | cons c cs ih =>
     have hFirst := run_legal P hHost get fuel c t seen (hRoots c (by simp))
     cases hRes : (run get P.catalog P.next fuel c t).2
-    · simpa only [runBook,hRes,Bool.false_eq_true,if_false] using hFirst
-    · simp only [runBook,hRes,if_true,List.map_append]
+    · simpa only [runBook,hRes,Bool.false_eq_true,ite_false] using hFirst
+    · simp only [runBook,hRes,ite_true,List.map_append]
       apply hFirst.append
       apply ih
       intro q hq

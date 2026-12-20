@@ -52,7 +52,7 @@ theorem transition_spectral_semigroup {R T I X : Type*} [Fintype R] [Fintype I]
     (hlink : ‖resourceOpEuclidean (C.transition D) -
       resourceOpEuclidean ((incidenceU l r).comp (incidenceV l r))‖ ≤ η)
     (k : ℕ) :
-    ∀ t ∈ Icc 0 S, ‖exp ℝ ((-t) • C.transition D)‖ ≤ spectralBudget R S B η k := by
+    ∀ t ∈ Icc 0 S, ‖exp ((-t) • C.transition D)‖ ≤ spectralBudget R S B η k := by
   have hs : ‖(incidenceU l r).comp (incidenceV l r)‖ ≤ 2 := by
     calc
       _ ≤ ‖incidenceU l r‖ * ‖incidenceV l r‖ := ContinuousLinearMap.opNorm_comp_le _ _
@@ -134,7 +134,7 @@ theorem canonical_private_book_with_good_link
         (rootInput tags (fun tag => {e tag}) (1:ℝ))).run get).2 = true}).toReal
     (1 - ε)^J.card ≤ mass / benchmark D 1 ^ J.card ∧
       mass / benchmark D 1 ^ J.card ≤ (1 + ε)^J.card := by
-  letI : Nonempty (GraphVertex g) := ⟨graphLeft g edgeWitness⟩
+  let : Nonempty (GraphVertex g) := ⟨graphLeft g edgeWitness⟩
   let C := physicalCatalog g os.toFinset hw
   let A := C.toPrivateIncidence (cutCatalog_incidence _ _ _)
   have hS := (normalizedFinalTime_pos hD).le
@@ -143,7 +143,11 @@ theorem canonical_private_book_with_good_link
   apply transition_spectral_semigroup A (graphLeft g) (graphRight g) (graphDegree_pos g)
     hS hD hB hη _ hLink k
   intro i
-  simpa only [A,toPrivateIncidence_card] using hCount i
+
+  have hcard : (A.faces i).card = (C.offers i).card :=
+    toPrivateIncidence_card C (cutCatalog_incidence _ _ _) i
+  rw [hcard]
+  exact hCount i
 
 end JSP960.BookPrivateCavity
 

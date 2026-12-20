@@ -82,7 +82,7 @@ theorem bflNoise_real_scaled_loss (s : LadderState) (hs : LadderGood s)
     have hDim : ((s.last-1:ℕ):ℝ)≤((s.last+1:ℕ):ℝ) := by exact_mod_cast (show s.last-1≤s.last+1 by omega)
     have hX := mul_le_mul_of_nonneg_right hDim (show 0≤3*(A*S) by positivity)
     have hY := mul_le_mul_of_nonneg_left hS' (show 0≤6*((s.last+1:ℕ):ℝ)*A by positivity)
-    rw [show J*(ζ*S')=6*((s.last+1:ℕ):ℝ)*A*S' by unfold J; field_simp; ring]
+    rw [show J*(ζ*S')=6*((s.last+1:ℕ):ℝ)*A*S' by unfold J; field_simp]
     linarith only [hX,hY]
   · have hAvg : (∑ u∈O,X u)/(O.card:ℝ)=d/(ζ*S') := by
       unfold X d rootedExtLossMean
@@ -98,7 +98,7 @@ theorem bflNoise_real_scaled_loss (s : LadderState) (hs : LadderGood s)
       have h2 := mul_le_mul_of_nonneg_left hS'
         (show 0≤36*(s.edges.card:ℝ)/m by positivity)
       refine hMedian.trans ?_
-      rw [show 36*(s.edges.card:ℝ)/(m*ζ)*(ζ*S')=36*(s.edges.card:ℝ)*S'/m by field_simp; ring]
+      rw [show 36*(s.edges.card:ℝ)/(m*ζ)*(ζ*S')=36*(s.edges.card:ℝ)*S'/m by field_simp]
       ring_nf at h1 h2 ⊢
       linarith only [h1,h2]
     refine (mul_le_mul_of_nonneg_left hD (by positivity : 0≤J)).trans_eq ?_

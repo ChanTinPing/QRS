@@ -81,7 +81,7 @@ theorem path_to_actual_entry (c : Call Root g os L) (fuel : Nat) (t : V)
           have hh : ancestryAddresses (nextCall (c,T)) P.path ≠ [] := by
             cases hPth : P.path with
             | nil => exact (P.nonempty hPth).elim
-            | cons x xs => simp [ancestryAddresses,hPth]
+            | cons x xs => simp [ancestryAddresses]
           change ((c,T) :: ancestryAddresses (nextCall (c,T)) P.path).getLast? = some o
           cases hAddr : ancestryAddresses (nextCall (c,T)) P.path with
           | nil => exact (hh hAddr).elim
@@ -89,7 +89,7 @@ theorem path_to_actual_entry (c : Call Root g os L) (fuel : Nat) (t : V)
             have hf := P.final
             rw [hAddr] at hf
             exact hf
-        sublist := ((P.sublist.cons₂ _).trans hsub).trans (List.sublist_append_right _ _)
+        sublist := ((P.sublist.cons_cons _).trans hsub).trans (List.sublist_append_right _ _)
       }
       exact ⟨Q, by change P.path.length + 1 ≤ j + 1; omega⟩
 

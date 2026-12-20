@@ -66,7 +66,7 @@ theorem rootedExtension_normalized_step_mgf {I : Type*} (R : Finset I) (S : I→
   have hh := mul_le_mul_of_nonneg_left hσb hθ
   calc
     θ*σ*b+J*(θ^2/s'^2)*d = θ*(σ*b)+θ^2*J*d/s'^2 := by ring
-    _ ≤ _ := add_le_add_right hh _
+    _ ≤ _ := add_le_add_left hh _
 
 noncomputable def rootedExtCount {I : Type*} (R : Finset I) (S : I→Finset Edge)
     (g : Graph) : ℝ := (liveRootedExtensions R S g).card
@@ -131,7 +131,7 @@ theorem rootedExtension_normalized_hit {I : Type*} (R : Finset I) (S : I→Finse
   apply H'.trans
   apply Real.exp_le_exp.mpr
   dsimp [q]
-  apply add_le_add_left
+  apply add_le_add_right
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hd
     (mul_nonneg (sq_nonneg θ) (hJ _).le)) (sq_nonneg _)
 

@@ -13,6 +13,8 @@ lake env python replay.py
 
 The first command only counts the import closure. The last one compiles it serially into a fresh temporary directory and checks the named declarations for unexpected axioms. To run just the maximum-codegree proof, append `--root BookJointSurvivalUniformDeletionTheorem` to that last command. The full run involves thousands of modules. The script discards its temporary objects on exit.
 
+[Lean 4.37.1 maximum-codegree replay](checks/lean-4.37.1-first-root/README.md): the first base root passed. This does not replace historical receipts for the remaining roots.
+
 ## Whole-graph comparison
 
 The [separate continuation](Continuation/README.md) contains a pinned source selection and replay instructions for the $8/3$ coefficient and both total-variation statements. Its 7,485 project modules include 5,003 files from the base directory. Eight module names have different sources in the two developments. Use the supplied manifest to select the right ones. All 7,485 modules passed strict replay. The [five-theorem audit and separate kernel replay](Continuation/checks/README.md) include the uniform deletion law and the normalization of the graph statistic.

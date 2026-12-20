@@ -149,7 +149,7 @@ theorem eventually_canonical_wheel_bad_hit_rare {a : ℝ} (ha : 0 < a)
     have hw : ¬∀ (u : Fin n) (r : ℕ), r ≤ R →
       ((motifLive (Finset.univ : Finset (WheelEmbedding n r u.1))
           wheelRequired z.graph).card:ℝ) < (1+η)*(D z.index)^(r+3) := fun h => hz (Or.inr h)
-    push_neg at hw
+    push Not at hw
     obtain ⟨u,r,hr,hwr⟩ := hw
     exact ⟨u,r,hr,hz1,hwr⟩
 

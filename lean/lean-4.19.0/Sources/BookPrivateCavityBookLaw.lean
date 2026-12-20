@@ -17,7 +17,7 @@ theorem canonical_private_book_calibrated
     {D r δ B P : ℝ} (hD : 0 < D) (hr0 : 0 < r) (hr : r ≤ 1/4)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hP : 0 ≤ P)
     (hE : ∀ s ∈ Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
+      ‖NormedSpace.exp ((-s) • ((physicalCatalog g os.toFinset hw).toPrivateIncidence
         (cutCatalog_incidence _ _ _)).transition D)‖ ≤ P)
     (hCount : ∀ e, (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D ≤ B)
     (hForce : ∀ e, |1 - (((physicalCatalog g os.toFinset hw).offers e).card : ℝ)/D| ≤ δ)
@@ -49,7 +49,7 @@ theorem canonical_private_book_calibrated
     change |q tag - Q| ≤ _ at hh
     have hcnt : ((C.offers (e tag)).card : ℝ) ≤ B * D :=
       (div_le_iff₀ hD).mp (hCount (e tag))
-    exact hh.trans ((add_le_add_left (mul_le_mul_of_nonneg_right hcnt (by positivity)) _).trans hε)
+    exact hh.trans ((add_le_add_right (mul_le_mul_of_nonneg_right hcnt (by positivity)) _).trans hε)
   have hratio (tag : Root) : 1 - ε ≤ q tag / Q ∧ q tag / Q ≤ 1 + ε := by
     have h := abs_le.mp (hbound tag)
     exact ⟨(le_div_iff₀ hQ).mpr (by nlinarith [h.1]),
@@ -61,9 +61,9 @@ theorem canonical_private_book_calibrated
   rw [← Finset.prod_const (s := J) Q, ← Finset.prod_div_distrib]
   constructor
   · rw [← Finset.prod_const (s := J) (1 - ε)]
-    exact Finset.prod_le_prod (fun _ _ => by linarith) (fun tag _ => (hratio tag).1)
+    exact Finset.prod_le_prod₀ (fun _ _ => by linarith) (fun tag _ => (hratio tag).1)
   · rw [← Finset.prod_const (s := J) (1 + ε)]
-    exact Finset.prod_le_prod (fun _ _ => div_nonneg ENNReal.toReal_nonneg hQ.le)
+    exact Finset.prod_le_prod₀ (fun _ _ => div_nonneg ENNReal.toReal_nonneg hQ.le)
       (fun tag _ => (hratio tag).2)
 
 end JSP960.BookPrivateCavity

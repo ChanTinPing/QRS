@@ -82,7 +82,7 @@ theorem killedWedges_card (T : Finset Offer) (g : Graph) (hg : g.Nodup)
       refine ⟨h, ?_⟩
       by_contra! ha
       exact hn ⟨h.1, ⟨h.2.1, ha⟩, h.2.2⟩
-  rw [hh, Finset.card_sdiff]
+  rw [hh, Finset.card_sdiff_of_subset]
   intro t ht
   simp only [trackingWedges, Finset.mem_filter, eligible_after_remove_iff g hg] at ht ⊢
   exact ⟨ht.1, ht.2.1.1, ht.2.2⟩
@@ -146,9 +146,9 @@ theorem wedge_arms (t : Offer) (e : Edge) (he : e ∈ t.edges) :
   all_goals
     constructor
     · ext v
-      simp [Offer.edges, wedgeArm₁, wedgeArm₂, hab, hac, hbc, Ne.symm hab,
+      simp [Offer.edges, wedgeArm₁, wedgeArm₂, hbc, Ne.symm hab,
         Ne.symm hbc, or_comm, or_left_comm, or_assoc]
-    · simp [wedgeArm₁, wedgeArm₂, hab, hac, hbc, Ne.symm hab, Ne.symm hbc]
+    · simp [wedgeArm₁, wedgeArm₂, hab, hbc, Ne.symm hab, Ne.symm hbc]
 
 /-- Exact total one-step decrement over the actual uniform live proposal
     roster. On a nonempty ordinary roster, divide by its cardinality for the
@@ -193,13 +193,13 @@ theorem ordinary_total_wedge_loss_bounds (T : Finset Offer) (g : Graph)
         (f := fun _ => 2 * L) (g := fun t =>
           ordinaryIncidence (ordinaryChoices T g F) (wedgeArm₁ e t) +
           ordinaryIncidence (ordinaryChoices T g F) (wedgeArm₂ e t))
-        (fun t h => by obtain ⟨⟨_,_⟩, _⟩ := ht t h; dsimp only; omega)
+        (fun t h => by obtain ⟨⟨_,_⟩, _⟩ := ht t h; omega)
     simpa [Finset.sum_const, nsmul_eq_mul] using h
   · have h := Finset.sum_le_sum (s := trackingWedges T g e)
         (f := fun t => ordinaryIncidence (ordinaryChoices T g F) (wedgeArm₁ e t) +
           ordinaryIncidence (ordinaryChoices T g F) (wedgeArm₂ e t))
         (g := fun _ => 2 * U)
-        (fun t h => by obtain ⟨_,⟨_,_⟩⟩ := ht t h; dsimp only; omega)
+        (fun t h => by obtain ⟨_,⟨_,_⟩⟩ := ht t h; omega)
     simpa [Finset.sum_const, nsmul_eq_mul] using h
 
 
@@ -213,7 +213,7 @@ theorem killedWedges_card_le_three (T : Finset Offer) (g : Graph) (F : Finset Ed
   have hw (t : B) : ∃ f ∈ t.val.edges, f ∈ u.edges := (Finset.mem_filter.mp t.property).2
   let arm (t : Offer) : Edge := if ht : t ∈ B then (hw ⟨t,ht⟩).choose else e
   have ha (t : Offer) (ht : t ∈ B) : arm t ∈ t.edges ∧ arm t ∈ u.edges := by
-    simp only [arm, dif_pos ht]
+    simp only [arm, dite_eq_left ht]
     exact (hw ⟨t,ht⟩).choose_spec
   have hcard : B.card ≤ (offerEdges u).card := by
     apply Finset.card_le_card_of_injOn arm
@@ -273,7 +273,7 @@ theorem liveSeedWedges_timeSlice (F : Finset Edge) (T : Finset Offer)
   classical
   unfold liveSeedWedges activeBit activeHazardSet
   by_cases hz : z ≤ s
-  · simp only [hz, if_true, true_and, indicator_apply, Set.mem_setOf_eq]
+  · simp only [hz, ite_true, true_and, indicator_apply, Set.mem_ofPred_eq]
     apply Finset.sum_congr rfl
     intro e _
     rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one, trackingWedges]
@@ -281,14 +281,14 @@ theorem liveSeedWedges_timeSlice (F : Finset Edge) (T : Finset Offer)
     apply congrArg Finset.card
     ext t
     simp [and_left_comm, and_comm, mem_offerEdges]
-  · simp [indicator_apply, hz]
+  · simp [hz]
 
 theorem integrable_liveSeedWedges (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (F : Finset Edge) (T : Finset Offer)
     (g : Graph) (clock : Offer → ℝ) (ordinary : List Offer) (s : ℝ) :
     Integrable (liveSeedWedges F T g clock ordinary s) μ :=
-  integrable_finset_sum _ fun _ _ =>
-    integrable_finset_sum _ fun t _ => integrable_activeBit μ g clock ordinary s t
+  integrable_finsetSum _ fun _ _ =>
+    integrable_finsetSum _ fun t _ => integrable_activeBit μ g clock ordinary s t
 
 /-- A uniform codegree tracking error along the ordinary scan may be
     integrated on the physical clock scale. This is the exact deterministic
@@ -314,7 +314,7 @@ theorem integrated_codegree_tracking (μ : Measure ℝ) [IsProbabilityMeasure μ
       H z ≤ (F.card : ℝ) * (P z + E z) := by
     simp only [H, P, E, liveSeedWedges_timeSlice, Set.indicator_apply, Set.mem_Iic]
     by_cases hz : z ≤ s
-    · simp only [hz, if_true]
+    · simp only [hz, ite_true]
       constructor
       · calc
           _ = ∑ _ ∈ F, (p z - err z) := by rw [Finset.sum_const, nsmul_eq_mul]
@@ -355,10 +355,10 @@ theorem early_model_exposure (N s : ℝ) (hN : 0 ≤ N) (hs : 0 ≤ s) :
   have hlog (x : ℝ) (hx : x ∈ Set.uIcc 0 s) :
       HasDerivAt (fun x => (1/2 : ℝ) * Real.log (g x)) (N / g x) x := by
     have H := ((Real.hasDerivAt_log (hpos x hx).ne').comp x (hg' x)).const_mul (1/2)
-    convert H using 1
-    ring
+    convert H using 1 <;> first | rfl | ring
+  have hgcont : Continuous g := by unfold g; fun_prop
   have hcont : ContinuousOn (fun x => N / g x) (Set.uIcc 0 s) :=
-    continuousOn_const.div (by fun_prop) fun x hx => (hpos x hx).ne'
+    continuousOn_const.div hgcont.continuousOn fun x hx => (hpos x hx).ne'
   have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt hlog hcont.intervalIntegrable
   simpa [g, div_eq_mul_inv, mul_comm] using hh
 
@@ -402,7 +402,7 @@ theorem ordinaryIncidence_deficit (T : Finset Offer) (g : Graph) (F : Finset Edg
     simpa only [Finset.mem_toList] using touches_iff.mp hf
   let arm (t : Offer) : Edge := if ht : t ∈ B \ A then (hw ⟨t,ht⟩).choose else e
   have ha (t : Offer) (ht : t ∈ B \ A) : arm t ∈ t.edges ∧ arm t ∈ F := by
-    simp only [arm, dif_pos ht]
+    simp only [arm, dite_eq_left ht]
     exact (hw ⟨t,ht⟩).choose_spec
   have hcard : (B \ A).card ≤ F.card := by
     apply Finset.card_le_card_of_injOn arm
@@ -412,7 +412,7 @@ theorem ordinaryIncidence_deficit (T : Finset Offer) (g : Graph) (F : Finset Edg
       have heu : e ∈ u.edges := (Finset.mem_filter.mp (Finset.mem_sdiff.mp hu).1).2.2
       have hne : e ≠ arm t := fun h => he (h ▸ (ha t ht).2)
       exact offer_eq_of_two_edges hne het (ha t ht).1 heu (hh.symm ▸ (ha u hu).1)
-  rw [Finset.card_sdiff hAB] at hcard
+  rw [Finset.card_sdiff_of_subset hAB] at hcard
   change A.card ≤ B.card ∧ B.card ≤ A.card + F.card
   exact ⟨Finset.card_le_card hAB, by omega⟩
 
@@ -480,7 +480,7 @@ theorem ordinary_wedge_loss_robust_tracking (T : Finset Offer) (g : Graph)
       ext t
       simp only [good,bad, Finset.mem_filter, Finset.mem_sdiff]
       tauto
-    rw [heq, Finset.card_sdiff (Finset.filter_subset _ _)]
+    rw [heq, Finset.card_sdiff_of_subset (Finset.filter_subset _ _)]
     change B.card - F.card ≤ B.card - bad.card
     omega
   rw [ordinary_total_wedge_loss T g F e he]
@@ -489,7 +489,7 @@ theorem ordinary_wedge_loss_robust_tracking (T : Finset Offer) (g : Graph)
   constructor
   · calc
       _ ≤ good.card * (2 * (L - F.card)) := Nat.mul_le_mul_right _ hgcard
-      _ = ∑ _ ∈ good, 2 * (L - F.card) := by simp [Finset.sum_const, nsmul_eq_mul]
+      _ = ∑ _ ∈ good, 2 * (L - F.card) := by simp [Finset.sum_const]
       _ ≤ ∑ t ∈ good, d t := Finset.sum_le_sum fun t h => by
         obtain ⟨hB, hn⟩ := Finset.mem_filter.mp h
         have h1 := (ordinaryIncidence_deficit T g F (wedgeArm₁ e t) (fun h => hn (Or.inl h))).2
@@ -506,7 +506,7 @@ theorem ordinary_wedge_loss_robust_tracking (T : Finset Offer) (g : Graph)
         have hT := ht t h
         dsimp only [d, A]
         omega
-      _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
+      _ = _ := by simp [Finset.sum_const]
 
 
 /-- Pair codegree does not require the root edge itself to be present.
@@ -550,7 +550,7 @@ theorem allPairKilled_card (T : Finset Offer) (g : Graph) (hg : g.Nodup) (e : Ed
     ext t
     simp only [allPairKilled, allPairWedges, Finset.mem_filter, Finset.mem_sdiff, removed_edge_mem_iff g hg]
     tauto
-  rw [h, Finset.card_sdiff]
+  rw [h, Finset.card_sdiff_of_subset]
   intro t ht
   simp only [allPairWedges, Finset.mem_filter, removed_edge_mem_iff g hg] at ht ⊢
   tauto
@@ -571,13 +571,13 @@ theorem allPair_armIntersection_card (A : Finset Offer) (t : Offer) (e : Edge)
     ext u
     simp only [Finset.mem_inter, Finset.mem_filter]
     by_cases ht : t ∈ A
-    · simp only [ht, if_true, Finset.mem_singleton]
+    · simp only [ht, ite_true, Finset.mem_singleton]
       constructor
       · intro h
         exact offer_eq_of_two_edges hA.2 h.1.2 h.2.2 hf hh
       · rintro rfl
         exact ⟨⟨ht,hf⟩,⟨ht,hh⟩⟩
-    · simp only [ht, if_false, Finset.not_mem_empty, iff_false]
+    · simp only [ht, ite_false, Finset.notMem_empty, iff_false]
       intro h
       exact ht ((offer_eq_of_two_edges hA.2 h.1.2 h.2.2 hf hh) ▸ h.1.1)
   rw [hset]
@@ -705,7 +705,7 @@ theorem ordinary_totalChoices_deficit (T : Finset Offer) (g : Graph) (F : Finset
     exact Finset.mem_biUnion.mpr
       ⟨e, Finset.mem_toList.mp he2, Finset.mem_filter.mpr ⟨hT,hl,he1⟩⟩
   have hdiff := le_trans (Finset.card_le_card hcover) Finset.card_biUnion_le
-  rw [Finset.card_sdiff hsub] at hdiff
+  rw [Finset.card_sdiff_of_subset hsub] at hdiff
   change A.card ≤ B.card ∧ B.card ≤ A.card + ∑ e ∈ F, (trackingWedges T g e).card
   exact ⟨Finset.card_le_card hsub, by omega⟩
 
@@ -758,7 +758,7 @@ theorem allPair_loss_robust_tracking (T : Finset Offer) (g : Graph)
       ext v
       simp only [good,bad, Finset.mem_filter, Finset.mem_sdiff]
       tauto
-    rw [hset, Finset.card_sdiff (Finset.filter_subset _ _)]
+    rw [hset, Finset.card_sdiff_of_subset (Finset.filter_subset _ _)]
     change B.card - F.card ≤ B.card - bad.card
     omega
   rw [allPair_total_loss]
@@ -778,7 +778,7 @@ theorem allPair_loss_robust_tracking (T : Finset Offer) (g : Graph)
   constructor
   · calc
       _ ≤ good.card * (2 * (L - F.card) - 1) := Nat.mul_le_mul_right _ hgood
-      _ = ∑ _ ∈ good, (2 * (L - F.card) - 1) := by simp [Finset.sum_const, nsmul_eq_mul]
+      _ = ∑ _ ∈ good, (2 * (L - F.card) - 1) := by simp [Finset.sum_const]
       _ ≤ ∑ t ∈ good, d t := Finset.sum_le_sum fun t h => by
         obtain ⟨hB, hn⟩ := Finset.mem_filter.mp (show t ∈ B.filter (fun t => ¬(wedgeArm₁ e t ∈ F ∨ wedgeArm₂ e t ∈ F)) from h)
         have h1 := (ordinaryIncidence_deficit T g F (wedgeArm₁ e t) (fun h => hn (Or.inl h))).2
@@ -795,7 +795,7 @@ theorem allPair_loss_robust_tracking (T : Finset Offer) (g : Graph)
         obtain ⟨⟨_,ha⟩,⟨_,hb⟩⟩ := htrack h
         dsimp only [d,A]
         omega
-      _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
+      _ = _ := by simp [Finset.sum_const]
 
 
 /-- Conditional Bennett-type bound for the exact ordinary kernel. The only
@@ -836,8 +836,11 @@ theorem allPair_conditional_mgf (T : Finset Offer) (g : Graph)
   have hs' : (∑ u ∈ A, Real.exp (θ * X u)) / n ≤ 1 + c * d := by
     apply (div_le_iff₀ hn).mpr
     convert hs using 1
-    dsimp [d,n]
-    field_simp [(ne_of_gt hn)]
+    change (1 + c * ((∑ u ∈ A, X u) / n)) * n = n + c * ∑ u ∈ A, X u
+    calc
+      _ = n + (n * n⁻¹) * (c * ∑ u ∈ A, X u) := by ring
+      _ = _ := by rw [mul_inv_cancel₀ (ne_of_gt hn), one_mul]
+
   have hfact :
       (∑ u ∈ A, Real.exp (θ * (X u - d))) / n =
         Real.exp (-θ*d) * ((∑ u ∈ A, Real.exp (θ * X u)) / n) := by

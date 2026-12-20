@@ -87,7 +87,7 @@ theorem bflRole_initial_far_before_exit
     rw [hPL]
     calc
       _ ≤ 8*r*η*S+((v.last+2:ℝ)*W)+W*|κ-q| :=
-        add_le_add_right (add_le_add_right hR _) _
+        add_le_add_left (add_le_add_left hR _) _
       _ = _ := by ring
   · apply le_trans _ (bflRole_same_variable_feedback_favorable
       W V X σ 0 (Nat.cast_nonneg _) HY.1 hSign le_rfl)

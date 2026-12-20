@@ -149,7 +149,7 @@ theorem side_actual_normalized_harmonic_tail {j N : ℕ}
         (hmp _) (hDp _) hE hE1 (hM.trans hM'.symm) (by simpa only [D,hM'] using hG)
       exact ⟨hn,hK,hQ.1,hQ.2,hPin⟩)
   refine hCore.trans (Real.exp_le_exp.mpr ?_)
-  apply add_le_add_left
+  apply add_le_add_right
   have hBudget (i : ℕ) (hi : i∈Finset.range n) :
     θ*bias i+θ^2*J i*mean i/(scale (i+1))^2 ≤ (θ*B₀+θ^2*V₀)/m i := by
     obtain ⟨hB,hV,_⟩ := hStep i (Finset.mem_range.mp hi)
@@ -161,7 +161,7 @@ theorem side_actual_normalized_harmonic_tail {j N : ℕ}
       rw [show 36*(q:ℝ)^2/(m i)^2 = (36*(q:ℝ)^2/m i)/m i by ring]
       unfold B₀
       rw [← add_div]
-      exact div_le_div_of_nonneg_right (add_le_add (add_le_add_left hDb _) hMb) (hmp i).le
+      exact div_le_div_of_nonneg_right (add_le_add (add_le_add_right hDb _) hMb) (hmp i).le
     change J i*mean i/(scale (i+1))^2≤V₀/m i at hV
     have h1 := mul_le_mul_of_nonneg_left hBi hθ
     have h2 := mul_le_mul_of_nonneg_left hV (sq_nonneg θ)

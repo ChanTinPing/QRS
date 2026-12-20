@@ -128,16 +128,16 @@ theorem timedBatch_causal (next : O → C) (c : C) (t : V) (xs : List (O × V))
     · have hmem : next o ∈ (remember next s (.invoke c o)).1 := Set.mem_insert _ _
       have ha := hr (o,v) List.mem_cons_self _ hmem
       cases hb : (rc o v).2
-      · simp only [timedBatch,ht,if_true,hb,Bool.false_eq_true,if_false]
+      · simp only [timedBatch,ht,ite_true,hb,Bool.false_eq_true,ite_false]
         apply Causal.cons (e := Action.invoke c o) hc
         apply ha.append
         apply ih hh
         intro p hp
         exact (memory_extends next (remember next s (.invoke c o)) _).2
           (hRead p (List.mem_cons_of_mem _ hp))
-      · simp only [timedBatch,ht,if_true,hb]
+      · simp only [timedBatch,ht,ite_true,hb]
         exact .cons (e := Action.invoke c o) hc ha
-    · simp only [timedBatch,ht,if_false]
+    · simp only [timedBatch,ht,ite_false]
       exact ih hh s (fun p hp => hRead p (List.mem_cons_of_mem _ hp))
 
 theorem timed_causal (get : O → V) (catalog : C → List O) (next : O → C) (fuel : ℕ)
@@ -163,8 +163,8 @@ theorem timedBook_causal (get : O → V) (catalog : C → List O) (next : O → 
   | cons c cs ih =>
     have hC := timed_causal get catalog next fuel c t s (hc c List.mem_cons_self)
     cases hr : (timed get catalog next fuel c t).2
-    · simpa only [timedBook,hr,Bool.false_eq_true,if_false] using hC
-    · simp only [timedBook,hr,if_true]
+    · simpa only [timedBook,hr,Bool.false_eq_true,ite_false] using hC
+    · simp only [timedBook,hr,ite_true]
       apply hC.append
       apply ih
       intro d hd

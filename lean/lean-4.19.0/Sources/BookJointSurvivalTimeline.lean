@@ -77,7 +77,7 @@ theorem timedBatch_reads (get : O → V) (runChild : O → V → List (Action C 
     by_cases ht : v < t
     · cases hb : ((call o v).run get).2 <;>
         simp [timedBatch,tryChronological,ht,run_bind,h1,h2,hb,Program.run,← hr]
-    · simpa only [timedBatch,tryChronological,ht,if_false] using hr
+    · simpa only [timedBatch,tryChronological,ht,ite_false] using hr
 
 def timed (get : O → V) (catalog : C → List O) (next : O → C) :
     ℕ → C → V → List (Action C O) × Bool

@@ -76,8 +76,8 @@ theorem run_tryChronological_iff
     rcases head with ⟨o, v⟩
     by_cases h : v < threshold
     · cases hc : ((call o v).run get).2 <;>
-        simp [tryChronological, h, run_bind, hc, Program.run, ih, List.forall_mem_cons]
-    · simp [tryChronological, h, ih, List.forall_mem_cons]
+        simp [tryChronological, h, run_bind, hc, Program.run, ih]
+    · simp [tryChronological, h, ih]
 
 def eagerStep (call : O → V → Program O V Bool) (threshold : V)
     (candidates : List O) : Program O V Bool :=
@@ -105,7 +105,7 @@ theorem eagerStep_survives_iff
   simp only [run_tryChronological_iff]
   have hperm := List.mergeSort_perm (candidates.map (fun o => (o, get o)))
     (fun x y => decide (x.2 ≤ y.2))
-  simp only [hperm.mem_iff, List.forall_mem_map, Prod.snd, Prod.fst]
+  simp only [hperm.mem_iff, List.forall_mem_map]
 
 /-- Depth-bounded singleton/paired recursion. Its next candidate list is
 specified by the visited occurrence. Zero fuel has a chosen default;
@@ -176,7 +176,7 @@ theorem book_survives_iff (children : O → List O) (fuel : Nat)
   | cons root roots ih =>
     rcases root with ⟨t, os⟩
     cases h : ((scanner children fuel t os).run get).2 <;>
-      simp [book, run_bind, h, Program.run, ih, List.forall_mem_cons]
+      simp [book, run_bind, h, Program.run, ih]
 
 /-- Genuine eager scans at shared physical types dominate the mass of
 conflict-free ideal positive books. Both executions use this same program.

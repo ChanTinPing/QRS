@@ -55,8 +55,9 @@ theorem bflTypedPinRoster_live_eq (s : LadderState) (y N : ℕ) (rho : ℕ→Fin
   simp only [liveRootedExtensions,bflTypedPinRoster,bflOuterPinnedCopies,Finset.mem_filter]
   have H : bflTypedImage f ed=canonicalEdge (bflVertex s f (bflEdgePairEmbedding s ed).1)
       (bflVertex s f (bflEdgePairEmbedding s ed).2) := by
-    dsimp [bflTypedImage,bflEdgePairEmbedding,bflVertex]
-    rw [if_pos ed.1.isLt,if_pos ed.2.isLt]
+    have hV (i : Fin (s.last+1)) : bflVertex s f i.val = (f i).val := by
+      rw [bflVertex,dite_eq_left i.isLt]
+    exact congrArg₂ canonicalEdge (hV ed.1).symm (hV ed.2).symm
   rw [H]
   tauto
 

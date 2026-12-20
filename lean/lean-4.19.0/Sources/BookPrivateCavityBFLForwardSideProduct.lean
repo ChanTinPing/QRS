@@ -37,7 +37,7 @@ theorem bfl_side_forward_actual_product {j N : ℕ} (F : ForwardSideFan j)
     have hin := hIb i hi
     have htL := (ladderRun_good_count _ _ _ hs hw).2.1
     unfold bflVertex bflRestrict
-    rw [dif_pos (show i<s.last+1 by omega),dif_pos (show i<t.last+1 by omega)]
+    rw [dite_eq_left (show i<s.last+1 by omega),dite_eq_left (show i<t.last+1 by omega)]
     rfl
   have hPred : (fun u : Fin (t.last+1)→Fin N => ∀ i∈I, bflVertex s
       (bflRestrict s t (by rw [(ladderRun_good_count _ _ _ hs hw).2.1]; omega) u) i=(root i).val) =

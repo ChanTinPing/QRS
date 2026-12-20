@@ -113,7 +113,7 @@ theorem old_face_entry_was_already_entered {H : Finset Edge} {S : CleanState}
     by_contra hn
     obtain ⟨e,_,he⟩ := exceptional_has_extra ⟨hOrd,hEnabled⟩ hn
     rw [S.extraEmpty] at he
-    exact Finset.not_mem_empty e he
+    exact Finset.notMem_empty e he
   obtain ⟨z,hz,hR,hV⟩ := hBirth
   let b := B.birth z hR
   have hKind : A.kind o = A.kind b.occ := by
@@ -168,7 +168,7 @@ theorem retained_reads_no_repeat {H : Finset Edge} {S : CleanState}
     by_contra hn
     obtain ⟨e,_,he⟩ := exceptional_has_extra ⟨hSub,hEnabled o ho⟩ hn
     rw [S.extraEmpty] at he
-    exact Finset.not_mem_empty e he
+    exact Finset.notMem_empty e he
   have h1 := birth_owner_avoids_latest A B o z hR hV (hOwn o ho)
   have h2 := birth_owner_avoids_latest A B p z hR (hKind ▸ hV) (hOwn p hp)
   exact (hPiv (birth_pivot_unique hz (A.pivotFace o) (hKind.symm ▸ A.pivotFace p)

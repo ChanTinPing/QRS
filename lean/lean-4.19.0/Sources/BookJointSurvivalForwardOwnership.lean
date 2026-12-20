@@ -73,7 +73,7 @@ theorem forward_assay_same_focus_same_caller
     exact H (T.depth e) e rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro e he c d hC hD heC heD
     rcases hC with hC | ⟨u,o,ho,hu⟩ <;> rcases hD with hD | ⟨v,p,hp,hv⟩
     · exact (show c = root from hC).trans (show d = root from hD).symm

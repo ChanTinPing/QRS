@@ -21,7 +21,7 @@ theorem paid_exponential_le_power (n m : ℕ) (p d eta : ℝ)
       (27:ℝ)^3*(m:ℝ)*((1+eta)^2/2)*Real.log (1+2*d) := by
     unfold jointTime timeBudget
     rw [mul_assoc ((27:ℝ)^3) (n:ℝ) (p^2),← hcal]
-    field_simp; ring
+    field_simp
   rw [hEq]
   have hμ : (27:ℝ)^3*(m:ℝ)*((1+eta)^2/2)*Real.log (1+2*d) ≤
       ((2*27^3*m:ℕ):ℝ)*Real.log (1+2*d) := by
@@ -31,7 +31,7 @@ theorem paid_exponential_le_power (n m : ℕ) (p d eta : ℝ)
     convert hm using 1
     ring
   apply Real.exp_le_exp.mpr at hμ
-  rw [Real.exp_nat_mul,Real.exp_log (by positivity)] at hμ
+  rw [Real.exp_natCast_mul,Real.exp_log (by positivity)] at hμ
   exact hμ
 
 def normalWidthExp (a : ℕ) : ℕ := 2*(2*a+12)+2

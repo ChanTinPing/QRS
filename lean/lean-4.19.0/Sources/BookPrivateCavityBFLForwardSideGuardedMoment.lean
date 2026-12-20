@@ -46,8 +46,13 @@ theorem sideImageTests_sorted_bounded {k N : ℕ} (F : ForwardSideFan k) (root :
   let b := sideAssignment F root f e'.2
   have hA : a.val ≠ b.val := fun h => hNe (hf'.2 hEnd.1 hEnd.2 h)
   change min a.val b.val < max a.val b.val ∧ max a.val b.val < N
-  exact ⟨by rcases lt_or_gt_of_ne hA with h|h <;> simp [min_eq_left,max_eq_right,
-      min_eq_right,max_eq_left,h,h.le],max_lt a.isLt b.isLt⟩
+  refine ⟨?_,max_lt a.isLt b.isLt⟩
+  rcases lt_or_gt_of_ne hA with h|h
+  · rw [min_eq_left h.le,max_eq_right h.le]
+    exact h
+  · rw [min_eq_right h.le,max_eq_left h.le]
+    exact h
+
 
 /-- High moment of the genuinely pinned side extension under the
 actual common seed-spread law. The only probability input is the

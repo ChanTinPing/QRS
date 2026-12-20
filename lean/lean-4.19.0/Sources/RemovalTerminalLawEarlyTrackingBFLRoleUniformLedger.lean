@@ -47,13 +47,13 @@ theorem bflRole_actual_signed_mean_from_local
         (bflStripRate m₀ z.index)*((liveProposals T z.graph).card:ℝ)*
           (bflRootedCopies t ht.1 N a b z.graph:ℝ)-F ed|≤R := by
     dsimp [F]
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact (Classical.choose_spec (hTerm ed he)).1
   have hF₂ (ed) (he : ed∈U) :
       -(1+(1/64:ℝ))*(bflStripRate m₀ z.index)*(bflStripBarrier N M γ m₀ ω t z.index)*
         ((liveProposals T z.graph).card:ℝ)/3≤σ*F ed := by
     dsimp [F]
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact (Classical.choose_spec (hTerm ed he)).2
   have hRate : 0≤bflStripRate m₀ z.index :=
     div_nonneg (by norm_num) (by linarith only [hm])

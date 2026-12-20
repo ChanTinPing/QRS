@@ -14,8 +14,10 @@ theorem tip_square_div_rpow_vanishes {c beta : ℝ} (hc : 0 < c) (hb : 0 < beta)
     Tendsto (fun n : ℕ => (tipCount c n:ℝ)^2/(n:ℝ)^beta) atTop (𝓝 0) := by
   have hh := (isLittleO_log_rpow_rpow_atTop (2:ℝ) hb).tendsto_div_nhds_zero
   have hLog : Tendsto (fun n : ℕ => (Real.log (n:ℝ))^2/(n:ℝ)^beta) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (2:ℝ) = ((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] using
-      hh.comp tendsto_natCast_atTop_atTop
+    have hCast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+    have hComp := hh.comp hCast
+    simp only [Function.comp_def,show (2:ℝ) = ((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] at hComp
+    exact hComp
   have hk := (tipCount_div_log hc).eventually (Iio_mem_nhds (zero_lt_one : (0:ℝ) < 1))
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hLog ?_ ?_
   · exact Filter.Eventually.of_forall (fun n => by positivity)

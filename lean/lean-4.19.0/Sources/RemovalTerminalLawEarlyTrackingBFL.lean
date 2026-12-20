@@ -66,7 +66,7 @@ theorem ladderAppend_good_count (s : LadderState) (v : Option ℕ)
       · change s.last<s.last+1 ∧ s.last+1≤s.last+1
         omega
       · exact ⟨(he _ h).1,(he _ h).2.trans (Nat.le_succ _)⟩
-    · simp [ladderAppend,Finset.card_insert_of_not_mem hnew]
+    · simp [ladderAppend,Finset.card_insert_of_notMem hnew]
   | some x =>
     have hx : x<s.last := hv x (by simp)
     have hno : (x,s.last+1)∉insert (s.last,s.last+1) s.edges := by
@@ -93,7 +93,7 @@ theorem ladderAppend_good_count (s : LadderState) (v : Option ℕ)
       exact hx.trans (Nat.lt_succ_self _)
     · rw [show (ladderAppend s (some x)).edges =
         insert (x,s.last+1) (insert (s.last,s.last+1) s.edges) by rfl,
-        Finset.card_insert_of_not_mem hno,Finset.card_insert_of_not_mem hnew]
+        Finset.card_insert_of_notMem hno,Finset.card_insert_of_notMem hnew]
       rfl
 
 theorem ladderStep_good_count (s t : LadderState) (c : LadderLetter)

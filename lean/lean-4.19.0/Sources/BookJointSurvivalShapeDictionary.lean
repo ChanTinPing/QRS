@@ -31,7 +31,7 @@ theorem dictionary_total_roundtrip {A : Type*} (S : Finset A) {cap : ℕ}
     (hCap : S.card ≤ cap) (positive : 0 < cap) (fallback : A) (x : A) (hx : x ∈ S) :
     dictionaryRead S fallback (dictionaryTotalRef S hCap positive x) = x := by
   classical
-  simpa only [dictionaryTotalRef,dif_pos hx] using dictionary_roundtrip S hCap fallback ⟨x,hx⟩
+  simpa only [dictionaryTotalRef,dite_eq_left hx] using dictionary_roundtrip S hCap fallback ⟨x,hx⟩
 
 def ShapeStreams.birthKeys {R : Type*} (S : ShapeStreams ℕ R) : Finset ℕ :=
   S.newborn.toFinset

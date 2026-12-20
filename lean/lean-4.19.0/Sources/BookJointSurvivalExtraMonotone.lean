@@ -13,7 +13,7 @@ theorem firstIntroductions_append (seen : Finset ℕ) (xs ys : List PivotVisit) 
   | nil => simp [firstIntroductions]
   | cons x xs ih =>
     by_cases h : x.third ∈ seen <;>
-      simp only [List.cons_append,firstIntroductions,seenAfter_cons,h,if_true,if_false,ih]
+      simp only [List.cons_append,firstIntroductions,seenAfter_cons,h,ite_true,ite_false,ih]
 
 theorem VisitTrace.suffix {host : Finset Edge} {seen : Finset ℕ} {xs ys : List PivotVisit}
     (h : VisitTrace host seen (xs++ys)) : VisitTrace host (seenAfter seen xs) ys := by

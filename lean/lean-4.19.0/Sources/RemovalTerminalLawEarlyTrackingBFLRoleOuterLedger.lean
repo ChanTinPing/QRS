@@ -33,7 +33,7 @@ theorem bflOuterRole_pool_nonempty_of_degree {N : ℕ} (a b : Fin N) (g : Graph)
     (hg : g.Nodup) (hMass : degree g a.val+degree g b.val<g.toFinset.card) :
     (bflOuterRoleEdges a b g).Nonempty := by
   by_contra! h
-  have hE := Finset.not_nonempty_iff_eq_empty.mp h
+  have hE := h
   have H := bflOuterRole_edges_excluded_by_degree a b g hg
   rw [hE,Finset.sdiff_empty] at H
   omega

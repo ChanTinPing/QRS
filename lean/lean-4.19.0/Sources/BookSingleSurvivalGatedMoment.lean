@@ -134,7 +134,7 @@ theorem all_anchor_first_lower {W : Type*} (P : OutcomeLaw W)
     intro w _
     have hh := anchoredCount_eq_book_fiber U A u v k he (G w)
     by_cases hg : gate w = true
-    · simp only [hg,if_true,f,gateHit,Bool.true_and,hh]
+    · simp only [hg,ite_true,f,gateHit,Bool.true_and,hh]
     · have hgg : gate w = false := Bool.eq_false_iff.mpr hg
       simp [hgg,f,gateHit,bit]
   calc
@@ -262,7 +262,8 @@ theorem cutoff_pool_card_eq_common_neighbors (U A : Finset ℕ)
       refine ⟨hM.1,hM.2,?_⟩
       intro j hj
       have hh : j = u ∨ j = v := by simpa [he] using hj
-      rcases hh with rfl|rfl <;> exact List.mem_toFinset.mp (hF (by simp [tipSpokes,E,Function.Embedding.subtype]))
+      change edge j x.val ∈ G
+      rcases hh with rfl|rfl <;> exact List.mem_toFinset.mp (hF (by simp [tipSpokes]))
     · rintro ⟨hU,hA,hE⟩
       refine ⟨⟨y,Finset.mem_sdiff.mpr ⟨hU,hA⟩⟩,?_,rfl⟩
       apply Finset.mem_filter.mpr
