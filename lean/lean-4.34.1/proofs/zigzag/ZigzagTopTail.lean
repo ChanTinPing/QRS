@@ -27,7 +27,7 @@ theorem topFactorialCorrection_coarse {x k b j : ℕ} (hx : 0 < x) (hk : 0 < k)
   apply (div_le_iff₀ den).mpr
   refine top.trans ?_
   have eq : (x:ℝ)^(b*j) = exp (((b*j:ℕ):ℝ)*r)*((x:ℝ)*exp (-r))^(b*j) := by
-    rw [mul_pow,←exp_nat_mul, mul_left_comm, ←exp_add]
+    rw [mul_pow,←exp_natCast_mul, mul_left_comm, ←exp_add]
     simp
   rw [eq]
   exact mul_le_mul_of_nonneg_left small (exp_pos _).le

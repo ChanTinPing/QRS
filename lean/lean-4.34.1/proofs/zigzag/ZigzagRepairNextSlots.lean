@@ -23,6 +23,7 @@ structure SlotScale (b m : ℕ) (D : ℝ) : Prop where
 
 variable {x y j m : ℕ} {D : ℝ}
 
+set_option maxRecDepth 4096 in
 theorem slot_window {u b : ℕ → ℕ} {a : ℝ} (h : Peak u b a) :
     ∀ᶠ i in atTop, SlotScale (b i) (b i / 1000) ((u i:ℝ)^((1:ℝ)/40)) := by
   have H := (OrderAt.base h.large).power (1/40)

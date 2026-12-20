@@ -14,6 +14,7 @@ open Residue
 
 variable {u a b : ℕ → ℕ} {δ d v m r : ℝ} {e : ℕ → ℝ}
 
+set_option maxRecDepth 4096 in
 theorem failures_rare (h : Peak u b (1+δ)) (hd : 0 < δ) (hd' : δ < 1)
     (hd₂ : d < 1) (he : OrderAt u e (-δ)) (hr : 0 < r) (hr' : r ≤ 0.001)
     (hm : 0 < m) (hv : m < v) :

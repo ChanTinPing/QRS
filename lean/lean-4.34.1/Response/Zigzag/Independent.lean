@@ -183,7 +183,7 @@ theorem inner (hd : mass N n b (p+1) ≤ exp (-20*L)) :
       rw [← P.slots,exp_add,P.actual]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast h₁) (exp_pos _).le)
   have he := (mul_le_mul ht hz (pow_nonneg (exp_pos _).le _) (by positivity)).trans hd
-  rw [← exp_nat_mul,← exp_add,exp_le_exp] at he
+  rw [← exp_natCast_mul,← exp_add,exp_le_exp] at he
   push_cast at he
   nlinarith [P.high,P.small,P.lg]
 

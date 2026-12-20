@@ -34,7 +34,7 @@ theorem scaledPlacementTerm_le_expected {x b i : ℕ} (hb : 0 < b) (hxb : b < x)
     rw [factor]
     refine (pow_le_pow_left₀ (b:=exp ((b:ℝ)/D)) (by positivity) ?_ i).trans ?_
     · linarith [add_one_le_exp ((b:ℝ)/D)]
-    rw [← exp_nat_mul,← mul_div_assoc]
+    rw [← exp_natCast_mul,← mul_div_assoc]
     have h : ((i:ℝ)*(b:ℝ))/D ≤ 1/2 := by
       apply (div_le_iff₀ d).mpr
       have e := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hib : (i:ℝ) ≤ b) bp.le

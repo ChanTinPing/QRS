@@ -23,7 +23,7 @@ theorem tail_bound (h : Conditions n (c+1) η) (g : Typical G (c+1))
   let t := slotField V (internal P).card
   let ξ := extension n c j
   have pack : Pack U ((internal P ∪ internal P) \ H) c := by
-    rw [union_idempotent]
+    rw [Finset.union_self]
     exact (p.valid h).pack
   have sc : U.card ≤ 2*n := (p.family.trans p.top).trans (by omega)
   have gap : (j:ℝ)-U.card ≤ 2*(n:ℝ)^(0.4:ℝ) + bandCap n (c+1) := by
@@ -34,7 +34,7 @@ theorem tail_bound (h : Conditions n (c+1) η) (g : Typical G (c+1))
     have nn : 0 ≤ bandCap n (c+1) := by unfold bandCap;positivity
     linarith only [t,q,nn,Nat.cast_nonneg (α:=ℝ) (holeLimit n)]
   have e := excess_bound h g p p pack sc gap
-  simp only [union_idempotent] at e
+  simp only [Finset.union_self] at e
   refine (tail_graph g.ok h.fits (p.valid h) (p.add p h) ξ (clipLog Y V P)).trans ?_
   apply (Real.le_log_iff_exp_le h.pos).mp
   have de := deficit_bound h g p

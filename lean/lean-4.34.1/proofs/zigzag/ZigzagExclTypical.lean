@@ -13,6 +13,7 @@ open Residue
 variable {u b : ℕ → ℕ} {a l h v : ℝ} (H : Peak u b a)
 include H
 
+set_option maxRecDepth 4096 in
 theorem sparse_tail_rare (ha : 0 ≤ a) (ha' : a < 1) (hl : 0 ≤ l) (hh : l ≤ h) (hh' : h ≤ 3)
     (hv : v < 0) (hv' : 2*(a-2) < v) (hv'' : a-3 < v) (hu : l*(2/log 2)-1 < v) :
     rare (u := u) fun i => failure (u i) (b i) l h ((u i:ℝ)^v) := by
@@ -69,6 +70,7 @@ theorem sparse_scale_rate (ha : a < 1) : OrderAt u (fun i => scale (u i) (b i)) 
   rw [max_self,show (0:ℝ)+(a-1)+0-a = -1 from by ring] at he
   simpa only [scale,full,max_self] using hh.add he h.large
 
+set_option maxRecDepth 4096 in
 theorem sparse_dirt_rare (ha : 0 ≤ a) (ha' : a < 1) (hv : a-1 < v) :
     rare (u := u) fun i => univ.filter (fun G : Graph (u i) =>
       (u i:ℝ)^v < dirt (seen G (b i))) := by

@@ -39,7 +39,7 @@ theorem corrected (g : Cover.Good n b) (he : expected n (b+1) ≤ expected n b)
   simp only [fair,prod_inv_distrib,prod_pow_eq_pow_sum,← internal_card hp]
   change ((fibre Y).card:ℝ) * exp (z*k-a*(internal P).card + m*a) / 2^F.card ≤
     (fibre Y).card * (exp (z*k-a*(internal P).card) * (2*exp a)^m * ((2:ℝ)^(internal P).card)⁻¹)
-  rw [exp_add _ ((m:ℝ)*a),exp_nat_mul,mul_pow,hs,pow_add]
+  rw [exp_add _ ((m:ℝ)*a),exp_natCast_mul,mul_pow,hs,pow_add]
   exact le_of_eq (by field_simp)
 
 theorem room (hp : P ∈ parts V b k) : V.card ≤ k*b := by
@@ -120,7 +120,7 @@ theorem shift_price (hc : 0 ≤ c) (hb : c*b ≤ r/2) (hs : S.card ≤ b) :
     simpa using pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (by omega : 1 ≤ m)
   have hx : 1 ≤ exp (m*c) := one_le_exp_iff.mpr (by positivity)
   refine le_trans ?_ (mul_le_mul_of_nonneg_left he (by linarith : 0 ≤ (2:ℝ)^m-1))
-  rw [mul_pow,← exp_nat_mul]
+  rw [mul_pow,← exp_natCast_mul]
   change 2^m*exp (m*c)-1 ≤ _
   have hh : 1 ≤ (2^m-1)*exp (m*c) :=
     one_le_mul_of_one_le_of_one_le (by linarith) hx
@@ -139,13 +139,13 @@ theorem shift_factor (hc : 0 ≤ c) (hb : c*b ≤ r/2) (hr : r ≤ 0.001)
         Slots.price V.card 0.001 r a i S := by
       cases i
       · simp only [Slots.price,Bool.false_eq_true,ite_false]
-        rw [mul_comm _ (S.card:ℝ),exp_nat_mul,← mul_pow,← mul_div_assoc,← exp_add,
+        rw [mul_comm _ (S.card:ℝ),exp_natCast_mul,← mul_pow,← mul_div_assoc,← exp_add,
           show r/2+r/2 = r by ring]
       simp only [Slots.price,ite_true]
       have ht : r/2*S.card = (a S:ℝ)*(r/2) + ((S.card-a S:ℕ):ℝ)*(r/2) := by
         rw [Nat.cast_sub (ha S)]
         ring
-      rw [ht,exp_add,exp_nat_mul,exp_nat_mul,mul_mul_mul_comm,← mul_pow,← mul_pow,
+      rw [ht,exp_add,exp_natCast_mul,exp_natCast_mul,mul_mul_mul_comm,← mul_pow,← mul_pow,
         ← mul_div_assoc,← mul_div_assoc,← exp_add,← exp_add]
       apply mul_le_mul _ _ (by positivity) (by positivity)
       all_goals exact pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right (exp_le_exp.mpr (by linarith)) (by positivity)) _

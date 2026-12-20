@@ -67,7 +67,7 @@ theorem Packing.row (s : Packing Y b) (M : I → Menu n) (m : ∀ i, Match Y b (
     have q := Nat.cast_le (α:=ℝ) |>.mpr r
     push_cast at q
     unfold F
-    rw [← exp_nat_mul,exp_le_exp]
+    rw [← exp_natCast_mul,exp_le_exp]
     linarith only [q]
   refine (sum_le_sum point).trans ?_
   rw [sum_const,nsmul_eq_mul]

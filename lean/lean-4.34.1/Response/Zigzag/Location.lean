@@ -35,7 +35,7 @@ theorem insertion (h : Bracket n b K) (hf : fits n b (q+1)) :
   rw [hx,hj] at hs ⊢
   have hv := exp_le_exp.mpr (upper_log h2 (by linarith) (by linarith) hs y)
   rw [exp_sub,exp_sub,exp_sub,exp_add,exp_log (by linarith : 0 < J K q),
-    exp_log (z_pos h2 y),exp_nat_mul (log (X n b q-b)),exp_log (by linarith : 0 < X n b q-b)] at hv
+    exp_log (z_pos h2 y),exp_natCast_mul _ (log (X n b q-b)),exp_log (by linarith : 0 < X n b q-b)] at hv
   rw [← div_le_iff₀ (exp_pos _)]
   apply hv.trans
   have ht : J K q*p b y b*(d b/(X n b q-b)^b) = J K q*exp (b*y)/Tilt.Z b y/(X n b q-b)^b := by
@@ -170,7 +170,7 @@ theorem one_size (h : Bracket n b K) (hn : 4*b^2 ≤ n) (hf : fits n b q) :
   have hw : (2*(n:ℝ)*b)^q * termWeight n b K 0 / q.factorial =
       ((2*(n:ℝ)/b)^q/q.factorial * termWeight n b K 0) * exp (q * log ((b:ℝ)^2)) := by
     have := lt_of_lt_of_le zero_lt_one hb
-    rw [exp_nat_mul,exp_log (by positivity)]
+    rw [exp_natCast_mul,exp_log (by positivity)]
     rw [show 2*(n:ℝ)*b = (2*(n:ℝ)/b)*b^2 by field_simp,mul_pow]
     ring
   rw [hw]

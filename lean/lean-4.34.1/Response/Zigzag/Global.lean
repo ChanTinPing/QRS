@@ -9,7 +9,7 @@ def LocalWindow (u : ℕ → ℕ) (t : ℝ) : Prop :=
     (∃ c : ℕ → ℝ, Tendsto (fun i => prob (u i)
       (fun x => |x - c i| ≤ (u i:ℝ) ^ (zig t + s))) atTop (𝓝 1)) ∧
     (∀ a : ℕ → ℝ, Tendsto (fun i => prob (u i)
-      (Set.Icc (a i) (a i + (u i:ℝ) ^ (zig t - s)))) atTop (𝓝 0))
+      (fun x => x ∈ Set.Icc (a i) (a i + (u i:ℝ) ^ (zig t - s)))) atTop (𝓝 0))
 
 def Phases : Prop :=
   ∀ (u : ℕ → ℕ), Tendsto u atTop atTop → ∀ t ∈ Set.Icc (0:ℝ) 1,
@@ -37,7 +37,7 @@ theorem full_sequence (ht : Tracking) (h : Phases) : Conjecture10 := by
   intro u hu t ha hp he
   have hc := (h u hu t ha hp (s/2) (by positivity)).2 (a ∘ u)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hc
-  · exact Eventually.of_forall fun i => prob_nonneg (n := u i) (Set.Icc (a (u i)) (a (u i) + width (u i) (-s)))
+  · exact Eventually.of_forall fun i => prob_nonneg (n := u i) (fun x => x ∈ Set.Icc (a (u i)) (a (u i) + width (u i) (-s)))
   filter_upwards [slack hu hs he] with i hi
   simp only [Function.comp_apply]
   apply mono (n := u i)

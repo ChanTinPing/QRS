@@ -53,6 +53,7 @@ theorem matching_nn (Y : Finset (Label n (b+1))) (k : ℕ) (e : ℝ)
   · exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => by split <;> positivity
   exact le_rfl
 
+set_option maxRecDepth 4096 in
 theorem fibre_bound (h : Ready n b e w d r z) (hk : k ≤ n)
     (hK : Tilt.Bracket n (b+1) k) (hc : close n b k e w B)
     (hg : excluded n b k e w d r z u G) :

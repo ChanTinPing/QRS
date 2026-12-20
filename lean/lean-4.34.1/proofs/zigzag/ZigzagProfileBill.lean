@@ -11,7 +11,7 @@ variable {n c k x : ℕ} {y D : ℝ} {f : ℕ → ℕ} {P : Finset (Block n)}
 theorem tangent_four (hd : 1.53 ≤ D) :
     5*D - 2.99 ≤ 1.84 * exp (D*log 2 - 0.035) := by
   have ht := add_one_le_exp (D*log 2 - 0.035 - 2*log 2)
-  rw [exp_sub,show exp (2*log 2) = exp (log 2)^2 by rw [← exp_nat_mul]; norm_num,exp_log (by norm_num : (0:ℝ)<2)] at ht
+  rw [exp_sub,show exp (2*log 2) = exp (log 2)^2 by rw [← exp_natCast_mul]; norm_num,exp_log (by norm_num : (0:ℝ)<2)] at ht
   linarith only [ht,log_two_lt_d9,hd,
     mul_le_mul_of_nonneg_left log_two_gt_d9.le (show 0 ≤ D by linarith)]
 
@@ -29,7 +29,7 @@ theorem block_price {i : ℕ} (hi : 0 < i) (hic : i ≤ c)
     linarith only [hs]
   refine (mul_le_mul (Nat.cast_le.mpr hic) (exp_le_exp.mpr h) (exp_pos _).le
     (Nat.cast_nonneg _)).trans_eq ?_
-  rw [exp_sub,exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)]
+  rw [exp_sub,exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)]
   ring
 
 theorem bill_bound (hc : 6000 ≤ c) (hd : 1.53 ≤ avg c y) (hu : avg c y ≤ 2.59)

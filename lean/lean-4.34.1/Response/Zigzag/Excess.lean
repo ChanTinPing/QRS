@@ -89,7 +89,7 @@ theorem selected (hp : Colour G P) (hb : 1 ≤ b) :
       (∀ D ∈ Q, D.card ≤ b) ∧ chosen b P ⊆ chosen b Q := by
   generalize hn : (giants b P).card = a
   induction a using Nat.strong_induction_on generalizing P with
-  | h a ih =>
+  | ind a ih =>
     by_cases h : ∀ D ∈ P, D.card ≤ b
     · exact ⟨P,hp,le_rfl,by omega,h,Subset.refl _⟩
     push Not at h

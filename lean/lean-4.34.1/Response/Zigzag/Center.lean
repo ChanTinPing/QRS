@@ -75,14 +75,15 @@ theorem omit_av [Nonempty A] (i : Fin (k+1)) (f : (Fin k → A) → ℝ) :
 def center (n b : ℕ) (h : ∀ s, 0 ≤ w s) (hp : 0 < w 0) (k : ℕ) :=
   av (model (Fin k) n b h hp).F
 
+set_option maxHeartbeats 800000 in
 theorem gain_av [Nonempty (Label n b)] (h : ∀ s, 0 ≤ w s) (hp : 0 < w 0) (i : Fin (k+1)) :
     av ((model (Fin (k+1)) n b h hp).removal.gain i) =
     center n b h hp (k+1) - center n b h hp k := by
   change av (fun x => (model (Fin (k+1)) n b h hp).F x -
     log ((model (Fin (k+1)) n b h hp).deleted i x)) = _
   simp only [delete_eq, Tensor.sub, center]
-  congr 1
-  exact omit_av i (model (Fin k) n b h hp).F
+  exact congrArg (fun t : ℝ => av (model (Fin (k+1)) n b h hp).F - t)
+    (omit_av i (model (Fin k) n b h hp).F)
 
 end Indexed
 

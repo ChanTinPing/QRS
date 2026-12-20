@@ -32,7 +32,7 @@ private theorem expected_residue {n x c : ℕ} (hn : 0 < n) (hc : c ≤ x) (hcx 
   have log_lo : -(d/(29/10)) ≤ log ρ := by linarith
   have hln : 0 ≤ log (n:ℝ) := log_nonneg (by exact_mod_cast (show 1 ≤ n by omega))
   have power : (n:ℝ)^(-d) ≤ ρ^c := by
-    rw [rpow_def_of_pos np, ← exp_log hρ, ← exp_nat_mul]
+    rw [rpow_def_of_pos np, ← exp_log hρ, ← exp_natCast_mul]
     apply exp_le_exp.mpr
     nlinarith only [mul_le_mul_of_nonneg_left log_lo (Nat.cast_nonneg c),
       mul_le_mul_of_nonneg_right size (div_nonneg hd (by norm_num : (0:ℝ) ≤ 29/10)), hln]

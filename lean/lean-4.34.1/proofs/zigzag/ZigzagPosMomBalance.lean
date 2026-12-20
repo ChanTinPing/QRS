@@ -55,7 +55,7 @@ theorem leading_factor (pv : ∀ D ∈ P, D ⊆ V) (qv : ∀ D ∈ Q, D ⊆ V') 
   unfold leadingInteraction crossKernel localScore localBase
   dsimp only
   rw [hu,reduce pv]
-  have pow (j : ℕ) : (2:ℝ)^j = exp (j*log 2) := by rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ) < 2)]
+  have pow (j : ℕ) : (2:ℝ)^j = exp (j*log 2) := by rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ) < 2)]
   rw [pow (internal P ∩ internal Q).card,← exp_add,← exp_add,← exp_add]
   unfold T β
   congr 1

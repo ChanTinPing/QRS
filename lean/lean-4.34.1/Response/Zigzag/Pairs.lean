@@ -37,7 +37,7 @@ theorem exchange (hn : 0 < n) (hx : 949*n ≤ 1000*V.card) {x y : ℝ} (h : x+0.
 theorem debit_bound (hn : 0 < n) (hx : 949*n ≤ 1000*V.card) (hr : r ≤ 0.001)
     (Y : Finset (Label n b)) (i : Bool) (S : Block n) :
     debit V Y r i S ≤ exp (Cover.rate Y (cheap i) (dear i) S * S.card) / n^S.card := by
-  rw [mul_comm _ (S.card:ℝ),exp_nat_mul,← div_pow]
+  rw [mul_comm _ (S.card:ℝ),exp_natCast_mul,← div_pow]
   unfold debit price Short.score Cover.rate cheap dear
   cases i <;> by_cases he : Short.near Y S <;> simp [he]
   all_goals exact pow_le_pow_left₀ (by positivity) (exchange hn hx (by linarith)) _

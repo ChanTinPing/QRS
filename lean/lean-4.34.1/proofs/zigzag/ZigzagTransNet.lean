@@ -62,7 +62,7 @@ theorem short_graph (ok : G ∉ tiltExceptional n (c+1)) (hn : c+1 ≤ n)
     simp only [drift_mul]
     exact likelihood_upper ok hn (union_subset a.sub d.sub) sm p
   refine (relative_short (fibre_pos _ _) (a.lower ok) (d.lower ok) hh).trans_eq ?_
-  have e (k : ℕ) : (2:ℝ)^k = exp (k*log 2) := by rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ) < 2)]
+  have e (k : ℕ) : (2:ℝ)^k = exp (k*log 2) := by rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ) < 2)]
   rw [e,← exp_add]
   unfold deficit excess
   congr 1

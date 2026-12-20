@@ -37,6 +37,7 @@ theorem marked_absence {I : Type} [Fintype I] (m : MarkedTerm n I) (E : I → ER
 def ambient (h : V.card = x) (b k f : ℕ) (P : Finset (Block x)) (G : Graph n) :=
   integratedHighWeight (b:=b) (k:=k) P (rawTilt x f) (project h G)
 
+set_option maxHeartbeats 800000 in
 theorem ambient_absence (h : V.card = x) {P : Finset (Block x)} (p : Shape P b k)
     (pf : (internal P).card = f) (hb : 2 ≤ b) (hx : b ≤ x) (small : zcap x b k ≤ 1/2)
     (S : ER.Edges n) (legal : S ⊆ ER.pairs n) :
@@ -49,7 +50,7 @@ theorem ambient_absence (h : V.card = x) {P : Finset (Block x)} (p : Shape P b k
   let W (a : Fin x → Bool) := highMarkedTerm (b:=b) k P T (dup a) true
   let C := exp (η*S.card)/(2:ℝ)^(S \ (internal P).map (edge h)).card
   have cap := rawTilt_bound (hb.trans hx) p pf
-  have n : 0 ≤ η := by
+  have hnη : 0 ≤ η := by
     have z := zcap_nn x b k
     unfold η edgeCap fBound expected
     positivity
@@ -57,10 +58,15 @@ theorem ambient_absence (h : V.card = x) {P : Finset (Block x)} (p : Shape P b k
       (∑ G, (W a).weight sets (project h G)*Zigzag.miss S G) ≤
         C*∑ G, (W a).weight sets (project h G) := by
     simp_rw [← lift_weight]
-    have d := (penalties hb small (dup a) true).2
-    exact marked_absence _ _ n (liftField_bound h (W a).field n
-      (fun _ he => field_bound hb hx (dup a) true cap he))
-      (fun i => (mul_nonneg (by norm_num) (tilt_nn ..)).trans (d i)) S legal
+    have fieldLocal : ∀ e ∈ ER.pairs x, |(W a).field e| ≤ η := by
+      intro e he
+      exact field_bound (k:=k) (T:=T) (Θ:=fBound x b) hb hx (dup a) true cap he
+    have fieldLifted : ∀ e ∈ ER.pairs n, |(liftMark h (W a)).field e| ≤ η :=
+      liftField_bound h (W a).field hnη fieldLocal
+    have tagNonneg (i : Label x b) : 0 ≤ (liftMark h (W a)).tag i := by
+      have d := (penalties hb small (dup a) true).2 i
+      exact (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3/4) (tilt_nn x k b)).trans d
+    exact marked_absence (liftMark h (W a)) (liftSets h) hnη fieldLifted tagNonneg S legal
   have br : 0 < (4:ℝ)*b := by
     have q : 0 < b := by omega
     positivity

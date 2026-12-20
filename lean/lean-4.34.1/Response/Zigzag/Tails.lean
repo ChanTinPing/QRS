@@ -57,6 +57,7 @@ theorem subtotal_rate {k : ℕ} (hk : k ≤ 3) (hl : 0 ≤ l) :
     ((hh.mul (prem_rate H)).mul (bill_rate H hk (by decide : 1 ≤ 2) hl))
   simpa [subtotal] using he
 
+set_option maxRecDepth 4096 in
 theorem tail_rare (ha : 1 ≤ a) (ha' : a ≤ 4/3) (hl : 0 ≤ l) (hh : l ≤ h) (hh' : h ≤ 3)
     (hv : v < 0) (hv' : 2*(a-2) < v) (hv'' : a-3 < v) (hu : l*(2/log 2)-1 < v) :
     rare (u := u) fun i => failure (u i) (b i) l h ((u i:ℝ)^v) := by

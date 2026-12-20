@@ -40,7 +40,7 @@ theorem square_integral (hb : 0 < b) (pf : (internal P).card = f)
       vertexMarkProductMass (4*b) a*(exp L*exp (pairExponent b k P P T a+1)) := by
     have e : pairExponent b k P P T a+1 = B+highMarkedExponent (topBlocks P b) k b a := by
       unfold pairExponent B pairBase
-      simp only [union_idempotent,pf]
+      simp only [Finset.union_self,pf]
       ring
     rw [e,exp_add B]
     ring

@@ -51,7 +51,7 @@ theorem packing_bound (hn : 0 < n) (hb : 0 < b) (hbn : b ≤ n) {s : ℕ} (hs : 
   apply le_of_mul_le_mul_left _ hf
   apply (first_moment hn hb s).trans
   nth_rw 1 [← exp_log he]
-  rw [← exp_nat_mul,← exp_add,← exp_log hf,← exp_add]
+  rw [← exp_natCast_mul,← exp_add,← exp_log hf,← exp_add]
   apply exp_le_exp.mpr
   unfold packingCost slope
   simp only [div_eq_mul_inv,mul_inv_rev]

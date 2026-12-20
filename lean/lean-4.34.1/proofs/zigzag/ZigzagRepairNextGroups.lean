@@ -53,7 +53,7 @@ theorem group_bound (hd : (2:ℝ)^10 ≤ D) (hn : (n:ℝ) = D^40)
         unfold f; positivity [charged_nn b hD j])).trans
       (charged_slots hd hn dyad bs room hu (mem_Ico.mp hj).1)
   rw [sum_const,nsmul_eq_mul,Nat.card_Ico,mul_one_div,div_le_one dp]
-  have le : b ≤ b^2 := by nlinarith
+  have le : b ≤ b^2 := Nat.le_self_pow (by decide : (2 : ℕ) ≠ 0) b
   exact le_trans (by exact_mod_cast ((Nat.sub_le u 2).trans hu).trans le :
     ((u-2:ℕ):ℝ) ≤ (b:ℝ)^2) bs
 

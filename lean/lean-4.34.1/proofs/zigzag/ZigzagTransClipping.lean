@@ -20,6 +20,7 @@ variable {c : ℕ} {Z : Finset (Label n (c+1))}
 open Filter
 
 set_option maxHeartbeats 800000 in
+set_option maxRecDepth 4096 in
 theorem clipping_window {u a : ℕ → ℕ} (h : Peak u a (4/3)) :
     ∀ᶠ i in atTop, Clipping (u i) (a i) := by
   have x := OrderAt.base h.large

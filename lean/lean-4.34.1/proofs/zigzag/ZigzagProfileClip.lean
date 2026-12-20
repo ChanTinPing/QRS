@@ -25,7 +25,7 @@ theorem screen_first
   have hs := cutoffMean_loss (patchDensity P V b θ t) (patchDensity_nonneg P V b θ t) A
   have hz : exp A = exp H * 2^(internal P).card := by
     unfold A
-    rw [h.edges,exp_add,exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)]
+    rw [h.edges,exp_add,exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)]
   rw [patchDensity_mean,hz] at hs
   have hh : finiteMean (fun X => (patchDensity P V b θ t X)^2) ≤
       exp (leadingInteraction P P V V b t (f/(ER.pairs x).card) + 1) := by

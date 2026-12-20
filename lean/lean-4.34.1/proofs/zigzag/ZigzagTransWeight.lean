@@ -38,7 +38,7 @@ theorem exp_mass (x L : ℕ) :
     _ ≤ exp (-(L:ℝ)*p^2)*exp (L*p) :=
       mul_le_mul_of_nonneg_right (by linarith only [add_one_le_exp (-(L:ℝ)*p^2)]) (exp_pos _).le
     _ ≤ exp (L*log (1+p)) := by rw [← exp_add]; exact exp_le_exp.mpr (by linarith)
-    _ = _ := by rw [exp_nat_mul,exp_log hp]
+    _ = _ := by rw [exp_natCast_mul,exp_log hp]
 
 theorem actual_completion (hp : P ∈ parts V b k) (hv : H ⊆ inside V) (hd : Degree H d)
     (dn : 0 ≤ d) (hr : 2*R < V.card) (hm : 0 < M)

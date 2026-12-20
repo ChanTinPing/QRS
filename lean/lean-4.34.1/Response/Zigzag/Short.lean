@@ -213,7 +213,7 @@ theorem upper (hn : 0 < n) (hb : 20 < b) (hbn : b ≤ n) {s : ℕ} (hs : 1 ≤ s
   refine le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity)
     (mul_le_mul_of_nonneg_left hh he.le) s) (exp_pos _).le) ?_
   nth_rw 1 [← exp_log (by positivity : 0 < expected n b * (b:ℝ)^20)]
-  rw [← exp_nat_mul,← exp_add,← exp_log hf,← exp_add]
+  rw [← exp_natCast_mul,← exp_add,← exp_log hf,← exp_add]
   apply exp_le_exp.mpr
   unfold packingCost rate
   simp only [div_eq_mul_inv,mul_inv_rev]

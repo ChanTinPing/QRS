@@ -60,7 +60,7 @@ theorem median_bound (hn : 0 < n) (ha : 50 ≤ a) (hs : Mixed.steep n a)
   linarith [complement n (fun x => |x-M| ≤ t)]
 
 theorem anti_bound (hn : 0 < n) (ha : 50 ≤ a) (hs : 4*a ≤ n) :
-    prob n (Set.Icc y (y+w)) ≤ fraction (outside n a b e z r) +
+    prob n (fun x => x ∈ Set.Icc y (y+w)) ≤ fraction (outside n a b e z r) +
       fraction (hits (score (n := n) a b e z (trim n a y)) univ
         (-(r+w*Tilt.slope n a)) (2*(r+w*Tilt.slope n a))) := by
   refine le_trans ?_ (union_bound (Subset.refl _))
@@ -135,7 +135,7 @@ variable {u a b : ℕ → ℕ} {p q : ℝ} {e z r M : ℕ → ℝ}
 
 theorem lower_side (ha : Peak u a p) (hb : Peak u b (1+p)) (hp : 0 < p) (hp' : p < 1)
     (h : Accuracy u a b p e z r) {s : ℝ} (hs : 0 < s) (y : ℕ → ℝ) :
-    Tendsto (fun i => prob (u i) (Set.Icc (y i) (y i+(u i:ℝ)^(zig p-s)))) atTop (𝓝 0) := by
+    Tendsto (fun i => prob (u i) (fun x => x ∈ Set.Icc (y i) (y i+(u i:ℝ)^(zig p-s)))) atTop (𝓝 0) := by
   let w i := (u i:ℝ)^(zig p-s)
   let t i := r i+w i*Tilt.slope (u i) (a i)
   have hw := (OrderAt.base ha.large).power (zig p-s)

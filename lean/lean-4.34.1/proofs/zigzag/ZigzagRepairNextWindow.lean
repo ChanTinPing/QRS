@@ -24,6 +24,7 @@ theorem charge_rate {u : ℕ → ℕ} (hu : Tendsto u atTop atTop) :
     OrderAt u (fun i => charge (u i)) (1/40) := by
   simpa only [charge,mul_one] using (OrderAt.base hu).power (1/40)
 
+set_option maxRecDepth 4096 in
 theorem geometry_window {u b g : ℕ → ℕ} {a : ℝ} (h : Peak u b a) (ha : a < 3)
     (hg : Tendsto (fun i => (g i:ℝ)/b i) atTop (𝓝 0)) :
     ∀ᶠ i in atTop, Geometry (u i) (b i) (g i) (b i/1000) (charge (u i)) := by

@@ -59,7 +59,7 @@ private theorem freeRatio_expansion (S : ER.Edges n) (θ : EdgeField n) {η : �
     rw [sum_const,nsmul_eq_mul]
     by_cases empty : S = ∅
     · simp [empty]
-    · have p : (1:ℝ) ≤ S.card := by exact_mod_cast card_pos.mpr (nonempty_iff_ne_empty.mpr empty)
+    · have p : (1:ℝ) ≤ S.card := by exact_mod_cast card_pos.mpr (Finset.ne_empty_iff_nonempty.mp empty)
       nlinarith only [mul_nonneg (sq_nonneg η) (mul_nonneg (show (0:ℝ) ≤ S.card by positivity) (sub_nonneg.mpr p))]
   have proxy : |log r| ≤ 3*η*S.card := by
     rw [id,sub_eq_add_neg]

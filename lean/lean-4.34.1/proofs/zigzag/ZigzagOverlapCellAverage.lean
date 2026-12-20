@@ -22,7 +22,7 @@ theorem slotFactorial_small_occupancy {x z K : ℕ} (hx : 0 < x) (hK : 2*K ≤ x
   rw [← fac,div_mul_cancel_left₀ (by positivity)]
   calc
     _ ≤ (((x:ℝ)*exp (-r))^z)⁻¹ := inv_anti₀ (by positivity) den
-    _ = exp (z*r)*((x:ℝ)⁻¹)^z := by rw [mul_pow,← exp_nat_mul,mul_inv,← exp_neg]; ring_nf
+    _ = exp (z*r)*((x:ℝ)⁻¹)^z := by rw [mul_pow,← exp_natCast_mul,mul_inv,← exp_neg]; ring_nf
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       apply exp_le_exp.mpr

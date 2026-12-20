@@ -21,7 +21,7 @@ theorem diagonal_mass {x b k : ℕ} (P : Finset (Block x)) (hb : 0 < b) (hk : 0 
   have rp : 0 < highPairMarkRatio P k b := div_pos mp (pow_pos p _)
   have a : (1-β)^k ≤ exp (-S) := by
     have z : S = β*k := by unfold β topTilt S;rw [div_mul_cancel₀ _ (by exact_mod_cast hk.ne')]
-    rw [z,show -(β*k) = (k:ℝ)*(-β) by ring,exp_nat_mul]
+    rw [z,show -(β*k) = (k:ℝ)*(-β) by ring,exp_natCast_mul]
     exact pow_le_pow_left₀ p.le (by linarith only [Real.add_one_le_exp (-β)]) _
   have r := (log_le_iff_le_exp rp).mp h
   unfold highPairMarkRatio at r
@@ -47,10 +47,10 @@ theorem diagonal_window {x b k : ℕ → ℕ} {δ : ℝ}
   have hb : 0 < b i := by omega
   have ky : 0 < k i := by exact_mod_cast kp
   have size : ∀ U ∈ A ∪ A, U.card = b i := by
-    rw [union_idempotent]
+    rw [Finset.union_self]
     exact fun _ hu => (mem_filter.mp hu).2
   have e := (le_abs_self _).trans (q A A t.topDis t.topDis t.top t.top ky size)
-  rw [union_idempotent] at e
+  rw [Finset.union_self] at e
   have c := highMark_coarse_algebra geo.1 ky hb A A t.topDis t.top size
   apply diagonal_mass _ hb ky small
   linarith only [e,c]

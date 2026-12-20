@@ -32,7 +32,7 @@ theorem monomial {t : EdgeField n} {r : ℝ} (nn : ∀ e, 0 ≤ t e) (lim : ∀ 
       _ ≤ exp (E.card * (-r)) / (2:ℝ)^E.card := by
         apply div_le_div_of_nonneg_right _ (by positivity)
         linarith only [add_one_le_exp (E.card * (-r))]
-      _ = ∏ _e ∈ E, exp (-r)/2 := by rw [prod_const,div_pow,Real.exp_nat_mul]
+      _ = ∏ _e ∈ E, exp (-r)/2 := by rw [prod_const,div_pow,Real.exp_natCast_mul]
       _ ≤ _ := prod_le_prod₀ (fun _ _ => by positivity) fun e _ => by
         have h := exp_le_exp.mpr (neg_le_neg (lim e))
         exact (div_le_div_of_nonneg_right h (by norm_num : (0:ℝ) ≤ 2)).trans

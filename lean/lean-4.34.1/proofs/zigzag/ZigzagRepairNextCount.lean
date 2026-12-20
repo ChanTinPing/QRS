@@ -27,7 +27,7 @@ theorem block_count (P : Finset (Block n)) (pd : (P : Set (Block n)).PairwiseDis
     calc
       _ = ∑ _ ∈ P.erase ∅, 1 := by simp
       _ ≤ ∑ A ∈ P.erase ∅, A.card := sum_le_sum fun A ha =>
-        card_pos.mpr (nonempty_iff_ne_empty.mpr (mem_erase.mp ha).1)
+        card_pos.mpr (Finset.ne_empty_iff_nonempty.mp (mem_erase.mp ha).1)
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg (erase_subset _ _) (fun _ _ _ => Nat.zero_le _)
   have era : P.card ≤ (P.erase ∅).card + 1 := by
     by_cases h : ∅ ∈ P

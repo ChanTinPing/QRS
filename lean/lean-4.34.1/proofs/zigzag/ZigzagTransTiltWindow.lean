@@ -19,6 +19,7 @@ def tiltExceptional (n b : ℕ) := univ.filter (fun G : Graph n =>
     |log (avoid (seen G b) ∅ t)-log (avoid (seen G b) ∅ (fun _ => 0))-
       (∑ e ∈ ER.pairs n, t e)*Uniform.intensity n b/2|)
 
+set_option maxRecDepth 4096 in
 theorem rare_tilt {u a : ℕ → ℕ} (h : Peak u a (4/3)) :
     rare (u := u) fun i => tiltExceptional (u i) (a i) := by
   have hn := OrderAt.base h.large

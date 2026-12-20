@@ -117,7 +117,7 @@ theorem sandwich (h : narrow n b K) (hn : 8*b ≤ n) (hm : 20*m*(b+1) ≤ n)
         (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ha) (fee_nn _ _))) (valid _ _)
     apply (sum_le_sum hh).trans_eq
     rw [sum_const,nsmul_eq_mul,card_powerset,he,Nat.cast_pow,Nat.cast_ofNat,
-      mul_add,exp_add,exp_nat_mul (log 2),exp_log (by norm_num : (0:ℝ)<2)]
+      mul_add,exp_add,exp_natCast_mul _ (log 2),exp_log (by norm_num : (0:ℝ)<2)]
     ring
   have hx := log_le_log ((mix_pack G).positive _) hu
   rw [log_mul hp.ne' (exp_pos _).ne',log_exp] at hx

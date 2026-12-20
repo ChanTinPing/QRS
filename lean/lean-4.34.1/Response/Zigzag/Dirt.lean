@@ -386,6 +386,7 @@ namespace Hazard
 open Residue
 variable {n b : ℕ}
 
+set_option maxRecDepth 4096 in
 theorem dirt_total (g : Cover.Good n b) (he : expected n (b+1) ≤ expected n b)
     (hs : scale n b ≤ 1/2) :
     ∑ G ∈ (Cover.bad n b)ᶜ, dirt (seen G b) ≤
@@ -440,6 +441,7 @@ theorem scale_rate (ha : 1 ≤ a) : OrderAt u (fun i => scale (u i) (b i)) (a-2)
   rw [max_self,show (0:ℝ)+(a-1)+0-a = -1 from by ring] at he
   simpa only [scale,full,max_eq_left (by linarith : a-2 ≥ -1)] using hh.add he h.large
 
+set_option maxRecDepth 4096 in
 theorem dirt_rare (ha : 1 ≤ a) (ha' : a ≤ 4/3) (hv : 2*a-2 < v) :
     rare (u := u) fun i => univ.filter (fun G : Graph (u i) =>
       (u i:ℝ)^v < dirt (seen G (b i))) := by

@@ -63,7 +63,7 @@ theorem budget_le (hb : 2 ≤ b) (hn : b ≤ n) (sub : F ⊆ ER.pairs n) (Y : Fi
 theorem active_union (Y : Finset (Label n b)) (E F : ER.Edges n) :
     activatedDirt Y (E ∪ F) ≤ activatedDirt Y E + activatedDirt Y F := by
   have eq : activeList Y (E ∪ F) = activeList Y E ∪ activeList Y F := by
-    ext; simp [activeList,disjoint_union_right]; tauto
+    ext; simp [activeList]; tauto
   rw [activatedDirt,eq]
   exact union_sum _ _ _ (dirty_nn _)
 

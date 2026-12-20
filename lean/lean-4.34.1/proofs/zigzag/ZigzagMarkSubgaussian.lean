@@ -80,7 +80,7 @@ theorem markProduct_exp_le (μ f : V → Ω → ℝ) (nn : ∀ v a, 0 ≤ μ v a
   refine (prod_le_prod₀ (g:=fun _ => exp (A^2*t^2/2))
     (fun v _ => sum_nonneg fun a _ => mul_nonneg (nn v a) (exp_pos _).le)
     (fun v _ => markMean_exp_le (μ v) (f v) (nn v) (total v) (centered v) an (bound v) t)).trans_eq ?_
-  rw [prod_const,← exp_nat_mul,card_univ]
+  rw [prod_const,← exp_natCast_mul,card_univ]
   congr 1
   ring
 

@@ -11,6 +11,28 @@ variable {Ω V : Type*} [Fintype Ω] [Fintype V]
 def offDiagonalMark (f g : V → Ω → ℝ) (bits : V → Ω) : ℝ :=
   (∑ v, f v (bits v))*(∑ v, g v (bits v)) - ∑ v, f v (bits v)*g v (bits v)
 
+set_option maxHeartbeats 600000 in
+private theorem tiltedMark_exp_midpoint (x y ρ : ℝ) :
+    exp (ρ*(x^2+y^2)) ≤ (exp (2*ρ*x^2)+exp (2*ρ*y^2))/2 := by
+  let u := 2*ρ*x^2
+  let v := 2*ρ*y^2
+  have h := convexOn_exp.2 (Set.mem_univ u) (Set.mem_univ v)
+    (show (0:ℝ) ≤ 1/2 by norm_num) (show (0:ℝ) ≤ 1/2 by norm_num) (show (1/2:ℝ)+1/2=1 by norm_num)
+  have h' : exp ((1/2:ℝ)*u+(1/2:ℝ)*v) ≤ (1/2:ℝ)*exp u+(1/2:ℝ)*exp v := h
+  have eq₁ : (1/2:ℝ)*u+(1/2:ℝ)*v = ρ*(x^2+y^2) := by
+    unfold u v
+    ring
+  have eq₂ (a b : ℝ) : (1/2:ℝ)*a+(1/2:ℝ)*b = (a+b)/2 := by ring
+  rw [eq₁, eq₂] at h'
+  exact h'
+
+private theorem tiltedMark_abs_sub_bound (a b x y z : ℝ)
+    (ha : |a| ≤ y + z) (hb : |b| ≤ x) : |a - b| ≤ (x + z) + y :=
+  (show |a - b| ≤ |a| + |b| by
+    simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le a 0 b).trans
+      ((add_le_add ha hb).trans_eq (by ring))
+
+set_option maxHeartbeats 1000000 in
 theorem tiltedMark_offDiagonal_le (μ L f g : V → Ω → ℝ) (nn : ∀ v a, 0 ≤ μ v a)
     (total : ∀ v, ∑ a, μ v a = 1)
     (hf : ∀ v, markMean (μ v) (f v) = 0) (hg : ∀ v, markMean (μ v) (g v) = 0)
@@ -91,16 +113,10 @@ theorem tiltedMark_offDiagonal_le (μ L f g : V → Ω → ℝ) (nn : ∀ v a, 0
       change (∑ v, f v (a v))^2 ≤ 2*(A^2+d^2) at ef
       change (∑ v, g v (a v))^2 ≤ 2*(C^2+d^2) at eg
       nlinarith only [ef,eg,sq_nonneg (|∑ v, f v (a v)|-|∑ v, g v (a v)|),sq_abs (∑ v, f v (a v)),sq_abs (∑ v, g v (a v))]
-    have h : |offDiagonalMark f g a| ≤ (x*r^2+2*d^2)+(A^2+C^2) := by
-      unfold offDiagonalMark
-      refine (abs_sub_le _ 0 _).trans ?_
-      rw [sub_zero,zero_sub,abs_neg]
-      linarith only [ab,diag]
-    have midpoint : exp (ρ*(A^2+C^2)) ≤ (exp (2*ρ*A^2)+exp (2*ρ*C^2))/2 := by
-      have e := convexOn_exp.2 (Set.mem_univ (2*ρ*A^2)) (Set.mem_univ (2*ρ*C^2))
-        (show (0:ℝ) ≤ 1/2 by norm_num) (show (0:ℝ) ≤ 1/2 by norm_num) (show (1/2:ℝ)+1/2=1 by norm_num)
-      change exp ((1/2:ℝ)*(2*ρ*A^2)+(1/2:ℝ)*(2*ρ*C^2)) ≤ _ at e
-      convert e using 1 <;> ring
+    have hab : |(∑ v, f v (a v))*(∑ v, g v (a v))| ≤ (A^2+C^2)+2*d^2 := ab
+    have h : |offDiagonalMark f g a| ≤ (x*r^2+2*d^2)+(A^2+C^2) :=
+      tiltedMark_abs_sub_bound _ _ _ _ _ hab diag
+    have midpoint := tiltedMark_exp_midpoint A C ρ
     refine (exp_le_exp.mpr (mul_le_mul_of_nonneg_left h ρn)).trans ?_
     rw [mul_add,exp_add]
     exact mul_le_mul_of_nonneg_left midpoint (exp_pos _).le

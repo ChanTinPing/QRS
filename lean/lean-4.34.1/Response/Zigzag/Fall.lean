@@ -32,7 +32,7 @@ theorem choose_drop {n : ℕ} (hn : 0 < n) (r b : ℕ) (hb : 0 < b) :
       exact hh
     apply h1.trans
     apply mul_le_mul_of_nonneg_left _ (by positivity)
-    rw [show -((r:ℝ)*b/n) = b * (-((r:ℝ)/n)) by ring,exp_nat_mul]
+    rw [show -((r:ℝ)*b/n) = b * (-((r:ℝ)/n)) by ring,exp_natCast_mul]
     apply pow_le_pow_left₀ (div_nonneg (sub_nonneg.mpr (by exact_mod_cast he)) (by positivity))
     rw [sub_div,div_self (by positivity)]
     linarith [add_one_le_exp (-((r:ℝ)/n))]

@@ -72,7 +72,7 @@ theorem layout_single (hb : 2 ≤ b) (hx : b ≤ x) (small : zcap x b k ≤ 1/2)
     Layout false m.forced m.field m.tag (2*zcap x b k) (fcap x b k Θ) := by
   intro m
   have f := twoPlacements_forcing_bounds p.dis p.dis p.cap p.cap
-  rw [union_idempotent] at f
+  rw [Finset.union_self] at f
   obtain ⟨e,d⟩ := penalties hb small a s
   refine ⟨f.1,f.2.1,f.2.2,fun _ => ⟨P,p.dis,p.cap,rfl⟩,?_,?_,?_⟩
   · intro j hj
@@ -85,7 +85,7 @@ theorem layout_single (hb : 2 ≤ b) (hx : b ≤ x) (small : zcap x b k ≤ 1/2)
     rw [e]
     linarith only [(probs_bounds (k:=k) hb a s i).2,zcap_nn x b k]
   · have r := force_pair hb p p
-    rw [union_idempotent,union_idempotent,p.top] at r
+    rw [Finset.union_self,Finset.union_self,p.top] at r
     change |fairIntensity (probTag (highLabelPenalty b (topTilt x k b) a s)) -
       forceCount b (internal P) - (0:ℝ)| ≤ _
     rw [e,r,sub_zero]

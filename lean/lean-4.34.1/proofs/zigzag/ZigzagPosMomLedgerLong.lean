@@ -47,7 +47,7 @@ theorem long_bound (h : Conditions n (c+1) η) (g : Typical G (c+1))
       deficit_bound h g q
     have m := mixed_cap Y F F (q.valid h).small (q.valid h).small
     have eq := cross_identity Y F F t t
-    rw [union_idempotent,common_eq,inter_self] at eq
+    rw [Finset.union_self,common_eq,inter_self] at eq
     have cx : extension n c j ≤ (n:ℝ)*n*unitCap (c+1) := by
       rw [extension,unit_eq]
       apply mul_le_mul_of_nonneg_right _ (by unfold starUnit;positivity)
@@ -65,7 +65,7 @@ theorem long_bound (h : Conditions n (c+1) η) (g : Typical G (c+1))
   refine (relative_long (L:=L) (E:=E) (fibre_pos G (c+1)) ((q.valid h).lower g.ok)).trans ?_
   rw [div_le_iff₀ (by positivity)]
   refine (exp_le_exp.mpr head).trans_eq ?_
-  rw [exp_add,exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2),← unshared_add Y E F,pow_add]
+  rw [exp_add,exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2),← unshared_add Y E F,pow_add]
   unfold C
   ring
 

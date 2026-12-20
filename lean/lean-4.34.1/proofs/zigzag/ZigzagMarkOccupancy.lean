@@ -95,7 +95,7 @@ theorem occupancy_union_sums {P Q : Finset (Finset X)} {b : ℕ}
     have h := occupancy_union_bound hp hq v
     have poss : vertexOccupancy (P ∪ Q) v = 0 ∨ vertexOccupancy (P ∪ Q) v = 1 ∨ vertexOccupancy (P ∪ Q) v = 2 := by omega
     rcases poss with h₀|h₀|h₀ <;> rw [h₀] at eq ⊢ <;> norm_num at eq ⊢
-    all_goals split_ifs at eq ⊢ <;> first | tauto | omega
+    all_goals split_ifs at eq ⊢ <;> tauto
   refine ⟨occupancy_sum _ size, ?_⟩
   simp_rw [point]
   rw [sum_add_distrib,occupancy_sum _ size,← sum_filter,

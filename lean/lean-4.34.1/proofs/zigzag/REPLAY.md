@@ -1,5 +1,7 @@
 # Zigzag fluctuations: replay
 
+[Lean 4.37.1 official cold replay and facade check](checks/lean-4.37.1/README.md).
+
 [Manuscript](../../../../papers/zigzag/README.md) · [Lean endpoint](ZigzagConjecture10.lean) · [Shared verifier](../README.md)
 
 For the uniform labelled simple graph, equivalently $G(n,1/2)$, the median concentration window and anti-concentration bound hold along the full sequence of graph orders. These are exponent statements, not a normal limit law or an exact logarithmic correction. See the [formal model](../../Response/Zigzag/Model.lean).

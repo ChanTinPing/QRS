@@ -17,7 +17,7 @@ theorem poissonMGF_hasSum (S t : ℝ) :
   have series := (NormedSpace.expSeries_div_hasSum_exp (S*exp t)).mul_left (exp (-S-t*S))
   convert series using 1
   · funext j
-    rw [poissonMass, mul_pow, ← exp_nat_mul]
+    rw [poissonMass, mul_pow, ← exp_natCast_mul]
     calc
       _ = S^j / j.factorial * exp (-S+t*((j:ℝ)-S)) := by rw [exp_add]; ring
       _ = _ := by rw [show -S+t*((j:ℝ)-S) = (-S-t*S)+(j:ℝ)*t by ring, exp_add]; ring

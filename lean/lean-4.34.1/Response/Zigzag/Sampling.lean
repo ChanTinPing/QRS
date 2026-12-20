@@ -305,7 +305,7 @@ theorem settings (hn : 0 < n) (hb : b ≤ n) (hm : 1 ≤ μ) (hw : 0 < W)
       have hu := add_one_le_exp g
       apply (pow_le_pow_left₀ (by linarith : 0 ≤ 1+log (1+ceiling n b))
         (by linarith : 1+log (1+ceiling n b) ≤ 2*exp g) 2).trans
-      rw [mul_pow,← exp_nat_mul]
+      rw [mul_pow,← exp_natCast_mul]
       push_cast
       exact mul_le_mul (by norm_num) (exp_le_exp.mpr (by linarith)) (by positivity) (by positivity)
     unfold change

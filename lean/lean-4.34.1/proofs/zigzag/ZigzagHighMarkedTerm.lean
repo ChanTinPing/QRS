@@ -17,6 +17,7 @@ def highMarkedTerm {x b : ℕ} (k : ℕ) (P : Finset (Block x)) (T : ℝ)
   let θ := highSideField T z
   ⟨internal P,θ,highLabelPenalty b β a s,fairIntensity z-(∑ e ∈ ER.pairs x, θ e)/2⟩
 
+set_option maxHeartbeats 800000 in
 theorem highMarkedTerm_pair_mean {x b k : ℕ} (P Q : Finset (Block x)) (T : ℝ) (a : Fin x → Bool × Bool) :
     finiteMean (fun G =>
       (highMarkedTerm (b:=b) k P T a true).weight (fun U => inside U.val) G *

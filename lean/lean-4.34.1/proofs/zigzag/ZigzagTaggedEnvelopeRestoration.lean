@@ -43,7 +43,7 @@ theorem taggedEnvelope_restore (R : ER.Edges n) (θ : EdgeField n) (γ : Label n
     change T ∪ (U\T) = U
     rw [union_comm,sdiff_union_of_subset Tsub]
   have base := tagged_field_restore R θ T B dis E γ nn (fun s => inside_subset s.val)
-  have TU' : @Union.union _ (@Finset.instUnion (Label n b) (Classical.decEq _)) T B = U := by
+  have TU' : @Max.max _ (letI : DecidableEq (Label n b) := Classical.decEq _; inferInstance) T B = U := by
     apply Eq.trans _ TU
     ext s
     rw [@Finset.mem_union _ (Classical.decEq _),mem_union]

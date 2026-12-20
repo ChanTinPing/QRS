@@ -28,7 +28,7 @@ theorem tiltExp_mean (hb : 0 < b) (p : Shape P b k)
   refine linear_mgf (by linarith) (by positivity) (lin P b k t) ?_
   intro v
   have q := occupancy_union_bound p.topDis p.topDis v
-  rw [union_idempotent] at q
+  rw [Finset.union_self] at q
   have u : (vertexOccupancy (topBlocks P b) v:ℝ) ≤ 2 := by exact_mod_cast q
   apply (abs_sub ..).trans
   rw [abs_of_nonneg (mul_nonneg (tilt_nn ..) (Nat.cast_nonneg _))]

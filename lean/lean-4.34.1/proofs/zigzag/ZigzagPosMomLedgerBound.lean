@@ -25,7 +25,7 @@ theorem Admitted.union (p : Admitted Z V P k) (q : Admitted Z W Q l) :
     (by rw [Nat.cast_add];exact add_le_add p.forced q.forced)
 
 theorem Admitted.edges (p : Admitted Z V P k) :
-    ((internal P).card:ℝ) ≤ forcedCap n (c+1) := by simpa only [union_idempotent] using p.union p
+    ((internal P).card:ℝ) ≤ forcedCap n (c+1) := by simpa only [Finset.union_self] using p.union p
 
 theorem Admitted.top (p : Admitted Z V P k) : (topBlocks P c).card ≤ n :=
   (card_filter_le _ _).trans ((mem_filter.mp p.part).2.1.le.trans p.count)

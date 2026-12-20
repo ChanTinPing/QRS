@@ -19,7 +19,7 @@ theorem lower_side (hu : Tendsto u atTop atTop) (hp : Tendsto (phase ∘ u) atTo
     (hm : ∀ᶠ i in atTop, (m i)^2 ≤ u i)
     (hc : MixedComparison u (fun i => cap (u i)-1) m (1+p))
     {s : ℝ} (hs : 0 < s) (a : ℕ → ℝ) :
-    Tendsto (fun i => prob (u i) (Set.Icc (a i) (a i + (u i:ℝ)^(zig p - s)))) atTop (𝓝 0) := by
+    Tendsto (fun i => prob (u i) (fun x => x ∈ Set.Icc (a i) (a i + (u i:ℝ)^(zig p - s)))) atTop (𝓝 0) := by
   have hh := peak_previous hu hp
   rw [show zig p = 1-(1+p)/2 by unfold zig; rw [max_eq_right (by linarith)]; ring]
   exact mix_lower hh (by linarith) (by linarith) (smaller_cutoff hh hm) hc hs a

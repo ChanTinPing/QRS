@@ -54,7 +54,7 @@ theorem lowPlacement_large_le (V : Finset X) (rows cols : Finset (Finset X)) {b 
     have e : (activeCells V row column σ).filter (fun c => sz c = b) = topRowCells V rows cols b σ := by
       ext c
       simp only [topRowCells,row,column,sz,mem_filter]
-    rw [e,prod_const,topRowCells_card rows cols (by omega) rv rc cc σ,← exp_nat_mul]
+    rw [e,prod_const,topRowCells_card rows cols (by omega) rv rc cc σ,← exp_natCast_mul]
     unfold cellPairCount row column sz
     rw [mul_comm (2*β)]
   have hL' : 1000*L ≤ 255*(V.card-(∅ : Finset X).card) := by
@@ -123,7 +123,7 @@ theorem lowPlacement_large_le (V : Finset X) (rows cols : Finset (Finset X)) {b 
           rw [div_mul_eq_mul_div]
           exact (div_le_iff₀ xp).mpr (by linarith)
         have expb : exp (a*sz t)*(exp ((L:ℝ)/V.card))^(sz t) ≤ exp 2 := by
-          rw [← exp_nat_mul,← exp_add,e]
+          rw [← exp_natCast_mul,← exp_add,e]
           unfold a
           rw [div_mul_cancel₀ _ bp.ne',mul_comm (b:ℝ)]
           exact exp_le_exp.mpr (by linarith)

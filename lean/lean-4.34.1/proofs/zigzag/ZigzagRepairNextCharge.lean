@@ -39,6 +39,7 @@ theorem middle_power {b j : ℕ} (hj : 5*j ≤ 4*b) {D : ℝ}
       rw [← pow_mul,← pow_mul,← pow_mul]
       exact pow_le_pow_right₀ hD (by omega)
 
+set_option maxRecDepth 4096 in
 theorem charged_slots {b j u : ℕ} {D : ℝ}
     (hd : (2:ℝ)^10 ≤ D) (hn : (n:ℝ) = D^40)
     (dyad : (2:ℝ)^b ≤ D^82) (bs : (b:ℝ)^2 ≤ D)

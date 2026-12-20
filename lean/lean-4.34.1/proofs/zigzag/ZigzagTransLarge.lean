@@ -31,7 +31,7 @@ theorem large_point {σ : Equiv.Perm V} (hs : σ ∈ sites Z V Q)
       exact Nat.floor_le (by positivity))
   have z : weight (sector Z V) Q σ ≤ exp ((n:ℝ)^(0.4:ℝ)) := by
     refine le_trans ?_ (exp_le_exp.mpr e)
-    rw [show (m:ℝ) = m*(1:ℝ) by ring,exp_nat_mul]
+    rw [show (m:ℝ) = m*(1:ℝ) by ring,exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith only [add_one_le_exp 1]) _
   refine (mul_le_mul_of_nonneg_right z (by unfold largeTerm; positivity)).trans_eq ?_
   rw [largeTerm,costLarge,exp_add]

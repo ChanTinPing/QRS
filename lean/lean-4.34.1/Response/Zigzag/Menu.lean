@@ -221,6 +221,7 @@ theorem variance_bound (g : Cover.Good n b) (he : expected n (b+1) ≤ expected 
   unfold D
   exact le_of_eq (by field_simp;ring)
 
+set_option maxRecDepth 4096 in
 theorem variance_eventually {u b : ℕ → ℕ} {a : ℝ} (h : Peak u b a) (ha : a < 2) :
     ∀ᶠ i in atTop, ∑ G : Graph (u i), ((count (b i) G:ℝ)-expected (u i) (b i))^2 ≤
       Fintype.card (Graph (u i)) * (2*expected (u i) (b i)) := by

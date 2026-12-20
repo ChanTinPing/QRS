@@ -27,7 +27,7 @@ private theorem side_rate {b l : ℕ} (hb : 0 < b) :
     (b:ℝ)^(2*l)/(2:ℝ)^(l^2) ≤ exp ((log b)^2/log 2) := by
   have bp : 0 < (b:ℝ) := by exact_mod_cast hb
   have logtwo : 0 < log 2 := base_pos
-  conv_lhs => rw [← exp_log bp,← exp_log (by norm_num : (0:ℝ) < 2),← exp_nat_mul,← exp_nat_mul,← exp_sub]
+  conv_lhs => rw [← exp_log bp,← exp_log (by norm_num : (0:ℝ) < 2),← exp_natCast_mul,← exp_natCast_mul,← exp_sub]
   apply exp_le_exp.mpr
   rw [le_div_iff₀ logtwo]
   push_cast

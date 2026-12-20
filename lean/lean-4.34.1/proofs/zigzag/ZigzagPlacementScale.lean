@@ -98,7 +98,7 @@ theorem placementTerm_top_le {x b : ℕ} (hb : 2 ≤ b) (hxb : b < x)
     rw [ratio]
     refine (pow_le_pow_left₀ (b := exp ((b:ℝ)/D)) (by positivity) ?_ c).trans ?_
     · linarith [add_one_le_exp ((b:ℝ)/D)]
-    rw [← exp_nat_mul, ← mul_div_assoc]
+    rw [← exp_natCast_mul, ← mul_div_assoc]
     have h : exp ((1:ℝ)/2) ≤ 2 := by
       rw [← inv_le_inv₀ (by norm_num : (0:ℝ) < 2) (exp_pos _), ← exp_neg]
       have h := add_one_le_exp (-(1:ℝ)/2)

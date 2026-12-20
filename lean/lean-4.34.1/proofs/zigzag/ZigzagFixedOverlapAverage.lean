@@ -46,7 +46,7 @@ theorem slotFactorial_fixed_small {x a z K : ℕ} (hx : 0 < x)
     _ ≤ exp (2*(K:ℝ)^2/x)*(((x:ℝ)⁻¹)*exp (2*(a:ℝ)/x))^z :=
       mul_le_mul (exp_le_exp.mpr bound) (pow_le_pow_left₀ (by positivity) inv z) (by positivity) (by positivity)
     _ = exp (2*(K:ℝ)^2/x+(z:ℝ)*(2*(a:ℝ)/x))*((x:ℝ)⁻¹)^z := by
-      rw [mul_pow,← exp_nat_mul,exp_add]
+      rw [mul_pow,← exp_natCast_mul,exp_add]
       ring
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_right (exp_le_exp.mpr ?_) (by positivity)

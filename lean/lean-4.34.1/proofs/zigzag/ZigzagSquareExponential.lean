@@ -76,7 +76,7 @@ theorem squareExponential_series_term (μ f : Ω → ℝ) (nn : ∀ a, 0 ≤ μ 
       have h : (k.factorial:ℝ)*(2*(k:ℝ))^k/(2*(k:ℝ)/c)^k = k.factorial*c^k := by rw [mul_div_assoc,ratio]
       rw [mul_assoc (2*exp (k:ℝ)),mul_div_assoc,h]
     _ = _ := by
-      rw [mul_pow,mul_pow,← exp_nat_mul,mul_one]
+      rw [mul_pow,mul_pow,← exp_natCast_mul,mul_one]
       field_simp
 
 /-- Positive square-exponential moments converge to one when their

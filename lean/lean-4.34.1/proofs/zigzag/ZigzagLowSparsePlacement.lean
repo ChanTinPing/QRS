@@ -55,7 +55,7 @@ theorem lowPlacement_small_le_general (V : Finset X) (rows cols : Finset (Finset
     have e : (activeCells V row column σ).filter (fun c => sz c = b) = topRowCells V rows cols b σ := by
       ext c
       simp only [topRowCells,row,column,sz,mem_filter]
-    rw [e,prod_const,topRowCells_card rows cols (by omega) rv rc cc σ,← exp_nat_mul]
+    rw [e,prod_const,topRowCells_card rows cols (by omega) rv rc cc σ,← exp_natCast_mul]
     unfold cellPairCount row column sz
     rw [mul_comm (2*β)]
   let c (t : CellWitness rows cols X) := cellActivity V column (fun c => w (sz c)) t

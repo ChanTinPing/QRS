@@ -63,7 +63,7 @@ theorem tiltedAbsence_ge (R S : ER.Edges n) (θ : EdgeField n) {η : ℝ}
   unfold tiltedAbsence
   rw [field_normaliser_tag_ratio R S θ legal]
   calc
-    _ = ∏ _e ∈ S \ R, exp (-η)/2 := by rw [prod_const,div_pow,← exp_nat_mul,mul_comm]
+    _ = ∏ _e ∈ S \ R, exp (-η)/2 := by rw [prod_const,div_pow,← exp_natCast_mul,mul_comm]
     _ ≤ _ := prod_le_prod₀ (fun _ _ => by positivity) one
 
 def fairTagged (z : Label n b → ℝ) (s : Label n b) : ℝ := z s/(2:ℝ)^(b.choose 2)

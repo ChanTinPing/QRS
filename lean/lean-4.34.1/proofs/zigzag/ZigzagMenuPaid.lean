@@ -33,7 +33,7 @@ theorem paid_budget (h : Witness.Ready n b D 0.22 0.25 ε)
     have he : (2:ℝ)^holeLimit n ≤ exp ((n:ℝ)^(0.4:ℝ)) := by
       have ht := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2)
         (show (2:ℝ) ≤ exp 1 by linarith only [add_one_le_exp 1]) (holeLimit n)
-      rw [← Real.exp_nat_mul,mul_one] at ht
+      rw [← Real.exp_natCast_mul,mul_one] at ht
       refine ht.trans (exp_le_exp.mpr ?_)
       rw [holeLimit,show (0.40:ℝ) = 0.4 by norm_num]
       exact Nat.floor_le (by positivity)

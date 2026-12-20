@@ -51,6 +51,7 @@ namespace Hazard
 open Residue
 variable {u b : ℕ → ℕ} (h : Peak u b (4/3))
 include h
+set_option maxRecDepth 4096 in
 theorem ready {v : ℝ} {w : ℕ → ℝ} (hw : OrderAt u w v) (hv : 0.2 < v) :
     ∀ᶠ i in atTop, Ready (u i) (b i) ((u i:ℝ)^(-(0.3:ℝ))) ((u i:ℝ)^(-(0.85:ℝ)))
       (w i) ((u i:ℝ)^(0.2:ℝ)) ((u i:ℝ)^(1.36:ℝ)) ((u i:ℝ)^(0.7:ℝ)) := by

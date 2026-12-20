@@ -234,7 +234,7 @@ theorem prune (h : Tilt.narrow n b K) (hn : 0 < n) (hm : 4*m*(b+1)*b ≤ n) (G :
     intro i hi
     split
     · rename_i h
-      exact_mod_cast (card_pos.mpr (nonempty_iff_ne_empty.mpr h))
+      exact_mod_cast (card_pos.mpr (Finset.ne_empty_iff_nonempty.mp h))
     exact Nat.cast_nonneg _
   have hh := prune_bound h hn hm G (robust G b) (seen G b \ robust G b)
   rw [sdiff_union_of_subset (show robust G b ⊆ seen G b from filter_subset _ _)] at hh
@@ -333,7 +333,7 @@ namespace Large
 
 theorem tax_precise : tax < 0.15 := by
   have ht := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 0.0519/16+1) (add_one_le_exp (0.0519/16)) 16
-  rw [← exp_nat_mul] at ht
+  rw [← exp_natCast_mul] at ht
   have hh : log (20/19) ≤ (16:ℕ)*(0.0519/16:ℝ) := by
     apply (log_le_iff_le_exp (by norm_num)).mpr
     exact le_trans (by norm_num) ht

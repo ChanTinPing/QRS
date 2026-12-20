@@ -125,7 +125,7 @@ theorem lowSamePairWindow {x k b : ℕ → ℕ} {a ε : ℝ} (h : Peak x b a)
   rw [← exp_add] at d
   have dpos := exp_pos ((A-(B+S)/2-η)+(A-(B+S)/2-η))
   refine ((div_le_div_of_nonneg_left nonneg dpos d).trans (div_le_div_of_nonneg_right pair_bound dpos.le)).trans_eq ?_
-  rw [← exp_sub,show (2:ℝ)^g = exp ((g:ℝ)*log 2) by rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)],← exp_add]
+  rw [← exp_sub,show (2:ℝ)^g = exp ((g:ℝ)*log 2) by rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)],← exp_add]
   congr 1
   unfold T B η
   ring

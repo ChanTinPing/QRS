@@ -87,7 +87,7 @@ theorem fresh_enough (hn : 0 < n) (hb : 1000*b ≤ n)
     have hz : (0:ℝ) ≤ n-((k*b+b:ℕ):ℝ) := sub_nonneg.mpr (by exact_mod_cast ht)
     linarith [mul_le_mul_of_nonneg_left (add_one_le_exp 0.048) hz]
   refine le_trans ?_ (pow_le_pow_left₀ (exp_pos _).le he b)
-  rw [← exp_nat_mul,exp_le_exp]
+  rw [← exp_natCast_mul,exp_le_exp]
   linarith
 
 theorem Params.reach (P : Params n b N p L R g)

@@ -61,8 +61,8 @@ theorem highPairGraph_ratio {x k b f : ℕ} (hb : 0 < b) (P Q : Finset (Block x)
         exp (-2*(f:ℝ)*log 2-(f:ℝ)^2/N)*(1-topTilt x k b)^(2*k) := by
     unfold highGraphSingleBenchmark
     have eq : (1/2:ℝ)^f = exp (-(f:ℝ)*log 2) := by
-      rw [show -(f:ℝ)*log 2 = (f:ℝ)*(-log 2) by ring,exp_nat_mul,exp_neg,exp_log (by norm_num : (0:ℝ)<2),one_div]
-    rw [eq,mul_pow,mul_pow,← exp_nat_mul,← exp_nat_mul,← exp_add,← pow_mul,Nat.mul_comm k 2]
+      rw [show -(f:ℝ)*log 2 = (f:ℝ)*(-log 2) by ring,exp_natCast_mul,exp_neg,exp_log (by norm_num : (0:ℝ)<2),one_div]
+    rw [eq,mul_pow,mul_pow,← exp_natCast_mul,← exp_natCast_mul,← exp_add,← pow_mul,Nat.mul_comm k 2]
     congr 2
     unfold N
     ring
@@ -75,7 +75,7 @@ theorem highPairGraph_ratio {x k b f : ℕ} (hb : 0 < b) (P Q : Finset (Block x)
     rw [show (R.card:ℝ) = 2*(f:ℝ)-g by linarith only [sum]]
     field_simp [np.ne']
     ring
-  rw [show (2:ℝ)^g = exp ((g:ℝ)*log 2) by rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)],
+  rw [show (2:ℝ)^g = exp ((g:ℝ)*log 2) by rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)],
     ← exp_add]
   nth_rw 1 [show (g:ℝ)*log 2+(-(f:ℝ)^2/N+T*g+ε) =
       B-(-2*(f:ℝ)*log 2-(f:ℝ)^2/N) by rw [e]; ring]

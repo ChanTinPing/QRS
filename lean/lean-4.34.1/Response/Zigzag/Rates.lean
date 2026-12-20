@@ -35,7 +35,7 @@ theorem upper (hn : b < n) (hq : q ≤ b) {z : ℝ} (_hz : 0 ≤ z)
   have hp := Nat.choose_pos (hq.trans hn.le)
   have he : 0 ≤ expected n b := by unfold expected; positivity
   have hh := mul_le_mul hc ht (by positivity) (by positivity)
-  rw [weight,div_pow,mul_pow,mul_pow,← exp_nat_mul,mul_comm (3:ℝ)]
+  rw [weight,div_pow,mul_pow,mul_pow,← exp_natCast_mul,mul_comm (3:ℝ)]
   field_simp
   linarith [mul_le_mul_of_nonneg_left hh he]
 

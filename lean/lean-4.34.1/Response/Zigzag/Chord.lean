@@ -89,10 +89,10 @@ theorem choose_top (s j : ℕ) (y : ℝ) :
   have hh : 0 < exp (-y) ^ j := by positivity
   apply le_of_mul_le_mul_right _ hh
   have hx : exp (s * exp (-y) + j*y) * exp (-y)^j = exp (s * exp (-y)) := by
-    rw [← exp_nat_mul,← exp_add]
+    rw [← exp_natCast_mul,← exp_add]
     congr 1
     ring
-  rw [hx,exp_nat_mul]
+  rw [hx,exp_natCast_mul]
   by_cases hj : j ≤ s
   · apply le_trans _ (pow_le_pow_left₀ (by positivity) (add_one_le_exp (exp (-y))) s)
     rw [add_pow]
@@ -103,7 +103,7 @@ theorem choose_top (s j : ℕ) (y : ℝ) :
 
 theorem choose_low {y : ℝ} (hj : j ≤ N) (hy : (j:ℝ)*exp y ≤ N) :
     exp (j*y) ≤ N.choose j := by
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   by_cases hh : j = 0
   · simp [hh]
   have hp : 0 < (j:ℝ)^j := by positivity
@@ -123,7 +123,7 @@ theorem choose_drop' {y : ℝ} (hx : (s:ℝ) ≤ N * exp y) (hs : s ≤ N) (j : 
   have he : (N:ℝ)^j*s.choose j ≤ (s:ℝ)^j*N.choose j := by
     exact_mod_cast choose_ratio N s j hs
   apply he.trans
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   apply le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hx j)
     (Nat.cast_nonneg (α := ℝ) (N.choose j)))
   rw [mul_pow]
@@ -164,7 +164,7 @@ theorem Rate.div (hx : Rate x y) (hz : exp u' ≤ z) : Rate (x/z) (y-u') := by
 
 theorem Rate.pow (hx : Rate x y) (k : ℕ) : Rate (x^k) (k*y) := by
   refine ⟨pow_nonneg hx.nn k,?_⟩
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ hx.nn hx.cap _
 
 theorem Rate.weak (hx : Rate x y) (h : y ≤ z) : Rate x z :=
@@ -182,7 +182,7 @@ theorem mass_low (hb : b ≤ n) (hj : j ≤ N)
     exp (j*(y+z)) ≤ mass N n b j := by
   have hh : exp (j*z) ≤ chance n b j := by
     apply le_of_sq_le_sq _ (prod_nonneg fun _ _ => share_nn _ _ _)
-    rw [← exp_nat_mul,show (2:ℕ)*(j*z) = (j:ℝ)*(2*z) by push_cast;ring,exp_nat_mul]
+    rw [← exp_natCast_mul,show (2:ℕ)*(j*z) = (j:ℝ)*(2*z) by push_cast;ring,exp_natCast_mul]
     exact (pow_le_pow_left₀ (exp_pos _).le hz j).trans (chord hb j)
   rw [mul_add,exp_add]
   exact mul_le_mul (choose_low hj hy) hh (exp_pos _).le (by positivity)
@@ -446,7 +446,7 @@ theorem improve {m s : ℕ} (hm : m ≤ s) (hs : s ≤ N) (hn : 0 < N)
     exact hx
   have hd := (pow_le_pow_left₀ (exp_pos _).le hh (s-m)).trans ht
   have hw : 0 < N.choose (s-m) := Nat.choose_pos (by omega)
-  rw [← exp_nat_mul,mul_neg,exp_neg,inv_eq_one_div,
+  rw [← exp_natCast_mul,mul_neg,exp_neg,inv_eq_one_div,
     div_le_div_iff₀ (exp_pos _) (by positivity),one_mul] at hd
   rw [he,mul_assoc]
   exact mul_le_mul_of_nonneg_left hd (by positivity)
@@ -559,7 +559,7 @@ theorem private_rate {l m q : ℕ} {v : ℝ} (hl : l ≤ N) (hq : q ≤ m) (hm :
   have hh := choose_drop' hv (Nat.sub_le _ _) q
   have ht : (l.choose (m-q):ℝ) ≤ N.choose (m-q) := by exact_mod_cast Nat.choose_mono _ hl
   have he : (m.choose q:ℝ) ≤ exp (m*g) := by
-    rw [exp_nat_mul]
+    rw [exp_natCast_mul]
     apply le_trans (b := (2:ℝ)^m)
     · exact_mod_cast Nat.choose_le_two_pow m q
     exact pow_le_pow_left₀ (by norm_num) (by linarith [add_one_le_exp g,P.high]) _
@@ -660,7 +660,7 @@ theorem bump_rate {d m h : ℕ} {z : ℝ} (hd : (d:ℝ) ≤ n * exp (-z)) (hx : 
     Rate (bump m h (price n b d)) (h*g + m*(4*g-z)) := by
   have hh : Rate (h.choose m) (h*g) := by
     refine ⟨by positivity,?_⟩
-    rw [exp_nat_mul]
+    rw [exp_natCast_mul]
     apply le_trans (b := (2:ℝ)^h)
     · exact_mod_cast Nat.choose_le_two_pow h m
     exact pow_le_pow_left₀ (by norm_num) (by linarith [P.high,add_one_le_exp g]) _
@@ -896,7 +896,7 @@ theorem early_price (hj : j ≤ p) (hu : (j:ℝ) ≤ block L R g 10) :
         hv.trans (decreasing b n (mem_range.mp hi).le)))
     rw [prod_const,card_range]
   apply le_trans _ he
-  rw [← exp_nat_mul,exp_le_exp]
+  rw [← exp_natCast_mul,exp_le_exp]
   have h₁ : Rate (j:ℝ) (L-R+10*g) := ⟨by positivity,hu⟩
   have h₂ : Rate ((j:ℝ)+1) (L-R+11*g) := by
     refine ⟨by positivity,?_⟩

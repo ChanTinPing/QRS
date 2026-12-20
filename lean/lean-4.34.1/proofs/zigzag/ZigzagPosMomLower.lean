@@ -69,7 +69,7 @@ theorem benchmark_eq (np : 0 < (ER.pairs x).card) (s : ℝ) :
     ring
   rw [e,exp_add,exp_add]
   have e' : exp (-(f:ℝ)*log 2) = (1/2:ℝ)^f := by
-    rw [show -(f:ℝ)*log 2 = (f:ℝ)*(-log 2) by ring,exp_nat_mul,exp_neg,exp_log (by norm_num : (0:ℝ)<2),one_div]
+    rw [show -(f:ℝ)*log 2 = (f:ℝ)*(-log 2) by ring,exp_natCast_mul,exp_neg,exp_log (by norm_num : (0:ℝ)<2),one_div]
   rw [e']
   ring
 

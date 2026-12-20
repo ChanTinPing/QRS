@@ -14,6 +14,7 @@ open Residue
 namespace CountGate
 open Shadow
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1400000 in
 theorem actual_window {u x b k g r : ℕ → ℕ} {δ v ε κ η ρ : ℝ}
     (a : Peak u (fun i => b i+1) δ) (h : Peak x b (1+δ))

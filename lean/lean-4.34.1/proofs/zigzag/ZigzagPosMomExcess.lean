@@ -34,7 +34,7 @@ theorem excess_le (hx : 2 ≤ x) (hk : 0 < k) (p : Shape P b k) (pf : (internal 
   let β := topTilt x k b
   have pp : 0 < 1-β := by unfold β;linarith
   have eq : (1-topTilt x k b)^k = exp (k*log (1-β)) := by
-    rw [exp_nat_mul,exp_log pp]
+    rw [exp_natCast_mul,exp_log pp]
   have r : (k:ℝ)*β = topPoissonMean x k b := by
     unfold β topTilt
     rw [mul_comm,div_mul_cancel₀ _ (by exact_mod_cast hk.ne')]
@@ -44,7 +44,7 @@ theorem excess_le (hx : 2 ≤ x) (hk : 0 < k) (p : Shape P b k) (pf : (internal 
   have a := edge_quadratic hx p pf
   unfold excess highGraphSingleBenchmark cutoff
   rw [eq,one_div_pow,show (2:ℝ)^f = exp (f*log 2) by
-    rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)]]
+    rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)]]
   rw [one_div,← exp_neg,← exp_add,← exp_add,← exp_sub,← exp_sub,← exp_add]
   refine exp_le_exp.mpr ?_
   unfold leading fee

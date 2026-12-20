@@ -34,7 +34,7 @@ theorem endpoint (h : Peak u b) (hc : Comparison u b) {t : ℝ} (ht : t = 0 ∨ 
   rw [zero_add] at hb
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hb
   · exact Eventually.of_forall fun i => prob_nonneg (n := u i)
-      (Set.Icc (a i) (a i + w i))
+      (fun x => x ∈ Set.Icc (a i) (a i + w i))
   filter_upwards [sizes h] with i hi
   exact invert hi.1 hi.2.1 hi.2.2 _ _ _
 

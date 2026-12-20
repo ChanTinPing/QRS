@@ -73,7 +73,7 @@ theorem residualChargedActivity_le (V : Finset X) (rows cols : Finset (Finset X)
       · unfold R A
         rw [ite_eq_right h,ite_eq_left (lt_of_not_ge h)]
         refine (base ((L:ℝ)/N) (2/(b:ℝ)) aLarge).trans ?_
-        rw [← exp_nat_mul]
+        rw [← exp_natCast_mul]
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         apply exp_le_exp.mpr
         have bp : (0:ℝ) < b := by exact_mod_cast (show 0 < b by omega)
@@ -96,7 +96,7 @@ theorem residualChargedActivity_le (V : Finset X) (rows cols : Finset (Finset X)
         · simp only [fixedCellPayment,R,j,sz,ite_eq_left hc]
         · simp only [fixedCellPayment,R,j,sz,ite_eq_right hc]
       rw [Fp]
-      simp only [exp_add,mul_pow,← exp_nat_mul,show a*(j:ℝ) = (j:ℝ)*a by ring]
+      simp only [exp_add,mul_pow,← exp_natCast_mul,show a*(j:ℝ) = (j:ℝ)*a by ring]
       ring
     rw [e]
     refine (mul_le_mul_of_nonneg_left factor (by positivity)).trans_eq ?_
@@ -126,7 +126,7 @@ theorem residualChargedActivity_le (V : Finset X) (rows cols : Finset (Finset X)
     simpa only [C,sz,scaledPlacementTerm,mul_assoc] using E
   have si : Ico 2 b = insert 2 (Ico 3 b) := by ext j; simp only [mem_Ico,mem_insert]; omega
   rw [si,sum_insert (by simp)]
-  have a₂ : A 2 = exp 8 := by unfold A; rw [ite_eq_left (by omega),← exp_nat_mul]; norm_num
+  have a₂ : A 2 = exp 8 := by unfold A; rw [ite_eq_left (by omega),← exp_natCast_mul]; norm_num
   rw [add_assoc]
   refine add_le_add ?_ ?_
   · rw [a₂]

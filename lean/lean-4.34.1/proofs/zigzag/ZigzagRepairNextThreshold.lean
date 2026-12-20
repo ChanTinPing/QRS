@@ -40,7 +40,7 @@ theorem fraction_first {u ε : ℝ} (h : OnResidue P V x b k f) (up : 0 ≤ u) (
   have eq : exp (S/2+H+A) = exp (S/2+H) * 2^(internal P).card := by
     rw [exp_add,h.edges]
     unfold A
-    rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)]
+    rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)]
   have u' := patch_fractional P V b θ β (S/2+H+A) u up
   dsimp only at u'
   rw [eq] at u'

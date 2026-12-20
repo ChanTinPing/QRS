@@ -19,15 +19,19 @@ def Comparison (u b : ℕ → ℕ) : Prop :=
 def radius (n b : ℕ) (r w : ℝ) := r + (w+r)*slope n b
 
 theorem invert (hn : 0 < n) (hb : 50 ≤ b) (hu : 4*b ≤ n) (a w r : ℝ) :
-    prob n (Set.Icc a (a+w)) ≤
+    prob n (fun x => x ∈ Set.Icc a (a+w)) ≤
       fraction (hits (F (n := n) b (project n b a)) univ (-(radius n b r w)) (2*radius n b r w)) +
         fraction (exception n b r) := by
-  change fraction (univ.filter fun G : Graph n => Set.Icc a (a+w) (chi G:ℝ)) ≤ _
+  have hp (p : ℝ → Prop) :
+      prob n p = fraction (univ.filter fun G : Graph n => p (chi G : ℝ)) := rfl
+  rw [hp]
+  have hfilt (p : Graph n → Prop) {G : Graph n} (hG : G ∈ univ.filter p) : p G :=
+    (mem_filter.mp hG).2
   apply union_bound
   intro G hG
   by_cases he : near b r G
   · obtain ⟨K,hk,hf,hc⟩ := he
-    obtain ⟨hl,hr⟩ := (mem_filter.mp hG).2
+    obtain ⟨hl,hr⟩ := hfilt (fun H => (chi H : ℝ) ∈ Set.Icc a (a+w)) hG
     have hd : |project n b a-K| ≤ w+r := by
       apply (closer hk a).trans
       rw [abs_le] at hc ⊢

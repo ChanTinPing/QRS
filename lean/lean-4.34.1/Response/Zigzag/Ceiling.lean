@@ -97,7 +97,7 @@ theorem upper_exp {x j z : ℝ} (hb : 50 ≤ b) (hx : (b:ℝ) < x) (hx' : (19/20
   have h2 : 2 ≤ b := by omega
   have h1 := exp_le_exp.mpr (upper_log h2 hx hj hc y)
   rw [exp_sub,exp_sub,exp_sub,exp_add,exp_log (by linarith : 0 < j),
-    exp_log (z_pos h2 y),exp_nat_mul (log (x-b)), exp_log (sub_pos.mpr hx)] at h1
+    exp_log (z_pos h2 y),exp_natCast_mul _ (log (x-b)), exp_log (sub_pos.mpr hx)] at h1
   rw [← div_le_iff₀ (exp_pos _)]
   apply h1.trans
   have ht : j*p b y b*(d b/(x-b)^b) = j*exp (b*y)/Tilt.Z b y/(x-b)^b := by

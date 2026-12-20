@@ -51,7 +51,7 @@ theorem fixedSlots_overlap_exp_le (V S B H : Finset X) (τ : Equiv.Perm V)
       ext T
       simp only [mem_filter,mem_powerset]
       exact ⟨And.right,fun h => ⟨h.trans (filter_subset _ _),h⟩⟩
-    rw [e,mul_comm t,exp_nat_mul]
+    rw [e,mul_comm t,exp_natCast_mul]
     have e' : exp t = 1+y := by unfold y; ring
     rw [e']
     have id : (1+y)^((hits σ).card) = ∏ _v ∈ hits σ, (1+y) := (prod_const _).symm
@@ -88,7 +88,7 @@ theorem fixedSlots_overlap_exp_le (V S B H : Finset X) (τ : Equiv.Perm V)
     refine (mul_le_mul_of_nonneg_left sm (exp_pos _).le).trans ?_
     have ee := pow_le_pow_left₀ (by linarith : 0 ≤ 1+y*cost)
       (show 1+y*cost ≤ exp (y*cost) by linarith only [add_one_le_exp (y*cost)]) U.card
-    rw [← exp_nat_mul] at ee
+    rw [← exp_natCast_mul] at ee
     refine (mul_le_mul_of_nonneg_left ee (exp_pos _).le).trans_eq ?_
     rw [← exp_add]
     unfold y U cost A N

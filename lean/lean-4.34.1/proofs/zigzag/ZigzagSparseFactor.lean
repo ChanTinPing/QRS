@@ -73,7 +73,7 @@ theorem topFactorialCorrection_exact {x k b j : ℕ} (hx : 0 < x) (hk : 0 < k)
   have x' : 0 < (x:ℝ) := by exact_mod_cast hx
   have k' : 0 < (k:ℝ) := by exact_mod_cast hk
   rw [topFactorialCorrection, exp_sub, exp_add, show (2:ℝ) = (2:ℕ) by norm_num,
-    exp_nat_mul, exp_nat_mul, fallLog, fallLog, fallLog,
+    exp_natCast_mul, exp_natCast_mul, fallLog, fallLog, fallLog,
     exp_log (div_pos (pos hkj) (by positivity)), exp_log (div_pos (pos hxb) (by positivity)),
     exp_log (div_pos (pos hxj) (by positivity)), div_pow, pow_mul]
   simp only [div_pow]

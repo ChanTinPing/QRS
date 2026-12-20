@@ -41,7 +41,7 @@ theorem degree_bound (hb : 1 ≤ b) (hn : 0 < n)
       lt_of_mul_lt_mul_right (ht.trans_lt (hx.trans_le p)) (by positivity)
     have l := mul_le_mul_of_nonneg_right bound.le (show 0 ≤ log 2 by positivity)
     have hs := exp_le_exp.mpr (by linarith only [l] : w*log 2/2+w*log 2/2 ≤ load b G x*log 2)
-    rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ)<2)] at hs
+    rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ)<2)] at hs
     exact hs
   have sum := sum_le_sum (s := A) fun G hg => point G hg
   rw [sum_const,nsmul_eq_mul,sum_comm,exp_add] at sum
@@ -57,7 +57,7 @@ theorem degree_bound (hb : 1 ≤ b) (hn : 0 < n)
       unfold y
       linarith only [Real.add_one_le_exp (w*log 2/2/4)]
     refine (pow_le_pow_left₀ (by positivity) a 4).trans_eq ?_
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring

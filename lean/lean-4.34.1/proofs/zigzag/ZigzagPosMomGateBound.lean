@@ -85,8 +85,8 @@ theorem gate_upper (r j : ℕ) {δ : ℝ} (dp : 0 < δ) (z y : ℝ) (large : 8 �
   refine (approx_tail r j x M mp e).trans ?_
   have t : M^(degree r j) = factor r j z δ*exp (-rate r j δ*y) := by
     unfold M factor rate a
-    rw [div_pow,← exp_nat_mul,← exp_add]
-    conv_lhs => rhs; rw [← exp_log (by norm_num : (0:ℝ) < 4),← exp_nat_mul]
+    rw [div_pow,← exp_natCast_mul,← exp_add]
+    conv_lhs => rhs; rw [← exp_log (by norm_num : (0:ℝ) < 4),← exp_natCast_mul]
     rw [← exp_sub]
     congr 1
     ring

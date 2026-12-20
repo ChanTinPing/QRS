@@ -56,7 +56,7 @@ theorem menu_long (hn : 0 < n) (hx : 0 < V.card) (hr : (n:ℝ) ≤ V.card*exp r)
       Cover.tail Y (2*r) (2*r) (b-1) := by
   have hu (S : Block n) : debit V Y r false S ≤
       exp (Cover.rate Y (2*r) (2*r) S * S.card) / n^S.card := by
-    rw [mul_comm _ (S.card:ℝ),exp_nat_mul,← div_pow]
+    rw [mul_comm _ (S.card:ℝ),exp_natCast_mul,← div_pow]
     simp only [Cover.rate,ite_self,debit,price,Bool.false_eq_true,ite_false]
     apply pow_le_pow_left₀ (by positivity)
     rw [div_le_div_iff₀ (by positivity) (by positivity),two_mul,exp_add]
@@ -129,7 +129,7 @@ theorem menu_average (hp : P ∈ parts V b k) (hn : 0 < n) (hx : 949*n ≤ 1000*
   refine le_trans (sum_le_sum fun σ _ => multi H σ hp (by norm_num : (1:ℝ) ≤ 2)) ?_
   simp only [bound,one_mul]
   refine ha.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-  rw [exp_nat_mul,← (mem_filter.mp hp).2.1,← Fintype.card_coe,← card_univ,← prod_const]
+  rw [exp_natCast_mul,← (mem_filter.mp hp).2.1,← Fintype.card_coe,← card_univ,← prod_const]
   apply Finset.prod_le_prod₀
   · intro i _
     exact sum_nonneg fun S _ => mul_nonneg (mul_nonneg (activity_nn (by norm_num) _) (by positivity)) (hq S)

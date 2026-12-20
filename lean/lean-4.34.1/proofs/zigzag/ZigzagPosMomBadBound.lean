@@ -40,7 +40,7 @@ theorem badProd_mean (hb : 2 ≤ b) (hx : b ≤ x) (hk : 0 < k) (p : Shape P b k
   have bn : 0 ≤ β := tilt_nn ..
   have bs : β ≤ 1/2 := (le_mul_of_one_le_right bn (by linarith [sq_nonneg (b:ℝ)])).trans small
   have r := mul_le_mul_of_nonneg_left (log_lower bn bs) (Nat.cast_nonneg (α:=ℝ) k)
-  have one : (1-β)^k = exp (k*log (1-β)) := by rw [exp_nat_mul,exp_log (by linarith)]
+  have one : (1-β)^k = exp (k*log (1-β)) := by rw [exp_natCast_mul,exp_log (by linarith)]
   change E*_ ≤ 2*exp (cost x b t+2*k*β^2-t*(driftCap x/4))*(1-β)^k
   unfold E
   rw [one,← two_mul,mul_left_comm _ 2,mul_assoc 2,← exp_add,← exp_add]

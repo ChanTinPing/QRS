@@ -12,7 +12,7 @@ namespace Slots
 theorem paired (x z : ℕ) (hz : z ≤ x) :
     (x*(x-z))^z ≤ (x.descFactorial z)^2 := by
   induction z using Nat.strong_induction_on generalizing x with
-  | h z ih =>
+  | ind z ih =>
     match z with
     | 0 => simp
     | 1 =>
@@ -38,7 +38,7 @@ theorem first_factor (hz : z ≤ x) {r : ℝ} (h : x*exp (-(2*r)) ≤ ((x-z:ℕ)
   apply le_of_sq_le_sq _ (by positivity)
   have he : ((x:ℝ)*exp (-r))^2 ≤ x*((x-z:ℕ):ℝ) := by
     refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left h (Nat.cast_nonneg x))
-    rw [mul_pow,← exp_nat_mul]
+    rw [mul_pow,← exp_natCast_mul]
     push_cast
     rw [show (2:ℝ)* -r = -(2*r) by ring]
     ring
@@ -61,7 +61,7 @@ theorem large_factor (hz : 1000*z ≤ 255*x) :
   apply first_factor (by omega)
   rw [exp_neg,← div_eq_mul_inv,div_le_iff₀ (exp_pos _)]
   have he : (1.01:ℝ)^30 ≤ exp (2*0.15) := by
-    rw [show (2:ℝ)*0.15 = (30:ℕ)*(0.01:ℝ) by norm_num,exp_nat_mul]
+    rw [show (2:ℝ)*0.15 = (30:ℕ)*(0.01:ℝ) by norm_num,exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith [add_one_le_exp 0.01]) _
   refine le_trans ?_ (mul_le_mul_of_nonneg_left he (Nat.cast_nonneg _))
   rw [Nat.cast_sub (by omega)]
@@ -95,9 +95,9 @@ theorem floor (hz : z ≤ x) :
     linarith [(factorial_error (show 1 ≤ z by omega)).1]
   rw [Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul]
   refine le_trans (le_of_eq ?_) (mul_le_mul hf hc (exp_pos _).le (by positivity))
-  rw [← exp_add,mul_pow,← exp_nat_mul,
+  rw [← exp_add,mul_pow,← exp_natCast_mul,
     show (z:ℝ)*log z-z+z*(log x-log z) = z*log x + z * -1 by ring,
-    exp_add,exp_nat_mul,exp_nat_mul,exp_log hx]
+    exp_add,exp_natCast_mul,exp_natCast_mul,exp_log hx]
 
 theorem later (ha : 1000*a ≤ 255*x) (hz : z ≤ x-a) :
     ((x:ℝ)*exp (-2))^z ≤ ((x-a).descFactorial z:ℝ) := by
@@ -153,7 +153,7 @@ theorem scalar (hx : 0 < x) (hz : z ≤ x)
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (split_factor ha haz hz) (by positivity))
   have he (f : ℝ) (j : ℕ) :
       ((x:ℝ)*exp (-f))^j * (exp (f+u)/x)^j = exp (j*u) := by
-    rw [← mul_pow,exp_neg,exp_add,exp_nat_mul]
+    rw [← mul_pow,exp_neg,exp_add,exp_natCast_mul]
     field_simp
   rw [show ∀ a b c d e : ℝ, a*b*(c*(d*e)) = c*((a*d)*(b*e)) by intros;ring,
     he,he,← exp_add,← exp_add,one_le_exp_iff,Nat.cast_sub haz]
@@ -236,7 +236,7 @@ theorem combined (x k : ℕ) {t : ℝ} (ht : 4 ≤ t)
     ∑ i, charge x u r i * ∏ j, F i j ≤ exp (t/2) := by
   have he (i : Bool) (z : ℝ) (hz : ∀ j, F i j ≤ exp z) :
       ∏ j, F i j ≤ exp (k*z) := by
-    rw [exp_nat_mul,← hi,← card_univ,← prod_const]
+    rw [exp_natCast_mul,← hi,← card_univ,← prod_const]
     exact prod_le_prod₀ (fun _ _ => hf _ _) (fun j _ => hz j)
   have hc : charge x u r true * ∏ j, F true j ≤ 1 := by
     refine le_trans (mul_le_mul_of_nonneg_left (he _ _ hlarge) (by simp [charge,(exp_pos _).le])) ?_

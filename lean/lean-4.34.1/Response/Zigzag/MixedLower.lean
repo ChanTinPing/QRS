@@ -22,7 +22,7 @@ theorem mix_sizes (h : Peak u b p) (hm : ∀ᶠ i in atTop, m i ≤ stopAt (u i)
 theorem mix_lower (h : Peak u b p) (hp : 1 ≤ p) (hp' : p ≤ 3/2)
     (hm : ∀ᶠ i in atTop, m i ≤ stopAt (u i) (b i))
     (hc : MixedComparison u b m p) {s : ℝ} (hs : 0 < s) (a : ℕ → ℝ) :
-    Tendsto (fun i => prob (u i) (Set.Icc (a i) (a i + (u i:ℝ)^(1-p/2-s)))) atTop (𝓝 0) := by
+    Tendsto (fun i => prob (u i) (fun x => x ∈ Set.Icc (a i) (a i + (u i:ℝ)^(1-p/2-s)))) atTop (𝓝 0) := by
   obtain ⟨v,hv,hc'⟩ := hc
   let r i := (u i:ℝ)^v
   let w i := (u i:ℝ)^(1-p/2-s)
@@ -42,7 +42,7 @@ theorem mix_lower (h : Peak u b p) (hp : 1 ≤ p) (hp' : p ≤ 3/2)
   rw [zero_add] at hb
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hb
   · exact Eventually.of_forall fun i => prob_nonneg (n := u i)
-      (Set.Icc (a i) (a i + w i))
+      (fun x => x ∈ Set.Icc (a i) (a i + w i))
   filter_upwards [mix_sizes h hm] with i hi
   exact invert_mix hi.1 hi.2.1 hi.2.2.1 hi.2.2.2 _ _ _
 

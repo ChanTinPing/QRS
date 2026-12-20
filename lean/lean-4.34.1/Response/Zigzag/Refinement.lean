@@ -181,7 +181,7 @@ theorem capped (G : Graph n) (hb : 1 ≤ b) (hs : chi G + count (b+1) G ≤ k) :
   clear hk hs
   generalize hn : (giants b P).card = a at he
   induction a using Nat.strong_induction_on generalizing P with
-  | h a ih =>
+  | ind a ih =>
     by_cases h : ∀ D ∈ P, D.card ≤ b
     · exact ⟨P,hp,by omega,h⟩
     push Not at h

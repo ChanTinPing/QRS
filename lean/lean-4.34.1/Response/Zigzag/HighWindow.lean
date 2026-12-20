@@ -148,7 +148,7 @@ theorem low_point (hd : 0 < d) (ht : t*(d*root n b) = w+2*r)
 
 theorem low_bound (hd : 0 ≤ d) (he : 0 ≤ e)
     (hs : 0 < scale n b k d e) (ht : t*scale n b k d e = w+2*r) :
-    prob n (Set.Icc y (y+w)) ≤ fraction (miss n b k d e z r) +
+    prob n (fun x => x ∈ Set.Icc y (y+w)) ≤ fraction (miss n b k d e z r) +
       (fraction (interval n b k d e z r y w t) + fraction (interval n k b e d z r y w t)) := by
   apply le_trans _ (add_le_add le_rfl (union_bound (Subset.refl
     (interval n b k d e z r y w t ∪ interval n k b e d z r y w t))))
@@ -224,7 +224,7 @@ variable {u b k : ℕ → ℕ} {a p q : ℝ} {d e z r : ℕ → ℝ}
 
 theorem lower (h : Peak u b a) (h' : Peak u k q) (ha : a ≤ 3/2) (hq : q ≤ 3/2)
     (ha' : 0 < a) (hq' : 0 < q) (hc : Approx u b k p d e z r) {s : ℝ} (hs : 0 < s) (y : ℕ → ℝ) :
-    Tendsto (fun i => prob (u i) (Set.Icc (y i) (y i+(u i:ℝ)^(zig p-s)))) atTop (𝓝 0) := by
+    Tendsto (fun i => prob (u i) (fun x => x ∈ Set.Icc (y i) (y i+(u i:ℝ)^(zig p-s)))) atTop (𝓝 0) := by
   let w i := (u i:ℝ)^(zig p-s)
   let t i := (w i + 2*r i) / scale (u i) (b i) (k i) (d i) (e i)
   have hw := (OrderAt.base h.large).power (zig p-s)

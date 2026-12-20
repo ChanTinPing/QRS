@@ -19,7 +19,7 @@ def partitionSum (Y : Finset (Label n a)) (e : ℝ) (b : ℕ) (P : Finset (Block
 theorem marked_prod (P : Finset (Block n)) (e : ℝ) (b : ℕ) :
     ∏ D ∈ P, marked b e D = exp (-e*((chosen b P).card:ℝ)) * ∏ D ∈ P, fair D := by
   simp only [marked,marker,prod_mul_distrib]
-  rw [← prod_filter,prod_const,chosen_count,mul_comm (-e),exp_nat_mul,mul_comm]
+  rw [← prod_filter,prod_const,chosen_count,mul_comm (-e),exp_natCast_mul,mul_comm]
 
 theorem partition_bound (Y : Finset (Label n (b+1))) (hp : P ∈ parts V (b+1) k)
     (he : 0 ≤ e) (hb : 2 ≤ b)

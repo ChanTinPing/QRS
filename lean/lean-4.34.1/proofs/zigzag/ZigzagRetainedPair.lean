@@ -33,7 +33,7 @@ theorem tiltedAbsence_le_free (R S : ER.Edges n) (θ : EdgeField n) {η : ℝ} (
   calc
     _ ≤ ∏ _e ∈ S \ R, exp η/2 := prod_le_prod₀ (fun _ _ => by positivity) one
     _ = exp (η*((S \ R).card:ℝ))/(2:ℝ)^(S \ R).card := by
-      rw [prod_const,div_pow,← exp_nat_mul,mul_comm]
+      rw [prod_const,div_pow,← exp_natCast_mul,mul_comm]
     _ ≤ exp (η*S.card)/(2:ℝ)^(S \ R).card := by
       refine div_le_div_of_nonneg_right (exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ hη)) (by positivity)
       exact_mod_cast card_le_card (sdiff_subset (s:=S) (t:=R))

@@ -18,7 +18,7 @@ theorem single_effective (p : ∀ U ∈ P, U ⊆ V)
       residueBase P V b β z t := by
   intro z t
   have hf := forcedTags_pair pd pd pc pc hb
-  simp only [union_idempotent] at hf
+  simp only [Finset.union_self] at hf
   have htop (D : Block n) (h : D ∈ P.filter (fun U => U.card = b)) : D ⊆ V :=
     p D (mem_filter.mp h).1
   have ht (s : Label n b) : 1-exp (-residueTagProb V β s) = residueTagProb V z s := by

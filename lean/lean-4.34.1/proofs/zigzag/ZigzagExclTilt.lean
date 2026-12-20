@@ -114,7 +114,7 @@ theorem marked_tilted (V : Block n) (hb : 1 ≤ b) (hk : 1 ≤ k) (hx : 1 ≤ V.
     apply sum_le_sum
     intro P hp
     simp only [marked,← mul_assoc,prod_mul_distrib,prod_const,(mem_filter.mp hp).2.1,
-      Real.exp_nat_mul]
+      Real.exp_natCast_mul]
     exact le_rfl
   rw [Real.exp_sub,← mul_div_assoc,le_div_iff₀ (exp_pos _)]
   refine he.trans ?_

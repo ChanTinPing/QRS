@@ -14,7 +14,7 @@ theorem step_estimate (hb : 50 ≤ b) (hx : (b:ℝ) < x) (hx' : x ≤ n)
   have h2 : 2 ≤ b := by omega
   have h1 := exp_le_exp.mpr (step_log h2 hx hj hc z)
   rw [exp_sub,exp_sub,exp_add,exp_log (by linarith : 0 < j-1),
-    exp_log (z_pos h2 z),exp_nat_mul (log x),exp_log hx0,exp_sub] at h1
+    exp_log (z_pos h2 z),exp_natCast_mul _ (log x),exp_log hx0,exp_sub] at h1
   rw [← le_div_iff₀ (exp_pos _)]
   apply le_trans _ h1
   have ht : (j-1)*p b z b*(d b/x^b) = (j-1)*exp (b*z)/Z b z/x^b := by

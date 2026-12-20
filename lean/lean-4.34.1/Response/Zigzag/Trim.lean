@@ -43,15 +43,19 @@ def MixedComparison (u b m : ℕ → ℕ) (p : ℝ) : Prop :=
     (outside (u i) (b i) (m i) ((u i:ℝ)^v))) atTop (𝓝 0)
 
 theorem invert_mix (hn : 0 < n) (hb : 50 ≤ b) (hu : 8*b ≤ n) (hm : 20*m*(b+1) ≤ n) (a w r : ℝ) :
-    prob n (Set.Icc a (a+w)) ≤
+    prob n (fun x => x ∈ Set.Icc a (a+w)) ≤
       fraction (hits (mixed (n := n) b m (trim n b a)) univ (-(radius n b r w)) (2*radius n b r w)) +
         fraction (outside n b m r) := by
-  change fraction (univ.filter fun G : Graph n => Set.Icc a (a+w) (chi G:ℝ)) ≤ _
+  have hp (p : ℝ → Prop) :
+      prob n p = fraction (univ.filter fun G : Graph n => p (chi G : ℝ)) := rfl
+  rw [hp]
+  have hfilt (p : Graph n → Prop) {G : Graph n} (hG : G ∈ univ.filter p) : p G :=
+    (mem_filter.mp hG).2
   apply union_bound
   intro G hG
   by_cases he : meeting b m r G
   · obtain ⟨K,hk,hf,hc⟩ := he
-    obtain ⟨hl,hr⟩ := (mem_filter.mp hG).2
+    obtain ⟨hl,hr⟩ := hfilt (fun H => (chi H : ℝ) ∈ Set.Icc a (a+w)) hG
     have hd : |trim n b a-K| ≤ w+r := by
       apply (trim_dist hk a).trans
       rw [abs_le] at hc ⊢

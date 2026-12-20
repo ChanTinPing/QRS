@@ -58,7 +58,7 @@ def Upper : Prop :=
 
 def Lower : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ a : ℕ → ℝ,
-    Tendsto (fun n => prob n (Set.Icc (a n) (a n + width n (-ε)))) atTop (𝓝 0)
+    Tendsto (fun n => prob n (fun x => x ∈ Set.Icc (a n) (a n + width n (-ε)))) atTop (𝓝 0)
 
 def Conjecture10 : Prop := Upper ∧ Lower
 end Response.Zigzag

@@ -58,7 +58,7 @@ theorem tilted_delta (p : Placement V P H b k) (hb : 2 ≤ b) (U : Block n)
       have a := mul_le_mul_of_nonneg_left (show log 2 ≤ 1 by linarith [log_two_lt_d9])
         (Nat.cast_nonneg (α:=ℝ) (internal (rename σ.symm P) ∩ H).card)
       unfold weight
-      conv_lhs => rw [← exp_log (show (0:ℝ)<2 by norm_num),← exp_nat_mul]
+      conv_lhs => rw [← exp_log (show (0:ℝ)<2 by norm_num),← exp_natCast_mul]
       exact exp_le_exp.mpr (by linarith)
     refine (mul_le_mul_of_nonneg_right wt (exp_pos _).le).trans ?_
     rw [← exp_add,← exp_add,exp_le_exp,mul_assoc z T]
