@@ -63,7 +63,7 @@
 28849ff3d04bead52af0b1121ad9769b7bd68d65	Response/ERLower/PairRecodingLimit.lean
 297ffd048b77a84cb78545bf9b6007efd8e4ebc4	Response/ER/Pinning.lean
 2bd400924115fbaced03c500be42089e45be1c04	Response/SATGraph/OpenReport.lean
-2bdab36138c7ec2e535d16ddf649cd592456d831	Response/ER/Law.lean
+6df8549cccaa47a13c4724e0e12b5ece8fe50113	Response/ER/Law.lean
 2bdc73274238840d7b75bd349824b48fda814926	Response/ER/Variance.lean
 2befec0d2fbb573446e3889cb126cae092e35de4	Response/ERLower/QRSColourSelector.lean
 2bf3cd298b2957c1ccfd3e1f7d7db312cb1e4d36	Response/ERLower/PoissonTail.lean

@@ -592,7 +592,7 @@ ebc87d97a6c455ab0502894c7a23431bf33fa5ab	Response/ER/FixedLaw.lean
 c5ae2a163796d8f5115342a6448b0b8755574e34	Response/ER/Jensen.lean
 61e4b01d5c761cfae5604db561defb7a7ecc3b89	Response/ER/Joint.lean
 09eee4791edaf44bce2cd9b4d2c013374d62ec7f	Response/ER/Kernel.lean
-2bdab36138c7ec2e535d16ddf649cd592456d831	Response/ER/Law.lean
+6df8549cccaa47a13c4724e0e12b5ece8fe50113	Response/ER/Law.lean
 fbf8d393941098d1ceee3373de5f77cf498b6fc9	Response/ER/Letters.lean
 abeded4403d0c95ca77c69b6a8ed1eb246068aa0	Response/ER/Lip.lean
 05d7fee7b893ed37a442bee9f877dcd51510a295	Response/ER/Loops.lean

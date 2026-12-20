@@ -27,7 +27,7 @@
 2850b9bca5a417b3374bac08f3b1f2f06877972e	Response/Zigzag/Stock.lean
 2a0ed021e039cca5e107dffccb2d96b3664a2595	Response/Zigzag/Cancellation.lean
 2a3aa46a5f55f6e7167380dbe78da4701e9dfaed	Response/Zigzag/Global.lean
-2bdab36138c7ec2e535d16ddf649cd592456d831	Response/ER/Law.lean
+6df8549cccaa47a13c4724e0e12b5ece8fe50113	Response/ER/Law.lean
 2bdc73274238840d7b75bd349824b48fda814926	Response/ER/Variance.lean
 2c92b9ff37d72cda08ece1a542f307144a7108ff	Response/Zigzag/Pruning.lean
 2df5e42060344cf3c684a56d2e1ca8cd516f931b	Response/Zigzag/MixedWindow.lean
