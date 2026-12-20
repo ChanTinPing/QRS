@@ -12,7 +12,7 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MATHLIB = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 EXTERNAL = {"Mathlib", "Lean", "Std", "Init", "Batteries", "Aesop",
             "Qq", "Plausible", "Cli", "ProofWidgets", "ImportGraph", "LeanSearchClient"}
 IMPORT = re.compile(
@@ -550,8 +550,8 @@ def main():
     if git(mathlib, "rev-parse", "HEAD").decode().strip() != MATHLIB:
         raise SystemExit(f"Expected Mathlib at {MATHLIB}")
     version = subprocess.check_output(["lean", "--version"], cwd=ROOT, text=True)
-    if "version 4.34.1," not in version:
-        raise SystemExit(f"Expected Lean 4.34.1, got {version}")
+    if "version 4.37.1," not in version:
+        raise SystemExit(f"Expected Lean 4.37.1, got {version}")
     (ROOT / ".lake").mkdir(exist_ok=True)
     build = Path(tempfile.mkdtemp(prefix="proof-", dir=ROOT / ".lake"))
     print(version.strip(), rev, build, sep="\n", flush=True)

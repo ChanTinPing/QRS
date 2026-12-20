@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run python3 proofs/test_spin_glass_replay.py with Lean 4.34.1. No Mathlib or Git needed."""
+"""Run python3 proofs/test_spin_glass_replay.py with Lean 4.37.1. No Mathlib or Git needed."""
 from contextlib import redirect_stdout
 from functools import partial
 from io import StringIO

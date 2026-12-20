@@ -13,7 +13,7 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 | [Erdős–Rényi colouring](papers/er/README.md) | [Both strict sides for sufficiently large fixed colour counts](papers/er/attachments/VERIFICATION.md) | [ER replay](lean/lean-4.34.1/proofs/er/PORTABLE-REPLAY.md) |
 | [Zigzag](papers/zigzag/README.md) | [Concentration and anti-concentration exponents along the full sequence](papers/zigzag/zigzag.pdf#page=5) | [Zigzag replay](lean/lean-4.34.1/proofs/zigzag/REPLAY.md) |
 | [Regular graphs](papers/regular/README.md) | [The typical chromatic number for sufficiently large fixed degrees](papers/regular/attachments/VERIFICATION.md#full-original-model-research-theorem) | [Regular replay](lean/lean-4.34.1/proofs/regular/REPLAY.md) |
-| [Triangle removal](papers/triangle-removal/README.md) | [Maximum codegree and critical samples](lean/lean-4.19.0/README.md), [whole-graph separation](lean/lean-4.19.0/Continuation/checks/README.md) | [Two builds](#triangle-removal-lean-419) |
+| [Triangle removal](papers/triangle-removal/README.md) | [Maximum codegree and critical samples](lean/lean-4.19.0/README.md), [whole-graph separation](lean/lean-4.19.0/Continuation/checks/README.md) | [Two builds](#triangle-removal) |
 | [Sum-free process](papers/sumfree/README.md) | [Uniform legal choices](lean/lean-4.34.1/Response/SumFree/Core.lean) and [the leading constant](lean/lean-4.34.1/Response/SumFree.lean) | [Greedy processes](#greedy-processes) |
 | [Hypercube](papers/cube/README.md) | [The two-sided order bound for the original process](papers/cube/VERIFICATION.md) | [Commands](#endpoint-commands) |
 | [Long-range spin glasses](papers/spin-glass/README.md) | [All five theorems, Lemma 1, both corollaries and both appendices](papers/spin-glass/attachments/VERIFICATION.md) | [Clean builds and kernel replay](#long-range-spin-glasses) |
@@ -42,11 +42,11 @@ The [ER proof](papers/er/attachments/VERIFICATION.md) identifies the threshold f
 
 ## Reproduction
 
-Choose the build for the paper you want to check. The default Lake build covers the shared library. The [graph colouring](#graph-colouring-replays), [3-SAT](#clean-release-build), [triangle removal](#triangle-removal-lean-419) and [spin-glass](#long-range-spin-glasses) results have separate replay commands.
+Choose the build for the paper you want to check. The default Lake build covers the shared library. The [graph colouring](#graph-colouring-replays), [3-SAT](#clean-release-build), [triangle removal](#triangle-removal) and [spin-glass](#long-range-spin-glasses) results have separate replay commands.
 
 ### Toolchain policy
 
-Use the pinned Lean and Mathlib versions for each project. Keep new work in a project on the same pair of versions and coordinate upgrades across the release. Triangle removal retains its original Lean 4.19.0 toolchain and separate build directory.
+Both projects pin Lean **4.37.1** and Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Keep their build directories separate. The historical receipts below identify the version used in those runs; they do not attest to builds on a different toolchain.
 
 ### Main project and QRS
 
@@ -87,7 +87,7 @@ python3 proofs/verify.py spin-glass -j 2
 
 The [recorded runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
 
-### Triangle removal (Lean 4.19)
+### Triangle removal
 
 Run the [base project](lean/lean-4.19.0/README.md) for maximum codegree and critical sampling, then the [continuation](lean/lean-4.19.0/Continuation/README.md) with its pinned source selection for the whole-graph comparison. Wider sampling extensions are outside these checks.
 
@@ -97,7 +97,7 @@ The sum-free and [hypercube](lean/lean-4.34.1/Response/Cube/Legal.lean) processe
 
 #### Endpoint commands
 
-From the repository root with [Lean 4.34.1](lean/lean-4.34.1/lean-toolchain), build both modules before running the combined axiom check.
+From the repository root with [Lean 4.37.1](lean/lean-4.34.1/lean-toolchain), build both modules before running the combined axiom check.
 
 ```sh
 cd lean/lean-4.34.1
