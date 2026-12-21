@@ -1,0 +1,87 @@
+name: Palomar full mechanical preflight
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Full verified QRS source commit, 40 lowercase hexadecimal characters
+        required: true
+        type: string
+      request_id:
+        description: Exactly 12 lowercase alphanumeric characters
+        required: true
+        type: string
+      comparator_config_path:
+        description: Repository-relative comparator JSON path
+        required: true
+        type: string
+      project_path:
+        description: Repository-relative project directory (empty for root)
+        required: false
+        type: string
+      formalization_metadata_path:
+        description: Repository-relative formalization.yaml override (empty for project default)
+        required: false
+        type: string
+      authorization_relationship:
+        description: Confirmed exact relationship for this formalization (no default)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify-inputs:
+    runs-on: ubuntu-latest
+    outputs:
+      options: ${{ steps.options.outputs.options }}
+    steps:
+      - id: options
+        env:
+          SHA: ${{ inputs.source_commit }}
+          REQ: ${{ inputs.request_id }}
+          CFG: ${{ inputs.comparator_config_path }}
+          PROJECT: ${{ inputs.project_path }}
+          METADATA: ${{ inputs.formalization_metadata_path }}
+          RELATION: ${{ inputs.authorization_relationship }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          def require(ok, message):
+              if not ok:
+                  raise SystemExit(message)
+          def path(s):
+              require(s and not re.search(r"[\\\\:?#\x00-\x1f\x7f]", s)
+                      and all(x not in ("", ".", "..") for x in s.split("/")),
+                      "Path must be an unambiguous repository-relative POSIX path")
+              return s
+          env = os.environ
+          require(re.fullmatch("[0-9a-f]{40}", env["SHA"]), "Invalid source SHA")
+          require(re.fullmatch("[a-z0-9]{12}", env["REQ"]), "Invalid request ID")
+          relation = env["RELATION"]
+          require(relation in {"I am a responsible author or maintainer",
+                               "I have approval from a responsible author or maintainer"},
+                  "Supply the verified normal authorization relationship")
+          cfg = path(env["CFG"])
+          require(cfg.endswith(".json"), "Comparator expects a JSON path")
+          opt = {"comparator_config_path": cfg, "authorization_relationship": relation}
+          if env["PROJECT"]:
+              project = path(env["PROJECT"])
+              require(cfg.startswith(project + "/"), "Comparator must be inside the project")
+              opt["project_path"] = project
+          if env["METADATA"]:
+              metadata = path(env["METADATA"])
+              require(metadata.split("/")[-1] == "formalization.yaml", "Invalid metadata filename")
+              opt["formalization_metadata_path"] = metadata
+          with open(env["GITHUB_OUTPUT"], "a") as file:
+              print("options=" + json.dumps(opt, separators=(",", ":")), file=file)
+          PY
+  palomar-preflight:
+    needs: verify-inputs
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.source_commit }}
+      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ needs.verify-inputs.outputs.options }}

@@ -1,38 +1,40 @@
 version: "v0.4"
 project:
-  name: "A two-point coupling example for QRS"
+  name: "Finite nonnegative query–response table representation"
   description: >-
-    This Lean formalization proves that a shared two-point coupling has diagonal
-    mass 1, while the independent coupling has diagonal mass 1/2. It is the
-    diagonal example in the published QRS theory library.
+    A response on independently indexed finite input alphabets, with
+    nonnegative masses, satisfies the merge law in every slot if and only
+    if it is represented by a unique nonnegative table. No continuity or
+    normalization hypothesis is imposed. The formal statement does not
+    require a finite output type.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
-  license: Apache-2.0
+  license: "Apache-2.0"
 classification:
-  arxiv: ["math.PR"]
-  msc2020: ["60A10"]
+  arxiv: ["math.RA", "math.PR"]
 sources:
-  - title: "QRS public theory library: Examples"
-    type: formalization
-    relationship: formalizes
-    location: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/Response/QRS/Examples.lean"
+  - title: "Query–Response Systems, Section 1: Representation"
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/papers/qrs/standalone/theory-body.tex"
+    note: "This is a named result in the public QRS manuscript. No claim of priority over classical finite multilinear representation is made."
 status:
-  scope: "The diagonal example only; not the complete QRS library or any application."
+  scope: "The finite table-representation equivalence only. The stochastic realization, Gram theory, moments and applications are not compared by this configuration."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
-    - method: agent
-      framework: ChatGPT/Codex
-      tool_setup: "AI-assisted formalization and migration; Lean 4.37.1 checked the separate source files."
+    - method: "agent"
+      framework: "ChatGPT/Codex"
+      tool_setup: "AI-assisted formalization, statement alignment and Lean builds."
 review:
-  status: unchecked
-  notes: "Mechanical compilation is not a human proof review."
+  status: "unchecked"
+  notes: "Mechanical verification and AI-assisted checks do not constitute human proof review."
 alignment:
-  namespace: Response.QRS.Examples
+  namespace: "Response.QRS"
   statements:
-    - source: "Examples.lean: diagonal"
-      lean: Response.QRS.Examples.diagonal
-      module: Solution
-      status: proved
+    - source: "QRS manuscript, Section 1, Representation"
+      lean: "Response.QRS.merge_iff_unique_table"
+      module: "Solution"
+      status: "proved"

@@ -11,8 +11,8 @@ results. Each configuration has its own independently readable Challenge,
 matching Solution, metadata, and paper-to-Lean statement map. Multiple
 declarations may share one configuration when they form one research result.
 Examples and ancillary lemmas may explain a result but must not stand in for
-the main theorem. The root diagonal-coupling example is a tooling smoke test,
-not a research entry or a substitute for any paper's principal claim.
+the main theorem. The root configuration checks the QRS finite-table representation theorem;
+its scope and exact source comparison are in [QRS-REPRESENTATION.md](QRS-REPRESENTATION.md).
 
 Index every released family against its [existing verification material](../../VERIFICATION.md):
 QRS theory, random 3-SAT, Erdős–Rényi colouring, random regular graph
@@ -24,7 +24,7 @@ belong to their pinned source revisions; module edits require new receipts.
 
 ## Before an official full preflight
 
-1. Run `python3 scripts/check_lean_sources.py` on the release checkout. This
+1. Run `python3 scripts/check_lean_sources.py --ref <release-SHA>` on the release checkout. This
    covers tracked Lean files even outside the selected Lake project. Enforce
    the repository, Git, archive, toolchain, locked dependency, and licence
    requirements as well as the Lean header and line rules.
