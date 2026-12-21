@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsPriorityTrace
+module
+
+public import CriticalQueryTrueResidualSimplePathsPriorityTrace
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival
 open JSP960.BookPrivateCavity JSP960.BookSingleSurvival Catalog Visits PriorCompetition SeedAndAncestors

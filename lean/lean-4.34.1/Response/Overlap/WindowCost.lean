@@ -1,8 +1,11 @@
-import Response.Overlap.RowBound
-import Response.Overlap.HeadCost
-import Response.Overlap.HeadGain
-import Response.Overlap.ScalarBounds
-import Response.Overlap.Peak
+module
+
+public import Response.Overlap.RowBound
+public import Response.Overlap.HeadCost
+public import Response.Overlap.HeadGain
+public import Response.Overlap.ScalarBounds
+public import Response.Overlap.Peak
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

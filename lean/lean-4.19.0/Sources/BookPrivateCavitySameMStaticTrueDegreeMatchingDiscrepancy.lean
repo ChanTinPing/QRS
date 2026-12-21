@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
+module
+
+public import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
+@[expose] public section
 /-! One-tip response bound for the real link matching proxy. The same
 priority roster is replayed in both worlds. The discrepancy moves to
 the other endpoint and flips sign when only one world accepts. -/

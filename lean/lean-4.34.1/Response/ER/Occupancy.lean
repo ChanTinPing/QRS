@@ -1,4 +1,7 @@
-import Response.ER.Transform
+module
+
+public import Response.ER.Transform
+@[expose] public section
 
 /-! A first Bonferroni bound from the first two factorial moments of the
 missing set. We can bound the message without dividing by a random product. -/

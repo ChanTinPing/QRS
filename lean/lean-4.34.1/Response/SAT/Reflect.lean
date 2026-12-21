@@ -1,5 +1,8 @@
-import Response.SAT.Kernel
-import Response.Observation.Series
+module
+
+public import Response.SAT.Kernel
+public import Response.Observation.Series
+@[expose] public section
 open Filter Finset Real
 open scoped Topology
 noncomputable section

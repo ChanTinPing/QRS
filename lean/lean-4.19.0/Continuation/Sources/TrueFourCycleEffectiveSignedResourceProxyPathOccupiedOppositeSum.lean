@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedRosterCollapse
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeOppositeRole
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedRosterCollapse
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeOppositeRole
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

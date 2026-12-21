@@ -1,5 +1,8 @@
+module
+
 -- Source draft: no exceptional palette remains on the zero-extra pooled tape.
-import TrueFourCycleHigherOffActualRootIsolation
+public import TrueFourCycleHigherOffActualRootIsolation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Actual

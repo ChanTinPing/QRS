@@ -1,6 +1,9 @@
-import SATReverseAnglePrice
-import SATReverseHellingerLimit
-import SATReverseHellingerExtremes
+module
+
+public import SATReverseAnglePrice
+public import SATReverseHellingerLimit
+public import SATReverseHellingerExtremes
+@[expose] public section
 
 /-! Transform a bound on the average paid derivative into a
 Hellinger bound on the same path law. This is independent of how the

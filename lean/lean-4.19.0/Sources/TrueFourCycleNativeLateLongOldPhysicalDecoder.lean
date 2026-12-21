@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongOldFixedPlan
-import TrueFourCycleNativeLateLongExteriorDeck
-import TrueFourCycleNativeLateLongKeyDecoder
+module
+
+public import TrueFourCycleNativeLateLongOldFixedPlan
+public import TrueFourCycleNativeLateLongExteriorDeck
+public import TrueFourCycleNativeLateLongKeyDecoder
+@[expose] public section
 
 /-! The actual named and old ordinary rows have a fixed, raw
 injective physical key map, even though the ordinary part has

@@ -1,4 +1,7 @@
-import Response.SATGraph.Fitted
+module
+
+public import Response.SATGraph.Fitted
+@[expose] public section
 
 /-!
 # Accounting for a publicly listed suffix on the true iid sample

@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleMarks
-import CriticalQueryFixedSampleColors
+module
+
+public import CriticalQueryFixedSampleMarks
+public import CriticalQueryFixedSampleColors
+@[expose] public section
 
 /-!
 # Actual marked terminal-host batch after a complete fine transcript

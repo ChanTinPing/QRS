@@ -1,4 +1,7 @@
-import SATEnergyFittedIntegerFactory
+module
+
+public import SATEnergyFittedIntegerFactory
+@[expose] public section
 
 /-! Wire the existing floor/ceiling/deficit arithmetic to the actual
 finite PaperFactory. Each deficit is realized as a singleton row and the

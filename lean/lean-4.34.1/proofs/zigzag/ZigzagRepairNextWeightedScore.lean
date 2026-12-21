@@ -1,4 +1,7 @@
-import ZigzagRepairNextScoreTail
+module
+
+public import ZigzagRepairNextScoreTail
+@[expose] public section
 
 /-! Exponential concentration on the hole-biased placement law, with
 holes held in their admissible range. -/

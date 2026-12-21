@@ -1,5 +1,8 @@
-import SATDotNorthCalc
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import SATDotNorthCalc
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-! Compress the physical finite kernel *before* the IQ coefficient 
 comparison. Both signs and both boundary columns are kept. -/

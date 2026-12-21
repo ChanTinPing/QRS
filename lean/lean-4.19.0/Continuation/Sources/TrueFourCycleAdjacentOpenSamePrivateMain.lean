@@ -1,8 +1,11 @@
+module
+
 -- Source only. Exact same limiting K for both free signed main sectors.
-import TrueFourCycleAdjacentOpenSignedFlowMass
-import TrueFourCycleAdjacentOpenNativeBareLinkRows
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPrivateRatioBand
-import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
+public import TrueFourCycleAdjacentOpenSignedFlowMass
+public import TrueFourCycleAdjacentOpenNativeBareLinkRows
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPrivateRatioBand
+public import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.FirstMoment (suffixCatalog_eligible)

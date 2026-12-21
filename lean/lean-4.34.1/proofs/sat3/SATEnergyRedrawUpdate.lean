@@ -1,7 +1,10 @@
-import SATEnergyOwnerPerspective
-import SATEnergyRedrawSites
-import SATEnergyRedrawBlocks
-import SATEnergyRedrawLocal
+module
+
+public import SATEnergyOwnerPerspective
+public import SATEnergyRedrawSites
+public import SATEnergyRedrawBlocks
+public import SATEnergyRedrawLocal
+@[expose] public section
 
 /-! Under independent redraws, the weak prediction is local to the
 owner of the vacancy. Other word likelihoods integrate to one, not

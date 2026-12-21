@@ -1,4 +1,7 @@
-import BookPrivateCavityDepth
+module
+
+public import BookPrivateCavityDepth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory intervalIntegral Set

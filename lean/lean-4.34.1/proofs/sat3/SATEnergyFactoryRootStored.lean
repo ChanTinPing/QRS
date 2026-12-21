@@ -1,5 +1,8 @@
-import SATEnergyStoredFailure
-import SATEnergyFactoryCappedWindow
+module
+
+public import SATEnergyStoredFailure
+public import SATEnergyFactoryCappedWindow
+@[expose] public section
 
 /-! Capped trial assignment: one real marked matching window contains every
 input to the original root failure test. -/

@@ -1,4 +1,7 @@
-import Response.SATGraph.Outward
+module
+
+public import Response.SATGraph.Outward
+@[expose] public section
 
 /-!
 # Joining old sockets in a prescribed list of pairs

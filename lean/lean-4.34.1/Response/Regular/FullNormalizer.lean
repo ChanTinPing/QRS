@@ -1,4 +1,7 @@
-import Response.Regular.RawHardLine
+module
+
+public import Response.Regular.RawHardLine
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

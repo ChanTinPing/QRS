@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
-import TrueFourCycleEffectiveProbeMarginals
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
+public import TrueFourCycleEffectiveProbeMarginals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

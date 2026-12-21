@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
-import BookPrivateCavityBFLForwardActualGuard
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
+public import BookPrivateCavityBFLForwardActualGuard
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess JSP960.BookPrivateCavity JSP960.BookJointSurvival

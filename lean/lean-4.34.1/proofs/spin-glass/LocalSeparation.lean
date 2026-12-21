@@ -1,6 +1,9 @@
-import Phase
-import BoundaryTail
-import TailInvariant
+module
+
+public import Phase
+public import BoundaryTail
+public import TailInvariant
+@[expose] public section
 
 /-!
 # Failure of local agreement almost surely

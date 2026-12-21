@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeAnalyticDeriv
-import TrueFourCycleEffectiveSignedResourceProxyL1AuxBudget
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeAnalyticDeriv
+public import TrueFourCycleEffectiveSignedResourceProxyL1AuxBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity

@@ -1,6 +1,9 @@
-import TrueFourCycleForwardOverflowComparison
-import TrueFourCycleForwardLocalSupportTransfer
-import BookJointSurvivalOutsideTypes
+module
+
+public import TrueFourCycleForwardOverflowComparison
+public import TrueFourCycleForwardLocalSupportTransfer
+public import BookJointSurvivalOutsideTypes
+@[expose] public section
 
 /-! A physical-type inclusion between two genuine transcripts
 implies enrolled-label inclusion, even when the two chronological

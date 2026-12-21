@@ -1,6 +1,9 @@
-import TerminalDegreeForkWordPrefix
-import TerminalDegreeFrozenForkPins
-import TerminalDegreeLateForkWordCount
+module
+
+public import TerminalDegreeForkWordPrefix
+public import TerminalDegreeFrozenForkPins
+public import TerminalDegreeLateForkWordCount
+@[expose] public section
 
 /-! Count a complete class of fork witnesses at any retained lengths.
 The same early prefix indexes one deterministic boundary roster; only

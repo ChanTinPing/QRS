@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshGridInversePowers
+module
+
+public import TrueFourCycleIndependentOffFreshGridInversePowers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset

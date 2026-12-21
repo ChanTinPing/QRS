@@ -1,6 +1,9 @@
-import Response.SATModel.UniformArm
-import Response.SATModel.RootBlocks
-import Response.SATModel.RootTile
+module
+
+public import Response.SATModel.UniformArm
+public import Response.SATModel.RootBlocks
+public import Response.SATModel.RootTile
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,4 +1,7 @@
-import Response.ERLower.PriceBad
+module
+
+public import Response.ERLower.PriceBad
+@[expose] public section
 
 /-! Explicit evaluation of both signed Poisson tails. -/
 open Finset Real Response.ER

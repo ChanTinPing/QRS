@@ -1,4 +1,7 @@
-import Response.SATGraph.OpeningStock
+module
+
+public import Response.SATGraph.OpeningStock
+@[expose] public section
 
 /-!
 # Deletion at the scale of the ambient band

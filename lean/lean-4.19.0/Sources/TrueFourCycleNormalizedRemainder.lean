@@ -1,5 +1,8 @@
-import TrueFourCycleLogTimeDrift
-import TrueFourCycleVolterraAbsorption
+module
+
+public import TrueFourCycleLogTimeDrift
+public import TrueFourCycleVolterraAbsorption
+@[expose] public section
 
 /-! Normalize the true marked error once, before taking its
 probability bound. In the entire physical horizon the factor

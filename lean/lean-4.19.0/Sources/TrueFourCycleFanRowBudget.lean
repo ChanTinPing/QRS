@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveFan
+module
+
+public import TrueFourCycleEffectiveFan
+@[expose] public section
 
 /-! The actual omission burden of a declared effective fan is at most
 two per resource, independent of its length. On the tetrahedral core

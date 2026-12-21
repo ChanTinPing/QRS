@@ -1,6 +1,9 @@
-import SATTaggedMeter
-import SATTaggedPrecise
-import SATTaggedBookS
+module
+
+public import SATTaggedMeter
+public import SATTaggedPrecise
+public import SATTaggedBookS
+@[expose] public section
 namespace Response.SATSign.Tagged.Packing.Book
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 40000

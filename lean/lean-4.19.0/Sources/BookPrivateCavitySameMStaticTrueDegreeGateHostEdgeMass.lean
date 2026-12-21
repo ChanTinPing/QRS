@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDriftBudget
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDriftBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

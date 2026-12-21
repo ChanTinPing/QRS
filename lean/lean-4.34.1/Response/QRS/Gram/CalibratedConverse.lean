@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Experiments
+module
+
+public import Response.QRS.Gram.Experiments
+@[expose] public section
 
 /-!
 # Recovering matrix order from actual calibrated comparisons

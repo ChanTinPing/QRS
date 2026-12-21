@@ -1,4 +1,7 @@
-import ERReverseTransfer
+module
+
+public import ERReverseTransfer
+@[expose] public section
 
 /-! No boundary limit is needed for letters. Averaging one step
 already multiplies their total charge by a factor at most one half. -/

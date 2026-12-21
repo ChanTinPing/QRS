@@ -1,4 +1,7 @@
-import ERReverseBill
+module
+
+public import ERReverseBill
+@[expose] public section
 
 /-! A legal change from a wildcard to a hard letter is transmitted
 at a child only if the other children miss both the introduced

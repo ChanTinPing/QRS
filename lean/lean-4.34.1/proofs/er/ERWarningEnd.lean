@@ -1,4 +1,7 @@
-import ERWarningMarginals
+module
+
+public import ERWarningMarginals
+@[expose] public section
 
 /-! The terminal expense is bounded using the ordinary, unweighted
 law of the constructed outgoing history. -/

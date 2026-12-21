@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSeedSignedSix
-import BookJointSurvivalTranscriptMeasurable
+module
+
+public import TrueFourCycleNativeSeedSignedSix
+public import BookJointSurvivalTranscriptMeasurable
+@[expose] public section
 
 /-! Genuine transcript measurability, including the invocation
 markers used for physical enrollment (eager reads alone would not

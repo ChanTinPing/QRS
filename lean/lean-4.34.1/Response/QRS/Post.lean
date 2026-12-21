@@ -1,4 +1,7 @@
-import Response.QRS.Records
+module
+
+public import Response.QRS.Records
+@[expose] public section
 open NNReal Finset
 noncomputable section
 namespace Response.QRS

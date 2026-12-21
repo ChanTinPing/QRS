@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeEarPhysicalChart
+module
+
+public import CriticalQueryTrueResidualForestNativeEarPhysicalChart
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

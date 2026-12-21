@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryQuarterInitializerOriented
+module
+
+public import TrueFourCycleSameMOrdinaryQuarterInitializerOriented
+@[expose] public section
 
 /-! Source only. The exact native endpoint at the common accepted cut, conditional on a thin signed compensator estimate. -/
 namespace JSP960.TrueFourCycle

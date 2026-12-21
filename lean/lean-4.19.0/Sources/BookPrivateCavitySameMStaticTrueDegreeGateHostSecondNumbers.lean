@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedHigherActual
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedHigherActual
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedHigherActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedHigherActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

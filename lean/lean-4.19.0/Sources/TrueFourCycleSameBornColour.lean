@@ -1,4 +1,7 @@
-import TrueFourCycleTetrahedralCore
+module
+
+public import TrueFourCycleTetrahedralCore
+@[expose] public section
 
 /-! Actual exceptional spokes carry the prefix anchor colour, but the
 statement applies to their registry basin in the full mixed sweep. -/

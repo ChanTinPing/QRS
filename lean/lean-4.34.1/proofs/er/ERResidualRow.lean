@@ -1,4 +1,7 @@
-import ERResidualFresh
+module
+
+public import ERResidualFresh
+@[expose] public section
 
 /-! Average the fresh-port estimate over the actual labelled graph,
 retaining the uniform paid drift of the multiplier. -/

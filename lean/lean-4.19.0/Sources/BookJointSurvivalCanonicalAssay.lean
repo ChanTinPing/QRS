@@ -1,4 +1,7 @@
-import BookJointSurvivalBlockContext
+module
+
+public import BookJointSurvivalBlockContext
+@[expose] public section
 
 /-! An actual reached canonical native step gives a passing, fully
 verified AssayEvidence on the same (possibly stopped) physical tape. -/

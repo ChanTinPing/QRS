@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimProbes
-import TrueFourCycleEffectiveSignedResourceProxyPathFullProbeRebase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimProbes
+public import TrueFourCycleEffectiveSignedResourceProxyPathFullProbeRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

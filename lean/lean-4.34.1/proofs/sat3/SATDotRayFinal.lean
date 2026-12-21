@@ -1,7 +1,10 @@
-import SATDotRayComposed
-import SATDotRayZAll
-import SATDotRayCashAll
-import SATDotRayHighCashAll
+module
+
+public import SATDotRayComposed
+public import SATDotRayZAll
+public import SATDotRayCashAll
+public import SATDotRayHighCashAll
+@[expose] public section
 
 /-! True middle-window score: no matrix, tariff, moment, or analytical
 witness remains as a hypothesis. The stationarity and κ hypotheses are

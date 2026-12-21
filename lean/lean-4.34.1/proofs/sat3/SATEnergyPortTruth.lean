@@ -1,7 +1,10 @@
-import SATEnergyPortHead
-import SATEnergyHeadDCT
-import SATEnergyBayesReader
-import SATReverseBayesDisintegrate
+module
+
+public import SATEnergyPortHead
+public import SATEnergyHeadDCT
+public import SATEnergyBayesReader
+public import SATReverseBayesDisintegrate
+@[expose] public section
 
 /-! Assemble the true finite heads with exactly the physical coefficients.
 Only positive words enter a head. Their increasing union is full mass. -/

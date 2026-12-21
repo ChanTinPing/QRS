@@ -1,7 +1,10 @@
-import CriticalQueryActualLateReferenceRestriction
-import CriticalQueryReferenceActionHistory
-import CriticalQueryReferenceActionDecode
-import CriticalQueryReferenceFIFORowReadout
+module
+
+public import CriticalQueryActualLateReferenceRestriction
+public import CriticalQueryReferenceActionHistory
+public import CriticalQueryReferenceActionDecode
+public import CriticalQueryReferenceFIFORowReadout
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

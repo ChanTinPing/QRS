@@ -1,5 +1,8 @@
-import CriticalQueryPredictableHellinger
-import CriticalQueryFixedSampleKL
+module
+
+public import CriticalQueryPredictableHellinger
+public import CriticalQueryFixedSampleKL
+@[expose] public section
 
 /-!
 # Finite KL chain rule for the actual-to-iid bit comparison

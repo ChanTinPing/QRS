@@ -1,4 +1,7 @@
-import SATEnergyProjectiveTrajectory
+module
+
+public import SATEnergyProjectiveTrajectory
+@[expose] public section
 
 /-!
 # Adjacent coherence and one-window laws determine all joint reads

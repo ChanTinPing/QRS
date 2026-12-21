@@ -1,6 +1,9 @@
-import Response.Zigzag.Gain
-import Response.Zigzag.Options
-import Response.Zigzag.Drift
+module
+
+public import Response.Zigzag.Gain
+public import Response.Zigzag.Options
+public import Response.Zigzag.Drift
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

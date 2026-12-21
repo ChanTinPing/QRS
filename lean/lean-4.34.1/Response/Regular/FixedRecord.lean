@@ -1,4 +1,7 @@
-import Response.Regular.PairTape
+module
+
+public import Response.Regular.PairTape
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

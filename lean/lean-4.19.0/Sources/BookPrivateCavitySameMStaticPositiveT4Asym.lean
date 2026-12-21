@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Endpoint
-import BookSingleSurvivalPrefixMultiplierRates
+
+public import BookPrivateCavitySameMStaticPositiveT4Endpoint
+public import BookSingleSurvivalPrefixMultiplierRates
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival
 open IntegerCut SpreadFromGuard PrefixMultiplierRates OffPathEnvelope

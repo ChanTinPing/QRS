@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectivePhysicalFlatBlock
+module
+
+public import TrueFourCycleLongInjectivePhysicalFlatBlock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

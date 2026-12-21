@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardTrueMode
-import CriticalQueryTrueResidualForestNativeRayleighRMS
+module
+
+public import BookPrivateCavityBFLForwardTrueMode
+public import CriticalQueryTrueResidualForestNativeRayleighRMS
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset BookPrivateCavity

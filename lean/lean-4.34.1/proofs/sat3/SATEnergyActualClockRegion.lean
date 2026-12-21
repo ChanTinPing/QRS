@@ -1,4 +1,7 @@
-import SATEnergyActualClockHalfLocality
+module
+
+public import SATEnergyActualClockHalfLocality
+@[expose] public section
 
 /-!
 # Exact cavity clocks on a forward-closed region of one actual half

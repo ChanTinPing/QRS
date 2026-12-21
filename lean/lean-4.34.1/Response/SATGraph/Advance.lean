@@ -1,5 +1,8 @@
-import Response.SATGraph.Garden
-import Response.SATGraph.Ledger
+module
+
+public import Response.SATGraph.Garden
+public import Response.SATGraph.Ledger
+@[expose] public section
 
 /-!
 # An increment of the deficit for iid public blocks

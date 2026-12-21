@@ -1,4 +1,7 @@
-import ZigzagOddsHarris
+module
+
+public import ZigzagOddsHarris
+@[expose] public section
 
 /-! A finite independent product law on the present coordinates. These
 coordinates can include both free edges and private tag bits. The two

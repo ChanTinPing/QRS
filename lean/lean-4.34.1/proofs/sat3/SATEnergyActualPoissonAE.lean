@@ -1,4 +1,7 @@
-import SATEnergyActualPoissonBackground
+module
+
+public import SATEnergyActualPoissonBackground
+@[expose] public section
 
 /-! The conditional reports are only unique almost surely. The true
 Poisson last-slot bound uses layerwise almost-sure comparison under

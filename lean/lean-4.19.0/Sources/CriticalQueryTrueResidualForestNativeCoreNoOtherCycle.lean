@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreClosedCensus
-import Mathlib.Data.Finset.Max
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreClosedCensus
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-! A truly closed planted forest cannot conceal another cycle in its
 decoration. The proof only uses a birth ranking and the physical

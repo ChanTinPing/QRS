@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateWordRootClock
-import BookPrivateCavitySameMStaticTrueDegreeGateBranchPartition
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateWordRootClock
+public import BookPrivateCavitySameMStaticTrueDegreeGateBranchPartition
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

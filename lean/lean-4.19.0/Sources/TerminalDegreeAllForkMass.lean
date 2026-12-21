@@ -1,5 +1,8 @@
-import TerminalDegreeRealForkWindow
-import TerminalDegreeForkNumeric
+module
+
+public import TerminalDegreeRealForkWindow
+public import TerminalDegreeForkNumeric
+@[expose] public section
 
 /-! The first-internal-defect witness is averaged over an actual live
 neighbor seed. Each layer has fixed stem and arm lengths. This theorem

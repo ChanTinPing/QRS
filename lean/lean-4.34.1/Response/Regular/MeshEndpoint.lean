@@ -1,5 +1,8 @@
-import Response.Regular.MeshMass
-import Response.Regular.LowFull
+module
+
+public import Response.Regular.MeshMass
+public import Response.Regular.LowFull
+@[expose] public section
 
 open Response.ER Response.ER.Profile Real Finset Filter Topology MeasureTheory Response.Regular.Pivot
 open scoped Classical

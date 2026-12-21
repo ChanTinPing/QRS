@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortPhysicalTrunkWalk
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import TrueFourCycleFreshShortPhysicalTrunkWalk
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

@@ -1,5 +1,8 @@
-import CriticalQueryActualReducedStencilAtom
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import CriticalQueryActualReducedStencilAtom
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 /-! Algebra for the independent short-piece reference. Arbitrary
 topologically ordered parent rules give a normalized product of

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualBoundaryPhase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualBoundaryPhase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Matrix

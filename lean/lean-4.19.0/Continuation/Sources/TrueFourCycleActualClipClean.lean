@@ -1,7 +1,10 @@
-import TrueFourCycleActualClipDirty
-import BookJointSurvivalZeroAssembly
-import BookJointSurvivalRepeatGeometry
-import BookJointSurvivalPricedNormal
+module
+
+public import TrueFourCycleActualClipDirty
+public import BookJointSurvivalZeroAssembly
+public import BookJointSurvivalRepeatGeometry
+public import BookJointSurvivalPricedNormal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

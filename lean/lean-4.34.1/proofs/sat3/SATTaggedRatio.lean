@@ -1,4 +1,7 @@
-import SATTaggedPhysical
+module
+
+public import SATTaggedPhysical
+@[expose] public section
 
 /-! A derivative-free envelope for the tagged intensity ratio. Reflecting
 the integral defining Ψ separates the price of the two coordinates. -/

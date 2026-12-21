@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedCatalogue
-import TrueFourCycleNativeLateLongExteriorFinalScalar
+module
+
+public import TrueFourCycleNativeLateLongNamedCatalogue
+public import TrueFourCycleNativeLateLongExteriorFinalScalar
+@[expose] public section
 
 /-! The named marked dictionary has at most as many entries
 as the already paid ordinary sheet at suffix length zero. -/

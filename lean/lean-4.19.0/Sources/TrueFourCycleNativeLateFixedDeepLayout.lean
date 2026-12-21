@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateFixedDeepPrivateBank
-import TrueFourCycleNativeLateMixedBankLayout
-import TrueFourCycleNativeLatePaymentSlots
+module
+
+public import TrueFourCycleNativeLateFixedDeepPrivateBank
+public import TrueFourCycleNativeLateMixedBankLayout
+public import TrueFourCycleNativeLatePaymentSlots
+@[expose] public section
 
 /-! For an actual deep exterior word with no charged named ports,
 embed all fixed deep pins and their side cones into one unopened

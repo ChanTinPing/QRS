@@ -1,8 +1,11 @@
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+@[expose] public section
 open Polynomial
 noncomputable section
 namespace Response.Regular

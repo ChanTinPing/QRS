@@ -1,5 +1,8 @@
+module
+
 -- Source only. Assemble native short/long correction after the literal missing physical mask.
-import TrueFourCycleAdjacentOpenShortPhysicalMatrix
+public import TrueFourCycleAdjacentOpenShortPhysicalMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset Matrix MeasureTheory

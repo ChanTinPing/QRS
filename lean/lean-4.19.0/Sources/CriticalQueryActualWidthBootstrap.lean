@@ -1,5 +1,8 @@
-import CriticalQueryActualScalarInnovation
-import CriticalQueryActualSignedTally
+module
+
+public import CriticalQueryActualScalarInnovation
+public import CriticalQueryActualSignedTally
+@[expose] public section
 
 /-! Coarse true mean estimates already suffice to prevent the actual
 active width from running away. This step uses no codegree cancellation,

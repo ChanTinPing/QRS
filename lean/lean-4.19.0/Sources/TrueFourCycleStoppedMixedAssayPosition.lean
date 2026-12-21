@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedMixedBirthIndex
+module
+
+public import TrueFourCycleStoppedMixedBirthIndex
+@[expose] public section
 
 /-! Recover the actual preceding assay prefix of a retained invocation.
 The job-local unique-position proof is used only after the true source

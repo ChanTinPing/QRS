@@ -1,6 +1,9 @@
-import FVRectangle
-import FVInduction
-import FVTerminalAtoms
+module
+
+public import FVRectangle
+public import FVInduction
+public import FVTerminalAtoms
+@[expose] public section
 
 /-!
 # The joint limit for centred couplings of finite positive variance

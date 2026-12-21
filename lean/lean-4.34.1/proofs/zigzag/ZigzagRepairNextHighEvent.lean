@@ -1,8 +1,11 @@
-import ZigzagRepairNextHighSuccess
-import ZigzagRepairNextHighMarginal
-import ZigzagRepairNextHighNoise
-import ZigzagMenuPrepare
-import ZigzagPosMomCost
+module
+
+public import ZigzagRepairNextHighSuccess
+public import ZigzagRepairNextHighMarginal
+public import ZigzagRepairNextHighNoise
+public import ZigzagMenuPrepare
+public import ZigzagPosMomCost
+@[expose] public section
 
 /-! In the phase above one half, the fluctuation of the smaller
 layer is negligible on the testing scale. The chosen budget is the

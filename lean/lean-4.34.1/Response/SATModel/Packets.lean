@@ -1,4 +1,7 @@
-import Response.SATModel.Crossing
+module
+
+public import Response.SATModel.Crossing
+@[expose] public section
 
 /-!
 # Mass-zero packets on the positive square

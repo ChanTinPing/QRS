@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffClockSwap
-import TrueFourCycleHigherOffPhysicalPalette
-import TrueFourCycleHigherOffFiniteCells
+module
+
+public import TrueFourCycleHigherOffClockSwap
+public import TrueFourCycleHigherOffPhysicalPalette
+public import TrueFourCycleHigherOffFiniteCells
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongChartAdmission
-import TrueFourCycleNativeLateLongExteriorCovered
-import TrueFourCycleNativeInitialActualBraceLegs
+module
+
+public import TrueFourCycleNativeLateLongChartAdmission
+public import TrueFourCycleNativeLateLongExteriorCovered
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! The literal rejected long-cone exterior score has one
 actually admitted chart. The third root stays a passive closure

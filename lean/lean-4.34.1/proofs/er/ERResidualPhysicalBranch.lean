@@ -1,6 +1,9 @@
-import ERResidualHasShort
-import ERResidualReductionBranch
-import ERReportLateGeometry
+module
+
+public import ERResidualHasShort
+public import ERResidualReductionBranch
+public import ERReportLateGeometry
+@[expose] public section
 
 /-! It suffices to exhibit the physical comparison for one supported type at a time. -/
 noncomputable section

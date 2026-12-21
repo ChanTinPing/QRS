@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRimInverse
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRimInverse
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

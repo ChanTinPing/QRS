@@ -1,5 +1,8 @@
-import SATNullInsertDerivative
-import Response.SAT.Node
+module
+
+public import SATNullInsertDerivative
+public import Response.SAT.Node
+@[expose] public section
 
 /-! Identify the insertion maps with the selected star's existing scalar readout. -/
 

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCoupledLimitGeneric
-import TrueFourCycleEffectiveSharedSpokeBoundaryEnvelope
+module
+
+public import TrueFourCycleEffectiveCoupledLimitGeneric
+public import TrueFourCycleEffectiveSharedSpokeBoundaryEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Filter Set Finset

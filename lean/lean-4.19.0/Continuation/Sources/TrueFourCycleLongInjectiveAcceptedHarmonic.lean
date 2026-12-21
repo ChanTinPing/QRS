@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveSharpStripe
-import BookPrivateCavityBFLForwardNoiseFinal
+module
+
+public import TrueFourCycleLongInjectiveSharpStripe
+public import BookPrivateCavityBFLForwardNoiseFinal
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

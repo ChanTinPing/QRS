@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLMomentRoster
-import RemovalTerminalLawEarlyTrackingPhaseSpread
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMomentRoster
+public import RemovalTerminalLawEarlyTrackingPhaseSpread
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

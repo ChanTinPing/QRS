@@ -1,4 +1,7 @@
-import Response.ERLower.StarBayes
+module
+
+public import Response.ERLower.StarBayes
+@[expose] public section
 
 /-! The actual compatibility test at a paired edge has Bayes report
 price V(P,P')/V(q,q'), with wildcard always legal. -/

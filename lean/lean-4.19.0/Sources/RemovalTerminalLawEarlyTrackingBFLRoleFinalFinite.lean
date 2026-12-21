@@ -1,8 +1,11 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleActualDrift
-import RemovalTerminalLawEarlyTrackingBFLRoleOuterPoolBudget
-import RemovalTerminalLawEarlyTrackingBFLRoleTrueHostWindow
-import RemovalTerminalLawEarlyTrackingBFLRoleBudgetNumeric
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleActualDrift
+public import RemovalTerminalLawEarlyTrackingBFLRoleOuterPoolBudget
+public import RemovalTerminalLawEarlyTrackingBFLRoleTrueHostWindow
+public import RemovalTerminalLawEarlyTrackingBFLRoleBudgetNumeric
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity BookJointSurvival

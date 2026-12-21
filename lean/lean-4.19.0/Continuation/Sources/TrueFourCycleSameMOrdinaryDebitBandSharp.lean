@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryDebitBandTails
-import BookJointSurvivalCanonicalFailure
+module
+
+public import TrueFourCycleSameMOrdinaryDebitBandTails
+public import BookJointSurvivalCanonicalFailure
+@[expose] public section
 
 /-! The owners price the full signed drift on a sharper joint guard.
 The original stopped debit retains its old guard. Pay the difference

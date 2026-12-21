@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalLiteralScore
-import TerminalDegreeLateEnergyCriticalTail
+module
+
+public import CriticalQueryActualLateNativeCriticalLiteralScore
+public import TerminalDegreeLateEnergyCriticalTail
+@[expose] public section
 
 /-! The entire critical adjacency theorem reduces to the early
 physical-prefix predictor tail. Late capping, transfer, and the

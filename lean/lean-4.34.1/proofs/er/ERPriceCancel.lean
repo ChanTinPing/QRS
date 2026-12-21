@@ -1,5 +1,8 @@
-import ERPricePalm
-import ERPosteriorGap
+module
+
+public import ERPricePalm
+public import ERPosteriorGap
+@[expose] public section
 
 /-! Comparing two observation rules without estimating the absolute
 entropy of their common bare histories. -/

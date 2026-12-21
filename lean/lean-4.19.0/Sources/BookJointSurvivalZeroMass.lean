@@ -1,5 +1,8 @@
-import BookJointSurvivalZeroCanonical
-import BookJointSurvivalCombineChecks
+module
+
+public import BookJointSurvivalZeroCanonical
+public import BookJointSurvivalCombineChecks
+@[expose] public section
 
 /-! True canonical zero-extra success is bounded by independent
 occurrence success for the same complete root book. -/

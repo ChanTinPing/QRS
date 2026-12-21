@@ -1,5 +1,8 @@
-import DotRegularNegative
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import DotRegularNegative
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 
 /-! Final projection of degree-two configuration transfer to the real
 uniform labelled simple graph. The incoming finite inequality compares

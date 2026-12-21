@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativePhase
-import TrueFourCycleEffectiveRelativeCoreClamp
-import BookPrivateCavitySameMStaticTrueDegreeGateFiniteCalibration
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativePhase
+public import TrueFourCycleEffectiveRelativeCoreClamp
+public import BookPrivateCavitySameMStaticTrueDegreeGateFiniteCalibration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import SATDotNorthMinusMixed
-import SATDotNorthMinusGain
+module
+
+public import SATDotNorthMinusMixed
+public import SATDotNorthMinusGain
+@[expose] public section
 
 /-! Connect the oriented second branch from the finite kernel directly
 to the Jensen row; no approximation on the old prior is used here. -/

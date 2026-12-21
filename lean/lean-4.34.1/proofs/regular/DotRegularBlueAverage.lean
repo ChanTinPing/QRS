@@ -1,6 +1,9 @@
-import DotRegularRawCore
-import DotRegularBluePins
-import DotRegularBlueGraph
+module
+
+public import DotRegularRawCore
+public import DotRegularBluePins
+public import DotRegularBlueGraph
+@[expose] public section
 
 /-! Quantitative lower side under independent uniform red-blue
 augmentation for any literal vertexwise layout. -/

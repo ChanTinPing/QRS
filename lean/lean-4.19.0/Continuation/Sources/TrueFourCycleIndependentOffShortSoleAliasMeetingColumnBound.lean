@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasFullFootprintSplit
-import Mathlib.Data.Matrix.Basic
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasFullFootprintSplit
+public import Mathlib.Data.Matrix.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

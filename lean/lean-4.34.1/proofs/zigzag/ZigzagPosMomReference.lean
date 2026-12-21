@@ -1,5 +1,8 @@
-import ZigzagPosMomAbsent
-import ZigzagRepairNextScreen
+module
+
+public import ZigzagPosMomAbsent
+public import ZigzagRepairNextScreen
+@[expose] public section
 
 /-! The same absence certificate on the reference graph. The
 normalization is a density relative to the uniform graph law. -/

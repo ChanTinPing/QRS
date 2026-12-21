@@ -1,6 +1,9 @@
+module
 
-import BookSingleSurvivalMarkedAverage
-import BookSingleSurvivalPrefixMultiplierRates
+
+public import BookSingleSurvivalMarkedAverage
+public import BookSingleSurvivalPrefixMultiplierRates
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookSingleSurvival MarkedAverage OffPathEnvelope WitnessMass
 open Filter Asymptotics

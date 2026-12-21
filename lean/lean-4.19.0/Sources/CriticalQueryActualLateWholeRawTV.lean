@@ -1,4 +1,7 @@
-import CriticalQueryActualLateOrdinalRawPath
+module
+
+public import CriticalQueryActualLateOrdinalRawPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

@@ -1,4 +1,7 @@
-import ERFreshRead
+module
+
+public import ERFreshRead
+@[expose] public section
 
 /-! Relabel both the socket set and the hidden request order. The
 identity includes the empty fallback for infeasible data. -/

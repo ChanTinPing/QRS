@@ -1,7 +1,10 @@
-import SATReverseClauseTrueWordPush
-import SATReverseActualSocketKL
-import Mathlib.InformationTheory.KullbackLeibler.ChainRule
-import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+module
+
+public import SATReverseClauseTrueWordPush
+public import SATReverseActualSocketKL
+public import Mathlib.InformationTheory.KullbackLeibler.ChainRule
+public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+@[expose] public section
 
 /-! Exact signed true next clause word at one reachable positive
 public socket. The independent original marks are adjoined to

@@ -1,5 +1,8 @@
-import BookPrivateCavityBridge
-import BookPrivateCavityTape
+module
+
+public import BookPrivateCavityBridge
+public import BookPrivateCavityTape
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

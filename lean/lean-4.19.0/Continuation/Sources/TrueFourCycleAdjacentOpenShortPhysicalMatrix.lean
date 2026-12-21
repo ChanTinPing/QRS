@@ -1,6 +1,9 @@
+module
+
 -- Source only. Exact native short kernel and comparison share one physical missing mask.
-import TrueFourCycleAdjacentOpenNativeLongCut
-import TrueFourCycleAdjacentOpenSignedActualStar
+public import TrueFourCycleAdjacentOpenNativeLongCut
+public import TrueFourCycleAdjacentOpenSignedActualStar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set Finset

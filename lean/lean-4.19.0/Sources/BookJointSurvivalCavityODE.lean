@@ -1,4 +1,7 @@
-import BookJointSurvivalCavityForcing
+module
+
+public import BookJointSurvivalCavityForcing
+@[expose] public section
 
 /-!
 The normalized z,I equations supply their integral form directly.

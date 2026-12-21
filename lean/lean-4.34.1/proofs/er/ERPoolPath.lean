@@ -1,4 +1,7 @@
-import ERPoolState
+module
+
+public import ERPoolState
+@[expose] public section
 
 /-! A one-star path formula for the full marked sample. Reversal
 symmetry handles unused tags without a positive-mass assumption. -/

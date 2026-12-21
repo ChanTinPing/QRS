@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualFinitePhaseScale
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualFinitePhaseScale
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

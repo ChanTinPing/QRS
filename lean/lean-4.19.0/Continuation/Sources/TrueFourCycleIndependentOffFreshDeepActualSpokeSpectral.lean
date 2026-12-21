@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshActualLinkRowGuard
-import TrueFourCycleIndependentOffSameCutStoppedGate
-import TrueFourCycleEffectivePhysicalLinkPower
+module
+
+public import TrueFourCycleIndependentOffFreshActualLinkRowGuard
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+public import TrueFourCycleEffectivePhysicalLinkPower
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix Filter NormedSpace JSP960.TrueFourCycle

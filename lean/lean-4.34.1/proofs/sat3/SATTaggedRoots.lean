@@ -1,4 +1,7 @@
-import SATTaggedRational
+module
+
+public import SATTaggedRational
+@[expose] public section
 
 /-!
 # Eliminate a continuous mark by depressing one cubic

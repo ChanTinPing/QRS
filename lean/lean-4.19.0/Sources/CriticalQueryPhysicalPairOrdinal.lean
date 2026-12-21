@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairFixedCounts
-import CriticalQueryLiteralOrderedBirths
+module
+
+public import CriticalQueryPhysicalPairFixedCounts
+public import CriticalQueryLiteralOrderedBirths
+@[expose] public section
 
 /-! The selected rank of a physical ordered row and the fixed global birth
 ordinal read the same literal host label. The target parents and the

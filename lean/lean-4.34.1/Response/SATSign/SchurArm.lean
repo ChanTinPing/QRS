@@ -1,4 +1,7 @@
-import Response.SATSign.SchurSound
+module
+
+public import Response.SATSign.SchurSound
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset MeasureTheory Response.ER

@@ -1,1 +1,4 @@
-import Response.SATModel.Release
+module
+
+public import Response.SATModel.Release
+@[expose] public section

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMixtureKernels
+module
+
+public import CriticalQueryActualLateNativeMixtureKernels
+@[expose] public section
 
 /-! Annealed reduction for the actual deletion process. The comparator
 has the same density-adaptive size **and actual q** distribution, with

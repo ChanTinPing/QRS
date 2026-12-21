@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedNeutralUnitBudget
-import TrueFourCycleEffectiveMixedNativeDuplicate
-import TrueFourCycleEffectiveMixedShortNativeGate
+module
+
+public import TrueFourCycleEffectiveMixedNeutralUnitBudget
+public import TrueFourCycleEffectiveMixedNativeDuplicate
+public import TrueFourCycleEffectiveMixedShortNativeGate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Filter Set Asymptotics

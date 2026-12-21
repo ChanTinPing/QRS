@@ -1,5 +1,8 @@
-import ERReportStarSiblings
-import ERReportPublicTag
+module
+
+public import ERReportStarSiblings
+public import ERReportPublicTag
+@[expose] public section
 
 /-! Branches in the global true uniform-hole mixture use exactly
 the star and port from the physical address at the fixed public type.

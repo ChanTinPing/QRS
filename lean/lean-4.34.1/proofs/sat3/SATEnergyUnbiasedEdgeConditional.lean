@@ -1,5 +1,8 @@
-import SATEnergyPhysicalAppendPalm
-import SATEnergyActualMarkedEdgeRoot
+module
+
+public import SATEnergyPhysicalAppendPalm
+public import SATEnergyActualMarkedEdgeRoot
+@[expose] public section
 
 /-! The two directions of observing one distinguished physical clause
 socket have the same actual selected marked law on the genuine joint

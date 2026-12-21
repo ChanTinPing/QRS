@@ -1,5 +1,8 @@
-import CriticalQueryReferenceLateEmptyBill
-import CriticalQueryReferenceVetoFibers
+module
+
+public import CriticalQueryReferenceLateEmptyBill
+public import CriticalQueryReferenceVetoFibers
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

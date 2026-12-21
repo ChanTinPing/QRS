@@ -1,4 +1,7 @@
-import ERHistoryContract
+module
+
+public import ERHistoryContract
+@[expose] public section
 
 /-! Compactness and the gap estimate supply a scalar fixed point for
 each sufficiently large cutoff. The infinite-degree fixed point is

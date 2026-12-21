@@ -1,4 +1,7 @@
-import Response.Regular.SlotSylvester
+module
+
+public import Response.Regular.SlotSylvester
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

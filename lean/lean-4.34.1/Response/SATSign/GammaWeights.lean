@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 namespace Response.SATSign
 open Complex

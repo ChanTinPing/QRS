@@ -1,6 +1,9 @@
-import Response.ERLower.SlotMix
-import Response.ERLower.HeadMoments
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Response.ERLower.SlotMix
+public import Response.ERLower.HeadMoments
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! A rare large bare-prior sum is paid after removing the tested
 coordinate. Its defect may depend arbitrarily on its own prior. -/

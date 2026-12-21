@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffAcceptedRate
-import TerminalDegreeActualCaps
+module
+
+public import TrueFourCycleHigherOffAcceptedRate
+public import TerminalDegreeActualCaps
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity.SameM.DegreeEnergy JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture

@@ -1,5 +1,8 @@
-import Response.ERLower.LowMoments
-import Response.ERLower.MissingState
+module
+
+public import Response.ERLower.LowMoments
+public import Response.ERLower.MissingState
+@[expose] public section
 
 /-! Exact exchange of two physical independent letter positions.
 This is needed before applying a head-position derivative at an arbitrary

@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentAllShapes
-import TrueFourCycleNonincidentCoupledMarginals
-import TrueFourCycleNonincidentLateWindowEndpoint
+module
+
+public import TrueFourCycleNonincidentAllShapes
+public import TrueFourCycleNonincidentCoupledMarginals
+public import TrueFourCycleNonincidentLateWindowEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveTrunkOldLabels
-import Mathlib.Data.Finset.Card
+module
+
+public import TrueFourCycleLongInjectiveTrunkOldLabels
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle

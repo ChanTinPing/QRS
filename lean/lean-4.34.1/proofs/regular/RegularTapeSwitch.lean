@@ -1,5 +1,8 @@
-import RegularPortSwitch
-import RegularEmbeddingCount
+module
+
+public import RegularPortSwitch
+public import RegularEmbeddingCount
+@[expose] public section
 
 /-! Exact sampling without replacement from the star histogram. The
 density need only be invariant under vertex permutations. -/

@@ -1,4 +1,7 @@
-import SATReverseMenuSchedule
+module
+
+public import SATReverseMenuSchedule
+@[expose] public section
 
 /-! Sum over every route length under the true full-shape weights.
 For a fixed extension type all levels use one and the same tax. -/

@@ -1,5 +1,8 @@
-import SATEnergyActualMirrorEvents
-import SATEnergyActualFalseRequest
+module
+
+public import SATEnergyActualMirrorEvents
+public import SATEnergyActualFalseRequest
+@[expose] public section
 
 /-!
 # Both literal request directions have the same measured .97 bound

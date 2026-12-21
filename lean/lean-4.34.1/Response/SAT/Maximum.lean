@@ -1,5 +1,8 @@
-import Response.SAT.Moments
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Response.SAT.Moments
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+@[expose] public section
 open MeasureTheory Real Filter
 open scoped Topology
 noncomputable section

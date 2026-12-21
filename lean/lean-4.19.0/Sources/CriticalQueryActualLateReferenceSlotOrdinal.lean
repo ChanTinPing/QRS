@@ -1,6 +1,9 @@
-import CriticalQueryActualLateReferenceOrdinalLabels
-import CriticalQueryActualLateMarkDecodeGeometry
-import CriticalQueryActualLateReferenceMacroObservable
+module
+
+public import CriticalQueryActualLateReferenceOrdinalLabels
+public import CriticalQueryActualLateMarkDecodeGeometry
+public import CriticalQueryActualLateReferenceMacroObservable
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

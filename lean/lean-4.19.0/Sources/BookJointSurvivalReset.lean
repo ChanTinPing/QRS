@@ -1,4 +1,7 @@
-import BookJointSurvivalCommonFuel
+module
+
+public import BookJointSurvivalCommonFuel
+@[expose] public section
 
 /-! The shared-clock execution depends only on the physical focus
 catalogue, not on the reset occurrence ID or saved ancestry. Under

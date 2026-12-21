@@ -1,4 +1,7 @@
-import SATDotRaySeed
+module
+
+public import SATDotRaySeed
+@[expose] public section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov
 open Pack Arms
 set_option exponentiation.threshold 2000

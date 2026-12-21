@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMiddleGeometry
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedWalkRow
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMiddleGeometry
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedWalkRow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

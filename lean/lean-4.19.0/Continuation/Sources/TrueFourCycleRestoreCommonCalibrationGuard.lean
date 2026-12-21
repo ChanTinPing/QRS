@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreHomogeneousFold
-import TrueFourCycleRestoreFiveResourceLaw
+module
+
+public import TrueFourCycleRestoreHomogeneousFold
+public import TrueFourCycleRestoreFiveResourceLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

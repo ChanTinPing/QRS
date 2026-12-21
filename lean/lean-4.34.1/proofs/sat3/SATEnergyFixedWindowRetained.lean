@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowDraw
-import SATEnergyRoundedProjectedReadDraft
+module
+
+public import SATEnergyFixedWindowDraw
+public import SATEnergyRoundedProjectedReadDraft
+@[expose] public section
 
 /-! Colour-conditioned reads in the actual fitted table. First select
 a physical three-slot clause address of colour a, then follow its fixed

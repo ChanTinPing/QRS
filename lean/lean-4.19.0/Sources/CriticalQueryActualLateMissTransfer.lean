@@ -1,5 +1,8 @@
-import CriticalQueryActualLateEmptySelector
-import CriticalQueryActualLateExactPrefixTF
+module
+
+public import CriticalQueryActualLateEmptySelector
+public import CriticalQueryActualLateExactPrefixTF
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

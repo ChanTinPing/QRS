@@ -1,5 +1,8 @@
-import DotRegularBlueSwitch
-import Response.Regular.Uniform
+module
+
+public import DotRegularBlueSwitch
+public import Response.Regular.Uniform
+@[expose] public section
 
 /-! The actual planted two-port augmentation keeps the vertex label
 at each socket. The high pairing is simple whenever both colours

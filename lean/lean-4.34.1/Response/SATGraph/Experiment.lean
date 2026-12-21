@@ -1,4 +1,7 @@
-import Response.SATGraph.Perspective
+module
+
+public import Response.SATGraph.Perspective
+@[expose] public section
 
 /-!
 # Changing the experiment before computing a posterior statistic

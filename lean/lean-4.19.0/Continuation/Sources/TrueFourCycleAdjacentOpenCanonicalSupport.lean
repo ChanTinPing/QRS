@@ -1,7 +1,10 @@
+module
+
 -- Source-only: validity of the actual finite open cell is precisely the genuine induced word support.
-import TrueFourCycleAdjacentNativeRoster
-import TrueFourCycleAdjacentOpenAnchoredWordChart
-import TrueFourCycleAdjacentOpenActiveCell
+public import TrueFourCycleAdjacentNativeRoster
+public import TrueFourCycleAdjacentOpenAnchoredWordChart
+public import TrueFourCycleAdjacentOpenActiveCell
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

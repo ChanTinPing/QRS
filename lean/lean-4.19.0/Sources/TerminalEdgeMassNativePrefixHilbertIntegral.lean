@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixFrobeniusIntegral
-import BookPrivateCavityLinkTrace
+module
+
+public import TerminalEdgeMassNativePrefixFrobeniusIntegral
+public import BookPrivateCavityLinkTrace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory intervalIntegral JSP960.BookPrivateCavity

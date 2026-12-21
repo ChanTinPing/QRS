@@ -1,5 +1,8 @@
-import SATReverseBillingSandwich
-import SATReverseOracleMoment
+module
+
+public import SATReverseBillingSandwich
+public import SATReverseOracleMoment
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

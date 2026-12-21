@@ -1,5 +1,8 @@
-import Response.SATModel.FeeCode
-import Response.SATModel.Reflected
+module
+
+public import Response.SATModel.FeeCode
+public import Response.SATModel.Reflected
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

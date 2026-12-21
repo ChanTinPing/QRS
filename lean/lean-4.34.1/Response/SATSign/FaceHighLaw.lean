@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighProduct
+module
+
+public import Response.SATSign.FaceHighProduct
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Set MeasureTheory Filter Topology

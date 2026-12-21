@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardDegreeUniform
-import BookPrivateCavityThinWheelInstantiation
+module
+
+public import BookPrivateCavityBFLForwardDegreeUniform
+public import BookPrivateCavityThinWheelInstantiation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess

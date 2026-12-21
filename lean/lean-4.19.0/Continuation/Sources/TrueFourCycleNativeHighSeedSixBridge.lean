@@ -1,6 +1,9 @@
-import TrueFourCycleNativeRawSixCapacity
-import TrueFourCycleNativeLateGenuineCanonicalSix
-import TrueFourCycleNativeSeedSignedDiscard
+module
+
+public import TrueFourCycleNativeRawSixCapacity
+public import TrueFourCycleNativeLateGenuineCanonicalSix
+public import TrueFourCycleNativeSeedSignedDiscard
+@[expose] public section
 
 /-! Exact identity between the larger logical address capacity used
 for clean-cell comparisons and the charged canonical physical six

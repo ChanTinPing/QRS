@@ -1,5 +1,8 @@
-import SATEnergyNamedMarkQueue
-import SATEnergyNominalActualEvent
+module
+
+public import SATEnergyNamedMarkQueue
+public import SATEnergyNominalActualEvent
+@[expose] public section
 
 /-! The named finite edge list can be recovered from the anonymous marked events.
 Vertex names are visit ordinals. Equal macro words are not collapsed. Losing

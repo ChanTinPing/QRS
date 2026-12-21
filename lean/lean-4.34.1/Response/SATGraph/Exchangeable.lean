@@ -1,5 +1,8 @@
-import Response.SATGraph.Sew
-import Response.SATGraph.Distinguish
+module
+
+public import Response.SATGraph.Sew
+public import Response.SATGraph.Distinguish
+@[expose] public section
 
 /-!
 # Reading the order of a conditional pairing

@@ -1,5 +1,8 @@
-import Response.SATSign.Loss
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import Response.SATSign.Loss
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

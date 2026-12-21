@@ -1,4 +1,7 @@
-import CriticalQueryRankTapeEmbedding
+module
+
+public import CriticalQueryRankTapeEmbedding
+@[expose] public section
 
 /-! The full physical ordered row is a uniform injection of distinct
 labels, not just its image or some selected one-dimensional marginals. -/

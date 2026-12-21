@@ -1,5 +1,8 @@
-import ZigzagRepairNextSeparate
-import ZigzagPosMomWindow
+module
+
+public import ZigzagRepairNextSeparate
+public import ZigzagPosMomWindow
+@[expose] public section
 
 /-! A deterministic test decides when to invoke the sparse estimates.
 If the union of common classes is small, the two occupancy tests hold

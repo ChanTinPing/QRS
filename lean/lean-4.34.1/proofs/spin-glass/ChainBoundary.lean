@@ -1,5 +1,8 @@
-import SpinChain
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SpinChain
+public import Mathlib.Tactic.LinearCombination
+@[expose] public section
 
 /-!
 # Order in independent Gaussian boundary fields

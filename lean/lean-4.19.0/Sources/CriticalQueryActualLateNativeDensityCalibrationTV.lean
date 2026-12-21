@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDensityHellinger
+module
+
+public import CriticalQueryActualLateNativeDensityHellinger
+@[expose] public section
 
 /-! Replacing the real edge density in the whole labelled TF reference
 is a separate estimate from putting its sample size in the critical window. -/

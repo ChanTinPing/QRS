@@ -1,4 +1,7 @@
-import Response.Zigzag.CountAnti
+module
+
+public import Response.Zigzag.CountAnti
+@[expose] public section
 open Real Filter Finset
 open scoped Topology Classical
 noncomputable section

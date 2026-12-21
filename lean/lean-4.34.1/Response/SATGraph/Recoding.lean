@@ -1,6 +1,9 @@
-import Response.SATGraph.Deviation
-import Response.SATGraph.ShapeLimit
-import Response.SATGraph.Density
+module
+
+public import Response.SATGraph.Deviation
+public import Response.SATGraph.ShapeLimit
+public import Response.SATGraph.Density
+@[expose] public section
 
 /-!
 # From planted slot permutations to planted formulas

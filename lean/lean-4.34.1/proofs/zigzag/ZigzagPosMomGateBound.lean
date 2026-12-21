@@ -1,4 +1,7 @@
-import ZigzagPosMomGateTail
+module
+
+public import ZigzagPosMomGateTail
+@[expose] public section
 
 /-! A common finite list of Laplace tests compares shifted upper
 events. The exponential tail bound applies on the whole real line. -/

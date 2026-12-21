@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelTailChoice
-import BookPrivateCavityWheelInitial
+module
+
+public import BookPrivateCavityWheelTailChoice
+public import BookPrivateCavityWheelInitial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

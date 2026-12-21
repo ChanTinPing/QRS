@@ -1,5 +1,8 @@
-import TrueFourCycleNativeWeightedPinBridge
-import BookJointSurvivalCoreSplit
+module
+
+public import TrueFourCycleNativeWeightedPinBridge
+public import BookJointSurvivalCoreSplit
+@[expose] public section
 
 /-! Apply a genuinely physical fixed-pin section estimate to the
 scoped old-cell marginal that is used during later effective replay.

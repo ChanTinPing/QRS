@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveArmLifetimeSteps
+module
+
+public import TrueFourCycleEffectiveArmLifetimeSteps
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset

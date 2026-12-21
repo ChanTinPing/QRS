@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLongCoreBanRows
-import TrueFourCycleNativeConeNamedRoster
+module
+
+public import TrueFourCycleNativeLongCoreBanRows
+public import TrueFourCycleNativeConeNamedRoster
+@[expose] public section
 
 /-! In the oriented open path core a spoke can meet its two
 neighboring named factors, a rim exactly one, and no other resource

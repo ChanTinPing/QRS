@@ -1,5 +1,8 @@
-import CriticalQueryActualScalarReflection
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import CriticalQueryActualScalarReflection
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 /-!
 # Width and root-count bound from the real one-coordinate error budget

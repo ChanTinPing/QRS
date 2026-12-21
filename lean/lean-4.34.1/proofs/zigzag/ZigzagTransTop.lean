@@ -1,5 +1,8 @@
-import ZigzagTransLocalized
-import ZigzagTransExcess
+module
+
+public import ZigzagTransLocalized
+public import ZigzagTransExcess
+@[expose] public section
 
 /-! Single-placement star family and characterization of the
 unaccounted part of the forced list. -/

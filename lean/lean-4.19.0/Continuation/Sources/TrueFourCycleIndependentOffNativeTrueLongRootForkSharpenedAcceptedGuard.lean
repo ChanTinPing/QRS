@@ -1,7 +1,10 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpGradient
-import TrueFourCycleLongInjectiveJointGuard
-import BookJointSurvivalCanonicalFailure
-import BookJointSurvivalPhysicalStripeTransfer
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpGradient
+public import TrueFourCycleLongInjectiveJointGuard
+public import BookJointSurvivalCanonicalFailure
+public import BookJointSurvivalPhysicalStripeTransfer
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

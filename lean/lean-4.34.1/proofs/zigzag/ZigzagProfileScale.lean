@@ -1,4 +1,7 @@
-import ZigzagProfileScore
+module
+
+public import ZigzagProfileScore
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

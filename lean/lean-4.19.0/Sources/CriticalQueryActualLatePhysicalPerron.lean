@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeJointGate
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+module
+
+public import CriticalQueryActualLateNativeJointGate
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.LinearAlgebra.Matrix.Spectrum
+@[expose] public section
 
 /-! Literal adjacency Perron input; this is not the degree-stationary
 random-walk operator used for the physical connector. -/

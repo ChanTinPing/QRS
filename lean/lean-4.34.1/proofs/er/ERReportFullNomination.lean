@@ -1,4 +1,7 @@
-import ERReportNominationMix
+module
+
+public import ERReportNominationMix
+@[expose] public section
 
 /-! Actual D2 can be averaged across the entire original uniformly
 chosen hole law without treating its public type as independent.

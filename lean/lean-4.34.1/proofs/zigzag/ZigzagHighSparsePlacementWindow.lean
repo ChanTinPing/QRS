@@ -1,4 +1,7 @@
-import ZigzagHighPlacementRates
+module
+
+public import ZigzagHighPlacementRates
+@[expose] public section
 
 /-! Uniform upper bound on the actual high-side pair-placement sum
 with small coincidence number and small residual occupancy. -/

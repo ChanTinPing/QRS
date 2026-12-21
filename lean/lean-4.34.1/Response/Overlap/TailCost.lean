@@ -1,4 +1,7 @@
-import Response.Overlap.Row
+module
+
+public import Response.Overlap.Row
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

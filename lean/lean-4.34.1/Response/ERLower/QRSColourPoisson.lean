@@ -1,6 +1,9 @@
-import Response.ERLower.QRSColourDegree
-import Response.ERLower.PoissonTail
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Response.ERLower.QRSColourDegree
+public import Response.ERLower.PoissonTail
+public import Mathlib.Analysis.Calculus.SmoothSeries
+@[expose] public section
 
 /-! Poisson averaging is explicit: a whole derivative is charged in the
 original probability law before the unobserved DEGREE is shifted. -/

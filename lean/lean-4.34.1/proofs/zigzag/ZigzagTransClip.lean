@@ -1,5 +1,8 @@
-import ZigzagTransLaw
-import ZigzagRepairNextScreen
+module
+
+public import ZigzagTransLaw
+public import ZigzagRepairNextScreen
+@[expose] public section
 
 /-! One-sided witness tests and truncation on the conditional graph.
 The logarithmic cutoff only enters through the ratio of the two

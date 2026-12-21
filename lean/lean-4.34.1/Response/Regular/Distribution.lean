@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+@[expose] public section
 open SimpleGraph Filter
 open scoped Classical
 noncomputable section

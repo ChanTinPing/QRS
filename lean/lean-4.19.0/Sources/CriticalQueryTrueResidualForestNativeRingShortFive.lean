@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeRingShortFour
-import CriticalQueryTrueResidualForestNativeRingHost
+module
+
+public import CriticalQueryTrueResidualForestNativeRingShortFour
+public import CriticalQueryTrueResidualForestNativeRingHost
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

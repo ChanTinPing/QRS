@@ -1,4 +1,7 @@
-import BookJointSurvivalAssayNoConflict
+module
+
+public import BookJointSurvivalAssayNoConflict
+@[expose] public section
 
 /-! All assumptions in the finite no-conflict combiner come from
 actual local forward scan, its fixed paired cutoff, and the already

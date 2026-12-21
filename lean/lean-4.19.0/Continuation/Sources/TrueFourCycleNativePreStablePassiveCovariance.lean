@@ -1,4 +1,7 @@
-import TrueFourCycleNativePreStablePassiveProduct
+module
+
+public import TrueFourCycleNativePreStablePassiveProduct
+@[expose] public section
 
 /-! The physical long-cone active/passive covariance, before common-depth
 private lifetime stabilization. -/

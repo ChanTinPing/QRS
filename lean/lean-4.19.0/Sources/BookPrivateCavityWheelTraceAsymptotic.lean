@@ -1,5 +1,8 @@
-import BookPrivateCavityPhysicalWheelTrace
-import BookPrivateCavityWheelAsymptotic
+module
+
+public import BookPrivateCavityPhysicalWheelTrace
+public import BookPrivateCavityWheelAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics

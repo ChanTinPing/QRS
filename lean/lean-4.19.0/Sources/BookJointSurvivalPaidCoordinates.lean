@@ -1,4 +1,7 @@
-import BookJointSurvivalTimeChamber
+module
+
+public import BookJointSurvivalTimeChamber
+@[expose] public section
 
 /-! One charge per selected child *clock*, not one charge per incoming
 logical path. Unpaid coordinates cost only the counted cut/twin budget. -/

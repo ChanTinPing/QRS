@@ -1,4 +1,7 @@
-import ZigzagProfileBatch
+module
+
+public import ZigzagProfileBatch
+@[expose] public section
 
 /-! A uniform Gaussian tail bound for the tilted histogram, derived by
 iterating the adjacent ratio. In particular rounding removes every block

@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Data.Fin.SuccPred
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Data.Fin.SuccPred
+@[expose] public section
 
 namespace Response.SATSign
 open Set

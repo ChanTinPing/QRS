@@ -1,5 +1,8 @@
-import CriticalQueryTrueCountFactor
-import CriticalQueryRawMultiMarkBound
+module
+
+public import CriticalQueryTrueCountFactor
+public import CriticalQueryRawMultiMarkBound
+@[expose] public section
 
 /-! Exact rank marginals in a uniformly ordered batch. A single child
 uses one uniform fresh label; two *different* child ranks use an

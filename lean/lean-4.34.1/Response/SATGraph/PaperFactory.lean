@@ -1,4 +1,7 @@
-import Response.SATGraph.PortChange
+module
+
+public import Response.SATGraph.PortChange
+@[expose] public section
 
 /-!
 # A finite typed factory at a prescribed density

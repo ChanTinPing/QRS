@@ -1,4 +1,7 @@
-import Response.Regular.ChannelSoftDelta
+module
+
+public import Response.Regular.ChannelSoftDelta
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

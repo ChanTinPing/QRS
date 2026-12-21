@@ -1,5 +1,8 @@
-import RegularSockets
-import Response.Regular.Factorial
+module
+
+public import RegularSockets
+public import Response.Regular.Factorial
+@[expose] public section
 
 /-!
 # The two short counts in a socket pairing

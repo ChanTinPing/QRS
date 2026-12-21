@@ -1,4 +1,7 @@
-import TrueFourCycleTrueForwardDiscrepancyPath
+module
+
+public import TrueFourCycleTrueForwardDiscrepancyPath
+@[expose] public section
 
 /-! The actual acceptance-difference history supplies a chronological
 parent map, not just some unregistered chains. An off-pivot active

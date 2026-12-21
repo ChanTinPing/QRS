@@ -1,4 +1,7 @@
-import Response.Zigzag.Tails
+module
+
+public import Response.Zigzag.Tails
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

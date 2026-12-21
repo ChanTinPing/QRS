@@ -1,6 +1,9 @@
-import TrueFourCycleThinEmptySelector
-import TrueFourCycleIndependentOffFreshActualSpokeLink
-import TrueFourCycleIndependentOffFreshDeepNativeEndpointRelative
+module
+
+public import TrueFourCycleThinEmptySelector
+public import TrueFourCycleIndependentOffFreshActualSpokeLink
+public import TrueFourCycleIndependentOffFreshDeepNativeEndpointRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

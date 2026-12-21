@@ -1,5 +1,8 @@
-import FVTailBand
-import FVCompareShrink
+module
+
+public import FVTailBand
+public import FVCompareShrink
+@[expose] public section
 
 /-!
 # Restoring the finite window on the common disorder

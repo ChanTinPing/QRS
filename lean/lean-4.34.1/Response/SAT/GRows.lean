@@ -1,4 +1,7 @@
-import Response.SAT.GWeight
+module
+
+public import Response.SAT.GWeight
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Disk.Geo

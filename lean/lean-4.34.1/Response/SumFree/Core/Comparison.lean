@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Messages
+module
+
+public import Response.SumFree.Core.Messages
+@[expose] public section
 
 namespace Response.SumFree
 open Finset

@@ -1,5 +1,8 @@
-import Response.Zigzag.Options
-import Mathlib.Data.Finset.Sigma
+module
+
+public import Response.Zigzag.Options
+public import Mathlib.Data.Finset.Sigma
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

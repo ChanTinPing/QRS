@@ -1,4 +1,7 @@
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Zigzag

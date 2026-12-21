@@ -1,5 +1,8 @@
-import Response.SATGraph.Normalization
-import Response.SATGraph.Offers
+module
+
+public import Response.SATGraph.Normalization
+public import Response.SATGraph.Offers
+@[expose] public section
 
 /-!
 # Observable entropy from a surrogate density

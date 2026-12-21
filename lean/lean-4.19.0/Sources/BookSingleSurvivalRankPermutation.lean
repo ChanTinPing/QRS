@@ -1,4 +1,7 @@
-import BookSingleSurvivalHistoryExpectation
+module
+
+public import BookSingleSurvivalHistoryExpectation
+@[expose] public section
 
 /-! # The finite rank outcome space and uniform permutations are identical -/
 namespace JSP960.BookSingleSurvival.RankPermutation

@@ -1,7 +1,10 @@
-import TrueFourCycleIndependentOffSignedPathLedger
-import BookJointSurvivalPhysicalInvocation
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import RemovalTerminalLawEarlyTracking
+module
+
+public import TrueFourCycleIndependentOffSignedPathLedger
+public import BookJointSurvivalPhysicalInvocation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import RemovalTerminalLawEarlyTracking
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory

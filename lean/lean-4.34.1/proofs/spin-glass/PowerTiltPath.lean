@@ -1,5 +1,8 @@
-import PowerTiltSmooth
-import PowerTiltBarrier
+module
+
+public import PowerTiltSmooth
+public import PowerTiltBarrier
+@[expose] public section
 
 /-! # Differentiating the barrier along the correlation path -/
 

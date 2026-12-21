@@ -1,6 +1,9 @@
-import TerminalDegreeSharedRecordAtom
-import TerminalDegreeAdaptiveDoubleChernoff
-import CriticalQueryReferenceVisiblePathLaw
+module
+
+public import TerminalDegreeSharedRecordAtom
+public import TerminalDegreeAdaptiveDoubleChernoff
+public import CriticalQueryReferenceVisiblePathLaw
+@[expose] public section
 
 /-! The actual sequence of records under one shared clock tape and
 independent sampled seeds has the ordinary adaptive path law. Only a

@@ -1,5 +1,8 @@
-import Response.Regular.Sockets
-import Response.Regular.ProjectionLaw
+module
+
+public import Response.Regular.Sockets
+public import Response.Regular.ProjectionLaw
+@[expose] public section
 
 open Equiv SimpleGraph
 open scoped Classical

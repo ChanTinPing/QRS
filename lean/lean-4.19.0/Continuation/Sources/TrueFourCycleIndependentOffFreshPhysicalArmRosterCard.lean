@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshTapeArmRead
+module
+
+public import TrueFourCycleIndependentOffFreshTapeArmRead
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix JSP960.TrueFourCycle JSP960.BookPrivateCavity

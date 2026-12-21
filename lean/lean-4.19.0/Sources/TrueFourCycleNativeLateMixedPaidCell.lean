@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFreshCavityProduct
+module
+
+public import TrueFourCycleNativeLateFreshCavityProduct
+@[expose] public section
 
 /-! Quantitative mixed fixed-cell likelihood. The old portion
 is the checked stopped-record law; the explicitly calibrated

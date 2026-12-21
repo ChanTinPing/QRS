@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldNamedChronology
-import TrueFourCycleNativeLateActualNamedPortfolio
+module
+
+public import TrueFourCycleNativeLateOldNamedChronology
+public import TrueFourCycleNativeLateActualNamedPortfolio
+@[expose] public section
 
 /-! A genuine paid named call, in its own original old phase,
 has the literal cone time order. Staying in the seed is proved

@@ -1,5 +1,8 @@
-import SATEnergyPoissonLastClause
-import Response.SAT.Poisson
+module
+
+public import SATEnergyPoissonLastClause
+public import Response.SAT.Poisson
+@[expose] public section
 
 /-!
 # The removed-slot background is an ordinary Poisson mixture

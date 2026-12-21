@@ -1,6 +1,9 @@
-import TrueFourCycleNativeForwardOwnedCore
-import TrueFourCycleNativeOwnedIntegralTools
-import TrueFourCycleNativeRawOwnedCell
+module
+
+public import TrueFourCycleNativeForwardOwnedCore
+public import TrueFourCycleNativeOwnedIntegralTools
+public import TrueFourCycleNativeRawOwnedCell
+@[expose] public section
 
 /-! Exact finite partition of the capped native signed six-query
 Σ into physical owner cells. Original priorities, logical depth,

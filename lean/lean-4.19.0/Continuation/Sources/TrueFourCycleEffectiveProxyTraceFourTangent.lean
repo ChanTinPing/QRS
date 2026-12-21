@@ -1,9 +1,12 @@
-import TrueFourCycleIndependentOffSignedPathLedger
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
+module
+
+public import TrueFourCycleIndependentOffSignedPathLedger
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

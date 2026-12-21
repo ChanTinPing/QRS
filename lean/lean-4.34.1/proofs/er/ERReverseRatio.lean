@@ -1,4 +1,7 @@
-import ERReverseHalf
+module
+
+public import ERReverseHalf
+@[expose] public section
 
 /-! A change of reverse letter. Both terms retain the original
 reverse half mass. This permits uniform bounds even when supported

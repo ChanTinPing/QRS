@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowTested
+module
+
+public import SATEnergyFixedWindowTested
+@[expose] public section
 
 /-! Opening a clause actually exposes the two *other* variable halves.
 Read them at their original positions.  The unsupported child in the

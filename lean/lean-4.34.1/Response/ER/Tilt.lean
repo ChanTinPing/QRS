@@ -1,4 +1,7 @@
-import Response.ER.Middle
+module
+
+public import Response.ER.Middle
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.ER

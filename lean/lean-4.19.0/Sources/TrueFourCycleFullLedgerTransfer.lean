@@ -1,4 +1,7 @@
-import TrueFourCycleLedgerScanner
+module
+
+public import TrueFourCycleLedgerScanner
+@[expose] public section
 
 /-! Exact signed first-read transfer with a test on the full physical
 geometry. A clean-sector filter may inspect entered branches, the

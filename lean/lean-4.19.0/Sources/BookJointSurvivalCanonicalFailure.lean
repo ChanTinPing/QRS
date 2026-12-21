@@ -1,5 +1,8 @@
-import BookJointSurvivalCanonicalGuard
-import BookJointSurvivalConditionalThreshold
+module
+
+public import BookJointSurvivalCanonicalGuard
+public import BookJointSurvivalConditionalThreshold
+@[expose] public section
 
 /-! Exact transfer of a stopped physical tracking failure to the
 original finite ranking experiment. A good state cannot run out of

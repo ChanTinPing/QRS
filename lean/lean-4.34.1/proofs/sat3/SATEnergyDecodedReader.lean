@@ -1,4 +1,7 @@
-import SATEnergyActualReader
+module
+
+public import SATEnergyActualReader
+@[expose] public section
 
 /-!
 # A physical exploration may remember invisible socket labels

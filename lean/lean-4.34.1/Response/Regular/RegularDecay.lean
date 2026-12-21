@@ -1,4 +1,7 @@
-import Response.Regular.DiscountRate
+module
+
+public import Response.Regular.DiscountRate
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

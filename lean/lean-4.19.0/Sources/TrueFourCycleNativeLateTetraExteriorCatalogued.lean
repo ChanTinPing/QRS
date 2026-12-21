@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorDeck
+module
+
+public import TrueFourCycleNativeLateTetraExteriorDeck
+@[expose] public section
 
 /-! On an actual host and a fixed chart code, reconstruct the uniquely
 marked candidate and the exact original-tape event. Nonlive,

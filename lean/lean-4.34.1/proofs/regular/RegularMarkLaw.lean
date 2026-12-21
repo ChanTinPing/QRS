@@ -1,4 +1,7 @@
-import RegularMarkedReplica
+module
+
+public import RegularMarkedReplica
+@[expose] public section
 
 /-! Reduce the screened one-assignment law to a rooted local limit
 and two finite expectations per cycle. -/

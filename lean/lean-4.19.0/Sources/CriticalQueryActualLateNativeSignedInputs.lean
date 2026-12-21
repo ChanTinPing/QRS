@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeDepth
-import CriticalQueryActualLatePhysicalPerronDebt
-import CriticalQueryActualLateNativeWindowSize
+module
+
+public import CriticalQueryActualLateNativeDepth
+public import CriticalQueryActualLatePhysicalPerronDebt
+public import CriticalQueryActualLateNativeWindowSize
+@[expose] public section
 
 /-! Concrete true-host signed-drive inputs for the late FIFO. Spectral
 tests and row availability are automatic on one actual terminal event.

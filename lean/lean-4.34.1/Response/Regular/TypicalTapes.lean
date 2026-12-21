@@ -1,4 +1,7 @@
-import Response.Regular.OrientedPairs
+module
+
+public import Response.Regular.OrientedPairs
+@[expose] public section
 
 open Finset Real Response.ER.Warning
 open scoped Classical

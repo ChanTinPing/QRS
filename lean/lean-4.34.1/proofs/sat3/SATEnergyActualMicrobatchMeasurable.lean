@@ -1,4 +1,7 @@
-import SATEnergyActualCountableMicrobatch
+module
+
+public import SATEnergyActualCountableMicrobatch
+@[expose] public section
 
 /-!
 # The actual microbatch on the rooted random formula is measurable

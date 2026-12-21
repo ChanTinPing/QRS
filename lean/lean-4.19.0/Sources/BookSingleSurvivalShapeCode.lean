@@ -1,4 +1,7 @@
-import BookSingleSurvivalLayoutCharge
+module
+
+public import BookSingleSurvivalLayoutCharge
+@[expose] public section
 
 /-! # A new birth has only one bit of nonlabelled choice
 

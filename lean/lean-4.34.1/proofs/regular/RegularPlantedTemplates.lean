@@ -1,4 +1,7 @@
-import RegularPlantedAtom
+module
+
+public import RegularPlantedAtom
+@[expose] public section
 
 /-! A bounded prescription has a finite set of possible counting formulas.
 A formula records the counts of incident words and, for each edge, the

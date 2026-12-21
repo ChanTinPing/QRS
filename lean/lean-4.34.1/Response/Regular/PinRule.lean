@@ -1,5 +1,8 @@
-import Response.Regular.PinSlots
-import Response.Regular.TwoMissInversion
+module
+
+public import Response.Regular.PinSlots
+public import Response.Regular.TwoMissInversion
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

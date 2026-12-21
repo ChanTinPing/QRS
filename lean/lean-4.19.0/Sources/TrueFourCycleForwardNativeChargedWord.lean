@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeClocks
-import TrueFourCycleForwardMixedCalibration
+module
+
+public import TrueFourCycleForwardNativeClocks
+public import TrueFourCycleForwardMixedCalibration
+@[expose] public section
 
 /-! Project a real pair of discrepant ancestry chains onto the fixed
 physical alphabet. A nonpivot active resource is always the unique

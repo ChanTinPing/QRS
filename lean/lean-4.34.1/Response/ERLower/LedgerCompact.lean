@@ -1,6 +1,9 @@
-import Response.ERLower.WeightedContinuity
-import Response.ERLower.SingleVolume
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Response.ERLower.WeightedContinuity
+public import Response.ERLower.SingleVolume
+public import Mathlib.Topology.Compactness.Compact
+@[expose] public section
 
 /-! Compactness for all active windows, not a guessed extremal row;
 and the exact analytic end of a consecutive-size entropy ledger. -/

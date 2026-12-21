@@ -1,6 +1,9 @@
-import Response.Zigzag.MixedWindow
-import Response.Zigzag.Linear
-import Response.Zigzag.Endpoint
+module
+
+public import Response.Zigzag.MixedWindow
+public import Response.Zigzag.Linear
+public import Response.Zigzag.Endpoint
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

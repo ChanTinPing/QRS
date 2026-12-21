@@ -1,6 +1,9 @@
-import CriticalQueryActualStencilTwoIsolatedTriples
-import CriticalQueryOldSquareStencilLedger
-import CriticalQueryActualStencilAllPatterns
+module
+
+public import CriticalQueryActualStencilTwoIsolatedTriples
+public import CriticalQueryOldSquareStencilLedger
+public import CriticalQueryActualStencilAllPatterns
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

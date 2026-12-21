@@ -1,6 +1,9 @@
-import ZigzagTransIndependent
-import ZigzagRepairNextCompletion
-import ZigzagMarkCubic
+module
+
+public import ZigzagTransIndependent
+public import ZigzagRepairNextCompletion
+public import ZigzagMarkCubic
+@[expose] public section
 
 /-! Complete the Bernoulli lower estimate with the actual bad-
 completion bound. The normalizer uses the exact finite denominator

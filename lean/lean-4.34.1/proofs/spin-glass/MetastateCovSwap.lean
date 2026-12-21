@@ -1,4 +1,7 @@
-import MetastateSpec
+module
+
+public import MetastateSpec
+@[expose] public section
 
 /-!
 # Exchanging finitely many coordinates of two copies of the disorder

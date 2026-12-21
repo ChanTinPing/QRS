@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLSpan
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLSpan
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants

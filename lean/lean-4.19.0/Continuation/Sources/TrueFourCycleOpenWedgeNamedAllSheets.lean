@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeNamedAnnealedSheet
-import TrueFourCycleOpenWedgeNamedCover
-import TrueFourCycleNativeLateLongNamedAnnealedSheet
-import TrueFourCycleNativeLateLongExteriorAllSheets
+public import TrueFourCycleOpenWedgeNamedAnnealedSheet
+public import TrueFourCycleOpenWedgeNamedCover
+public import TrueFourCycleNativeLateLongNamedAnnealedSheet
+public import TrueFourCycleNativeLateLongExteriorAllSheets
+@[expose] public section
 
 /-! Sum the actual rejected named losses over old scaffold sizes
 and the prescribed named pivots. The prefix is still the genuine

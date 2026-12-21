@@ -1,5 +1,8 @@
-import SATReverseNativeSignedPalm
-import SATEnergyActualSharedWordPalm
+module
+
+public import SATReverseNativeSignedPalm
+public import SATEnergyActualSharedWordPalm
+@[expose] public section
 
 /-! Countable two-marked reversal instantiated with both actual native
 3-SAT word laws. The common socket intensity is a theorem on both sides. -/

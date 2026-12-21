@@ -1,4 +1,7 @@
-import SATTaggedFixed
+module
+
+public import SATTaggedFixed
+@[expose] public section
 
 /-! Turn the integer fixed rows into a simultaneous lower bound on their
 tangent sum. Each slope is rounded down before multiplication. -/

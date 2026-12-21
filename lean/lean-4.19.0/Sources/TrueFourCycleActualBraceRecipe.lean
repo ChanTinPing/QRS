@@ -1,5 +1,8 @@
-import TrueFourCycleGenuineSeriesWitness
-import TrueFourCycleMarkedPathEnrolled
+module
+
+public import TrueFourCycleGenuineSeriesWitness
+public import TrueFourCycleMarkedPathEnrolled
+@[expose] public section
 
 /-! Identify the exact six sweeps of a polarized covariance brace with
 the fixed two-master-array job policy consumed by the priced mixed

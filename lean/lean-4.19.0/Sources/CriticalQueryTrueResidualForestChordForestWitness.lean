@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordMomentRelative
-import CriticalQueryTrueResidualForestChordForestCut
+module
+
+public import CriticalQueryTrueResidualForestChordMomentRelative
+public import CriticalQueryTrueResidualForestChordForestCut
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

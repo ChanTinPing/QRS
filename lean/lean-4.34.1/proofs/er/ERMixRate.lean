@@ -1,6 +1,9 @@
-import ERMixLowExp
-import ERMixCov
-import ERMixEdgePower
+module
+
+public import ERMixLowExp
+public import ERMixCov
+public import ERMixEdgePower
+@[expose] public section
 
 /-! Uniform error estimates on the degree window. -/
 noncomputable section

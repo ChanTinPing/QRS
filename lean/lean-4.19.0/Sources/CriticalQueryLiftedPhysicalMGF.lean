@@ -1,5 +1,8 @@
-import CriticalQueryLiftedScoreMean
-import CriticalQueryLiftedBoundedMGF
+module
+
+public import CriticalQueryLiftedScoreMean
+public import CriticalQueryLiftedBoundedMGF
+@[expose] public section
 
 /-! Actual signed row fluctuations on the proposed lifted reference. The
 scale is the height-field bound times the prescribed discovery cap;

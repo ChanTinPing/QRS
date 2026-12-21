@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalIntegerLift
-import CriticalQueryPhysicalCountLift
+module
+
+public import CriticalQueryCanonicalIntegerLift
+public import CriticalQueryPhysicalCountLift
+@[expose] public section
 
 /-! The literal count tag of the genuine canonical row has the physical
 uniform fresh-label slice as its latent kernel when the specified count

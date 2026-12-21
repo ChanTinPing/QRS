@@ -1,4 +1,7 @@
-import TerminalDegreeGridRankLaw
+module
+
+public import TerminalDegreeGridRankLaw
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample MeasureTheory

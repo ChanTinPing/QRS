@@ -1,5 +1,8 @@
-import TrueFourCycleAdjacentMarginalPairingL1
-import TrueFourCycleAdjacentNativeGram
+module
+
+public import TrueFourCycleAdjacentMarginalPairingL1
+public import TrueFourCycleAdjacentNativeGram
+@[expose] public section
 
 /-! Source-only reconstruction of the literal true passive-row bill.
 The caller supplies occupancy, degree, and codegree bounds for the same host. -/

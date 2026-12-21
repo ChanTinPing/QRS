@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedCoupledAbsorb
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedCoupledAbsorb
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set MeasureTheory intervalIntegral NormedSpace

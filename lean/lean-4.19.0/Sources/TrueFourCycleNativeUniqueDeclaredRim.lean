@@ -1,5 +1,8 @@
-import TrueFourCycleActualAnchorLink
-import TrueFourCycleNativeLateNamedPivotPhysical
+module
+
+public import TrueFourCycleActualAnchorLink
+public import TrueFourCycleNativeLateNamedPivotPhysical
+@[expose] public section
 
 /-! Clean open-link uniqueness at the physical one-extra gate.
 Given the two ordinary arms and the single nonordinary rim edge,

@@ -1,4 +1,7 @@
-import Response.SATModel.Ticks
+module
+
+public import Response.SATModel.Ticks
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

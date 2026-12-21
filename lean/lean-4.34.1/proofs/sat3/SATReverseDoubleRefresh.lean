@@ -1,5 +1,8 @@
-import SATReverseHellingerTwoRefresh
-import SATEnergyProductRefreshLaw
+module
+
+public import SATReverseHellingerTwoRefresh
+public import SATEnergyProductRefreshLaw
+@[expose] public section
 
 /-! The odd-side cost is a sum of two exact single-address reads.
 The intermediate assignment retains the original product law by a

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateCountReflection
-import CriticalQueryFIFOCohorts
-import CriticalQueryActualOrdinalSuffix
+module
+
+public import CriticalQueryActualLateCountReflection
+public import CriticalQueryFIFOCohorts
+public import CriticalQueryActualOrdinalSuffix
+@[expose] public section
 
 /-! An entire cohort queue, with genuine layer clock, is computable
 from the prescribed count script. Its stable ordinal names match the

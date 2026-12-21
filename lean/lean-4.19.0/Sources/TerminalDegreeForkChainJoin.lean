@@ -1,5 +1,8 @@
-import TerminalDegreeDAGForkChain
-import TerminalDegreeForkLastParent
+module
+
+public import TerminalDegreeDAGForkChain
+public import TerminalDegreeForkLastParent
+@[expose] public section
 
 /-! Join two causal segments as a single backwards parent chain. No
 rank order between the two fork arms is needed for the reachability

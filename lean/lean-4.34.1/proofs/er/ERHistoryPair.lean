@@ -1,4 +1,7 @@
-import ERHistoryEntropy
+module
+
+public import ERHistoryEntropy
+@[expose] public section
 
 /-! The normalized two-letter experiment at fixed scalar inputs. -/
 noncomputable section

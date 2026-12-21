@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveRelativeLinkWindow
-import TrueFourCycleLongInjectivePhysicalSpokeDegree
-import TrueFourCycleEffectivePhysicalAnchorFixedWord
+module
+
+public import TrueFourCycleLongInjectiveRelativeLinkWindow
+public import TrueFourCycleLongInjectivePhysicalSpokeDegree
+public import TrueFourCycleEffectivePhysicalAnchorFixedWord
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

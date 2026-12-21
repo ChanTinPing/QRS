@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeEarPhysicalChart
-import CriticalQueryTrueResidualForestNativeEarLedger
-import CriticalQueryTrueResidualForestNativeEarWeight
+module
+
+public import CriticalQueryTrueResidualForestNativeEarPhysicalChart
+public import CriticalQueryTrueResidualForestNativeEarLedger
+public import CriticalQueryTrueResidualForestNativeEarWeight
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

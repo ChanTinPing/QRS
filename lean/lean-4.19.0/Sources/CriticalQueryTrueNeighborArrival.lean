@@ -1,6 +1,9 @@
-import CriticalQueryTrueBatchKernel
-import CriticalQueryTrueOldTriples
-import CriticalQueryNearTimeTriples
+module
+
+public import CriticalQueryTrueBatchKernel
+public import CriticalQueryTrueOldTriples
+public import CriticalQueryNearTimeTriples
+@[expose] public section
 
 /-!
 # Actual per-step factorial budget before the target host label's own batch

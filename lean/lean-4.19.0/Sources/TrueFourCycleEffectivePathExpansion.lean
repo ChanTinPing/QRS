@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDissipation
+module
+
+public import TrueFourCycleEffectiveDissipation
+@[expose] public section
 
 /-! Exact alternating Boolean expansion of a finite, parent-omitted
 effective path query. The left and right expansions use the same

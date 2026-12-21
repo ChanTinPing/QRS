@@ -1,4 +1,7 @@
-import Response.Regular.ShortRules
+module
+
+public import Response.Regular.ShortRules
+@[expose] public section
 
 open Real
 noncomputable section

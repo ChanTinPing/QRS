@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualOpenInducedList
-import TrueFourCycleNativeTetraNamedSeed
+module
+
+public import TrueFourCycleNativeActualOpenInducedList
+public import TrueFourCycleNativeTetraNamedSeed
+@[expose] public section
 
 /-! Absorbing a genuine tetrahedral frame adds exactly the one
 outside vertex, whose two ordinary parent slots are forced.

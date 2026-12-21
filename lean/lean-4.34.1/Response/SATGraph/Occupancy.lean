@@ -1,4 +1,7 @@
-import Response.SATGraph.Alignment
+module
+
+public import Response.SATGraph.Alignment
+@[expose] public section
 
 /-!
 # Exact signed occupancy recurrence in the ordinary formula

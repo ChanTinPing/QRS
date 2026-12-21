@@ -1,5 +1,8 @@
-import TrueFourCycleNativePairedActualPositive
-import TrueFourCycleNativeEffectiveMarkedAncestry
+module
+
+public import TrueFourCycleNativePairedActualPositive
+public import TrueFourCycleNativeEffectiveMarkedAncestry
+@[expose] public section
 
 /-! Canonical physical trace of a genuinely alternating pivotal path.
 Each nonfinal enrollment carries an actual full-fuel positive square

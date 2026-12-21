@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleLower
-import TrueFourCycleEffectiveSignedResourceProxyPathActualTerminalGradientPairing
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleLower
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualTerminalGradientPairing
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

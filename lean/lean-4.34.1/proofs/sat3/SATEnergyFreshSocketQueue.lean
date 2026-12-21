@@ -1,4 +1,7 @@
-import SATEnergyDecodedMarkedStep
+module
+
+public import SATEnergyDecodedMarkedStep
+@[expose] public section
 
 /-!
 # Freshness invariant of the actual bounded matching queue

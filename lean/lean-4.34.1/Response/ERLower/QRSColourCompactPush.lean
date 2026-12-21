@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourCompactCavity
+module
+
+public import Response.ERLower.QRSColourCompactCavity
+@[expose] public section
 
 open scoped Classical BigOperators
 open MeasureTheory Real Finset Response.ER Response.ER.Channel

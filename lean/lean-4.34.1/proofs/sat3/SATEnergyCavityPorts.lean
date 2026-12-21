@@ -1,6 +1,9 @@
-import SATReverseSingleSide
-import SATEnergyHalves
-import SATEnergyPassage
+module
+
+public import SATReverseSingleSide
+public import SATEnergyHalves
+public import SATEnergyPassage
+@[expose] public section
 
 /-! XXVI (7)-(9): full cavity priors but only finite forward labels
 in the report kernel.  The incoming variable sign is independent and

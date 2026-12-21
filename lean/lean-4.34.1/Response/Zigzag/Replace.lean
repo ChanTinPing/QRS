@@ -1,5 +1,8 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Response.Zigzag.Path
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Response.Zigzag.Path
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

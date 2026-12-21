@@ -1,4 +1,7 @@
-import CriticalQueryTrueRankReadGuard
+module
+
+public import CriticalQueryTrueRankReadGuard
+@[expose] public section
 
 /-! Bound the genuine squared-mean term by the degree energy of already
 processed labels, the signed old column, and finite population quantities.

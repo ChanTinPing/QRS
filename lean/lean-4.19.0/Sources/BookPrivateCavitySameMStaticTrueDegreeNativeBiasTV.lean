@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.CriticalQuery.FixedSample JSP960.CodegreeMomentAssembly

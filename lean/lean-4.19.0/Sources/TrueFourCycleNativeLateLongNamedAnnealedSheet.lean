@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedEffective
-import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+module
+
+public import TrueFourCycleNativeLateLongNamedEffective
+public import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+@[expose] public section
 
 /-! One exact accepted-prefix sheet at a fixed old-birth length.
 The word alphabet is Unit and the selected pivot is a named index,

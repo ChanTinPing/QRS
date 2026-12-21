@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOldResetCalibration
+module
+
+public import TrueFourCycleNativeOldResetCalibration
+@[expose] public section
 
 /-! The occasional onward gates cut from a fresh retained row
 are charged by their *first-row rejection factors*. They are

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualCyclicScore
+module
+
+public import CriticalQueryTrueResidualForestActualCyclicScore
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph
 open scoped Classical

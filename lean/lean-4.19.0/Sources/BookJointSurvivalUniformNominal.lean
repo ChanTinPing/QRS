@@ -1,5 +1,8 @@
-import BookJointSurvivalCostPowers
-import BookJointSurvivalPowerRates
+module
+
+public import BookJointSurvivalCostPowers
+public import BookJointSurvivalPowerRates
+@[expose] public section
 
 /-! This is the uniform normalization passed to CodegreeMomentAssembly.
 It holds for any family of actual finite-rank positive-seed events as

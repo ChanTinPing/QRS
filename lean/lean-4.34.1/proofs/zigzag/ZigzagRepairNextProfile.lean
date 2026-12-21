@@ -1,4 +1,7 @@
-import ZigzagRepairNextCharges
+module
+
+public import ZigzagRepairNextCharges
+@[expose] public section
 
 /-! Numerical profile data used by the overlap estimate. -/
 open Finset Real

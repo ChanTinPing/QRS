@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryLeftWordEquiv
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointWalk
-import TrueFourCycleEffectiveUnrestrictedMeetingSum
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryLeftWordEquiv
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointWalk
+public import TrueFourCycleEffectiveUnrestrictedMeetingSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory JSP960.BookPrivateCavity

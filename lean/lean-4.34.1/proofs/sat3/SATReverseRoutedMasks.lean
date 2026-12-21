@@ -1,6 +1,9 @@
-import SATReversePrefixToll
-import SATReverseActualHistoryCost
-import SATReverseStartLimit
+module
+
+public import SATReversePrefixToll
+public import SATReverseActualHistoryCost
+public import SATReverseStartLimit
+@[expose] public section
 
 /-! Actual deterministic masks. Only the rank inside a sign arm and
 the child rank in a clause are used; preceding aperture decisions are

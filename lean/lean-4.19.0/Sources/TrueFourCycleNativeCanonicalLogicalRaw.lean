@@ -1,4 +1,7 @@
-import TrueFourCycleNativeCanonicalPortWord
+module
+
+public import TrueFourCycleNativeCanonicalPortWord
+@[expose] public section
 
 /-! At a clean physical cut a repeated off-core raw read has exactly
 the same private logical address, not merely the same shape depth.

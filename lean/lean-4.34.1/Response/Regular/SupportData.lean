@@ -1,5 +1,8 @@
-import Response.Regular.Proposal
-import Response.Regular.LostSupport
+module
+
+public import Response.Regular.Proposal
+public import Response.Regular.LostSupport
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

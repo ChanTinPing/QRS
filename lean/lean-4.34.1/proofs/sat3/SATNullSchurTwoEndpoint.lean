@@ -1,6 +1,9 @@
-import SATNullSchurTwo
-import SATNullSchurThreeTail
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATNullSchurTwo
+public import SATNullSchurThreeTail
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! The endpoint of the true selected order-two Schur response. -/
 

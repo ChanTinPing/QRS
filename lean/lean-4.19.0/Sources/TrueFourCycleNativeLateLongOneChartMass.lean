@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongFreshMixedDecoder
-import TrueFourCycleNativeLateLongAllChamberPrices
+module
+
+public import TrueFourCycleNativeLateLongFreshMixedDecoder
+public import TrueFourCycleNativeLateLongAllChamberPrices
+@[expose] public section
 
 /-! For one decoded long chart, all chronologies are paid by
 the same actual stopped record and its two kinds of fresh

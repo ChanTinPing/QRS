@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeNumeric
-import CriticalQueryTrueResidualSimplePathsNativeCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeNumeric
+public import CriticalQueryTrueResidualSimplePathsNativeCount
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Filter Finset CriticalQuery CriticalQuery.FixedSample

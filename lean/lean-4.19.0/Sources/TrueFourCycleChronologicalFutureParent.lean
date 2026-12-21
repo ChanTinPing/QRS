@@ -1,5 +1,8 @@
-import TrueFourCycleBackwardChildDisagreement
-import BookJointSurvivalChronologicalScan
+module
+
+public import TrueFourCycleBackwardChildDisagreement
+public import BookJointSurvivalChronologicalScan
+@[expose] public section
 
 /-! At an earlier cutoff, a genuine outer caller still omits its
 later parent. Keeping that omission cannot remove any eligible

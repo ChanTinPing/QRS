@@ -1,5 +1,8 @@
-import Response.ER.PairCost
-import Response.ER.PoissonMatrix
+module
+
+public import Response.ER.PairCost
+public import Response.ER.PoissonMatrix
+@[expose] public section
 open Finset Real Response.Overlap
 noncomputable section
 namespace Response.ER.Profile

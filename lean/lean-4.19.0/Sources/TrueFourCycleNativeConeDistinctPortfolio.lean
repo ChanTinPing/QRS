@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeJobGeometry
-import TrueFourCycleNativeDistinctPaidMarks
+module
+
+public import TrueFourCycleNativeConeJobGeometry
+public import TrueFourCycleNativeDistinctPaidMarks
+@[expose] public section
 
 /-! The old/late open-cone portfolio with distinct paid raw triangle
 types. No clock is paid twice, even when opposite directions

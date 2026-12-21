@@ -1,5 +1,8 @@
-import TrueFourCycleMixedBraceChronology
-import BookJointSurvivalZeroCanonical
+module
+
+public import TrueFourCycleMixedBraceChronology
+public import BookJointSurvivalZeroCanonical
+@[expose] public section
 
 /-! Every vertex and physical offer of a genuinely paired signed
 pivotal path is registered in the common mixed-sweep chronology.

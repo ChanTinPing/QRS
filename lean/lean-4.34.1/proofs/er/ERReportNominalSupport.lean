@@ -1,5 +1,8 @@
-import ERReportNominalDecode
-import ERReportFullNomination
+module
+
+public import ERReportNominalDecode
+public import ERReportFullNomination
+@[expose] public section
 
 /-! The support of the actual uniform-hole mixture picks the real
 macro type and port. On that support the type guard used by D2 is

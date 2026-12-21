@@ -1,4 +1,7 @@
-import ERBandPins
+module
+
+public import ERBandPins
+@[expose] public section
 
 /-! The terminal transcript cost fits the early-size allowance with
 pin depths ranging up to the square root of the host size. -/

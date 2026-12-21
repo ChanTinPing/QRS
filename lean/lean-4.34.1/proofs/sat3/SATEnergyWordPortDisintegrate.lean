@@ -1,5 +1,8 @@
-import SATEnergyWordPortContinuation
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+module
+
+public import SATEnergyWordPortContinuation
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+@[expose] public section
 
 /-! Exact two ways to see one marked word: weight every physical
 occurrence and read its label, or draw the incoming label from the

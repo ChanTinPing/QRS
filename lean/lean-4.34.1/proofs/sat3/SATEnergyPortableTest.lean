@@ -1,5 +1,8 @@
-import SATEnergyPartialProjection
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+module
+
+public import SATEnergyPartialProjection
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+@[expose] public section
 
 /-! A test algebra on the countable compact posterior cube. Membership
 requires one uniform Lipschitz budget for pulling a test back along *all*

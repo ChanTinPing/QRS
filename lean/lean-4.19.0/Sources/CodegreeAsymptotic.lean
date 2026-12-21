@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 /-!
 # Analytic and relative-query interfaces for the terminal maximum codegree

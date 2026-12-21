@@ -1,4 +1,7 @@
-import ERReportPinnedPhysical
+module
+
+public import ERReportPinnedPhysical
+@[expose] public section
 
 open scoped Classical BigOperators
 open Finset Real Response.ER Response.ER.Probe Response.ER.Pins

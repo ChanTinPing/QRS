@@ -1,7 +1,10 @@
+module
+
 -- Unverified adjacent-OFF threshold-one specialization of the actual capped series.
-import TrueFourCycleAdjacentOneExcessLiteral
-import TrueFourCycleGuardedCappedMixedSeries
-import BookJointSurvivalPaddedPrefixSpread
+public import TrueFourCycleAdjacentOneExcessLiteral
+public import TrueFourCycleGuardedCappedMixedSeries
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! Capped mixed high-excess survival is averaged against the same
 true accepted prefix used by the complete marked packets. -/

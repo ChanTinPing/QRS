@@ -1,5 +1,8 @@
-import ERWarningDrop
-import Response.ER.Variation
+module
+
+public import ERWarningDrop
+public import Response.ER.Variation
+@[expose] public section
 
 /-! The two selected incoming blanks pay their scalar masses. Removing
 both sockets from the normalizing denominator costs at most four. -/

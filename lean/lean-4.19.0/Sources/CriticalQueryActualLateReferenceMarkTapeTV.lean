@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMarkProductTV
-import CriticalQueryActualLateMaskedReferenceTV
+module
+
+public import CriticalQueryActualLateMarkProductTV
+public import CriticalQueryActualLateMaskedReferenceTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

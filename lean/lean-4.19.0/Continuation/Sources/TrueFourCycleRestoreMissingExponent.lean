@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreExcessRate
-import TrueFourCycleAdjacentOccupiedCellCount
+module
+
+public import TrueFourCycleRestoreExcessRate
+public import TrueFourCycleAdjacentOccupiedCellCount
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity.SameM JSP960.TerminalInvariants

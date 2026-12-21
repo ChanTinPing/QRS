@@ -1,4 +1,7 @@
-import SharpHotGraph
+module
+
+public import SharpHotGraph
+@[expose] public section
 
 /-! # The individual two-point inequality at arbitrary variance -/
 

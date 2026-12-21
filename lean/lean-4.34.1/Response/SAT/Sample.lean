@@ -1,6 +1,9 @@
-import Response.SATModel.Convolution
-import Response.SAT.Cross
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.SATModel.Convolution
+public import Response.SAT.Cross
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 open Filter Finset Real MeasureTheory
 open scoped Topology
 noncomputable section

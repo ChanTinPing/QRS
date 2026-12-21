@@ -1,6 +1,9 @@
-import Response.ER.ProbeLaw
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Response.ER.ProbeLaw
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Algebra.Polynomial
+@[expose] public section
 
 namespace Response.QRS
 open MeasureTheory Finset Polynomial

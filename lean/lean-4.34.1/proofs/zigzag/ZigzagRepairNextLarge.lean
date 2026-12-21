@@ -1,5 +1,8 @@
-import ZigzagRepairNextPowerset
-import ZigzagRepairNextCombined
+module
+
+public import ZigzagRepairNextPowerset
+public import ZigzagRepairNextCombined
+@[expose] public section
 
 /-! A fixed first placement and arbitrary second residue. The only
 geometric dependence on the residues is through the size of U minus V. -/

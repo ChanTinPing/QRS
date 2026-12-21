@@ -1,5 +1,8 @@
-import CriticalQueryTruePoissonTrace
-import CriticalQuerySampleDegreeTail
+module
+
+public import CriticalQueryTruePoissonTrace
+public import CriticalQuerySampleDegreeTail
+@[expose] public section
 
 /-! A single actual retained sample together with the chronological
 canonical answers. This is a probability coupling, not just existence

@@ -1,4 +1,7 @@
-import Response.Regular.PivotOrbits
+module
+
+public import Response.Regular.PivotOrbits
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

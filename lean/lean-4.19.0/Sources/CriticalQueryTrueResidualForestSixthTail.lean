@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestSixthMass
+module
+
+public import CriticalQueryTrueResidualForestSixthMass
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

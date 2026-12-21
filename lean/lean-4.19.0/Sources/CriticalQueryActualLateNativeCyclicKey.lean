@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeForestSplice
-import CriticalQueryActualLateNativeHoleReadout
-import CriticalQueryTrueResidualForestNativeCoreCatalogLengths
+module
+
+public import CriticalQueryActualLateNativeForestSplice
+public import CriticalQueryActualLateNativeHoleReadout
+public import CriticalQueryTrueResidualForestNativeCoreCatalogLengths
+@[expose] public section
 
 /-! A canonical labelled key for the closed components grown from all
 catalogue rings of specified lengths. Missing longer rings does not

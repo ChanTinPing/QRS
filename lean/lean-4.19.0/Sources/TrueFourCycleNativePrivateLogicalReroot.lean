@@ -1,4 +1,7 @@
-import TrueFourCycleNativeMixedConeDistinctPositive
+module
+
+public import TrueFourCycleNativeMixedConeDistinctPositive
+@[expose] public section
 
 /-! Canonical private logical address of a captured ordinary branch.
 Retain precisely the maximal newest noncore prefix of the actual

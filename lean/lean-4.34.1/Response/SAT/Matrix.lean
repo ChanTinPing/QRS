@@ -1,5 +1,8 @@
-import Response.SAT.ModeLimit
-import Response.SAT.Pay
+module
+
+public import Response.SAT.ModeLimit
+public import Response.SAT.Pay
+@[expose] public section
 open Real Set MeasureTheory Filter
 open scoped Topology
 noncomputable section

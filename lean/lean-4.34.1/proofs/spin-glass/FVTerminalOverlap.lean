@@ -1,4 +1,7 @@
-import FVTerminalMax
+module
+
+public import FVTerminalMax
+@[expose] public section
 
 /-!
 # The sum of binary deficits equals the mean square overlap deficit

@@ -1,4 +1,7 @@
-import ERStitchPacket
+module
+
+public import ERStitchPacket
+@[expose] public section
 
 /-! The two exceptional probabilities cost a vanishing amount uniformly
 over the chosen row and depth. -/

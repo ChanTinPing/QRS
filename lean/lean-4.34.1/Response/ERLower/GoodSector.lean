@@ -1,5 +1,8 @@
-import Response.ERLower.SectorEnergy
-import Response.ERLower.LowTailWindow
+module
+
+public import Response.ERLower.SectorEnergy
+public import Response.ERLower.LowTailWindow
+@[expose] public section
 
 /-! Real weighted good-prior cavity sector at fixed list length. The
 posterior-validity error is proportional to the same input defect. -/

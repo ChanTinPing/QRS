@@ -1,5 +1,8 @@
-import ERMixStarAlloc
-import ERMixStarE
+module
+
+public import ERMixStarAlloc
+public import ERMixStarE
+@[expose] public section
 
 /-! Prior denominator and deterministic bounds on the allocation. -/
 noncomputable section

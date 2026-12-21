@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNestedActualLiteralRepeat
-import TrueFourCycleIndependentOffShortActualReleaseGuardWidth
+module
+
+public import TrueFourCycleIndependentOffNestedActualLiteralRepeat
+public import TrueFourCycleIndependentOffShortActualReleaseGuardWidth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCommonArm
-import TrueFourCycleEffectiveSignedResourceProxyPathJointCentrePositive
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCommonArm
+public import TrueFourCycleEffectiveSignedResourceProxyPathJointCentrePositive
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set

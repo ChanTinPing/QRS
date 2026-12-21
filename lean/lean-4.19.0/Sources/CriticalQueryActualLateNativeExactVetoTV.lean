@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeDropVeto
-import CriticalQueryActualLateNativeCliqueMaskRestriction
+module
+
+public import CriticalQueryActualLateNativeDropVeto
+public import CriticalQueryActualLateNativeCliqueMaskRestriction
+@[expose] public section
 
 /-! The triangle veto is a visible event on the full labelled graph.
 Discarding the unused reference bits loses none of its TV cost. -/

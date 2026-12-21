@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongNamedEffectivePrefix
+module
+
+public import TrueFourCycleNativeLateLongNamedEffectivePrefix
+@[expose] public section
 
 /-! At the same accepted prefix and common logical depth, the
 complete named sector pays the exact induced-core spread and raw

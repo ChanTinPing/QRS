@@ -1,6 +1,9 @@
-import CriticalQueryActualLateWholeRawTV
-import CriticalQueryActualLateExactSetRaw
-import CriticalQueryActualLateReferenceMarkTapeTV
+module
+
+public import CriticalQueryActualLateWholeRawTV
+public import CriticalQueryActualLateExactSetRaw
+public import CriticalQueryActualLateReferenceMarkTapeTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

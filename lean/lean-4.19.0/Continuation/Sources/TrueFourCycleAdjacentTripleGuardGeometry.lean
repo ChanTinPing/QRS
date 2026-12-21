@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCyclePrefixSignedGradientActual
-import BookJointSurvivalAllPairPool
+public import TrueFourCyclePrefixSignedGradientActual
+public import BookJointSurvivalAllPairPool
+@[expose] public section
 
 /-! A large triple neighbourhood selects an actual positive K_{3,k}
 template whose labelled parts have disjoint ranges. There is no

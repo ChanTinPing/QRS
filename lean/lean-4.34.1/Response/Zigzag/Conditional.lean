@@ -1,4 +1,7 @@
-import Response.Zigzag.Residue
+module
+
+public import Response.Zigzag.Residue
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

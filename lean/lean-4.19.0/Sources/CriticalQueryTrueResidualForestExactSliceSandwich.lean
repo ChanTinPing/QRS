@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestExactSliceMonotone
+module
+
+public import CriticalQueryTrueResidualForestExactSliceMonotone
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

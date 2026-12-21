@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFL
+module
+
+public import RemovalTerminalLawEarlyTrackingBFL
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

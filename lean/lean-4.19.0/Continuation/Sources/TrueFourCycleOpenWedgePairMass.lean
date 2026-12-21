@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeParentCalibration
+public import TrueFourCycleOpenWedgeParentCalibration
+@[expose] public section
 
 /-! The necessary mixed certificate has genuine calibrated mass on
 the actual trimmed optical catalogue. Its bound retains the paid

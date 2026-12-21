@@ -1,4 +1,7 @@
-import SATTaggedFinite
+module
+
+public import SATTaggedFinite
+@[expose] public section
 
 /-! A residual has zero coordinate at column zero. Hence its projection
 cost has denominator H-c² rather than H. The adjacent-row coefficient is

@@ -1,6 +1,9 @@
-import FiniteField
-import Mathlib.MeasureTheory.Function.SimpleFuncDense
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import FiniteField
+public import Mathlib.MeasureTheory.Function.SimpleFuncDense
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-!
 # Finite images of probability measures on the unit ball

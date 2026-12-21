@@ -1,4 +1,7 @@
-import TrueFourCycleNativeUntouchedCorePort
+module
+
+public import TrueFourCycleNativeUntouchedCorePort
+@[expose] public section
 
 /-! Route attribution is per actual job, but lane disjointness is
 checked in the common enrollment history. Different jobs can have

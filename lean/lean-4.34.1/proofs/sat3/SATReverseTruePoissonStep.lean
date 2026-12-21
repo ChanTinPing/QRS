@@ -1,5 +1,8 @@
-import SATReverseBareWarning
-import SATEnergyActualPoissonAE
+module
+
+public import SATReverseBareWarning
+public import SATEnergyActualPoissonAE
+@[expose] public section
 
 /-! Physical unassigned reverse-warning transfer for XXV (8)–(9).
 The actual local cover is an explicit input.  Both inserted endpoints

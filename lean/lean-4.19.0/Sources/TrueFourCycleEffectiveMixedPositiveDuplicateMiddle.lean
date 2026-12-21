@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedDuplicateMiddleAE
-import TrueFourCycleEffectiveMixedPositiveOccupiedDuplicate
+module
+
+public import TrueFourCycleEffectiveMixedDuplicateMiddleAE
+public import TrueFourCycleEffectiveMixedPositiveOccupiedDuplicate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset

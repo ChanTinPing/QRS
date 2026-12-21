@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreFirstExit
-import TrueFourCycleEffectiveRelativeCoreAbsorptionDistinct
-import TrueFourCycleEffectiveRelativeCoreFixedGenerator
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFirstExit
+public import TrueFourCycleEffectiveRelativeCoreAbsorptionDistinct
+public import TrueFourCycleEffectiveRelativeCoreFixedGenerator
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set

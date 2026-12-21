@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMMaxCoupling
-import BookPrivateCavitySameMSeparation
+module
+
+public import BookPrivateCavitySameMMaxCoupling
+public import BookPrivateCavitySameMSeparation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly

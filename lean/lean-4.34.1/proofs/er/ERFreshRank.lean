@@ -1,6 +1,9 @@
-import ERAnonymize
-import ERFreshSwitch
-import ERNoiseLimit
+module
+
+public import ERAnonymize
+public import ERFreshSwitch
+public import ERNoiseLimit
+@[expose] public section
 
 /-! All old pin requests may be replaced by all-slot pin requests
 before comparing request histograms. -/

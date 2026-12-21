@@ -1,4 +1,7 @@
-import SATEnergyMarkedSlotMobius
+module
+
+public import SATEnergyMarkedSlotMobius
+@[expose] public section
 
 /-! Preserve genuine endpoint marginals while using nonnegative energy
 tests on a marked branch. Finite depth alone is enough for this law. -/

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateAllChartWords
-import TrueFourCycleNativeLateStaticOldOwners
-import TrueFourCycleNativeLateIndexedAssay
-import TrueFourCycleNativePrivateLogicalCatalog
+module
+
+public import TrueFourCycleNativeLateAllChartWords
+public import TrueFourCycleNativeLateStaticOldOwners
+public import TrueFourCycleNativeLateIndexedAssay
+public import TrueFourCycleNativePrivateLogicalCatalog
+@[expose] public section
 
 /-! The decoded old bank has fixed callers and pins. The only
 metadata chosen by the sweep is one of its literal phase numbers

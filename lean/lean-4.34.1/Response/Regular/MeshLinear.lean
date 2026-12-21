@@ -1,4 +1,7 @@
-import Response.Regular.PivotIntegral
+module
+
+public import Response.Regular.PivotIntegral
+@[expose] public section
 
 open Matrix Finset
 open scoped Classical

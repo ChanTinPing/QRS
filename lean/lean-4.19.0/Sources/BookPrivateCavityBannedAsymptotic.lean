@@ -1,4 +1,7 @@
-import BookPrivateCavityBannedSemigroup
+module
+
+public import BookPrivateCavityBannedSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics

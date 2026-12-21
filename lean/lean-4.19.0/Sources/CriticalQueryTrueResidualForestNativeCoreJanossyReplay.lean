@@ -1,5 +1,8 @@
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryTrueResidualForestNativeCoreJanossyAtom
+module
+
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryTrueResidualForestNativeCoreJanossyAtom
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO
 open scoped Classical

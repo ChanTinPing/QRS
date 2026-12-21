@@ -1,5 +1,8 @@
-import SATReverseEdgeTrial
-import SATEnergyFixedWindowNormalize
+module
+
+public import SATReverseEdgeTrial
+public import SATEnergyFixedWindowNormalize
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

@@ -1,4 +1,7 @@
-import SATDotNorthMinusPack
+module
+
+public import SATDotNorthMinusPack
+@[expose] public section
 
 /-! Original integer charges for the middle-kernel moment bounds.
 The individual finite row certificates live in small independently checked modules. -/

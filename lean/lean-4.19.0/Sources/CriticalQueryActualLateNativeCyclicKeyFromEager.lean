@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicKeyTransport
-import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
+module
+
+public import CriticalQueryActualLateNativeCyclicKeyTransport
+public import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
+@[expose] public section
 
 /-! Exact deterministic link from the canonical uniform retained sample
 and a finished true catalogue-seeded eager tape to the cyclic key.

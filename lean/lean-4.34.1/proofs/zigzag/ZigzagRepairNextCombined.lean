@@ -1,5 +1,8 @@
-import ZigzagRepairNextMidRange
-import ZigzagRepairNextTailRange
+module
+
+public import ZigzagRepairNextMidRange
+public import ZigzagRepairNextTailRange
+@[expose] public section
 
 /-! The full three-range bound. A common-class extraction pays for
 its multiplicity among all subsets of the first partition. -/

@@ -1,4 +1,7 @@
-import SATReverseNamedSpine
+module
+
+public import SATReverseNamedSpine
+@[expose] public section
 
 /-! Reading the marked cofactor tape in nearest-first order performs
 exactly the real finite-tree root recomputation after replacing the

@@ -1,6 +1,9 @@
-import SATEnergyPhysicalCharges
-import SATEnergyFixedWindowNormalize
-import SATEnergyFixedWindowVBlock
+module
+
+public import SATEnergyPhysicalCharges
+public import SATEnergyFixedWindowNormalize
+public import SATEnergyFixedWindowVBlock
+@[expose] public section
 
 /-! The inwards pulses at a variable can be read as one finite bit
 table. Their true law is exactly a filtered product, not an ansatz. -/

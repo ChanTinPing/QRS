@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentWordDecoder
-import TrueFourCycleNonincidentFiniteRoster
+module
+
+public import TrueFourCycleNonincidentWordDecoder
+public import TrueFourCycleNonincidentFiniteRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowLiteral
+module
+
+public import SATEnergyFixedWindowLiteral
+@[expose] public section
 
 /-! An invariant bank test. For each observed window maximize the
 expected failure over injective visit names, before drawing the bank.

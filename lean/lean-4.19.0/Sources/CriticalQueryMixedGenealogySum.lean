@@ -1,6 +1,9 @@
-import CriticalQueryPerronArmSums
-import CriticalQueryTripleSupport
-import CriticalQueryBoundedDepthTripleLedger
+module
+
+public import CriticalQueryPerronArmSums
+public import CriticalQueryTripleSupport
+public import CriticalQueryBoundedDepthTripleLedger
+@[expose] public section
 
 /-!
 # Integrate all the clean ordinary legs of a three-mark private genealogy

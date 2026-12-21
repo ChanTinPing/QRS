@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExteriorMarkerCover
-import TrueFourCycleOpenWedgeNamedUniform
-import TrueFourCycleOpenWedgeTypedPrefixEnvelope
-import TrueFourCycleNativeLateLongNamedEffective
-import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+public import TrueFourCycleOpenWedgeExteriorMarkerCover
+public import TrueFourCycleOpenWedgeNamedUniform
+public import TrueFourCycleOpenWedgeTypedPrefixEnvelope
+public import TrueFourCycleNativeLateLongNamedEffective
+public import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+@[expose] public section
 
 /-! One exact accepted-prefix sheet at a fixed old-birth length.
 The word alphabet is Unit and the selected pivot is a named index,

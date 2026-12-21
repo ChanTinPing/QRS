@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWPoissonGroup
-import CriticalQueryActualLateNativeCyclicPacketBounds
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPoissonGroup
+public import CriticalQueryActualLateNativeCyclicPacketBounds
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Poissonization
 open Finset Predictable Reference FixedSample

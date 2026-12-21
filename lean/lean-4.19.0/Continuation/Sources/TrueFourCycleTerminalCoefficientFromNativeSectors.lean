@@ -1,7 +1,10 @@
-import TrueFourCycleTerminalCoefficientFromSectors
-import TrueFourCycleRestoreActualTwoSided
-import TrueFourCycleAdjacentNativeLocalBoxAllTail
-import TrueFourCycleHigherOffNativeAbsTail
+module
+
+public import TrueFourCycleTerminalCoefficientFromSectors
+public import TrueFourCycleRestoreActualTwoSided
+public import TrueFourCycleAdjacentNativeLocalBoxAllTail
+public import TrueFourCycleHigherOffNativeAbsTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM

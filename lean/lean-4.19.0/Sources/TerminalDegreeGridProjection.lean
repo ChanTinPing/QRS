@@ -1,4 +1,7 @@
-import TerminalDegreeTagProgram
+module
+
+public import TerminalDegreeTagProgram
+@[expose] public section
 
 /-! Only true priority reads influence the checker result. Project
 the independent tagged occurrence tape onto precisely those clocks. -/

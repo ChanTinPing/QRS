@@ -1,4 +1,7 @@
-import ERFactoryMargin
+module
+
+public import ERFactoryMargin
+@[expose] public section
 
 /-! Uniform positive slack from the missing mass at degree zero. -/
 noncomputable section

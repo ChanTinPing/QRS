@@ -1,5 +1,8 @@
-import Response.Overlap.Mgf
-import Response.Overlap.Row
+module
+
+public import Response.Overlap.Mgf
+public import Response.Overlap.Row
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.Overlap.Shift

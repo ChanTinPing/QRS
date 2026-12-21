@@ -1,4 +1,7 @@
-import Response.Cube.Kernel
+module
+
+public import Response.Cube.Kernel
+@[expose] public section
 
 noncomputable section
 namespace Response.Cube

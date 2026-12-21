@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldSigmaExclusions
-import TrueFourCycleIndependentOffShortSoleAliasActualWheelOfferLabels
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldSigmaExclusions
+public import TrueFourCycleIndependentOffShortSoleAliasActualWheelOfferLabels
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

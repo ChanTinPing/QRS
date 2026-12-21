@@ -1,4 +1,7 @@
-import ChainOrder
+module
+
+public import ChainOrder
+@[expose] public section
 
 /-!
 # Counting pairs too near for replacement

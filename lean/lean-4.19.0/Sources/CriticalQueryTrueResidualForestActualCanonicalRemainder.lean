@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCanonicalBad
-import CriticalQueryTrueResidualForestActualCubicRoot
+module
+
+public import CriticalQueryTrueResidualForestActualCanonicalBad
+public import CriticalQueryTrueResidualForestActualCubicRoot
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Poissonization
 open scoped Classical

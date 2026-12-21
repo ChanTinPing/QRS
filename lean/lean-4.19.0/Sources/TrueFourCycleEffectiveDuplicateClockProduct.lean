@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicateOrderSplit
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import TrueFourCycleEffectiveDuplicateOrderSplit
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

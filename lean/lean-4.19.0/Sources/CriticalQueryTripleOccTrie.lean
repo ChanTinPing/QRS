@@ -1,6 +1,9 @@
-import CriticalQueryPrivateOccBirths
-import CriticalQueryTripleGenealogy
-import CriticalQueryBoundedDepthTripleLedger
+module
+
+public import CriticalQueryPrivateOccBirths
+public import CriticalQueryTripleGenealogy
+public import CriticalQueryBoundedDepthTripleLedger
+@[expose] public section
 
 /-!
 # Exhaustive five-leg trie description of three marked private paths

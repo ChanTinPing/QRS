@@ -1,4 +1,7 @@
-import Response.Regular.InputHits
+module
+
+public import Response.Regular.InputHits
+@[expose] public section
 
 open Real
 noncomputable section

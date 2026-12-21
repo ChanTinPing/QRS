@@ -1,4 +1,7 @@
-import BookJointSurvivalSharedInducedGate
+module
+
+public import BookJointSurvivalSharedInducedGate
+@[expose] public section
 
 /-! The old logarithmic margin gives a high-probability envelope but
 is not enough to transfer a *relative* lower for a growing book.

@@ -1,4 +1,7 @@
-import SATEnergyTableComparison
+module
+
+public import SATEnergyTableComparison
+@[expose] public section
 
 /-! The tag charge is paid once per reported socket.  The same signed
 unit charges occur on vertices and on edges, under the same likelihood. -/

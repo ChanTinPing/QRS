@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeGrowingCyclicPGWNativeRates0795
-import CriticalQueryActualLateNativeCyclicPGWActualProfile0795
-import CriticalQueryActualLateNativeCyclicPGWProfileClean
+module
+
+public import CriticalQueryActualLateNativeGrowingCyclicPGWNativeRates0795
+public import CriticalQueryActualLateNativeCyclicPGWActualProfile0795
+public import CriticalQueryActualLateNativeCyclicPGWProfileClean
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO Reference

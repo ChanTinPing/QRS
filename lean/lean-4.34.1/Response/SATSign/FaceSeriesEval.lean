@@ -1,4 +1,7 @@
-import Response.SATSign.FaceTailGeometric
+module
+
+public import Response.SATSign.FaceTailGeometric
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

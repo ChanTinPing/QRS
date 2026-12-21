@@ -1,5 +1,8 @@
-import BookPrivateCavityBridge
-import BookJointSurvivalPairedCut
+module
+
+public import BookPrivateCavityBridge
+public import BookJointSurvivalPairedCut
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

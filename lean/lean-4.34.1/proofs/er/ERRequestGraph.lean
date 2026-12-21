@@ -1,6 +1,9 @@
-import ERRequestLaw
-import ERRequestFibre
-import Response.ERLower.PairCompletion
+module
+
+public import ERRequestLaw
+public import ERRequestFibre
+public import Response.ERLower.PairCompletion
+@[expose] public section
 
 /-! Forgetting orientations and the completion gives the uniform
 ordered-injection experiment on every feasible inventory. -/

@@ -1,5 +1,8 @@
+module
+
 -- Source-only: a positive chronological word with one designated later landing.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators Classical

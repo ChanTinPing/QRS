@@ -1,4 +1,7 @@
-import TrueFourCycleNativeMixedConeCutBlocks
+module
+
+public import TrueFourCycleNativeMixedConeCutBlocks
+@[expose] public section
 
 /-! Literal accepted-cut graph and mixed clock arrays: the old
 payments are positive coarse assays on the very same stopped tape.

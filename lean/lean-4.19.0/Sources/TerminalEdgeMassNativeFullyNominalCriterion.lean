@@ -1,6 +1,9 @@
-import TerminalEdgeMassNativeScaleTransfer
-import TerminalEdgeMassNativeSuffixSharp
-import TerminalDegreeNativePredictorInitialMassSharp
+module
+
+public import TerminalEdgeMassNativeScaleTransfer
+public import TerminalEdgeMassNativeSuffixSharp
+public import TerminalDegreeNativePredictorInitialMassSharp
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,4 +1,7 @@
-import Response.SATModel.CashBridge
+module
+
+public import Response.SATModel.CashBridge
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

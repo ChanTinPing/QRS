@@ -1,5 +1,8 @@
-import Response.SATModel.Samples
-import Response.SATModel.Evaluate62
+module
+
+public import Response.SATModel.Samples
+public import Response.SATModel.Evaluate62
+@[expose] public section
 
 /-!
 # Clear denominators of a probe and of a physical row

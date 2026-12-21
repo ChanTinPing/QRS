@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathIndependentRight
-import TrueFourCycleEffectiveSignedResourceProxyPathOpenSpokeMeasured
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathIndependentRight
+public import TrueFourCycleEffectiveSignedResourceProxyPathOpenSpokeMeasured
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral JSP960.BookPrivateCavity

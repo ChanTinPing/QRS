@@ -1,4 +1,7 @@
-import Response.SATGraph.Pivot
+module
+
+public import Response.SATGraph.Pivot
+@[expose] public section
 
 /-!
 # Ordered visible repair edges are a projection of stitched incidences

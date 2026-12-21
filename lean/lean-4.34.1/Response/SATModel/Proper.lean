@@ -1,4 +1,7 @@
-import Response.SATModel.Transfer
+module
+
+public import Response.SATModel.Transfer
+@[expose] public section
 
 /-!
 Conditioning on proper input. A proper clause has three distinct names.

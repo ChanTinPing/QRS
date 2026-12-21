@@ -1,5 +1,8 @@
-import TrueFourCycleRefreshUnread
-import RemovalTerminalLawReveal
+module
+
+public import TrueFourCycleRefreshUnread
+public import RemovalTerminalLawReveal
+@[expose] public section
 
 /-! A named stratum of the actual stopped program has an exact
 unread product kernel. Scope contains every eager lookup, not just

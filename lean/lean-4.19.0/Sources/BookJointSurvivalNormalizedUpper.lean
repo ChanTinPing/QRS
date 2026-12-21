@@ -1,5 +1,8 @@
-import BookJointSurvivalSumCodes
-import BookJointSurvivalRelativeRaw
+module
+
+public import BookJointSurvivalSumCodes
+public import BookJointSurvivalRelativeRaw
+@[expose] public section
 
 /-! Relative form on the natural nominal-density scale. The cap and
 initial overshoot need not hide their prefix-only prefactors, and the

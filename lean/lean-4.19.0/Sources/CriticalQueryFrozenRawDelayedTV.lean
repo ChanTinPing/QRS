@@ -1,4 +1,7 @@
-import CriticalQueryFrozenRawRecentUnion
+module
+
+public import CriticalQueryFrozenRawRecentUnion
+@[expose] public section
 
 /-! The fixed-count law can now use the conditional raw-rate bound
 after a protected earlier cut directly: adding the recent raw marks

@@ -1,5 +1,8 @@
-import QuantitativeChainScale
-import IndependentWeights
+module
+
+public import QuantitativeChainScale
+public import IndependentWeights
+@[expose] public section
 
 /-! # Quantitative Gaussian order with arbitrary independent priors -/
 

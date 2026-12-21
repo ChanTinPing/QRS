@@ -1,5 +1,8 @@
-import ERReportOldBandRelative
-import ERReportStageVisible
+module
+
+public import ERReportOldBandRelative
+public import ERReportStageVisible
+@[expose] public section
 
 /-! The physical pre-stage used by D3/D4 is an actual SingleStage on the
 original kept addresses. Its tape prior is the fixed public-type prior,

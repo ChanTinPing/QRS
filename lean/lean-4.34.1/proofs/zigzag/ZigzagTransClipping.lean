@@ -1,5 +1,8 @@
-import ZigzagTransRetain
-import ZigzagRepairNextPayWindow
+module
+
+public import ZigzagTransRetain
+public import ZigzagRepairNextPayWindow
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

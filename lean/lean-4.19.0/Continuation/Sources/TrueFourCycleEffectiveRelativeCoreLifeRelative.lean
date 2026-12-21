@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreLifeTail
-import TrueFourCycleEffectiveRelativeCorePortTailDivide
+module
+
+public import TrueFourCycleEffectiveRelativeCoreLifeTail
+public import TrueFourCycleEffectiveRelativeCorePortTailDivide
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Filter JSP960.BookPrivateCavity

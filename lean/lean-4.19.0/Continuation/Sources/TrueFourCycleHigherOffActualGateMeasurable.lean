@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffActualTypedBit
-import TrueFourCycleActualTimedMeasurability
+module
+
+public import TrueFourCycleHigherOffActualTypedBit
+public import TrueFourCycleActualTimedMeasurability
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

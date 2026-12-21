@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualEditEdgeCount
+module
+
+public import CriticalQueryTrueResidualForestActualEditEdgeCount
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

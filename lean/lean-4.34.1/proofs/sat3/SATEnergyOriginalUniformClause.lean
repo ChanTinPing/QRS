@@ -1,6 +1,9 @@
-import SATEnergyFactoryMarkedCounts
-import SATEnergyPhysicalColourFibres
-import Response.ERLower.SafeWords
+module
+
+public import SATEnergyFactoryMarkedCounts
+public import SATEnergyPhysicalColourFibres
+public import Response.ERLower.SafeWords
+@[expose] public section
 
 /-!
 # Original uniform clause picks a genuine root word from the factory tape

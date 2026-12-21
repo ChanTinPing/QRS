@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedCoupledFlow
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedCoupledFlow
+public import Mathlib.Analysis.Normed.Lp.PiLp
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

@@ -1,5 +1,8 @@
-import CriticalQueryTrueOldTriples
-import CriticalQueryAdaptiveFactorial
+module
+
+public import CriticalQueryTrueOldTriples
+public import CriticalQueryAdaptiveFactorial
+@[expose] public section
 
 /-!
 # A vertex's retained neighborhood freezes after its own true batch

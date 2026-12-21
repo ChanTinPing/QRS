@@ -1,4 +1,7 @@
-import ERMixMoments
+module
+
+public import ERMixMoments
+@[expose] public section
 
 /-! Centering the two-colour matrix loses no part of its quadratic
 cost after subtracting the bare moment. -/

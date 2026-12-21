@@ -1,6 +1,9 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

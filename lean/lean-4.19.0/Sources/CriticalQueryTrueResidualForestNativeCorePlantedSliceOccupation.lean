@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedWalk
-import CriticalQueryTrueResidualForestCycleTrace
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedWalk
+public import CriticalQueryTrueResidualForestCycleTrace
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

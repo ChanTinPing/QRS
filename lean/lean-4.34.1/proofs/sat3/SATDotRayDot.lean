@@ -1,4 +1,7 @@
-import SATDotRaySeed
+module
+
+public import SATDotRaySeed
+@[expose] public section
 
 /-! Charge a truncated distribution by a bounded nonnegative price.
 The first floor is per price, the last one is per row, not per entry. -/

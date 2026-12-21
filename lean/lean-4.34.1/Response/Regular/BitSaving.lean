@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Response.Regular.OrdinaryMiddle
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Response.Regular.OrdinaryMiddle
+@[expose] public section
 
 open Real
 noncomputable section

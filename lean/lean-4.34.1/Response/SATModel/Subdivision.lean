@@ -1,4 +1,7 @@
-import Response.SATModel.Midpoint
+module
+
+public import Response.SATModel.Midpoint
+@[expose] public section
 
 /-!
 # Stable dyadic subdivision of a signed sequence

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCyclePair
-import CriticalQueryTrueResidualForestAbsenceExponential
-import CriticalQueryTrueResidualForestRelativeJanson
+module
+
+public import CriticalQueryTrueResidualForestNativeCyclePair
+public import CriticalQueryTrueResidualForestAbsenceExponential
+public import CriticalQueryTrueResidualForestRelativeJanson
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference
 open scoped Classical

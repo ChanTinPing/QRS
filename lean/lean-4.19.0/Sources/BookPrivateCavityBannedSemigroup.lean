@@ -1,6 +1,9 @@
-import BookPrivateCavityPhysicalBookAsymptotic
-import BookJointSurvivalOperator
-import BookJointSurvivalBannedIncidence
+module
+
+public import BookPrivateCavityPhysicalBookAsymptotic
+public import BookJointSurvivalOperator
+public import BookJointSurvivalBannedIncidence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

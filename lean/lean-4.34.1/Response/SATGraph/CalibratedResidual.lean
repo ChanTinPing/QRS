@@ -1,5 +1,8 @@
-import Response.SATGraph.CenterPanel
-import Response.SATGraph.SignedResidual
+module
+
+public import Response.SATGraph.CenterPanel
+public import Response.SATGraph.SignedResidual
+@[expose] public section
 
 /-!
 # The response residual on the entropy-weighted table

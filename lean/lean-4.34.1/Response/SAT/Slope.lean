@@ -1,6 +1,9 @@
-import Response.SAT.Deriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Response.SAT.Deriv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Group.Tannery
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

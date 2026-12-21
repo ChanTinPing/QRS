@@ -1,4 +1,7 @@
-import SATEnergyMeasuredPoisson
+module
+
+public import SATEnergyMeasuredPoisson
+@[expose] public section
 
 /-! Dependent finite product reindexing of a common stationary frontier.
 Its use is to group actual independent leaves by their parent slots. -/

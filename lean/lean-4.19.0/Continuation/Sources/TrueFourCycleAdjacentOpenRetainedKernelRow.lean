@@ -1,7 +1,10 @@
+module
+
 -- Source only. Sum short debt over real final spokes without a second star-size cost.
-import TrueFourCycleAdjacentOpenRetainedKernelDebt
-import TrueFourCycleAdjacentOpenFreeEndpointWord
-import TrueFourCycleAdjacentOpenTrimScalar
+public import TrueFourCycleAdjacentOpenRetainedKernelDebt
+public import TrueFourCycleAdjacentOpenFreeEndpointWord
+public import TrueFourCycleAdjacentOpenTrimScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import ZigzagProfileRate
+module
+
+public import ZigzagProfileRate
+@[expose] public section
 
 /-! Local inequalities at seven consecutive gaps yield a global
 linear estimate for the exponential moment. -/

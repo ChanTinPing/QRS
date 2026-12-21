@@ -1,6 +1,9 @@
-import TerminalDegreeExactDefectSpines
-import TerminalDegreeFrozenSuffixCount
-import BookSingleSurvivalPathLayout
+module
+
+public import TerminalDegreeExactDefectSpines
+public import TerminalDegreeFrozenSuffixCount
+public import BookSingleSurvivalPathLayout
+@[expose] public section
 
 /-! The two actual paths are deduplicated by their longest common
 **logical** prefix, not by the underlying physical triangle type.

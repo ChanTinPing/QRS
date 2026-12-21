@@ -1,8 +1,11 @@
+module
+
 -- Unverified source: the strict raw transfer expressed in (18)'s actual source units.
-import TrueFourCycleRawProxyTriangleFubini
-import TrueFourCycleNativeRawTripleHorizon
-import TrueFourCycleNativeSourcePhysicalAllRoles
-import TrueFourCycleNativeSourcePhysicalBudget
+public import TrueFourCycleRawProxyTriangleFubini
+public import TrueFourCycleNativeRawTripleHorizon
+public import TrueFourCycleNativeSourcePhysicalAllRoles
+public import TrueFourCycleNativeSourcePhysicalBudget
+@[expose] public section
 
 /-! The signed equal error, the changing-limit signed mixed error, and
 its absolute majorant all come from the same full disabled-world three

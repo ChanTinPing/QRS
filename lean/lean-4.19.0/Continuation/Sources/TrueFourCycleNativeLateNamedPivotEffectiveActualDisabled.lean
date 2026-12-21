@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateNamedPivotEffectiveActual
-import TrueFourCycleNativeLateNamedPivotActualDisabled
+module
+
+public import TrueFourCycleNativeLateNamedPivotEffectiveActual
+public import TrueFourCycleNativeLateNamedPivotActualDisabled
+@[expose] public section
 
 /-! Tetra named-marker exterior on the original accepted-prefix
 law, with the seed face disabled in the actual suffix catalogue

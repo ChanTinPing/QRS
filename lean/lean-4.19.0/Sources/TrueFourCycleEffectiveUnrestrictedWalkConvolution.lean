@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveArmConvolution
+module
+
+public import TrueFourCycleEffectiveArmConvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset MeasureTheory intervalIntegral

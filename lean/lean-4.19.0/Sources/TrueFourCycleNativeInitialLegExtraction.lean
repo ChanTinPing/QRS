@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialNamedChartMembership
+module
+
+public import TrueFourCycleNativeInitialNamedChartMembership
+@[expose] public section
 
 /-! Package a routed raw telescope flip into an actual active
 leg, preserving its literal X/Y selectors. There are exactly

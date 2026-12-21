@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongChartAdmission
+module
+
+public import TrueFourCycleNativeLateLongChartAdmission
+@[expose] public section
 
 /-! Named pivots have no private terminal path to pay. The bookkeeping
 can reuse the fixed-chart type by indexing its empty private branch with

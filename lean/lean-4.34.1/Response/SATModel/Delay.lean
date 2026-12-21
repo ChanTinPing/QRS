@@ -1,4 +1,7 @@
-import Response.SATModel.Star
+module
+
+public import Response.SATModel.Star
+@[expose] public section
 
 /-!
 The sum of the survival probabilities is the expected truncated failure

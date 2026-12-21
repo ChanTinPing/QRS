@@ -1,5 +1,8 @@
-import RegularPruneDefs
-import Response.Regular.ResidualTransfer
+module
+
+public import RegularPruneDefs
+public import Response.Regular.ResidualTransfer
+@[expose] public section
 
 /-! On the central window each compatible tape has the same density.
 Rejecting a decoded-message test therefore gives its normalized tested mean. -/

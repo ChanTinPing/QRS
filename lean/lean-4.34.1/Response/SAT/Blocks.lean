@@ -1,5 +1,8 @@
-import Response.SAT.Hankel
-import Response.SAT.RealGram
+module
+
+public import Response.SAT.Hankel
+public import Response.SAT.RealGram
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

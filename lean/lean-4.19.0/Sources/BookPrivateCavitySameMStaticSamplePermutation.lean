@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticSampleVariance
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavitySameMStaticSampleVariance
+public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

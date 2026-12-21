@@ -1,4 +1,7 @@
-import Response.Regular.LowTypes
+module
+
+public import Response.Regular.LowTypes
+@[expose] public section
 
 open Real Finset Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

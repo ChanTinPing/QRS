@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowStackPalm
+module
+
+public import SATEnergyFixedWindowStackPalm
+@[expose] public section
 
 /-! Reading a variable after the stack split: only the single insertion
 rank can affect its own public word. Every child test in the product

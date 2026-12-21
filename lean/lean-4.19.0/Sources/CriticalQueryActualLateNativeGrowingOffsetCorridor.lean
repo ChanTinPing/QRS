@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDensityTuning
+module
+
+public import CriticalQueryActualLateNativeDensityTuning
+@[expose] public section
 
 /-! The raw prefix corridor itself does not force the critical-window
 parameter to be fixed. This is the arithmetic interface for any future

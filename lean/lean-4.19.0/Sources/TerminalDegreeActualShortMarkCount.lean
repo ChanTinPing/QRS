@@ -1,5 +1,8 @@
-import TerminalDegreeShortSeedWordCount
-import TerminalDegreeFrozenSuffixCount
+module
+
+public import TerminalDegreeShortSeedWordCount
+public import TerminalDegreeFrozenSuffixCount
+@[expose] public section
 
 /-! Complete seed-averaged count for short retained actual old-label
 paths. Each sampled seed has its own existing cutoff edge and actual

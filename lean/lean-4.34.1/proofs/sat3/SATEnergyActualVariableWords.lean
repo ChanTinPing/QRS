@@ -1,5 +1,8 @@
-import SATEnergyActualVariablePort
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+module
+
+public import SATEnergyActualVariablePort
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+@[expose] public section
 
 /-! Actual variable-centered star with coherent BP marks before a
 socket is selected. Both physical arm words preserve their original

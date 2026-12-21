@@ -1,4 +1,7 @@
-import TerminalDegreeNativeThirdJetAlgebra
+module
+
+public import TerminalDegreeNativeThirdJetAlgebra
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

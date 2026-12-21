@@ -1,4 +1,7 @@
-import SATReverseCoupledTrial
+module
+
+public import SATReverseCoupledTrial
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

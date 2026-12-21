@@ -1,5 +1,8 @@
-import ZigzagTransStep
-import ZigzagOrderedHazards
+module
+
+public import ZigzagTransStep
+public import ZigzagOrderedHazards
+@[expose] public section
 
 /-! Telescope the finite product tilt. Each coordinate is charged
 exactly once, including its local overlap error. -/

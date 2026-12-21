@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualChordGate
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRankGate
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualChordGate
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRankGate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory JSP960.CodegreeMomentAssembly

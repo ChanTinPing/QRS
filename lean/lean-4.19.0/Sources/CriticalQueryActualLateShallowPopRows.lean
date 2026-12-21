@@ -1,5 +1,8 @@
-import CriticalQueryActualLateShallowOrdinals
-import CriticalQueryActualOrdinalSuffix
+module
+
+public import CriticalQueryActualLateShallowOrdinals
+public import CriticalQueryActualOrdinalSuffix
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable FIFO

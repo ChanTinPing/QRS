@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousLife
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousLife
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

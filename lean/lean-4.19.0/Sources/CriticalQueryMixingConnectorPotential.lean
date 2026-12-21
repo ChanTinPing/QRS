@@ -1,6 +1,9 @@
-import CriticalQueryInterleavedStencilPotential
-import CriticalQueryPhysicalOrderedDraw
-import CriticalQueryProtectedChildStep
+module
+
+public import CriticalQueryInterleavedStencilPotential
+public import CriticalQueryPhysicalOrderedDraw
+public import CriticalQueryProtectedChildStep
+@[expose] public section
 
 /-! A physical child draw from a depleted neighbor set has a
 multiplicative transition cost. Finite fixed-length mixing connectors

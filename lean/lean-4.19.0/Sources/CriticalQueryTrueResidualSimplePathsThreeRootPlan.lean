@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsManyTape
+module
+
+public import CriticalQueryTrueResidualSimplePathsManyTape
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits Chronological RegisteredSupport SeedOrigin CanonicalDefect

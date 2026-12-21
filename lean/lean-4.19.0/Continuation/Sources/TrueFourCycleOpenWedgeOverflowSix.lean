@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOverflowSeries
-import TrueFourCycleCappedMixedWitness
-import TrueFourCycleCappedMixedInitial
-import TrueFourCycleActualSixBraceWitness
+public import TrueFourCycleOpenWedgeOverflowSeries
+public import TrueFourCycleCappedMixedWitness
+public import TrueFourCycleCappedMixedInitial
+public import TrueFourCycleActualSixBraceWitness
+@[expose] public section
 
 /-! Specialize the genuine priced overflow slice to the literal six
 queries of the signed three-root telescope. The cap is valid

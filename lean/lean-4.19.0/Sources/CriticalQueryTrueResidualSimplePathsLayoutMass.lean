@@ -1,8 +1,11 @@
-import CriticalQueryTrueResidualSimplePathsWideMass
-import TerminalDegreePrivateForkMass
-import TerminalDegreeDefectFactorialSeries
-import TerminalDegreeFiniteMeasureSeries
-import BookSingleSurvivalFixedCodeMass
+module
+
+public import CriticalQueryTrueResidualSimplePathsWideMass
+public import TerminalDegreePrivateForkMass
+public import TerminalDegreeDefectFactorialSeries
+public import TerminalDegreeFiniteMeasureSeries
+public import BookSingleSurvivalFixedCodeMass
+@[expose] public section
 
 /-! In the actual private tape, a legal pair of retained ancestries
 is paid by the analytic three-chain envelope. This accounts for all

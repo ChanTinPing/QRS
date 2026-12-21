@@ -1,6 +1,9 @@
-import ERPriceScore
-import ERHistoryTransfer
-import ERPosteriorPrice
+module
+
+public import ERPriceScore
+public import ERHistoryTransfer
+public import ERPosteriorPrice
+@[expose] public section
 
 /-! Every single-slot contribution cancels, even when the observation
 rule need not produce calibrated posteriors. -/

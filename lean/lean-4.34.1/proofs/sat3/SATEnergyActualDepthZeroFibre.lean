@@ -1,4 +1,7 @@
-import SATEnergyActualNativeLocalBits
+module
+
+public import SATEnergyActualNativeLocalBits
+@[expose] public section
 
 /-! At the fixed actual variable star, conditioning on the finite depth-zero
 native whole word is exactly d401's ordered physical clause-conjunction

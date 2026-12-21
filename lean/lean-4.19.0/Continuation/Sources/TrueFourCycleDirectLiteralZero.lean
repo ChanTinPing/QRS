@@ -1,4 +1,7 @@
-import TrueFourCycleDirectLiteralSeed
+module
+
+public import TrueFourCycleDirectLiteralSeed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

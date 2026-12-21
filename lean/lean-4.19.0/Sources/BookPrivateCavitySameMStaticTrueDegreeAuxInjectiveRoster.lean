@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxL2Rooted
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxL2Rooted
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

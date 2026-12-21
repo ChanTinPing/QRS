@@ -1,7 +1,10 @@
-import Response.ERLower.MarginalMix
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Response.ERLower.MarginalMix
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! The edge moment charge is a difference of squared norms, **at least**
 the square of the difference, not equal to it. Calibration and Jensen

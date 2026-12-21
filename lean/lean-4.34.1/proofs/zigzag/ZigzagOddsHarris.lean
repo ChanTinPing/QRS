@@ -1,5 +1,8 @@
-import Response.Zigzag.Menu
-import ZigzagTagWeight
+module
+
+public import Response.Zigzag.Menu
+public import ZigzagTagWeight
+@[expose] public section
 
 /-! Harris's inequality for the finite signed edge-field law. Positive
 present odds allow nonuniform coordinates. Reweighting by the negative

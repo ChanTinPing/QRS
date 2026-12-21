@@ -1,5 +1,8 @@
-import Response.Cube.Evaluation
-import Response.Cube.Selection
+module
+
+public import Response.Cube.Evaluation
+public import Response.Cube.Selection
+@[expose] public section
 
 namespace Response.Cube
 open Finset

@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Critical query: a quantitative hidden-completion bridge

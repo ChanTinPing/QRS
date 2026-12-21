@@ -1,4 +1,7 @@
-import ZigzagPosMomGrid
+module
+
+public import ZigzagPosMomGrid
+@[expose] public section
 
 /-! Gating the actual graph weights. A pair law uses its retained
 count, but the deterministic discount allows the full event on the

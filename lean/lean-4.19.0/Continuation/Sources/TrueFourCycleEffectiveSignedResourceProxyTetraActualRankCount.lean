@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelTail
-import BookPrivateCavitySameMStaticPositiveRootTemplateTransfer
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelTail
+public import BookPrivateCavitySameMStaticPositiveRootTemplateTransfer
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline

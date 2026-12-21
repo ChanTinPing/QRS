@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointFirstUnique
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointFirstUnique
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

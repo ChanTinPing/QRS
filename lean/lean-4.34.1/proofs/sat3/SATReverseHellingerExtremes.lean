@@ -1,4 +1,7 @@
-import SATReverseHellingerPath
+module
+
+public import SATReverseHellingerPath
+@[expose] public section
 
 /-! A fractional physical path is monotone, possibly with alternating
 sign. Its Bernoulli square-root distance is bounded by its two extremal

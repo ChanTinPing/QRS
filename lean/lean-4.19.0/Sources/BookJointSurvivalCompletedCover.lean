@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeClockOrder
+module
+
+public import BookJointSurvivalShapeClockOrder
+@[expose] public section
 
 /-! The completed positive-extra branch is covered by actual members of
 the finite numeric certificate envelope. The three necessary

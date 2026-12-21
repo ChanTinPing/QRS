@@ -1,7 +1,10 @@
-import CriticalQueryActualLateCalendarSupport
-import CriticalQueryActualLateShallowPopRows
-import CriticalQueryActualLatePositivePhysicalCut
-import CriticalQueryActualLateMaskMeanRate
+module
+
+public import CriticalQueryActualLateCalendarSupport
+public import CriticalQueryActualLateShallowPopRows
+public import CriticalQueryActualLatePositivePhysicalCut
+public import CriticalQueryActualLateMaskMeanRate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

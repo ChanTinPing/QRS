@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalGrowingLiteralSigned
+module
+
+public import CriticalQueryActualLateNativeCriticalGrowingLiteralSigned
+@[expose] public section
 
 /-! Exact deterministic-mask comparison from the original deletion
 process, including all subrosters below the nominal critical width. -/

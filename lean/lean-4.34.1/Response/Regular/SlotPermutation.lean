@@ -1,5 +1,8 @@
-import Response.Regular.SlotReorder
-import Response.Regular.SlotAverage
+module
+
+public import Response.Regular.SlotReorder
+public import Response.Regular.SlotAverage
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

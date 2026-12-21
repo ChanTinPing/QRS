@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostDivideL2
-import BookPrivateCavitySameMStaticTrueDegreeGateSharpHarmonic
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostDivideL2
+public import BookPrivateCavitySameMStaticTrueDegreeGateSharpHarmonic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

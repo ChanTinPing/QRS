@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentNativeRankTail
-import TrueFourCycleNativeTerminalRawFailure
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleNonincidentNativeRankTail
+public import TrueFourCycleNativeTerminalRawFailure
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

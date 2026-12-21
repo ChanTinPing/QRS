@@ -1,5 +1,8 @@
-import Response.SATSign.OrbitBuild
-import Response.SATSign.OrbitFastExp
+module
+
+public import Response.SATSign.OrbitBuild
+public import Response.SATSign.OrbitFastExp
+@[expose] public section
 
 namespace Response.SATSign
 

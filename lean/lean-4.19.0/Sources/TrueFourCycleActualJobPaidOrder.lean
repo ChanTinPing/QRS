@@ -1,5 +1,8 @@
-import TrueFourCycleActualJobClock
-import TrueFourCycleTaggedMixedBirths
+module
+
+public import TrueFourCycleActualJobClock
+public import TrueFourCycleTaggedMixedBirths
+@[expose] public section
 
 /-! True within-job order for adjacent selected physical birth marks.
 The two support certificates refer to the same job; an ancestry link

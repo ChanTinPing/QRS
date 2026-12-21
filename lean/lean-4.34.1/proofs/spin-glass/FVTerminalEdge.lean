@@ -1,4 +1,7 @@
-import FVTerminalThermal
+module
+
+public import FVTerminalThermal
+@[expose] public section
 
 /-!
 # Averaging the one-edge inequalities

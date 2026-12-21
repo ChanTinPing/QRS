@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshPhysicalConeEquiv
-import TrueFourCycleIndependentOffFreshOccurrenceFubini
+module
+
+public import TrueFourCycleIndependentOffFreshPhysicalConeEquiv
+public import TrueFourCycleIndependentOffFreshOccurrenceFubini
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

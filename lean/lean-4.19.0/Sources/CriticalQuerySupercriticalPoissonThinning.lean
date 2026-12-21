@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalFilterBinomialExplicit
-import CriticalQueryActualLateNativeReferenceForestAtomPGWPoissonMean
+module
+
+public import CriticalQuerySupercriticalFilterBinomialExplicit
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWPoissonMean
+@[expose] public section
 
 /-! Exact scalar thinning, separately from reading a graph FIFO. -/
 namespace JSP960.CriticalQuery.FixedSample

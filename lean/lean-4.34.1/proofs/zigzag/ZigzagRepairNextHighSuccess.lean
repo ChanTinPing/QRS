@@ -1,4 +1,7 @@
-import ZigzagRepairNextHighFund
+module
+
+public import ZigzagRepairNextHighFund
+@[expose] public section
 
 /-! The high-phase menu succeeds on the observed fibre with arbitrarily
 small error, including the cost of repairing the resampled graph. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualActiveFrame
+module
+
+public import TrueFourCycleNativeActualActiveFrame
+@[expose] public section
 
 /-! Exhaustive frame extraction from a literal two-root mark with at
 most one registered physical extra. The extractor may orient the

@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreMeasuredFirstRead
-import TrueFourCycleRestoreNativeZeroExtra
-import BookJointSurvivalZeroCanonical
+module
+
+public import TrueFourCycleRestoreMeasuredFirstRead
+public import TrueFourCycleRestoreNativeZeroExtra
+public import BookJointSurvivalZeroCanonical
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

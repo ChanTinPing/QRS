@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffActualCellPaid
-import TrueFourCycleHigherOffBinPaymentRate
-import TrueFourCycleHigherOffNativeNumeratorAggregate
+module
+
+public import TrueFourCycleHigherOffActualCellPaid
+public import TrueFourCycleHigherOffBinPaymentRate
+public import TrueFourCycleHigherOffNativeNumeratorAggregate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity

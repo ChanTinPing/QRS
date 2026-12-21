@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticDualMomentEndpoint
+module
+
+public import BookPrivateCavitySameMStaticDualMomentEndpoint
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 theorem t4BookOverlap_scale (n : ℝ) (hn : 1≤n) (v e t δ : ℕ)

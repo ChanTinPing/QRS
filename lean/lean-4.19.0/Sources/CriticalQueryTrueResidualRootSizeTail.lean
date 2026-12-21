@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualRootGraph
+module
+
+public import CriticalQueryTrueResidualRootGraph
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section

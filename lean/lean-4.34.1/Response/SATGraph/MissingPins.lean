@@ -1,5 +1,8 @@
-import Response.SATGraph.ConditionBill
-import Response.SATGraph.Addresses
+module
+
+public import Response.SATGraph.ConditionBill
+public import Response.SATGraph.Addresses
+@[expose] public section
 
 /-!
 # A pin transcript after deletion of its nominated block

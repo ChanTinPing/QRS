@@ -1,5 +1,8 @@
-import SATEnergyVariablePortMoveLast
-import SATEnergyLastPhysicalPortLIntegral
+module
+
+public import SATEnergyVariablePortMoveLast
+public import SATEnergyLastPhysicalPortLIntegral
+@[expose] public section
 
 /-! An actual selected word queried at a specified occurrence has the same
 law after physically moving that occurrence to its last slot. Only then

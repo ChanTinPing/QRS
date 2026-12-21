@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldNamedAdmission
-import TrueFourCycleNativeLateLongNamedChartAdmission
-import TrueFourCycleNativeLateLongNamedOldCover
-import TrueFourCycleNativeInitialActualBraceLegs
+public import TrueFourCycleOpenWedgeOldNamedAdmission
+public import TrueFourCycleNativeLateLongNamedChartAdmission
+public import TrueFourCycleNativeLateLongNamedOldCover
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! A true rejected named-pivot brace has one decoded labelled
 forest cover and one ordered plan. The chosen named index is given;

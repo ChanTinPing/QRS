@@ -1,5 +1,8 @@
-import SATEnergyAdaptiveMarkBudget
-import SATEnergyPhysicalColourFibres
+module
+
+public import SATEnergyAdaptiveMarkBudget
+public import SATEnergyPhysicalColourFibres
+@[expose] public section
 
 /-!
 # The actual ideal colour oracle has the original positive Garden prior

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeBiasWindow
-import BookPrivateCavitySameMStaticObservedSpectralRelabel
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeBiasWindow
+public import BookPrivateCavitySameMStaticObservedSpectralRelabel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.CriticalQuery.FixedSample

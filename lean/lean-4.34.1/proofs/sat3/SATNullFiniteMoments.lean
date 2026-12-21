@@ -1,5 +1,8 @@
-import SATSelectedNullTail
-import SATSelectedVariance
+module
+
+public import SATSelectedNullTail
+public import SATSelectedVariance
+@[expose] public section
 
 /-! Outward integer moments for the finite null-end harmonic rows. -/
 

@@ -1,4 +1,7 @@
-import Response.Regular.PairWeight
+module
+
+public import Response.Regular.PairWeight
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

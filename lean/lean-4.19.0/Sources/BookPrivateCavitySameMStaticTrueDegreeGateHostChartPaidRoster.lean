@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPlanSupport
-import BookPrivateCavitySameMStaticTrueDegreeGateHostChartEmbedding
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPlanSupport
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostChartEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

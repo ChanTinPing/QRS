@@ -1,7 +1,10 @@
-import Response.Regular.UnitDerivative
-import Response.Regular.BoundedSizes
-import Response.Regular.UniformHardLog
-import Response.Regular.PenaltySmall
+module
+
+public import Response.Regular.UnitDerivative
+public import Response.Regular.BoundedSizes
+public import Response.Regular.UniformHardLog
+public import Response.Regular.PenaltySmall
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

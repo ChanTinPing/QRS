@@ -1,5 +1,8 @@
-import SATReverseFinitePriorEstimate
-import SATReverseOracleTilt
+module
+
+public import SATReverseFinitePriorEstimate
+public import SATReverseOracleTilt
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

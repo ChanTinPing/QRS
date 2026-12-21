@@ -1,4 +1,7 @@
-import BookJointSurvivalNumericCoverage
+module
+
+public import BookJointSurvivalNumericCoverage
+@[expose] public section
 
 /-! The finite code determines the retained parent edges and all potential
 private pair starts. In particular the choice of a pair's next clock

@@ -1,5 +1,8 @@
-import Response.Regular.RegularTransfer
-import Response.Regular.BareLaw
+module
+
+public import Response.Regular.RegularTransfer
+public import Response.Regular.BareLaw
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

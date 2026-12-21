@@ -1,7 +1,10 @@
-import CriticalQueryVisibleFIFO
-import CriticalQueryAdaptiveBinBudget
-import CriticalQueryCodegreeCentering
-import CriticalQueryRareNearFar
+module
+
+public import CriticalQueryVisibleFIFO
+public import CriticalQueryAdaptiveBinBudget
+public import CriticalQueryCodegreeCentering
+public import CriticalQueryRareNearFar
+@[expose] public section
 
 /-!
 # From the full host codegree columns to genuine clipped FIFO bin rates

@@ -1,5 +1,8 @@
-import Response.SATGraph.ForgetOrder
-import Response.SATGraph.Deck
+module
+
+public import Response.SATGraph.ForgetOrder
+public import Response.SATGraph.Deck
+@[expose] public section
 
 /-!
 # Exact deck sampling by within-symbol permutations

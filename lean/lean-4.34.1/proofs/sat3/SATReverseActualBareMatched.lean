@@ -1,4 +1,7 @@
-import SATReverseFixedReportPair
+module
+
+public import SATReverseFixedReportPair
+@[expose] public section
 
 /-! Read the actual countable bare shape; matched completions are
 calibrated in the original whole-half law. No input coupling or

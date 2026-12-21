@@ -1,4 +1,7 @@
-import SATEnergyBridge
+module
+
+public import SATEnergyBridge
+@[expose] public section
 
 /-!
 # Fit the ordinary signed inventory from repeated physical macros

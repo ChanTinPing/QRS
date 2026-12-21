@@ -1,5 +1,8 @@
-import SATReverseClauseCavityWord
-import SATEnergyActualWordConditional
+module
+
+public import SATReverseClauseCavityWord
+public import SATEnergyActualWordConditional
+@[expose] public section
 
 /-! Re-root every literal clause occurrence at its original port
 without collapsing repeated symbols. The independent mark factor

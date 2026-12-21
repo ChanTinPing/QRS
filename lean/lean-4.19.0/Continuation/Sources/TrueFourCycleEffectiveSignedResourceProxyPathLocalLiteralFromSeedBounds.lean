@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCatalogueActualSlots
-import TrueFourCycleEffectiveSignedResourceProxyPathLocalEnvelope
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCatalogueActualSlots
+public import TrueFourCycleEffectiveSignedResourceProxyPathLocalEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.PrefixMixture

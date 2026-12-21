@@ -1,6 +1,9 @@
-import TrueFourCycleForwardPositiveOld
-import BookJointSurvivalOutsideForest
-import TrueFourCycleForwardForkGeometry
+module
+
+public import TrueFourCycleForwardPositiveOld
+public import BookJointSurvivalOutsideForest
+public import TrueFourCycleForwardForkGeometry
+@[expose] public section
 
 /-! Only finitely many private branch entrances can be swallowed
 when a closed selected scaffold is enlarged by the repair ancestors.

@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingExtensionNoise
+module
+
+public import RemovalTerminalLawEarlyTrackingExtensionNoise
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveFiniteDepth
+module
+
+public import TrueFourCycleLongInjectiveFiniteDepth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real JSP960.TrueFourCycle JSP960.BookPrivateCavity

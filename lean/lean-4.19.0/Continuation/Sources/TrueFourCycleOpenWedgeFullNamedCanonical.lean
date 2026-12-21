@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeReciprocal
-import TrueFourCycleOpenWedgeFullNamedPrefix
-import TrueFourCycleNativeLateLongNamedEffectivePrefix
-import TrueFourCycleOpenWedgeNamedCanonicalSum
+public import TrueFourCycleOpenWedgeReciprocal
+public import TrueFourCycleOpenWedgeFullNamedPrefix
+public import TrueFourCycleNativeLateLongNamedEffectivePrefix
+public import TrueFourCycleOpenWedgeNamedCanonicalSum
+@[expose] public section
 
 /-! At the same accepted prefix and common logical depth, the
 complete named sector pays the exact induced-core spread and raw

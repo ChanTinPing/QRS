@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRepeatedWitness
-import BookPrivateCavitySameMStaticTrueDegreeGateAddress
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRepeatedWitness
+public import BookPrivateCavitySameMStaticTrueDegreeGateAddress
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import ZigzagPosMomBadWindow
+module
+
+public import ZigzagPosMomBadWindow
+@[expose] public section
 
 /-! The lower bound after integration over good single marks. -/
 open Finset Real Filter

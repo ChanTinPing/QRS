@@ -1,4 +1,7 @@
-import FVDLRTransport
+module
+
+public import FVDLRTransport
+@[expose] public section
 
 /-!
 # The finite-region conditional equations

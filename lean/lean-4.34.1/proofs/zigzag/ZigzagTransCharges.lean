@@ -1,5 +1,8 @@
-import ZigzagTransBulk
-import ZigzagPosMomSide
+module
+
+public import ZigzagTransBulk
+public import ZigzagPosMomSide
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

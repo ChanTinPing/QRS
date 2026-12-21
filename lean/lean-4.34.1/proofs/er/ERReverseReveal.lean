@@ -1,4 +1,7 @@
-import ERReportMacro
+module
+
+public import ERReportMacro
+@[expose] public section
 
 /-! A coordinate with nonzero posterior mass has a contributing
 physical star word. Thus a deterministic function of the reported

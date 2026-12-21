@@ -1,5 +1,8 @@
-import RegularDisjoint
-import RegularLiftCycle
+module
+
+public import RegularDisjoint
+public import RegularLiftCycle
+@[expose] public section
 
 /-! A survivor has a simple underlying graph and acyclic menu edges.
 An exposed socket would extend backwards to paths of every length. -/

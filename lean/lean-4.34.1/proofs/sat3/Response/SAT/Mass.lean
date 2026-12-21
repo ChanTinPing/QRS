@@ -1,4 +1,7 @@
-import Response.SAT.Wing
+module
+
+public import Response.SAT.Wing
+@[expose] public section
 open Finset Complex
 noncomputable section
 namespace Response.SAT.Disk

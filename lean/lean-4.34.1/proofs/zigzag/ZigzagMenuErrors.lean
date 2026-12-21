@@ -1,5 +1,8 @@
-import ZigzagMenuCost
-import ZigzagShadowDiscard
+module
+
+public import ZigzagMenuCost
+public import ZigzagShadowDiscard
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

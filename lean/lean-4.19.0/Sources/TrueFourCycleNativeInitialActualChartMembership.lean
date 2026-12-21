@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialLegPrivateAdmission
+module
+
+public import TrueFourCycleNativeInitialLegPrivateAdmission
+@[expose] public section
 
 /-! Assemble the actual private-pivot witness into ONE ordered
 chart on the original scoped master tape. The paid named sites

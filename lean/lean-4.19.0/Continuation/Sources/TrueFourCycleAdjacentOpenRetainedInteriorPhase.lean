@@ -1,7 +1,10 @@
+module
+
 -- Source only. Reindex the two actual unrestricted covariance interiors before any absolute values.
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedSpokeFiniteEntry
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedFaceFiniteEntry
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedSpokeFiniteEntry
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedFaceFiniteEntry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set Finset

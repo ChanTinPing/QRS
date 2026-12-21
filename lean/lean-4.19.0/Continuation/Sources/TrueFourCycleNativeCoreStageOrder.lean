@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTrimmedTraceZero
-import TrueFourCycleNativeDeclaredReverseExtra
-import TrueFourCycleTripleTelescope
+module
+
+public import TrueFourCycleNativeTrimmedTraceZero
+public import TrueFourCycleNativeDeclaredReverseExtra
+public import TrueFourCycleTripleTelescope
+@[expose] public section
 
 /-! Swapping the two passive/secondary-root slots does not alter
 the clean completion event or actual support membership. This says

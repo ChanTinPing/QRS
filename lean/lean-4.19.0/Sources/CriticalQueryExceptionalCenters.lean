@@ -1,4 +1,7 @@
-import CriticalQueryTruePhysicalLedger
+module
+
+public import CriticalQueryTruePhysicalLedger
+@[expose] public section
 
 /-!
 # Exceptional processed hidden centers: a maximum sampled degree bill

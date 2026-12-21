@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixPhysical
-import Mathlib.Topology.Algebra.Module.Star
+module
+
+public import TrueFourCycleEffectiveSignedPrefixPhysical
+public import Mathlib.Topology.Algebra.Module.Star
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Matrix Finset

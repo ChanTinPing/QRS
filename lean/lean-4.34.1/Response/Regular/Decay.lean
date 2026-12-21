@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

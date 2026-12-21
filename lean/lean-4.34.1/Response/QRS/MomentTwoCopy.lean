@@ -1,5 +1,8 @@
-import Response.QRS.MomentFinite
-import Response.QRS.MomentCheb
+module
+
+public import Response.QRS.MomentFinite
+public import Response.QRS.MomentCheb
+@[expose] public section
 
 namespace Response.QRS
 open Finset Polynomial

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

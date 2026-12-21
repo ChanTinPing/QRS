@@ -1,4 +1,7 @@
-import Response.Cube.Merge
+module
+
+public import Response.Cube.Merge
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,4 +1,7 @@
-import ERReportStageRateStock
+module
+
+public import ERReportStageRateStock
+@[expose] public section
 
 /-! D2 scalar tariff measured in the parameters of the actual buffered
 macro stage. No source stock norm or root-rate hypothesis is external. -/

@@ -1,6 +1,9 @@
-import Response.ERLower.QRSColourInsert
-import Response.ERLower.QRSColourStrict
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Response.ERLower.QRSColourInsert
+public import Response.ERLower.QRSColourStrict
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+@[expose] public section
 
 /-! Stationarity is a one-sided directional statement. It uses strict
 edge Gram, not a sign for the full star Hessian or order of channels. -/

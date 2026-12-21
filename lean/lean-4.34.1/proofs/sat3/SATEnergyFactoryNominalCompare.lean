@@ -1,6 +1,9 @@
-import SATEnergyQueryBudgetOnBand
-import SATEnergyNominalTelescope
-import SATEnergyOriginalUniformClause
+module
+
+public import SATEnergyQueryBudgetOnBand
+public import SATEnergyNominalTelescope
+public import SATEnergyOriginalUniformClause
+@[expose] public section
 
 /-! Consequence for one fixed original root on any good physical macro tape.
 The finite probe is now allowed to be an arbitrary bounded function of the

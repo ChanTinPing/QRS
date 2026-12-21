@@ -1,4 +1,7 @@
-import SATNullSchurControlTrace
+module
+
+public import SATNullSchurControlTrace
+@[expose] public section
 
 /-! Check a whole Schur node by composing the table, conversion and dyadic
 subdivision equalities with the real-variable soundness theorem. -/

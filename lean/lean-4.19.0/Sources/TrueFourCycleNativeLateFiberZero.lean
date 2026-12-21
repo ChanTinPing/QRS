@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateCoupledSix
-import TrueFourCycleNativeArbitraryCleanOwner
+module
+
+public import TrueFourCycleNativeLateCoupledSix
+public import TrueFourCycleNativeArbitraryCleanOwner
+@[expose] public section
 
 /-! A clean six-phase sweep does not copy one physical pivot score
 onto every logical occurrence in its fiber. The full-left probe

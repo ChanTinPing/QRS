@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMReservoirFourierInput
-import Mathlib.Data.Sym.Card
-import BookPrivateCavitySameMReservoirCountDeleteMany
+module
+
+public import BookPrivateCavitySameMReservoirFourierInput
+public import Mathlib.Data.Sym.Card
+public import BookPrivateCavitySameMReservoirCountDeleteMany
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical
 open scoped BigOperators

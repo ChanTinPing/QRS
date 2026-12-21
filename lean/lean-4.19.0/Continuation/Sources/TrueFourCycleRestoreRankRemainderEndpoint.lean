@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreAmplitudeLower
+module
+
+public import TrueFourCycleRestoreAmplitudeLower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM

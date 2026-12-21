@@ -1,4 +1,7 @@
-import ZigzagProfileScale
+module
+
+public import ZigzagProfileScale
+@[expose] public section
 
 /-! Control the class-size shift after removing the selected matching.
 The increase in the gap is compensated by log(n/x) in the score. -/

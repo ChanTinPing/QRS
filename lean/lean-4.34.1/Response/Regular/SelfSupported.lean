@@ -1,5 +1,8 @@
-import Response.Regular.SelfShrink
-import Response.Regular.SelfCycleMean
+module
+
+public import Response.Regular.SelfShrink
+public import Response.Regular.SelfCycleMean
+@[expose] public section
 
 open Finset Response.ER Response.ER.Warning Response.ER.Warning.Net
 open scoped Classical

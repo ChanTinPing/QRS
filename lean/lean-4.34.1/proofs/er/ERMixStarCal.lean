@@ -1,4 +1,7 @@
-import ERMixStarBounds
+module
+
+public import ERMixStarBounds
+@[expose] public section
 
 /-! Colour symmetry is used only for the priors. Conditional averaging
 over the reports is separate and follows from exact calibration. -/

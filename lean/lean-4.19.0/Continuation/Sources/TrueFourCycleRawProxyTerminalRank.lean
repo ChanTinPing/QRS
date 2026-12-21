@@ -1,8 +1,11 @@
+module
+
 -- Unverified source: same physical raw marginal at time one under the genuine suffix law.
-import TrueFourCycleRawProxyNativeDifference
-import TrueFourCycleNativeTerminalRankTransfer
-import TrueFourCycleSignedRealPivot
-import BookPrivateCavityUnitSupport
+public import TrueFourCycleRawProxyNativeDifference
+public import TrueFourCycleNativeTerminalRankTransfer
+public import TrueFourCycleSignedRealPivot
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 /-! At time one the true resource marginal is exactly the accepted
 prefix's conditional terminal edge probability. The finite rank is

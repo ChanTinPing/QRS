@@ -1,4 +1,7 @@
-import SATTaggedTerms
+module
+
+public import SATTaggedTerms
+@[expose] public section
 
 /-! Certified weight of the auxiliary polynomial: sum of individually
 rounded-up column prices, not a maximization over mesh points. -/

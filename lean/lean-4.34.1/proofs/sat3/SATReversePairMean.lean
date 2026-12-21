@@ -1,4 +1,7 @@
-import SATReversePairWeighted
+module
+
+public import SATReversePairWeighted
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

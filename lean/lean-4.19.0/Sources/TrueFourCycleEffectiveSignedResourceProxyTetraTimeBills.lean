@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraLocalScalar
-import TrueFourCycleEffectiveSignedResourceProxySourceUnits
-import Mathlib.Analysis.SpecialFunctions.Integrals
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraLocalScalar
+public import TrueFourCycleEffectiveSignedResourceProxySourceUnits
+public import Mathlib.Analysis.SpecialFunctions.Integrals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

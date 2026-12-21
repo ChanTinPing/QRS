@@ -1,6 +1,9 @@
-import ERFreshRead
-import Response.ERLower.CanonicalDeck
-import Response.SATGraph.Smoothed
+module
+
+public import ERFreshRead
+public import Response.ERLower.CanonicalDeck
+public import Response.SATGraph.Smoothed
+@[expose] public section
 
 /-! The auxiliary deck uses oriented request counts for smoothing,
 then folds them onto reversal classes. At feasible inventories it is

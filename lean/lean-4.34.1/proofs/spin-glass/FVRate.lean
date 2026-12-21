@@ -1,5 +1,8 @@
-import FVRateScale
-import FVOrder
+module
+
+public import FVRateScale
+public import FVOrder
+@[expose] public section
 
 /-!
 # A joint quantitative estimate for finite-variance disorder

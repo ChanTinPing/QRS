@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMColorExact
+module
+
+public import BookPrivateCavitySameMColorExact
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

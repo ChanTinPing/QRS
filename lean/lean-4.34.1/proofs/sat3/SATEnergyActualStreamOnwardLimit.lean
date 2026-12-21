@@ -1,5 +1,8 @@
-import SATEnergyNamedPhysicalOnwardBudget
-import SATEnergyActualFullPublicStream
+module
+
+public import SATEnergyNamedPhysicalOnwardBudget
+public import SATEnergyActualFullPublicStream
+@[expose] public section
 
 /-! Transfer a small averaged full-label error to all outgoing sockets of
 one actually reached word. This uses one shared signed stream law, not

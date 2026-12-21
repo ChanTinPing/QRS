@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Exponentially weighted absorption for the two coupled positive
 Volterra inequalities in the genuine one-root four-cycle transfer. -/

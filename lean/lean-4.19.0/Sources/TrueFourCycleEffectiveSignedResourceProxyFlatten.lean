@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyLocalFTC
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyLocalFTC
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOrdinaryChamber
-import TrueFourCycleNativeLateActualDeepProgram
+module
+
+public import TrueFourCycleNativeLateOrdinaryChamber
+public import TrueFourCycleNativeLateActualDeepProgram
+@[expose] public section
 
 /-! A fixed decoded chart has a finite phase plan (per old marked
 endpoint, not per paid clock), followed by an interleaving of

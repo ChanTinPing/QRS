@@ -1,6 +1,9 @@
-import TrueFourCycleSignedDensityTaylor
-import TrueFourCyclePrefixForecastJensen
-import TrueFourCycleIndependentOffEndpointLedger
+module
+
+public import TrueFourCycleSignedDensityTaylor
+public import TrueFourCyclePrefixForecastJensen
+public import TrueFourCycleIndependentOffEndpointLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

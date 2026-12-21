@@ -1,7 +1,10 @@
-import SATReverseRowPeak
-import SATReverseBayesDisintegrate
-import SATReverseFixedReadout
-import SATReverseSocketTail
+module
+
+public import SATReverseRowPeak
+public import SATReverseBayesDisintegrate
+public import SATReverseFixedReadout
+public import SATReverseSocketTail
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

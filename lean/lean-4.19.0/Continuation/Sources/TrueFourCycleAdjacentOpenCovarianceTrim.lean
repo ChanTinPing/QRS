@@ -1,7 +1,10 @@
+module
+
 -- Source-only: sum exactly the three relative trim bills of the literal packed covariance.
-import TrueFourCycleAdjacentOpenDuplicateTrim
-import TrueFourCycleEffectiveSignedResourceProxyPathSpokeIntegralRebase
-import TrueFourCycleEffectiveCovarianceSectors
+public import TrueFourCycleAdjacentOpenDuplicateTrim
+public import TrueFourCycleEffectiveSignedResourceProxyPathSpokeIntegralRebase
+public import TrueFourCycleEffectiveCovarianceSectors
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Finset Set JSP960.BookPrivateCavity

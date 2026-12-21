@@ -1,4 +1,7 @@
-import Response.SATGraph.ObserveSquared
+module
+
+public import Response.SATGraph.ObserveSquared
+@[expose] public section
 
 /-!
 # Entropy from a finite family of response tests

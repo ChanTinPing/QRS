@@ -1,5 +1,8 @@
-import FVChaosTransfer
-import Mathlib.Data.List.Induction
+module
+
+public import FVChaosTransfer
+public import Mathlib.Data.List.Induction
+@[expose] public section
 
 /-!
 # Non-vanishing at all sites, including nonsymmetric disorder

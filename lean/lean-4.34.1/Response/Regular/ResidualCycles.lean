@@ -1,5 +1,8 @@
-import Response.Regular.SelfSupported
-import Response.Regular.ResidualStable
+module
+
+public import Response.Regular.SelfSupported
+public import Response.Regular.ResidualStable
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning Response.ER.Warning.Net Response.Regular.SelfClass
 open scoped Classical

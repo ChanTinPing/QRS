@@ -1,4 +1,7 @@
-import ERResidualCompleteRow
+module
+
+public import ERResidualCompleteRow
+@[expose] public section
 
 /-! Remove the scaling of the posterior test on both the real
 joint observation and the independent update. -/

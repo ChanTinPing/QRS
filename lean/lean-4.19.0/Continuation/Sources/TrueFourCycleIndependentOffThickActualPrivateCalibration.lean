@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffThickRestrictedGradientSum
-import TrueFourCycleIndependentOffNativeTrueLongRootForkClockNumbers
-import TrueFourCycleLongInjectiveSingleFace
+module
+
+public import TrueFourCycleIndependentOffThickRestrictedGradientSum
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkClockNumbers
+public import TrueFourCycleLongInjectiveSingleFace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

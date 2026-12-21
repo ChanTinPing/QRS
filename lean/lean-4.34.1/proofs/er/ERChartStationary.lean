@@ -1,5 +1,8 @@
-import ERChartMix
-import ERWarningRead
+module
+
+public import ERChartMix
+public import ERWarningRead
+@[expose] public section
 
 /-! The outgoing point records the exact symmetric scalar and the
 physical posterior. At zero total weight all hard masses are zero. -/

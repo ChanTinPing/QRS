@@ -1,5 +1,8 @@
-import CriticalQueryActualLateFiniteGraphAssembly
-import CriticalQueryActualLateReferenceStoppedResidual
+module
+
+public import CriticalQueryActualLateFiniteGraphAssembly
+public import CriticalQueryActualLateReferenceStoppedResidual
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

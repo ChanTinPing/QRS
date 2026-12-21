@@ -1,9 +1,12 @@
-import SATEnergyFixedWindowStream
-import SATEnergyFixedWindowBridge
-import SATEnergyActualClauseRootProduct
-import SATEnergyFixedWindowNative
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import SATEnergyFixedWindowFitClock
+module
+
+public import SATEnergyFixedWindowStream
+public import SATEnergyFixedWindowBridge
+public import SATEnergyActualClauseRootProduct
+public import SATEnergyFixedWindowNative
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+public import SATEnergyFixedWindowFitClock
+@[expose] public section
 
 /- RootLimit -/
 /-! Test a genuine uniformly chosen root clause and all three branches

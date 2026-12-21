@@ -1,4 +1,7 @@
-import BookSingleSurvivalLiveLong
+module
+
+public import BookSingleSurvivalLiveLong
+@[expose] public section
 
 /-! # An explicit finite score for each one/two-tip marked pair -/
 namespace JSP960.BookSingleSurvival.PairScore

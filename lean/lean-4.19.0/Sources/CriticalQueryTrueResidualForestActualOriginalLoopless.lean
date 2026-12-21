@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalDensitySource
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensitySource
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section
 

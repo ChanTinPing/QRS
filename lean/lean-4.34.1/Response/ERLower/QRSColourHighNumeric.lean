@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourHighWitness
+module
+
+public import Response.ERLower.QRSColourHighWitness
+@[expose] public section
 
 /-! The high-information exterior factor, with explicit slack and no
 optimizing over signs. The small variance enters twice, once as the

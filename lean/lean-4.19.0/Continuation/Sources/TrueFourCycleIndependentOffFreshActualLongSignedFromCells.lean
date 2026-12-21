@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativeLongPortPartition
-import TrueFourCycleIndependentOffFreshCanonicalNativeSector
+module
+
+public import TrueFourCycleIndependentOffFreshNativeLongPortPartition
+public import TrueFourCycleIndependentOffFreshCanonicalNativeSector
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set Filter

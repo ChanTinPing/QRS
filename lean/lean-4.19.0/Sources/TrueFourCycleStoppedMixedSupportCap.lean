@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedPaidOrder
-import TrueFourCycleActualMixedSupportCap
+module
+
+public import TrueFourCycleStoppedMixedPaidOrder
+public import TrueFourCycleActualMixedSupportCap
+@[expose] public section
 
 /-! Paid old-forest support depth at a mixed first crossing. The
 number of retained ordinary labels is at most the number of cut

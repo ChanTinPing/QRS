@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNormalizer
+module
+
+public import CriticalQueryTrueResidualForestNormalizer
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

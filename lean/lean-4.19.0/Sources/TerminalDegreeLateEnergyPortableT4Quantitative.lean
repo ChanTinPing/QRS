@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableT4Suffix
-import TerminalDegreeLateEnergyPortableWheel
+module
+
+public import TerminalDegreeLateEnergyPortableT4Suffix
+public import TerminalDegreeLateEnergyPortableWheel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.BookSingleSurvival

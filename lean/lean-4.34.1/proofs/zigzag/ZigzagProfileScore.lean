@@ -1,4 +1,7 @@
-import ZigzagProfileCore
+module
+
+public import ZigzagProfileCore
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

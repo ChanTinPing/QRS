@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedRosterPartition
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedRosterPartition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

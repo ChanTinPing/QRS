@@ -1,5 +1,8 @@
-import Response.Regular.PlantedExpansion
-import Response.Regular.PolynomialPayment
+module
+
+public import Response.Regular.PlantedExpansion
+public import Response.Regular.PolynomialPayment
+@[expose] public section
 
 open Finset Real Equiv Filter Topology Response.ER
 open scoped Classical

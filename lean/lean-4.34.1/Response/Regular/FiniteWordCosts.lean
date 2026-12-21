@@ -1,4 +1,7 @@
-import Response.Regular.WordCosts
+module
+
+public import Response.Regular.WordCosts
+@[expose] public section
 
 open Real
 noncomputable section

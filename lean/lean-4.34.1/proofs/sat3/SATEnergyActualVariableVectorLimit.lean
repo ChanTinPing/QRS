@@ -1,4 +1,7 @@
-import SATEnergyActualVariableProductLimit
+module
+
+public import SATEnergyActualVariableProductLimit
+@[expose] public section
 
 /-! Heterogeneous variable continuations. Each *fixed* incoming position
 has its own L1 limit. A finite initial segment and the vanishing tail

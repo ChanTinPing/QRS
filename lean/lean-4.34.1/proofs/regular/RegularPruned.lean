@@ -1,5 +1,8 @@
-import RegularScreen
-import RegularSockets
+module
+
+public import RegularScreen
+public import RegularSockets
+@[expose] public section
 
 /-! Project a screened ensemble with a distinguished assignment onto
 its actual pairing. The two-assignment estimate only uses an upper bound. -/

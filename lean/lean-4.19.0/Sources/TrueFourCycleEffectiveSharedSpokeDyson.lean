@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeRectangle
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import TrueFourCycleEffectiveSharedSpokeRectangle
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set

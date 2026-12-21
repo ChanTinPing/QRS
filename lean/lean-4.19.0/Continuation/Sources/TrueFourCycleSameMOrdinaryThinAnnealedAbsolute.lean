@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryNominalAbsolute
+module
+
+public import TrueFourCycleSameMOrdinaryNominalAbsolute
+@[expose] public section
 
 /-! Source only. Transport the annealed, hostwise absolute thin drift
 from the joint sharp prefix to the original stopping guard. -/

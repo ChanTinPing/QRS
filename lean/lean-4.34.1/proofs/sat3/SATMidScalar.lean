@@ -1,7 +1,10 @@
-import SATMidWeights
-import SATMidPrices
-import SATMidSchur
-import SATNullSchurThreeInterpolation
+module
+
+public import SATMidWeights
+public import SATMidPrices
+public import SATMidSchur
+public import SATNullSchurThreeInterpolation
+@[expose] public section
 
 /-! Link the two certified univariate Schur comparisons to the actual
 symmetric operator on the full moment lattice. -/

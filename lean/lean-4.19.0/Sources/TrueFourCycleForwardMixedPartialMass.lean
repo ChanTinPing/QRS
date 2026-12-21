@@ -1,6 +1,9 @@
-import TrueFourCycleForwardMixedPartialReplay
-import TrueFourCycleForwardPartialPayment
-import BookPrivateCavityShapeReplayMass
+module
+
+public import TrueFourCycleForwardMixedPartialReplay
+public import TrueFourCycleForwardPartialPayment
+public import BookPrivateCavityShapeReplayMass
+@[expose] public section
 
 /-! Mixed two-world upper on a fixed omission roster. Kept assays run
 on the common complement of every named birth type and the pivot.

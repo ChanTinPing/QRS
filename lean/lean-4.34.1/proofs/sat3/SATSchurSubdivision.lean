@@ -1,4 +1,7 @@
-import SATSchurLanes
+module
+
+public import SATSchurLanes
+@[expose] public section
 
 /-! Read the two boundary paths from one direction of the array. The
 depth is the number of successive averages below the selected slot. -/

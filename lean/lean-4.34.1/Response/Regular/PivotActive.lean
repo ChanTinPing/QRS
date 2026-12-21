@@ -1,4 +1,7 @@
-import Response.Regular.PivotSupport
+module
+
+public import Response.Regular.PivotSupport
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

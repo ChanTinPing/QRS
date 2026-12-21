@@ -1,6 +1,9 @@
-import ZigzagForcedQuadratic
-import ZigzagMarkedOffDiagonal
-import ZigzagMarkPerturbation
+module
+
+public import ZigzagForcedQuadratic
+public import ZigzagMarkedOffDiagonal
+public import ZigzagMarkPerturbation
+@[expose] public section
 
 /-! The two remaining random corrections under the actual tilted
 top-class mark law. -/

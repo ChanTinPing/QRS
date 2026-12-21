@@ -1,4 +1,7 @@
-import TrueFourCycleNativeMixedConeDistinctPositive
+module
+
+public import TrueFourCycleNativeMixedConeDistinctPositive
+@[expose] public section
 
 /-! Reindex the old portfolio by *charged named clock* rather
 than by its caller's parent position. Old rows survive this

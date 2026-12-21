@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFreshCavity
+public import TrueFourCycleOpenWedgeFreshCavity
+@[expose] public section
 
 /-! Quantitative mixed fixed-cell likelihood. The old portion
 is the checked stopped-record law; the explicitly calibrated

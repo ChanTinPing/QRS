@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathFixedShortEqualWord
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathFixedShortEqualWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set

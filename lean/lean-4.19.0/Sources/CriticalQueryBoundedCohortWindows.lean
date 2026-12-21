@@ -1,4 +1,7 @@
-import CriticalQueryActualCohortPropagation
+module
+
+public import CriticalQueryActualCohortPropagation
+@[expose] public section
 
 /-!
 # Real cohort inheritance needs score control only up to one cohort width

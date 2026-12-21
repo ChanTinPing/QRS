@@ -1,5 +1,8 @@
-import SATReverseOriginResponse
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATReverseOriginResponse
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! True analytic origin control consumes separate endpoint laws:
 positive slot can survive at zero, negative slot cannot. The bound is

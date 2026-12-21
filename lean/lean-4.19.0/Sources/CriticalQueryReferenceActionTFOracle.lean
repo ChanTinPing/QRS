@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionReportTF
-import CriticalQueryReferenceActionMean
+module
+
+public import CriticalQueryReferenceActionReportTF
+public import CriticalQueryReferenceActionMean
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

@@ -1,5 +1,8 @@
-import SATReverseActualWindowRefresh
-import SATReverseActualWindowCollapse
+module
+
+public import SATReverseActualWindowRefresh
+public import SATReverseActualWindowCollapse
+@[expose] public section
 
 /-! Sum the *old* literal shape conditions with their original masses.
 The selected coupling becomes exactly the unrestricted one-coordinate

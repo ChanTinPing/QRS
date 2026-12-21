@@ -1,5 +1,8 @@
-import BookSingleSurvivalRareCover
-import BookJointSurvivalBirths
+module
+
+public import BookSingleSurvivalRareCover
+public import BookJointSurvivalBirths
+@[expose] public section
 
 /-!
 # Recover distinct labelled births from the clean actual prefix

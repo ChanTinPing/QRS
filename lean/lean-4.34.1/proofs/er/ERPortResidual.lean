@@ -1,5 +1,8 @@
-import ERPortReach
-import ERStarTransfer
+module
+
+public import ERPortReach
+public import ERStarTransfer
+@[expose] public section
 
 /-! The port-exploration bound applied to the actual residual edges
 of a marked word, with all orderings read in the public coordinates. -/

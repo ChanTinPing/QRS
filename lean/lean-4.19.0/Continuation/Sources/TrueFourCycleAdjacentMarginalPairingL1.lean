@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentFreeEndpointCharge
+public import TrueFourCycleAdjacentFreeEndpointCharge
+@[expose] public section
 
 /-! Finite two-coordinate passive marginal replacement. The two oriented
 restricted rows can be bounded using the positive word, while the

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterVectorField
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterFactorial
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterVectorField
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterFactorial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set JSP960.BookPrivateCavity.SameM.DegreeEnergy

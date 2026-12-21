@@ -1,4 +1,7 @@
-import TrueFourCycleNativeAnswerGuardedEquivalence
+module
+
+public import TrueFourCycleNativeAnswerGuardedEquivalence
+@[expose] public section
 
 /-! Exact genuine-to-effective stopped signed transfer for all
 recorded stage answers, including a six-world brace on completed

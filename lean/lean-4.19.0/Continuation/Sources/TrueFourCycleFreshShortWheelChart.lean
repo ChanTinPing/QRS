@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortWheelRoster
-import BookPrivateCavityWheelCombinatorics
+module
+
+public import TrueFourCycleFreshShortWheelRoster
+public import BookPrivateCavityWheelCombinatorics
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,6 +1,9 @@
-import SATEnergyNamedLiteralRows
-import SATEnergyFactoryRootStored
-import SATEnergyLiveEdgeNames
+module
+
+public import SATEnergyNamedLiteralRows
+public import SATEnergyFactoryRootStored
+public import SATEnergyLiveEdgeNames
+@[expose] public section
 
 /-! A filled original literal read in the live window appears with its actual
 variable and sign in the canonical finite packet, independently of traversal

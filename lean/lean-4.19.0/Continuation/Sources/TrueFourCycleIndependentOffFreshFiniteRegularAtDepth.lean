@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshFiniteRegularTwoSided
-import TrueFourCycleIndependentOffFreshUniformDepthSummable
+module
+
+public import TrueFourCycleIndependentOffFreshFiniteRegularTwoSided
+public import TrueFourCycleIndependentOffFreshUniformDepthSummable
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral

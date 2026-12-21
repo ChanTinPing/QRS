@@ -1,4 +1,7 @@
-import SATNullFiniteRows
+module
+
+public import SATNullFiniteRows
+@[expose] public section
 
 /-! Compact integer harmonic rows. Grouping the large exponents reduces the
 arithmetic replay to fifteen weights per row. -/

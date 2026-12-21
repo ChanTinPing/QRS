@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDeadlineRectangle
+module
+
+public import TrueFourCycleEffectiveDeadlineRectangle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

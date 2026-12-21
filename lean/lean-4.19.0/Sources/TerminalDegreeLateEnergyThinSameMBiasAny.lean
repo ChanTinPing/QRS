@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMPrefixOneSided
+module
+
+public import TerminalDegreeLateEnergyThinSameMPrefixOneSided
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.BookPrivateCavity.SameM JSP960.CodegreeMomentAssembly
 open JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

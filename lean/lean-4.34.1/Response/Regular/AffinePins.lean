@@ -1,4 +1,7 @@
-import Response.Regular.PairedPinExpansion
+module
+
+public import Response.Regular.PairedPinExpansion
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedFiniteSum
-import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimPhysical
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedFiniteSum
+public import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimPhysical
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

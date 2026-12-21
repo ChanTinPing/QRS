@@ -1,4 +1,7 @@
-import SATEnergyActualPhysicalTape
+module
+
+public import SATEnergyActualPhysicalTape
+@[expose] public section
 
 /-!
 # Explicit atom weights for the physical finite BP report

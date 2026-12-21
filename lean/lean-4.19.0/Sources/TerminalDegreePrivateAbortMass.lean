@@ -1,5 +1,8 @@
-import TerminalDegreePrivateScoutGrid
-import TerminalDegreeVisitMass
+module
+
+public import TerminalDegreePrivateScoutGrid
+public import TerminalDegreeVisitMass
+@[expose] public section
 
 /-! Average the four actual private abort costs over the complete
 live neighbor row. All costs are uniform for a frozen history. -/

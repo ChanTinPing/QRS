@@ -1,6 +1,9 @@
-import ERPhysicalLaw
-import ERPriceWeak
-import ERBilling
+module
+
+public import ERPhysicalLaw
+public import ERPriceWeak
+public import ERBilling
+@[expose] public section
 
 /-! A uniform fixed-report price bound and the physical multiplier
 residual suffice for the whole late-window bill. -/

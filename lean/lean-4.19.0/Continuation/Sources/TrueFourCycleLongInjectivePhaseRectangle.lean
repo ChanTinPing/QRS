@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhaseBeta
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import TrueFourCycleLongInjectivePhaseBeta
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

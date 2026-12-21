@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasFixedWheelLabelBank
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasFixedWheelLabelBank
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

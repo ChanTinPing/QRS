@@ -1,5 +1,8 @@
-import TrueFourCycleMixedPrecedingAssay
-import BookJointSurvivalStoppedNative
+module
+
+public import TrueFourCycleMixedPrecedingAssay
+public import BookJointSurvivalStoppedNative
+@[expose] public section
 
 /-! Stop a genuine mixed history at the first required excess.
 The last action is a fresh physical invocation in one exact source job.

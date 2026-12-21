@@ -1,5 +1,8 @@
-import Response.Regular.PortDivergence
-import Response.Regular.FiniteDirectional
+module
+
+public import Response.Regular.PortDivergence
+public import Response.Regular.FiniteDirectional
+@[expose] public section
 
 open Real
 noncomputable section

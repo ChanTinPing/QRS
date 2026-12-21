@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreNormalizedAbsence
-import CriticalQueryTrueResidualForestNativeCoreJanossyLikelihood
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreNormalizedAbsence
+public import CriticalQueryTrueResidualForestNativeCoreJanossyLikelihood
+@[expose] public section
 
 /-! Lower Janossy likelihood only requires Harris on the physical hole.
 It does not need an upper Janson overlap bound. The deleted hole can

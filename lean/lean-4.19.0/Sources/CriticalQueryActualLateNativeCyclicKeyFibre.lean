@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicKeyFromEager
+module
+
+public import CriticalQueryActualLateNativeCyclicKeyFromEager
+@[expose] public section
 
 /-! Classification fibre for the exact cyclic key. Fixing the footprint
 means fixing its interior adjacency and all zero cross edges, and

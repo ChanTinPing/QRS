@@ -1,6 +1,9 @@
-import ERResidualHoleAverage
-import ERResidualAddress
-import ERReportRestoredVisible
+module
+
+public import ERResidualHoleAverage
+public import ERResidualAddress
+public import ERReportRestoredVisible
+@[expose] public section
 
 /-! Numbering-independent averages over visible free addresses. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelHazard
-import Mathlib.Algebra.Group.Fin.Basic
+module
+
+public import BookPrivateCavityWheelHazard
+public import Mathlib.Algebra.Group.Fin.Basic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.TerminalInvariants JSP960.BookJointSurvival JSP960.RemovalProcess

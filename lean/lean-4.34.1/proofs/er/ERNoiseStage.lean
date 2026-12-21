@@ -1,5 +1,8 @@
-import ERNoiseActual
-import ERNoiseRole
+module
+
+public import ERNoiseActual
+public import ERNoiseRole
+@[expose] public section
 
 /-! Average over actual iid macro words. The graph test can depend on
 the full list of words but does not see the role of the added macro. -/

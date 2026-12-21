@@ -1,4 +1,7 @@
-import SATEnergyLiteralSpineParameter
+module
+
+public import SATEnergyLiteralSpineParameter
+@[expose] public section
 
 /-! Peel literal marked paths in the actual finite Poisson tree. The
 test observes the original leaf and the ordered list of all off-path

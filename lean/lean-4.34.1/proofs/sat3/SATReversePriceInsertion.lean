@@ -1,7 +1,10 @@
-import SATReverseVariableDebt
-import SATReversePairMean
-import SATEnergyActualMovedMark
-import SATEnergyActualSlotLayerAE
+module
+
+public import SATReverseVariableDebt
+public import SATReversePairMean
+public import SATEnergyActualMovedMark
+public import SATEnergyActualSlotLayerAE
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

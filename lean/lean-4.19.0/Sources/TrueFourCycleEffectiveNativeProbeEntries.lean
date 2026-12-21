@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathExpansion
-import TrueFourCycleEffectiveProbeMarginals
+module
+
+public import TrueFourCycleEffectivePathExpansion
+public import TrueFourCycleEffectiveProbeMarginals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

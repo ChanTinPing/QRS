@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedMass
+module
+
+public import BookJointSurvivalCappedMass
+@[expose] public section
 
 /-! Relative unit-clock bound for the first capped crossing. Actual
 private singleton survival is irrelevant; only the earlier pair calls

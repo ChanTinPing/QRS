@@ -1,5 +1,8 @@
-import Response.Regular.PairedJoint
-import Response.Regular.FirstCancellation
+module
+
+public import Response.Regular.PairedJoint
+public import Response.Regular.FirstCancellation
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

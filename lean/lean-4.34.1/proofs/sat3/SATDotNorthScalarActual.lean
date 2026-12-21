@@ -1,5 +1,8 @@
-import SATDotNorthScalarAll
-import NorthSymAll
+module
+
+public import SATDotNorthScalarAll
+public import NorthSymAll
+@[expose] public section
 
 /-! The actual 2496 by 2496 integer matrix. No finite certificate,
 optimizer or even stationarity hypotheses remain in the window test. -/

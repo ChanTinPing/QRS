@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: convert the existing physical proxy's catalog equations to the raw slot ABI.
-import TrueFourCycleRawProxyNativeGateChart
+public import TrueFourCycleRawProxyNativeGateChart
+@[expose] public section
 
 /-! The effective reference is indexed by (host edge, face). The signed
 actual comparison totals over (face, three positions). This bridge

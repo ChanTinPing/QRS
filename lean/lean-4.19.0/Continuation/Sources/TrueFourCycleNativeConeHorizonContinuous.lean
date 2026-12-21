@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: marked effective cone continuity, all three horizons.
-import TrueFourCycleNativeMarkedHorizonStability
-import TrueFourCycleNativePortLifeNoAtom
-import TrueFourCycleNativeEffectiveCanonicalTime
+public import TrueFourCycleNativeMarkedHorizonStability
+public import TrueFourCycleNativePortLifeNoAtom
+public import TrueFourCycleNativeEffectiveCanonicalTime
+@[expose] public section
 
 /-! Native finite cones under the heterogeneous product lifetime law.
 The only atoms excluded are exact queried horizons. There is no

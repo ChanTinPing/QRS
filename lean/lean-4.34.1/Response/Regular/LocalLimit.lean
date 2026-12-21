@@ -1,4 +1,7 @@
-import Response.Regular.LocalCriterion
+module
+
+public import Response.Regular.LocalCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

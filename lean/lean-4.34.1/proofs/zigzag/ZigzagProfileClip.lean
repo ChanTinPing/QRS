@@ -1,4 +1,7 @@
-import ZigzagProfileDiagonal
+module
+
+public import ZigzagProfileDiagonal
+@[expose] public section
 
 open Finset Real
 open scoped Classical

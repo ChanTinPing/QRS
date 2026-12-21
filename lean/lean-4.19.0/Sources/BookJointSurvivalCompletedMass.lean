@@ -1,4 +1,7 @@
-import BookJointSurvivalLocalCalibration
+module
+
+public import BookJointSurvivalLocalCalibration
+@[expose] public section
 
 /-! Actual decoded certificate mass, with the local surviving-root and
 paired-pivot probabilities as the only conditional inputs. The final

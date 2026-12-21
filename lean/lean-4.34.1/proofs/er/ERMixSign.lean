@@ -1,5 +1,8 @@
-import ERMixTotals
-import ERMixLow
+module
+
+public import ERMixTotals
+public import ERMixLow
+@[expose] public section
 
 /-! The mixed-grid obstruction. The complementary edge is used
 when the low group is small, including the empty group. -/

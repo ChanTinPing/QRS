@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffDensityRankTower
-import TerminalEdgeMassNativeSuffixMeanBiasActual
-import BookPrivateCavitySameMStaticTrueDegreeNativeBands
+module
+
+public import TrueFourCycleHigherOffDensityRankTower
+public import TerminalEdgeMassNativeSuffixMeanBiasActual
+public import BookPrivateCavitySameMStaticTrueDegreeNativeBands
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

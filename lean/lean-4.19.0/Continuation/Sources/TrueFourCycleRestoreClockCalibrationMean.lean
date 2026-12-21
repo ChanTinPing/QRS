@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreWeightedProbePolynomial
-import TrueFourCycleRestoreNamedPair
+module
+
+public import TrueFourCycleRestoreWeightedProbePolynomial
+public import TrueFourCycleRestoreNamedPair
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Filter JSP960.BookPrivateCavity JSP960.BookSingleSurvival.OffPathTiming

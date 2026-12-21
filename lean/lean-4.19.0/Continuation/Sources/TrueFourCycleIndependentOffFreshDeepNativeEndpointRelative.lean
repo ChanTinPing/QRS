@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshMixedRelativeGuarded
+module
+
+public import TrueFourCycleIndependentOffFreshMixedRelativeGuarded
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix Filter JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive

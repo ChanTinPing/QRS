@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFirstHit
-import CriticalQueryReferenceERTriangleGeometry
+module
+
+public import CriticalQueryReferenceFirstHit
+public import CriticalQueryReferenceERTriangleGeometry
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

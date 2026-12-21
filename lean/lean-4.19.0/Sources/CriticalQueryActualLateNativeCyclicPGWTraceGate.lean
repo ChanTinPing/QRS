@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHostSpectralGate
-import CriticalQueryTrueResidualForestNativeRingPhysicalTrace
+module
+
+public import CriticalQueryActualLateNativeHostSpectralGate
+public import CriticalQueryTrueResidualForestNativeRingPhysicalTrace
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset JSP960.TerminalDegreeAdaptive JSP960.RemovalProcess JSP960.TerminalInvariants

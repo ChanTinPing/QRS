@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortPositiveColumnLimit
-import TrueFourCycleIndependentOffShortActualBackCardAtOriginalRoot
+module
+
+public import TrueFourCycleIndependentOffShortPositiveColumnLimit
+public import TrueFourCycleIndependentOffShortActualBackCardAtOriginalRoot
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival NormedSpace

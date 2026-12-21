@@ -1,4 +1,7 @@
-import Response.Regular.CoversCodes
+module
+
+public import Response.Regular.CoversCodes
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

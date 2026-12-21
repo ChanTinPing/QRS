@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePhysicalPerronGap
+module
+
+public import CriticalQueryActualLatePhysicalPerronGap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

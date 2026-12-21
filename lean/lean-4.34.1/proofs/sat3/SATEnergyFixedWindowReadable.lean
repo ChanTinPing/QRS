@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowSpliced
+module
+
+public import SATEnergyFixedWindowSpliced
+@[expose] public section
 
 /-! Realize an atlas for any coupling of positional randomness with the
 actual marked scene. Neither the extension nor the order is postulated

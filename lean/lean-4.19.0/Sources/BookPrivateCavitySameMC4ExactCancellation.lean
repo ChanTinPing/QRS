@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMProbeMean
+module
+
+public import BookPrivateCavitySameMProbeMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

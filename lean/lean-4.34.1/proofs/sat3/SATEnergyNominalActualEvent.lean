@@ -1,5 +1,8 @@
-import SATEnergyNominalReplay
-import SATEnergyActualLiveFilled
+module
+
+public import SATEnergyNominalReplay
+public import SATEnergyActualLiveFilled
+@[expose] public section
 
 /-! The next semantic event on a literal pairing fibre. Silent padding is not a fresh query.
 A real hole always raises the same failed event as a repeated old owner. -/

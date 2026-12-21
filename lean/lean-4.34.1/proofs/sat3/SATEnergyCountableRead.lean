@@ -1,4 +1,7 @@
-import SATReverseCountablePosteriorPortTilt
+module
+
+public import SATReverseCountablePosteriorPortTilt
+@[expose] public section
 
 /-! Countable Bayes normalization. Null or infinite total mass is sent
 to the zero subprobability, rather than silently dividing a real by ∞. -/

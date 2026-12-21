@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointWeight
-import TrueFourCycleIndependentOffNativeTrueLongRootForkCollisionPay
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointWeight
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkCollisionPay
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshSignedClockRectangle
-import TrueFourCycleIndependentOffFreshLongCellsTotal
+module
+
+public import TrueFourCycleIndependentOffFreshSignedClockRectangle
+public import TrueFourCycleIndependentOffFreshLongCellsTotal
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

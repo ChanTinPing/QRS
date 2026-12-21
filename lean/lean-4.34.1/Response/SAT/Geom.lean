@@ -1,4 +1,7 @@
-import Response.SAT.Compare
+module
+
+public import Response.SAT.Compare
+@[expose] public section
 open Complex
 noncomputable section
 namespace Response.SAT.Disk.Geo

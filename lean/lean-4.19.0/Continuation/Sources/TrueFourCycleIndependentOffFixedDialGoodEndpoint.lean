@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffSameCutStoppedGate
+module
+
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set NormedSpace JSP960.TerminalDegreeAdaptive

@@ -1,4 +1,7 @@
-import SATEnergyFrontierProduct
+module
+
+public import SATEnergyFrontierProduct
+@[expose] public section
 
 /-! Distribution-preserving grouping of child windows of a fixed
 observed shape. Both labelled positions of a clause remain distinct. -/

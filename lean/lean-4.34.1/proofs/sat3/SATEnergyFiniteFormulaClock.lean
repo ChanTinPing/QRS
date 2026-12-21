@@ -1,4 +1,7 @@
-import SATEnergyActualCappedRepair
+module
+
+public import SATEnergyActualCappedRepair
+@[expose] public section
 
 /-!
 # The same capped assignment is defined on a finite SAT input

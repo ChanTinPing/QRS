@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelTraceBridge
-import TrueFourCycleEffectiveEucCompression
+module
+
+public import BookPrivateCavityWheelTraceBridge
+public import TrueFourCycleEffectiveEucCompression
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

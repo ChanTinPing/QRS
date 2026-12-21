@@ -1,4 +1,7 @@
-import ZigzagSingleContact
+module
+
+public import ZigzagSingleContact
+@[expose] public section
 
 /-! Uniform summability of the signed-field error for the two-point
 intersections away from forced edges. -/

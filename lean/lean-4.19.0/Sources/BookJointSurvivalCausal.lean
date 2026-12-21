@@ -1,4 +1,7 @@
-import BookJointSurvivalBirthOwnership
+module
+
+public import BookJointSurvivalBirthOwnership
+@[expose] public section
 
 /-! Every invocation is preceded by its actual raw read, and every
 nonroot reader was entered by an actual invocation earlier in the same

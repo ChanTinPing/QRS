@@ -1,4 +1,7 @@
-import SATReverseTrueOrigin
+module
+
+public import SATReverseTrueOrigin
+@[expose] public section
 
 /-! The same signed-origin integral in the native two-arm × sibling
 coordinates used by the squared derivative certificate. -/

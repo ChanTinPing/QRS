@@ -1,4 +1,7 @@
-import Response.ER.Letters
+module
+
+public import Response.ER.Letters
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

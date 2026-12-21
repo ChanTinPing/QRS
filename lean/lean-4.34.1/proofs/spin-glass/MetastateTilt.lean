@@ -1,5 +1,8 @@
-import MetastateTiltCore
-import MetastateSpec
+module
+
+public import MetastateTiltCore
+public import MetastateSpec
+@[expose] public section
 
 /-! # Exact covariance of the finite-volume laws
 

@@ -1,4 +1,7 @@
-import Response.SAT.GCeil
+module
+
+public import Response.SAT.GCeil
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Disk.Geo
 open ER (Law)

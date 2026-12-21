@@ -1,4 +1,7 @@
-import ZigzagTransBaseline
+module
+
+public import ZigzagTransBaseline
+@[expose] public section
 
 /-! Centered field expansion relative to the observed fibre. -/
 open Finset Real Filter

@@ -1,5 +1,8 @@
-import CriticalQueryRareActiveTail
-import CriticalQueryTrueTimestamp
+module
+
+public import CriticalQueryRareActiveTail
+public import CriticalQueryTrueTimestamp
+@[expose] public section
 
 /-!
 # Empirical tail transfer to an adaptively selected set of processed labels

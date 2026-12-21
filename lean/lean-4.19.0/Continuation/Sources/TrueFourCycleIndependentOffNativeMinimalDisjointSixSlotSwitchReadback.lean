@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotForcedWords
-import TrueFourCycleIndependentOffNativeMinimalDisjointAtlasCut
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotForcedWords
+public import TrueFourCycleIndependentOffNativeMinimalDisjointAtlasCut
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

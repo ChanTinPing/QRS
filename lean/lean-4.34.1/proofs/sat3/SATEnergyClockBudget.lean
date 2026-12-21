@@ -1,5 +1,8 @@
-import SATEnergyFirstRequest
-import Response.SATGraph.Occupancy
+module
+
+public import SATEnergyFirstRequest
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-!
 # Soft-cover clock budget: exact proposal tail and Schur row arithmetic

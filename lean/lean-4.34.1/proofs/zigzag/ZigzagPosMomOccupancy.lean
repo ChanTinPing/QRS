@@ -1,6 +1,9 @@
-import ZigzagPosMomScreen
-import ZigzagRepairNextMoved
-import ZigzagRepairNextWindow
+module
+
+public import ZigzagPosMomScreen
+public import ZigzagRepairNextMoved
+public import ZigzagRepairNextWindow
+@[expose] public section
 
 /-! The two sparse tests follow from a single bound on the union
 of shared classes. -/

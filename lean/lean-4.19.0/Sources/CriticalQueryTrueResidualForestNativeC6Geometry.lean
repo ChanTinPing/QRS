@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Finish
-import CriticalQueryTrueResidualForestSixthTemplateMoment
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Finish
+public import CriticalQueryTrueResidualForestSixthTemplateMoment
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.RemovalProcess JSP960.TerminalInvariants
 open scoped Classical

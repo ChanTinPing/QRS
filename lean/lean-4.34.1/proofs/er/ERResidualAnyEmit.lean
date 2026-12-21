@@ -1,5 +1,8 @@
-import ERResidualGuardedBound
-import ERReportActualD2
+module
+
+public import ERResidualGuardedBound
+public import ERReportActualD2
+@[expose] public section
 
 /-! Uniform joint L1 estimate to a guarded old-prefix tape with actual old pins. -/
 noncomputable section

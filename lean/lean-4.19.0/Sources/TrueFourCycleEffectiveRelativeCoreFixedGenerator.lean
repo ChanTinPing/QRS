@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreRowSum
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedDuhamel
+module
+
+public import TrueFourCycleEffectiveRelativeCoreRowSum
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedDuhamel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.BookPrivateCavity.SameM.DegreeEnergy

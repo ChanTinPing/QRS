@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeReciprocal
-import TrueFourCycleOpenWedgeFullOrdinaryPrefix
-import TrueFourCycleNativeLateLongEffectivePrefix
+public import TrueFourCycleOpenWedgeReciprocal
+public import TrueFourCycleOpenWedgeFullOrdinaryPrefix
+public import TrueFourCycleNativeLateLongEffectivePrefix
+@[expose] public section
 
 /-! At the common actual cut, the long induced cone ordinary
 sector needs no supplied raw-depth event. Raw failures are

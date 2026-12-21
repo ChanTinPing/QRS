@@ -1,5 +1,8 @@
-import ERResidualPredict
-import ERResidualPost
+module
+
+public import ERResidualPredict
+public import ERResidualPost
+@[expose] public section
 
 /-! A single joint observation, compared to the independent QRS
 update with the same uncentered pre-offer multiplier. -/

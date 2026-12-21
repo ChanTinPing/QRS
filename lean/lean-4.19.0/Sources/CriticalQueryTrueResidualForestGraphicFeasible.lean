@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestEdgeParallel
-import CriticalQueryTrueResidualForestRankTwoChart
+module
+
+public import CriticalQueryTrueResidualForestEdgeParallel
+public import CriticalQueryTrueResidualForestRankTwoChart
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

@@ -1,4 +1,7 @@
-import ZigzagRepairNextDistance
+module
+
+public import ZigzagRepairNextDistance
+@[expose] public section
 
 /-! A deterministic geometric series over the competing matchings. -/
 open Finset Real

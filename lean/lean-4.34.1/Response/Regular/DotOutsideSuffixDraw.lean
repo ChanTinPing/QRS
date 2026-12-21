@@ -1,6 +1,9 @@
-import Mathlib.Algebra.BigOperators.Field
-import Response.Regular.DotOutsideDraw
-import Response.Regular.DotOutsideSuffix
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Response.Regular.DotOutsideDraw
+public import Response.Regular.DotOutsideSuffix
+@[expose] public section
 
 /-! On a uniformly permuted physical socket reservoir, after revealing a
 prefix, one or two fresh slots are an exact conditional uniform draw. -/

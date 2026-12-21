@@ -1,6 +1,9 @@
-import TerminalEdgeMassNativePrefixPhysicalBaseMean
-import TerminalEdgeMassNativePrefixStableScalar
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import TerminalEdgeMassNativePrefixPhysicalBaseMean
+public import TerminalEdgeMassNativePrefixStableScalar
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

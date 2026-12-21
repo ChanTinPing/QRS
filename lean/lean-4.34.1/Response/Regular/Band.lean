@@ -1,4 +1,7 @@
-import Response.Regular.Critical
+module
+
+public import Response.Regular.Critical
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

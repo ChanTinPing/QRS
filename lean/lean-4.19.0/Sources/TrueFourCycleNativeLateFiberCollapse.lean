@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFiberZero
+module
+
+public import TrueFourCycleNativeLateFiberZero
+@[expose] public section
 
 /-! Sum the entire logical fiber of the current physical type before
 comparing marked contributions. On a completed clean six-phase sweep

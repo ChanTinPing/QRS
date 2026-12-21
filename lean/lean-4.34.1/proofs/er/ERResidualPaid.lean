@@ -1,5 +1,8 @@
-import ERResidualContinuity
-import ERReportPaidPair
+module
+
+public import ERResidualContinuity
+public import ERReportPaidPair
+@[expose] public section
 
 /-! Control the uncentered channel itself under an actually emitted
 offer. This version needs no stock band or positive stock floor. -/

@@ -1,4 +1,7 @@
-import SATReverseSignOnReply
+module
+
+public import SATReverseSignOnReply
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

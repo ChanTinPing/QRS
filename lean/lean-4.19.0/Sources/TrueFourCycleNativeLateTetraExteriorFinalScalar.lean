@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorSeries
+module
+
+public import TrueFourCycleNativeLateTetraExteriorSeries
+@[expose] public section
 
 /-! With the common cut taken at the existing epsilon (not
 an extra limit), the worst tetra exterior two-length sum is

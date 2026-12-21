@@ -1,8 +1,11 @@
-import Response.SATSign.SchurData
-import Response.SATSign.SignedPolynomial
-import Mathlib.Data.Rat.Floor
-import Mathlib.Data.Rat.Cast.Lemmas
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Response.SATSign.SchurData
+public import Response.SATSign.SignedPolynomial
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLongCoreQuota
-import CriticalQueryTrueResidualForestNativeCoreMass
+module
+
+public import CriticalQueryActualLateNativeLongCoreQuota
+public import CriticalQueryTrueResidualForestNativeCoreMass
+@[expose] public section
 
 /-! For the long-core tail, a crude polynomial trace prefactor is
 enough. Positivity of the genuine Perron eigenfunction alone gives the

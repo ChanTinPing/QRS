@@ -1,7 +1,10 @@
-import TrueFourCycleRestoreNoInternal
-import TrueFourCycleRestoreMissingSlot
-import TrueFourCycleRestoreNativeZeroExtra
-import TrueFourCycleHigherOffActualRimCellWeights
+module
+
+public import TrueFourCycleRestoreNoInternal
+public import TrueFourCycleRestoreMissingSlot
+public import TrueFourCycleRestoreNativeZeroExtra
+public import TrueFourCycleHigherOffActualRimCellWeights
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

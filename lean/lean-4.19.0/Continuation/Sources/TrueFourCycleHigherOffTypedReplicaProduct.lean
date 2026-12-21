@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGenericFreshBank
-import TrueFourCycleHigherOffReplicaIdentity
+module
+
+public import TrueFourCycleNativeGenericFreshBank
+public import TrueFourCycleHigherOffReplicaIdentity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity MeasureTheory

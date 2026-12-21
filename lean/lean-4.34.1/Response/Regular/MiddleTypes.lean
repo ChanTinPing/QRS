@@ -1,5 +1,8 @@
-import Response.Regular.Classify
-import Response.Regular.NearMiddle
+module
+
+public import Response.Regular.Classify
+public import Response.Regular.NearMiddle
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

@@ -1,4 +1,7 @@
-import ERResidualStage
+module
+
+public import ERResidualStage
+@[expose] public section
 
 /-! The vanishing test on late trials can be checked entirely
 on unmodified empirical posterior laws of physical addresses. -/

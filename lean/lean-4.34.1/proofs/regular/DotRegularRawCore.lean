@@ -1,5 +1,8 @@
-import DotRegularBadTransfer
-import DotRegularBlueSwitch
+module
+
+public import DotRegularBadTransfer
+public import DotRegularBlueSwitch
+@[expose] public section
 
 /-! The uniform permutation of the fixed baseline pairing induces the
 unweighted uniform law on actual fixed-point-free involutions. -/

@@ -1,5 +1,8 @@
-import SATReverseAddressMenu
-import SATReverseActualJointSummable
+module
+
+public import SATReverseAddressMenu
+public import SATReverseActualJointSummable
+@[expose] public section
 
 /-! Read the ancestral cut on the bare tree. A variable step specifies
 its sign arm relative to the entry and the slot inside that arm; a

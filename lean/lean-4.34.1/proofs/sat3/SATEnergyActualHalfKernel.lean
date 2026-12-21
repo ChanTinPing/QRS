@@ -1,4 +1,7 @@
-import SATEnergyActualRootWarningKernel
+module
+
+public import SATEnergyActualRootWarningKernel
+@[expose] public section
 
 /-!
 # Full mark histories disintegrated over the actual entire bare half

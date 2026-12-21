@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialSignedGuard
-import TrueFourCycleNativeEffectiveRoutedRawGuard
+module
+
+public import TrueFourCycleNativeInitialSignedGuard
+public import TrueFourCycleNativeEffectiveRoutedRawGuard
+@[expose] public section
 
 /-! A raw-cutoff event is paid only by the reachable pivots. Even
 though the ambient effective tape contains huge numbers of possible

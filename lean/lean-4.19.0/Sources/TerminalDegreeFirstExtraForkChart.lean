@@ -1,6 +1,9 @@
-import TerminalDegreeForkFreshRoster
-import TerminalDegreeActualForkTriples
-import TerminalDegreePhysicalExtraResource
+module
+
+public import TerminalDegreeForkFreshRoster
+public import TerminalDegreeActualForkTriples
+public import TerminalDegreePhysicalExtraResource
+@[expose] public section
 
 /-! The true first internal corruption now produces one common physical
 DAG witness, with positive resources, exact marked endpoints and

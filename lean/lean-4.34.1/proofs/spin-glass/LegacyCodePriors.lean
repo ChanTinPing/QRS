@@ -1,4 +1,7 @@
-import LegacyCodeDistance
+module
+
+public import LegacyCodeDistance
+@[expose] public section
 
 /-! # The two priors in the original obstruction
 

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateNamedCoverage
-import TrueFourCycleNativeLateActualNamedScope
-import TrueFourCycleNativeLateIndexedAssay
+module
+
+public import TrueFourCycleNativeLateNamedCoverage
+public import TrueFourCycleNativeLateActualNamedScope
+public import TrueFourCycleNativeLateIndexedAssay
+@[expose] public section
 
 /-! The actual old named-clock portfolio with positive assays
 checked on the literal read record. The unused side of the

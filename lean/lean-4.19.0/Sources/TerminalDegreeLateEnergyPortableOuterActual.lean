@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableOuterGuard
-import TerminalDegreeLateEnergyPortableMovingRows
+module
+
+public import TerminalDegreeLateEnergyPortableOuterGuard
+public import TerminalDegreeLateEnergyPortableMovingRows
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess
 open JSP960.BookSingleSurvival.IntegerCut

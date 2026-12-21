@@ -1,5 +1,8 @@
-import Response.Regular.PivotWindowScale
-import Response.Regular.MeshIntegrate
+module
+
+public import Response.Regular.PivotWindowScale
+public import Response.Regular.MeshIntegrate
+@[expose] public section
 
 open Real Finset Filter Topology Response.Regular.Pivot
 open scoped Classical

@@ -1,6 +1,9 @@
-import SATTaggedFee
-import SATTaggedMajor
-import SATTaggedCurveValue
+module
+
+public import SATTaggedFee
+public import SATTaggedMajor
+public import SATTaggedCurveValue
+@[expose] public section
 
 /-! Each adaptive slab uses a single fixed profile. The slopes may
 vary along x, but they must not depend on the queried ordinate. -/

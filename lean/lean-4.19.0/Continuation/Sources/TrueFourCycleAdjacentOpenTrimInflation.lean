@@ -1,5 +1,8 @@
+module
+
 -- Source-only: move the all-length multiplicative trim loss into each positive letter rate.
-import TrueFourCycleAdjacentOpenTrimScalar
+public import TrueFourCycleAdjacentOpenTrimScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped Classical

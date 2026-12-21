@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientPairing
+module
+
+public import TrueFourCyclePrefixSignedGradientPairing
+@[expose] public section
 
 /-! Draft numerical adapter for the exact fixed-density independent OFF
 comparison. No compile receipt. The signed Taylor identity and the true

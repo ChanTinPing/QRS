@@ -1,4 +1,7 @@
-import SATTaggedPacked
+module
+
+public import SATTaggedPacked
+@[expose] public section
 
 /-!
 Every frozen template has the same sign split. The allowance can be

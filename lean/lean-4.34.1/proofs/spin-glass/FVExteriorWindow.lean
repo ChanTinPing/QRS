@@ -1,6 +1,9 @@
-import FVExteriorSplit
-import FVExteriorSpec
-import FVCompareSpec
+module
+
+public import FVExteriorSplit
+public import FVExteriorSpec
+public import FVCompareSpec
+@[expose] public section
 
 /-!
 # Exact internal and remote decompositions on the line

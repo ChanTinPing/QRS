@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalFromPrefixEnergy
+module
+
+public import CriticalQueryActualLateNativeCriticalFromPrefixEnergy
+@[expose] public section
 
 /-! The same tuned theorem also controls the TV of the two individual
 terminal-graph query kernels in probability, before any mixture. -/

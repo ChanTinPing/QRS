@@ -1,4 +1,7 @@
-import Response.Cube.RootLayout
+module
+
+public import Response.Cube.RootLayout
+@[expose] public section
 
 noncomputable section
 open Finset

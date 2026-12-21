@@ -1,4 +1,7 @@
-import TrueFourCycleMarkedAliasBookkeeping
+module
+
+public import TrueFourCycleMarkedAliasBookkeeping
+@[expose] public section
 
 /-! Static honesty of every potential ask is inherited by an already
 stored marker as well as the proposed conflicting one. Coordinates

@@ -1,6 +1,9 @@
-import SATTaggedPriceInput
-import SATTaggedPriceColumn
-import SATTaggedGrid
+module
+
+public import SATTaggedPriceInput
+public import SATTaggedPriceColumn
+public import SATTaggedGrid
+@[expose] public section
 
 /-! Verify all ordinates (not just integer ordinates) at an outer knot. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSeedPhysicalSigned
-import TrueFourCycleNativeSeedDirty
+module
+
+public import TrueFourCycleNativeSeedPhysicalSigned
+public import TrueFourCycleNativeSeedDirty
+@[expose] public section
 
 /-! The precise six capped histories carrying the dirty diagnostic are
 from the signed physical triple telescope on the same priority tape. -/

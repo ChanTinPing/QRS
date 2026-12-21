@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.Card
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Balance

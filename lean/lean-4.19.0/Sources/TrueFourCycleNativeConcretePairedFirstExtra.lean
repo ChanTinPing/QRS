@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConcretePhysicalMarks
-import TrueFourCycleNativeAugmentedExactCrossing
+module
+
+public import TrueFourCycleNativeConcretePhysicalMarks
+public import TrueFourCycleNativeAugmentedExactCrossing
+@[expose] public section
 
 /-! One bounded first-extra chart keeps the already paid old cut
 marks and both active effective ancestry blocks. The extra marks

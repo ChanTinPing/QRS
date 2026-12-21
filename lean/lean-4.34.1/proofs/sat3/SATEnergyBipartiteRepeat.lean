@@ -1,5 +1,8 @@
-import SATEnergyPairRepeat
-import SATEnergyPhysicalFactory
+module
+
+public import SATEnergyPairRepeat
+public import SATEnergyPhysicalFactory
+@[expose] public section
 
 /-!
 # Repeated ordinary variable names in a bipartite typed pairing

@@ -1,7 +1,10 @@
+module
+
 -- Source only. Free signed main mass on literal wedge universe at the old H.
-import TrueFourCycleAdjacentOpenSamePrivateMain
-import TrueFourCycleAdjacentOpenSignedActualStar
-import TrueFourCycleEffectiveSignedPolylogPower
+public import TrueFourCycleAdjacentOpenSamePrivateMain
+public import TrueFourCycleAdjacentOpenSignedActualStar
+public import TrueFourCycleEffectiveSignedPolylogPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory Matrix

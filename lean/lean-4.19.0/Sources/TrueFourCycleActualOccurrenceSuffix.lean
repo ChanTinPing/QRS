@@ -1,5 +1,8 @@
-import TrueFourCycleEagerOccurrenceLifetime
-import TrueFourCycleDiagnosticSuffixMass
+module
+
+public import TrueFourCycleEagerOccurrenceLifetime
+public import TrueFourCycleDiagnosticSuffixMass
+@[expose] public section
 
 /-! Fixed-code reverse estimate: complete the actual private occurrence
 lanes beyond the first physical diagnostic. Their paired cavity

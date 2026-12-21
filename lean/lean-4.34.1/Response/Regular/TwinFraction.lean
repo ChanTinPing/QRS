@@ -1,6 +1,9 @@
-import Response.Regular.TwinDrop
-import Response.Regular.TwinErrors
-import Response.Regular.ProfileExpansion
+module
+
+public import Response.Regular.TwinDrop
+public import Response.Regular.TwinErrors
+public import Response.Regular.ProfileExpansion
+@[expose] public section
 
 open Finset Real Filter Topology Equiv
 open Response.Regular.Residual Response.Regular.Coloured

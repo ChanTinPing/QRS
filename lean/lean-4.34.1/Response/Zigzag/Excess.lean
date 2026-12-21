@@ -1,5 +1,8 @@
-import Response.Zigzag.Cutoff
-import Response.Zigzag.Anchor
+module
+
+public import Response.Zigzag.Cutoff
+public import Response.Zigzag.Anchor
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

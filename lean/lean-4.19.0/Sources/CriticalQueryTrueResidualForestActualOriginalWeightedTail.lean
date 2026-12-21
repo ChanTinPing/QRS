@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalDensitySmall
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensitySmall
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Filter
 open scoped Topology

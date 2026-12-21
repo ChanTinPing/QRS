@@ -1,4 +1,7 @@
-import RegularDensityFibre
+module
+
+public import RegularDensityFibre
+@[expose] public section
 
 /-! Compatibility decodes the two copies uniquely from their outgoing
 messages. Every jointly rejected tape has a rejected projection. -/

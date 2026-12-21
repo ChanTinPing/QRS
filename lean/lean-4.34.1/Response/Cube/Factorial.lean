@@ -1,4 +1,7 @@
-import Response.Cube.Spine
+module
+
+public import Response.Cube.Spine
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

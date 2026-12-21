@@ -1,4 +1,7 @@
-import ZigzagTransExtra
+module
+
+public import ZigzagTransExtra
+@[expose] public section
 
 /-! Cancel the common conditioning event exactly. Upper estimates
 are available without a condition on the nongeneric forced list.

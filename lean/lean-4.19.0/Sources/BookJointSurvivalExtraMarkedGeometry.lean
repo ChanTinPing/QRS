@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedSupport
+module
+
+public import BookJointSurvivalCappedSupport
+@[expose] public section
 
 /-! The marked ancestry may include selected overshoot endpoints in
 addition to ordinary repaired contacts, while the underlying chronological

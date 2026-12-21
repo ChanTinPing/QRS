@@ -1,5 +1,8 @@
-import SATEnergyRelay
-import Response.SATSign.TransverseGram
+module
+
+public import SATEnergyRelay
+public import Response.SATSign.TransverseGram
+@[expose] public section
 
 /-!
 # Stopping weights generate the physical relay kernel

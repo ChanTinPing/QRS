@@ -1,4 +1,7 @@
-import SATEnergyPinnedPool
+module
+
+public import SATEnergyPinnedPool
+@[expose] public section
 
 /-!
 # The actual hole cost of a typed socket read

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialLegNamedAdmission
-import TrueFourCycleNativePrivateRouteDecode
+module
+
+public import TrueFourCycleNativeInitialLegNamedAdmission
+public import TrueFourCycleNativePrivateRouteDecode
+@[expose] public section
 
 /-! The private part of the same legal chart comes from just
 one active leg. Its full word reconstructs all sites; the one

@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryAbsoluteWindow
-import TrueFourCycleSameMOrdinarySignedPathInnovation
+module
+
+public import TrueFourCycleSameMOrdinaryAbsoluteWindow
+public import TrueFourCycleSameMOrdinarySignedPathInnovation
+@[expose] public section
 
 /-! Source only. An absolute tail for the cumulative signed
 compensator can be used directly on the original accepted trace. -/

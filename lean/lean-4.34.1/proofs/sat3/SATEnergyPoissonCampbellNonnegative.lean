@@ -1,4 +1,7 @@
-import SATEnergyCountedPoisson
+module
+
+public import SATEnergyCountedPoisson
+@[expose] public section
 
 /-! Nonnegative Campbell formula for the actual ordered Poisson arm.
 It retains the marked proposal and all unmarked child reports. -/

@@ -1,5 +1,8 @@
-import Response.SAT.Row
-import Response.SAT.Transfer
+module
+
+public import Response.SAT.Row
+public import Response.SAT.Transfer
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Barrier

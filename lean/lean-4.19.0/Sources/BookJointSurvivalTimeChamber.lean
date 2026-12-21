@@ -1,4 +1,7 @@
-import BookJointSurvivalClockCoordinates
+module
+
+public import BookJointSurvivalClockCoordinates
+@[expose] public section
 
 /-! List coordinates are exactly the distinct retained physical
 priorities. An actual witness places them in a strict time chamber. -/

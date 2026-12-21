@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveSelectedDeep
-import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+module
+
+public import TrueFourCycleLongInjectiveSelectedDeep
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory Set JSP960.BookPrivateCavity

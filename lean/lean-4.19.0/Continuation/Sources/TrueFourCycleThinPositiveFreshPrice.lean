@@ -1,6 +1,9 @@
-import TrueFourCycleThinRetainedTriangle
-import TrueFourCycleThinFreshAtlas
-import TrueFourCycleThinAtomCleanCoefficient
+module
+
+public import TrueFourCycleThinRetainedTriangle
+public import TrueFourCycleThinFreshAtlas
+public import TrueFourCycleThinAtomCleanCoefficient
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

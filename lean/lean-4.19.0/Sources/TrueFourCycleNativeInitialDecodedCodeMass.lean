@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialDecodedEvent
+module
+
+public import TrueFourCycleNativeInitialDecodedEvent
+@[expose] public section
 
 /-! A fixed decoded code is either geometrically valid or has
 empty charged event. The genuine retained-pair/singleton price

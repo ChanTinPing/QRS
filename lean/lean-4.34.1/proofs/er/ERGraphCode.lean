@@ -1,4 +1,7 @@
-import ERGraphLog
+module
+
+public import ERGraphLog
+@[expose] public section
 
 /-! Quadratic bit representation of the public record. The graph
 relation costs one bit per ordered pair of sockets. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortTrunkLiteralReversal
-import TrueFourCycleIndependentOffFixedTotalClock
-import TrueFourCycleIndependentOffFreshClockConvolution
+module
+
+public import TrueFourCycleIndependentOffShortTrunkLiteralReversal
+public import TrueFourCycleIndependentOffFixedTotalClock
+public import TrueFourCycleIndependentOffFreshClockConvolution
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set intervalIntegral

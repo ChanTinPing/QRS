@@ -1,5 +1,8 @@
-import Response.Regular.StarBounds
-import Response.Regular.RemainderCriterion
+module
+
+public import Response.Regular.StarBounds
+public import Response.Regular.RemainderCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

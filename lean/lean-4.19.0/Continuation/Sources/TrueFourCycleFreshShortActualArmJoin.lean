@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortPhysicalRawLabels
-import TrueFourCycleIndependentOffFreshActualExhaustPortSuffix
+module
+
+public import TrueFourCycleFreshShortPhysicalRawLabels
+public import TrueFourCycleIndependentOffFreshActualExhaustPortSuffix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity.SameM.DegreeEnergy

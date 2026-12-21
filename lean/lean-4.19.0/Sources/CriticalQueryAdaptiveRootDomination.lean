@@ -1,5 +1,8 @@
-import CriticalQueryPredictableRareStop
-import Mathlib.Data.Complex.Exponential
+module
+
+public import CriticalQueryPredictableRareStop
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 /-!
 # Adaptive unseen-root domination of the whole marked family ledger

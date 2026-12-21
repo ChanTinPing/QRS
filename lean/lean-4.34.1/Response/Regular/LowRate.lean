@@ -1,5 +1,8 @@
-import Response.Regular.LowAverage
-import Response.Regular.TwinMoments
+module
+
+public import Response.Regular.LowAverage
+public import Response.Regular.TwinMoments
+@[expose] public section
 
 open Real Finset Filter Topology Equiv
 noncomputable section

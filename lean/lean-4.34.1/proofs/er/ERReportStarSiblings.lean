@@ -1,5 +1,8 @@
-import ERReportStarPhysical
-import ERReportOpen
+module
+
+public import ERReportStarPhysical
+public import ERReportOpen
+@[expose] public section
 
 /-! The omitted root port and the siblings use one and the same
 physical star indexing. There is no second independent numbering

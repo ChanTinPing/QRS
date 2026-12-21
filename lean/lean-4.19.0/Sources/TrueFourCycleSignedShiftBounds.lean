@@ -1,4 +1,7 @@
-import TrueFourCycleSignedPairExact
+module
+
+public import TrueFourCycleSignedPairExact
+@[expose] public section
 
 /-! Deterministic use of signed row energy. A maximum-degree bound
 alone cannot replace the quadratic row energy at this scale. -/

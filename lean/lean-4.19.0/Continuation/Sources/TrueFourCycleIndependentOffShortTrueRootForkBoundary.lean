@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRootForkRimHost
-import TrueFourCycleIndependentOffShortSoleAliasActualOldLiteralShortExclusions
+module
+
+public import TrueFourCycleIndependentOffShortTrueRootForkRimHost
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldLiteralShortExclusions
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

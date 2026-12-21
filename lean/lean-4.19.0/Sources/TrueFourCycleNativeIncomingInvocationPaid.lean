@@ -1,7 +1,10 @@
-import TrueFourCycleNativeCoreRawHereditary
-import BookJointSurvivalRawSupportBound
-import TrueFourCycleNativeEffectiveReadout
-import TrueFourCycleNativePositionalCapture
+module
+
+public import TrueFourCycleNativeCoreRawHereditary
+public import BookJointSurvivalRawSupportBound
+public import TrueFourCycleNativeEffectiveReadout
+public import TrueFourCycleNativePositionalCapture
+@[expose] public section
 
 /-! A real invocation of a named gate does not imply that its
 child passed. The chronological prefix nevertheless proves that

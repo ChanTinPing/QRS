@@ -1,6 +1,9 @@
-import Response.Regular.ColouredProfile
-import Response.Regular.ColouredTail
-import Response.Regular.ResidualTransfer
+module
+
+public import Response.Regular.ColouredProfile
+public import Response.Regular.ColouredTail
+public import Response.Regular.ResidualTransfer
+@[expose] public section
 
 open Finset Equiv Real Filter Topology Response.ER.Profile Response.ER.Warning
 open Response.Regular.Residual Response.Regular.SelfClass

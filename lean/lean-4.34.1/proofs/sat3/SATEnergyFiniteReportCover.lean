@@ -1,4 +1,7 @@
-import SATEnergySameFullSelection
+module
+
+public import SATEnergySameFullSelection
+@[expose] public section
 
 /-!
 # Finite physical report cover and the true proposal charge

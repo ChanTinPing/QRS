@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCalendarPower
+module
+
+public import CriticalQueryActualLateNativeCalendarPower
+@[expose] public section
 
 /-! Finish the scalar part of the true FIFO signed drift bill from
 a good literal count calendar. -/

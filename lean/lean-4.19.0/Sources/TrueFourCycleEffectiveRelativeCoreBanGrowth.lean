@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
+module
+
+public import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Real Asymptotics

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDuhamelContinuous
-import TrueFourCycleEffectiveDysonSolution
-import TrueFourCycleEffectiveDuhamelIteration
+module
+
+public import TrueFourCycleEffectiveDuhamelContinuous
+public import TrueFourCycleEffectiveDysonSolution
+public import TrueFourCycleEffectiveDuhamelIteration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory intervalIntegral

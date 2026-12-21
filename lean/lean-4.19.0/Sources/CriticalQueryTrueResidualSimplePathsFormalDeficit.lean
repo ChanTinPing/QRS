@@ -1,5 +1,8 @@
-import TerminalDegreeMarkedPathDeficit
-import CriticalQueryTrueResidualSimplePathsThreeQueries
+module
+
+public import TerminalDegreeMarkedPathDeficit
+public import CriticalQueryTrueResidualSimplePathsThreeQueries
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset
 open scoped Classical

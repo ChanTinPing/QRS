@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsLayoutRoster
+module
+
+public import CriticalQueryTrueResidualSimplePathsLayoutRoster
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open scoped Classical

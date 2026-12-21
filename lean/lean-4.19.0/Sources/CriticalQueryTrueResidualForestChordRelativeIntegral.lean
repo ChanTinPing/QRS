@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordParentMarks
+module
+
+public import CriticalQueryTrueResidualForestChordParentMarks
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

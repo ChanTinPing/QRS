@@ -1,5 +1,8 @@
-import Response.ER.Circuit
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Response.ER.Circuit
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Circuit

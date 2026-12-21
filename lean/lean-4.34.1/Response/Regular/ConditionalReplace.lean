@@ -1,4 +1,7 @@
-import Response.Regular.Replace
+module
+
+public import Response.Regular.Replace
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

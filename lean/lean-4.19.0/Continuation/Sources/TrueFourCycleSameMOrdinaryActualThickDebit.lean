@@ -1,7 +1,10 @@
-import TrueFourCycleIndependentOffThickActualDebit
-import TrueFourCycleIndependentOffThickRestrictedGramGrid
-import TrueFourCycleSameMOrdinaryThickGuard
-import TrueFourCycleSameMOrdinaryDebitBandSharpTail
+module
+
+public import TrueFourCycleIndependentOffThickActualDebit
+public import TrueFourCycleIndependentOffThickRestrictedGramGrid
+public import TrueFourCycleSameMOrdinaryThickGuard
+public import TrueFourCycleSameMOrdinaryDebitBandSharpTail
+@[expose] public section
 
 /-! Source only. This module connects the genuine thick signed debit
 and its accepted affine grid to the historical stopped debit. -/

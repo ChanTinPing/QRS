@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualForestActualCanonicalRemainder
-import CriticalQueryTrueResidualRootGraph
-import CriticalQueryTrueResidualForestActualCubicRoot
-import CriticalQueryTrueResidualForestActualSampledUniformDegreePower
+module
+
+public import CriticalQueryTrueResidualForestActualCanonicalRemainder
+public import CriticalQueryTrueResidualRootGraph
+public import CriticalQueryTrueResidualForestActualCubicRoot
+public import CriticalQueryTrueResidualForestActualSampledUniformDegreePower
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample FIFO
 open scoped Classical

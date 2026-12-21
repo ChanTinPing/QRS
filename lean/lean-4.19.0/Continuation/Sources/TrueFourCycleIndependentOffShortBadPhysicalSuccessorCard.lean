@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortFirstRejectSameClockBudget
-import TrueFourCycleIndependentOffNativeGateMultiplicity
+module
+
+public import TrueFourCycleIndependentOffShortFirstRejectSameClockBudget
+public import TrueFourCycleIndependentOffNativeGateMultiplicity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

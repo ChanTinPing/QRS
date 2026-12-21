@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceCanvasKernel
-import CriticalQuerySeededReferenceLegal
+module
+
+public import CriticalQuerySeededReferenceCanvasKernel
+public import CriticalQuerySeededReferenceLegal
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

@@ -1,4 +1,7 @@
-import ERBandStage
+module
+
+public import ERBandStage
+@[expose] public section
 
 /-! A common polynomial window fits every late stage. Its exception
 probability decays faster than any reciprocal power of the host size. -/

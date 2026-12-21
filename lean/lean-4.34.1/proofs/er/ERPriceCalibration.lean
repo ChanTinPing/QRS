@@ -1,5 +1,8 @@
-import ERReportLimit
-import ERReportMacro
+module
+
+public import ERReportLimit
+public import ERReportMacro
+@[expose] public section
 
 /-! A weak limit of laws of calibrated channels remains supported
 on calibrated channels. This preserves the first moment separately

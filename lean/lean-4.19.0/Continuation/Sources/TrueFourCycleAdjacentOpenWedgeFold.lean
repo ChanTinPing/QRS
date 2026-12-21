@@ -1,5 +1,8 @@
+module
+
 -- Source-only: a signed carrier can be extended by zero before dense row aggregation.
-import TrueFourCycleAdjacentWedgeKeys
+public import TrueFourCycleAdjacentWedgeKeys
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

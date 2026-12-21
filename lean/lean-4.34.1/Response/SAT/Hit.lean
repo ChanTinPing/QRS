@@ -1,4 +1,7 @@
-import Response.SAT.Mass
+module
+
+public import Response.SAT.Mass
+@[expose] public section
 open Finset Complex
 noncomputable section
 namespace Response.SAT.Disk

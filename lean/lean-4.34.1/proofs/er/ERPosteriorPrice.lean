@@ -1,5 +1,8 @@
-import ERLikelihoodDiff
-import ERPosteriorSmooth
+module
+
+public import ERLikelihoodDiff
+public import ERPosteriorSmooth
+@[expose] public section
 
 /-! Accounting for the hidden word before and after the independent
 slot observations. -/

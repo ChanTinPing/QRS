@@ -1,4 +1,7 @@
-import ERResidualReverse
+module
+
+public import ERResidualReverse
+@[expose] public section
 
 /-! Both terms are now evaluated on the same post-attachment record
 with a common old channel. The iid predictor no longer appears. -/

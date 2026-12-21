@@ -1,4 +1,7 @@
-import Response.SATSign.FaceStep
+module
+
+public import Response.SATSign.FaceStep
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Set

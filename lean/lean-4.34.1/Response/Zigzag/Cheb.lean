@@ -1,4 +1,7 @@
-import Response.Zigzag.Median
+module
+
+public import Response.Zigzag.Median
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

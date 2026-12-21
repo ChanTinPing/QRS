@@ -1,6 +1,9 @@
-import CriticalQueryCanonicalScheduleMGF
-import CriticalQueryActualSignedBatchBias
-import CriticalQueryActualSignedTally
+module
+
+public import CriticalQueryCanonicalScheduleMGF
+public import CriticalQueryActualSignedBatchBias
+public import CriticalQueryActualSignedTally
+@[expose] public section
 
 /-!
 # Genuine signed pop score versus host diffusion

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualBernoulliOdds
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryTrueResidualForestActualBernoulliOdds
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Reference
 open scoped Classical

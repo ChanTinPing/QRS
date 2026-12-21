@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffSelectedPlanReplay
-import TrueFourCycleHigherOffDensityGuard
+module
+
+public import TrueFourCycleHigherOffSelectedPlanReplay
+public import TrueFourCycleHigherOffDensityGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

@@ -1,5 +1,8 @@
-import SATDotNumericTable
-import SATDotMomentGridFinite
+module
+
+public import SATDotNumericTable
+public import SATDotMomentGridFinite
+@[expose] public section
 
 /-! A checked finite certificate covers the entire physical old/posterior
 square; no continuity check is needed at strip slope jumps. -/

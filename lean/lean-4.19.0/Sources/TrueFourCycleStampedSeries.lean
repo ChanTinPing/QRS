@@ -1,5 +1,8 @@
-import TrueFourCycleMarkedAnneal
-import BookJointSurvivalMixedSeries
+module
+
+public import TrueFourCycleMarkedAnneal
+public import BookJointSurvivalMixedSeries
+@[expose] public section
 
 /-! Sum the genuinely marked clock packets. Their ordered clock
 volumes offset the exponential number of labelled forest histories;

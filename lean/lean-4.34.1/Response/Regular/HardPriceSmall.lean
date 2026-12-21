@@ -1,5 +1,8 @@
-import Response.Regular.RegularScales
-import Response.Regular.HardEnergy
+module
+
+public import Response.Regular.RegularScales
+public import Response.Regular.HardEnergy
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixSpokeCentre
-import TrueFourCycleEffectivePhysicalWeightedLink
+module
+
+public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+public import TrueFourCycleEffectivePhysicalWeightedLink
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Matrix Finset

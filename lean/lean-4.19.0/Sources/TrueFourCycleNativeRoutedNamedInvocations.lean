@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNamedBatchProjection
+module
+
+public import TrueFourCycleNativeNamedBatchProjection
+@[expose] public section
 
 /-! Named actual invocations survive the exact induced cone
 rerooting, not just the final Boolean. Once a path is routed

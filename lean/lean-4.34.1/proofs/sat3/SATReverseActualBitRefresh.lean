@@ -1,6 +1,9 @@
-import SATReverseActualEdgeBits
-import SATReverseContinuousForward
-import SATReverseTiltCoupling
+module
+
+public import SATReverseActualEdgeBits
+public import SATReverseContinuousForward
+public import SATReverseTiltCoupling
+@[expose] public section
 
 /-! Push the bare conditional measure through a sampled record BEFORE
 the reverse bit is chosen. Change the density separately on each side:

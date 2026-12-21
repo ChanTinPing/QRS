@@ -1,19 +1,22 @@
-import SATDotSchur2Block00
-import SATDotSchur2Block01
-import SATDotSchur2Block02
-import SATDotSchur2Block03
-import SATDotSchur2Block04
-import SATDotSchur2Block05
-import SATDotSchur2Block06
-import SATDotSchur2Block07
-import SATDotSchur2Block08
-import SATDotSchur2Block09
-import SATDotSchur2Block10
-import SATDotSchur2Block11
-import SATDotSchur2Block12
-import SATDotSchur2Block13
-import SATDotSchur2Block14
-import SATDotSchur2Block15
+module
+
+public import SATDotSchur2Block00
+public import SATDotSchur2Block01
+public import SATDotSchur2Block02
+public import SATDotSchur2Block03
+public import SATDotSchur2Block04
+public import SATDotSchur2Block05
+public import SATDotSchur2Block06
+public import SATDotSchur2Block07
+public import SATDotSchur2Block08
+public import SATDotSchur2Block09
+public import SATDotSchur2Block10
+public import SATDotSchur2Block11
+public import SATDotSchur2Block12
+public import SATDotSchur2Block13
+public import SATDotSchur2Block14
+public import SATDotSchur2Block15
+@[expose] public section
 
 namespace Response.SATSign.DotSparse2
 

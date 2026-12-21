@@ -1,4 +1,7 @@
-import BookJointSurvivalZeroExtra
+module
+
+public import BookJointSurvivalZeroExtra
+@[expose] public section
 
 /-! Before any nonfresh invocation, each physical focus resource has a
 unique caller. This includes paired child calls and roots sharing

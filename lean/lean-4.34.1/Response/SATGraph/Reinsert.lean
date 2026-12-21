@@ -1,4 +1,7 @@
-import Response.SATGraph.Live
+module
+
+public import Response.SATGraph.Live
+@[expose] public section
 
 /-!
 # Recovering old and new public data from the marked graph

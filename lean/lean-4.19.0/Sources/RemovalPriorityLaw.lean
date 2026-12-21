@@ -1,8 +1,11 @@
-import RemovalProcess
-import Mathlib.Data.List.Permutation
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import RemovalProcess
+public import Mathlib.Data.List.Permutation
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Logic.Equiv.Basic
+@[expose] public section
 
 /-! Finite conditional uniformity of triangle-removal priorities. -/
 

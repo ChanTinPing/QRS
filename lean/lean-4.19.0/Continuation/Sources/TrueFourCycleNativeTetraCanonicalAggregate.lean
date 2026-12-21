@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTetraCanonicalCell
-import TrueFourCycleDepthStrength
+module
+
+public import TrueFourCycleNativeTetraCanonicalCell
+public import TrueFourCycleDepthStrength
+@[expose] public section
 
 /-! Sum the actual tetra transfer over all outside labels. The
 ordinary and named exterior budgets are already aggregated: the

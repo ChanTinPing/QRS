@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffPortableNativeClock
-import TerminalDegreeLateEnergyThinPredictorSemigroup
+module
+
+public import TrueFourCycleIndependentOffPortableNativeClock
+public import TerminalDegreeLateEnergyThinPredictorSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set NormedSpace

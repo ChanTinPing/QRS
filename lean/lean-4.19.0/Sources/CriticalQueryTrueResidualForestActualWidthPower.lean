@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualSampledDegreePower
+module
+
+public import CriticalQueryTrueResidualForestActualSampledDegreePower
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Filter JSP960.BookJointSurvival.Timeline
 open scoped Topology

@@ -1,6 +1,9 @@
-import TerminalDegreeSingleDefectSpines
-import TerminalDegreeExactDefectBirthLabels
-import BookSingleSurvivalShortCodeHit
+module
+
+public import TerminalDegreeSingleDefectSpines
+public import TerminalDegreeExactDefectBirthLabels
+public import BookSingleSurvivalShortCodeHit
+@[expose] public section
 
 /-!
 # True first extra in the single-root degree scan

@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Reverse
+module
+
+public import Response.QRS.Gram.Reverse
+@[expose] public section
 
 /-!
 # Linear log growth from a one-record potential

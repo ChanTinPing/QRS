@@ -1,4 +1,7 @@
-import TrueFourCycleTrimSeedTransport
+module
+
+public import TrueFourCycleTrimSeedTransport
+@[expose] public section
 
 /-! In the true extra-between-two-born-colours case all different
 seed basins can only communicate through a unique physical gate at

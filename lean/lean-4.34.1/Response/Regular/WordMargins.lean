@@ -1,4 +1,7 @@
-import Response.Regular.ComparisonLimit
+module
+
+public import Response.Regular.ComparisonLimit
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

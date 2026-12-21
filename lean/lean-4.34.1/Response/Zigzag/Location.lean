@@ -1,5 +1,8 @@
-import Response.Zigzag.Pruning
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Response.Zigzag.Pruning
+public import Mathlib.Topology.MetricSpace.Lipschitz
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

@@ -1,5 +1,8 @@
-import CriticalQueryTrueTimestamp
-import CriticalQueryCertificateBudget
+module
+
+public import CriticalQueryTrueTimestamp
+public import CriticalQueryCertificateBudget
+@[expose] public section
 
 /-!
 # The complete actual FIFO collision ledger for one hidden center

@@ -1,4 +1,7 @@
-import HEARectangle
+module
+
+public import HEARectangle
+@[expose] public section
 
 /-!
 # Jumping to equally sized dyadic descendants

@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Expect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Fintype.Pi
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Expect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 /-!
 The raw random 3-SAT model. Each ordered slot independently samples a name

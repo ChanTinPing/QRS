@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedLoss
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedLoss
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO SimpleGraph
 open scoped Classical

@@ -1,5 +1,8 @@
-import SATDotRayIdentity
-import SATDotRayTerminal
+module
+
+public import SATDotRayIdentity
+public import SATDotRayTerminal
+@[expose] public section
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur
 open Finset Filter Topology

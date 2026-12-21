@@ -1,5 +1,8 @@
-import Response.Zigzag.Price
-import Response.Zigzag.Bracket
+module
+
+public import Response.Zigzag.Price
+public import Response.Zigzag.Bracket
+@[expose] public section
 open Filter Real Finset
 open scoped Classical Topology
 noncomputable section

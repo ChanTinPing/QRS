@@ -1,5 +1,8 @@
-import TrueFourCycleActualSixOverflowAnnealed
-import TrueFourCycleForwardGoodPairs
+module
+
+public import TrueFourCycleActualSixOverflowAnnealed
+public import TrueFourCycleForwardGoodPairs
+@[expose] public section
 
 /-! The stopped four-query overflow for two root edges not jointly
 contained in any prefix candidate. This uses the already-proved

@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: exact noncommuting trace expansion and its natural C4 normalization.
-import TrueFourCycleIndependentTwoSidedGramLedger
-import BookPrivateCavitySameMC4Walk
+public import TrueFourCycleIndependentTwoSidedGramLedger
+public import BookPrivateCavitySameMC4Walk
+@[expose] public section
 
 /-! Only cyclicity of trace is used to group quartic words. The
 alternating word is not identified with the adjacent quadratic term. -/

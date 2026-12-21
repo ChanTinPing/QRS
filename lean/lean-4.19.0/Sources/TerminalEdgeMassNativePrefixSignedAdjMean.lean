@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedNormalizedColumn
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedNormalizedColumn
+@[expose] public section
 
 /-! For the actual symmetric live-triangle edge operator, a first-order
 row-mass defect cannot turn into a first-order population mean error

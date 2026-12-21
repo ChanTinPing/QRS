@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveLinkMixing
+module
+
+public import TrueFourCycleEffectiveLinkMixing
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

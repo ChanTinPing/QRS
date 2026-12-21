@@ -1,4 +1,7 @@
-import SATReverseWeightedSwap
+module
+
+public import SATReverseWeightedSwap
+@[expose] public section
 
 /-! Exact one-round contraction with the physical degree law and the
 unordered pair retained as two orientations of the very same product.

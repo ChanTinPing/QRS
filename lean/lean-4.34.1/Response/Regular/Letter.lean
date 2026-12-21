@@ -1,5 +1,8 @@
-import Response.Regular.Words
-import Mathlib.Data.Fintype.Option
+module
+
+public import Response.Regular.Words
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

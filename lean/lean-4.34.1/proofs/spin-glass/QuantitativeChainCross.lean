@@ -1,4 +1,7 @@
-import IndependentWeights
+module
+
+public import IndependentWeights
+@[expose] public section
 
 /-!
 # Complete rectangles on disjoint sets of sites

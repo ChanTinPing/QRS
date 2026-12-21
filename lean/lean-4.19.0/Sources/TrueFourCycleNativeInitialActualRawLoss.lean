@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialActualScore
-import TrueFourCycleNativeEffectiveRawMarkedLoss
+module
+
+public import TrueFourCycleNativeInitialActualScore
+public import TrueFourCycleNativeEffectiveRawMarkedLoss
+@[expose] public section
 
 /-! Raw-loss price on the actual prefix endpoint, for the same
 master numbering and the same three live queried resources

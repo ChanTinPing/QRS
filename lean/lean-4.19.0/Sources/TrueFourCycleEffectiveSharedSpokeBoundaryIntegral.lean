@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedSpokeBoundary
+module
+
+public import TrueFourCycleEffectiveSharedSpokeBoundary
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

@@ -1,5 +1,8 @@
-import ERResidualCut
-import Response.ERLower.SingleOpen
+module
+
+public import ERResidualCut
+public import Response.ERLower.SingleOpen
+@[expose] public section
 
 /-! Charge the raw empirical predictor directly. Since the
 test uses the actual old rows, the centering distance is zero. -/

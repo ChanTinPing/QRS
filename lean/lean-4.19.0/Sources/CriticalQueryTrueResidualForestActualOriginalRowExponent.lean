@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalRowScale
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalRowScale
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section
 

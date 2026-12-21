@@ -1,4 +1,7 @@
-import ZigzagProfileGap
+module
+
+public import ZigzagProfileGap
+@[expose] public section
 
 /-! Reduce the entire low side to the fibre estimate with a prepared
 family. The colours and the matching family may depend on the observed graph. -/

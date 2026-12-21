@@ -1,5 +1,8 @@
-import SATEnergyHonestReply
-import SATEnergyActualEnvelopes
+module
+
+public import SATEnergyHonestReply
+public import SATEnergyActualEnvelopes
+@[expose] public section
 
 /-! A finite table of hidden bit patterns at a fixed bare star
 or edge. The normalized component laws are genuine on null letters

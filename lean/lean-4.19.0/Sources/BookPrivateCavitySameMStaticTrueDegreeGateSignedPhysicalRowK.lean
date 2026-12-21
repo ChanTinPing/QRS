@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalWeight
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalWeight
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset Set JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

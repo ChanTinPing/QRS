@@ -1,4 +1,7 @@
-import Response.Overlap.Charge
+module
+
+public import Response.Overlap.Charge
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

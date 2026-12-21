@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4BiasAsymptotic
+module
+
+public import BookPrivateCavitySameMC4BiasAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

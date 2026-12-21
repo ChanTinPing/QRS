@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExcessHost
-import TrueFourCycleOpenWedgeRawComparison
+public import TrueFourCycleOpenWedgeExcessHost
+public import TrueFourCycleOpenWedgeRawComparison
+@[expose] public section
 
 /-! Dirty-case coverage for the identical ordered six-sweep scan.
 The moderate event pays its stamped pivot only when the active root

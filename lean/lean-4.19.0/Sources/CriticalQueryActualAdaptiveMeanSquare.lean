@@ -1,5 +1,8 @@
-import CriticalQueryActualExactQuota
-import CriticalQueryChronologicalLateRate
+module
+
+public import CriticalQueryActualExactQuota
+public import CriticalQueryChronologicalLateRate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

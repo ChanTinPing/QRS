@@ -1,5 +1,8 @@
-import SATReverseOneBitForward
-import SATReverseWholeRecordCavity
+module
+
+public import SATReverseOneBitForward
+public import SATReverseWholeRecordCavity
+@[expose] public section
 
 /-! XXV(5)--(6) together on the whole forward record. The
 reverse bare branch is replaced in one common-sample coupling;

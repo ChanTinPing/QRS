@@ -1,7 +1,10 @@
-import ERResidualPost
-import ERResidualPinBayes
-import Response.SATGraph.OpenReport
-import Response.ER.Priced
+module
+
+public import ERResidualPost
+public import ERResidualPinBayes
+public import Response.SATGraph.OpenReport
+public import Response.ER.Priced
+@[expose] public section
 
 /-! Sample first from the old and fresh tapes, then the siblings and pins. -/
 noncomputable section

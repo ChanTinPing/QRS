@@ -1,5 +1,8 @@
-import Response.SATModel.Record
-import Response.QRS.Gram.Projection
+module
+
+public import Response.SATModel.Record
+public import Response.QRS.Gram.Projection
+@[expose] public section
 
 /-!
 # A real Gram kernel for a pair of survival probabilities

@@ -1,5 +1,8 @@
-import Response.Regular.RepairSupply
-import Response.Regular.ResidualProfileLight
+module
+
+public import Response.Regular.RepairSupply
+public import Response.Regular.ResidualProfileLight
+@[expose] public section
 
 open Finset Response.Regular.SelfClass Response.Regular.Repair
 open scoped Classical

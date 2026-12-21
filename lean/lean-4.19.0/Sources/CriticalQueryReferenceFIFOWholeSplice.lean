@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFOReconstruct
-import CriticalQueryReferenceKernelAssembly
+module
+
+public import CriticalQueryReferenceFIFOReconstruct
+public import CriticalQueryReferenceKernelAssembly
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

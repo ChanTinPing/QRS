@@ -1,4 +1,7 @@
-import SATEnergyStaticVisitNames
+module
+
+public import SATEnergyStaticVisitNames
+@[expose] public section
 
 /-! From the visit-labelled bipartite port transcript read the actual clause
 literal rows. The Boolean sign belongs to the variable-side physical port. -/

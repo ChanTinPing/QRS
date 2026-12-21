@@ -1,5 +1,8 @@
-import BookJointSurvivalGeometry
-import BookJointSurvivalFirstRead
+module
+
+public import BookJointSurvivalGeometry
+public import BookJointSurvivalFirstRead
+@[expose] public section
 
 /-!
 # Repeated eager type reads versus ordinary births

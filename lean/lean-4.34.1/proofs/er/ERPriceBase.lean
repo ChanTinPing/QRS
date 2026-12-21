@@ -1,4 +1,7 @@
-import ERPriceSoften
+module
+
+public import ERPriceSoften
+@[expose] public section
 
 /-! Exact change of reference measure at a packet. Positivity is
 needed for the single-slot reference only. -/

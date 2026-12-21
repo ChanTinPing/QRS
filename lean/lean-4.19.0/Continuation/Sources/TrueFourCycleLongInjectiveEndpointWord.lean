@@ -1,5 +1,8 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import TrueFourCycleLongInjectiveLinkPin
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import TrueFourCycleLongInjectiveLinkPin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

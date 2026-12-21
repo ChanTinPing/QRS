@@ -1,4 +1,7 @@
-import SATReverseOddShapes
+module
+
+public import SATReverseOddShapes
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal BigOperators

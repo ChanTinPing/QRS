@@ -1,5 +1,8 @@
-import CriticalQueryLatchedTrueTFReferenceTV
-import CriticalQueryTrueCostSmoothTail
+module
+
+public import CriticalQueryLatchedTrueTFReferenceTV
+public import CriticalQueryTrueCostSmoothTail
+@[expose] public section
 
 /-! Fully explicit finite comparison for the coarse count/rank-bin
 observable. This is a conditional theorem on one finite host, not a

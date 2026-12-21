@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffThickActualLiveMass
-import TerminalDegreeLateEnergyThinPredictorTriple
+module
+
+public import TrueFourCycleIndependentOffThickActualLiveMass
+public import TerminalDegreeLateEnergyThinPredictorTriple
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateJointTailTV
-import CriticalQueryActualLateNativeMarkerAsymptotic
+module
+
+public import CriticalQueryActualLateJointTailTV
+public import CriticalQueryActualLateNativeMarkerAsymptotic
+@[expose] public section
 
 /-! Seven-term integer offspring Hellinger budget, evaluated in the
 same literal host corridor used by the exact-marker calculation. -/

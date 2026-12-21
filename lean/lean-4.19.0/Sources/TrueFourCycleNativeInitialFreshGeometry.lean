@@ -1,5 +1,8 @@
-import TrueFourCycleNativePrivateStemChain
-import TrueFourCycleNativeInitialFreshPrice
+module
+
+public import TrueFourCycleNativePrivateStemChain
+public import TrueFourCycleNativeInitialFreshPrice
+@[expose] public section
 
 /-! Geometry for the all-fresh chart: the paid named rows each
 use distinct singleton tags. The private part uses one genuine

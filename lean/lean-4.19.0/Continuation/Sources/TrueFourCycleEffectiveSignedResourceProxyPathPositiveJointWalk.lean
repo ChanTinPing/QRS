@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
-import TrueFourCycleEffectiveSharedSpokeSignedClipped
-import TrueFourCycleEffectiveMixedPositiveTermOrientation
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
+public import TrueFourCycleEffectiveSharedSpokeSignedClipped
+public import TrueFourCycleEffectiveMixedPositiveTermOrientation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

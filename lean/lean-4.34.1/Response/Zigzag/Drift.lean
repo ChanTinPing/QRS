@@ -1,5 +1,8 @@
-import Response.Zigzag.Covar
-import Response.Zigzag.Anti
+module
+
+public import Response.Zigzag.Covar
+public import Response.Zigzag.Anti
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

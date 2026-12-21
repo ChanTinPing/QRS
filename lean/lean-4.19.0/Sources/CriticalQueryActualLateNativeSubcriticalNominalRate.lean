@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeNominalDensityTV
-import TerminalDegreeNativeTerminalEdgePolynomialTail
+module
+
+public import CriticalQueryActualLateNativeNominalDensityTV
+public import TerminalDegreeNativeTerminalEdgePolynomialTail
+@[expose] public section
 
 /-! The scalar density replacement error keeps the factor given by the
 actual number of sampled labels, instead of bounding that number by the

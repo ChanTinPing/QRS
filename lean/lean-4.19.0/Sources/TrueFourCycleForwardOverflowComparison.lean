@@ -1,4 +1,7 @@
-import TrueFourCycleInducedExcessCompare
+module
+
+public import TrueFourCycleInducedExcessCompare
+@[expose] public section
 
 /-! Two terminal root edges that do not share a host triangle have
 a weaker initial seed allowance than the planted pivot triangle.

@@ -1,4 +1,7 @@
-import ZigzagShadowWindow
+module
+
+public import ZigzagShadowWindow
+@[expose] public section
 
 /-! A uniform second moment for a prescribed subfamily of labels.
 Applied to discarded vertices this controls the *centered* missing count. -/

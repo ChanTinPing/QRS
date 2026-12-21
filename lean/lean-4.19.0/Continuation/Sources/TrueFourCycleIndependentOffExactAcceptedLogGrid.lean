@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortNativeTipPayment
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import TrueFourCycleFreshShortNativeTipPayment
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

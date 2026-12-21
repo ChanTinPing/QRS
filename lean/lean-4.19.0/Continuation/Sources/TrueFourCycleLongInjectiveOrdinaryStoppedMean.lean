@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualWidePointwise
-import TrueFourCycleLongInjectiveAcceptedHarmonic
+module
+
+public import TrueFourCycleLongInjectiveActualWidePointwise
+public import TrueFourCycleLongInjectiveAcceptedHarmonic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

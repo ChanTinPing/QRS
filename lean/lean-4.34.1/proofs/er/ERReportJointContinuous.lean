@@ -1,4 +1,7 @@
-import ERReportJointTransfer
+module
+
+public import ERReportJointTransfer
+@[expose] public section
 
 /-! Pay a single true joint-L1 approximation before passing an entire
 empirical-channel multiplier through the corrected rooted law. -/

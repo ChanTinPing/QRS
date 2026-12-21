@@ -1,4 +1,7 @@
-import SATReverseActualTestWeights
+module
+
+public import SATReverseActualTestWeights
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

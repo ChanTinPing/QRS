@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSeparateEffectiveCoreAnneal
+module
+
+public import TrueFourCycleNativeSeparateEffectiveCoreAnneal
+@[expose] public section
 
 /-! Decoding the named section of the actual fixed chart is
 deterministic. In particular a proof of row positivity does

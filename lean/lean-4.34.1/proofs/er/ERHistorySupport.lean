@@ -1,5 +1,8 @@
-import ERHistoryCode
-import ERPriceSupport
+module
+
+public import ERHistoryCode
+public import ERPriceSupport
+@[expose] public section
 
 /-! Conditional supports at depth D are bounded by letter codes of
 length at most the cutoff plus two, uniformly in D. -/

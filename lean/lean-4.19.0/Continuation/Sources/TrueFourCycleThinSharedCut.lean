@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 

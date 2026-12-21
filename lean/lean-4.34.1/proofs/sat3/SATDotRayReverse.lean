@@ -1,6 +1,9 @@
-import SATDotRayThin
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATDotRayThin
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 open Finset MeasureTheory Filter
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Race

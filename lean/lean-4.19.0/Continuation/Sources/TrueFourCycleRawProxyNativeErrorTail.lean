@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: actual accepted-prefix unweighted error at the stochastic endpoint.
-import TrueFourCycleNativeRawHistorySource
+public import TrueFourCycleNativeRawHistorySource
+@[expose] public section
 
 /-! The raw L1 comparison may use a typical raw-error threshold
 N^(7/8). The true prefix is unchanged; there is no conditioning on

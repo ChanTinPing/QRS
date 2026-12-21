@@ -1,5 +1,8 @@
-import TrueFourCycleForwardTrimFamily
-import BookJointSurvivalPairedCut
+module
+
+public import TrueFourCycleForwardTrimFamily
+public import BookJointSurvivalPairedCut
+@[expose] public section
 
 /-! Treat the sole resampled pivot as an actual original catalogue type.
 If the completed forward geometry has no extra resources, a private

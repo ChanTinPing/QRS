@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighCorrection
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.SATSign.FaceHighCorrection
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Set MeasureTheory Filter Topology

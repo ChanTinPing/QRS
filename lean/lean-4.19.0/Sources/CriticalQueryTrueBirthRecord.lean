@@ -1,5 +1,8 @@
-import CriticalQueryActiveBirthWindow
-import CriticalQueryFrozenNeighbors
+module
+
+public import CriticalQueryActiveBirthWindow
+public import CriticalQueryFrozenNeighbors
+@[expose] public section
 
 /-!
 # True retained FIFO is a disjoint-birth chronological record

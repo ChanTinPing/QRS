@@ -1,4 +1,7 @@
-import ERPathEvents
+module
+
+public import ERPathEvents
+@[expose] public section
 
 /-! Restrict a finite alphabet to letters of positive supply. The
 restriction is invertible on every sampled word of positive mass. -/

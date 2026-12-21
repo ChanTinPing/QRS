@@ -1,4 +1,7 @@
-import TrueFourCycleNativeScopedAnswerHistory
+module
+
+public import TrueFourCycleNativeScopedAnswerHistory
+@[expose] public section
 
 /-! Completed answers, not just history, agree between the actual
 and private catalogue programs until the first geometry failure.

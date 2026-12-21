@@ -1,4 +1,7 @@
-import ZigzagPosMomVertex
+module
+
+public import ZigzagPosMomVertex
+@[expose] public section
 
 /-! Concentration under the product of forced-tag factors. A
 two-sided exponential test absorbs the linear mark bias. -/

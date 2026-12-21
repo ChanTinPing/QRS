@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortNativeStoppedWidth
-import TrueFourCycleIndependentOffShortRerootLiteralExposures
-import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+module
+
+public import TrueFourCycleIndependentOffShortNativeStoppedWidth
+public import TrueFourCycleIndependentOffShortRerootLiteralExposures
+public import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

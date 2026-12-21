@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMaskRelativeJanson
-import CriticalQueryActualLateNativeMaskedAdjacency
+module
+
+public import CriticalQueryActualLateNativeMaskRelativeJanson
+public import CriticalQueryActualLateNativeMaskedAdjacency
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable Poissonization Filter

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryNativeEndpoint
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCovariancePieces
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryNativeEndpoint
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCovariancePieces
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

@@ -1,6 +1,9 @@
-import ERReportNominalPrior
-import ERReportOldBandTail
-import ERBandUniform
+module
+
+public import ERReportNominalPrior
+public import ERReportOldBandTail
+public import ERBandUniform
+@[expose] public section
 
 /-! The real shortened guard is uniformly cheap over all supported
 physical public nominations. It pays a fixed public type floor only. -/

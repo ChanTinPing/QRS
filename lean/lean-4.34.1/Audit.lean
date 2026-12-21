@@ -1,5 +1,8 @@
-import Response
-import Lean.Util.CollectAxioms
+module
+
+public import Response
+public import Lean.Util.CollectAxioms
+@[expose] public section
 
 /-! The names below include reductions. Read the displayed types as well
 as the axiom reports before attributing a theorem to a paper. -/

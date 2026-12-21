@@ -1,5 +1,8 @@
-import Response.Cube.TreeLaw
-import Response.Cube.Work
+module
+
+public import Response.Cube.TreeLaw
+public import Response.Cube.Work
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

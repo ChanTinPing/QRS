@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalReferenceAtoms
-import CriticalQueryActualLateReferencePhysicalCount
-import CriticalQueryActualLateNativeCyclicForestRefinement
+module
+
+public import CriticalQuerySupercriticalReferenceAtoms
+public import CriticalQueryActualLateReferencePhysicalCount
+public import CriticalQueryActualLateNativeCyclicForestRefinement
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable

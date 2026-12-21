@@ -1,4 +1,7 @@
-import SATEnergyIidLabelRead
+module
+
+public import SATEnergyIidLabelRead
+@[expose] public section
 
 /-!
 # Lightweight product-measure regrouping for three true independent records

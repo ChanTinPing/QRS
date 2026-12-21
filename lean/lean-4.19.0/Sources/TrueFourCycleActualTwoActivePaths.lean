@@ -1,5 +1,8 @@
-import TrueFourCycleActualSixBraceWitness
-import TrueFourCycleEffectivePathExpansion
+module
+
+public import TrueFourCycleActualSixBraceWitness
+public import TrueFourCycleEffectivePathExpansion
+@[expose] public section
 
 /-! The two active changes in a polarized brace carry two actual
 descending pivotal paths to the same physical triangle mark. Both

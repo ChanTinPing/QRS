@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedMarkClockProduct
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import TrueFourCycleEffectiveSharedMarkClockProduct
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

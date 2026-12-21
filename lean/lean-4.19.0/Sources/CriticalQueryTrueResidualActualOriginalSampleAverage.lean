@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualEditOriginalHole
+module
+
+public import CriticalQueryTrueResidualForestActualEditOriginalHole
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference
 open scoped Classical

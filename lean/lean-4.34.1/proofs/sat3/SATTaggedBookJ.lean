@@ -1,6 +1,9 @@
-import SATTaggedOffer
-import SATTaggedCertified0
-import SATTaggedCertified1
+module
+
+public import SATTaggedOffer
+public import SATTaggedCertified0
+public import SATTaggedCertified1
+@[expose] public section
 namespace Response.SATSign.Tagged.Packing.Book
 set_option maxHeartbeats 55000000
 set_option maxRecDepth 50000

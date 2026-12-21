@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedEventCovariance
-import TrueFourCycleEffectiveProbeDisjoint
+module
+
+public import TrueFourCycleEffectiveSignedEventCovariance
+public import TrueFourCycleEffectiveProbeDisjoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

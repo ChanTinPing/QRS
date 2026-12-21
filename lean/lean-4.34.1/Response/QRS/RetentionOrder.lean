@@ -1,4 +1,7 @@
-import Response.QRS.MomentFinite
+module
+
+public import Response.QRS.MomentFinite
+@[expose] public section
 
 /-!
 # The order of a completion report determines selection

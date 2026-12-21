@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: actual, physical-roster acceptance envelope.
-import TrueFourCycleNormalizedGate
+public import TrueFourCycleNormalizedGate
+@[expose] public section
 
 /-! The true disable-one shift is bounded by acceptance of the same
 physical face, and those acceptance probabilities total at most one

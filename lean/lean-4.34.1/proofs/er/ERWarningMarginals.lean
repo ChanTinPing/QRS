@@ -1,4 +1,7 @@
-import ERWarningSocket
+module
+
+public import ERWarningSocket
+@[expose] public section
 
 /-! The two bare half-edges at a sampled socket have iid histories.
 Blank-letter bounds hold also for histories with zero mass. -/

@@ -1,5 +1,8 @@
-import Response.Zigzag.Bill
-import Response.Zigzag.Finite
+module
+
+public import Response.Zigzag.Bill
+public import Response.Zigzag.Finite
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

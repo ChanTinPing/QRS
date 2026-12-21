@@ -1,6 +1,9 @@
-import ERFreshRank
-import ERAdditionFees
-import ERPriceSteps
+module
+
+public import ERFreshRank
+public import ERAdditionFees
+public import ERPriceSteps
+@[expose] public section
 
 /-! For every depth the entire entropy gap has a single short-test
 witness on the enlarged public output. -/

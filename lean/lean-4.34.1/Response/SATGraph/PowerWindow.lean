@@ -1,5 +1,8 @@
-import Response.SATGraph.PowerOrder
-import Response.SATGraph.ChannelBound
+module
+
+public import Response.SATGraph.PowerOrder
+public import Response.SATGraph.ChannelBound
+@[expose] public section
 
 /-!
 # An ample power window

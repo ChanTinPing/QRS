@@ -1,4 +1,7 @@
-import BookJointSurvivalPaddedCalibration
+module
+
+public import BookJointSurvivalPaddedCalibration
+@[expose] public section
 
 /-! Replace the coarse-support prefix application by the feasible
 phase-calibrated induced-set application in the original-rank proof. -/

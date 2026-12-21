@@ -1,6 +1,9 @@
-import SATReverseVariablePanelReindex
-import SATEnergyRestoredVariablePortLayer
-import SATReverseActualVariableTilt
+module
+
+public import SATReverseVariablePanelReindex
+public import SATEnergyRestoredVariablePortLayer
+public import SATReverseActualVariableTilt
+@[expose] public section
 
 /-! Deterministic decoder at arbitrary positive-arm entry positions.
 Its random input is the *variable* cavity alone. The reverse clause

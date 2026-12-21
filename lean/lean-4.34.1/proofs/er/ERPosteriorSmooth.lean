@@ -1,4 +1,7 @@
-import ERPosteriorMass
+module
+
+public import ERPosteriorMass
+@[expose] public section
 
 /-! Continuity of unnormalized conditional entropy with a constant
 depending on pointwise support size rather than the history alphabet. -/

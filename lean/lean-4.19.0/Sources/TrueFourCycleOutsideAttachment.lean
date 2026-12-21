@@ -1,5 +1,8 @@
-import TrueFourCycleActualAnchorLink
-import BookJointSurvivalOutsideTypes
+module
+
+public import TrueFourCycleActualAnchorLink
+public import BookJointSurvivalOutsideTypes
+@[expose] public section
 
 /-! An actual invocation outside an ancestor-closed core cannot return
 to it: away from the marked exceptional incidences, the real parent

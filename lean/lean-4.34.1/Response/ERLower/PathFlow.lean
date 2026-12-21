@@ -1,5 +1,8 @@
-import Mathlib.Probability.ProbabilityMassFunction.Basic
-import Response.ER.ProbeLaw
+module
+
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Response.ER.ProbeLaw
+@[expose] public section
 
 /-! A nonbacktracking marked path is a counting object, not a
 probability transition with row mass one. Reversal is exact before

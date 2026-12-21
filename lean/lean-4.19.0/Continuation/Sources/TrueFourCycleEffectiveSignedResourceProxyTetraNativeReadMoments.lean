@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeReadMass
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeReadMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw

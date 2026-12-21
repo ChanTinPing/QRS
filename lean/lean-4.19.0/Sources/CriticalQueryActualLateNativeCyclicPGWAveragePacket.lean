@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWPacketConditional
-import CriticalQueryActualLateNativeCyclicPGWPhysical
-import CriticalQueryReferenceKernelAssembly
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPacketConditional
+public import CriticalQueryActualLateNativeCyclicPGWPhysical
+public import CriticalQueryReferenceKernelAssembly
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

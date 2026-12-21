@@ -1,5 +1,8 @@
-import Response.Regular.ResidualIsolated
-import Response.Regular.TwinKeep
+module
+
+public import Response.Regular.ResidualIsolated
+public import Response.Regular.TwinKeep
+@[expose] public section
 
 open Finset Real Filter Topology
 open Response.Regular.Residual

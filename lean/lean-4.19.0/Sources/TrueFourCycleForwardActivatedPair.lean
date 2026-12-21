@@ -1,4 +1,7 @@
-import TrueFourCycleActualForwardAssay
+module
+
+public import TrueFourCycleActualForwardAssay
+@[expose] public section
 
 /-! Both unedited resource survival checks follow for the *chosen*
 physical predecessor edge, not only for some edge supplied by a

@@ -1,4 +1,7 @@
-import TerminalDegreeFixedEarlyFoci
+module
+
+public import TerminalDegreeFixedEarlyFoci
+@[expose] public section
 
 /-! The fixed late first-extra window uses only two earlier focussed
 rows and the diagnosed marks that are already among earlier labels.

@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortGridPower
-import TerminalDegreeLateEnergyPortableMovingRows
-import TrueFourCycleIndependentOffSameCutStoppedGate
+module
+
+public import TrueFourCycleIndependentOffShortGridPower
+public import TerminalDegreeLateEnergyPortableMovingRows
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalDegreeAdaptive JSP960.RemovalTerminalLaw

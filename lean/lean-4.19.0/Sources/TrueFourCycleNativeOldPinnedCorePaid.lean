@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCleanAssayNoDup
-import TrueFourCyclePinnedSectionsNoRead
-import TrueFourCycleMixedPhysicalMass
+module
+
+public import TrueFourCycleNativeCleanAssayNoDup
+public import TrueFourCyclePinnedSectionsNoRead
+public import TrueFourCycleMixedPhysicalMass
+@[expose] public section
 
 /-! Price a whole fixed section of old positive paired assays on
 the actual mixed bank. The chronology, rather than a hypothetical

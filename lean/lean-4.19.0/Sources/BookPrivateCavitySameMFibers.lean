@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMOverlap
+module
+
+public import BookPrivateCavitySameMOverlap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.CodegreeMomentAssembly

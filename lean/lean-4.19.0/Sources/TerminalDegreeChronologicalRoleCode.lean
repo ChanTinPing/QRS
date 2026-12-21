@@ -1,5 +1,8 @@
-import TerminalDegreeCanonicalRoleCode
-import TerminalDegreeCausalTriples
+module
+
+public import TerminalDegreeCanonicalRoleCode
+public import TerminalDegreeCausalTriples
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

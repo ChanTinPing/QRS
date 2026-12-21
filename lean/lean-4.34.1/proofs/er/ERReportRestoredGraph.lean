@@ -1,4 +1,7 @@
-import ERReportMarked
+module
+
+public import ERReportMarked
+@[expose] public section
 
 /-! Removing the actual star from the restored parent gives the exact
 old graph and location tuple of the same physical attachment, not a

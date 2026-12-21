@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTetraGreedyRoles
-import TrueFourCycleNativeTetraOriginalToEffective
-import TrueFourCycleNativeTetraFullDisabledExterior
+module
+
+public import TrueFourCycleNativeTetraGreedyRoles
+public import TrueFourCycleNativeTetraOriginalToEffective
+public import TrueFourCycleNativeTetraFullDisabledExterior
+@[expose] public section
 
 /-! The tetra role order is pinned by the three labelled base
 edges, irrespective of the accepted prefix or the outside label.

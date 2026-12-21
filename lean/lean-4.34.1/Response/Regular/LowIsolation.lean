@@ -1,4 +1,7 @@
-import Response.Regular.LowRobust
+module
+
+public import Response.Regular.LowRobust
+@[expose] public section
 
 open Real Finset Filter Topology Response.ER Response.ER.Profile
 noncomputable section

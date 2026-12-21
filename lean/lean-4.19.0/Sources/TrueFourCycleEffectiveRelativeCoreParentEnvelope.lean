@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreKeptParent
+module
+
+public import TrueFourCycleEffectiveRelativeCoreKeptParent
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set JSP960.BookPrivateCavity

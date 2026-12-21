@@ -1,4 +1,7 @@
-import TrueFourCycleTriangleFreeTrace
+module
+
+public import TrueFourCycleTriangleFreeTrace
+@[expose] public section
 
 /-! Recenter the actual graph using only its relative edge density,
 maximum degree, and empirical square degree spread. Triangles

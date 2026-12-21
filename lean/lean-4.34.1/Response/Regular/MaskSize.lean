@@ -1,5 +1,8 @@
-import Response.Regular.CentreBounds
-import Response.Regular.Preimage
+module
+
+public import Response.Regular.CentreBounds
+public import Response.Regular.Preimage
+@[expose] public section
 
 open Real
 noncomputable section

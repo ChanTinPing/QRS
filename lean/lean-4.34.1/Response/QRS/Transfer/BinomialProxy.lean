@@ -1,10 +1,13 @@
-import Response.QRS.Transfer.PaidTree
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.QRS.Transfer.PaidTree
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 open scoped NNReal Classical
 open Finset Polynomial

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticCombinedForest
-import BookPrivateCavitySameMStaticForestPinEvent
+module
+
+public import BookPrivateCavitySameMStaticCombinedForest
+public import BookPrivateCavitySameMStaticForestPinEvent
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

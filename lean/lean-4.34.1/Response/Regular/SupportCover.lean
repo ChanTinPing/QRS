@@ -1,5 +1,8 @@
-import Response.Regular.SupportData
-import Response.Regular.WitnessSum
+module
+
+public import Response.Regular.SupportData
+public import Response.Regular.WitnessSum
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

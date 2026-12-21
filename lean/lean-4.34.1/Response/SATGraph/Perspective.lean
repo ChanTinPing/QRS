@@ -1,4 +1,7 @@
-import Response.SATGraph.Packet
+module
+
+public import Response.SATGraph.Packet
+@[expose] public section
 
 /-!
 # A bounded test of the missing letter, without a posterior denominator

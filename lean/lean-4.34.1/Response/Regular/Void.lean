@@ -1,4 +1,7 @@
-import Response.Regular.PinTail
+module
+
+public import Response.Regular.PinTail
+@[expose] public section
 
 open Real
 noncomputable section

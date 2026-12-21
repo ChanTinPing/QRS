@@ -1,4 +1,7 @@
-import Response.Regular.PivotSandwich
+module
+
+public import Response.Regular.PivotSandwich
+@[expose] public section
 
 open Real Finset Filter Topology
 noncomputable section

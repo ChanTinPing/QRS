@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshSignedClockCut
-import TrueFourCycleIndependentOffFreshSignedTrunk
+module
+
+public import TrueFourCycleIndependentOffFreshSignedClockCut
+public import TrueFourCycleIndependentOffFreshSignedTrunk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

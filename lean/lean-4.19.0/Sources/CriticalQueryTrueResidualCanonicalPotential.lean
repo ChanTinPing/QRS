@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualParentPotential
-import CriticalQueryCanonicalScheduler
+module
+
+public import CriticalQueryTrueResidualParentPotential
+public import CriticalQueryCanonicalScheduler
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO Predictable

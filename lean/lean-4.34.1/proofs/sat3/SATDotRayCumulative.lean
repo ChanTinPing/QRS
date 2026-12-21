@@ -1,4 +1,7 @@
-import SATDotRayCutSum
+module
+
+public import SATDotRayCutSum
+@[expose] public section
 
 /-! The normalized positive maps move only to the right. The following
 summation-by-parts argument never takes a ratio of prices belonging to

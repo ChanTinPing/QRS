@@ -1,5 +1,8 @@
-import Response.SATGraph.Screens
-import Response.SATGraph.Recenter
+module
+
+public import Response.SATGraph.Screens
+public import Response.SATGraph.Recenter
+@[expose] public section
 
 /-!
 # The empirical message tables at a fixed public observation

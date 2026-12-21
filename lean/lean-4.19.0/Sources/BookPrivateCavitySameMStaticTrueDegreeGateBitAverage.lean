@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateBitMass
-import BookPrivateCavitySameMStaticTrueDegreeGateBernoulliMean
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateBitMass
+public import BookPrivateCavitySameMStaticTrueDegreeGateBernoulliMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

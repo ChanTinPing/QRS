@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualChordRateBox
-import CriticalQueryTrueResidualForestActualEditShapeWidth
+module
+
+public import CriticalQueryTrueResidualForestActualChordRateBox
+public import CriticalQueryTrueResidualForestActualEditShapeWidth
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 noncomputable section

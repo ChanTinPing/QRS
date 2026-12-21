@@ -1,4 +1,7 @@
-import Response.SAT.GSum
+module
+
+public import Response.SAT.GSum
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Disk.Geo
 open ER (Law)

@@ -1,5 +1,8 @@
-import SATEnergyActualSceneConsistency
-import SATEnergyWarnings
+module
+
+public import SATEnergyActualSceneConsistency
+public import SATEnergyWarnings
+@[expose] public section
 
 /-!
 # The hard assignment and the actual rooted residual clause

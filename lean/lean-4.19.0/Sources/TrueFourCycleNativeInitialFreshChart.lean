@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialFreshGeometry
+module
+
+public import TrueFourCycleNativeInitialFreshGeometry
+@[expose] public section
 
 /-! Fixed all-fresh effective chart, on its literal common keyed
 probability space. The two singleton rows of a named arrival share

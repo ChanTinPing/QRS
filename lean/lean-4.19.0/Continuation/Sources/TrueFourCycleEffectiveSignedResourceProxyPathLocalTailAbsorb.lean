@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedScale
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter JSP960.BookPrivateCavity

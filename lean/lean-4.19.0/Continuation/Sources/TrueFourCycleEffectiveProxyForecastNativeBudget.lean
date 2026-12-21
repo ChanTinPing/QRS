@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveProxyForecastNativeRows
+module
+
+public import TrueFourCycleEffectiveProxyForecastNativeRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Set Finset Filter

@@ -1,7 +1,10 @@
-import Covariance
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import GaussianMeasure
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+module
+
+public import Covariance
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import GaussianMeasure
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory GaussianMeasure Real
 open scoped NNReal ENNReal

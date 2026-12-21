@@ -1,7 +1,10 @@
-import Response.Regular.ColouredLoss
-import Response.Regular.ForestLower
-import Response.Regular.IsolationLoss
-import Response.Regular.TwinSecond
+module
+
+public import Response.Regular.ColouredLoss
+public import Response.Regular.ForestLower
+public import Response.Regular.IsolationLoss
+public import Response.Regular.TwinSecond
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile Response.ER.Warning
 open Response.Regular.Residual Response.Regular.Coloured

@@ -1,5 +1,8 @@
-import ZigzagTransCylinder
-import ZigzagPosMomScore
+module
+
+public import ZigzagTransCylinder
+public import ZigzagPosMomScore
+@[expose] public section
 
 /-! The single placement exponential moment, parametrized by an
 arbitrary host block and the full residual intersection. -/

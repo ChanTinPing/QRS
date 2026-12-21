@@ -1,4 +1,7 @@
-import ERBandScale
+module
+
+public import ERBandScale
+@[expose] public section
 
 /-! The relative error of the remaining hole counts is uniformly small. -/
 noncomputable section

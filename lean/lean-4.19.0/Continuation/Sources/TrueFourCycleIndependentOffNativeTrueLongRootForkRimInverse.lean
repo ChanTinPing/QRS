@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRectangle
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRectangle
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

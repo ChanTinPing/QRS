@@ -1,6 +1,9 @@
-import SATEnergyActualMeasuredClock
-import SATEnergyActualMirrorRequest
-import SATEnergyMeasuredTieBudget
+module
+
+public import SATEnergyActualMeasuredClock
+public import SATEnergyActualMirrorRequest
+public import SATEnergyMeasuredTieBudget
+@[expose] public section
 
 /-!
 # The actual clock process has the measured soft-tie bound

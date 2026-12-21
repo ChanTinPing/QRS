@@ -1,9 +1,12 @@
-import MetastateClusters
-import MetastateReversal
-import MetastateMass
-import MetastateCov
-import MetastateTilt
-import MetastateTail
+module
+
+public import MetastateClusters
+public import MetastateReversal
+public import MetastateMass
+public import MetastateCov
+public import MetastateTilt
+public import MetastateTail
+@[expose] public section
 
 /-!
 # The conditional law of actual Gibbs limits

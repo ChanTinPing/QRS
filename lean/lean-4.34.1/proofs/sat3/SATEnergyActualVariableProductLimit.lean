@@ -1,5 +1,8 @@
-import SATEnergyActualStreamOnwardLimit
-import SATEnergyConditionedPerturbedLimit
+module
+
+public import SATEnergyActualStreamOnwardLimit
+public import SATEnergyConditionedPerturbedLimit
+@[expose] public section
 
 /-! One actual variable centre in a fixed-radius induction. If opposite
 continuations converge on the genuine incoming edge law, a product

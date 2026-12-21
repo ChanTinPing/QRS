@@ -1,7 +1,10 @@
-import ZigzagCrossMassWindow
-import ZigzagLowRelativeSparse
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import ZigzagCrossMassWindow
+public import ZigzagLowRelativeSparse
+public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 /-! A switching comparison for local statistics on two different
 residues. The tilt need only be controlled on permutations that move

@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickAbsoluteCompensator
+module
+
+public import TrueFourCycleSameMOrdinaryThickAbsoluteCompensator
+@[expose] public section
 
 /-! Source only. Two orientations of the original stopped window use
 the same absolute signed compensator and the same Taylor and bracket estimates. -/

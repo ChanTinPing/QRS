@@ -1,4 +1,7 @@
-import SATEnergyTrueWindowMarkStep
+module
+
+public import SATEnergyTrueWindowMarkStep
+@[expose] public section
 
 /-! In the actual two-arm sample, every leave-one-out slot writes the
 same parent report. Therefore an arbitrary root weight can be factored

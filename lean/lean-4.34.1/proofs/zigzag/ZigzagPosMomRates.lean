@@ -1,4 +1,7 @@
-import ZigzagPosMomRow
+module
+
+public import ZigzagPosMomRow
+@[expose] public section
 
 /-! The charges from a forced short list of slots and from one
 small-occupancy permutation sum both tend to zero. -/

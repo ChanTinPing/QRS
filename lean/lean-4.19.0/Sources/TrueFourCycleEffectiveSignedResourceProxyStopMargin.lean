@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyAbsorb
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyAbsorb
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

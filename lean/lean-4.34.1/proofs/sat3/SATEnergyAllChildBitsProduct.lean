@@ -1,6 +1,9 @@
-import SATEnergyAssembledWindowMeasure
-import SATEnergyActualMarkedEdgeRoot
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import SATEnergyAssembledWindowMeasure
+public import SATEnergyActualMarkedEdgeRoot
+public import Mathlib.Probability.ConditionalProbability
+@[expose] public section
 
 /-! Given the full bare child environments, local legality is a test of
 the vector of warning bits only. Once the **entire** vector is disclosed,

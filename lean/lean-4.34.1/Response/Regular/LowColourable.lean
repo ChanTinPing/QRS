@@ -1,5 +1,8 @@
-import Response.Regular.LowRate
-import Response.Regular.LowRatio
+module
+
+public import Response.Regular.LowRate
+public import Response.Regular.LowRatio
+@[expose] public section
 
 open Real Finset Filter Topology Equiv
 open scoped Classical

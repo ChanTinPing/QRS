@@ -1,4 +1,7 @@
-import SATMidGaps
+module
+
+public import SATMidGaps
+@[expose] public section
 
 /-! Taylor sampling on a common probability space for every input and output coordinate. -/
 

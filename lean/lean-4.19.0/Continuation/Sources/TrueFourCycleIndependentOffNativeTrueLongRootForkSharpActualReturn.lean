@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpPhysicalRows
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpPhysicalRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

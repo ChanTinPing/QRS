@@ -1,4 +1,7 @@
-import BookPrivateCavityPhysicalBookAsymptotic
+module
+
+public import BookPrivateCavityPhysicalBookAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics

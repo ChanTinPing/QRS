@@ -1,5 +1,8 @@
-import BookJointSurvivalWeightedClock
-import Mathlib.MeasureTheory.Group.Arithmetic
+module
+
+public import BookJointSurvivalWeightedClock
+public import Mathlib.MeasureTheory.Group.Arithmetic
+@[expose] public section
 
 /-!
 Integrating pinned core values only after a pointwise first-read

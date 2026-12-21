@@ -1,4 +1,7 @@
-import CriticalQueryReducedAncestryOrdinal
+module
+
+public import CriticalQueryReducedAncestryOrdinal
+@[expose] public section
 
 /-! Every vertex retained by a reduced stencil has exactly one source:
 an actual restart, a long mixed connector, or its literal short

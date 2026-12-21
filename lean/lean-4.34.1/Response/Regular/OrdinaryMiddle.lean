@@ -1,5 +1,8 @@
-import Response.Regular.MiddleTypes
-import Response.Regular.PolynomialPayment
+module
+
+public import Response.Regular.MiddleTypes
+public import Response.Regular.PolynomialPayment
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

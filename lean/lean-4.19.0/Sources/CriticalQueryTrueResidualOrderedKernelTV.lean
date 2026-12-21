@@ -1,6 +1,9 @@
-import CriticalQueryActualLateOrderedHoleSplice
-import CriticalQueryReferenceKernelAssembly
-import CriticalQueryReferenceVetoPrefixTV
+module
+
+public import CriticalQueryActualLateOrderedHoleSplice
+public import CriticalQueryReferenceKernelAssembly
+public import CriticalQueryReferenceVetoPrefixTV
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference
 noncomputable section

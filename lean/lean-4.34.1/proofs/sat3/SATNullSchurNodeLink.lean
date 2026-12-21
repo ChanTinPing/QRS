@@ -1,6 +1,9 @@
-import SATNullSchurChart
-import SATNullSchurTwoConvex
-import SATNullSchurThreeInterpolation
+module
+
+public import SATNullSchurChart
+public import SATNullSchurTwoConvex
+public import SATNullSchurThreeInterpolation
+@[expose] public section
 
 /-! Join the actual node prices to the two scalar Schur checks. -/
 

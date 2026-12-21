@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordGlueComponentTags
-import CriticalQueryTrueResidualForestChordCrossTags
+module
+
+public import CriticalQueryTrueResidualForestChordGlueComponentTags
+public import CriticalQueryTrueResidualForestChordCrossTags
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

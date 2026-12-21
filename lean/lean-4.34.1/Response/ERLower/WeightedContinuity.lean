@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.Topology.ContinuousMap.Compact
+@[expose] public section
 
 /-! True finite posterior responses are tested against continuous
 bounded functions while their acceptance mass is retained. Then a

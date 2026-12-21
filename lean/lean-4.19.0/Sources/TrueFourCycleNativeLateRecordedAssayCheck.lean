@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateCheckedDensity
+module
+
+public import TrueFourCycleNativeLateCheckedDensity
+@[expose] public section
 
 /-! Effective tests inside a checked old cell can be implemented
 by replaying the assay with an arbitrary default for missing

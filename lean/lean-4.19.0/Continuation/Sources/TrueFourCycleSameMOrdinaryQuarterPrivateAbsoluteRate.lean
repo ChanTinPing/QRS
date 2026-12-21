@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryQuarterPrivateAbsolute
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+module
+
+public import TrueFourCycleSameMOrdinaryQuarterPrivateAbsolute
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+@[expose] public section
 
 /-! Source only. The actual private quarter score differs in absolute value from the nominal raw adjacency score. -/
 namespace JSP960.TrueFourCycle

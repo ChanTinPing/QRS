@@ -1,4 +1,7 @@
-import TrueFourCycleHigherOffRankCenteredReadout
+module
+
+public import TrueFourCycleHigherOffRankCenteredReadout
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

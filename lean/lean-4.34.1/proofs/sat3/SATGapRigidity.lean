@@ -1,4 +1,7 @@
-import Response.SAT.Prior
+module
+
+public import Response.SAT.Prior
+@[expose] public section
 
 /-! The exact Gram gap separates calibrated channels with a nontrivial regular prior. -/
 

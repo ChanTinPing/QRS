@@ -1,5 +1,8 @@
-import Response.Regular.MomentScale
-import Response.Regular.CentreLaw
+module
+
+public import Response.Regular.MomentScale
+public import Response.Regular.CentreLaw
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

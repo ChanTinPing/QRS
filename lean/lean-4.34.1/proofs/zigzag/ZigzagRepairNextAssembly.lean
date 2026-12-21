@@ -1,4 +1,7 @@
-import ZigzagRepairNextSplit
+module
+
+public import ZigzagRepairNextSplit
+@[expose] public section
 
 /-! The sparse estimate is per ordered pair of matchings. The large
 contribution is conditional on the first matching and is allowed to be

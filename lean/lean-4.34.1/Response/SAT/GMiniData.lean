@@ -1,4 +1,7 @@
-import Response.SATModel.FeeCode
+module
+
+public import Response.SATModel.FeeCode
+@[expose] public section
 
 /-!
 The eleven-point arm uses precisely the geometric mesh of the scalar proof.

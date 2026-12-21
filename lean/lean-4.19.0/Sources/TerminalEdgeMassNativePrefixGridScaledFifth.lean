@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixGridFifth
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMassGridScaledFourth
+module
+
+public import TerminalEdgeMassNativePrefixGridFifth
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMassGridScaledFourth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

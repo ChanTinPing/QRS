@@ -1,6 +1,9 @@
-import ERReportOrbit
-import Response.SATGraph.Reserve
-import Response.SATGraph.MacroMean
+module
+
+public import ERReportOrbit
+public import Response.SATGraph.Reserve
+public import Response.SATGraph.MacroMean
+@[expose] public section
 /-! Exact stock arithmetic for an outward real star. An offset request
 charges both its fresh port and its reversed old mate, including when
 the two symbols coincide. A pinned vertex slot adds one hole and is not

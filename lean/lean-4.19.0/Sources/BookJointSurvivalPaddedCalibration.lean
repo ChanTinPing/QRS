@@ -1,4 +1,7 @@
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! Use the padded density only to parameterize the numerical ledger.
 The physical cavity is still calibrated at the exact accepted-cut

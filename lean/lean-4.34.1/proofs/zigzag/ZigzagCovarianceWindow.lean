@@ -1,5 +1,8 @@
-import ZigzagCovarianceBudget
-import ZigzagFairMarginal
+module
+
+public import ZigzagCovarianceBudget
+public import ZigzagFairMarginal
+@[expose] public section
 
 /-! Uniform reduction of the actual retained covariance to the fair
 edge-intensity square. -/

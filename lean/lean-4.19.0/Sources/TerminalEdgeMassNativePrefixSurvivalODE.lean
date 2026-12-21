@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixFaceCollapse
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import TerminalEdgeMassNativePrefixFaceCollapse
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

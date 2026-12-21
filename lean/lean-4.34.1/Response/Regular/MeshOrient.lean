@@ -1,5 +1,8 @@
-import Response.Regular.MeshModel
-import Response.Regular.SplitAction
+module
+
+public import Response.Regular.MeshModel
+public import Response.Regular.SplitAction
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot
 open scoped Matrix Classical

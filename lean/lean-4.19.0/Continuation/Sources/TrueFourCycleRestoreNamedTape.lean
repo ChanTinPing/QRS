@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreNativeTapeCoupling
-import TrueFourCycleEffectiveHeterogeneousMarginal
+module
+
+public import TrueFourCycleRestoreNativeTapeCoupling
+public import TrueFourCycleEffectiveHeterogeneousMarginal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

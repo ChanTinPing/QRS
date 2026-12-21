@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedMixedAssayPosition
+module
+
+public import TrueFourCycleStoppedMixedAssayPosition
+@[expose] public section
 
 /-! Native off-core evidence inside the stopped mixed sweep. The
 retained birth still gets the exact source-job clock and authenticated

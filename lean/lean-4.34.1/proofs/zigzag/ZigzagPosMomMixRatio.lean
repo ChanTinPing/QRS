@@ -1,4 +1,7 @@
-import ZigzagPosMomMix
+module
+
+public import ZigzagPosMomMix
+@[expose] public section
 
 /-! Normalize the gated pair by the common benchmark. -/
 open Finset Real Filter

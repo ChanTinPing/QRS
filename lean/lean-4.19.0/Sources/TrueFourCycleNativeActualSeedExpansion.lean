@@ -1,5 +1,8 @@
-import TrueFourCycleNativeReplayEnlargedSeed
-import TrueFourCycleNativeRetainedCoreClosure
+module
+
+public import TrueFourCycleNativeReplayEnlargedSeed
+public import TrueFourCycleNativeRetainedCoreClosure
+@[expose] public section
 
 /-! The original clean prefix can be charged after the entire
 retained marked ancestry is put into the seed. All old relevant

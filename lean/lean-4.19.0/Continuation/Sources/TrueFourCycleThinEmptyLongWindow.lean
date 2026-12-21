@@ -1,6 +1,9 @@
-import TrueFourCycleThinOriginalBankScore
-import TrueFourCycleLongInjectiveFullZeroEmptyCells
-import TrueFourCycleIndependentOffNativeTrueLongRootForkAnnealed
+module
+
+public import TrueFourCycleThinOriginalBankScore
+public import TrueFourCycleLongInjectiveFullZeroEmptyCells
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkAnnealed
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedEffective
+module
+
+public import TrueFourCycleNativeRoutedEffective
+@[expose] public section
 
 /-! The explicit entry routing agrees with the previous scoped
 effective evaluator on every induced preplant, at all finite

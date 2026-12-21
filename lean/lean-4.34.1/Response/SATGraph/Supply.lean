@@ -1,7 +1,10 @@
-import Response.SATGraph.Pairing
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Sum
+module
+
+public import Response.SATGraph.Pairing
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Sum
+@[expose] public section
 
 /-!
 # Typed attachment counts

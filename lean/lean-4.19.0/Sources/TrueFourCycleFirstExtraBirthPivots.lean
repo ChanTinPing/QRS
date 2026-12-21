@@ -1,5 +1,8 @@
-import TrueFourCycleActualFirstExtraGeometry
-import BookJointSurvivalPositivePath
+module
+
+public import TrueFourCycleActualFirstExtraGeometry
+public import BookJointSurvivalPositivePath
+@[expose] public section
 
 /-! Every pivot of a chronological prefix ending at its *first* extra
 is an ordinary parent.  This supplies the missing hypothesis of the

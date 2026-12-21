@@ -1,5 +1,8 @@
-import ERMixTie
-import ERMixStarCal
+module
+
+public import ERMixTie
+public import ERMixStarCal
+@[expose] public section
 
 /-! Uniform self bound with no fixed charge for an almost
 revealed colour. The small error remains proportional to its deficit. -/

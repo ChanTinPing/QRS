@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFrozenStages
+module
+
+public import TrueFourCycleNativeFrozenStages
+@[expose] public section
 
 /-! A genuine capped job clock has values at all roster types, even if
 that job never reached the type in its eager trace. Use the total bank

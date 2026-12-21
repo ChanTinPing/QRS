@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

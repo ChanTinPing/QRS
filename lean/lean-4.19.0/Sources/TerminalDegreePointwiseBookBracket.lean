@@ -1,5 +1,8 @@
-import TerminalDegreeTieRobustProxy
-import TerminalDegreePrivateKernelTransfer
+module
+
+public import TerminalDegreeTieRobustProxy
+public import TerminalDegreePrivateKernelTransfer
+@[expose] public section
 
 /-! Whole truthful sampled-seed and censored report counts are bracketed
 pathwise, with their own exact histories. The inequality is on the very

@@ -1,4 +1,7 @@
-import BookJointSurvivalCompleteRoster
+module
+
+public import BookJointSurvivalCompleteRoster
+@[expose] public section
 
 /-! Physical accepted-state invariants from the complete graph; all
 size and labeling fields in the base graph interface are automatic. -/

@@ -1,5 +1,8 @@
-import ERBandDepth
-import ERBandGuard
+module
+
+public import ERBandDepth
+public import ERBandGuard
+@[expose] public section
 
 /-! Only the per-row comparison remains in the entropy criterion.
 The degree tape, threshold, band, pin distribution and range of

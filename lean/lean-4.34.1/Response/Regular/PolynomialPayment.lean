@@ -1,4 +1,7 @@
-import Response.Regular.OrdinaryWindow
+module
+
+public import Response.Regular.OrdinaryWindow
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

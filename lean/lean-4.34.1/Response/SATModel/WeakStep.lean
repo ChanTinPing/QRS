@@ -1,4 +1,7 @@
-import Response.SATModel.Direction
+module
+
+public import Response.SATModel.Direction
+@[expose] public section
 
 /-!
 # From directional tests to tangents on a segment

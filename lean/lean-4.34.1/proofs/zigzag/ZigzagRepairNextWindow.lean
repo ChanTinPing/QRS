@@ -1,4 +1,7 @@
-import ZigzagRepairNextScore
+module
+
+public import ZigzagRepairNextScore
+@[expose] public section
 
 /-! Explicit witness parameters in the actual peak window. -/
 open Finset Real

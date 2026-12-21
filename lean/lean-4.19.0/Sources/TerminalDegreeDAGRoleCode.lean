@@ -1,5 +1,8 @@
-import TerminalDegreeActualForkTriples
-import TerminalDegreeOrderedRootChronology
+module
+
+public import TerminalDegreeActualForkTriples
+public import TerminalDegreeOrderedRootChronology
+@[expose] public section
 
 /-! Positive chart for the joined first-extra fork. This retains parent
 labels, not just the word of face sets, so the nonparent extra can be

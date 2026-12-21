@@ -1,4 +1,7 @@
-import ZigzagRepairNextLongCost
+module
+
+public import ZigzagRepairNextLongCost
+@[expose] public section
 
 /-! The two trial masks exhaust all surviving pairs and the first
 mask meets both sparse hypotheses. -/

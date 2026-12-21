@@ -1,5 +1,8 @@
-import Response.Regular.JointFactor
-import Response.Regular.Coupling
+module
+
+public import Response.Regular.JointFactor
+public import Response.Regular.Coupling
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

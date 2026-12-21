@@ -1,5 +1,8 @@
-import CriticalQueryTrueJointChronology
-import CriticalQueryJointActualError
+module
+
+public import CriticalQueryTrueJointChronology
+public import CriticalQueryJointActualError
+@[expose] public section
 
 /-! The old-repeat square and the active linear clipping are functions
 of the actual chronological scheduler. Their definitions do not choose

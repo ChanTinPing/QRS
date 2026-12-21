@@ -1,4 +1,7 @@
-import Response.Cube.Merged
+module
+
+public import Response.Cube.Merged
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

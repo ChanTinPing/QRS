@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestGraphicFeasible
-import CriticalQueryTrueResidualForestRankTwoFromColor
+module
+
+public import CriticalQueryTrueResidualForestGraphicFeasible
+public import CriticalQueryTrueResidualForestRankTwoFromColor
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

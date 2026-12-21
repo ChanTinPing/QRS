@@ -1,4 +1,7 @@
-import SATEnergyMeasuredPoisson
+module
+
+public import SATEnergyMeasuredPoisson
+@[expose] public section
 
 /-! The squared stationary leaf influence is a true two-replica variance
 quantity. This scalar product-law identity is the base of the Efron--Stein

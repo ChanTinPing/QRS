@@ -1,4 +1,7 @@
-import Response.Zigzag.Monotone
+module
+
+public import Response.Zigzag.Monotone
+@[expose] public section
 open Real Filter Finset
 open scoped Topology Classical
 noncomputable section

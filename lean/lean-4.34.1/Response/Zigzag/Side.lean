@@ -1,4 +1,7 @@
-import Response.Zigzag.Coef
+module
+
+public import Response.Zigzag.Coef
+@[expose] public section
 open Real Finset Filter
 open scoped Classical Topology
 noncomputable section

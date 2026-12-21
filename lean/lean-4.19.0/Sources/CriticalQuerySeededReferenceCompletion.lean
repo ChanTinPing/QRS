@@ -1,4 +1,7 @@
-import CriticalQuerySeededReferenceDiscovery
+module
+
+public import CriticalQuerySeededReferenceDiscovery
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

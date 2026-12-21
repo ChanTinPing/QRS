@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualSimpleRoster
+module
+
+public import TrueFourCycleIndependentOffFreshActualSimpleRoster
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

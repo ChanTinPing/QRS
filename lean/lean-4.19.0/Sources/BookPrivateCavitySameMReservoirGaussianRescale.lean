@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirFarAngles
+module
+
+public import BookPrivateCavitySameMReservoirFarAngles
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators Topology Interval

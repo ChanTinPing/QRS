@@ -1,6 +1,9 @@
-import SATDotRayPackBase
-import SATDotNorthMinusPack
-import NorthBytes
+module
+
+public import SATDotRayPackBase
+public import SATDotNorthMinusPack
+public import NorthBytes
+@[expose] public section
 
 /-! True conditional rows can be certified in disjoint, independently
 replayable blocks. No native_decide or cryptographic digest is required. -/

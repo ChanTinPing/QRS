@@ -1,4 +1,7 @@
-import SATDotNumericPoly
+module
+
+public import SATDotNumericPoly
+@[expose] public section
 
 /-! Exact rational accounting for a mixed report rectangle. Positive
 mass prices take a chord, while negative prices take their tangent.

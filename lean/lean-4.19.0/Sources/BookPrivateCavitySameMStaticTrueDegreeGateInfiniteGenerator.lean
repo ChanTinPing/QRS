@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateFiniteGenerator
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateFiniteGenerator
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set Filter MeasureTheory

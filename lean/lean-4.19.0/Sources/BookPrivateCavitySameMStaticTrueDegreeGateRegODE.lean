@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSourceBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSourceBounds
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter

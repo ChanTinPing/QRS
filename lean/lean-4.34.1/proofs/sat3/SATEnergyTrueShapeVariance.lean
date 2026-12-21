@@ -1,5 +1,8 @@
-import SATEnergyPhysicalShapeConditional
-import SATEnergyLabelledEfronStein
+module
+
+public import SATEnergyPhysicalShapeConditional
+public import SATEnergyLabelledEfronStein
+@[expose] public section
 
 /-! Discrete conditional variance along the genuine bare shape
 filtration decomposes into the normalizations from the exact physical

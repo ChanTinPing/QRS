@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFiniteOwnedPartition
+module
+
+public import TrueFourCycleNativeFiniteOwnedPartition
+@[expose] public section
 
 /-! The genuine finite partition may be integrated on the original
 two iid physical arrays. Every ownership cell is exactly the old

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCrossOldWeight
-import TrueFourCycleNativeMeasuredOrderPayment
+module
+
+public import TrueFourCycleNativeCrossOldWeight
+public import TrueFourCycleNativeMeasuredOrderPayment
+@[expose] public section
 
 /-! Exact integrated price of the joint clock chamber, regardless
 of which old or fresh private row paid each weight. -/

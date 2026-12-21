@@ -1,4 +1,7 @@
-import Response.SAT.Real
+module
+
+public import Response.SAT.Real
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.SAT.Disk

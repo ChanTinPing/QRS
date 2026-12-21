@@ -1,4 +1,7 @@
-import Response.Cube.Seeds
+module
+
+public import Response.Cube.Seeds
+@[expose] public section
 
 noncomputable section
 open Finset

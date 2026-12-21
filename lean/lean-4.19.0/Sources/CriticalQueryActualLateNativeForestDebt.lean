@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeForestSplice
-import CriticalQueryActualLateNativeMixtureKernels
+module
+
+public import CriticalQueryActualLateNativeForestSplice
+public import CriticalQueryActualLateNativeMixtureKernels
+@[expose] public section
 
 /-! Literal average passed to the production stopped-hole debt.
 The two forest kernels are indexed by the actual leftover quota and the

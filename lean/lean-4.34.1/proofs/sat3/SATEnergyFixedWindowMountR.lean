@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowArmsR
-import SATEnergyFixedWindowAverageR
+module
+
+public import SATEnergyFixedWindowArmsR
+public import SATEnergyFixedWindowAverageR
+@[expose] public section
 
 /-! Recover the actual fee by Palm re-rooting, testing on the same stream
 both before and after the random insertion. -/

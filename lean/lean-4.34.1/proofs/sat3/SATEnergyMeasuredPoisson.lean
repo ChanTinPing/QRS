@@ -1,6 +1,9 @@
-import Response.SATModel.Clock
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import Response.SATModel.Clock
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Constructions.Pi
+@[expose] public section
 
 /-!
 # Genuine marked-slot decomposition of a Poisson child list

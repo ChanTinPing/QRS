@@ -1,5 +1,8 @@
-import SATEnergyOrdinarySeries
-import Response.SATModel.Orbit
+module
+
+public import SATEnergyOrdinarySeries
+public import Response.SATModel.Orbit
+@[expose] public section
 
 /-!
 # A finite partial moment budget gives the entire positive series tail

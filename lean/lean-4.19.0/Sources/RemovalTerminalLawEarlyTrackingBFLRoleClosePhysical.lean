@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFinalPhysical
-import BookPrivateCavityBFLSignedFamily
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFinalPhysical
+public import BookPrivateCavityBFLSignedFamily
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity Filter

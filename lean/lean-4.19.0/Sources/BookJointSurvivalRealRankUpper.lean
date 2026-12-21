@@ -1,4 +1,7 @@
-import BookJointSurvivalFiniteUpper
+module
+
+public import BookJointSurvivalFiniteUpper
+@[expose] public section
 
 /-! The stopped physical upper controls the original uniform triangle
 deletion law on its actual accepted history. The enabled catalogue is

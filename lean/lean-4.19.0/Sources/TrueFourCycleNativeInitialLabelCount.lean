@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialWordCount
-import TrueFourCyclePreplantedDiagnosticSpread
+module
+
+public import TrueFourCycleNativeInitialWordCount
+public import TrueFourCyclePreplantedDiagnosticSpread
+@[expose] public section
 
 /-! Only interior `L−1` labels of a fixed anchored link are free.
 An immediate first-additional defect has two already named

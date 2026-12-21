@@ -1,5 +1,8 @@
-import ERReportPinnedPhysical
-import ERReportPaidPair
+module
+
+public import ERReportPinnedPhysical
+public import ERReportPaidPair
+@[expose] public section
 
 /-! Swap the hidden-first sampling of actual pins for the observation
 marginal and its own posterior, with no support condition. -/

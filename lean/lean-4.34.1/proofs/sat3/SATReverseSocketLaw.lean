@@ -1,5 +1,8 @@
-import SATReverseCoupling
-import Mathlib.Data.Fintype.Basic
+module
+
+public import SATReverseCoupling
+public import Mathlib.Data.Fintype.Basic
+@[expose] public section
 
 open scoped BigOperators
 

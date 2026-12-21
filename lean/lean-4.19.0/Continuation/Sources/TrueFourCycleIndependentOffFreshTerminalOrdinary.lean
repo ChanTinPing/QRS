@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRegularReal
-import BookPrivateCavitySameMStaticTrueDegreeGateSharpClosedHit
-import TrueFourCycleIndependentOffFreshNativeSignedCoefficient
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRegularReal
+public import BookPrivateCavitySameMStaticTrueDegreeGateSharpClosedHit
+public import TrueFourCycleIndependentOffFreshNativeSignedCoefficient
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set JSP960.BookPrivateCavity

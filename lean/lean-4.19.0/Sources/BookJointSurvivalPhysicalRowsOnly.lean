@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalRareWheel
+module
+
+public import BookJointSurvivalCanonicalRareWheel
+@[expose] public section
 
 /-! Both rare guard add-ons may now be imposed without asking the
 genuine one-book proof to condition on either of them. -/

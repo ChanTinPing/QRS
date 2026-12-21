@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowClauseBridge
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SATEnergyFixedWindowClauseBridge
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /- StackSplit -/
 

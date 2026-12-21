@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCoreAcyclic
+module
+
+public import CriticalQueryActualLateNativeCoreAcyclic
+@[expose] public section
 
 /-! Every nonforest contains a shortest chordless cycle, in exactly
 the cyclic-embedding convention of the finite core catalogue. -/

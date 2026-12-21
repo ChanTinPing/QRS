@@ -1,6 +1,9 @@
-import Response.Zigzag.Excess
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Perm.Subgroup
+module
+
+public import Response.Zigzag.Excess
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.GroupTheory.Perm.Subgroup
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

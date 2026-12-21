@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirCircle
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+module
+
+public import BookPrivateCavitySameMReservoirCircle
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

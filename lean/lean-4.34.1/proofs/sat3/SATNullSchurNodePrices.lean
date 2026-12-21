@@ -1,5 +1,8 @@
-import SATNullSchurNodeData
-import SATNullSchurBasis
+module
+
+public import SATNullSchurNodeData
+public import SATNullSchurBasis
+@[expose] public section
 
 /-! Integrate the signed coefficients of the Schur-node dual rows on the
 actual selected prior. -/

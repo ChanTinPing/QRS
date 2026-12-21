@@ -1,4 +1,7 @@
-import Response.Regular.FixedRecord
+module
+
+public import Response.Regular.FixedRecord
+@[expose] public section
 
 open Finset
 open scoped Classical

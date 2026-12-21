@@ -1,8 +1,11 @@
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Sign symmetry of the subsequential values

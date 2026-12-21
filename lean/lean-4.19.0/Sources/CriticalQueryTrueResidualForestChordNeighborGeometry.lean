@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordCutGeometry
+module
+
+public import CriticalQueryTrueResidualForestChordCutGeometry
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

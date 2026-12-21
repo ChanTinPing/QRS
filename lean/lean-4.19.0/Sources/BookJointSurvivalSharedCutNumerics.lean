@@ -1,4 +1,7 @@
-import BookJointSurvivalIntegerWidth
+module
+
+public import BookJointSurvivalIntegerWidth
+@[expose] public section
 
 /-! All pure numerical hypotheses of the feasible upper at one
 concrete shared integer cut. The remaining inputs at this point are

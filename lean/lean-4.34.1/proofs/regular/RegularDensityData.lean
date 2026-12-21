@@ -1,4 +1,7 @@
-import RegularDensityLengthLaw
+module
+
+public import RegularDensityLengthLaw
+@[expose] public section
 
 /-! Reduction to the total masses and overlap comparison for histogram
 windows, including the cost of any extra restriction of the first window. -/

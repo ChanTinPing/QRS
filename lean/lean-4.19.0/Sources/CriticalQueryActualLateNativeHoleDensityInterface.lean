@@ -1,8 +1,11 @@
-import CriticalQueryActualLateNativeResidualCalibration
-import CriticalQueryActualLateNativeDegreeEnergyCarrier
-import CriticalQueryActualLateNativeHostSpectralGate
-import CriticalQueryTrueResidualActualNativeHoleSize
-import CriticalQueryTrueResidualForestNativeDensityRMS
+module
+
+public import CriticalQueryActualLateNativeResidualCalibration
+public import CriticalQueryActualLateNativeDegreeEnergyCarrier
+public import CriticalQueryActualLateNativeHostSpectralGate
+public import CriticalQueryTrueResidualActualNativeHoleSize
+public import CriticalQueryTrueResidualForestNativeDensityRMS
+@[expose] public section
 
 /-! Specialize the existing signed compression estimate to the physical
 terminal host. No new quasirandomness hypothesis on a stopped hole. -/

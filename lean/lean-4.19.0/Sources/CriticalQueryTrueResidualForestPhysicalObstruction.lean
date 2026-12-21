@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestFirstObstruction
+module
+
+public import CriticalQueryTrueResidualForestFirstObstruction
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

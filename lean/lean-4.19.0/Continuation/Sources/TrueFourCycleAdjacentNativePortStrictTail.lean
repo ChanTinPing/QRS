@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentNativePortTail
-import TrueFourCycleEffectiveSelectedLifetime
+public import TrueFourCycleAdjacentNativePortTail
+public import TrueFourCycleEffectiveSelectedLifetime
+@[expose] public section
 
 /-! The cutoff equality is null throughout the physical time interval;
 the only allowed fixed atom is at the sentinel, well outside it. -/

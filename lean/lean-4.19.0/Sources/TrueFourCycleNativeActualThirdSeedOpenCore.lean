@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualThirdSeedShortGate
+module
+
+public import TrueFourCycleNativeActualThirdSeedShortGate
+@[expose] public section
 
 /-! The physical third-seed contact either has a genuine open
 rim of length at least three or already has both tetrahedron gates.

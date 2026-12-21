@@ -1,6 +1,9 @@
-import SATEnergyPhysicalCharges
-import SATEnergyTwoCharges
-import SATEnergyFixedWindowNormalize
+module
+
+public import SATEnergyPhysicalCharges
+public import SATEnergyTwoCharges
+public import SATEnergyFixedWindowNormalize
+@[expose] public section
 
 /-! Translate the atomic cross-entropy series back to a signed physical
 integral without assuming integrability of the log likelihood. -/

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCubicRoot
-import CriticalQueryPhysicalUniformRank
+module
+
+public import CriticalQueryTrueResidualForestActualCubicRoot
+public import CriticalQueryPhysicalUniformRank
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

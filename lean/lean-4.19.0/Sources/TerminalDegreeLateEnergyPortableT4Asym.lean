@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableRisk
-import BookPrivateCavitySameMStaticPositiveT4Error
+module
+
+public import TerminalDegreeLateEnergyPortableRisk
+public import BookPrivateCavitySameMStaticPositiveT4Error
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival
 open IntegerCut OffPathEnvelope SpreadFromGuard

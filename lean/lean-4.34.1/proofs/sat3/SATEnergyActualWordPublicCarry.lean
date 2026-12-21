@@ -1,4 +1,7 @@
-import SATEnergyActualWordRecoverPublic
+module
+
+public import SATEnergyActualWordRecoverPublic
+@[expose] public section
 
 /-! Opposite direction of complete-word public calibration. Every visible
 outgoing symbol is a deterministic function of the one full genuine bare

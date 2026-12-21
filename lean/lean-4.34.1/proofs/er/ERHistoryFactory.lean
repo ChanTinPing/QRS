@@ -1,5 +1,8 @@
-import ERHistoryFixed
-import ERStockFactory
+module
+
+public import ERHistoryFixed
+public import ERStockFactory
+@[expose] public section
 
 /-! A concrete choice at every cutoff. The finitely many cutoffs for
 which a small fixed law is unavailable may use a dummy scalar. The

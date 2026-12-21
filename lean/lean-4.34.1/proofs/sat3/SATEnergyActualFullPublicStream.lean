@@ -1,4 +1,7 @@
-import SATEnergyNestedActualWordReads
+module
+
+public import SATEnergyNestedActualWordReads
+@[expose] public section
 
 /-! Equality of actual measures at every nested finite depth implies
 equality on the complete public edge stream. The compatibility

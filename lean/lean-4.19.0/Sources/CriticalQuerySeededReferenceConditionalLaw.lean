@@ -1,6 +1,9 @@
-import CriticalQuerySeededReferenceProduction
-import CriticalQuerySeededReferenceUnreadGlobal
-import CriticalQueryActualLateNativeReferenceTailFibre
+module
+
+public import CriticalQuerySeededReferenceProduction
+public import CriticalQuerySeededReferenceUnreadGlobal
+public import CriticalQueryActualLateNativeReferenceTailFibre
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization Reference
 open scoped Classical Topology

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRawSourcePhysicalEnvelope
+module
+
+public import TrueFourCycleNativeRawSourcePhysicalEnvelope
+@[expose] public section
 
 /-! Fixed power choices for the genuine equal/mixed forcing error.
 The difference is normalized at the actual accepted cut, and D is

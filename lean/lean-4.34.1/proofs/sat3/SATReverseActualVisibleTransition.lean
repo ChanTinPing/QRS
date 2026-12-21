@@ -1,4 +1,7 @@
-import SATReverseActualVariableTilt
+module
+
+public import SATReverseActualVariableTilt
+@[expose] public section
 
 /-! A visible comparison transition is normalized on every
 reachable bit. Zero weights may be completed by a fixed probability

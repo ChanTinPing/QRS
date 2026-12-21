@@ -1,5 +1,8 @@
-import TrueFourCycleGuardedCappedMixedSeries
-import TrueFourCycleThreeGateStoppedWitness
+module
+
+public import TrueFourCycleGuardedCappedMixedSeries
+public import TrueFourCycleThreeGateStoppedWitness
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import SATEnergyCappedRootProbe
-import SATEnergyRandomizedRootRepair
+module
+
+public import SATEnergyCappedRootProbe
+public import SATEnergyRandomizedRootRepair
+@[expose] public section
 
 /-! Bound ordinary finite factory repairs by one ideal finite-word capped
 repair read, after fixed radius and finite factory tables are frozen. This

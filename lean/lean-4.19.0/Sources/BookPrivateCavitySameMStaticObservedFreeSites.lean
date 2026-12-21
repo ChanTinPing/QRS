@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedHostRegime
+module
+
+public import BookPrivateCavitySameMStaticObservedHostRegime
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

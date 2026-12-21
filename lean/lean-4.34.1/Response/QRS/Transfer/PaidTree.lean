@@ -1,4 +1,7 @@
-import Response.QRS.Transfer.PaidPath
+module
+
+public import Response.QRS.Transfer.PaidPath
+@[expose] public section
 
 /-!
 # Re-compression on finite independent trees

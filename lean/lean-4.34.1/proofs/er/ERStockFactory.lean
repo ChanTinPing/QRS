@@ -1,6 +1,9 @@
-import ERStockPath
-import ERWarningExterior
-import ERMarkedSteps
+module
+
+public import ERStockPath
+public import ERWarningExterior
+public import ERMarkedSteps
+@[expose] public section
 
 /-! The only entropy input is the marked comparison for the actual
 compressed sampler. All laws and histories may depend on the cutoff. -/

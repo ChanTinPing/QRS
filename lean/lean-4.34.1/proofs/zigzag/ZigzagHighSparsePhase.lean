@@ -1,5 +1,8 @@
-import ZigzagHighSparsePlacement
-import Response.Zigzag.Minimum
+module
+
+public import ZigzagHighSparsePlacement
+public import Response.Zigzag.Minimum
+@[expose] public section
 
 /-! Choose the auxiliary collision and occupancy cutoffs from the
 actual high phase. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeNamedFreshCompetitors
-import TrueFourCycleNativeRetainedTaggedCones
+module
+
+public import TrueFourCycleNativeNamedFreshCompetitors
+public import TrueFourCycleNativeRetainedTaggedCones
+@[expose] public section
 
 /-! Compile one genuine keyed bank for all retained competitors
 and for both kinds of pins. Named core coordinates are literally

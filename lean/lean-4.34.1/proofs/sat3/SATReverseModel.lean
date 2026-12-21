@@ -1,4 +1,7 @@
-import SATReverseThreshold
+module
+
+public import SATReverseThreshold
+@[expose] public section
 
 /-! # The literal finite counting interpretation of the 3-SAT probability
 

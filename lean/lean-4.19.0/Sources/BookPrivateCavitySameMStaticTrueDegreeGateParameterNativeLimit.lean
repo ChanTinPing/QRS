@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJetLimit
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJetLimit
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Filter JSP960.BookPrivateCavity.SameM.DegreeEnergy

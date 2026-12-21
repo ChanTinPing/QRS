@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveOrdinaryStoppedMean
-import TrueFourCycleSameMOrdinaryNegativeDrift
+module
+
+public import TrueFourCycleLongInjectiveOrdinaryStoppedMean
+public import TrueFourCycleSameMOrdinaryNegativeDrift
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

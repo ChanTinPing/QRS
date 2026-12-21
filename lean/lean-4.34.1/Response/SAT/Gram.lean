@@ -1,5 +1,8 @@
-import Response.SAT.Bridge
-import Response.SAT.Compact
+module
+
+public import Response.SAT.Bridge
+public import Response.SAT.Compact
+@[expose] public section
 open MeasureTheory Real Filter
 noncomputable section
 namespace Response.SAT

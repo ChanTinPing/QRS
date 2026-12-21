@@ -1,4 +1,7 @@
-import TrueFourCyclePairedPriorCuts
+module
+
+public import TrueFourCyclePairedPriorCuts
+@[expose] public section
 
 /-! The ordinary part of a genuinely entered signed path uses distinct
 physical priorities, strictly decreasing across the alternating tapes.

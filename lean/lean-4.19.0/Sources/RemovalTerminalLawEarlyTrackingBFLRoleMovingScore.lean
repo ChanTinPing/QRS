@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleCatalogue
-import RemovalTerminalLawEarlyTrackingBFLRoleLadderScale
-import RemovalTerminalLawEarlyTrackingBFLRoleBase
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleCatalogue
+public import RemovalTerminalLawEarlyTrackingBFLRoleLadderScale
+public import RemovalTerminalLawEarlyTrackingBFLRoleBase
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

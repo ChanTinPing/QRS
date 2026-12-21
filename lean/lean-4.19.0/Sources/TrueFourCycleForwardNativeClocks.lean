@@ -1,7 +1,10 @@
-import TrueFourCycleForwardActivePriority
-import TrueFourCycleForwardChronologicalWord
-import TrueFourCycleForwardActualOmissionCover
-import BookJointSurvivalRawSupportBound
+module
+
+public import TrueFourCycleForwardActivePriority
+public import TrueFourCycleForwardChronologicalWord
+public import TrueFourCycleForwardActualOmissionCover
+public import BookJointSurvivalRawSupportBound
+@[expose] public section
 
 /-! Index the exact real accepting worlds by the complete offer pool.
 A common active occurrence has the false copy at both worlds. The

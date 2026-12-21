@@ -1,7 +1,10 @@
-import TerminalDegreeScannerTraceRank
-import TerminalDegreeInstrumentedScanner
-import TerminalDegreeCensoredTrace
-import BookSingleSurvivalRealRankBridge
+module
+
+public import TerminalDegreeScannerTraceRank
+public import TerminalDegreeInstrumentedScanner
+public import TerminalDegreeCensoredTrace
+public import BookSingleSurvivalRealRankBridge
+@[expose] public section
 
 /-! The completed actual single-edge degree trial returns the literal
 terminal adjacency bit of the same shared-priority removal process.

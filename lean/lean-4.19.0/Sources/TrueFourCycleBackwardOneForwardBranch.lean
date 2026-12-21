@@ -1,5 +1,8 @@
-import TrueFourCycleBackwardPathChronology
-import TrueFourCycleForwardDedupMerge
+module
+
+public import TrueFourCycleBackwardPathChronology
+public import TrueFourCycleForwardDedupMerge
+@[expose] public section
 
 /-! Reverse an actual backward witness and omit the pivotal endpoint.
 The resulting branch has certified contacts, true increasing common

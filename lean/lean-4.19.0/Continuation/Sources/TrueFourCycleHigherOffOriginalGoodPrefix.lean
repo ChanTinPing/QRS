@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffActualCellAnnealed
-import TrueFourCycleNativeTerminalCanonicalNoise
+module
+
+public import TrueFourCycleHigherOffActualCellAnnealed
+public import TrueFourCycleNativeTerminalCanonicalNoise
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

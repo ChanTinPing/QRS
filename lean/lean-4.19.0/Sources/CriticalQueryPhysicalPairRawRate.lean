@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairFixedCounts
+module
+
+public import CriticalQueryPhysicalPairFixedCounts
+@[expose] public section
 
 /-! This is the physical fixed-count raw surplus probability estimate.
 The rate uses the actual mean degree; the p_G term is D/(n-1), not the

@@ -1,5 +1,8 @@
-import Response.SAT.GAxis
-import Response.SAT.GTransport
+module
+
+public import Response.SAT.GAxis
+public import Response.SAT.GTransport
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

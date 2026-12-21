@@ -1,4 +1,7 @@
-import TrueFourCycleTrimFirstExtra
+module
+
+public import TrueFourCycleTrimFirstExtra
+@[expose] public section
 
 /-! The trimmed one-extra core retains the original physical seed
 colour of each ordinary exceptional-face contact. Later births from

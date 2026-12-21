@@ -1,4 +1,7 @@
-import BookJointSurvivalExtraMonotone
+module
+
+public import BookJointSurvivalExtraMonotone
+@[expose] public section
 
 /-! The first crossing of the extra-resource budget is an actual fresh
 invocation, or already holds at the root snapshot. All charges before the

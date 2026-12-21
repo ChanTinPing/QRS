@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualStoppedAveraging
-import CriticalQueryTrueResidualForestActualShapeEnergy0795
+module
+
+public import CriticalQueryTrueResidualForestActualStoppedAveraging
+public import CriticalQueryTrueResidualForestActualShapeEnergy0795
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization
 open scoped Classical

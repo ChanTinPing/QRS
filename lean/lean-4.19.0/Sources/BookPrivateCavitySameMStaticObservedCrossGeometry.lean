@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedCanonicalRow
+module
+
+public import BookPrivateCavitySameMStaticObservedCanonicalRow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

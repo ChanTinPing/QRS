@@ -1,5 +1,8 @@
-import ZigzagTagPairBound
-import ZigzagTagWeight
+module
+
+public import ZigzagTagPairBound
+public import ZigzagTagWeight
+@[expose] public section
 
 /-! Uniform comparison of retained private-tag probabilities under a
 signed field with their fair-graph pair probabilities. -/

@@ -1,4 +1,7 @@
-import Response.SATSign.GridCore
+module
+
+public import Response.SATSign.GridCore
+@[expose] public section
 
 namespace Response.SATSign
 

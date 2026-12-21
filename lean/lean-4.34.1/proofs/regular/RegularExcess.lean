@@ -1,4 +1,7 @@
-import RegularMaximal
+module
+
+public import RegularMaximal
+@[expose] public section
 
 /-! A union of cycles has at least as many edges as vertices.
 Two distinct cycles meeting at a vertex force a strict inequality,

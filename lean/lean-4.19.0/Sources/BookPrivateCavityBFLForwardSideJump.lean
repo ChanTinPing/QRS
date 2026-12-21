@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideGuardedMoment
-import BookPrivateCavityWheelTraceBridge
+module
+
+public import BookPrivateCavityBFLForwardSideGuardedMoment
+public import BookPrivateCavityWheelTraceBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

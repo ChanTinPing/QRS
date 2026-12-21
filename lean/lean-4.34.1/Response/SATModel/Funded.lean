@@ -1,5 +1,8 @@
-import Response.SATModel.RowsCost
-import Response.SATModel.RowsTest
+module
+
+public import Response.SATModel.RowsCost
+public import Response.SATModel.RowsTest
+@[expose] public section
 
 /-!
 # Real positivity from the integer row witness

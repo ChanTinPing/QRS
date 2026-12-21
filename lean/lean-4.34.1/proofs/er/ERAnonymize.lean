@@ -1,5 +1,8 @@
-import ERFreshShuffle
-import ERFullCharge
+module
+
+public import ERFreshShuffle
+public import ERFullCharge
+@[expose] public section
 
 /-! Average over the unprinted insertion position and all fresh
 degree data, then remove the buffered-prefix guard. -/

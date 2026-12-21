@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeUniformPaddedSigned
-import CriticalQueryActualLateNativeSubcriticalNominalRate
+module
+
+public import CriticalQueryActualLateNativeUniformPaddedSigned
+public import CriticalQueryActualLateNativeSubcriticalNominalRate
+@[expose] public section
 
 /-! Fixed nominal edge probability can be used uniformly at polynomially
 smaller sample sizes. This is not nominal-rate replacement at the

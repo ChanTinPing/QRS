@@ -1,5 +1,8 @@
-import ERReportPalmVariance
-import Response.ERLower.HeadMoments
+module
+
+public import ERReportPalmVariance
+public import Response.ERLower.HeadMoments
+@[expose] public section
 
 /-! Reassemble the same-symbol concentration into an L1 bound for the
 conditional frequency of an observed public tag/position. It applies

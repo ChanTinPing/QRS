@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativePortProductCentre
+module
+
+public import TrueFourCycleEffectiveRelativePortProductCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

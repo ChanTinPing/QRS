@@ -1,5 +1,8 @@
-import ZigzagForcedContactCount
-import ZigzagActualCubeGeometry
+module
+
+public import ZigzagForcedContactCount
+public import ZigzagActualCubeGeometry
+@[expose] public section
 
 /-! Retained two-point contacts touching the forced graph have negligible
 total covariance and negligible fair weight. -/

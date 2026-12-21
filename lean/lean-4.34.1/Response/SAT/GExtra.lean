@@ -1,4 +1,7 @@
-import Response.SAT.GLayer
+module
+
+public import Response.SAT.GLayer
+@[expose] public section
 open MeasureTheory Real
 open scoped ENNReal
 noncomputable section

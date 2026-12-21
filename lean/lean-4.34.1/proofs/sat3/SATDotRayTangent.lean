@@ -1,5 +1,8 @@
-import Response.SAT.Scores
-import SATDotRayBudget
+module
+
+public import Response.SAT.Scores
+public import SATDotRayBudget
+@[expose] public section
 open Finset MeasureTheory Real
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Tangent

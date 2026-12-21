@@ -1,5 +1,8 @@
-import ERResidualFrequency
-import ERReportLateOldBudget
+module
+
+public import ERResidualFrequency
+public import ERReportLateOldBudget
+@[expose] public section
 
 /-! Uniform public-frequency replacement along any diverging sequence
 of actual late rows. The public macro labels remain in the observation. -/

@@ -1,4 +1,7 @@
-import BookSingleSurvivalDefectPaths
+module
+
+public import BookSingleSurvivalDefectPaths
+@[expose] public section
 
 /-!
 # Instantiate the actual stopped ledger on the reduced marked book

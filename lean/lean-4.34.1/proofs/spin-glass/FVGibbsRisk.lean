@@ -1,4 +1,7 @@
-import FVGibbsReversal
+module
+
+public import FVGibbsReversal
+@[expose] public section
 
 /-!
 # Simultaneously good volumes for the distance-ordered fields

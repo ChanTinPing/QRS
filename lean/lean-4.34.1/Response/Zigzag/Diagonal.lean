@@ -1,5 +1,8 @@
-import Response.Zigzag.Median
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.Zigzag.Median
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

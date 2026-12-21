@@ -1,5 +1,8 @@
-import TrueFourCycleNativeMarkedSuffixAnneal
-import TrueFourCycleNativeDoubleFactorial
+module
+
+public import TrueFourCycleNativeMarkedSuffixAnneal
+public import TrueFourCycleNativeDoubleFactorial
+@[expose] public section
 
 /-! Close the two-index numerical sum once decoded charts have the
 physical spread and retained-clock cover. The pivot may be determined

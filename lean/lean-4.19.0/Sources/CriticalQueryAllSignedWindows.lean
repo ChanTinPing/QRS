@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalEarlyLaw
-import CriticalQueryObservedIntervalMGF
+module
+
+public import CriticalQueryCanonicalEarlyLaw
+public import CriticalQueryObservedIntervalMGF
+@[expose] public section
 
 /-! Two-sided simultaneous signed concentration for every admissible short
 interval of the actual chronological path, including later chosen ones. -/

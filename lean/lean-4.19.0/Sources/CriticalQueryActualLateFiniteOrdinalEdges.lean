@@ -1,7 +1,10 @@
-import CriticalQueryActualLateTrueSampleSupport
-import CriticalQueryActualLateReferenceStopGeometry
-import CriticalQueryActualLateGraphRelabel
-import Mathlib.Data.List.NodupEquivFin
+module
+
+public import CriticalQueryActualLateTrueSampleSupport
+public import CriticalQueryActualLateReferenceStopGeometry
+public import CriticalQueryActualLateGraphRelabel
+public import Mathlib.Data.List.NodupEquivFin
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

@@ -1,4 +1,7 @@
-import ZigzagExclDebit
+module
+
+public import ZigzagExclDebit
+@[expose] public section
 
 /-! Tilting only the largest permitted residual classes.
 The coefficient bound uses the original saddle, with no second optimization. -/

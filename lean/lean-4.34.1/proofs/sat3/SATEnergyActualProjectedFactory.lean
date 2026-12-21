@@ -1,7 +1,10 @@
-import SATEnergyExactClauseFactory
-import SATEnergyOrdinaryCutoffBill
-import SATEnergyOrdinaryBoundedWordMass
-import SATEnergyActualFiniteCutWords
+module
+
+public import SATEnergyExactClauseFactory
+public import SATEnergyOrdinaryCutoffBill
+public import SATEnergyOrdinaryBoundedWordMass
+public import SATEnergyActualFiniteCutWords
+@[expose] public section
 
 /-! Instantiate the deterministic finite factory with the genuine rooted
 BP word laws, preserving signs and using the exact three-literal clause

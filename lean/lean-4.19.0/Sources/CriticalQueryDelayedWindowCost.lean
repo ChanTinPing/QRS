@@ -1,4 +1,7 @@
-import CriticalQueryIdealPrivateWalks
+module
+
+public import CriticalQueryIdealPrivateWalks
+@[expose] public section
 
 /-! Delayed mark probability debts for a finite late horizon. No
 independence between recent raw marks is needed for the h beta² price. -/

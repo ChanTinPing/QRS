@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroFirstActual
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroFirstActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

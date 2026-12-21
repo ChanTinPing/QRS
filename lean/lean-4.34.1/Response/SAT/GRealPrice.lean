@@ -1,7 +1,10 @@
-import Response.SAT.GDebit
-import Response.SAT.GUnscale
-import Response.SAT.GRTotal
-import Response.SAT.GSampled
+module
+
+public import Response.SAT.GDebit
+public import Response.SAT.GUnscale
+public import Response.SAT.GRTotal
+public import Response.SAT.GSampled
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

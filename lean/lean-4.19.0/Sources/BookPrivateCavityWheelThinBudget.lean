@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelTail
-import RemovalTerminalLawEarlyTrackingBootstrap
+module
+
+public import BookPrivateCavityWheelTail
+public import RemovalTerminalLawEarlyTrackingBootstrap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

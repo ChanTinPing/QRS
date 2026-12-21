@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleLedgerEnvelope
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleLedgerEnvelope
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

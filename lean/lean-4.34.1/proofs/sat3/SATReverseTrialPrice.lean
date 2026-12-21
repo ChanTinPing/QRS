@@ -1,4 +1,7 @@
-import SATReverseLedgerFee
+module
+
+public import SATReverseLedgerFee
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

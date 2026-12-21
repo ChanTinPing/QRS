@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVisibleTV
+module
+
+public import CriticalQueryReferenceVisibleTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

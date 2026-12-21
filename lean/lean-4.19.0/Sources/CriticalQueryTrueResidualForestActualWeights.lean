@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHoleFibers
-import CriticalQueryTrueResidualForestGuardedEnergy
+module
+
+public import CriticalQueryTrueResidualForestActualHoleFibers
+public import CriticalQueryTrueResidualForestGuardedEnergy
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 noncomputable section

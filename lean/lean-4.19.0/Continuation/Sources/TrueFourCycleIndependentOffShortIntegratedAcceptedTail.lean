@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortGuardedDialFubini
-import TrueFourCycleIndependentOffShortAcceptedOneSided
+module
+
+public import TrueFourCycleIndependentOffShortGuardedDialFubini
+public import TrueFourCycleIndependentOffShortAcceptedOneSided
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter Set MeasureTheory

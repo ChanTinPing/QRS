@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalFork
-import BookPrivateCavitySameMStaticTrueDegreeGateForkPool
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalFork
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkPool
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.PriorityClockLaw MeasureTheory Set intervalIntegral

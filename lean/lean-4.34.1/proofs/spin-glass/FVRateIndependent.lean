@@ -1,4 +1,7 @@
-import FVRate
+module
+
+public import FVRate
+@[expose] public section
 
 /-!
 # Quantitative bounds with independent random priors

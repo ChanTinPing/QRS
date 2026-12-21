@@ -1,6 +1,9 @@
-import BookSingleSurvivalVisitUnique
-import BookSingleSurvivalSeedAndAncestors
-import BookSingleSurvivalOwnerLedger
+module
+
+public import BookSingleSurvivalVisitUnique
+public import BookSingleSurvivalSeedAndAncestors
+public import BookSingleSurvivalOwnerLedger
+@[expose] public section
 
 /-!
 # Actual occurrence tapes: regular focuses and earlier entry support

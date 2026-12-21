@@ -1,6 +1,9 @@
-import SATMidQuadratic
-import SATNullRadialExpectation
-import SATNullInsertRead
+module
+
+public import SATMidQuadratic
+public import SATNullRadialExpectation
+public import SATNullInsertRead
+@[expose] public section
 
 /-! Sampling the inserted readout by a single pair and the two true prior arms. -/
 

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateChronologicalRowMarginal
+module
+
+public import CriticalQueryActualLateChronologicalRowMarginal
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

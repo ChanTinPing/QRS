@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConcretePairedFirstExtra
-import TrueFourCycleActualTwoActivePaths
+module
+
+public import TrueFourCycleNativeConcretePairedFirstExtra
+public import TrueFourCycleActualTwoActivePaths
+@[expose] public section
 
 /-! The effective polarized three-root brace produces exactly two
 active marker paths at the same logical pivot, on its genuine X/Y

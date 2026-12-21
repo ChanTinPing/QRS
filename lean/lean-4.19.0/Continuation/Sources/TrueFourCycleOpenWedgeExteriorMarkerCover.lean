@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeLateLongExteriorMarkerCover
-import TrueFourCycleOpenWedgeExteriorAnnealedSheet
-import TrueFourCycleOpenWedgeOldExteriorRejected
-import TrueFourCycleNativeLateLongExteriorAnnealedSheet
-import TrueFourCycleNativeLateTetraExteriorMarkerCover
+public import TrueFourCycleNativeLateLongExteriorMarkerCover
+public import TrueFourCycleOpenWedgeExteriorAnnealedSheet
+public import TrueFourCycleOpenWedgeOldExteriorRejected
+public import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+public import TrueFourCycleNativeLateTetraExteriorMarkerCover
+@[expose] public section
 
 /-! The enclosing prefix configuration carries genuine anchored
 ports (left, right, and passive closure), not three arbitrary

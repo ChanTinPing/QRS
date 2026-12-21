@@ -1,4 +1,7 @@
-import ZigzagCrossBudget
+module
+
+public import ZigzagCrossBudget
+@[expose] public section
 
 /-! Finite upper bound for the effective interaction in VII (3).
 The explicit remainder is uniform over both placements. -/

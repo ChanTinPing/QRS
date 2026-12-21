@@ -1,4 +1,7 @@
-import ZigzagTransStars
+module
+
+public import ZigzagTransStars
+@[expose] public section
 
 /-! Thin families of forced cap classes. Each recorded extension
 has exactly c remaining pairs, and two distinct recorded extensions

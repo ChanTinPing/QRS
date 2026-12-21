@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraReadMoment
-import TrueFourCycleEffectiveSignedResourceProxyTetraCancellation
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraReadMoment
+public import TrueFourCycleEffectiveSignedResourceProxyTetraCancellation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset

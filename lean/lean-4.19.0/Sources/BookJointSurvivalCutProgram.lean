@@ -1,5 +1,8 @@
-import BookJointSurvivalPreceding
-import BookJointSurvivalRepeatGeometry
+module
+
+public import BookJointSurvivalPreceding
+public import BookJointSurvivalRepeatGeometry
+@[expose] public section
 
 /-!
 Static cut programs are reconstructed from selected real chronological

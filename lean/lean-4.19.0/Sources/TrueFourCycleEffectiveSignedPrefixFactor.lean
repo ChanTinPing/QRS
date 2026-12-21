@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedPrefixPayload
-import TrueFourCycleEffectivePhaseOrderedWord
-import TrueFourCycleEffectiveDysonSolution
+module
+
+public import TrueFourCycleEffectiveSignedPrefixPayload
+public import TrueFourCycleEffectivePhaseOrderedWord
+public import TrueFourCycleEffectiveDysonSolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

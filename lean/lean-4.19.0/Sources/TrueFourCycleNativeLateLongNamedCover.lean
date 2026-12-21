@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedUniform
-import TrueFourCycleNativeLateLongExteriorMarkerCover
+module
+
+public import TrueFourCycleNativeLateLongNamedUniform
+public import TrueFourCycleNativeLateLongExteriorMarkerCover
+@[expose] public section
 
 /-! The actual low-raw named loss is covered by one chart.
 The cone face, not any ordinary logical mark, indexes its loss. -/

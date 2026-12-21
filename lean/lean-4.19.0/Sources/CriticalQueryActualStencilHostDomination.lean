@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilSupportedPath
+module
+
+public import CriticalQueryActualStencilSupportedPath
+@[expose] public section
 
 /-! The reduced-stencil constants come from the actual numerical replay
 ledger. Every intermediate sibling offer is pointwise dominated by 2P,

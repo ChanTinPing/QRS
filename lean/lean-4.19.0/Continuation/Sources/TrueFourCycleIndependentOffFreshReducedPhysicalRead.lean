@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshFormalTerminalSlicing
+module
+
+public import TrueFourCycleIndependentOffFreshFormalTerminalSlicing
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

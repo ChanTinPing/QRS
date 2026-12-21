@@ -1,4 +1,7 @@
-import Response.SAT.Reflect
+module
+
+public import Response.SAT.Reflect
+@[expose] public section
 open Filter Finset Real
 open scoped Topology
 noncomputable section

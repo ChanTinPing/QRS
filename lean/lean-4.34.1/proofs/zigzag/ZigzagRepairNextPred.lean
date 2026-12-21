@@ -1,5 +1,8 @@
-import ZigzagProfileWidth
-import ZigzagPlacementWindow
+module
+
+public import ZigzagProfileWidth
+public import ZigzagPlacementWindow
+@[expose] public section
 
 /-! Shift the peak and the square-root support condition to the
 actual residual cap, one below the observed size. -/

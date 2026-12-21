@@ -1,4 +1,7 @@
-import SATEnergyFactoryNominalCompare
+module
+
+public import SATEnergyFactoryNominalCompare
+@[expose] public section
 
 /-! Spend the ordinary tape's histogram error only after the adaptive root read.
 Both color families use the actual prescribed macro marginal, so the expected

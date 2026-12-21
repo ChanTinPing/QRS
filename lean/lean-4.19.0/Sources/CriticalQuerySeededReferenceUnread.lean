@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceGeometry
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import CriticalQuerySeededReferenceGeometry
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

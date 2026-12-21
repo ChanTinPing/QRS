@@ -1,4 +1,7 @@
-import Response.SATGraph.Junction
+module
+
+public import Response.SATGraph.Junction
+@[expose] public section
 
 /-!
 # Comparing the two genuine graph entropies

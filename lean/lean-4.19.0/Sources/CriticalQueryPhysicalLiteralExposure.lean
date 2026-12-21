@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairGlobal
+module
+
+public import CriticalQueryPhysicalPairGlobal
+@[expose] public section
 
 /-! A positive exposure potential can be evaluated at literal birth
 ordinals, including several selected siblings within one physical row.

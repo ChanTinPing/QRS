@@ -1,5 +1,8 @@
-import ERReportActualShortEmission
-import ERReportOldBand
+module
+
+public import ERReportActualShortEmission
+public import ERReportOldBand
+@[expose] public section
 
 /-! The same old-only stock guard gives both the literal short stage's
 fit and the physical reattachment room. No second hidden shrinkage

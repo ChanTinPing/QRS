@@ -1,4 +1,7 @@
-import BookJointSurvivalPortInstances
+module
+
+public import BookJointSurvivalPortInstances
+@[expose] public section
 
 /-! Retained roots and their actual completed earlier scans occupy only
 their own outside ports. The port exclusion follows from the actual

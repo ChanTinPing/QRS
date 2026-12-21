@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirGaussianPhysical
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import BookPrivateCavitySameMReservoirGaussianPhysical
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators Topology Interval

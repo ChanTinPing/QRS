@@ -1,5 +1,8 @@
-import ZigzagTransAssembly
-import ZigzagTransSites
+module
+
+public import ZigzagTransAssembly
+public import ZigzagTransSites
+@[expose] public section
 
 /-! An admissible placement with an active witness satisfies the
 one-hole legality required by the separation theorem. -/

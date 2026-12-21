@@ -1,4 +1,7 @@
-import Response.Regular.ResidualCharge
+module
+
+public import Response.Regular.ResidualCharge
+@[expose] public section
 
 open Finset
 open scoped Classical

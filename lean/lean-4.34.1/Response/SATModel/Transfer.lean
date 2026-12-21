@@ -1,4 +1,7 @@
-import Response.SATModel.Delay
+module
+
+public import Response.SATModel.Delay
+@[expose] public section
 
 /-!
 A finite conversion from minimum violation count to satisfiability at a

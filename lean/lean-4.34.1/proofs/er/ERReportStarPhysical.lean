@@ -1,5 +1,8 @@
-import ERReportNominalWords
-import ERReportOldBand
+module
+
+public import ERReportNominalWords
+public import ERReportOldBand
+@[expose] public section
 
 /-! The replaced tape coordinate is the same set of original
 physical sockets used by the cut and the old-only guard. -/

@@ -1,6 +1,9 @@
-import Response.Regular.Poisson
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.Regular.Poisson
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 open Real Filter
 noncomputable section

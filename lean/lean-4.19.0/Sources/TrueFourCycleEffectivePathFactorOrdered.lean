@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathFactorComplete
+module
+
+public import TrueFourCycleEffectivePathFactorComplete
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

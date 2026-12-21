@@ -1,5 +1,8 @@
-import TrueFourCycleGateActivation
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import TrueFourCycleGateActivation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 
 /-! Genuine one-resource evolution in the independent raw clock
 representation. Its forcing is simultaneous eligibility in the

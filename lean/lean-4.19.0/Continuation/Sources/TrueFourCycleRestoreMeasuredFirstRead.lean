@@ -1,5 +1,8 @@
-import TrueFourCycleNativeMeasuredPinCoupling
-import BookJointSurvivalEarlierBlock
+module
+
+public import TrueFourCycleNativeMeasuredPinCoupling
+public import BookJointSurvivalEarlierBlock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival JSP960.BookSingleSurvival.Eager

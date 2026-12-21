@@ -1,5 +1,8 @@
-import SATEnergyMacroWordFactory
-import SATEnergyActualSocketQueue
+module
+
+public import SATEnergyMacroWordFactory
+public import SATEnergyActualSocketQueue
+@[expose] public section
 
 /-!
 # Concrete ordered owned socket lists of the repeated word factory

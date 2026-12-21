@@ -1,4 +1,7 @@
-import CriticalQueryCodegreeCentering
+module
+
+public import CriticalQueryCodegreeCentering
+@[expose] public section
 
 /-!
 # Exact host operator and propagation of centered score norms

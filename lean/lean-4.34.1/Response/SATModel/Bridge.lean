@@ -1,6 +1,9 @@
-import Response.SATModel.Rebate
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Algebra.QuadraticDiscriminant
+module
+
+public import Response.SATModel.Rebate
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Algebra.QuadraticDiscriminant
+@[expose] public section
 
 /-!
 # From raw observations to continuous response forms

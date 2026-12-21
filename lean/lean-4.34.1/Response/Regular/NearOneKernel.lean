@@ -1,5 +1,8 @@
-import Response.Regular.CellGap
-import Response.Regular.Planted
+module
+
+public import Response.Regular.CellGap
+public import Response.Regular.Planted
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

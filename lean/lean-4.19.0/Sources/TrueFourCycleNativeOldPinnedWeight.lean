@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualInvokedOldSection
-import TrueFourCycleNativeOldPaidGeometry
+module
+
+public import TrueFourCycleNativeActualInvokedOldSection
+public import TrueFourCycleNativeOldPaidGeometry
+@[expose] public section
 
 /-! Uniform genuine old-clock density without dropping an old
 record's own physical invocation. The old Call depth is fixed

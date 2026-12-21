@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLBalance
-import BookJointSurvivalGeometry
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLBalance
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

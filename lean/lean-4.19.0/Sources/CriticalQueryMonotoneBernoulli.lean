@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleOrderedKL
-import CriticalQueryHellingerProjection
+module
+
+public import CriticalQueryFixedSampleOrderedKL
+public import CriticalQueryHellingerProjection
+@[expose] public section
 
 /-!
 # Monotone adaptive Bernoulli domination

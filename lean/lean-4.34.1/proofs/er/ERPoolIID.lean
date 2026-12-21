@@ -1,4 +1,7 @@
-import ERPoolData
+module
+
+public import ERPoolData
+@[expose] public section
 
 /-! Exact iid macro sums. A centred single-macro observable costs
 at most its standard deviation times the square root of the number

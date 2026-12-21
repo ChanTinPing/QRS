@@ -1,4 +1,7 @@
-import ERHistoryOscillation
+module
+
+public import ERHistoryOscillation
+@[expose] public section
 
 /-! Average over independent histories before paying for the new
 degree. All conditional means may differ and only their average

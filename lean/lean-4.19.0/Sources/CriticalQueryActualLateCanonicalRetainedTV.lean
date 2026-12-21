@@ -1,7 +1,10 @@
-import CriticalQueryActualLateCanonicalCutBias
-import CriticalQueryActualLateAggregateOneRow
-import CriticalQueryActualLateChronologicalDebtSum
-import CriticalQueryActualLateExactMaskTapeTV
+module
+
+public import CriticalQueryActualLateCanonicalCutBias
+public import CriticalQueryActualLateAggregateOneRow
+public import CriticalQueryActualLateChronologicalDebtSum
+public import CriticalQueryActualLateExactMaskTapeTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

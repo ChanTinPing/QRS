@@ -1,5 +1,8 @@
-import ZigzagSequentialRepair
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import ZigzagSequentialRepair
+public import Mathlib.Algebra.Order.Chebyshev
+@[expose] public section
 
 /-! A finite second-moment bound transfers a bias through the exact repair
 coupling. The quantitative error is the square root of the relative

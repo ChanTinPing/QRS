@@ -1,6 +1,9 @@
-import CriticalQueryActualCanonicalArchive
-import CriticalQueryObservedIntervalMGF
-import CriticalQueryBoundedArchivedBins
+module
+
+public import CriticalQueryActualCanonicalArchive
+public import CriticalQueryObservedIntervalMGF
+public import CriticalQueryBoundedArchivedBins
+@[expose] public section
 
 /-!
 # Pointwise signed drive for the real canonical cohort tape

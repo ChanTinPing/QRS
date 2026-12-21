@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighLaw
+module
+
+public import Response.SATSign.FaceHighLaw
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

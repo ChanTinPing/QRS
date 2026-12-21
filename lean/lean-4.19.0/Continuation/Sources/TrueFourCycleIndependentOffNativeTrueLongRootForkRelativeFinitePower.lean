@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalAnchorFixedWord
-import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointRepeatFactor
+module
+
+public import TrueFourCycleEffectivePhysicalAnchorFixedWord
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointRepeatFactor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

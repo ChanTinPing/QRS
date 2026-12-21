@@ -1,4 +1,7 @@
-import TrueFourCycleSingleGateJoint
+module
+
+public import TrueFourCycleSingleGateJoint
+@[expose] public section
 
 /-! Mass conservation for one physical edge and the cause-specific mixed
 time representation. Here the deleted graph and accepted list are the

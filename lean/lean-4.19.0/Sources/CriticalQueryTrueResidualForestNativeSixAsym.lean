@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeSixMoment
+module
+
+public import CriticalQueryTrueResidualForestNativeSixMoment
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.CodegreeMomentAssembly

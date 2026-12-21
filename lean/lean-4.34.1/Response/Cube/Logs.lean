@@ -1,4 +1,7 @@
-import Response.Cube.EarlyScan
+module
+
+public import Response.Cube.EarlyScan
+@[expose] public section
 
 noncomputable section
 open Filter Finset

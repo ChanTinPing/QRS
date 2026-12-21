@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativePhysicalGraphAtStop
-import CriticalQueryActualLateNativeCompletedKernel
+module
+
+public import CriticalQueryActualLateNativePhysicalGraphAtStop
+public import CriticalQueryActualLateNativeCompletedKernel
+@[expose] public section
 
 /-! Exact stopped mean of the original, uniformly selected induced
 host graph. No redraw of the already exposed part enters this law. -/

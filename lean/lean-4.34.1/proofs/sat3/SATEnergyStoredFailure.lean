@@ -1,5 +1,8 @@
-import SATEnergyStoredClock
-import SATEnergyClauseClockView
+module
+
+public import SATEnergyStoredClock
+public import SATEnergyClauseClockView
+@[expose] public section
 
 /-! The entire root failure, not just three separately selected variable reads,
 is a function of any single stored window containing the capped clause balls. -/

@@ -1,5 +1,8 @@
-import Response.ERLower.PairDecode
-import Response.ER.Consequences
+module
+
+public import Response.ERLower.PairDecode
+public import Response.ER.Consequences
+@[expose] public section
 
 /-! A repair-producing law already on the raw endpoint word needs no
 prescribed degree histogram or second-moment witness. -/

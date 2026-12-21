@@ -1,5 +1,8 @@
-import ERPriceTensor
-import ERPrefixPrice
+module
+
+public import ERPriceTensor
+public import ERPrefixPrice
+@[expose] public section
 
 /-! The two physical packets split into iid copies of a single star
 and a single edge. The Boolean layout fixes the orientation. -/

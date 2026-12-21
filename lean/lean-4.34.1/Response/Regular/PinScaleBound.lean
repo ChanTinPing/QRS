@@ -1,5 +1,8 @@
-import Response.Regular.StarPinMoment
-import Response.Regular.CentreMargins
+module
+
+public import Response.Regular.StarPinMoment
+public import Response.Regular.CentreMargins
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOccupiedChordRosterSum
+module
+
+public import TrueFourCycleEffectiveOccupiedChordRosterSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter

@@ -1,5 +1,8 @@
-import DotRegularAnchorApply
-import DotRegularDescent
+module
+
+public import DotRegularAnchorApply
+public import DotRegularDescent
+@[expose] public section
 
 /-! The complete original simple regular graph endpoint. Both fixed
 outer signs and the model-specific positive inputs are discharged. -/

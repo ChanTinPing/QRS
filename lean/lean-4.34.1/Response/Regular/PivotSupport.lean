@@ -1,4 +1,7 @@
-import Response.Regular.PivotProjectLaw
+module
+
+public import Response.Regular.PivotProjectLaw
+@[expose] public section
 
 open Finset Filter Topology Real
 open scoped Classical

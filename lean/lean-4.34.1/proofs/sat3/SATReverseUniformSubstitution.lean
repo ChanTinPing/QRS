@@ -1,4 +1,7 @@
-import SATReverseChildrenSubstitution
+module
+
+public import SATReverseChildrenSubstitution
+@[expose] public section
 
 /-! The regenerated equation holds with an arbitrarily small error,
 uniformly over the fixed laws and using the same blind experiment K

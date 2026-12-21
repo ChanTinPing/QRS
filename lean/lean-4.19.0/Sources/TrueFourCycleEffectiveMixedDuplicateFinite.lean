@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedDuplicateIntegrable
-import TrueFourCycleEffectiveMixedDuplicateAssembly
+module
+
+public import TrueFourCycleEffectiveMixedDuplicateIntegrable
+public import TrueFourCycleEffectiveMixedDuplicateAssembly
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

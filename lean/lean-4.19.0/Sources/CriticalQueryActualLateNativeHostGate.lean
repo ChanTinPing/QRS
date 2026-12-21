@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeHostDegrees
-import TerminalDegreeActualPolynomial
-import CriticalQueryTrueResidualForestTerminalSpectralMean
+module
+
+public import CriticalQueryActualLateNativeHostDegrees
+public import TerminalDegreeActualPolynomial
+public import CriticalQueryTrueResidualForestTerminalSpectralMean
+@[expose] public section
 
 /-! Verified polynomial degree gate and deterministic extraction for
 the same actual terminal rank used by the FIFO. -/

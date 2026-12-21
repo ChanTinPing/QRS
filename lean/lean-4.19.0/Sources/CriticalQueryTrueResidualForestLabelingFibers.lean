@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestLabelings
+module
+
+public import CriticalQueryTrueResidualForestLabelings
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceResidual
-import Mathlib.Data.Finset.Powerset
+module
+
+public import CriticalQueryReferenceResidual
+public import Mathlib.Data.Finset.Powerset
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

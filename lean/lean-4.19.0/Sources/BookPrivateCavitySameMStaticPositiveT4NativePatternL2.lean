@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticPositiveT4NativePatternLower
-import BookPrivateCavitySameMStaticObservedHostScale
-import BookPrivateCavitySameMStaticPositiveT4FreeConcentration
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternLower
+public import BookPrivateCavitySameMStaticObservedHostScale
+public import BookPrivateCavitySameMStaticPositiveT4FreeConcentration
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter Reservoir JSP960.BookJointSurvival.Timeline
 open scoped BigOperators Topology Classical

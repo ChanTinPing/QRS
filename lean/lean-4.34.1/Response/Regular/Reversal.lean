@@ -1,5 +1,8 @@
-import Response.Regular.Gauge
-import Response.Regular.Gibbs
+module
+
+public import Response.Regular.Gauge
+public import Response.Regular.Gibbs
+@[expose] public section
 
 open Real
 noncomputable section

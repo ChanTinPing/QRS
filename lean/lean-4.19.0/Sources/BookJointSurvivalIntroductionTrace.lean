@@ -1,4 +1,7 @@
-import BookJointSurvivalBirthLog
+module
+
+public import BookJointSurvivalBirthLog
+@[expose] public section
 
 /-!
 Recover the chronological geometry from the list of invoked triangles.

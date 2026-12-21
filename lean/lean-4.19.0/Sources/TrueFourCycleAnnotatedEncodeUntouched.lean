@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedUnreadKernel
+module
+
+public import TrueFourCycleAnnotatedUnreadKernel
+@[expose] public section
 
 /-! The first-read permutation preserves every not-yet-read
 occurrence coordinate, not just the scores in the stopped prefix.

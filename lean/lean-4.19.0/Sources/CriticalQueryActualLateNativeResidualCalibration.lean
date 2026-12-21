@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeStoppedPhysicalHole
-import CriticalQueryActualLateNativeEmptyWindow
+module
+
+public import CriticalQueryActualLateNativeStoppedPhysicalHole
+public import CriticalQueryActualLateNativeEmptyWindow
+@[expose] public section
 
 /-! All successful native production stops have quota in a definite
 moving subcritical window for the same-q reference. The hole itself is

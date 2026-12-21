@@ -1,4 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 namespace Response.ER.Balance
 theorem rescale {s w M b : ℕ} {y z : ℝ} (hy : 0 ≤ y) (hM : M * y ≤ z)
     (hop : s * ((2^b+1)/2)^2 ≤ w * M^2) :

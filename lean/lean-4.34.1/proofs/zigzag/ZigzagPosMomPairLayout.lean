@@ -1,4 +1,7 @@
-import ZigzagPosMomHighLayout
+module
+
+public import ZigzagPosMomHighLayout
+@[expose] public section
 
 /-! The layout for distinct marks. The intersection of the two
 top-block families is the sole extra drift of forced labels. -/

@@ -1,6 +1,9 @@
-import ERFixedBills
-import ERReportRootTest
-import ERReportJointTransfer
+module
+
+public import ERFixedBills
+public import ERReportRootTest
+public import ERReportJointTransfer
+@[expose] public section
 
 /-! Uniform removal of the finite centering error. The compact
 moment argument applies to the whole integrand, so the multiplier

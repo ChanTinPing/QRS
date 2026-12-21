@@ -1,4 +1,7 @@
-import ZigzagRepairNextPins
+module
+
+public import ZigzagRepairNextPins
+@[expose] public section
 
 /-! Conditional first moment of the holes with at least one free
 endpoint, including the case of two prescribed vertices. -/

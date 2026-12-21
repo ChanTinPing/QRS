@@ -1,5 +1,8 @@
-import ERMixEdgeScalar
-import ERMixMoments
+module
+
+public import ERMixEdgeScalar
+public import ERMixMoments
+@[expose] public section
 
 /-! Affine errors vanish after conditioning on the two selectors. -/
 noncomputable section

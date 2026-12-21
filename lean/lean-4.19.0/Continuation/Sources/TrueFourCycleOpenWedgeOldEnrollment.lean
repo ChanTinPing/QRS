@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCfgCompare
-import TrueFourCycleOpenWedgeNamedReplay
-import TrueFourCycleOpenWedgeCfgCompare
-import TrueFourCycleNativeLateOwnFiber
-import TrueFourCycleNativeCleanSixNamedReplay
+public import TrueFourCycleOpenWedgeCfgCompare
+public import TrueFourCycleOpenWedgeNamedReplay
+public import TrueFourCycleOpenWedgeCfgCompare
+public import TrueFourCycleNativeLateOwnFiber
+public import TrueFourCycleNativeCleanSixNamedReplay
+@[expose] public section
 
 /-! On each nonzero clean logical owner summand, all declared cone
 labels were enrolled by the six **original** physical invocations.

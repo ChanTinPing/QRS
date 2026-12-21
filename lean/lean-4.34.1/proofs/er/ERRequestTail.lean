@@ -1,4 +1,7 @@
-import ERRequestCost
+module
+
+public import ERRequestCost
+@[expose] public section
 
 /-! No iid concentration hypothesis remains in the marked pool bound. -/
 noncomputable section

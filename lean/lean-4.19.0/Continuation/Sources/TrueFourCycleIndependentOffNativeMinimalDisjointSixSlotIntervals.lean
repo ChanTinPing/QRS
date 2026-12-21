@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotAssembler
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotAssembler
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 

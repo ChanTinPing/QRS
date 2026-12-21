@@ -1,6 +1,9 @@
-import TrueFourCycleForwardPositiveOld
-import BookJointSurvivalBirthTimeOrder
-import BookJointSurvivalCanonicalAssay
+module
+
+public import TrueFourCycleForwardPositiveOld
+public import BookJointSurvivalBirthTimeOrder
+public import BookJointSurvivalCanonicalAssay
+@[expose] public section
 
 /-! Actual positive-extra recording. A paid step that reaches an
 already-enrolled label is not a birth face even in the *completed*

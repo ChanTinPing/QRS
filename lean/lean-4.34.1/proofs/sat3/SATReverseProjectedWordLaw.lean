@@ -1,4 +1,7 @@
-import SATReverseVariableInsertLift
+module
+
+public import SATReverseVariableInsertLift
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal ProbabilityTheory

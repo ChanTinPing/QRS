@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticObservedFarWeight
-import Mathlib.LinearAlgebra.Matrix.Spectrum
-import CriticalQueryTrueResidualForestSpectralProbability
+module
+
+public import BookPrivateCavitySameMStaticObservedFarWeight
+public import Mathlib.LinearAlgebra.Matrix.Spectrum
+public import CriticalQueryTrueResidualForestSpectralProbability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Matrix RealInnerProductSpace

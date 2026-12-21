@@ -1,5 +1,8 @@
-import SATEnergyPhysicalFactory
-import Response.SATGraph.MacroMean
+module
+
+public import SATEnergyPhysicalFactory
+public import Response.SATGraph.MacroMean
+@[expose] public section
 
 /-!
 # Concentrate the actual macro socket-mark histogram

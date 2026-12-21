@@ -1,4 +1,7 @@
-import Response.Regular.Forest
+module
+
+public import Response.Regular.Forest
+@[expose] public section
 open SimpleGraph
 namespace Response.Regular
 

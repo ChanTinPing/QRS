@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedActualLaws
-import BookJointSurvivalOriginalDeletionMaximum
+module
+
+public import BookPrivateCavitySameMStaticObservedActualLaws
+public import BookJointSurvivalOriginalDeletionMaximum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

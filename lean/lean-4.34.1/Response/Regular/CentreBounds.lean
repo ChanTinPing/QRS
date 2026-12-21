@@ -1,4 +1,7 @@
-import Response.Regular.CentreEnergy
+module
+
+public import Response.Regular.CentreEnergy
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

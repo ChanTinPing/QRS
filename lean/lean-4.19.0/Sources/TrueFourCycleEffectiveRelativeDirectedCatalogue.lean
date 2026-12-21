@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreRowDefect
-import TrueFourCycleEffectiveRelativeCoreParent
-import BookPrivateCavityLimit
+module
+
+public import TrueFourCycleEffectiveRelativeCoreRowDefect
+public import TrueFourCycleEffectiveRelativeCoreParent
+public import BookPrivateCavityLimit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

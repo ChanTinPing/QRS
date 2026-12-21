@@ -1,4 +1,7 @@
-import Response.Regular.AllColourPins
+module
+
+public import Response.Regular.AllColourPins
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

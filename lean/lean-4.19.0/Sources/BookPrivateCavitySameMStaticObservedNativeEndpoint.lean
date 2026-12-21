@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedNativeTV
+module
+
+public import BookPrivateCavitySameMStaticObservedNativeTV
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.CodegreeMomentAssembly JSP960.CriticalQuery.FixedSample Reservoir Filter
 open scoped BigOperators Topology

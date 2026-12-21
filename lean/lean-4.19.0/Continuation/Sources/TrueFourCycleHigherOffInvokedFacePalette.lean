@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffCausalPalette
-import TrueFourCycleHigherOffExtraLaterBirth
-import BookJointSurvivalZeroExtra
+module
+
+public import TrueFourCycleHigherOffCausalPalette
+public import TrueFourCycleHigherOffExtraLaterBirth
+public import BookJointSurvivalZeroExtra
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

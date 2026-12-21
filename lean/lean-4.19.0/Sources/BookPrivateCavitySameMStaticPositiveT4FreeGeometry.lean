@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4FreeFibre
-import BookPrivateCavitySameMStaticPositiveT4Physical
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4FreeFibre
+public import BookPrivateCavitySameMStaticPositiveT4Physical
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CriticalQuery.FixedSample JSP960.CodegreeMomentAssembly
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

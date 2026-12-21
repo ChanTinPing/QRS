@@ -1,4 +1,7 @@
-import ZigzagMenuQualified
+module
+
+public import ZigzagMenuQualified
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

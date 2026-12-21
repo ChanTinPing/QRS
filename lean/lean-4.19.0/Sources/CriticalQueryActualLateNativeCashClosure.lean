@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeSignedCashPower
+module
+
+public import CriticalQueryActualLateNativeSignedCashPower
+@[expose] public section
 
 /-! Scalar closure of the entire seven-term count budget. -/
 namespace JSP960.CriticalQuery.FixedSample

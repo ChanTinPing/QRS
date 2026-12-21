@@ -1,4 +1,7 @@
-import CriticalQueryActualSlotSum
+module
+
+public import CriticalQueryActualSlotSum
+@[expose] public section
 
 /-! Concrete signed-drive bounds along the physical retained-sample run.
 The drift envelope uses only rate difference and lost neighbors; it does

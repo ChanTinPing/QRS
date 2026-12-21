@@ -1,4 +1,7 @@
-import SATEnergyActualDownwardWarnings
+module
+
+public import SATEnergyActualDownwardWarnings
+@[expose] public section
 
 /-!
 # Almost sure consistency of the full rooted clause scene

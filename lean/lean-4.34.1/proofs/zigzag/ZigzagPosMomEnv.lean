@@ -1,4 +1,7 @@
-import ZigzagPosMomPairLayout
+module
+
+public import ZigzagPosMomPairLayout
+@[expose] public section
 
 /-! Uniform envelope mass bound with the envelope kept explicit;
 the common count event must be applied before this estimate. -/

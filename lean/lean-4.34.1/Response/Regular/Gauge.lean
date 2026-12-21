@@ -1,5 +1,8 @@
-import Response.Regular.Entropy
-import Mathlib.Tactic.Ring
+module
+
+public import Response.Regular.Entropy
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open Real
 noncomputable section

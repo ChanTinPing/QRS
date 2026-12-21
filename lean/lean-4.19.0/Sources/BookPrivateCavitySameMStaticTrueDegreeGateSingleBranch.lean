@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateCalendarTape
-import BookPrivateCavitySameMStaticTrueDegreeGateFiniteCone
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateCalendarTape
+public import BookPrivateCavitySameMStaticTrueDegreeGateFiniteCone
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

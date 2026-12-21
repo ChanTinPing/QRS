@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighGridCertificate
-import Response.SATModel.Certified
+module
+
+public import Response.SATSign.FaceHighGridCertificate
+public import Response.SATModel.Certified
+@[expose] public section
 
 namespace Response.SATSign.WarningGrid
 open Response.SATModel.Field

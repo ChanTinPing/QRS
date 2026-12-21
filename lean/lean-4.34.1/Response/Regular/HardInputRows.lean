@@ -1,6 +1,9 @@
-import Response.Regular.SelectedBounds
-import Response.Regular.DiffuseActual
-import Response.Regular.ScarceBound
+module
+
+public import Response.Regular.SelectedBounds
+public import Response.Regular.DiffuseActual
+public import Response.Regular.ScarceBound
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

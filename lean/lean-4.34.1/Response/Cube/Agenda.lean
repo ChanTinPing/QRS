@@ -1,4 +1,7 @@
-import Response.Cube.Decision
+module
+
+public import Response.Cube.Decision
+@[expose] public section
 
 noncomputable section
 open Finset

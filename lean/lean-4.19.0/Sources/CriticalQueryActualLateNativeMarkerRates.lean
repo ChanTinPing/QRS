@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeSignedInputs
-import CriticalQueryActualLateMarkerCashOut
+module
+
+public import CriticalQueryActualLateNativeSignedInputs
+public import CriticalQueryActualLateMarkerCashOut
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

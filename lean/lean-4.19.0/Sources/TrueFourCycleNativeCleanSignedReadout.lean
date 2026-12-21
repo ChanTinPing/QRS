@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSignedGeometric
-import TrueFourCycleNativeCleanStopProof
+module
+
+public import TrueFourCycleNativeSignedGeometric
+public import TrueFourCycleNativeCleanStopProof
+@[expose] public section
 
 /-! The geometric and type stops are transparent on the literal
 clean six-world history. In particular the same root signs are

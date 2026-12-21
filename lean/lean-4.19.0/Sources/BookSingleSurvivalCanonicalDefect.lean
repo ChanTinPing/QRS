@@ -1,4 +1,7 @@
-import BookSingleSurvivalChronological
+module
+
+public import BookSingleSurvivalChronological
+@[expose] public section
 
 /-!
 # First-defect witnesses for the actual one-root and two-root canonical scanner

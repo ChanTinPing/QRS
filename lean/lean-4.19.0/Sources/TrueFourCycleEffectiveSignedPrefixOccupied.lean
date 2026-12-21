@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixFactor
-import TrueFourCycleEffectiveOccupiedClosureIntegral
+module
+
+public import TrueFourCycleEffectiveSignedPrefixFactor
+public import TrueFourCycleEffectiveOccupiedClosureIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

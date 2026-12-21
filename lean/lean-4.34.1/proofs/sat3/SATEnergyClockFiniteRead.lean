@@ -1,4 +1,7 @@
-import SATEnergyActualIncidentPorts
+module
+
+public import SATEnergyActualIncidentPorts
+@[expose] public section
 
 /-!
 # The finite-read calculus for genuine physical clock histories

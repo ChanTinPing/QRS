@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeReferenceCyclicPin
-import CriticalQueryActualLateNativeLongCoreRead
-import CriticalQueryReferenceERLaw
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import CriticalQueryActualLateNativeReferenceCyclicPin
+public import CriticalQueryActualLateNativeLongCoreRead
+public import CriticalQueryReferenceERLaw
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! Long-cycle debt for the actual finite triangle-free reference:
 start with the independent physical Bernoulli edges, and pay the

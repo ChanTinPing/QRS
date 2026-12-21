@@ -1,5 +1,8 @@
-import ERPoolIID
-import ERRequestLaw
+module
+
+public import ERPoolIID
+public import ERRequestLaw
+@[expose] public section
 
 /-! Socket counts decompose as sums of single-macro supplies and
 two-ended request counts. The same formula handles a fixed point of reversal. -/

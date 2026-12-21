@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedNativeTV
-import SameMFiberReweighting
+module
+
+public import BookPrivateCavitySameMStaticObservedNativeTV
+public import SameMFiberReweighting
+@[expose] public section
 
 /-! The overlap reweighting lemma on the existing static graph space. Each
 index is the edge count of an actual triangle-free graph on the carrier

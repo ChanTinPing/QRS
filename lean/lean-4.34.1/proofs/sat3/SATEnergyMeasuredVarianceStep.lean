@@ -1,4 +1,7 @@
-import SATEnergyMeasuredResampling
+module
+
+public import SATEnergyMeasuredResampling
+@[expose] public section
 
 /-! The first exact Efron--Stein identity on the genuine continuous finite
 product: integrating out one coordinate loses half of that coordinate's

@@ -1,5 +1,8 @@
-import Response.SAT.Integrated
-import Response.SAT.Sibling
+module
+
+public import Response.SAT.Integrated
+public import Response.SAT.Sibling
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

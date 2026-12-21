@@ -1,4 +1,7 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 /-! Signed marked frame partition. Ownership is required only for
 nonzero raw marks, and the complete clean-frame scores are summed

@@ -1,6 +1,9 @@
+module
 
-import CriticalQueryActualLateNativeReferenceCycleOrbit
-import CriticalQueryTrueResidualForestAbsenceExponential
+
+public import CriticalQueryActualLateNativeReferenceCycleOrbit
+public import CriticalQueryTrueResidualForestAbsenceExponential
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

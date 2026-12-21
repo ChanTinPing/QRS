@@ -1,5 +1,8 @@
-import Response.ERLower.SingleStage
-import Response.SATGraph.Tariff
+module
+
+public import Response.ERLower.SingleStage
+public import Response.SATGraph.Tariff
+@[expose] public section
 
 /-! The actual single-pool posterior is recalibrated on exactly the
 same physical hole addresses; both packets read the same table.

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateMixedCellAdmission
+module
+
+public import TrueFourCycleNativeLateMixedCellAdmission
+@[expose] public section
 
 /-! Translate a paid event on the original tape into the
 restricted split-coordinate measure, without dividing by the

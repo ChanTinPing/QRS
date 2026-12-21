@@ -1,6 +1,9 @@
-import TrueFourCyclePhysicalPivot
-import TrueFourCycleCovarianceTelescope
-import BookJointSurvivalSeedRun
+module
+
+public import TrueFourCyclePhysicalPivot
+public import TrueFourCycleCovarianceTelescope
+public import BookJointSurvivalSeedRun
+@[expose] public section
 
 /-! A term of the genuine signed covariance telescope, on two actual
 resource-survival queries, carries two physical entered paths to the

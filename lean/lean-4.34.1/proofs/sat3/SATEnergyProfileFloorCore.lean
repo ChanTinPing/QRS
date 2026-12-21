@@ -1,7 +1,10 @@
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Instances.Real.Lemmas
+@[expose] public section
 
 /-! SOURCE-ONLY. Two pure interfaces beneath the real fitted factory:
 an injection of literal repeated rows, and the inner-scale normalized ratio.

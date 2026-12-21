@@ -1,4 +1,7 @@
-import Response.Regular.Frozen
+module
+
+public import Response.Regular.Frozen
+@[expose] public section
 
 open Real
 noncomputable section

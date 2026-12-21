@@ -1,4 +1,7 @@
-import SATEnergyActualPoissonAE
+module
+
+public import SATEnergyActualPoissonAE
+@[expose] public section
 
 /-!
 # Transfer almost-sure true-kernel assertions to every fixed Poisson layer

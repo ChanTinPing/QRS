@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualChordWitness
-import TrueFourCycleEffectiveSignedResourceProxyPathUniformWordAmplitude
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualChordWitness
+public import TrueFourCycleEffectiveSignedResourceProxyPathUniformWordAmplitude
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

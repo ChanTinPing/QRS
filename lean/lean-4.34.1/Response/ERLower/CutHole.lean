@@ -1,5 +1,8 @@
-import Response.ERLower.BlankSew
-import Response.SATGraph.Outward
+module
+
+public import Response.ERLower.BlankSew
+public import Response.SATGraph.Outward
+@[expose] public section
 
 /-! A pinned hole is removed exactly, not paid by dividing an
 unconditional small error by the probability of being a hole. -/

@@ -1,4 +1,7 @@
-import ERHistoryConcentration
+module
+
+public import ERHistoryConcentration
+@[expose] public section
 
 /-! The finite table of conditional means has the same weak limit as
 the true scalar distribution. This also transfers the score. -/

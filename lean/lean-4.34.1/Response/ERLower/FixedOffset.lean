@@ -1,5 +1,8 @@
-import Response.SATGraph.Smoothed
-import Response.Observation.Shift
+module
+
+public import Response.SATGraph.Smoothed
+public import Response.Observation.Shift
+@[expose] public section
 
 /-! Deleting a bounded requested orbit inventory costs only a
 multinomial shift. The test may include the remaining graph experiment,

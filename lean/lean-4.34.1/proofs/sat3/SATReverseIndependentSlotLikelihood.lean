@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-! When the incoming reports are independently drawn given one fixed
 word, their actual per-port Radon–Nikodym densities multiply against the

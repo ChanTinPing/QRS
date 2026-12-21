@@ -1,5 +1,8 @@
-import SATEnergyPortRate
-import SATEnergyPortCompare
+module
+
+public import SATEnergyPortRate
+public import SATEnergyPortCompare
+@[expose] public section
 
 /-! Joint convergence of each finite public family. The required comparison
 is deterministic and only required eventually for a fixed finite head. -/

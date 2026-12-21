@@ -1,5 +1,8 @@
-import ZigzagMenuCenter
-import ZigzagMenuMass
+module
+
+public import ZigzagMenuCenter
+public import ZigzagMenuMass
+@[expose] public section
 
 /-! Deterministic price for the second layer and its uniform error over a
 power-sized bracket. Use the ambient graph mean in the denominator. -/

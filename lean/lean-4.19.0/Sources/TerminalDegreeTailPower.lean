@@ -1,5 +1,8 @@
-import TerminalDegreeUniformGridAssembly
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TerminalDegreeUniformGridAssembly
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-! A polynomial number of anchors and any additional polynomial
 normalization are absorbed by the independent seed experiment. -/

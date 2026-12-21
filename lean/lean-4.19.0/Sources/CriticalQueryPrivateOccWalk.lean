@@ -1,6 +1,9 @@
-import CriticalQueryPerronPrivateRows
-import CriticalQueryTriplePrivateMixing
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryPerronPrivateRows
+public import CriticalQueryTriplePrivateMixing
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-!
 # A genuine occurrence path sums to the real host walk matrix

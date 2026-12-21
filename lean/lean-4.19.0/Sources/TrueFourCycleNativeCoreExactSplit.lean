@@ -1,6 +1,9 @@
-import TrueFourCycleNativeEnteredOffcoreTrim
-import TrueFourCycleNativeReachedChildReplace
-import TrueFourCycleNativeCoreReset
+module
+
+public import TrueFourCycleNativeEnteredOffcoreTrim
+public import TrueFourCycleNativeReachedChildReplace
+public import TrueFourCycleNativeCoreReset
+@[expose] public section
 
 /-! Exact local clean replay: the actual root passes iff the ordinary
 trimmed root passes and every timely named-core candidate's actual

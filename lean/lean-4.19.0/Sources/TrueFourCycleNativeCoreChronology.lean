@@ -1,5 +1,8 @@
-import TrueFourCycleNativeFiniteCoreReplay
-import TrueFourCycleEffectiveMultiportRecurrence
+module
+
+public import TrueFourCycleNativeFiniteCoreReplay
+public import TrueFourCycleEffectiveMultiportRecurrence
+@[expose] public section
 
 /-! For a finite physical core, the actual captured recursion equals
 ordinary chronological deletion on the named gate set, with

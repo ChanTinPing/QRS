@@ -1,6 +1,9 @@
-import SATTaggedCombined
-import SATTaggedRowUse
-import Response.SATSign.FaceHighPressureRows
+module
+
+public import SATTaggedCombined
+public import SATTaggedRowUse
+public import Response.SATSign.FaceHighPressureRows
+@[expose] public section
 
 /-! Tagged Gram estimate on the actual stationary arm law. The original
 star projection is the one in FaceHighActual. We expose the reference

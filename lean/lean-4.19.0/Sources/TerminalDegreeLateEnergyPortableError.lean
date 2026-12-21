@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyPortableRisk
-import TerminalDegreeLateEnergyPortableRate
-import CriticalQueryTrueResidualForestT4ErrorRate
+module
+
+public import TerminalDegreeLateEnergyPortableRisk
+public import TerminalDegreeLateEnergyPortableRate
+public import CriticalQueryTrueResidualForestT4ErrorRate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter Topology

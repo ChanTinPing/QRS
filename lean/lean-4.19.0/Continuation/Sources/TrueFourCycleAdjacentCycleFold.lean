@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentWedgeKeys
-import TrueFourCycleAdjacentGroupedBridge
-import TrueFourCycleNaturalMeanDecomposition
+public import TrueFourCycleAdjacentWedgeKeys
+public import TrueFourCycleAdjacentGroupedBridge
+public import TrueFourCycleNaturalMeanDecomposition
+@[expose] public section
 
 /-! Explicit cycleFold reindexing. A deterministic ordered wedge and
 a fourth vertex distinct from its three labels enumerate the same

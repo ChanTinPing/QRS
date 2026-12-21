@@ -1,4 +1,7 @@
-import SATEnergyActualPairTieIntegral
+module
+
+public import SATEnergyActualPairTieIntegral
+@[expose] public section
 
 /-!
 # A true fixed soft pair ties with probability tending to zero

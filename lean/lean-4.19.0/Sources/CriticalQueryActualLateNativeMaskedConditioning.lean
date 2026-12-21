@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeTrueSpliceTVRow
-import CriticalQueryReferenceVetoWeight
+module
+
+public import CriticalQueryActualLateNativeTrueSpliceTVRow
+public import CriticalQueryReferenceVetoWeight
+@[expose] public section
 
 /-! A two-replica hidden test can leave fully visible constraints in
 the reference law, rather than charging them as hidden dependence. -/

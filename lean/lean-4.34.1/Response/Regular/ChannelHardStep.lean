@@ -1,5 +1,8 @@
-import Response.Regular.ChannelHardDelta
-import Response.Regular.TwoMissing
+module
+
+public import Response.Regular.ChannelHardDelta
+public import Response.Regular.TwoMissing
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

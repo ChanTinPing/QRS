@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceNumeric0795
-import CriticalQueryActualLateNativeReferenceForestAtomPGWSeedTail
+module
+
+public import CriticalQuerySeededReferenceNumeric0795
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWSeedTail
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization Reference
 open scoped Classical Topology

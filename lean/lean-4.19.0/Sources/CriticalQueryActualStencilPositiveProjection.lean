@@ -1,5 +1,8 @@
-import CriticalQueryActualReducedStencilAtom
-import CriticalQueryTwoIsolatedRoleProduct
+module
+
+public import CriticalQueryActualReducedStencilAtom
+public import CriticalQueryTwoIsolatedRoleProduct
+@[expose] public section
 
 /-! A positive upper bound on exact retained-label assignments survives
 projection to the actual old/surplus roles. Normalized labelled trees

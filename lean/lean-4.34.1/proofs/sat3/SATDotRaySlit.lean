@@ -1,5 +1,8 @@
-import SATDotRayNegative
-import SATDotNorthMinusBounds
+module
+
+public import SATDotRayNegative
+public import SATDotNorthMinusBounds
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.Arms
 open Response.SAT

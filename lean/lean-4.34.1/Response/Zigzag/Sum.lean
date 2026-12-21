@@ -1,4 +1,7 @@
-import Response.Zigzag.Power
+module
+
+public import Response.Zigzag.Power
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

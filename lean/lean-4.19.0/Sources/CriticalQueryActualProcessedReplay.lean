@@ -1,5 +1,8 @@
-import CriticalQueryActualProcessedPartitionStep
-import CriticalQueryPhysicalRawRateVector
+module
+
+public import CriticalQueryActualProcessedPartitionStep
+public import CriticalQueryPhysicalRawRateVector
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

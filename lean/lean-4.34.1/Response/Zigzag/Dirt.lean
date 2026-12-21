@@ -1,4 +1,7 @@
-import Response.Zigzag.Hazard
+module
+
+public import Response.Zigzag.Hazard
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

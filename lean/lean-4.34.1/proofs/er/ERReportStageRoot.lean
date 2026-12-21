@@ -1,5 +1,8 @@
-import ERReportMarked
-import ERReportJointSplice
+module
+
+public import ERReportMarked
+public import ERReportJointSplice
+@[expose] public section
 
 /-! From an actual globally conditioned stage to one marked-root cut on
 each original prefix. The fresh typed word does not become independent

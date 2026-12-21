@@ -1,5 +1,8 @@
-import TerminalDegreeAdaptiveDoubleChernoff
-import CriticalQueryTrueRankHits
+module
+
+public import TerminalDegreeAdaptiveDoubleChernoff
+public import CriticalQueryTrueRankHits
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable

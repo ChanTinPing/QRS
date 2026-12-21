@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCostScalar
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCostScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

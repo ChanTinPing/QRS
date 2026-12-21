@@ -1,5 +1,8 @@
-import BookSingleSurvivalPrefixPair
-import BookSingleSurvivalMarkedInvariance
+module
+
+public import BookSingleSurvivalPrefixPair
+public import BookSingleSurvivalMarkedInvariance
+@[expose] public section
 
 /-! # Complete genuinely marked witnesses over all unmarked tips -/
 namespace JSP960.BookSingleSurvival.PrefixCompletion

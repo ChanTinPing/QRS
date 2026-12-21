@@ -1,4 +1,7 @@
-import Response.SATModel.Duo
+module
+
+public import Response.SATModel.Duo
+@[expose] public section
 
 /-!
 A positive single-level trial forces positive violation density. All

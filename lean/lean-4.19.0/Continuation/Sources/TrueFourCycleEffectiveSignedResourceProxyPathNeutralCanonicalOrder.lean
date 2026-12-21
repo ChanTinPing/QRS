@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNeutralSwapped
-import TrueFourCycleNativeConeCanonicalCell
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNeutralSwapped
+public import TrueFourCycleNativeConeCanonicalCell
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival JSP960.BookSingleSurvival.Catalog

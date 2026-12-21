@@ -1,6 +1,9 @@
-import Response.Regular.NearOneKernel
-import Response.Regular.DiffuseInput
-import Response.Regular.HardOutSmall
+module
+
+public import Response.Regular.NearOneKernel
+public import Response.Regular.DiffuseInput
+public import Response.Regular.HardOutSmall
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

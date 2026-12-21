@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalRate
-import TrueFourCycleDepthStrength
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import TrueFourCycleNativeTerminalRate
+public import TrueFourCycleDepthStrength
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Real JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

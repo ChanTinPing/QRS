@@ -1,4 +1,7 @@
-import SATEnergyActualRelayCover
+module
+
+public import SATEnergyActualRelayCover
+@[expose] public section
 
 /-!
 # Removing unused names before taking independent clock-label products

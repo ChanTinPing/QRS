@@ -1,4 +1,7 @@
-import CriticalQueryActualSpectralNoise
+module
+
+public import CriticalQueryActualSpectralNoise
+@[expose] public section
 
 /-! Assembled signed rates for one actual fixed-size path. The long
 history is a quadratic mean bill whereas short rank windows are a

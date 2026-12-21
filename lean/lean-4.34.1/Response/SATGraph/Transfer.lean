@@ -1,5 +1,8 @@
-import Response.SATGraph.Pressure
-import Response.ER.Empirical
+module
+
+public import Response.SATGraph.Pressure
+public import Response.ER.Empirical
+@[expose] public section
 
 /-!
 # From the hidden construction to a bound on ordinary formulas

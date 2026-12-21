@@ -1,5 +1,8 @@
-import SATDotRayHighQuote
-import SATDotRayProposed
+module
+
+public import SATDotRayHighQuote
+public import SATDotRayProposed
+@[expose] public section
 namespace NorthCert
 open Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur
 set_option maxHeartbeats 0

@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairReplay
+module
+
+public import CriticalQueryPhysicalPairReplay
+@[expose] public section
 
 /-! Endpoint result for literal pairs of vertices of the fixed count
 forest. The only path input is row feasibility of the exact replay:

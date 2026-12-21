@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLForwardEigenmix
-import BookPrivateCavityWheelTraceBridge
-import BookPrivateCavityBFLForwardActualGuard
+module
+
+public import BookPrivateCavityBFLForwardEigenmix
+public import BookPrivateCavityWheelTraceBridge
+public import BookPrivateCavityBFLForwardActualGuard
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.BookJointSurvival

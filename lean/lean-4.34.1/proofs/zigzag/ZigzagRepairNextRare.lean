@@ -1,5 +1,8 @@
-import ZigzagRepairNextBatch
-import ZigzagRepairNextCollisions
+module
+
+public import ZigzagRepairNextBatch
+public import ZigzagRepairNextCollisions
+@[expose] public section
 
 /-! The matching-distance estimate holds simultaneously over all
 same-size batches, outside a rare event on the original graph. -/

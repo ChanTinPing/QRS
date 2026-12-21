@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleUniformLedger
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleUniformLedger
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

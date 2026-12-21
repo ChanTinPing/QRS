@@ -1,7 +1,10 @@
-import TrueFourCycleHigherOffActualPaletteProjection
-import TrueFourCycleHigherOffExcessInvariant
-import TrueFourCycleHigherOffCapSwapInvariant
-import BookJointSurvivalTranscriptMeasurable
+module
+
+public import TrueFourCycleHigherOffActualPaletteProjection
+public import TrueFourCycleHigherOffExcessInvariant
+public import TrueFourCycleHigherOffCapSwapInvariant
+public import BookJointSurvivalTranscriptMeasurable
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.FirstRead JSP960.BookJointSurvival.Timeline

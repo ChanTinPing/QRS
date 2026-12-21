@@ -1,4 +1,7 @@
-import Response.Regular.Bonferroni
+module
+
+public import Response.Regular.Bonferroni
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,5 +1,8 @@
-import Response.SATSign.SchurArm
-import Response.SATSign.ActualOrbit
+module
+
+public import Response.SATSign.SchurArm
+public import Response.SATSign.ActualOrbit
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Response.ER

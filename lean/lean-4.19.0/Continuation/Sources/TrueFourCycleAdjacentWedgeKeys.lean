@@ -1,5 +1,8 @@
+module
+
 -- Source-only: deterministic wedge names and its literal original two-root readout.
-import TrueFourCycleOpenWedgeCanonicalCovariance
+public import TrueFourCycleOpenWedgeCanonicalCovariance
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

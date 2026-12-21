@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostFreshReplay
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSectorImages
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostFreshReplay
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSectorImages
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

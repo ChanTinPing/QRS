@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRoutedPrivatePaths
-import TrueFourCycleNativeFreshEventAdmission
+module
+
+public import TrueFourCycleNativeRoutedPrivatePaths
+public import TrueFourCycleNativeFreshEventAdmission
+@[expose] public section
 
 /-! A truly positive routed named call provides the full-horizon
 failure of the private row rooted at each of its focused physical

@@ -1,5 +1,8 @@
-import BookJointSurvivalChronologicalScan
-import BookJointSurvivalZeroAssembly
+module
+
+public import BookJointSurvivalChronologicalScan
+public import BookJointSurvivalZeroAssembly
+@[expose] public section
 
 /-! Canonical root calls for an arbitrary set of positive seed edges.
 The deterministic seed labels are included once, and each root tag is

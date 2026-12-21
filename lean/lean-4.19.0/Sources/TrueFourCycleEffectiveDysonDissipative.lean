@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOperatorEvolution
-import TrueFourCycleEffectiveDysonSolution
+module
+
+public import TrueFourCycleEffectiveOperatorEvolution
+public import TrueFourCycleEffectiveDysonSolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped RealInnerProductSpace

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualRosterERClosed
-import CriticalQueryActualLateNativeForestSplice
+module
+
+public import CriticalQueryTrueResidualForestActualRosterERClosed
+public import CriticalQueryActualLateNativeForestSplice
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Reference Poissonization
 open scoped Classical

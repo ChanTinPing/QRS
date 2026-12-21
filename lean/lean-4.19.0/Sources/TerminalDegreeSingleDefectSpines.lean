@@ -1,5 +1,8 @@
-import TerminalDegreeTrackedSingleRoot
-import BookSingleSurvivalShortCodeHit
+module
+
+public import TerminalDegreeTrackedSingleRoot
+public import BookSingleSurvivalShortCodeHit
+@[expose] public section
 
 /-!
 # True first extra in the single-root degree scan

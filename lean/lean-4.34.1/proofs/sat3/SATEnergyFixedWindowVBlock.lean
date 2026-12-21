@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowRank
+module
+
+public import SATEnergyFixedWindowRank
+@[expose] public section
 
 /-! A root warning and every outgoing hit are already determined by the
 ordered list of clause conjunctions. The same finite list leaves the

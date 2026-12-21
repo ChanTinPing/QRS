@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowAtlas
+module
+
+public import SATEnergyFixedWindowAtlas
+@[expose] public section
 
 /- Layout -/
 /- Join -/

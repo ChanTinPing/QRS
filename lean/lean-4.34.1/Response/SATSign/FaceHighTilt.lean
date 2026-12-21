@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighActual
+module
+
+public import Response.SATSign.FaceHighActual
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

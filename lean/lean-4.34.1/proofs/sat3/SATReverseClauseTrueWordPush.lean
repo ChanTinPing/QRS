@@ -1,5 +1,8 @@
-import SATReverseClauseWordReroot
-import SATReverseNestedActualTransition
+module
+
+public import SATReverseClauseWordReroot
+public import SATReverseNestedActualTransition
+@[expose] public section
 
 /-! The actual original clause-word continuation is the exact
 pushforward of the typed legal edge fibre and only the independent

@@ -1,6 +1,9 @@
-import TerminalDegreeActualInternalRoster
-import TerminalDegreeSingleWordEnvelope
-import TerminalDegreeContinuousCount
+module
+
+public import TerminalDegreeActualInternalRoster
+public import TerminalDegreeSingleWordEnvelope
+public import TerminalDegreeContinuousCount
+@[expose] public section
 
 /-! Probability of exceeding the real visit counter. In the private
 tape we pay one path per distinct selected entry. All paid paths

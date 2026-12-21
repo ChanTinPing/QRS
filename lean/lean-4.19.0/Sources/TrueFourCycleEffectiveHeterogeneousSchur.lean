@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDysonInterior
-import BookPrivateCavityPhysicalLinkDrift
+module
+
+public import TrueFourCycleEffectiveDysonInterior
+public import BookPrivateCavityPhysicalLinkDrift
+@[expose] public section
 
 /-! Row/column interpolation for the signed, time-dependent
 perturbation of an effective anchor link. The weighted links need

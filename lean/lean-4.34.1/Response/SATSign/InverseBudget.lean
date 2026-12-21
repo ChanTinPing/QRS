@@ -1,7 +1,10 @@
-import Response.SATSign.ActualOrbit
-import Response.SATSign.PriorPowers
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import Response.SATSign.ActualOrbit
+public import Response.SATSign.PriorPowers
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 namespace Response.SATSign
 set_option maxHeartbeats 2000000

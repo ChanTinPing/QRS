@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceSubcritical
-import CriticalQueryActualLateNativeGrowingStoppedHoleDensity
+module
+
+public import CriticalQueryActualLateNativeReferenceSubcritical
+public import CriticalQueryActualLateNativeGrowingStoppedHoleDensity
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Real FIFO Predictable Poissonization Reference JSP960.BookJointSurvival.Timeline

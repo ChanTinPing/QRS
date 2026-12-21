@@ -1,5 +1,8 @@
-import BookPrivateCavityBookRelativeError
-import BookPrivateCavityWheelMartingale
+module
+
+public import BookPrivateCavityBookRelativeError
+public import BookPrivateCavityWheelMartingale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.BookSingleSurvival.OffPathEnvelope

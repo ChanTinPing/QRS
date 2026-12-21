@@ -1,5 +1,8 @@
-import Response.Zigzag.Share
-import Response.Zigzag.Rare
+module
+
+public import Response.Zigzag.Share
+public import Response.Zigzag.Rare
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

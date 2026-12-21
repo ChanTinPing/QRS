@@ -1,6 +1,9 @@
-import RegularPruned
-import RegularShort
-import RegularRates
+module
+
+public import RegularPruned
+public import RegularShort
+public import RegularRates
+@[expose] public section
 
 /-! A pairing-space criterion for the positive side of the regular
 colouring problem. Only the unscreened laws need factorial limits. -/

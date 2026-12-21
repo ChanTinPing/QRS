@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
-import CriticalQueryActualLateNativeCriticalCompactSignedComplete
+module
+
+public import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
+public import CriticalQueryActualLateNativeCriticalCompactSignedComplete
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable Poissonization Reference

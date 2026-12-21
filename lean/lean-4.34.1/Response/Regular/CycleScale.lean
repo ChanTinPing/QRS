@@ -1,7 +1,10 @@
-import Response.Regular.Sockets
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.Regular.Sockets
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 open Filter
 noncomputable section

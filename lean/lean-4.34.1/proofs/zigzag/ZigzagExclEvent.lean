@@ -1,4 +1,7 @@
-import ZigzagExclMatching
+module
+
+public import ZigzagExclMatching
+@[expose] public section
 
 /-! Exclusion at a fixed number of colours under the ordinary graph law. -/
 open Finset Real Filter

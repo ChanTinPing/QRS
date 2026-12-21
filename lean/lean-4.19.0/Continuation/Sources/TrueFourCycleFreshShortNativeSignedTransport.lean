@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortNativeSignedColumns
-import TrueFourCycleIndependentOffFreshShortFieldSemigroup
+module
+
+public import TrueFourCycleFreshShortNativeSignedColumns
+public import TrueFourCycleIndependentOffFreshShortFieldSemigroup
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory NormedSpace JSP960.TerminalDegreeAdaptive

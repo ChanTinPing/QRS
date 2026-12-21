@@ -1,4 +1,7 @@
-import Response.Regular.BudgetCancel
+module
+
+public import Response.Regular.BudgetCancel
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

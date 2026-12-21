@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativePatternUpper
-import TerminalDegreeLateEnergyPortableT4NativeQuery
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternUpper
+public import TerminalDegreeLateEnergyPortableT4NativeQuery
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.BookPrivateCavity

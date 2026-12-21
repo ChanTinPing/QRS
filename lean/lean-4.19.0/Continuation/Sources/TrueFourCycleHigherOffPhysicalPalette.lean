@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffInvokedFacePalette
-import TrueFourCycleHigherOffSharedHomeCorner
+module
+
+public import TrueFourCycleHigherOffInvokedFacePalette
+public import TrueFourCycleHigherOffSharedHomeCorner
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

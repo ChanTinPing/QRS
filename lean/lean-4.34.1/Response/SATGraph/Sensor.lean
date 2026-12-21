@@ -1,4 +1,7 @@
-import Response.SATGraph.Predictor
+module
+
+public import Response.SATGraph.Predictor
+@[expose] public section
 
 /-!
 # Multipliers and residual tests of an empirical panel

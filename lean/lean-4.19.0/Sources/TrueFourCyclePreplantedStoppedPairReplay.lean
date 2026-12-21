@@ -1,6 +1,9 @@
-import TrueFourCyclePreplantedStoppedNative
-import TrueFourCycleMixedPairReplay
-import TrueFourCycleMixedEnabledReads
+module
+
+public import TrueFourCyclePreplantedStoppedNative
+public import TrueFourCycleMixedPairReplay
+public import TrueFourCycleMixedEnabledReads
+@[expose] public section
 
 /-! Replay the selected capped old-forest pairs on their genuine
 source jobs, with one common physical disjointness certificate, retaining executable

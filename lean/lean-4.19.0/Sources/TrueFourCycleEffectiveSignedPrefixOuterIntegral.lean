@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPrefixTwoArm
+module
+
+public import TrueFourCycleEffectiveSignedPrefixTwoArm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Finset

@@ -1,4 +1,7 @@
-import SATReversePhysicalWordBase
+module
+
+public import SATReversePhysicalWordBase
+@[expose] public section
 
 /-! An incoming word from the actual port law sees only positive
 letters. Its mass already includes the public type. -/

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordPieceRepCount
+module
+
+public import CriticalQueryTrueResidualForestChordPieceRepCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

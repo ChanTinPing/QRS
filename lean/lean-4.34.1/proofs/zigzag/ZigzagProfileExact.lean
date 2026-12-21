@@ -1,5 +1,8 @@
-import ZigzagProfileBill
-import ZigzagProfileMass
+module
+
+public import ZigzagProfileBill
+public import ZigzagProfileMass
+@[expose] public section
 
 /-! Exact reconciliation of the integer profile and the permutation
 normalization used in the large-overlap calculation. -/

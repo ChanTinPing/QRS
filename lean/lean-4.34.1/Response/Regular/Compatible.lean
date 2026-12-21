@@ -1,4 +1,7 @@
-import Response.Regular.LocalLimit
+module
+
+public import Response.Regular.LocalLimit
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

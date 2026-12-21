@@ -1,4 +1,7 @@
-import Response.Cube.Batch
+module
+
+public import Response.Cube.Batch
+@[expose] public section
 
 noncomputable section
 open Finset

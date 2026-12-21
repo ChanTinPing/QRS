@@ -1,5 +1,8 @@
-import TrueFourCycleActualMixedSupportCap
-import BookJointSurvivalPricedNormal
+module
+
+public import TrueFourCycleActualMixedSupportCap
+public import BookJointSurvivalPricedNormal
+@[expose] public section
 
 /-! Numerical reduced host scaffold for a genuine mixed signed ledger.
 This is the structural count used before the weighted marked

@@ -1,4 +1,7 @@
-import SATEnergyWholePalmGoal
+module
+
+public import SATEnergyWholePalmGoal
+@[expose] public section
 /-! Finite disintegration of the exact marked-edge law, before either
 of the two truncations. Null transitions are never conditioned on. -/
 noncomputable section

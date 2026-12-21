@@ -1,5 +1,8 @@
-import Response.QRS.EvenStencil
-import Response.QRS.MomentWitness
+module
+
+public import Response.QRS.EvenStencil
+public import Response.QRS.MomentWitness
+@[expose] public section
 
 open Finset Polynomial
 open Response.ER.Probe (Law avg)

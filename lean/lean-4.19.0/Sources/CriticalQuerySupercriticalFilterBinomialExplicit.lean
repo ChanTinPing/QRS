@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalMaskedStarMass
-import CriticalQueryTrueResidualForestBinomialSandwichTail
-import CriticalQueryTrueResidualForestAbsenceExponential
+module
+
+public import CriticalQuerySupercriticalMaskedStarMass
+public import CriticalQueryTrueResidualForestBinomialSandwichTail
+public import CriticalQueryTrueResidualForestAbsenceExponential
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

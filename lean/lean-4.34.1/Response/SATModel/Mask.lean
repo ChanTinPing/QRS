@@ -1,5 +1,8 @@
-import Response.SATModel.Cube
-import Response.SATModel.Orbit
+module
+
+public import Response.SATModel.Cube
+public import Response.SATModel.Orbit
+@[expose] public section
 
 /-!
 Each signed name has at most one active soft charge. A new Bernoulli cue

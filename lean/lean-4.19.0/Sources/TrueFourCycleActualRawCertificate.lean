@@ -1,5 +1,8 @@
-import TrueFourCycleMixedExtraMarks
-import TrueFourCycleMixedNumbering
+module
+
+public import TrueFourCycleMixedExtraMarks
+public import TrueFourCycleMixedNumbering
+@[expose] public section
 
 /-! Passing the fixed mixed raw-clock certificate is necessary for the
 genuine trace carrying that shape and its recorded per-type job letters.

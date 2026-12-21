@@ -1,5 +1,8 @@
-import HEAGaussian
-import HighTemperature
+module
+
+public import HEAGaussian
+public import HighTemperature
+@[expose] public section
 
 /-!
 # Summing the variances at a fixed site

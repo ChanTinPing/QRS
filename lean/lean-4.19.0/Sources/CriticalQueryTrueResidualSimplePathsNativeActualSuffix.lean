@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualSimplePathsNativeBookFinite
-import CriticalQueryTrueResidualSimplePathsNativeSuffix
-import CriticalQueryTrueResidualSimplePathsNativeFixedNumeric
-import TerminalDegreeActualCut
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeBookFinite
+public import CriticalQueryTrueResidualSimplePathsNativeSuffix
+public import CriticalQueryTrueResidualSimplePathsNativeFixedNumeric
+public import TerminalDegreeActualCut
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Filter Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

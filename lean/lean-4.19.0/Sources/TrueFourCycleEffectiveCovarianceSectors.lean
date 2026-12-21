@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveFinitePathCovariance
-import TrueFourCycleEffectiveProbeSectorLaw
+module
+
+public import TrueFourCycleEffectiveFinitePathCovariance
+public import TrueFourCycleEffectiveProbeSectorLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

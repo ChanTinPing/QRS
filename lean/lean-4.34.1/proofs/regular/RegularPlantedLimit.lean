@@ -1,4 +1,7 @@
-import RegularPlantedScale
+module
+
+public import RegularPlantedScale
+@[expose] public section
 
 /-! No tilted cycle or prescribed matching estimates are assumed. A
 shrinking star-histogram window and convergence of its total mass suffice. -/

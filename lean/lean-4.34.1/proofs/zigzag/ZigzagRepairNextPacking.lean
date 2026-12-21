@@ -1,5 +1,8 @@
-import ZigzagRepairNextTrim
-import ZigzagRepairNextAlarm
+module
+
+public import ZigzagRepairNextTrim
+public import ZigzagRepairNextAlarm
+@[expose] public section
 
 /-! Recover geometric separation for every pair of matchings in the
 actual retained menu, simultaneously over all batches. -/

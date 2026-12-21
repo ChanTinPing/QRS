@@ -1,4 +1,7 @@
-import SATMidScale
+module
+
+public import SATMidScale
+@[expose] public section
 
 /-! Separate the diagonal rays from all higher orders at once. -/
 

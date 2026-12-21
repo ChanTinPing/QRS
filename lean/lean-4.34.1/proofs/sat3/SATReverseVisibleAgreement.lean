@@ -1,4 +1,7 @@
-import SATReversePairCensor
+module
+
+public import SATReversePairCensor
+@[expose] public section
 
 /-! A relation on signed edges parametrized by the reverse route.
 The two signs and both warning bits are unchanged. The current forward

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeMarkedCoreOwner
-import BookSingleSurvivalAllPairPool
-import Mathlib.Data.Fin.Rev
+module
+
+public import TrueFourCycleNativeMarkedCoreOwner
+public import BookSingleSurvivalAllPairPool
+public import Mathlib.Data.Fin.Rev
+@[expose] public section
 
 /-! Orient a cone at the actual first spoke without changing its physical
 vertex set, core, or initial seed. No action history is reordered here. -/

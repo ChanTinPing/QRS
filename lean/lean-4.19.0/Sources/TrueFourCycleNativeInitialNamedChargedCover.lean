@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialDecodedPaidCount
+module
+
+public import TrueFourCycleNativeInitialDecodedPaidCount
+@[expose] public section
 
 /-! A real named-pivot active pair is covered by its own
 predeclared decoded code. The entire paid event is on one

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalWeightedLink
-import TrueFourCycleEffectivePhysicalLinkRows
+module
+
+public import TrueFourCycleEffectivePhysicalWeightedLink
+public import TrueFourCycleEffectivePhysicalLinkRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,6 +1,9 @@
-import ERReportWindow
-import ERReportStability
-import Response.ERLower.OfferCap
+module
+
+public import ERReportWindow
+public import ERReportStability
+public import Response.ERLower.OfferCap
+@[expose] public section
 
 /-! Carry a pre/post pair of empirical reports under the true emitted
 offer, not under reference-uniform locations. -/

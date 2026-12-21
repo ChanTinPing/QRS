@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCanonicalLabel
-import CriticalQueryReferenceResidual
+module
+
+public import CriticalQueryTrueResidualForestActualCanonicalLabel
+public import CriticalQueryReferenceResidual
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Reference
 open scoped Classical

@@ -1,4 +1,7 @@
-import SATMidMix
+module
+
+public import SATMidMix
+@[expose] public section
 
 /-! Dividing by the off-diagonal displacement produces exactly the
 product of two posterior derivatives and one prior derivative. -/

@@ -1,5 +1,8 @@
-import Response.Cube.Direct
-import Response.Cube.Counter
+module
+
+public import Response.Cube.Direct
+public import Response.Cube.Counter
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

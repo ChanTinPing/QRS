@@ -1,4 +1,7 @@
-import FVScale
+module
+
+public import FVScale
+@[expose] public section
 
 /-!
 # The expected loss at one large interval

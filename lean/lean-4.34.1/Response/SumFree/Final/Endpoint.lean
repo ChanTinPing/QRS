@@ -1,4 +1,7 @@
-import Response.SumFree.Final.Spectral
+module
+
+public import Response.SumFree.Final.Spectral
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Classical Real Protected Paths

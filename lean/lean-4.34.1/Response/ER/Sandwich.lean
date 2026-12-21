@@ -1,7 +1,10 @@
-import Response.ER.Slice
-import Response.ER.Variance
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Response.ER.Slice
+public import Response.ER.Variance
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Fixed

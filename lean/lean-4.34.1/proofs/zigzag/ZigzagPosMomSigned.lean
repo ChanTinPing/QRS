@@ -1,4 +1,7 @@
-import ZigzagPosMomLift
+module
+
+public import ZigzagPosMomLift
+@[expose] public section
 
 /-! Absence comparison for arbitrary ambient queries, first
 pointwise in the marks and then after mark integration. -/

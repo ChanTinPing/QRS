@@ -1,4 +1,7 @@
-import SATEnergyActualVariableProductLimit
+module
+
+public import SATEnergyActualVariableProductLimit
+@[expose] public section
 
 /-! On a genuine clause, the two children after entering the clause need not
 carry the same test. Bound the product telescopically before conditioning;

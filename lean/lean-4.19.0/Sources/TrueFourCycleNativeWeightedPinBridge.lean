@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOldPinMarginal
-import TrueFourCycleOrderedPartialCombined
+module
+
+public import TrueFourCycleNativeOldPinMarginal
+public import TrueFourCycleOrderedPartialCombined
+@[expose] public section
 
 /-! Mixed old/fresh marks use one ordered simplex. The old side
 need only have a dominated *marginal* of its accepted-cell pin

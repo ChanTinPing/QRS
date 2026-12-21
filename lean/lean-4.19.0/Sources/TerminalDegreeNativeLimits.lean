@@ -1,4 +1,7 @@
-import TerminalDegreeNativeNumerics
+module
+
+public import TerminalDegreeNativeNumerics
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Topology

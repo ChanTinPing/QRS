@@ -1,5 +1,8 @@
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

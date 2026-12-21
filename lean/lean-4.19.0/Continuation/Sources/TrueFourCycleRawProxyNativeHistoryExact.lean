@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: the actual one-gate identity with the literal proxy inputs.
-import TrueFourCycleRawProxyNativeGateChart
+public import TrueFourCycleRawProxyNativeGateChart
+@[expose] public section
 
 /-! Keep the true mixed error under the signed integral while its
 absolute majorant is handled by the transferring triangle measure.

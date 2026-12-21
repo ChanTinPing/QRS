@@ -1,4 +1,7 @@
-import Response.ERLower.ConditionalMix
+module
+
+public import Response.ERLower.ConditionalMix
+@[expose] public section
 
 /-! Forgetting the priors of the other positions restores their iid
 posterior marginal. The old and refreshed letters at the selected slot

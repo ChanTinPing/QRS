@@ -1,5 +1,8 @@
-import BookSingleSurvivalPrefixMixture
-import RemovalPriorityLaw
+module
+
+public import BookSingleSurvivalPrefixMixture
+public import RemovalPriorityLaw
+@[expose] public section
 
 /-! # Accepted-history expectations under a single uniform priority ranking -/
 namespace JSP960.BookSingleSurvival.HistoryExpectation

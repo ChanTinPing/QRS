@@ -1,6 +1,9 @@
-import TrueFourCycleNativeScopedInvokeCapacity
-import TrueFourCycleNativeWithinTypeClean
-import TrueFourCycleNativeScopedConeFresh
+module
+
+public import TrueFourCycleNativeScopedInvokeCapacity
+public import TrueFourCycleNativeWithinTypeClean
+public import TrueFourCycleNativeScopedConeFresh
+@[expose] public section
 
 /-! Actual clean scoped reads of one *type* have one logical
 owner regardless of X/Y/W replica. This is stronger than the

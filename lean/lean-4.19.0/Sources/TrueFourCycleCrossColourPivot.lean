@@ -1,5 +1,8 @@
-import TrueFourCycleMarkedPathEnrolled
-import TrueFourCycleOrdinaryColourPaths
+module
+
+public import TrueFourCycleMarkedPathEnrolled
+public import TrueFourCycleOrdinaryColourPaths
+@[expose] public section
 
 /-! Crossing colours is an actual marked event: two distinct roots
 cannot produce the same nonzero pivotal coordinate using only their

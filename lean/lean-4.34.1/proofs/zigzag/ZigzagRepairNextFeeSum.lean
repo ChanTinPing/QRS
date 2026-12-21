@@ -1,4 +1,7 @@
-import ZigzagRepairNextFee
+module
+
+public import ZigzagRepairNextFee
+@[expose] public section
 
 /-! Expectation of the total charge over all completions. -/
 open Finset Real

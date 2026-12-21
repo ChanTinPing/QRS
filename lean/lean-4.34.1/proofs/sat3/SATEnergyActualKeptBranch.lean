@@ -1,5 +1,8 @@
-import SATEnergyRetainedRootStream
-import SATEnergyActualIsolatedClock
+module
+
+public import SATEnergyRetainedRootStream
+public import SATEnergyActualIsolatedClock
+@[expose] public section
 
 /-!
 # A kept physical child uses the same incoming hard state at a soft root

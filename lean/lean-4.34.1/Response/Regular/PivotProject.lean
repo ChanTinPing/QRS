@@ -1,4 +1,7 @@
-import Response.ER.Paired
+module
+
+public import Response.ER.Paired
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

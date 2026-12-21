@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
-import TerminalDegreeLateEnergyThinPredictorGuard
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+public import TerminalDegreeLateEnergyThinPredictorGuard
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4PhysicalCancellation
+module
+
+public import BookPrivateCavitySameMC4PhysicalCancellation
+@[expose] public section
 
 /-! Recenter the very same actual terminal adjacency matrix.
 No statement interchanges the density of two intervention worlds.

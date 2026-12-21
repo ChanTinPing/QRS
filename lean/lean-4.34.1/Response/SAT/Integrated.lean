@@ -1,5 +1,8 @@
-import Response.SAT.Blocks
-import Response.SAT.Matrix
+module
+
+public import Response.SAT.Blocks
+public import Response.SAT.Matrix
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.SAT.Reflection

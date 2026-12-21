@@ -1,6 +1,9 @@
-import TrueFourCycleNativePredictableCoordInjective
-import TrueFourCycleGeometryAndTypeOwnerStop
-import TrueFourCycleNativeFrozenStages
+module
+
+public import TrueFourCycleNativePredictableCoordInjective
+public import TrueFourCycleGeometryAndTypeOwnerStop
+public import TrueFourCycleNativeFrozenStages
+@[expose] public section
 
 /-! The actual mixed scanner with a fixed, before-read scoped
 logical key. On the physical array this is exactly the original

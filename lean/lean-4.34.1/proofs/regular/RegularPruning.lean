@@ -1,9 +1,12 @@
-import RegularPruneAverage
-import RegularPruneCut
-import RegularPruneLoss
-import RegularPruningCriterion
-import RegularRootInput
-import Response.Regular.TwinColouring
+module
+
+public import RegularPruneAverage
+public import RegularPruneCut
+public import RegularPruneLoss
+public import RegularPruningCriterion
+public import RegularRootInput
+public import Response.Regular.TwinColouring
+@[expose] public section
 
 /-! The additional checks needed for the near and middle bounds cost
 vanishing planted mass. The cycle restriction is already part of the mark. -/

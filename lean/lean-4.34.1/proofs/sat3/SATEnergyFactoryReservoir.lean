@@ -1,5 +1,8 @@
-import SATEnergyBipartiteRepeat
-import SATEnergyActualBill
+module
+
+public import SATEnergyBipartiteRepeat
+public import SATEnergyActualBill
+@[expose] public section
 
 /-!
 # Large true colour reservoirs and small stock in the released sampler

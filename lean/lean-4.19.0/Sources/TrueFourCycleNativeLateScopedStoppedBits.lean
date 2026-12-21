@@ -1,6 +1,9 @@
-import TrueFourCycleNativeAnswerStopLaw
-import TrueFourCycleNativeActualPinCoupling
-import TrueFourCycleNativeCleanStopProof
+module
+
+public import TrueFourCycleNativeAnswerStopLaw
+public import TrueFourCycleNativeActualPinCoupling
+public import TrueFourCycleNativeCleanStopProof
+@[expose] public section
 
 /-! The same adaptive, measure-preserving first-read coupling can keep
 the true answer vector and its old pins simultaneously. A geometry

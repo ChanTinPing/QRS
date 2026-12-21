@@ -1,4 +1,7 @@
-import SATEnergyWholePalmGoal
+module
+
+public import SATEnergyWholePalmGoal
+@[expose] public section
 
 /-! A single supported tag at almost every point of either output
 law. No measurable choice of a decoder is needed. -/

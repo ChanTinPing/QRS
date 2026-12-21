@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLMomentOuterPin
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMomentOuterPin
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

@@ -1,5 +1,8 @@
-import SATEnergyBareShapeRead
-import SATEnergyMeasuredPoisson
+module
+
+public import SATEnergyBareShapeRead
+public import SATEnergyMeasuredPoisson
+@[expose] public section
 
 /-! The leaves of one literal finite bare shape, with the same signed
 positions and clause order as the physical Poisson window. -/

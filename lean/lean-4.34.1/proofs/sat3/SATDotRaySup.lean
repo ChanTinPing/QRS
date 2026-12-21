@@ -1,5 +1,8 @@
-import SATDotRayReal
-import Response.SAT.Stable
+module
+
+public import SATDotRayReal
+public import Response.SAT.Stable
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection.Ray

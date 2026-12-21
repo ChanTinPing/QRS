@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialSectorNormalization
+module
+
+public import TrueFourCycleNativeInitialSectorNormalization
+@[expose] public section
 
 /-! Sort only paid gates. Unpaid coordinates need not be revealed
 or assigned to either hybrid. Restoring up to three deleted slots

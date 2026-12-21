@@ -1,5 +1,8 @@
-import Response.SATGraph.PublicFibre
-import Response.SATGraph.MacroMean
+module
+
+public import Response.SATGraph.PublicFibre
+public import Response.SATGraph.MacroMean
+@[expose] public section
 
 /-!
 # One-sided comparison by short tests

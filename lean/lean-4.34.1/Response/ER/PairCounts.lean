@@ -1,5 +1,8 @@
-import Response.ER.Counts
-import Response.ER.Price
+module
+
+public import Response.ER.Counts
+public import Response.ER.Price
+@[expose] public section
 open Equiv Response.Regular
 open Real Finset Filter Set
 open scoped Topology

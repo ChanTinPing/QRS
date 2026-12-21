@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMPrefixScale
+module
+
+public import TerminalDegreeLateEnergyThinSameMPrefixScale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.BookPrivateCavity.SameM

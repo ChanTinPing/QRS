@@ -1,6 +1,9 @@
-import Response.Regular.SupportCover
-import Response.Regular.SupportTail
-import Response.Regular.NearDistance
+module
+
+public import Response.Regular.SupportCover
+public import Response.Regular.SupportTail
+public import Response.Regular.NearDistance
+@[expose] public section
 
 open Finset Real Response.ER.Warning
 open scoped Classical

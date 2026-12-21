@@ -1,7 +1,10 @@
-import Response.Regular.Bonferroni
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Ring.Real
+module
+
+public import Response.Regular.Bonferroni
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Ring.Real
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

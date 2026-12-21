@@ -1,4 +1,7 @@
-import SATEnergyActualHistory
+module
+
+public import SATEnergyActualHistory
+@[expose] public section
 
 /-!
 # A last request on one concrete signed local microbatch record

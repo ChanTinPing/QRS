@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyRawC4DegreePaths
+module
+
+public import TerminalDegreeLateEnergyRawC4DegreePaths
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

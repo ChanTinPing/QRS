@@ -1,5 +1,8 @@
-import ZigzagTransUpperWindow
-import ZigzagPlacementMoment
+module
+
+public import ZigzagTransUpperWindow
+public import ZigzagPlacementMoment
+@[expose] public section
 
 /-! A weighted cylinder estimate, valid for any nonnegative
 statistic determined by the assignment on a small set S. -/

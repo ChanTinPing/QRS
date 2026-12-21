@@ -1,5 +1,8 @@
-import ZigzagPosMomFee
-import ZigzagRepairNextSetup
+module
+
+public import ZigzagPosMomFee
+public import ZigzagRepairNextSetup
+@[expose] public section
 
 /-! The two pieces of the large-overlap estimate both fit inside
 the count-dependent allowance from the partition profile. -/

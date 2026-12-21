@@ -1,5 +1,8 @@
-import TrueFourCycleNativeMaximalPrefixInterval
-import TrueFourCycleNativeUntouchedCorePort
+module
+
+public import TrueFourCycleNativeMaximalPrefixInterval
+public import TrueFourCycleNativeUntouchedCorePort
+@[expose] public section
 
 /-! Reroot a clean local job at its first named invocation.
 The first eager candidate on an endpoint does not constitute a

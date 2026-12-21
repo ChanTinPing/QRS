@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshDeepActualHostCalibration
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import TrueFourCycleIndependentOffFreshDeepActualHostCalibration
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Filter Finset Asymptotics JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw

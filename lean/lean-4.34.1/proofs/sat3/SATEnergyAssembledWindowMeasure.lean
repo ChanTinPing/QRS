@@ -1,4 +1,7 @@
-import SATEnergyAssembledAtoms
+module
+
+public import SATEnergyAssembledAtoms
+@[expose] public section
 
 /-!
 # Gluing all independent child reports at one tested window

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateReferenceOrdinalEdges
-import CriticalQueryActualLateTrueStoppedGeometry
-import CriticalQueryReferenceFIFOFullKernel
+module
+
+public import CriticalQueryActualLateReferenceOrdinalEdges
+public import CriticalQueryActualLateTrueStoppedGeometry
+public import CriticalQueryReferenceFIFOFullKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

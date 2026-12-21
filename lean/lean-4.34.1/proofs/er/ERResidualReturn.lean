@@ -1,4 +1,7 @@
-import ERResidualDecay
+module
+
+public import ERResidualDecay
+@[expose] public section
 
 /-! Replace the actually sampled socket by the fixed socket law
 without asserting independence of the price and the visible graph. -/

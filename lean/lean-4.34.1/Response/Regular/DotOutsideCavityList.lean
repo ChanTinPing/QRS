@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideCavity
-import Response.Regular.DotOutsideSocketFibre
+module
+
+public import Response.Regular.DotOutsideCavity
+public import Response.Regular.DotOutsideSocketFibre
+@[expose] public section
 
 /-! Exact product of hard occupancy masses for any list of unary queries,
 with repeated labels grouped without changing the finite ensemble. -/

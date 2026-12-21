@@ -1,4 +1,7 @@
-import ZigzagResidualActivity
+module
+
+public import ZigzagResidualActivity
+@[expose] public section
 
 /-! The actual top-size activity in the product-law placement
 expansion. -/

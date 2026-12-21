@@ -1,4 +1,7 @@
-import SATReverseOpposingCost
+module
+
+public import SATReverseOpposingCost
+@[expose] public section
 
 /-! The XXV §5 one-sided response lemma for the two actual signed laws.
 The error is averaged under the normalized root socket law. No lower

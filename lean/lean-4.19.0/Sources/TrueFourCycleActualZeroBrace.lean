@@ -1,5 +1,8 @@
-import TrueFourCycleActualTwoActiveEnrollment
-import TrueFourCycleCrossColourPivot
+module
+
+public import TrueFourCycleActualTwoActiveEnrollment
+public import TrueFourCycleCrossColourPivot
+@[expose] public section
 
 /-! For the real six-job trace, zero geometric excess means the
 polarized coefficient is identically zero for distinct contacted

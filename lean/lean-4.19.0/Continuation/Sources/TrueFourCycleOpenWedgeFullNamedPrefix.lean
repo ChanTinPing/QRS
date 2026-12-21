@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFullWidth
-import TrueFourCycleOpenWedgeNamedCanonicalSum
-import TrueFourCycleNativeLateLongNamedEffectivePrefix
-import TrueFourCycleNativeLateLongEffectivePrefix
-import TrueFourCycleNativeLateLongNamedCanonicalSum
+public import TrueFourCycleOpenWedgeFullWidth
+public import TrueFourCycleOpenWedgeNamedCanonicalSum
+public import TrueFourCycleNativeLateLongNamedEffectivePrefix
+public import TrueFourCycleNativeLateLongEffectivePrefix
+public import TrueFourCycleNativeLateLongNamedCanonicalSum
+@[expose] public section
 
 /-! The named raw tail is charged once per prescribed face, on
 prefixes where the entire declared cone is actually present. -/

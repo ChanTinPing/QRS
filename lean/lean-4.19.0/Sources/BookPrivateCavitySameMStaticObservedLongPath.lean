@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticObservedRelabel
-import BookPrivateCavitySameMStaticListPins
-import BookPrivateCavitySameMStaticPathColour
+module
+
+public import BookPrivateCavitySameMStaticObservedRelabel
+public import BookPrivateCavitySameMStaticListPins
+public import BookPrivateCavitySameMStaticPathColour
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

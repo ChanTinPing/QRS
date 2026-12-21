@@ -1,8 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # Positive finite negative-binomial truncation

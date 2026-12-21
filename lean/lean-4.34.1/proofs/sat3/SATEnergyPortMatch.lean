@@ -1,4 +1,7 @@
-import SATEnergyPortGroup
+module
+
+public import SATEnergyPortGroup
+@[expose] public section
 
 noncomputable section
 open scoped Classical

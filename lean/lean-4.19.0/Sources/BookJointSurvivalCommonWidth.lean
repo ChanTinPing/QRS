@@ -1,4 +1,7 @@
-import BookJointSurvivalParameterClose
+module
+
+public import BookJointSurvivalParameterClose
+@[expose] public section
 
 /-! Changing the cardinality bound used to pay the prefix spread does
 not change the probability scale assigned to any fixed seed. -/

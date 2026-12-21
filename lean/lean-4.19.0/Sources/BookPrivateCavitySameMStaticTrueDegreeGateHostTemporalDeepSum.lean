@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalSum
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set intervalIntegral JSP960.BookPrivateCavity

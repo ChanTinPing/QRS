@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixSpokeTop
-import TrueFourCycleEffectiveSignedPrefixNativePortChart
+module
+
+public import TrueFourCycleEffectiveSignedPrefixSpokeTop
+public import TrueFourCycleEffectiveSignedPrefixNativePortChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

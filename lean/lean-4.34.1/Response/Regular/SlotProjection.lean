@@ -1,5 +1,8 @@
-import Response.Regular.SlotReplica
-import Response.Regular.SlotRankProduct
+module
+
+public import Response.Regular.SlotReplica
+public import Response.Regular.SlotRankProduct
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix Kronecker

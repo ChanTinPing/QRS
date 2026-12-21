@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualMixedWordCut
-import TrueFourCycleAbstractSuffixChoices
+module
+
+public import TrueFourCycleNativeActualMixedWordCut
+public import TrueFourCycleAbstractSuffixChoices
+@[expose] public section
 
 /-! The late choices supplied to the abstract suffix enumerator are
 the real effective child rows, evaluated at the caller reconstructed

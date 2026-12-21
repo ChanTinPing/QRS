@@ -1,5 +1,8 @@
-import Response.ER.Mixture
-import Response.ER.Peel
+module
+
+public import Response.ER.Mixture
+public import Response.ER.Peel
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

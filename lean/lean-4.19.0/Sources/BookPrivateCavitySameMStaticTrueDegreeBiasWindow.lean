@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeBiasPower
-import BookPrivateCavitySameMStaticPhysicalSeparation
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeBiasPower
+public import BookPrivateCavitySameMStaticPhysicalSeparation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter

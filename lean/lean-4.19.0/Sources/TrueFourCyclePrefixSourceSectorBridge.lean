@@ -1,5 +1,8 @@
-import TrueFourCycleNaturalMeanDecomposition
-import TerminalDegreeLateEnergyThinSameMAnyGapLaw
+module
+
+public import TrueFourCycleNaturalMeanDecomposition
+public import TerminalDegreeLateEnergyThinSameMAnyGapLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

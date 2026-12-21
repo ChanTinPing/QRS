@@ -1,4 +1,7 @@
-import SATEnergyFiniteWordInventoryRound
+module
+
+public import SATEnergyFiniteWordInventoryRound
+@[expose] public section
 
 /-! Finite bounded-word rates sum to the genuine underlying event mass.
 This counts rounded macro populations and the isolated class without

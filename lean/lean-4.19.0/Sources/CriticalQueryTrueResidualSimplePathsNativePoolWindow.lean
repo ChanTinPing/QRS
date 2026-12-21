@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsNativeFinite
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeFinite
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

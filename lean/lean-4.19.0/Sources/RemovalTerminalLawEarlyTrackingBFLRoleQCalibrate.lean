@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingTriangleGuard
+module
+
+public import RemovalTerminalLawEarlyTrackingTriangleGuard
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

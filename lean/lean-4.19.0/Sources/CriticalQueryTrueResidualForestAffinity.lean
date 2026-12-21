@@ -1,4 +1,7 @@
-import CriticalQueryPredictableHellinger
+module
+
+public import CriticalQueryPredictableHellinger
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

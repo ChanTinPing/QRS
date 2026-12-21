@@ -1,6 +1,9 @@
+module
+
 -- Source-only: fixed passive edge weighted incidence pays only real anchors
 -- and the actual restricted row, for either endpoint orientation.
-import TrueFourCycleAdjacentOpenEndpointFold
+public import TrueFourCycleAdjacentOpenEndpointFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

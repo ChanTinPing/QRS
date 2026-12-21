@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortBackwardsTaggedCounting
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import TrueFourCycleFreshShortBackwardsTaggedCounting
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter NormedSpace

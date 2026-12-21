@@ -1,5 +1,8 @@
-import SATEnergyFullPositiveWordPalm
-import SATEnergyFullVariableWordReflection
+module
+
+public import SATEnergyFullPositiveWordPalm
+public import SATEnergyFullVariableWordReflection
+@[expose] public section
 
 /-! The native marked word laws for the two signs are related by a
 deterministic interchange of ordered arms. Thus the positive exact

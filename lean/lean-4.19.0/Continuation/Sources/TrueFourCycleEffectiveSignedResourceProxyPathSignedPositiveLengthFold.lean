@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixTwoArm
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedWholeInducedCorrection
+module
+
+public import TrueFourCycleEffectiveSignedPrefixTwoArm
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedWholeInducedCorrection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

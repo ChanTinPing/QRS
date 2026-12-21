@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsManyRoster
-import BookSingleSurvivalShortCodeHit
+module
+
+public import CriticalQueryTrueResidualSimplePathsManyRoster
+public import BookSingleSurvivalShortCodeHit
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits Chronological RegisteredSupport SeedOrigin CanonicalDefect ActualShapeLabels

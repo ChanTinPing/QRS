@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

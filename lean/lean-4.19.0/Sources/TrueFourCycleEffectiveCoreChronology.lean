@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveTetraLifetimeMass
+module
+
+public import TrueFourCycleEffectiveTetraLifetimeMass
+@[expose] public section
 
 /-! Chronological core with deterministic private lifetimes. A gate
 removes its resources only if they are still alive both externally

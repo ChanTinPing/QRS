@@ -1,6 +1,9 @@
-import TrueFourCycleThinJointDebitAssembly
-import TrueFourCycleIndependentOffActualRosterEndpoint
-import BookPrivateCavitySameMStaticTrueDegreeGateAncestryAtlas
+module
+
+public import TrueFourCycleThinJointDebitAssembly
+public import TrueFourCycleIndependentOffActualRosterEndpoint
+public import BookPrivateCavitySameMStaticTrueDegreeGateAncestryAtlas
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

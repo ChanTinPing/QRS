@@ -1,4 +1,7 @@
-import CriticalQueryActualJointView
+module
+
+public import CriticalQueryActualJointView
+@[expose] public section
 
 /-!
 # The finally comparable visible law uses only the original true-path bill

@@ -1,4 +1,7 @@
-import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+module
+
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+@[expose] public section
 
 /-!
 # A coherent trajectory for adjacent projective probability laws

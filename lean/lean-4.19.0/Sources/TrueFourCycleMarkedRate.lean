@@ -1,4 +1,7 @@
-import TrueFourCycleGuardedMarkedSeries
+module
+
+public import TrueFourCycleGuardedMarkedSeries
+@[expose] public section
 
 /-! Deterministic scale of the annealed marked excess bound. The
 rank/time factor turns into a fixed power of the genuine cavity

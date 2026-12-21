@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateDaughterSchedule
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateDaughterSchedule
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import SATDotMiddlePaddedInputs
-import SATDotMomentCoverage
-import SATDotNorthOutward
+module
+
+public import SATDotMiddlePaddedInputs
+public import SATDotMomentCoverage
+public import SATDotNorthOutward
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite

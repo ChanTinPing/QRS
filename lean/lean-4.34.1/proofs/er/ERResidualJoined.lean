@@ -1,4 +1,7 @@
-import ERResidualGather
+module
+
+public import ERResidualGather
+@[expose] public section
 
 /-! The old graph row, its true pin transcript and an ordered
 attachment form the visible output of the short experiment. -/

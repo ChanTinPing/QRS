@@ -1,5 +1,8 @@
-import Response.ER.ReversePrice
-import Response.ERLower.BayesProbe
+module
+
+public import Response.ER.ReversePrice
+public import Response.ERLower.BayesProbe
+@[expose] public section
 
 /-! Reverse-half concealment prices complete finite observable tests,
 not just the scalar used for its stability proof. -/

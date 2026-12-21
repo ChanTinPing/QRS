@@ -1,5 +1,8 @@
-import CriticalQueryTrueHostRWEndpoint
-import CriticalQueryPrivateCodegreeCenter
+module
+
+public import CriticalQueryTrueHostRWEndpoint
+public import CriticalQueryPrivateCodegreeCenter
+@[expose] public section
 
 /-! A mixed pair is tested with the actual codegree, not in total
 variation. Positivity allows the relative mixing error to pay only the

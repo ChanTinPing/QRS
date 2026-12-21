@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFixedNamedChartRows
+module
+
+public import TrueFourCycleNativeFixedNamedChartRows
+@[expose] public section
 
 /-! Named charts have no hidden host-label entropy. For each
 required marked ordinal one may omit its row or pick one of

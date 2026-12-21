@@ -1,5 +1,8 @@
-import ZigzagProfileExact
-import ZigzagPosMomSide
+module
+
+public import ZigzagProfileExact
+public import ZigzagPosMomSide
+@[expose] public section
 
 open Finset Real
 open scoped Classical

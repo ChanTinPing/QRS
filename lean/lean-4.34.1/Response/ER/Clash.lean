@@ -1,4 +1,7 @@
-import Response.ER.Symmetric
+module
+
+public import Response.ER.Symmetric
+@[expose] public section
 open Finset Real Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

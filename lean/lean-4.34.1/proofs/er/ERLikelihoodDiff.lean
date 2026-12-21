@@ -1,4 +1,7 @@
-import ERLikelihood
+module
+
+public import ERLikelihood
+@[expose] public section
 
 /-! Changing individual conditionally independent observation rules
 costs at most the sum of their individual L1 distances. -/

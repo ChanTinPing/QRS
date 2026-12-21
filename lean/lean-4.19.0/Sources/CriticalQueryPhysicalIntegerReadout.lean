@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalIntegerHsq
+module
+
+public import CriticalQueryPhysicalIntegerHsq
+@[expose] public section
 
 /-! Read the ordinary offspring count from the same uncolored physical
 bit query used in the Hellinger bound. For a large enough count window

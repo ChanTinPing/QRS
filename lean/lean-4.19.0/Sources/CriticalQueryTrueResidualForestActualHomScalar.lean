@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualBranchSupPick
+module
+
+public import CriticalQueryTrueResidualForestActualBranchSupPick
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section
 

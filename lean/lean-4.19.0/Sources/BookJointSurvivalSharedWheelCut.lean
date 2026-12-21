@@ -1,5 +1,8 @@
-import BookJointSurvivalSharedCutNumerics
-import BookPrivateCavityThinWheelInstantiation
+module
+
+public import BookJointSurvivalSharedCutNumerics
+public import BookPrivateCavityThinWheelInstantiation
+@[expose] public section
 
 /-! Literal accepted-index alignment. The special wheel instantiation
 uses a different target mass; it is not substituted for the lower

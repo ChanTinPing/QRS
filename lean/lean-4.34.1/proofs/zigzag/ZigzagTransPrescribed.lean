@@ -1,4 +1,7 @@
-import ZigzagTransCompletion
+module
+
+public import ZigzagTransCompletion
+@[expose] public section
 
 /-! Exact count of completions of an arbitrary injective slot
 prescription. The common upper bound on all fibres is sharp by the

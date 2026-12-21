@@ -1,5 +1,8 @@
-import ERPoolLimit
-import Response.ERLower.ConditionalMix
+module
+
+public import ERPoolLimit
+public import Response.ERLower.ConditionalMix
+@[expose] public section
 
 /-! A real draw at a macro is a tape of incoming and outgoing
 letters and port tags. The law below takes iid stars of its public

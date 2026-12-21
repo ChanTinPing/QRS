@@ -1,4 +1,7 @@
-import Response.Regular.SoftDecay
+module
+
+public import Response.Regular.SoftDecay
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

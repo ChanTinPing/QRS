@@ -1,4 +1,7 @@
-import MetastateFlags
+module
+
+public import MetastateFlags
+@[expose] public section
 
 namespace FVGibbs.Metastate
 open MeasureTheory ProbabilityTheory Filter FVExterior BoundaryGap TopologicalSpace

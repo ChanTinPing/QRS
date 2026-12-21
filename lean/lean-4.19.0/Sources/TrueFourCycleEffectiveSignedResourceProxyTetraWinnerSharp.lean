@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraSharpPhase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraSharpPhase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

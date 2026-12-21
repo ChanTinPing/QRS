@@ -1,5 +1,8 @@
-import Response.ER.MixedRate
-import Response.ER.ExtensionPairs
+module
+
+public import Response.ER.MixedRate
+public import Response.ER.ExtensionPairs
+@[expose] public section
 open Finset Real Filter Response.Overlap Response.Regular
 open scoped Topology
 noncomputable section

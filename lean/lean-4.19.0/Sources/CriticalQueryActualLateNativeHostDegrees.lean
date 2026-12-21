@@ -1,7 +1,10 @@
-import TerminalDegreeActualCut
-import CriticalQueryTrueHostRWEndpoint
-import CriticalQueryPhysicalRawRateVector
-import CriticalQueryPhysicalHostCodegree
+module
+
+public import TerminalDegreeActualCut
+public import CriticalQueryTrueHostRWEndpoint
+public import CriticalQueryPhysicalRawRateVector
+public import CriticalQueryPhysicalHostCodegree
+@[expose] public section
 
 /-! Transfer native terminal degree control to the actual host used
 in the marked FIFO, with stationary mean and variance explicit. -/

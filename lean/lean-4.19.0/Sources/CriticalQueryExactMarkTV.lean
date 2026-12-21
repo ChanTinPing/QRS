@@ -1,4 +1,7 @@
-import CriticalQueryDelayedMarkHazard
+module
+
+public import CriticalQueryDelayedMarkHazard
+@[expose] public section
 
 /-! Finite total variation at categorical readouts, with expectation
 rather than worst-case costs. This is the compositional distance used

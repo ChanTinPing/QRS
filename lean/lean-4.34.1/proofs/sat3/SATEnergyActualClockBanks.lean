@@ -1,5 +1,8 @@
-import SATEnergyActualMeasuredClock
-import SATEnergyThreeProductRegroup
+module
+
+public import SATEnergyActualMeasuredClock
+public import SATEnergyThreeProductRegroup
+@[expose] public section
 
 /-!
 # Partition all physical local clock labels into the three endpoint arrays

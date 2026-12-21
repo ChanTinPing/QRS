@@ -1,5 +1,8 @@
-import Response.ER.PriorPrice
-import Response.ER.NearReport
+module
+
+public import Response.ER.PriorPrice
+public import Response.ER.NearReport
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Channel

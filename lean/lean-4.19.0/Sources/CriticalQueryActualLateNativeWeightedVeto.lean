@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 
 /-! Avoidance product approximation with a sum of pair costs per row,
 rather than multiplying the largest pair cost by every neighbor. -/

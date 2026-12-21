@@ -1,5 +1,8 @@
-import ERPrefixPrice
-import Response.SATGraph.Roles
+module
+
+public import ERPrefixPrice
+public import Response.SATGraph.Roles
+@[expose] public section
 
 /-! The designated macro may occupy any position. Its ports are
 renumbered by a fixed bijection independent of the words. -/

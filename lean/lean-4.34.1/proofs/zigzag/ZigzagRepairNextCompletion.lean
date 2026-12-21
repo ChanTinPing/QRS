@@ -1,4 +1,7 @@
-import ZigzagRepairNextFeeSum
+module
+
+public import ZigzagRepairNextFeeSum
+@[expose] public section
 
 /-! Admissible completions of sparse prescribed placements. -/
 open Finset Real

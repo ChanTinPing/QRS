@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSpokeDataAfter
-import TrueFourCycleEffectiveSignedPrefixSpokeBill
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSpokeDataAfter
+public import TrueFourCycleEffectiveSignedPrefixSpokeBill
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

@@ -1,6 +1,9 @@
-import TerminalDegreeNativeBracket
-import TerminalDegreeExactPhysicalAnswer
-import BookSingleSurvivalPrefixMixture
+module
+
+public import TerminalDegreeNativeBracket
+public import TerminalDegreeExactPhysicalAnswer
+public import BookSingleSurvivalPrefixMixture
+@[expose] public section
 
 /-! Physically label the prefix and terminal graphs by Fin N. The
 grid proxy reads only physical offer clocks; fake checkpoints are

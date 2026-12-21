@@ -1,4 +1,7 @@
-import SATEnergyPocket
+module
+
+public import SATEnergyPocket
+@[expose] public section
 
 /-! Conditioning independent bits with prior vector x on any
 (nonnegative) compatibility table. The output likelihood is the

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeUniqueCoreGateStep
+module
+
+public import TrueFourCycleNativeUniqueCoreGateStep
+@[expose] public section
 
 /-! Eliminate all named-core gates in an actual finite clean physical
 query by a directed recursive readout. The induction follows just

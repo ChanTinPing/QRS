@@ -1,4 +1,7 @@
-import SATReverseQueueNativeKLBudget
+module
+
+public import SATReverseQueueNativeKLBudget
+@[expose] public section
 
 /-! A full history comparison kernel for arbitrary masked physical
 word continuations. The price is taken along the actual route, not

@@ -1,5 +1,8 @@
-import ERChart
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+module
+
+public import ERChart
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+@[expose] public section
 
 /-! The calibrated fibre of a scalar law is compact. Its graph is
 closed jointly in the law and the report measure. -/

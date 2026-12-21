@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeResidualLaws
+module
+
+public import CriticalQueryActualLateNativeResidualLaws
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

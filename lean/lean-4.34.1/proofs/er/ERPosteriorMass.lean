@@ -1,4 +1,7 @@
-import ERPriceProduct
+module
+
+public import ERPriceProduct
+@[expose] public section
 
 /-! Conditional entropy for a record with unnormalized posterior
 weights. The regularization cost only uses the number of possible

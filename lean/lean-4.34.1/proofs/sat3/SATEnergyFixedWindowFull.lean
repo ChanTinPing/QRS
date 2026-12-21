@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowReadback
-import SATEnergyFixedWindowDual
+module
+
+public import SATEnergyFixedWindowReadback
+public import SATEnergyFixedWindowDual
+@[expose] public section
 
 /-! Socket balance on the two complete labelled bare histories with
 the actual public literal bits; no truncation and no atom assumption. -/

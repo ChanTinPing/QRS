@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalLiteralExposure
-import CriticalQueryAdaptiveConnectorPlan
+module
+
+public import CriticalQueryPhysicalLiteralExposure
+public import CriticalQueryAdaptiveConnectorPlan
+@[expose] public section
 
 /-! A product of connector potentials can be charged on the real finite
 count replay at the literal birth positions. One factor may advance at

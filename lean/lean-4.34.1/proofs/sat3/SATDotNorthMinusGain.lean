@@ -1,6 +1,9 @@
-import SATDotNorthMinusJensen
-import SATDotNorthMinusPrior
-import SATDotNorthMinusPack
+module
+
+public import SATDotNorthMinusJensen
+public import SATDotNorthMinusPrior
+public import SATDotNorthMinusPack
+@[expose] public section
 
 /-! Two global upper planes for the oriented negative surrogate row.
 Use actual degrees s >= 2 here, not s offset to start at zero. -/

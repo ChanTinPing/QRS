@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyClosedOmitted
-import TrueFourCycleEffectiveSignedResourceProxyCoreInputs
-import TrueFourCycleEffectiveSignedResourceProxyBootstrapNumbers
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyClosedOmitted
+public import TrueFourCycleEffectiveSignedResourceProxyCoreInputs
+public import TrueFourCycleEffectiveSignedResourceProxyBootstrapNumbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity

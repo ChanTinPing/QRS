@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestDownUpProject
-import Mathlib.Data.Finset.Sum
+module
+
+public import CriticalQueryTrueResidualForestDownUpProject
+public import Mathlib.Data.Finset.Sum
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

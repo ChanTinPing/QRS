@@ -1,8 +1,11 @@
+module
+
 -- Source only. Exact real-port coarse band on all active open core lengths,
 -- independent from the short-path relative comparison.
-import TrueFourCycleAdjacentOpenLiteralPortRebase
-import TrueFourCycleNativeCorePortCoarseTail
-import TrueFourCycleNativeOpenCoreIncidences
+public import TrueFourCycleAdjacentOpenLiteralPortRebase
+public import TrueFourCycleNativeCorePortCoarseTail
+public import TrueFourCycleNativeOpenCoreIncidences
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

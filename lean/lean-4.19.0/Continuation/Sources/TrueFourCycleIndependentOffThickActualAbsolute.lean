@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffThickActualDebit
-import TrueFourCycleSameMOrdinaryDebitBands
+module
+
+public import TrueFourCycleIndependentOffThickActualDebit
+public import TrueFourCycleSameMOrdinaryDebitBands
+@[expose] public section
 
 /-! Source only. The thick Gram estimate bounds the absolute value of
 the original mean signed drift, after the per-host physical sum. -/

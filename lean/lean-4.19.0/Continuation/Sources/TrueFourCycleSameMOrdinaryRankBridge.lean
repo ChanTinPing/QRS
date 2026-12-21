@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryFixedCenter
-import TrueFourCycleSameMOrdinaryGrid
+module
+
+public import TrueFourCycleSameMOrdinaryFixedCenter
+public import TrueFourCycleSameMOrdinaryGrid
+@[expose] public section
 
 /-! Source-only accepted-cut wrapper. The signed predictable input is
 still the grouped physical drift from the ordinary arm analysis. The

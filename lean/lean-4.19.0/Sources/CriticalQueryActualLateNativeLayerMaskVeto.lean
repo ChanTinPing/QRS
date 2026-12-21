@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLayerMaskGeometry
-import CriticalQueryActualLateNativeWeightedVeto
+module
+
+public import CriticalQueryActualLateNativeLayerMaskGeometry
+public import CriticalQueryActualLateNativeWeightedVeto
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

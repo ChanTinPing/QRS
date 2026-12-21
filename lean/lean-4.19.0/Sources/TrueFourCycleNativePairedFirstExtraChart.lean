@@ -1,4 +1,7 @@
-import TrueFourCycleNativePairedMarkerBlocks
+module
+
+public import TrueFourCycleNativePairedMarkerBlocks
+@[expose] public section
 
 /-! A first extra in the union of the actual stopped sweep and both
 active effective ancestries is decoded once, against the full

@@ -1,5 +1,8 @@
+module
+
 -- Source-only: convert the actual open exclusion to two ordered-index pair sums.
-import TrueFourCycleAdjacentOpenPhysicalWordDiscard
+public import TrueFourCycleAdjacentOpenPhysicalWordDiscard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

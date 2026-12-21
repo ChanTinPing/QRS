@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixCenterJensen
+module
+
+public import TrueFourCyclePrefixCenterJensen
+@[expose] public section
 
 /-! Stopped finite vector Jensen on one later accepted-prefix
 law. The earlier observation is a function of the later history, not

@@ -1,4 +1,7 @@
-import SATEnergyPortTruth
+module
+
+public import SATEnergyPortTruth
+@[expose] public section
 
 /-! Reassemble all public types and marked positions without paying
 anything for reports on null records. -/

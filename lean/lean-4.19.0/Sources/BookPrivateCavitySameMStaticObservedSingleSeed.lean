@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedAnyParityCross
-import BookPrivateCavitySameMStaticActualCoverMoment
+module
+
+public import BookPrivateCavitySameMStaticObservedAnyParityCross
+public import BookPrivateCavitySameMStaticActualCoverMoment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

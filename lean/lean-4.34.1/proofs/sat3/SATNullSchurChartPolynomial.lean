@@ -1,4 +1,7 @@
-import SATNullSchurChart
+module
+
+public import SATNullSchurChart
+@[expose] public section
 
 /-! Clear every positive denominator in the actual Schur chart price
 test. The resulting expression uses only integer polynomial operations. -/

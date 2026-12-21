@@ -1,5 +1,8 @@
-import TrueFourCycleDecodedMarkedSeries
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import TrueFourCycleDecodedMarkedSeries
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! The absolute marked price uses the same stopped accepted-prefix
 law as the actual triangle-removal chain, not a product graph prefix.

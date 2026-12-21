@@ -1,5 +1,8 @@
-import SATNullSchurPolynomialTable
-import Lean.Elab.Tactic
+module
+
+public import SATNullSchurPolynomialTable
+public import Lean.Elab.Tactic
+@[expose] public section
 
 /-! Stage the normalization of a Schur chart table at its arithmetic nodes.
 Each node supplies an equality whose arithmetic is checked by the Lean kernel. -/

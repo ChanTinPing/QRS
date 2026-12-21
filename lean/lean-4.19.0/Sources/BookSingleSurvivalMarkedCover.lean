@@ -1,4 +1,7 @@
-import BookSingleSurvivalFixedGate
+module
+
+public import BookSingleSurvivalFixedGate
+@[expose] public section
 
 /-! # A genuine full-book repeat marks at most two original tips -/
 namespace JSP960.BookSingleSurvival.MarkedCover

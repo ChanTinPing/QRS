@@ -1,4 +1,7 @@
-import Response.Regular.BadSubsetPair
+module
+
+public import Response.Regular.BadSubsetPair
+@[expose] public section
 
 open Real
 noncomputable section

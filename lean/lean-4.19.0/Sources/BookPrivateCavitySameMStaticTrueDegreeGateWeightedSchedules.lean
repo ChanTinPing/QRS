@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateProjectPositive
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateProjectPositive
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookJointSurvival JSP960.PriorityClockLaw MeasureTheory Set

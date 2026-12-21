@@ -1,4 +1,7 @@
-import ZigzagTermDamage
+module
+
+public import ZigzagTermDamage
+@[expose] public section
 
 /-! The probability form of the repair estimate for the interior and
 endpoint residual fractions in VII. -/

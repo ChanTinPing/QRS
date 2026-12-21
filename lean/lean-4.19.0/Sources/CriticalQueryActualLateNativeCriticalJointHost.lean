@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalQuenched
+module
+
+public import CriticalQueryActualLateNativeCriticalQuenched
+@[expose] public section
 
 /-! Keep the actual terminal rank (and therefore its physical graph)
 as an observed coordinate. This makes the distinction between the

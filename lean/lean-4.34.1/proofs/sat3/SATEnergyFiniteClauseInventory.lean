@@ -1,4 +1,7 @@
-import SATEnergyCappedRadius
+module
+
+public import SATEnergyCappedRadius
+@[expose] public section
 
 /-!
 # Finite explicit inventory for a bounded clause window

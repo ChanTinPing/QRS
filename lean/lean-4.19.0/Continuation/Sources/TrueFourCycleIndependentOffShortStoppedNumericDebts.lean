@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortStoppedThreeDebts
+module
+
+public import TrueFourCycleIndependentOffShortStoppedThreeDebts
+@[expose] public section
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline
 open JSP960.BookPrivateCavity.SameM.DegreeEnergy JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

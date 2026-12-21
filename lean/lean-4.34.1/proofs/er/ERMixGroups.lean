@@ -1,6 +1,9 @@
-import ERMixMargin
-import ERMixCombine
-import ERMixAbsorb
+module
+
+public import ERMixMargin
+public import ERMixCombine
+public import ERMixAbsorb
+@[expose] public section
 
 /-! The disclosure partition gives a nonempty complement to each
 endpoint block. The colours are counted with their original weights. -/

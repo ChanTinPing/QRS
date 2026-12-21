@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedPaidSection
+module
+
+public import TrueFourCyclePreplantedPaidSection
+@[expose] public section
 
 /-! One fixed genuine stopped certificate and its independent
 post-diagnostic occurrence tails pay the same strictly ordered clock

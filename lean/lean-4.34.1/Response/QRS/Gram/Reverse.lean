@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Core
+module
+
+public import Response.QRS.Gram.Core
+@[expose] public section
 
 /-!
 # Reverse insertion for signed records

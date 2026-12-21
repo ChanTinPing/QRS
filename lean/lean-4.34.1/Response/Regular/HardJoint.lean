@@ -1,4 +1,7 @@
-import Response.Regular.SwitchedMass
+module
+
+public import Response.Regular.SwitchedMass
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

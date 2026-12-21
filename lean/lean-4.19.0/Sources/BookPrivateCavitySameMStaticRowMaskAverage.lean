@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticRowMaskWitness
+module
+
+public import BookPrivateCavitySameMStaticRowMaskWitness
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

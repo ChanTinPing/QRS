@@ -1,4 +1,7 @@
-import BookSingleSurvivalRealRankBridge
+module
+
+public import BookSingleSurvivalRealRankBridge
+@[expose] public section
 
 /-! # Finite completion from one or two marked tips to a growing book -/
 namespace JSP960.BookSingleSurvival.MarkedAverage

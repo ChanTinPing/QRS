@@ -1,4 +1,7 @@
-import ZigzagTransMaximum
+module
+
+public import ZigzagTransMaximum
+@[expose] public section
 
 /-! A scalar bound for the total cost of all larger cells,
 and a uniform estimate for the quadratic repeated-column loss. -/

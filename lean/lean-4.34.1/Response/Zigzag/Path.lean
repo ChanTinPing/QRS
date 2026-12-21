@@ -1,4 +1,7 @@
-import Response.Zigzag.Palm
+module
+
+public import Response.Zigzag.Palm
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

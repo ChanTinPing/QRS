@@ -1,5 +1,8 @@
-import SATEnergyNominalDecodedStep
-import SATEnergyDecodedSupport
+module
+
+public import SATEnergyNominalDecodedStep
+public import SATEnergyDecodedSupport
+@[expose] public section
 
 /-! A fixed root window: telescope conditionally on the entire original paired prefix,
 then erase its physical names. The ideal reader sees only the already emitted marks. -/

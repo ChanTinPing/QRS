@@ -1,4 +1,7 @@
-import ERReverseSocket
+module
+
+public import ERReverseSocket
+@[expose] public section
 
 /-! Local recursion for the report discrepancy at a supported symbol.
 No inverse probability remains in the bound. -/

@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExcessNativeHost
+public import TrueFourCycleOpenWedgeExcessNativeHost
+@[expose] public section
 
 /-! The actual accepted-prefix offer pool supplies exactly the
 candidate completeness needed on the geometric host. In particular

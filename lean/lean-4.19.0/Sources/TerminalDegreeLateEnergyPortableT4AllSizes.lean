@@ -1,6 +1,9 @@
+module
 
-import TerminalDegreeLateEnergyPortableT4Asym
-import TerminalDegreeLateEnergyPortableT4Pass
+
+public import TerminalDegreeLateEnergyPortableT4Asym
+public import TerminalDegreeLateEnergyPortableT4Pass
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival JSP960.BookSingleSurvival
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

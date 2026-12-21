@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedDuplicateIntegrable
-import TrueFourCycleEffectiveShortOccupiedScalarArm
+module
+
+public import TrueFourCycleEffectiveMixedDuplicateIntegrable
+public import TrueFourCycleEffectiveShortOccupiedScalarArm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set

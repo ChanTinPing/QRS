@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshRoster
-import TrueFourCycleIndependentOffShortSoleAliasActualOldSigmaRoleFaces
-import TrueFourCycleIndependentOffRawAtomCleanPrice
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshRoster
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldSigmaRoleFaces
+public import TrueFourCycleIndependentOffRawAtomCleanPrice
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

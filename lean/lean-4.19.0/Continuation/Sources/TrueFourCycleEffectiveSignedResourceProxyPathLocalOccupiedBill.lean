@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeTipRoster
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeFiberRebaseFold
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeTipRoster
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeFiberRebaseFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

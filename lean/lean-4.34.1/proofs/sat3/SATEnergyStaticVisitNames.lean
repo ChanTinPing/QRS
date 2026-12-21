@@ -1,6 +1,9 @@
-import SATEnergyNamedDecode
-import SATEnergyOccurrenceNames
-import Mathlib.Data.List.Basic
+module
+
+public import SATEnergyNamedDecode
+public import SATEnergyOccurrenceNames
+public import Mathlib.Data.List.Basic
+@[expose] public section
 
 /-! Dynamic visit names agree with one static injective naming of the actually
 read vertices. A clock bank will be restricted to those fixed geometry names. -/

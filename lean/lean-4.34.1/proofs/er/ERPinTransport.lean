@@ -1,5 +1,8 @@
-import ERPinEnlarge
-import Response.SATGraph.SideLaw
+module
+
+public import ERPinEnlarge
+public import Response.SATGraph.SideLaw
+@[expose] public section
 
 /-! Address transport for actual colour queries. Every old answer
 survives insertion, even when its socket number changes. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveFullZeroBank
-import TrueFourCycleIndependentOffShortActualOrientationFactor
-import TrueFourCycleIndependentOffNativeSwapCells
+module
+
+public import TrueFourCycleLongInjectiveFullZeroBank
+public import TrueFourCycleIndependentOffShortActualOrientationFactor
+public import TrueFourCycleIndependentOffNativeSwapCells
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

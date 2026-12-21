@@ -1,4 +1,7 @@
-import Response.SATSign.FaceNegativeKernel
+module
+
+public import Response.SATSign.FaceNegativeKernel
+@[expose] public section
 
 namespace Response.SATSign
 

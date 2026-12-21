@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalTapeLaw
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalTapeLaw
+@[expose] public section
 
 /-! At a closed planted physical tape the unread quota and room have
 deterministic uniform lower bounds. These bound the Bernoulli sandwich

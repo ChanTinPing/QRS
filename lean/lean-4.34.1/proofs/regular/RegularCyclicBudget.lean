@@ -1,6 +1,9 @@
-import RegularMenuRule
-import RegularLongPins
-import Response.Regular.ResidualCycles
+module
+
+public import RegularMenuRule
+public import RegularLongPins
+public import Response.Regular.ResidualCycles
+@[expose] public section
 
 /-! A fitted tour that passes the menu test contributes one distinct cyclic
 socket per vertex to the residual cycle count. -/

@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLSignedTriangle
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLSignedTriangle
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity BookJointSurvival

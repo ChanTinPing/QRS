@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-! A symmetric map contractive on a bounded packet of observations is
 contractive in Hilbert norm. We need only approximation of each image by

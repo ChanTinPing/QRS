@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordBinomial
+module
+
+public import CriticalQueryTrueResidualForestChordBinomial
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

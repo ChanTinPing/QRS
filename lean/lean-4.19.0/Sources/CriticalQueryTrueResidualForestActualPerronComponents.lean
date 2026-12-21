@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualRootTransport
-import CriticalQueryActualLateNativeStoppedPhysicalMode
+module
+
+public import CriticalQueryTrueResidualForestActualRootTransport
+public import CriticalQueryActualLateNativeStoppedPhysicalMode
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable
 open scoped Classical

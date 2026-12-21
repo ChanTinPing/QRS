@@ -1,4 +1,7 @@
-import Response.SAT.GTailCap
+module
+
+public import Response.SAT.GTailCap
+@[expose] public section
 open scoped BigOperators
 open Finset
 namespace Response.SAT.Frame.Horner

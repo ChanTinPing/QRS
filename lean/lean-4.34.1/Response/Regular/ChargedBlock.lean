@@ -1,4 +1,7 @@
-import Response.Regular.TwoCharge
+module
+
+public import Response.Regular.TwoCharge
+@[expose] public section
 
 open Real
 noncomputable section

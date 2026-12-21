@@ -1,5 +1,8 @@
-import Response.QRS.SeparatedGates
-import Response.QRS.SeparatedWitness
+module
+
+public import Response.QRS.SeparatedGates
+public import Response.QRS.SeparatedWitness
+@[expose] public section
 open Finset Polynomial
 open Response.ER.Probe (Law avg)
 open scoped Classical NNReal

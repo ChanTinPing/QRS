@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffSectorPartition
+module
+
+public import TrueFourCycleIndependentOffSectorPartition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

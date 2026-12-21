@@ -1,5 +1,8 @@
-import ZigzagLowPlacementTail
-import ZigzagCrossResidueRows
+module
+
+public import ZigzagLowPlacementTail
+public import ZigzagCrossResidueRows
+@[expose] public section
 
 /-! The charged large-occupancy tail of the lower product law. The
 bound tolerates the exponential normalizing factors used in VII. -/

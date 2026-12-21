@@ -1,5 +1,8 @@
-import SATReverseWitnessRecursion
-import SATReverseMarkedWeight
+module
+
+public import SATReverseWitnessRecursion
+public import SATReverseMarkedWeight
+@[expose] public section
 
 /-! The actual reverse-bit WT norms. Each is a function of only
 the forward scalar. Both can have a pole at one. -/

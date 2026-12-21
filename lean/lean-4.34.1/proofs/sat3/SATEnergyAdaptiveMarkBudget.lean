@@ -1,4 +1,7 @@
-import SATEnergyFactoryConditionalMarks
+module
+
+public import SATEnergyFactoryConditionalMarks
+@[expose] public section
 
 /-!
 # One empirical marking budget for adaptively selected colours

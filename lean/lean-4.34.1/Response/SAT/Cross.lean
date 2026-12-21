@@ -1,4 +1,7 @@
-import Response.SAT.Closed
+module
+
+public import Response.SAT.Closed
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.SAT.Reflection

@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGatePathFubini
-import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalPaidCases
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedSingle
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGatePathFubini
+public import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalPaidCases
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedSingle
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

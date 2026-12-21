@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathNativeGate
-import TrueFourCycleEffectivePathExpansion
+module
+
+public import TrueFourCycleEffectivePathNativeGate
+public import TrueFourCycleEffectivePathExpansion
+@[expose] public section
 
 /-! Exact correspondence between the signed prefix polynomial and
 a chronological effective path with off-core deadlines. The proof

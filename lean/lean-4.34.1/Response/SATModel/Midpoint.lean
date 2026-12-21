@@ -1,11 +1,14 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
 
-import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+public import Mathlib.Algebra.Order.Ring.Pow
+@[expose] public section
 
 /-!
 # A real-arithmetic replacement for ten-point differentiated interpolation

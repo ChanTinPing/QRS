@@ -1,5 +1,8 @@
-import Response.ER.Replace
-import Response.ER.Slope
+module
+
+public import Response.ER.Replace
+public import Response.ER.Slope
+@[expose] public section
 
 open MeasureTheory Real Finset
 noncomputable section

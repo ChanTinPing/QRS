@@ -1,5 +1,8 @@
+module
+
 -- Source-only: union over actual positions after collapsing the last-endpoint fibres.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

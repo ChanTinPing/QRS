@@ -1,6 +1,9 @@
-import Mathlib.Basic.NNReal.Defs
-import Mathlib.LinearAlgebra.Multilinear.Basic
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 /-!
 # Finite Query–Response Systems

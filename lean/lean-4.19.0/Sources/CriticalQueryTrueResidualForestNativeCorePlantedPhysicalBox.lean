@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedQuota
-import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedQuota
+public import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO
 open scoped Classical

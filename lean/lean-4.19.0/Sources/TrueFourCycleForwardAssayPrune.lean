@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPaidCompilation
-import BookJointSurvivalBanPrune
+module
+
+public import TrueFourCycleForwardPaidCompilation
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! Marked catalogue pruning in a forward assay. Future/equal paid
 marks are never positively invoked, even though an eager list can

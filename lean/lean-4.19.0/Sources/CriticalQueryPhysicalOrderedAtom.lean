@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalOrderedDraw
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import CriticalQueryPhysicalOrderedDraw
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-! The ordered drawing mass is a constant on every admissible ordered
 tuple; conditioning that tuple only through its image keeps a uniform

@@ -1,6 +1,9 @@
-import CriticalQueryRareActiveTail
-import CriticalQueryActualClippingBill
-import CriticalQueryActualTraceRead
+module
+
+public import CriticalQueryRareActiveTail
+public import CriticalQueryActualClippingBill
+public import CriticalQueryActualTraceRead
+@[expose] public section
 
 /-!
 # True finite active-clipping tail, ready for the exploration Hellinger bill

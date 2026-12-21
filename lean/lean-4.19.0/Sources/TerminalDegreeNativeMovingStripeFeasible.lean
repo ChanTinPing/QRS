@@ -1,5 +1,8 @@
-import TerminalDegreeNativePredictorGridExtension
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalNumbers
+module
+
+public import TerminalDegreeNativePredictorGridExtension
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalNumbers
+@[expose] public section
 
 /-! Explicit feasibility of using the true moving BFL codegree stripe
 as the small parameter for the synchronous cavity jet estimates. All

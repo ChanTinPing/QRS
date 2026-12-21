@@ -1,4 +1,7 @@
-import Response.QRS.MomentStencilLaw
+module
+
+public import Response.QRS.MomentStencilLaw
+@[expose] public section
 
 namespace Response.QRS
 open Finset Polynomial

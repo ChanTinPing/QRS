@@ -1,6 +1,9 @@
-import SATDotRayPayment
-import SATDotRaySchur
-import SATDotRaySlitRead
+module
+
+public import SATDotRayPayment
+public import SATDotRaySchur
+public import SATDotRaySlitRead
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur

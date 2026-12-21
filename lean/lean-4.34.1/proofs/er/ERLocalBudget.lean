@@ -1,5 +1,8 @@
-import ERLocalPeel
-import ERMacroFactory
+module
+
+public import ERLocalPeel
+public import ERMacroFactory
+@[expose] public section
 
 /-! The budget is deterministic and independent of the test radius.
 It is computed on the true observed marginal, so different bounded

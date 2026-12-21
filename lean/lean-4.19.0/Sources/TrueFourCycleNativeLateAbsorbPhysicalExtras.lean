@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualSeedExpansion
-import BookJointSurvivalRepairMarks
+module
+
+public import TrueFourCycleNativeActualSeedExpansion
+public import BookJointSurvivalRepairMarks
+@[expose] public section
 
 /-! Absorb a bounded set of actual extra contacts into the
 same retained preplant, without restarting the real tape.

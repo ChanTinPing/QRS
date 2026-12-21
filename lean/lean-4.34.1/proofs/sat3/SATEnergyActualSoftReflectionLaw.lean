@@ -1,5 +1,8 @@
-import SATEnergyActualSoftReflection
-import SATEnergyRawMarkedRelayBound
+module
+
+public import SATEnergyActualSoftReflection
+public import SATEnergyRawMarkedRelayBound
+@[expose] public section
 
 /-!
 # Physical law of the sign-swapped raw star and its vacancy event

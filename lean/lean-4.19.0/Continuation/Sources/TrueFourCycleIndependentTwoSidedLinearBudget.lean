@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: factor out L1 for both actual independent marginal changes.
-import TrueFourCycleIndependentTwoSidedCompare
+public import TrueFourCycleIndependentTwoSidedCompare
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset JSP960.BookPrivateCavity.SameM

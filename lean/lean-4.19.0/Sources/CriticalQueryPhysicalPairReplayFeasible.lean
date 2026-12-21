@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairLiteralRate
-import CriticalQueryOrderedTruePop
+module
+
+public import CriticalQueryPhysicalPairLiteralRate
+public import CriticalQueryOrderedTruePop
+@[expose] public section
 
 /-! Positive atoms of the actual fixed-count update give the row
 certificate and propagate ordinal alignment automatically. The input

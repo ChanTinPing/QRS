@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeEntropy
+module
+
+public import BookJointSurvivalShapeEntropy
+@[expose] public section
 
 /-! Deterministic label/edge dictionaries for the finite codebook.
 Every extra endpoint is paid as a reference by a reconstruction order

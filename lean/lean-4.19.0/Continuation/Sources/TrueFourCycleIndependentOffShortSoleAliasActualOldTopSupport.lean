@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldJoinedCuts
-import TrueFourCycleIndependentOffShortDecodedActualChartData
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldJoinedCuts
+public import TrueFourCycleIndependentOffShortDecodedActualChartData
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

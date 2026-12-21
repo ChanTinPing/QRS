@@ -1,4 +1,7 @@
-import BookSingleSurvivalShortCodeHit
+module
+
+public import BookSingleSurvivalShortCodeHit
+@[expose] public section
 
 /-! # One finite code defines one event, not a union over factorizations -/
 namespace JSP960.BookSingleSurvival.CodeEvent

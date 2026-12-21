@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsLayoutChart
-import CriticalQueryTrueResidualSimplePathsFociCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsLayoutChart
+public import CriticalQueryTrueResidualSimplePathsFociCount
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset BookJointSurvival RemovalProcess TerminalInvariants
 open scoped Classical

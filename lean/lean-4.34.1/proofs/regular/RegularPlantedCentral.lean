@@ -1,4 +1,7 @@
-import RegularPlantedSingle
+module
+
+public import RegularPlantedSingle
+@[expose] public section
 
 /-! Exact support and coordinatewise bounds on the full word alphabet. -/
 open Finset Filter Real

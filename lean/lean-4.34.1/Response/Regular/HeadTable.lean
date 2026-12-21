@@ -1,5 +1,8 @@
-import Response.Regular.Letter
-import Response.Regular.Kernel
+module
+
+public import Response.Regular.Letter
+public import Response.Regular.Kernel
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

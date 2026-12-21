@@ -1,6 +1,9 @@
-import FVCondition
-import FVCompare
-import FVStep
+module
+
+public import FVCondition
+public import FVCompare
+public import FVStep
+@[expose] public section
 
 /-!
 # Local comparison inside the finite chain

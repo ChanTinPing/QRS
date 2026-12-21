@@ -1,4 +1,7 @@
-import RegularPlantedTemplates
+module
+
+public import RegularPlantedTemplates
+@[expose] public section
 
 open Finset Filter
 open scoped Classical Topology

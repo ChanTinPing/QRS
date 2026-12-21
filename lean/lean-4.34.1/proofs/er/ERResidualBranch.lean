@@ -1,4 +1,7 @@
-import ERResidualReturn
+module
+
+public import ERResidualReturn
+@[expose] public section
 
 /-! The remaining finite comparison only needs the actual physically
 supported typed branches. A comparison on a zero branch is unnecessary. -/

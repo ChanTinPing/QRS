@@ -1,6 +1,9 @@
-import SATEnergyPhysicalSlotEnvironment
-import SATEnergySquaredPathCertified
-import SATEnergyWeightedSlotRecord
+module
+
+public import SATEnergyPhysicalSlotEnvironment
+public import SATEnergySquaredPathCertified
+public import SATEnergyWeightedSlotRecord
+@[expose] public section
 
 /-! Put the validated real derivative certificate in the nonnegative
 measure language needed for arbitrary finite Poisson path budgets. -/

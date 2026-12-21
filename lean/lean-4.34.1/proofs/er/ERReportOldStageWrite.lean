@@ -1,4 +1,7 @@
-import ERReportOldStage
+module
+
+public import ERReportOldStage
+@[expose] public section
 
 /-! The short old SingleStage's literal original ordered-injection law
 is exactly the guard-conditioned uniform old pool in the cut/rejoin

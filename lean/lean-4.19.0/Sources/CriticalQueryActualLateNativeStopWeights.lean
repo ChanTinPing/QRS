@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeResidualLaws
-import CriticalQueryActualLateOrderedStoppedResidual
+module
+
+public import CriticalQueryActualLateNativeResidualLaws
+public import CriticalQueryActualLateOrderedStoppedResidual
+@[expose] public section
 
 /-! Occupation measure of the exact finite, *stopped* native hole
 law. No factor T is paid for a uniform bound at the random stop. -/

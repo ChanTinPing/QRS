@@ -1,5 +1,8 @@
-import SATReverseLiveWordReply
-import SATReverseCountableConditionalTV
+module
+
+public import SATReverseLiveWordReply
+public import SATReverseCountableConditionalTV
+@[expose] public section
 
 /-! The single-sided approximation interface. In particular, a clause
 reader is not allowed to depend on the sign of the distinguished edge. -/

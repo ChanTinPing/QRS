@@ -1,8 +1,11 @@
-import SATGapRigidity
-import SATSelectedHighEnvelope
-import Response.SATSign.FaceHighTaylor
-import Response.SAT.Scores
-import Response.SAT.FixedEnd
+module
+
+public import SATGapRigidity
+public import SATSelectedHighEnvelope
+public import Response.SATSign.FaceHighTaylor
+public import Response.SAT.Scores
+public import Response.SAT.FixedEnd
+@[expose] public section
 
 /-! The selected no-information comparison with its checked scalar tangent. -/
 

@@ -1,5 +1,8 @@
-import SATDotNorthArms
-import SATDotRayPhysical
+module
+
+public import SATDotNorthArms
+public import SATDotRayPhysical
+@[expose] public section
 
 /-! Actual two-arm law. Conditionally on the first arm,
 u=(1-a)(1-v), so 62 univariate rows reconstruct the entire base

@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourCompactStationary
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Response.ERLower.QRSColourCompactStationary
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 /-! Compact coordinates of a report. The first coordinate is the
 wildcard probability before observing the report, and the remaining

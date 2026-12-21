@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuplicatePhaseTotal
+module
+
+public import TrueFourCycleEffectiveDuplicatePhaseTotal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set

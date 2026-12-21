@@ -1,5 +1,8 @@
-import TrueFourCycleForwardCoreFootprint
-import BookJointSurvivalAssayEvidence
+module
+
+public import TrueFourCycleForwardCoreFootprint
+public import BookJointSurvivalAssayEvidence
+@[expose] public section
 
 /-! Eager read sets of different forward assays are genuinely disjoint.
 Only having distinct invoked clocks would not justify our product law.

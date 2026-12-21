@@ -1,5 +1,8 @@
-import SATEnergyHiddenBase
-import Response.SATGraph.PaperFactory
+module
+
+public import SATEnergyHiddenBase
+public import Response.SATGraph.PaperFactory
+@[expose] public section
 
 /-!
 # The actual PaperFactory's law, including cap, fallback and reindexing

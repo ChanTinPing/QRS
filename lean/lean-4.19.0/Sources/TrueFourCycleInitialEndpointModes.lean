@@ -1,4 +1,7 @@
-import TrueFourCycleSameBornColour
+module
+
+public import TrueFourCycleSameBornColour
+@[expose] public section
 
 /-! The remaining one-extra endpoint case: a born label and an
 initial seed label. A seed endpoint of its own colour leads to no

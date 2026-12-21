@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointNewAncestorSlot
-import BookPrivateCavitySameMStaticTrueDegreeGateHostChartSharedAt
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointNewAncestorSlot
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostChartSharedAt
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

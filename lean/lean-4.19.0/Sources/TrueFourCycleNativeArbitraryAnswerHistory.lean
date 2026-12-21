@@ -1,6 +1,9 @@
-import TrueFourCycleNativeAnswerGuardedEquivalence
-import TrueFourCycleNativeArbitraryCleanOwner
-import TrueFourCycleNativeEffectiveMarkedAncestry
+module
+
+public import TrueFourCycleNativeAnswerGuardedEquivalence
+public import TrueFourCycleNativeArbitraryCleanOwner
+public import TrueFourCycleNativeEffectiveMarkedAncestry
+@[expose] public section
 
 /-! The literal scope selector may depend on the full logical
 occurrence. This is needed for within-type hybrids of the marked

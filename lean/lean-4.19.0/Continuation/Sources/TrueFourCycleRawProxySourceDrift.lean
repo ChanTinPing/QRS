@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: actual-to-proxy neutral weighted drift.
-import TrueFourCycleRawProxyShiftDrift
+public import TrueFourCycleRawProxyShiftDrift
+@[expose] public section
 
 /-! Raw forcing errors are measured in physical probability units.
 The true passive scalar change contributes C(Δ+G); use its 1/D bound

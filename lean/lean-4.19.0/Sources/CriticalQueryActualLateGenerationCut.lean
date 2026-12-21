@@ -1,4 +1,7 @@
-import CriticalQueryCausalMaximalPaths
+module
+
+public import CriticalQueryCausalMaximalPaths
+@[expose] public section
 
 /-! The recent s generations occupy a short suffix of the *actual*
 archived FIFO tape. Hence old marks are indeed determined before the

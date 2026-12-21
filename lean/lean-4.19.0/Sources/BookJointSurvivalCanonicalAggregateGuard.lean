@@ -1,5 +1,8 @@
-import BookJointSurvivalAllPairPoolStopped
-import BookJointSurvivalPhysicalAggregateFirst
+module
+
+public import BookJointSurvivalAllPairPoolStopped
+public import BookJointSurvivalPhysicalAggregateFirst
+@[expose] public section
 
 /-! The extra all-pair pool guard costs a vanishing probability on
 the actual rank. Its endpoint supplies the numerical pool input to

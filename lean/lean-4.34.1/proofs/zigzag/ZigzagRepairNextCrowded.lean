@@ -1,4 +1,7 @@
-import ZigzagRepairNextJoint
+module
+
+public import ZigzagRepairNextJoint
+@[expose] public section
 
 /-! The second factorial moment in an unoccupied column. -/
 open Finset Real

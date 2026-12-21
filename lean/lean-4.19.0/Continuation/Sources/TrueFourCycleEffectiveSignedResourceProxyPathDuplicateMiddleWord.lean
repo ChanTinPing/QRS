@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhysicalMiddle
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhysicalMiddle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

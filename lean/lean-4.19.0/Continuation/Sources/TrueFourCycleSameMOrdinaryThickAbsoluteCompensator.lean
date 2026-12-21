@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffThickActualAbsolute
-import TrueFourCycleSameMOrdinaryActualThickDebit
-import TrueFourCycleSameMOrdinaryThickRawLedger
+module
+
+public import TrueFourCycleIndependentOffThickActualAbsolute
+public import TrueFourCycleSameMOrdinaryActualThickDebit
+public import TrueFourCycleSameMOrdinaryThickRawLedger
+@[expose] public section
 
 /-! Source-only exact old-guard compensator with the absolute value
 outside the signed physical live-offer mean at each host. -/

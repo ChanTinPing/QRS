@@ -1,6 +1,9 @@
-import BookSingleSurvivalIntegerCut
-import BookSingleSurvivalPrefixMultiplierRates
-import BookSingleSurvivalActualNormalizedFirst
+module
+
+public import BookSingleSurvivalIntegerCut
+public import BookSingleSurvivalPrefixMultiplierRates
+public import BookSingleSurvivalActualNormalizedFirst
+@[expose] public section
 
 /-! # The actual integer polynomial cut meets the lower numerical hypotheses -/
 namespace JSP960.BookSingleSurvival.ActualCutRates

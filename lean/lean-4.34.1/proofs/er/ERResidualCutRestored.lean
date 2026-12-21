@@ -1,4 +1,7 @@
-import ERResidualRestoredRead
+module
+
+public import ERResidualRestoredRead
+@[expose] public section
 
 /-! Uniform replacement on the restored physical output of a true short stage. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import SATEnergyCountableReadFiltration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+module
+
+public import SATEnergyCountableReadFiltration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+@[expose] public section
 
 /-! Replacing independent subtree continuation *probabilities* incurs
 the sum of their errors, not their product or an independence claim for

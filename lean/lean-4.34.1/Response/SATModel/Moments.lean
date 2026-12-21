@@ -1,6 +1,9 @@
-import Response.SATModel.Orbit
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Topology.ContinuousMap.Weierstrass
+module
+
+public import Response.SATModel.Orbit
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.Topology.ContinuousMap.Weierstrass
+@[expose] public section
 
 /-!
 # The scalar law is determined by ordinary powers

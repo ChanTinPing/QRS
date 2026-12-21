@@ -1,5 +1,8 @@
-import Response.Regular.PivotStock
-import Response.Regular.JoinedCounts
+module
+
+public import Response.Regular.PivotStock
+public import Response.Regular.JoinedCounts
+@[expose] public section
 
 open Finset Response.ER.Profile
 noncomputable section

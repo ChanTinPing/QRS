@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualRosterERKernel
-import CriticalQueryTrueResidualForestActualRosterAcyclicVeto
-import CriticalQueryActualLateNativeReferenceClosedCore
+module
+
+public import CriticalQueryTrueResidualForestActualRosterERKernel
+public import CriticalQueryTrueResidualForestActualRosterAcyclicVeto
+public import CriticalQueryActualLateNativeReferenceClosedCore
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Reference Poissonization
 open scoped Classical

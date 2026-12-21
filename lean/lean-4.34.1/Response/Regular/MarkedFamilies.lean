@@ -1,4 +1,7 @@
-import Response.Regular.EndpointMarks
+module
+
+public import Response.Regular.EndpointMarks
+@[expose] public section
 
 open Finset Real
 noncomputable section

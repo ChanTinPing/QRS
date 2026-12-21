@@ -1,5 +1,8 @@
-import SATEnergyFiniteGardenTable
-import Response.ER.Transversal
+module
+
+public import SATEnergyFiniteGardenTable
+public import Response.ER.Transversal
+@[expose] public section
 
 /-!
 Draw a fresh, independent permutation *for each owner*, and use just

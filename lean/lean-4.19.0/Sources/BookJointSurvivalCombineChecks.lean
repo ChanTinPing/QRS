@@ -1,4 +1,7 @@
-import BookJointSurvivalCutProgram
+module
+
+public import BookJointSurvivalCutProgram
+@[expose] public section
 
 /-!
 The independent side of a retained cut program factors only over

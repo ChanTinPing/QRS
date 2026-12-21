@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualNativeStoppedComponents
-import CriticalQueryTrueResidualForestActualSampledUniformDegreePower
-import CriticalQueryActualLateNativeStoppedHoleDensity
+module
+
+public import CriticalQueryTrueResidualForestActualNativeStoppedComponents
+public import CriticalQueryTrueResidualForestActualSampledUniformDegreePower
+public import CriticalQueryActualLateNativeStoppedHoleDensity
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter FIFO Predictable
 open scoped Topology Classical

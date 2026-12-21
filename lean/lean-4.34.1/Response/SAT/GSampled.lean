@@ -1,5 +1,8 @@
-import Response.SAT.GScaleMix
-import Response.SAT.Sample
+module
+
+public import Response.SAT.GScaleMix
+public import Response.SAT.Sample
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,6 +1,9 @@
-import SATDotNorthMinusGain
-import SATDotNorthMinusLong
-import SATDotNorthMinusActual
+module
+
+public import SATDotNorthMinusGain
+public import SATDotNorthMinusLong
+public import SATDotNorthMinusActual
+@[expose] public section
 
 /-! The two genuine Jensen residuals in the finite sections of FINE-CUT.
 The integer costs are evaluated from a proved value of the moment packet;

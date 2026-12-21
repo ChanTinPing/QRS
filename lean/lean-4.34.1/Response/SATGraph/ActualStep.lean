@@ -1,4 +1,7 @@
-import Response.SATGraph.PublicFibre
+module
+
+public import Response.SATGraph.PublicFibre
+@[expose] public section
 
 /-!
 # Fixed block on a random old graph

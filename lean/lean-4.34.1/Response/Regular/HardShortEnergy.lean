@@ -1,5 +1,8 @@
-import Response.Regular.BothMoments
-import Response.Regular.ShortHardSum
+module
+
+public import Response.Regular.BothMoments
+public import Response.Regular.ShortHardSum
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,6 +1,9 @@
-import ERGridApprox
-import ERChartPaid
-import Response.ERLower.LowContraction
+module
+
+public import ERGridApprox
+public import ERChartPaid
+public import Response.ERLower.LowContraction
+@[expose] public section
 
 /-! Finite contractions with open second-moment tests transfer to every
 balanced fixed point by continuity of the full Poisson update. -/

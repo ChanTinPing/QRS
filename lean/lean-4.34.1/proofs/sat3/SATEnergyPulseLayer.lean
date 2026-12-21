@@ -1,5 +1,8 @@
-import SATEnergyVariablePulses
-import SATReverseStarMasks
+module
+
+public import SATEnergyVariablePulses
+public import SATReverseStarMasks
+@[expose] public section
 noncomputable section
 open scoped Classical Topology ENNReal ProbabilityTheory
 open Finset MeasureTheory ProbabilityTheory Response.SATGraph Filter Real

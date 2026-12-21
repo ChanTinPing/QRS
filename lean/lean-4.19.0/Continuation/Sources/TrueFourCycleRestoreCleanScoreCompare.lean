@@ -1,6 +1,9 @@
-import TrueFourCycleRestorePrivatePortTape
-import TrueFourCycleRestoreTerminalReadout
-import TrueFourCycleRestorePacketCoverage
+module
+
+public import TrueFourCycleRestorePrivatePortTape
+public import TrueFourCycleRestoreTerminalReadout
+public import TrueFourCycleRestorePacketCoverage
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreMasterCoupling
-import TrueFourCycleRestoreRawIntegrandBound
+module
+
+public import TrueFourCycleRestoreMasterCoupling
+public import TrueFourCycleRestoreRawIntegrandBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory

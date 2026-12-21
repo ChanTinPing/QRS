@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffUniformMaskPrice
-import TrueFourCycleHigherOffInducedEnabled
-import TrueFourCycleHigherOffReplicaRawRate
+module
+
+public import TrueFourCycleHigherOffUniformMaskPrice
+public import TrueFourCycleHigherOffInducedEnabled
+public import TrueFourCycleHigherOffReplicaRawRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

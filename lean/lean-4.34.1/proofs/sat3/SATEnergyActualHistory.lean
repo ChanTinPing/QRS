@@ -1,5 +1,8 @@
-import SATEnergySharedAssignment
-import Mathlib.Order.FixedPoints
+module
+
+public import SATEnergySharedAssignment
+public import Mathlib.Order.FixedPoints
+@[expose] public section
 
 /-!
 # An actual finite least-closure microbatch schedule

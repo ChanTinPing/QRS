@@ -1,6 +1,9 @@
-import CriticalQueryOptimizedInterval
-import CriticalQueryTrueFIFOTranscript
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import CriticalQueryOptimizedInterval
+public import CriticalQueryTrueFIFOTranscript
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # Plug the real fixed-size posterior into the fully adaptive interval MGF

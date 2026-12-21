@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighConvex
+module
+
+public import Response.SATSign.FaceHighConvex
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

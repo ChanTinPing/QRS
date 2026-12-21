@@ -1,4 +1,7 @@
-import Response.Regular.RefinedCost
+module
+
+public import Response.Regular.RefinedCost
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

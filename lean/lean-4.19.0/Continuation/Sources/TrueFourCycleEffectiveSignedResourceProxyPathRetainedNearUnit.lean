@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBareLinkFromField
-import TrueFourCycleEffectiveRelativeCoreBanGrowth
-import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBareLinkFromField
+public import TrueFourCycleEffectiveRelativeCoreBanGrowth
+public import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory Matrix

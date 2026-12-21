@@ -1,4 +1,7 @@
-import CriticalQueryReducedAncestryRoles
+module
+
+public import CriticalQueryReducedAncestryRoles
+@[expose] public section
 
 /-! The minimal ancestor hull used by physical ordered fixed-count
 stencils. Descending birth ranks ensure a finite chain includes all

@@ -1,4 +1,7 @@
-import Response.SATModel.Letter
+module
+
+public import Response.SATModel.Letter
+@[expose] public section
 open MeasureTheory Real Finset Finsupp
 noncomputable section
 namespace Response.SATModel.Field.Mobius

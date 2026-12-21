@@ -1,7 +1,10 @@
-import CriticalQuerySupercriticalPinnedPlainReference
-import CriticalQuerySupercriticalCutoffFaithfulness
-import CriticalQuerySupercriticalBallPin
-import CriticalQuerySeededReferenceConditionalLaw
+module
+
+public import CriticalQuerySupercriticalPinnedPlainReference
+public import CriticalQuerySupercriticalCutoffFaithfulness
+public import CriticalQuerySupercriticalBallPin
+public import CriticalQuerySeededReferenceConditionalLaw
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

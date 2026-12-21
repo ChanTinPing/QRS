@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLActualSideChart
-import RemovalTerminalLawEarlyTrackingBFLRoleSidePinnedChart
+module
+
+public import BookPrivateCavityBFLActualSideChart
+public import RemovalTerminalLawEarlyTrackingBFLRoleSidePinnedChart
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

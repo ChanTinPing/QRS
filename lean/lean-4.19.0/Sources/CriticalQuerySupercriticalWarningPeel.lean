@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalOneRoundFilter
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import CriticalQuerySupercriticalOneRoundFilter
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+@[expose] public section
 
 /-! Exact finite-time warning messages for parallel core peeling.
 No infinite-time core regularity is assumed. -/

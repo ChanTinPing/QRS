@@ -1,8 +1,11 @@
-import Response.Regular.Schur
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.Regular.Schur
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 open Matrix Set
 namespace Response.Regular

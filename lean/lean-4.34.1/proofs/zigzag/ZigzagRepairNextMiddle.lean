@@ -1,4 +1,7 @@
-import ZigzagRepairNextGroups
+module
+
+public import ZigzagRepairNextGroups
+@[expose] public section
 
 /-! A witness in the middle range pays an exponentially small
 fraction of the unconstrained independent-set expectation. -/

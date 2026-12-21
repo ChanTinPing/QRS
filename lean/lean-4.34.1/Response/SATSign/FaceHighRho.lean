@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighRelax
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Response.SATSign.FaceHighRelax
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

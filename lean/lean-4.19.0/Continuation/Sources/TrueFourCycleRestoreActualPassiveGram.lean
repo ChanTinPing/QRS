@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreSingleGateScalar
-import TrueFourCyclePrefixSignedGradientPhysicalRows
-import TrueFourCycleNativeTerminalPhysicalEndpoint
+module
+
+public import TrueFourCycleRestoreSingleGateScalar
+public import TrueFourCyclePrefixSignedGradientPhysicalRows
+public import TrueFourCycleNativeTerminalPhysicalEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

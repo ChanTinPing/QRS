@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOldPaidGeometry
+module
+
+public import TrueFourCycleNativeOldPaidGeometry
+@[expose] public section
 
 /-! The retained old seed is a function of the *recorded words*,
 not of unrecorded past sweeps. A fixed code can therefore choose

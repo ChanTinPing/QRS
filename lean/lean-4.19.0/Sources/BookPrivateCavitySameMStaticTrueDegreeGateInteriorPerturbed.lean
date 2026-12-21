@@ -1,5 +1,8 @@
-import BookJointSurvivalCavityInterior
-import BookPrivateCavitySameMStaticTrueDegreeGateStability
+module
+
+public import BookJointSurvivalCavityInterior
+public import BookPrivateCavitySameMStaticTrueDegreeGateStability
+@[expose] public section
 
 namespace JSP960.BookJointSurvival
 open MeasureTheory Set NormedSpace

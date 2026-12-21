@@ -1,5 +1,8 @@
-import Mathlib.Algebra.BigOperators.Field
-import Response.Regular.Uniform
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Response.Regular.Uniform
+@[expose] public section
 
 /-! Actual graph-model transfer from any full labelled socket pairing to
 uniform simple regular graphs. Simplicity convergence itself is independent. -/

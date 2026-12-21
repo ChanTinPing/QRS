@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+@[expose] public section
 
 /-! Exact fourth-label contraction of the grouped signed adjacent
 kernel. Distinctness subtracts the single anchor term from the Gram. -/

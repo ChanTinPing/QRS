@@ -1,4 +1,7 @@
-import TrueFourCycleMixedReduceAssays
+module
+
+public import TrueFourCycleMixedReduceAssays
+@[expose] public section
 
 /-! Native assay reduction only needs the physical types it actually
 eagerly reads to be enabled. The preplanted core history is allowed to

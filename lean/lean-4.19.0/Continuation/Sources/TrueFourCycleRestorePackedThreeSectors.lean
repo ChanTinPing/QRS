@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreClockCalibrationMean
-import TrueFourCycleRestorePrivateJointMean
+module
+
+public import TrueFourCycleRestoreClockCalibrationMean
+public import TrueFourCycleRestorePrivateJointMean
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.CodegreeMomentAssembly

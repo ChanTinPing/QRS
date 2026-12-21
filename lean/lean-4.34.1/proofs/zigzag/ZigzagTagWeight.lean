@@ -1,4 +1,7 @@
-import ZigzagRepairEdgeField
+module
+
+public import ZigzagRepairEdgeField
+@[expose] public section
 
 /-! The private-tag representation of the sparse weight with a signed
 edge field. Forced tags factor out of the expectation, and dropping the

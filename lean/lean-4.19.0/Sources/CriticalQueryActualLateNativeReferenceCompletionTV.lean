@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceSpliceMean
-import CriticalQueryActualLateNativeDisintegration
-import CriticalQueryActualLateNativeTrueCompletionTV
+module
+
+public import CriticalQueryActualLateNativeReferenceSpliceMean
+public import CriticalQueryActualLateNativeDisintegration
+public import CriticalQueryActualLateNativeTrueCompletionTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

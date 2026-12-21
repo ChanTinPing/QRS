@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualMiddleContinuous
-import BookPrivateCavityBFLActualDegree
-import BookSingleSurvivalPrefixMixture
+module
+
+public import TrueFourCycleLongInjectiveActualMiddleContinuous
+public import BookPrivateCavityBFLActualDegree
+public import BookSingleSurvivalPrefixMixture
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

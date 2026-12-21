@@ -1,4 +1,7 @@
-import TrueFourCycleBackwardTraceMarks
+module
+
+public import TrueFourCycleBackwardTraceMarks
+@[expose] public section
 
 /-! The selected common mark's two child calls genuinely disagree at
 their original physical threshold. No statement about extra edges

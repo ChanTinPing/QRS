@@ -1,6 +1,9 @@
-import CriticalQueryReferenceERLaw
-import CriticalQueryAdaptiveChernoff
-import CriticalQueryTrueResidualForestRelativeJansonStep
+module
+
+public import CriticalQueryReferenceERLaw
+public import CriticalQueryAdaptiveChernoff
+public import CriticalQueryTrueResidualForestRelativeJansonStep
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

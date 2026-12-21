@@ -1,5 +1,8 @@
-import TerminalDegreeActualCut
-import TerminalDegreeExplicitHostCaps
+module
+
+public import TerminalDegreeActualCut
+public import TerminalDegreeExplicitHostCaps
+@[expose] public section
 
 /-! Uniform terminal degrees, with a polynomial relative error and a
 tail smaller than any prescribed power. -/

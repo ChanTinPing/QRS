@@ -1,5 +1,8 @@
-import ERResidualPinEdit
-import ERReportGuardRoomJoin
+module
+
+public import ERResidualPinEdit
+public import ERReportGuardRoomJoin
+@[expose] public section
 
 /-! Feasibility and slack for every guarded nominal short stage. -/
 noncomputable section

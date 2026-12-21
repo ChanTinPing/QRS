@@ -1,4 +1,7 @@
-import ZigzagTransExpansion
+module
+
+public import ZigzagTransExpansion
+@[expose] public section
 
 /-! A finite, pointwise upper and lower likelihood bound. It
 applies to a pair by taking the union of its internal edges, and

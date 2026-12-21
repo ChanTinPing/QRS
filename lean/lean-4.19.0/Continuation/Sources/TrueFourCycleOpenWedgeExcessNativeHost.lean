@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExcessHost
-import TrueFourCycleSeedDisabledCalibration
-import TrueFourCycleNativeSeedSixHost
+public import TrueFourCycleOpenWedgeExcessHost
+public import TrueFourCycleSeedDisabledCalibration
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! Literal accepted-prefix host for the virtual open-wedge excess
 proof. The live sorted triangle list remains the seed-disabled list

@@ -1,5 +1,8 @@
-import TrueFourCycleDepthStrength
-import BookJointSurvivalIntegerWidth
+module
+
+public import TrueFourCycleDepthStrength
+public import BookJointSurvivalIntegerWidth
+@[expose] public section
 
 /-! At the shared real integer cut, the raw depth tail beats even
 multiplication by the complete family of short declared effective

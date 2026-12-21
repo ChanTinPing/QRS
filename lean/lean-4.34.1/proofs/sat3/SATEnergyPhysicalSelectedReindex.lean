@@ -1,5 +1,8 @@
-import SATEnergyActualChildDecodeProduct
-import SATEnergyActualReindexedMarkLaw
+module
+
+public import SATEnergyActualChildDecodeProduct
+public import SATEnergyActualReindexedMarkLaw
+@[expose] public section
 
 /-! Exact two physical reindexings of the selected variable child law.
 These do not alter the measure by treating a selected neighbour as a

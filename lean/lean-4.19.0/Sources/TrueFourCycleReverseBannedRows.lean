@@ -1,5 +1,8 @@
-import TrueFourCycleConePerEdgeBans
-import BookPrivateCavityIntegerBanned
+module
+
+public import TrueFourCycleConePerEdgeBans
+public import BookPrivateCavityIntegerBanned
+@[expose] public section
 
 /-! Uniform per-row cost of the four actual forbidden families at a
 preplanted link seam. The original seed is small, the declared long

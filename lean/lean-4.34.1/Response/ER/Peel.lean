@@ -1,4 +1,7 @@
-import Response.ER.Transversal
+module
+
+public import Response.ER.Transversal
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Probe

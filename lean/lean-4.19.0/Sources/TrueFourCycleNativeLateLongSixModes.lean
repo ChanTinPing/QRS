@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateSixStageAlias
-import TrueFourCycleNativeLateOldNamedClockBank
+module
+
+public import TrueFourCycleNativeLateSixStageAlias
+public import TrueFourCycleNativeLateOldNamedClockBank
+@[expose] public section
 
 /-! The old programme directions are read off the fixed six
 positions, not from any clocks or from the random pivotal paths.

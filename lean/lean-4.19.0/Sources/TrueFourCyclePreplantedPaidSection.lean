@@ -1,5 +1,8 @@
-import TrueFourCyclePinnedSectionsNoRead
-import TrueFourCycleActualOccurrenceSuffix
+module
+
+public import TrueFourCyclePinnedSectionsNoRead
+public import TrueFourCycleActualOccurrenceSuffix
+@[expose] public section
 
 /-! A pinned old-face and shape-ban clock is untouched by the genuine
 reduced assays. Their section is therefore priced by the same cavity

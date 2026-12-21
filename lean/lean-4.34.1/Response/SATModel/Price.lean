@@ -1,5 +1,8 @@
-import Response.SATModel.Gate
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Response.SATModel.Gate
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 open Finset MeasureTheory Filter Real
 open scoped BigOperators Topology
 

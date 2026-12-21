@@ -1,5 +1,8 @@
-import SATEnergyEntropyRecovery
-import SATReverseActualEdgeBits
+module
+
+public import SATEnergyEntropyRecovery
+public import SATReverseActualEdgeBits
+@[expose] public section
 
 /-! Whole edge entropy in terms of the physical socket probabilities. -/
 noncomputable section

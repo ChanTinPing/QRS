@@ -1,4 +1,7 @@
-import ERReverseRatio
+module
+
+public import ERReverseRatio
+@[expose] public section
 
 /-! A forward test on the unmarked children and their incoming
 letters. The reverse weight cancels before any maximum is taken. -/

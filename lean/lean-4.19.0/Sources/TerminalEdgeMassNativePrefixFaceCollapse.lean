@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
+@[expose] public section
 
 /-! The scalar physical survival equation sees one common integrand
 per triangle. Counting the root attenuation before taking errors

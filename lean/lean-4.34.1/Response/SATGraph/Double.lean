@@ -1,4 +1,7 @@
-import Response.SATGraph.Fitted
+module
+
+public import Response.SATGraph.Fitted
+@[expose] public section
 
 /-!
 # Public directed edge sets and doubled incidence bits

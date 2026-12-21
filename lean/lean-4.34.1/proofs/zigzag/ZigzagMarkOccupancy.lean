@@ -1,5 +1,8 @@
-import ZigzagLocalMarkWindow
-import Mathlib.Data.Finset.Card
+module
+
+public import ZigzagLocalMarkWindow
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-! The actual vertex counts entering the two-vertex-field calculation.
 A shared top class is counted once in the union of the two placements. -/

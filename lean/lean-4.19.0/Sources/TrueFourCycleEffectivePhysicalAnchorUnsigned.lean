@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePhaseUnsignedArmSum
+module
+
+public import TrueFourCycleEffectivePhaseUnsignedArmSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Real Finset Filter Set

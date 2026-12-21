@@ -1,5 +1,8 @@
-import CriticalQueryReferenceTraceRemainder
-import CriticalQueryReferenceERTriangleVeto
+module
+
+public import CriticalQueryReferenceTraceRemainder
+public import CriticalQueryReferenceERTriangleVeto
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

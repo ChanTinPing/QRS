@@ -1,6 +1,9 @@
-import FVExterior
-import Mathlib.MeasureTheory.Measure.MeasuredSets
-import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+module
+
+public import FVExterior
+public import Mathlib.MeasureTheory.Measure.MeasuredSets
+public import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+@[expose] public section
 
 /-!
 # Four corners in any positive-probability event

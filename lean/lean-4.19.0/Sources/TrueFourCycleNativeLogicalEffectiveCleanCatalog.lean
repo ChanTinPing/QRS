@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLogicalCoreSplit
+module
+
+public import TrueFourCycleNativeLogicalCoreSplit
+@[expose] public section
 
 /-! The effective catalogue only removes named factors from off-core
 callers. Such a factor cannot touch any resource of a genuinely

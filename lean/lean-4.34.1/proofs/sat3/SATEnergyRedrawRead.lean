@@ -1,4 +1,7 @@
-import SATEnergyRedrawGarden
+module
+
+public import SATEnergyRedrawGarden
+@[expose] public section
 noncomputable section
 open scoped Classical
 open Finset Response.ER Response.ER.Probe Response.SATGraph Response.SATGraph.Slate

@@ -1,5 +1,8 @@
-import CriticalQueryStoppedArrival
-import CriticalQueryTrueBirthRecord
+module
+
+public import CriticalQueryStoppedArrival
+public import CriticalQueryTrueBirthRecord
+@[expose] public section
 
 /-!
 # Read the actual hidden-center arrivals from the very same FIFO trace

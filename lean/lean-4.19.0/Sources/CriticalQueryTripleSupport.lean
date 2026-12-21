@@ -1,5 +1,8 @@
-import CriticalQueryOccClockSupport
-import CriticalQueryPrivateOccWalk
+module
+
+public import CriticalQueryOccClockSupport
+public import CriticalQueryPrivateOccWalk
+@[expose] public section
 
 /-!
 # Complete five-leg positive payment for each of the three mark topologies

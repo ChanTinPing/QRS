@@ -1,5 +1,8 @@
-import SATDotRayAvg
-import SATDotRayPrices
+module
+
+public import SATDotRayAvg
+public import SATDotRayPrices
+@[expose] public section
 
 /-! Grouped boundary rows: the low groups use the same truncated
 distribution; its one leftover bucket contains both the true tail and

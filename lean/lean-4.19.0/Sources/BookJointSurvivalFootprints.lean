@@ -1,5 +1,8 @@
-import BookJointSurvivalOutsideForest
-import BookJointSurvivalRepeatGeometry
+module
+
+public import BookJointSurvivalOutsideForest
+public import BookJointSurvivalRepeatGeometry
+@[expose] public section
 
 /-! Cut ordinary branches cannot share a focus: child calls propagate
 only into the parent-chain basin of one current resource. -/

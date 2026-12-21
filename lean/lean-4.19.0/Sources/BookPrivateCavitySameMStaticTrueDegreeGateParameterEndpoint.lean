@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJet
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJet
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Set

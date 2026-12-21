@@ -1,5 +1,8 @@
-import CriticalQueryCausalMaximalPaths
-import CriticalQueryRawMultiMarkBound
+module
+
+public import CriticalQueryCausalMaximalPaths
+public import CriticalQueryRawMultiMarkBound
+@[expose] public section
 
 /-! The recent-record delay estimate is implemented as a joint law.
 Latent fine labels can be integrated *before* paying conditional TV;

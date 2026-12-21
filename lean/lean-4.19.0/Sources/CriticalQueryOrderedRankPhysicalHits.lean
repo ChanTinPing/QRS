@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalUniformRank
+module
+
+public import CriticalQueryPhysicalUniformRank
+@[expose] public section
 
 /-! Single- and double-hit probabilities for literal, physically
 shuffled birth indices. The observed old-label endpoint may be any

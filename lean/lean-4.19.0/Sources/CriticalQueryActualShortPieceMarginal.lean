@@ -1,4 +1,7 @@
-import CriticalQueryReducedPieceNormalization
+module
+
+public import CriticalQueryReducedPieceNormalization
+@[expose] public section
 
 /-! The physical host's ordinary walk has column sums at most 4
 under the half-to-double degree envelope. A bounded short piece,

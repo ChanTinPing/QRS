@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionClipped
+module
+
+public import CriticalQueryReferenceActionClipped
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

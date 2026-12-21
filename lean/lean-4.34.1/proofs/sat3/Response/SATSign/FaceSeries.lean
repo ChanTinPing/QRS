@@ -1,4 +1,7 @@
-import Response.SATSign.FaceWeightedRows
+module
+
+public import Response.SATSign.FaceWeightedRows
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

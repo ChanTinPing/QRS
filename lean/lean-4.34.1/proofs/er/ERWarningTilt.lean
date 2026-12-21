@@ -1,5 +1,8 @@
-import ERWarningChild
-import ERWarningMarginals
+module
+
+public import ERWarningChild
+public import ERWarningMarginals
+@[expose] public section
 
 /-! A selected continuation tilts the distribution of the parent
 history. The price is summed over all positions of that child, so the

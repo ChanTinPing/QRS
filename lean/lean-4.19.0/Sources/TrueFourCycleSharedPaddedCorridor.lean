@@ -1,5 +1,8 @@
-import BookJointSurvivalIntegerPadded
-import TrueFourCycleInducedTracker
+module
+
+public import BookJointSurvivalIntegerPadded
+public import TrueFourCycleInducedTracker
+@[expose] public section
 
 /-! Spread padding and live-row calibration use the same accepted
 integer handoff. All widths up to n^(1/500) are allowed; this is not

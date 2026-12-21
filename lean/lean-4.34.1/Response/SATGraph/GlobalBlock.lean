@@ -1,5 +1,8 @@
-import Response.SATGraph.GlobalPins
-import Response.SATGraph.LastProbe
+module
+
+public import Response.SATGraph.GlobalPins
+public import Response.SATGraph.LastProbe
+@[expose] public section
 
 /-!
 # Using global pins for the actual attachment and one further probe

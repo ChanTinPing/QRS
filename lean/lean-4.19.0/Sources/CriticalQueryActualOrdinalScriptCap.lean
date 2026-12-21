@@ -1,4 +1,7 @@
-import CriticalQueryActualOrdinalChildCap
+module
+
+public import CriticalQueryActualOrdinalChildCap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

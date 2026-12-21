@@ -1,8 +1,11 @@
-import SATEnergyFixedWindowReturnR
-import SATEnergyFixedWindowStarSum
-import SATEnergyClauseAccount
-import SATEnergyPointBoth
-import SATReverseVertexEstimate
+module
+
+public import SATEnergyFixedWindowReturnR
+public import SATEnergyFixedWindowStarSum
+public import SATEnergyClauseAccount
+public import SATEnergyPointBoth
+public import SATReverseVertexEstimate
+@[expose] public section
 
 /-! Actual planted-factory realization.  The graph exists for every tolerance
 and finite family of positive-degree test profiles before the report bound is

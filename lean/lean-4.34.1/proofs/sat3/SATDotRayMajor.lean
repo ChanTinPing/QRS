@@ -1,5 +1,8 @@
-import SATDotRayTangent
-import SATDotRayPositive
+module
+
+public import SATDotRayTangent
+public import SATDotRayPositive
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

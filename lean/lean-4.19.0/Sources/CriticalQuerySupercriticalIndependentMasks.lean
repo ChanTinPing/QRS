@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFORowReadout
-import CriticalQueryTrueResidualForestBernoulliSliceMixture
+module
+
+public import CriticalQueryReferenceFIFORowReadout
+public import CriticalQueryTrueResidualForestBernoulliSliceMixture
+@[expose] public section
 
 /-! Exact disjoint-set independence and binomial edge-degree readout.
 This is the finite product input for the filtered reference mean. -/

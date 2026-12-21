@@ -1,5 +1,8 @@
-import BookJointSurvivalCavityForcing
-import BookPrivateCavitySameMStaticTrueDegreeGateSourceBounds
+module
+
+public import BookJointSurvivalCavityForcing
+public import BookPrivateCavitySameMStaticTrueDegreeGateSourceBounds
+@[expose] public section
 
 namespace JSP960.BookJointSurvival
 open MeasureTheory Set

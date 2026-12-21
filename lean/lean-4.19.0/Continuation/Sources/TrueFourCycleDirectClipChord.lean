@@ -1,8 +1,11 @@
-import TrueFourCycleDirectFirstAccepted
-import TrueFourCycleActualClipEnvelope
-import TrueFourCycleNonincidentClipDifference
-import TrueFourCycleNonincidentFixedTemplate
-import TrueFourCycleNonincidentOrdinaryRimCells
+module
+
+public import TrueFourCycleDirectFirstAccepted
+public import TrueFourCycleActualClipEnvelope
+public import TrueFourCycleNonincidentClipDifference
+public import TrueFourCycleNonincidentFixedTemplate
+public import TrueFourCycleNonincidentOrdinaryRimCells
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival Set

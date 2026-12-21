@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeWinner
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeWinner
+public import Mathlib.MeasureTheory.Constructions.Pi
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

@@ -1,5 +1,8 @@
-import SATEnergyActualOppositeReindex
-import SATEnergyActualSoftReflectionLaw
+module
+
+public import SATEnergyActualOppositeReindex
+public import SATEnergyActualSoftReflectionLaw
+@[expose] public section
 
 /-!
 # Reindex the complete true marked-clause event, including selection

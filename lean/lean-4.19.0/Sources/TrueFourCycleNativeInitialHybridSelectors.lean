@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialRawAveragedBudget
+module
+
+public import TrueFourCycleNativeInitialRawAveragedBudget
+@[expose] public section
 
 /-! The published raw finite telescope and the actual scoped tape
 are precisely the same coordinates. The endpoint lanes use their

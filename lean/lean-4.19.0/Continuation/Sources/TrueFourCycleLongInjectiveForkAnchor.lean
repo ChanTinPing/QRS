@@ -1,7 +1,10 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

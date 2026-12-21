@@ -1,4 +1,7 @@
-import ERBandRisk
+module
+
+public import ERBandRisk
+@[expose] public section
 
 /-! Uniform conditioning cost for a whole stage, including the hidden
 request sequence. Positivity is derived from the two tail estimates. -/

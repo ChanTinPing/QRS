@@ -1,4 +1,7 @@
-import BookJointSurvivalDecodedPlan
+module
+
+public import BookJointSurvivalDecodedPlan
+@[expose] public section
 
 /-! On the actual scanner, pivot endpoints are in canonical order.
 Decoded pair starts and their cutoff types can therefore be recovered

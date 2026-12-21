@@ -1,4 +1,7 @@
-import Response.Cube.DrawSlot
+module
+
+public import Response.Cube.DrawSlot
+@[expose] public section
 
 noncomputable section
 open Finset

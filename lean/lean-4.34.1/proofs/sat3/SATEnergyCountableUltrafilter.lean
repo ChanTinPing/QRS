@@ -1,5 +1,8 @@
-import Mathlib.Order.Filter.Curry
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Order.Filter.Curry
+public import Mathlib.Topology.Compactness.Compact
+@[expose] public section
 
 /-! A full contradictory family along nested cutoffs admits a single
 cofinal ultrafilter along which both orientations converge jointly.

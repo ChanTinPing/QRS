@@ -1,5 +1,8 @@
-import ZigzagPlacementMoment
-import Response.Zigzag.Dirt
+module
+
+public import ZigzagPlacementMoment
+public import Response.Zigzag.Dirt
+@[expose] public section
 
 /-! The sum of the hole-adjusted candidate probabilities in the damage
 estimate is bounded by the ordinary first moment, observed labels, and

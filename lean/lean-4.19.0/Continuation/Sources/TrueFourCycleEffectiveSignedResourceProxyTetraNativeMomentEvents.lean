@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeConditionalWinner
-import TrueFourCycleEffectiveSignedResourceProxyTetraReadMomentAE
-import TrueFourCycleEffectiveProbeSignedExpansion
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeConditionalWinner
+public import TrueFourCycleEffectiveSignedResourceProxyTetraReadMomentAE
+public import TrueFourCycleEffectiveProbeSignedExpansion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity

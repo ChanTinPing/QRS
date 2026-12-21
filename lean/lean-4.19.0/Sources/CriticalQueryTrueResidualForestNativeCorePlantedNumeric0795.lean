@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedLocalGood
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedLocalGood
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open scoped Classical
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.SATSign.ExpFull
-import Response.SATSign.Machin
+module
+
+public import Response.SATSign.ExpFull
+public import Response.SATSign.Machin
+@[expose] public section
 
 /-! Setup for the gamma quadrature weights. Two grids are deliberate:
 the transcendental setup runs at 448 bits; the orbit later runs at 108. -/

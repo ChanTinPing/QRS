@@ -1,5 +1,8 @@
-import CriticalQueryLiftedPhysicalMGF
-import CriticalQueryLiftedDriftError
+module
+
+public import CriticalQueryLiftedPhysicalMGF
+public import CriticalQueryLiftedDriftError
+@[expose] public section
 
 /-! Simultaneous signed prefix score estimates in the actual lifted
 filtration. The martingale center is the prescribed-count mean divided

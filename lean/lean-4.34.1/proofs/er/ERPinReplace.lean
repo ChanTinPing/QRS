@@ -1,5 +1,8 @@
-import ERFreshTotal
-import Response.SATGraph.Smoothed
+module
+
+public import ERFreshTotal
+public import Response.SATGraph.Smoothed
+@[expose] public section
 
 /-! Replace iid records one at a time. The test only pays for the
 coordinates actually changed, independently of the size of its range. -/

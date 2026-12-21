@@ -1,5 +1,8 @@
-import ZigzagPosMomTight
-import ZigzagMenuBand
+module
+
+public import ZigzagPosMomTight
+public import ZigzagMenuBand
+@[expose] public section
 
 /-! A fixed finite cover of the central count range suffices, even
 though no common rate is assumed for the individual band estimates. -/

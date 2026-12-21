@@ -1,5 +1,8 @@
-import ZigzagExclSum
-import ZigzagTopVariation
+module
+
+public import ZigzagExclSum
+public import ZigzagTopVariation
+@[expose] public section
 
 /-! From a given matching to the actual conditional menu score. -/
 open Finset Real Filter

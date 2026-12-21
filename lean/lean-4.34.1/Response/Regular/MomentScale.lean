@@ -1,5 +1,8 @@
-import Response.Regular.Coupling
-import Response.Regular.Moving
+module
+
+public import Response.Regular.Coupling
+public import Response.Regular.Moving
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

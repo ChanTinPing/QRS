@@ -1,5 +1,8 @@
-import CodegreeMomentAssembly
-import RemovalProcess
+module
+
+public import CodegreeMomentAssembly
+public import RemovalProcess
+@[expose] public section
 
 /-!
 # Seed bookkeeping for the relative upper bound on two books

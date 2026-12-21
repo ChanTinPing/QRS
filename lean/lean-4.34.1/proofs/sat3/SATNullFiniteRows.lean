@@ -1,4 +1,7 @@
-import SATNullFiniteMoments
+module
+
+public import SATNullFiniteMoments
+@[expose] public section
 
 /-! Literal integer harmonic rows for counts 3 through 1200. -/
 

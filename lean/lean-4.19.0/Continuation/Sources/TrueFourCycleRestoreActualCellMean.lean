@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreOneDiagActualTransfer
-import TrueFourCycleRestoreSupportAggregate
+module
+
+public import TrueFourCycleRestoreOneDiagActualTransfer
+public import TrueFourCycleRestoreSupportAggregate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory

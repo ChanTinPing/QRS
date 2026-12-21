@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleDriftAssembly
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleDriftAssembly
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open scoped BigOperators

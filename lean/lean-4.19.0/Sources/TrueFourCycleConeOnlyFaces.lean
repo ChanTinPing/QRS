@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedPathCore
+module
+
+public import TrueFourCyclePreplantedPathCore
+@[expose] public section
 
 /-! A preplanted open path has no unlisted initial triangle.
 For L ≥ 3 its link rim is a chordless cycle of length L+1; an

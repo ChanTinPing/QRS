@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraMixedPhaseIntegral
-import TrueFourCycleEffectiveSignedResourceProxyTetraGlobalConversion
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraMixedPhaseIntegral
+public import TrueFourCycleEffectiveSignedResourceProxyTetraGlobalConversion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory intervalIntegral

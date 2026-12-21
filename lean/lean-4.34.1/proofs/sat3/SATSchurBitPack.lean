@@ -1,4 +1,7 @@
-import SATSchurBitCheck
+module
+
+public import SATSchurBitCheck
+@[expose] public section
 
 /-! From a checked rectangular table of signed integers to one natural
 number. Each row has the same stride and the width is certified. -/

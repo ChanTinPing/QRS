@@ -1,4 +1,7 @@
-import ZigzagPosMomBackDrift
+module
+
+public import ZigzagPosMomBackDrift
+@[expose] public section
 
 /-! On the diagonal the full mark expansion is only needed
 through its coarse error of order xβ², negligible against √S. -/

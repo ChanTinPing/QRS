@@ -1,6 +1,9 @@
-import TrueFourCycleActualIndependentTwoLegPrice
-import TrueFourCycleNativePrefixGramRank
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleActualIndependentTwoLegPrice
+public import TrueFourCycleNativePrefixGramRank
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter JSP960.TerminalDegreeAdaptive JSP960.BookJointSurvival.Timeline

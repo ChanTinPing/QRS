@@ -1,6 +1,9 @@
-import SATReverseChildEnvelope
-import SATEnergyNestedActualWordReads
-import SATEnergyWordPortDisintegrate
+module
+
+public import SATReverseChildEnvelope
+public import SATEnergyNestedActualWordReads
+public import SATEnergyWordPortDisintegrate
+@[expose] public section
 
 /-! Degree tails at a genuine *socket*, with a cutoff independent
 of the label depth. All words are the true native signed words. -/

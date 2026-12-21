@@ -1,4 +1,7 @@
-import BookSingleSurvivalUniformCalibration
+module
+
+public import BookSingleSurvivalUniformCalibration
+@[expose] public section
 /-! Only realized candidate paths need a cavity certificate. -/
 namespace JSP960.BookSingleSurvival.LiveLong
 open MeasureTheory Set

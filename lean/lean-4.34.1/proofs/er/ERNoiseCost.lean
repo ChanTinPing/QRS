@@ -1,5 +1,8 @@
-import ERNoiseScale
-import ERPublicScale
+module
+
+public import ERNoiseScale
+public import ERPublicScale
+@[expose] public section
 
 /-! A single deterministic, vanishing charge for all additions in
 the late window. Its constants may depend on the fixed cutoff. -/

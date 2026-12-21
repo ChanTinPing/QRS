@@ -1,5 +1,8 @@
-import Response.SAT.Four
-import Response.SAT.Prior
+module
+
+public import Response.SAT.Four
+public import Response.SAT.Prior
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Shape

@@ -1,5 +1,8 @@
-import RegularExcess
-import Mathlib.Algebra.Group.Fin.Basic
+module
+
+public import RegularExcess
+public import Mathlib.Algebra.Group.Fin.Basic
+@[expose] public section
 
 /-! A tour visits distinct vertices, prescribing a different incoming and
 outgoing socket at each vertex. Storing only its unoriented edge set removes

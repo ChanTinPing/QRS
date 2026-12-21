@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighUniformArm
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Response.SATSign.FaceHighUniformArm
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

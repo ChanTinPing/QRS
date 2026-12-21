@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleDensityScales
-import CriticalQueryActualLateNativePhysicalHoleScale
+module
+
+public import CriticalQueryActualLateNativeHoleDensityScales
+public import CriticalQueryActualLateNativePhysicalHoleScale
+@[expose] public section
 
 /-! The retained quota times the genuine physical-hole density has
 the same subcritical scale as quota times the global terminal density.

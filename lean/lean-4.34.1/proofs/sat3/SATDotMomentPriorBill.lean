@@ -1,5 +1,8 @@
-import SATDotMomentPrior
-import Response.SATModel.PriorCap
+module
+
+public import SATDotMomentPrior
+public import Response.SATModel.PriorCap
+@[expose] public section
 
 /-! A block certificate for the true scalar cost V. The only rounding
 is upward integer division in the weights b_n; the existing midpoint

@@ -1,8 +1,11 @@
-import ZigzagRepairNextSiteBudget
-import ZigzagTransDegreeWindow
-import ZigzagPosMomLedger
-import ZigzagMenuMean
-import ZigzagMenuQualified
+module
+
+public import ZigzagRepairNextSiteBudget
+public import ZigzagTransDegreeWindow
+public import ZigzagPosMomLedger
+public import ZigzagMenuMean
+public import ZigzagMenuQualified
+@[expose] public section
 
 /-! Simultaneous placement hypotheses on all trial residues, including
 the graph-dependent mean estimate and retained normalizer. -/

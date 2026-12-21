@@ -1,5 +1,8 @@
-import ZigzagTransToggle
-import ZigzagMarkCubic
+module
+
+public import ZigzagTransToggle
+public import ZigzagMarkCubic
+@[expose] public section
 
 /-! Linear cost of one tilt update from lower and upper estimates
 for the list of labels that use that coordinate. -/

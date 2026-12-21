@@ -1,5 +1,8 @@
-import Response.ER.Transversal
-import Response.Regular.Pairings
+module
+
+public import Response.ER.Transversal
+public import Response.Regular.Pairings
+@[expose] public section
 open Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

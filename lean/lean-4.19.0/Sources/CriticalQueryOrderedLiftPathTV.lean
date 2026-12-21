@@ -1,4 +1,7 @@
-import CriticalQueryOrderedLiftKernel
+module
+
+public import CriticalQueryOrderedLiftKernel
+@[expose] public section
 
 /-! Reverse predictably stopped fine-path comparison on truly shuffled
 physically sampled siblings. The exceptional probability is still

@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLForwardTrueMode
-import BookPrivateCavityBFLForwardPhysicalGate
-import BookPrivateCavityPhysicalLinkDrift
+module
+
+public import BookPrivateCavityBFLForwardTrueMode
+public import BookPrivateCavityBFLForwardPhysicalGate
+public import BookPrivateCavityPhysicalLinkDrift
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

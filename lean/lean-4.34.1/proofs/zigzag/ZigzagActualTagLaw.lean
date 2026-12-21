@@ -1,5 +1,8 @@
-import ZigzagTagProductLaw
-import ZigzagTaggedTriples
+module
+
+public import ZigzagTagProductLaw
+public import ZigzagTaggedTriples
+@[expose] public section
 
 /-! One finite cube carries the free-edge absence bits and the independent
 private tags. Its monomial probabilities are the actual tagged moments. -/

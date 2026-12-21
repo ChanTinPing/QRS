@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePositiveCut
+module
+
+public import CriticalQueryActualLatePositiveCut
+@[expose] public section
 
 /-! The old physical tape appears only as a latent mixing law. Once its
 recorded marks are copied to the output, the new endpoint is compared

@@ -1,7 +1,10 @@
-import RegularPlantedMass
-import RegularPlantedCentral
-import RegularDensityLaw
-import Response.Regular.ChannelSharp
+module
+
+public import RegularPlantedMass
+public import RegularPlantedCentral
+public import RegularDensityLaw
+public import Response.Regular.ChannelSharp
+@[expose] public section
 
 /-! The two normalized central-window laws for every fixed-point-free
 involution on the sockets. No convergence of any tilted count is assumed. -/

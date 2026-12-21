@@ -1,4 +1,7 @@
-import SATEnergyClockFiniteRead
+module
+
+public import SATEnergyClockFiniteRead
+@[expose] public section
 
 /-!
 # A finite path budget turns each synchronous round into a finite read

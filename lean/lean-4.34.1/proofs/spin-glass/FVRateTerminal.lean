@@ -1,4 +1,7 @@
-import FVRateIndependent
+module
+
+public import FVRateIndependent
+@[expose] public section
 
 /-!
 # The terminal interval bound with an independent random prior

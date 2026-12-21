@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerCharges
+module
+
+public import Response.SATGraph.PowerCharges
+@[expose] public section
 
 /-! Costs of names, public bits, insertion failures, and exceptional
 stocks. All counts here are lengths of codes, not sizes of codebooks. -/

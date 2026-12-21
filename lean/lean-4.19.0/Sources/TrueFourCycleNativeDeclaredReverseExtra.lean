@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualTetraReplay
-import TrueFourCycleInducedExcessCompare
+module
+
+public import TrueFourCycleNativeActualTetraReplay
+public import TrueFourCycleInducedExcessCompare
+@[expose] public section
 
 /-! Reverse charge on the unchanged actual chronology. If the
 declared labels really have all appeared, a clean preplant gives

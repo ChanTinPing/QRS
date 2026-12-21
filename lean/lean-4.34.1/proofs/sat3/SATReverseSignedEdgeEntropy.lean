@@ -1,6 +1,9 @@
-import SATReverseBareCodeMean
-import SATReverseEntropyReadout
-import SATEnergyActualSharedWordPalm
+module
+
+public import SATReverseBareCodeMean
+public import SATReverseEntropyReadout
+public import SATEnergyActualSharedWordPalm
+@[expose] public section
 
 /-! Finite entropy of the physical native signed fixed-radius
 edge alphabet, rather than an a priori finite-alphabet assumption.

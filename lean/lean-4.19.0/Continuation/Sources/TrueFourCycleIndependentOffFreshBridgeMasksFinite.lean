@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshOriginalTapeMasks
+module
+
+public import TrueFourCycleIndependentOffFreshOriginalTapeMasks
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

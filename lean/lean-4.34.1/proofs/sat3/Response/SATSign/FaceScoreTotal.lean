@@ -1,4 +1,7 @@
-import Response.SATSign.FaceScoreCell
+module
+
+public import Response.SATSign.FaceScoreCell
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Set

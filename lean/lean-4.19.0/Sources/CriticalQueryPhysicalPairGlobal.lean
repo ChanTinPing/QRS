@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairLedgerAdvance
+module
+
+public import CriticalQueryPhysicalPairLedgerAdvance
+@[expose] public section
 
 /-! Frozen good count scripts and deterministic host inequalities already
 imply the full physical replay certificate on every positive atom. -/

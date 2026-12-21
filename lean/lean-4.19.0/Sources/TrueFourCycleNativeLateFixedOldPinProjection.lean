@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFixedOldPaidBank
+module
+
+public import TrueFourCycleNativeLateFixedOldPaidBank
+@[expose] public section
 
 /-! The old pin embedding spends the original physical clock once
 per paying raw type. Its complement contains a dummy coordinate

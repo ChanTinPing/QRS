@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshVisitCardExact
+module
+
+public import TrueFourCycleIndependentOffFreshVisitCardExact
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set

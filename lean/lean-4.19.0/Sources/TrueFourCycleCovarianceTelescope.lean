@@ -1,4 +1,7 @@
-import TrueFourCycleThreeRootPivot
+module
+
+public import TrueFourCycleThreeRootPivot
+@[expose] public section
 
 /-! Two-root covariance as a sum over genuine physical-coordinate
 pivots. The three-root polarization in the next file keeps its passive

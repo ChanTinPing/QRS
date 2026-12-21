@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeMomentEvents
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeMomentEvents
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity

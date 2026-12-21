@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualSimpleRoster
-import TrueFourCycleIndependentOffFreshLiteralWalkLists
+module
+
+public import TrueFourCycleIndependentOffFreshActualSimpleRoster
+public import TrueFourCycleIndependentOffFreshLiteralWalkLists
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

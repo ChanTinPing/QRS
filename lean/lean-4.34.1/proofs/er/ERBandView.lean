@@ -1,5 +1,8 @@
-import ERBandWindow
-import Response.ERLower.MarginalMix
+module
+
+public import ERBandWindow
+public import Response.ERLower.MarginalMix
+@[expose] public section
 
 /-! The public output from the iid prefix has the full stage law,
 including its ordinary fallback. -/

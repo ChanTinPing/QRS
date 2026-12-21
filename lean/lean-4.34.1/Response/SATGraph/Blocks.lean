@@ -1,5 +1,8 @@
-import Response.SATGraph.Frozen
-import Response.SATGraph.Thinning
+module
+
+public import Response.SATGraph.Frozen
+public import Response.SATGraph.Thinning
+@[expose] public section
 
 /-!
 # The actual blocked experiment

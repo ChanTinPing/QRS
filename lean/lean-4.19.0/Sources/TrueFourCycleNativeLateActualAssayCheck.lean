@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateRecordedAssayCheck
-import TrueFourCycleNativeLateCheckedMixedVolume
+module
+
+public import TrueFourCycleNativeLateRecordedAssayCheck
+public import TrueFourCycleNativeLateCheckedMixedVolume
+@[expose] public section
 
 /-! Actual incoming old marks pass the old-only assay check; this
 does not assume that the arbitrary defaults on missing coordinates

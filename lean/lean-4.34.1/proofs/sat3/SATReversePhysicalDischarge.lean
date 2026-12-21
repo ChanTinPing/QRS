@@ -1,4 +1,7 @@
-import SATReverseActualComparisonKernel
+module
+
+public import SATReverseActualComparisonKernel
+@[expose] public section
 
 /-! The two orientations at a live original socket. Only the
 visible reverse bare shape enters the renewed law. The true price is

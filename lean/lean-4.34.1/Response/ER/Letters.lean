@@ -1,5 +1,8 @@
-import Response.ER.Star
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Response.ER.Star
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

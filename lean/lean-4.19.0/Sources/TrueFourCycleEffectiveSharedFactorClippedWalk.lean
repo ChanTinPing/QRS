@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedFactorWholeWalk
-import TrueFourCycleEffectivePhysicalClockClip
+module
+
+public import TrueFourCycleEffectiveSharedFactorWholeWalk
+public import TrueFourCycleEffectivePhysicalClockClip
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Matrix Finset

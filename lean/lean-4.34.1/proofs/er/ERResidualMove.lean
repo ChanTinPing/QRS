@@ -1,5 +1,8 @@
-import ERResidualModulus
-import ERReportCommonOffer
+module
+
+public import ERResidualModulus
+public import ERReportCommonOffer
+@[expose] public section
 
 /-! Uniform replacement of the multiplier before the actual offer.
 No conditioning on a single location or division by its probability

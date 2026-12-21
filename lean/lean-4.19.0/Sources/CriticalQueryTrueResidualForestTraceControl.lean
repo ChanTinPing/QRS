@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestSpectralNoPointwiseProbability
+module
+
+public import CriticalQueryTrueResidualForestSpectralNoPointwiseProbability
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

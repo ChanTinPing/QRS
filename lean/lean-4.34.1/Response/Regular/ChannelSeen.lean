@@ -1,4 +1,7 @@
-import Response.Regular.ChannelHardStep
+module
+
+public import Response.Regular.ChannelHardStep
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

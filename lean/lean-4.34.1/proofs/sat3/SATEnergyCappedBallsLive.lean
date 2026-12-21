@@ -1,4 +1,7 @@
-import SATEnergyClauseOwnerWindow
+module
+
+public import SATEnergyClauseOwnerWindow
+@[expose] public section
 
 /-! Every literal of every clause that the capped assignment can read is
 present in the physical finite window (with either orientation). -/

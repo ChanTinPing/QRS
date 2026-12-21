@@ -1,5 +1,8 @@
-import Response.ERLower.LowNumerator
-import Response.ERLower.MissingState
+module
+
+public import Response.ERLower.LowNumerator
+public import Response.ERLower.MissingState
+@[expose] public section
 
 /-! The unnormalized, normalized and tilted views of the same missing-set
 query. Total zero is treated as zero physical weight throughout. -/

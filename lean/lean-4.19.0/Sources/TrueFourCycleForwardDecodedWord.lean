@@ -1,5 +1,8 @@
-import TrueFourCycleForwardActualWord
-import TrueFourCycleForwardActivatedPair
+module
+
+public import TrueFourCycleForwardActualWord
+public import TrueFourCycleForwardActivatedPair
+@[expose] public section
 
 /-! Deterministic decoding of a two-tip word. Its edge choice is fixed
 by the named types, not by the hidden clocks or the accepting side.

@@ -1,4 +1,7 @@
-import BookJointSurvivalSharedGraphGuard
+module
+
+public import BookJointSurvivalSharedGraphGuard
+@[expose] public section
 
 /-! Same accepted cut, with no inconsistent absolute-spread premise.
 This is an upper on the original one-rank law on the common guard. A

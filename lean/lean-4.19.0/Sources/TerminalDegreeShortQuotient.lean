@@ -1,4 +1,7 @@
-import TerminalDegreeLongFullRoster
+module
+
+public import TerminalDegreeLongFullRoster
+@[expose] public section
 
 /-! The short route uses a single free seed vertex. In every nonempty
 rooted quotient the first retained free vertex has only one eligible

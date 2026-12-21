@@ -1,5 +1,8 @@
-import SATTaggedRoots
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import SATTaggedRoots
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 /-!
 # Exact curvature polynomial: univariate certificates

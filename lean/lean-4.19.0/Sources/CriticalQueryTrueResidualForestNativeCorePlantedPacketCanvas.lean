@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalTapeLaw
-import CriticalQueryTrueResidualForestNativeCorePlantedLabelledReadout
-import CriticalQueryActualLateNativeMixtureKernels
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalTapeLaw
+public import CriticalQueryTrueResidualForestNativeCorePlantedLabelledReadout
+public import CriticalQueryActualLateNativeMixtureKernels
+@[expose] public section
 
 /-! Deterministic and uniformly relabelled finite canvases for the core
 packet/count readout. The abstract PGW comparison is not silently used

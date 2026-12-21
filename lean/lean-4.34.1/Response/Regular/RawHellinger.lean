@@ -1,4 +1,7 @@
-import Response.Regular.FullNormalizer
+module
+
+public import Response.Regular.FullNormalizer
+@[expose] public section
 
 open Real
 noncomputable section

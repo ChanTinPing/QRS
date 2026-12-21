@@ -1,7 +1,10 @@
-import Response.SATSign.Interval
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SATSign.Interval
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-! Two reductions for discrete certificates: collect signed coefficients
 before charging shared uncertainties, and a weighted row witness. -/

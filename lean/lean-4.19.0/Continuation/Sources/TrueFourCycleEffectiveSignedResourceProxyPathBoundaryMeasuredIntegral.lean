@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryCommonLong
-import TrueFourCycleEffectiveSignedResourceProxyPathMeasuredPositiveMark
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryCommonLong
+public import TrueFourCycleEffectiveSignedResourceProxyPathMeasuredPositiveMark
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

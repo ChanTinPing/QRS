@@ -1,7 +1,10 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Rank
-import BookPrivateCavitySameMStaticPositiveT4Clock
-import BookPrivateCavityRoots
+
+public import BookPrivateCavitySameMStaticPositiveT4Rank
+public import BookPrivateCavitySameMStaticPositiveT4Clock
+public import BookPrivateCavityRoots
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival JSP960.BookSingleSurvival

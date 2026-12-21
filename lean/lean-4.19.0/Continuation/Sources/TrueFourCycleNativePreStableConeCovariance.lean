@@ -1,7 +1,10 @@
-import TrueFourCycleNativePreStableConeTailMass
-import TrueFourCycleNativeDisjointPrefixProduct
-import TrueFourCycleNativeConePackBitAgreement
-import TrueFourCycleEffectiveCovarianceMismatch
+module
+
+public import TrueFourCycleNativePreStableConeTailMass
+public import TrueFourCycleNativeDisjointPrefixProduct
+public import TrueFourCycleNativeConePackBitAgreement
+public import TrueFourCycleEffectiveCovarianceMismatch
+@[expose] public section
 
 /-! Per-cone native effective long-length bound *before* port life
 stabilization. It concerns the signed sum of all logical pivot terms

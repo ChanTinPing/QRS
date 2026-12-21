@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowClockTest
-import SATEnergyHardWordCore
-import SATEnergyRedrawRead
+module
+
+public import SATEnergyFixedWindowClockTest
+public import SATEnergyHardWordCore
+public import SATEnergyRedrawRead
+@[expose] public section
 
 /-! An exchangeable labelled forest still remembers distinct vertices:
 the initial jobs followed by the ordered concatenation of all generated

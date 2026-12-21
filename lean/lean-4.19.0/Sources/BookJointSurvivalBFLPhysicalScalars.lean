@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLSharedRows
+module
+
+public import BookPrivateCavityBFLSharedRows
+@[expose] public section
 
 /-! Uniform scalar margins at the literal shared accepted horizon,
 independent of signed strip roles and stochastic first exits. -/

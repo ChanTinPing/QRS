@@ -1,4 +1,7 @@
-import BookPrivateCavityTape
+module
+
+public import BookPrivateCavityTape
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedSpokeDeadline
+module
+
+public import TrueFourCycleEffectiveSharedSpokeDeadline
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

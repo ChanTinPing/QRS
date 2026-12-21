@@ -1,7 +1,10 @@
-import RegularSupport
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Data.Nat.Factorial.Cast
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import RegularSupport
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Nat.Factorial.Cast
+public import Mathlib.Data.Nat.Factorial.BigOperators
+@[expose] public section
 
 /-! The two independent choices in a rooted, directed cycle description. -/
 open Filter Real Finset

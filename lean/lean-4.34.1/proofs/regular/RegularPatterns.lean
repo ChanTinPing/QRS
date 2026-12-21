@@ -1,6 +1,9 @@
-import RegularShort
-import Response.Regular.CycleScale
-import Mathlib.Data.Finset.Powerset
+module
+
+public import RegularShort
+public import Response.Regular.CycleScale
+public import Mathlib.Data.Finset.Powerset
+@[expose] public section
 
 /-! Exact mixed binomial moments of families of socket patterns.
 Unions count shared prescribed edges once. Inconsistent prescriptions

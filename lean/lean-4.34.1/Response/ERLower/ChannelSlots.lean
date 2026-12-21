@@ -1,6 +1,9 @@
-import Response.ERLower.ConditionalMix
-import Mathlib.Data.List.FinRange
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Response.ERLower.ConditionalMix
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-! Pull out one physical input index, without assuming colour symmetry
 or changing the deck on the other indices. -/

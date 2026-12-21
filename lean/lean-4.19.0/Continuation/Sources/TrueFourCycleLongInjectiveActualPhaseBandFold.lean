@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualCellPhase
-import TrueFourCycleLongInjectivePhaseBandPrincipal
+module
+
+public import TrueFourCycleLongInjectiveActualCellPhase
+public import TrueFourCycleLongInjectivePhaseBandPrincipal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

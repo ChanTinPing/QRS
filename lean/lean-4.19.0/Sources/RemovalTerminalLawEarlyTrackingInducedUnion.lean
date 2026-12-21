@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingInducedSum
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import RemovalTerminalLawEarlyTrackingInducedSum
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

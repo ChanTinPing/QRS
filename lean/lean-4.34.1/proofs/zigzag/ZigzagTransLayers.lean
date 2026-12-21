@@ -1,4 +1,7 @@
-import ZigzagTransActivate
+module
+
+public import ZigzagTransActivate
+@[expose] public section
 
 /-! Append a prescribed disjoint layer to a given list of candidates.
 This also allows the second, star layer to be charged separately. -/

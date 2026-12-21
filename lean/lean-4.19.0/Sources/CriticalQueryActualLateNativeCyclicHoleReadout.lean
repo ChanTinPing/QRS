@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
-import CriticalQueryActualLateNativeHoleUniformInjection
+module
+
+public import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
+public import CriticalQueryActualLateNativeHoleUniformInjection
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

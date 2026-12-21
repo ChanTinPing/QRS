@@ -1,5 +1,8 @@
-import BoundaryGap
-import InfiniteExterior
+module
+
+public import BoundaryGap
+public import InfiniteExterior
+@[expose] public section
 
 /-!
 # A fixed-site test along deterministic nested intervals

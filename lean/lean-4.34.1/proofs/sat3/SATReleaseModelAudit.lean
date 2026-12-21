@@ -1,4 +1,7 @@
-import SATReverseThresholdActual
+module
+
+public import SATReverseThresholdActual
+@[expose] public section
 
 /-! Acceptance endpoint for the original distinct-variable model.
 This file is intentionally independent of certificate-generation scripts. -/

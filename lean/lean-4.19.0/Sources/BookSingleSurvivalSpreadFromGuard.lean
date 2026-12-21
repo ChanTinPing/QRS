@@ -1,5 +1,8 @@
-import BookSingleSurvivalFirstNormalization
-import BookSingleSurvivalAllPairPool
+module
+
+public import BookSingleSurvivalFirstNormalization
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! # One global tracked prefix certifies the required positive-query spread -/
 namespace JSP960.BookSingleSurvival.SpreadFromGuard

@@ -1,5 +1,8 @@
-import Response.ER.Within
-import Response.ER.Paired
+module
+
+public import Response.ER.Within
+public import Response.ER.Paired
+@[expose] public section
 open Equiv Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

@@ -1,5 +1,8 @@
-import Response.ER.Repair
-import Response.ER.Reciprocal
+module
+
+public import Response.ER.Repair
+public import Response.ER.Reciprocal
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Delay

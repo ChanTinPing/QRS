@@ -1,6 +1,9 @@
-import TrueFourCycleRestorePrivatePortTape
-import TrueFourCycleRestoreRimBanPrice
-import TrueFourCycleNativeCorePortCoarseTail
+module
+
+public import TrueFourCycleRestorePrivatePortTape
+public import TrueFourCycleRestoreRimBanPrice
+public import TrueFourCycleNativeCorePortCoarseTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset

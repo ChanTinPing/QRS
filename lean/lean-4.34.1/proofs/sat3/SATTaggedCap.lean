@@ -1,6 +1,9 @@
-import SATTaggedPeak
-import SATTaggedCover
-import SATTaggedDual
+module
+
+public import SATTaggedPeak
+public import SATTaggedCover
+public import SATTaggedDual
+@[expose] public section
 
 /-! The negative price is replaced by a lower approximation to the
 positive unit cost. Its coefficient must be rounded *upwards*. -/

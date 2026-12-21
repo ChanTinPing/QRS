@@ -1,5 +1,8 @@
-import ERReverseBranch
-import ERHistoryWords
+module
+
+public import ERReverseBranch
+public import ERHistoryWords
+@[expose] public section
 
 /-! Compare two parent symbols with the same forward half. The
 child-test discrepancy is charged under the original star, while

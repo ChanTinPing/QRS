@@ -1,5 +1,8 @@
-import SATTaggedEarly
-import SATTaggedReadouts
+module
+
+public import SATTaggedEarly
+public import SATTaggedReadouts
+@[expose] public section
 
 /-! The surviving cost splits into one affine early term, one j=3 cell
 that also pays half its adjacent product, and the tail from 4 through J+3. -/

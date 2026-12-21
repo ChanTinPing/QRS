@@ -1,4 +1,7 @@
-import CodegreeMomentAssembly
+module
+
+public import CodegreeMomentAssembly
+@[expose] public section
 
 /-!
 # Relative normalization of a stopped two-book defect ledger

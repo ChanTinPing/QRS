@@ -1,5 +1,8 @@
-import Response.Zigzag.Sum
-import Response.Zigzag.Cross
+module
+
+public import Response.Zigzag.Sum
+public import Response.Zigzag.Cross
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

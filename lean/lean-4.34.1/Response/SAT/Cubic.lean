@@ -1,5 +1,8 @@
-import Response.SAT.Cycle
-import Mathlib.Analysis.Normed.Group.FunctionSeries
+module
+
+public import Response.SAT.Cycle
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

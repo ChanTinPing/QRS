@@ -1,6 +1,9 @@
-import CriticalQueryActualLateReferenceCanonicalRemainder
-import CriticalQueryActualLateFiniteSpliceReadout
-import CriticalQueryActualLateFinalTVInterface
+module
+
+public import CriticalQueryActualLateReferenceCanonicalRemainder
+public import CriticalQueryActualLateFiniteSpliceReadout
+public import CriticalQueryActualLateFinalTVInterface
+@[expose] public section
 
 /-! Concrete residual laws for the assembly theorem: sample actual
 host hole with its exact quota, then put it into independently random

@@ -1,4 +1,7 @@
-import Response.ERLower.BlankRepair
+module
+
+public import Response.ERLower.BlankRepair
+@[expose] public section
 
 /-! Physical flips and permutations act on the ordered requests;
 the real unordered matching is unchanged, including in a

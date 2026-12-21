@@ -1,5 +1,8 @@
-import Response.Regular.Arithmetic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Regular.Arithmetic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 open Polynomial
 noncomputable section

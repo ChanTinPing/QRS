@@ -1,4 +1,7 @@
-import DotRegularBlueMean
+module
+
+public import DotRegularBlueMean
+@[expose] public section
 
 /-! Exact partner counts in the uniform blue configuration type,
 proved directly by changing labels on the unused sockets. -/

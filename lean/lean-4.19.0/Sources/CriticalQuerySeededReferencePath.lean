@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceHistory
-import CriticalQuerySeededReferenceHellinger
+module
+
+public import CriticalQuerySeededReferenceHistory
+public import CriticalQuerySeededReferenceHellinger
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

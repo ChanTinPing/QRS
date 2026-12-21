@@ -1,7 +1,10 @@
-import ChainBoundary
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import ChainExterior
+module
+
+public import ChainBoundary
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import ChainExterior
+@[expose] public section
 
 /-!
 # Deterministic middle sites in an exhaustion

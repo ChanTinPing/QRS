@@ -1,6 +1,9 @@
-import ERGraphCode
-import ERPinTransport
-import EROrderMove
+module
+
+public import ERGraphCode
+public import ERPinTransport
+public import EROrderMove
+@[expose] public section
 
 /-! A common space for labelled graphs and their public pin records.
 It contains both the transported old observation and the ordinary

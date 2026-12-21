@@ -1,6 +1,9 @@
+module
+
 -- Source-only: chronological product equals the recursive row sum with remembered label.
-import TrueFourCycleAdjacentOpenMarkedWord
-import TrueFourCycleEffectiveUnrestrictedWalkConvolution
+public import TrueFourCycleAdjacentOpenMarkedWord
+public import TrueFourCycleEffectiveUnrestrictedWalkConvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

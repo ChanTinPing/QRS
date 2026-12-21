@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorDecode
+module
+
+public import TrueFourCycleNativeLateTetraExteriorDecode
+@[expose] public section
 
 /-! The exterior cut certificate needs one seed tag, one of at
 most 20 previous marked endpoints (or none), and one Boolean

@@ -1,4 +1,7 @@
-import SATEnergyPairTotal
+module
+
+public import SATEnergyPairTotal
+@[expose] public section
 
 /-! The outgoing edges land in reverse order. On the exact prior
 zero letters have zero posterior almost surely; they do not introduce

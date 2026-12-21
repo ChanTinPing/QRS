@@ -1,4 +1,7 @@
-import TrueFourCycleCappedMixedEntropy
+module
+
+public import TrueFourCycleCappedMixedEntropy
+@[expose] public section
 
 /-! Sum the finite true first-crossing certificates. There is no need
 to stamp a real pivot at a stop possibly reached before that pivot.

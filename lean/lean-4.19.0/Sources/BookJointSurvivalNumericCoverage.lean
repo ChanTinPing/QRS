@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeReadout
+module
+
+public import BookJointSurvivalShapeReadout
+@[expose] public section
 
 /-! A genuine positive-extra retained forest has a code in the fixed
 finite entropy envelope. The decoded data include the full support and

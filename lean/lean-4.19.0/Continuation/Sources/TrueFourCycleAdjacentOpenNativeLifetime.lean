@@ -1,8 +1,11 @@
+module
+
 -- Source-only: exact probability laws for the same unbanned limiting physical field.
-import TrueFourCycleAdjacentOpenCommonLifetime
-import TrueFourCycleEffectiveSignedResourceProxyNativeWindow
-import TrueFourCycleEffectiveRelativeCoreFields
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import TrueFourCycleAdjacentOpenCommonLifetime
+public import TrueFourCycleEffectiveSignedResourceProxyNativeWindow
+public import TrueFourCycleEffectiveRelativeCoreFields
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set MeasureTheory JSP960.BookPrivateCavity

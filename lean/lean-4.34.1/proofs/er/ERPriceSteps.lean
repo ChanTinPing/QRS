@@ -1,4 +1,7 @@
-import ERPrefixPrice
+module
+
+public import ERPrefixPrice
+@[expose] public section
 
 /-! Isolate the actual physical comparison and the price of the
 new degree. Both use the same prefix and ordered port layout. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveCoreChronology
+module
+
+public import TrueFourCycleEffectiveCoreChronology
+@[expose] public section
 
 /-! Native chronological one-gate reduction for an endpoint of an
 effective path. No future mark is consulted to decide the child:

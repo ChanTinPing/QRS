@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongFreshNamedBank
-import TrueFourCycleNativeLateMixedBankLayout
+module
+
+public import TrueFourCycleNativeLateLongFreshNamedBank
+public import TrueFourCycleNativeLateMixedBankLayout
+@[expose] public section
 
 /-! The union of the named-port reserve and the old private
 entrance reserve is genuinely unopened by the same initial

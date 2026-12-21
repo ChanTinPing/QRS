@@ -1,4 +1,7 @@
-import Response.SATSign.FaceMatrixBudget
+module
+
+public import Response.SATSign.FaceMatrixBudget
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

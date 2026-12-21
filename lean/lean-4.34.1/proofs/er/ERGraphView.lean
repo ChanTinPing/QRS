@@ -1,4 +1,7 @@
-import ERRequestGraph
+module
+
+public import ERRequestGraph
+@[expose] public section
 
 /-! The simple graph relation and the displayed set of socket pairs
 determine each other. -/

@@ -1,5 +1,8 @@
-import Response.ER.Endpoints
-import Mathlib.Analysis.Matrix.Order
+module
+
+public import Response.ER.Endpoints
+public import Mathlib.Analysis.Matrix.Order
+@[expose] public section
 open Real Matrix Filter Set
 open scoped Topology
 noncomputable section

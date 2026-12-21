@@ -1,5 +1,8 @@
-import SATEnergyTrueShapeVariance
-import SATEnergyShapeEndogenyCriterion
+module
+
+public import SATEnergyTrueShapeVariance
+public import SATEnergyShapeEndogenyCriterion
+@[expose] public section
 
 /-! Pass the literal finite variance calculations to the whole coherent
 stationary sequence on which the discrete Lévy filtration lives. -/

@@ -1,4 +1,7 @@
-import Response.Regular.NearPayment
+module
+
+public import Response.Regular.NearPayment
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 noncomputable section

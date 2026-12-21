@@ -1,5 +1,8 @@
-import BookJointSurvivalIntroductionTrace
-import BookSingleSurvivalActual
+module
+
+public import BookJointSurvivalIntroductionTrace
+public import BookSingleSurvivalActual
+@[expose] public section
 
 /-!
 Exact instrumentation of the genuine chronological eager evaluator.

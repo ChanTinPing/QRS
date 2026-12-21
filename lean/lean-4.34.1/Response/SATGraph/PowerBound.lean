@@ -1,5 +1,8 @@
-import Response.SATGraph.PowerEnds
-import Response.SATGraph.PowerFees
+module
+
+public import Response.SATGraph.PowerEnds
+public import Response.SATGraph.PowerFees
+@[expose] public section
 
 /-! One finite deterministic residual in the ordinary graph bound. -/
 open scoped Classical Topology

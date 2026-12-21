@@ -1,5 +1,8 @@
-import TrueFourCycleForwardTwoRawPaid
-import TrueFourCycleForwardPositiveGeometry
+module
+
+public import TrueFourCycleForwardTwoRawPaid
+public import TrueFourCycleForwardPositiveGeometry
+@[expose] public section
 
 /-! The extraction of kept scanner decisions on one fixed paid word
 uses the actual chronology of its two accepting worlds. Only omitted

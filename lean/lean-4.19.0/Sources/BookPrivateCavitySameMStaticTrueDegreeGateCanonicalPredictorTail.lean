@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorBridge
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Finset Filter MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

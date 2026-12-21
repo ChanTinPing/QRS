@@ -1,5 +1,8 @@
-import SATEnergyFactoryLiteralPacket
-import SATEnergyActualUsedPorts
+module
+
+public import SATEnergyFactoryLiteralPacket
+public import SATEnergyActualUsedPorts
+@[expose] public section
 
 /-! Every canonical literal comes from a real used clause port. Ordinary,
 inactive clauses cannot be introduced by reading a physical transcript. -/

@@ -1,5 +1,8 @@
-import Response.SAT.GTwoArms
-import Response.SATModel.Widths
+module
+
+public import Response.SAT.GTwoArms
+public import Response.SATModel.Widths
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

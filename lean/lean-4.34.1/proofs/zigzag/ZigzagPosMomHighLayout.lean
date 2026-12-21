@@ -1,4 +1,7 @@
-import ZigzagPosMomEvent
+module
+
+public import ZigzagPosMomEvent
+@[expose] public section
 
 /-! Detecting the layout of one and two actual placements. -/
 open Finset Real Filter

@@ -1,8 +1,11 @@
-import TrueFourCycleNonincidentOldPartition
-import TrueFourCycleFirstHitPreseenOne
-import TrueFourCycleNativePaidBirthLog
-import TrueFourCycleForwardPivotGate
-import Mathlib.Data.Fintype.Fin
+module
+
+public import TrueFourCycleNonincidentOldPartition
+public import TrueFourCycleFirstHitPreseenOne
+public import TrueFourCycleNativePaidBirthLog
+public import TrueFourCycleForwardPivotGate
+public import Mathlib.Data.Fintype.Fin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualNamedTimedConePayment
-import TrueFourCycleIndependentOffFreshWitnessProductTruth
+module
+
+public import TrueFourCycleIndependentOffFreshActualNamedTimedConePayment
+public import TrueFourCycleIndependentOffFreshWitnessProductTruth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

@@ -1,4 +1,7 @@
-import Response.Regular.UnmarkedCharge
+module
+
+public import Response.Regular.UnmarkedCharge
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

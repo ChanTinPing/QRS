@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingVarianceCap
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingVarianceCap
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.CriticalQuery JSP960.CriticalQuery.Predictable
 open scoped BigOperators Classical

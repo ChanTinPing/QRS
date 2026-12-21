@@ -1,6 +1,9 @@
+module
 
-import BookSingleSurvivalRealRankBridge
-import BookPrivateCavitySameMStaticPositiveT4Prefix
+
+public import BookSingleSurvivalRealRankBridge
+public import BookPrivateCavitySameMStaticPositiveT4Prefix
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookPrivateCavity

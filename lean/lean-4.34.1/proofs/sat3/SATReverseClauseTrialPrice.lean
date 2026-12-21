@@ -1,5 +1,8 @@
-import SATReverseIndependentWord
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import SATReverseIndependentWord
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

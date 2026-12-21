@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionMarks
-import CriticalQueryReferenceVisibleCount
+module
+
+public import CriticalQueryReferenceActionMarks
+public import CriticalQueryReferenceVisibleCount
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

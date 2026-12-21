@@ -1,4 +1,7 @@
-import Response.QRS.Reflection
+module
+
+public import Response.QRS.Reflection
+@[expose] public section
 
 /-!
 # Fixed counts: the positive shifts are the two fair mixtures

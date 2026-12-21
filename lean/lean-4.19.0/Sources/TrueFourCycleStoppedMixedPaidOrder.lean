@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedMixedJobBlock
+module
+
+public import TrueFourCycleStoppedMixedJobBlock
+@[expose] public section
 
 /-! Genuine first-introduction assigned clock order for any retained
 pair of the stopped mixed forest. Across jobs only their address

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualRowsFromPortIdentity
-import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+module
+
+public import TrueFourCycleIndependentOffShortActualRowsFromPortIdentity
+public import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory intervalIntegral JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import ZigzagHighGraphPairWindow
-import ZigzagMarkedMoments
+module
+
+public import ZigzagHighGraphPairWindow
+public import ZigzagMarkedMoments
+@[expose] public section
 
 /-! The actual high-side fixed-mark graph weight is a marked proper
 term. Its pair moment has exactly the joint exponent used above. -/

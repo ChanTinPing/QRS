@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedFirstCatalogue
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedFirstCatalogue
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset JSP960.BookPrivateCavity.SameM.DegreeEnergy

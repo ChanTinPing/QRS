@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedProductKernel
-import BookPrivateCavityShapeReplayMass
+module
+
+public import TrueFourCycleStoppedProductKernel
+public import BookPrivateCavityShapeReplayMass
+@[expose] public section
 
 /-! The off-core lifetime of an actual independent eager occurrence
 scanner is the first deadly **top-level** clock. Its cutoff is not a

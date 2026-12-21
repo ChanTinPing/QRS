@@ -1,5 +1,8 @@
-import CriticalQueryScheduleIntervals
-import CriticalQueryActualIntervalDrive
+module
+
+public import CriticalQueryScheduleIntervals
+public import CriticalQueryActualIntervalDrive
+@[expose] public section
 
 /-!
 # The uniform real MGF controls exactly the observed scalar intervals

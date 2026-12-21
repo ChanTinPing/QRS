@@ -1,4 +1,7 @@
-import Response.SATModel.InnerRoom
+module
+
+public import Response.SATModel.InnerRoom
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,5 +1,8 @@
-import BookJointSurvivalNormalizedMax
-import BookPrivateCavityBFLStripeTransfer
+module
+
+public import BookJointSurvivalNormalizedMax
+public import BookPrivateCavityBFLStripeTransfer
+@[expose] public section
 
 /-! Complete reduction to the single stopped BFL strip failure. This
 entry point uses the shared exact accepted cutoff and physical

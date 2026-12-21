@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: no absolute-continuity assumptions on the error density.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! A continuous-history integrating factor. The source enters as an
 upper bound on its cumulative integral, not as a pointwise constant

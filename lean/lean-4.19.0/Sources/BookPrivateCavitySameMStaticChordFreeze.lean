@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPathWeightBound
-import BookPrivateCavitySameMStaticMaskTransfer
+module
+
+public import BookPrivateCavitySameMStaticPathWeightBound
+public import BookPrivateCavitySameMStaticMaskTransfer
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

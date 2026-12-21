@@ -1,5 +1,8 @@
-import ERReportStability
-import Response.ERLower.PosteriorStability
+module
+
+public import ERReportStability
+public import Response.ERLower.PosteriorStability
+@[expose] public section
 
 /-!
 Compare two physical histories after a finite joint-L1 transfer (such as a

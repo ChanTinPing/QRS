@@ -1,4 +1,7 @@
-import ZigzagTransLikelihood
+module
+
+public import ZigzagTransLikelihood
+@[expose] public section
 
 /-! Exact cancellation of the edge terms, including the mixed tilt
 on the intersection of two different residual vertex sets. -/

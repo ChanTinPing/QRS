@@ -1,5 +1,8 @@
-import SATDotNorthMinusCost
-import SATDotNorthMinusMoments
+module
+
+public import SATDotNorthMinusCost
+public import SATDotNorthMinusMoments
+@[expose] public section
 
 /-! All entries in these three finite blocks use outward integers.
 The variable s≥2 is the original moment degree, not its zero-based index. -/

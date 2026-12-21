@@ -1,4 +1,7 @@
-import TrueFourCycleNativeAnswerStopLaw
+module
+
+public import TrueFourCycleNativeAnswerStopLaw
+@[expose] public section
 
 /-! Resolve a single repeated raw type into its logical coordinates.
 If all actual plus/minus read sets use at most one logical owner for

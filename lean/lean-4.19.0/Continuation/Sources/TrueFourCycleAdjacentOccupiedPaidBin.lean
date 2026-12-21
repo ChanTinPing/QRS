@@ -1,8 +1,11 @@
+module
+
 -- Uncompiled literal first-pair bin on the same accepted-prefix and full OFF rank.
-import TrueFourCycleHigherOffNativePaidBin
-import TrueFourCycleAdjacentOccupiedCellRate
-import TrueFourCycleAdjacentOccupiedCellCount
-import TrueFourCycleAdjacentActualRankCellPaid
+public import TrueFourCycleHigherOffNativePaidBin
+public import TrueFourCycleAdjacentOccupiedCellRate
+public import TrueFourCycleAdjacentOccupiedCellCount
+public import TrueFourCycleAdjacentActualRankCellPaid
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

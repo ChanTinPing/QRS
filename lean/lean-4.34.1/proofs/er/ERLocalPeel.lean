@@ -1,4 +1,7 @@
-import Response.ERLower.MarkedRepair
+module
+
+public import Response.ERLower.MarkedRepair
+@[expose] public section
 
 /-! A bounded non-backtracking test certifies near-colourability.
 It sees short cycles by going round them again, so no injectivity test

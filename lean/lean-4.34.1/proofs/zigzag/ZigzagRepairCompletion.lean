@@ -1,5 +1,8 @@
-import ZigzagTermDamage
-import ZigzagRepairColour
+module
+
+public import ZigzagTermDamage
+public import ZigzagRepairColour
+@[expose] public section
 
 /-! A successful fresh proper term gives an actual colouring with the
 measured damage as its only extra-colour cost. -/

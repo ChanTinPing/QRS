@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirSharpSizeProbability
+module
+
+public import BookPrivateCavitySameMReservoirSharpSizeProbability
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical Filter
 open scoped BigOperators Topology

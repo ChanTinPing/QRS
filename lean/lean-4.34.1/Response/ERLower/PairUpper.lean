@@ -1,5 +1,8 @@
-import Response.ER.RateLimit
-import Response.Regular.Classify
+module
+
+public import Response.ER.RateLimit
+public import Response.Regular.Classify
+@[expose] public section
 
 open Finset Real Filter Response.ER Response.ER.Profile Response.Regular Response.Overlap
 open scoped Topology

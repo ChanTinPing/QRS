@@ -1,6 +1,9 @@
-import SATEnergyRoundedWordFactory
-import SATEnergyOrdinaryRoundedRows
-import SATEnergyProfileFloorCore
+module
+
+public import SATEnergyRoundedWordFactory
+public import SATEnergyOrdinaryRoundedRows
+public import SATEnergyProfileFloorCore
+@[expose] public section
 
 /-! Prove the positive profile inequality on the same
 explicit rounded integer factory, before importing any actual marked law

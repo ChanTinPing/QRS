@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeOldEnrollment
-import TrueFourCycleNativeRawOwnedCell
+module
+
+public import TrueFourCycleNativeConeOldEnrollment
+public import TrueFourCycleNativeRawOwnedCell
+@[expose] public section
 
 /-! The canonical six raw sweeps, filtered by the actual old owner,
 have the same integral as the early-stopped clean catalogue score.

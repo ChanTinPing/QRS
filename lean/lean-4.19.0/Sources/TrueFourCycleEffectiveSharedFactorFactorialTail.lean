@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCoupledLengthTail
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import TrueFourCycleEffectiveCoupledLengthTail
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongJointOldAssay
-import TrueFourCycleNativeLateCheckedScopeAdmission
-import TrueFourCycleNativeLateLongKeyDecoder
+module
+
+public import TrueFourCycleNativeLateLongJointOldAssay
+public import TrueFourCycleNativeLateCheckedScopeAdmission
+public import TrueFourCycleNativeLateLongKeyDecoder
+@[expose] public section
 
 /-! An actual old record passing the two constituent banks
 is admitted to the single fixed chart, using the common

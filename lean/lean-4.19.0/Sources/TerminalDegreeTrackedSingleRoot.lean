@@ -1,4 +1,7 @@
-import BookSingleSurvivalShortRoster
+module
+
+public import BookSingleSurvivalShortRoster
+@[expose] public section
 
 /-! The degree scanner is allowed to stop at the first extra host edge,
 which also prevents a future repeated eager read. Retain the clean

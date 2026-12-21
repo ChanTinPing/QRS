@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeDeclaredReverseBirths
-import TrueFourCyclePreplantedPathCore
+public import TrueFourCycleNativeDeclaredReverseBirths
+public import TrueFourCyclePreplantedPathCore
+@[expose] public section
 
 /-! A simple labelled cone is passed to the actual effective model
 with the same oriented list, exact induced support and its length

@@ -1,5 +1,8 @@
-import Response.Overlap.FeeAll
-import Response.Overlap.WindowCost
+module
+
+public import Response.Overlap.FeeAll
+public import Response.Overlap.WindowCost
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Overlap.Shift

@@ -1,4 +1,7 @@
-import TrueFourCycleNativePairedMarkerBlocks
+module
+
+public import TrueFourCycleNativePairedMarkerBlocks
+@[expose] public section
 
 /-! An active effective flip at a prescribed logical coordinate
 carries the very same priced path and declared chart. No existential

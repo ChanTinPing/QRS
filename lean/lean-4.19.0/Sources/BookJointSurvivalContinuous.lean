@@ -1,5 +1,8 @@
-import BookJointSurvivalFirstRead
-import PriorityClockLaw
+module
+
+public import BookJointSurvivalFirstRead
+public import PriorityClockLaw
+@[expose] public section
 
 /-!
 # Exact atomless first-read comparison

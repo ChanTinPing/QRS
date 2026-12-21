@@ -1,5 +1,8 @@
-import SATReverseRowPeak
-import SATEnergyHalves
+module
+
+public import SATReverseRowPeak
+public import SATEnergyHalves
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

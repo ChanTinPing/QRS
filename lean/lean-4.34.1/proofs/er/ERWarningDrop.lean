@@ -1,4 +1,7 @@
-import ERWarningLaw
+module
+
+public import ERWarningLaw
+@[expose] public section
 
 /-! Removing designated sockets from the actual free word. The
 conditioned two-blank experiment has an exact exterior numerator. -/

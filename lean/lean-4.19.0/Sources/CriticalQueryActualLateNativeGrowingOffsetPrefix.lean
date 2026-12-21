@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeGrowingOffsetCorridor
+module
+
+public import CriticalQueryActualLateNativeGrowingOffsetCorridor
+@[expose] public section
 
 /-! The full exact-prefix/empty-queue stitch is uniform for quantified growing offsets.
 Only the averaged true-hole comparison remains as an input in this endpoint. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeScopeGeometryBeforeAlias
+module
+
+public import TrueFourCycleNativeScopeGeometryBeforeAlias
+@[expose] public section
 
 /-! Exact law of the *geometry-only* stopped real/substituted
 scanners. Under the cleaned coordinate choice the auxiliary

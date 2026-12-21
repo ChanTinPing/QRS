@@ -1,4 +1,7 @@
-import ZigzagLowSingleApprox
+module
+
+public import ZigzagLowSingleApprox
+@[expose] public section
 
 /-! The actual lower single mean in the product law, including the
 squared-weight case used by the cutoff. -/

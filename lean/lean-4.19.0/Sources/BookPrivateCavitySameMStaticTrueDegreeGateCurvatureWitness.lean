@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalGenerator
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalGenerator
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

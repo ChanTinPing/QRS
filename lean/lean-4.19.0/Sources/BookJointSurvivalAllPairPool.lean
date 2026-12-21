@@ -1,5 +1,8 @@
-import BookJointSurvivalAllPairDrift
-import BookSingleSurvivalAllPairPool
+module
+
+public import BookJointSurvivalAllPairDrift
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! Actual complete-start pool reference, and the bottleneck created
 by stopping at the first deviation rather than assuming all-pair

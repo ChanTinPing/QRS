@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalPathLaw
-import CriticalQueryExceptionalCenters
+module
+
+public import CriticalQueryCanonicalPathLaw
+public import CriticalQueryExceptionalCenters
+@[expose] public section
 
 /-!
 # True canonical quota at the end of a realized finite prefix

@@ -1,5 +1,8 @@
-import ERPortWalk
-import ERMacroFactory
+module
+
+public import ERPortWalk
+public import ERMacroFactory
+@[expose] public section
 
 /-! Local star words and their public port ordering. The equality
 partition of the public tape is preserved by successful packing. -/

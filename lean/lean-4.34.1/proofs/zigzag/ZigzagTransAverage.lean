@@ -1,4 +1,7 @@
-import ZigzagTransShortInterface
+module
+
+public import ZigzagTransShortInterface
+@[expose] public section
 
 /-! A symmetric averaging step. The classification of the pair
 may be different in each direction. -/

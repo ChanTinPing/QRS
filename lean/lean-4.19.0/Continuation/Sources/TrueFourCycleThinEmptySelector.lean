@@ -1,5 +1,8 @@
-import TrueFourCycleThinSelectorRawFields
-import TrueFourCycleIndependentOffShortSoleAliasCommonFormalBirth
+module
+
+public import TrueFourCycleThinSelectorRawFields
+public import TrueFourCycleIndependentOffShortSoleAliasCommonFormalBirth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import Response.Regular.Factorial
-import Response.Regular.Trace
+module
+
+public import Response.Regular.Factorial
+public import Response.Regular.Trace
+@[expose] public section
 
 open Real Filter SimpleGraph
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshNameDebtStopped
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshRelaxedPivotKernel
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshNameDebtStopped
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshRelaxedPivotKernel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

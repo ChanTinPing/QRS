@@ -1,6 +1,9 @@
-import WeakUniqueness
-import SpinReweight
-import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+module
+
+public import WeakUniqueness
+public import SpinReweight
+public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+@[expose] public section
 
 /-!
 # Stability of local agreement under one coordinate update

@@ -1,4 +1,7 @@
-import SATReverseMenuSeries
+module
+
+public import SATReverseMenuSeries
+@[expose] public section
 
 /-! A clause side has two possible first exits. Prefixing the address
 rather than deleting the first step pays for each address once, under

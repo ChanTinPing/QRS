@@ -1,4 +1,7 @@
-import Response.Zigzag.Bases
+module
+
+public import Response.Zigzag.Bases
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

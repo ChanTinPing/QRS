@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticSamplePermutation
+module
+
+public import BookPrivateCavitySameMStaticSamplePermutation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

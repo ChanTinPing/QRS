@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstResidual
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstResidual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 noncomputable section

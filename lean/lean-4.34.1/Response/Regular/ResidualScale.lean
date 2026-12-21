@@ -1,4 +1,7 @@
-import Response.Regular.TwinLimits
+module
+
+public import Response.Regular.TwinLimits
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

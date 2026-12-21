@@ -1,4 +1,7 @@
-import BookJointSurvivalOrderedPacket
+module
+
+public import BookJointSurvivalOrderedPacket
+@[expose] public section
 
 /-! Separating selected physical clocks from all remaining coordinates is
 a measure-preserving product split, even for a certificate whose clocks

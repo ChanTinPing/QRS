@@ -1,4 +1,7 @@
-import ERWarningPair
+module
+
+public import ERWarningPair
+@[expose] public section
 
 /-! A finite history attached to a conditional scalar law. The scalar
 can have any distribution, including an atom at either endpoint. -/

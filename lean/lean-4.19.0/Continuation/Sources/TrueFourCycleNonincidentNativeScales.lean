@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentFullDepthBudget
-import TrueFourCycleSharedPaddedCorridor
+module
+
+public import TrueFourCycleNonincidentFullDepthBudget
+public import TrueFourCycleSharedPaddedCorridor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival JSP960.BookSingleSurvival.IntegerCut JSP960.BookPrivateCavity

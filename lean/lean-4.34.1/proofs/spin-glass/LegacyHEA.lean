@@ -1,4 +1,7 @@
-import QuantitativeHEA
+module
+
+public import QuantitativeHEA
+@[expose] public section
 
 /-! # Grouped hierarchical losses and the improved scale separation -/
 

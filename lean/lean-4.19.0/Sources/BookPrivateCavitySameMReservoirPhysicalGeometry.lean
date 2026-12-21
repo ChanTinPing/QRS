@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirPhysicalSites
-import BookPrivateCavitySameMReservoirCrossUnion
+module
+
+public import BookPrivateCavitySameMReservoirPhysicalSites
+public import BookPrivateCavitySameMReservoirCrossUnion
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators
 open Classical

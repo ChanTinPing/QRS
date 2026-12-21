@@ -1,4 +1,7 @@
-import SATEnergySocketQueueFuel
+module
+
+public import SATEnergySocketQueueFuel
+@[expose] public section
 
 /-!
 # A nonaborted finite replay actually reads the whole requested physical window

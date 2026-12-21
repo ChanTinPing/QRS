@@ -1,4 +1,7 @@
-import SATDotRayRate
+module
+
+public import SATDotRayRate
+@[expose] public section
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur
 open Finset Filter Topology

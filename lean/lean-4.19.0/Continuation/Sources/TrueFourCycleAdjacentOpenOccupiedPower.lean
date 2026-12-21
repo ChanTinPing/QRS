@@ -1,6 +1,9 @@
+module
+
 -- Source-only: satisfy the numeric private occupied-mask bill on the shared old cutoff.
-import TrueFourCycleAdjacentOpenOccupiedMaskBill
-import TrueFourCyclePrefixSignedGradientPhysicalRows
+public import TrueFourCycleAdjacentOpenOccupiedMaskBill
+public import TrueFourCyclePrefixSignedGradientPhysicalRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival Finset JSP960.TerminalInvariants JSP960.RemovalProcess

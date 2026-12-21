@@ -1,6 +1,9 @@
-import RemovalTerminalLawPrefix
-import RemovalPriorityLaw
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import RemovalTerminalLawPrefix
+public import RemovalPriorityLaw
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! Exact early target survival under a protected scan. -/
 namespace JSP960.RemovalTerminalLaw

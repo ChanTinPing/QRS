@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedSelectors
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedBoundaryFiniteEntry
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedSelectors
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedBoundaryFiniteEntry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

@@ -1,5 +1,8 @@
-import SATReverseCensorMetric
-import SATReverseRoutedMasks
+module
+
+public import SATReverseCensorMetric
+public import SATReverseRoutedMasks
+@[expose] public section
 
 /-! At a clause the new reverse record carries two ordered inputs.
 Only one descends from the old variable. -/

@@ -1,6 +1,9 @@
-import Response.Cube.Order
-import Response.Cube.Assembly
-import Response.Cube.QueryTree
+module
+
+public import Response.Cube.Order
+public import Response.Cube.Assembly
+public import Response.Cube.QueryTree
+@[expose] public section
 
 noncomputable section
 open Finset

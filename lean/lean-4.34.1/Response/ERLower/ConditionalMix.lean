@@ -1,4 +1,7 @@
-import Response.ERLower.Calibration
+module
+
+public import Response.ERLower.Calibration
+@[expose] public section
 
 /-! Averaging over independently chosen priors before conditional
 resampling exposes one joint head pair and an independent exterior.

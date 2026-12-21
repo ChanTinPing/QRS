@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalDyson
-import TrueFourCycleEffectiveSignedTail
+module
+
+public import TrueFourCycleEffectivePhysicalDyson
+public import TrueFourCycleEffectiveSignedTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

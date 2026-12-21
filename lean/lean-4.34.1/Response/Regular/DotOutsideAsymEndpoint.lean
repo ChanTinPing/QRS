@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideLiteral
-import Response.Regular.DotOutsideDecay
+module
+
+public import Response.Regular.DotOutsideLiteral
+public import Response.Regular.DotOutsideDecay
+@[expose] public section
 
 /-! The actual regular-colouring negative sign, isolated from its already
 proved ordinary simplicity limit. -/

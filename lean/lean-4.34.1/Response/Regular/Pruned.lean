@@ -1,4 +1,7 @@
-import Response.Regular.SplitPairs
+module
+
+public import Response.Regular.SplitPairs
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 open scoped Classical

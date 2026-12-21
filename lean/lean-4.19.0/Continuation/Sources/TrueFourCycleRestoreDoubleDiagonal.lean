@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreMissingExponent
-import TrueFourCycleHigherOffInducedCellCode
+module
+
+public import TrueFourCycleRestoreMissingExponent
+public import TrueFourCycleHigherOffInducedCellCode
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import ERResidualBoth
+module
+
+public import ERResidualBoth
+@[expose] public section
 
 /-! Count the true graph holes inside each visible observation. -/
 noncomputable section

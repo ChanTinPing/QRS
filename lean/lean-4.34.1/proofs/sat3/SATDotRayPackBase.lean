@@ -1,4 +1,7 @@
-import SATDotRayTransport
+module
+
+public import SATDotRayTransport
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.RayMoment
 open Atom Arms Finset Pack

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeSignedClipped
-import TrueFourCycleEffectiveSharedSpokeAllLengths
+module
+
+public import TrueFourCycleEffectiveSharedSpokeSignedClipped
+public import TrueFourCycleEffectiveSharedSpokeAllLengths
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral

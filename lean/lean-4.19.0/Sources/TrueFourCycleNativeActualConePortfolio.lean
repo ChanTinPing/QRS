@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeJobGeometry
+module
+
+public import TrueFourCycleNativeConeJobGeometry
+@[expose] public section
 
 /-! A single actual open-core stopped portfolio supplies both halves
 of the old/late split. Every retained old port comes with a genuine

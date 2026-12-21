@@ -1,4 +1,7 @@
-import ZigzagTransSelected
+module
+
+public import ZigzagTransSelected
+@[expose] public section
 
 /-! A completion bound with a charge for repeated columns and a
 different activity in the expanded sum. -/

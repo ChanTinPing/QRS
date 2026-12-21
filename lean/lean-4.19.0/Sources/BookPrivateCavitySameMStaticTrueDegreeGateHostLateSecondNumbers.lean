@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSecondMainSharp
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSecondMainSharp
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 noncomputable section

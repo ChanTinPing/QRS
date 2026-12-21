@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshCanonicalNativeSector
-import TrueFourCycleIndependentOffFreshNativeSectorSignedSum
+module
+
+public import TrueFourCycleIndependentOffFreshCanonicalNativeSector
+public import TrueFourCycleIndependentOffFreshNativeSectorSignedSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set Filter JSP960.BookPrivateCavity

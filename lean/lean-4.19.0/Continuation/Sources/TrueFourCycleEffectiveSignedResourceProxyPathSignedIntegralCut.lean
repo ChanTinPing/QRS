@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathTotalCutRectHead
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathTotalCutRectHead
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

@@ -1,4 +1,7 @@
-import Response.Cube.PathSum
+module
+
+public import Response.Cube.PathSum
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

@@ -1,4 +1,7 @@
-import Response.Regular.SelectionSum
+module
+
+public import Response.Regular.SelectionSum
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWReach
-import CriticalQueryTrueResidualForestNativeCoreOrientation
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWReach
+public import CriticalQueryTrueResidualForestNativeCoreOrientation
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

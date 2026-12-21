@@ -1,5 +1,8 @@
-import ERStageSum
-import ERLocalFactory
+module
+
+public import ERStageSum
+public import ERLocalFactory
+@[expose] public section
 
 /-! A bound on the cumulative difference of the two true observation
 entropies suffices, even if some individual steps have positive cost. -/

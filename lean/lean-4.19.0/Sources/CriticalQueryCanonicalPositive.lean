@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalChronology
-import CriticalQueryCanonicalScheduleMGF
+module
+
+public import CriticalQueryCanonicalChronology
+public import CriticalQueryCanonicalScheduleMGF
+@[expose] public section
 
 /-!
 # Positive canonical one-step masses certify a feasible true observation

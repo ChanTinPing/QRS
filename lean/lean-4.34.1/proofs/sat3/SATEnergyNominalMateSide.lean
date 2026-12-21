@@ -1,4 +1,7 @@
-import SATEnergyNominalQueueStep
+module
+
+public import SATEnergyNominalQueueStep
+@[expose] public section
 
 /-!
 # The two orientation tags on a physical revealed mate are exact

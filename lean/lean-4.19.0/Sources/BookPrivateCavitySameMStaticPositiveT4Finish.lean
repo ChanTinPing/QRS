@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Error
+
+public import BookPrivateCavitySameMStaticPositiveT4Error
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival JSP960.BookSingleSurvival
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import Response.SAT.GLimit
+module
+
+public import Response.SAT.GLimit
+@[expose] public section
 open MeasureTheory Finset Filter
 open scoped Topology
 noncomputable section

@@ -1,4 +1,7 @@
-import Response.SATModel.GridScreen
+module
+
+public import Response.SATModel.GridScreen
+@[expose] public section
 
 /-!
 # A real, two-pole formula for a row of the envelope

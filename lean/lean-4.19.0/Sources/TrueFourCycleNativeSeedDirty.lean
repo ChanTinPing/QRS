@@ -1,6 +1,9 @@
-import TrueFourCycleCanonicalSeedSixModerateUnion
-import TrueFourCycleCanonicalSeedSixOverflow
-import TrueFourCycleCanonicalSeedSixRaw
+module
+
+public import TrueFourCycleCanonicalSeedSixModerateUnion
+public import TrueFourCycleCanonicalSeedSixOverflow
+public import TrueFourCycleCanonicalSeedSixRaw
+@[expose] public section
 
 /-! The genuine signed summand cannot exceed one on a diagnostic.
 All estimates here concern the actual six-query history and do not

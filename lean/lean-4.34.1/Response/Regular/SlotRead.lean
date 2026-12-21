@@ -1,4 +1,7 @@
-import Response.Regular.SlotFlag
+module
+
+public import Response.Regular.SlotFlag
+@[expose] public section
 
 open Real Finset Matrix
 noncomputable section

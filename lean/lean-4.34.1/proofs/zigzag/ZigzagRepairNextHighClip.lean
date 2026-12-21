@@ -1,5 +1,8 @@
-import ZigzagRepairNextThermalWindow
-import ZigzagRepairNextThreshold
+module
+
+public import ZigzagRepairNextThermalWindow
+public import ZigzagRepairNextThreshold
+@[expose] public section
 
 /-! High-side first-moment clipping at S/2 plus a term larger than
 √S, uniformly over both the residue and the partition. -/

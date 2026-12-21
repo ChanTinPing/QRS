@@ -1,6 +1,9 @@
-import TrueFourCycleNativeDynamicRetainedRows
-import TrueFourCycleNativeWeightedPinBridge
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import TrueFourCycleNativeDynamicRetainedRows
+public import TrueFourCycleNativeWeightedPinBridge
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-! One factorial for the union of old and new pinned coordinates.
 The measured old marginal may already be subprobabilistic

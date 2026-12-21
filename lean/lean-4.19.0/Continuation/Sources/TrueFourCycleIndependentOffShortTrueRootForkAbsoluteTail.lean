@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRootForkStoppedMoment
-import TrueFourCycleIndependentOffShortSoleAliasActualOldCellAbsoluteTail
+module
+
+public import TrueFourCycleIndependentOffShortTrueRootForkStoppedMoment
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldCellAbsoluteTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

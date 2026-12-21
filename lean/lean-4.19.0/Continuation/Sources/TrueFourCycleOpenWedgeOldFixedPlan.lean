@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldRows
-import TrueFourCycleNativeLateLongActualAssayAdmission
-import TrueFourCycleNativeLateFixedOldRows
-import TrueFourCycleNativeLateLongFullPlan
+public import TrueFourCycleOpenWedgeOldRows
+public import TrueFourCycleNativeLateLongActualAssayAdmission
+public import TrueFourCycleNativeLateFixedOldRows
+public import TrueFourCycleNativeLateLongFullPlan
+@[expose] public section
 
 /-! The old half of an admitted long mixed chart: append the
 literal ordinary rows to the certified named bank, then encode

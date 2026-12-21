@@ -1,5 +1,8 @@
-import SATReverseDecisionLottery
-import SATReverseOraclePort
+module
+
+public import SATReverseDecisionLottery
+public import SATReverseOraclePort
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

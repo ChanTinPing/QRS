@@ -1,5 +1,8 @@
-import FVExteriorSplit
-import FVTerminalOverlap
+module
+
+public import FVExteriorSplit
+public import FVTerminalOverlap
+@[expose] public section
 
 /-!
 # Conditioning on the complement of a rectangle

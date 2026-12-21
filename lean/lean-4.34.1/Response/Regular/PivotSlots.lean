@@ -1,4 +1,7 @@
-import Response.Regular.PivotEdges
+module
+
+public import Response.Regular.PivotEdges
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

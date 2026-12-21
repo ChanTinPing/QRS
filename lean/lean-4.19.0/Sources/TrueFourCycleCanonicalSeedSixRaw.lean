@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSeedSixHost
+module
+
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! The rare raw-depth exception holds on the true disabled-seed slate
 for all selectors simultaneously; no exponential union over selectors. -/

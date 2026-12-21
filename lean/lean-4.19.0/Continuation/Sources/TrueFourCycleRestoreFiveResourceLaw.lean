@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreSparseProduct
-import TrueFourCycleRestorePacketAllEdges
-import TrueFourCycleRestoreLiteralProbeRebase
+module
+
+public import TrueFourCycleRestoreSparseProduct
+public import TrueFourCycleRestorePacketAllEdges
+public import TrueFourCycleRestoreLiteralProbeRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

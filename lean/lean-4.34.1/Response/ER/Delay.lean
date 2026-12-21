@@ -1,4 +1,7 @@
-import Response.ER.Shift
+module
+
+public import Response.ER.Shift
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Delay

@@ -1,5 +1,8 @@
-import SATEnergyPortMass
-import SATEnergyPortLifted
+module
+
+public import SATEnergyPortMass
+public import SATEnergyPortLifted
+@[expose] public section
 
 /-! Finite head inequalities determine the full conditional law. We first
 increase the finite sets of live words, then the family of public marks.

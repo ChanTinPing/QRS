@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHostGate
-import TerminalDegreeActualCaps
+module
+
+public import CriticalQueryActualLateNativeHostGate
+public import TerminalDegreeActualCaps
+@[expose] public section
 
 /-! Polynomially small failures for both the actual host degree gate
 and the actual sixth-trace operator gate. No conditioning on a

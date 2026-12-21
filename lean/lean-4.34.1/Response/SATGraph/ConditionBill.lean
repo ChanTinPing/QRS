@@ -1,4 +1,7 @@
-import Response.SATGraph.Selection
+module
+
+public import Response.SATGraph.Selection
+@[expose] public section
 
 /-!
 # Exact unnormalised restriction and a two-sided deletion fee

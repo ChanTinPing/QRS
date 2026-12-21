@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSourceSectorBridge
+module
+
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

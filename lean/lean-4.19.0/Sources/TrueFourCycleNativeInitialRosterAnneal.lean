@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialCorePivotPorts
-import TrueFourCycleNativeDecodedMarkedAnneal
+module
+
+public import TrueFourCycleNativeInitialCorePivotPorts
+public import TrueFourCycleNativeDecodedMarkedAnneal
+@[expose] public section
 
 /-! Anneal an initial defect without conditioning its host
 probability on positive continuations. A deterministic catalogue

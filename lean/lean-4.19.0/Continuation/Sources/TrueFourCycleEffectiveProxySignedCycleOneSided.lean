@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveProxyTraceFourTangent
-import TrueFourCycleEffectiveProxyRepeatedDiagonalAlgebra
-import TrueFourCyclePrefixSignedGradient
-import BookPrivateCavitySameMC4Walk
+module
+
+public import TrueFourCycleEffectiveProxyTraceFourTangent
+public import TrueFourCycleEffectiveProxyRepeatedDiagonalAlgebra
+public import TrueFourCyclePrefixSignedGradient
+public import BookPrivateCavitySameMC4Walk
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.BookPrivateCavity.SameM

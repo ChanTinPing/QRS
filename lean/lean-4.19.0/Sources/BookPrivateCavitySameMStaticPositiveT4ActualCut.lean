@@ -1,8 +1,11 @@
-import BookPrivateCavityIntegerSuperWheel
-import BookJointSurvivalCanonicalWheelGate
-import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
-import BookPrivateCavityBFLStripeTransfer
-import BookPrivateCavityBFLStripeBootstrap
+module
+
+public import BookPrivateCavityIntegerSuperWheel
+public import BookJointSurvivalCanonicalWheelGate
+public import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+public import BookPrivateCavityBFLStripeTransfer
+public import BookPrivateCavityBFLStripeBootstrap
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

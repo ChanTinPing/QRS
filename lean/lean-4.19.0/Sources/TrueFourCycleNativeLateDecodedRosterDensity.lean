@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateActualAssayCheck
+module
+
+public import TrueFourCycleNativeLateActualAssayCheck
+@[expose] public section
 
 /-! The fixed old roster is checked on the exact physical stopped
 cell. Caller histories may vary (existential quantifier over a

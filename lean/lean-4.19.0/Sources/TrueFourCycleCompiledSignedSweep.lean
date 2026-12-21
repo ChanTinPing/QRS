@@ -1,5 +1,8 @@
-import TrueFourCycleSignedFirstReadTransfer
-import BookSingleSurvivalEager
+module
+
+public import TrueFourCycleSignedFirstReadTransfer
+public import BookSingleSurvivalEager
+@[expose] public section
 
 /-! An exact adaptive program for the first signed three-root brace.
 A repeated logical query in the same master array is a reread, not

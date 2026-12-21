@@ -1,5 +1,8 @@
-import ZigzagDenseTagDeficit
-import ZigzagForcedTop
+module
+
+public import ZigzagDenseTagDeficit
+public import ZigzagForcedTop
+@[expose] public section
 
 /-! Edge count and degree bounds for the true union of forcing pairs
 from two placements. -/

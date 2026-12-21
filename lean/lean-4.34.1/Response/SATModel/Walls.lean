@@ -1,4 +1,7 @@
-import Response.SATModel.Testing
+module
+
+public import Response.SATModel.Testing
+@[expose] public section
 
 /-!
 # Fixed spectator and replacement of two independent arms

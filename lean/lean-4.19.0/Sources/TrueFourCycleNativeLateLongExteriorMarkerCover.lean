@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongExteriorAnnealedSheet
-import TrueFourCycleNativeLateTetraExteriorMarkerCover
+module
+
+public import TrueFourCycleNativeLateLongExteriorAnnealedSheet
+public import TrueFourCycleNativeLateTetraExteriorMarkerCover
+@[expose] public section
 
 /-! The enclosing prefix configuration carries genuine anchored
 ports (left, right, and passive closure), not three arbitrary

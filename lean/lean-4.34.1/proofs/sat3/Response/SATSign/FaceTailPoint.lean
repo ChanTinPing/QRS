@@ -1,5 +1,8 @@
-import Response.SATSign.FaceQuantize
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.SATSign.FaceQuantize
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 namespace Response.SATSign
 open Set

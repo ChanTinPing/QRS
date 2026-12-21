@@ -1,4 +1,7 @@
-import CriticalQueryActualLateOrderedActualRecorder
+module
+
+public import CriticalQueryActualLateOrderedActualRecorder
+@[expose] public section
 
 /-!
 # Exact finite graph reconstruction at a genuine empty ordered FIFO queue

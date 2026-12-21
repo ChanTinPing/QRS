@@ -1,5 +1,8 @@
-import SATEnergyActualClauseWordPublicCarry
-import SATEnergyActualMarkedEdgeRoot
+module
+
+public import SATEnergyActualClauseWordPublicCarry
+public import SATEnergyActualMarkedEdgeRoot
+@[expose] public section
 
 /-! Fixed bare clause and its original signs: the three own warning bits
 are exactly the depth-zero native whole-word fibre, with each of the

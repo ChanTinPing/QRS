@@ -1,6 +1,9 @@
-import TrueFourCycleNativeStaticWordsBound
-import TrueFourCycleStoppedExactEarlyCode
-import TrueFourCycleNativeActiveSelectorExtra
+module
+
+public import TrueFourCycleNativeStaticWordsBound
+public import TrueFourCycleStoppedExactEarlyCode
+public import TrueFourCycleNativeActiveSelectorExtra
+@[expose] public section
 
 /-! Decode a true first additional defect on the joint support of
 the observed prefix and an appended declared positive ancestry.

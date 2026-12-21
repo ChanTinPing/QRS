@@ -1,7 +1,10 @@
-import TrueFourCycleNativeConnectedPhysicalBraces
-import TrueFourCycleMarkedBraceSupport
-import BookJointSurvivalEarlierBlock
-import BookJointSurvivalReset
+module
+
+public import TrueFourCycleNativeConnectedPhysicalBraces
+public import TrueFourCycleMarkedBraceSupport
+public import BookJointSurvivalEarlierBlock
+public import BookJointSurvivalReset
+@[expose] public section
 
 /-! The second two-active contribution can use three distinct seed
 edges without introducing a third active path or an extra tape. Use

@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCanonicalOwnCell
-import TrueFourCycleOpenWedgePhysicalOwnerSum
-import TrueFourCycleOpenWedgeCanonicalDirty
-import TrueFourCycleOpenWedgeRosterReindex
+public import TrueFourCycleOpenWedgeCanonicalOwnCell
+public import TrueFourCycleOpenWedgePhysicalOwnerSum
+public import TrueFourCycleOpenWedgeCanonicalDirty
+public import TrueFourCycleOpenWedgeRosterReindex
+@[expose] public section
 
 /-! Exact fixed-prefix comparison of the genuine two-root covariance
 to a finite anchored true owner sum. Dirty probabilities are taken in

@@ -1,7 +1,10 @@
-import SATReverseStarAssembly
-import SATEnergyFittedPrice
-import SATReverseProducts
-import SATReverseOneSidedComplete
+module
+
+public import SATReverseStarAssembly
+public import SATEnergyFittedPrice
+public import SATReverseProducts
+public import SATReverseOneSidedComplete
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

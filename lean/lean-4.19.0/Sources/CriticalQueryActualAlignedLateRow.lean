@@ -1,5 +1,8 @@
-import CriticalQueryActualExactQuota
-import CriticalQueryChronologicalLateRate
+module
+
+public import CriticalQueryActualExactQuota
+public import CriticalQueryChronologicalLateRate
+@[expose] public section
 
 /-! This is the true adaptive row against the same calibrated
 reference parameter: both use the same number of still-retained

@@ -1,4 +1,7 @@
-import Response.QRS.MomentQuotient
+module
+
+public import Response.QRS.MomentQuotient
+@[expose] public section
 
 /-! A finite-difference identity for a paid agreement. Even order makes
 its sign independent of the context and of the output letter. -/

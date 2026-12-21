@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinPredictorEndpoint
+module
+
+public import TerminalDegreeLateEnergyThinPredictorEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Topology JSP960.CriticalQuery.FixedSample JSP960.CodegreeMomentAssembly

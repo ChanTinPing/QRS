@@ -1,6 +1,9 @@
-import CriticalQueryCanonicalEarlyLaw
-import CriticalQueryPopulationExposureCap
-import CriticalQueryActualTotalSquare
+module
+
+public import CriticalQueryCanonicalEarlyLaw
+public import CriticalQueryPopulationExposureCap
+public import CriticalQueryActualTotalSquare
+@[expose] public section
 
 /-!
 # True quota and population bounds on real width-capped prefixes

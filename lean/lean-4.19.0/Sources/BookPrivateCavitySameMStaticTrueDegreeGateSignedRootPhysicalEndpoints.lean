@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootTape
-import BookPrivateCavitySameMStaticTrueDegreeGateCurvatureWitness
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootTape
+public import BookPrivateCavitySameMStaticTrueDegreeGateCurvatureWitness
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

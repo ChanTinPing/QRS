@@ -1,5 +1,8 @@
-import TrueFourCycleForwardBirthOrdinal
-import BookJointSurvivalAssayEvidence
+module
+
+public import TrueFourCycleForwardBirthOrdinal
+public import BookJointSurvivalAssayEvidence
+@[expose] public section
 
 /-! Extract the native paired root, its physical parent omission, and the
 common resource rank from the actual forward ledger. No argument treats

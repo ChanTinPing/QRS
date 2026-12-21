@@ -1,5 +1,8 @@
-import GaussianFloor
-import Localization
+module
+
+public import GaussianFloor
+public import Localization
+@[expose] public section
 
 /-!
 # Localizing a finite linear Gaussian tilt

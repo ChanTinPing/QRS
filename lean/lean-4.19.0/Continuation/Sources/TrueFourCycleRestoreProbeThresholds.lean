@@ -1,5 +1,8 @@
-import TrueFourCycleRestorePrivateJointMean
-import TrueFourCycleRestoreRelativeMonomialPrice
+module
+
+public import TrueFourCycleRestorePrivateJointMean
+public import TrueFourCycleRestoreRelativeMonomialPrice
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

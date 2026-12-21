@@ -1,5 +1,8 @@
-import TrueFourCycleActualTwoActiveEnrollment
-import TrueFourCyclePassiveBasin
+module
+
+public import TrueFourCycleActualTwoActiveEnrollment
+public import TrueFourCyclePassiveBasin
+@[expose] public section
 
 /-! Admitted contacts propagate a closed basin in both directions.
 This uses the actual paired marked paths and does not assume

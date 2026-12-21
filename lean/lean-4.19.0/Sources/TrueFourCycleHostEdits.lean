@@ -1,5 +1,8 @@
-import TrueFourCycleLipschitz
-import Mathlib.Data.Sym.Sym2
+module
+
+public import TrueFourCycleLipschitz
+public import Mathlib.Data.Sym.Sym2
+@[expose] public section
 
 /-! The edit estimate lives on one common host. Its deterministic
 proof deletes to the intersection before adding, so every

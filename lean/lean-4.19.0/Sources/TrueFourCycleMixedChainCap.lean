@@ -1,4 +1,7 @@
-import TrueFourCycleTrueMixedPaidOrder
+module
+
+public import TrueFourCycleTrueMixedPaidOrder
+@[expose] public section
 
 /-! A fixed job occurs in one contiguous block of each monotone
 retained chain. Subdivision therefore preserves physical adjacency,

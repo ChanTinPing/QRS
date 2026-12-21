@@ -1,4 +1,7 @@
-import ZigzagPosMomDrift
+module
+
+public import ZigzagPosMomDrift
+@[expose] public section
 
 /-! Shifted exponential moments for the full single law or the
 retained pair. The bound is uniform in every legal layout. -/

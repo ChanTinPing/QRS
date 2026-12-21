@@ -1,5 +1,8 @@
-import ZigzagSparseGraphPair
-import ZigzagHighSparsePhase
+module
+
+public import ZigzagSparseGraphPair
+public import ZigzagHighSparsePhase
+@[expose] public section
 
 /-! The actual high sparse graph-moment bound, with the auxiliary
 occupancy and match cutoffs chosen by the phase. -/

@@ -1,6 +1,9 @@
-import CriticalQueryActualTotalSquare
-import CriticalQueryActualSignedTally
-import CriticalQueryTruePopDiffusion
+module
+
+public import CriticalQueryActualTotalSquare
+public import CriticalQueryActualSignedTally
+public import CriticalQueryTruePopDiffusion
+@[expose] public section
 
 /-!
 # Processed codegree correction at the physical current parent

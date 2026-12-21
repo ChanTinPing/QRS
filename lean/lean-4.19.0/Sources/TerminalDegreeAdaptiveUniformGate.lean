@@ -1,5 +1,8 @@
-import TerminalDegreeAdaptiveCensoredJoint
-import CriticalQueryTrueNeighborArrival
+module
+
+public import TerminalDegreeAdaptiveCensoredJoint
+public import CriticalQueryTrueNeighborArrival
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

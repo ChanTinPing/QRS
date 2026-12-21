@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentActualCarrier
-import TrueFourCycleNonincidentCodeSupportCap
-import TrueFourCycleNonincidentFixedOffRosterMass
+module
+
+public import TrueFourCycleNonincidentActualCarrier
+public import TrueFourCycleNonincidentCodeSupportCap
+public import TrueFourCycleNonincidentFixedOffRosterMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.CodegreeMomentAssembly

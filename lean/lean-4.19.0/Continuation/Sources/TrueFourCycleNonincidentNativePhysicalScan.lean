@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentMaskedScanCoupling
-import TrueFourCycleNonincidentActualCarrier
-import TrueFourCycleNonincidentNativeRawTail
+module
+
+public import TrueFourCycleNonincidentMaskedScanCoupling
+public import TrueFourCycleNonincidentActualCarrier
+public import TrueFourCycleNonincidentNativeRawTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import Response.SAT.GScalarZ
-import Response.SAT.GTwoArms
+module
+
+public import Response.SAT.GScalarZ
+public import Response.SAT.GTwoArms
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

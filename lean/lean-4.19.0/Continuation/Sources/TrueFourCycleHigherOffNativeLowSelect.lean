@@ -1,4 +1,7 @@
-import TrueFourCycleHigherOffNativePlanTotal
+module
+
+public import TrueFourCycleHigherOffNativePlanTotal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

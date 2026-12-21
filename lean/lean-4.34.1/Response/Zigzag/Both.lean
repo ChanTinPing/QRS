@@ -1,4 +1,7 @@
-import Response.Zigzag.Drift
+module
+
+public import Response.Zigzag.Drift
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

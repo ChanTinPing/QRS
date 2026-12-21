@@ -1,4 +1,7 @@
-import ZigzagTransPack
+module
+
+public import ZigzagTransPack
+@[expose] public section
 
 /-! Endpoint incidence bounds both the number of blocked centers
 and the total number of neighbors of a fixed candidate. In

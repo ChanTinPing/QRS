@@ -1,4 +1,7 @@
-import Response.SATModel.Stationary
+module
+
+public import Response.SATModel.Stationary
+@[expose] public section
 
 /-!
 # Square-root prices without a square-root prior

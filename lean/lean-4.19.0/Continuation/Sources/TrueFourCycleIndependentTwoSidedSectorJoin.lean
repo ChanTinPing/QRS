@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: final finite same-center ledger, conditional on explicit sector bills.
-import TrueFourCycleIndependentTwoSidedNaturalOn
-import TrueFourCycleIndependentSectorJoin
+public import TrueFourCycleIndependentTwoSidedNaturalOn
+public import TrueFourCycleIndependentSectorJoin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

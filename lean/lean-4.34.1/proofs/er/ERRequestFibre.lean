@@ -1,4 +1,7 @@
-import ERRequestOrder
+module
+
+public import ERRequestOrder
+@[expose] public section
 
 /-! Every compatible ordered injection admits equally many completions. -/
 noncomputable section

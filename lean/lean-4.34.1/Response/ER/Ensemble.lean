@@ -1,4 +1,7 @@
-import Response.ER.Compare
+module
+
+public import Response.ER.Compare
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER

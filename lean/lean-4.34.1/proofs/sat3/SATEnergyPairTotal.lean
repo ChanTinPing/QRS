@@ -1,4 +1,7 @@
-import SATEnergyNativeTaxes
+module
+
+public import SATEnergyNativeTaxes
+@[expose] public section
 
 /-! Edge entropy is finite, so the signed-price averages over finite
 heads converge without an a priori bound on the incoming densities. -/

@@ -1,4 +1,7 @@
-import ZigzagTransEntry
+module
+
+public import ZigzagTransEntry
+@[expose] public section
 
 /-! The transition first and second moments feed the actual conditional
 colouring criterion. The sparse sum uses the exact ratio of four masses

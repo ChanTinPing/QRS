@@ -1,5 +1,8 @@
-import Response.Zigzag.Slow
-import Response.Zigzag.Thin
+module
+
+public import Response.Zigzag.Slow
+public import Response.Zigzag.Thin
+@[expose] public section
 open Filter Real Finset
 open scoped Topology Classical
 noncomputable section

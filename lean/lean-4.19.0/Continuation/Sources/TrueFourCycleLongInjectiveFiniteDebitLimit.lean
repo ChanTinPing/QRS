@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveFullZeroFiniteDebit
-import BookPrivateCavitySameMStaticTrueDegreeGateHostGuardedIntegral
+module
+
+public import TrueFourCycleLongInjectiveFullZeroFiniteDebit
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostGuardedIntegral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory intervalIntegral JSP960.TrueFourCycle JSP960.BookPrivateCavity

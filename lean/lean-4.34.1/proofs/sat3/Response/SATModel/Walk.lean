@@ -1,4 +1,7 @@
-import Response.SATModel.Clock
+module
+
+public import Response.SATModel.Clock
+@[expose] public section
 
 /-!
 A finite family is filtered by independent, uniform tests. A test is its **set

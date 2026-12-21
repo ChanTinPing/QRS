@@ -1,5 +1,8 @@
-import TrueFourCycleInvokedChildAcceptance
-import TrueFourCycleForwardNativeAcceptingWorld
+module
+
+public import TrueFourCycleInvokedChildAcceptance
+public import TrueFourCycleForwardNativeAcceptingWorld
+@[expose] public section
 
 /-! Match a real physical common mark's acceptance in the two
 chronological priority orders to its unique occurrence on the shared

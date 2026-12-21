@@ -1,7 +1,10 @@
-import ZigzagRepairNextSiteTypical
-import ZigzagPosMomLedgerSite
-import ZigzagPosMomLedgerLong
-import ZigzagPosMomLedgerTerms
+module
+
+public import ZigzagRepairNextSiteTypical
+public import ZigzagPosMomLedgerSite
+public import ZigzagPosMomLedgerLong
+public import ZigzagPosMomLedgerTerms
+@[expose] public section
 
 /-! Instantiate the one-sided clipping and large-overlap estimates
 at actual retained assignments. -/

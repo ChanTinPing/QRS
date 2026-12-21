@@ -1,5 +1,8 @@
-import SATDotMomentPriorBill
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import SATDotMomentPriorBill
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! Interpolate the same positive-power moments by convex chords before
 taking the scalar Gram cost. No second selected prior is constructed. -/

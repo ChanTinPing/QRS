@@ -1,5 +1,8 @@
-import CriticalQueryActualLateRetainedSurplusRow
-import CriticalQueryActualLateRetainedFreshRate
+module
+
+public import CriticalQueryActualLateRetainedSurplusRow
+public import CriticalQueryActualLateRetainedFreshRate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

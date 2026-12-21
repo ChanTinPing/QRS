@@ -1,5 +1,8 @@
-import Response.Regular.AffinePins
-import Response.Regular.SecondRemainder
+module
+
+public import Response.Regular.AffinePins
+public import Response.Regular.SecondRemainder
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

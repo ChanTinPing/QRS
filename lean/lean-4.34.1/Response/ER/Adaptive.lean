@@ -1,5 +1,8 @@
-import Response.ER.Reject
-import Response.ER.Iid
+module
+
+public import Response.ER.Reject
+public import Response.ER.Iid
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Probe

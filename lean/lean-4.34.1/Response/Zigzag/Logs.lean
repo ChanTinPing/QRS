@@ -1,5 +1,8 @@
-import Response.Zigzag.Partition
-import Response.Zigzag.Deficit
+module
+
+public import Response.Zigzag.Partition
+public import Response.Zigzag.Deficit
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

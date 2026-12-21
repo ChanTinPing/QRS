@@ -1,4 +1,7 @@
-import SATEnergyCappedRadius
+module
+
+public import SATEnergyCappedRadius
+@[expose] public section
 
 /-!
 # Active marked port views preserve bounded repair exactly

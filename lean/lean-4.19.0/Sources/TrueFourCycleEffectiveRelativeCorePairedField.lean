@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeDirectedCatalogue
+module
+
+public import TrueFourCycleEffectiveRelativeDirectedCatalogue
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory Filter JSP960.BookPrivateCavity

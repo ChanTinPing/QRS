@@ -1,5 +1,8 @@
-import TrueFourCycleNativeAppendedMarkerBlocks
-import TrueFourCyclePreplantedDiagnosticSpread
+module
+
+public import TrueFourCycleNativeAppendedMarkerBlocks
+public import TrueFourCyclePreplantedDiagnosticSpread
+@[expose] public section
 
 /-! A real selector disagreement paired with a genuinely active
 effective pivot now decodes a physical first-extra support of

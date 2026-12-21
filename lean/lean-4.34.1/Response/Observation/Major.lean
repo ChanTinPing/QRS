@@ -1,5 +1,8 @@
-import Response.Observation.Series
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.Observation.Series
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 open MeasureTheory Filter Real
 noncomputable section
 namespace Response.Observation

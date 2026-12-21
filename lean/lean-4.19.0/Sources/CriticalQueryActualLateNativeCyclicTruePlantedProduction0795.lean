@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeCyclicTruePlantedTV0795
-import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
-import CriticalQueryActualLateNativeCyclicHoleReadout
-import CriticalQueryActualLateNativeLongCoreProduction
+module
+
+public import CriticalQueryActualLateNativeCyclicTruePlantedTV0795
+public import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
+public import CriticalQueryActualLateNativeCyclicHoleReadout
+public import CriticalQueryActualLateNativeLongCoreProduction
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable FIFO Reference Poissonization

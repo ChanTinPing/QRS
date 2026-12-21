@@ -1,4 +1,7 @@
-import SATEnergyWordPortDisintegrate
+module
+
+public import SATEnergyWordPortDisintegrate
+@[expose] public section
 
 /-! Countable exact word sampler for each fixed cylinder. The incoming
 occurrence is read, then excluded from the children; equal colours at

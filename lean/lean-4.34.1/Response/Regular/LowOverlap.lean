@@ -1,6 +1,9 @@
-import Response.Regular.MixedCharge
-import Response.Regular.ExceptionalCriterion
-import Response.Regular.UniformWildRows
+module
+
+public import Response.Regular.MixedCharge
+public import Response.Regular.ExceptionalCriterion
+public import Response.Regular.UniformWildRows
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

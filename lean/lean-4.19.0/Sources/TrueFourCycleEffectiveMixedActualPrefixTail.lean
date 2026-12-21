@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedShortNativeGate
-import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongTail
+module
+
+public import TrueFourCycleEffectiveMixedShortNativeGate
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

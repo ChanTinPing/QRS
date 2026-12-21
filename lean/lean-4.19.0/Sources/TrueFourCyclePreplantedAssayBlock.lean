@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedAssayForward
+module
+
+public import TrueFourCyclePreplantedAssayForward
+@[expose] public section
 
 /-! Recover the exact original payment evidence with an executable
 named core. Only the native off-core block is shown to avoid the

@@ -1,6 +1,9 @@
-import Response.Regular.TwinLimits
-import Response.Regular.TwinPairs
-import Response.Regular.SplitPairs
+module
+
+public import Response.Regular.TwinLimits
+public import Response.Regular.TwinPairs
+public import Response.Regular.SplitPairs
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Warning
 open scoped Classical

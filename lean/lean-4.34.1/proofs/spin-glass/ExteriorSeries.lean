@@ -1,6 +1,9 @@
-import InfiniteExterior
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.Probability.BorelCantelli
+module
+
+public import InfiniteExterior
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.Probability.BorelCantelli
+@[expose] public section
 
 /-!
 # Almost sure identification of the exterior field

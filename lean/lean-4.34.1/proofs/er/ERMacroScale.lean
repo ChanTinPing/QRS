@@ -1,4 +1,7 @@
-import ERFactoryShortfall
+module
+
+public import ERFactoryShortfall
+@[expose] public section
 
 /-! A deterministic growing cutoff for any finite sequence of macro
 sizes. The fluctuation scale is the square root of the product of the

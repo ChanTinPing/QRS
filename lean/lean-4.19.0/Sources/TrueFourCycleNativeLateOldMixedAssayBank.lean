@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOldRosterDecodedReset
-import TrueFourCycleNativeLateDecodedRosterDensity
-import TrueFourCycleNativeLateActualNamedPortfolio
+module
+
+public import TrueFourCycleNativeLateOldRosterDecodedReset
+public import TrueFourCycleNativeLateDecodedRosterDensity
+public import TrueFourCycleNativeLateActualNamedPortfolio
+@[expose] public section
 
 /-! One jointly priceable old bank. Named assays use original
 core foci; ordinary paid assays use two born resources. They

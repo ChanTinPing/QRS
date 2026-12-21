@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticForestShortPaths
+module
+
+public import BookPrivateCavitySameMStaticForestShortPaths
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

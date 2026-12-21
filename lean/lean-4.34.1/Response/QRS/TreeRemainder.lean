@@ -1,6 +1,9 @@
-import Response.QRS.TreeStep
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Response.QRS.TreeStep
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Finite-arity quantitative remainder from genuine replica disagreements. -/
 

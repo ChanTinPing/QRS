@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticDroppedFourSpokes
+module
+
+public import BookPrivateCavitySameMStaticDroppedFourSpokes
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

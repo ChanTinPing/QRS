@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticChordTrace
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import BookPrivateCavitySameMStaticChordTrace
+public import Mathlib.LinearAlgebra.Matrix.Trace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

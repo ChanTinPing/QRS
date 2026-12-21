@@ -1,5 +1,8 @@
-import TrueFourCycleCanonicalSeedSixRaw
-import TrueFourCyclePhysicalPivotCutoff
+module
+
+public import TrueFourCycleCanonicalSeedSixRaw
+public import TrueFourCyclePhysicalPivotCutoff
+@[expose] public section
 
 /-! Connect the history used by the priced certificate to the true
 physical survival observable, without changing any clock priorities.

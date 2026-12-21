@@ -1,4 +1,7 @@
-import Response.SATSign.FaceRawNormalize
+module
+
+public import Response.SATSign.FaceRawNormalize
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

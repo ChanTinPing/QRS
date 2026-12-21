@@ -1,5 +1,8 @@
-import TrueFourCycleNativePreplantedAttachment
-import TrueFourCycleBirthColour
+module
+
+public import TrueFourCycleNativePreplantedAttachment
+public import TrueFourCycleBirthColour
+@[expose] public section
 
 /-! Off-core invocation types in a clean record use their literal
 first-birth pivot. Both sibling host edges are determined by the

@@ -1,5 +1,8 @@
-import Response.Regular.Boundary
-import Response.Regular.Operator
+module
+
+public import Response.Regular.Boundary
+public import Response.Regular.Operator
+@[expose] public section
 
 open Matrix Filter Real SimpleGraph
 noncomputable section

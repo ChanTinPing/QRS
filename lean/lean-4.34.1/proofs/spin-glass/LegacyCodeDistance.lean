@@ -1,5 +1,8 @@
-import LegacyCodeWords
-import PriorCode
+module
+
+public import LegacyCodeWords
+public import PriorCode
+@[expose] public section
 
 /-! # Preserve the original path distance after planting the short initial segment
 

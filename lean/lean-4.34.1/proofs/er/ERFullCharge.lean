@@ -1,4 +1,7 @@
-import ERFullRecord
+module
+
+public import ERFullRecord
+@[expose] public section
 
 /-! A changed transcript entry toggles at most two bits. -/
 noncomputable section

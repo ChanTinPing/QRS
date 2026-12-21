@@ -1,5 +1,8 @@
-import SATEnergyPhysicalSelectedReindex
-import SATEnergyVariablePortMoveLast
+module
+
+public import SATEnergyPhysicalSelectedReindex
+public import SATEnergyVariablePortMoveLast
+@[expose] public section
 
 /-! Re-indexing an already selected physical variable history means
 reassembling its same original named descendants at the permuted

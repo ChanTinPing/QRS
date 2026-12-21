@@ -1,4 +1,7 @@
-import SATEnergyRightReservoir
+module
+
+public import SATEnergyRightReservoir
+@[expose] public section
 
 /-! The actual two-sided matching reservoirs of each ordinary good tape. -/
 noncomputable section

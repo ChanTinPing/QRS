@@ -1,5 +1,8 @@
-import RegularPlantedTemplates
-import RegularStarTrace
+module
+
+public import RegularPlantedTemplates
+public import RegularStarTrace
+@[expose] public section
 
 /-! The port marginals of the single and double star laws identify the
 kernels in the actual histogram-tilted matching limit. -/

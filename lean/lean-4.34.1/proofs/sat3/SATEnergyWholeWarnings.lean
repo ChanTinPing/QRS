@@ -1,5 +1,8 @@
-import SATEnergyProjectiveTrajectory
-import SATEnergyProjectiveWarnings
+module
+
+public import SATEnergyProjectiveTrajectory
+public import SATEnergyProjectiveWarnings
+@[expose] public section
 
 /-!
 # Conditional complete warning tapes on a fixed locally finite bare tree

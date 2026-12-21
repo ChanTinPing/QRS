@@ -1,5 +1,8 @@
-import Response.ER.Empirical
-import Response.Regular.Sockets
+module
+
+public import Response.ER.Empirical
+public import Response.Regular.Sockets
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

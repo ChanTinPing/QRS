@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshJointUniformPhysicalCalibration
-import TrueFourCycleIndependentOffFreshForkScheduleExactCard
+module
+
+public import TrueFourCycleIndependentOffFreshJointUniformPhysicalCalibration
+public import TrueFourCycleIndependentOffFreshForkScheduleExactCard
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

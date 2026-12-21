@@ -1,5 +1,8 @@
-import ERReportWindow
-import Response.SATGraph.Transcript
+module
+
+public import ERReportWindow
+public import Response.SATGraph.Transcript
+@[expose] public section
 
 /-! The one empirical report distribution appearing in both the pinned
 entropy price and the nominated-hole comparison. It samples a visible

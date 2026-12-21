@@ -1,5 +1,8 @@
-import ERReportSample
-import ERReportStageNamed
+module
+
+public import ERReportSample
+public import ERReportStageNamed
+@[expose] public section
 
 /-! Exact recombination of the original uniformly exposed physical hole
 over deterministic address branches and public type branches. Null

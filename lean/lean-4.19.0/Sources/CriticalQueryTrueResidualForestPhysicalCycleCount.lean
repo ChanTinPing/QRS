@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestCyclicInjectiveWeight
+module
+
+public import CriticalQueryTrueResidualForestCyclicInjectiveWeight
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

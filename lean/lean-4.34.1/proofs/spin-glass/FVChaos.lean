@@ -1,6 +1,9 @@
-import FVChaosSite
-import Gauge
-import CylinderSymmetry
+module
+
+public import FVChaosSite
+public import Gauge
+public import CylinderSymmetry
+@[expose] public section
 
 /-!
 # Symmetric finite-variance disorder and oscillation at every site

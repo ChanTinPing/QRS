@@ -1,6 +1,9 @@
-import Response.Regular.TwinSelect
-import Response.Regular.TwinAssign
-import Response.Regular.TwinCoins
+module
+
+public import Response.Regular.TwinSelect
+public import Response.Regular.TwinAssign
+public import Response.Regular.TwinCoins
+@[expose] public section
 
 open Finset Response.ER Response.ER.Warning Response.ER.Balance
 open scoped Classical

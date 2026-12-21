@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarKernel
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarKernel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set NormedSpace

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePhysicalWeightedLink
+module
+
+public import TrueFourCycleEffectivePhysicalWeightedLink
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

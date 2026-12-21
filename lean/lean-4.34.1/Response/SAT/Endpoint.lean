@@ -1,4 +1,7 @@
-import Response.SAT.Positive
+module
+
+public import Response.SAT.Positive
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.End

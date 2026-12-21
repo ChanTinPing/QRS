@@ -1,5 +1,8 @@
-import Response.Regular.Reversal
-import Mathlib.Data.Finset.Max
+module
+
+public import Response.Regular.Reversal
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

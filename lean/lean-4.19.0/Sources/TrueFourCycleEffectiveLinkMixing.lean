@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRootSeparation
-import Mathlib.Data.Matrix.Basic
+module
+
+public import TrueFourCycleEffectiveRootSeparation
+public import Mathlib.Data.Matrix.Basic
+@[expose] public section
 
 /-! Time-dependent link mixing before the signed ordered tail:
 resolving a fixed number of steps gives entrywise 1/N mixing as

@@ -1,5 +1,8 @@
-import Response.SATGraph.ShortOrder
-import Response.SATGraph.OrderedPool
+module
+
+public import Response.SATGraph.ShortOrder
+public import Response.SATGraph.OrderedPool
+@[expose] public section
 
 /-!
 # Reindexing an added block and all public pin bits

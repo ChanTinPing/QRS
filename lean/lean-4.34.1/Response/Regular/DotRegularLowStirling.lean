@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+@[expose] public section
 
 open Nat Real
 noncomputable section

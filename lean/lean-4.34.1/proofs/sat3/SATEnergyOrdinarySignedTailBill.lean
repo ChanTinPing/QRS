@@ -1,5 +1,8 @@
-import SATEnergyOrdinaryCensusCost
-import SATEnergyOrdinarySignedCutoff
+module
+
+public import SATEnergyOrdinaryCensusCost
+public import SATEnergyOrdinarySignedCutoff
+@[expose] public section
 
 /-! A high-degree split has an entropy price supported on just the two signed
 singleton cells. The coefficient of the vanishing tail is independent of the cutoff. -/

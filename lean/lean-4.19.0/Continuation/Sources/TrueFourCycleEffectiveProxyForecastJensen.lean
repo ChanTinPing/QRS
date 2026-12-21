@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyCenter
-import BookSingleSurvivalPrefixMixture
+module
+
+public import TerminalDegreeLateEnergyCenter
+public import BookSingleSurvivalPrefixMixture
+@[expose] public section
 
 /-! A same-prefix forecast energy bound. Nothing here takes a
 conditional expectation of a high-probability statement. -/

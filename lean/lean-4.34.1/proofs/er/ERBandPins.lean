@@ -1,4 +1,7 @@
-import ERBandView
+module
+
+public import ERBandView
+@[expose] public section
 
 /-! A pin asks whether one physical port has a specified label. The
 null transcript covers the empty initial pool. At positive sizes

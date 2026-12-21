@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualOldRoster
-import TrueFourCycleNativeActualConeClockOrder
+module
+
+public import TrueFourCycleNativeLateActualOldRoster
+public import TrueFourCycleNativeActualConeClockOrder
+@[expose] public section
 
 /-! Entire old clock chains, not just the immediate parent inequality.
 The common clock in a phase is indexed by physical offer type;

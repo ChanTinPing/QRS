@@ -1,6 +1,9 @@
-import Response.SAT.GNodes
-import Response.SAT.GDiagonal
-import Response.SAT.GReference
+module
+
+public import Response.SAT.GNodes
+public import Response.SAT.GDiagonal
+public import Response.SAT.GReference
+@[expose] public section
 open Real MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

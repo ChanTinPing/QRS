@@ -1,4 +1,7 @@
-import Response.SATModel.Quoted
+module
+
+public import Response.SATModel.Quoted
+@[expose] public section
 
 /-!
 # Rank-two credit in original coefficients

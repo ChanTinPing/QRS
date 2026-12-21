@@ -1,4 +1,7 @@
-import CriticalQueryActualLateOrderedSampleKernel
+module
+
+public import CriticalQueryActualLateOrderedSampleKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

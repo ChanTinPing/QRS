@@ -1,7 +1,10 @@
-import SATEnergyFixedWindowGeneral
-import SATEnergyFixedWindowRounded
-import SATEnergyActualProjectedProfileDraft
-import SATEnergyFixedWindowPeel
+module
+
+public import SATEnergyFixedWindowGeneral
+public import SATEnergyFixedWindowRounded
+public import SATEnergyActualProjectedProfileDraft
+public import SATEnergyFixedWindowPeel
+@[expose] public section
 
 /-! Joint selection. The target is the *uncapped* projected marked
 exploration. The same admissible integer factory works for all tests

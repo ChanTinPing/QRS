@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceClosedCore
-import CriticalQueryReferenceERLaw
+module
+
+public import CriticalQueryActualLateNativeReferenceClosedCore
+public import CriticalQueryReferenceERLaw
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

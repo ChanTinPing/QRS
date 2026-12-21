@@ -1,4 +1,7 @@
-import SATReverseVariableTrialPrice
+module
+
+public import SATReverseVariableTrialPrice
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

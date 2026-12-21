@@ -1,5 +1,8 @@
-import Response.ERLower.PairPortfolio
-import Response.ERLower.PairRecodingLimit
+module
+
+public import Response.ERLower.PairPortfolio
+public import Response.ERLower.PairRecodingLimit
+@[expose] public section
 
 /-! A simultaneous good table is unnecessary: all budgets in this
 finite handoff are expectations over the original public table. -/

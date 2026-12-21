@@ -1,5 +1,8 @@
-import Response.Zigzag.Center
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Response.Zigzag.Center
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

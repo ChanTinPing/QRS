@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPerronPacket
-import CriticalQueryActualLateNativeCyclicPacketConditionRates
+module
+
+public import CriticalQueryActualLateNativeCyclicPerronPacket
+public import CriticalQueryActualLateNativeCyclicPacketConditionRates
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Filter

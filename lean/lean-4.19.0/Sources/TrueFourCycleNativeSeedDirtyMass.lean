@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSeedDirty
+module
+
+public import TrueFourCycleNativeSeedDirty
+@[expose] public section
 
 /-! On the actual accepted prefix, all marked genuine dirty terms,
 including the common raw-depth failure, have total absolute budget

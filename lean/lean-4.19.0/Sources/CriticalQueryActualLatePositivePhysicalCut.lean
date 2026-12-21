@@ -1,6 +1,9 @@
-import CriticalQueryActualLateExactSetRaw
-import CriticalQueryActualLateDelayedReportTV
-import CriticalQueryActualLateRetainedFreshRate
+module
+
+public import CriticalQueryActualLateExactSetRaw
+public import CriticalQueryActualLateDelayedReportTV
+public import CriticalQueryActualLateRetainedFreshRate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

@@ -1,4 +1,7 @@
-import TrueFourCycleSignedShiftBounds
+module
+
+public import TrueFourCycleSignedShiftBounds
+@[expose] public section
 
 /-! A triangle-free adjacency matrix supplies its own trace bound.
 Bounding the signed entries by A+p produces two-edge wedges, not

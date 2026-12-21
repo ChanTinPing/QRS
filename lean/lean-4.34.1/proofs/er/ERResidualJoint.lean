@@ -1,5 +1,8 @@
-import ERResidualMove
-import ERReportSharedPaid
+module
+
+public import ERResidualMove
+public import ERReportSharedPaid
+@[expose] public section
 
 /-! Charge the multiplier on the very same pin and attachment as
 the new free-port posterior. No lower bound on report atoms. -/

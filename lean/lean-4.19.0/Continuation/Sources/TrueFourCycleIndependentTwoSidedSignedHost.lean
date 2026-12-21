@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: retain the sign of the physical centered Gram.
-import TrueFourCycleIndependentTwoSidedEdgeMatrix
-import TrueFourCyclePrefixSignedGradientAssembly
+public import TrueFourCycleIndependentTwoSidedEdgeMatrix
+public import TrueFourCyclePrefixSignedGradientAssembly
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

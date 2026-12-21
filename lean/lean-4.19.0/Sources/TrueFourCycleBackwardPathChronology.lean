@@ -1,5 +1,8 @@
-import TrueFourCycleBackwardTraceMarks
-import TrueFourCycleForwardEnumeration
+module
+
+public import TrueFourCycleBackwardTraceMarks
+public import TrueFourCycleForwardEnumeration
+@[expose] public section
 
 /-! A real backward discrepancy witness yields a chain of genuine
 neighboring physical triangles. After dropping its one pivotal tail,

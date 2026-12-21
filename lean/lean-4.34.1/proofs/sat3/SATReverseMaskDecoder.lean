@@ -1,4 +1,7 @@
-import SATReversePhysicalMenus
+module
+
+public import SATReversePhysicalMenus
+@[expose] public section
 
 /-! The bare skeleton and the named address are recoverable from the
 uncensored record; the remaining cut law is blind to the censored leaves.

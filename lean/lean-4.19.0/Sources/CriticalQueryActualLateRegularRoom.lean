@@ -1,5 +1,8 @@
-import CriticalQueryActualLatePhysicalInvariant
-import CriticalQueryActualLateCountDriftBounds
+module
+
+public import CriticalQueryActualLatePhysicalInvariant
+public import CriticalQueryActualLateCountDriftBounds
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

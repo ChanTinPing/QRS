@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSliceMixture
-import CriticalQueryTrueResidualComponentRestriction
-import CriticalQueryTrueResidualPaddedMoment
+module
+
+public import CriticalQueryTrueResidualSliceMixture
+public import CriticalQueryTrueResidualComponentRestriction
+public import CriticalQueryTrueResidualPaddedMoment
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO Predictable

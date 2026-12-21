@@ -1,4 +1,7 @@
-import SATTaggedTerms
+module
+
+public import SATTaggedTerms
+@[expose] public section
 
 /-! The positive coefficient part pays curvature. For the leftmost
 interval the negative part also has a useful lower tangent. -/

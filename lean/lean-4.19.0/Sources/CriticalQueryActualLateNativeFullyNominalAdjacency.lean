@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeNominalDensityTV
-import CriticalQueryActualLateNativePhaseCoordinate
+module
+
+public import CriticalQueryActualLateNativeNominalDensityTV
+public import CriticalQueryActualLateNativePhaseCoordinate
+@[expose] public section
 
 /-! Separates the degree-center tolerances for the critical coordinate
 and for replacing the whole TF reference's activity. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedPositiveOccupiedFace
-import TrueFourCycleEffectiveShortOccupiedScalarArm
+module
+
+public import TrueFourCycleEffectiveMixedPositiveOccupiedFace
+public import TrueFourCycleEffectiveShortOccupiedScalarArm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

@@ -1,5 +1,8 @@
-import SATEnergyActualCavityClockKernel
-import SATEnergyActualHalfReadback
+module
+
+public import SATEnergyActualCavityClockKernel
+public import SATEnergyActualHalfReadback
+@[expose] public section
 
 /-!
 # The soft mass of the actual complete half

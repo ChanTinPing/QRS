@@ -1,5 +1,8 @@
-import SATDotNorthCalc
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SATDotNorthCalc
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-! Ordered two-arm law for the *middle* kernel. The two coordinates
 are independent draws from the literal 62-atom substitute, not the

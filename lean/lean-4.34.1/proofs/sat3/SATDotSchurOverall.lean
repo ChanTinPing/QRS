@@ -1,27 +1,30 @@
-import SATDotSchurThreePrefix
-import SATNullSchurEndpointOne
-import SATDotSchur3Range15to20
-import SATDotSchurCompact1
-import SATDotSchurCompact2
-import SATDotSchurCompact3
-import SATDotSchurCompact4
-import SATDotSchurCompact5
-import SATDotSchurCompact6
-import SATDotSchurCompact7
-import SATDotSchurCompact8
-import SATDotSchurCompact9
-import SATDotSchurCompact10
-import SATDotSchurCompact11
-import SATDotSchurCompact12
-import SATDotSchurCompact13
-import SATDotSchurCompact14
-import SATDotSchur3_21
-import SATDotSchur3_22
-import SATDotSchur3_23
-import SATDotSchur3_24
-import SATDotSchur3_25
-import SATDotSchur3_26
-import SATDotSchur3_27
+module
+
+public import SATDotSchurThreePrefix
+public import SATNullSchurEndpointOne
+public import SATDotSchur3Range15to20
+public import SATDotSchurCompact1
+public import SATDotSchurCompact2
+public import SATDotSchurCompact3
+public import SATDotSchurCompact4
+public import SATDotSchurCompact5
+public import SATDotSchurCompact6
+public import SATDotSchurCompact7
+public import SATDotSchurCompact8
+public import SATDotSchurCompact9
+public import SATDotSchurCompact10
+public import SATDotSchurCompact11
+public import SATDotSchurCompact12
+public import SATDotSchurCompact13
+public import SATDotSchurCompact14
+public import SATDotSchur3_21
+public import SATDotSchur3_22
+public import SATDotSchur3_23
+public import SATDotSchur3_24
+public import SATDotSchur3_25
+public import SATDotSchur3_26
+public import SATDotSchur3_27
+@[expose] public section
 
 /-! Actual order-three Schur scalar comparison. All 28 genuine nodes
 are checked using Bernstein; the last interval is analytical. -/

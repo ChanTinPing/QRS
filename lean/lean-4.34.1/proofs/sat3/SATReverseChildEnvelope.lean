@@ -1,5 +1,8 @@
-import SATReverseWitnessProfiles
-import SATReverseVariationAccounting
+module
+
+public import SATReverseWitnessProfiles
+public import SATReverseVariationAccounting
+@[expose] public section
 
 /-! Substitute the very same blind experiment at every child. The
 one-step residual is paid against the true socket law, not against

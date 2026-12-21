@@ -1,8 +1,11 @@
-import TrueFourCycleNonincidentPrefixBudget
-import TrueFourCycleNonincidentConcreteHigh
-import TrueFourCycleNonincidentNativeCatalogueBudget
-import TrueFourCycleNonincidentNativeScales
-import TrueFourCycleNativeTerminalGuardProbability
+module
+
+public import TrueFourCycleNonincidentPrefixBudget
+public import TrueFourCycleNonincidentConcreteHigh
+public import TrueFourCycleNonincidentNativeCatalogueBudget
+public import TrueFourCycleNonincidentNativeScales
+public import TrueFourCycleNativeTerminalGuardProbability
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.CodegreeMomentAssembly

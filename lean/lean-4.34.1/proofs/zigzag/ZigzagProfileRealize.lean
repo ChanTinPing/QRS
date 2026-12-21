@@ -1,5 +1,8 @@
-import ZigzagProfileShape
-import Response.Zigzag.Residue
+module
+
+public import ZigzagProfileShape
+public import Response.Zigzag.Residue
+@[expose] public section
 
 /-! Realize a rounded profile on any prescribed residual set, with exactly
 the required number of blocks of each size. -/

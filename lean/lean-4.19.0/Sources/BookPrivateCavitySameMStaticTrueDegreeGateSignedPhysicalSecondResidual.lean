@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalSecondMain
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroSecondActual
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalSecondMain
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroSecondActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

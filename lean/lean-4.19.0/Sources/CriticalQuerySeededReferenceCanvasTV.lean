@@ -1,6 +1,9 @@
-import CriticalQuerySeededReferenceCanvasKernel
-import CriticalQuerySeededReferenceConditionalLaw
-import CriticalQueryTrueResidualForestNativeCorePlantedCanvasCompare
+module
+
+public import CriticalQuerySeededReferenceCanvasKernel
+public import CriticalQuerySeededReferenceConditionalLaw
+public import CriticalQueryTrueResidualForestNativeCorePlantedCanvasCompare
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

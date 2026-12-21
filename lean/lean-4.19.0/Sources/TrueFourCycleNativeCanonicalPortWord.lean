@@ -1,5 +1,8 @@
-import TrueFourCycleNativePrivateDeepPort
-import TrueFourCycleNativeCleanBirthVisit
+module
+
+public import TrueFourCycleNativePrivateDeepPort
+public import TrueFourCycleNativeCleanBirthVisit
+@[expose] public section
 
 /-! The logical suffix of a real caller is not a new encoding
 choice. Before an additional extra it is the unique birth word

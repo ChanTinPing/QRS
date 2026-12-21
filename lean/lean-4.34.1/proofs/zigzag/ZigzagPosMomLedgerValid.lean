@@ -1,5 +1,8 @@
-import ZigzagPosMomLedger
-import ZigzagSparseEdgeCharge
+module
+
+public import ZigzagPosMomLedger
+public import ZigzagSparseEdgeCharge
+@[expose] public section
 
 /-! The slot field and a retained placement satisfy the hypotheses
 of the single-term graph likelihood bounds. -/

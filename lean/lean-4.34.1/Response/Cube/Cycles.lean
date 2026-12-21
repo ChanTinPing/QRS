@@ -1,4 +1,7 @@
-import Response.Cube.Legal
+module
+
+public import Response.Cube.Legal
+@[expose] public section
 
 noncomputable section
 open Finset

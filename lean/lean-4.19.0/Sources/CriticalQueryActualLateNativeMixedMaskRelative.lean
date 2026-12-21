@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMixedMaskBase
-import CriticalQueryActualLateNativeRelativeVetoBase
+module
+
+public import CriticalQueryActualLateNativeMixedMaskBase
+public import CriticalQueryActualLateNativeRelativeVetoBase
+@[expose] public section
 
 /-! An arbitrary deterministic query mask only pays for triangles
 crossing its visible/hidden boundary. The much larger pure-hidden

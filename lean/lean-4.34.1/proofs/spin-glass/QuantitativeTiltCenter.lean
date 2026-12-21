@@ -1,5 +1,8 @@
-import QuantitativeTiltFinite
-import BorelTilt
+module
+
+public import QuantitativeTiltFinite
+public import BorelTilt
+@[expose] public section
 
 /-! # Conditional signed moment and mean fluctuation for every center -/
 

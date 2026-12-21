@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsPhysicalReach
+module
+
+public import CriticalQueryTrueResidualSimplePathsPhysicalReach
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation
 open scoped Classical

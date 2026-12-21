@@ -1,5 +1,8 @@
-import SATEnergyActualVariableWords
-import SATEnergyOrdinaryJoinSignedWords
+module
+
+public import SATEnergyActualVariableWords
+public import SATEnergyOrdinaryJoinSignedWords
+@[expose] public section
 
 /-! Actual countable variable words without an introduced public
 ordering of bare ports other than their two original ordered signed

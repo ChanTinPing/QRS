@@ -1,4 +1,7 @@
-import TrueFourCycleTwoBornColours
+module
+
+public import TrueFourCycleTwoBornColours
+@[expose] public section
 
 /-! The second physical exceptional gate into an initial third seed
 identifies the true tetrahedral core in the full birth log. No

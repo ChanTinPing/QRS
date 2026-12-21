@@ -1,4 +1,7 @@
-import Response.Regular.MeshOffset
+module
+
+public import Response.Regular.MeshOffset
+@[expose] public section
 
 open Real Finset Filter Topology Response.Regular.Pivot
 open scoped Classical

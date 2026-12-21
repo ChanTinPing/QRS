@@ -1,5 +1,8 @@
-import TrueFourCycleNativeArbitraryAnswerHistory
-import TrueFourCycleBackwardChildDisagreement
+module
+
+public import TrueFourCycleNativeArbitraryAnswerHistory
+public import TrueFourCycleBackwardChildDisagreement
+@[expose] public section
 
 /-! Positive side payments along an active marked path use the
 actual square-cavity outcome in the correct one of its two hybrid

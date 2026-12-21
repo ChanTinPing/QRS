@@ -1,4 +1,7 @@
-import SATEnergyMeasuredRelayRequest
+module
+
+public import SATEnergyMeasuredRelayRequest
+@[expose] public section
 
 /-!
 # One physical marked clause, before and after the same compatibility test

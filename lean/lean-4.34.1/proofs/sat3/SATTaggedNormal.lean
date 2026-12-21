@@ -1,6 +1,9 @@
-import SATTaggedBound
-import SATSelectedHighEnvelope
-import Response.SATSign.FaceHighTaylor
+module
+
+public import SATTaggedBound
+public import SATSelectedHighEnvelope
+public import Response.SATSign.FaceHighTaylor
+@[expose] public section
 
 /-! Exact mass of the untagged reference and the squared-mass budget. -/
 noncomputable section

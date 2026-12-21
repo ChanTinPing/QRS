@@ -1,4 +1,7 @@
-import CriticalQueryBoundedIidBirths
+module
+
+public import CriticalQueryBoundedIidBirths
+@[expose] public section
 
 /-! Exact finite mean calibration for the truncated prescribed count:
 removing a negligible count tail changes the one-step mean by at most

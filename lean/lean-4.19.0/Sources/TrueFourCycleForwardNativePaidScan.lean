@@ -1,4 +1,7 @@
-import TrueFourCycleForwardNativeClocks
+module
+
+public import TrueFourCycleForwardNativeClocks
+@[expose] public section
 
 /-! A fixed named paid call really succeeds in an accepting world of
 the original flagged chronology. No independent private clock is

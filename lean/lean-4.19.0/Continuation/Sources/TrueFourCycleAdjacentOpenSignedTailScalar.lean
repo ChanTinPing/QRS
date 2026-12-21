@@ -1,6 +1,9 @@
+module
+
 -- Source only. Shifted log-square denominator pays the finite-tail prefactors.
-import TrueFourCycleAdjacentOpenExactLogSquareCut
-import TrueFourCycleAdjacentOpenPositiveLengthTail
+public import TrueFourCycleAdjacentOpenExactLogSquareCut
+public import TrueFourCycleAdjacentOpenPositiveLengthTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter

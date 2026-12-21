@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4RelabelOffer
-import BookSingleSurvivalRankPermutation
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4RelabelOffer
+public import BookSingleSurvivalRankPermutation
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookSingleSurvival.HistoryExpectation Finset

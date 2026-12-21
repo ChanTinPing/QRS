@@ -1,4 +1,7 @@
-import SATReverseIntegralCauchy
+module
+
+public import SATReverseIntegralCauchy
+@[expose] public section
 
 /-! Continuous form of the one-sided paid Hellinger inequality. The two
 laws use their own exact normalization, with no common lower bound. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateDeclaredPaths
-import TrueFourCycleNativeInitialActualBraceLegs
+module
+
+public import TrueFourCycleNativeLateDeclaredPaths
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! For an actual nonzero routed brace, retain exactly two active
 physical-address ancestral blocks, with each selector and polarity

@@ -1,5 +1,8 @@
-import Response.SATModel.GridScreen
-import Response.SATModel.Packed
+module
+
+public import Response.SATModel.GridScreen
+public import Response.SATModel.Packed
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

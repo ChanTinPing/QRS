@@ -1,7 +1,10 @@
-import Response.SATModel.Bridge
-import Response.SATModel.Differential
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import Response.SATModel.Bridge
+public import Response.SATModel.Differential
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Dual
+@[expose] public section
 
 /-!
 # The moment metric and the density of honest probes

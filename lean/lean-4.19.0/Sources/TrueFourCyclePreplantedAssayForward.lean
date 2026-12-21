@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedFirstAlias
-import BookJointSurvivalExtraMarkedGeometry
+module
+
+public import TrueFourCyclePreplantedFirstAlias
+public import BookJointSurvivalExtraMarkedGeometry
+@[expose] public section
 
 /-! The entire planted core retains its physical internal types. A
 native paid assay starts from two newly born spokes; its forward calls

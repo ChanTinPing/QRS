@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortPhysicalChainWheel
+module
+
+public import TrueFourCycleFreshShortPhysicalChainWheel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity.SameM.DegreeEnergy

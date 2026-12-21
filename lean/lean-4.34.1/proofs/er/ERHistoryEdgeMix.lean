@@ -1,4 +1,7 @@
-import ERHistoryPair
+module
+
+public import ERHistoryPair
+@[expose] public section
 
 /-! Disintegration of the positive-support socket law as an independent
 pair of histories and a mixture of two-letter experiments. -/

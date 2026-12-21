@@ -1,4 +1,7 @@
-import ZigzagTransExposed
+module
+
+public import ZigzagTransExposed
+@[expose] public section
 
 /-! Conditional upper bound for the hole-tilted admissible
 placement law given an arbitrary prescribed set of slots. -/

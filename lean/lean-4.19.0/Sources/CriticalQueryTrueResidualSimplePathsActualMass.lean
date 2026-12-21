@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsGlobalMass
-import CriticalQueryTrueResidualSimplePathsManyTape
-import TerminalDegreeActualInternalRoster
+module
+
+public import CriticalQueryTrueResidualSimplePathsGlobalMass
+public import CriticalQueryTrueResidualSimplePathsManyTape
+public import TerminalDegreeActualInternalRoster
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity BookPrivateCavity.SameM BookSingleSurvival

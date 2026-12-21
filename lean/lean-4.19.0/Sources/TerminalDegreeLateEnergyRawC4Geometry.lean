@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyRawC4Drift
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import TerminalDegreeLateEnergyRawC4Drift
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

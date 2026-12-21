@@ -1,5 +1,8 @@
-import SATReverseActualWindowMask
-import SATReverseExactConcealCoupling
+module
+
+public import SATReverseActualWindowMask
+public import SATReverseExactConcealCoupling
+@[expose] public section
 
 /-! The physical same-tree coupling for XXV(5): condition on the old
 full shape, keep every sibling unchanged, replace only the designated

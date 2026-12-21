@@ -1,5 +1,8 @@
-import ERAddition
-import ERHistoryFactory
+module
+
+public import ERAddition
+public import ERHistoryFactory
+@[expose] public section
 
 /-! The finite history construction and the physical single-pool
 comparison leave only the public average of the calibrated read cost. -/

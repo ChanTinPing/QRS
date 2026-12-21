@@ -1,4 +1,7 @@
-import Response.Regular.ChargedBlock
+module
+
+public import Response.Regular.ChargedBlock
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

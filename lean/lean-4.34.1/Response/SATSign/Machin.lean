@@ -1,6 +1,9 @@
-import Response.SATSign.Interval
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+module
+
+public import Response.SATSign.Interval
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Filter

@@ -1,5 +1,8 @@
-import Response.Regular.ResidualClass
-import Response.Regular.ProfileMean
+module
+
+public import Response.Regular.ResidualClass
+public import Response.Regular.ProfileMean
+@[expose] public section
 
 open Finset Real Filter Topology Equiv Response.ER.Profile
 open scoped Classical

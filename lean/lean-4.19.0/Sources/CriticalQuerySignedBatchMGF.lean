@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleOrderedKL
-import Mathlib.Data.Complex.Exponential
+module
+
+public import CriticalQueryFixedSampleOrderedKL
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 /-!
 # Signed query MGFs under the genuine fixed-size sample

@@ -1,5 +1,8 @@
-import ZigzagTwoSeedWindow
-import ZigzagTwoSeedRates
+module
+
+public import ZigzagTwoSeedWindow
+public import ZigzagTwoSeedRates
+@[expose] public section
 
 /-! The connected three-label charge for the actual retained signed-field
 law. Every summand uses the exact forced-edge normalizer. -/

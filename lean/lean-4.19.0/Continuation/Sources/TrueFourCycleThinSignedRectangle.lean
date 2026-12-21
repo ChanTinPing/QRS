@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshNativeLongHomogeneous
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClockEnvelope
-import TrueFourCycleThinPositiveForkClock
+module
+
+public import TrueFourCycleIndependentOffFreshNativeLongHomogeneous
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClockEnvelope
+public import TrueFourCycleThinPositiveForkClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory

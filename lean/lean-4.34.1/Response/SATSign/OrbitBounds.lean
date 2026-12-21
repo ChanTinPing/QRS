@@ -1,6 +1,9 @@
-import Response.SATSign.OrbitData
-import Response.SATSign.Interval
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Response.SATSign.OrbitData
+public import Response.SATSign.Interval
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 namespace Response.SATSign
 open Filter Finset

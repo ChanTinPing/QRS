@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathFullPassiveRebase
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathFullPassiveRebase
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

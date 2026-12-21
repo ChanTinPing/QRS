@@ -1,4 +1,7 @@
-import Response.Cube.Rows
+module
+
+public import Response.Cube.Rows
+@[expose] public section
 
 open Finset
 namespace Response.Cube

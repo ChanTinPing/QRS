@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualRelativeAtoms
-import TrueFourCycleIndependentOffFreshPositiveAncestorBirth
+module
+
+public import TrueFourCycleIndependentOffShortActualRelativeAtoms
+public import TrueFourCycleIndependentOffFreshPositiveAncestorBirth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

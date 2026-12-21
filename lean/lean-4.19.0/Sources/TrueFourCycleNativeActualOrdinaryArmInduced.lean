@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualTwoSpokeOpenCore
+module
+
+public import TrueFourCycleNativeActualTwoSpokeOpenCore
+@[expose] public section
 
 /-! Absence of undeclared chords is a consequence of the two
 real parent slots, not an independent planting event. The

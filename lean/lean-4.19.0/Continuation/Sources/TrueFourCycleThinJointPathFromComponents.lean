@@ -1,4 +1,7 @@
-import TrueFourCycleTerminalFromJointThinPath
+module
+
+public import TrueFourCycleTerminalFromJointThinPath
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticBallFinite
+module
+
+public import BookPrivateCavitySameMStaticBallFinite
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Classical Filter
 open scoped Topology BigOperators

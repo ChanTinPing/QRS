@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathExpansion
+module
+
+public import TrueFourCycleEffectivePathExpansion
+@[expose] public section
 
 /-! When two opposite path probes meet at one spoke, its actual
 lifetime is charged once at the maximum of the two deadlines. Only

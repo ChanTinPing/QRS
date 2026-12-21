@@ -1,5 +1,8 @@
-import TrueFourCycleFirstExtraGeometry
-import BookJointSurvivalOutsideForest
+module
+
+public import TrueFourCycleFirstExtraGeometry
+public import BookJointSurvivalOutsideForest
+@[expose] public section
 
 /-! The ordinary, zero-extra chronological birth log has a canonical
 seed ancestry for every resource. An outside endpoint always inherits

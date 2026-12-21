@@ -1,5 +1,8 @@
-import ZigzagWeightedSlots
-import ZigzagTopMatches
+module
+
+public import ZigzagWeightedSlots
+public import ZigzagTopMatches
+@[expose] public section
 
 /-! Exact common top-class extraction with a nonnegative residual
 weight in the actual slot permutations. -/

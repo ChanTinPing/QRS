@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEager
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEager
+@[expose] public section
 
 /-! The count decoder draws exactly one forward parent edge per nonroot;
 this will turn a physical unicyclic edge-count upper bound into literal

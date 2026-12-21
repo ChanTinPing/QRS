@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMarkMeasurable
-import TrueFourCycleNativePreStableConeClip
-import TrueFourCycleEffectiveNamedOrderTail
+module
+
+public import TrueFourCycleEffectiveMarkMeasurable
+public import TrueFourCycleNativePreStableConeClip
+public import TrueFourCycleEffectiveNamedOrderTail
+@[expose] public section
 
 /-! Factorial probability bound for comparison with the actual clipped
 prefix on the single routed tape, before any stationary lifetime

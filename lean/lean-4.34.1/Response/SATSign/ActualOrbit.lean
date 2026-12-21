@@ -1,5 +1,8 @@
-import Response.SATSign.OrbitBounds
-import Response.SATModel.Orbit
+module
+
+public import Response.SATSign.OrbitBounds
+public import Response.SATModel.Orbit
+@[expose] public section
 
 namespace Response.SATSign
 open Response.ER (Law UnitInterval)

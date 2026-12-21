@@ -1,4 +1,7 @@
-import CriticalQueryIsolatedRoleTriple
+module
+
+public import CriticalQueryIsolatedRoleTriple
+@[expose] public section
 
 /-! In the square of the old-exposure triple term, the only roles are
 the common parent and up to four past parents. A high-piece term has

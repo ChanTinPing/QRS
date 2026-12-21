@@ -1,5 +1,8 @@
-import ZigzagRetainedAvoidanceFormula
-import ZigzagPlacementForcedGraph
+module
+
+public import ZigzagRetainedAvoidanceFormula
+public import ZigzagPlacementForcedGraph
+@[expose] public section
 
 /-! The actual centered graph weight with the fully forced tags factored
 out. Its retained envelope is pointwise valid for any legal forcing. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreActualLeafCoupling
-import TrueFourCycleNativePortLifeNoAtom
+module
+
+public import TrueFourCycleRestoreActualLeafCoupling
+public import TrueFourCycleNativePortLifeNoAtom
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Set Finset

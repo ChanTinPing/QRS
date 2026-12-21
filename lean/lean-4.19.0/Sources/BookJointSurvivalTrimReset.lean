@@ -1,4 +1,7 @@
-import BookJointSurvivalReset
+module
+
+public import BookJointSurvivalReset
+@[expose] public section
 
 /-! Reset the retained physical scans on a smaller offered catalogue.
 Their original logical root history is not part of a timed certificate. -/

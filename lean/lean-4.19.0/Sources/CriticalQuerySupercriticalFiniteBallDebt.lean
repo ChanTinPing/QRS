@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalBallPin
-import CriticalQuerySeededReferenceConditionalLaw
+module
+
+public import CriticalQuerySupercriticalBallPin
+public import CriticalQuerySeededReferenceConditionalLaw
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

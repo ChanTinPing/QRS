@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshEndpointErrorNumeric
+module
+
+public import TrueFourCycleIndependentOffFreshEndpointErrorNumeric
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix Filter JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive

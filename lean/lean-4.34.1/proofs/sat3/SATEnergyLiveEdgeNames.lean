@@ -1,4 +1,7 @@
-import SATEnergyStaticVisitNames
+module
+
+public import SATEnergyStaticVisitNames
+@[expose] public section
 
 /-! Every physical source and target in the clean live window has a fixed
 visit number. These are precisely geometry choices, before any private label. -/

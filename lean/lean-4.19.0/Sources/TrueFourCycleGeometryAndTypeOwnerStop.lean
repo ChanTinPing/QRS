@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedTypeOwnerMeasure
-import TrueFourCycleNativeFiniteTypeOwner
+module
+
+public import TrueFourCycleAnnotatedTypeOwnerMeasure
+public import TrueFourCycleNativeFiniteTypeOwner
+@[expose] public section
 
 /-! A finite causal observation can stop at either the next
 geometric overrun or the first different owner of a raw type.

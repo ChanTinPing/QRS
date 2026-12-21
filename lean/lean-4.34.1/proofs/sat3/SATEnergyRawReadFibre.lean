@@ -1,4 +1,7 @@
-import SATEnergyBareShapeRead
+module
+
+public import SATEnergyBareShapeRead
+@[expose] public section
 
 /-! For an observed count and ordered list of child records, keep the
 exact Poisson degree coefficient and the product of the genuine child

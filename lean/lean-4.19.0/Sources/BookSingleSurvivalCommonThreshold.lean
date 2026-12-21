@@ -1,6 +1,9 @@
-import BookSingleSurvivalGlobalThreshold
-import BookSingleSurvivalJointRankLaw
-import BookSingleSurvivalAggregateAsymptotic
+module
+
+public import BookSingleSurvivalGlobalThreshold
+public import BookSingleSurvivalJointRankLaw
+public import BookSingleSurvivalAggregateAsymptotic
+@[expose] public section
 
 /-! # The common-prefix interface for both original global thresholds -/
 namespace JSP960.BookSingleSurvival.CommonThreshold

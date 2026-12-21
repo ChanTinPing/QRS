@@ -1,5 +1,8 @@
-import SATEnergySocketOwnerWalk
-import SATEnergyCappedRadius
+module
+
+public import SATEnergySocketOwnerWalk
+public import SATEnergyCappedRadius
+@[expose] public section
 
 /-! Every clause in the actual capped dependence ball has a short physical
 owner walk. This step does not assume that a matched neighbourhood is a tree. -/

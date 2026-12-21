@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshNativeRootRelayCases
-import BookPrivateCavitySameMStaticTrueDegreeGatePrefixReplay
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedSingle
+module
+
+public import TrueFourCycleIndependentOffFreshNativeRootRelayCases
+public import BookPrivateCavitySameMStaticTrueDegreeGatePrefixReplay
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedSingle
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

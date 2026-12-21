@@ -1,4 +1,7 @@
-import Response.SATSign.Interval
+module
+
+public import Response.SATSign.Interval
+@[expose] public section
 
 /-! Balanced radix used by the orbit verifier's integer matrix product.
 A packed object is only a speed optimization; decode recovers the

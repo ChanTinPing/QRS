@@ -1,5 +1,8 @@
-import ERPricePackets
-import ERReportHistory
+module
+
+public import ERPricePackets
+public import ERReportHistory
+@[expose] public section
 
 /-! The public degree is weighted by the number of stars it carries.
 A single edge is the reference per repair request. -/

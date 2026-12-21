@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLIntervals
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLIntervals
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants

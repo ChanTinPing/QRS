@@ -1,6 +1,9 @@
-import CriticalQueryHellingerProjection
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import CriticalQueryHellingerProjection
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Exact deferred iid edge probabilities for a fine reference history

@@ -1,6 +1,9 @@
-import ZigzagSparseCharge
-import ZigzagPlacementEdges
-import Response.ER.Sandwich
+module
+
+public import ZigzagSparseCharge
+public import ZigzagPlacementEdges
+public import Response.ER.Sandwich
+@[expose] public section
 
 /-! The common forced-edge charge is negligible on the main
 sparse range and of order (b²) over both tails. -/

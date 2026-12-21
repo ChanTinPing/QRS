@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleOuterFibres
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleOuterFibres
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

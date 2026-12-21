@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFiniteOwnedStop
+module
+
+public import TrueFourCycleNativeFiniteOwnedStop
+@[expose] public section
 
 /-! A finite labeled clock space gives the very same first conflict
 and actual action log as its physical-label embedding. Extra

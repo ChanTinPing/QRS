@@ -1,4 +1,7 @@
-import Response.Regular.WordMargins
+module
+
+public import Response.Regular.WordMargins
+@[expose] public section
 
 open Real
 noncomputable section

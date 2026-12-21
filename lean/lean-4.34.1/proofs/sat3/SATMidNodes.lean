@@ -1,4 +1,7 @@
-import Response.SAT.Log
+module
+
+public import Response.SAT.Log
+@[expose] public section
 
 /-! Rational certificates for the one-variable tests in the common-warning estimate. -/
 

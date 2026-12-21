@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedChecks
+module
+
+public import BookJointSurvivalCappedChecks
+@[expose] public section
 
 /-! The cap marks only the old endpoints of selected new extras, and the
 actual pivot when ordinary. It does not carry any unselected extra into

@@ -1,6 +1,9 @@
-import Response.ER.ManyBits
-import Response.ER.Distinguish
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.ER.ManyBits
+public import Response.ER.Distinguish
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

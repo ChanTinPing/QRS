@@ -1,5 +1,8 @@
-import Response.Zigzag.Residue
-import ZigzagTagWeight
+module
+
+public import Response.Zigzag.Residue
+public import ZigzagTagWeight
+@[expose] public section
 
 /-! A set whose pairs are all forced by two proper placements must lie
 inside one class of one placement. Thus fully forced tags at the cap

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedFactorFactorialTail
-import TrueFourCycleEffectiveSharedFactorLengthChart
+module
+
+public import TrueFourCycleEffectiveSharedFactorFactorialTail
+public import TrueFourCycleEffectiveSharedFactorLengthChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

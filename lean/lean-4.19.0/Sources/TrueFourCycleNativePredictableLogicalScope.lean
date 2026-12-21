@@ -1,4 +1,7 @@
-import TrueFourCycleNativeScopedReplayClock
+module
+
+public import TrueFourCycleNativeScopedReplayClock
+@[expose] public section
 
 /-! A clock's private origin is a predictable function of the
 literal call address, rather than a choice made after inspecting a

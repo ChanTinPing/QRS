@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSixthMass
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import CriticalQueryTrueResidualForestSixthMass
+public import Mathlib.Data.Fin.VecNotation
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

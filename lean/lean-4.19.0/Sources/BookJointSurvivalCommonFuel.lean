@@ -1,5 +1,8 @@
-import BookJointSurvivalBannedIncidence
-import BookJointSurvivalCatalog
+module
+
+public import BookJointSurvivalBannedIncidence
+public import BookJointSurvivalCatalog
+@[expose] public section
 
 /-! The raw depth bad event controls the actual replay fuel, including
 its eager read list, not merely the terminal Boolean. Thus a common

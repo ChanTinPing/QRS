@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuhamelMatrixIntegral
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import TrueFourCycleEffectiveDuhamelMatrixIntegral
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix

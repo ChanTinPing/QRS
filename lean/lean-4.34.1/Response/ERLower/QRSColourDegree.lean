@@ -1,6 +1,9 @@
-import Response.ERLower.QRSColourPhysical
-import Response.ERLower.QRSColourVariation
-import Response.ERLower.ChannelSlots
+module
+
+public import Response.ERLower.QRSColourPhysical
+public import Response.ERLower.QRSColourVariation
+public import Response.ERLower.ChannelSlots
+@[expose] public section
 
 /-! The marked derivative for the actual degree-conditioned colouring
 star, including its full likelihood normalization. -/

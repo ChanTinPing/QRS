@@ -1,5 +1,8 @@
-import TrueFourCycleNativeFreshEventAdmission
-import TrueFourCycleNativeLatePrivateProduct
+module
+
+public import TrueFourCycleNativeFreshEventAdmission
+public import TrueFourCycleNativeLatePrivateProduct
+@[expose] public section
 
 /-! Named core marks and ordinary marks may occupy disjoint keys
 in the same unread bank. Their coordinates can be pinned jointly

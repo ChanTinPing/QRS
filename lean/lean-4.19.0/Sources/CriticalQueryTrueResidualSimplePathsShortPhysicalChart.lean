@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsOrderedRole
-import TerminalDegreeShortActualExtraCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsOrderedRole
+public import TerminalDegreeShortActualExtraCount
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open scoped Classical

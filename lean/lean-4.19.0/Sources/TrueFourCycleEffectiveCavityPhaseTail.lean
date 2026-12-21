@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCavityPhaseSemantics
-import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorTail
+module
+
+public import TrueFourCycleEffectiveCavityPhaseSemantics
+public import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import ZigzagDenseTagDeficit
+module
+
+public import ZigzagDenseTagDeficit
+@[expose] public section
 
 /-! Uniform first-order control for the actual retained intensity. -/
 open Finset Filter Real

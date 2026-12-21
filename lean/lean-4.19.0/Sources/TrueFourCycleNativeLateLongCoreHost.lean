@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialPlantRoster
-import TrueFourCycleNativeLateLongExteriorMarkerCover
-import TrueFourCycleConeOnlyFaces
+module
+
+public import TrueFourCycleNativeInitialPlantRoster
+public import TrueFourCycleNativeLateLongExteriorMarkerCover
+public import TrueFourCycleConeOnlyFaces
+@[expose] public section
 
 /-! Construct the actual induced early cone from its declared
 edges alone, not by requiring the extra offending edge. -/

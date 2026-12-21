@@ -1,4 +1,7 @@
-import SATReverseVisibleMean
+module
+
+public import SATReverseVisibleMean
+@[expose] public section
 
 /-! No approximation here: selection by the actual recorded incoming
 zero and a visible function gives exactly the scalar residual density

@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryWindowTrace
+module
+
+public import TrueFourCycleSameMOrdinaryWindowTrace
+@[expose] public section
 
 /-! Source-only original-rank lower tail with a random physical
 midpoint. The starting tail remains a genuine joint-rank event. -/

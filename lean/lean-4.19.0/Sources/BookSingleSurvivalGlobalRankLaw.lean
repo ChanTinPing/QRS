@@ -1,4 +1,7 @@
-import BookSingleSurvivalRankPermutation
+module
+
+public import BookSingleSurvivalRankPermutation
+@[expose] public section
 
 /-! # Exact terminal-observable equality for a stopped cutoff and one ranking -/
 namespace JSP960.BookSingleSurvival.GlobalRankLaw

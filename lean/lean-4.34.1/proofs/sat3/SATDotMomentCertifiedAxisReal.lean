@@ -1,5 +1,8 @@
-import SATDotMomentAxisLedger
-import SATDotMomentCurves
+module
+
+public import SATDotMomentAxisLedger
+public import SATDotMomentCurves
+@[expose] public section
 
 /-! Compose the integer axis ledger with the true tangent, not its
 endpoint value. This keeps the rounded endpoint affine on its panel. -/

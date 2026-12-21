@@ -1,4 +1,7 @@
-import Response.Cube.Scale
+module
+
+public import Response.Cube.Scale
+@[expose] public section
 
 noncomputable section
 open Filter Finset

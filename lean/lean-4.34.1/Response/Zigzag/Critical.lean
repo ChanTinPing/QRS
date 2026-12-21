@@ -1,5 +1,8 @@
-import Response.Zigzag.Cancellation
-import Response.Zigzag.HighWindow
+module
+
+public import Response.Zigzag.Cancellation
+public import Response.Zigzag.HighWindow
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

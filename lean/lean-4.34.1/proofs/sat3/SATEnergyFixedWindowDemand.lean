@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowReadable
+module
+
+public import SATEnergyFixedWindowReadable
+@[expose] public section
 
 /-! The exact numerical compiler also gives an actual cylinder-tree
 test of the physical dictionary. Sibling tests refer to distinct slot

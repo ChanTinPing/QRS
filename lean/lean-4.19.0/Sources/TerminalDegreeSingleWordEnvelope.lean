@@ -1,4 +1,7 @@
-import TerminalDegreePrivateForkMass
+module
+
+public import TerminalDegreePrivateForkMass
+@[expose] public section
 
 /-! Unconditional one-route measure bound. A measurable prepared
 event covers each literal path, so the visit cap can use linearity

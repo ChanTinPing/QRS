@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordRootChart
+module
+
+public import CriticalQueryTrueResidualForestChordRootChart
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 

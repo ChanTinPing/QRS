@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorCanonicalSumDisabled
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCanonicalSumDisabled
+@[expose] public section
 
 /-! Tetra exterior on the genuine shared prefix with an additional fixed
 seed face disabled throughout the six physical sweeps. The prefix law

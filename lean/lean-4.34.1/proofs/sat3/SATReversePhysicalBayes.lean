@@ -1,5 +1,8 @@
-import SATReversePhysicalWordDensity
-import SATEnergyCountableBayes
+module
+
+public import SATReversePhysicalWordDensity
+public import SATEnergyCountableBayes
+@[expose] public section
 
 /-! On each public atom the normalized countable reader is the
 posterior itself, not merely a measurable simulator of the marginal. -/

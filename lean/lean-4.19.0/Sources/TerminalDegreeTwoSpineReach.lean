@@ -1,4 +1,7 @@
-import TerminalDegreeDefectSuffixClosure
+module
+
+public import TerminalDegreeDefectSuffixClosure
+@[expose] public section
 
 /-! A parent-first suffix of a union of two marked ancestors has the
 backward reachability required by the rooted quotient argument. The

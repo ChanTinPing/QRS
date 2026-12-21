@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTypedChartAnneal
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import TrueFourCycleNativeLateTypedChartAnneal
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! A genuine prefix spread envelope with dependent real mark and
 suffix types. All metadata except the remaining occurrence word

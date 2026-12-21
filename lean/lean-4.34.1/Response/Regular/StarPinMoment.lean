@@ -1,4 +1,7 @@
-import Response.Regular.StarTestFactor
+module
+
+public import Response.Regular.StarTestFactor
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

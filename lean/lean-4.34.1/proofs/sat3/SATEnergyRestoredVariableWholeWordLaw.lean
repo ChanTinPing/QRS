@@ -1,5 +1,8 @@
-import SATEnergyRestoredVariablePortLayer
-import SATEnergyActualSlotLayerAE
+module
+
+public import SATEnergyRestoredVariablePortLayer
+public import SATEnergyActualSlotLayerAE
+@[expose] public section
 
 /-! The whole restored literal-variable word at a named original socket
 has the true physical selected law at that socket. The conditional

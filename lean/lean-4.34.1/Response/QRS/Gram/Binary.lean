@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Insertion
+module
+
+public import Response.QRS.Gram.Insertion
+@[expose] public section
 
 /-!
 # The two-state insertion test: hard, free

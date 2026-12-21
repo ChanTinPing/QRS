@@ -1,4 +1,7 @@
-import ZigzagTransCylinder
+module
+
+public import ZigzagTransCylinder
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

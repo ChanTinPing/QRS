@@ -1,4 +1,7 @@
-import ZigzagRepairNextOccupancy
+module
+
+public import ZigzagRepairNextOccupancy
+@[expose] public section
 
 /-! Slot counts after removing identical classes. Empty restricted
 rows can contribute at most one additional position. -/

@@ -1,4 +1,7 @@
-import SATReversePortCountablePrices
+module
+
+public import SATReversePortCountablePrices
+@[expose] public section
 
 /-! Recover the symbol-wise generative equation from the single weak
 fixed point equality of measures and the actual posterior property. -/

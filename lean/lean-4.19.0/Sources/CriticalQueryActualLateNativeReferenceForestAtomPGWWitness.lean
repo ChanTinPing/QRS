@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeReferenceForestAtomLiteral0795
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomLiteral0795
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference
 open scoped Classical

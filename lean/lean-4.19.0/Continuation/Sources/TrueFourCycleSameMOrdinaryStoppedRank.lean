@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryStoppedScalar
+module
+
+public import TrueFourCycleSameMOrdinaryStoppedScalar
+@[expose] public section
 
 /-! Source-only: a finite one-sided stopped-rank theorem. Only the
 negative predictable drift is paid; no absolute total drift hypothesis. -/

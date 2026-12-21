@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOldCutMarks
+module
+
+public import TrueFourCycleNativeOldCutMarks
+@[expose] public section
 
 /-! Not only the two paid spokes, but also the actual selected
 incoming pin lies in the enlarged old seed. The terminal read

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualRejectedPortFullPrice
-import TrueFourCycleIndependentOffShortOwnActualStoppedRejection
+module
+
+public import TrueFourCycleIndependentOffShortActualRejectedPortFullPrice
+public import TrueFourCycleIndependentOffShortOwnActualStoppedRejection
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalDegreeAdaptive

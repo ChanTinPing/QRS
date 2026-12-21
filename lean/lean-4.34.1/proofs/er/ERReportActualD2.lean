@@ -1,5 +1,8 @@
-import ERReportNominalBranch
-import ERReportD2Envelope
+module
+
+public import ERReportNominalBranch
+public import ERReportD2Envelope
+@[expose] public section
 
 /-! Uniform whole-observation D2 at each real late Buffer and
 physically decoded branch. The four errors in the deterministic

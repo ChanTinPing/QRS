@@ -1,4 +1,7 @@
-import SignedCorrelation
+module
+
+public import SignedCorrelation
+@[expose] public section
 
 /-! # Replica and residual identities of the finite signed model
 

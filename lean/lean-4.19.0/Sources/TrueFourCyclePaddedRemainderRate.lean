@@ -1,4 +1,7 @@
-import TrueFourCycleCappedMixedRate
+module
+
+public import TrueFourCycleCappedMixedRate
+@[expose] public section
 
 /-! The post-spread padded density may differ from the actual cut
 density used in the clock calibration. A bounded twofold change in

@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourCompactPhysical
+module
+
+public import Response.ERLower.QRSColourCompactPhysical
+@[expose] public section
 
 /-! Strictness for a compact (not necessarily finite or discrete)
 physical prior–posterior report; the only zero direction is equality

@@ -1,6 +1,9 @@
-import CriticalQuerySeededReferenceLedger
-import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
-import CriticalQueryTrueResidualForestNativeCorePlantedUniformPlacement
+module
+
+public import CriticalQuerySeededReferenceLedger
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
+public import CriticalQueryTrueResidualForestNativeCorePlantedUniformPlacement
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

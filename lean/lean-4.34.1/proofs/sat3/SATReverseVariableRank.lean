@@ -1,4 +1,7 @@
-import SATReversePortRank
+module
+
+public import SATReversePortRank
+@[expose] public section
 
 noncomputable section
 open scoped Classical

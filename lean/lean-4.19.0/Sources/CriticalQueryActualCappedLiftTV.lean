@@ -1,5 +1,8 @@
-import CriticalQueryBoundedIidMean
-import CriticalQueryOrderedIntegerDecode
+module
+
+public import CriticalQueryBoundedIidMean
+public import CriticalQueryOrderedIntegerDecode
+@[expose] public section
 
 /-! The concrete capped ER reference for the real ordered FIFO. A
 zero-bit row always survives the cap; no normalizing probability is

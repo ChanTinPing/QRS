@@ -1,8 +1,11 @@
-import Response.Regular.ShiftProfile
-import Response.Regular.RefinedCost
-import Response.Regular.DiscountedStar
-import Response.Regular.PinCost
-import Response.Regular.CappedCriterion
+module
+
+public import Response.Regular.ShiftProfile
+public import Response.Regular.RefinedCost
+public import Response.Regular.DiscountedStar
+public import Response.Regular.PinCost
+public import Response.Regular.CappedCriterion
+@[expose] public section
 
 open Real
 noncomputable section

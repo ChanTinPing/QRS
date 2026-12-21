@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsFirstExtraLayout
+module
+
+public import CriticalQueryTrueResidualSimplePathsFirstExtraLayout
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity BookPrivateCavity.SameM BookSingleSurvival Catalog Visits SeedAndAncestors ScaffoldClosure PriorCompetition

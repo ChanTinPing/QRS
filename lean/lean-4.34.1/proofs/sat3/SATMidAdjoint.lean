@@ -1,4 +1,7 @@
-import SATMidBranch
+module
+
+public import SATMidBranch
+@[expose] public section
 
 /-! Swapping the two prior arms is the adjoint of the aligned branch.
 The opposite branch is already symmetric. -/

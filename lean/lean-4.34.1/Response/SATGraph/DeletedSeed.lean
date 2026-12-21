@@ -1,5 +1,8 @@
-import Response.SATGraph.HoleTariff
-import Response.ERLower.FixedOffset
+module
+
+public import Response.SATGraph.HoleTariff
+public import Response.ERLower.FixedOffset
+@[expose] public section
 
 /-!
 # Randomize the counts after the marked deletion

@@ -1,6 +1,9 @@
-import ZigzagTransCharges
-import ZigzagLowTailWindow
-import ZigzagProfileAdmissible
+module
+
+public import ZigzagTransCharges
+public import ZigzagLowTailWindow
+public import ZigzagProfileAdmissible
+@[expose] public section
 
 /-! The scale of the overlap cutoff and the unweighted tail bound.
 The exponent 0.445 leaves room above the total hole cutoff. -/

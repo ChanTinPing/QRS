@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedFinalRawSlots
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedFinalRawSlots
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory

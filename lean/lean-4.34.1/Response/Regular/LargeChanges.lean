@@ -1,4 +1,7 @@
-import Response.Regular.ChangesCertificate
+module
+
+public import Response.Regular.ChangesCertificate
+@[expose] public section
 
 open Finset Real Response.ER.Warning
 open scoped Classical

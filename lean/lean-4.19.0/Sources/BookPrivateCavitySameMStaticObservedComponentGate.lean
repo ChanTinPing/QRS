@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedSingleSeed
+module
+
+public import BookPrivateCavitySameMStaticObservedSingleSeed
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir Filter

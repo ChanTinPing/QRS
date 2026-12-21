@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateClosedStability
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateClosedStability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral NormedSpace

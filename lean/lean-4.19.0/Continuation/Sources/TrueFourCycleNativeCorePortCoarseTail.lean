@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongDisabledRows
-import TrueFourCycleEffectiveRelativeCoreLifeTail
+module
+
+public import TrueFourCycleNativeLateLongDisabledRows
+public import TrueFourCycleEffectiveRelativeCoreLifeTail
+@[expose] public section
 
 /-! Coarse private-port survival at any retained depth, with a local
 removed-incidence budget. Unlike the relative port law, this can be

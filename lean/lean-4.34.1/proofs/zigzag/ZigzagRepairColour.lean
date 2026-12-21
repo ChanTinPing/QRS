@@ -1,5 +1,8 @@
-import ZigzagSequentialRepair
-import Response.Zigzag.Splice
+module
+
+public import ZigzagSequentialRepair
+public import Response.Zigzag.Splice
+@[expose] public section
 
 /-! Only added edges that are monochromatic in the chosen fresh colouring
 can cost an extra colour after reconstruction. -/

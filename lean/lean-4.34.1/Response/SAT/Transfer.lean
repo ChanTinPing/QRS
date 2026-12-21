@@ -1,5 +1,8 @@
-import Response.SAT.Row
-import Response.SATModel.Convolution
+module
+
+public import Response.SAT.Row
+public import Response.SATModel.Convolution
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Barrier

@@ -1,5 +1,8 @@
-import BookSingleSurvivalFixedCodeMass
-import RemovalTerminalLawEarlyTrackingSpread
+module
+
+public import BookSingleSurvivalFixedCodeMass
+public import RemovalTerminalLawEarlyTrackingSpread
+@[expose] public section
 
 /-! # Multiplying one fixed witness's conditional clock cost by
 the genuine uniform-live-triangle prefix survival bound -/

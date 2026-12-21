@@ -1,4 +1,7 @@
-import TerminalDegreeActualShortMarkCount
+module
+
+public import TerminalDegreeActualShortMarkCount
+@[expose] public section
 
 /-! Joining the common stem and the two separate arms of the real
 single-root defect. The total order stem,left,right is topological; it

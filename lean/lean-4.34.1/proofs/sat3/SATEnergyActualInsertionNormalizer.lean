@@ -1,5 +1,8 @@
-import SATEnergyActualNorthState
-import SATEnergyAppendedOpposite
+module
+
+public import SATEnergyActualNorthState
+public import SATEnergyAppendedOpposite
+@[expose] public section
 
 /-!
 # The true compatibility denominator after inserting one physical clause

@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelTail
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavityWheelTail
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

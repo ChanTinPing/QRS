@@ -1,5 +1,8 @@
-import ERHistoryCentres
-import Response.ERLower.ObservationPrice
+module
+
+public import ERHistoryCentres
+public import Response.ERLower.ObservationPrice
+@[expose] public section
 
 /-! Iid tests of the finite table of means. A second identity measures
 the full coordinatewise cost of replacing true inputs by these means

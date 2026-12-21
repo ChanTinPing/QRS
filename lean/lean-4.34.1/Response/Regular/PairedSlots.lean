@@ -1,6 +1,9 @@
-import Response.Regular.HardView
-import Response.Regular.AffinePins
-import Response.Regular.Gibbs
+module
+
+public import Response.Regular.HardView
+public import Response.Regular.AffinePins
+public import Response.Regular.Gibbs
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

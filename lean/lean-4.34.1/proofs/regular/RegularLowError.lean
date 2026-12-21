@@ -1,4 +1,7 @@
-import RegularRejected
+module
+
+public import RegularRejected
+@[expose] public section
 
 /-! A uniform eventual upper estimate gives a single vanishing sequence
 of errors. This allows different comparison windows at different precisions. -/

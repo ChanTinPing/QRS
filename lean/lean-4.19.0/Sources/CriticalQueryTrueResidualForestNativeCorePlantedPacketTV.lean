@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedCostExact
-import CriticalQueryTrueResidualForestNativeCorePlantedReachTail
-import CriticalQueryReferenceKernelAssembly
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedCostExact
+public import CriticalQueryTrueResidualForestNativeCorePlantedReachTail
+public import CriticalQueryReferenceKernelAssembly
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

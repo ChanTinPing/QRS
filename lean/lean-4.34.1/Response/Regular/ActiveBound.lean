@@ -1,4 +1,7 @@
-import Response.Regular.MaskedBase
+module
+
+public import Response.Regular.MaskedBase
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

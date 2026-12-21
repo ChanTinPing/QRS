@@ -1,7 +1,10 @@
-import TrueFourCycleOrderedPartialCombined
-import TrueFourCycleNativeActualInvokedOldSection
-import TrueFourCycleNativeLatePrivateProduct
-import TrueFourCycleEffectiveFlipPay
+module
+
+public import TrueFourCycleOrderedPartialCombined
+public import TrueFourCycleNativeActualInvokedOldSection
+public import TrueFourCycleNativeLatePrivateProduct
+public import TrueFourCycleEffectiveFlipPay
+@[expose] public section
 
 /-! Finish one fixed-code product/time payment with heterogeneous
 catalogues: the old actual assay may ban the enlarged retained

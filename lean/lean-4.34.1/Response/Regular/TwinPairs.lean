@@ -1,5 +1,8 @@
-import Response.Regular.Twin
-import Response.Regular.ForestPairs
+module
+
+public import Response.Regular.Twin
+public import Response.Regular.ForestPairs
+@[expose] public section
 
 open Finset Response.ER Response.ER.Warning
 open scoped Classical

@@ -1,4 +1,7 @@
-import ZigzagRepairNextLarge
+module
+
+public import ZigzagRepairNextLarge
+@[expose] public section
 
 /-! All numerical profile data are invariant under relabelling. -/
 open Finset Real

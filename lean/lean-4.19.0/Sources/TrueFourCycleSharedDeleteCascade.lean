@@ -1,4 +1,7 @@
-import TrueFourCycleHostEdits
+module
+
+public import TrueFourCycleHostEdits
+@[expose] public section
 
 /-! A priority resampling can be run on one list with two exceptional
 enabled flags. This deterministic part records only differing actual

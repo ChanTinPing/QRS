@@ -1,4 +1,7 @@
-import TrueFourCycleActualTimedMeasurability
+module
+
+public import TrueFourCycleActualTimedMeasurability
+@[expose] public section
 
 /-! Named excess and raw depth are measurable on the genuine finite
 clock table, with no conditioning on the diagnostic defining a clock

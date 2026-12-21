@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSeedSignedDiscard
+module
+
+public import TrueFourCycleNativeSeedSignedDiscard
+@[expose] public section
 
 /-! Actual signed three-root cutoff on the shared integer handoff.
 After summing every placed seed and pivot, the error is o(n). It

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePaths
+module
+
+public import CriticalQueryTrueResidualSimplePaths
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

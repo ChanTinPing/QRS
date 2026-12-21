@@ -1,4 +1,7 @@
-import SATReverseSocketTower
+module
+
+public import SATReverseSocketTower
+@[expose] public section
 
 /-! A two-step lift carries the same exceptional addresses upwards.
 The old variables' slot need not exist in any off-path sibling. -/

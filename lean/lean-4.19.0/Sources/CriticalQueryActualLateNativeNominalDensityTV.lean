@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeDensityCalibrationTV
-import CriticalQueryActualLateNativeNominalAdjacency
-import CriticalQueryActualLateNativeVetoPower
+module
+
+public import CriticalQueryActualLateNativeDensityCalibrationTV
+public import CriticalQueryActualLateNativeNominalAdjacency
+public import CriticalQueryActualLateNativeVetoPower
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Reference JSP960.TerminalDegreeAdaptive JSP960.BookJointSurvival.Timeline

@@ -1,4 +1,7 @@
-import Response.SAT.GInvoice
+module
+
+public import Response.SAT.GInvoice
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

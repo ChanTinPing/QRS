@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathRepeatCentralBudget
-import TrueFourCycleEffectiveSignedResourceProxyPathRepeatBoundaryScalar
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathRepeatCentralBudget
+public import TrueFourCycleEffectiveSignedResourceProxyPathRepeatBoundaryScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory intervalIntegral

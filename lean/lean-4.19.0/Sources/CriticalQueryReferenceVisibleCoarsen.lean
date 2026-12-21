@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOVisibleLedger
+module
+
+public import CriticalQueryReferenceFIFOVisibleLedger
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

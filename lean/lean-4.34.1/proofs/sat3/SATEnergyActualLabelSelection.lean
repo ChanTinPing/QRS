@@ -1,4 +1,7 @@
-import SATEnergyActualClockBanks
+module
+
+public import SATEnergyActualClockBanks
+@[expose] public section
 
 /-!
 # Add independent labels after an actual conditional selection

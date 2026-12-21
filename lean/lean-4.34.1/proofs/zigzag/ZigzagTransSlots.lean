@@ -1,4 +1,7 @@
-import ZigzagSlotExtension
+module
+
+public import ZigzagSlotExtension
+@[expose] public section
 
 /-! Finite marked-slot counting with a fixed partial assignment.
 The placement denominator is charged only on the newly specified

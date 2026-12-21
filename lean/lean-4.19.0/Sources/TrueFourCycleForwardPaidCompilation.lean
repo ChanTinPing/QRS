@@ -1,5 +1,8 @@
-import TrueFourCycleActualForwardAssay
-import TrueFourCycleTrueForwardForest
+module
+
+public import TrueFourCycleActualForwardAssay
+public import TrueFourCycleTrueForwardForest
+@[expose] public section
 
 /-! The dated forward birth must enter the physical ledger before
 its live-child assays. The synthetic write is only the actual

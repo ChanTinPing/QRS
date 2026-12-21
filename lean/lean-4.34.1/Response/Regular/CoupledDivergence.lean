@@ -1,4 +1,7 @@
-import Response.Regular.PlantedLog
+module
+
+public import Response.Regular.PlantedLog
+@[expose] public section
 
 open Real
 noncomputable section

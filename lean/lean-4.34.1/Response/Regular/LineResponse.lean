@@ -1,4 +1,7 @@
-import Response.Regular.ShiftedVariation
+module
+
+public import Response.Regular.ShiftedVariation
+@[expose] public section
 
 open Real
 noncomputable section

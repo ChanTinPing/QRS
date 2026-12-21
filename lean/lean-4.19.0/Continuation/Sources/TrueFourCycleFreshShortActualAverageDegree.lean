@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortNativeAllPairDegree
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import TrueFourCycleFreshShortNativeAllPairDegree
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

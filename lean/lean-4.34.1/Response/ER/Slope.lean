@@ -1,4 +1,7 @@
-import Response.ER.Telescope
+module
+
+public import Response.ER.Telescope
+@[expose] public section
 
 /-! An exact continuous divided difference. Removing one letter before
 bounding the change only costs the first Poisson moment. -/

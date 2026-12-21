@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirLocalLimit
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import BookPrivateCavitySameMReservoirLocalLimit
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators Topology

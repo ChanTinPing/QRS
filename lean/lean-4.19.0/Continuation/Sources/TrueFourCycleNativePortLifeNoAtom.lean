@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: no atom at an actual horizon; sentinel 2 is allowed.
-import TrueFourCycleNativeConePortPack
+public import TrueFourCycleNativeConePortPack
+@[expose] public section
 
 /-! The measured native selected lifetime is either one actual
 private-coordinate clock or the far sentinel 2. It therefore has no

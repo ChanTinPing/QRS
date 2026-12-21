@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualOpenReplayArms
+module
+
+public import TrueFourCycleNativeActualOpenReplayArms
+@[expose] public section
 
 /-! On the same true clocks and actions, preplanting the actual
 open frame absorbs the unique extra and yields a clean replay.

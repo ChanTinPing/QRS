@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualConeClockOrder
-import Mathlib.Data.Fintype.Card
+module
+
+public import TrueFourCycleNativeActualConeClockOrder
+public import Mathlib.Data.Fintype.Card
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal BigOperators

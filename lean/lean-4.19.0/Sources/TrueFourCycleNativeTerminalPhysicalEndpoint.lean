@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalGeometry
-import BookPrivateCavityBFLStripeTransfer
-import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+module
+
+public import TrueFourCycleNativeTerminalGeometry
+public import BookPrivateCavityBFLStripeTransfer
+public import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+@[expose] public section
 
 /-! Physical endpoint certification on the canonical BFL stripe and
 degree events. The cut, actual graph, and all-pair wedge counts are

@@ -1,5 +1,8 @@
-import Response.ERLower.MarginalMix
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.ERLower.MarginalMix
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! Slot likelihood entropy splits into a divergence on observations and
 the information on the latent record. This exact finite identity is used

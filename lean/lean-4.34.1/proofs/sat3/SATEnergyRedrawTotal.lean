@@ -1,5 +1,8 @@
-import SATEnergyRedrawPrice
-import SATEnergyRedrawWords
+module
+
+public import SATEnergyRedrawPrice
+public import SATEnergyRedrawWords
+@[expose] public section
 
 /-! The pairing packet is a product of one two-read density per
 matched socket. This proves the subtraction term with the same sign

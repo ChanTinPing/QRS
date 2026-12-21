@@ -1,5 +1,8 @@
-import SATReverseOracleLift
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import SATReverseOracleLift
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

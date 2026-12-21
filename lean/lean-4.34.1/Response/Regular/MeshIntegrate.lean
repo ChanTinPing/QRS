@@ -1,4 +1,7 @@
-import Response.Regular.MeshWindow
+module
+
+public import Response.Regular.MeshWindow
+@[expose] public section
 
 open Real Finset Filter Topology MeasureTheory Response.Regular.Pivot
 open scoped Classical

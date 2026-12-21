@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarly
-import Mathlib.Tactic.Ring
+module
+
+public import RemovalTerminalLawEarly
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! Exact physical single-gate replacement, used by the natural C4
 one-root evolution.  Every scan is the actual simultaneous deletion

@@ -1,5 +1,8 @@
-import SATEnergyActualClauseAddresses
-import Mathlib.Data.List.Induction
+module
+
+public import SATEnergyActualClauseAddresses
+public import Mathlib.Data.List.Induction
+@[expose] public section
 
 /-!
 # Extend the observed upward BP warnings downward on the same rooted tree

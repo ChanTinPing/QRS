@@ -1,4 +1,7 @@
-import BorelTiltKernel
+module
+
+public import BorelTiltKernel
+@[expose] public section
 
 /-! # Exact reduction of a simple measurable image to a finite probability vector -/
 

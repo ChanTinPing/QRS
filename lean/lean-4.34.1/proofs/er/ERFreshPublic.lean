@@ -1,5 +1,8 @@
-import ERPublicPrice
-import ERFreshTotal
+module
+
+public import ERPublicPrice
+public import ERFreshTotal
+@[expose] public section
 
 /-! Average the enlarged comparison over the actual fresh public
 degree. The column index in each record remains public. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreActualHitLog
-import TrueFourCycleEffectiveRelativeCorePhysicalDefect
-import TrueFourCycleEffectiveRelativeCoreOldOmit
+module
+
+public import TrueFourCycleEffectiveRelativeCoreActualHitLog
+public import TrueFourCycleEffectiveRelativeCorePhysicalDefect
+public import TrueFourCycleEffectiveRelativeCoreOldOmit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

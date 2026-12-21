@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRootFibre
-import TrueFourCycleIndependentOffNativeTrueLongRootForkCollisionPay
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRootFibre
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkCollisionPay
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants

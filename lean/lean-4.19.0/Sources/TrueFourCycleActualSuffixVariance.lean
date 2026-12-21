@@ -1,5 +1,8 @@
-import TrueFourCycleRawClockEfronStein
-import BookJointSurvivalMeasurable
+module
+
+public import TrueFourCycleRawClockEfronStein
+public import BookJointSurvivalMeasurable
+@[expose] public section
 
 /-! The conditional late-noise reduction for the literal greedy scan.
 After the handoff graph is fixed, changing one real triangle clock

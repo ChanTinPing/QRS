@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCatalogueSignedRowExact
-import TrueFourCycleEffectiveSignedResourceProxyNativeWindow
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCatalogueSignedRowExact
+public import TrueFourCycleEffectiveSignedResourceProxyNativeWindow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory

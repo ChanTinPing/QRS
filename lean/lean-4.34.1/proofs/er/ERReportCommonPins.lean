@@ -1,5 +1,8 @@
-import ERReportPinEncoding
-import ERReportRootPhysical
+module
+
+public import ERReportPinEncoding
+public import ERReportRootPhysical
+@[expose] public section
 /-! The original full pin list and the old-address pin list can be
 coupled with their exact respective iid address laws. A full draw that
 lands in the retained set keeps its literal address and queried colour;

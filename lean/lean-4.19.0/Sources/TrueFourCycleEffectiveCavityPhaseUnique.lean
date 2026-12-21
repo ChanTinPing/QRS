@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePhysicalAnchorNativeWord
+module
+
+public import TrueFourCycleEffectivePhysicalAnchorNativeWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Set Filter MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

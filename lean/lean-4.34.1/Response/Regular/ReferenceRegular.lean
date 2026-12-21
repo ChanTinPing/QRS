@@ -1,4 +1,7 @@
-import Response.Regular.NormalizedMixed
+module
+
+public import Response.Regular.NormalizedMixed
+@[expose] public section
 
 open Real
 noncomputable section

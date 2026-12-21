@@ -1,5 +1,8 @@
-import Response.SAT.Sample
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import Response.SAT.Sample
+public import Mathlib.MeasureTheory.Constructions.Pi
+@[expose] public section
 open Filter Finset Real MeasureTheory
 noncomputable section
 namespace Response.SAT.Reflection

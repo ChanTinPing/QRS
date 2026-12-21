@@ -1,8 +1,11 @@
-import Response.QRS.FourCorners
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Response.QRS.FourCorners
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+@[expose] public section
 
 /-!
 # Prime-field four-corner test

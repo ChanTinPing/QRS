@@ -1,5 +1,8 @@
-import SATEnergyActualSlopeMoment
-import SATEnergyActualFrontierSecants
+module
+
+public import SATEnergyActualSlopeMoment
+public import SATEnergyActualFrontierSecants
+@[expose] public section
 
 /-! The exact square derivative sum over the literal fixed-shape
 frontier is the same statistic as the annealed Poisson mark recursion. -/

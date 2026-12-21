@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativeTrimmedFork
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRepeatSector
+module
+
+public import TrueFourCycleIndependentOffFreshNativeTrimmedFork
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRepeatSector
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

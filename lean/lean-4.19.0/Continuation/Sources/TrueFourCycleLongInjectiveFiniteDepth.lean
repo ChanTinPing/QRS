@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveSingleFace
-import TrueFourCycleIndependentOffFreshFixedDialNumericCavity
-import TrueFourCycleIndependentOffFreshJointAllDialDepth
+module
+
+public import TrueFourCycleLongInjectiveSingleFace
+public import TrueFourCycleIndependentOffFreshFixedDialNumericCavity
+public import TrueFourCycleIndependentOffFreshJointAllDialDepth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory NormedSpace JSP960.TerminalDegreeAdaptive JSP960.TrueFourCycle

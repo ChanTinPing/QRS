@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4RelabelGraph
-import BookPrivateCavitySameMStaticPositiveT4Finish
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4RelabelGraph
+public import BookPrivateCavitySameMStaticPositiveT4Finish
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly

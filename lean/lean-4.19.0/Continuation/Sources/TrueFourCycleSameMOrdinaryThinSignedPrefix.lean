@@ -1,7 +1,10 @@
-import TrueFourCycleSameMOrdinaryNominalSignedPath
-import TrueFourCycleThinJointGuardLoss
-import TrueFourCycleIndependentOffShortFullPrefixProjection
-import TrueFourCycleIndependentOffSplitForecastTail
+module
+
+public import TrueFourCycleSameMOrdinaryNominalSignedPath
+public import TrueFourCycleThinJointGuardLoss
+public import TrueFourCycleIndependentOffShortFullPrefixProjection
+public import TrueFourCycleIndependentOffSplitForecastTail
+@[expose] public section
 
 /-! Source only. The signed-path alternative can read a thin
 absolute tail on the native original accepted prefix law. -/

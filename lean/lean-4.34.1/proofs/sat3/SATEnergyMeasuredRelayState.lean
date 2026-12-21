@@ -1,7 +1,10 @@
-import SATEnergyMeasuredClockWitness
-import SATEnergyRelayRealLoss
-import SATEnergyIndependentSeries
-import SATEnergyRelayMean
+module
+
+public import SATEnergyMeasuredClockWitness
+public import SATEnergyRelayRealLoss
+public import SATEnergyIndependentSeries
+public import SATEnergyRelayMean
+@[expose] public section
 
 /-!
 # An exact measured North-II relay response

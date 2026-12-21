@@ -1,6 +1,9 @@
-import Response.Regular.TableSupport
-import Response.Regular.PortDivergence
-import Response.Regular.Marginal
+module
+
+public import Response.Regular.TableSupport
+public import Response.Regular.PortDivergence
+public import Response.Regular.Marginal
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialSignedGuard
+module
+
+public import TrueFourCycleNativeInitialSignedGuard
+@[expose] public section
 
 /-! Fixed-host signed initial brace estimate with the actual retained
 raw guard. The absolute sum pays no separate cardinality of pivots. -/

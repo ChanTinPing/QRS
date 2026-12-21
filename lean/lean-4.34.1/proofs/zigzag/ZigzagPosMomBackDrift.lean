@@ -1,4 +1,7 @@
-import ZigzagPosMomLower
+module
+
+public import ZigzagPosMomLower
+@[expose] public section
 
 /-! Apply the tag shift backwards for the upper truncation.
 Only a lower bound on the initial intensity is needed. -/

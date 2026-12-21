@@ -1,4 +1,7 @@
-import ERHistoryEdgePrice
+module
+
+public import ERHistoryEdgePrice
+@[expose] public section
 
 /-! A socket test may also inspect the two underlying scalar inputs.
 The opposite input is the scalar message of the deleted branch. -/

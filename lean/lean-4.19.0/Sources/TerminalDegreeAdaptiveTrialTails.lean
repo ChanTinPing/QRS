@@ -1,5 +1,8 @@
-import CriticalQueryPredictableRareStop
-import CriticalQuerySignedBatchMGF
+module
+
+public import CriticalQueryPredictableRareStop
+public import CriticalQuerySignedBatchMGF
+@[expose] public section
 
 /-!
 # Probability ledger for sequential shared-priority degree tests

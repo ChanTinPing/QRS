@@ -1,5 +1,8 @@
+module
+
 -- Source-only: the smaller raw-to-ODE error needs no rare fourth-label charge.
-import TrueFourCycleAdjacentOpenPassiveEnvelopeFold
+public import TrueFourCycleAdjacentOpenPassiveEnvelopeFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

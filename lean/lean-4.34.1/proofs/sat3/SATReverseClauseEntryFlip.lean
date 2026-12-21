@@ -1,5 +1,8 @@
-import SATReverseClauseTrueWordPush
-import SATEnergyActualSharedWordPalm
+module
+
+public import SATReverseClauseTrueWordPush
+public import SATEnergyActualSharedWordPalm
+@[expose] public section
 
 /-! Hiding the clause entrance sign: the independent mark law is
 transported by flipping just that slot. Exit signs remain unchanged,

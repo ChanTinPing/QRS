@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPositiveMarkSeries
-import TrueFourCycleEffectiveSignedResourceProxyTwoStepSimple
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPositiveMarkSeries
+public import TrueFourCycleEffectiveSignedResourceProxyTwoStepSimple
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

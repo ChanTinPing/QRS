@@ -1,4 +1,7 @@
-import SATEnergyActualChildDecodeProduct
+module
+
+public import SATEnergyActualChildDecodeProduct
+@[expose] public section
 
 /-! The variable word reports each adjacent clause's single warning,
 not the two hidden incoming warnings that produced it. Accordingly

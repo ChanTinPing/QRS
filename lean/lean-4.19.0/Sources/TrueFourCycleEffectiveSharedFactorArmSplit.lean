@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveProbeDisjoint
-import TrueFourCycleEffectiveProbeSectorLaw
+module
+
+public import TrueFourCycleEffectiveProbeDisjoint
+public import TrueFourCycleEffectiveProbeSectorLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

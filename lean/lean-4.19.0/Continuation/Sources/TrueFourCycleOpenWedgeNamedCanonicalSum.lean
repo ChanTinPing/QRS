@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeNamedAllSheets
-import TrueFourCycleNativeLateLongNamedCanonicalSum
-import TrueFourCycleNativeLateLongNamedAllSheets
-import TrueFourCycleNativeLateLongNamedScalar
-import TrueFourCycleNativeLateLongExteriorCanonicalSum
+public import TrueFourCycleOpenWedgeNamedAllSheets
+public import TrueFourCycleNativeLateLongNamedCanonicalSum
+public import TrueFourCycleNativeLateLongNamedAllSheets
+public import TrueFourCycleNativeLateLongNamedScalar
+public import TrueFourCycleNativeLateLongExteriorCanonicalSum
+@[expose] public section
 
 /-! The actual accepted-prefix named exterior budget sums over all
 anchored links and all their named pivots, not arbitrary ambient

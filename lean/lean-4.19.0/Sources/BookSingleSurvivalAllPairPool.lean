@@ -1,4 +1,7 @@
-import BookSingleSurvivalGatedMoment
+module
+
+public import BookSingleSurvivalGatedMoment
+@[expose] public section
 
 /-! # The actual BFL all-pair wedge coordinate is the cutoff pool -/
 namespace JSP960.BookSingleSurvival.AllPairPool

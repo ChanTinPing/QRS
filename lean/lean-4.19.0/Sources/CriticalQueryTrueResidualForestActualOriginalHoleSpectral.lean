@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualOriginalOmissionSup
-import CriticalQueryTrueResidualForestSpectralCompression
-import CriticalQueryTrueResidualForestSpectralTransfer
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalOmissionSup
+public import CriticalQueryTrueResidualForestSpectralCompression
+public import CriticalQueryTrueResidualForestSpectralTransfer
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

@@ -1,4 +1,7 @@
-import SATEnergyPhysicalSlotEnvironment
+module
+
+public import SATEnergyPhysicalSlotEnvironment
+@[expose] public section
 
 /-! Conditional Palm spine, with the bottom field left as an
 arbitrary input. Its law is not yet the pushforward of a labelled

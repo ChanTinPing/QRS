@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickAdjacencyCosts
-import TrueFourCycleSameMOrdinaryThickGramRates
+module
+
+public import TrueFourCycleSameMOrdinaryThickAdjacencyCosts
+public import TrueFourCycleSameMOrdinaryThickGramRates
+@[expose] public section
 
 /-! Source-only unsigned score ceiling used ONLY to pay the p⁻⁴
 rescaling correction; it does not bound the signed initial score. -/

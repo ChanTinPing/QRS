@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCorePhysicalDefect
-import BookJointSurvivalTrimReset
+module
+
+public import TrueFourCycleEffectiveRelativeCorePhysicalDefect
+public import BookJointSurvivalTrimReset
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

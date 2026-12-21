@@ -1,4 +1,7 @@
-import TrueFourCycleNativeDeclaredReverseExtra
+module
+
+public import TrueFourCycleNativeDeclaredReverseExtra
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.Actual

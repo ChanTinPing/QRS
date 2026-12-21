@@ -1,4 +1,7 @@
-import FiniteField
+module
+
+public import FiniteField
+@[expose] public section
 
 /-!
 # Crossing estimates for arbitrary fixed priors

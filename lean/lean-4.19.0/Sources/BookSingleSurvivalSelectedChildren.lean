@@ -1,5 +1,8 @@
-import BookSingleSurvivalPathProjection
-import BookSingleSurvivalPriorCompetition
+module
+
+public import BookSingleSurvivalPathProjection
+public import BookSingleSurvivalPriorCompetition
+@[expose] public section
 
 /-!
 # Retained path words certify off-pattern disjointness

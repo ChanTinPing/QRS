@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleReadout
-import CriticalQueryTrueResidualForestNativeJansonActual
+module
+
+public import CriticalQueryActualLateNativeHoleReadout
+public import CriticalQueryTrueResidualForestNativeJansonActual
+@[expose] public section
 
 /-! The same quota slice now transports the intrinsic no-chordless-core
 event exactly, not via a probabilistic approximation or guessed order law. -/

@@ -1,4 +1,7 @@
-import Response.SATModel.Exchange
+module
+
+public import Response.SATModel.Exchange
+@[expose] public section
 
 /-!
 Risk of a shortened clause. `hazard X U` is the one-step probability of

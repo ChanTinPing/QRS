@@ -1,4 +1,7 @@
-import Response.ER.Variation
+module
+
+public import Response.ER.Variation
+@[expose] public section
 
 open MeasureTheory Real Finset
 open scoped Topology

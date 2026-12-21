@@ -1,4 +1,7 @@
-import BookPrivateCavityCalibration
+module
+
+public import BookPrivateCavityCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory intervalIntegral Set

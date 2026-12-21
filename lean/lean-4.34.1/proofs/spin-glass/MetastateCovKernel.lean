@@ -1,4 +1,7 @@
-import MetastateCovLimit
+module
+
+public import MetastateCovLimit
+@[expose] public section
 
 /-!
 # Conditional laws after adjoining an independent copy

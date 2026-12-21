@@ -1,4 +1,7 @@
-import Response.Regular.HeadTable
+module
+
+public import Response.Regular.HeadTable
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

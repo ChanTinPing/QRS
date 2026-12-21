@@ -1,4 +1,7 @@
-import Response.ERLower.ObservationPrice
+module
+
+public import Response.ERLower.ObservationPrice
+@[expose] public section
 
 /-! Exact Bayesian reports and likelihoods of a legal event, including
 zero-mass report atoms. Works for a star, an edge, or an arbitrary block. -/

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceTriangleDiscoveries
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import CriticalQueryReferenceTriangleDiscoveries
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

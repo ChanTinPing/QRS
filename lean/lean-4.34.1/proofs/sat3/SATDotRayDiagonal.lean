@@ -1,4 +1,7 @@
-import SATDotRayTax
+module
+
+public import SATDotRayTax
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite
 open Response.SATSign.Middle.NorthFinite.Atom
 open Response.SATSign.Middle.NorthFinite.Atom.Markov

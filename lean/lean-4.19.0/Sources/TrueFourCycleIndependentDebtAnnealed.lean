@@ -1,6 +1,9 @@
-import Mathlib.Tactic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

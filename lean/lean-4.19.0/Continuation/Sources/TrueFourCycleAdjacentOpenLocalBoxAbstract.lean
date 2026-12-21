@@ -1,5 +1,8 @@
+module
+
 -- Source only. Isolated deterministic finite core of the local box.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

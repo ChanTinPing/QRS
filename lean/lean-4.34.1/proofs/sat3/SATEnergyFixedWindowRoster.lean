@@ -1,6 +1,9 @@
-import SATEnergyFullVariableWordReflection
-import SATEnergyFixedWindowGrowBits
-import SATEnergyFixedWindowCharge
+module
+
+public import SATEnergyFullVariableWordReflection
+public import SATEnergyFixedWindowGrowBits
+public import SATEnergyFixedWindowCharge
+@[expose] public section
 
 /-! Read a variable from either entrance sign without changing its
 ordered physical arms. Only the order of the two blocks is exchanged. -/

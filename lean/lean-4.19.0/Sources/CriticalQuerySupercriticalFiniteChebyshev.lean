@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalBernoulliVariance
-import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+module
+
+public import CriticalQuerySupercriticalBernoulliVariance
+public import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

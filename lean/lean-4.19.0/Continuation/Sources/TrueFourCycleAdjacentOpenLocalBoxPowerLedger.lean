@@ -1,6 +1,9 @@
+module
+
 -- Source only. The adjacent power ledger does not contain proxy/private L1.
-import TrueFourCycleAdjacentOpenActualPowerRates
-import TrueFourCycleAdjacentOpenLocalBoxNumbers
+public import TrueFourCycleAdjacentOpenActualPowerRates
+public import TrueFourCycleAdjacentOpenLocalBoxNumbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter JSP960.BookJointSurvival.Timeline

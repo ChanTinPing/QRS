@@ -1,4 +1,7 @@
-import ZigzagTransMonomials
+module
+
+public import ZigzagTransMonomials
+@[expose] public section
 
 /-! The overlap errors for clean candidates can be aggregated
 before the edge interpolation. -/

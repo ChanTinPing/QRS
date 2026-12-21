@@ -1,4 +1,7 @@
-import FVTailBand
+module
+
+public import FVTailBand
+@[expose] public section
 
 /-!
 # Variance in the two rays beyond a radius

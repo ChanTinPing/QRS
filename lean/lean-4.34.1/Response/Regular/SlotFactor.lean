@@ -1,4 +1,7 @@
-import Response.Regular.SlotRank
+module
+
+public import Response.Regular.SlotRank
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

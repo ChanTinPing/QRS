@@ -1,5 +1,8 @@
-import ZigzagRepairNextDeck
-import ZigzagRepairNextNearby
+module
+
+public import ZigzagRepairNextDeck
+public import ZigzagRepairNextNearby
+@[expose] public section
 
 /-! Uniform mass on a same-type menu batch pays at most twice
 the mass of its diagonal for near-identity contributions. -/

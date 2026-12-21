@@ -1,4 +1,7 @@
-import Response.Regular.Rare
+module
+
+public import Response.Regular.Rare
+@[expose] public section
 
 open Real
 noncomputable section

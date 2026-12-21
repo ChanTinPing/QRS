@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalSupportAsymptotic
-import CriticalQueryActualLateNativeCriticalGrowingJointObserver
+module
+
+public import CriticalQuerySupercriticalSupportAsymptotic
+public import CriticalQueryActualLateNativeCriticalGrowingJointObserver
+@[expose] public section
 
 /-! At any fixed calibrated sampled mean degree greater than four, the
 true conditional adjacency and same-density triangle-free ER become

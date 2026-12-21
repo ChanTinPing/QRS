@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxProduct
-import BookJointSurvivalCanonicalGuard
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxProduct
+public import BookJointSurvivalCanonicalGuard
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualComponentTail
-import CriticalQueryTrueResidualCanonicalRoom
+module
+
+public import CriticalQueryTrueResidualComponentTail
+public import CriticalQueryTrueResidualCanonicalRoom
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO Predictable Reference

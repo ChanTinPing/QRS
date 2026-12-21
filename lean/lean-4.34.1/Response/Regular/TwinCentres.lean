@@ -1,6 +1,9 @@
-import Response.Regular.TwinFrequency
-import Response.Regular.CentreLaw
-import Response.Regular.NearDistance
+module
+
+public import Response.Regular.TwinFrequency
+public import Response.Regular.CentreLaw
+public import Response.Regular.NearDistance
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile
 open scoped Classical

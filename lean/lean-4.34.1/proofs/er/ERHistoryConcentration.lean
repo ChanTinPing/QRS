@@ -1,4 +1,7 @@
-import ERHistoryAverage
+module
+
+public import ERHistoryAverage
+@[expose] public section
 
 /-! A uniform one-step estimate on conditional dispersion, independent
 of both the cutoff and the depth of the bare trees. -/

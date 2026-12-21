@@ -1,5 +1,8 @@
-import Response.Zigzag.Minimum
-import Response.Zigzag.Price
+module
+
+public import Response.Zigzag.Minimum
+public import Response.Zigzag.Price
+@[expose] public section
 open Filter Real
 open scoped Topology
 noncomputable section

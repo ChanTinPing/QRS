@@ -1,4 +1,7 @@
-import SATEnergyAdaptiveLocal
+module
+
+public import SATEnergyAdaptiveLocal
+@[expose] public section
 
 /-!
 # The marked reservoir read for the actual finite matching

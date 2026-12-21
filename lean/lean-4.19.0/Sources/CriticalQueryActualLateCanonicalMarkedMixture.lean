@@ -1,4 +1,7 @@
-import CriticalQueryActualLateUniformMarkedTV
+module
+
+public import CriticalQueryActualLateUniformMarkedTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

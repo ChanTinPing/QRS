@@ -1,5 +1,8 @@
-import Response.QRS.Foundation
-import Mathlib.Basic.NNReal.Basic
+module
+
+public import Response.QRS.Foundation
+public import Mathlib.Basic.NNReal.Basic
+@[expose] public section
 
 /-!
 # A local compression is paid for once

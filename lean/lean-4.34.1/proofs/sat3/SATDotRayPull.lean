@@ -1,6 +1,9 @@
-import SATDotRayReverse
-import SATDotRayPositive
-import SATDotRayBoth
+module
+
+public import SATDotRayReverse
+public import SATDotRayPositive
+public import SATDotRayBoth
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

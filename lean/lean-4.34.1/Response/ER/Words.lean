@@ -1,4 +1,7 @@
-import Response.ER.Free
+module
+
+public import Response.ER.Free
+@[expose] public section
 open Finset Real MeasureTheory
 noncomputable section
 namespace Response.ER

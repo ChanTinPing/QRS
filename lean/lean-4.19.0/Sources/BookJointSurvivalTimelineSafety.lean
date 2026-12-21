@@ -1,4 +1,7 @@
-import BookJointSurvivalTimeline
+module
+
+public import BookJointSurvivalTimeline
+@[expose] public section
 
 /-! Reading a type uses old focus endpoints but enrolls nothing. If
 different focus edges see the same physical type, its third label has

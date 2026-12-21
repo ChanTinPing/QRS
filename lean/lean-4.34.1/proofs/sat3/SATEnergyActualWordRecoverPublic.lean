@@ -1,5 +1,8 @@
-import SATEnergyActualWordFullBareSupport
-import SATEnergyVariableWordBitsShallow
+module
+
+public import SATEnergyActualWordFullBareSupport
+public import SATEnergyVariableWordBitsShallow
+@[expose] public section
 
 /-! Full public variable star from its genuine complete marked word:
 decode each incident clause pair from the two reverse bare streams,

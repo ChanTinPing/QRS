@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickRawActual
+module
+
+public import TrueFourCycleSameMOrdinaryThickRawActual
+@[expose] public section
 
 /-! Source-only unconditional quarter initializer on the genuine
 accepted rank, with only the already-defined base guard retained in

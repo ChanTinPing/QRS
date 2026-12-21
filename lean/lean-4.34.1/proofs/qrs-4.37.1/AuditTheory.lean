@@ -1,78 +1,81 @@
-import Response.QRS
-import Response.QRS.Coarse
-import Response.QRS.CriticalScale
-import Response.QRS.EvenStencil
-import Response.QRS.Examples
-import Response.QRS.Excess
-import Response.QRS.Foundation
-import Response.QRS.FourCorners
-import Response.QRS.FourCornersCore
-import Response.QRS.FourCornersPrime
-import Response.QRS.FourCornersRetract
-import Response.QRS.FourCornersWords
-import Response.QRS.FourDraw
-import Response.QRS.FourDrawAbsorption
-import Response.QRS.FourDrawTable
-import Response.QRS.Gram.Anchor
-import Response.QRS.Gram.Binary
-import Response.QRS.Gram.BinaryCall
-import Response.QRS.Gram.CalibratedConverse
-import Response.QRS.Gram.Chain
-import Response.QRS.Gram.Chart
-import Response.QRS.Gram.Core
-import Response.QRS.Gram.Exchange
-import Response.QRS.Gram.Experiments
-import Response.QRS.Gram.Growth
-import Response.QRS.Gram.Insertion
-import Response.QRS.Gram.Limits
-import Response.QRS.Gram.Observable
-import Response.QRS.Gram.Probe
-import Response.QRS.Gram.Projection
-import Response.QRS.Gram.RawConverse
-import Response.QRS.Gram.Reachable
-import Response.QRS.Gram.Reverse
-import Response.QRS.Gram.Scale
-import Response.QRS.Gram.Selected
-import Response.QRS.Gram.Stencil
-import Response.QRS.LazyReflection
-import Response.QRS.MinimumWordTable
-import Response.QRS.MomentBase
-import Response.QRS.MomentCheb
-import Response.QRS.MomentClosure
-import Response.QRS.MomentFinite
-import Response.QRS.MomentFoundation
-import Response.QRS.MomentQuotient
-import Response.QRS.MomentStencil
-import Response.QRS.MomentStencilLaw
-import Response.QRS.MomentTwoCopy
-import Response.QRS.MomentWitness
-import Response.QRS.NestedBudget
-import Response.QRS.PairLoss
-import Response.QRS.PoissonReflection
-import Response.QRS.Post
-import Response.QRS.Records
-import Response.QRS.Reflection
-import Response.QRS.RetentionOrder
-import Response.QRS.SeparatedCriterion
-import Response.QRS.SeparatedEquivalence
-import Response.QRS.SeparatedFreeze
-import Response.QRS.SeparatedGates
-import Response.QRS.SeparatedPath
-import Response.QRS.SeparatedRows
-import Response.QRS.SeparatedTests
-import Response.QRS.SeparatedWitness
-import Response.QRS.Transfer
-import Response.QRS.Transfer.BinomialProxy
-import Response.QRS.Transfer.DyadicReport
-import Response.QRS.Transfer.PaidPath
-import Response.QRS.Transfer.PaidTree
-import Response.QRS.Transfer.Replica
-import Response.QRS.Transfer.RootError
-import Response.QRS.Transfer.SparseReport
-import Response.QRS.TreeRemainder
-import Response.QRS.TreeStep
-import Response.QRS.Variance
-import Lean.Util.CollectAxioms
+module
+
+public import Response.QRS
+public import Response.QRS.Coarse
+public import Response.QRS.CriticalScale
+public import Response.QRS.EvenStencil
+public import Response.QRS.Examples
+public import Response.QRS.Excess
+public import Response.QRS.Foundation
+public import Response.QRS.FourCorners
+public import Response.QRS.FourCornersCore
+public import Response.QRS.FourCornersPrime
+public import Response.QRS.FourCornersRetract
+public import Response.QRS.FourCornersWords
+public import Response.QRS.FourDraw
+public import Response.QRS.FourDrawAbsorption
+public import Response.QRS.FourDrawTable
+public import Response.QRS.Gram.Anchor
+public import Response.QRS.Gram.Binary
+public import Response.QRS.Gram.BinaryCall
+public import Response.QRS.Gram.CalibratedConverse
+public import Response.QRS.Gram.Chain
+public import Response.QRS.Gram.Chart
+public import Response.QRS.Gram.Core
+public import Response.QRS.Gram.Exchange
+public import Response.QRS.Gram.Experiments
+public import Response.QRS.Gram.Growth
+public import Response.QRS.Gram.Insertion
+public import Response.QRS.Gram.Limits
+public import Response.QRS.Gram.Observable
+public import Response.QRS.Gram.Probe
+public import Response.QRS.Gram.Projection
+public import Response.QRS.Gram.RawConverse
+public import Response.QRS.Gram.Reachable
+public import Response.QRS.Gram.Reverse
+public import Response.QRS.Gram.Scale
+public import Response.QRS.Gram.Selected
+public import Response.QRS.Gram.Stencil
+public import Response.QRS.LazyReflection
+public import Response.QRS.MinimumWordTable
+public import Response.QRS.MomentBase
+public import Response.QRS.MomentCheb
+public import Response.QRS.MomentClosure
+public import Response.QRS.MomentFinite
+public import Response.QRS.MomentFoundation
+public import Response.QRS.MomentQuotient
+public import Response.QRS.MomentStencil
+public import Response.QRS.MomentStencilLaw
+public import Response.QRS.MomentTwoCopy
+public import Response.QRS.MomentWitness
+public import Response.QRS.NestedBudget
+public import Response.QRS.PairLoss
+public import Response.QRS.PoissonReflection
+public import Response.QRS.Post
+public import Response.QRS.Records
+public import Response.QRS.Reflection
+public import Response.QRS.RetentionOrder
+public import Response.QRS.SeparatedCriterion
+public import Response.QRS.SeparatedEquivalence
+public import Response.QRS.SeparatedFreeze
+public import Response.QRS.SeparatedGates
+public import Response.QRS.SeparatedPath
+public import Response.QRS.SeparatedRows
+public import Response.QRS.SeparatedTests
+public import Response.QRS.SeparatedWitness
+public import Response.QRS.Transfer
+public import Response.QRS.Transfer.BinomialProxy
+public import Response.QRS.Transfer.DyadicReport
+public import Response.QRS.Transfer.PaidPath
+public import Response.QRS.Transfer.PaidTree
+public import Response.QRS.Transfer.Replica
+public import Response.QRS.Transfer.RootError
+public import Response.QRS.Transfer.SparseReport
+public import Response.QRS.TreeRemainder
+public import Response.QRS.TreeStep
+public import Response.QRS.Variance
+public import Lean.Util.CollectAxioms
+@[expose] public section
 
 #check Response.QRS.merge_iff_unique_table
 #print axioms Response.QRS.unitMomentMatch_pattern

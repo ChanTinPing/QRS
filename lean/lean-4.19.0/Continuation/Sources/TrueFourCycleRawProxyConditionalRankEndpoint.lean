@@ -1,6 +1,9 @@
+module
+
 -- Source-only: true-to-one-reference L1 on the exact accepted prefix law,
 -- reducing the stochastic raw-history dependency to its proven Markov event.
-import TrueFourCycleRawProxyNativeComparison
+public import TrueFourCycleRawProxyNativeComparison
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

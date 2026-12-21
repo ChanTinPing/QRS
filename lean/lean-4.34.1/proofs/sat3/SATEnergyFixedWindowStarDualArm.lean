@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowStarMap
-import SATEnergyFixedWindowFull
+module
+
+public import SATEnergyFixedWindowStarMap
+public import SATEnergyFixedWindowFull
+@[expose] public section
 
 /-! The real signed star charge uses the same Palm identity on positive
 and negative parts. A single occurrence must not be counted twice. -/

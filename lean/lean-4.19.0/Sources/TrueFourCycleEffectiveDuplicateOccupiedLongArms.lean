@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicateOrderedSupport
-import TrueFourCycleEffectiveSignedPrefixHeadBudget
+module
+
+public import TrueFourCycleEffectiveDuplicateOrderedSupport
+public import TrueFourCycleEffectiveSignedPrefixHeadBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

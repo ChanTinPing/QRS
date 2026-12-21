@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
-import TrueFourCycleIndependentOffFreshAtlasIncomparability
+module
+
+public import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
+public import TrueFourCycleIndependentOffFreshAtlasIncomparability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

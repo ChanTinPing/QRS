@@ -1,4 +1,7 @@
-import Response.ERLower.SingleCentered
+module
+
+public import Response.ERLower.SingleCentered
+@[expose] public section
 
 /-! Put the same calibrated single-pool tariff into the actual
 observed comparison and keep the deterministic stock scale explicit. -/

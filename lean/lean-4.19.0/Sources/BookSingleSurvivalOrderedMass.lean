@@ -1,5 +1,8 @@
-import PriorityClockLaw
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import PriorityClockLaw
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-!
 # Weighted priority order on one or three chains

@@ -1,4 +1,7 @@
-import Response.SAT.Geom
+module
+
+public import Response.SAT.Geom
+@[expose] public section
 open Complex MeasureTheory
 noncomputable section
 namespace Response.SAT.Disk.Geo

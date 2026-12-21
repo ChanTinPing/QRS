@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedCanvasCompare
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedCanvasCompare
+@[expose] public section
 
 /-! Global packet mixture of the same finite labelled cyclic-decoration
 readout. The two genuine errors are already averaged on the planted slice;

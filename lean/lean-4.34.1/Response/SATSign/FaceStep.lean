@@ -1,4 +1,7 @@
-import Response.SATSign.FaceGrid
+module
+
+public import Response.SATSign.FaceGrid
+@[expose] public section
 
 namespace Response.SATSign
 open Set

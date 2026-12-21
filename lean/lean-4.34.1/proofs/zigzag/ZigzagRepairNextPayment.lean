@@ -1,4 +1,7 @@
-import ZigzagPlacementWindow
+module
+
+public import ZigzagPlacementWindow
+@[expose] public section
 
 /-! Excluding the final overlap costs a further power through the
 last consecutive placement ratio. -/

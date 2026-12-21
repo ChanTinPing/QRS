@@ -1,12 +1,15 @@
-import SATDotNorthScalarBand0
-import SATDotNorthScalarBand1
-import SATDotNorthScalarBand2
-import SATDotNorthScalarBand3
-import SATDotNorthScalarBand4
-import SATDotNorthScalarBand5
-import SATDotNorthScalarBand6
-import SATDotNorthScalarBand7
-import SATDotRayBox
+module
+
+public import SATDotNorthScalarBand0
+public import SATDotNorthScalarBand1
+public import SATDotNorthScalarBand2
+public import SATDotNorthScalarBand3
+public import SATDotNorthScalarBand4
+public import SATDotNorthScalarBand5
+public import SATDotNorthScalarBand6
+public import SATDotNorthScalarBand7
+public import SATDotRayBox
+@[expose] public section
 
 /-! Close the finite 8-band check on the same matrix used in each
 ray product. This theorem does not infer the upstream matrix majorant. -/

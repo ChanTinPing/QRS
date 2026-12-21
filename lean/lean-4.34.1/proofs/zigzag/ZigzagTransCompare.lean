@@ -1,4 +1,7 @@
-import ZigzagTransMonomials
+module
+
+public import ZigzagTransMonomials
+@[expose] public section
 
 /-! A ratio inequality that cancels the entire cost of candidates
 unaffected by forcing. Only a chosen sublist in the numerator is

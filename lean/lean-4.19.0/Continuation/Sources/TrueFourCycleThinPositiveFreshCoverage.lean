@@ -1,6 +1,9 @@
-import TrueFourCycleThinPositiveFreshHost
-import TrueFourCycleThinNestedNativeCoverage
-import TrueFourCycleThinOriginalSectorReadout
+module
+
+public import TrueFourCycleThinPositiveFreshHost
+public import TrueFourCycleThinNestedNativeCoverage
+public import TrueFourCycleThinOriginalSectorReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalInvariants

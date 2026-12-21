@@ -1,4 +1,7 @@
-import ZigzagPosMomMixRatio
+module
+
+public import ZigzagPosMomMixRatio
+@[expose] public section
 
 /-! Gated sparse contribution in the simultaneous placement window. -/
 open Finset Real Filter

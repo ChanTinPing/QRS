@@ -1,4 +1,7 @@
-import SATEnergyActualRootTrace
+module
+
+public import SATEnergyActualRootTrace
+@[expose] public section
 
 /-!
 # Root vacancy is invariant under swapping the two signed arm lists

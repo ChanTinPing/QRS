@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPhysicalCalibration
-import TrueFourCycleForwardMixedPartialMass
+module
+
+public import TrueFourCycleForwardPhysicalCalibration
+public import TrueFourCycleForwardMixedPartialMass
+@[expose] public section
 
 /-! Direct calibration on the unsplit original complete pool after
 one fixed pivot and the live discrepant marks have been removed. -/

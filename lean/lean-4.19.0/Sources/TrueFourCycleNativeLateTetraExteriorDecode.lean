@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorAlphabet
+module
+
+public import TrueFourCycleNativeLateTetraExteriorAlphabet
+@[expose] public section
 
 /-! Read the finite auxiliary label against an actual prefix.
 All semantic data used before the uninspected suffix are decoded

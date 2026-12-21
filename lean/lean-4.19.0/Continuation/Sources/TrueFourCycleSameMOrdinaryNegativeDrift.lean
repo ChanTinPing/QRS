@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryCumulativeBudget
+module
+
+public import TrueFourCycleSameMOrdinaryCumulativeBudget
+@[expose] public section
 
 /-! Source-only one exact unsigned debit interface. Only take negative
 part AFTER all signed root/triangle terms for the same host are summed.

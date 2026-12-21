@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWLegalKey
-import CriticalQueryActualLateNativeReferenceForestAtomPGWFailure0795
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWLegalKey
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWFailure0795
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Filter
 open scoped Classical Topology

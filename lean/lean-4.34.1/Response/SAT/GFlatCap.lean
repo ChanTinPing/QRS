@@ -1,4 +1,7 @@
-import Response.SAT.Density
+module
+
+public import Response.SAT.Density
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

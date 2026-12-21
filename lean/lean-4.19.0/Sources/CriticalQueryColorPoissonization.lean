@@ -1,5 +1,8 @@
-import CriticalQueryDependentFields
-import CriticalQueryPoissonWindowHellinger
+module
+
+public import CriticalQueryDependentFields
+public import CriticalQueryPoissonWindowHellinger
+@[expose] public section
 
 /-!
 # Aggregate actual offspring sites into the joint independent Poisson bins

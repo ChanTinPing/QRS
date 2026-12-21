@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRegularTape
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRegularTape
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral

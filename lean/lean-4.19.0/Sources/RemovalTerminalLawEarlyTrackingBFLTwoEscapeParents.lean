@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLTwoEscapeGain
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLTwoEscapeGain
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

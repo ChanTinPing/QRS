@@ -1,4 +1,7 @@
-import Response.ER.Forced
+module
+
+public import Response.ER.Forced
+@[expose] public section
 open Matrix Finset Real Set
 noncomputable section
 namespace Response.ER

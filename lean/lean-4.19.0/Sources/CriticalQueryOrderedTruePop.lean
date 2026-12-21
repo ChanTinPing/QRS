@@ -1,4 +1,7 @@
-import CriticalQueryOrderedLiftSignedDrive
+module
+
+public import CriticalQueryOrderedLiftSignedDrive
+@[expose] public section
 
 /-! A true ordered pop exposes precisely the original fresh child set
 and its original count. The positive-count support is proved from the

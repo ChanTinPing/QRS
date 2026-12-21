@@ -1,4 +1,7 @@
-import ERMacroBlock
+module
+
+public import ERMacroBlock
+@[expose] public section
 
 /-! Rounding the number of macros loses strictly less than one macro of
 sockets. Thus the host has the prescribed asymptotic average degree. -/

@@ -1,5 +1,8 @@
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-! Natural-number lanes for simultaneous dyadic subdivision of every column. -/
 namespace Response.SATSign.SchurBits

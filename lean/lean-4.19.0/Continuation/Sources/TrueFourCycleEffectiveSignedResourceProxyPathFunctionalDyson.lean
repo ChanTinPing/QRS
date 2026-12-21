@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPrefixNativePortDyson
+module
+
+public import TrueFourCycleEffectiveSignedPrefixNativePortDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

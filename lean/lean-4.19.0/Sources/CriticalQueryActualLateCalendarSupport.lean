@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCalendarFromLayers
-import CriticalQueryActualLateCountWidthTail
+module
+
+public import CriticalQueryActualLateCalendarFromLayers
+public import CriticalQueryActualLateCountWidthTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

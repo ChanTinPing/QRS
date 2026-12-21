@@ -1,4 +1,7 @@
-import BookSingleSurvivalMarkedAverage
+module
+
+public import BookSingleSurvivalMarkedAverage
+@[expose] public section
 
 /-! # Uniform leftover depth on every retained witness path -/
 namespace JSP960.BookSingleSurvival.DepthReady

@@ -1,6 +1,9 @@
-import SATEnergyFrameAccess
-import SATEnergyPriceColumnsBary
-import SATEnergyPortTruth
+module
+
+public import SATEnergyFrameAccess
+public import SATEnergyPriceColumnsBary
+public import SATEnergyPortTruth
+@[expose] public section
 
 /-! On positive physical words the count/edge coefficients converge
 on the very same cofinal family that produced the reports. -/

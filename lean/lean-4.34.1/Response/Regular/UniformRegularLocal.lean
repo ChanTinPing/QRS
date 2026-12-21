@@ -1,4 +1,7 @@
-import Response.Regular.ScalePrice
+module
+
+public import Response.Regular.ScalePrice
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

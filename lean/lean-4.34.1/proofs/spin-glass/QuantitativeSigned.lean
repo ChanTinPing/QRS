@@ -1,5 +1,8 @@
-import QuantitativeSignedIBP
-import QuantitativeSignedShift
+module
+
+public import QuantitativeSignedIBP
+public import QuantitativeSignedShift
+@[expose] public section
 
 /-! # Signed moment estimates with the actual negative part
 

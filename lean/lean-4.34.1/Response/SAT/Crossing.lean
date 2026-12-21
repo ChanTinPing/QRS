@@ -1,4 +1,7 @@
-import Response.SAT.Geo
+module
+
+public import Response.SAT.Geo
+@[expose] public section
 open Real Set
 noncomputable section
 namespace Response.SAT.Shape

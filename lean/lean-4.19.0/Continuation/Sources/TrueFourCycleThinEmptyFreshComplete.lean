@@ -1,5 +1,8 @@
-import TrueFourCycleThinEmptyTicketBijection
-import TrueFourCycleThinTicketProduct
+module
+
+public import TrueFourCycleThinEmptyTicketBijection
+public import TrueFourCycleThinTicketProduct
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

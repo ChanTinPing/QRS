@@ -1,6 +1,9 @@
-import ERResidualBoth
-import ERResidualTilt
-import ERReportNominationMix
+module
+
+public import ERResidualBoth
+public import ERResidualTilt
+public import ERReportNominationMix
+@[expose] public section
 
 /-! The two actual conditioning operations used in a nomination are
 visible before the pins. They therefore preserve the conditional

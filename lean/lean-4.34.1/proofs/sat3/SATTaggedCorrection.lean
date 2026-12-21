@@ -1,4 +1,7 @@
-import SATTaggedEnvelop
+module
+
+public import SATTaggedEnvelop
+@[expose] public section
 
 /-! The numerator polynomials of the inner score have disjoint
 roles: P and K need a positive-part curvature bound; a negative

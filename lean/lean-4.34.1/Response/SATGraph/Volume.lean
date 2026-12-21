@@ -1,4 +1,7 @@
-import Response.SATGraph.Completion
+module
+
+public import Response.SATGraph.Completion
+@[expose] public section
 
 /-!
 # Ordinary volume and the price of a marked order

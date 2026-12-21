@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrefixLane
+module
+
+public import TrueFourCycleNativePrefixLane
+@[expose] public section
 
 /-! Fully witnessed stage intervals in a stopped actual open-cone
 prefix. The ordinal endpoint is measured by the exact number of

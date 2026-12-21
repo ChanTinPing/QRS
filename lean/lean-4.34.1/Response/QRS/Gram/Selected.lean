@@ -1,5 +1,8 @@
-import Response.QRS.Gram.Projection
-import Response.Observation.Major
+module
+
+public import Response.QRS.Gram.Projection
+public import Response.Observation.Major
+@[expose] public section
 
 /-!
 # Posterior Gram comparison under selection

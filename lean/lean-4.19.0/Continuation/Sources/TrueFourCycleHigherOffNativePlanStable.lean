@@ -1,4 +1,7 @@
-import TrueFourCycleHigherOffNativeRankCellDebt
+module
+
+public import TrueFourCycleHigherOffNativeRankCellDebt
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOwnedIntegral
-import TrueFourCycleOpenWedgePhysicalOwnerSum
-import TrueFourCycleNativeLateLongExteriorCanonicalHost
+public import TrueFourCycleOpenWedgeOwnedIntegral
+public import TrueFourCycleOpenWedgePhysicalOwnerSum
+public import TrueFourCycleNativeLateLongExteriorCanonicalHost
+@[expose] public section
 
 /-! A valid oriented owner is literally the matching isolated-closure
 configuration on the same tape: seed, trimmed list, root order,

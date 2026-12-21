@@ -1,4 +1,7 @@
-import Response.SATGraph.Forecast
+module
+
+public import Response.SATGraph.Forecast
+@[expose] public section
 
 /-!
 # Integrated response of a single missing role

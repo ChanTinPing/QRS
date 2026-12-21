@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicPGWAtomPlacement
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWAtomPlacement
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

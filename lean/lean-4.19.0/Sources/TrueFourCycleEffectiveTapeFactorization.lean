@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathDeadlines
+module
+
+public import TrueFourCycleEffectivePathDeadlines
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

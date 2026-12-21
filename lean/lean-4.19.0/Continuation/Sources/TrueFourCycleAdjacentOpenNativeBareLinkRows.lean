@@ -1,8 +1,11 @@
+module
+
 -- Source only. Low import seam for the actual direct bare rows.
 -- The proof is identical to the isolated occupied row theorem, but
 -- does not pull the occupied long-cell covariance dependency.
-import TrueFourCycleNativeTerminalEndpoint
-import TrueFourCycleEffectivePhysicalLinkRows
+public import TrueFourCycleNativeTerminalEndpoint
+public import TrueFourCycleEffectivePhysicalLinkRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

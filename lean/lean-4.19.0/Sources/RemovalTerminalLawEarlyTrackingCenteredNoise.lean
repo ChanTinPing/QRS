@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingCenteredExtension
-import RemovalTerminalLawEarlyTrackingCriticalMoments
+module
+
+public import RemovalTerminalLawEarlyTrackingCenteredExtension
+public import RemovalTerminalLawEarlyTrackingCriticalMoments
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

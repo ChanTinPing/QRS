@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCorePoissonByLength
-import CriticalQueryActualLateNativeCyclicPGWPoissonShrink
-import CriticalQueryActualLateNativeCyclicKey
+module
+
+public import CriticalQueryActualLateNativeCorePoissonByLength
+public import CriticalQueryActualLateNativeCyclicPGWPoissonShrink
+public import CriticalQueryActualLateNativeCyclicKey
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Poissonization
 open Finset Predictable Reference FixedSample

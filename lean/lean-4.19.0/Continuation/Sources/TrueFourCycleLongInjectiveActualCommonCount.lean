@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostShortCurvature
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostShortCurvature
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

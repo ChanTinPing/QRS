@@ -1,4 +1,7 @@
-import BookJointSurvivalTrimReset
+module
+
+public import BookJointSurvivalTrimReset
+@[expose] public section
 
 /-! The host charge of the retained physical skeleton is exactly two
 new resources per retained birth, plus the actual seed and selected

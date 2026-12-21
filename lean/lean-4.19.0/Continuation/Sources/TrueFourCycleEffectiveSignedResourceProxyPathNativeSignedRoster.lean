@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualRosterSum
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedOppositeSum
-import TrueFourCycleNativeEffectiveSourceAssembly
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualRosterSum
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedOppositeSum
+public import TrueFourCycleNativeEffectiveSourceAssembly
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

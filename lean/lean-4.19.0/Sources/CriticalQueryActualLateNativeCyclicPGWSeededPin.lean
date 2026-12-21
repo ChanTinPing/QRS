@@ -1,4 +1,7 @@
-import CriticalQuerySeededReferenceCanvasTV
+module
+
+public import CriticalQuerySeededReferenceCanvasTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

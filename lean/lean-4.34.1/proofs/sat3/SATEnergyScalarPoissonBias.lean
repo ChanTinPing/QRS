@@ -1,5 +1,8 @@
-import SATEnergyCompoundFactor
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import SATEnergyCompoundFactor
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+@[expose] public section
 
 /-!
 # Exact size-bias identity for compound Poisson factor laws

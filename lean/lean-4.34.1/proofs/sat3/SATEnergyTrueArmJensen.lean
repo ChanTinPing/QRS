@@ -1,6 +1,9 @@
-import SATEnergyActualFieldJensen
-import SATEnergyDilutionMeansGuard
-import Response.SATModel.Pulse
+module
+
+public import SATEnergyActualFieldJensen
+public import SATEnergyDilutionMeansGuard
+public import Response.SATModel.Pulse
+@[expose] public section
 
 /-!
 # The true selected arm meets the Jensen hypotheses

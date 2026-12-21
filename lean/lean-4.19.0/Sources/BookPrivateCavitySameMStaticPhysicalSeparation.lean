@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPhysicalRatio
-import BookPrivateCavitySameMStaticRootSeparation
+module
+
+public import BookPrivateCavitySameMStaticPhysicalRatio
+public import BookPrivateCavitySameMStaticRootSeparation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly

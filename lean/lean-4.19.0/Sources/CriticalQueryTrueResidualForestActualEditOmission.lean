@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualForestEdgeTotal
-import CriticalQueryTrueResidualForestActualHoleAdaptiveTail
+module
+
+public import CriticalQueryTrueResidualForestActualForestEdgeTotal
+public import CriticalQueryTrueResidualForestActualHoleAdaptiveTail
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

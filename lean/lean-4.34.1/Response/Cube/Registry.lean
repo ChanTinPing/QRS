@@ -1,5 +1,8 @@
-import Response.Cube.GroupScan
-import Response.Cube.Labels
+module
+
+public import Response.Cube.GroupScan
+public import Response.Cube.Labels
+@[expose] public section
 
 noncomputable section
 open Finset

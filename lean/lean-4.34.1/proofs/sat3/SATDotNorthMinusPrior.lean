@@ -1,6 +1,9 @@
-import SATDotRayPrior
-import Mathlib.Algebra.BigOperators.Field
-import Response.SATModel.Pulse
+module
+
+public import SATDotRayPrior
+public import Mathlib.Algebra.BigOperators.Field
+public import Response.SATModel.Pulse
+@[expose] public section
 
 /-! The reported input is the product of two independent copies.
 Its inverse moment is certified using only the same 122 old

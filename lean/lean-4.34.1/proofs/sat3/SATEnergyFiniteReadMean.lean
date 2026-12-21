@@ -1,4 +1,7 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-!
 # The actual finite-label average and its integrability

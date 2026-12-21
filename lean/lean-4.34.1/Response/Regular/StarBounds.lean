@@ -1,5 +1,8 @@
-import Response.Regular.PinCost
-import Response.Regular.CappedCriterion
+module
+
+public import Response.Regular.PinCost
+public import Response.Regular.CappedCriterion
+@[expose] public section
 
 open Real
 noncomputable section

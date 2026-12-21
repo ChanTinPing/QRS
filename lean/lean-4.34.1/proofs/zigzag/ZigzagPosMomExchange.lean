@@ -1,5 +1,8 @@
-import ZigzagPosMomPairRow
-import ZigzagPosMomTrade
+module
+
+public import ZigzagPosMomPairRow
+public import ZigzagPosMomTrade
+@[expose] public section
 
 /-! The high exchange phase. Uniformly over admissible partition
 profiles and arbitrary tests in the unit interval, transfer from

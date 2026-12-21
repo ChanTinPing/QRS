@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryDebitBandSharp
+module
+
+public import TrueFourCycleSameMOrdinaryDebitBandSharp
+@[expose] public section
 
 /-! Pay the exact accepted-prefix sharp-guard shortfall while keeping
 the historical stopped debit and the genuine .15 cut unchanged. -/

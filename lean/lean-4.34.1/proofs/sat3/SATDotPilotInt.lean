@@ -1,5 +1,8 @@
-import Response.SATSign.IntInterpolation
-import Response.SATModel.Certified
+module
+
+public import Response.SATSign.IntInterpolation
+public import Response.SATModel.Certified
+@[expose] public section
 
 /-! Recovering an unweighted l² comparison to the pilot. The integer
 enclosures used below are not assumptions about the nonlinear prior:

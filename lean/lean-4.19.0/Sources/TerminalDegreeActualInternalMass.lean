@@ -1,5 +1,8 @@
-import TerminalDegreeActualInternalRoster
-import TerminalDegreeAllForkMass
+module
+
+public import TerminalDegreeActualInternalRoster
+public import TerminalDegreeAllForkMass
+@[expose] public section
 
 /-! Terminal-degree first-extra debt at a genuine single-edge scout.
 Positivity of the initial neighbor and its numeric population are

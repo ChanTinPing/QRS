@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Algebra.Polynomial.Inductions
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.Algebra.Polynomial.Inductions
+@[expose] public section
 
 namespace Response.QRS
 open Polynomial

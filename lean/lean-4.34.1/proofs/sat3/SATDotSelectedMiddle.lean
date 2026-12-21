@@ -1,6 +1,9 @@
-import SATDotSelectedCases
-import SATDotRayFinal
-import SATTaggedSign
+module
+
+public import SATDotSelectedCases
+public import SATDotRayFinal
+public import SATTaggedSign
+@[expose] public section
 
 /-! The true selected prior, both physical high/weak-pressure signs,
 and the full middle certificate. Only the independent small-moment

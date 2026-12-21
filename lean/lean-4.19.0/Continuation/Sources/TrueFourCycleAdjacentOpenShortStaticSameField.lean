@@ -1,7 +1,10 @@
+module
+
 -- Source only. Static fixed-start open positive bills on the actual common field.
-import TrueFourCycleAdjacentOpenShortPositiveWordBill
-import TrueFourCycleAdjacentOpenShortStaticPhysical
-import TrueFourCycleEffectiveSignedResourceProxyPathRetainedNearUnit
+public import TrueFourCycleAdjacentOpenShortPositiveWordBill
+public import TrueFourCycleAdjacentOpenShortStaticPhysical
+public import TrueFourCycleEffectiveSignedResourceProxyPathRetainedNearUnit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import Response.Cube.Process
-import Mathlib.Tactic.Linarith
+module
+
+public import Response.Cube.Process
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 namespace Response.Cube
 open Finset

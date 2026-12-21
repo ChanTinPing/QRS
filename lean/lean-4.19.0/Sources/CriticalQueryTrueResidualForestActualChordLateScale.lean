@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualBothShapeGeometry
+module
+
+public import CriticalQueryTrueResidualForestActualBothShapeGeometry
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section
 

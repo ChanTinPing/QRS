@@ -1,5 +1,8 @@
-import Response.SATGraph.Census
-import Response.SATGraph.Uniform
+module
+
+public import Response.SATGraph.Census
+public import Response.SATGraph.Uniform
+@[expose] public section
 
 /-!
 # Forgetting the order and orientation of the pairs

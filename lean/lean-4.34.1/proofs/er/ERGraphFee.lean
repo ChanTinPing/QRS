@@ -1,4 +1,7 @@
-import ERGraphSize
+module
+
+public import ERGraphSize
+@[expose] public section
 
 /-! The guard cost tends to zero per row and per pin depth. -/
 noncomputable section

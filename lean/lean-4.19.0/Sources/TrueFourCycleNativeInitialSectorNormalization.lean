@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialFixedChart
-import TrueFourCycleNativeInitialLabelCount
-import TrueFourCycleNativeDoubleFactorial
+module
+
+public import TrueFourCycleNativeInitialFixedChart
+public import TrueFourCycleNativeInitialLabelCount
+public import TrueFourCycleNativeDoubleFactorial
+@[expose] public section
 
 /-! The unpriced portfolio loses at most the named pivot/seam
 and one private pivot. The polynomial label cost pays one extra

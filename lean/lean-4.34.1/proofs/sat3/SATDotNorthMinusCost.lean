@@ -1,5 +1,8 @@
-import SATDotNorthMinusPack
-import SATDotRayPrior
+module
+
+public import SATDotNorthMinusPack
+public import SATDotRayPrior
+@[expose] public section
 
 /-! The only true-prior numbers here are the rayUpper values already
 used to prove the 2496-coordinate channel enclosure. -/

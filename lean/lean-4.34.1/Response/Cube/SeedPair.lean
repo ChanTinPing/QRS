@@ -1,4 +1,7 @@
-import Response.Cube.AtRoots
+module
+
+public import Response.Cube.AtRoots
+@[expose] public section
 
 noncomputable section
 open Finset

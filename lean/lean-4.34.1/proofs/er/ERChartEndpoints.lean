@@ -1,8 +1,11 @@
-import ERChartLow
-import ERChartHigh
-import ERChartAnchor
-import ERChartEdgeAnchor
-import Response.ER.Monotone
+module
+
+public import ERChartLow
+public import ERChartHigh
+public import ERChartAnchor
+public import ERChartEdgeAnchor
+public import Response.ER.Monotone
+@[expose] public section
 
 /-! The low endpoint gives zero and the high endpoint gives exactly
 minus the scalar potential. Both estimates are for the actual

@@ -1,4 +1,7 @@
-import CriticalQueryAncestorHull
+module
+
+public import CriticalQueryAncestorHull
+@[expose] public section
 
 /-! Before the next special ancestral vertex, a nonbranching arm is
 deterministic in the child direction. Two reduced segments with

@@ -1,7 +1,10 @@
-import TrueFourCycleActualMixedCappedGeometry
-import TrueFourCycleActualStoppedMixedRawCertificate
-import TrueFourCycleStoppedMixedSupportCap
-import TrueFourCycleStampedWord
+module
+
+public import TrueFourCycleActualMixedCappedGeometry
+public import TrueFourCycleActualStoppedMixedRawCertificate
+public import TrueFourCycleStoppedMixedSupportCap
+public import TrueFourCycleStampedWord
+@[expose] public section
 
 /-! Genuine first-crossing overflow carries a finite priced capped
 certificate on its original mixed raw arrays. This is the analogue

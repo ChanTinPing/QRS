@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVisibleSplice
+module
+
+public import CriticalQueryReferenceVisibleSplice
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO

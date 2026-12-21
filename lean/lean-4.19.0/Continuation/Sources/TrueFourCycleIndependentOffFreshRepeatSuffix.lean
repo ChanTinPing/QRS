@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshNativeAnchorArm
-import TrueFourCycleIndependentOffFreshSoleRepeat
-import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+module
+
+public import TrueFourCycleIndependentOffFreshNativeAnchorArm
+public import TrueFourCycleIndependentOffFreshSoleRepeat
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

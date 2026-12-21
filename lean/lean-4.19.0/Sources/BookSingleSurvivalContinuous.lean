@@ -1,6 +1,9 @@
-import BookSingleSurvivalCoupling
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Data.Fintype.Perm
+module
+
+public import BookSingleSurvivalCoupling
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 /-!
 # Continuous-correct law of the adaptive no-repeat synchronization

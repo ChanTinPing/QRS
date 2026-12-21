@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMatrixTrace
+module
+
+public import BookPrivateCavitySameMStaticMatrixTrace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

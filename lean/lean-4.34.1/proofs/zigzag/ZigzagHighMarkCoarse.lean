@@ -1,5 +1,8 @@
-import ZigzagHighPairMarkAsymptotic
-import ZigzagSparseRate
+module
+
+public import ZigzagHighPairMarkAsymptotic
+public import ZigzagSparseRate
+@[expose] public section
 
 /-! The large-coincidence bound from the actual mark integral,
 before summation against the top-extraction tail. -/

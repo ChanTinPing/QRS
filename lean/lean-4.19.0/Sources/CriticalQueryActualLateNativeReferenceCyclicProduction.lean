@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceSubcritical
-import CriticalQueryActualLateNativeReferenceCyclicDebt
+module
+
+public import CriticalQueryActualLateNativeReferenceSubcritical
+public import CriticalQueryActualLateNativeReferenceCyclicDebt
+@[expose] public section
 
 /-! There is no separate static forest-density gate: after conditioning
 on the literal cyclic key, the reference debt is superpolynomial from

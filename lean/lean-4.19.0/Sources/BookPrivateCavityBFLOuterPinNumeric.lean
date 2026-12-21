@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLOuterScale
-import BookPrivateCavityBFLTriangleActual
+module
+
+public import BookPrivateCavityBFLOuterScale
+public import BookPrivateCavityBFLTriangleActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import BookJointSurvivalEarlierBlock
-import BookJointSurvivalReset
+module
+
+public import BookJointSurvivalEarlierBlock
+public import BookJointSurvivalReset
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival.InvocationProgram

@@ -1,4 +1,7 @@
-import BookJointSurvivalBirthTimeOrder
+module
+
+public import BookJointSurvivalBirthTimeOrder
+@[expose] public section
 
 /-! Convert the strictly ordered physical chain resources into distinct
 clock types. The only potential duplicated clock is the turn at which

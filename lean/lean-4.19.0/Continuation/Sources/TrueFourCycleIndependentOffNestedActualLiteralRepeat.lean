@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNestedActualInjectiveObstruction
+module
+
+public import TrueFourCycleIndependentOffNestedActualInjectiveObstruction
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

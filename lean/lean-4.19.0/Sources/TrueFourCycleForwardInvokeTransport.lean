@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPivotGate
-import BookJointSurvivalReset
+module
+
+public import TrueFourCycleForwardPivotGate
+public import BookJointSurvivalReset
+@[expose] public section
 
 /-! Physical invocation ledger transport across a catalogue reset.
 Unlike comparing eager read bags, this keeps the *ordered* fresh-label

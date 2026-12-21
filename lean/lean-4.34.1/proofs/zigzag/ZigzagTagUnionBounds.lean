@@ -1,5 +1,8 @@
-import ZigzagConditionalTagBound
-import ZigzagTagBonferroni
+module
+
+public import ZigzagConditionalTagBound
+public import ZigzagTagBonferroni
+@[expose] public section
 
 /-! Conditional Bonferroni bounds and product domination in the private-tag cube. -/
 open Finset

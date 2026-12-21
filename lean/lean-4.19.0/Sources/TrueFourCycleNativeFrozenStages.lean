@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCorePinSlice
-import TrueFourCycleStoppedMixedNativeAssay
+module
+
+public import TrueFourCycleNativeCorePinSlice
+public import TrueFourCycleStoppedMixedNativeAssay
+@[expose] public section
 
 /-! A stopped owned-clock program on the physical bank is the genuine
 accepted-history scanner with an explicit per-job function of the

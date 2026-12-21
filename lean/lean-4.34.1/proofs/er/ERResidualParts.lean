@@ -1,6 +1,9 @@
-import ERResidualAgreement
-import ERReportWholeOldFreshSplit
-import ERReportActualD2
+module
+
+public import ERResidualAgreement
+public import ERReportWholeOldFreshSplit
+public import ERReportActualD2
+@[expose] public section
 
 /-! The fresh port word on the deleted star recovers the original letters at every physical address. -/
 noncomputable section

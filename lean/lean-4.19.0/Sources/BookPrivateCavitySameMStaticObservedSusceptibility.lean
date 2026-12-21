@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedCertificate
-import BookPrivateCavitySameMStaticRowMaskAverage
+module
+
+public import BookPrivateCavitySameMStaticObservedCertificate
+public import BookPrivateCavitySameMStaticRowMaskAverage
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

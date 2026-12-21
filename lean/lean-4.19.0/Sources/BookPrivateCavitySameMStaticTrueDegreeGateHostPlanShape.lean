@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPlanRelabel
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPaidTemplateMean
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPlanRelabel
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPaidTemplateMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWRecognize
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWRecognize
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable SimpleGraph
 open scoped Classical

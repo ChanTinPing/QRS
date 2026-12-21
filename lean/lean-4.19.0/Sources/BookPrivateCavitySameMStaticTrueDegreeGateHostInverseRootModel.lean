@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualLimitBound
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualLimitBound
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real
 noncomputable section

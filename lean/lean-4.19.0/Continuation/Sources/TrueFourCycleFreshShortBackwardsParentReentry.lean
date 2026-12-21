@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortBackwardsActualPayment
-import TrueFourCycleIndependentOffFreshReducedPhysicalRead
+module
+
+public import TrueFourCycleFreshShortBackwardsActualPayment
+public import TrueFourCycleIndependentOffFreshReducedPhysicalRead
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

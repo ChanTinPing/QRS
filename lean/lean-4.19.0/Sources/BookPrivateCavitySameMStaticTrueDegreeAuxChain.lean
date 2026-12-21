@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxThree
-import BookPrivateCavitySameMStaticPositiveT4SeedLower
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxThree
+public import BookPrivateCavitySameMStaticPositiveT4SeedLower
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.CodegreeMomentAssembly
 open scoped BigOperators Classical

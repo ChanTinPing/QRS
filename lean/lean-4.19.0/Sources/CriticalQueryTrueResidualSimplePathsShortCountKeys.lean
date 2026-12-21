@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsShortPhysicalChart
+module
+
+public import CriticalQueryTrueResidualSimplePathsShortPhysicalChart
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open scoped Classical

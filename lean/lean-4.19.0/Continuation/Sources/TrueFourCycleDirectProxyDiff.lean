@@ -1,5 +1,8 @@
-import TrueFourCycleDirectActualGateIntegral
-import TrueFourCycleDirectRimGeometry
+module
+
+public import TrueFourCycleDirectActualGateIntegral
+public import TrueFourCycleDirectRimGeometry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

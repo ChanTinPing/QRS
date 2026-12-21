@@ -1,5 +1,8 @@
-import BookJointSurvivalZeroAssembly
-import BookSingleSurvivalPriorCompetition
+module
+
+public import BookJointSurvivalZeroAssembly
+public import BookSingleSurvivalPriorCompetition
+@[expose] public section
 
 /-! Every reached physical invocation has a fixed-list preceding check,
 at its *selected* clock. The check is compiled using only its ancestry

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedNamedPayPair
+module
+
+public import TrueFourCycleNativeRoutedNamedPayPair
+@[expose] public section
 
 /-! Recover the physical pair of each paid named ordinal from
 its true routed caller. Choosing one direction per used gate

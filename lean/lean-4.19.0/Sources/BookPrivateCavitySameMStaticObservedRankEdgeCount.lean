@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedNativeEndpoint
+
+public import BookPrivateCavitySameMStaticObservedNativeEndpoint
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.RemovalProcess
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.CodegreeMomentAssembly

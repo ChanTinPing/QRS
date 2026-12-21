@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixActualBaseStable
-import TerminalEdgeMassNativePrefixWeightedMeanBudget
+module
+
+public import TerminalEdgeMassNativePrefixActualBaseStable
+public import TerminalEdgeMassNativePrefixWeightedMeanBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

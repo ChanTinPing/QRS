@@ -1,4 +1,7 @@
-import Response.SATModel.Walk
+module
+
+public import Response.SATModel.Walk
+@[expose] public section
 
 /-!
 The clock-summed cost of killing both extensions.

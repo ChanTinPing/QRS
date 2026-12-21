@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighTaylor
+module
+
+public import Response.SATSign.FaceHighTaylor
+@[expose] public section
 
 /-! Scale the Taylor polynomial before checking any of the 73 price
 windows. The integer inputs may use twice the fixed grid denominator

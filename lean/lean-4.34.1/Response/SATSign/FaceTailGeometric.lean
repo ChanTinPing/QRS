@@ -1,4 +1,7 @@
-import Response.SATSign.FaceTailIntegral
+module
+
+public import Response.SATSign.FaceTailIntegral
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

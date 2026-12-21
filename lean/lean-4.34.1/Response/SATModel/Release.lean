@@ -1,6 +1,9 @@
-import Response.SATModel.Boundary
-import Response.SATGraph.FactoryDiagonal
-import Response.SAT.Faces
+module
+
+public import Response.SATModel.Boundary
+public import Response.SATGraph.FactoryDiagonal
+public import Response.SAT.Faces
+@[expose] public section
 
 /-!
 # The two outstanding lower-side interfaces, with separate error terms

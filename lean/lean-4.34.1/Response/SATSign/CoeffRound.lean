@@ -1,7 +1,10 @@
-import Response.SATSign.BetaCoefficients
-import Response.SATSign.Interval
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SATSign.BetaCoefficients
+public import Response.SATSign.Interval
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Response.SATSign
 open Complex

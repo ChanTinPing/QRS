@@ -1,4 +1,7 @@
-import SATDotMomentGridLedger
+module
+
+public import SATDotMomentGridLedger
+@[expose] public section
 
 /-! The numerical checker computes a natural dot product on a list.
 This connector reads it as the same finite real probe sum. -/

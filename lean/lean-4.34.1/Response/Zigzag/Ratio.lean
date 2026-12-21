@@ -1,4 +1,7 @@
-import Response.Zigzag.Scale
+module
+
+public import Response.Zigzag.Scale
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

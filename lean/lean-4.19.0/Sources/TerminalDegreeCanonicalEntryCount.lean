@@ -1,5 +1,8 @@
-import TerminalDegreePhysicalCapProgram
-import TerminalDegreeVisitCap
+module
+
+public import TerminalDegreePhysicalCapProgram
+public import TerminalDegreeVisitCap
+@[expose] public section
 
 /-! Exact correspondence between the implemented checkpoint counter
 and the geometric entered-path roster. The budget truncates only

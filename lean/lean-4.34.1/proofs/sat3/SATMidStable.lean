@@ -1,5 +1,8 @@
-import SATMidOrbit
-import SATMidMix
+module
+
+public import SATMidOrbit
+public import SATMidMix
+@[expose] public section
 
 /-! Bounded test functions imply diagonal and off-diagonal quadratic
 estimates by iteration of the symmetric conjugated operator. -/

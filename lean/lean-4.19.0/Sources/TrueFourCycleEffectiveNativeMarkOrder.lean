@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveNativeProbeConstraint
+module
+
+public import TrueFourCycleEffectiveNativeProbeConstraint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

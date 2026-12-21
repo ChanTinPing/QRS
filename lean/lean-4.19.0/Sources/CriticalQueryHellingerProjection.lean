@@ -1,4 +1,7 @@
-import CriticalQueryPredictableHellinger
+module
+
+public import CriticalQueryPredictableHellinger
+@[expose] public section
 
 /-!
 # Hellinger data processing for terminal query projections

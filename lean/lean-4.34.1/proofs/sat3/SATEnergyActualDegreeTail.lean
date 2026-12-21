@@ -1,5 +1,8 @@
-import SATEnergyPoissonCampbellNonnegative
-import SATEnergyWholeStar
+module
+
+public import SATEnergyPoissonCampbellNonnegative
+public import SATEnergyWholeStar
+@[expose] public section
 
 /-! Discharge the quadratic degree-tail condition for the actual two
 signed Poisson arms. Selection of warning marks keeps the bare degree

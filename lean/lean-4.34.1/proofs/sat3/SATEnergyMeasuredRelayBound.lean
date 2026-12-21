@@ -1,5 +1,8 @@
-import SATEnergyMeasuredRelayState
-import SATEnergyRelayMean
+module
+
+public import SATEnergyMeasuredRelayState
+public import SATEnergyRelayMean
+@[expose] public section
 
 /-!
 # The measured physical North relay contracts at 0.97

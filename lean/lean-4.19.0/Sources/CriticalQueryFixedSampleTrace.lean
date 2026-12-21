@@ -1,4 +1,7 @@
-import CriticalQueryFixedSample
+module
+
+public import CriticalQueryFixedSample
+@[expose] public section
 
 /-!
 # The actual adaptive fixed-size query law

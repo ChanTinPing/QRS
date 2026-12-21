@@ -1,4 +1,7 @@
-import ZigzagTransAssign
+module
+
+public import ZigzagTransAssign
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

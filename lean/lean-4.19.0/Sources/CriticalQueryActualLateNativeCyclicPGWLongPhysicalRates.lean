@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWLongIntensity
-import CriticalQueryTrueResidualForestNativeWeightedCycle
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWLongIntensity
+public import CriticalQueryTrueResidualForestNativeWeightedCycle
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

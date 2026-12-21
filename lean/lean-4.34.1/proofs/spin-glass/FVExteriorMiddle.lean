@@ -1,4 +1,7 @@
-import FVExteriorSigned
+module
+
+public import FVExteriorSigned
+@[expose] public section
 
 /-!
 # Selecting a deterministic site before translating the disorder

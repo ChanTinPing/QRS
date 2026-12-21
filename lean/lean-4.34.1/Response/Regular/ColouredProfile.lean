@@ -1,6 +1,9 @@
-import Response.Regular.ColouredPins
-import Response.Regular.ProfileFloor
-import Response.Regular.ResidualClass
+module
+
+public import Response.Regular.ColouredPins
+public import Response.Regular.ProfileFloor
+public import Response.Regular.ResidualClass
+@[expose] public section
 
 open Finset Equiv Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

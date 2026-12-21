@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateFailedEffectiveChart
-import TrueFourCycleNativePositionalCapture
-import TrueFourCycleNativeCleanSignedReadout
+module
+
+public import TrueFourCycleNativeLateFailedEffectiveChart
+public import TrueFourCycleNativePositionalCapture
+public import TrueFourCycleNativeCleanSignedReadout
+@[expose] public section
 
 /-! Positive old assays transfer using their own actual read set,
 not a raw-depth assertion about the hypothetical future of the

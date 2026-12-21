@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4ExactCancellation
+module
+
+public import BookPrivateCavitySameMC4ExactCancellation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

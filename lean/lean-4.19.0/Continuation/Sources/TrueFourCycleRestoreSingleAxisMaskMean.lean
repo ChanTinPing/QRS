@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreActualCellChoose
-import TrueFourCycleRestoreAxisAssembly
+module
+
+public import TrueFourCycleRestoreActualCellChoose
+public import TrueFourCycleRestoreAxisAssembly
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory

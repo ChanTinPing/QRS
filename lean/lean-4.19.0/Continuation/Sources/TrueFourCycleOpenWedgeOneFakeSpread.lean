@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import BookJointSurvivalPaddedPrefixSpread
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! The fixed dummy lives only in support geometry. In marked and
 overflow series its cost is precisely one reciprocal prefix density,

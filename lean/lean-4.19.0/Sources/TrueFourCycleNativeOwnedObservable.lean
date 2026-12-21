@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedObservableStop
+module
+
+public import TrueFourCycleAnnotatedObservableStop
+@[expose] public section
 
 /-! Measurability of the concrete marked-history kernel. The old
 physical record and the proposed but unread address are recovered

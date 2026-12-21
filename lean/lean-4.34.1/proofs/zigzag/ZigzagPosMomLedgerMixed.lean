@@ -1,4 +1,7 @@
-import ZigzagPosMomLedgerValid
+module
+
+public import ZigzagPosMomLedgerValid
+@[expose] public section
 
 /-! The cross term of the two edge fields on the shared residual
 vertex set. The missing forced edges incur only a local correction. -/

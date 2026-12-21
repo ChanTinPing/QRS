@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkWholePriceNormalize
-import TrueFourCycleIndependentOffNativeTrueLongRootForkDepthTail
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkWholePriceNormalize
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkDepthTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Real

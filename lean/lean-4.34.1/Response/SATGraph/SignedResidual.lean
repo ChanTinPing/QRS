@@ -1,4 +1,7 @@
-import Response.SATGraph.TwinDial
+module
+
+public import Response.SATGraph.TwinDial
+@[expose] public section
 
 /-!
 # Empirical report laws obey the response equation in mean square

@@ -1,5 +1,8 @@
-import TrueFourCycleBirthAttachments
-import TrueFourCyclePreplantedCleanNoReturn
+module
+
+public import TrueFourCycleBirthAttachments
+public import TrueFourCyclePreplantedCleanNoReturn
+@[expose] public section
 
 /-! Literal lane geometry for the clean preplanted transcript.
 Every actually entered off-core triangle and both of its new

@@ -1,6 +1,9 @@
-import ZigzagProfileTrials
-import ZigzagRepairNextRare
-import ZigzagRepairNextLowSetup
+module
+
+public import ZigzagProfileTrials
+public import ZigzagRepairNextRare
+public import ZigzagRepairNextLowSetup
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

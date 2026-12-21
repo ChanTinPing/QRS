@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNonedges
-import CriticalQueryReferenceERTriangleGeometry
+module
+
+public import CriticalQueryTrueResidualForestNonedges
+public import CriticalQueryReferenceERTriangleGeometry
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

@@ -1,4 +1,7 @@
-import SATReverseClausePairCost
+module
+
+public import SATReverseClausePairCost
+@[expose] public section
 
 /-! One marked clause and two incoming variable warnings, keeping
 the same actual pair and all of its original public data. -/

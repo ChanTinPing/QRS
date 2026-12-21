@@ -1,4 +1,7 @@
-import Response.Regular.SlotCovariance
+module
+
+public import Response.Regular.SlotCovariance
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

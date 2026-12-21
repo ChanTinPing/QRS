@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeLongCoreRead
-import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
-import CriticalQueryActualLateNativeHoleUniformInjection
+module
+
+public import CriticalQueryActualLateNativeLongCoreRead
+public import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
+public import CriticalQueryActualLateNativeHoleUniformInjection
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph

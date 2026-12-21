@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMaskedHazard
-import CriticalQueryActualLateBernoulliMarker
+module
+
+public import CriticalQueryActualLateMaskedHazard
+public import CriticalQueryActualLateBernoulliMarker
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

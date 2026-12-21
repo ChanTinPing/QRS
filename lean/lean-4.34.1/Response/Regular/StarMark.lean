@@ -1,4 +1,7 @@
-import Response.Regular.StarRule
+module
+
+public import Response.Regular.StarRule
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

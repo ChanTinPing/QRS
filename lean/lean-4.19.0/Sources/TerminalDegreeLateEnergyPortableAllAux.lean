@@ -1,8 +1,11 @@
-import TerminalDegreeLateEnergyPortablePinGuard
-import TerminalDegreeLateEnergyPortableSideGuard
-import TerminalDegreeLateEnergyPortableQGuard
-import TerminalDegreeLateEnergyPortableOuterActual
-import TerminalDegreeLateEnergyPortablePreciseDegree
+module
+
+public import TerminalDegreeLateEnergyPortablePinGuard
+public import TerminalDegreeLateEnergyPortableSideGuard
+public import TerminalDegreeLateEnergyPortableQGuard
+public import TerminalDegreeLateEnergyPortableOuterActual
+public import TerminalDegreeLateEnergyPortablePreciseDegree
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open JSP960.BookPrivateCavity.SameM JSP960.BookSingleSurvival.IntegerCut
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess

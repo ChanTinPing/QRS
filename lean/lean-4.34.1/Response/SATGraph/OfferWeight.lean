@@ -1,4 +1,7 @@
-import Response.SATGraph.ConditionalOffer
+module
+
+public import Response.SATGraph.ConditionalOffer
+@[expose] public section
 
 /-!
 # A common multiplier observed through an attachment

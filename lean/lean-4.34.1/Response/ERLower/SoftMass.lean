@@ -1,4 +1,7 @@
-import Response.ERLower.TreeAbsence
+module
+
+public import Response.ERLower.TreeAbsence
+@[expose] public section
 
 /-! Quantitative soft-vertex readout, without a typical-degree truncation.
 Use factorial moments of the *actual missing set* and do the Poisson

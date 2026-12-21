@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralPair
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralPair
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory JSP960.BookPrivateCavity

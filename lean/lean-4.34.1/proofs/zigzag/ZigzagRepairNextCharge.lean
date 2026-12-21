@@ -1,4 +1,7 @@
-import ZigzagRepairNextClipped
+module
+
+public import ZigzagRepairNextClipped
+@[expose] public section
 
 /-! A uniform large-intersection test in VI. The group weight is
 zero above the middle range and charges one factor per point in

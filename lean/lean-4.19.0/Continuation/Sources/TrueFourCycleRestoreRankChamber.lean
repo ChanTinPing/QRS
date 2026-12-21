@@ -1,8 +1,11 @@
-import TrueFourCycleRestoreRankClock
-import TrueFourCycleRestoreNamedTape
-import BookJointSurvivalOrderLaw
-import BookPrivateCavityStrictTape
-import BookPrivateCavityUnitSupport
+module
+
+public import TrueFourCycleRestoreRankClock
+public import TrueFourCycleRestoreNamedTape
+public import BookJointSurvivalOrderLaw
+public import BookPrivateCavityStrictTape
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter MeasureTheory Set

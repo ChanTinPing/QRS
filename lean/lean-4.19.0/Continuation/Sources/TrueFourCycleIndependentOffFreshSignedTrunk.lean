@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpBound
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpBound
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set

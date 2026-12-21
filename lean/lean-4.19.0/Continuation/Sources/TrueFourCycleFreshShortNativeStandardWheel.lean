@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortNativeStoppedRoster
+module
+
+public import TrueFourCycleFreshShortNativeStoppedRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalDegreeAdaptive

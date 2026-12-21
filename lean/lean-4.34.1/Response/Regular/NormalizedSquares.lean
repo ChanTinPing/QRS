@@ -1,4 +1,7 @@
-import Response.Regular.NormalizedGroupSq
+module
+
+public import Response.Regular.NormalizedGroupSq
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

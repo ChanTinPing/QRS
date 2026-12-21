@@ -1,5 +1,8 @@
-import TrueFourCycleLipschitz
-import TrueFourCyclePrefixSignedGradient
+module
+
+public import TrueFourCycleLipschitz
+public import TrueFourCyclePrefixSignedGradient
+@[expose] public section
 
 /-! Source-only deterministic one- and two-edit C4 expansion, keeping
 the distinct-vertex filter throughout. The existing repeated-diagonal

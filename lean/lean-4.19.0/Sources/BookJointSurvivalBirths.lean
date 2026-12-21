@@ -1,4 +1,7 @@
-import BookJointSurvivalAssembly
+module
+
+public import BookJointSurvivalAssembly
+@[expose] public section
 
 /-! Labeled embeddings pay the stopped spread exactly once for each
 distinct resource: r prescribed roots, j extras, and two per ordinary

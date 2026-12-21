@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalEarlyLaw
-import CriticalQueryActualCohortTape
+module
+
+public import CriticalQueryCanonicalEarlyLaw
+public import CriticalQueryActualCohortTape
+@[expose] public section
 
 /-!
 # The actual canonical observations determine the chronological cohort tape

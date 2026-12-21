@@ -1,4 +1,7 @@
-import Response.Observation.Walk
+module
+
+public import Response.Observation.Walk
+@[expose] public section
 open Finset Response.ER Real
 noncomputable section
 namespace Response.Observation

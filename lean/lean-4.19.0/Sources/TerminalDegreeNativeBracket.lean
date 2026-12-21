@@ -1,5 +1,8 @@
-import TerminalDegreeNativeRates
-import TerminalDegreePointwiseBookBracket
+module
+
+public import TerminalDegreeNativeRates
+public import TerminalDegreePointwiseBookBracket
+@[expose] public section
 
 /-! The logged numerical scout and the uncensored physical query use
 the same real clocks, even off the no-ties event. The certificate

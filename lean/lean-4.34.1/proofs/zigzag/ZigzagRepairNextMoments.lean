@@ -1,5 +1,8 @@
-import ZigzagRepairNextBudget
-import ZigzagRepairNextConditional
+module
+
+public import ZigzagRepairNextBudget
+public import ZigzagRepairNextConditional
+@[expose] public section
 
 /-! First and second moments can be supplied separately, on each
 residue for the first and jointly on ordered pairs for the second. -/

@@ -1,4 +1,7 @@
-import Response.Regular.SelfCycle
+module
+
+public import Response.Regular.SelfCycle
+@[expose] public section
 
 open Finset
 open scoped Classical

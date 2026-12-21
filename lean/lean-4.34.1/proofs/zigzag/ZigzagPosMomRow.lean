@@ -1,4 +1,7 @@
-import ZigzagPosMomScale
+module
+
+public import ZigzagPosMomScale
+@[expose] public section
 
 /-! The exponential series for the small cells pays at most one
 local score. This estimate holds for an arbitrary first placement. -/

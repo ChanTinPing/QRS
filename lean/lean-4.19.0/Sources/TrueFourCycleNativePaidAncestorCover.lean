@@ -1,6 +1,9 @@
-import TrueFourCycleNativeReadScopeMarginal
-import TrueFourCycleNativeActualSeedExpansion
-import BookJointSurvivalDistinctChainClocks
+module
+
+public import TrueFourCycleNativeReadScopeMarginal
+public import TrueFourCycleNativeActualSeedExpansion
+public import BookJointSurvivalDistinctChainClocks
+@[expose] public section
 
 /-! Mark the physical resource at the end of an old private word.
 All older paid words along that route then have both physical

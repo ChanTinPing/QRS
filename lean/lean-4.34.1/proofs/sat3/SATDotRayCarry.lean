@@ -1,5 +1,8 @@
-import SATDotRayPackBase
-import NorthBatch
+module
+
+public import SATDotRayPackBase
+public import NorthBatch
+@[expose] public section
 
 /-! Packed differences. Only low digits are compared. Controls on all
 lower digits prevent a carry or a borrow contaminating a readout. -/

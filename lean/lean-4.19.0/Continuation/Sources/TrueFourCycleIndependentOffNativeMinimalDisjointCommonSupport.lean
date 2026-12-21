@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointAtlasAges
-import TrueFourCycleIndependentOffNativeSharedUnequalActualPrefixAnchor
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointAtlasAges
+public import TrueFourCycleIndependentOffNativeSharedUnequalActualPrefixAnchor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import ZigzagTagHazard
-import ZigzagOrderedHazards
+module
+
+public import ZigzagTagHazard
+public import ZigzagOrderedHazards
+@[expose] public section
 
 /-! Weighted hazard expansion. Keeping the forced probabilities
 multiplied by the current marginal permits zero private tag weights. -/

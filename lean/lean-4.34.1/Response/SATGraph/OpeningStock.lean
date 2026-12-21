@@ -1,5 +1,8 @@
-import Response.SATGraph.MarkedStock
-import Response.SATGraph.Stage
+module
+
+public import Response.SATGraph.MarkedStock
+public import Response.SATGraph.Stage
+@[expose] public section
 
 /-!
 # A marked port in a two-sided word

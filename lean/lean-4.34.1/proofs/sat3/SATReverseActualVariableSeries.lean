@@ -1,4 +1,7 @@
-import SATReverseActualSingleDisclosure
+module
+
+public import SATReverseActualSingleDisclosure
+@[expose] public section
 
 /-! Arbitrarily many distances, *both* values of the old bit, and arbitrary
 hidden depth per address level. This price never pays expected population. -/

@@ -1,4 +1,7 @@
-import BookJointSurvivalBipartitePlane
+module
+
+public import BookJointSurvivalBipartitePlane
+@[expose] public section
 
 /-! A reversible retained shape uses one birth-label stream and one
 external-root dictionary stream. The role stream is binary. These three

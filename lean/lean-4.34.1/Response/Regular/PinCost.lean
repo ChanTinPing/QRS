@@ -1,5 +1,8 @@
-import Response.Regular.PinScaleBound
-import Response.Regular.TestedEndpoints
+module
+
+public import Response.Regular.PinScaleBound
+public import Response.Regular.TestedEndpoints
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRepeatTapeEncode
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRepeatTapeEncode
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCyclicScore
-import CriticalQueryTrueResidualForestActualCanonicalRelabelLaw
+module
+
+public import CriticalQueryTrueResidualForestActualCyclicScore
+public import CriticalQueryTrueResidualForestActualCanonicalRelabelLaw
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph
 open scoped Classical

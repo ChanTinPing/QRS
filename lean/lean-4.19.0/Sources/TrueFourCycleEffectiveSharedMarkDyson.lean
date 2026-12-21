@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSharedMarkAnchor
-import TrueFourCycleEffectiveDysonJointClock
-import TrueFourCycleEffectiveDuhamelOrdinaryStep
+module
+
+public import TrueFourCycleEffectiveSharedMarkAnchor
+public import TrueFourCycleEffectiveDysonJointClock
+public import TrueFourCycleEffectiveDuhamelOrdinaryStep
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set intervalIntegral

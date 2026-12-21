@@ -1,6 +1,9 @@
-import Response.Regular.DotRegularLowKL
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Response.Regular.DotRegularLowKL
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 noncomputable section
 open Real Finset Filter

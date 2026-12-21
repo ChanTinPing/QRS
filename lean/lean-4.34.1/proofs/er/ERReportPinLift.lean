@@ -1,5 +1,8 @@
-import ERReportPinnedPhysical
-import ERReportRestoredVisible
+module
+
+public import ERReportPinnedPhysical
+public import ERReportRestoredVisible
+@[expose] public section
 
 /-! Retaining original physical addresses is a lossless recoding of the
 old-stage transcript. Receivers see the same depth and replies, not

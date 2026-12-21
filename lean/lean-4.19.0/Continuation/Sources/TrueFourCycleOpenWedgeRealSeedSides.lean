@@ -1,8 +1,11 @@
--- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeIndexedReplay
-import BookJointSurvivalZeroExtra
+module
 
-import BookSingleSurvivalAllPairPool
+-- UNVERIFIED recovery draft: awaiting sole-compiler replay.
+public import TrueFourCycleOpenWedgeIndexedReplay
+public import BookJointSurvivalZeroExtra
+
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! A nonempty ordinary arm certifies its seed spoke using the
 actual first birth, not an imagined eligible augmenting triangle. -/

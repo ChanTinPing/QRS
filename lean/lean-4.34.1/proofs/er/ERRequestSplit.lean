@@ -1,6 +1,9 @@
-import ERRandomMark
-import Response.ERLower.SingleRepairBridge
-import Response.SATGraph.CountLaw
+module
+
+public import ERRandomMark
+public import Response.ERLower.SingleRepairBridge
+public import Response.SATGraph.CountLaw
+@[expose] public section
 
 /-! Reindex the entire list before applying either guard. -/
 noncomputable section

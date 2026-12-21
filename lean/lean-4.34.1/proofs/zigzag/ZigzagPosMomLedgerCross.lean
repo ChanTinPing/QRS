@@ -1,5 +1,8 @@
-import ZigzagPosMomLedgerMixed
-import ZigzagPosMomLedgerBound
+module
+
+public import ZigzagPosMomLedgerMixed
+public import ZigzagPosMomLedgerBound
+@[expose] public section
 
 /-! Precision version of the common-edge correction. -/
 open Finset Real Filter

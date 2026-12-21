@@ -1,7 +1,10 @@
-import SATReverseActualLocalCharge
-import SATReverseRectangleMass
-import SATReverseForwardCellLimit
-import SATReverseEntropyTailPay
+module
+
+public import SATReverseActualLocalCharge
+public import SATReverseRectangleMass
+public import SATReverseForwardCellLimit
+public import SATReverseEntropyTailPay
+@[expose] public section
 
 /-! A single original socket under actual fixed-depth labels: its
 unmodified-to-cavity KL vanishes on both sides. The full forward

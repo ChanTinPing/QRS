@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceFlow
+module
+
+public import TrueFourCycleEffectiveSignedResourceFlow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset NormedSpace intervalIntegral JSP960.BookPrivateCavity

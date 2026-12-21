@@ -1,5 +1,8 @@
-import SATMidModes
-import SATSelectedNullCountEnergy
+module
+
+public import SATMidModes
+public import SATSelectedNullCountEnergy
+@[expose] public section
 
 /-! Identify the countwise projection of the true squared defect with
 the diagonal subspace of the Hilbert moment lattice. -/

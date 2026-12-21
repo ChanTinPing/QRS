@@ -1,4 +1,7 @@
-import SATReverseCommonForwardBudget
+module
+
+public import SATReverseCommonForwardBudget
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology ENNReal

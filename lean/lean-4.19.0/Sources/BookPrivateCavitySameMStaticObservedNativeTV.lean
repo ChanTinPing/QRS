@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedActualLaws
+
+public import BookPrivateCavitySameMStaticObservedActualLaws
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.CodegreeMomentAssembly Filter
 open scoped BigOperators Topology

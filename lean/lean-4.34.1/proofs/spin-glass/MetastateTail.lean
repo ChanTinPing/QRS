@@ -1,6 +1,9 @@
-import MetastateTailCore
-import MetastateJoint
-import FVTail
+module
+
+public import MetastateTailCore
+public import MetastateJoint
+public import FVTail
+@[expose] public section
 
 /-!
 # The maximal distance-tail estimate in a joint weak limit

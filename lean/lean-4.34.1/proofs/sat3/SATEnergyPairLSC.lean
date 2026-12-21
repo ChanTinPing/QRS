@@ -1,5 +1,8 @@
-import SATEnergyPairLimit
-import SATEnergyPortRate
+module
+
+public import SATEnergyPairLimit
+public import SATEnergyPortRate
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology

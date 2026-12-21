@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateActualTetraBudget
-import TrueFourCycleNativeLateOrdinaryChart
-import TrueFourCycleNativeLatePhysicalRowsCalibration
+module
+
+public import TrueFourCycleNativeLateActualTetraBudget
+public import TrueFourCycleNativeLateOrdinaryChart
+public import TrueFourCycleNativeLatePhysicalRowsCalibration
+@[expose] public section
 
 /-! Once a physical host admits a chart, the actual rows on
 that host prove its trim budget. This yields a joint original-

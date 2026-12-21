@@ -1,5 +1,8 @@
-import Response.SATGraph.ReportSpace
-import SATReverseCountablePosteriorPortTilt
+module
+
+public import Response.SATGraph.ReportSpace
+public import SATReverseCountablePosteriorPortTilt
+@[expose] public section
 
 /-! Push a finite simplex law to the compact countable posterior cube.
 A decoding need not be injective (the discarded cell may have a

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateGenuineAbsorbedReplay
+module
+
+public import TrueFourCycleNativeLateGenuineAbsorbedReplay
+@[expose] public section
 
 /-! Exact same-history extra accounting for a preplant. In particular
 a genuine second extra is counted only when the alleged first extra

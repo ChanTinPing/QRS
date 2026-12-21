@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualHole
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import CriticalQueryTrueResidualHole
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

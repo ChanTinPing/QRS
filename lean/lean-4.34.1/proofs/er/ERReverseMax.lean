@@ -1,4 +1,7 @@
-import ERReverseColour
+module
+
+public import ERReverseColour
+@[expose] public section
 
 /-! Uniformity over the reverse bare label for a change of letter.
 The supremum can depend on the forward half. -/

@@ -1,4 +1,7 @@
-import Response.SATModel.Coordinates
+module
+
+public import Response.SATModel.Coordinates
+@[expose] public section
 
 /-!
 # The full sandwich in ordinary moment coordinates

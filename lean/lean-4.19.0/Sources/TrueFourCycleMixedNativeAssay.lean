@@ -1,4 +1,7 @@
-import TrueFourCycleActualSourcePosition
+module
+
+public import TrueFourCycleActualSourcePosition
+@[expose] public section
 
 /-! An unbroken retained physical pair in the actual mixed timeline
 has an authentic preceding off-core assay on its own hybrid array.

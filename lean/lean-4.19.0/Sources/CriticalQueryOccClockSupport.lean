@@ -1,4 +1,7 @@
-import CriticalQueryTripleOccTrie
+module
+
+public import CriticalQueryTripleOccTrie
+@[expose] public section
 
 /-!
 # Positive-support payment for marked private branching paths

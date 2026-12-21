@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirFixedParityKernel
+module
+
+public import BookPrivateCavitySameMReservoirFixedParityKernel
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical Filter
 open scoped BigOperators Topology

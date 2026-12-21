@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticForcedPaths
+module
+
+public import BookPrivateCavitySameMStaticForcedPaths
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Classical
 open scoped BigOperators

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeMeasuredPinCoupling
+module
+
+public import TrueFourCycleNativeMeasuredPinCoupling
+@[expose] public section
 
 /-! Under the genuine geometry stop, the auxiliary alias stop
 never fires. Hence the actual stopped chronology and all its old

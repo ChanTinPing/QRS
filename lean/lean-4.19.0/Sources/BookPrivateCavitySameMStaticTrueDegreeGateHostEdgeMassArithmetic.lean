@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassDrift
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSchedulePhysical
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassDrift
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSchedulePhysical
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

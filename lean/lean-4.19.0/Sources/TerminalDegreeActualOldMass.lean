@@ -1,5 +1,8 @@
-import TerminalDegreeActualOldRoster
-import TerminalDegreeShortForkWordCount
+module
+
+public import TerminalDegreeActualOldRoster
+public import TerminalDegreeShortForkWordCount
+@[expose] public section
 
 /-! The probability of touching one prescribed old label, averaged
 over the real root neighbor. A beginning already inside the old

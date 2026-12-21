@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPhysicalSignedEndpoints
-import TrueFourCycleEffectiveSharedFactorLengthChart
-import TrueFourCycleEffectiveSignedResourceProxyPathRectangularHead
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPhysicalSignedEndpoints
+public import TrueFourCycleEffectiveSharedFactorLengthChart
+public import TrueFourCycleEffectiveSignedResourceProxyPathRectangularHead
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set Finset MeasureTheory

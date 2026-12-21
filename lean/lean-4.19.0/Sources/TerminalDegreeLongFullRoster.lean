@@ -1,5 +1,8 @@
-import TerminalDegreeLongRoleIncidences
-import TerminalDegreeActualRoleEmbedding
+module
+
+public import TerminalDegreeLongRoleIncidences
+public import TerminalDegreeActualRoleEmbedding
+@[expose] public section
 
 /-! The complete roster and exact positive-edge count for a long
 frozen-target route, independent from its proper-quotient bound. -/

@@ -1,6 +1,9 @@
-import ERResidualAgreement
-import ERReportWholeOldFreshSplit
-import ERReportActualD2
+module
+
+public import ERResidualAgreement
+public import ERReportWholeOldFreshSplit
+public import ERReportActualD2
+@[expose] public section
 
 /-! Reindex a uniform legal attachment without changing the emitted physical locations. -/
 noncomputable section

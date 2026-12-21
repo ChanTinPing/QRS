@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordSiblingSwap
+module
+
+public import CriticalQueryTrueResidualForestChordSiblingSwap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 

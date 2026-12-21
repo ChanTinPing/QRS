@@ -1,6 +1,9 @@
-import CriticalQueryFixedSampleTrace
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import RemovalTerminalLaw
+module
+
+public import CriticalQueryFixedSampleTrace
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import RemovalTerminalLaw
+@[expose] public section
 
 /-!
 # True host neighbor exposure and surplus marks

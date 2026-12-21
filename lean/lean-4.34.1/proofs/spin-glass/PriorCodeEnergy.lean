@@ -1,5 +1,8 @@
-import PriorCodeChosen
-import FVTerminalOverlap
+module
+
+public import PriorCodeChosen
+public import FVTerminalOverlap
+@[expose] public section
 
 /-!
 # Integration by parts and the thermal energy of a code

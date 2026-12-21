@@ -1,4 +1,7 @@
-import BookJointSurvivalInducedSlack
+module
+
+public import BookJointSurvivalInducedSlack
+@[expose] public section
 
 /-! Canonical deterministic part of the enhanced graph guard. The
 induced-set test can be made on labels below n, even though the

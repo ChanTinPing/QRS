@@ -1,5 +1,8 @@
-import SATSelectedNullFinite
-import SATNullGroupedChecked
+module
+
+public import SATSelectedNullFinite
+public import SATNullGroupedChecked
+@[expose] public section
 
 /-! Interpret a grouped integer row on the actual stationary channel. -/
 

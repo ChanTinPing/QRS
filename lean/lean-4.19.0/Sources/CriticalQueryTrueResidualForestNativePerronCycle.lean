@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestPhysicalCycleCount
+module
+
+public import CriticalQueryTrueResidualForestPhysicalCycleCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

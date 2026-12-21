@@ -1,5 +1,8 @@
-import Response.Regular.RegularShort
-import Response.Regular.SetTail
+module
+
+public import Response.Regular.RegularShort
+public import Response.Regular.SetTail
+@[expose] public section
 
 open Real
 noncomputable section

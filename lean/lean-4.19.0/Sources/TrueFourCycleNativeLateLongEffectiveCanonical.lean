@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongEffectivePrefix
+module
+
+public import TrueFourCycleNativeLateLongEffectivePrefix
+@[expose] public section
 
 /-! At the common actual cut, the long induced cone ordinary
 sector needs no supplied raw-depth event. Raw failures are

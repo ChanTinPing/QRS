@@ -1,4 +1,7 @@
-import RegularDecodeTapes
+module
+
+public import RegularDecodeTapes
+@[expose] public section
 
 /-! A finite packing inequality for the low-overlap pairs of retained
 messages and the rejected portion of the two-copy window. -/

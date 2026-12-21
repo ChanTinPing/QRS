@@ -1,6 +1,9 @@
-import Response.ER.Samples
-import Response.ER.Endpoints
-import Response.ER.Upper
+module
+
+public import Response.ER.Samples
+public import Response.ER.Endpoints
+public import Response.ER.Upper
+@[expose] public section
 open Real Finset Filter Set
 open scoped Topology
 noncomputable section

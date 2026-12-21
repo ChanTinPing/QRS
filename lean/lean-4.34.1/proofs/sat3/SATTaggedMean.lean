@@ -1,4 +1,7 @@
-import SATTaggedRational
+module
+
+public import SATTaggedRational
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Tagged

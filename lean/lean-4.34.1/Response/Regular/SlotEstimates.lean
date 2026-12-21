@@ -1,5 +1,8 @@
-import Response.Regular.SlotLaws
-import Response.Regular.SlotTrace
+module
+
+public import Response.Regular.SlotLaws
+public import Response.Regular.SlotTrace
+@[expose] public section
 
 open Real Finset Matrix
 noncomputable section

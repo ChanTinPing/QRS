@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLeftNamedConeChain
-import TrueFourCycleNativeEffectivePortLife
-import TrueFourCycleNativeFinitePathRecursion
+module
+
+public import TrueFourCycleNativeLeftNamedConeChain
+public import TrueFourCycleNativeEffectivePortLife
+public import TrueFourCycleNativeFinitePathRecursion
+@[expose] public section
 
 /-! Instantiate the finite named recurrence with the literal routed
 left-cone call sequence. Depth and no-tie assumptions are only on

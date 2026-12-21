@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongNamedBudget
+module
+
+public import TrueFourCycleNativeLateLongNamedBudget
+@[expose] public section
 
 /-! Explicit fixed-length address for the adaptive named plan.
 After coding the already-tested rows and both fresh directions,

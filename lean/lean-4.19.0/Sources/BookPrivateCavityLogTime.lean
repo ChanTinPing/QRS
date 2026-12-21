@@ -1,6 +1,9 @@
-import BookPrivateCavity
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic
+module
+
+public import BookPrivateCavity
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory intervalIntegral

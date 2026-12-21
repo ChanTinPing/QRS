@@ -1,6 +1,9 @@
-import TerminalDegreeNativePredictorRootCalibration
-import TerminalDegreeNativePredictorInitialScalars
-import BookPrivateCavitySameMStaticTrueDegreeGateHostInverseRootModel
+module
+
+public import TerminalDegreeNativePredictorRootCalibration
+public import TerminalDegreeNativePredictorInitialScalars
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostInverseRootModel
+@[expose] public section
 
 /-! The uncentered true-prefix predictor starts within o(n^(4/3))
 of the nominal number of terminal edges. -/

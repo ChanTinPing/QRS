@@ -1,6 +1,9 @@
-import SATReverseDecodedPair
-import SATReverseTensorTV
-import SATReverseDecisionTransport
+module
+
+public import SATReverseDecodedPair
+public import SATReverseTensorTV
+public import SATReverseDecisionTransport
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

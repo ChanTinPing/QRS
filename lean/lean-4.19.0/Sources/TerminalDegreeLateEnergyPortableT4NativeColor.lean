@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableT4NativeWindow
-import TerminalDegreeLateEnergyPortableT4NativeL2
+module
+
+public import TerminalDegreeLateEnergyPortableT4NativeWindow
+public import TerminalDegreeLateEnergyPortableT4NativeL2
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir JSP960.BookJointSurvival.Timeline
 open scoped BigOperators Topology

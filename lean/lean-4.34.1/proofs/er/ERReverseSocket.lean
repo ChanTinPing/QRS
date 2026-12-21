@@ -1,4 +1,7 @@
-import ERReverseLive
+module
+
+public import ERReverseLive
+@[expose] public section
 
 /-! Average over physical excess degrees and the omitted socket.
 This single incidence operator also prices the forward anchor. -/

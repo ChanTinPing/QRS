@@ -1,6 +1,9 @@
-import ERResidualJoint
-import Response.SATGraph.OpenReport
-import Response.ER.Priced
+module
+
+public import ERResidualJoint
+public import Response.SATGraph.OpenReport
+public import Response.ER.Priced
+@[expose] public section
 
 /-! The old multiplier and the fresh test both see the same report.
 First replace only the multiplier, leaving the true free letter alone. -/

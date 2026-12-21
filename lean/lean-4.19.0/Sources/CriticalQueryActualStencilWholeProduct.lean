@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilLocalWeights
+module
+
+public import CriticalQueryActualStencilLocalWeights
+@[expose] public section
 
 /-! The actual fixed-count host labels admit a joint positive stencil
 bound: independent factors on the right need not be independent on the

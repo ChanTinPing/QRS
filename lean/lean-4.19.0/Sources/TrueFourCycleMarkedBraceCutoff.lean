@@ -1,5 +1,8 @@
-import TrueFourCycleReplicaCutoff
-import TrueFourCycleMarkedBraceSupport
+module
+
+public import TrueFourCycleReplicaCutoff
+public import TrueFourCycleMarkedBraceSupport
+@[expose] public section
 
 /-! Genuine first marked brace witnesses at one common raw cutoff. -/
 namespace JSP960.TrueFourCycle

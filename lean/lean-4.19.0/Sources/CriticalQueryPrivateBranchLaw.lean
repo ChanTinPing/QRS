@@ -1,4 +1,7 @@
-import CriticalQueryHostBranchSurvival
+module
+
+public import CriticalQueryHostBranchSurvival
+@[expose] public section
 
 /-!
 # Finite private host branching forest: exact law and survival event

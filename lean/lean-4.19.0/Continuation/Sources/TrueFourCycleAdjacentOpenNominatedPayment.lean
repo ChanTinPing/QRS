@@ -1,5 +1,8 @@
+module
+
 -- Source-only: one exact nominated positive move, with its original predecessor.
-import TrueFourCycleAdjacentOpenNominatedLabels
+public import TrueFourCycleAdjacentOpenNominatedLabels
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

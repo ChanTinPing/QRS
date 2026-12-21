@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWFinite0795
-import CriticalQueryActualLateNativeGrowingCyclicPGWHoleRMS
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWFinite0795
+public import CriticalQueryActualLateNativeGrowingCyclicPGWHoleRMS
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable FIFO Reference Poissonization

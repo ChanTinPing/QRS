@@ -1,6 +1,9 @@
-import TrueFourCycleFreshShortPhysicalTrunkWalk
-import TrueFourCycleFreshShortTrunkTail
-import TrueFourCycleFreshShortFieldDebtLedger
+module
+
+public import TrueFourCycleFreshShortPhysicalTrunkWalk
+public import TrueFourCycleFreshShortTrunkTail
+public import TrueFourCycleFreshShortFieldDebtLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter NormedSpace MeasureTheory

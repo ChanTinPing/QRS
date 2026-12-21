@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLForwardSidePinCharge
-import BookPrivateCavityBFLForwardSidePhysicalTail
-import BookPrivateCavityBFLForwardScaling
+module
+
+public import BookPrivateCavityBFLForwardSidePinCharge
+public import BookPrivateCavityBFLForwardSidePhysicalTail
+public import BookPrivateCavityBFLForwardScaling
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Sort
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.PriorityClockLaw

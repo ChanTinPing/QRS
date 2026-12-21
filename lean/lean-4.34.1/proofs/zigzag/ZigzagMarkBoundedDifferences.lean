@@ -1,5 +1,8 @@
-import ZigzagMarkSubgaussian
-import Mathlib.Data.Fin.Tuple.Finset
+module
+
+public import ZigzagMarkSubgaussian
+public import Mathlib.Data.Fin.Tuple.Finset
+@[expose] public section
 
 /-! Finite-product concentration for a functional with coordinate
 differences bounded uniformly over the remaining coordinates. -/

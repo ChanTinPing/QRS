@@ -1,4 +1,7 @@
-import BookJointSurvivalNumericMass
+module
+
+public import BookJointSurvivalNumericMass
+@[expose] public section
 
 /-! A fixed realization of the decoded plane geometry supplies an
 enumeration of its physical chains. This numbering is valid for every

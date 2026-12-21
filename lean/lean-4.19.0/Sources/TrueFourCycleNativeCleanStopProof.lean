@@ -1,4 +1,7 @@
-import TrueFourCycleGeometryAndTypeOwnerStop
+module
+
+public import TrueFourCycleGeometryAndTypeOwnerStop
+@[expose] public section
 
 /-! Completion of both genuine stops preserves the exact original
 answer; conversely a clean full trace is not altered by the

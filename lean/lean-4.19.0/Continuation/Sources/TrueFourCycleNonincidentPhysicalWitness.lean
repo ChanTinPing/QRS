@@ -1,7 +1,10 @@
-import TrueFourCycleNonincidentActualOldCap
-import TrueFourCycleNonincidentNativeRecorded
-import TrueFourCycleNonincidentCanonicalSupport
-import TrueFourCycleForwardDedupMerge
+module
+
+public import TrueFourCycleNonincidentActualOldCap
+public import TrueFourCycleNonincidentNativeRecorded
+public import TrueFourCycleNonincidentCanonicalSupport
+public import TrueFourCycleForwardDedupMerge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

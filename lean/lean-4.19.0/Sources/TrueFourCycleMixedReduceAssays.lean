@@ -1,4 +1,7 @@
-import BookJointSurvivalReducedFamily
+module
+
+public import BookJointSurvivalReducedFamily
+@[expose] public section
 
 /-! Simultaneous reduction of authentic native branches from mixed
 actual histories. Logical addresses can repeat in different sweeps;

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointCleanRelative
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointCleanRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

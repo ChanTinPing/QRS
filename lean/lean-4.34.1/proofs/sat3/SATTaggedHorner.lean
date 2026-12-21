@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighOuter
+module
+
+public import Response.SATSign.FaceHighOuter
+@[expose] public section
 
 /-! All three frozen columns have nonnegative coefficients. Keep them
 unsigned through the whole Horner sweep; ceiling is used on C only. -/

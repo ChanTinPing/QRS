@@ -1,4 +1,7 @@
-import Response.SAT.GCharges
+module
+
+public import Response.SAT.GCharges
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,5 +1,8 @@
-import FVTerminalEdge
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import FVTerminalEdge
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+@[expose] public section
 
 /-! # Direct concentration-function bound for a binary Gibbs response
 

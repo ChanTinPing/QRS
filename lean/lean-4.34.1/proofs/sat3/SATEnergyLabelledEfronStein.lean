@@ -1,4 +1,7 @@
-import SATEnergyMeasuredEfronStein
+module
+
+public import SATEnergyMeasuredEfronStein
+@[expose] public section
 
 /-! Measured Efron--Stein in literal coordinates of a finite measured
 shape. The empty frontier is included. -/

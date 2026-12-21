@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalStripeTransfer
+module
+
+public import BookJointSurvivalPhysicalStripeTransfer
+@[expose] public section
 
 /-! Metric formulation of the two coefficient thresholds: the
 normalized actual maximum common-neighbor count tends to two in

@@ -1,8 +1,11 @@
-import CriticalQueryActualLateDiscardProbability
-import CriticalQueryActualLateCanonicalCutBias
-import CriticalQueryActualLateChronologicalDebtSum
-import CriticalQueryActualLateFixedHostSupport
-import CriticalQueryActualLateAggregateOneRow
+module
+
+public import CriticalQueryActualLateDiscardProbability
+public import CriticalQueryActualLateCanonicalCutBias
+public import CriticalQueryActualLateChronologicalDebtSum
+public import CriticalQueryActualLateFixedHostSupport
+public import CriticalQueryActualLateAggregateOneRow
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

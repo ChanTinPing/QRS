@@ -1,4 +1,7 @@
-import ERBandPins
+module
+
+public import ERBandPins
+@[expose] public section
 
 /-! Any physical record of a buffered prefix has the same exception
 cost. This applies before decoding, so the guard spends no entropy

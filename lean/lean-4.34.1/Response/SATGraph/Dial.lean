@@ -1,4 +1,7 @@
-import Response.SATGraph.FrontPanel
+module
+
+public import Response.SATGraph.FrontPanel
+@[expose] public section
 
 /-!
 # Testing a uniformly selected physical vacancy with a common multiplier

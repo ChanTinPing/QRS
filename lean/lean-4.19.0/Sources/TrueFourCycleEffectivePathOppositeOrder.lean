@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathReadout
+module
+
+public import TrueFourCycleEffectivePathReadout
+@[expose] public section
 
 /-! Two adjacent factors appearing in the two opposite queries use the
 same clocks with opposite strict orders. Thus joint monomials are

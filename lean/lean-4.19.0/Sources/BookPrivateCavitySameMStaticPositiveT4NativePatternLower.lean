@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativePatternTriangle
-import BookPrivateCavitySameMStaticPositiveT4NativePatternUpper
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternTriangle
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternUpper
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter Reservoir
 open scoped BigOperators Topology Classical

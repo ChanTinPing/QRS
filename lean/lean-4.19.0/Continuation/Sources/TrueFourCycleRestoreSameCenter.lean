@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreGuardedSpread
-import TrueFourCyclePrefixSourceSectorBridge
-import TrueFourCyclePrefixCenterPolynomial
+module
+
+public import TrueFourCycleRestoreGuardedSpread
+public import TrueFourCyclePrefixSourceSectorBridge
+public import TrueFourCyclePrefixCenterPolynomial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

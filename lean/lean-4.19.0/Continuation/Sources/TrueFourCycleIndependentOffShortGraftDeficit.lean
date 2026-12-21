@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortTrueCutGlue
+module
+
+public import TrueFourCycleIndependentOffShortTrueCutGlue
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

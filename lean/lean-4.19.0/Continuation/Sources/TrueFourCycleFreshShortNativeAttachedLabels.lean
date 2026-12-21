@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortNativeStandardWheel
+module
+
+public import TrueFourCycleFreshShortNativeStandardWheel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped Classical

@@ -1,5 +1,8 @@
-import Response.Cube.ReleaseSlot
-import Response.Cube.Leaves
+module
+
+public import Response.Cube.ReleaseSlot
+public import Response.Cube.Leaves
+@[expose] public section
 
 noncomputable section
 open Finset

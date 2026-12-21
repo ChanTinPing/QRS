@@ -1,4 +1,7 @@
-import TrueFourCycleOwnedBraceTransfer
+module
+
+public import TrueFourCycleOwnedBraceTransfer
+@[expose] public section
 
 /-! The geometric owner-injectivity condition is the actual
 NoConflict predicate used by the signed first-read transfer. Real

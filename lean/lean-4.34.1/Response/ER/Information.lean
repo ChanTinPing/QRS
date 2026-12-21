@@ -1,4 +1,7 @@
-import Response.ER.Pointed
+module
+
+public import Response.ER.Pointed
+@[expose] public section
 open Finset Equiv
 noncomputable section
 namespace Response.ER.Info

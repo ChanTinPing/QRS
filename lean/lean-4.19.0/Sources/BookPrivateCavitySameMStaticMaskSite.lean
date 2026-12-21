@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticChordFreeze
-import BookPrivateCavitySameMReservoirMaskSplit
+module
+
+public import BookPrivateCavitySameMStaticChordFreeze
+public import BookPrivateCavitySameMReservoirMaskSplit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

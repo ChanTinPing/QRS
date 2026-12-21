@@ -1,4 +1,7 @@
-import Response.SATSign.FaceGroupedError
+module
+
+public import Response.SATSign.FaceGroupedError
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

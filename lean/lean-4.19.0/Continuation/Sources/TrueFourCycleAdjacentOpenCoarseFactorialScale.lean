@@ -1,6 +1,9 @@
+module
+
 -- Source only. Arbitrary factorial truncation before relative calibration.
-import TrueFourCycleAdjacentOpenPositiveLengthTail
-import TrueFourCycleNativeTerminalRate
+public import TrueFourCycleAdjacentOpenPositiveLengthTail
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.BookJointSurvival.Timeline

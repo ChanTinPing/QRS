@@ -1,6 +1,9 @@
-import SATTaggedColumns0
-import SATTaggedBase
-import SATSelectedHighEnvelope
+module
+
+public import SATTaggedColumns0
+public import SATTaggedBase
+public import SATSelectedHighEnvelope
+@[expose] public section
 
 namespace Response.SATSign.Tagged.Packing.Profile0
 set_option maxHeartbeats 150000000

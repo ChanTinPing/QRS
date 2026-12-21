@@ -1,5 +1,8 @@
-import SATEnergyMarkedRelayThreeInputs
-import SATEnergyActualBootFalse
+module
+
+public import SATEnergyMarkedRelayThreeInputs
+public import SATEnergyActualBootFalse
+@[expose] public section
 
 /-!
 # An actual soft-root clause stream is exactly a two-child observation

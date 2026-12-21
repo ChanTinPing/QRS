@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSuffixOperator
-import TrueFourCycleEffectiveSignedResourceProxyPathCanonicalPortSameField
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSuffixOperator
+public import TrueFourCycleEffectiveSignedResourceProxyPathCanonicalPortSameField
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Real Finset Filter Set

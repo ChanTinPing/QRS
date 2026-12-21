@@ -1,5 +1,8 @@
-import SATReverseActualPathPrices
-import SATReverseBareConcealment
+module
+
+public import SATReverseActualPathPrices
+public import SATReverseBareConcealment
+@[expose] public section
 
 /-! Define both completed word kernels along the same path of original
 ordered sockets. The inactive sign is not charged. -/

@@ -1,4 +1,7 @@
-import SATEnergyActualClauseToVarMark
+module
+
+public import SATEnergyActualClauseToVarMark
+@[expose] public section
 
 /-!
 # Variable-to-clause read on an actual Garden matching tape

@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalFilterSeparation37
-import CriticalQuerySupercriticalActualProbability
-import CriticalQueryActualLateNativeCriticalGrowingJointObserver
+module
+
+public import CriticalQuerySupercriticalFilterSeparation37
+public import CriticalQuerySupercriticalActualProbability
+public import CriticalQueryActualLateNativeCriticalGrowingJointObserver
+@[expose] public section
 
 /-! The one-round filter certifies quenched failure already at sampled
 mean degree 3.7 for the actual terminal process. -/

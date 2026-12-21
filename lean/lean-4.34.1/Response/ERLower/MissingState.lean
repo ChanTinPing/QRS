@@ -1,5 +1,8 @@
-import Response.ERLower.SoftWindow
-import Response.ER.ProbeLaw
+module
+
+public import Response.ERLower.SoftWindow
+public import Response.ER.ProbeLaw
+@[expose] public section
 
 /-! Exact missing-set readout at a valid vertex. The edge inequality is
 a two-endpoint union bound after the actual compatibility tilt is paid;

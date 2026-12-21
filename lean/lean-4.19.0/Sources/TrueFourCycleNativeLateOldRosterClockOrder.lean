@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateOldEntireClockOrder
+module
+
+public import TrueFourCycleNativeLateOldEntireClockOrder
+@[expose] public section
 
 /-! A chain is a retained old endpoint word and has only one actual
 phase. The extracted old payment times decrease in the recorded

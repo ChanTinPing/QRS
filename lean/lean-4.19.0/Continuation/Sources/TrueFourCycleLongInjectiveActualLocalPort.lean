@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualLocalNoCone
-import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
+module
+
+public import TrueFourCycleLongInjectiveActualLocalNoCone
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkTrunk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

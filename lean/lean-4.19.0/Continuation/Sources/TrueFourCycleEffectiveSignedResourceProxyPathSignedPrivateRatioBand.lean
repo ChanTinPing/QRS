@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathUnifiedOperatorField
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCentreNorm
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathUnifiedOperatorField
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCentreNorm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Matrix JSP960.BookPrivateCavity JSP960.BookJointSurvival

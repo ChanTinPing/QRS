@@ -1,4 +1,7 @@
-import SATEnergyActualSocketQueue
+module
+
+public import SATEnergyActualSocketQueue
+@[expose] public section
 
 /-!
 # Deterministic budget for the actual socket reader

@@ -1,4 +1,7 @@
-import BookJointSurvivalTimelineSafety
+module
+
+public import BookJointSurvivalTimelineSafety
+@[expose] public section
 
 /-! Coherence between an interleaved timeline prefix and its reconstructed
 birth geometry. Repeated reads register an actual extra, unless they

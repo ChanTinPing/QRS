@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedGramAsymptotic
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedGramAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped RealInnerProductSpace

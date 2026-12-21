@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickPrivateLower
-import TrueFourCycleSameMOrdinaryThickGrid
+module
+
+public import TrueFourCycleSameMOrdinaryThickPrivateLower
+public import TrueFourCycleSameMOrdinaryThickGrid
+@[expose] public section
 
 /-! Source-only quarter-cut deterministic arithmetic. The loss P is
 explicit, so this notates fractional powers of n exactly rather than

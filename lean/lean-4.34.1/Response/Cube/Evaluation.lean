@@ -1,5 +1,8 @@
-import Response.Cube.Roots
-import Response.Cube.Factors
+module
+
+public import Response.Cube.Roots
+public import Response.Cube.Factors
+@[expose] public section
 open Finset
 namespace Response.Cube
 variable {d : ℕ}

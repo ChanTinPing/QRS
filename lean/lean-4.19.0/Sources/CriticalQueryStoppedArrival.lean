@@ -1,5 +1,8 @@
-import CriticalQueryTrueNeighborArrival
-import CriticalQueryOrderedNearTimes
+module
+
+public import CriticalQueryTrueNeighborArrival
+public import CriticalQueryOrderedNearTimes
+@[expose] public section
 
 /-!
 # True finite observation kernel with a per-center predictable stop

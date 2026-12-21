@@ -1,6 +1,9 @@
-import CriticalQueryIndependentFields
-import CriticalQueryPerronSmoothing
-import Mathlib.Algebra.GeomSum
+module
+
+public import CriticalQueryIndependentFields
+public import CriticalQueryPerronSmoothing
+public import Mathlib.Algebra.GeomSum
+@[expose] public section
 
 /-!
 # Survival to R generations for the slightly supercritical upper forest

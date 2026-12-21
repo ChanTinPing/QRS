@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNativeMarkedCellRelative
+module
+
+public import TrueFourCycleIndependentOffFreshNativeMarkedCellRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set Filter JSP960.BookPrivateCavity

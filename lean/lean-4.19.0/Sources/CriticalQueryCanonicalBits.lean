@@ -1,5 +1,8 @@
-import CriticalQueryActualJointView
-import CriticalQueryCanonicalEarlyLaw
+module
+
+public import CriticalQueryActualJointView
+public import CriticalQueryCanonicalEarlyLaw
+@[expose] public section
 
 /-!
 # The local retained-label kernel emits exactly the ordered bit readout

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateSelectorActualRead
-import TrueFourCycleNativeCleanStopProof
-import TrueFourCycleNativeGuardedTimedCatalog
+module
+
+public import TrueFourCycleNativeLateSelectorActualRead
+public import TrueFourCycleNativeCleanStopProof
+public import TrueFourCycleNativeGuardedTimedCatalog
+@[expose] public section
 
 /-! For a clean physical-selected stage, changing to the actual
 logical catalogue does not change the complete annotated trace

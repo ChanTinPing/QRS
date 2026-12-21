@@ -1,6 +1,9 @@
-import FVTailApprox
-import FVTailRestore
-import FVTailSum
+module
+
+public import FVTailApprox
+public import FVTailRestore
+public import FVTailSum
+@[expose] public section
 
 /-!
 # Maximal distance-tail bound for the actual plus-exterior spin law

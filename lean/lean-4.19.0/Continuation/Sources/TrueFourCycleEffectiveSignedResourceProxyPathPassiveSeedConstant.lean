@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeCellTrimRelative
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeOppositeRole
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeCellTrimRelative
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeOppositeRole
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

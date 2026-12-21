@@ -1,5 +1,8 @@
-import Response.Zigzag.Partition
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+module
+
+public import Response.Zigzag.Partition
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

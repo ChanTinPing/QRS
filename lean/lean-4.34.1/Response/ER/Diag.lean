@@ -1,4 +1,7 @@
-import Response.ER.Simple
+module
+
+public import Response.ER.Simple
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER

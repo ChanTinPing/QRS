@@ -1,5 +1,8 @@
-import Response.ER.Replica
-import Response.ER.PinBudget
+module
+
+public import Response.ER.Replica
+public import Response.ER.PinBudget
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Pins

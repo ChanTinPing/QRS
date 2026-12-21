@@ -1,5 +1,8 @@
-import CriticalQueryAdaptiveChernoff
-import CriticalQueryReferenceFIFOStoppedTV
+module
+
+public import CriticalQueryAdaptiveChernoff
+public import CriticalQueryReferenceFIFOStoppedTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

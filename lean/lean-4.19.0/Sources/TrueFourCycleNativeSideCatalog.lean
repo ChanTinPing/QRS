@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSideWordProduct
-import BookPrivateCavityBannedPairIntegration
+module
+
+public import TrueFourCycleNativeSideWordProduct
+public import BookPrivateCavityBannedPairIntegration
+@[expose] public section
 
 /-! In the effective private continuation a paid side cone starts at
 a recorded caller, not necessarily at its attachment's original root.

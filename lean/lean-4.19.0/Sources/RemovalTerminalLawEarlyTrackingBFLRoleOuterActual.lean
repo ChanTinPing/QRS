@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleOuterBudget
-import BookPrivateCavityBFLActualAuxGuard
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleOuterBudget
+public import BookPrivateCavityBFLActualAuxGuard
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

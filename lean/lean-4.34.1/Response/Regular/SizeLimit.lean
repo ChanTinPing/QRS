@@ -1,5 +1,8 @@
-import Response.Regular.LogScale
-import Response.Regular.CoupledEstimate
+module
+
+public import Response.Regular.LogScale
+public import Response.Regular.CoupledEstimate
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

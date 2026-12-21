@@ -1,4 +1,7 @@
-import Response.Cube.Independence
+module
+
+public import Response.Cube.Independence
+@[expose] public section
 
 noncomputable section
 open Finset

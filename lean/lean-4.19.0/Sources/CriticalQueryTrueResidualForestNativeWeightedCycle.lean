@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativePerronCycle
-import CriticalQueryTrueResidualForestCycleTrace
-import CriticalQueryTrueResidualCenter
+module
+
+public import CriticalQueryTrueResidualForestNativePerronCycle
+public import CriticalQueryTrueResidualForestCycleTrace
+public import CriticalQueryTrueResidualCenter
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

@@ -1,6 +1,9 @@
-import TrueFourCyclePrefixSignedGradientCentered
-import BookSingleSurvivalAllPairPool
-import TerminalDegreeLateEnergyThinPredictorGuard
+module
+
+public import TrueFourCyclePrefixSignedGradientCentered
+public import BookSingleSurvivalAllPairPool
+public import TerminalDegreeLateEnergyThinPredictorGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,4 +1,7 @@
-import Response.Regular.WeightedRows
+module
+
+public import Response.Regular.WeightedRows
+@[expose] public section
 
 open Real
 noncomputable section

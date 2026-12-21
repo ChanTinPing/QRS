@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourAnchor
+module
+
+public import Response.ERLower.QRSColourAnchor
+@[expose] public section
 
 /-! High-information branch: a residual alternative requires a genuine
 old input which witnesses another colour. This is the local estimate

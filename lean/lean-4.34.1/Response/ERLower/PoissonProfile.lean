@@ -1,5 +1,8 @@
-import Response.ERLower.SocketProfile
-import Response.ERLower.Limits
+module
+
+public import Response.ERLower.SocketProfile
+public import Response.ERLower.Limits
+@[expose] public section
 
 open Finset Filter Real Response.ER Response.ER.Profile Response.Regular
 open scoped Topology

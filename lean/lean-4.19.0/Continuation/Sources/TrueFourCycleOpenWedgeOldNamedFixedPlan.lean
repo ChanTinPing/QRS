@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldNamedBank
-import TrueFourCycleNativeLateLongFullPlan
-import TrueFourCycleNativeLateLongChartTrim
-import TrueFourCycleNativeLateLongScopeUnion
-import TrueFourCycleNativeLateLongSixModes
+public import TrueFourCycleOpenWedgeOldNamedBank
+public import TrueFourCycleNativeLateLongFullPlan
+public import TrueFourCycleNativeLateLongChartTrim
+public import TrueFourCycleNativeLateLongScopeUnion
+public import TrueFourCycleNativeLateLongSixModes
+@[expose] public section
 
 /-! A named plan selects both paid banks on the literal same
 tape. The only global selector choices are the two original

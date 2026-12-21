@@ -1,5 +1,8 @@
-import SATTaggedSite
-import SATTaggedKernel
+module
+
+public import SATTaggedSite
+public import SATTaggedKernel
+@[expose] public section
 
 /-! Decreasing price sequences: θ and the apparent infinite convolution
 cost are unnecessary once the first squared mark is bounded directly. -/

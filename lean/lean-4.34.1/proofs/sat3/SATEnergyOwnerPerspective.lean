@@ -1,5 +1,8 @@
-import SATReverseOwnerCost
-import Response.SATGraph.Occupancy
+module
+
+public import SATReverseOwnerCost
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-! A perspective of a product experiment reads just the chosen
 owner. Zero likelihoods for an unrelated owner annihilate the payout;

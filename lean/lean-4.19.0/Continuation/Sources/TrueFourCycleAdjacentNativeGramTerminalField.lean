@@ -1,8 +1,11 @@
+module
+
 -- Source-only: calibrate the actual limiting suffix field itself at t=1 for the passive Gram.
-import TrueFourCycleAdjacentNativeGramFromField
-import TrueFourCycleEffectiveCavityPhaseActual
-import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
-import BookSingleSurvivalGlobalRankLaw
+public import TrueFourCycleAdjacentNativeGramFromField
+public import TrueFourCycleEffectiveCavityPhaseActual
+public import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
+public import BookSingleSurvivalGlobalRankLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set MeasureTheory Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeOffers
+module
+
+public import BookJointSurvivalShapeOffers
+@[expose] public section
 
 /-! In the completed positive branch the deterministic decoded request
 family all passes on the physical tape and has disjoint read supports.

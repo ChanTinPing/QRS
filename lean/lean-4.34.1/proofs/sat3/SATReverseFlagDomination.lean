@@ -1,4 +1,7 @@
-import SATReverseFlagMeas
+module
+
+public import SATReverseFlagMeas
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

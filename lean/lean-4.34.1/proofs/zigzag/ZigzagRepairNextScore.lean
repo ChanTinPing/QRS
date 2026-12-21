@@ -1,4 +1,7 @@
-import ZigzagRepairNextGeometry
+module
+
+public import ZigzagRepairNextGeometry
+@[expose] public section
 
 /-! The one-sided test consists of a forbidden middle cell, a large
 cell with at least two outsiders, and a budget for single outsiders. -/

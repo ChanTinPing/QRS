@@ -1,5 +1,8 @@
-import Response.SAT.Resid
-import Response.Observation.Series
+module
+
+public import Response.SAT.Resid
+public import Response.Observation.Series
+@[expose] public section
 open Real Set
 noncomputable section
 namespace Response.SAT.Shape

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPhaseArmProduct
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateSuffixFubini
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPhaseArmProduct
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateSuffixFubini
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

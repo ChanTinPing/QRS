@@ -1,6 +1,9 @@
-import SATDotNorthMinusRead
-import SATDotNorthMinusLong
-import SATDotRayBalance
+module
+
+public import SATDotNorthMinusRead
+public import SATDotNorthMinusLong
+public import SATDotRayBalance
+@[expose] public section
 
 /-! First part of signed-tail accounting. The square on the first slit and
 the linear charge on the second are over disjoint sets. The Jensen entry

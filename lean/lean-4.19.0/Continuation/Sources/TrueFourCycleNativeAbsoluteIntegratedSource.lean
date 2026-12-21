@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConnectedIntegratedSource
+module
+
+public import TrueFourCycleNativeConnectedIntegratedSource
+@[expose] public section
 
 /-! Absorb the pointwise sign of the actual-vs-effective connected
 source into the bounded prefix-measurable multiplier. This produces

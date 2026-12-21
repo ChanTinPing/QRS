@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLatePhysicalRowsCalibration
-import TrueFourCycleNativeInitialEndpointRows
+module
+
+public import TrueFourCycleNativeLatePhysicalRowsCalibration
+public import TrueFourCycleNativeInitialEndpointRows
+@[expose] public section
 
 /-! Open-cone physical catalogues globally suppress the planted
 triangle in addition to the chart trim. This consumes at most

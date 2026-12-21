@@ -1,6 +1,9 @@
-import Response.Regular.ProductStars
-import Response.Regular.HardMoments
-import Response.Regular.Singleton
+module
+
+public import Response.Regular.ProductStars
+public import Response.Regular.HardMoments
+public import Response.Regular.Singleton
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

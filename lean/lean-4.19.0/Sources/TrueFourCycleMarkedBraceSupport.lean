@@ -1,5 +1,8 @@
-import TrueFourCycleSignedRealPivot
-import BookPrivateCavityUnitSupport
+module
+
+public import TrueFourCycleSignedRealPivot
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 /-! Physical support of the two active factors in a three-root
 raw-coordinate term. The common type is selected by the original

@@ -1,5 +1,8 @@
-import RegularBanTrace
-import Response.Regular.PivotHard
+module
+
+public import RegularBanTrace
+public import Response.Regular.PivotHard
+@[expose] public section
 
 /-! A strictly positive contribution outside the residual trace, for
 every length at least three. Use a proper three-colouring of the ring

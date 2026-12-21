@@ -1,5 +1,8 @@
-import Response.Regular.ProfileMean
-import Response.Regular.PolynomialPayment
+module
+
+public import Response.Regular.ProfileMean
+public import Response.Regular.PolynomialPayment
+@[expose] public section
 
 open Finset Real Filter Topology
 open scoped Classical

@@ -1,5 +1,8 @@
-import Response.Regular.ExchangeStep
-import Response.Regular.FallingCost
+module
+
+public import Response.Regular.ExchangeStep
+public import Response.Regular.FallingCost
+@[expose] public section
 
 open Finset Real
 open scoped Classical

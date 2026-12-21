@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceForestAtom0795
-import CriticalQueryActualLateNativeReferenceAcyclicFin
-import Mathlib.Data.Finset.Sort
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtom0795
+public import CriticalQueryActualLateNativeReferenceAcyclicFin
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter SimpleGraph Predictable Poissonization Reference
 open scoped Classical Topology

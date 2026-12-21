@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualVisitEnrolledLift
+module
+
+public import TrueFourCycleIndependentOffFreshActualVisitEnrolledLift
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

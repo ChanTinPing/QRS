@@ -1,6 +1,9 @@
-import PowerTilt
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import PowerTilt
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 /-! # The threshold corollary and the logarithmic rate of linear positivity -/
 

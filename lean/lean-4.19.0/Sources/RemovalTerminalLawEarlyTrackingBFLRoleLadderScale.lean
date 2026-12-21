@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleBootstrap
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleBootstrap
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

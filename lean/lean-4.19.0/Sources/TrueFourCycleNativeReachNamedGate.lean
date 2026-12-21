@@ -1,4 +1,7 @@
-import TrueFourCycleNativeReachedChildReplace
+module
+
+public import TrueFourCycleNativeReachedChildReplace
+@[expose] public section
 
 /-! A timely named gate is genuinely entered once all earlier reached
 candidates fail. The condition is on captured predecessors, not on

@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: local horizon bridge after the measured source stack.
-import TrueFourCycleNativeEffectiveTimeMeasurable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import TrueFourCycleNativeEffectiveTimeMeasurable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Changing the root horizon does not replay the internal gates;
 only the outer deadline comparisons can change. Finite marked reads

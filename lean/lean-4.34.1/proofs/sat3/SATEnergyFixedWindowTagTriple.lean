@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowTagLayer
+module
+
+public import SATEnergyFixedWindowTagLayer
+@[expose] public section
 
 /-! A clause has one public type. Its incoming halves and their
 independent signs retain the variable-side product law. -/

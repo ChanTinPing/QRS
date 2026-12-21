@@ -1,6 +1,9 @@
-import TrueFourCycleNativeNamedBatchProjection
-import TrueFourCycleMixedBraceChronology
-import BookJointSurvivalExtraStop
+module
+
+public import TrueFourCycleNativeNamedBatchProjection
+public import TrueFourCycleMixedBraceChronology
+public import BookJointSurvivalExtraStop
+@[expose] public section
 
 /-! Raw physical sweeps do not depend on the storage capacity of
 logical occurrence histories. In particular the real seed's B=q

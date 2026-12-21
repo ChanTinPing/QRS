@@ -1,4 +1,7 @@
-import Response.Observation.Shift
+module
+
+public import Response.Observation.Shift
+@[expose] public section
 open Finset Response.ER Real
 noncomputable section
 namespace Response.Observation

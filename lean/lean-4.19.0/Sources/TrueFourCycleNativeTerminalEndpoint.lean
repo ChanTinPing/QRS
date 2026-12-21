@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalCutCounts
+module
+
+public import TrueFourCycleNativeTerminalCutCounts
+@[expose] public section
 
 /-! Combine the low terminal paid-word probability with the raw
 history cutoff at an actual kept endpoint. The only term left here

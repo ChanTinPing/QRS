@@ -1,4 +1,7 @@
-import Response.SATModel.Packed
+module
+
+public import Response.SATModel.Packed
+@[expose] public section
 
 /-!
 # Dyadic sampling and arbitrary sparse orders

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateExteriorCapture
-import TrueFourCycleNativeLateActualOldRoster
-import TrueFourCycleNativeLateOldRosterDecodedReset
+module
+
+public import TrueFourCycleNativeLateExteriorCapture
+public import TrueFourCycleNativeLateActualOldRoster
+public import TrueFourCycleNativeLateOldRosterDecodedReset
+@[expose] public section
 
 /-! Every old attachment is read from the chart itself. For a
 nonempty old decoded word, its first physical face together with

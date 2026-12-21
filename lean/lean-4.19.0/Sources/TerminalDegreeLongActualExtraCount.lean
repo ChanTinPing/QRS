@@ -1,5 +1,8 @@
-import TerminalDegreeShortActualExtraCount
-import TerminalDegreeActualForkChains
+module
+
+public import TerminalDegreeShortActualExtraCount
+public import TerminalDegreeActualForkChains
+@[expose] public section
 
 /-! Exact candidate labels for a bounded late first-extra fork. The
 only geometric input about the two marks is backward coverage in

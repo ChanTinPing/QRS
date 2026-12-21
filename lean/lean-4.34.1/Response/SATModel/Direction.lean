@@ -1,4 +1,7 @@
-import Response.SATModel.Letter
+module
+
+public import Response.SATModel.Letter
+@[expose] public section
 
 /-!
 # Change of the true response in a direction

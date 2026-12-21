@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathExpansion
+module
+
+public import TrueFourCycleEffectivePathExpansion
+@[expose] public section
 
 /-! Factor the current resource from a finite one-child named
 recursion. Comparison is uniform on the finite required horizon

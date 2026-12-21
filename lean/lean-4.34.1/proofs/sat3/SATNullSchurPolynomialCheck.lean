@@ -1,5 +1,8 @@
-import SATNullSchurPolynomialTable
-import SATNullBernsteinTableCheck
+module
+
+public import SATNullSchurPolynomialTable
+public import SATNullBernsteinTableCheck
+@[expose] public section
 
 /-! Connect the materialized integer checker to the original chart polynomial. -/
 

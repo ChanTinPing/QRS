@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsOldQuotient
+module
+
+public import CriticalQueryTrueResidualSimplePathsOldQuotient
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open scoped Classical List

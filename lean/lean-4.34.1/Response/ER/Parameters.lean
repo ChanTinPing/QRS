@@ -1,5 +1,8 @@
-import Response.ER.Palette
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Response.ER.Palette
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Probe

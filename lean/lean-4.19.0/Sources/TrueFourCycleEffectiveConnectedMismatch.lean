@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveCovarianceMismatch
+module
+
+public import TrueFourCycleEffectiveCovarianceMismatch
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

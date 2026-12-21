@@ -1,4 +1,7 @@
-import Response.SATGraph.ShortOrder
+module
+
+public import Response.SATGraph.ShortOrder
+@[expose] public section
 
 /-!
 # Smoothing a random kernel, not a point in a chosen coupling

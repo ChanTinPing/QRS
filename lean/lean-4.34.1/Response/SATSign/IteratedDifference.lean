@@ -1,5 +1,8 @@
-import Response.SATSign.RepeatedRolle
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Response.SATSign.RepeatedRolle
+public import Mathlib.Analysis.Calculus.Deriv.Add
+@[expose] public section
 
 namespace Response.SATSign
 open Set Filter

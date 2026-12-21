@@ -1,5 +1,8 @@
-import CriticalQueryActualLateRegularRoom
-import CriticalQueryActualAdaptiveMeanSquare
+module
+
+public import CriticalQueryActualLateRegularRoom
+public import CriticalQueryActualAdaptiveMeanSquare
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

@@ -1,7 +1,10 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveEmbedding
-import BookPrivateCavitySameMStaticPositiveOverlapCells
-import BookPrivateCavitySameMStaticPositiveChordEdges
+
+public import BookPrivateCavitySameMStaticPositiveEmbedding
+public import BookPrivateCavitySameMStaticPositiveOverlapCells
+public import BookPrivateCavitySameMStaticPositiveChordEdges
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 
 variable {U V W : Type*} [Fintype U] [Fintype W] [DecidableEq U] [DecidableEq V] [DecidableEq W]

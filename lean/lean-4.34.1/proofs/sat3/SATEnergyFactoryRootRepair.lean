@@ -1,6 +1,9 @@
-import SATEnergyFiniteFormulaClock
-import SATEnergyFactoryWordRepair
-import SATEnergyOwnerCollision
+module
+
+public import SATEnergyFiniteFormulaClock
+public import SATEnergyFactoryWordRepair
+public import SATEnergyOwnerCollision
+@[expose] public section
 
 /-!
 # The finite factory's failure bill is a uniform active clause report

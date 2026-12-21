@@ -1,6 +1,9 @@
+module
+
 -- Source-only: keep signed aggregation, then remove exactly the occupied fourth labels.
-import TrueFourCycleOpenWedgeGramContraction
-import TrueFourCycleAdjacentOccupiedFourthRow
+public import TrueFourCycleOpenWedgeGramContraction
+public import TrueFourCycleAdjacentOccupiedFourthRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators Classical

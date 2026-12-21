@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortPhysicalSymmetric
+module
+
+public import TrueFourCycleFreshShortPhysicalSymmetric
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter NormedSpace

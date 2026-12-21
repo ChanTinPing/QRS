@@ -1,6 +1,9 @@
-import CriticalQueryActualLateCountMarginal
-import CriticalQueryActualLatePhysicalInvariant
-import CriticalQueryActualLateTallyTelescope
+module
+
+public import CriticalQueryActualLateCountMarginal
+public import CriticalQueryActualLatePhysicalInvariant
+public import CriticalQueryActualLateTallyTelescope
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

@@ -1,4 +1,7 @@
-import Std
+module
+
+public import Std
+@[expose] public section
 
 /-!
 # Maximum terminal codegree: the finite deterministic layer

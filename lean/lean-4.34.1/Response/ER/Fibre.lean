@@ -1,7 +1,10 @@
-import Response.ER.Rescale
-import Response.ER.Double
-import Response.ER.Multiplicity
-import Response.ER.Fair
+module
+
+public import Response.ER.Rescale
+public import Response.ER.Double
+public import Response.ER.Multiplicity
+public import Response.ER.Fair
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

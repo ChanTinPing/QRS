@@ -1,5 +1,8 @@
-import CriticalQueryTotalClipping
-import CriticalQueryStoppedArrival
+module
+
+public import CriticalQueryTotalClipping
+public import CriticalQueryStoppedArrival
+@[expose] public section
 
 /-!
 # A genuine finite FIFO path supplies the entire active-clip bill

@@ -1,5 +1,8 @@
-import Response.ER.Raw
-import Response.ER.Diag
+module
+
+public import Response.ER.Raw
+public import Response.ER.Diag
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

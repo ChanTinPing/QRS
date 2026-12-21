@@ -1,5 +1,8 @@
-import ZigzagExclSingle
-import ZigzagExclSlots
+module
+
+public import ZigzagExclSingle
+public import ZigzagExclSlots
+@[expose] public section
 
 /-! The conditional first moment with the full top-class rebate.
 The placement estimate can be used because the corrected product of block

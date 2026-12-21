@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshTwoRebuiltArms
-import TrueFourCycleIndependentOffFreshLiftVisitedChild
+module
+
+public import TrueFourCycleIndependentOffFreshTwoRebuiltArms
+public import TrueFourCycleIndependentOffFreshLiftVisitedChild
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

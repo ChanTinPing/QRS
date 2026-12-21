@@ -1,5 +1,8 @@
-import Response.Regular.Rate
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Response.Regular.Rate
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

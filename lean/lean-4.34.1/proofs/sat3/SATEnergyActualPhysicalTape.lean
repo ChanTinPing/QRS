@@ -1,5 +1,8 @@
-import SATEnergyActualTreeBoundary
-import SATEnergyProjectiveWarnings
+module
+
+public import SATEnergyActualTreeBoundary
+public import SATEnergyProjectiveWarnings
+@[expose] public section
 
 /-!
 # Actual finite warning laws on the physical variable-depth tree

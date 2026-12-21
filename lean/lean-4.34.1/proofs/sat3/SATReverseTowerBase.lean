@@ -1,4 +1,7 @@
-import SATReverseSocketTower
+module
+
+public import SATReverseSocketTower
+@[expose] public section
 
 noncomputable section
 open scoped Classical

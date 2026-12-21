@@ -1,5 +1,8 @@
-import SATNullLinearGrid
-import SATNullFiniteRows
+module
+
+public import SATNullLinearGrid
+public import SATNullFiniteRows
+@[expose] public section
 
 /-! The scalar order-two Schur envelope, verified on a dyadic cover. -/
 

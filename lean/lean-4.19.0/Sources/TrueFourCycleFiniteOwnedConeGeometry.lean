@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedRelabelStop
+module
+
+public import TrueFourCycleAnnotatedRelabelStop
+@[expose] public section
 
 /-! Physical open-cone geometry and the exact measured finite indexed
 clock law now use the same stopping event. The only extension to the

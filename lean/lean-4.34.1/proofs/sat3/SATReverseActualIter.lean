@@ -1,4 +1,7 @@
-import SATReverseActualActive
+module
+
+public import SATReverseActualActive
+@[expose] public section
 
 /-! Iterate the same nonnegative real squared-derivative transition.
 The proof does not impose a global interior assumption on constant

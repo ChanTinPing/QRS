@@ -1,4 +1,7 @@
-import Response.Regular.Classify
+module
+
+public import Response.Regular.Classify
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile Response.Regular
 noncomputable section

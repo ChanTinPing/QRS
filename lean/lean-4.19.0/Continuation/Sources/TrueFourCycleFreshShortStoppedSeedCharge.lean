@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortRawWheelClosure
-import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+module
+
+public import TrueFourCycleFreshShortRawWheelClosure
+public import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

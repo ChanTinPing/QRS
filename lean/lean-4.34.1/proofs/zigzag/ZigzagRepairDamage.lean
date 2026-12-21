@@ -1,4 +1,7 @@
-import ZigzagSequentialRepair
+module
+
+public import ZigzagSequentialRepair
+@[expose] public section
 
 /-! Conditional on all fresh bits, a candidate for an added edge can
 survive the earlier actual decisions only if its earlier fresh bits

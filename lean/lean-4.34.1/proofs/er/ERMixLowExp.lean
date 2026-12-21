@@ -1,4 +1,7 @@
-import ERMixLowGamma
+module
+
+public import ERMixLowGamma
+@[expose] public section
 
 /-! Explicit surplus for exponential remainders. -/
 noncomputable section

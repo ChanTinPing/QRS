@@ -1,4 +1,7 @@
-import Response.Regular.LowCriterion
+module
+
+public import Response.Regular.LowCriterion
+@[expose] public section
 
 open Real
 noncomputable section

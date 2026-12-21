@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualBranchAndCount
+module
+
+public import CriticalQueryTrueResidualForestActualBranchAndCount
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.Regular.SiteMoments
-import Mathlib.Data.Fintype.Option
+module
+
+public import Response.Regular.SiteMoments
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

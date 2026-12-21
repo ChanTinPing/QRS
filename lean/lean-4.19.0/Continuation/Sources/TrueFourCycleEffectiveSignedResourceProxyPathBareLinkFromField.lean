@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathUnifiedOperatorField
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterAtLength
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathUnifiedOperatorField
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterAtLength
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Filter Set Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeBoundedFirstExtra
-import TrueFourCycleNativeScopedInvokeCapacity
+module
+
+public import TrueFourCycleNativeBoundedFirstExtra
+public import TrueFourCycleNativeScopedInvokeCapacity
+@[expose] public section
 
 /-! A stopped real sweep followed by a declared active marker path
 has local ancestral blocks in every prefix. The declared branch is

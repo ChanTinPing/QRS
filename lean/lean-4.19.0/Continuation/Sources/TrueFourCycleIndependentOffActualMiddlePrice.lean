@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffPaidSectorStep
-import TrueFourCycleIndependentOffTrueCurvShortLedger
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
+module
+
+public import TrueFourCycleIndependentOffPaidSectorStep
+public import TrueFourCycleIndependentOffTrueCurvShortLedger
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.TerminalInvariants

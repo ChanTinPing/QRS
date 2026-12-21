@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveDegreeNumbers
-import TrueFourCycleLongInjectiveDegreeHorizon
-import BookPrivateCavityBFLActualDegree
+module
+
+public import TrueFourCycleLongInjectiveDegreeNumbers
+public import TrueFourCycleLongInjectiveDegreeHorizon
+public import BookPrivateCavityBFLActualDegree
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.TerminalInvariants JSP960.RemovalProcess

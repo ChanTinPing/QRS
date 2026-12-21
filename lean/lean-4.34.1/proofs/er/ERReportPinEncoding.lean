@@ -1,5 +1,8 @@
-import ERReportPinLoss
-import Response.SATGraph.Occupancy
+module
+
+public import ERReportPinLoss
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-! On fixed hidden words the real binary pin transcript is just the
 iid address list with truthful tests appended. This gives a common

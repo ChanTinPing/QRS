@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMassGrid
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMassGrid
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

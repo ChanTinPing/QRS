@@ -1,4 +1,7 @@
-import SATEnergyActualRootTrace
+module
+
+public import SATEnergyActualRootTrace
+@[expose] public section
 
 /-!
 # Relabeling a complete signed child list does not change the soft root trace

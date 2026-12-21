@@ -1,5 +1,8 @@
-import ERInsertLog
-import ERFreshPublic
+module
+
+public import ERInsertLog
+public import ERFreshPublic
+@[expose] public section
 
 /-! Move the independent public tag and its tape into a prescribed
 position of the enlarged iid inventory. -/

@@ -1,5 +1,8 @@
-import ERRequestOrder
-import Response.SATGraph.Processing
+module
+
+public import ERRequestOrder
+public import Response.SATGraph.Processing
+@[expose] public section
 
 /-! Conditional shuffle law, with an ordinary uniform fallback. -/
 noncomputable section

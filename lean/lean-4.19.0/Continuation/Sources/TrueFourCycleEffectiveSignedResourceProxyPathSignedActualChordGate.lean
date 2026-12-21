@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualChordRank
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedSize
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualChordRank
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedSize
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory JSP960.CodegreeMomentAssembly

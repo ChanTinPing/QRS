@@ -1,5 +1,8 @@
-import CriticalQueryActualLiteralSignedDrive
-import CriticalQueryActualProcessedReplay
+module
+
+public import CriticalQueryActualLiteralSignedDrive
+public import CriticalQueryActualProcessedReplay
+@[expose] public section
 
 /-! The guard used by the actual signed drive is not an additional
 stochastic hypothesis: all supported lifted prefixes satisfy it. -/

@@ -1,4 +1,7 @@
-import ZigzagRepairNextClipEdge
+module
+
+public import ZigzagRepairNextClipEdge
+@[expose] public section
 
 /-! Quadratic single-mass estimate on the actual residue, allowing a
 varying power between one and two. -/

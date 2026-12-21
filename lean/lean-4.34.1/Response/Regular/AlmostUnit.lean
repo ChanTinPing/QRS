@@ -1,4 +1,7 @@
-import Response.Regular.LawSubsequence
+module
+
+public import Response.Regular.LawSubsequence
+@[expose] public section
 
 open Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedDuhamelEntries
-import TrueFourCycleEffectiveSignedVolterraRightColumn
-import TrueFourCycleEffectiveDuhamelOrdinaryStep
+module
+
+public import TrueFourCycleEffectiveSignedDuhamelEntries
+public import TrueFourCycleEffectiveSignedVolterraRightColumn
+public import TrueFourCycleEffectiveDuhamelOrdinaryStep
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Matrix NormedSpace

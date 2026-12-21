@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWBudget
-import CriticalQueryActualLateNativeReferenceForestAtomPGWWitness
-import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWBudget
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWWitness
+public import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Reference
 open scoped Topology Classical

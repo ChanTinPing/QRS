@@ -1,4 +1,7 @@
-import SATReverseActualCavityWeight
+module
+
+public import SATReverseActualCavityWeight
+@[expose] public section
 
 /-! Before any label is revealed, the genuine marked edge is the
 original independent continuation with the actual reciprocal norm

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeMixedConePositiveOld
-import TrueFourCycleTimedChildSupport
+module
+
+public import TrueFourCycleNativeMixedConePositiveOld
+public import TrueFourCycleTimedChildSupport
+@[expose] public section
 
 /-! Chronological ordering after a real repick. It is the parent
 clock on the selected actual job that bounds the next gate clock.

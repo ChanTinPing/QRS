@@ -1,4 +1,7 @@
-import Response.SATModel.IntegerRoot
+module
+
+public import Response.SATModel.IntegerRoot
+@[expose] public section
 namespace Response.SATModel.Field.Mesh
 
 /-!

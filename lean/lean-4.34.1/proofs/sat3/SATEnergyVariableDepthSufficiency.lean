@@ -1,4 +1,7 @@
-import SATEnergyActualVariableWordLaw
+module
+
+public import SATEnergyActualVariableWordLaw
+@[expose] public section
 
 /-! The next depth-d variable word requires only the depth-d child bare
 shapes and the single incoming hit per clause. In particular a reverse

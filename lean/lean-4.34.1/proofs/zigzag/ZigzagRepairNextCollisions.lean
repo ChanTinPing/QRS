@@ -1,5 +1,8 @@
-import ZigzagRepairNextSlice
-import ZigzagRepairNextPacking
+module
+
+public import ZigzagRepairNextSlice
+public import ZigzagRepairNextPacking
+@[expose] public section
 
 /-! Expected number of forbidden b-set pairs and the corresponding
 exceptional event. -/

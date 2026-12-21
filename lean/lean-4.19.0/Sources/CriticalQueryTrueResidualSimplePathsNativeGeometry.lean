@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsNativeRankLaw
-import CriticalQueryTrueResidualSimplePathsSeedRankZero
-import CriticalQueryTrueResidualSimplePathsJointAbort
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeRankLaw
+public import CriticalQueryTrueResidualSimplePathsSeedRankZero
+public import CriticalQueryTrueResidualSimplePathsJointAbort
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference CriticalQuery.FixedSample

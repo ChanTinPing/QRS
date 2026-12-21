@@ -1,5 +1,8 @@
-import Response.ERLower.LowNumbers
-import Response.ERLower.LowValidity
+module
+
+public import Response.ERLower.LowNumbers
+public import Response.ERLower.LowValidity
+@[expose] public section
 
 /-! Explicit fixed-degree posterior validity tail for the low-information
 region. The stated logarithmic cutoff is deliberately loose. -/

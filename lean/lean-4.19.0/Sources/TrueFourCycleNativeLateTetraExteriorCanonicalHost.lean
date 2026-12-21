@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
-import TrueFourCycleNativeLatePhysicalRowsCalibration
-import TrueFourCycleNativeLateNamedPivotEffectiveActual
+module
+
+public import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
+public import TrueFourCycleNativeLatePhysicalRowsCalibration
+public import TrueFourCycleNativeLateNamedPivotEffectiveActual
+@[expose] public section
 
 /-! All ordinary exterior chart prices used by the true-prefix
 theorem are now instantiated on the genuine endpoint, including

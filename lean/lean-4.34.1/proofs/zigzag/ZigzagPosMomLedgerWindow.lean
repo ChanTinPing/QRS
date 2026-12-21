@@ -1,4 +1,7 @@
-import ZigzagPosMomLedgerRates
+module
+
+public import ZigzagPosMomLedgerRates
+@[expose] public section
 
 /-! The same sufficiently late window works for all actual placements. -/
 open Finset Real Filter

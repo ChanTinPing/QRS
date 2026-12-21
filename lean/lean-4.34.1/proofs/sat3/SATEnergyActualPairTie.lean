@@ -1,5 +1,8 @@
-import SATEnergyActualLabelSelection
-import SATEnergyActualRoundMass
+module
+
+public import SATEnergyActualLabelSelection
+public import SATEnergyActualRoundMass
+@[expose] public section
 
 /-!
 # The exact two-side adoption atom at a legal planted clause

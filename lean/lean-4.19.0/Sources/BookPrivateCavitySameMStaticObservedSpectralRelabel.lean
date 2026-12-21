@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticObservedActualRankCarrier
-import CriticalQueryTrueResidualForestSpectralDeletion
+
+public import BookPrivateCavitySameMStaticObservedActualRankCarrier
+public import CriticalQueryTrueResidualForestSpectralDeletion
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.CriticalQuery.FixedSample JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.CodegreeMomentAssembly

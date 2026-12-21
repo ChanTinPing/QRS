@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicatePathProduct
-import TrueFourCycleEffectiveOrderedArmIntegral
+module
+
+public import TrueFourCycleEffectiveDuplicatePathProduct
+public import TrueFourCycleEffectiveOrderedArmIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral

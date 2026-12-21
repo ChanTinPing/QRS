@@ -1,5 +1,8 @@
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Finset.Basic
+@[expose] public section
 
 /-! Once the old seed closure and the anchor are removed, a clean long
 cone's rim is a labelled simple path. Its directed indexing is forced

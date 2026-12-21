@@ -1,4 +1,7 @@
-import ZigzagRepairNextBoost
+module
+
+public import ZigzagRepairNextBoost
+@[expose] public section
 
 /-! A pair of disjoint matchings may reuse some graph edges. Once
 different labels have at most two vertices in common, the number of

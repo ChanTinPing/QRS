@@ -1,4 +1,7 @@
-import TrueFourCycleSignedMeasurableTransfer
+module
+
+public import TrueFourCycleSignedMeasurableTransfer
+@[expose] public section
 
 /-! The genuine marked brace as a six-bit finite eager protocol.
 Both measured runs and the fixed-core comparison follow from

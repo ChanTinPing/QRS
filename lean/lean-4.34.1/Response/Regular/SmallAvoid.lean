@@ -1,4 +1,7 @@
-import Response.Regular.TwoMass
+module
+
+public import Response.Regular.TwoMass
+@[expose] public section
 
 open Real
 noncomputable section

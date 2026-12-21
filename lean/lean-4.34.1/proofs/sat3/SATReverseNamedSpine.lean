@@ -1,5 +1,8 @@
-import SATReverseActualFixedLeaf
-import SATEnergyFixedLeafMass
+module
+
+public import SATReverseActualFixedLeaf
+public import SATEnergyFixedLeafMass
+@[expose] public section
 
 /-! A literal marked read is exactly a sum over the named physical
 frontier leaves, with their real off-path coefficient lists. -/

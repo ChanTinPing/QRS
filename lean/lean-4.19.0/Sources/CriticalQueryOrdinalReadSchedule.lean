@@ -1,5 +1,8 @@
-import CriticalQueryOrdinalBranchCap
-import CriticalQueryOrderedCountDisintegration
+module
+
+public import CriticalQueryOrdinalBranchCap
+public import CriticalQueryOrderedCountDisintegration
+@[expose] public section
 
 /-! A fixed-count script determines the full chronological schedule
 of parent accesses, including the exact ordinal owner of every

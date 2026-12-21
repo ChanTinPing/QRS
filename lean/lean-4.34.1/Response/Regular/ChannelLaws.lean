@@ -1,6 +1,9 @@
-import Response.Regular.ChannelLift
-import Response.Regular.ChannelSoftStep
-import Response.Regular.SlotEstimates
+module
+
+public import Response.Regular.ChannelLift
+public import Response.Regular.ChannelSoftStep
+public import Response.Regular.SlotEstimates
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

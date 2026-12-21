@@ -1,4 +1,7 @@
-import SATReverseTruePoissonStep
+module
+
+public import SATReverseTruePoissonStep
+@[expose] public section
 
 /-! Split the bare one-round witness across the variable and clause
 ends. The variable observable is any [0,1]-valued discrepancy weighted

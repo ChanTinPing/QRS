@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualPaddedMoment
+module
+
+public import CriticalQueryTrueResidualPaddedMoment
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

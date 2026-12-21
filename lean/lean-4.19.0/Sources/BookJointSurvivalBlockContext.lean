@@ -1,4 +1,7 @@
-import BookJointSurvivalAssayEvidence
+module
+
+public import BookJointSurvivalAssayEvidence
+@[expose] public section
 
 /-! Full untouched seed assays and the local context of each captured
 native cutoff lie on the same actual positive-extra chronology. -/

@@ -1,6 +1,9 @@
+module
+
 -- Source-only: products of all queried clipped port tails, with repeats as occurrences.
-import TrueFourCycleEffectiveRelativePortProductCentre
-import TrueFourCycleEffectiveDeadlineRectangle
+public import TrueFourCycleEffectiveRelativePortProductCentre
+public import TrueFourCycleEffectiveDeadlineRectangle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

@@ -1,5 +1,8 @@
-import ERReportPush
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import ERReportPush
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 /-! Compactness consumes the actual residual and the sign on fixed reports
 without assuming that the sequence of empirical channels itself converges. -/

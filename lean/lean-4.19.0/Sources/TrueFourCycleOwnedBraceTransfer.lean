@@ -1,5 +1,8 @@
-import TrueFourCycleCoreOwnedClockKeys
-import TrueFourCycleEagerBraceTransfer
+module
+
+public import TrueFourCycleCoreOwnedClockKeys
+public import TrueFourCycleEagerBraceTransfer
+@[expose] public section
 
 /-! True six-sweep brace with a specified ownership quotient.
 A core type is one logical coordinate per replica independent of its

@@ -1,4 +1,7 @@
-import Response.ER.ReplicaVariance
+module
+
+public import Response.ER.ReplicaVariance
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Pins

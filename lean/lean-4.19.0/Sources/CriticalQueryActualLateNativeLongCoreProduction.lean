@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeLongCorePerron
-import CriticalQueryActualLateNativeLongCoreNumbers
-import CriticalQueryActualLateNativeStoppedModeGate
-import CriticalQueryPhysicalUniformRank
+module
+
+public import CriticalQueryActualLateNativeLongCorePerron
+public import CriticalQueryActualLateNativeLongCoreNumbers
+public import CriticalQueryActualLateNativeStoppedModeGate
+public import CriticalQueryPhysicalUniformRank
+@[expose] public section
 
 /-! The nonforest remainder on the true side is superpolynomially small
 at the actual .795 production stop on the same existing host gates. -/

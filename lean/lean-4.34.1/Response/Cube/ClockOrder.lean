@@ -1,5 +1,8 @@
-import Response.Cube.Proposal
-import Mathlib.Data.Fin.Tuple.Sort
+module
+
+public import Response.Cube.Proposal
+public import Mathlib.Data.Fin.Tuple.Sort
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

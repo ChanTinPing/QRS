@@ -1,5 +1,8 @@
-import Response.Cube.EarlyProposal
-import Response.Cube.StarProposal
+module
+
+public import Response.Cube.EarlyProposal
+public import Response.Cube.StarProposal
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

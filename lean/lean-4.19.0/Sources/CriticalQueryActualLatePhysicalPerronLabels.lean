@@ -1,5 +1,8 @@
-import CriticalQueryActualLatePhysicalPerronPointwise
-import CriticalQueryActualLatePerronPair
+module
+
+public import CriticalQueryActualLatePhysicalPerronPointwise
+public import CriticalQueryActualLatePerronPair
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

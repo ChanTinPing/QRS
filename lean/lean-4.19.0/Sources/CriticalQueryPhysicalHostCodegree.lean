@@ -1,5 +1,8 @@
-import BookJointSurvivalUniformDeletionTheorem
-import CriticalQueryCodegreeCentering
+module
+
+public import BookJointSurvivalUniformDeletionTheorem
+public import CriticalQueryCodegreeCentering
+@[expose] public section
 
 /-! The physical terminal codegree theorem supplies the off-diagonal
 codegree cap for exploration on the very same labelled graph. -/

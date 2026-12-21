@@ -1,5 +1,8 @@
-import Response.SAT.GArmSplit
-import Response.SAT.GShuffle
+module
+
+public import Response.SAT.GArmSplit
+public import Response.SAT.GShuffle
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

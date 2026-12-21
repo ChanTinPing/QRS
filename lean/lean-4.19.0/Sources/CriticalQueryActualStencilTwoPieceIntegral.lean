@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilIndependentIntegrals
+module
+
+public import CriticalQueryActualStencilIndependentIntegrals
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample

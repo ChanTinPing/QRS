@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathCovariance
+module
+
+public import TrueFourCycleEffectivePathCovariance
+@[expose] public section
 
 /-! A two-colour effective core has one genuinely separate passive
 root. The product-subtracted three-root source keeps its mean as

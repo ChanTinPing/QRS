@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalFiniteSupport
+module
+
+public import CriticalQuerySupercriticalFiniteSupport
+@[expose] public section
 
 /-! Quenched negative result for fixed sampled mean degree past four.
 This is the support-count threshold of the argument, not a claim of

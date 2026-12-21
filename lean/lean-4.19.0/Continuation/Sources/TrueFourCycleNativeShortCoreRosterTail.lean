@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalRate
-import TrueFourCycleDepthStrength
+module
+
+public import TrueFourCycleNativeTerminalRate
+public import TrueFourCycleDepthStrength
+@[expose] public section
 
 /-! Scalar payment for discarding long cores after summing the signed
 logical coordinates of a cell to an endpoint covariance. The inputs

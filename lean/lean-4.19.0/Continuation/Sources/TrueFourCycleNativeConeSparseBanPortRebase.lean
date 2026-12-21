@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreLifeRelative
-import TrueFourCycleSeedDisabledCalibration
+module
+
+public import TrueFourCycleEffectiveRelativeCoreLifeRelative
+public import TrueFourCycleSeedDisabledCalibration
+@[expose] public section
 
 /-! The physical relative-cut estimate is on the full suffix list. The
 owner's cone moment is on the seed-disabled suffix. Transport the literal

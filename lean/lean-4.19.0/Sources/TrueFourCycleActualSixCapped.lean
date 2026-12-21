@@ -1,6 +1,9 @@
-import TrueFourCycleCappedMixedWitness
-import TrueFourCycleCappedMixedInitial
-import TrueFourCycleActualSixBraceWitness
+module
+
+public import TrueFourCycleCappedMixedWitness
+public import TrueFourCycleCappedMixedInitial
+public import TrueFourCycleActualSixBraceWitness
+@[expose] public section
 
 /-! Specialize the genuine priced overflow slice to the literal six
 queries of the signed three-root telescope. The cap is valid

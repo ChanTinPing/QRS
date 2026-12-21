@@ -1,4 +1,7 @@
-import Response.Regular.Missing
+module
+
+public import Response.Regular.Missing
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

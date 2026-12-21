@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFixedDeepLayout
-import TrueFourCycleNativeLateActualMatchedChart
+module
+
+public import TrueFourCycleNativeLateFixedDeepLayout
+public import TrueFourCycleNativeLateActualMatchedChart
+@[expose] public section
 
 /-! A full-left deep routed arm provides exactly the fixed
 bank's layout, all literal supported calls and the actual

@@ -1,4 +1,7 @@
-import ZigzagTagProductLaw
+module
+
+public import ZigzagTagProductLaw
+@[expose] public section
 
 /-! Ordered conditioning in the private-tag cube. An event is
 independent of avoidance rules supported on coordinates disjoint from

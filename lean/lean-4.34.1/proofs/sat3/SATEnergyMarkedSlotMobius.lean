@@ -1,5 +1,8 @@
-import SATEnergyActualSquaredKernel
-import SATEnergyBareWindowProjective
+module
+
+public import SATEnergyActualSquaredKernel
+public import SATEnergyBareWindowProjective
+@[expose] public section
 
 /-! At one true marked slot, the cofactor product omits exactly the
 marked clause. Swapping which signed arm is processed gives precisely

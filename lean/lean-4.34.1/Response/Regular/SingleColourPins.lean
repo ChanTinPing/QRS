@@ -1,5 +1,8 @@
-import Response.Regular.PinTail
-import Mathlib.Data.Fintype.Option
+module
+
+public import Response.Regular.PinTail
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

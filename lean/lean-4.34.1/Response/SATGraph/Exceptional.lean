@@ -1,5 +1,8 @@
-import Response.SATGraph.Repair
-import Response.SATGraph.Cells
+module
+
+public import Response.SATGraph.Repair
+public import Response.SATGraph.Cells
+@[expose] public section
 
 /-!
 # Decoding with an exceptional set, without revealing the exception

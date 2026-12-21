@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleClassify
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleClassify
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

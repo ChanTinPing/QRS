@@ -1,4 +1,7 @@
-import ZigzagTransWeighted
+module
+
+public import ZigzagTransWeighted
+@[expose] public section
 
 /-! Markov clipping of the admissible permutations, relative to the exact
 exponential normalizer of the one-hole weight. -/

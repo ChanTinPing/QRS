@@ -1,5 +1,8 @@
-import Response.ERLower.SlotMix
-import Response.ERLower.NumEffect
+module
+
+public import Response.ERLower.SlotMix
+public import Response.ERLower.NumEffect
+@[expose] public section
 
 /-! Actual calibrated numerator of the independent cavity experiment,
 with a sector cut made on the array of priors. -/

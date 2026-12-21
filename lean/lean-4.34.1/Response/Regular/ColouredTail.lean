@@ -1,4 +1,7 @@
-import Response.Regular.ColouredBudget
+module
+
+public import Response.Regular.ColouredBudget
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFOPositive
-import CriticalQueryTrueResidualForestActualRosterERChart
+module
+
+public import CriticalQueryReferenceFIFOPositive
+public import CriticalQueryTrueResidualForestActualRosterERChart
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Reference Poissonization
 open scoped Classical

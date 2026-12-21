@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordComponentPartition
+module
+
+public import CriticalQueryTrueResidualForestChordComponentPartition
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

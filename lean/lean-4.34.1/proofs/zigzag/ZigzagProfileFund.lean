@@ -1,5 +1,8 @@
-import ZigzagProfileRows
-import ZigzagProfileUniform
+module
+
+public import ZigzagProfileRows
+public import ZigzagProfileUniform
+@[expose] public section
 
 /-! The actual finite weighted colouring trial, with its full short
 and long pair sums, on every graph outside the separation exception. -/

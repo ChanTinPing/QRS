@@ -1,5 +1,8 @@
-import Response.Regular.Entropy
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Response.Regular.Entropy
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 open Real
 noncomputable section

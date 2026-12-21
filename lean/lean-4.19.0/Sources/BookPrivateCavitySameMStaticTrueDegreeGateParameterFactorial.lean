@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterDepthBound
-import BookPrivateCavityLinearDepth
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterDepthBound
+public import BookPrivateCavityLinearDepth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set MeasureTheory intervalIntegral Filter JSP960.BookPrivateCavity

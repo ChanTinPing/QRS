@@ -1,5 +1,8 @@
-import Response.Regular.LowOverlap
-import Response.Regular.StarProfile
+module
+
+public import Response.Regular.LowOverlap
+public import Response.Regular.StarProfile
+@[expose] public section
 
 open Real Finset
 noncomputable section

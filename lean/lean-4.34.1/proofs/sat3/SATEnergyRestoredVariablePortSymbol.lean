@@ -1,5 +1,8 @@
-import SATEnergyRestoredVariablePortLayer
-import SATEnergyVariablePortReindexBits
+module
+
+public import SATEnergyRestoredVariablePortLayer
+public import SATEnergyVariablePortReindexBits
+@[expose] public section
 
 /-! The positive named Palm decoder preserves the same physical incoming
 colour after undoing move-last. The whole-word and edge labels are coupled,

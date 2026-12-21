@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowPermuted
-import SATEnergyCanonicalBankTransport
+module
+
+public import SATEnergyFixedWindowPermuted
+public import SATEnergyCanonicalBankTransport
+@[expose] public section
 open Response.ER
 
 open scoped Classical

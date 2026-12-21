@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeDyson
-import TrueFourCycleEffectiveFactorPathConvolution
+module
+
+public import TrueFourCycleEffectiveSharedSpokeDyson
+public import TrueFourCycleEffectiveFactorPathConvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset

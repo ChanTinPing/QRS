@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowObserveR
-import SATEnergyFixedWindowNull
+module
+
+public import SATEnergyFixedWindowObserveR
+public import SATEnergyFixedWindowNull
+@[expose] public section
 
 /-! A clause estimate tested under the true Palm law remains valid
 after selecting any address in a reconstructed variable. -/

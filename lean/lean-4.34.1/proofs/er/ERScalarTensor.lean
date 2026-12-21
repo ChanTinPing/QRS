@@ -1,6 +1,9 @@
-import ERScalarBalanced
-import ERChartRead
-import ERChartTensor
+module
+
+public import ERScalarBalanced
+public import ERChartRead
+public import ERChartTensor
+@[expose] public section
 
 /-! Integration of a tensor of one-slot tests through independent
 history, scalar and report draws. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraNamedRoster
+module
+
+public import TrueFourCycleNativeLateTetraNamedRoster
+@[expose] public section
 
 /-! Canonical capped query with a fixed tetrahedron, three specified
 target edges in it, and one of its physical named faces as pivot.

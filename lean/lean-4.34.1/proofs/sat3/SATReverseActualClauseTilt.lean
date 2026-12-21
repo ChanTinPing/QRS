@@ -1,5 +1,8 @@
-import SATReverseActualVariableTilt
-import SATReverseActualClauseLimit
+module
+
+public import SATReverseActualVariableTilt
+public import SATReverseActualClauseLimit
+@[expose] public section
 
 /-! A clause exposes only the conjunction of the child warnings.
 The two independent bare windows turn into a single joint tilt.

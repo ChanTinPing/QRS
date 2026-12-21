@@ -1,4 +1,7 @@
-import BookJointSurvivalTimeline
+module
+
+public import BookJointSurvivalTimeline
+@[expose] public section
 
 /-! Pointwise coupling: multiply every used clock and the horizon by the
 same positive value. Even eager read order is preserved, also on ties. -/

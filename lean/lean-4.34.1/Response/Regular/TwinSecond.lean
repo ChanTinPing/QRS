@@ -1,6 +1,9 @@
-import Response.Regular.TwinNear
-import Response.Regular.TwinCover
-import Response.Regular.PrunedSecond
+module
+
+public import Response.Regular.TwinNear
+public import Response.Regular.TwinCover
+public import Response.Regular.PrunedSecond
+@[expose] public section
 
 open Finset Real Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

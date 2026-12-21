@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyThinPredictorTail
-import TerminalDegreeLateEnergyThinPredictorAnnealed
-import TerminalDegreeLateEnergyThinPredictorNoise
+module
+
+public import TerminalDegreeLateEnergyThinPredictorTail
+public import TerminalDegreeLateEnergyThinPredictorAnnealed
+public import TerminalDegreeLateEnergyThinPredictorNoise
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Real Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,4 +1,7 @@
-import Response.ER.Choices
+module
+
+public import Response.ER.Choices
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

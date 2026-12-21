@@ -1,5 +1,8 @@
-import TrueFourCycleOpenWedgeTransport
-import TrueFourCycleMixedClosedMass
+module
+
+public import TrueFourCycleOpenWedgeTransport
+public import TrueFourCycleMixedClosedMass
+@[expose] public section
 
 /-! In a mixed high-extra certificate all charges are paired physical
 birth assays. No survival bound is imposed on a dummy seed singleton. -/

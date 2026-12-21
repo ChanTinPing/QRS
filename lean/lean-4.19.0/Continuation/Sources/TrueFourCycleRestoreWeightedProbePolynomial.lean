@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreGateMarkPerturbation
+module
+
+public import TrueFourCycleRestoreGateMarkPerturbation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity JSP960.BookSingleSurvival.OffPathTiming

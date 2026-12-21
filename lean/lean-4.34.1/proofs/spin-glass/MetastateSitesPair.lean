@@ -1,4 +1,7 @@
-import MetastateSitesTilt
+module
+
+public import MetastateSitesTilt
+@[expose] public section
 
 namespace FVGibbs.Metastate.Sites
 open MeasureTheory ProbabilityTheory Filter FVExterior BoundaryGap Real SpinReweight

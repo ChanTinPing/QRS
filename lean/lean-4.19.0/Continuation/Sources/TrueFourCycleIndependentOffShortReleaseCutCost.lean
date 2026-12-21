@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortActualReleaseLocalWidth
-import TrueFourCycleIndependentOffShortFixedHeadClockBudget
-import TrueFourCycleIndependentOffShortSameClockFactorialDebt
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseLocalWidth
+public import TrueFourCycleIndependentOffShortFixedHeadClockBudget
+public import TrueFourCycleIndependentOffShortSameClockFactorialDebt
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity.SameM.DegreeEnergy

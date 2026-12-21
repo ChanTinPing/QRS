@@ -1,4 +1,7 @@
-import SATEnergyClockViewEmbedding
+module
+
+public import SATEnergyClockViewEmbedding
+@[expose] public section
 
 /-!
 # A single common neighborhood reports a root clause failure

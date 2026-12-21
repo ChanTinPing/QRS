@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordConnector
-import CriticalQueryTrueResidualForestChordRelabel
+module
+
+public import CriticalQueryTrueResidualForestChordConnector
+public import CriticalQueryTrueResidualForestChordRelabel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

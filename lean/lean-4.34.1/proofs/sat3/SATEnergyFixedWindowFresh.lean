@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowTagTriple
+module
+
+public import SATEnergyFixedWindowTagTriple
+@[expose] public section
 
 /-! Product of fresh labels at every valid type, including empty and
 null types. The whole-word Palm identity and these product marginals

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowBridge
+module
+
+public import SATEnergyFixedWindowBridge
+@[expose] public section
 
 /-! The source table is an exact integer census, not a publicly
 observable list of its hidden colours. Its repeated inventory and every

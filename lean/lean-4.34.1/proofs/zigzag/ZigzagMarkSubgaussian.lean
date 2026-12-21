@@ -1,6 +1,9 @@
-import ZigzagSquareExponential
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import ZigzagSquareExponential
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+@[expose] public section
 
 /-! A finite-product Hoeffding bound for the centered marked fields. -/
 open Finset Real Set

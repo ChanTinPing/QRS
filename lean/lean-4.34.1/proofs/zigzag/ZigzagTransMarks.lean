@@ -1,4 +1,7 @@
-import ZigzagTransSlots
+module
+
+public import ZigzagTransSlots
+@[expose] public section
 
 /-! Arbitrary finite catalogues of marks, one mark per slot class.
 The catalogue can depend on the exposed part of the assignment. -/

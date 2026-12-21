@@ -1,5 +1,8 @@
-import CriticalQueryActualLateSevenTermHellinger
-import CriticalQueryActualLateTallyTelescope
+module
+
+public import CriticalQueryActualLateSevenTermHellinger
+public import CriticalQueryActualLateTallyTelescope
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

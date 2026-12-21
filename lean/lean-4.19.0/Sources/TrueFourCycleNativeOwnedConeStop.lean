@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedHonesty
+module
+
+public import TrueFourCycleAnnotatedHonesty
+@[expose] public section
 
 /-! The reverse owned-clock replay on a fixed open cone now produces a
 physical support certificate at an actual stopping event: both markers

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalStoppedOnce
-import CriticalQueryTrueResidualForestActualOriginalDensitySource
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalStoppedOnce
+public import CriticalQueryTrueResidualForestActualOriginalDensitySource
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO
 open scoped Classical

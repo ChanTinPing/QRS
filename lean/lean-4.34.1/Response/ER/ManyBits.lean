@@ -1,5 +1,8 @@
-import Response.ER.SendBit
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Response.ER.SendBit
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Warning.Net

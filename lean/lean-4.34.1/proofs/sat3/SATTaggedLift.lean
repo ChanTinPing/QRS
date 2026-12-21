@@ -1,4 +1,7 @@
-import SATTaggedTaylor
+module
+
+public import SATTaggedTaylor
+@[expose] public section
 
 /-! Realization of the Taylor estimate on a Poisson cloud. No conditioning,
 arrival-time derivative or continuity of a path of laws is required. -/

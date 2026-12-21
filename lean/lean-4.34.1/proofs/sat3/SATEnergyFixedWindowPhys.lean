@@ -1,7 +1,10 @@
-import SATEnergyFixedWindowPayload
-import SATReversePhysicalVariablePalm
-import SATEnergyRestoredPositiveNamedColour
-import SATEnergyActualNegativeWordPalm
+module
+
+public import SATEnergyFixedWindowPayload
+public import SATReversePhysicalVariablePalm
+public import SATEnergyRestoredPositiveNamedColour
+public import SATEnergyActualNegativeWordPalm
+@[expose] public section
 
 /-! Campbell's identity for arbitrary Borel tests on the whole
 reinserted variable, including all hidden half marks. -/

@@ -1,5 +1,8 @@
-import ZigzagProfileAdmissible
-import ZigzagHighSparsePlacementWindow
+module
+
+public import ZigzagProfileAdmissible
+public import ZigzagHighSparsePlacementWindow
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

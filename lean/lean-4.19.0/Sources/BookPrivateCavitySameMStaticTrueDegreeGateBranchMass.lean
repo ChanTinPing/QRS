@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSingleBranch
-import BookPrivateCavitySameMStaticTrueDegreeGateActualClockSurvival
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSingleBranch
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualClockSurvival
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

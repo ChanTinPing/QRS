@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighGridRound
-import Response.SATSign.FaceHighGrid
+module
+
+public import Response.SATSign.FaceHighGridRound
+public import Response.SATSign.FaceHighGrid
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

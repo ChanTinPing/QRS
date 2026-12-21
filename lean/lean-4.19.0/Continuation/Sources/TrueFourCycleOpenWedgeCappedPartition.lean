@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeForwardOwner
-import TrueFourCycleOpenWedgeGenuineSpokes
-import TrueFourCycleNativeMarkedCoreOwner
-import TrueFourCycleOpenWedgeOwnerCap
-import TrueFourCycleNativeOwnedCoreRoster
+public import TrueFourCycleOpenWedgeForwardOwner
+public import TrueFourCycleOpenWedgeGenuineSpokes
+public import TrueFourCycleNativeMarkedCoreOwner
+public import TrueFourCycleOpenWedgeOwnerCap
+public import TrueFourCycleNativeOwnedCoreRoster
+@[expose] public section
 
 /-! Genuine signed low-extra readout, partitioned by oriented open
 cores. The first cut is on the same physical six-stage history. -/

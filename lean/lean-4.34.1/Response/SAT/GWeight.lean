@@ -1,4 +1,7 @@
-import Response.SAT.GCert
+module
+
+public import Response.SAT.GCert
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Disk.Geo

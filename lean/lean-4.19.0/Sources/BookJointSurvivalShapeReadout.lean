@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeDictionary
+module
+
+public import BookJointSurvivalShapeDictionary
+@[expose] public section
 
 /-! A decoded plane code determines its actual labelled support. Unused
 twin spokes are reconstructed from their birth label and pivot. -/

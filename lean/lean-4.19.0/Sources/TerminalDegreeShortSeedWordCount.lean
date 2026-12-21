@@ -1,5 +1,8 @@
-import TerminalDegreeShortMarkerAttachment
-import TerminalDegreeFiniteMeasureSeries
+module
+
+public import TerminalDegreeShortMarkerAttachment
+public import TerminalDegreeFiniteMeasureSeries
+@[expose] public section
 
 /-!
 # Seed-averaged marked word bound

@@ -1,6 +1,9 @@
-import ERResidualRoot
-import ERResidualTyped
-import ERReportFullNomination
+module
+
+public import ERResidualRoot
+public import ERResidualTyped
+public import ERReportFullNomination
+@[expose] public section
 
 /-! Decompose a posterior read into the genuine typed nominations
 with their actual weights. The same formula transports arbitrary

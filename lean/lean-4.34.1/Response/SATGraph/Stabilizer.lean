@@ -1,4 +1,7 @@
-import Response.SATGraph.PermutedDeck
+module
+
+public import Response.SATGraph.PermutedDeck
+@[expose] public section
 
 /-!
 # Local conditioning without a surgery algorithm

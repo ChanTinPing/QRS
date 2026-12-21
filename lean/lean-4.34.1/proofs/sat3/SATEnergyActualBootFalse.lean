@@ -1,5 +1,8 @@
-import SATEnergyMarkedRelayThreeInputs
-import SATEnergyActualNorthState
+module
+
+public import SATEnergyMarkedRelayThreeInputs
+public import SATEnergyActualNorthState
+@[expose] public section
 
 /-!
 # The genuinely available false sibling has mass exactly X + q

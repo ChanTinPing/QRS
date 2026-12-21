@@ -1,7 +1,10 @@
+module
+
 -- Source only. Native powers for the four post-transfer adjacent fees.
-import TrueFourCycleAdjacentOpenLocalBoxPowerLedger
-import TrueFourCycleAdjacentOpenActualPrivateContract
-import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+public import TrueFourCycleAdjacentOpenLocalBoxPowerLedger
+public import TrueFourCycleAdjacentOpenActualPrivateContract
+public import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

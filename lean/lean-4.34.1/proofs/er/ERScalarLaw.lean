@@ -1,4 +1,7 @@
-import ERScalarPosterior
+module
+
+public import ERScalarPosterior
+@[expose] public section
 
 /-! Push the physical conditional scalar and independent reference
 observation to the compact calibrated input law. -/

@@ -1,5 +1,8 @@
-import SATEnergyFactoryConditionalMarks
-import SATEnergyActualMarkedReservoir
+module
+
+public import SATEnergyFactoryConditionalMarks
+public import SATEnergyActualMarkedReservoir
+@[expose] public section
 
 /-!
 # The actual full opposite-color draw is the empirical conditional mark

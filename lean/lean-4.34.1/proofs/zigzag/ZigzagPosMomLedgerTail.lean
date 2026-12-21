@@ -1,4 +1,7 @@
-import ZigzagPosMomLedgerBound
+module
+
+public import ZigzagPosMomLedgerBound
+@[expose] public section
 
 /-! The cutoff follows the exact cost of doubling the field. -/
 open Finset Real Filter

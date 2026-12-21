@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairOrdinal
+module
+
+public import CriticalQueryPhysicalPairOrdinal
+@[expose] public section
 
 /-! Disjoint fixed ancestry chains determine a unique exact rank in
 each proposed FIFO birth batch. The frozen count list, not the

@@ -1,4 +1,7 @@
-import ZigzagHighLargeOccupancyWindow
+module
+
+public import ZigzagHighLargeOccupancyWindow
+@[expose] public section
 
 /-! The complete sparse placement contribution on one common
 residue. The three disjoint ranges use the actual permutations. -/

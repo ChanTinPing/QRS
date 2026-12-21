@@ -1,5 +1,8 @@
-import ZigzagPosMomLedger
-import ZigzagSparseEdgeCharge
+module
+
+public import ZigzagPosMomLedger
+public import ZigzagSparseEdgeCharge
+@[expose] public section
 
 /-! A deterministic envelope for the field, incidence and star errors. -/
 open Finset Real Filter

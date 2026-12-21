@@ -1,4 +1,7 @@
-import SATEnergyJensenSeriesBound
+module
+
+public import SATEnergyJensenSeriesBound
+@[expose] public section
 
 /-! The positive series is exactly the diluted scalar/sibling average
 in the squared physical derivative. This step uses the true stationary

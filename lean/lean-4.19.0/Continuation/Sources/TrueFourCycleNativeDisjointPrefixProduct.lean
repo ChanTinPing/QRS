@@ -1,6 +1,9 @@
-import TrueFourCycleNativePreStableConeClip
-import TrueFourCycleEffectiveMappedPathCovariance
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import TrueFourCycleNativePreStableConeClip
+public import TrueFourCycleEffectiveMappedPathCovariance
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 /-! Functions of any two disjoint selected coordinate sets of one
 finite iid tape factor exactly. Clipping fills outside coordinates by

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowBank
+module
+
+public import SATEnergyFixedWindowBank
+@[expose] public section
 
 /-! Pointwise comparison of the actual coded finite repair against the
 observer on visible words. The only features of the decoding map needed

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWDecorated
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWDecorated
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

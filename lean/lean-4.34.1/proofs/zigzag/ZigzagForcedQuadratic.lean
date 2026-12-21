@@ -1,5 +1,8 @@
-import ZigzagMarkProductMoments
-import ZigzagMarkOccupancy
+module
+
+public import ZigzagMarkProductMoments
+public import ZigzagMarkOccupancy
+@[expose] public section
 
 /-! The residual quadratic term from the fully forced top tags. -/
 open Finset Real

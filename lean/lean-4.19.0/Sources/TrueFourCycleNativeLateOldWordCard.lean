@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateOldWordPaid
+module
+
+public import TrueFourCycleNativeLateOldWordPaid
+@[expose] public section
 
 /-! Compress the finite set of old ancestral words by physical
 triangle type, not by its repetitions in the old sweeps. All but

@@ -1,6 +1,9 @@
-import Response.SATGraph.Display
-import Response.SATGraph.Costing
-import Response.SATGraph.SideLaw
+module
+
+public import Response.SATGraph.Display
+public import Response.SATGraph.Costing
+public import Response.SATGraph.SideLaw
+@[expose] public section
 
 /-!
 # Exact factorization of the public observation and its terminal posterior

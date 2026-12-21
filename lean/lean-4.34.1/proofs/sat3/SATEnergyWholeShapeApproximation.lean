@@ -1,4 +1,7 @@
-import SATEnergyActualStationaryEndogeny
+module
+
+public import SATEnergyActualStationaryEndogeny
+@[expose] public section
 
 /-! Actual discrete bare-shape reports approximate the true stationary
 scalar field, with an explicit L1 bound on the genuine whole half law.

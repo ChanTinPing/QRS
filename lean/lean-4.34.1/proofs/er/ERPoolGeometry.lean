@@ -1,5 +1,8 @@
-import ERPortMatrix
-import ERPoolData
+module
+
+public import ERPortMatrix
+public import ERPoolData
+@[expose] public section
 
 /-! The state of an oriented port consists of its matching tag and
 the entire missing list of its star. This suffices both for traversing

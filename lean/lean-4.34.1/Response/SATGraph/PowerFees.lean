@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerCount
+module
+
+public import Response.SATGraph.PowerCount
+@[expose] public section
 
 /-!
 # The entire sum of the entropy comparison errors

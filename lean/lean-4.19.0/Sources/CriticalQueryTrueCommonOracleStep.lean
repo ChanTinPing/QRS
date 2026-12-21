@@ -1,4 +1,7 @@
-import CriticalQueryTrueVisibleDecode
+module
+
+public import CriticalQueryTrueVisibleDecode
+@[expose] public section
 
 /-! One real canonical row and the common visible Poisson oracle,
 with the actual-slot geometry and no spurious dependence on labels in

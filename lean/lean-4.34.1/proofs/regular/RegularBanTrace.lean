@@ -1,6 +1,9 @@
-import RegularTourTrace
-import RegularSlotChange
-import RegularMenuRule
+module
+
+public import RegularTourTrace
+public import RegularSlotChange
+public import RegularMenuRule
+@[expose] public section
 
 /-! The residual trace is a fixed finite sum independent of the labels,
 orientation and sockets used to describe a particular cycle. -/

@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import TrueFourCycleActualClipEnvelope
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import TrueFourCycleActualClipEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

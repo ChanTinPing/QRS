@@ -1,6 +1,9 @@
-import Response.SAT.Mix
-import Response.SAT.Bin
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Response.SAT.Mix
+public import Response.SAT.Bin
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.SAT

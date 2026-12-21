@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExactCovariance
-import TrueFourCycleOpenWedgeDirtyCover
+public import TrueFourCycleOpenWedgeExactCovariance
+public import TrueFourCycleOpenWedgeDirtyCover
+@[expose] public section
 
 /-! Endpoints of the exact local comparison: the left side is a real
 two-root covariance; the right side uses fixed finite oriented-core

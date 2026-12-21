@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathTailRectangle
-import TrueFourCycleEffectiveProbeMarginals
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathTailRectangle
+public import TrueFourCycleEffectiveProbeMarginals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

@@ -1,7 +1,10 @@
-import Response.Zigzag.Orders
-import Response.Zigzag.Trade
-import Response.Zigzag.Income
-import Response.Zigzag.Stock
+module
+
+public import Response.Zigzag.Orders
+public import Response.Zigzag.Trade
+public import Response.Zigzag.Income
+public import Response.Zigzag.Stock
+@[expose] public section
 open Finset Filter Real
 open scoped Topology Classical
 noncomputable section

@@ -1,4 +1,7 @@
-import FVGibbsSpec
+module
+
+public import FVGibbsSpec
+@[expose] public section
 
 /-!
 # Evaluating plus-exterior measures

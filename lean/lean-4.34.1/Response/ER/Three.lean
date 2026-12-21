@@ -1,4 +1,7 @@
-import Response.ER.Parameters
+module
+
+public import Response.ER.Parameters
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Probe

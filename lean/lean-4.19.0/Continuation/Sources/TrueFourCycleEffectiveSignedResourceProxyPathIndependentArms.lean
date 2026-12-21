@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathArmParamMeasurable
-import TrueFourCycleEffectiveSignedResourceProxyTetraHeterogeneousProjection
-import BookPrivateCavityUnitSupport
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathArmParamMeasurable
+public import TrueFourCycleEffectiveSignedResourceProxyTetraHeterogeneousProjection
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral JSP960.BookPrivateCavity

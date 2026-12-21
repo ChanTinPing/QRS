@@ -1,5 +1,8 @@
-import ERReportJointContinuous
-import Response.ERLower.BayesProbe
+module
+
+public import ERReportJointContinuous
+public import Response.ERLower.BayesProbe
+@[expose] public section
 /-! Use the common output of the physical cut/reattachment directly.
 The retained observation is the first component; no external
 conditional likelihood or common hidden marginal is needed. -/

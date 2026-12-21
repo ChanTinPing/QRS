@@ -1,7 +1,10 @@
-import Response.ERLower.SafeWords
-import Response.ERLower.LowScore
-import Response.ERLower.ProductVariance
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+module
+
+public import Response.ERLower.SafeWords
+public import Response.ERLower.LowScore
+public import Response.ERLower.ProductVariance
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+@[expose] public section
 
 /-! Average the vetoed score *under the true one-colour conditional
 product*. No independence assertion is made about colour scores. -/

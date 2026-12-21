@@ -1,5 +1,8 @@
-import SATEnergyActualProposalMeasure
-import SATEnergyMeasuredTieBudget
+module
+
+public import SATEnergyActualProposalMeasure
+public import SATEnergyMeasuredTieBudget
+@[expose] public section
 
 /-!
 # Read the actual finite clock status on each isolated labeled half

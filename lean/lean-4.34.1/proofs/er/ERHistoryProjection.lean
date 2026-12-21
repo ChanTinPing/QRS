@@ -1,4 +1,7 @@
-import ERWarningProjection
+module
+
+public import ERWarningProjection
+@[expose] public section
 
 /-! Any projection preserving the joint history/scalar law also
 preserves the law of each whole ordered list. No full-support

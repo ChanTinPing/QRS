@@ -1,4 +1,7 @@
-import TrueFourCycleNormalizedRemainder
+module
+
+public import TrueFourCycleNormalizedRemainder
+@[expose] public section
 
 /-! The terminal contribution of the real marginal error once its
 audited source inequalities are available. The terminal profile

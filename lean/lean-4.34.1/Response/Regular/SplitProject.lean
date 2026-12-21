@@ -1,4 +1,7 @@
-import Response.Regular.SplitVolume
+module
+
+public import Response.Regular.SplitVolume
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

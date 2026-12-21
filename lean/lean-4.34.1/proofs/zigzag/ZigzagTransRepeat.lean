@@ -1,5 +1,8 @@
-import ZigzagWeightedCells
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import ZigzagWeightedCells
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+@[expose] public section
 
 /-! Expansion by repeated columns. Every occupied column after the
 first hit costs a factor two per repetition. A random subset of the

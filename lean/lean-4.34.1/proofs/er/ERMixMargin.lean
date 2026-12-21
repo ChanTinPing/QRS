@@ -1,4 +1,7 @@
-import ERMixFee
+module
+
+public import ERMixFee
+@[expose] public section
 
 /-! The square saved at an interior colour dominates the
 fluctuation uniformly for sufficiently large k. -/

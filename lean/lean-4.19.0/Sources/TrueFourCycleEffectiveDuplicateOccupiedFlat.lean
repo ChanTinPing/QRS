@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixSpokeTop
-import TrueFourCycleEffectiveDuplicateWalkExpansion
+module
+
+public import TrueFourCycleEffectiveSignedPrefixSpokeTop
+public import TrueFourCycleEffectiveDuplicateWalkExpansion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

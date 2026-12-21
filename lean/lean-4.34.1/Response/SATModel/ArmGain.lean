@@ -1,4 +1,7 @@
-import Response.SATModel.LogSeries
+module
+
+public import Response.SATModel.LogSeries
+@[expose] public section
 
 /-!
 Spend an independent batch of warnings on just one of the two signs.

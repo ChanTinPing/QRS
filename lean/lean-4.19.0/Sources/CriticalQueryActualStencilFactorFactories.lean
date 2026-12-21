@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilWholeProduct
+module
+
+public import CriticalQueryActualStencilWholeProduct
+@[expose] public section
 
 /-! The three actual reduced-stencil factors are now explicit:
 a uniform root factor, a pinned one-edge factor, and an unpinned

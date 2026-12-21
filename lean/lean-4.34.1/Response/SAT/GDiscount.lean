@@ -1,4 +1,7 @@
-import Response.SAT.GLens
+module
+
+public import Response.SAT.GLens
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.SAT.Frame

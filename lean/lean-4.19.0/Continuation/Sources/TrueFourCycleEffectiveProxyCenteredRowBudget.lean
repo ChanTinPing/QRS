@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveProxySignedCycleOneSided
-import TrueFourCyclePrefixSignedGradientCentered
+module
+
+public import TrueFourCycleEffectiveProxySignedCycleOneSided
+public import TrueFourCyclePrefixSignedGradientCentered
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

@@ -1,4 +1,7 @@
-import SATEnergyRerootPorts
+module
+
+public import SATEnergyRerootPorts
+@[expose] public section
 
 /-!
 # The same synchronous least histories after a genuine physical re-root

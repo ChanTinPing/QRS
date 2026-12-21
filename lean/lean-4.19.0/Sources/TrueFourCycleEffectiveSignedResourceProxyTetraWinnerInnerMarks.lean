@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraMarkClip
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraMarkClip
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

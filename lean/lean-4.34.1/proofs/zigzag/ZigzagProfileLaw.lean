@@ -1,4 +1,7 @@
-import ZigzagProfileWidth
+module
+
+public import ZigzagProfileWidth
+@[expose] public section
 
 /-! Work in coordinates measured downward from the cap.  All estimates
 are finite, including the exponential moment of the gap. -/

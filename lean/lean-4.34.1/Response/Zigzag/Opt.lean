@@ -1,6 +1,9 @@
-import Response.Zigzag.Solve
-import Response.Zigzag.Bracket
-import Response.Zigzag.Dir
+module
+
+public import Response.Zigzag.Solve
+public import Response.Zigzag.Bracket
+public import Response.Zigzag.Dir
+@[expose] public section
 open Real Finset
 open scoped Classical
 noncomputable section

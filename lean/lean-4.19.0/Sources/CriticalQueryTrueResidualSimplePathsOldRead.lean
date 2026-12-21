@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsScanner
+module
+
+public import CriticalQueryTrueResidualSimplePathsScanner
+@[expose] public section
 
 /-! On a clean completed private scan, a historical read is either
 a historical seed or has an actually entered witness ending at a

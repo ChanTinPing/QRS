@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualRemainderTV
-import CriticalQueryTrueResidualForestChordForestSignedRate
+module
+
+public import CriticalQueryTrueResidualForestActualRemainderTV
+public import CriticalQueryTrueResidualForestChordForestSignedRate
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

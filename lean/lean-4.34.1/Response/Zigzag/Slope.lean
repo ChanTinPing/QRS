@@ -1,4 +1,7 @@
-import Response.Zigzag.LogSlope
+module
+
+public import Response.Zigzag.LogSlope
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Zigzag.Tilt

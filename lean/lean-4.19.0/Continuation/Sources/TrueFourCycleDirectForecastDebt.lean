@@ -1,5 +1,8 @@
-import TrueFourCycleDirectNativeCenter
-import TrueFourCycleIndependentOffSameMBridge
+module
+
+public import TrueFourCycleDirectNativeCenter
+public import TrueFourCycleIndependentOffSameMBridge
+@[expose] public section
 
 /-! Draft q_H-specific adapter. Uniform-in-center literal product debt
 means no actual-terminal-density replacement is needed here. -/

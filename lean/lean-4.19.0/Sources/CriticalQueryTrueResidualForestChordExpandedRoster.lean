@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordExpandedIntegral
+module
+
+public import CriticalQueryTrueResidualForestChordExpandedIntegral
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialCanonicalAnnealed
-import TrueFourCycleNativeEffectiveRawMarkedLoss
+module
+
+public import TrueFourCycleNativeInitialCanonicalAnnealed
+public import TrueFourCycleNativeEffectiveRawMarkedLoss
+@[expose] public section
 
 /-! The numerical tail can pay both the reachable-pivot dictionary
 and the entire plausible open-link roster after true prefix spread.

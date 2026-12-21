@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyL1History
-import TrueFourCycleEffectiveSignedResourceProxyAuxSum
-import TrueFourCycleEffectiveSignedResourceProxyMixedSlot
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyL1History
+public import TrueFourCycleEffectiveSignedResourceProxyAuxSum
+public import TrueFourCycleEffectiveSignedResourceProxyMixedSlot
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity

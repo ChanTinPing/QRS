@@ -1,4 +1,7 @@
-import Response.ERLower.ProductBayes
+module
+
+public import Response.ERLower.ProductBayes
+@[expose] public section
 
 /-! Tilting a reported experiment on a legal latent event changes the
 posterior by that same event, not by another sampled likelihood. -/

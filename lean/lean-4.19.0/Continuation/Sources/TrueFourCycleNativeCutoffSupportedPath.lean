@@ -1,5 +1,8 @@
-import TrueFourCycleBackwardPathChronology
-import TrueFourCycleNativeTerminalSupport
+module
+
+public import TrueFourCycleBackwardPathChronology
+public import TrueFourCycleNativeTerminalSupport
+@[expose] public section
 
 /-! Backward path at arbitrary strict cutoff on the physical clock tape. -/
 namespace JSP960.TrueFourCycle

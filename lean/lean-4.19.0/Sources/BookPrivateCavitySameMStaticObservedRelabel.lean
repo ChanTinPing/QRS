@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedBadSus
-import BookPrivateCavitySameMStaticObservedFreeSites
+module
+
+public import BookPrivateCavitySameMStaticObservedBadSus
+public import BookPrivateCavitySameMStaticObservedFreeSites
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

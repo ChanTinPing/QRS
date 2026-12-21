@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestUniformFacePair
-import CriticalQueryTrueResidualForestGarlandTriple
+module
+
+public import CriticalQueryTrueResidualForestUniformFacePair
+public import CriticalQueryTrueResidualForestGarlandTriple
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

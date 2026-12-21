@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeLateOldNamedChartDecode
-import TrueFourCycleNativeLateOldNamedFixedProgramme
-import TrueFourCycleNativeLateOldNamedCanonicalReset
-import TrueFourCycleNativeLateDecodedRosterDensity
+public import TrueFourCycleNativeLateOldNamedChartDecode
+public import TrueFourCycleNativeLateOldNamedFixedProgramme
+public import TrueFourCycleNativeLateOldNamedCanonicalReset
+public import TrueFourCycleNativeLateDecodedRosterDensity
+@[expose] public section
 
 /-! The old named section of a fixed long chart. A row is
 indexed by its paid clock, not by its caller or its logical

@@ -1,4 +1,7 @@
-import Response.SATModel.Endpoint
+module
+
+public import Response.SATModel.Endpoint
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

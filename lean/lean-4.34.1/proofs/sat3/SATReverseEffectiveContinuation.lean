@@ -1,5 +1,8 @@
-import SATReverseLiveWordReply
-import SATReverseHistoryVanish
+module
+
+public import SATReverseLiveWordReply
+public import SATReverseHistoryVanish
+@[expose] public section
 
 /-! Replace one real marked-word step by the forward cavity without
 its compatibility tilt. All *copies* of the entering bare labels and

@@ -1,7 +1,10 @@
+module
+
 -- Source only. Two signed interior triangle tails on the same missing mask.
-import TrueFourCycleEffectiveSignedResourceProxyPathOneClockLengthHead
-import TrueFourCycleEffectiveSignedResourceProxyPathTwoClockLengthHead
-import TrueFourCycleAdjacentOpenEndpointRestore
+public import TrueFourCycleEffectiveSignedResourceProxyPathOneClockLengthHead
+public import TrueFourCycleEffectiveSignedResourceProxyPathTwoClockLengthHead
+public import TrueFourCycleAdjacentOpenEndpointRestore
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Matrix MeasureTheory

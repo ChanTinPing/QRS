@@ -1,4 +1,7 @@
-import Response.SATModel.TrueRoom
+module
+
+public import Response.SATModel.TrueRoom
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,4 +1,7 @@
-import BookJointSurvivalOutsideOrientation
+module
+
+public import BookJointSurvivalOutsideOrientation
+@[expose] public section
 
 /-! On the actual completed positive-extra prefix, two different
 off-core focus resources cannot expose the same genuine type.

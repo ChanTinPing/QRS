@@ -1,5 +1,8 @@
-import Response.Regular.OmitSubsets
-import Response.Regular.ExpPinTail
+module
+
+public import Response.Regular.OmitSubsets
+public import Response.Regular.ExpPinTail
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialFixedHostActualBound
-import TrueFourCyclePreplantedDiagnosticSpread
+module
+
+public import TrueFourCycleNativeInitialFixedHostActualBound
+public import TrueFourCyclePreplantedDiagnosticSpread
+@[expose] public section
 
 /-! Count the genuinely named initial defects before averaging:
 for a fixed rooted triangle, only the (L-1) interior labels

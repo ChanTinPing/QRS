@@ -1,5 +1,8 @@
-import ZigzagPosMomLedgerCost
-import ZigzagPosMomLedgerValid
+module
+
+public import ZigzagPosMomLedgerCost
+public import ZigzagPosMomLedgerValid
+@[expose] public section
 
 /-! Put the placement screen, the collision estimate and the graph
 likelihood inequalities in the same deterministic envelope. -/

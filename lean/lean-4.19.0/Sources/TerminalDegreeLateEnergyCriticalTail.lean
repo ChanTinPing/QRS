@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPrefixTail
+module
+
+public import TerminalDegreeLateEnergyPrefixTail
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.CodegreeMomentAssembly

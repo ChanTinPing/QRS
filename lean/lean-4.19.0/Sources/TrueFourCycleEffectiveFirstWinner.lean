@@ -1,5 +1,8 @@
-import TrueFourCycleTetrahedralCore
-import Mathlib.Data.List.Basic
+module
+
+public import TrueFourCycleTetrahedralCore
+public import Mathlib.Data.List.Basic
+@[expose] public section
 
 /-! The finite effective tetrahedral core has at most one accepted
 face, even with heterogeneous exogenous private expiration times.

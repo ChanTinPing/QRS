@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveNonautonomousDyson
+module
+
+public import TrueFourCycleEffectiveNonautonomousDyson
+@[expose] public section
 
 /-! The effective path clocks are clipped at the handoff endpoints.
 Exact ordered opening only needs derivatives in the open physical

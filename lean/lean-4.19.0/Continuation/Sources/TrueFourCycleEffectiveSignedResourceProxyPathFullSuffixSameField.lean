@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyFullSuffixPortBand
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyFullSuffixPortBand
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

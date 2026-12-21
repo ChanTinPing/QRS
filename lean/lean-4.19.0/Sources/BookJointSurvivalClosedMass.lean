@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalCalibration
+module
+
+public import BookJointSurvivalCanonicalCalibration
+@[expose] public section
 
 /-! The concrete unit-clock mass after singleton and pair cavity bounds
 is exactly the usual logarithmic paid-volume expression. The lower

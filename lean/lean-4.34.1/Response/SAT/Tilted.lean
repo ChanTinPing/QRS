@@ -1,4 +1,7 @@
-import Response.SAT.Like
+module
+
+public import Response.SAT.Like
+@[expose] public section
 open MeasureTheory Real
 open scoped Classical
 noncomputable section

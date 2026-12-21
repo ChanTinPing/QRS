@@ -1,4 +1,7 @@
-import ERResidualMonomial
+module
+
+public import ERResidualMonomial
+@[expose] public section
 
 /-! The unscaled finite mixed moment on the true short row.
 All reported posteriors are computed before averaging. -/

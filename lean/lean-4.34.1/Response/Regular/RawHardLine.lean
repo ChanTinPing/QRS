@@ -1,4 +1,7 @@
-import Response.Regular.RawProfile
+module
+
+public import Response.Regular.RawProfile
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

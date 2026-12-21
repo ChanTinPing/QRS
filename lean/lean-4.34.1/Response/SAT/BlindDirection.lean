@@ -1,5 +1,8 @@
-import Response.SAT.BlindTaylor
-import Response.SATSign.FaceHighDualActual
+module
+
+public import Response.SAT.BlindTaylor
+public import Response.SATSign.FaceHighDualActual
+@[expose] public section
 
 namespace Response.SAT.Blind
 open MeasureTheory Finset Filter Set intervalIntegral

@@ -1,4 +1,7 @@
-import CriticalQueryReferenceResidual
+module
+
+public import CriticalQueryReferenceResidual
+@[expose] public section
 
 /-!
 # Quantitative absorption of nearly invisible residual conditioning

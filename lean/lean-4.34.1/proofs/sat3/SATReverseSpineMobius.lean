@@ -1,5 +1,8 @@
-import SATReverseConditionalSpine
-import SATReverseENNTwoEnd
+module
+
+public import SATReverseConditionalSpine
+public import SATReverseENNTwoEnd
+@[expose] public section
 
 /-! Authentic signed Möbius coefficients are regular on the whole
 closed unit interval. In particular a zero frozen leaf is permitted. -/

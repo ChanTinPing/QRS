@@ -1,4 +1,7 @@
-import ZigzagProfileCompensate
+module
+
+public import ZigzagProfileCompensate
+@[expose] public section
 
 open Finset Real
 open scoped Classical

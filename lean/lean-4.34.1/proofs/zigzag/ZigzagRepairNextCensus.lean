@@ -1,4 +1,7 @@
-import ZigzagPlacementWindow
+module
+
+public import ZigzagPlacementWindow
+@[expose] public section
 
 /-! An exponential placement bound with weight z for each contact,
 limited to two charges per column. -/

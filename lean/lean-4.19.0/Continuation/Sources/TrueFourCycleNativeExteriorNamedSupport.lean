@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConeOwnedIntegral
-import TrueFourCycleNativeDistinctRootsNamedGate
-import TrueFourCycleNativeLateTetraNamedCanonicalDisabled
+module
+
+public import TrueFourCycleNativeConeOwnedIntegral
+public import TrueFourCycleNativeDistinctRootsNamedGate
+public import TrueFourCycleNativeLateTetraNamedCanonicalDisabled
+@[expose] public section
 
 /-! Only physically banned named entries can support a nonzero
 signed exterior term. All the ordinary keys and only these named

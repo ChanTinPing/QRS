@@ -1,6 +1,9 @@
-import Response.SATSign.MellinDerivative
-import Response.SATSign.InterpolationRemainder
-import Response.SATSign.PriorPowers
+module
+
+public import Response.SATSign.MellinDerivative
+public import Response.SATSign.InterpolationRemainder
+public import Response.SATSign.PriorPowers
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Filter Set Finset Polynomial

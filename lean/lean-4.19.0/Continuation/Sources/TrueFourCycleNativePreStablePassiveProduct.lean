@@ -1,5 +1,8 @@
-import TrueFourCycleNativePreStableConeCovariance
-import TrueFourCycleNativeClosureExactOutside
+module
+
+public import TrueFourCycleNativePreStableConeCovariance
+public import TrueFourCycleNativeClosureExactOutside
+@[expose] public section
 
 /-! A closure root may be retained without stabilization in the
 long-cone active/passive covariance. Its raw bank is disjoint from the

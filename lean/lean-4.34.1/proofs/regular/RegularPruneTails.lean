@@ -1,5 +1,8 @@
-import RegularPruneFrequency
-import RegularTiltLight
+module
+
+public import RegularPruneFrequency
+public import RegularTiltLight
+@[expose] public section
 
 /-! Local estimates before averaging over the central window. -/
 open Finset Filter Real Equiv Response.ER Response.ER.Profile Response.ER.Warning

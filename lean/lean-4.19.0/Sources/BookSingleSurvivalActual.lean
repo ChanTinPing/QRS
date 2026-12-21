@@ -1,5 +1,8 @@
-import BookSingleSurvivalEager
-import RemovalProcess
+module
+
+public import BookSingleSurvivalEager
+public import RemovalProcess
+@[expose] public section
 
 /-!
 # Actual chronological survival for the triangle-removal priority scan

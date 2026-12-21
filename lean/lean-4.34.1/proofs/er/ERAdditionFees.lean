@@ -1,5 +1,8 @@
-import ERReserveCost
-import ERGraphSize
+module
+
+public import ERReserveCost
+public import ERGraphSize
+@[expose] public section
 
 /-! Charges for the random pin, the two guard failures and clipping
 in one addition. Every estimate is uniform over late rows and depths. -/

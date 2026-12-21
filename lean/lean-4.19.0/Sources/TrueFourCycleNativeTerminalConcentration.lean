@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalVarianceAssembly
-import TrueFourCycleNativeTerminalHighSum
+module
+
+public import TrueFourCycleNativeTerminalVarianceAssembly
+public import TrueFourCycleNativeTerminalHighSum
+@[expose] public section
 
 /-! Full noisy-suffix bound on the genuine accepted-prefix law.
 All auxiliary path prices have been discharged; only the stated

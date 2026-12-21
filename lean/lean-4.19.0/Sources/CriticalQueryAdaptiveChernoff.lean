@@ -1,5 +1,8 @@
-import CriticalQueryPredictableHellinger
-import Mathlib.Data.Complex.Exponential
+module
+
+public import CriticalQueryPredictableHellinger
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 /-!
 # Finite adaptive Chernoff on any deterministic processing interval

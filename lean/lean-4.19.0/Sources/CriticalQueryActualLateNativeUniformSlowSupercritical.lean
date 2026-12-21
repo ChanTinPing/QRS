@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeUniformPaddedSigned
+module
+
+public import CriticalQueryActualLateNativeUniformPaddedSigned
+@[expose] public section
 
 /-! The fixed-window statements imply a genuinely expanding, but not
 rate-quantified, supercritical offset. The chosen offset is deterministic. -/

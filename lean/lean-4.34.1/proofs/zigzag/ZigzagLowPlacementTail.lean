@@ -1,5 +1,8 @@
-import ZigzagLowSparsePlacement
-import ZigzagChargedResidualWindow
+module
+
+public import ZigzagLowSparsePlacement
+public import ZigzagChargedResidualWindow
+@[expose] public section
 
 /-! The product-law sparse occupancy tail, with the top cells
 included in the activity sum. -/

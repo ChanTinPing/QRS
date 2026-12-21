@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: quantitative reference gate bounds on the physical clock.
-import TrueFourCycleRawProxyNativeDifference
-import TrueFourCycleRawProxyPhysicalRate
+public import TrueFourCycleRawProxyNativeDifference
+public import TrueFourCycleRawProxyPhysicalRate
+@[expose] public section
 
 /-! This uses the same proxy returned by the signed calibration
 theorem. No second solution, uniqueness claim, or assumption about

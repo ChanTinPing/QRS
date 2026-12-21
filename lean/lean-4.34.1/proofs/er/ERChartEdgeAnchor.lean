@@ -1,5 +1,8 @@
-import ERChartEdgeRead
-import Response.ERLower.QRSColourAnchor
+module
+
+public import ERChartEdgeRead
+public import Response.ERLower.QRSColourAnchor
+@[expose] public section
 
 /-! Evaluate the edge price at both disclosure endpoints. -/
 noncomputable section

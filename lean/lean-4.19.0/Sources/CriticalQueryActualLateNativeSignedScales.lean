@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeSignedInputs
+module
+
+public import CriticalQueryActualLateNativeSignedInputs
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.BookJointSurvival.Timeline

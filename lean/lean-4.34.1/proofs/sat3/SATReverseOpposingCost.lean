@@ -1,4 +1,7 @@
-import SATReverseOmitBit
+module
+
+public import SATReverseOmitBit
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

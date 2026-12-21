@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestEdgeHeatBath
-import CriticalQueryTrueBatchKernel
+module
+
+public import CriticalQueryTrueResidualForestEdgeHeatBath
+public import CriticalQueryTrueBatchKernel
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

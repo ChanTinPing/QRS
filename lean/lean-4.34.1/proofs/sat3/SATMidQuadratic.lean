@@ -1,5 +1,8 @@
-import SATMidSlot
-import SATSelectedNullSpectrum
+module
+
+public import SATMidSlot
+public import SATSelectedNullSpectrum
+@[expose] public section
 
 /-! Express the blind-end curvature as a pairing with the actual inserted report. -/
 

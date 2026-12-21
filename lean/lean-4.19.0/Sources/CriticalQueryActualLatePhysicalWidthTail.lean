@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePhysicalInventory
+module
+
+public import CriticalQueryActualLatePhysicalInventory
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

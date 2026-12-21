@@ -1,5 +1,8 @@
-import ZigzagProfileLine
-import ZigzagRepairNextProfile
+module
+
+public import ZigzagProfileLine
+public import ZigzagRepairNextProfile
+@[expose] public section
 
 /-! Charge the rounding error only at gap one. -/
 open Finset Real

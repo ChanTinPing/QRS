@@ -1,6 +1,9 @@
-import SATEnergyMarkedLabelPatch
-import SATEnergyAppendedReportSplit
-import SATEnergyThreeProductRegroup
+module
+
+public import SATEnergyMarkedLabelPatch
+public import SATEnergyAppendedReportSplit
+public import SATEnergyThreeProductRegroup
+@[expose] public section
 
 /-!
 # Exact raw law of the three actual inputs of a marked relay

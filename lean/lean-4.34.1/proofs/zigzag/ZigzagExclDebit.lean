@@ -1,4 +1,7 @@
-import Response.Zigzag.Laplace
+module
+
+public import Response.Zigzag.Laplace
+@[expose] public section
 
 /-! Conditional Laplace estimate with a counted loss for non-neutral labels.
 The neutral-label calculation adapts the earlier DotHighDebit draft. -/

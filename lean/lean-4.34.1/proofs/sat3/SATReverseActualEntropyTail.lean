@@ -1,6 +1,9 @@
-import SATReverseEntropyTailPay
-import SATReverseSignedEdgeEntropy
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+module
+
+public import SATReverseEntropyTailPay
+public import SATReverseSignedEdgeEntropy
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+@[expose] public section
 
 /-! Uniformly in a varying deterministic coarse report, a selected
 group of vanishing actual socket intensity pays vanishing entropy.

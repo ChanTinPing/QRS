@@ -1,7 +1,10 @@
-import BookJointSurvivalCavity
-import BookJointSurvivalOperator
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import BookJointSurvivalCavity
+public import BookJointSurvivalOperator
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 /-! Uniform continuation of a strictly improving small-ball estimate. -/
 

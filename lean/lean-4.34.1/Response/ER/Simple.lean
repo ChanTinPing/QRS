@@ -1,6 +1,9 @@
-import Response.ER.Slots
-import Response.ER.Split
-import Response.ER.Coins
+module
+
+public import Response.ER.Slots
+public import Response.ER.Split
+public import Response.ER.Coins
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER

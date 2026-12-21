@@ -1,4 +1,7 @@
-import TrueFourCycleActualMixedCappedGeometry
+module
+
+public import TrueFourCycleActualMixedCappedGeometry
+@[expose] public section
 
 /-! A fixed cap above the initial label square cannot be reached
 before the first actual invocation. This applies whether or not the

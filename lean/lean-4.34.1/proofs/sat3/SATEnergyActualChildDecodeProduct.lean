@@ -1,6 +1,9 @@
-import SATEnergyAllChildBitsProduct
-import SATEnergyActualSelectedStar
-import SATEnergyRerootPhysicalChild
+module
+
+public import SATEnergyAllChildBitsProduct
+public import SATEnergyActualSelectedStar
+public import SATEnergyRerootPhysicalChild
+@[expose] public section
 
 /-!
 This is the actual existing halfFullKernel, not a replacement transition.

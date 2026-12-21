@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalGrowingPaddedSigned
-import CriticalQueryActualLateNativeCriticalNominalLiteral
+module
+
+public import CriticalQueryActualLateNativeCriticalGrowingPaddedSigned
+public import CriticalQueryActualLateNativeCriticalNominalLiteral
+@[expose] public section
 
 /-! The same raw finite sample, averaged over the actual terminal law.
 The pointwise premise permits arbitrary host-measurable selection of size. -/

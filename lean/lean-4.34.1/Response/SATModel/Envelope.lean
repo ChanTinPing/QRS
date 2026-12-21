@@ -1,4 +1,7 @@
-import Response.SATModel.Fractions
+module
+
+public import Response.SATModel.Fractions
+@[expose] public section
 
 /-!
 # One row against an arbitrary probe

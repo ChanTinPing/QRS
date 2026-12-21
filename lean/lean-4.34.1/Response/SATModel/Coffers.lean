@@ -1,4 +1,7 @@
-import Response.SATModel.LatticePalm
+module
+
+public import Response.SATModel.LatticePalm
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

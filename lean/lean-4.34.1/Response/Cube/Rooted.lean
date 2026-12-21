@@ -1,5 +1,8 @@
-import Response.Cube.Receipt
-import Response.Cube.Projection
+module
+
+public import Response.Cube.Receipt
+public import Response.Cube.Projection
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

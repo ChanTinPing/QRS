@@ -1,4 +1,7 @@
-import ERResidualBranch
+module
+
+public import ERResidualBranch
+@[expose] public section
 
 /-! The socket set is fixed before the limit. Each physical branch
 may be bounded separately at an arbitrary fixed type and position. -/

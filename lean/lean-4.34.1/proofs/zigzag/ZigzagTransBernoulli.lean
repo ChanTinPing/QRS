@@ -1,4 +1,7 @@
-import ZigzagTransPrescribed
+module
+
+public import ZigzagTransPrescribed
+@[expose] public section
 
 /-! A finite Bernoulli lower bound for sparse compatible prescriptions.
 Choosing marks at odds p makes every r-mark prescription cost p^r.

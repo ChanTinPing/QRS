@@ -1,5 +1,8 @@
-import TerminalDegreeMarkedSuffix
-import TerminalDegreePrivateMarkedPath
+module
+
+public import TerminalDegreeMarkedSuffix
+public import TerminalDegreePrivateMarkedPath
+@[expose] public section
 
 /-! The unrestricted early part of a long witness is counted only by
 its actual catalogue budget. The prescribed old label is paid solely

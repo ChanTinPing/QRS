@@ -1,4 +1,7 @@
-import Response.Zigzag.Factor
+module
+
+public import Response.Zigzag.Factor
+@[expose] public section
 open Real
 namespace Response.Zigzag
 theorem fall (n k b : ℕ) (hk : k ≤ n) :

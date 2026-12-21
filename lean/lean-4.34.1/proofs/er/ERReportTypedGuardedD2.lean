@@ -1,5 +1,8 @@
-import ERReportTypedNamed
-import ERReportGuardedReattach
+module
+
+public import ERReportTypedNamed
+public import ERReportGuardedReattach
+@[expose] public section
 
 /-! The actual original named root is compared to the genuine shortened
 reattachment with its *old-only* guard. Both exceptional bands pay only

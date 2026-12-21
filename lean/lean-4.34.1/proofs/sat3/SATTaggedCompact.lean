@@ -1,4 +1,7 @@
-import SATTaggedCancel
+module
+
+public import SATTaggedCancel
+@[expose] public section
 
 /-! Quantifying over all inner grid ordinates causes no measurable
 selection problem.  Work with the *scaled* slope r = x² L, so that

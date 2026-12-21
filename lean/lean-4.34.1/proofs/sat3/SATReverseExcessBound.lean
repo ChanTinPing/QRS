@@ -1,4 +1,7 @@
-import SATReverseBitDefects
+module
+
+public import SATReverseBitDefects
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

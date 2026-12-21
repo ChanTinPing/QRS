@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortActualAverageDegree
+module
+
+public import TrueFourCycleFreshShortActualAverageDegree
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalDegreeAdaptive

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
-import TrueFourCycleIndependentOffFreshNumericSignedRelativePrice
+module
+
+public import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
+public import TrueFourCycleIndependentOffFreshNumericSignedRelativePrice
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

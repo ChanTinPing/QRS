@@ -1,4 +1,7 @@
-import Response.SATGraph.Rewire
+module
+
+public import Response.SATGraph.Rewire
+@[expose] public section
 
 /-!
 # The repair experiment, disintegrated at the common old graph

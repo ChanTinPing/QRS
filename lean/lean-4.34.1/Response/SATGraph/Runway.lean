@@ -1,5 +1,8 @@
-import Response.SATGraph.CalibratedResidual
-import Response.SATGraph.Billing
+module
+
+public import Response.SATGraph.CalibratedResidual
+public import Response.SATGraph.Billing
+@[expose] public section
 
 /-!
 # A finite window verified at the two endpoint sizes

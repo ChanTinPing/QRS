@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOccupiedClosureFlat
+module
+
+public import TrueFourCycleEffectiveOccupiedClosureFlat
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset MeasureTheory

@@ -1,7 +1,10 @@
-import SATReverseWeightedDrop
-import SATReverseVanishingTV
-import SATReverseClauseSignRelease
-import SATReverseActualBareMatched
+module
+
+public import SATReverseWeightedDrop
+public import SATReverseVanishingTV
+public import SATReverseClauseSignRelease
+public import SATReverseActualBareMatched
+@[expose] public section
 
 /-! The same oriented blind response evaluated at the two incoming
 bit values. The maximum over signs is outside the TV and inside the

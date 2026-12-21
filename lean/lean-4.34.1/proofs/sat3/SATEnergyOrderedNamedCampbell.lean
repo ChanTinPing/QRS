@@ -1,5 +1,8 @@
-import SATEnergyPoissonCampbellNonnegative
-import SATEnergyActualSlotLayerAE
+module
+
+public import SATEnergyPoissonCampbellNonnegative
+public import SATEnergyActualSlotLayerAE
+@[expose] public section
 
 /-! Ordered Campbell retains the selected address. Under the size bias,
 the remaining arm still has its original Poisson law and the address

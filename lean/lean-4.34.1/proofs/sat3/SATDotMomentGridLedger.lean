@@ -1,4 +1,7 @@
-import SATDotMomentPanels
+module
+
+public import SATDotMomentPanels
+@[expose] public section
 
 /-! Soundness of one small-integer corner comparison from the strongly
 certified .299 adaptive grid. The common scales are kept visible. -/

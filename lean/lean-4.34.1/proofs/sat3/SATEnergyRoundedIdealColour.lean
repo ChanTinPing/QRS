@@ -1,5 +1,8 @@
-import SATEnergyIntegerWordSockets
-import SATEnergyAdaptiveLocal
+module
+
+public import SATEnergyIntegerWordSockets
+public import SATEnergyAdaptiveLocal
+@[expose] public section
 
 /-! The ideal finite read of a supported color is exactly the
 size-biased word/position average of the rounded macro. This is an

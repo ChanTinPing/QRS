@@ -1,4 +1,7 @@
-import BookJointSurvivalPaidCount
+module
+
+public import BookJointSurvivalPaidCount
+@[expose] public section
 
 /-! Banning every selected retained clock type costs only linearly
 many incidences per physical resource, even when the full chains

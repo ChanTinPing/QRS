@@ -1,5 +1,8 @@
-import Response.Regular.MiddleExponent
-import Response.ER.ExtensionPairs
+module
+
+public import Response.Regular.MiddleExponent
+public import Response.ER.ExtensionPairs
+@[expose] public section
 
 open Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

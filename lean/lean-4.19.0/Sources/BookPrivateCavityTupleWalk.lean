@@ -1,4 +1,7 @@
-import BookPrivateCavityConnectedExposure
+module
+
+public import BookPrivateCavityConnectedExposure
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open SimpleGraph SimpleGraph.Walk
 variable {V : Type*} {G : SimpleGraph V}

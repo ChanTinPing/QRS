@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMAnyGapLaw
+module
+
+public import TerminalDegreeLateEnergyThinSameMAnyGapLaw
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

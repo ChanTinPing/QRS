@@ -1,5 +1,8 @@
-import Response.ERLower.AvailableSecond
-import Response.ERLower.ProductVariance
+module
+
+public import Response.ERLower.AvailableSecond
+public import Response.ERLower.ProductVariance
+@[expose] public section
 
 /-! Independent exterior responses have exact multiplicative second
 moments, even for a biased finite posterior law. -/

@@ -1,4 +1,7 @@
-import SATMidLattice
+module
+
+public import SATMidLattice
+@[expose] public section
 
 /-! A real reproducing kernel for the elementary moment rays. -/
 

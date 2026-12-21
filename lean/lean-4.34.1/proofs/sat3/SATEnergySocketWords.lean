@@ -1,4 +1,7 @@
-import SATEnergyColourReveal
+module
+
+public import SATEnergyColourReveal
+@[expose] public section
 
 /-!
 # Physical size bias of coloured socket words

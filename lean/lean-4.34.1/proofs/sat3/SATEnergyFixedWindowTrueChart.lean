@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowPalmLayout
-import SATEnergyFixedWindowDemand
+module
+
+public import SATEnergyFixedWindowPalmLayout
+public import SATEnergyFixedWindowDemand
+@[expose] public section
 
 /- Seed -/
 /-! Pre-clock positional randomness. Each variable carries a fresh

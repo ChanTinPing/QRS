@@ -1,4 +1,7 @@
-import Response.Cube.Focus
+module
+
+public import Response.Cube.Focus
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

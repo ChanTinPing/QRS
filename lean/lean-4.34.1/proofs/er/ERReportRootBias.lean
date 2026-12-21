@@ -1,5 +1,8 @@
-import ERReportCutJoint
-import Response.ERLower.GoodSector
+module
+
+public import ERReportCutJoint
+public import Response.ERLower.GoodSector
+@[expose] public section
 
 /-! Remove a true global selection bias *before* replacing the conditioned
 physical match within each prefix. No bad prefix is treated as if the

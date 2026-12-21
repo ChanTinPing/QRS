@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldNamedPaidRank
-import TrueFourCycleNativePrefixEndpointRoot
+module
+
+public import TrueFourCycleNativeLateOldNamedPaidRank
+public import TrueFourCycleNativePrefixEndpointRoot
+@[expose] public section
 
 /-! A paid old named invocation identifies a real directional
 root, never the closure-root phase. The argument walks back

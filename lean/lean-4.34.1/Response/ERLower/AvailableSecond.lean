@@ -1,4 +1,7 @@
-import Response.ERLower.LetterSensitivity
+module
+
+public import Response.ERLower.LetterSensitivity
+@[expose] public section
 
 /-! The second moment of the missing count for arbitrary posterior
 letters, not only the scalar symmetric prior. -/

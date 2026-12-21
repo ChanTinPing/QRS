@@ -1,5 +1,8 @@
-import Response.SAT.Poly
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import Response.SAT.Poly
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+@[expose] public section
 open MeasureTheory Polynomial Real Filter Finset
 open scoped Topology
 noncomputable section

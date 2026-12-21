@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeStoppedPhysicalHole
-import CriticalQueryTrueResidualActualOriginalSampleAverage
+module
+
+public import CriticalQueryActualLateNativeStoppedPhysicalHole
+public import CriticalQueryTrueResidualActualOriginalSampleAverage
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

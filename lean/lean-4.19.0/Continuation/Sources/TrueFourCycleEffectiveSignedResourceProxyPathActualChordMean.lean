@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualChordCharge
-import TrueFourCycleEffectiveOccupiedChordNative
-import TrueFourCycleEffectiveRelativeCoreBanGrowth
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualChordCharge
+public import TrueFourCycleEffectiveOccupiedChordNative
+public import TrueFourCycleEffectiveRelativeCoreBanGrowth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM

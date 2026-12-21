@@ -1,4 +1,7 @@
-import CriticalQueryOrderedChildRanks
+module
+
+public import CriticalQueryOrderedChildRanks
+@[expose] public section
 
 /-! Translating the size-weighted multi-mark penalty into a sum of exact
 ordered pair-hit probabilities. This counts same-child/other-child

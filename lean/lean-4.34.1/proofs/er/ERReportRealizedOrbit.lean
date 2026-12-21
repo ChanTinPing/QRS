@@ -1,5 +1,8 @@
-import ERReportOrbitRoom
-import Response.SATGraph.MacroMean
+module
+
+public import ERReportOrbitRoom
+public import Response.SATGraph.MacroMean
+@[expose] public section
 
 /-! Every non-clipped corrected reversal census is realized by a shorter
 oriented request list of exactly the required length. The representative

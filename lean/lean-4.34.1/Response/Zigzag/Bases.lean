@@ -1,4 +1,7 @@
-import Response.Zigzag.Clash
+module
+
+public import Response.Zigzag.Clash
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

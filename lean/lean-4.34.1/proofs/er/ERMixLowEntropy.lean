@@ -1,4 +1,7 @@
-import ERMixLowSquare
+module
+
+public import ERMixLowSquare
+@[expose] public section
 
 /-! The same log tangent covers both block sizes, including a block
 with zero mass. -/

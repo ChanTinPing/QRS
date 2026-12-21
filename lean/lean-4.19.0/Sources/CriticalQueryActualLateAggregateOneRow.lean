@@ -1,10 +1,13 @@
-import CriticalQueryActualLateFixedHostSupport
-import CriticalQueryActualLateMaskRowJoin
-import CriticalQueryActualLateMaskMultiJoin
-import CriticalQueryActualLateEmptyMask
-import CriticalQueryActualLateProcessedLateTriples
-import CriticalQueryActualLateOneOrdinalScore
-import CriticalQueryActualLateShallowPopRows
+module
+
+public import CriticalQueryActualLateFixedHostSupport
+public import CriticalQueryActualLateMaskRowJoin
+public import CriticalQueryActualLateMaskMultiJoin
+public import CriticalQueryActualLateEmptyMask
+public import CriticalQueryActualLateProcessedLateTriples
+public import CriticalQueryActualLateOneOrdinalScore
+public import CriticalQueryActualLateShallowPopRows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

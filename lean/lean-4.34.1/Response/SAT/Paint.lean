@@ -1,4 +1,7 @@
-import Response.SAT.FixedEnd
+module
+
+public import Response.SAT.FixedEnd
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Green

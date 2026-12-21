@@ -1,4 +1,7 @@
-import Response.Regular.SoftLines
+module
+
+public import Response.Regular.SoftLines
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

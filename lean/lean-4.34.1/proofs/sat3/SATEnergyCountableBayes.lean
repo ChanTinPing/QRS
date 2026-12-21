@@ -1,4 +1,7 @@
-import SATEnergyCountableFee
+module
+
+public import SATEnergyCountableFee
+@[expose] public section
 /-! A marked output also has to be a posterior given the *observations*;
 the fixed point law alone would only calibrate it against its own value. -/
 noncomputable section

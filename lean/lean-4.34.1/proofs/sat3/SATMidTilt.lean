@@ -1,5 +1,8 @@
-import Response.SAT.Optimize
-import Response.SAT.Improved
+module
+
+public import Response.SAT.Optimize
+public import Response.SAT.Improved
+@[expose] public section
 
 /-! A size-biased observation with two possibly different arm laws. -/
 

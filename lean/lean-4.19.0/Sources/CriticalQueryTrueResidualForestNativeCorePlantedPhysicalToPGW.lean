@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
+@[expose] public section
 
 /-! Finite true labelled decorated-core comparison against the planted PGW
 count reference, including actual finish and no-extra-edge costs. This is

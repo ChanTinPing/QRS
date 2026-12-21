@@ -1,5 +1,8 @@
-import SATEnergyAdaptiveReveal
-import Response.SATGraph.Exceptional
+module
+
+public import SATEnergyAdaptiveReveal
+public import Response.SATGraph.Exceptional
+@[expose] public section
 
 /-!
 # A graph run pays errors on its actual histories

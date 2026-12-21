@@ -1,4 +1,7 @@
-import TerminalDegreeShortRoleRoster
+module
+
+public import TerminalDegreeShortRoleRoster
+@[expose] public section
 
 /-! Actual short route cutoff counting, including the initial random
 neighbour as a free vertex and its seed edge as a positive test. -/

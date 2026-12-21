@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalFailure
+module
+
+public import BookJointSurvivalCanonicalFailure
+@[expose] public section
 
 /-! Verified closure request for the real complete-start experiment:
 all remaining hypotheses are stated directly on that single process. -/

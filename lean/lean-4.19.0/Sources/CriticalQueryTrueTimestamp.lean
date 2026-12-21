@@ -1,5 +1,8 @@
-import CriticalQueryTrueChronology
-import CriticalQueryPhysicalTripleHist
+module
+
+public import CriticalQueryTrueChronology
+public import CriticalQueryPhysicalTripleHist
+@[expose] public section
 
 /-!
 # True fixed-size FIFO provides the indexing for collision certificates

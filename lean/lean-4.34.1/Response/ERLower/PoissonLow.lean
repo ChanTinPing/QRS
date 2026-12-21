@@ -1,5 +1,8 @@
-import Response.ERLower.WindowUpdate
-import Response.ERLower.PoissonRange
+module
+
+public import Response.ERLower.WindowUpdate
+public import Response.ERLower.PoissonRange
+@[expose] public section
 
 /-! The whole finite-alphabet Poisson cavity update reduces to two scalar
 bounds. Neither assumption is another channel contraction. -/

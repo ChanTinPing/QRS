@@ -1,5 +1,8 @@
-import Response.SAT.Op
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Response.SAT.Op
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 
 namespace Response.SAT.Blind
 open MeasureTheory Finset Filter Set intervalIntegral

@@ -1,5 +1,8 @@
-import Response.SATSign.FiniteResponse
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Response.SATSign.FiniteResponse
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 namespace Response.SATSign
 open Finset MeasureTheory

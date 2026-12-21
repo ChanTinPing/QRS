@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalAssay
+module
+
+public import BookJointSurvivalCanonicalAssay
+@[expose] public section
 
 /-! Every retained birth contributes one genuine preceding pair factor
 except at a charged cutpoint or retained twin. The loss is linear in

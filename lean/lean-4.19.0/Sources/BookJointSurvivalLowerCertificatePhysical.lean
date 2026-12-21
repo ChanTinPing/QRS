@@ -1,4 +1,7 @@
-import BookJointSurvivalLowerCertificateMargins
+module
+
+public import BookJointSurvivalLowerCertificateMargins
+@[expose] public section
 
 /-! The genuine smaller witness cutoff and full physical scanner now
 construct every finite lower-book certificate, uniformly on the

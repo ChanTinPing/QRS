@@ -1,6 +1,9 @@
-import Response.ERLower.PairOccupancy
-import Response.ERLower.ProductVariance
-import Response.SATModel.Clock
+module
+
+public import Response.ERLower.PairOccupancy
+public import Response.ERLower.ProductVariance
+public import Response.SATModel.Clock
+@[expose] public section
 
 /-! A single physical endpoint edit moves at most two vertices in or
 out of one degree class. Thus the exact one-vertex limit suffices. -/

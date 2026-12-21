@@ -1,7 +1,10 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.Push
+@[expose] public section
 open Finset
 namespace Response.ER.Circuit
 variable {E : Type} (R : E → E → Prop)

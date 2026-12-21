@@ -1,4 +1,7 @@
-import SATEnergyActualNamedPacketClock
+module
+
+public import SATEnergyActualNamedPacketClock
+@[expose] public section
 
 /-! A canonical packet's hard marks use its physical variable-side
 words. If more than one true port references that variable, its putative

@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffCanonicalInjectiveAtom
-import TrueFourCycleIndependentOffShortStoppedNumericDebts
-import TrueFourCycleIndependentOffShortSoleAliasCommonTipClock
+module
+
+public import TrueFourCycleIndependentOffCanonicalInjectiveAtom
+public import TrueFourCycleIndependentOffShortStoppedNumericDebts
+public import TrueFourCycleIndependentOffShortSoleAliasCommonTipClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

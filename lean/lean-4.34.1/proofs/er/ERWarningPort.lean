@@ -1,5 +1,8 @@
-import ERWarningRead
-import ERWarningBound
+module
+
+public import ERWarningRead
+public import ERWarningBound
+@[expose] public section
 
 /-! The exact two-letter distribution at any one port of the
 conditioned star. The reversal exchanges the two scalar arguments. -/

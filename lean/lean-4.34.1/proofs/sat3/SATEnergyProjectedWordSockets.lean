@@ -1,4 +1,7 @@
-import SATEnergySplitHighDegreeWords
+module
+
+public import SATEnergySplitHighDegreeWords
+@[expose] public section
 
 /-! Projecting both physical word inventories through one common
 sentinel alphabet preserves their equality on signed socket measures.

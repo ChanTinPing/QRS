@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointRepeatRead
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkEndpointRepeatRead
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

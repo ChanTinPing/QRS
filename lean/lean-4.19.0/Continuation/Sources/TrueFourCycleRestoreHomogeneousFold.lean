@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreSingleAxisRoster
-import TrueFourCycleRestoreSingleGateTail
+module
+
+public import TrueFourCycleRestoreSingleAxisRoster
+public import TrueFourCycleRestoreSingleGateTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

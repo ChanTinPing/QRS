@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalStarCompression
-import BookPrivateCavityPhysicalWheelTrace
+module
+
+public import TrueFourCycleEffectivePhysicalStarCompression
+public import BookPrivateCavityPhysicalWheelTrace
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

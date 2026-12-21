@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 namespace Response.SAT.Disk.Geo
 def scale : Nat := 10^22
 def unit : Nat := 10^12

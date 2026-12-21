@@ -1,5 +1,8 @@
+module
+
 -- Source-only: the repeat/chord test reads exact physical slots through the word chart.
-import TrueFourCycleAdjacentOpenPositiveBlockAppend
+public import TrueFourCycleAdjacentOpenPositiveBlockAppend
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

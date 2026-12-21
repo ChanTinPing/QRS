@@ -1,4 +1,7 @@
-import ERGridMask
+module
+
+public import ERGridMask
+@[expose] public section
 
 /-! Integrate one edge endpoint at a time. The test may depend
 arbitrarily on both scalar priors, subject to continuity. -/

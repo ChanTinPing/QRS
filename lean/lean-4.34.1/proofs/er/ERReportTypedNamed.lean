@@ -1,5 +1,8 @@
-import ERReportTypedPinSplice
-import ERReportStageNamed
+module
+
+public import ERReportTypedPinSplice
+public import ERReportStageNamed
+@[expose] public section
 
 open scoped Classical BigOperators
 open Finset Real Response.ER Response.ER.Probe Response.ER.Pins

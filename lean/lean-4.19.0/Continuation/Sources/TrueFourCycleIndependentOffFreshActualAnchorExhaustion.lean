@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualOutwardBirthDisjoint
+module
+
+public import TrueFourCycleIndependentOffFreshActualOutwardBirthDisjoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

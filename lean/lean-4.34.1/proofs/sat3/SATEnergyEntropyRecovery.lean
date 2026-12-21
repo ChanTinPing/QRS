@@ -1,6 +1,9 @@
-import SATEnergyEntropyLimit
-import SATEnergyFullBareShapeDecoder
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import SATEnergyEntropyLimit
+public import SATEnergyFullBareShapeDecoder
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+@[expose] public section
 
 /-! Change conditioning from the countable tower of bare shape
 reads to the actual whole field at a socket. -/

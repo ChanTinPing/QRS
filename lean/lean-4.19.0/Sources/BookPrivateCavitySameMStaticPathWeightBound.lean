@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticActualChordWeight
+module
+
+public import BookPrivateCavitySameMStaticActualChordWeight
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

@@ -1,5 +1,8 @@
-import SATReversePoissonMoment
-import SATEnergyBareWindowProjective
+module
+
+public import SATReversePoissonMoment
+public import SATEnergyBareWindowProjective
+@[expose] public section
 
 /-! The only atom that appears in the extra inverse-origin derivative
 budget is the true atom at zero in the selected fixed law. Its exact

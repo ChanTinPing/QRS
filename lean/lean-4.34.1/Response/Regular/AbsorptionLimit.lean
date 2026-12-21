@@ -1,4 +1,7 @@
-import Response.Regular.SizeLimit
+module
+
+public import Response.Regular.SizeLimit
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

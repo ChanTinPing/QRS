@@ -1,6 +1,9 @@
-import Response.ERLower.QRSColourHighBound
-import Response.ERLower.QRSColourHighNumeric
-import Response.ERLower.LowContraction
+module
+
+public import Response.ERLower.QRSColourHighBound
+public import Response.ERLower.QRSColourHighNumeric
+public import Response.ERLower.LowContraction
+@[expose] public section
 
 open scoped Classical BigOperators
 open Finset Real Response.ER Response.ER.Channel Response.ER.Probe

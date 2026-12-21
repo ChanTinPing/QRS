@@ -1,6 +1,9 @@
-import SATEnergyActualProjectedFactory
-import SATEnergyBoundedRateEvents
-import SATEnergyRoundedPopulation
+module
+
+public import SATEnergyActualProjectedFactory
+public import SATEnergyBoundedRateEvents
+public import SATEnergyRoundedPopulation
+@[expose] public section
 
 /-! The two purely deterministic existence requirements of the actual
 projected factory are eventually met. First choose the degree cutoff

@@ -1,6 +1,9 @@
-import SATEnergyOrdinaryRoundedRows
-import SATEnergyOrdinarySignedCutoff
-import SATEnergyFiniteWordInventoryRound
+module
+
+public import SATEnergyOrdinaryRoundedRows
+public import SATEnergyOrdinarySignedCutoff
+public import SATEnergyFiniteWordInventoryRound
+@[expose] public section
 
 /-! Group the true finite-word frequencies into the signed-degree census.
 Projection into the bounded alphabet and grouping are lossless at this level. -/

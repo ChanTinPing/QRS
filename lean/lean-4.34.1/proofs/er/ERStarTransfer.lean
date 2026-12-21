@@ -1,5 +1,8 @@
-import ERStarLaw
-import ERLocalFactory
+module
+
+public import ERStarLaw
+public import ERLocalFactory
+@[expose] public section
 
 /-! A latent finite experiment only has to control the public
 port walk. The success test pays the packing failure separately

@@ -1,4 +1,7 @@
-import SignedLaw
+module
+
+public import SignedLaw
+@[expose] public section
 
 /-! # Fixed-field translation in the finite signed model
 

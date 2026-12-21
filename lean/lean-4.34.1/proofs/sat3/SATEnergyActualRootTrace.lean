@@ -1,4 +1,7 @@
-import SATEnergyActualRelayExact
+module
+
+public import SATEnergyActualRelayExact
+@[expose] public section
 
 /-!
 # Direct finite root trace on the two lists of actual child reports

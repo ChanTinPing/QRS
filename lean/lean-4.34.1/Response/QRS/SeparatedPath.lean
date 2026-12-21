@@ -1,4 +1,7 @@
-import Response.QRS.SeparatedTests
+module
+
+public import Response.QRS.SeparatedTests
+@[expose] public section
 open Finset Polynomial
 open Response.ER.Probe (Law avg)
 open scoped Classical NNReal

@@ -1,4 +1,7 @@
-import SATEnergyRestoredVariableWholeWordLaw
+module
+
+public import SATEnergyRestoredVariableWholeWordLaw
+@[expose] public section
 
 /-! True positive word Palm formula for an arbitrary test of the whole
 marked word, not just the marked colour. Conditional on the length of

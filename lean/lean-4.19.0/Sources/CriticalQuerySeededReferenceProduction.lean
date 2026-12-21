@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceUngatedPGW
-import CriticalQuerySeededReferencePins
+module
+
+public import CriticalQuerySeededReferenceUngatedPGW
+public import CriticalQuerySeededReferencePins
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization Reference
 open scoped Classical Topology

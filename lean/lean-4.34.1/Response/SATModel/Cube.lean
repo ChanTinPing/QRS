@@ -1,4 +1,7 @@
-import Response.SATModel.Proper
+module
+
+public import Response.SATModel.Proper
+@[expose] public section
 
 /-!
 One-clause convexity, without copies of the optimization problem. A row

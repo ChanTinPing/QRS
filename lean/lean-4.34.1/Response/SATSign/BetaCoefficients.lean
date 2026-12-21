@@ -1,4 +1,7 @@
-import Response.SATSign.GammaWeights
+module
+
+public import Response.SATSign.GammaWeights
+@[expose] public section
 
 namespace Response.SATSign
 open Complex

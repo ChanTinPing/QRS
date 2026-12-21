@@ -1,4 +1,7 @@
-import ZigzagTermDamage
+module
+
+public import ZigzagTermDamage
+@[expose] public section
 
 /-! Signed fields only give useful absence control for small
 sets of edges. In the prefix calculation of ZigzagTermDamage the

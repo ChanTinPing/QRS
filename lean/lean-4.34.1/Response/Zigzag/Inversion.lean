@@ -1,4 +1,7 @@
-import Response.Zigzag.Menu
+module
+
+public import Response.Zigzag.Menu
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

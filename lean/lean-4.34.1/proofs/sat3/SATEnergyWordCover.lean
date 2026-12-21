@@ -1,4 +1,7 @@
-import SATEnergyActualHistory
+module
+
+public import SATEnergyActualHistory
+@[expose] public section
 
 /-!
 # Surviving typed SAT words really make a legal hard cover

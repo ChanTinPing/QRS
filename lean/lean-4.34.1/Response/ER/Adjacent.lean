@@ -1,4 +1,7 @@
-import Response.ER.Counts
+module
+
+public import Response.ER.Counts
+@[expose] public section
 open Filter Finset Real
 open scoped Topology
 noncomputable section

@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeOpenNamedCoverReplay
-import TrueFourCycleNativeCleanStageNamedReplay
-import TrueFourCycleNativeDeclaredOpenReverse
-import TrueFourCycleNativeLateScopedActiveRoutes
-import TrueFourCycleNativeInitialClosureIsolation
+public import TrueFourCycleNativeOpenNamedCoverReplay
+public import TrueFourCycleNativeCleanStageNamedReplay
+public import TrueFourCycleNativeDeclaredOpenReverse
+public import TrueFourCycleNativeLateScopedActiveRoutes
+public import TrueFourCycleNativeInitialClosureIsolation
+@[expose] public section
 
 /-! A nonzero routed open brace really demands every named gate.
 The required marks can be recovered from the six specified actual

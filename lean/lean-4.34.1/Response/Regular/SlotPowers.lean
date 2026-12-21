@@ -1,5 +1,8 @@
-import Response.Regular.SlotOrdered
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import Response.Regular.SlotOrdered
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

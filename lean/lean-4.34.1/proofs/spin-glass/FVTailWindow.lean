@@ -1,5 +1,8 @@
-import FVTailEvent
-import FVGibbsPlus
+module
+
+public import FVTailEvent
+public import FVGibbsPlus
+@[expose] public section
 
 /-!
 # Listing the bonds meeting a finite interval

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWCyclicRanks
-import CriticalQueryActualLateNativeCyclicPGWOrdinalHeight
-import CriticalQueryActualLateNativeCyclicPGWParentIntrinsic
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCyclicRanks
+public import CriticalQueryActualLateNativeCyclicPGWOrdinalHeight
+public import CriticalQueryActualLateNativeCyclicPGWParentIntrinsic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

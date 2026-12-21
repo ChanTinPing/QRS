@@ -1,4 +1,7 @@
-import ZigzagCellExposure
+module
+
+public import ZigzagCellExposure
+@[expose] public section
 
 /-! Small-occupancy and tail bounds for actual cell placements. -/
 open Finset Real

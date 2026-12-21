@@ -1,4 +1,7 @@
-import TrueFourCycleSignedPathExact
+module
+
+public import TrueFourCycleSignedPathExact
+@[expose] public section
 
 /-! Expand the two-edge coefficient after recentering at the actual edge
 density. The disconnected opposite-edge term subtracts two row energies;

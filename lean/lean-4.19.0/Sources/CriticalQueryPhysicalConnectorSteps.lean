@@ -1,5 +1,8 @@
-import CriticalQueryHostConnectorPerron
-import CriticalQueryOrderedSiblingPrefix
+module
+
+public import CriticalQueryHostConnectorPerron
+public import CriticalQueryOrderedSiblingPrefix
+@[expose] public section
 
 /-! The elementary physical updates accepted by the reduced stencil
 plan: choose a uniform unseen root, or a uniform fresh neighbor

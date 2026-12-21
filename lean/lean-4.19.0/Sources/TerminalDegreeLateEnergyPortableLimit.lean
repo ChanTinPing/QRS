@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableFinish
-import TerminalDegreeLateEnergyPortableRate
+module
+
+public import TerminalDegreeLateEnergyPortableFinish
+public import TerminalDegreeLateEnergyPortableRate
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

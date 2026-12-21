@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateNamedPivotActual
-import TrueFourCycleNativeLateLongDisabledRows
-import TrueFourCycleNativeTetraNamedSeed
-import TrueFourCycleCanonicalSeedSixOverflow
+module
+
+public import TrueFourCycleNativeLateNamedPivotActual
+public import TrueFourCycleNativeLateLongDisabledRows
+public import TrueFourCycleNativeTetraNamedSeed
+public import TrueFourCycleCanonicalSeedSixOverflow
+@[expose] public section
 
 /-! Tetra named-marker exterior on the original accepted-prefix
 law, with the seed face disabled in the actual suffix catalogue

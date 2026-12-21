@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryWindowRank
-import TrueFourCycleSameMOrdinaryNegativeDrift
-import TerminalDegreeLateEnergyThinPredictorTriple
+module
+
+public import TrueFourCycleSameMOrdinaryWindowRank
+public import TrueFourCycleSameMOrdinaryNegativeDrift
+public import TerminalDegreeLateEnergyThinPredictorTriple
+@[expose] public section
 
 /-! Source-only literal .25→.15→thin insertion. The early portion of
 the original accepted transcript is kept, but no variation/debit is

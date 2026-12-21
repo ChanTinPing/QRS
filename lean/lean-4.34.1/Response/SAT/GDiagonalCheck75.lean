@@ -1,4 +1,7 @@
-import Response.SAT.GDiagonalCode
+module
+
+public import Response.SAT.GDiagonalCode
+@[expose] public section
 
 namespace Response.SAT.Frame.Diag
 set_option Elab.async false

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowDraw
+module
+
+public import SATEnergyFixedWindowDraw
+@[expose] public section
 
 /-! Evaluate the same ordered-window law by finite Probe averages over
 physical addresses. Multiple addresses encoding one mark add their

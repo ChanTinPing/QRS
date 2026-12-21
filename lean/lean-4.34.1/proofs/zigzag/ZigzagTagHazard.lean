@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! The ordered hazard calculation for tagged avoidance. This estimates
 the change-of-measure ratio by two neighbor-union bounds and then

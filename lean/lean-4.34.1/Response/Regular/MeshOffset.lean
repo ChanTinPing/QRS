@@ -1,5 +1,8 @@
-import Response.Regular.MeshChart
-import Response.Regular.MeshRiemann
+module
+
+public import Response.Regular.MeshChart
+public import Response.Regular.MeshRiemann
+@[expose] public section
 
 open Real Finset Response.Regular.Pivot
 open scoped Classical

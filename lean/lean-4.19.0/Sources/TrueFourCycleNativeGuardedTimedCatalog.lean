@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGuardedBind
-import TrueFourCycleNativeLogicalCoreSplit
+module
+
+public import TrueFourCycleNativeGuardedBind
+public import TrueFourCycleNativeLogicalCoreSplit
+@[expose] public section
 
 /-! Geometry-stopped catalogue substitution. An alternative
 catalogue is allowed to differ at hypothetical future calls, but

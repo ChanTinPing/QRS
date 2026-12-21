@@ -1,6 +1,9 @@
-import SATEnergyVariableDepthSufficiency
-import SATEnergyActualNamedWordWorld
-import SATEnergyWholeEdgeLastWord
+module
+
+public import SATEnergyVariableDepthSufficiency
+public import SATEnergyActualNamedWordWorld
+public import SATEnergyWholeEdgeLastWord
+@[expose] public section
 
 /-! A variable reads exactly the ordered incoming clause shapes and
 their conjunction bits. In particular, no separate observation of

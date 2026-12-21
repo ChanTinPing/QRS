@@ -1,4 +1,7 @@
-import BookSingleSurvivalCodeEvent
+module
+
+public import BookSingleSurvivalCodeEvent
+@[expose] public section
 
 /-! # A finite code carries a deterministic guard on the prefix -/
 namespace JSP960.BookSingleSurvival.FixedGate

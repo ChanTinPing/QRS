@@ -1,4 +1,7 @@
-import TrueFourCycleNativeStaticCatalogueRawCap
+module
+
+public import TrueFourCycleNativeStaticCatalogueRawCap
+@[expose] public section
 
 /-! One fixed effective open-link presentation has a true raw
 cutoff uniform over all its master selectors. The two original

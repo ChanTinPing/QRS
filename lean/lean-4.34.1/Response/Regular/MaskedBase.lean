@@ -1,5 +1,8 @@
-import Response.Regular.StarSetCost
-import Response.Regular.TestCaps
+module
+
+public import Response.Regular.StarSetCost
+public import Response.Regular.TestCaps
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

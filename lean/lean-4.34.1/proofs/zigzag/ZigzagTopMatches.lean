@@ -1,5 +1,8 @@
-import Response.Zigzag.Slots
-import ZigzagSparseExtraction
+module
+
+public import Response.Zigzag.Slots
+public import ZigzagSparseExtraction
+@[expose] public section
 
 /-! Extracting selected common top classes by their distinct row and
 column slots. The bound includes all completions of the remaining slots. -/

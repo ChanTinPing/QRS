@@ -1,5 +1,8 @@
-import Response.SATSign.MeshBase
-import Response.SATSign.PriorPowers
+module
+
+public import Response.SATSign.MeshBase
+public import Response.SATSign.PriorPowers
+@[expose] public section
 
 namespace Response.SATSign
 set_option exponentiation.threshold 512

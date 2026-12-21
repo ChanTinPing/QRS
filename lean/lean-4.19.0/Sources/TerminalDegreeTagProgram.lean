@@ -1,6 +1,9 @@
-import TerminalDegreePrivateScoutGrid
-import TerminalDegreeCensoredReadBudget
-import TerminalDegreePackedTrial
+module
+
+public import TerminalDegreePrivateScoutGrid
+public import TerminalDegreeCensoredReadBudget
+public import TerminalDegreePackedTrial
+@[expose] public section
 
 /-! Make both the trial index and the tiny finite-grid embedding
 explicit in a genuine read program. Physical triangle keys do not

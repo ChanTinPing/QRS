@@ -1,6 +1,9 @@
-import TrueFourCycleTimedClockScale
-import BookJointSurvivalPhysicalRawCap
-import PriorityClockLaw
+module
+
+public import TrueFourCycleTimedClockScale
+public import BookJointSurvivalPhysicalRawCap
+public import PriorityClockLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

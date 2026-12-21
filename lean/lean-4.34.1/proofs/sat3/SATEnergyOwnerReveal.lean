@@ -1,4 +1,7 @@
-import SATEnergyNativeTaxes
+module
+
+public import SATEnergyNativeTaxes
+@[expose] public section
 
 /-! Support version of exact revelation. To propagate recoverability
 through a star, one may use only the positive-support event of the

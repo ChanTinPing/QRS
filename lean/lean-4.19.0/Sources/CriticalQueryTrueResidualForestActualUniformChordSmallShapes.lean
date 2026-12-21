@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualChordSitePower0795
+module
+
+public import CriticalQueryTrueResidualForestActualChordSitePower0795
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 noncomputable section

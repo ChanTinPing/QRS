@@ -1,5 +1,8 @@
-import ERGridContraction
-import Response.ERLower.QRSColourHighEndpoint
+module
+
+public import ERGridContraction
+public import Response.ERLower.QRSColourHighEndpoint
+@[expose] public section
 
 /-! The high-information test forces almost sure pure reports. -/
 noncomputable section

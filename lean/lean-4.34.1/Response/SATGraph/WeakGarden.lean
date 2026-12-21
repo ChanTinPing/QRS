@@ -1,5 +1,8 @@
-import Response.SATGraph.WeakPacket
-import Response.SATGraph.TwoReadings
+module
+
+public import Response.SATGraph.WeakPacket
+public import Response.SATGraph.TwoReadings
+@[expose] public section
 
 /-!
 # An exact compact formulation of both readings

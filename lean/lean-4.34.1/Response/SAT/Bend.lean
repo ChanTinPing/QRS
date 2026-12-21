@@ -1,7 +1,10 @@
-import Response.SAT.Green
-import Response.Observation.Delta
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SAT.Green
+public import Response.Observation.Delta
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 open MeasureTheory Real Set intervalIntegral
 noncomputable section
 namespace Response.SAT.Green

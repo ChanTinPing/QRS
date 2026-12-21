@@ -1,4 +1,7 @@
-import BookJointSurvivalPaddedTracker
+module
+
+public import BookJointSurvivalPaddedTracker
+@[expose] public section
 
 /-! The actual original-rank asymptotic upper with the attainable
 large-support spread gate. All relative errors are deterministic

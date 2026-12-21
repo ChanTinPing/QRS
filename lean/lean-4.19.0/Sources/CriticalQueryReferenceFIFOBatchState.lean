@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFORowFinish
-import CriticalQueryReferenceFIFOConditionalMGF
+module
+
+public import CriticalQueryReferenceFIFORowFinish
+public import CriticalQueryReferenceFIFOConditionalMGF
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

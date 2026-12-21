@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Poissonization

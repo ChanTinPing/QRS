@@ -1,6 +1,9 @@
-import ZigzagActualTopCells
-import ZigzagFixedOverlapAverage
-import ZigzagCellActivityRates
+module
+
+public import ZigzagActualTopCells
+public import ZigzagFixedOverlapAverage
+public import ZigzagCellActivityRates
+@[expose] public section
 
 /-! The actual small-occupancy placement estimate for one fixed
 number of common top classes. -/

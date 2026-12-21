@@ -1,4 +1,7 @@
-import SATEnergyFiniteHidden
+module
+
+public import SATEnergyFiniteHidden
+@[expose] public section
 
 /-! Exact cross entropy against a countable mixture. This avoids any
 exchange of limits for an unbounded input alphabet. The pointwise

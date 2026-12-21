@@ -1,5 +1,8 @@
-import BookSingleSurvivalMarkedLoss
-import RemovalTerminalLawPrefix
+module
+
+public import BookSingleSurvivalMarkedLoss
+public import RemovalTerminalLawPrefix
+@[expose] public section
 
 /-! # The same shared continuous scanner answers the actual terminal graph -/
 namespace JSP960.BookSingleSurvival.RealRankBridge

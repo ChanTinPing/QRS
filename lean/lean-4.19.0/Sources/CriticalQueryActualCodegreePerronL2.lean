@@ -1,4 +1,7 @@
-import CriticalQueryActualCodegreePerronExact
+module
+
+public import CriticalQueryActualCodegreePerronExact
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

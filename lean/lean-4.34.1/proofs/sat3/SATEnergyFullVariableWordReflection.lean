@@ -1,5 +1,8 @@
-import SATEnergyActualNegativeWordPalm
-import SATEnergyNestedActualWordReads
+module
+
+public import SATEnergyActualNegativeWordPalm
+public import SATEnergyNestedActualWordReads
+@[expose] public section
 
 /-! Reflect the complete native word, not just its selected edge label.
 The old positive arm becomes the new negative arm and vice versa; each

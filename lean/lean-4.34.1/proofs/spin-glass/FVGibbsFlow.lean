@@ -1,4 +1,7 @@
-import FVGibbsFields
+module
+
+public import FVGibbsFields
+@[expose] public section
 
 /-!
 # Convergence of the flip flows

@@ -1,5 +1,8 @@
-import Response.SATSign.PriorPowers
-import Response.SATModel.Moments
+module
+
+public import Response.SATSign.PriorPowers
+public import Response.SATModel.Moments
+@[expose] public section
 
 /-!
 # Factor laws and complementary Poisson splitting, via moments

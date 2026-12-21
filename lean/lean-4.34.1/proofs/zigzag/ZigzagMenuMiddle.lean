@@ -1,6 +1,9 @@
-import ZigzagMenuPiece
-import ZigzagRepairNextHighComparison
-import ZigzagProfileResult
+module
+
+public import ZigzagMenuPiece
+public import ZigzagRepairNextHighComparison
+public import ZigzagProfileResult
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

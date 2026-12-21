@@ -1,5 +1,8 @@
-import CriticalQueryActualWidthBootstrap
-import CriticalQueryEmpiricalTailTransfer
+module
+
+public import CriticalQueryActualWidthBootstrap
+public import CriticalQueryEmpiricalTailTransfer
+@[expose] public section
 
 /-! A fixed-sample scalar cutoff and the degree-energy estimate used for
 the width bootstrap. No uniform-integrability assumption is needed here:

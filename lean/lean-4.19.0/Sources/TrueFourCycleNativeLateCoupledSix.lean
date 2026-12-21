@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateSixStageAlias
-import TrueFourCycleNativeLateScopedStoppedBits
+module
+
+public import TrueFourCycleNativeLateSixStageAlias
+public import TrueFourCycleNativeLateScopedStoppedBits
+@[expose] public section
 
 /-! A genuinely read six-phase answer is linked to the active/passive
 product on the grouped independent tape. If the old physical-selected

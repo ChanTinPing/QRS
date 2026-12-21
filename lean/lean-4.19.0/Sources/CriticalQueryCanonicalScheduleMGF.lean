@@ -1,6 +1,9 @@
-import CriticalQueryCanonicalScheduler
-import CriticalQueryOptimizedInterval
-import CriticalQueryClippedQueueRates
+module
+
+public import CriticalQueryCanonicalScheduler
+public import CriticalQueryOptimizedInterval
+public import CriticalQueryClippedQueueRates
+@[expose] public section
 
 /-!
 # Bounded signed field MGF on each actual scheduler step

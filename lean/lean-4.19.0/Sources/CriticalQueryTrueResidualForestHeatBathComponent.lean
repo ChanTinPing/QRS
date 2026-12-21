@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestHeatBathTouch
+module
+
+public import CriticalQueryTrueResidualForestHeatBathTouch
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

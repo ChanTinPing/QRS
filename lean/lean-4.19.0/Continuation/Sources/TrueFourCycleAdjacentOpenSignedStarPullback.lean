@@ -1,5 +1,8 @@
+module
+
 -- Source only. Sum only the actual two-spoke carrier of each anchor.
-import TrueFourCycleAdjacentOpenWedgeFold
+public import TrueFourCycleAdjacentOpenWedgeFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

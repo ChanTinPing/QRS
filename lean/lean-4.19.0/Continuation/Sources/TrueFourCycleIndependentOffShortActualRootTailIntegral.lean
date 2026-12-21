@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualTailIntegrand
-import TrueFourCycleIndependentOffShortActualRootReadoutExact
+module
+
+public import TrueFourCycleIndependentOffShortActualTailIntegrand
+public import TrueFourCycleIndependentOffShortActualRootReadoutExact
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

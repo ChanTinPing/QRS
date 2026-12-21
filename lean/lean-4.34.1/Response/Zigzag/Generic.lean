@@ -1,5 +1,8 @@
-import Response.Zigzag.Dirt
-import Response.Zigzag.Discrepancy
+module
+
+public import Response.Zigzag.Dirt
+public import Response.Zigzag.Discrepancy
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

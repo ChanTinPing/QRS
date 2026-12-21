@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardNoiseJump
-import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
+module
+
+public import BookPrivateCavityBFLForwardNoiseJump
+public import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

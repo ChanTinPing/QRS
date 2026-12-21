@@ -1,5 +1,8 @@
-import SATEnergyRedrawUpdate
-import SATEnergyRedrawWords
+module
+
+public import SATEnergyRedrawUpdate
+public import SATEnergyRedrawWords
+@[expose] public section
 
 /-! Public row and clause samplers, including repeated records. The
 punctured slot contributes exactly one factor, hence its report can be

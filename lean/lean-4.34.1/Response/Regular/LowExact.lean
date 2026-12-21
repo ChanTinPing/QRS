@@ -1,5 +1,8 @@
-import Response.Regular.LowCosts
-import Response.Regular.LowInduced
+module
+
+public import Response.Regular.LowCosts
+public import Response.Regular.LowInduced
+@[expose] public section
 
 open Real Finset Filter Topology Response.ER Response.ER.Profile
 noncomputable section

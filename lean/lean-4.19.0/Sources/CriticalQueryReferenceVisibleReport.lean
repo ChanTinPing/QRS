@@ -1,6 +1,9 @@
-import CriticalQueryReferenceVisibleStencil
-import CriticalQueryReferenceVisibleRateAtoms
-import CriticalQueryReferenceVisibleRateCompare
+module
+
+public import CriticalQueryReferenceVisibleStencil
+public import CriticalQueryReferenceVisibleRateAtoms
+public import CriticalQueryReferenceVisibleRateCompare
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

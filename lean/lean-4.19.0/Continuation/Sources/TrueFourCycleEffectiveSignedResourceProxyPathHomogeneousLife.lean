@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseCovarianceDominance
-import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseCovarianceDominance
+public import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

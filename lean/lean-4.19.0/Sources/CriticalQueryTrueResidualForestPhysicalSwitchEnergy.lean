@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestSwitchFootprint
+module
+
+public import CriticalQueryTrueResidualForestSwitchFootprint
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

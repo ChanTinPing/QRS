@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreVectorEnvelope
+module
+
+public import TrueFourCycleEffectiveRelativeCoreVectorEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

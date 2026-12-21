@@ -1,4 +1,7 @@
-import BookJointSurvivalPlaneDecoder
+module
+
+public import BookJointSurvivalPlaneDecoder
+@[expose] public section
 
 /-! Exact stream lengths and dictionary support for actual retained
 witnesses. In particular the anonymous forest does not pay one full

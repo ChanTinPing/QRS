@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMarkSectors
-import TrueFourCycleEffectivePathVertexConditional
-import TrueFourCycleEffectiveMarkedRectangle
+module
+
+public import TrueFourCycleEffectiveMarkSectors
+public import TrueFourCycleEffectivePathVertexConditional
+public import TrueFourCycleEffectiveMarkedRectangle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

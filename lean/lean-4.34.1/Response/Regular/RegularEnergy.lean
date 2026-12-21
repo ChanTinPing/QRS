@@ -1,5 +1,8 @@
-import Response.Regular.ProfileVariation
-import Response.Regular.SelectedBounds
+module
+
+public import Response.Regular.ProfileVariation
+public import Response.Regular.SelectedBounds
+@[expose] public section
 
 open Real
 noncomputable section

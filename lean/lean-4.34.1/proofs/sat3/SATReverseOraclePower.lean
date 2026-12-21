@@ -1,4 +1,7 @@
-import SATReverseDecisionOracle
+module
+
+public import SATReverseDecisionOracle
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

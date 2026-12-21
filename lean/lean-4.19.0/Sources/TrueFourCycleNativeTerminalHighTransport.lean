@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalLowPairMass
+module
+
+public import TrueFourCycleNativeTerminalLowPairMass
+@[expose] public section
 
 /-! Transport the four-query overflow to the very same Bool tape used
 by the quadratic Efron--Stein comparison. This uses exact outer

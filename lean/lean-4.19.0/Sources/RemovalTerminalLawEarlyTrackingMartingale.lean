@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTracking
+module
+
+public import RemovalTerminalLawEarlyTracking
+@[expose] public section
 
 /-! Finite-horizon stopped Bennett inequality for the actual ordinary chain. -/
 namespace JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import ZigzagConditionalUnion
-import ZigzagWeightedHazard
+module
+
+public import ZigzagConditionalUnion
+public import ZigzagWeightedHazard
+@[expose] public section
 
 /-! The covariance correction to one ordered hazard, with the errors
 charged to repeated neighbors and distinct connected triples. -/

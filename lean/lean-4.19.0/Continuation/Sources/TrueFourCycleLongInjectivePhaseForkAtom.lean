@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhaseRectangle
-import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
+module
+
+public import TrueFourCycleLongInjectivePhaseRectangle
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set JSP960.BookPrivateCavity

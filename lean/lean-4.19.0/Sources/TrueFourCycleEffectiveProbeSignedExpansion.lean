@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveNativeProbeReflection
+module
+
+public import TrueFourCycleEffectiveNativeProbeReflection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

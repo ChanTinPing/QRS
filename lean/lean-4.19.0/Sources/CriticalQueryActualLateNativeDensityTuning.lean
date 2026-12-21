@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalAdjacency
+module
+
+public import CriticalQueryActualLateNativeCriticalAdjacency
+@[expose] public section
 
 /-! Genuine phase tuning. The critical r here is selected using the
 observed actual terminal degree mean D; no unproved deterministic

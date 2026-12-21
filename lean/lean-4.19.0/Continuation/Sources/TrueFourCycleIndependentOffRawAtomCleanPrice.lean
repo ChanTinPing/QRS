@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshNativeAtlasGeometry
-import TrueFourCycleIndependentOffFreshRelativeAtActualCut
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+module
+
+public import TrueFourCycleIndependentOffFreshNativeAtlasGeometry
+public import TrueFourCycleIndependentOffFreshRelativeAtActualCut
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set Filter JSP960.BookPrivateCavity

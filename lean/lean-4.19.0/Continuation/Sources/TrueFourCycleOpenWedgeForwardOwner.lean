@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFirstExtraRealSpokes
-import TrueFourCycleOpenWedgeIndexedEnds
-import TrueFourCycleOpenWedgeOwnerHull
-import TrueFourCycleNativeConeReverseLabels
+public import TrueFourCycleOpenWedgeFirstExtraRealSpokes
+public import TrueFourCycleOpenWedgeIndexedEnds
+public import TrueFourCycleOpenWedgeOwnerHull
+public import TrueFourCycleNativeConeReverseLabels
+@[expose] public section
 
 /-! The actual forward one-extra witness chooses exactly one
 oriented open owner; the missing side pins the common anchor. -/

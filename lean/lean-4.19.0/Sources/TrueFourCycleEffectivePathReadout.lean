@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathSupport
+module
+
+public import TrueFourCycleEffectivePathSupport
+@[expose] public section
 
 /-! The exact effective prefix polynomial is a readout on the specified
 spoke/mark/side coordinates. This rules out accidentally using the next

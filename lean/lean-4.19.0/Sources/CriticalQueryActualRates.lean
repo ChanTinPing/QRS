@@ -1,5 +1,8 @@
-import CriticalQueryOrderedTripleWitness
-import CriticalQueryFixedSampleMoments
+module
+
+public import CriticalQueryOrderedTripleWitness
+public import CriticalQueryFixedSampleMoments
+@[expose] public section
 
 /-!
 # True offspring and mark intensities after fixing a finite fine history

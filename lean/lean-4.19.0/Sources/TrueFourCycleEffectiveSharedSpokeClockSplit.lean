@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedMarkClockProduct
-import TrueFourCycleEffectiveSharedSpokeTwoTimes
+module
+
+public import TrueFourCycleEffectiveSharedMarkClockProduct
+public import TrueFourCycleEffectiveSharedSpokeTwoTimes
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

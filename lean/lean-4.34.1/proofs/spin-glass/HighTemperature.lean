@@ -1,5 +1,8 @@
-import SpinChain
-import OddGaussian
+module
+
+public import SpinChain
+public import OddGaussian
+@[expose] public section
 
 /-!
 # High-temperature second moment on a finite Gaussian graph

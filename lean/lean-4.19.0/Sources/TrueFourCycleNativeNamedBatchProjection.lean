@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRoutedCoreBits
-import BookJointSurvivalReset
+module
+
+public import TrueFourCycleNativeRoutedCoreBits
+public import BookJointSurvivalReset
+@[expose] public section
 
 /-! Ordered scanner projection. Abstract semantic projections need
 not be injective: clocks are preserved on the actual catalogue, so

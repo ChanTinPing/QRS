@@ -1,4 +1,7 @@
-import SignedCorrelation
+module
+
+public import SignedCorrelation
+@[expose] public section
 
 /-!
 # Signed finite Gaussian comparison

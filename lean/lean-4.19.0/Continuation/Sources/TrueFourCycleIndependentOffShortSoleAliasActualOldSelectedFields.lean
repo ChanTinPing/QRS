@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortOriginalFullLocalAtlas
-import TrueFourCycleIndependentOffShortSoleAliasActualOldRowBind
+module
+
+public import TrueFourCycleIndependentOffShortOriginalFullLocalAtlas
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldRowBind
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

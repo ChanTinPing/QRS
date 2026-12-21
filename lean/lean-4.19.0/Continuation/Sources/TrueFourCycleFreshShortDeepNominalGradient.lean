@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortDeepPrivateRoot
-import TrueFourCyclePrefixCenterScalar
+module
+
+public import TrueFourCycleFreshShortDeepPrivateRoot
+public import TrueFourCyclePrefixCenterScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.TerminalDegreeAdaptive

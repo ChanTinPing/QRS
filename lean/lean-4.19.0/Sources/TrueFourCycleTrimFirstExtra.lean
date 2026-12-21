@@ -1,4 +1,7 @@
-import TrueFourCyclePassiveBasin
+module
+
+public import TrueFourCyclePassiveBasin
+@[expose] public section
 
 /-! Trim the actual birth log by real enrollment rank. At the first
 extra's rank all retained pivots are ordinary, although the full

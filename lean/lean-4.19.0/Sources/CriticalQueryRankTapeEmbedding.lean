@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalOrderedAtom
-import CriticalQueryTrueRankHits
+module
+
+public import CriticalQueryPhysicalOrderedAtom
+public import CriticalQueryTrueRankHits
+@[expose] public section
 
 /-! Uniform injections and chronological physical draws are literally
 the same ordered-batch law. Exact old-surplus endpoints can therefore

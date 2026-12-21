@@ -1,5 +1,8 @@
-import Response.ER.Iid
-import Response.ER.ReplicaVariance
+module
+
+public import Response.ER.Iid
+public import Response.ER.ReplicaVariance
+@[expose] public section
 open Finset Response.ER
 noncomputable section
 namespace Response.Observation

@@ -1,4 +1,7 @@
-import ERHistoryFactory
+module
+
+public import ERHistoryFactory
+@[expose] public section
 
 /-! A bounded nonnegative moment sees at most the discarded Poisson
 mass. Compactness and uniqueness of the small branch identify the

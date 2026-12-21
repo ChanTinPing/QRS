@@ -1,5 +1,8 @@
-import TrueFourCycleRestorePrivateSlots
-import TrueFourCycleRestoreRawIntegrandBound
+module
+
+public import TrueFourCycleRestorePrivateSlots
+public import TrueFourCycleRestoreRawIntegrandBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset

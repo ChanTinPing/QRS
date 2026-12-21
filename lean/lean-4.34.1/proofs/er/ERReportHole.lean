@@ -1,5 +1,8 @@
-import ERReportHistory
-import Response.ERLower.CutHole
+module
+
+public import ERReportHistory
+public import Response.ERLower.CutHole
+@[expose] public section
 
 /-! Quantify the reweighting by conditioning on the *named* physical
 hole, before cutting the actual star. The exceptional-stock error is

@@ -1,4 +1,7 @@
-import SATSelectedNullSpectrum
+module
+
+public import SATSelectedNullSpectrum
+@[expose] public section
 
 /-! The exact scalar order-three Schur comparison over the full unit interval. -/
 

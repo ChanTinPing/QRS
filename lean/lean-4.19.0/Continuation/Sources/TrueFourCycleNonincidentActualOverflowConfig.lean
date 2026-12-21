@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentActualCarrier
-import TrueFourCycleNonincidentMaskedBannedUpper
-import TrueFourCycleNativeTerminalHighFixed
+module
+
+public import TrueFourCycleNonincidentActualCarrier
+public import TrueFourCycleNonincidentMaskedBannedUpper
+public import TrueFourCycleNativeTerminalHighFixed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

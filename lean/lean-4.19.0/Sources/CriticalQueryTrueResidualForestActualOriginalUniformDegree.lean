@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalAnchorBudget
-import CriticalQueryTrueResidualForestActualOriginalOmissionSup
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalAnchorBudget
+public import CriticalQueryTrueResidualForestActualOriginalOmissionSup
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable JSP960.BookJointSurvival.Timeline
 open scoped Topology Classical

@@ -1,4 +1,7 @@
-import ZigzagCrossWindow
+module
+
+public import ZigzagCrossWindow
+@[expose] public section
 
 /-! The common graph law gives positive mass to every finite placement.
 Single and paired field and tag bounds hold on the same ambient graph. -/

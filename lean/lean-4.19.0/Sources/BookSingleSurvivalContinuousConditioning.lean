@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Conditioning all occurrence blocks with general clock laws

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialNumericBound
-import TrueFourCycleNativeInitialAcceptedPrefixAverage
+module
+
+public import TrueFourCycleNativeInitialNumericBound
+public import TrueFourCycleNativeInitialAcceptedPrefixAverage
+@[expose] public section
 
 /-! Sum the actual initial-brace pricing over the open-link
 length and the effective private word. The stopped width is allowed

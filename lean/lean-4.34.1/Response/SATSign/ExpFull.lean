@@ -1,6 +1,9 @@
-import Response.SATSign.Exp
-import Response.SATSign.OrbitData
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SATSign.Exp
+public import Response.SATSign.OrbitData
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Response.SATSign
 

@@ -1,5 +1,8 @@
-import SATEnergyWholeStar
-import SATEnergyPoissonPhysicalRequest
+module
+
+public import SATEnergyWholeStar
+public import SATEnergyPoissonPhysicalRequest
+@[expose] public section
 
 /-!
 # The actual Poisson-removed background is the literal bare half law

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreIntensityStability
-import CriticalQueryActualLateNativeLongCoreBudget
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreIntensityStability
+public import CriticalQueryActualLateNativeLongCoreBudget
+@[expose] public section
 
 /-! To use the lower Janossy estimate near criticality, the *number*
 intensity needs less than the seed-mass rate (gap^-1). A deterministic

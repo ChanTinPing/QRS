@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOpenNamedCoverReplay
-import TrueFourCycleNativeLateFiberCollapse
+module
+
+public import TrueFourCycleNativeOpenNamedCoverReplay
+public import TrueFourCycleNativeLateFiberCollapse
+@[expose] public section
 
 /-! Discharge the real-stage replay for all six fixed selectors on
 their common clean ledger. If the pivot is read there, cleanliness

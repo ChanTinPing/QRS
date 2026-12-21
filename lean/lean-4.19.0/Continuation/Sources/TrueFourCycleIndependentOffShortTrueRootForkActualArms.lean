@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRootForkRoster
-import TrueFourCycleIndependentOffShortSoleAliasPostBirthDisjoint
+module
+
+public import TrueFourCycleIndependentOffShortTrueRootForkRoster
+public import TrueFourCycleIndependentOffShortSoleAliasPostBirthDisjoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

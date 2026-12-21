@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffMarkedBooleanSigns
-import TrueFourCycleIndependentOffTrueCurvShortLedger
+module
+
+public import TrueFourCycleIndependentOffMarkedBooleanSigns
+public import TrueFourCycleIndependentOffTrueCurvShortLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedSurplusBudget
-import CriticalQueryTrueResidualForestNativeCorePlantedCanvasExact
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedSurplusBudget
+public import CriticalQueryTrueResidualForestNativeCorePlantedCanvasExact
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

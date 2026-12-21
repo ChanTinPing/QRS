@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveFactorPathConvolution
-import TrueFourCycleEffectivePhysicalDyson
+module
+
+public import TrueFourCycleEffectiveFactorPathConvolution
+public import TrueFourCycleEffectivePhysicalDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Matrix Finset

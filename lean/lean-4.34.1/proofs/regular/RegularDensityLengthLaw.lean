@@ -1,6 +1,9 @@
-import RegularDensityLaw
-import RegularPlantedAtoms
-import RegularResidualBounds
+module
+
+public import RegularDensityLaw
+public import RegularPlantedAtoms
+public import RegularResidualBounds
+@[expose] public section
 
 /-! The admissible one-replica samples have a summable cyclic tail. -/
 open Filter Finset Response.ER.Profile

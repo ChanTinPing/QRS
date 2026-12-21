@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalVariance
-import BookPrivateCavitySameMStaticObservedActualRankCarrier
-import BookSingleSurvivalAllPairPool
+module
+
+public import TrueFourCycleNativeTerminalVariance
+public import BookPrivateCavitySameMStaticObservedActualRankCarrier
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! The exact four-cycle Boolean mask is the physical graph at the
 handoff. Its Lipschitz controls therefore use true prefix degrees and

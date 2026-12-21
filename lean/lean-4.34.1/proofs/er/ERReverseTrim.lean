@@ -1,4 +1,7 @@
-import ERReverseOsc
+module
+
+public import ERReverseOsc
+@[expose] public section
 
 /-! A changed input reaches exactly one child of the new bare label.
 Forgetting the last generation can only reduce the range of changes. -/

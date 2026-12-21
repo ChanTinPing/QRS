@@ -1,6 +1,9 @@
-import BookJointSurvivalLowerCertificatePhysical
-import BookJointSurvivalPhysicalUpperOnly
-import BookSingleSurvivalAggregateAsymptotic
+module
+
+public import BookJointSurvivalLowerCertificatePhysical
+public import BookJointSurvivalPhysicalUpperOnly
+public import BookSingleSurvivalAggregateAsymptotic
+@[expose] public section
 
 /-! Assemble the aggregate true first moment. This removes the
 unnecessary premise of a relatively accurate probability for every

@@ -1,5 +1,8 @@
-import SATReverseClauseLoop
-import SATReverseVariableInsertLift
+module
+
+public import SATReverseClauseLoop
+public import SATReverseVariableInsertLift
+@[expose] public section
 
 /-! Reverse perturbation at the variable site. The arm with the
 inserted entrance is unchanged everywhere else. On the opposite arm

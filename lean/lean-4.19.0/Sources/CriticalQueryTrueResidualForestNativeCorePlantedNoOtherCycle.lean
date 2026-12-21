@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCoreNoOtherCycle
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
-import CriticalQueryTrueResidualForestNativeCorePlantedClosedDecoder
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreNoOtherCycle
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
+public import CriticalQueryTrueResidualForestNativeCorePlantedClosedDecoder
+@[expose] public section
 
 /-! The actual eager birth tape supplies the older-neighbour invariant:
 old targets are below the former known count; each row has distinct

@@ -1,5 +1,8 @@
-import SATReverseActualShapePair
-import Mathlib.MeasureTheory.Measure.Sum
+module
+
+public import SATReverseActualShapePair
+public import Mathlib.MeasureTheory.Measure.Sum
+@[expose] public section
 
 /-! Two independent completions inside the actual observed report
 fibre, with exactly the original two marginals. The readout alphabet

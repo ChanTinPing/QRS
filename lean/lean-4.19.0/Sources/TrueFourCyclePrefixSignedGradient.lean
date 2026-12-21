@@ -1,4 +1,7 @@
-import TrueFourCycleMarginalEndpoint
+module
+
+public import TrueFourCycleMarginalEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

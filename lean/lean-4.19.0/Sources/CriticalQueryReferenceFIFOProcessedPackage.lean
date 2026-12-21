@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFOCapAgreement
-import CriticalQueryReferenceFIFOLateDensity
+module
+
+public import CriticalQueryReferenceFIFOCapAgreement
+public import CriticalQueryReferenceFIFOLateDensity
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

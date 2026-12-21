@@ -1,5 +1,8 @@
-import Response.Zigzag.Good
-import Response.Zigzag.Minimum
+module
+
+public import Response.Zigzag.Good
+public import Response.Zigzag.Minimum
+@[expose] public section
 open Filter Real Finset
 open scoped Topology Classical
 noncomputable section

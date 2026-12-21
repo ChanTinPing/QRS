@@ -1,7 +1,10 @@
-import TerminalDegreeCanonicalEntryCount
-import TerminalDegreeActualOldType
-import TerminalDegreeActualShortMarkCount
-import TerminalDegreeFixedEarlyFoci
+module
+
+public import TerminalDegreeCanonicalEntryCount
+public import TerminalDegreeActualOldType
+public import TerminalDegreeActualShortMarkCount
+public import TerminalDegreeFixedEarlyFoci
+@[expose] public section
 
 /-! On a clean completed private scan, a historical read is either
 a historical seed or has an actually entered witness ending at a

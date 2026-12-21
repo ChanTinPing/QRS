@@ -1,4 +1,7 @@
-import CriticalQueryRawMarkPairs
+module
+
+public import CriticalQueryRawMarkPairs
+@[expose] public section
 
 /-! Exact one-step private-walk replacement with physical host neighbors.
 The ordinary walk uses the whole row; the designated rank sees its fresh

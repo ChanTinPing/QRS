@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMultipleRepeatChronologicalDebt
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCompletion
+module
+
+public import TrueFourCycleIndependentOffNativeMultipleRepeatChronologicalDebt
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCompletion
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMixedMaskEndpoint
+module
+
+public import CriticalQueryActualLateNativeMixedMaskEndpoint
+@[expose] public section
 
 /-! Explicit sparse query bounds from the number of visible or hidden
 physical pairs, whichever side is smaller. -/

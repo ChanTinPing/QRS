@@ -1,6 +1,9 @@
-import SATMidStable
-import SATMidLipschitz
-import SATMidSecant
+module
+
+public import SATMidStable
+public import SATMidLipschitz
+public import SATMidSecant
+@[expose] public section
 
 /-! Initial tests for the two supersolutions. The off-diagonal estimate
 uses one difference, with no higher jets. -/

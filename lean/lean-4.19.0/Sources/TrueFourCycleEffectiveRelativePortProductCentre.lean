@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativePortPerturbation
+module
+
+public import TrueFourCycleEffectiveRelativePortPerturbation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedColumn
+module
+
+public import TrueFourCycleEffectiveSignedColumn
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

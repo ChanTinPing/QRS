@@ -1,5 +1,8 @@
-import SATReverseContinuousPair
-import SATReverseMeasuredPaidKL
+module
+
+public import SATReverseContinuousPair
+public import SATReverseMeasuredPaidKL
+@[expose] public section
 
 /-! Fixed-window comparison in XXV §5: replace the normalized
 compatibility bias by the cavity law itself. The measured KL is

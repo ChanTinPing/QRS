@@ -1,4 +1,7 @@
-import ERReverseDensity
+module
+
+public import ERReverseDensity
+@[expose] public section
 
 /-! Conditional on the physical star word, change the children's
 report kernels one at a time. Every unchanged likelihood has integral

@@ -1,5 +1,8 @@
-import Response.SATGraph.OrdinaryFixed
-import Response.SATGraph.Portfolio
+module
+
+public import Response.SATGraph.OrdinaryFixed
+public import Response.SATGraph.Portfolio
+@[expose] public section
 /-!
 # Passing from a matched block to ordinary clause addresses
 

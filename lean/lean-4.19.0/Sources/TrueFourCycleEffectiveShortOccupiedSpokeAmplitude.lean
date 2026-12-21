@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveShortOccupiedScalarArm
-import TrueFourCycleEffectiveShortOccupiedNativeWeighted
+module
+
+public import TrueFourCycleEffectiveShortOccupiedScalarArm
+public import TrueFourCycleEffectiveShortOccupiedNativeWeighted
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

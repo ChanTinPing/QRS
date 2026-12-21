@@ -1,5 +1,8 @@
-import CriticalQueryOrderedShuffling
-import CriticalQueryOrderedTruePop
+module
+
+public import CriticalQueryOrderedShuffling
+public import CriticalQueryOrderedTruePop
+@[expose] public section
 
 /-! Exact fresh-pop likelihood on the actually ordered physical
 scheduler. Conditional on the revealed ordered children, the

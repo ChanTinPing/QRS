@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateGenuineActualPaths
-import TrueFourCycleNativeCoreStageOrder
+module
+
+public import TrueFourCycleNativeLateGenuineActualPaths
+public import TrueFourCycleNativeCoreStageOrder
+@[expose] public section
 
 /-! Literal six raw sweeps, with all physical offer indices and the tape
 unchanged, can be regrouped by swapping their secondary roots. The

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualMarginalConstraint
+module
+
+public import TrueFourCycleNativeActualMarginalConstraint
+@[expose] public section
 
 /-! The old-pin marginal used in the mixed time integral is precisely
 the marginal of the real stopped cell after excluding all unread

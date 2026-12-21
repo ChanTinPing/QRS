@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedKernelSymmetry
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedCovariance
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedKernelSymmetry
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedCovariance
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set NormedSpace intervalIntegral Finset

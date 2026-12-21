@@ -1,4 +1,7 @@
-import ERHistoryConcentration
+module
+
+public import ERHistoryConcentration
+@[expose] public section
 
 /-! A dual bound for replacing one conditional subtree. Keep each
 untouched sibling's own one-colour absence factor until averaging. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeActualSlotRoster
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralOtherZero
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeActualSlotRoster
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralOtherZero
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory

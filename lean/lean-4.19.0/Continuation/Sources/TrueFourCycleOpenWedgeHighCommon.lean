@@ -1,10 +1,13 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleActualSixHighCommon
-import TrueFourCycleOpenWedgeOverflowAnnealed
-import TrueFourCycleOpenWedgeReciprocal
-import TrueFourCycleActualSixHighRate
-import TrueFourCycleActualSixOverflowAnnealed
-import TrueFourCycleNativeSeedSixHost
+public import TrueFourCycleActualSixHighCommon
+public import TrueFourCycleOpenWedgeOverflowAnnealed
+public import TrueFourCycleOpenWedgeReciprocal
+public import TrueFourCycleActualSixHighRate
+public import TrueFourCycleActualSixOverflowAnnealed
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! High-excess six-sweep overflow is inexpensive enough to pay even
 the full cubic physical roster of pivots. The middle sector does not

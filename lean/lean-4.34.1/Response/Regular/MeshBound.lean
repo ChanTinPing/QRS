@@ -1,5 +1,8 @@
-import Response.Regular.MeshUniform
-import Response.Regular.MeshStable
+module
+
+public import Response.Regular.MeshUniform
+public import Response.Regular.MeshStable
+@[expose] public section
 
 open Real Finset Filter Topology Response.Regular.Pivot
 open scoped Classical

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraNamedRosterDisabled
+module
+
+public import TrueFourCycleNativeLateTetraNamedRosterDisabled
+@[expose] public section
 
 /-! Tetra named-marker exterior on the original accepted-prefix
 law, with the seed face disabled in the actual suffix catalogue

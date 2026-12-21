@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeLimitLaw
-import BookPrivateCavitySameMStaticTrueDegreeGateActualOffPath
-import BookPrivateCavitySameMStaticTrueDegreeGateOffPathProbability
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeLimitLaw
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualOffPath
+public import BookPrivateCavitySameMStaticTrueDegreeGateOffPathProbability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral

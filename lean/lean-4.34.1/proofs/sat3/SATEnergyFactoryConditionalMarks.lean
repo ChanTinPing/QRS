@@ -1,5 +1,8 @@
-import SATEnergyFactoryMarkedCounts
-import SATEnergyPosteriorPerturbation
+module
+
+public import SATEnergyFactoryMarkedCounts
+public import SATEnergyPosteriorPerturbation
+@[expose] public section
 
 /-!
 # Conditional word-and-position histograms pay only the real label density

@@ -1,4 +1,7 @@
-import SATDotRayLimit
+module
+
+public import SATDotRayLimit
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Flux

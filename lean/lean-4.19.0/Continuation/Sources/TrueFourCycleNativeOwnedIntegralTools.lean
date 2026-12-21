@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOwnFiber
-import TrueFourCycleNativeDeclaredBraceTelescope
-import TrueFourCycleEffectiveMappedPathCovariance
+module
+
+public import TrueFourCycleNativeLateOwnFiber
+public import TrueFourCycleNativeDeclaredBraceTelescope
+public import TrueFourCycleEffectiveMappedPathCovariance
+@[expose] public section
 
 /-! Measured adapter for additional predicates on the original
 action ledger, with no extra rejection in the clock sampler. -/

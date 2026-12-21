@@ -1,4 +1,7 @@
-import TerminalDegreeActualLateForkCertificate
+module
+
+public import TerminalDegreeActualLateForkCertificate
+@[expose] public section
 
 /-! No late mark needs to be chosen as a root after the hidden word
 completes. An early mark is either a seed endpoint or is the last

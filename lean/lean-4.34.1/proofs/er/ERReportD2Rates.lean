@@ -1,5 +1,8 @@
-import ERReportLateGeometry
-import ERReportNominalPrior
+module
+
+public import ERReportLateGeometry
+public import ERReportNominalPrior
+@[expose] public section
 
 /-! Uniform D2 numerical errors, independent of the actual nominal
 address and type: shorter-request offset, early/outward relative cost,

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSwitch
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import CriticalQueryTrueResidualForestSwitch
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section

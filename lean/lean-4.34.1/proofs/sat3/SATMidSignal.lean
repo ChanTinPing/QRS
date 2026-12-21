@@ -1,4 +1,7 @@
-import SATMidCurvature
+module
+
+public import SATMidCurvature
+@[expose] public section
 
 /-! Exchange the true prior-arm average with the Taylor sample. -/
 

@@ -1,5 +1,8 @@
-import PowerTiltModel
-import Signed
+module
+
+public import PowerTiltModel
+public import Signed
+@[expose] public section
 
 /-! # Signed lower bound at every center and the finite-image power law -/
 

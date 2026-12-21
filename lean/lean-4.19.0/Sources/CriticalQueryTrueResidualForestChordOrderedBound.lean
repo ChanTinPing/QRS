@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordCrossSchedule
+module
+
+public import CriticalQueryTrueResidualForestChordCrossSchedule
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

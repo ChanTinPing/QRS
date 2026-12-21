@@ -1,4 +1,7 @@
-import SATReverseRoutedMasks
+module
+
+public import SATReverseRoutedMasks
+@[expose] public section
 
 /-! The path can be in only one sibling, so the pair charge is the
 sum of two *disjoint* charges. No product of selected marginals is used. -/

@@ -1,4 +1,7 @@
-import SATMidTilt
+module
+
+public import SATMidTilt
+@[expose] public section
 
 /-! The series fee from an inserted clause is the mixed moment edge kernel. -/
 

@@ -1,5 +1,8 @@
-import SATReverseClauseWordKL
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import SATReverseClauseWordKL
+public import Mathlib.MeasureTheory.Constructions.Pi
+@[expose] public section
 
 /-! Tensorizing the conditional entropy cost of finitely many independent
 posterior replies. Their spaces may be continuous. -/

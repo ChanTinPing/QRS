@@ -1,4 +1,7 @@
-import SATDotMomentCore
+module
+
+public import SATDotMomentCore
+@[expose] public section
 
 /-! A finite Gram lower tangent for the actual independent report, with
 no assumption of finite support of its probability law. -/

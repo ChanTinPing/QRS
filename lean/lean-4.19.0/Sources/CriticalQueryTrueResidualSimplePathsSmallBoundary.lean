@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsSuffixLift
+module
+
+public import CriticalQueryTrueResidualSimplePathsSuffixLift
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation
 open scoped Classical

@@ -1,4 +1,7 @@
-import SATReverseSocketTail
+module
+
+public import SATReverseSocketTail
+@[expose] public section
 
 /-! Sum the local errors for a single genuine draw, retaining the
 original named occurrence before passing to the degree cutoff. -/

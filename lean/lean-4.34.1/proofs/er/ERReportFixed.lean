@@ -1,8 +1,11 @@
-import Response.ERLower.WeightedContinuity
-import Response.ERLower.FixedWitness
-import Response.ERLower.QRSColourCompact
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Response.ERLower.WeightedContinuity
+public import Response.ERLower.FixedWitness
+public import Response.ERLower.QRSColourCompact
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 open Filter MeasureTheory
 open scoped Classical Topology BoundedContinuousFunction

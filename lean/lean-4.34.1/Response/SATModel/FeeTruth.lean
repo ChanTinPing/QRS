@@ -1,4 +1,7 @@
-import Response.SATModel.FeeCode
+module
+
+public import Response.SATModel.FeeCode
+@[expose] public section
 namespace Response.SATModel.Field.Mesh
 set_option Elab.async false
 set_option maxRecDepth 18000

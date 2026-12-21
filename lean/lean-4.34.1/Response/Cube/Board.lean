@@ -1,4 +1,7 @@
-import Response.Cube.Travel
+module
+
+public import Response.Cube.Travel
+@[expose] public section
 
 noncomputable section
 open Finset

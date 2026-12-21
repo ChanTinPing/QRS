@@ -1,4 +1,7 @@
-import TrueFourCycleNativeEffectiveCallerPorts
+module
+
+public import TrueFourCycleNativeEffectiveCallerPorts
+@[expose] public section
 
 /-! Extract every ordinary effective positive branch of a fixed
 priced pivotal trail as an actual trimmed two-spoke row, with its

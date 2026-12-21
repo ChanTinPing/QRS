@@ -1,6 +1,9 @@
-import BookJointSurvivalAnalytic
-import BookJointSurvivalRows
-import BookJointSurvivalRepeatGeometry
+module
+
+public import BookJointSurvivalAnalytic
+public import BookJointSurvivalRows
+public import BookJointSurvivalRepeatGeometry
+@[expose] public section
 
 /-!
 A paired focus has disjoint candidate types once its common parent

@@ -1,4 +1,7 @@
-import TrueFourCycleActualBraceActivity
+module
+
+public import TrueFourCycleActualBraceActivity
+@[expose] public section
 
 /-! The physical priority function of a canonical six-job sweep is
 well defined even if two records happen to coincide. The catalogue

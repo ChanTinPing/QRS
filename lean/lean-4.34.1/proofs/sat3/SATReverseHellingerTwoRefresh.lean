@@ -1,4 +1,7 @@
-import SATReverseHellingerLimit
+module
+
+public import SATReverseHellingerLimit
+@[expose] public section
 
 /-! Odd side generations may be charged by independent leaf
 replacement rather than a new determinant estimate. A fixed

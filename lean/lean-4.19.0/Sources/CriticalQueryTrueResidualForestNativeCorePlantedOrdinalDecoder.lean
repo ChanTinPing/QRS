@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedPacketTV
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedPacketTV
+@[expose] public section
 
 /-! Chronological ordinal labels for planted FIFO decorations. The roots
 occupy the initial block, later labels are assigned in birth order, and

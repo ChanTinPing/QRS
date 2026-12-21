@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreDrift
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterNormalized
+module
+
+public import TrueFourCycleEffectiveRelativeCoreDrift
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterNormalized
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

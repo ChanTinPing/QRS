@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhysicalL1
-import TrueFourCycleEffectiveSignedResourceProxyAcceptPrivate
-import TrueFourCycleEffectiveSignedResourceProxyL1Numbers
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhysicalL1
+public import TrueFourCycleEffectiveSignedResourceProxyAcceptPrivate
+public import TrueFourCycleEffectiveSignedResourceProxyL1Numbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set Matrix NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival

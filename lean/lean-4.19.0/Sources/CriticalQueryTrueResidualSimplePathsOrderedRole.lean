@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsRoleEdges
-import TerminalDegreeDAGRoleCode
+module
+
+public import CriticalQueryTrueResidualSimplePathsRoleEdges
+public import TerminalDegreeDAGRoleCode
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open scoped Classical

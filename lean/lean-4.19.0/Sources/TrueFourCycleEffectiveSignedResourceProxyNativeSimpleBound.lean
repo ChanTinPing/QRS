@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyActualTripleWindow
-import TrueFourCycleEffectiveSignedResourceProxyTwoStepSimple
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyActualTripleWindow
+public import TrueFourCycleEffectiveSignedResourceProxyTwoStepSimple
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuhamelSeriesChart
+module
+
+public import TrueFourCycleEffectiveDuhamelSeriesChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory intervalIntegral

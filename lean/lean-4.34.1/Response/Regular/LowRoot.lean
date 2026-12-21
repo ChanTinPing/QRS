@@ -1,5 +1,8 @@
-import Response.Regular.Boundary
-import Response.Regular.StarProfile
+module
+
+public import Response.Regular.Boundary
+public import Response.Regular.StarProfile
+@[expose] public section
 
 open Real
 noncomputable section

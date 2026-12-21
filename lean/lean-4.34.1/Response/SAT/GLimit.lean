@@ -1,4 +1,7 @@
-import Response.SAT.GFactor
+module
+
+public import Response.SAT.GFactor
+@[expose] public section
 open MeasureTheory Finset Filter
 open scoped Topology
 noncomputable section

@@ -1,6 +1,9 @@
-import SATEnergyOrdinaryJoinSignedWords
-import SATEnergyOrdinarySignedTailBill
-import SATEnergyActualDegreeTail
+module
+
+public import SATEnergyOrdinaryJoinSignedWords
+public import SATEnergyOrdinarySignedTailBill
+public import SATEnergyActualDegreeTail
+@[expose] public section
 
 /-! Apply the finite signed-census bill to the degree cutoff of a true marked
 star. The cutoff tail tends to zero and is priced only at the singleton cells.

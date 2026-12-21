@@ -1,6 +1,9 @@
-import Response.Regular.CappedSoftRow
-import Response.Regular.Compatible
-import Response.Regular.PlantedLog
+module
+
+public import Response.Regular.CappedSoftRow
+public import Response.Regular.Compatible
+public import Response.Regular.PlantedLog
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

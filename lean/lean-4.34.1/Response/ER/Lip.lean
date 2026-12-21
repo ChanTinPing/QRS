@@ -1,5 +1,8 @@
-import Response.ER.Occupancy
-import Response.ER.Variation
+module
+
+public import Response.ER.Occupancy
+public import Response.ER.Variation
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER

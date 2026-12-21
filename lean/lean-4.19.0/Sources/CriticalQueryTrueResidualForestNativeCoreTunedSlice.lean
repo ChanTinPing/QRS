@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreExplicitError
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreExplicitError
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

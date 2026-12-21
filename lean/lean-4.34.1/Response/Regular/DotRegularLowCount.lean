@@ -1,5 +1,8 @@
-import Response.Regular.Uniform
-import Response.Regular.DotRegularLowStirling
+module
+
+public import Response.Regular.Uniform
+public import Response.Regular.DotRegularLowStirling
+@[expose] public section
 
 noncomputable section
 open scoped Classical

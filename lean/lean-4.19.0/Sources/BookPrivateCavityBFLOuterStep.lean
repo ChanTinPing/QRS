@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLOuterInitial
-import RemovalTerminalLawEarlyTrackingBFLOuterPhysical
+module
+
+public import BookPrivateCavityBFLOuterInitial
+public import RemovalTerminalLawEarlyTrackingBFLOuterPhysical
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw

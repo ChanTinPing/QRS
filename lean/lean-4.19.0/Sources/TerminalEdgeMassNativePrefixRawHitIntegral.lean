@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixRawHitForce
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
+module
+
+public import TerminalEdgeMassNativePrefixRawHitForce
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

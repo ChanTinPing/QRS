@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualSuffixCatalogue
-import Mathlib.Data.Fintype.Card
+module
+
+public import TrueFourCycleNativeActualSuffixCatalogue
+public import Mathlib.Data.Fintype.Card
+@[expose] public section
 
 /-! A fixed number of selected private words needs only one longest
 common-prefix length per ordered pair to encode *all* repeated

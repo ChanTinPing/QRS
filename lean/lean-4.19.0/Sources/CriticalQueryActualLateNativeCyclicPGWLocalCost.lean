@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedNumeric0795
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedNumeric0795
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable FIFO Reference Poissonization

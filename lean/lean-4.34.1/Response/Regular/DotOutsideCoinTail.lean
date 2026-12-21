@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideBlend
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Response.Regular.DotOutsideBlend
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 
 /-! A finite exponential tail for the fair query tape. Tilted tapes near fair
 inherit this bound by a direct product-likelihood bound (no outside graph

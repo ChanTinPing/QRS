@@ -1,4 +1,7 @@
-import BookPrivateCavityTupleWalk
+module
+
+public import BookPrivateCavityTupleWalk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open SimpleGraph SimpleGraph.Walk

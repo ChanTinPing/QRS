@@ -1,6 +1,9 @@
-import CriticalQueryActualLateSevenTermBillBreakdown
-import CriticalQueryActualLateProcessedScore
-import CriticalQueryActualLatePhysicalNoise
+module
+
+public import CriticalQueryActualLateSevenTermBillBreakdown
+public import CriticalQueryActualLateProcessedScore
+public import CriticalQueryActualLatePhysicalNoise
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

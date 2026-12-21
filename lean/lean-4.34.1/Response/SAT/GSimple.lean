@@ -1,5 +1,8 @@
-import Response.SAT.GPolar
-import Response.SAT.GBow
+module
+
+public import Response.SAT.GPolar
+public import Response.SAT.GBow
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

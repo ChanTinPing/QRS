@@ -1,4 +1,7 @@
-import Response.ER.Empirical
+module
+
+public import Response.ER.Empirical
+@[expose] public section
 open Finset Real Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

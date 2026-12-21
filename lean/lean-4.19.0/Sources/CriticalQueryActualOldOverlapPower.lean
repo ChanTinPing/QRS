@@ -1,5 +1,8 @@
-import CriticalQueryActualOldHostLossWitness
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import CriticalQueryActualOldHostLossWitness
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-! The explicit finite old-history bill is negligible up to any
 late exponent strictly below 4/5, with small power room in local

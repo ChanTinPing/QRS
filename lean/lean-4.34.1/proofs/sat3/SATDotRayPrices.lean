@@ -1,4 +1,7 @@
-import SATDotRayFee
+module
+
+public import SATDotRayFee
+@[expose] public section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov
 open Pack
 set_option maxHeartbeats 0

@@ -1,4 +1,7 @@
-import ERAddRow
+module
+
+public import ERAddRow
+@[expose] public section
 
 /-! A short graph test on an attached trial can be evaluated against
 the enlarged uniform order up to the loss from marked fresh sockets. -/

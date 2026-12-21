@@ -1,4 +1,7 @@
-import ERStitch
+module
+
+public import ERStitch
+@[expose] public section
 
 /-! Conditional repair billing agrees with sampling from the latent row. -/
 noncomputable section

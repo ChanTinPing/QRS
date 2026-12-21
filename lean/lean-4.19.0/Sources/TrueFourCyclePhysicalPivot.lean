@@ -1,5 +1,8 @@
-import TrueFourCyclePivotalAncestry
-import BookJointSurvivalChronologicalScan
+module
+
+public import TrueFourCyclePivotalAncestry
+public import BookJointSurvivalChronologicalScan
+@[expose] public section
 
 /-! Glue the paired pivot ancestry to the genuine chronological
 deletion graph in each replica. The two tapes need not have the same

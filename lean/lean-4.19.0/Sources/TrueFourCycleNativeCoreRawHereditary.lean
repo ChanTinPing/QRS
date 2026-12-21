@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCleanCoreChronological
-import TrueFourCycleRawAtSharedCut
+module
+
+public import TrueFourCycleNativeCleanCoreChronological
+public import TrueFourCycleRawAtSharedCut
+@[expose] public section
 
 /-! The raw-cutoff witness is hereditary under all core deletions.
 One full physical long-line event covers every potential planted

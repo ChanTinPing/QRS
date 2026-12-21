@@ -1,4 +1,7 @@
-import Response.Overlap.RowBound
+module
+
+public import Response.Overlap.RowBound
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Overlap

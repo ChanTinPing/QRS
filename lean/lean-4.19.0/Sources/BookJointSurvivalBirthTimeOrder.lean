@@ -1,4 +1,7 @@
-import BookJointSurvivalBirthPrefix
+module
+
+public import BookJointSurvivalBirthPrefix
+@[expose] public section
 
 /-! Strict time order on the physical birth forest, cut only at direct
 repair marks. Re-entering a pivot through an old birth inherits the

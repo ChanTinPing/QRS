@@ -1,4 +1,7 @@
-import TrueFourCycleNativeStoppedNamedKernel
+module
+
+public import TrueFourCycleNativeStoppedNamedKernel
+@[expose] public section
 
 /-! The measured old pin law need not have charged both lanes.
 A real fresh row may pay some of the old-clock weight. Its

@@ -1,5 +1,8 @@
-import CriticalQueryActualLiftedPositiveHostScore
-import CriticalQueryActualOldReferenceTail
+module
+
+public import CriticalQueryActualLiftedPositiveHostScore
+public import CriticalQueryActualOldReferenceTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

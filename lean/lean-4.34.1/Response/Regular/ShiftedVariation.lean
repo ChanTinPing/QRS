@@ -1,4 +1,7 @@
-import Response.Regular.ShiftedRestriction
+module
+
+public import Response.Regular.ShiftedRestriction
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

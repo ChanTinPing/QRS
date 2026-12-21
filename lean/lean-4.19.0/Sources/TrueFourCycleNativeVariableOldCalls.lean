@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualPrototypeWords
-import TrueFourCycleNativeOldPinnedWeight
+module
+
+public import TrueFourCycleNativeActualPrototypeWords
+public import TrueFourCycleNativeOldPinnedWeight
+@[expose] public section
 
 /-! Charge a fixed old pin section using possibly different actual
 call histories across clock samples. The independent cut request

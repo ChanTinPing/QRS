@@ -1,5 +1,8 @@
-import Response.Regular.PivotStirling
-import Response.Regular.PivotFactorial
+module
+
+public import Response.Regular.PivotStirling
+public import Response.Regular.PivotFactorial
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

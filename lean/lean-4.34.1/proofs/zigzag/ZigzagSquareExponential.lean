@@ -1,5 +1,8 @@
-import ZigzagMarkCubic
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import ZigzagMarkCubic
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! A square-exponential bound from the signed subgaussian moments of a
 finite sum. This is the analytic bound for off-diagonal vertex fields. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleForwardRows
-import TrueFourCycleForwardFork
+module
+
+public import TrueFourCycleForwardRows
+public import TrueFourCycleForwardFork
+@[expose] public section
 
 /-! The actual two-discrepancy ancestry forest gives the fixed-label
 forward pair requests. Removing either tagged copy of the resampled

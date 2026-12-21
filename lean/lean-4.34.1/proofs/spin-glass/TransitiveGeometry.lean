@@ -1,6 +1,9 @@
-import TransitiveAction
-import HEAGaussian
-import Mathlib.Data.Nat.Bitwise
+module
+
+public import TransitiveAction
+public import HEAGaussian
+public import Mathlib.Data.Nat.Bitwise
+@[expose] public section
 
 /-!
 # Rotations and binary-tree automorphisms

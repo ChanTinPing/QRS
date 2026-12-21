@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Process
+module
+
+public import Response.SumFree.Core.Process
+@[expose] public section
 
 /-! ## Scalar flow and root survival for the mixed comparison -/
 

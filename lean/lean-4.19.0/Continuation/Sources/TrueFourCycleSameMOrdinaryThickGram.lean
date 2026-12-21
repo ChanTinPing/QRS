@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientCentered
+module
+
+public import TrueFourCyclePrefixSignedGradientCentered
+@[expose] public section
 
 /-! Source-only finite dual Gram proof, restricted to genuine occupied
 outputs BEFORE applying the bound (no unrestricted spectral norm). -/

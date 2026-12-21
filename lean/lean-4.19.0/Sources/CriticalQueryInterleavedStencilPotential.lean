@@ -1,5 +1,8 @@
-import CriticalQueryLiftedCountDisintegration
-import CriticalQueryIdealPrivateWalks
+module
+
+public import CriticalQueryLiftedCountDisintegration
+public import CriticalQueryIdealPrivateWalks
+@[expose] public section
 
 /-! Interleaved positive probes on a fixed lifted count list. At each
 fine reveal one active connector factor may advance; all other

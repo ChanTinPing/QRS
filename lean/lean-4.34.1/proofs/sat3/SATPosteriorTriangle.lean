@@ -1,4 +1,7 @@
-import SATSelectedPosteriorPair
+module
+
+public import SATSelectedPosteriorPair
+@[expose] public section
 
 /-! Quadratic majorants for power sums on the joint posterior support. -/
 

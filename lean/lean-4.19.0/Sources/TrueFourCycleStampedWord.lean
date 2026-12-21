@@ -1,5 +1,8 @@
-import TrueFourCycleMixedClosedMass
-import TrueFourCyclePivotStamp
+module
+
+public import TrueFourCycleMixedClosedMass
+public import TrueFourCyclePivotStamp
+@[expose] public section
 
 /-! A fixed stamp consists of the actual numeric scaffold, two small
 edge-dictionary indices for its real pivot, and one job letter per

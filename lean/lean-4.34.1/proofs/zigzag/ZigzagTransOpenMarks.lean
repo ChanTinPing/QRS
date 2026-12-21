@@ -1,5 +1,8 @@
-import ZigzagTransMarks
-import ZigzagTransCoordinate
+module
+
+public import ZigzagTransMarks
+public import ZigzagTransCoordinate
+@[expose] public section
 
 /-! Split off the internal holes wholly exposed by a partial
 assignment. The remaining marks have either one or two free ends. -/

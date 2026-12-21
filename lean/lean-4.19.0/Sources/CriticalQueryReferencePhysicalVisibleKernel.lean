@@ -1,5 +1,8 @@
-import CriticalQueryReferenceVisibleReport
-import CriticalQueryTrueBatchKernel
+module
+
+public import CriticalQueryReferenceVisibleReport
+public import CriticalQueryTrueBatchKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

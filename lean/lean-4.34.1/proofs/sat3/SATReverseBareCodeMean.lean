@@ -1,5 +1,8 @@
-import SATReverseBareCodeKraft
-import SATEnergyPoissonCampbellNonnegative
+module
+
+public import SATReverseBareCodeKraft
+public import SATEnergyPoissonCampbellNonnegative
+@[expose] public section
 
 /-! Expected true length of the same signed bare-tree encoding.
 Campbell marks one physical clause in an actual Poisson arm; all

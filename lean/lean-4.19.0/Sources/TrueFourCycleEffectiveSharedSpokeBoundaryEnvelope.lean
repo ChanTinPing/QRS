@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeBoundaryReflected
-import TrueFourCycleEffectiveSharedSpokeJacobian
+module
+
+public import TrueFourCycleEffectiveSharedSpokeBoundaryReflected
+public import TrueFourCycleEffectiveSharedSpokeJacobian
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set

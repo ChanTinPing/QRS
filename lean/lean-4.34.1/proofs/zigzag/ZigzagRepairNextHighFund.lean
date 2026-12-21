@@ -1,6 +1,9 @@
-import ZigzagRepairNextHighUniform
-import ZigzagRepairNextHighRows
-import ZigzagRepairNextHighLong
+module
+
+public import ZigzagRepairNextHighUniform
+public import ZigzagRepairNextHighRows
+public import ZigzagRepairNextHighLong
+@[expose] public section
 
 /-! The high-side weighted trial with full-count truncation surcharge. -/
 open Finset Real Filter

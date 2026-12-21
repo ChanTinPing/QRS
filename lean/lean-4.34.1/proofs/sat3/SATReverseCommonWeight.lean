@@ -1,4 +1,7 @@
-import SATReverseSocketLaw
+module
+
+public import SATReverseSocketLaw
+@[expose] public section
 
 /-! Common comparison of the two incoming-bit branches at an actual
 edge with outgoing bit zero.  Use one unnormalized common prior, so

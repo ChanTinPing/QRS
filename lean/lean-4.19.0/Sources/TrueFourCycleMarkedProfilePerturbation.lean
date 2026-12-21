@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathSectors
+module
+
+public import TrueFourCycleEffectivePathSectors
+@[expose] public section
 
 /-! Relative replacement of off-core cavity profiles is performed on
 each positive monomial before taking its already grouped signed sum.

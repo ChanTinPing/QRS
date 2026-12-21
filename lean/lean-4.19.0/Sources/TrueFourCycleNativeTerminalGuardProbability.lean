@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalGuards
-import BookJointSurvivalPhysicalAggregateEndpoint
+module
+
+public import TrueFourCycleNativeTerminalGuards
+public import BookJointSurvivalPhysicalAggregateEndpoint
+@[expose] public section
 
 /-! True canonical prefix failure can be paid at any prescribed
 polynomial rate; the original legacy wheel wrapper's n^(-1) loss is

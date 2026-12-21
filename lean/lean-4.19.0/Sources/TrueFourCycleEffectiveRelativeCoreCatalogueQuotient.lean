@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreStopQuotient
-import TrueFourCycleEffectiveRelativeCoreDrift
+module
+
+public import TrueFourCycleEffectiveRelativeCoreStopQuotient
+public import TrueFourCycleEffectiveRelativeCoreDrift
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity

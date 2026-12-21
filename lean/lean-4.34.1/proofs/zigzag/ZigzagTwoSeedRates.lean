@@ -1,6 +1,9 @@
-import ZigzagTwoSeedSmall
-import ZigzagTwoSeedNearSum
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import ZigzagTwoSeedSmall
+public import ZigzagTwoSeedNearSum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-! Power rates of the two-seed extension in the peak window. -/
 open Filter Real

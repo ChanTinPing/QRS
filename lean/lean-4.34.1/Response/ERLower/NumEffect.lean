@@ -1,6 +1,9 @@
-import Response.ERLower.ChannelSlots
-import Response.ERLower.HeadMoments
-import Response.ERLower.LowAssembly
+module
+
+public import Response.ERLower.ChannelSlots
+public import Response.ERLower.HeadMoments
+public import Response.ERLower.LowAssembly
+@[expose] public section
 
 /-! The conditional variance over all reported colors is paid by one
 physical replacement at a time. No invalid prior is included here. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedActualMixed
+module
+
+public import TrueFourCycleAnnotatedActualMixed
+@[expose] public section
 
 /-! We retain both actual physical marker actions when two distinct
 logical keys would read the same physical priority. Owning a key

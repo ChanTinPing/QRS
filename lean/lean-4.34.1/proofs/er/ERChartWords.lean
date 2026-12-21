@@ -1,5 +1,8 @@
-import ERChartTensor
-import ERWarningMix
+module
+
+public import ERChartTensor
+public import ERWarningMix
+@[expose] public section
 
 /-! The physical incoming word has the calibrated scalar-dependent
 law even under tests of the complete list of scalars. -/

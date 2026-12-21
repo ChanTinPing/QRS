@@ -1,4 +1,7 @@
-import ZigzagRepairNextHigh
+module
+
+public import ZigzagRepairNextHigh
+@[expose] public section
 
 /-! One-sided restriction and first-moment loss. The test depends only on
 the current partition and graph, before a second term has been chosen. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
-import TrueFourCycleFreshShortPhysicalTrunkWalk
+module
+
+public import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
+public import TrueFourCycleFreshShortPhysicalTrunkWalk
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

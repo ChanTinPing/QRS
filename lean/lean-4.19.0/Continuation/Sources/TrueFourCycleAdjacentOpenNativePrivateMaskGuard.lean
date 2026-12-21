@@ -1,6 +1,9 @@
+module
+
 -- Source-only: stochastic inputs are the already tracked true prefix, forecast and triple guards.
-import TrueFourCycleAdjacentOpenNativePrivateMask
-import TrueFourCycleAdjacentNativeGramForecast
+public import TrueFourCycleAdjacentOpenNativePrivateMask
+public import TrueFourCycleAdjacentNativeGramForecast
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Set Finset Filter JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
+module
+
 -- Source-only: at the short log-square truncation the exact trim multiplier is at most two.
-import TrueFourCycleAdjacentOpenTrimInflation
+public import TrueFourCycleAdjacentOpenTrimInflation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Asymptotics

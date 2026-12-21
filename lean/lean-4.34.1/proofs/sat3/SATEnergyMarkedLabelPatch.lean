@@ -1,5 +1,8 @@
-import SATEnergyIidLabelRead
-import SATEnergyMarkedRelayThreeInputs
+module
+
+public import SATEnergyIidLabelRead
+public import SATEnergyMarkedRelayThreeInputs
+@[expose] public section
 
 /-!
 # Partition clock labels by the two actual marked child addresses

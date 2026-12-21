@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourHighContract
+module
+
+public import Response.ERLower.QRSColourHighContract
+@[expose] public section
 
 /-! A common numerical bound for the already-normalized regular and
 Poisson contractions. The constants are intentionally unoptimized. -/

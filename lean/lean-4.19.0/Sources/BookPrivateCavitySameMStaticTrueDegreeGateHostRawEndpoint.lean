@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSignedDrift
-import BookPrivateCavitySameMStaticTrueDegreeGateHostUnsignedCurvature
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSignedDrift
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostUnsignedCurvature
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival

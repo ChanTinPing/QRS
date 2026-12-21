@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedTypeOwner
+module
+
+public import TrueFourCycleAnnotatedTypeOwner
+@[expose] public section
 
 /-! Exact stopped signed measure transfer with the stronger stopping
 key. Its scalar clock measure still uses independent replica slots;

@@ -1,4 +1,7 @@
-import Response.Regular.Loss
+module
+
+public import Response.Regular.Loss
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

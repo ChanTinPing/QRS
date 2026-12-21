@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedPositiveEvolution
-import TrueFourCycleEffectiveMixedPositiveOuter
+module
+
+public import TrueFourCycleEffectiveMixedPositiveEvolution
+public import TrueFourCycleEffectiveMixedPositiveOuter
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset

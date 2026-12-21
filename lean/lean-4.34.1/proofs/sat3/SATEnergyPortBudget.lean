@@ -1,5 +1,8 @@
-import SATEnergyPortPublic
-import SATEnergyRedrawPortAvg
+module
+
+public import SATEnergyPortPublic
+public import SATEnergyRedrawPortAvg
+@[expose] public section
 
 /-! From a unit query to the available sum over all marked positions. -/
 noncomputable section

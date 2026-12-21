@@ -1,4 +1,7 @@
-import ZigzagRepairNextHighPeak
+module
+
+public import ZigzagRepairNextHighPeak
+@[expose] public section
 
 /-! Simultaneous control of the sparse pairs, clipped first moment and
 the surcharge, for every admissible pair of residual and top-class sizes. -/

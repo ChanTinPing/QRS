@@ -1,4 +1,7 @@
-import Response.Zigzag.Occupancy
+module
+
+public import Response.Zigzag.Occupancy
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelTraceBridge
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import BookPrivateCavityWheelTraceBridge
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open scoped BigOperators

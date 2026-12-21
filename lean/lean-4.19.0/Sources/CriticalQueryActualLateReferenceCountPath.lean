@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceCountAlignment
-import CriticalQueryReferenceActionPath
+module
+
+public import CriticalQueryActualLateReferenceCountAlignment
+public import CriticalQueryReferenceActionPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

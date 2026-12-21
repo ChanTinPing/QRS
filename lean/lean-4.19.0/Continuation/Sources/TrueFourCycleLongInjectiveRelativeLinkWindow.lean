@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveRelativeFlatLinear
+module
+
+public import TrueFourCycleLongInjectiveRelativeFlatLinear
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

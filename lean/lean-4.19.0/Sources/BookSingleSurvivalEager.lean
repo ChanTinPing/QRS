@@ -1,5 +1,8 @@
-import BookSingleSurvivalCoupling
-import Mathlib.Data.List.Sort
+module
+
+public import BookSingleSurvivalCoupling
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 /-!
 # Eager chronological occurrence scanner

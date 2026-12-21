@@ -1,4 +1,7 @@
-import Response.Regular.Coloured
+module
+
+public import Response.Regular.Coloured
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

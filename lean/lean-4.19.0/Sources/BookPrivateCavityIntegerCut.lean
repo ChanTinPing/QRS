@@ -1,5 +1,8 @@
-import BookSingleSurvivalIntegerCut
-import BookPrivateCavityManuscriptThinBook
+module
+
+public import BookSingleSurvivalIntegerCut
+public import BookPrivateCavityManuscriptThinBook
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.BookSingleSurvival.IntegerCut

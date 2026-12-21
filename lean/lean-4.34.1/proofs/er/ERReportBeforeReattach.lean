@@ -1,4 +1,7 @@
-import ERReportStageSplice
+module
+
+public import ERReportStageSplice
+@[expose] public section
 
 /-! The pre/post paid experiment really uses the same old matching.
 Once the original shorter prefix has room for every fresh word, the

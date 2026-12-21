@@ -1,6 +1,9 @@
-import CriticalQueryActualKeptDisjoint
-import CriticalQueryActualKeptCard
-import CriticalQueryActualReducedStencilAtom
+module
+
+public import CriticalQueryActualKeptDisjoint
+public import CriticalQueryActualKeptCard
+public import CriticalQueryActualReducedStencilAtom
+@[expose] public section
 
 /-! The finite input of the signed overlap estimate is now instantiated on the
 actual frozen count trace. The initial tape has no previously revealed births,

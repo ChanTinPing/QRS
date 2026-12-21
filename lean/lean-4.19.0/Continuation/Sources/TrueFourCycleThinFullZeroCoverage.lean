@@ -1,5 +1,8 @@
-import TrueFourCycleThinOriginalSectorReadout
-import TrueFourCycleThinEmptyLongWindow
+module
+
+public import TrueFourCycleThinOriginalSectorReadout
+public import TrueFourCycleThinEmptyLongWindow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalInvariants

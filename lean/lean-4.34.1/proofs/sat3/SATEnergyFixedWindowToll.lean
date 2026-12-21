@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowVBlock
+module
+
+public import SATEnergyFixedWindowVBlock
+@[expose] public section
 
 /-! Freeze just the conjunctions: conditional on those pulses, the
 price of every child is computed under its own two-history fibre.

@@ -1,6 +1,9 @@
-import SATEnergyPhysicalHardLaw
-import SATEnergyCompatibleEdge
-import Response.SATGraph.Suffix
+module
+
+public import SATEnergyPhysicalHardLaw
+public import SATEnergyCompatibleEdge
+public import Response.SATGraph.Suffix
+@[expose] public section
 
 /-!
 # Refining every branch of a finite signed star keeps its old marginal

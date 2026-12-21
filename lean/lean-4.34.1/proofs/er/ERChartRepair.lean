@@ -1,6 +1,9 @@
-import ERChartPass
-import ERHistorySign
-import ERChartTilt
+module
+
+public import ERChartPass
+public import ERHistorySign
+public import ERChartTilt
+@[expose] public section
 
 /-! Only stationary maximizers at the untruncated Poisson law
 need an analytic sign bound. No scalar stationarity assumption

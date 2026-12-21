@@ -1,5 +1,8 @@
-import TrueFourCycleRestorePassiveForecast
-import TrueFourCycleEffectiveSpokeBudget
+module
+
+public import TrueFourCycleRestorePassiveForecast
+public import TrueFourCycleEffectiveSpokeBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity intervalIntegral

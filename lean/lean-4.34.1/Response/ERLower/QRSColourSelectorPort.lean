@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourSelectorMark
+module
+
+public import Response.ERLower.QRSColourSelectorMark
+@[expose] public section
 
 open scoped Classical BigOperators
 open MeasureTheory Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathTrimPositiveMainPhysical
-import TrueFourCycleEffectiveSignedResourceProxyPathIndependentUniformPhysical
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathTrimPositiveMainPhysical
+public import TrueFourCycleEffectiveSignedResourceProxyPathIndependentUniformPhysical
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

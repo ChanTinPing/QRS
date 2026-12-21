@@ -1,5 +1,8 @@
-import SATEnergyPortableTest
-import SATReverseActualFiniteWordLimit
+module
+
+public import SATEnergyPortableTest
+public import SATReverseActualFiniteWordLimit
+@[expose] public section
 
 /-! Adding three times the likelihood makes the perspective monotone in
 the *joint* weights. The extra mass will cancel when comparing ±g.

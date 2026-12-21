@@ -1,8 +1,11 @@
-import TrueFourCycleThinActualSectorAtlas
-import TrueFourCycleThinPositiveLongWindow
-import TrueFourCycleThinPositiveShortCoverage
-import TrueFourCycleThinEmptyShortPayment
-import TrueFourCycleThinSelectedTailWindow
+module
+
+public import TrueFourCycleThinActualSectorAtlas
+public import TrueFourCycleThinPositiveLongWindow
+public import TrueFourCycleThinPositiveShortCoverage
+public import TrueFourCycleThinEmptyShortPayment
+public import TrueFourCycleThinSelectedTailWindow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

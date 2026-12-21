@@ -1,5 +1,8 @@
-import CriticalQueryFIFOCohorts
-import Mathlib.Tactic
+module
+
+public import CriticalQueryFIFOCohorts
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Finite signed generation-prefix propagation for the actual FIFO queue

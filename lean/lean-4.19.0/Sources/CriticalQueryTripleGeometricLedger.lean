@@ -1,6 +1,9 @@
-import CriticalQueryTripleGenealogy
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import CriticalQueryTripleGenealogy
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # One pinned arm saves one geometric factor in the FIFO triple ledger

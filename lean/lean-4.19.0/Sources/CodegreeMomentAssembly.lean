@@ -1,8 +1,11 @@
-import Codegree
-import CodegreeAsymptotic
-import CodegreeDistinctOverlap
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic
+module
+
+public import Codegree
+public import CodegreeAsymptotic
+public import CodegreeDistinctOverlap
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic
+@[expose] public section
 
 open scoped BigOperators
 open Filter Topology

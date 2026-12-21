@@ -1,4 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 /-! The truncated Poisson sum in the high-side sparse pair calculation.
 The quadratic exponent vanishes at the mean, so only its variation on

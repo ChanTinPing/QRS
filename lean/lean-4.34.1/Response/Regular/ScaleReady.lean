@@ -1,4 +1,7 @@
-import Response.Regular.PenaltyScale
+module
+
+public import Response.Regular.PenaltyScale
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

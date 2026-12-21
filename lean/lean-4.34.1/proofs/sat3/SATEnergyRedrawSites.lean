@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowRedraw
-import SATEnergyRedrawRead
-import SATEnergyRedrawLaw
+module
+
+public import SATEnergyFixedWindowRedraw
+public import SATEnergyRedrawRead
+public import SATEnergyRedrawLaw
+@[expose] public section
 
 /-! One common coordinate system for costs and punctured predictions.
 Each hidden word sits on a distinct block of the macro-array, including

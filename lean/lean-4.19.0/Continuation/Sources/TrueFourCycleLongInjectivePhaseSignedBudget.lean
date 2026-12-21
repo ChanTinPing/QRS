@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhaseRectangle
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import TrueFourCycleLongInjectivePhaseRectangle
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

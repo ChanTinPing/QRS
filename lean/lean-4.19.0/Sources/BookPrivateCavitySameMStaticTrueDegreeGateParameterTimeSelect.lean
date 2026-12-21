@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Filter MeasureTheory intervalIntegral

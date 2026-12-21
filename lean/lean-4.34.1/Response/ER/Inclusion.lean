@@ -1,4 +1,7 @@
-import Response.ER.Law
+module
+
+public import Response.ER.Law
+@[expose] public section
 
 /-! Reconcile the missing-colour recursion with (1.9) of
 Ayre, Coja-Oghlan and Greenhill, for every finite list of inputs. -/

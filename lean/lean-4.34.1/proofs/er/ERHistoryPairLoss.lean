@@ -1,4 +1,7 @@
-import ERHistoryPairSpread
+module
+
+public import ERHistoryPairSpread
+@[expose] public section
 
 /-! The two-letter mixing loss depends only on the scalar law.
 It is uniformly small when the conditional scalars concentrate. -/

@@ -1,4 +1,7 @@
-import ERHistoryEdgePrice
+module
+
+public import ERHistoryEdgePrice
+@[expose] public section
 
 /-! Pairing two conditional scalar distributions adds their spreads. -/
 noncomputable section

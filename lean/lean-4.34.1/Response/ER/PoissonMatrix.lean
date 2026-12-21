@@ -1,6 +1,9 @@
-import Response.ER.MixLaw
-import Response.Overlap.Safety
-import Response.Overlap.FullGap
+module
+
+public import Response.ER.MixLaw
+public import Response.Overlap.Safety
+public import Response.Overlap.FullGap
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.Overlap.Shift

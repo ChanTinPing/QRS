@@ -1,4 +1,7 @@
-import BookJointSurvivalEnhancedGuard
+module
+
+public import BookJointSurvivalEnhancedGuard
+@[expose] public section
 
 /-! The strengthened guard has negligible cost even relative to the
 smallest nominal survival probability of a queried book or union. -/

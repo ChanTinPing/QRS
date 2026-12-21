@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSeedCleanMeasurable
-import TrueFourCycleNativeSeedDirtyMass
+module
+
+public import TrueFourCycleNativeSeedCleanMeasurable
+public import TrueFourCycleNativeSeedDirtyMass
+@[expose] public section
 
 /-! Genuine cutoff for the signed disabled-triangle brace. The retained
 score uses the exact real raw transcript and two Boolean derivatives.

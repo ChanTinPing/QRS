@@ -1,4 +1,7 @@
-import Response.SAT.GScalar
+module
+
+public import Response.SAT.GScalar
+@[expose] public section
 open MeasureTheory Real
 open scoped ENNReal
 noncomputable section

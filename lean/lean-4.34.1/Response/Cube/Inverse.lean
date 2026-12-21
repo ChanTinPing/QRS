@@ -1,7 +1,10 @@
-import Response.Cube.Polynomial
-import Response.Cube.Cavity
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Response.Cube.Polynomial
+public import Response.Cube.Cavity
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 
 noncomputable section
 open Set

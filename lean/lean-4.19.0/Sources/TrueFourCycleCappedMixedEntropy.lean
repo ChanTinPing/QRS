@@ -1,5 +1,8 @@
-import TrueFourCycleActualMixedCappedGeometry
-import TrueFourCycleStampedSeries
+module
+
+public import TrueFourCycleActualMixedCappedGeometry
+public import TrueFourCycleStampedSeries
+@[expose] public section
 
 /-! Counting mixed first-crossing support codes. The q selected extras
 only cost a fixed polynomial in the ordinary strip length. One extra

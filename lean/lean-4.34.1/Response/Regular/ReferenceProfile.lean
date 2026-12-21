@@ -1,5 +1,8 @@
-import Response.Regular.HardProfile
-import Response.Regular.FullNormalizer
+module
+
+public import Response.Regular.HardProfile
+public import Response.Regular.FullNormalizer
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

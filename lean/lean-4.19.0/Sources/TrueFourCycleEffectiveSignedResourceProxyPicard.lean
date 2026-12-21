@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyEndpoint
-import Mathlib.Analysis.ODE.PicardLindelof
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyEndpoint
+public import Mathlib.Analysis.ODE.PicardLindelof
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Metric

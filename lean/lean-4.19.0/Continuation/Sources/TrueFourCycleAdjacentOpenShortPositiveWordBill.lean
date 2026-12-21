@@ -1,6 +1,9 @@
+module
+
 -- Source only. The positional and canonical positive bills are exactly equal.
-import TrueFourCycleAdjacentOpenTrimScalar
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedPhysicalWordBill
+public import TrueFourCycleAdjacentOpenTrimScalar
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedPhysicalWordBill
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import TerminalDegreePhysicalGrid
-import BookPrivateCavitySameMStaticPositiveRootTemplateUniformFuel
+module
+
+public import TerminalDegreePhysicalGrid
+public import BookPrivateCavitySameMStaticPositiveRootTemplateUniformFuel
+@[expose] public section
 
 /-! Exact geometry of physical prefix/terminal degree rows. -/
 namespace JSP960.TerminalDegreeAdaptive

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceTailPrior
+module
+
+public import Response.SATSign.FaceTailPrior
+@[expose] public section
 
 namespace Response.SATSign
 open Set MeasureTheory

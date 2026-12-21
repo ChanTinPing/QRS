@@ -1,5 +1,8 @@
-import SATEnergyPriceColumnsBary
-import SATEnergyCostHead
+module
+
+public import SATEnergyPriceColumnsBary
+public import SATEnergyCostHead
+@[expose] public section
 noncomputable section
 open scoped Classical Topology
 open Filter Finset MeasureTheory Response.ER Response.ER.Probe Response.SATGraph

@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedCleanKeys
-import TrueFourCycleNativeConeGateRoute
+module
+
+public import TrueFourCyclePreplantedCleanKeys
+public import TrueFourCycleNativeConeGateRoute
+@[expose] public section
 
 /-! Before the first additional geometric extra a caller cannot mix
 one preplanted resource and one ordinary outside resource. An

@@ -1,4 +1,7 @@
-import SATEnergyWordSaves
+module
+
+public import SATEnergyWordSaves
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology ENNReal

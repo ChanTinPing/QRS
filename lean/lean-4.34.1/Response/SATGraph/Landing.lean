@@ -1,5 +1,8 @@
-import Response.SATGraph.Dial
-import Response.SATGraph.HoleChange
+module
+
+public import Response.SATGraph.Dial
+public import Response.SATGraph.HoleChange
+@[expose] public section
 
 /-!
 # What the common dial reads after an attachment

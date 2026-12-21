@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeOwnedSupportLedger
-import TrueFourCycleOpenWedgeOwnerOrientation
+public import TrueFourCycleNativeOwnedSupportLedger
+public import TrueFourCycleOpenWedgeOwnerOrientation
+@[expose] public section
 
 /-! The length-two case uses the known geometric four-vertex hull
 lemma. This use asserts nothing about the two unavailable faces. -/

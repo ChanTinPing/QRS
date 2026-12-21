@@ -1,5 +1,8 @@
-import FVCompareScalar
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import FVCompareScalar
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! # Replacement along an arbitrary finite edge set -/
 

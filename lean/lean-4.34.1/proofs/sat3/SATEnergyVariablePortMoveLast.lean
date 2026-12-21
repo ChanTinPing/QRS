@@ -1,5 +1,8 @@
-import SATEnergyVariablePortReindexBits
-import SATEnergyVariableLastMark
+module
+
+public import SATEnergyVariablePortReindexBits
+public import SATEnergyVariableLastMark
+@[expose] public section
 
 /-! The whole signed label is transported by the move-last permutation,
 not only its warning bits. In particular deletion leaves the old arm

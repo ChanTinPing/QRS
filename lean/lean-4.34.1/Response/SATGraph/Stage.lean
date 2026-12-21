@@ -1,5 +1,8 @@
-import Response.SATGraph.Cells
-import Response.SATGraph.SideHoles
+module
+
+public import Response.SATGraph.Cells
+public import Response.SATGraph.SideHoles
+@[expose] public section
 
 /-!
 # The actual old-graph posterior

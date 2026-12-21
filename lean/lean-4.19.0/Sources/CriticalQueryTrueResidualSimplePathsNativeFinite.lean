@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeGeometry
-import TerminalDegreeNativeFinite
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeGeometry
+public import TerminalDegreeNativeFinite
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference CriticalQuery.FixedSample

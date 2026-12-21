@@ -1,4 +1,7 @@
-import ERPublicPrice
+module
+
+public import ERPublicPrice
+@[expose] public section
 
 /-! Uniform row bound. The growing clipping constant occurs only
 inside a logarithm. -/

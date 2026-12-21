@@ -1,4 +1,7 @@
-import BookJointSurvivalCavityODE
+module
+
+public import BookJointSurvivalCavityODE
+@[expose] public section
 
 namespace JSP960.BookJointSurvival
 open MeasureTheory Set NormedSpace

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPaidInventory
-import BookPrivateCavitySameMStaticPositiveT4Endpoint
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPaidInventory
+public import BookPrivateCavitySameMStaticPositiveT4Endpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

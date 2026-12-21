@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateMiddleWord
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateMiddleWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

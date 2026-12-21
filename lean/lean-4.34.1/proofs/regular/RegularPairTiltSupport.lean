@@ -1,5 +1,8 @@
-import RegularPlantedSingle
-import Response.Regular.LowBroad
+module
+
+public import RegularPlantedSingle
+public import Response.Regular.LowBroad
+@[expose] public section
 
 /-! The two marginals of a supported pair tape enter any fixed single-star
 relative window. Strict bounds on reference centre frequencies persist

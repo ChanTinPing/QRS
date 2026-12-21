@@ -1,4 +1,7 @@
-import ZigzagHighMarkAlgebra
+module
+
+public import ZigzagHighMarkAlgebra
+@[expose] public section
 
 /-! Uniform high-side expansion of the actual top-class mark factor,
 and equation (6) in the bounded coincidence range. -/

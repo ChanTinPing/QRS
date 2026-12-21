@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentWedgeKeys
-import TrueFourCycleAdjacentNativeIdentification
-import TrueFourCycleOpenWedgeActualTransfer
-import TrueFourCycleAdjacentGroupedBridge
+public import TrueFourCycleAdjacentWedgeKeys
+public import TrueFourCycleAdjacentNativeIdentification
+public import TrueFourCycleOpenWedgeActualTransfer
+public import TrueFourCycleAdjacentGroupedBridge
+@[expose] public section
 
 /-! The complete deterministic wedge roster is inside the expected
 absolute error, without an additional sum over the fourth label. -/

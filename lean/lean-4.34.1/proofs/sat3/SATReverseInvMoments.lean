@@ -1,5 +1,8 @@
-import SATReversePoissonMoment
-import SATReverseBareWarning
+module
+
+public import SATReversePoissonMoment
+public import SATReverseBareWarning
+@[expose] public section
 
 /-! All fixed inverse powers of the selected SAT law, bootstrapped
 directly from its stationary two-arm definition. -/

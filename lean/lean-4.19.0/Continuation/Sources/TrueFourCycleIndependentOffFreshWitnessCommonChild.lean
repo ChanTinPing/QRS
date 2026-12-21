@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshWitnessLiftedRow
+module
+
+public import TrueFourCycleIndependentOffFreshWitnessLiftedRow
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

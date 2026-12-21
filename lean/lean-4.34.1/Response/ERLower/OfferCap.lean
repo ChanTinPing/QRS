@@ -1,6 +1,9 @@
-import Response.ERLower.PaidDrift
-import Response.ERLower.SingleWindow
-import Response.ERLower.PairingRatio
+module
+
+public import Response.ERLower.PaidDrift
+public import Response.ERLower.SingleWindow
+public import Response.ERLower.PairingRatio
+@[expose] public section
 
 /-! For a bounded block, the likelihood of actual ordered hole
 coordinates is bounded using positive supply, never graph cardinality. -/

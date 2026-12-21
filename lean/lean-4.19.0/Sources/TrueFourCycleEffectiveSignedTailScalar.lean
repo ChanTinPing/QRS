@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedNativeLossPower
-import TrueFourCycleEffectiveRelativePortProductCentre
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import TrueFourCycleEffectiveSignedNativeLossPower
+public import TrueFourCycleEffectiveRelativePortProductCentre
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

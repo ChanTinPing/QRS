@@ -1,5 +1,8 @@
-import Response.Regular.MeshCell
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.Regular.MeshCell
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 open Finset Filter Topology Real MeasureTheory
 open scoped Classical

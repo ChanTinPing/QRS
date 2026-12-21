@@ -1,5 +1,8 @@
-import CriticalQueryMixedGenealogySum
-import CriticalQueryRootOnlyDomination
+module
+
+public import CriticalQueryMixedGenealogySum
+public import CriticalQueryRootOnlyDomination
+@[expose] public section
 
 /-!
 # Uniform-root payoff in the actual host's bounded-depth private forest

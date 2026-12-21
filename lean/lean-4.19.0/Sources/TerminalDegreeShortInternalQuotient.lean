@@ -1,4 +1,7 @@
-import TerminalDegreeInternalDefectQuotient
+module
+
+public import TerminalDegreeInternalDefectQuotient
+@[expose] public section
 
 /-! Short internal-first-extra charts have one frozen root. A smallest
 free retained role can receive at most one ordinary edge; its lost

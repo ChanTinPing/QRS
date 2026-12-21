@@ -1,4 +1,7 @@
-import ERChartGrid
+module
+
+public import ERChartGrid
+@[expose] public section
 
 /-! Continuous finite partitions with small supports. -/
 noncomputable section

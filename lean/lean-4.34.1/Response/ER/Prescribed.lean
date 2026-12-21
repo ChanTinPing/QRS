@@ -1,6 +1,9 @@
-import Response.ER.Partial
-import Response.ER.Loops
-import Response.ER.Three
+module
+
+public import Response.ER.Partial
+public import Response.ER.Loops
+public import Response.ER.Three
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

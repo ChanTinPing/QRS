@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsClosedRoster
+module
+
+public import CriticalQueryTrueResidualSimplePathsClosedRoster
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity BookPrivateCavity.SameM BookSingleSurvival

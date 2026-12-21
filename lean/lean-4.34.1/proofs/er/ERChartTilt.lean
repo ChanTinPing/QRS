@@ -1,4 +1,7 @@
-import ERChartConditional
+module
+
+public import ERChartConditional
+@[expose] public section
 
 /-! Push an iid sample of calibrated reports through the exact
 tilted output map and take the physical Poisson mixture. -/

@@ -1,5 +1,8 @@
-import SATTaggedHorner
-import SATTaggedEnvelop
+module
+
+public import SATTaggedHorner
+public import SATTaggedEnvelop
+@[expose] public section
 
 /-! The three Horner columns are exactly the monomial classes needed
 in the calibrated-envelope integral. -/

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighBinomial
+module
+
+public import Response.SATSign.FaceHighBinomial
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

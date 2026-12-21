@@ -1,4 +1,7 @@
-import ERStitchRow
+module
+
+public import ERStitchRow
+@[expose] public section
 
 /-! The prefix-conditioned receipt is a deterministic reading of
 the repaired window, including the public label and pin answers. -/

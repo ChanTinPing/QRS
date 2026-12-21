@@ -1,4 +1,7 @@
-import Response.ERLower.HardWindow
+module
+
+public import Response.ERLower.HardWindow
+@[expose] public section
 
 open Real Finset Set Response.ER MeasureTheory
 noncomputable section

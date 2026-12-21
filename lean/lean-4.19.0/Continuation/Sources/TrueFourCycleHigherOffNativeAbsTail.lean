@@ -1,4 +1,7 @@
-import TrueFourCycleHigherOffNativeAllBinsEndpoint
+module
+
+public import TrueFourCycleHigherOffNativeAllBinsEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

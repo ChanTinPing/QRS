@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveNativeMiddleAtom
-import TrueFourCycleLongInjectiveRawActualRows
-import TrueFourCycleLongInjectiveMiddleFactorial
+module
+
+public import TrueFourCycleLongInjectiveNativeMiddleAtom
+public import TrueFourCycleLongInjectiveRawActualRows
+public import TrueFourCycleLongInjectiveMiddleFactorial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

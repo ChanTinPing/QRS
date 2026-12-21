@@ -1,5 +1,8 @@
-import ERPriceStability
-import ERReverseReveal
+module
+
+public import ERPriceStability
+public import ERReverseReveal
+@[expose] public section
 
 /-! On every active fibre the unobserved letter code is injective.
 This controls support without counting the revealed histories. -/

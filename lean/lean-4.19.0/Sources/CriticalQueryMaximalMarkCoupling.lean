@@ -1,4 +1,7 @@
-import CriticalQueryCausalRawMarks
+module
+
+public import CriticalQueryCausalRawMarks
+@[expose] public section
 
 /-! Explicit finite maximal coupling, including the case where the two
 laws coincide. Its first-coordinate disintegration is used to attach a

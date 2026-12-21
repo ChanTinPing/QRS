@@ -1,6 +1,9 @@
-import TrueFourCycleEffectivePhysicalRatioDyson
-import TrueFourCycleEffectivePhysicalLinkPower
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+module
+
+public import TrueFourCycleEffectivePhysicalRatioDyson
+public import TrueFourCycleEffectivePhysicalLinkPower
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

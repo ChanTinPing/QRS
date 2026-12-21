@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualFrozenUniform
+module
+
+public import CriticalQueryTrueResidualForestActualFrozenUniform
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Poissonization Reference
 noncomputable section

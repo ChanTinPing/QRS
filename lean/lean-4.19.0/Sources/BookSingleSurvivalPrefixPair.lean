@@ -1,4 +1,7 @@
-import BookSingleSurvivalPrefixExpectation
+module
+
+public import BookSingleSurvivalPrefixExpectation
+@[expose] public section
 
 /-! # Annealed per-pair risk for actual positive book queries -/
 namespace JSP960.BookSingleSurvival.PrefixPair

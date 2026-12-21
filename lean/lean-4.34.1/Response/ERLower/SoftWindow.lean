@@ -1,4 +1,7 @@
-import Response.ERLower.SoftMass
+module
+
+public import Response.ERLower.SoftMass
+@[expose] public section
 
 /-! Explicit arithmetic for the isolated-soft budget in ER III and CAVITY.
 The graph-to-tree limit is separate; these are estimates within the stated

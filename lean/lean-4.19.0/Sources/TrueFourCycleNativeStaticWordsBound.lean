@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCanonicalPortWord
-import TrueFourCycleNativePrivateInvokedPrefixes
-import BookJointSurvivalFullAssays
+module
+
+public import TrueFourCycleNativeCanonicalPortWord
+public import TrueFourCycleNativePrivateInvokedPrefixes
+public import BookJointSurvivalFullAssays
+@[expose] public section
 
 /-! A clean prefix or a merely declared appended chronology has a
 deterministic retained-support height bound from its recorded call

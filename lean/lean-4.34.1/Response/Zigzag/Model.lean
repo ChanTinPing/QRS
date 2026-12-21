@@ -1,5 +1,8 @@
-import Response.ER.Law
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Response.ER.Law
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

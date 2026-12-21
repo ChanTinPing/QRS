@@ -1,4 +1,7 @@
-import Response.ER.Shared
+module
+
+public import Response.ER.Shared
+@[expose] public section
 open Finset
 namespace Response.ER.Warning.Net
 variable {S V C : Type} {G : Net S V} {h : V → Option C} {m : S → Option C}

@@ -1,7 +1,10 @@
-import Response.Regular.PivotBalance
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Response.Regular.PivotBalance
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FreeModule.PID
+@[expose] public section
 
 open Finset
 noncomputable section

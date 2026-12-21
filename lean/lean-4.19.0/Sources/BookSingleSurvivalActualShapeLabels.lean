@@ -1,4 +1,7 @@
-import BookSingleSurvivalHostFreeShape
+module
+
+public import BookSingleSurvivalHostFreeShape
+@[expose] public section
 
 /-! # Actual labels of a recorded compressed witness -/
 namespace JSP960.BookSingleSurvival.ActualShapeLabels

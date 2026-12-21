@@ -1,5 +1,8 @@
-import Mathlib.GroupTheory.FreeAbelianGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import Mathlib.GroupTheory.FreeAbelianGroup
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+@[expose] public section
 
 /-!
 # A four-corner equation yields a complete additive encoding

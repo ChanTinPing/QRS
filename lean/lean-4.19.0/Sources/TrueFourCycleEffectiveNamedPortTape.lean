@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePortBlockSplit
+module
+
+public import TrueFourCycleEffectivePortBlockSplit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

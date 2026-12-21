@@ -1,4 +1,7 @@
-import TrueFourCyclePaidChainMeasure
+module
+
+public import TrueFourCyclePaidChainMeasure
+@[expose] public section
 
 /-! Numerical raw cutoff at a linear multiple of the replica degree;
 used only for the exceptional long-history sector before private

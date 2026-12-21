@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLongCoreBudget
-import CriticalQueryActualLateNativeCyclicFrozenKey
+module
+
+public import CriticalQueryActualLateNativeLongCoreBudget
+public import CriticalQueryActualLateNativeCyclicFrozenKey
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph

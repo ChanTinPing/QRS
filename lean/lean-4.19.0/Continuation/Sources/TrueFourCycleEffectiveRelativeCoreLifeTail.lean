@@ -1,7 +1,10 @@
-import TrueFourCycleNativeConePortPack
-import TrueFourCycleEffectiveDeadlineRectangle
-import TrueFourCycleEffectiveRelativeCoreOutsideTape
-import BookPrivateCavityStrictTape
+module
+
+public import TrueFourCycleNativeConePortPack
+public import TrueFourCycleEffectiveDeadlineRectangle
+public import TrueFourCycleEffectiveRelativeCoreOutsideTape
+public import BookPrivateCavityStrictTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Filter JSP960.BookPrivateCavity

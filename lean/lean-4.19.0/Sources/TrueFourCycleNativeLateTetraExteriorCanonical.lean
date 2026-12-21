@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorCanonicalSum
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCanonicalSum
+@[expose] public section
 
 /-! Remove the arbitrary host configuration from the ordinary
 tetra exterior bound. Sources are the actual accepted complete-

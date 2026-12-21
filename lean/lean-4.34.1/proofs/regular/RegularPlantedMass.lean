@@ -1,4 +1,7 @@
-import RegularPlantedSingle
+module
+
+public import RegularPlantedSingle
+@[expose] public section
 
 /-! Conversion from the socket sample to the exact type coefficients,
 including the change of coordinates for a pair of words. -/

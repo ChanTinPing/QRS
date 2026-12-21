@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshDeepStripeUniformSmall
+module
+
+public import TrueFourCycleIndependentOffFreshDeepStripeUniformSmall
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.BookPrivateCavity

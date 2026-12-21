@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighRelax
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Response.SATSign.FaceHighRelax
+public import Mathlib.Algebra.Order.Floor.Ring
+@[expose] public section
 
 namespace Response.SATSign.WarningGrid
 

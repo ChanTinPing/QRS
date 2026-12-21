@@ -1,5 +1,8 @@
-import TerminalDegreeActualPolynomial
-import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
+module
+
+public import TerminalDegreeActualPolynomial
+public import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
+@[expose] public section
 
 /-! Common literal terminal-degree gate for the analysis of sampled
 graphs and the same-edge-count comparison. -/

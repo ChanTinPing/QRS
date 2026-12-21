@@ -1,5 +1,8 @@
-import SATTaggedClosed
-import SATMidBridge
+module
+
+public import SATTaggedClosed
+public import SATMidBridge
+@[expose] public section
 
 /-! The upper portion of the remaining stationary interval. The
 calibrated prior and warning rate here are the *selected* ones, not

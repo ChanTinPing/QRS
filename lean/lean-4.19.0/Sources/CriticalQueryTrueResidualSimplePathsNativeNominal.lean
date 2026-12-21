@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeFinal
-import TerminalDegreeActualPolynomial
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeFinal
+public import TerminalDegreeActualPolynomial
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Filter Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

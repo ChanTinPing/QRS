@@ -1,4 +1,7 @@
-import BookSingleSurvivalLongBin
+module
+
+public import BookSingleSurvivalLongBin
+@[expose] public section
 
 /-! # Actual short defect together with its exact retained roster -/
 namespace JSP960.BookSingleSurvival.ShortRoster

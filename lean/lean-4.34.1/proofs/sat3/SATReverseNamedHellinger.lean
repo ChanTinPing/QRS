@@ -1,5 +1,8 @@
-import SATReverseActualPairedResample
-import SATReverseNamedSpineEval
+module
+
+public import SATReverseActualPairedResample
+public import SATReverseNamedSpineEval
+@[expose] public section
 
 /-! Identify the literal Hellinger bill with the actual physical
 possibly-empty sum of one-leaf replacements. The same new-field law is

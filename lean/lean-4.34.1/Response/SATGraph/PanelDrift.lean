@@ -1,4 +1,7 @@
-import Response.SATGraph.FrontPanel
+module
+
+public import Response.SATGraph.FrontPanel
+@[expose] public section
 
 /-!
 # Returning the empirical multiplier to the base row

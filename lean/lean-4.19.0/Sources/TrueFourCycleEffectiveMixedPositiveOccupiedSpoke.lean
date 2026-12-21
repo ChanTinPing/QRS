@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMixedGrowthOccupied
+module
+
+public import TrueFourCycleEffectiveMixedGrowthOccupied
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset

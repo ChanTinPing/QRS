@@ -1,4 +1,7 @@
-import ERReportHistory
+module
+
+public import ERReportHistory
+@[expose] public section
 
 /-! In the common physical transcript coupling, only queries addressed to
 removed slots are lost. Replies are immaterial to this loss count. -/

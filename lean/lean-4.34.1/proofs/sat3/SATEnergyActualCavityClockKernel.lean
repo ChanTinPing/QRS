@@ -1,4 +1,7 @@
-import SATEnergyMeasuredIsolatedStatus
+module
+
+public import SATEnergyMeasuredIsolatedStatus
+@[expose] public section
 
 /-!
 # Actual conditional cavity-clock law and its exact never-adopted bound

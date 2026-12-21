@@ -1,6 +1,9 @@
-import Response.ERLower.BlankSew
-import Response.ERLower.SingleWindow
-import Response.SATGraph.Cells
+module
+
+public import Response.ERLower.BlankSew
+public import Response.ERLower.SingleWindow
+public import Response.SATGraph.Cells
+@[expose] public section
 
 /-! A real old single-pool trial: independent public/word data and iid
 requests, then compatible ordered injection. The posterior records

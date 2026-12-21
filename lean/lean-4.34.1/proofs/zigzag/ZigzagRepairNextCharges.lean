@@ -1,4 +1,7 @@
-import ZigzagRepairNextLogs
+module
+
+public import ZigzagRepairNextLogs
+@[expose] public section
 
 /-! Pointwise scores for the class costs and a lower bound on the
 symmetry divisor of an arbitrary leftover. -/

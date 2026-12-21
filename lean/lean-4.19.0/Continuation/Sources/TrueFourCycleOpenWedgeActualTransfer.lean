@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCutCostExpected
-import TrueFourCycleOpenWedgeCanonicalAnchored
+public import TrueFourCycleOpenWedgeCutCostExpected
+public import TrueFourCycleOpenWedgeCanonicalAnchored
+@[expose] public section
 
 /-! Genuine adjacent covariance to the heterogeneous effective
 open-path roster, for one fixed named wedge. The absolute loss is

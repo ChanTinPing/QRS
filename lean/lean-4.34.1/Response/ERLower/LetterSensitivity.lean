@@ -1,4 +1,7 @@
-import Response.ER.Letters
+module
+
+public import Response.ER.Letters
+@[expose] public section
 
 /-! One-input effects for actual (not necessarily colour-symmetric)
 posterior missing-set tests. -/

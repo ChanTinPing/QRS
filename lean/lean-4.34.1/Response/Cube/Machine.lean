@@ -1,4 +1,7 @@
-import Response.Cube.Recovery
+module
+
+public import Response.Cube.Recovery
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,5 +1,8 @@
-import SharpHotPoincare
-import GaussianFloor
+module
+
+public import SharpHotPoincare
+public import GaussianFloor
+@[expose] public section
 
 /-! # Conditional Poincaré on a chosen coordinate set -/
 

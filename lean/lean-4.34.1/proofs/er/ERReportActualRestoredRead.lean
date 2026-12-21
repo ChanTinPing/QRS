@@ -1,4 +1,7 @@
-import ERReportPhysicalObserved
+module
+
+public import ERReportPhysicalObserved
+@[expose] public section
 
 /-! Checked at the literal matching and compatible injection in
 `actualOldUniformContinuation`: the postattachment observation used

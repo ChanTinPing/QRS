@@ -1,5 +1,8 @@
-import TrueFourCycleCovarianceTelescope
-import TrueFourCycleHostEdits
+module
+
+public import TrueFourCycleCovarianceTelescope
+public import TrueFourCycleHostEdits
+@[expose] public section
 
 /-! Efron--Stein on the very same continuous raw-priority tape.
 The second half of each signed covariance pivot is brought to the

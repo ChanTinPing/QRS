@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedNamedRows
+module
+
+public import TrueFourCycleNativeRoutedNamedRows
+@[expose] public section
 
 /-! Each singleton side of a paid named gate costs Q, even after
 the selected ordinary onward branches are removed. The actual

@@ -1,4 +1,7 @@
-import Response.Regular.CoupledEstimate
+module
+
+public import Response.Regular.CoupledEstimate
+@[expose] public section
 
 open Real
 noncomputable section

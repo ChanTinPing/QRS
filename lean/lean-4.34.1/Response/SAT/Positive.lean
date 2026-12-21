@@ -1,4 +1,7 @@
-import Response.SAT.Tilted
+module
+
+public import Response.SAT.Tilted
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

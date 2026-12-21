@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4PhysicalBias
+module
+
+public import BookPrivateCavitySameMC4PhysicalBias
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

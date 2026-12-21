@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickUnsigned
-import TrueFourCycleSameMOrdinaryThickFluxActual
+module
+
+public import TrueFourCycleSameMOrdinaryThickUnsigned
+public import TrueFourCycleSameMOrdinaryThickFluxActual
+@[expose] public section
 
 /-! Source-only weighted forecast drift on the actual next live
 triangle. Only the codegree-centered occupied flux survives at first

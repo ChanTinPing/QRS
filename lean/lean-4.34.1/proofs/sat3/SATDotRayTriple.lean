@@ -1,4 +1,7 @@
-import SATDotNorthPack
+module
+
+public import SATDotNorthPack
+@[expose] public section
 
 /-! A single mixed moment, read without a term-by-term binomial
 convolution. No carries: bound the total binomial mass before packing. -/

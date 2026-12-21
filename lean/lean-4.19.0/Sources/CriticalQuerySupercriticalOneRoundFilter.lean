@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalReferenceAtoms
+module
+
+public import CriticalQuerySupercriticalReferenceAtoms
+@[expose] public section
 
 /-! Literal one-round degree filter and bounded differences. All edge
 addresses are unordered two-subsets. -/

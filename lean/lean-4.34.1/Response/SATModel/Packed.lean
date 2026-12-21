@@ -1,4 +1,7 @@
-import Response.SATModel.Binary
+module
+
+public import Response.SATModel.Binary
+@[expose] public section
 
 /-!
 # Packed moment certificates for any finite positive sampling rule

@@ -1,4 +1,7 @@
-import Response.SATModel.RollMass
+module
+
+public import Response.SATModel.RollMass
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeGenuineEffectiveStopLaw
+module
+
+public import TrueFourCycleNativeGenuineEffectiveStopLaw
+@[expose] public section
 
 /-! Keep every actual stage's Boolean answer in the guarded
 history. Erasing the answer vector preserves the literal programs,

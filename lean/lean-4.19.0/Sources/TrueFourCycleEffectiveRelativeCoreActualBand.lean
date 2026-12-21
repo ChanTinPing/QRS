@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreCommonMarginal
-import TrueFourCycleEffectiveRelativeCoreNativeOutside
+module
+
+public import TrueFourCycleEffectiveRelativeCoreCommonMarginal
+public import TrueFourCycleEffectiveRelativeCoreNativeOutside
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

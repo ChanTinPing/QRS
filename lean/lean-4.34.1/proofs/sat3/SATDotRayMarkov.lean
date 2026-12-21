@@ -1,4 +1,7 @@
-import SATDotRayArms
+module
+
+public import SATDotRayArms
+@[expose] public section
 
 /-! A probabilistic description of the positive branch. There is no
 normalization at s=0. At s=1 the reduced inner column is Bernoulli;

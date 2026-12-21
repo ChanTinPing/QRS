@@ -1,4 +1,7 @@
-import ERReportActualPrefixJoin
+module
+
+public import ERReportActualPrefixJoin
+@[expose] public section
 
 /-! The guarded short reattached target emits from the literal
 old SingleStage's original matching draw, not just a separate

@@ -1,6 +1,9 @@
-import CriticalQueryOrderedCountDisintegration
-import CriticalQueryOrderedBatchPotential
-import CriticalQueryPhysicalConnectorSteps
+module
+
+public import CriticalQueryOrderedCountDisintegration
+public import CriticalQueryOrderedBatchPotential
+public import CriticalQueryPhysicalConnectorSteps
+@[expose] public section
 
 /-! A birth-microstep ledger turns into an actual fixed-count ordered
 FIFO ledger. No independence is asserted between macro rows, and the

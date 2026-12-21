@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyConstruct
-import TrueFourCycleEffectiveRelativeCoreFirstExit
-import TrueFourCycleEffectiveRelativeCoreClamp
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyConstruct
+public import TrueFourCycleEffectiveRelativeCoreFirstExit
+public import TrueFourCycleEffectiveRelativeCoreClamp
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

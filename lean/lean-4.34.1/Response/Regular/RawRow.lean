@@ -1,6 +1,9 @@
-import Response.Regular.SoftCorrection
-import Response.Regular.BudgetEntropy
-import Response.Regular.RowError
+module
+
+public import Response.Regular.SoftCorrection
+public import Response.Regular.BudgetEntropy
+public import Response.Regular.RowError
+@[expose] public section
 
 open Real
 noncomputable section

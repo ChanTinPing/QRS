@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionResidualTF
-import CriticalQueryReferenceVetoTraceTilt
+module
+
+public import CriticalQueryReferenceActionResidualTF
+public import CriticalQueryReferenceVetoTraceTilt
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

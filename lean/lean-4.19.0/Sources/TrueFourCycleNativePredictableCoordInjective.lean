@@ -1,4 +1,7 @@
-import TrueFourCycleNativePredictableLogicalScope
+module
+
+public import TrueFourCycleNativePredictableLogicalScope
+@[expose] public section
 
 /-! The fixed predictable address map itself, not merely a
 postcomputed matching, identifies exactly the equal raw and replica

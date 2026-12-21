@@ -1,5 +1,8 @@
-import ZigzagTransEnvelope
-import ZigzagRepairNextHole
+module
+
+public import ZigzagTransEnvelope
+public import ZigzagRepairNextHole
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateChainInterleavings
+module
+
+public import TrueFourCycleNativeLateChainInterleavings
+@[expose] public section
 
 /-! A fixed decoded long chart carries one chain per old phase,
 one per old ordinary word, two for the fresh named legs and one

@@ -1,5 +1,8 @@
-import PowerTiltIBP
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import PowerTiltIBP
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+@[expose] public section
 
 /-! # Integration of the barrier inequality -/
 

@@ -1,4 +1,7 @@
-import BookJointSurvivalOutsideTypes
+module
+
+public import BookJointSurvivalOutsideTypes
+@[expose] public section
 
 /-! The physical common tape fixes the cutoff of every nonroot caller.
 Choosing a positive child certifies a strict priority inequality

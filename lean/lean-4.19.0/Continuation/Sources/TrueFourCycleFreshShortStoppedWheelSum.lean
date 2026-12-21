@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortBudget
+module
+
+public import TrueFourCycleFreshShortBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

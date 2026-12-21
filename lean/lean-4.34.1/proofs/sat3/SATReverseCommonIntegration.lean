@@ -1,4 +1,7 @@
-import SATReverseBitComparison
+module
+
+public import SATReverseBitComparison
+@[expose] public section
 
 /-! Original signed law, disintegrated before compatibility.
 In particular no factor from a possibly tiny selected fibre appears. -/

@@ -1,4 +1,7 @@
-import Response.Regular.PivotCoefficient
+module
+
+public import Response.Regular.PivotCoefficient
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

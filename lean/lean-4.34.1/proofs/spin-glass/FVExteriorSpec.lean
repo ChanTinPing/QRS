@@ -1,4 +1,7 @@
-import SpinChain
+module
+
+public import SpinChain
+@[expose] public section
 
 /-!
 # Finite-volume input for the infinite chain

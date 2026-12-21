@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientCoarse
+module
+
+public import TrueFourCyclePrefixSignedGradientCoarse
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

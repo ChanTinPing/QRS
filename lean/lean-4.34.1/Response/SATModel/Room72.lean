@@ -1,5 +1,8 @@
-import Response.SATModel.Samples
-import Response.SATModel.Shifted
+module
+
+public import Response.SATModel.Samples
+public import Response.SATModel.Shifted
+@[expose] public section
 
 /-!
 # The 72 inward walls at the real compressed output

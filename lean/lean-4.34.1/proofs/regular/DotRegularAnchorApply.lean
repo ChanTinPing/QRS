@@ -1,7 +1,10 @@
-import DotRegularAssemble
-import RegularPruning
-import RegularPruningCriterion
-import RegularRootInput
+module
+
+public import DotRegularAssemble
+public import RegularPruning
+public import RegularPruningCriterion
+public import RegularRootInput
+@[expose] public section
 
 /-! This file depends on the wider deficit-cap-4 RateWindow proof.
 The roots used at the two positive outer anchors are exactly the

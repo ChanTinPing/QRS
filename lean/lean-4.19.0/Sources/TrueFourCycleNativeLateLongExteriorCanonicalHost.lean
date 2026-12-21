@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongDisabledRows
-import TrueFourCycleNativeLateLongCoreHost
+module
+
+public import TrueFourCycleNativeLateLongDisabledRows
+public import TrueFourCycleNativeLateLongCoreHost
+@[expose] public section
 
 /-! Actual shared-integer-cut configuration for every declared
 induced long cone. All named and enlarged trimmed rows are

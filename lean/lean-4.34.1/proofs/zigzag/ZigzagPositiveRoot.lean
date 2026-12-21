@@ -1,5 +1,8 @@
-import Response.Zigzag.Pruning
-import Response.Zigzag.Conditional
+module
+
+public import Response.Zigzag.Pruning
+public import Response.Zigzag.Conditional
+@[expose] public section
 
 /-! The integer budget just to the right of the root is observable from the
 whole b-layer. Its deviation can therefore be averaged over the exact

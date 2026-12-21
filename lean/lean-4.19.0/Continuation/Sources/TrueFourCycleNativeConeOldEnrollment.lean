@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConeCfgCompare
-import TrueFourCycleNativeLateOwnFiber
-import TrueFourCycleNativeCleanSixNamedReplay
+module
+
+public import TrueFourCycleNativeConeCfgCompare
+public import TrueFourCycleNativeLateOwnFiber
+public import TrueFourCycleNativeCleanSixNamedReplay
+@[expose] public section
 
 /-! On each nonzero clean logical owner summand, all declared cone
 labels were enrolled by the six **original** physical invocations.

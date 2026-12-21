@@ -1,4 +1,7 @@
-import TrueFourCyclePhysicalConservation
+module
+
+public import TrueFourCyclePhysicalConservation
+@[expose] public section
 
 /-! Decompose the one genuine iid roster into one identifiable raw
 clock and its full complement.  The map is a measurable equivalence,

@@ -1,4 +1,7 @@
-import SATReverseActualWindowFrontier
+module
+
+public import SATReverseActualWindowFrontier
+@[expose] public section
 
 /-! Replacing each complete frontier window by its scalar root field
 retains the same bare prefix and preserves its original Poisson law.

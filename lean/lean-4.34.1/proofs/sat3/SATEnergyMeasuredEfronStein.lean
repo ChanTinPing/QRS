@@ -1,4 +1,7 @@
-import SATEnergyMeasuredVarianceStep
+module
+
+public import SATEnergyMeasuredVarianceStep
+@[expose] public section
 
 /-! Measured Efron--Stein for every fixed finite set of independent
 stationary frontier values. Repeated occurrences of a coordinate are

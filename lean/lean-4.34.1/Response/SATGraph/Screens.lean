@@ -1,4 +1,7 @@
-import Response.SATGraph.Readout
+module
+
+public import Response.SATGraph.Readout
+@[expose] public section
 
 /-!
 # A public old graph and an independent new public mark

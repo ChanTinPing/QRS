@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentRimAggregate
-import TrueFourCycleNonincidentFullDepthBudget
+module
+
+public import TrueFourCycleNonincidentRimAggregate
+public import TrueFourCycleNonincidentFullDepthBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.WitnessMass

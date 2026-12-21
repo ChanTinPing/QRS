@@ -1,5 +1,8 @@
-import ZigzagPosMomPairScreen
-import ZigzagPosMomOccupancy
+module
+
+public import ZigzagPosMomPairScreen
+public import ZigzagPosMomOccupancy
+@[expose] public section
 
 /-! Algebra of the clipped-pair surcharge. The leading log cost
 is S/2, plus the count threshold and the clipping allowance. -/

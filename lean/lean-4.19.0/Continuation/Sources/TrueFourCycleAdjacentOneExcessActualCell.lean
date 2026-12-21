@@ -1,6 +1,9 @@
+module
+
 -- Unverified adjacent-OFF threshold-one specialization of the actual capped series.
-import TrueFourCycleAdjacentOneExcessCellWitness
-import TrueFourCycleAdjacentOneExcessAnnealed
+public import TrueFourCycleAdjacentOneExcessCellWitness
+public import TrueFourCycleAdjacentOneExcessAnnealed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

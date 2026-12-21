@@ -1,4 +1,7 @@
-import Response.Regular.TwoActivities
+module
+
+public import Response.Regular.TwoActivities
+@[expose] public section
 
 open Real
 noncomputable section

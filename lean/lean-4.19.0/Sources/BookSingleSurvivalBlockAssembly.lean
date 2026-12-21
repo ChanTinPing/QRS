@@ -1,5 +1,8 @@
-import BookSingleSurvivalObservable
-import BookSingleSurvivalContinuousConditioning
+module
+
+public import BookSingleSurvivalObservable
+public import BookSingleSurvivalContinuousConditioning
+@[expose] public section
 
 /-!
 # Joining continuous coupling and first-level block conditioning

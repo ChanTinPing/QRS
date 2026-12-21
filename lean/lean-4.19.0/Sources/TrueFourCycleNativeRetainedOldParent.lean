@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTwoActiveMismatchChart
+module
+
+public import TrueFourCycleNativeTwoActiveMismatchChart
+@[expose] public section
 
 /-! The omitted parent of an old paid two-spoke caller is also
 inside the retained induced support: its pivot is an ancestor

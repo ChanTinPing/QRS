@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostScaledMassGrid
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostScaledMassGrid
+@[expose] public section
 
 /-! The exact accepted-index grid pays the accumulated energy budget.
 This is purely numerical: the physical estimates that imply the

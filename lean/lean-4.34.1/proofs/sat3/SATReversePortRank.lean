@@ -1,4 +1,7 @@
-import SATReverseClauseLift
+module
+
+public import SATReverseClauseLift
+@[expose] public section
 
 /-! The path code is defined by a rank in the original ordered word.
 The variable recursion uses one of two compressed arms. They agree

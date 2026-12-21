@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeBinClockPrice
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMarkOrder
+module
+
+public import TrueFourCycleIndependentOffNativeBinClockPrice
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMarkOrder
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

@@ -1,4 +1,7 @@
-import Response.ER.Feature
+module
+
+public import Response.ER.Feature
+@[expose] public section
 open Matrix Finset Real Set
 noncomputable section
 namespace Response.ER

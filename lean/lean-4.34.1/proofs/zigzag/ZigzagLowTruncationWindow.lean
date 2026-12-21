@@ -1,4 +1,7 @@
-import ZigzagLowMomentCutoff
+module
+
+public import ZigzagLowMomentCutoff
+@[expose] public section
 
 /-! The loss of lower single mass under an actual growing cutoff
 is negligible in the product-graph window. -/

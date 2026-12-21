@@ -1,5 +1,8 @@
-import CriticalQueryPredictableRareStop
-import CriticalQueryAdaptiveRootDomination
+module
+
+public import CriticalQueryPredictableRareStop
+public import CriticalQueryAdaptiveRootDomination
+@[expose] public section
 
 /-!
 # True finite-window narrow-generation stopping

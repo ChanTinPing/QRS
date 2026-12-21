@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialFreshGeometry
-import TrueFourCycleNativeActualEffectiveBrace
+module
+
+public import TrueFourCycleNativeInitialFreshGeometry
+public import TrueFourCycleNativeActualEffectiveBrace
+@[expose] public section
 
 /-! Take the two active legs of the real polarized *routed*
 effective scanner. This theorem needs no induced-core condition.

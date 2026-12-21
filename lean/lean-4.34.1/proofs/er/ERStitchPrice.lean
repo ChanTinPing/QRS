@@ -1,4 +1,7 @@
-import ERStitchLaw
+module
+
+public import ERStitchLaw
+@[expose] public section
 
 /-! No assumption of symmetry after the prefix restriction is used. -/
 noncomputable section

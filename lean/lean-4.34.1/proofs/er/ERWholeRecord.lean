@@ -1,4 +1,7 @@
-import ERRequestSplit
+module
+
+public import ERRequestSplit
+@[expose] public section
 
 /-! The same latent receipt records both experiments. Drawing the
 transcript from the underlying word leaves the physical suffix intact. -/

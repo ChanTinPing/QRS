@@ -1,4 +1,7 @@
-import BookJointSurvivalEarlierBlock
+module
+
+public import BookJointSurvivalEarlierBlock
+@[expose] public section
 
 /-! Every selected genuine entry admits an earlier-cutoff assay whose
 whole action trace occurs before that entry in the original book. -/

@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleScoreDrift
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleScoreDrift
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

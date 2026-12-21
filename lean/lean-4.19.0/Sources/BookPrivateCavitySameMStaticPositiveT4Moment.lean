@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveQueryRelativeAdapter
+module
+
+public import BookPrivateCavitySameMStaticPositiveQueryRelativeAdapter
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω]

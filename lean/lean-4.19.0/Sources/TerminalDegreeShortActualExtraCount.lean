@@ -1,7 +1,10 @@
-import TerminalDegreeFirstExtraForkChart
-import TerminalDegreeDAGRoleCode
-import TerminalDegreeInternalCutCount
-import TerminalDegreeShortMarkerAttachment
+module
+
+public import TerminalDegreeFirstExtraForkChart
+public import TerminalDegreeDAGRoleCode
+public import TerminalDegreeInternalCutCount
+public import TerminalDegreeShortMarkerAttachment
+@[expose] public section
 
 /-! The short first-extra chart contributes exactly one extra positive
 test beyond the seed and two edges per genuine birth. Its seed

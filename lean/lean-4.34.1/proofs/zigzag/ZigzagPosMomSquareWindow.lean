@@ -1,4 +1,7 @@
-import ZigzagPosMomSquare
+module
+
+public import ZigzagPosMomSquare
+@[expose] public section
 
 /-! The integrated estimate XI (14), with an arbitrary positive
 coefficient of √S in the error. -/

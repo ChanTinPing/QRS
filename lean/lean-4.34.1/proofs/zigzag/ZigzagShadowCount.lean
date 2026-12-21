@@ -1,5 +1,8 @@
-import ZigzagShadowLift
-import ZigzagRepairCompletion
+module
+
+public import ZigzagShadowLift
+public import ZigzagRepairCompletion
+@[expose] public section
 
 /-! Only smaller independent sets touching a forced hole can be created
 by conditional repair. Count them under the actual conditional law. -/

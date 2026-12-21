@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualGlobalWidth
-import TrueFourCycleIndependentOffShortInjectiveTailThreeNativeCosts
+module
+
+public import TrueFourCycleIndependentOffShortActualGlobalWidth
+public import TrueFourCycleIndependentOffShortInjectiveTailThreeNativeCosts
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

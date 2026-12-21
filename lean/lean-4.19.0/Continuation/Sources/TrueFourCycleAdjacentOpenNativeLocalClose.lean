@@ -1,10 +1,13 @@
+module
+
 -- Source only. Jointly-open adjacent conditional numerator on the true prefix.
-import TrueFourCycleAdjacentOpenActualSignedKernel
-import TrueFourCycleAdjacentOpenActualPrivateContract
-import TrueFourCycleAdjacentOpenActualDegreeCorridor
-import TrueFourCycleAdjacentOpenActualContractionPowers
-import TrueFourCycleRawProxyAdjacentLocalWitness
-import TrueFourCycleEffectiveSignedResourceProxyPathLocalActualSource
+public import TrueFourCycleAdjacentOpenActualSignedKernel
+public import TrueFourCycleAdjacentOpenActualPrivateContract
+public import TrueFourCycleAdjacentOpenActualDegreeCorridor
+public import TrueFourCycleAdjacentOpenActualContractionPowers
+public import TrueFourCycleRawProxyAdjacentLocalWitness
+public import TrueFourCycleEffectiveSignedResourceProxyPathLocalActualSource
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import BoundaryGap
-import ExteriorSeries
-import QuantitativeChain
+module
+
+public import BoundaryGap
+public import ExteriorSeries
+public import QuantitativeChain
+@[expose] public section
 
 /-!
 # Mean squared magnetization on the original infinite Gaussian array

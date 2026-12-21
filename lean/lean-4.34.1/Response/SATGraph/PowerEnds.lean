@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerCount
+module
+
+public import Response.SATGraph.PowerCount
+@[expose] public section
 
 /-! The opening term, the terminal transcript and the optional
 decoder failure live on different alphabets. No exponential

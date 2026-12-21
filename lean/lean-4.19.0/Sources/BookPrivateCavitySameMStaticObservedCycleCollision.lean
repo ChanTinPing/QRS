@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedFreshChord
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import BookPrivateCavitySameMStaticObservedFreshChord
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

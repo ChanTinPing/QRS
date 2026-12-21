@@ -1,5 +1,8 @@
-import TrueFourCycleOriginalFilteredMarginal
-import TrueFourCycleDirectForecastDebt
+module
+
+public import TrueFourCycleOriginalFilteredMarginal
+public import TrueFourCycleDirectForecastDebt
+@[expose] public section
 
 /-! Draft exact mask-debt identification at the original accepted
 cut. The unmasked matrix is the genuine conditional M field, not a

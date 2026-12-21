@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeTrueSpliceTVRow
-import CriticalQueryActualLateNativeReferenceGraphAtStop
-import Mathlib.Combinatorics.SimpleGraph.Maps
+module
+
+public import CriticalQueryActualLateNativeTrueSpliceTVRow
+public import CriticalQueryActualLateNativeReferenceGraphAtStop
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+@[expose] public section
 
 /-! Exact transport from the physical same-quota slice to readouts
 of its canonically labelled induced adjacency. -/

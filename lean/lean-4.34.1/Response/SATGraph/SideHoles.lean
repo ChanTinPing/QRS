@@ -1,4 +1,7 @@
-import Response.SATGraph.PaidRepair
+module
+
+public import Response.SATGraph.PaidRepair
+@[expose] public section
 
 /-!
 # Numbering the unused sockets of a bipartite graph

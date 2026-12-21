@@ -1,7 +1,10 @@
-import CriticalQueryRealMarkedPoisson
-import CriticalQueryActualRates
-import CriticalQueryAdaptiveBinBudget
-import CriticalQueryVisiblePathLift
+module
+
+public import CriticalQueryRealMarkedPoisson
+public import CriticalQueryActualRates
+public import CriticalQueryAdaptiveBinBudget
+public import CriticalQueryVisiblePathLift
+@[expose] public section
 
 /-!
 # Final rate accounting for the finite critical query comparison

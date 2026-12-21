@@ -1,5 +1,8 @@
-import SATReversePoissonTrialPrice
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import SATReversePoissonTrialPrice
+public import Mathlib.Analysis.Normed.Group.Tannery
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

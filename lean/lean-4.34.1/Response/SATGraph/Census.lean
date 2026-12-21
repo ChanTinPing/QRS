@@ -1,5 +1,8 @@
-import Response.SATGraph.Supply
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Response.SATGraph.Supply
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-!
 # Classification by the remaining stock

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowInquiry
+module
+
+public import SATEnergyFixedWindowInquiry
+@[expose] public section
 
 /-! Test on the incoming edge, not on its descendants. It is enough to
 compare integrated single-step readings over arbitrary public events.

@@ -1,4 +1,7 @@
-import Response.SATModel.Disburse
+module
+
+public import Response.SATModel.Disburse
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

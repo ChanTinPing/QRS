@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestLiftPairCentered
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+module
+
+public import CriticalQueryTrueResidualForestLiftPairCentered
+public import Mathlib.LinearAlgebra.Matrix.Spectrum
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Matrix
 open scoped Classical

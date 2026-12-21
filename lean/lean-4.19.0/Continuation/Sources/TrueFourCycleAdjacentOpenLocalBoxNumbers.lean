@@ -1,5 +1,8 @@
+module
+
 -- Source only. Explicit room for genuinely subpower signed losses.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

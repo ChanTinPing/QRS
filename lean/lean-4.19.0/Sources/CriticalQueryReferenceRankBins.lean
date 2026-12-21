@@ -1,5 +1,8 @@
-import CriticalQueryReferenceCommonOracleBridge
-import CriticalQueryVisibleRankBins
+module
+
+public import CriticalQueryReferenceCommonOracleBridge
+public import CriticalQueryVisibleRankBins
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable FixedSample

@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighBlue
-import Response.SATSign.FaceHighStrips
+module
+
+public import Response.SATSign.FaceHighBlue
+public import Response.SATSign.FaceHighStrips
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

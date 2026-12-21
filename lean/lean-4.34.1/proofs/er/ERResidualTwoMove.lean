@@ -1,5 +1,8 @@
-import ERResidualRestoredMoment
-import ERResidualModulus
+module
+
+public import ERResidualRestoredMoment
+public import ERResidualModulus
+@[expose] public section
 
 /-! Uniform motion of both terms on the same short experiment. -/
 noncomputable section

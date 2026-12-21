@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableWheel
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+module
+
+public import TerminalDegreeLateEnergyPortableWheel
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Filter Set NormedSpace JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

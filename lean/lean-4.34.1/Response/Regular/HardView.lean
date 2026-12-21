@@ -1,4 +1,7 @@
-import Response.Regular.PinView
+module
+
+public import Response.Regular.PinView
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

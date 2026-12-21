@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeSignedScales
-import CriticalQueryActualLateNativeScalarTail
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import CriticalQueryActualLateNativeSignedScales
+public import CriticalQueryActualLateNativeScalarTail
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Asymptotics JSP960.BookJointSurvival.Timeline

@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeLateFixedOldPaidBank
-import TrueFourCycleNativeLateKnownScopeClocks
-import TrueFourCycleNativeOldPaidGeometry
+public import TrueFourCycleNativeLateFixedOldPaidBank
+public import TrueFourCycleNativeLateKnownScopeClocks
+public import TrueFourCycleNativeOldPaidGeometry
+@[expose] public section
 
 /-! With the physical phase indices fixed per endpoint, the
 charged decoded old slots on each owner word occur in their

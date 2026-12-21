@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordRepresentativeMaps
+module
+
+public import CriticalQueryTrueResidualForestChordRepresentativeMaps
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

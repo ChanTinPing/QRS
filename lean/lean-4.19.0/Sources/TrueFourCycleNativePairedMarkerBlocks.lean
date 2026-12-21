@@ -1,5 +1,8 @@
-import TrueFourCycleNativeAppendedMarkerBlocks
-import TrueFourCycleNativePairedPricedTrail
+module
+
+public import TrueFourCycleNativeAppendedMarkerBlocks
+public import TrueFourCycleNativePairedPricedTrail
+@[expose] public section
 
 /-! Several alternating active paths can be appended to the same old
 real prefix to close the spatial support. This labels every invocation

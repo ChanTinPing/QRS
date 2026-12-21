@@ -1,5 +1,8 @@
-import FVExteriorWindow
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import FVExteriorWindow
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 /-!
 # A remote field that fixes the sign

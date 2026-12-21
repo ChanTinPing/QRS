@@ -1,6 +1,9 @@
-import Response.ER.Minimum
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Response.ER.Minimum
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 open MeasureTheory Real Filter Set
 open scoped Topology
 noncomputable section

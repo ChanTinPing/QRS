@@ -1,4 +1,7 @@
-import SATTaggedReadouts
+module
+
+public import SATTaggedReadouts
+@[expose] public section
 
 /-! Three consecutive weighted Poisson moments read from the same cloud. -/
 noncomputable section

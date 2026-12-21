@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshRelaxationStopped
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshLeadingStopped
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshRelaxationStopped
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshLeadingStopped
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalDegreeAdaptive

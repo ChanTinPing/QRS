@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFanCount
-import RemovalTerminalLawEarlyTrackingBFLRoleInitialClass
-import RemovalTerminalLawEarlyTrackingBFLRoleRootZero
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFanCount
+public import RemovalTerminalLawEarlyTrackingBFLRoleInitialClass
+public import RemovalTerminalLawEarlyTrackingBFLRoleRootZero
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSyncRates
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSyncRates
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

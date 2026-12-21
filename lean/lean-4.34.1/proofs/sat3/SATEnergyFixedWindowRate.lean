@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowFull
+module
+
+public import SATEnergyFixedWindowFull
+@[expose] public section
 
 /-! Arbitrary complete-word tests at a prescribed public type.
 The incoming bare data are exposed before the legal history. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveUnrestrictedMeetingSum
+module
+
+public import TrueFourCycleEffectiveUnrestrictedMeetingSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

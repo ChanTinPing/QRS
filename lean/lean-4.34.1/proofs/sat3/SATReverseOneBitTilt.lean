@@ -1,6 +1,9 @@
-import SATReverseTiltCoupling
-import SATReverseContinuousHellinger
-import SATReverseHellingerLimit
+module
+
+public import SATReverseTiltCoupling
+public import SATReverseContinuousHellinger
+public import SATReverseHellingerLimit
+@[expose] public section
 
 /-! One actual continuous-bit selection in XXV (5). Keep the source
 mass before comparing the normalized selected laws, so no inverse of

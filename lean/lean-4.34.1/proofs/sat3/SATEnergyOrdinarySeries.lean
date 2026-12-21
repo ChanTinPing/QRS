@@ -1,4 +1,7 @@
-import SATEnergyDilationSeries
+module
+
+public import SATEnergyDilationSeries
+@[expose] public section
 
 /-!
 # The other positive series in the true squared-field derivative

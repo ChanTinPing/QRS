@@ -1,7 +1,10 @@
-import Response.Zigzag.Invert
-import Response.Zigzag.Upper
-import Response.Zigzag.Global
-import Response.Zigzag.Shift
+module
+
+public import Response.Zigzag.Invert
+public import Response.Zigzag.Upper
+public import Response.Zigzag.Global
+public import Response.Zigzag.Shift
+@[expose] public section
 open Filter Real
 open scoped Classical Topology
 noncomputable section

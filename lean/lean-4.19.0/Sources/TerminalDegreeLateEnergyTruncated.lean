@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyCritical0795
+module
+
+public import TerminalDegreeLateEnergyCritical0795
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

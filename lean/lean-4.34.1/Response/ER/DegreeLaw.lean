@@ -1,6 +1,9 @@
-import Response.ER.Mode
-import Response.ER.Peel
-import Response.ER.Slope
+module
+
+public import Response.ER.Mode
+public import Response.ER.Peel
+public import Response.ER.Slope
+@[expose] public section
 open Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

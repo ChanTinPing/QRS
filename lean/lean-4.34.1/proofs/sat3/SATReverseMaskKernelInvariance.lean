@@ -1,4 +1,7 @@
-import SATReverseAddressFibre
+module
+
+public import SATReverseAddressFibre
+@[expose] public section
 
 noncomputable section
 open scoped Classical

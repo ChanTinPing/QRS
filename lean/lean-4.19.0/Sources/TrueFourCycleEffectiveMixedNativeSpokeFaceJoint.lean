@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedNativeFace
-import TrueFourCycleEffectiveMixedNativeDuplicate
-import TrueFourCycleEffectiveShortOccupiedPathChart
+module
+
+public import TrueFourCycleEffectiveMixedNativeFace
+public import TrueFourCycleEffectiveMixedNativeDuplicate
+public import TrueFourCycleEffectiveShortOccupiedPathChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter MeasureTheory Matrix

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceSeriesExpect
+module
+
+public import Response.SATSign.FaceSeriesExpect
+@[expose] public section
 
 namespace Response.SATSign
 open Set MeasureTheory

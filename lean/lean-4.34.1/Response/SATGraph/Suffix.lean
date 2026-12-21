@@ -1,4 +1,7 @@
-import Response.SATGraph.Fitted
+module
+
+public import Response.SATGraph.Fitted
+@[expose] public section
 
 /-!
 # A prefix test leaves the suffix fresh

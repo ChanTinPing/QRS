@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentWeightedPhysicalMargins
-import TrueFourCycleNonincidentNativeConfig
+module
+
+public import TrueFourCycleNonincidentWeightedPhysicalMargins
+public import TrueFourCycleNonincidentNativeConfig
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import TrueFourCycleCovarianceTelescope
-import TrueFourCycleMarginalEquation
+module
+
+public import TrueFourCycleCovarianceTelescope
+public import TrueFourCycleMarginalEquation
+@[expose] public section
 
 /-! Actual three-root connected moment, with the two active and one
 passive pattern used in the marked transference proof. All statements

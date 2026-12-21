@@ -1,5 +1,8 @@
-import Response.SAT.GMiniData
-import Response.SAT.GDiagonalTable
+module
+
+public import Response.SAT.GMiniData
+public import Response.SAT.GDiagonalTable
+@[expose] public section
 
 namespace Response.SAT.Frame.Diag
 

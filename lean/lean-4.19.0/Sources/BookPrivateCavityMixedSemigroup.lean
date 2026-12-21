@@ -1,4 +1,7 @@
-import BookPrivateCavityStarSemigroup
+module
+
+public import BookPrivateCavityStarSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open NormedSpace MeasureTheory Set

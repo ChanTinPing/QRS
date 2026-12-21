@@ -1,7 +1,10 @@
-import Response.SATGraph.Landing
-import Response.SATGraph.PanelDrift
-import Response.SATGraph.OfferWeight
-import Response.SATGraph.OpenReport
+module
+
+public import Response.SATGraph.Landing
+public import Response.SATGraph.PanelDrift
+public import Response.SATGraph.OfferWeight
+public import Response.SATGraph.OpenReport
+@[expose] public section
 
 /-!
 # A single deleted-base branch, integrated over the visible attachment

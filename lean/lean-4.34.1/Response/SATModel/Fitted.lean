@@ -1,4 +1,7 @@
-import Response.SATModel.Priced
+module
+
+public import Response.SATModel.Priced
+@[expose] public section
 
 /-!
 # True probe tests at the compressed arm

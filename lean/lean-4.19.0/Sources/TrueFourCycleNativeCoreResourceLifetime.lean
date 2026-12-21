@@ -1,5 +1,8 @@
-import TrueFourCycleNativePhysicalDeadlines
-import BookJointSurvivalCommonFuel
+module
+
+public import TrueFourCycleNativePhysicalDeadlines
+public import BookJointSurvivalCommonFuel
+@[expose] public section
 
 /-! At a common raw-depth bound, a true named port has one stable
 gate-free death time per resource. For a child pair the removed

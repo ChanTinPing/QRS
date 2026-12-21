@@ -1,4 +1,7 @@
-import Response.Regular.SummedPrice
+module
+
+public import Response.Regular.SummedPrice
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

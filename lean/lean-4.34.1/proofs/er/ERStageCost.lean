@@ -1,5 +1,8 @@
-import ERTagEntropy
-import Response.ERLower.PhysicalReference
+module
+
+public import ERTagEntropy
+public import Response.ERLower.PhysicalReference
+@[expose] public section
 
 /-! The exact public mixture cost of the observed unlabelled pairs.
 Each step adds one macro and leaves the number of hidden slots fixed. -/

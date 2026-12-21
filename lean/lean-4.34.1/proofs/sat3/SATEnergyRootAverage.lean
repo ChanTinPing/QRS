@@ -1,4 +1,7 @@
-import SATEnergyFactoryRepeatBill
+module
+
+public import SATEnergyFactoryRepeatBill
+@[expose] public section
 
 /-! Average a fixed-root comparison under the original two-stage physical law,
 charging at most one on tapes outside the genuine good band. This uses no

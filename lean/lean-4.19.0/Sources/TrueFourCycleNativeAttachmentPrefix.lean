@@ -1,5 +1,8 @@
-import TrueFourCycleNativePreplantedAttachment
-import BookJointSurvivalExtraMonotone
+module
+
+public import TrueFourCycleNativePreplantedAttachment
+public import BookJointSurvivalExtraMonotone
+@[expose] public section
 
 /-! A lane name assigned to an already enrolled resource is
 predictable. Extending a clean prefix may add ordinary vertices,

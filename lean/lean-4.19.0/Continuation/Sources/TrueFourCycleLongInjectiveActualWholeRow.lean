@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualOrientationPartition
-import TrueFourCycleLongInjectiveActualShapeRoster
-import TrueFourCycleIndependentOffShortActualWholeRowSigmaReadout
+module
+
+public import TrueFourCycleLongInjectiveActualOrientationPartition
+public import TrueFourCycleLongInjectiveActualShapeRoster
+public import TrueFourCycleIndependentOffShortActualWholeRowSigmaReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

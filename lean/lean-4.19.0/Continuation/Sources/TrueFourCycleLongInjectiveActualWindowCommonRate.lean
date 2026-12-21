@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveActualWindowRate
+module
+
+public import TrueFourCycleLongInjectiveActualWindowRate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Real Asymptotics JSP960.TrueFourCycle JSP960.BookPrivateCavity

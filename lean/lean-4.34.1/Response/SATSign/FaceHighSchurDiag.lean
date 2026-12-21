@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighTwoPivot
+module
+
+public import Response.SATSign.FaceHighTwoPivot
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

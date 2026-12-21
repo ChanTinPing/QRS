@@ -1,5 +1,8 @@
-import RegularCentralLow
-import RegularTiltLight
+module
+
+public import RegularCentralLow
+public import RegularTiltLight
+@[expose] public section
 
 /-! Uniform low-overlap uniqueness, room for the hard ring, and positivity
 of both local-limit constants in the inner window. -/

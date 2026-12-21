@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicJanossyMarginal
-import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
+module
+
+public import CriticalQueryActualLateNativeCyclicJanossyMarginal
+public import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
+@[expose] public section
 
 /-! The Janossy-recorded physical tape and the physical planted-canvas
 construction use the same uniform labelled placement. This is a

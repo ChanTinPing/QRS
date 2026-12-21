@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryJumpEnvelope
+module
+
+public import TrueFourCycleSameMOrdinaryJumpEnvelope
+@[expose] public section
 
 /-! Source-only arithmetic of one accepted private C4 jump. -/
 namespace JSP960.TrueFourCycle

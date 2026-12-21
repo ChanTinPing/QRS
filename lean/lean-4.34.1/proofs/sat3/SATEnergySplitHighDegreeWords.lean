@@ -1,6 +1,9 @@
-import SATEnergyBareShapeRead
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import SATEnergyBareShapeRead
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-! The actual high-degree cutoff of ONE-CHANNEL §5: keep short
 variable words, and replace each long variable word by its genuine

@@ -1,6 +1,9 @@
-import SATEnergyActualMarkedEdgeRoot
-import SATEnergyCountableReadFiltration
-import SATEnergyBareShapeRead
+module
+
+public import SATEnergyActualMarkedEdgeRoot
+public import SATEnergyCountableReadFiltration
+public import SATEnergyBareShapeRead
+@[expose] public section
 
 /-!
 The actual distinguished rooted-clause port, sampled before any schedule read.

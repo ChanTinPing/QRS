@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreNamedCleanScore
-import TrueFourCycleRestoreActualCellCompare
+module
+
+public import TrueFourCycleRestoreNamedCleanScore
+public import TrueFourCycleRestoreActualCellCompare
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter MeasureTheory Set Finset

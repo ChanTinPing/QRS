@@ -1,4 +1,7 @@
-import Response.Regular.RowError
+module
+
+public import Response.Regular.RowError
+@[expose] public section
 
 open Real
 noncomputable section

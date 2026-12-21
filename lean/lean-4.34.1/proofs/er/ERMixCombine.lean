@@ -1,4 +1,7 @@
-import ERMixCombinePoint
+module
+
+public import ERMixCombinePoint
+@[expose] public section
 
 /-! Poisson version of the entropy decomposition. Only the interior
 group retains the full logarithm of the validity likelihood. -/

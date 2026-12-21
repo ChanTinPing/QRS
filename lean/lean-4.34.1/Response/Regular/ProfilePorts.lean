@@ -1,5 +1,8 @@
-import Response.Regular.StarProfile
-import Response.Regular.PlantedTypical
+module
+
+public import Response.Regular.StarProfile
+public import Response.Regular.PlantedTypical
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

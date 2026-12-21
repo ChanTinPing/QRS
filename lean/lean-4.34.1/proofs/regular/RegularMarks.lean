@@ -1,4 +1,7 @@
-import RegularMarkedCycles
+module
+
+public import RegularMarkedCycles
+@[expose] public section
 
 /-! The two possible marks partition the actual cycles of a pairing.
 On retained samples the allowed mark recovers the full count. -/

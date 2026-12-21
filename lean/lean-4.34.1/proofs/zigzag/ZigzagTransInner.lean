@@ -1,5 +1,8 @@
-import ZigzagTransPaid
-import ZigzagTransTest
+module
+
+public import ZigzagTransPaid
+public import ZigzagTransTest
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

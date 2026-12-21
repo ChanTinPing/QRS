@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestUniformIsolation
-import CriticalQueryTrueResidualForestPhysicalWalkAdapters
+module
+
+public import CriticalQueryTrueResidualForestUniformIsolation
+public import CriticalQueryTrueResidualForestPhysicalWalkAdapters
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,4 +1,7 @@
-import CriticalQueryTrueBirthRecord
+module
+
+public import CriticalQueryTrueBirthRecord
+@[expose] public section
 
 /-!
 # Chronology extracted from true fixed-sample FIFO states

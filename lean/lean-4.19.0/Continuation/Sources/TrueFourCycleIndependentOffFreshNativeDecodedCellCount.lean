@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNativeTipCount
+module
+
+public import TrueFourCycleIndependentOffFreshNativeTipCount
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

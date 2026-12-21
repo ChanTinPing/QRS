@@ -1,5 +1,8 @@
-import SATEnergyRelayGenerator
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SATEnergyRelayGenerator
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # A single relay column is a negative-binomial stopping sum

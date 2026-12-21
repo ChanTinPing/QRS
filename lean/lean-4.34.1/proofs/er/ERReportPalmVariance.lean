@@ -1,5 +1,8 @@
-import ERReportPalmNegative
-import Response.ERLower.HeadMoments
+module
+
+public import ERReportPalmNegative
+public import Response.ERLower.HeadMoments
+@[expose] public section
 
 /-! L1 error of a public group inside one symbol bucket, under the
 actual uniform compatible fixed-stock matching. -/

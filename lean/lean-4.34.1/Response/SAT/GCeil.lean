@@ -1,5 +1,8 @@
-import Response.SAT.GData
-import Response.SAT.GAlter
+module
+
+public import Response.SAT.GData
+public import Response.SAT.GAlter
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Disk.Geo
 variable {i : ℕ} {x y z : ℕ × ℕ}

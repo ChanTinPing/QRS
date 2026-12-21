@@ -1,4 +1,7 @@
-import TrueFourCycleNativePinnedNoTies
+module
+
+public import TrueFourCycleNativePinnedNoTies
+@[expose] public section
 
 /-! The actual stopped/decorated clock cell's old marginal is
 priced by the exact captured incoming assays. A code fixes their

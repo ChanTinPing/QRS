@@ -1,5 +1,8 @@
-import SATEnergyRedrawLocal
-import SATEnergyRedrawSites
+module
+
+public import SATEnergyRedrawLocal
+public import SATEnergyRedrawSites
+@[expose] public section
 
 /-! Factor the literal whole-macro density, before taking any integral.
 The public tag is a singleton on the adopted redraw sampler. -/

@@ -1,4 +1,7 @@
-import TerminalDegreeChartRoles
+module
+
+public import TerminalDegreeChartRoles
+@[expose] public section
 
 /-! The actual typed birth chart chooses each parent from the true
 earlier roster. Its two parents are distinct, and the previous birth

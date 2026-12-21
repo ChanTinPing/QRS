@@ -1,5 +1,8 @@
-import ZigzagProfileRealize
-import ZigzagPositiveBatch
+module
+
+public import ZigzagProfileRealize
+public import ZigzagPositiveBatch
+@[expose] public section
 
 /-! Both leading multiplicities are macroscopic. Consequently the same
 rounded profile is available on every residue of one retained type. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhaseSignedBudget
-import Mathlib.Analysis.Normed.Algebra.Exponential
+module
+
+public import TrueFourCycleLongInjectivePhaseSignedBudget
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset Filter

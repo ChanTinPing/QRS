@@ -1,4 +1,7 @@
-import RegularCyclicMean
+module
+
+public import RegularCyclicMean
+@[expose] public section
 
 /-! A histogram-tilted ensemble with viable, light stars on its support
 inherits the forbidden cycle length bound from the actual pairing law. -/

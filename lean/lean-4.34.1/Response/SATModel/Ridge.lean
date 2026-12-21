@@ -1,4 +1,7 @@
-import Response.SATModel.RankTwo
+module
+
+public import Response.SATModel.RankTwo
+@[expose] public section
 
 /-!
 # Finite local price implies the uniform low-block test

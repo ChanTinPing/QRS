@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickScalingNumbers
-import TrueFourCycleSameMOrdinaryThickGuard
+module
+
+public import TrueFourCycleSameMOrdinaryThickScalingNumbers
+public import TrueFourCycleSameMOrdinaryThickGuard
+@[expose] public section
 
 /-! Source-only true random raw adjacency quarter initializer. The
 lower tail uses only its actual pre-state conditional drift and jump

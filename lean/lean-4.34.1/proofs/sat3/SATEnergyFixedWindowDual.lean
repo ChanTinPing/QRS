@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPhys
+module
+
+public import SATEnergyFixedWindowPhys
+@[expose] public section
 
 /-! Transfer a complete, untruncated test of the reflected occurrences
 whenever it transforms covariantly on the assembled selected star. -/

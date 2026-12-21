@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedShortNativeGate
-import TrueFourCycleEffectiveMixedNeutralScalarCharges
+module
+
+public import TrueFourCycleEffectiveMixedShortNativeGate
+public import TrueFourCycleEffectiveMixedNeutralScalarCharges
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

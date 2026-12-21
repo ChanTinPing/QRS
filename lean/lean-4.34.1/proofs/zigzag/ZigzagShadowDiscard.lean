@@ -1,5 +1,8 @@
-import ZigzagShadowVariance
-import Response.Zigzag.Indexed
+module
+
+public import ZigzagShadowVariance
+public import Response.Zigzag.Indexed
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

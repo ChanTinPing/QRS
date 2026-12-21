@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMeetingTermFactorial
+module
+
+public import TrueFourCycleEffectiveMeetingTermFactorial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Finset Set

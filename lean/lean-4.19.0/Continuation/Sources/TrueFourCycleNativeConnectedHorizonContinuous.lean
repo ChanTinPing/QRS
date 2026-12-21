@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: common actual prefix and all real readout horizons.
-import TrueFourCycleNativeConeHorizonContinuous
-import TrueFourCycleNativeTetraHorizonContinuous
-import TrueFourCycleNativeConnectedTimeMeasurable
+public import TrueFourCycleNativeConeHorizonContinuous
+public import TrueFourCycleNativeTetraHorizonContinuous
+public import TrueFourCycleNativeConnectedTimeMeasurable
+@[expose] public section
 
 /-! The connected effective reference keeps the same real first-root
 mean. Its neutral second term uses the deterministic rotated horizon

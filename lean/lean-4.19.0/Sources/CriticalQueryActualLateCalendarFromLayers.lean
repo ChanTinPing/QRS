@@ -1,6 +1,9 @@
-import CriticalQueryActualLateWholeRawTV
-import CriticalQueryActualLateLayerCleanCut
-import CriticalQueryActualStencilWholeProduct
+module
+
+public import CriticalQueryActualLateWholeRawTV
+public import CriticalQueryActualLateLayerCleanCut
+public import CriticalQueryActualStencilWholeProduct
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

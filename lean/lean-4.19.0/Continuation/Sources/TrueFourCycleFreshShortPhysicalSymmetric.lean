@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortSymmetricPowers
-import BookPrivateCavityLinkWalk
+module
+
+public import TrueFourCycleFreshShortSymmetricPowers
+public import BookPrivateCavityLinkWalk
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

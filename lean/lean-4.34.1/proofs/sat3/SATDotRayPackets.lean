@@ -1,5 +1,8 @@
-import SATDotRayCarry
-import SATDotRayTickets
+module
+
+public import SATDotRayCarry
+public import SATDotRayTickets
+@[expose] public section
 
 /-! Concrete closure of the packet recurrence. Signed moments use a
 single magnitude packet per k and a global factor (-1)^k; no signed

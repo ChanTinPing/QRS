@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCoreResourceLifetime
-import BookPrivateCavityEager
-import BookPrivateCavityTape
+module
+
+public import TrueFourCycleNativeCoreResourceLifetime
+public import BookPrivateCavityEager
+public import BookPrivateCavityTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

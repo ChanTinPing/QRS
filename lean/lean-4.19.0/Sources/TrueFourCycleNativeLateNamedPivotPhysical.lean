@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateNamedPivotStopLaw
-import TrueFourCycleNativePredictableCoordInjective
+module
+
+public import TrueFourCycleNativeLateNamedPivotStopLaw
+public import TrueFourCycleNativePredictableCoordInjective
+@[expose] public section
 
 /-! The true side of a named-pivot diagnostic is literally a
 preplanted physical mixed-trace cap. There are no logical

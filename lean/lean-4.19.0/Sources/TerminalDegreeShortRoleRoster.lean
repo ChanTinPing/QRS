@@ -1,4 +1,7 @@
-import TerminalDegreeShortQuotient
+module
+
+public import TerminalDegreeShortQuotient
+@[expose] public section
 
 /-! Exact edge roster of a short positive route. Its initial seed edge
 is retained as a tested edge, unlike the two fixed endpoints in the

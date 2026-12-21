@@ -1,5 +1,8 @@
-import SATReverseHistoryFibreKL
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+module
+
+public import SATReverseHistoryFibreKL
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+@[expose] public section
 
 /-! Chain rule before evaluating a local report. The word is sampled
 first and need not be recoverable from the report. -/

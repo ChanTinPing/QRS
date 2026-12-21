@@ -1,5 +1,8 @@
-import ZigzagRetainedPair
-import ZigzagMarkCubic
+module
+
+public import ZigzagRetainedPair
+public import ZigzagMarkCubic
+@[expose] public section
 
 /-! The even expansion of the centered signed edge field, with a
 quartic error uniform on free edges. -/

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestBernoulliSliceMixture
+module
+
+public import CriticalQueryTrueResidualForestBernoulliSliceMixture
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

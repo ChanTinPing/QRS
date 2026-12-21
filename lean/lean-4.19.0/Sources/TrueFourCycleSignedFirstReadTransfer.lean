@@ -1,5 +1,8 @@
-import BookJointSurvivalContinuous
-import TrueFourCycleOrdinaryColourPaths
+module
+
+public import BookJointSurvivalContinuous
+public import TrueFourCycleOrdinaryColourPaths
+@[expose] public section
 
 /-! The continuous first-read encoder gives exact transfer of
 **signed** readouts on the matched sector, not just an absolute upper

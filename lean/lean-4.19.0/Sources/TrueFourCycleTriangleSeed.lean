@@ -1,6 +1,9 @@
-import TrueFourCycleMarkedBraceSupport
-import BookJointSurvivalPairedCut
-import BookJointSurvivalRows
+module
+
+public import TrueFourCycleMarkedBraceSupport
+public import BookJointSurvivalPairedCut
+public import BookJointSurvivalRows
+@[expose] public section
 
 /-! Exact specialization of the previously verified planted-wedge
 disabled catalogue to a true triangle with its three resources as

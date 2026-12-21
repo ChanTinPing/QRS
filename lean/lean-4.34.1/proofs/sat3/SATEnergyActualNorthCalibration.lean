@@ -1,5 +1,8 @@
-import SATEnergyActualSoftReflectionLaw
-import SATEnergyActualNorthState
+module
+
+public import SATEnergyActualSoftReflectionLaw
+public import SATEnergyActualNorthState
+@[expose] public section
 
 /-!
 # The actual synchronous clock state is calibrated for the .97 relay estimate

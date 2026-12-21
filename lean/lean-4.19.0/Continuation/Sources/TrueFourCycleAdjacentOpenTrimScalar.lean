@@ -1,5 +1,8 @@
+module
+
 -- Source-only: exact centered deficit, joint and copied sectors have the same linear-size short bill.
-import TrueFourCycleAdjacentOpenCovarianceLong
+public import TrueFourCycleAdjacentOpenCovarianceLong
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

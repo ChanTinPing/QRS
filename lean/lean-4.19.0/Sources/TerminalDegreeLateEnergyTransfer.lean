@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyDiagonal
-import TerminalDegreeLateEnergyWedgeRate
-import TerminalDegreeLateEnergyLiteralRank
+module
+
+public import TerminalDegreeLateEnergyDiagonal
+public import TerminalDegreeLateEnergyWedgeRate
+public import TerminalDegreeLateEnergyLiteralRank
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

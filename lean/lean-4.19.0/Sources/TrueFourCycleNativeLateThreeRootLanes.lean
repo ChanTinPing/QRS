@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLatePairedLanes
+module
+
+public import TrueFourCycleNativeLatePairedLanes
+@[expose] public section
 
 /-! The three-root version also covers a tetrahedral core:
 under the one common raw cutoff, a nonzero product brace

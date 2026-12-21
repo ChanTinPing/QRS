@@ -1,4 +1,7 @@
-import ERBandWindow
+module
+
+public import ERBandWindow
+@[expose] public section
 
 /-! The repair comparison drops one block of requests before
 reattaching the labelled suffix. Its guard is checked separately

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestExactSliceCoreAbsence
-import CriticalQueryTrueResidualForestNativeCoreCatalogLengths
+module
+
+public import CriticalQueryTrueResidualForestExactSliceCoreAbsence
+public import CriticalQueryTrueResidualForestNativeCoreCatalogLengths
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

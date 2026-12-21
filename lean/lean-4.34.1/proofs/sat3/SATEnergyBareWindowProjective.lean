@@ -1,4 +1,7 @@
-import SATEnergyCountedPoisson
+module
+
+public import SATEnergyCountedPoisson
+@[expose] public section
 
 /-!
 # Finite stationary bare Poisson windows have exact coarse laws

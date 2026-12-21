@@ -1,5 +1,8 @@
-import Response.Regular.Marginal
-import Response.Regular.Perturbation
+module
+
+public import Response.Regular.Marginal
+public import Response.Regular.Perturbation
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

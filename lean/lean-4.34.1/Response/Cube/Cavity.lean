@@ -1,6 +1,9 @@
-import Response.Cube.Parameters
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Response.Cube.Parameters
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 
 noncomputable section
 open Set

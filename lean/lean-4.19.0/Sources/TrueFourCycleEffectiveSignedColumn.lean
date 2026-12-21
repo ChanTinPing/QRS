@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedTail
+module
+
+public import TrueFourCycleEffectiveSignedTail
+@[expose] public section
 
 /-! Resolve the last K ordinary steps before applying the signed
 Euclidean evolution to a column. The resulting 1/sqrt(N) column norm

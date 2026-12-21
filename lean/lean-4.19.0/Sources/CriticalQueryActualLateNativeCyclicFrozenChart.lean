@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCoreAcyclic
-import CriticalQueryActualLateNativeHoleUniformInjection
-import CriticalQueryTrueResidualForestActualFrozenUniform
+module
+
+public import CriticalQueryActualLateNativeCoreAcyclic
+public import CriticalQueryActualLateNativeHoleUniformInjection
+public import CriticalQueryTrueResidualForestActualFrozenUniform
+@[expose] public section
 
 /-! The literal positive cyclic-key fibre under uniform ordered physical
 sampling, refined by pins on the cyclic positions and by acyclicity of

@@ -1,5 +1,8 @@
-import TrueFourCycleActualBraceNoConflict
-import TrueFourCycleTwoBornColours
+module
+
+public import TrueFourCycleActualBraceNoConflict
+public import TrueFourCycleTwoBornColours
+@[expose] public section
 
 /-! Identify the exact genuine shared-type cover of a repaired
 retained scaffold. A type incident to two retained resources is

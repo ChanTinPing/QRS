@@ -1,6 +1,9 @@
-import SATEnergyActualChildDecodeProduct
-import SATEnergyTrueMarkedInputProduct
-import SATEnergyActualSoftReflectionLaw
+module
+
+public import SATEnergyActualChildDecodeProduct
+public import SATEnergyTrueMarkedInputProduct
+public import SATEnergyActualSoftReflectionLaw
+@[expose] public section
 
 /-! A genuine inserted opposite-sign clause is read from its same old
 variable branches and two new cavity children. Orient the deleted

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathArmNormalized
-import TrueFourCycleEffectiveSignedResourceProxyPathArmJointContinuity
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathArmNormalized
+public import TrueFourCycleEffectiveSignedResourceProxyPathArmJointContinuity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

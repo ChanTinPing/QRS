@@ -1,4 +1,7 @@
-import SATEnergyBridge
+module
+
+public import SATEnergyBridge
+@[expose] public section
 
 /-!
 # Clause-local timing reduction and the actual finite tie ledger

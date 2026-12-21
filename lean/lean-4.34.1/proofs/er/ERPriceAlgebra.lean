@@ -1,4 +1,7 @@
-import ERPriceProduct
+module
+
+public import ERPriceProduct
+@[expose] public section
 
 /-! Two product identities for independent observations. Neither
 identity needs strict positivity of any observed likelihood. -/

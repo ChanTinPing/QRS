@@ -1,4 +1,7 @@
-import SATReverseActualClauseTilt
+module
+
+public import SATReverseActualClauseTilt
+@[expose] public section
 
 /-! Changing sides in a sibling bill does not reveal a hidden choice:
 pull both likelihoods and the original normalizer through the same

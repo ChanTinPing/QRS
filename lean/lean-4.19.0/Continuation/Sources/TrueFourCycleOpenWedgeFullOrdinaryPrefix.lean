@@ -1,10 +1,13 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFullWidth
-import TrueFourCycleOpenWedgeExteriorCanonicalSum
-import TrueFourCycleNativeLateLongEffectivePrefix
-import TrueFourCycleNativeLateLongExteriorCanonicalCfg
-import TrueFourCycleNativeLateOrdinaryEffectiveCanonical
-import TrueFourCycleNativeLateLongRawScalar
+public import TrueFourCycleOpenWedgeFullWidth
+public import TrueFourCycleOpenWedgeExteriorCanonicalSum
+public import TrueFourCycleNativeLateLongEffectivePrefix
+public import TrueFourCycleNativeLateLongExteriorCanonicalCfg
+public import TrueFourCycleNativeLateOrdinaryEffectiveCanonical
+public import TrueFourCycleNativeLateLongRawScalar
+@[expose] public section
 
 /-! Keep the support of the cone when paying a raw-depth loss.
 Discarding the prefix planting indicator here would cost all

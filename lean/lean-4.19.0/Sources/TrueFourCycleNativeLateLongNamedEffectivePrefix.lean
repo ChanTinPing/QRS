@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongEffectivePrefix
-import TrueFourCycleNativeLateLongNamedCanonicalSum
+module
+
+public import TrueFourCycleNativeLateLongEffectivePrefix
+public import TrueFourCycleNativeLateLongNamedCanonicalSum
+@[expose] public section
 
 /-! The named raw tail is charged once per prescribed face, on
 prefixes where the entire declared cone is actually present. -/

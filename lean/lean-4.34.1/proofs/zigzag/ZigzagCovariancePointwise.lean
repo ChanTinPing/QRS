@@ -1,5 +1,8 @@
-import ZigzagForcedContactWindow
-import ZigzagFairEdgeSquare
+module
+
+public import ZigzagForcedContactWindow
+public import ZigzagFairEdgeSquare
+@[expose] public section
 
 /-! Pointwise cases for comparing the ordered retained covariance with
 the fair edge-intensity square. -/

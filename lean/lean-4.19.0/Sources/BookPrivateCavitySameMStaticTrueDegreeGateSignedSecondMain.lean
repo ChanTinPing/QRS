@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroSecondAlgebra
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedZeroSecondAlgebra
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

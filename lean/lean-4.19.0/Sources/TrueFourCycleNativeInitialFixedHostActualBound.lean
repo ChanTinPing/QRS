@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialRawBraceCover
+module
+
+public import TrueFourCycleNativeInitialRawBraceCover
+@[expose] public section
 
 /-! Sum the actual stopped initial brace over all pivot types
 on one fixed cut graph. Each finite code is eligible for ONE

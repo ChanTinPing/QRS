@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedSampleDrop
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import BookPrivateCavitySameMStaticObservedSampleDrop
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

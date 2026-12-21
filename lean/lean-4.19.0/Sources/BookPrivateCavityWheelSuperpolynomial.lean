@@ -1,4 +1,7 @@
-import BookPrivateCavityWheelAsymptotic
+module
+
+public import BookPrivateCavityWheelAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics

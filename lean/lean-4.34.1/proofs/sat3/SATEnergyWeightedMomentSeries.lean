@@ -1,6 +1,9 @@
-import SATEnergyPolynomialDilation
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATEnergyPolynomialDilation
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-!
 # The independent sibling moment is recovered only after the positive expansion

@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualDebitCommonDepth
-import TrueFourCycleSameMOrdinaryFromJointThin
+module
+
+public import TrueFourCycleLongInjectiveActualDebitCommonDepth
+public import TrueFourCycleSameMOrdinaryFromJointThin
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

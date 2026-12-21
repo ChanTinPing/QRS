@@ -1,5 +1,8 @@
-import OriginalBoundsRate
-import OriginalBoundsScale
+module
+
+public import OriginalBoundsRate
+public import OriginalBoundsScale
+@[expose] public section
 
 /-!
 # Original large-scale bound (25)

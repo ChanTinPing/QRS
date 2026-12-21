@@ -1,5 +1,8 @@
-import TerminalDegreeLongRoleIncidences
-import TerminalDegreeChronologicalRoleCode
+module
+
+public import TerminalDegreeLongRoleIncidences
+public import TerminalDegreeChronologicalRoleCode
+@[expose] public section
 
 /-! The actual chronological recipe for the long old-mark case satisfies
 the literal exposed-edge proper-rooted-quotient count, with no

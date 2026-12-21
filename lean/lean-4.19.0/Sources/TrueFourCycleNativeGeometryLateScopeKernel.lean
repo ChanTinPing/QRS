@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGenuineEffectiveStopLaw
-import TrueFourCycleStoppedProductKernel
+module
+
+public import TrueFourCycleNativeGenuineEffectiveStopLaw
+public import TrueFourCycleStoppedProductKernel
+@[expose] public section
 
 /-! Exact product law of the still-unread full private coordinates
 in a fixed stopped cell. A selected scope excludes complete tapes,

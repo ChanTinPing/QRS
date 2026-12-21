@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualGlobalRank
-import TrueFourCycleEffectiveSignedResourceProxyAcceptL1SameWitness
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualGlobalRank
+public import TrueFourCycleEffectiveSignedResourceProxyAcceptL1SameWitness
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter Matrix MeasureTheory JSP960.CodegreeMomentAssembly

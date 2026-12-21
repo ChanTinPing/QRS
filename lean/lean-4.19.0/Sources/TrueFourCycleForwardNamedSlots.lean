@@ -1,6 +1,9 @@
-import TrueFourCycleForwardTrimFamily
-import BookJointSurvivalWindowMass
-import BookSingleSurvivalOffPathTiming
+module
+
+public import TrueFourCycleForwardTrimFamily
+public import BookJointSurvivalWindowMass
+public import BookSingleSurvivalOffPathTiming
+@[expose] public section
 
 /-! The entire sorted clean forward skeleton pays one real-time ordered
 simplex. Each off-core physical coordinate is the actual complement of

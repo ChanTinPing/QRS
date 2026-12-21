@@ -1,4 +1,7 @@
-import Response.Zigzag.Conditional
+module
+
+public import Response.Zigzag.Conditional
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighCorrection
+module
+
+public import Response.SATSign.FaceHighCorrection
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

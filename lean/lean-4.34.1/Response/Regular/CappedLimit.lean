@@ -1,4 +1,7 @@
-import Response.Regular.CappedCriterion
+module
+
+public import Response.Regular.CappedCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

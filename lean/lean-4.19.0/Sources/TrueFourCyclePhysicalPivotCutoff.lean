@@ -1,4 +1,7 @@
-import TrueFourCycleSignedRealPivot
+module
+
+public import TrueFourCycleSignedRealPivot
+@[expose] public section
 
 /-! Genuine signed roots at a chosen cutoff; the bound on raw paths is separate from the logical capacity. -/
 namespace JSP960.TrueFourCycle

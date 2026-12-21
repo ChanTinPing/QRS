@@ -1,4 +1,7 @@
-import TrueFourCycleGeometricRawTail
+module
+
+public import TrueFourCycleGeometricRawTail
+@[expose] public section
 
 /-! Physical clocks shared by two retained ancestry routes are paid
 once: each distinct kept type is assigned to one witnessing chain.

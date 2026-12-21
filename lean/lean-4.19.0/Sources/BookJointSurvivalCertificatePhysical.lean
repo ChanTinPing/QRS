@@ -1,4 +1,7 @@
-import BookJointSurvivalCertificateMeasurable
+module
+
+public import BookJointSurvivalCertificateMeasurable
+@[expose] public section
 
 /-! The fixed-shape upper bound applies directly to the coordinates of
 the physical clock law. Logical private clocks are only independent

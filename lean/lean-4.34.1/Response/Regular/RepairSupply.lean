@@ -1,5 +1,8 @@
-import Response.Regular.RepairMove
-import Response.Regular.SelfVariance
+module
+
+public import Response.Regular.RepairMove
+public import Response.Regular.SelfVariance
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

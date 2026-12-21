@@ -1,4 +1,7 @@
-import Response.Regular.ResidualMean
+module
+
+public import Response.Regular.ResidualMean
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning Response.ER.Profile
 open scoped Classical

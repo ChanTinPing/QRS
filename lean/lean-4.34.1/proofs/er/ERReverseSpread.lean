@@ -1,5 +1,8 @@
-import ERReverseTrim
-import ERReverseMetric
+module
+
+public import ERReverseTrim
+public import ERReverseMetric
+@[expose] public section
 
 /-! Average the distortion over bare histories. The whole shell of
 depth r has a geometric cost, independently of the tree cutoff. -/

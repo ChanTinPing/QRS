@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixSignedAdjMean
-import BookJointSurvivalGeometry
+module
+
+public import TerminalEdgeMassNativePrefixSignedAdjMean
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.BookJointSurvival

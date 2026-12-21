@@ -1,6 +1,9 @@
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Exact finite fixed-size exploration kernels

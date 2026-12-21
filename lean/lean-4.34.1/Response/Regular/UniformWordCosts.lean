@@ -1,4 +1,7 @@
-import Response.Regular.FiniteWordCosts
+module
+
+public import Response.Regular.FiniteWordCosts
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

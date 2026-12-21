@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeJansonNumeric
-import CriticalQueryTrueResidualForestNativeJansonHole
-import CriticalQueryTrueResidualForestNativeCoreNormalizedAbsence
+module
+
+public import CriticalQueryTrueResidualForestNativeJansonNumeric
+public import CriticalQueryTrueResidualForestNativeJansonHole
+public import CriticalQueryTrueResidualForestNativeCoreNormalizedAbsence
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourInsert
-import Response.ERLower.StarPosterior
+module
+
+public import Response.ERLower.QRSColourInsert
+public import Response.ERLower.StarPosterior
+@[expose] public section
 
 /-! The abstract insertion is applied to the existing physical missing
 colour process. The prior and revealed lists need not coincide. -/

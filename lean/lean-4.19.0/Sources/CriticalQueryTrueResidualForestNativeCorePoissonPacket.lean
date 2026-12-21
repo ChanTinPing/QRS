@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedSliceOccupation
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedSliceOccupation
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Reference FixedSample Poissonization
 open scoped Classical

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedShortCollision
-import BookPrivateCavitySameMStaticPathTail
+module
+
+public import BookPrivateCavitySameMStaticObservedShortCollision
+public import BookPrivateCavitySameMStaticPathTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

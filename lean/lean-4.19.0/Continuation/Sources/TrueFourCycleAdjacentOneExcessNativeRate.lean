@@ -1,6 +1,9 @@
+module
+
 -- Uncompiled: exact same accepted prefix, one additional edge and two-root pair witness.
-import TrueFourCycleAdjacentOneExcessScalar
-import TrueFourCycleSharedPaddedCorridor
+public import TrueFourCycleAdjacentOneExcessScalar
+public import TrueFourCycleSharedPaddedCorridor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

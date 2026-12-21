@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixBaseMeanForce
-import TerminalEdgeMassNativePrefixWeightedPhysicalODE
+module
+
+public import TerminalEdgeMassNativePrefixBaseMeanForce
+public import TerminalEdgeMassNativePrefixWeightedPhysicalODE
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

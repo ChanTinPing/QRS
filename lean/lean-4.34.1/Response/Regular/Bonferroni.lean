@@ -1,4 +1,7 @@
-import Response.Regular.Occupancy
+module
+
+public import Response.Regular.Occupancy
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

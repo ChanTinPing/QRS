@@ -1,6 +1,9 @@
-import SATMidScalar
-import SATMidEnergy
-import SATNullSchurNodeLink
+module
+
+public import SATMidScalar
+public import SATMidEnergy
+public import SATNullSchurNodeLink
+@[expose] public section
 
 /-! Full countwise spectral comparison from the two selected node lists. -/
 

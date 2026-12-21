@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyPortableStripeClose
-import TerminalDegreeLateEnergyPortableGuardClosure
-import TerminalDegreeLateEnergyPortableLimit
+module
+
+public import TerminalDegreeLateEnergyPortableStripeClose
+public import TerminalDegreeLateEnergyPortableGuardClosure
+public import TerminalDegreeLateEnergyPortableLimit
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

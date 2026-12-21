@@ -1,4 +1,7 @@
-import ERLocalPeel
+module
+
+public import ERLocalPeel
+@[expose] public section
 
 /-! A port test needs only the public partition into stars and the
 incoming letters. Even a self loop witnesses arbitrarily many steps

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighMesh
+module
+
+public import Response.SATSign.FaceHighMesh
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

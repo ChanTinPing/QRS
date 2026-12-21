@@ -1,4 +1,7 @@
-import SATPosteriorTriangle
+module
+
+public import SATPosteriorTriangle
+@[expose] public section
 
 /-! Conditional moment envelopes by reweighting with the untriggered posterior. -/
 

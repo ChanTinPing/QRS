@@ -1,4 +1,7 @@
-import Response.Zigzag.Opt
+module
+
+public import Response.Zigzag.Opt
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Zigzag.Tilt

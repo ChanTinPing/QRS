@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedHistory
-import TrueFourCycleActualSourcePosition
+module
+
+public import TrueFourCycleStoppedMixedHistory
+public import TrueFourCycleActualSourcePosition
+@[expose] public section
 
 /-! A birth in the genuinely stopped mixed sweep has the same
 physical first-introduction index and exact source ledger as in

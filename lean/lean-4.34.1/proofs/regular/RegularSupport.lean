@@ -1,4 +1,7 @@
-import RegularPatternLimit
+module
+
+public import RegularPatternLimit
+@[expose] public section
 
 /-! Any collection of pattern selections using at most j vertices has
 size O(n^j), regardless of the number of repeated edges or patterns. -/

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCriticalSignedComplete
-import CriticalQueryActualLateNativeCriticalDeterministicCalibration
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import CriticalQueryActualLateNativeCriticalSignedComplete
+public import CriticalQueryActualLateNativeCriticalDeterministicCalibration
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+@[expose] public section
 
 /-! Deterministic nominal *sample size* from scalar concentration of the
 real terminal edge count. The reference still uses the observed density. -/

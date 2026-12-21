@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOwnerCfg
-import TrueFourCycleOpenWedgeCanonicalConfig
-import TrueFourCycleNativeExteriorNamedSupport
-import TrueFourCycleOpenWedgeFullOrdinaryCanonical
-import TrueFourCycleOpenWedgeFullNamedCanonical
+public import TrueFourCycleOpenWedgeOwnerCfg
+public import TrueFourCycleOpenWedgeCanonicalConfig
+public import TrueFourCycleNativeExteriorNamedSupport
+public import TrueFourCycleOpenWedgeFullOrdinaryCanonical
+public import TrueFourCycleOpenWedgeFullNamedCanonical
+@[expose] public section
 
 /-! Both exterior prices refer to the very same canonical cone
 configuration. The named catalogue merely adds a dummy address

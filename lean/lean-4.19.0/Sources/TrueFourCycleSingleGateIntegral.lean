@@ -1,6 +1,9 @@
-import TrueFourCycleSingleGate
-import BookPrivateCavityTape
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import TrueFourCycleSingleGate
+public import BookPrivateCavityTape
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-! The single-gate identity integrated against the real uniform
 continuation clock, without treating the disabled graph as independent

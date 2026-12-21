@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRootFibre
-import TrueFourCycleIndependentOffShortTrueRootForkAbsoluteTail
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRootFibre
+public import TrueFourCycleIndependentOffShortTrueRootForkAbsoluteTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

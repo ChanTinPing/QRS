@@ -1,5 +1,8 @@
-import Response.SATGraph.Volume
-import Response.SATGraph.ActualStep
+module
+
+public import Response.SATGraph.Volume
+public import Response.SATGraph.ActualStep
+@[expose] public section
 
 /-!
 # Endpoints and increments of the graph entropy account

@@ -1,5 +1,8 @@
-import TrueFourCycleFourTerminalOverflow
-import TrueFourCycleGuardedCappedMixedSeries
+module
+
+public import TrueFourCycleFourTerminalOverflow
+public import TrueFourCycleGuardedCappedMixedSeries
+@[expose] public section
 
 /-! Annealed high defect for four complete terminal queries on a
 fixed separated edge pair, on the same accepted prefix as the

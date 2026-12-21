@@ -1,4 +1,7 @@
-import BookJointSurvivalFiveBranches
+module
+
+public import BookJointSurvivalFiveBranches
+@[expose] public section
 
 /-! Actual finite two-book upper, on one physically selected prefix.
 Every annealed term uses the true prefix law, and the positive code

@@ -1,4 +1,7 @@
-import SATReversePanelLift
+module
+
+public import SATReversePanelLift
+@[expose] public section
 
 noncomputable section
 open scoped Classical

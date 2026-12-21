@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedHostRegime
-import BookPrivateCavitySameMStaticForestCutNumerics
+module
+
+public import BookPrivateCavitySameMStaticObservedHostRegime
+public import BookPrivateCavitySameMStaticForestCutNumerics
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir Filter

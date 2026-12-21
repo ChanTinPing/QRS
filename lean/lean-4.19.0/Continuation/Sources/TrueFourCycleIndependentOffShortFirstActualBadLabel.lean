@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortCompatiblePortPositiveMass
-import TrueFourCycleIndependentOffShortCleanRelaxedOriginalInverse
+module
+
+public import TrueFourCycleIndependentOffShortCompatiblePortPositiveMass
+public import TrueFourCycleIndependentOffShortCleanRelaxedOriginalInverse
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

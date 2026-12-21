@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalInvocation
+module
+
+public import BookJointSurvivalPhysicalInvocation
+@[expose] public section
 
 /-! One chronology preserving both early candidate-clock reads and actual
 child invocations. Reads never change enrolled labels. -/

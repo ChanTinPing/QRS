@@ -1,4 +1,7 @@
-import Response.ER.Affinity
+module
+
+public import Response.ER.Affinity
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

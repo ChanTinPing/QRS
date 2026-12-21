@@ -1,4 +1,7 @@
-import BookJointSurvivalRawSupportBound
+module
+
+public import BookJointSurvivalRawSupportBound
+@[expose] public section
 
 /-! Eliminate the witness-size parameter after annealing continuous
 suffixes. The factorial simplex remains in the sum, including for the

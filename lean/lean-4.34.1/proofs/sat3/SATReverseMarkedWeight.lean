@@ -1,5 +1,8 @@
-import SATReverseMarkedTravel
-import SATEnergyActualRelayWeight
+module
+
+public import SATReverseMarkedTravel
+public import SATEnergyActualRelayWeight
+@[expose] public section
 
 /-! One genuine appended clause pays exactly its original denominator.
 No clock eligibility and no conditional independent children are used. -/

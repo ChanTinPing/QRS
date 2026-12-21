@@ -1,4 +1,7 @@
-import ZigzagResidueExponent
+module
+
+public import ZigzagResidueExponent
+@[expose] public section
 
 /-! The same one-edge budget pays for the exponential correction on
 each residue and the subtraction on the common support. -/

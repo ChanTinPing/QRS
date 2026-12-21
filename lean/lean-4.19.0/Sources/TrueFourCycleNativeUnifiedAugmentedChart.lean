@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOldPinsPreplanted
-import TrueFourCycleNativeAugmentedChronology
-import TrueFourCycleNativePairedFirstExtraChart
+module
+
+public import TrueFourCycleNativeOldPinsPreplanted
+public import TrueFourCycleNativeAugmentedChronology
+public import TrueFourCycleNativePairedFirstExtraChart
+@[expose] public section
 
 /-! One bounded first-extra chart keeps the already paid old cut
 marks and both active effective ancestry blocks. The extra marks

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedNeutralScalarCharges
-import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+module
+
+public import TrueFourCycleEffectiveMixedNeutralScalarCharges
+public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

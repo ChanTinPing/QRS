@@ -1,5 +1,8 @@
-import TerminalDegreeLongActualExtraCount
-import TerminalDegreeShortSeedWordCount
+module
+
+public import TerminalDegreeLongActualExtraCount
+public import TerminalDegreeShortSeedWordCount
+@[expose] public section
 
 /-! After an early fork word has been fixed, count actual late face
 words by their rooted chart. The code retains order; no clock conditioning

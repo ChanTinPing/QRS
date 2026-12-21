@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveActualOrdinaryMembership
+module
+
+public import TrueFourCycleLongInjectiveActualOrdinaryMembership
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter JSP960.BookSingleSurvival.RankPermutation JSP960.TrueFourCycle JSP960.BookPrivateCavity

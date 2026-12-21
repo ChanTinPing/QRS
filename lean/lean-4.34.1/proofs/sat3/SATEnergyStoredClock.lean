@@ -1,5 +1,8 @@
-import SATEnergyClockViewEmbedding
-import SATEnergyFiniteClauseInventory
+module
+
+public import SATEnergyClockViewEmbedding
+public import SATEnergyFiniteClauseInventory
+@[expose] public section
 
 /-!
 # Stored clauses give a faithful finite typed clock input

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestRelativeJanson
+module
+
+public import CriticalQueryTrueResidualForestRelativeJanson
+@[expose] public section
 
 /-! Relative avoidance by adding only the constraints that can couple
 visible and hidden coordinates, retaining exact base avoidance mass. -/

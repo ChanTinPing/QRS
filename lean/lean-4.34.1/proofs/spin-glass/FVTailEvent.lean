@@ -1,4 +1,7 @@
-import FVTailMax
+module
+
+public import FVTailMax
+@[expose] public section
 
 /-!
 # Maximal bound under the restored Gibbs law

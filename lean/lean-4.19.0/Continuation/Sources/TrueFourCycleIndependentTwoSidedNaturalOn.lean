@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: identify the actual ON independent sector before comparison.
-import TrueFourCycleIndependentTwoSidedEdgeMatrix
-import TrueFourCycleRawProxyTerminalRank
-import TrueFourCycleNaturalMeanDecomposition
+public import TrueFourCycleIndependentTwoSidedEdgeMatrix
+public import TrueFourCycleRawProxyTerminalRank
+public import TrueFourCycleNaturalMeanDecomposition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

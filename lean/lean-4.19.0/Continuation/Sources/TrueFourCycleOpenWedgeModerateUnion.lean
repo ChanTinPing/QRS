@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeModerateNative
-import TrueFourCycleCanonicalSeedSixModerateUnion
+public import TrueFourCycleOpenWedgeModerateNative
+public import TrueFourCycleCanonicalSeedSixModerateUnion
+@[expose] public section
 
 /-! Summed moderate diagnostics on the genuine original triangle pool.
 The interval j∈[2,40] is simultaneous and its finite union loses only

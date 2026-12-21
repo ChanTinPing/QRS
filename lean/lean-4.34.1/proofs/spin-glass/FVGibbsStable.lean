@@ -1,4 +1,7 @@
-import FVGibbsRisk
+module
+
+public import FVGibbsRisk
+@[expose] public section
 
 /-!
 # Local separation along good volumes

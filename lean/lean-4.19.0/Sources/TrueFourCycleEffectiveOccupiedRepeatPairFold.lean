@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOccupiedClosedRepeatBound
+module
+
+public import TrueFourCycleEffectiveOccupiedClosedRepeatBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

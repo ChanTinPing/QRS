@@ -1,5 +1,8 @@
-import SATReverseActualCommonZero
-import SATReverseStarLoop
+module
+
+public import SATReverseActualCommonZero
+public import SATReverseStarLoop
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

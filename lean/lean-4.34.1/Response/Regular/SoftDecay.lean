@@ -1,5 +1,8 @@
-import Response.Regular.SoftActivity
-import Response.Regular.DiscountRate
+module
+
+public import Response.Regular.SoftActivity
+public import Response.Regular.DiscountRate
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

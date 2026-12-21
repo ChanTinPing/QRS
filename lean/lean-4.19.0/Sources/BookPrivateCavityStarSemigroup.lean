@@ -1,5 +1,8 @@
-import BookJointSurvivalCavityODE
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import BookJointSurvivalCavityODE
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set NormedSpace

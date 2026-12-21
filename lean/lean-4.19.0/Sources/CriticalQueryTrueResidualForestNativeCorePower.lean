@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreExactQuota
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreExactQuota
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyActualCountableMicrobatch
+module
+
+public import SATEnergyActualCountableMicrobatch
+@[expose] public section
 
 /-!
 # The physical upward cut is closed under current-clock dependencies

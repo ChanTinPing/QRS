@@ -1,5 +1,8 @@
-import Response.Regular.RawHellinger
-import Response.Regular.ShortMark
+module
+
+public import Response.Regular.RawHellinger
+public import Response.Regular.ShortMark
+@[expose] public section
 
 open Real
 noncomputable section

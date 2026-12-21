@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreRankChamber
-import TrueFourCycleRestorePacketCoverage
+module
+
+public import TrueFourCycleRestoreRankChamber
+public import TrueFourCycleRestorePacketCoverage
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set Filter JSP960.BookPrivateCavity

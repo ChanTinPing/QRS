@@ -1,5 +1,8 @@
-import SATEnergyCountableFee
-import SATReversePositiveWordDensity
+module
+
+public import SATEnergyCountableFee
+public import SATReversePositiveWordDensity
+@[expose] public section
 
 /-! Density of one hidden word on all sockets other than the entrance. -/
 noncomputable section

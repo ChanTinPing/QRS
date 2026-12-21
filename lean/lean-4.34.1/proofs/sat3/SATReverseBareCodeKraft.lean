@@ -1,6 +1,9 @@
-import SATReverseEntropyReference
-import SATEnergyBareShapeRead
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import SATReverseEntropyReference
+public import SATEnergyBareShapeRead
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! Exact reference length on ordered bare Poisson shapes: unary
 arm counts followed by the original recursively ordered child

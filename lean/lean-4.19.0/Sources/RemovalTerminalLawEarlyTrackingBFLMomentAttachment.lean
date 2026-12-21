@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open scoped BigOperators

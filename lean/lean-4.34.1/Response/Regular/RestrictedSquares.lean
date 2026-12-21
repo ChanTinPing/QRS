@@ -1,4 +1,7 @@
-import Response.Regular.Hellinger
+module
+
+public import Response.Regular.Hellinger
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import ZigzagTransCatalogue
+module
+
+public import ZigzagTransCatalogue
+@[expose] public section
 
 /-! Embed the two endpoints of every selected mark into its
 prescribed ordered pair of slots. Distinct marks occupy distinct

@@ -1,5 +1,8 @@
-import SATReversePriceInsertion
-import SATReverseBareClauseCost
+module
+
+public import SATReversePriceInsertion
+public import SATReverseBareClauseCost
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

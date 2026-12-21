@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalCountLift
+module
+
+public import CriticalQueryPhysicalCountLift
+@[expose] public section
 
 /-! Positive domination of sparse causal stencils. The multiplier is a
 product of the actually selected reveal costs; arbitrary unused fine

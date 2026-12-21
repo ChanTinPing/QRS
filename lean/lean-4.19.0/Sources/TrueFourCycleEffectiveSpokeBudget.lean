@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveEligibility
-import Mathlib.Analysis.SpecialFunctions.Integrals
+module
+
+public import TrueFourCycleEffectiveEligibility
+public import Mathlib.Analysis.SpecialFunctions.Integrals
+@[expose] public section
 
 /-! Scalar budgets for shared outside spokes in a finite effective
 tetrahedron. A shared lifetime at thresholds s,t pays Q(max s t),

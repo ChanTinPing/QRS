@@ -1,4 +1,7 @@
-import Response.SATSign.FaceScoreGrid
+module
+
+public import Response.SATSign.FaceScoreGrid
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

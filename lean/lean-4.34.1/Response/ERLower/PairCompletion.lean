@@ -1,5 +1,8 @@
-import Response.ERLower.PairDecode
-import Response.SATGraph.Uniform
+module
+
+public import Response.ERLower.PairDecode
+public import Response.SATGraph.Uniform
+@[expose] public section
 
 /-! Complete an observed unordered single-pool partial pairing. No
 arbitrary orientation of its old pairs is assigned positive mass. -/

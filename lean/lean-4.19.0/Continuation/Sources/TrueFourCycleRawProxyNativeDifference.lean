@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: literal Eq. (15) with the constructed proxy history state.
-import TrueFourCycleRawProxyNativeReferenceHistory
+public import TrueFourCycleRawProxyNativeReferenceHistory
+@[expose] public section
 
 /-! No abstract mixed recurrence is assumed for the raw process.
 Its disable-one identity supplies the true history, while the

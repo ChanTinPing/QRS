@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirMaskGroups
+module
+
+public import BookPrivateCavitySameMReservoirMaskGroups
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators
 open Classical

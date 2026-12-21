@@ -1,5 +1,8 @@
-import BookJointSurvivalBirths
-import BookJointSurvivalFootprints
+module
+
+public import BookJointSurvivalBirths
+public import BookJointSurvivalFootprints
+@[expose] public section
 
 /-!
 Reconstruct the ordinary/extra split from a chronological list of

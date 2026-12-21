@@ -1,5 +1,8 @@
-import Response.SAT.Trial
-import Response.SAT.Test
+module
+
+public import Response.SAT.Trial
+public import Response.SAT.Test
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Barrier
 open Trial

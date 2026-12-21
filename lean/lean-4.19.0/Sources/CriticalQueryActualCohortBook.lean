@@ -1,5 +1,8 @@
-import CriticalQueryFIFOPrefixPropagation
-import CriticalQueryTrueFIFOTranscript
+module
+
+public import CriticalQueryFIFOPrefixPropagation
+public import CriticalQueryTrueFIFOTranscript
+@[expose] public section
 
 /-!
 # A real FIFO state's two cohorts have their ordered batch ancestry

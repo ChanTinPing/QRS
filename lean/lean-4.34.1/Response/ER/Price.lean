@@ -1,4 +1,7 @@
-import Response.ER.Forget
+module
+
+public import Response.ER.Forget
+@[expose] public section
 open Real Finset Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

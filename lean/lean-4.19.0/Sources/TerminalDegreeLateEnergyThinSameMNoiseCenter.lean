@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyThinSameMRankC4
-import TrueFourCycleNativeTerminalCanonicalNoise
-import BookPrivateCavitySameMStaticPositiveRootTemplateTransfer
+module
+
+public import TerminalDegreeLateEnergyThinSameMRankC4
+public import TrueFourCycleNativeTerminalCanonicalNoise
+public import BookPrivateCavitySameMStaticPositiveRootTemplateTransfer
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter JSP960.CodegreeMomentAssembly Finset JSP960.BookSingleSurvival.PrefixMixture JSP960.TrueFourCycle

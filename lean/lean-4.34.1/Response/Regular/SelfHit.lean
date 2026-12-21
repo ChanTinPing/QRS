@@ -1,4 +1,7 @@
-import Response.Regular.SelfSquares
+module
+
+public import Response.Regular.SelfSquares
+@[expose] public section
 
 open Finset
 open scoped Classical

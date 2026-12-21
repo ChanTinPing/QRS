@@ -1,6 +1,9 @@
-import SATEnergyNominalActualEvent
-import SATEnergyNominalMateSide
-import SATEnergyActualVarToClauseMark
+module
+
+public import SATEnergyNominalActualEvent
+public import SATEnergyNominalMateSide
+public import SATEnergyActualVarToClauseMark
+@[expose] public section
 
 /-! The finite nominal root query with actual conditional marks, both directions.
 Only a live physical queue pays. Idle padding is exact and stays silent. -/

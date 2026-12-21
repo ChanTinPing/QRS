@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshSeamlessDecode
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPathTrace
+module
+
+public import TrueFourCycleIndependentOffFreshSeamlessDecode
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPathTrace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

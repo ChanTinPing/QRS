@@ -1,6 +1,9 @@
-import ZigzagRepairNextSiteMix
-import ZigzagRepairNextSiteMasks
-import ZigzagRepairNextLambdaAverage
+module
+
+public import ZigzagRepairNextSiteMix
+public import ZigzagRepairNextSiteMasks
+public import ZigzagRepairNextLambdaAverage
+@[expose] public section
 
 /-! The mixture over the chosen matchings and their retained
 permutations is a probability distribution on conditional entries. -/

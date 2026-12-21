@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighTilt
+module
+
+public import Response.SATSign.FaceHighTilt
+@[expose] public section
 
 namespace Response.SATSign
 open Filter Finset Topology

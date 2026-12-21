@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideAdjacentPair
-import Response.Regular.DotOutsideCondition
-import Mathlib.Data.List.Count
+module
+
+public import Response.Regular.DotOutsideAdjacentPair
+public import Response.Regular.DotOutsideCondition
+public import Mathlib.Data.List.Count
+@[expose] public section
 
 /-! Connect the physical finite interpolation's all-edge endpoint with the
 probability of a proper colouring of the actual conjugated socket pairing. -/

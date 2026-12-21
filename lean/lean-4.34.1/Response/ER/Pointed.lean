@@ -1,4 +1,7 @@
-import Response.ER.Observe
+module
+
+public import Response.ER.Observe
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Info

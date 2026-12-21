@@ -1,4 +1,7 @@
-import SATEnergyMacroSocketQueue
+module
+
+public import SATEnergyMacroSocketQueue
+@[expose] public section
 
 /-!
 # Every next address is recovered from a side, a whole word and one local position

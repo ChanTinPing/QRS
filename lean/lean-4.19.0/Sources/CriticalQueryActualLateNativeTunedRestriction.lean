@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleUniformInjection
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import CriticalQueryActualLateNativeHoleUniformInjection
+public import Mathlib.Logic.Equiv.Fintype
+@[expose] public section
 
 /-! The exact true-host part of padding a smaller query to a tuned
 critical size. Restriction of a uniform injection is uniform, for

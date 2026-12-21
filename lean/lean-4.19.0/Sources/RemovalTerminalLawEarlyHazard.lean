@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarly
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import RemovalTerminalLawEarly
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-! The actual thin-prefix protected hazard and its target wedge multiplicity. -/
 namespace JSP960.RemovalTerminalLaw

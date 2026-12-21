@@ -1,5 +1,8 @@
-import Response.SAT.GBox
-import Response.SATModel.Boundary
+module
+
+public import Response.SAT.GBox
+public import Response.SATModel.Boundary
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

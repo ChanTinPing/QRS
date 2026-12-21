@@ -1,4 +1,7 @@
-import ZigzagCrossUpper
+module
+
+public import ZigzagCrossUpper
+@[expose] public section
 
 /-! Uniformly vanishing finite-size remainder for the two-residue bound.
 The ambient vertex set and placement can vary independently of x. -/

@@ -1,5 +1,8 @@
-import Response.Cube.Powers
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.Cube.Powers
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 noncomputable section
 open Filter

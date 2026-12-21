@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCanonicalDirected
-import CriticalQueryActualLateNativeReferenceClosedCore
+module
+
+public import CriticalQueryTrueResidualForestActualCanonicalDirected
+public import CriticalQueryActualLateNativeReferenceClosedCore
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Reference
 open scoped Classical

@@ -1,4 +1,7 @@
-import BookJointSurvivalExtraMarkedGeometry
+module
+
+public import BookJointSurvivalExtraMarkedGeometry
+@[expose] public section
 
 /-! Enlarging the marked ancestry changes neither the real chronological
 prefix nor the deterministic raw-depth cutoff. The extracted earlier

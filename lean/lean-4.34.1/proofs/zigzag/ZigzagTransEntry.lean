@@ -1,4 +1,7 @@
-import ZigzagTransPair
+module
+
+public import ZigzagTransPair
+@[expose] public section
 
 /-! The conditional statistic uses the actual normalized law of the
 forced partition, followed by the witness screen and a pointwise cutoff.

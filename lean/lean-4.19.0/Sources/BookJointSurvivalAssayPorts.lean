@@ -1,4 +1,7 @@
-import BookJointSurvivalNativeForward
+module
+
+public import BookJointSurvivalNativeForward
+@[expose] public section
 
 /-! Outside branch ports of two eligible assays are disjoint. In the
 only apparent cross-case, a native outside sibling is a child of the

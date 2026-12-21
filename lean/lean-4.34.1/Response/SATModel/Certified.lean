@@ -1,6 +1,9 @@
-import Response.SATModel.CertifiedTable
-import Response.SATModel.Quotation
-import Response.SATModel.UniformArm
+module
+
+public import Response.SATModel.CertifiedTable
+public import Response.SATModel.Quotation
+public import Response.SATModel.UniformArm
+@[expose] public section
 
 /-!
 # Fully certified real-axis selection for the ordinary random 3-SAT model

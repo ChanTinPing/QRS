@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFeedback
-import RemovalTerminalLawEarlyTrackingBFLOuterBias
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFeedback
+public import RemovalTerminalLawEarlyTrackingBFLOuterBias
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

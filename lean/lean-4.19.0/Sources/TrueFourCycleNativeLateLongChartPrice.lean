@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongChronologies
-import TrueFourCycleNativeLateLongPlanCodec
-import TrueFourCycleNativeLateTetraExteriorPrice
+module
+
+public import TrueFourCycleNativeLateLongChronologies
+public import TrueFourCycleNativeLateLongPlanCodec
+public import TrueFourCycleNativeLateTetraExteriorPrice
+@[expose] public section
 
 /-! The same uniform price works even as an individual stopped
 tape chooses its paid marks, and hence its dimension. The

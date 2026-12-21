@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticObservedBridgeScale
-import BookPrivateCavitySameMStaticObservedColorFamily
+
+public import BookPrivateCavitySameMStaticObservedBridgeScale
+public import BookPrivateCavitySameMStaticObservedColorFamily
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Topology
 open Filter

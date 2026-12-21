@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeUpperTransfer
-import TerminalDegreeActualCaps
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeUpperTransfer
+public import TerminalDegreeActualCaps
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

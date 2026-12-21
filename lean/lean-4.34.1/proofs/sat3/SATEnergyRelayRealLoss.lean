@@ -1,4 +1,7 @@
-import SATEnergyFullRelayResponse
+module
+
+public import SATEnergyFullRelayResponse
+@[expose] public section
 
 /-!
 # The physical off-path loss pays its column-zero deficit

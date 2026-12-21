@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedFibre
+module
+
+public import BookPrivateCavitySameMStaticObservedFibre
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

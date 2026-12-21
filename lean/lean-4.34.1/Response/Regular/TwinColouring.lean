@@ -1,4 +1,7 @@
-import Response.Regular.TwinErrors
+module
+
+public import Response.Regular.TwinErrors
+@[expose] public section
 
 open Finset Real Filter Topology Equiv
 open Response.Regular.Residual Response.ER.Warning

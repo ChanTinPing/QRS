@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionClock
+module
+
+public import CriticalQueryReferenceActionClock
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

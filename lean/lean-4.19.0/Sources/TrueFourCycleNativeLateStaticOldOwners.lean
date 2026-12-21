@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOldDisjointStems
-import TrueFourCycleNativeLateDecodedRosterDensity
-import TrueFourCycleNativeLateOldIntrinsicTags
+module
+
+public import TrueFourCycleNativeLateOldDisjointStems
+public import TrueFourCycleNativeLateDecodedRosterDensity
+public import TrueFourCycleNativeLateOldIntrinsicTags
+@[expose] public section
 
 /-! Literal extraction of the actual old paying roster. The one
 phase per marked endpoint word suffices for *all* assigned gates;

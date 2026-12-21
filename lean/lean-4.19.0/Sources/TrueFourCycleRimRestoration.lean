@@ -1,4 +1,7 @@
-import TrueFourCycleSingleGateJoint
+module
+
+public import TrueFourCycleSingleGateJoint
+@[expose] public section
 
 /-! Restoring finitely many selected triangles while requiring survival
 of physical rim edges.  Only the newly enabled types are tested: the

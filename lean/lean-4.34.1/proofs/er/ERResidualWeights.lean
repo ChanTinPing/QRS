@@ -1,4 +1,7 @@
-import ERResidualPalm
+module
+
+public import ERResidualPalm
+@[expose] public section
 
 /-! Convert the return read to a sum with the random public group
 frequencies on the very same hidden realization as the price. -/

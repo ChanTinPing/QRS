@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Poisson Hellinger costs for sparse marks

@@ -1,5 +1,8 @@
-import TrueFourCycleNativePreplantedAttachment
-import TrueFourCycleNativeConeNamedRoster
+module
+
+public import TrueFourCycleNativePreplantedAttachment
+public import TrueFourCycleNativeConeNamedRoster
+@[expose] public section
 
 /-! Actual eager read coverage of an open-core prefix. A gate is
 traversed only after an invocation on the prefix; an eager candidate

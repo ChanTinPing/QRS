@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsCausalAnchorTriples
+module
+
+public import CriticalQueryTrueResidualSimplePathsCausalAnchorTriples
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits SeedAndAncestors ScaffoldClosure PriorCompetition PathLayout RareCover

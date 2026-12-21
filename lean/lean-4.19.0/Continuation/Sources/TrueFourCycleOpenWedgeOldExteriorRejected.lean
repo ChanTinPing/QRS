@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldExteriorAdmission
-import TrueFourCycleNativeLateLongChartAdmission
-import TrueFourCycleNativeLateLongExteriorCovered
-import TrueFourCycleNativeInitialActualBraceLegs
+public import TrueFourCycleOpenWedgeOldExteriorAdmission
+public import TrueFourCycleNativeLateLongChartAdmission
+public import TrueFourCycleNativeLateLongExteriorCovered
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! The literal rejected long-cone exterior score has one
 actually admitted chart. The third root stays a passive closure

@@ -1,4 +1,7 @@
-import Response.Zigzag.Joint
+module
+
+public import Response.Zigzag.Joint
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

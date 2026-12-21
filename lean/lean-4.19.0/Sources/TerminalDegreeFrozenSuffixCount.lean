@@ -1,5 +1,8 @@
-import TerminalDegreeFrozenMarkerAttachment
-import TerminalDegreeActualSuffixChart
+module
+
+public import TerminalDegreeFrozenMarkerAttachment
+public import TerminalDegreeActualSuffixChart
+@[expose] public section
 
 /-! Sharp count for one old label at the tip of a **literal** anchored
 suffix, with no independently assigned clock or boundary. -/

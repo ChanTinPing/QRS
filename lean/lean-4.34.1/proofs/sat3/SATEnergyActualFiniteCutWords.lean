@@ -1,6 +1,9 @@
-import SATEnergyActualSharedWordPalm
-import SATEnergyBoundedWordInventory
-import SATEnergyFiniteClauseInventory
+module
+
+public import SATEnergyActualSharedWordPalm
+public import SATEnergyBoundedWordInventory
+public import SATEnergyFiniteClauseInventory
+@[expose] public section
 
 /-! Instantiate the fixed finite alphabet and word-size factory comparison
 from actual two-sided rooted laws. Any measurable symbol collapse is

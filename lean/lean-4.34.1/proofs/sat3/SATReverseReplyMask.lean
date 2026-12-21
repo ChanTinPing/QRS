@@ -1,4 +1,7 @@
-import SATReverseFixedReadout
+module
+
+public import SATReverseFixedReadout
+@[expose] public section
 
 /-! The reference law agrees for starting labels differing in the old
 reverse truncation, with the original two Boolean warnings still fixed. -/

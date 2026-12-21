@@ -1,5 +1,8 @@
-import SATEnergyActualMarkedReservoir
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import SATEnergyActualMarkedReservoir
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+@[expose] public section
 
 /-!
 # A fixed rooted matching queue spends vanishing original mass

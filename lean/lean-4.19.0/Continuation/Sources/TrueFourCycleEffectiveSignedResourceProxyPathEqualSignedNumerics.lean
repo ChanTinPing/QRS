@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPrefixSpokeTop
+module
+
+public import TrueFourCycleEffectiveSignedPrefixSpokeTop
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset

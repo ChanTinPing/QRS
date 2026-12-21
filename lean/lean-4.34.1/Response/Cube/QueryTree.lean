@@ -1,4 +1,7 @@
-import Response.Cube.Trials
+module
+
+public import Response.Cube.Trials
+@[expose] public section
 
 noncomputable section
 namespace Response.Cube

@@ -1,4 +1,7 @@
-import SATEnergyActualSquaredKernel
+module
+
+public import SATEnergyActualSquaredKernel
+@[expose] public section
 
 /-! Connect the measured true derivative to the standalone exact .996
 certificate. The final inequality is on the `h(x)=1/(1-x)` response

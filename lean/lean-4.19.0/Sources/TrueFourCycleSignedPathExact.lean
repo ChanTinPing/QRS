@@ -1,4 +1,7 @@
-import TrueFourCycleDensityRecenter
+module
+
+public import TrueFourCycleDensityRecenter
+@[expose] public section
 
 /-! The recentering path term is signed: the backtracks must be
 subtracted before controlling it. These identities work for the

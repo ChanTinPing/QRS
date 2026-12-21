@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMarkerRates
+module
+
+public import CriticalQueryActualLateNativeMarkerRates
+@[expose] public section
 
 /-! Actual exact-endpoint marker bill in a single algebraic scale.
 The unresolved sharp degree input appears only as total population

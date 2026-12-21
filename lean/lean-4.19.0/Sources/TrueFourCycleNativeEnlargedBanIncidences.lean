@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRetainedOldParent
+module
+
+public import TrueFourCycleNativeRetainedOldParent
+@[expose] public section
 
 /-! Banning the whole enlarged retained old support costs only a
 bounded number of incidences per row, even when the retained arms

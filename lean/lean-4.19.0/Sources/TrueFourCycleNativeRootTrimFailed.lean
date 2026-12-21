@@ -1,5 +1,8 @@
-import BookJointSurvivalBanPrune
-import TrueFourCycleBackwardChildDisagreement
+module
+
+public import BookJointSurvivalBanPrune
+public import TrueFourCycleBackwardChildDisagreement
+@[expose] public section
 
 /-! A genuine successful core caller may invoke and reject a declared
 core offer. Removing that root candidate is legitimate if each

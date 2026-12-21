@@ -1,4 +1,7 @@
-import Response.ER.Atomic
+module
+
+public import Response.ER.Atomic
+@[expose] public section
 open MeasureTheory Real Set Filter
 open scoped Topology
 noncomputable section

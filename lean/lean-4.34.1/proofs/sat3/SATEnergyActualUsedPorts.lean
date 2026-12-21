@@ -1,4 +1,7 @@
-import SATEnergyFormulaPhysicalPorts
+module
+
+public import SATEnergyFormulaPhysicalPorts
+@[expose] public section
 
 /-! A found left literal in the actual matched graph is genuinely a used slot
 of the original open formula. This is the other direction of the interface

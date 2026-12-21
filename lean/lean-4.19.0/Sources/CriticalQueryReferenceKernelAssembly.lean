@@ -1,4 +1,7 @@
-import CriticalQueryResidualConditioning
+module
+
+public import CriticalQueryResidualConditioning
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

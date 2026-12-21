@@ -1,4 +1,7 @@
-import SATEnergyMeasuredClockTie
+module
+
+public import SATEnergyMeasuredClockTie
+@[expose] public section
 
 /-!
 # North's finite and infinite clock tie budget under the true clause law

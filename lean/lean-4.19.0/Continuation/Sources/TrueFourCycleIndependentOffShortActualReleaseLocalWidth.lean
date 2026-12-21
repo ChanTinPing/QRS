@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
-import TrueFourCycleIndependentOffShortActualTransportLocalL1
+module
+
+public import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
+public import TrueFourCycleIndependentOffShortActualTransportLocalL1
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

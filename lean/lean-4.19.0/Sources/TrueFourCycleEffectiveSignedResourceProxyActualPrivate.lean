@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPrivateBand
-import TrueFourCycleEffectiveSignedResourceNativeWeight
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPrivateBand
+public import TrueFourCycleEffectiveSignedResourceNativeWeight
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

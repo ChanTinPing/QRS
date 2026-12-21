@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrivateEffectiveContinuation
+module
+
+public import TrueFourCycleNativePrivateEffectiveContinuation
+@[expose] public section
 
 /-! Add a host-resource label without adding any actual candidate.
 The original call, catalogue, child focus and scanner bit are preserved.

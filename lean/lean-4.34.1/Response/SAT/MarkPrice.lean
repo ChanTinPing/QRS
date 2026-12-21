@@ -1,4 +1,7 @@
-import Response.SAT.MixedGreen
+module
+
+public import Response.SAT.MixedGreen
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.SAT.Green

@@ -1,5 +1,8 @@
-import Response.Regular.EndpointSets
-import Response.Regular.ScarceAvoidance
+module
+
+public import Response.Regular.EndpointSets
+public import Response.Regular.ScarceAvoidance
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalOneRoundVariance
-import CriticalQuerySupercriticalMaskedStarMass
+module
+
+public import CriticalQuerySupercriticalOneRoundVariance
+public import CriticalQuerySupercriticalMaskedStarMass
+@[expose] public section
 
 /-! Finite vertex/edge marginal means after one parallel degree filter.
 For an edge forced present, the two remaining stars are disjoint. -/

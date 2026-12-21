@@ -1,4 +1,7 @@
-import Response.Regular.SelfPartition
+module
+
+public import Response.Regular.SelfPartition
+@[expose] public section
 
 open Finset
 open scoped Classical

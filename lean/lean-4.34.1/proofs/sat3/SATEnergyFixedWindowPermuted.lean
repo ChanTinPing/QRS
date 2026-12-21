@@ -1,4 +1,7 @@
-import SATEnergyClauseClockView
+module
+
+public import SATEnergyClauseClockView
+@[expose] public section
 
 /-! Rooting a non-root clause at a fresh port can give an arbitrary
 entrance index. We extend clock views by an independent permutation of

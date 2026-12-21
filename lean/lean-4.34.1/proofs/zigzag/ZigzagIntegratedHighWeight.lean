@@ -1,6 +1,9 @@
-import ZigzagHighMarkedTerm
-import ZigzagHighPairRatio
-import Mathlib.Logic.Equiv.Prod
+module
+
+public import ZigzagHighMarkedTerm
+public import ZigzagHighPairRatio
+public import Mathlib.Logic.Equiv.Prod
+@[expose] public section
 
 /-! The two-mark graph average is the product moment of the actual
 individually integrated proper weights. -/

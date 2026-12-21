@@ -1,6 +1,9 @@
-import Response.Regular.MeshNorm
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Response.Regular.MeshNorm
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+@[expose] public section
 
 open Real Finset Matrix MeasureTheory
 open scoped Matrix MatrixOrder

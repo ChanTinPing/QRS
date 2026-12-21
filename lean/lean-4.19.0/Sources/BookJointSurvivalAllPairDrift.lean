@@ -1,5 +1,8 @@
-import BookJointSurvivalCanonicalWheelGate
-import RemovalTerminalLawEarlyTrackingNormalizedUniform
+module
+
+public import BookJointSurvivalCanonicalWheelGate
+public import RemovalTerminalLawEarlyTrackingNormalizedUniform
+@[expose] public section
 
 /-! Non-live pair drift needs no new extension hierarchy once the live
 rows are known. Both arms are live and the exact shared deletion

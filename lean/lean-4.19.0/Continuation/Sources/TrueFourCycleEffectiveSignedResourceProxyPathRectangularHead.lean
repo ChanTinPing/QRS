@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathKernelLengthHead
-import TrueFourCycleEffectiveSignedPrefixTwoArmOrdered
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathKernelLengthHead
+public import TrueFourCycleEffectiveSignedPrefixTwoArmOrdered
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

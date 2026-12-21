@@ -1,5 +1,8 @@
-import SATDotRayCompared
-import SATDotRayColumn
+module
+
+public import SATDotRayCompared
+public import SATDotRayColumn
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

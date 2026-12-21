@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffExactAcceptedLogGrid
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import TrueFourCycleIndependentOffExactAcceptedLogGrid
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

@@ -1,7 +1,10 @@
-import BookPrivateCavityBFLForwardSideMomentImages
-import RemovalTerminalLawEarlyTrackingBFLMomentRoster
-import RemovalTerminalLawEarlyTrackingBFLMomentIterate
-import BookPrivateCavityBFLForwardSidePartition
+module
+
+public import BookPrivateCavityBFLForwardSideMomentImages
+public import RemovalTerminalLawEarlyTrackingBFLMomentRoster
+public import RemovalTerminalLawEarlyTrackingBFLMomentIterate
+public import BookPrivateCavityBFLForwardSidePartition
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOwnedSupportLedger
-import TrueFourCycleNativeConeOwnerOrientation
-import TrueFourCycleCoreSignedPartition
+module
+
+public import TrueFourCycleNativeOwnedSupportLedger
+public import TrueFourCycleNativeConeOwnerOrientation
+public import TrueFourCycleCoreSignedPartition
+@[expose] public section
 
 /-! A raw physical mark has at most one appropriately oriented clean
 declared core on its canonical old tape. The declaration does not

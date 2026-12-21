@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraActualCoarseProduction
+module
 
-import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelTail
+public import TrueFourCycleEffectiveSignedResourceProxyTetraActualCoarseProduction
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory

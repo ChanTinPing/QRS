@@ -1,5 +1,8 @@
-import TrueFourCycleMarginalGateLaw
-import BookPrivateCavity
+module
+
+public import TrueFourCycleMarginalGateLaw
+public import BookPrivateCavity
+@[expose] public section
 
 /-! Exact normalized single-gate identity, with only the private
 denominator. The gate is disabled globally for the raw marginal,

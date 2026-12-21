@@ -1,6 +1,9 @@
-import Response.SATGraph.Shannon
-import Response.SATGraph.Smoothed
-import Response.SATGraph.Tagged
+module
+
+public import Response.SATGraph.Shannon
+public import Response.SATGraph.Smoothed
+public import Response.SATGraph.Tagged
+@[expose] public section
 
 /-!
 # Physical transcripts and Bayesian continuation

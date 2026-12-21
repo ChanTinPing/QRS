@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
-import CriticalQueryActualLateNativeReferenceForestAtomPGWStop
-import CriticalQueryActualLateNativeReferenceForestAtomPGWSeedTail
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWStop
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWSeedTail
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

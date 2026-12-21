@@ -1,5 +1,8 @@
-import SATEnergyActualMirrorLabels
-import SATEnergyActualNorthCalibration
+module
+
+public import SATEnergyActualMirrorLabels
+public import SATEnergyActualNorthCalibration
+@[expose] public section
 
 /-!
 # Reflection of the actual two request directions on a fixed history

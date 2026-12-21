@@ -1,6 +1,9 @@
-import TrueFourCycleThinJointPathFromComponents
-import TrueFourCycleThinJointDebitAssembly
-import TrueFourCycleIndependentOffShortSoleAliasActualOldAbsoluteTailAssembler
+module
+
+public import TrueFourCycleThinJointPathFromComponents
+public import TrueFourCycleThinJointDebitAssembly
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldAbsoluteTailAssembler
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

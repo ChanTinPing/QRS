@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualOrdinaryArmInduced
-import TrueFourCycleTetrahedralCore
+module
+
+public import TrueFourCycleNativeActualOrdinaryArmInduced
+public import TrueFourCycleTetrahedralCore
+@[expose] public section
 
 /-! If the arm of a third-seed contact consists of one birth,
 the other initial parent also supplies a physical exceptional face.

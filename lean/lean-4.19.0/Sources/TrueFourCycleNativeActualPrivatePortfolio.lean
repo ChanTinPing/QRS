@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedClockOrder
+module
+
+public import TrueFourCycleNativeRoutedClockOrder
+@[expose] public section
 
 /-! Pack the shared private suffix using one of the genuine active
 routes. Exactly the private pivot is unpaid, and every other gate

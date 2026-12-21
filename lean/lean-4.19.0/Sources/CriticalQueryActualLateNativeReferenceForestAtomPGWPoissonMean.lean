@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization
 noncomputable section

@@ -1,4 +1,7 @@
-import ERPriceJensen
+module
+
+public import ERPriceJensen
+@[expose] public section
 
 /-! Mixtures of input laws observed through a common reader. -/
 noncomputable section

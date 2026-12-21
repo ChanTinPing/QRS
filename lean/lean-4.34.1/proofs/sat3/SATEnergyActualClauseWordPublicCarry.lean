@@ -1,4 +1,7 @@
-import SATEnergyActualWordPublicCarry
+module
+
+public import SATEnergyActualWordPublicCarry
+@[expose] public section
 
 /-! Ordered full clause-word calibration. Each original slot displays its
 own variable warning, not merely the conjunction of the other two. The

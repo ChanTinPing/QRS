@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeEarChart
-import CriticalQueryTrueResidualForestNativeEarBlocks
-import Mathlib.Data.List.FinRange
+module
+
+public import CriticalQueryTrueResidualForestNativeEarChart
+public import CriticalQueryTrueResidualForestNativeEarBlocks
+public import Mathlib.Data.List.FinRange
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,4 +1,7 @@
-import BookPrivateCavityIntegerSemigroup
+module
+
+public import BookPrivateCavityIntegerSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Filter NormedSpace Finset

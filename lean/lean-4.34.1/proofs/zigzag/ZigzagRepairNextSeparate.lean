@@ -1,4 +1,7 @@
-import ZigzagRepairNextClose
+module
+
+public import ZigzagRepairNextClose
+@[expose] public section
 
 /-! Outside exact matches, medium or large cells are covered by a
 bounded set of rows or columns. This replaces a count of cells by

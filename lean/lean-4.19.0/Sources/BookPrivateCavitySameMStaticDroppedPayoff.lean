@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticDroppedWitnesses
+module
+
+public import BookPrivateCavitySameMStaticDroppedWitnesses
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

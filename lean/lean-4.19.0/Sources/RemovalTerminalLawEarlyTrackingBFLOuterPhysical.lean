@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLOuterTwoSided
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLOuterTwoSided
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

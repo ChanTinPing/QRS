@@ -1,4 +1,7 @@
-import FVTailBand
+module
+
+public import FVTailBand
+@[expose] public section
 
 /-!
 # The finite-window event tends to the full tail event

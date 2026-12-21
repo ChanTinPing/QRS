@@ -1,4 +1,7 @@
-import Response.Regular.SlotMetric
+module
+
+public import Response.Regular.SlotMetric
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeExteriorCanonicalAlias
-import TrueFourCycleNativeSeedSixHost
+module
+
+public import TrueFourCycleNativeConeExteriorCanonicalAlias
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! A fixed oriented open cone at the literal accepted cut. Its first
 root is the original active root, and its two other root labels are

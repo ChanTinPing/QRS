@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldMixedAssayBank
-import TrueFourCycleNativeLateDecodedRosterDensity
+module
+
+public import TrueFourCycleNativeLateOldMixedAssayBank
+public import TrueFourCycleNativeLateDecodedRosterDensity
+@[expose] public section
 
 /-! The long chart uses a *single* simultaneous old test.
 Named and ordinary callers share the same stopped tape,

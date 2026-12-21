@@ -1,5 +1,8 @@
-import ERFactoryShortfall
-import Response.ER.Compact
+module
+
+public import ERFactoryShortfall
+public import Response.ER.Compact
+@[expose] public section
 
 /-! The positive degree classes alone leave asymptotic room for the
 packing. A block with a large local alphabet only pays for occupied names. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyMixedTime
-import TrueFourCycleEffectiveSignedResourceProxyMaskedConstruct
-import TrueFourCycleEffectiveSignedResourceProxyNativeBaseline
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyMixedTime
+public import TrueFourCycleEffectiveSignedResourceProxyMaskedConstruct
+public import TrueFourCycleEffectiveSignedResourceProxyNativeBaseline
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral JSP960.BookPrivateCavity

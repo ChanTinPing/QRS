@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathMeeting
+module
+
+public import TrueFourCycleEffectivePathMeeting
+@[expose] public section
 
 /-! Exact finite covariance expansion for the signed left/right path
 polynomials. After disjoint probe terms cancel, only probes whose

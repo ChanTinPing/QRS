@@ -1,5 +1,8 @@
-import Response.Regular.TapeSwitch
-import Response.Regular.ReversalEstimate
+module
+
+public import Response.Regular.TapeSwitch
+public import Response.Regular.ReversalEstimate
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile
 open scoped Classical

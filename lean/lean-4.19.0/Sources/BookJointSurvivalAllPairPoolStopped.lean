@@ -1,4 +1,7 @@
-import BookJointSurvivalAllPairPool
+module
+
+public import BookJointSurvivalAllPairPool
+@[expose] public section
 
 /-! The all-pair cutoff deviation is controlled by a stopped Bennett
 bound using just the already tracked live codegree corridor. -/

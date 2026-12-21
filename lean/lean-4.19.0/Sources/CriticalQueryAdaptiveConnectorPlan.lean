@@ -1,4 +1,7 @@
-import CriticalQueryHostConnectorPerron
+module
+
+public import CriticalQueryHostConnectorPerron
+@[expose] public section
 
 /-! An interleaved collection of fixed-length physical connectors:
 initializing a connector when its parent becomes known costs nothing;

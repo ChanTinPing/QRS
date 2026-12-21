@@ -1,4 +1,7 @@
-import Response.SAT.GRealPrice
+module
+
+public import Response.SAT.GRealPrice
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

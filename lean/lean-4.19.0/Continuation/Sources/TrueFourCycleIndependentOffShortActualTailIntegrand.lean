@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualExponentialColumnTail
-import TrueFourCycleIndependentOffShortActualRowOperands
+module
+
+public import TrueFourCycleIndependentOffShortActualExponentialColumnTail
+public import TrueFourCycleIndependentOffShortActualRowOperands
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

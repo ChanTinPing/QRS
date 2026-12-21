@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshFiniteBothClocks
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+module
+
+public import TrueFourCycleIndependentOffFreshFiniteBothClocks
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set intervalIntegral

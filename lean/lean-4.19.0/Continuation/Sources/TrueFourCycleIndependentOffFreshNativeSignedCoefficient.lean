@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateDirectCoefficient
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRelayActual
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateDirectCoefficient
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRelayActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualRimHost
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualRimHost
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathFlatThreshold
-import TrueFourCycleEffectiveSignedPrefixNativeEventually
-import TrueFourCycleEffectiveSignedPrefixNativeRight
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathFlatThreshold
+public import TrueFourCycleEffectiveSignedPrefixNativeEventually
+public import TrueFourCycleEffectiveSignedPrefixNativeRight
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

@@ -1,5 +1,8 @@
-import ZigzagSingleGroupSum
-import ZigzagCellActivityRates
+module
+
+public import ZigzagSingleGroupSum
+public import ZigzagCellActivityRates
+@[expose] public section
 
 /-! A single candidate that meets at least two forced pairs receives
 two powers of the charging parameter. Full-cap groups are excluded. -/

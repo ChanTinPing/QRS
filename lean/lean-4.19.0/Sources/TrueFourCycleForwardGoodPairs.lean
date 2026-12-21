@@ -1,4 +1,7 @@
-import TrueFourCycleForwardTrueLowSquare
+module
+
+public import TrueFourCycleForwardTrueLowSquare
+@[expose] public section
 
 /-! A bounded row can hide only a bounded number of choices of the
 second discrepant edge in the same initial host triangle. Pair

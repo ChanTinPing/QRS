@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialWordCount
-import TrueFourCycleNativePrivateRouteDecode
+module
+
+public import TrueFourCycleNativeInitialWordCount
+public import TrueFourCycleNativePrivateRouteDecode
+@[expose] public section
 
 /-! The post-stop uncertainty on an exterior pivotal branch is
 one ordinary catalogue suffix, not a product of the two active

@@ -1,4 +1,7 @@
-import SATReverseMeasurableEventKL
+module
+
+public import SATReverseMeasurableEventKL
+@[expose] public section
 
 /-! End of XXV §4: forgetting a concealed coordinate means re-drawing it
 conditional on the retained coordinates without changing the answer.  Once

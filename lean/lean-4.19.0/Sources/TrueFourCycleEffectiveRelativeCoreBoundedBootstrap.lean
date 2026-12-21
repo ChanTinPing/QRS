@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreBootstrap
+module
+
+public import TrueFourCycleEffectiveRelativeCoreBootstrap
+@[expose] public section
 namespace JSP960.TrueFourCycle
 open Set
 noncomputable section

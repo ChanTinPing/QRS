@@ -1,4 +1,7 @@
-import FVGibbsCode
+module
+
+public import FVGibbsCode
+@[expose] public section
 
 /-!
 # Reversal of the entire cluster set

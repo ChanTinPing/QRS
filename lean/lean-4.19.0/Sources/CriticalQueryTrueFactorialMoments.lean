@@ -1,5 +1,8 @@
-import CriticalQueryTrueBatchKernel
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import CriticalQueryTrueBatchKernel
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 /-!
 # True fixed-size conditional factorial moments of small retained sets

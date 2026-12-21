@@ -1,4 +1,7 @@
-import Response.Regular.SwitchLines
+module
+
+public import Response.Regular.SwitchLines
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

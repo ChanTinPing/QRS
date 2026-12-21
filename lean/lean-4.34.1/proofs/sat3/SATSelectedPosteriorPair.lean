@@ -1,4 +1,7 @@
-import SATSelectedHighCuts
+module
+
+public import SATSelectedHighCuts
+@[expose] public section
 
 /-! The two orientations of the tilted star give a joint law for a stationary posterior. -/
 

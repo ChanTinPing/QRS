@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveTrunkRosterExact
-import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
+module
+
+public import TrueFourCycleLongInjectiveTrunkRosterExact
+public import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

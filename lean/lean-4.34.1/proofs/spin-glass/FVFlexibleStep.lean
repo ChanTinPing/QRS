@@ -1,4 +1,7 @@
-import FVRectangle
+module
+
+public import FVRectangle
+@[expose] public section
 
 /-! # Loss estimate for two independently chosen scales
 

@@ -1,4 +1,7 @@
-import FVGibbsStable
+module
+
+public import FVGibbsStable
+@[expose] public section
 
 /-!
 # Samplewise selection of asymmetric weak limits

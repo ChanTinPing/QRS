@@ -1,4 +1,7 @@
-import TrueFourCycleActualTwoActivePaths
+module
+
+public import TrueFourCycleActualTwoActivePaths
+@[expose] public section
 
 /-! Both active ancestry paths live in the same actual combined
 birth log. Hence one genuine scaffold can pay both, while preserving

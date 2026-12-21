@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualPrivateGradientAlias
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualPrivateGradientAlias
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.CodegreeMomentAssembly

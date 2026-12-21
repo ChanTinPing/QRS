@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsSmallBoundary
+module
+
+public import CriticalQueryTrueResidualSimplePathsSmallBoundary
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity.SameM

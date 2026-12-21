@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateDecodedMarkedFrontier
-import TrueFourCycleNativeInitialUniqueDecodedPivot
+module
+
+public import TrueFourCycleNativeLateDecodedMarkedFrontier
+public import TrueFourCycleNativeInitialUniqueDecodedPivot
+@[expose] public section
 
 /-! The first private port of an exterior pivot belongs to the
 declared induced core, for either a cone or a tetrahedron. Once

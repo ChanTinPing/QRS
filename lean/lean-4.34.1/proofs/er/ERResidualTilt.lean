@@ -1,4 +1,7 @@
-import ERResidualVisible
+module
+
+public import ERResidualVisible
+@[expose] public section
 
 /-! A change of prior that only depends on the emitted record
 multiplies the record weight and keeps the hidden posterior.

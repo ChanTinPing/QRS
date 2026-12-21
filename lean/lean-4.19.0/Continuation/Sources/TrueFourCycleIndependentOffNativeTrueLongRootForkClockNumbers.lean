@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkCommonDepth
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClockEnvelope
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkCommonDepth
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClockEnvelope
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set Real JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalDegreeAdaptive

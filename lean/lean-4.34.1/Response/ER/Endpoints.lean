@@ -1,5 +1,8 @@
-import Response.ER.Scalar
-import Response.ER.Integrated
+module
+
+public import Response.ER.Scalar
+public import Response.ER.Integrated
+@[expose] public section
 open Real MeasureTheory Set
 noncomputable section
 namespace Response.ER

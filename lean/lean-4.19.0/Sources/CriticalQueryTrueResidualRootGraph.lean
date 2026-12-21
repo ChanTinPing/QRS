@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualCanonicalMixture
-import CriticalQueryTrueResidualSecondMoment
-import CriticalQueryTrueResidualPerronRate
+module
+
+public import CriticalQueryTrueResidualCanonicalMixture
+public import CriticalQueryTrueResidualSecondMoment
+public import CriticalQueryTrueResidualPerronRate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO Predictable Reference

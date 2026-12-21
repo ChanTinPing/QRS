@@ -1,5 +1,8 @@
-import ERWarningPay
-import ERWarningEnd
+module
+
+public import ERWarningPay
+public import ERWarningEnd
+@[expose] public section
 
 /-! The true star law satisfies the one-sided path estimates from
 only scalar projection and one-step balance of the history experiment. -/

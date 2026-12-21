@@ -1,5 +1,8 @@
-import Response.Regular.TapeSignals
-import Response.Regular.GoodWord
+module
+
+public import Response.Regular.TapeSignals
+public import Response.Regular.GoodWord
+@[expose] public section
 
 open Finset
 open scoped Classical

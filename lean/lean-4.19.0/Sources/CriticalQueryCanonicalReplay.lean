@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalAtoms
+module
+
+public import CriticalQueryCanonicalAtoms
+@[expose] public section
 
 /-!
 # Feasible canonical atoms have a genuine fixed retained-sample replay

@@ -1,6 +1,9 @@
-import TrueFourCycleFullLedgerTransfer
-import TrueFourCycleActualNamedCoreCover
-import TrueFourCycleNativeConnectedPhysicalBraces
+module
+
+public import TrueFourCycleFullLedgerTransfer
+public import TrueFourCycleActualNamedCoreCover
+public import TrueFourCycleNativeConnectedPhysicalBraces
+@[expose] public section
 
 /-! The certificate diagnostic and the first-read change of variables
 run the same six-world clock reads. Their full ledgers can be used

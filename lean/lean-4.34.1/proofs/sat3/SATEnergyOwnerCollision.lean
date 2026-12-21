@@ -1,4 +1,7 @@
-import SATEnergyActualRead
+module
+
+public import SATEnergyActualRead
+@[expose] public section
 
 /-!
 # An old-owner collision is charged against the actual colour reservoir

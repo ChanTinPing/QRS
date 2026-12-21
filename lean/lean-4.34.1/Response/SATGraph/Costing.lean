@@ -1,5 +1,8 @@
-import Response.SATGraph.Empirical
-import Response.SATGraph.Tariff
+module
+
+public import Response.SATGraph.Empirical
+public import Response.SATGraph.Tariff
+@[expose] public section
 
 /-!
 # Mean of one calibrated channel pair, evaluated on both packets

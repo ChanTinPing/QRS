@@ -1,5 +1,8 @@
-import Response.Observation.Delta
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Response.Observation.Delta
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 open Filter Finset Real
 open scoped Topology
 noncomputable section

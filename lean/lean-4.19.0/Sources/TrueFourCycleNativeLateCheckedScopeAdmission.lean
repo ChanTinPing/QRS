@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOldMixedAssayBank
-import TrueFourCycleNativeLateScopedStoppedBits
-import TrueFourCycleNativeLateActualNamedScope
+module
+
+public import TrueFourCycleNativeLateOldMixedAssayBank
+public import TrueFourCycleNativeLateScopedStoppedBits
+public import TrueFourCycleNativeLateActualNamedScope
+@[expose] public section
 
 /-! The payment programme sees exactly the actual stopped answer
 history's query list and geometry markers. Erasing answer bits

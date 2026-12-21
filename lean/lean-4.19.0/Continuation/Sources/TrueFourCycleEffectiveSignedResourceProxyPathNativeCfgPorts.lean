@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeCfgCompare
-import TrueFourCycleEffectiveSignedResourceProxyPathCommonArm
+module
+
+public import TrueFourCycleNativeConeCfgCompare
+public import TrueFourCycleEffectiveSignedResourceProxyPathCommonArm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import Response.ERLower.SingleVolume
-import Response.SATGraph.Decode
-import Response.SATGraph.ForgetOrder
+module
+
+public import Response.ERLower.SingleVolume
+public import Response.SATGraph.Decode
+public import Response.SATGraph.ForgetOrder
+@[expose] public section
 
 /-! A genuinely sampled ordered list of compatible requests forgets
 to a uniform uncoloured-in-order typed pairing, at its exact stock. -/

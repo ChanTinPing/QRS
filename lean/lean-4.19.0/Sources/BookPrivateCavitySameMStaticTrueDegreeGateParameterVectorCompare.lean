@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterVectorLimit
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterVectorLimit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Filter Metric JSP960.BookPrivateCavity.SameM.DegreeEnergy

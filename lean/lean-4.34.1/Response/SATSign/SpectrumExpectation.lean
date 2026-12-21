@@ -1,6 +1,9 @@
-import Response.SATSign.MellinSeries
-import Response.SATSign.ActualOrbit
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.SATSign.MellinSeries
+public import Response.SATSign.ActualOrbit
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Complex Response.ER

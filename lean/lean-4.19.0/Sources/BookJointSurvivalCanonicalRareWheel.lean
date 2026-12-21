@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalThreshold
+module
+
+public import BookJointSurvivalPhysicalThreshold
+@[expose] public section
 
 /-! Rare relative price of the wheel guard on the same original rank.
 No successful codegree history is resampled or conditioned on. -/

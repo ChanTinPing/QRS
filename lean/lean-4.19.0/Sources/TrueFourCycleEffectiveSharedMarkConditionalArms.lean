@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveArmLocality
-import TrueFourCycleEffectiveSharedMarkFubini
-import TrueFourCycleEffectiveIntegratedVertexAuto
+module
+
+public import TrueFourCycleEffectiveArmLocality
+public import TrueFourCycleEffectiveSharedMarkFubini
+public import TrueFourCycleEffectiveIntegratedVertexAuto
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set

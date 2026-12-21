@@ -1,4 +1,7 @@
-import Response.Regular.TwinMenus
+module
+
+public import Response.Regular.TwinMenus
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Warning Response.ER.Balance
 open scoped Classical

@@ -1,5 +1,8 @@
-import Response.SATGraph.Mask
-import Response.SATGraph.Reserve
+module
+
+public import Response.SATGraph.Mask
+public import Response.SATGraph.Reserve
+@[expose] public section
 
 /-!
 # One law at each target size

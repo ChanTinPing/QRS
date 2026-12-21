@@ -1,4 +1,7 @@
-import SATDotRayReversal
+module
+
+public import SATDotRayReversal
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

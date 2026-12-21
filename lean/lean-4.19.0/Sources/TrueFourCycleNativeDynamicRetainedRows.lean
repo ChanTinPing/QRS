@@ -1,6 +1,9 @@
-import TrueFourCycleNativeDynamicLateIntegral
-import TrueFourCycleNativeLateRowsFixedCell
-import TrueFourCycleNativeFreshRowCalibration
+module
+
+public import TrueFourCycleNativeDynamicLateIntegral
+public import TrueFourCycleNativeLateRowsFixedCell
+public import TrueFourCycleNativeFreshRowCalibration
+@[expose] public section
 
 /-! Real tagged retained rows can be integrated over the order
 domain whose bounds are the original measured old clocks. This

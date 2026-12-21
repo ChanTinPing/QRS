@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshRegularRowsRelative
-import BookPrivateCavitySameMStaticTrueDegreeGateMarkedForkMass
+module
+
+public import TrueFourCycleIndependentOffFreshRegularRowsRelative
+public import BookPrivateCavitySameMStaticTrueDegreeGateMarkedForkMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

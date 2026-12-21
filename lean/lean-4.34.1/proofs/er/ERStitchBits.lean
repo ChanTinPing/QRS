@@ -1,5 +1,8 @@
-import ERStitchPrice
-import ERGraphSize
+module
+
+public import ERStitchPrice
+public import ERGraphSize
+@[expose] public section
 
 /-! The two guards only see the public record, graph and ordered
 suffix. A one-hot representation of each endpoint pair suffices. -/

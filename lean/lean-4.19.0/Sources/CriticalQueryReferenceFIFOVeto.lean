@@ -1,6 +1,9 @@
-import CriticalQueryReferenceVetoPrefixTV
-import CriticalQueryReferenceVetoSparseNumeric
-import CriticalQueryReferenceFIFOConcrete
+module
+
+public import CriticalQueryReferenceVetoPrefixTV
+public import CriticalQueryReferenceVetoSparseNumeric
+public import CriticalQueryReferenceFIFOConcrete
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

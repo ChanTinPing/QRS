@@ -1,5 +1,8 @@
-import TerminalDegreeShortQuotient
-import Mathlib.Logic.Relation
+module
+
+public import TerminalDegreeShortQuotient
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-! Exact long first-defect quotient in physical role language.  Ordinary
 edges are directed from an older parent to its free child; the separately

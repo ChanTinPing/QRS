@@ -1,5 +1,8 @@
-import BookSingleSurvivalPrefixCompletion
-import BookJointSurvivalAnneal
+module
+
+public import BookSingleSurvivalPrefixCompletion
+public import BookJointSurvivalAnneal
+@[expose] public section
 
 /-! # The exact mixed finite outcome law of a live prefix and fresh ranking -/
 namespace JSP960.BookSingleSurvival.PrefixMixture

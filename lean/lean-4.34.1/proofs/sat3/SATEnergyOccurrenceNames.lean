@@ -1,4 +1,7 @@
-import SATEnergyActualQueueCoverage
+module
+
+public import SATEnergyActualQueueCoverage
+@[expose] public section
 
 /-! The names of the genuine visited vertices are all distinct, before any labels
 are exposed. Idle padding does not produce an extra physical vertex address. -/

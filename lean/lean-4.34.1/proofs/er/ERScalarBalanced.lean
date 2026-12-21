@@ -1,4 +1,7 @@
-import ERScalarLaw
+module
+
+public import ERScalarLaw
+@[expose] public section
 
 /-! Calibration of the compact posterior conditional on the scalar
 prior. Both statements use the actual scalar mixture of the tree. -/

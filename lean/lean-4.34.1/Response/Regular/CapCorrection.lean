@@ -1,4 +1,7 @@
-import Response.Regular.CappedGauge
+module
+
+public import Response.Regular.CappedGauge
+@[expose] public section
 
 open Real
 noncomputable section

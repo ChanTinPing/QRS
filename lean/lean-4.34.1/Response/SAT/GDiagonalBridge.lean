@@ -1,5 +1,8 @@
-import Response.SAT.GDiagonalBound
-import Response.SAT.GRange
+module
+
+public import Response.SAT.GDiagonalBound
+public import Response.SAT.GRange
+@[expose] public section
 
 noncomputable section
 namespace Response.SAT.Frame.Diag

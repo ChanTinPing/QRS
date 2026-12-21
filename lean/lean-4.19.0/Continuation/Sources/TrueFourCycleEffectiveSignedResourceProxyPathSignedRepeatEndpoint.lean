@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathEndpointWordFold
-import TrueFourCycleEffectiveSignedResourceProxyPathActualBareRepeatCharge
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathEndpointWordFold
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualBareRepeatCharge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

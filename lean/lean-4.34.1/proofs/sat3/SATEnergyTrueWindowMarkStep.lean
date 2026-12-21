@@ -1,4 +1,7 @@
-import SATEnergyWeightedArmMark
+module
+
+public import SATEnergyWeightedArmMark
+@[expose] public section
 
 /-! The literal finite bare tree obeys an exact one-layer integral
 identity before applying any derivative bound or finite approximation. -/

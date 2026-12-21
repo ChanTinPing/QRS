@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestExactSliceSandwich
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import CriticalQueryTrueResidualForestExactSliceSandwich
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedShortLongNorm
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPositiveLengthFold
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedShortLongNorm
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPositiveLengthFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

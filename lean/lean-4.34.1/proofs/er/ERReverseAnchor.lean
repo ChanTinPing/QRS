@@ -1,4 +1,7 @@
-import ERReverseSocket
+module
+
+public import ERReverseSocket
+@[expose] public section
 
 /-! The anchor ratio compares unnormalised transition weights. A
 live symbol makes the denominator positive, even for an arbitrarily

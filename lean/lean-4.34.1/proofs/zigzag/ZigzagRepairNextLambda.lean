@@ -1,4 +1,7 @@
-import ZigzagTransSites
+module
+
+public import ZigzagTransSites
+@[expose] public section
 
 /-! The retained placement weight and the shared free pairs use disjoint
 sets of edges. The combined charge is the conditional placement ratio. -/

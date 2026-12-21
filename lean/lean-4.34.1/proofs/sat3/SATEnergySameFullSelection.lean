@@ -1,5 +1,8 @@
-import SATEnergyRelay
-import Response.SATGraph.Selection
+module
+
+public import SATEnergyRelay
+public import Response.SATGraph.Selection
+@[expose] public section
 
 /-!
 # One fixed selected law, regrouped at any old marked clause

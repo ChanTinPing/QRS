@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleMovingScore
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleMovingScore
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookJointSurvival

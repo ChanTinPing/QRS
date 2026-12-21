@@ -1,5 +1,8 @@
-import SATDotRayFlux
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import SATDotRayFlux
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! Tensorization of the finite input-to-output estimate. -/
 noncomputable section

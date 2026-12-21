@@ -1,4 +1,7 @@
-import Response.Regular.RegularSegment
+module
+
+public import Response.Regular.RegularSegment
+@[expose] public section
 
 open Real
 noncomputable section

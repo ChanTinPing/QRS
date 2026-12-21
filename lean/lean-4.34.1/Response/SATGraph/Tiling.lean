@@ -1,4 +1,7 @@
-import Response.SATGraph.Blocks
+module
+
+public import Response.SATGraph.Blocks
+@[expose] public section
 
 /-!
 # Repeated fixed-size cuts

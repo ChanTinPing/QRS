@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualChordSmallShapes0795
-import CriticalQueryTrueResidualForestActualShapeEnergy0795
+module
+
+public import CriticalQueryTrueResidualForestActualChordSmallShapes0795
+public import CriticalQueryTrueResidualForestActualShapeEnergy0795
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Filter JSP960.BookJointSurvival.Timeline FixedSample
 open scoped Topology

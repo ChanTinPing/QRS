@@ -1,6 +1,9 @@
-import BookJointSurvivalActualDecoded
-import BookPrivateCavityBannedPairIntegration
-import BookPrivateCavityUnitSupport
+module
+
+public import BookJointSurvivalActualDecoded
+public import BookPrivateCavityBannedPairIntegration
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

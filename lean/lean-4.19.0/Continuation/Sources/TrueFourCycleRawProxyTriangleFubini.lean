@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: literal triangle-measure to iterated history interface.
-import TrueFourCycleRawProxyMovingIntegral
-import TrueFourCycleNativeRawUnweightedSource
+public import TrueFourCycleRawProxyMovingIntegral
+public import TrueFourCycleNativeRawUnweightedSource
+@[expose] public section
 
 /-! The source estimate is recorded on the unit-square clock law
 restricted to s≤t. Its use in the scalar comparison is the exact

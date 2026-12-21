@@ -1,7 +1,10 @@
-import SATEnergyFixedWindowQueue
-import SATEnergySplitHighDegreeWords
-import SATEnergyWordPortDisintegrate
-import SATEnergyProjectedWordSockets
+module
+
+public import SATEnergyFixedWindowQueue
+public import SATEnergySplitHighDegreeWords
+public import SATEnergyWordPortDisintegrate
+public import SATEnergyProjectedWordSockets
+@[expose] public section
 
 /-! A complete fixed-radius window with *no degree bound*. An atom
 carries the exact sequence terminating at its first empty queue. The

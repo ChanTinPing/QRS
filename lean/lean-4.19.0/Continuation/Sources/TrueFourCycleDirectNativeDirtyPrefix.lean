@@ -1,8 +1,11 @@
-import TrueFourCycleDirectMixedActualUpper
-import TrueFourCycleDirectDirtyChordRate
-import TrueFourCycleDirectClipChord
-import TrueFourCycleInducedTracker
-import TrueFourCycleNativeTetraNamedSeed
+module
+
+public import TrueFourCycleDirectMixedActualUpper
+public import TrueFourCycleDirectDirtyChordRate
+public import TrueFourCycleDirectClipChord
+public import TrueFourCycleInducedTracker
+public import TrueFourCycleNativeTetraNamedSeed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

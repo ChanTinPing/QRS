@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeHoleOccupation
-import CriticalQueryActualLateTrueSampleSupport
-import CriticalQueryTrueResidualCommonHole
+module
+
+public import CriticalQueryActualLateNativeHoleOccupation
+public import CriticalQueryActualLateTrueSampleSupport
+public import CriticalQueryTrueResidualCommonHole
+@[expose] public section
 
 /-! Every positive production stopped tape is a genuine closed physical
 hole, and its quota spends exactly the number of popped retained sites. -/

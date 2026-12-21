@@ -1,7 +1,10 @@
-import TrueFourCycleThinEndpointList
-import TrueFourCycleThinRimFootprint
-import TrueFourCycleThinSharedCut
-import TrueFourCycleThinFreshRawAdmission
+module
+
+public import TrueFourCycleThinEndpointList
+public import TrueFourCycleThinRimFootprint
+public import TrueFourCycleThinSharedCut
+public import TrueFourCycleThinFreshRawAdmission
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

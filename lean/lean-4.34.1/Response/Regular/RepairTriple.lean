@@ -1,5 +1,8 @@
-import Response.Regular.RepairMassMean
-import Response.Regular.RepairSupply
+module
+
+public import Response.Regular.RepairMassMean
+public import Response.Regular.RepairSupply
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

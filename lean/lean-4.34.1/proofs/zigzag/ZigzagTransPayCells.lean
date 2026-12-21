@@ -1,6 +1,9 @@
-import ZigzagTransCover
-import ZigzagCellOccupancyBound
-import ZigzagTransGate
+module
+
+public import ZigzagTransCover
+public import ZigzagCellOccupancyBound
+public import ZigzagTransGate
+@[expose] public section
 
 /-! Withheld common edges reduce the corresponding cell's activity.
 Their full compensation still costs at most the ordinary activity. -/

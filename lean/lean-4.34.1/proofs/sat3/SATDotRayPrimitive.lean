@@ -1,5 +1,8 @@
-import Response.SATSign.IntInterpolation
-import Response.SATModel.Certified
+module
+
+public import Response.SATSign.IntInterpolation
+public import Response.SATModel.Certified
+@[expose] public section
 namespace Response.SATSign
 open Finset Polynomial Response.ER
 

@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairGlobal
-import CriticalQueryFrozenRawDelayedTV
+module
+
+public import CriticalQueryPhysicalPairGlobal
+public import CriticalQueryFrozenRawDelayedTV
+@[expose] public section
 
 /-! The actual endpoint law supplies the entire conditional hazard vector.
 The cut is fixed by the abstract count script; earlier raw marks can be

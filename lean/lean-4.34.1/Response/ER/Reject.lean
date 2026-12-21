@@ -1,4 +1,7 @@
-import Response.ER.ProbeLaw
+module
+
+public import Response.ER.ProbeLaw
+@[expose] public section
 open Real Finset Set
 noncomputable section
 namespace Response.ER.Probe

@@ -1,4 +1,7 @@
-import Response.Regular.MixedProfile
+module
+
+public import Response.Regular.MixedProfile
+@[expose] public section
 
 open Real
 noncomputable section

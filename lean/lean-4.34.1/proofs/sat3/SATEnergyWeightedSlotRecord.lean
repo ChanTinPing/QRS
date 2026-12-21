@@ -1,4 +1,7 @@
-import SATEnergyPhysicalSlotEnvironment
+module
+
+public import SATEnergyPhysicalSlotEnvironment
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal

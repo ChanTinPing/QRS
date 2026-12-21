@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMPrefixCapacity
+module
+
+public import TerminalDegreeLateEnergyThinSameMPrefixCapacity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.BookPrivateCavity.SameM JSP960.CodegreeMomentAssembly

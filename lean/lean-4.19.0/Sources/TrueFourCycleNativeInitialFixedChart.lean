@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialRowCalibration
+module
+
+public import TrueFourCycleNativeInitialRowCalibration
+@[expose] public section
 
 /-! A complete fixed ordered initial-defect clock chart. An ordinal
 is named or private, whether paid or not. For a paid named ordinal

@@ -1,4 +1,7 @@
-import Response.SATModel.Pulse
+module
+
+public import Response.SATModel.Pulse
+@[expose] public section
 
 /-!
 # Atomic probes and the two exact blocks

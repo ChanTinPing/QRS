@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshBridgeCollision
+module
+
+public import TrueFourCycleIndependentOffFreshBridgeCollision
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveLinkMixing
+module
+
+public import TrueFourCycleEffectiveLinkMixing
+@[expose] public section
 
 /-! The all-residual term in the true time-dependent link product is
 controlled using only the Euclidean contraction at each individual

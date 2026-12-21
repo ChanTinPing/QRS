@@ -1,4 +1,7 @@
-import ERMixGroups
+module
+
+public import ERMixGroups
+@[expose] public section
 
 /-! Aggregate the colour estimates in the normalization of the
 compact chart. All group sums still divide by the entire alphabet. -/

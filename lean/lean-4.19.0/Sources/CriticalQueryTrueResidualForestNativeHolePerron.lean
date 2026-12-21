@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestSpectralCompression
-import CriticalQueryTrueResidualForestNativePerronReady
-import CriticalQueryTrueResidualForestNativePerronContraction
+module
+
+public import CriticalQueryTrueResidualForestSpectralCompression
+public import CriticalQueryTrueResidualForestNativePerronReady
+public import CriticalQueryTrueResidualForestNativePerronContraction
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongChartPrice
-import TrueFourCycleNativeLateLongMixedChamber
+module
+
+public import TrueFourCycleNativeLateLongChartPrice
+public import TrueFourCycleNativeLateLongMixedChamber
+@[expose] public section
 
 /-! Collapse all total orders consistent with the four families
 of known chains before annealing the stopped actual chart. -/

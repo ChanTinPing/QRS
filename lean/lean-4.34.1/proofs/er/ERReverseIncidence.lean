@@ -1,5 +1,8 @@
-import ERReverseSocket
-import ERReverseTrim
+module
+
+public import ERReverseSocket
+public import ERReverseTrim
+@[expose] public section
 
 /-! Discard the auxiliary entering symbol only after averaging
 against its actual socket marginal. Ordered distinct socket pairs

@@ -1,4 +1,7 @@
-import FVGibbsPlus
+module
+
+public import FVGibbsPlus
+@[expose] public section
 
 /-!
 # Coding infinite-volume laws by finite spin words

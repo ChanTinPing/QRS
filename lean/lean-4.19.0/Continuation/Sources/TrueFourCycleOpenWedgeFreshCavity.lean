@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeInitialChartPaidViaCalibration
-import TrueFourCycleNativeLateCheckedMixedVolume
+public import TrueFourCycleNativeInitialChartPaidViaCalibration
+public import TrueFourCycleNativeLateCheckedMixedVolume
+@[expose] public section
 
 /-! Tag-local pointwise payment. Unused extra support edges need no singleton estimate.
 

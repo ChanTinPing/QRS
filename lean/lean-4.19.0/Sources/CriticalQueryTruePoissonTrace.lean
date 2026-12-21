@@ -1,4 +1,7 @@
-import CriticalQueryVisibleRankBins
+module
+
+public import CriticalQueryVisibleRankBins
+@[expose] public section
 
 /-! A one-line gate is measured on the fine history; its calibrated
 predictor remains a function of the *visible* history alone. -/

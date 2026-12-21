@@ -1,5 +1,8 @@
-import TrueFourCycleNormalizedDrift
-import TrueFourCycleTripleTelescope
+module
+
+public import TrueFourCycleNormalizedDrift
+public import TrueFourCycleTripleTelescope
+@[expose] public section
 
 /-! The connected forcing in the exact marginal ODE is precisely the
 genuine three-root signed telescope, independently of the orientation

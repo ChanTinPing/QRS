@@ -1,5 +1,8 @@
-import Response.Regular.ProfileMoments
-import Response.Regular.MaskSize
+module
+
+public import Response.Regular.ProfileMoments
+public import Response.Regular.MaskSize
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

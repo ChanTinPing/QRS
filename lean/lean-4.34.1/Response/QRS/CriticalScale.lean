@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! The scalar reciprocal clock for positive critical loss. -/
 

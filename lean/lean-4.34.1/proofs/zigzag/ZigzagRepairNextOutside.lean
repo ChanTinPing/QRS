@@ -1,4 +1,7 @@
-import ZigzagRepairNextWitness
+module
+
+public import ZigzagRepairNextWitness
+@[expose] public section
 
 /-! For every large cell, all pairs between its inside and outside
 vertices have to be absent on free edges of the first term. -/

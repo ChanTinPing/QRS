@@ -1,4 +1,7 @@
-import Response.ER.Sharp
+module
+
+public import Response.ER.Sharp
+@[expose] public section
 open Real MeasureTheory
 noncomputable section
 namespace Response.ER

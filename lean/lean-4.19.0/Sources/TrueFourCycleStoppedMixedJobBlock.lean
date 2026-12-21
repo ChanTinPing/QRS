@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedMixedLocalOrder
+module
+
+public import TrueFourCycleStoppedMixedLocalOrder
+@[expose] public section
 
 /-! Cut out the part of a particular genuine job present in the
 stopped mixed stream. Every birth already certified to come from

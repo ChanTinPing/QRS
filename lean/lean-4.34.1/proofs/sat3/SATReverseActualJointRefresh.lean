@@ -1,4 +1,7 @@
-import SATReverseActualPairedRefreshBill
+module
+
+public import SATReverseActualPairedRefreshBill
+@[expose] public section
 
 /-! XXV (5), odd half-step: the incoming clause conceals two
 distinct physical children. Refresh them successively on a common

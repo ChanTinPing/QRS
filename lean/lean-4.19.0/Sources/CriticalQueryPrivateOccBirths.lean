@@ -1,4 +1,7 @@
-import CriticalQueryPrivateOccField
+module
+
+public import CriticalQueryPrivateOccField
+@[expose] public section
 
 /-!
 # Chronological labels versus private occurrence coordinates

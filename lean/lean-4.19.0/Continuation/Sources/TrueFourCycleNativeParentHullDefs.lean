@@ -1,5 +1,8 @@
-import BookJointSurvivalBirthLog
-import TrueFourCycleBirthColour
+module
+
+public import BookJointSurvivalBirthLog
+public import TrueFourCycleBirthColour
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

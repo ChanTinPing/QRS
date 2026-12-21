@@ -1,4 +1,7 @@
-import Response.Zigzag.Plant
+module
+
+public import Response.Zigzag.Plant
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

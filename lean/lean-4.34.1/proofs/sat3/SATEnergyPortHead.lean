@@ -1,4 +1,7 @@
-import SATReverseActualFiniteWordLimit
+module
+
+public import SATReverseActualFiniteWordLimit
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology NNReal BoundedContinuousFunction

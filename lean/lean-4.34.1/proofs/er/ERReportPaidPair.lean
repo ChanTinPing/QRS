@@ -1,5 +1,8 @@
-import ERReportPaid
-import ERReportHistory
+module
+
+public import ERReportPaid
+public import ERReportHistory
+@[expose] public section
 
 /-! Construct the actual joint pin-history/offer law used when carrying
 a continuous multiplier. Both posterior measures are read on the same

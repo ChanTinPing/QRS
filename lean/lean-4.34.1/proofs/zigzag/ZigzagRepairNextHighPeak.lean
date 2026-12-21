@@ -1,5 +1,8 @@
-import ZigzagRepairNextHighPrepared
-import ZigzagProfileUniform
+module
+
+public import ZigzagRepairNextHighPrepared
+public import ZigzagProfileUniform
+@[expose] public section
 
 /-! Removing at most n^d vertices with d < 1 preserves the peak
 exponent, which determines the order of the high-side tilt. -/

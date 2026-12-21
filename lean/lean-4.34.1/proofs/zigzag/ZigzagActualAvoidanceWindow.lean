@@ -1,4 +1,7 @@
-import ZigzagActualCubeAvoidance
+module
+
+public import ZigzagActualCubeAvoidance
+@[expose] public section
 
 /-! Uniform logarithmic avoidance for the actual signed-field retained
 weights in the two sparse tagged regimes. -/

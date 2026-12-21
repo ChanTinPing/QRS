@@ -1,4 +1,7 @@
-import TrueFourCycleMixedChainCap
+module
+
+public import TrueFourCycleMixedChainCap
+@[expose] public section
 
 /-! Quantitative true retained-support cap for a mixed-clock ledger.
 The length of each physical resource chain is bounded by the number

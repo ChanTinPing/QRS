@@ -1,5 +1,8 @@
-import ERReportFixed
-import Response.SATGraph.Perspective
+module
+
+public import ERReportFixed
+public import Response.SATGraph.Perspective
+@[expose] public section
 
 /-! The countable weak-limit test family really falls in the source's
 bounded unit-posterior-test joint comparison, after a fixed rescaling. -/

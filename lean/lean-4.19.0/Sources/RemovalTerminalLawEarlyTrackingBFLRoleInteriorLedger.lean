@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleInteriorRelative
-import RemovalTerminalLawEarlyTrackingBFLRoleDirectCancellation
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleInteriorRelative
+public import RemovalTerminalLawEarlyTrackingBFLRoleDirectCancellation
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

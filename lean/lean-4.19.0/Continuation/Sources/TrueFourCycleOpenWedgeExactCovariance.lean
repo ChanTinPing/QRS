@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeConnectedPhysicalBraces
+public import TrueFourCycleNativeConnectedPhysicalBraces
+@[expose] public section
 
 /-! Adding a resource never used by the original roster commutes with
 the physical scan, and supplies an exactly constant passive bit. -/

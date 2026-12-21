@@ -1,6 +1,9 @@
-import SATMidSymmetric
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Analysis.Normed.Operator.Extend
+module
+
+public import SATMidSymmetric
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Analysis.Normed.Operator.Extend
+@[expose] public section
 
 /-! A generator test for the operator norm in a real Hilbert space. -/
 

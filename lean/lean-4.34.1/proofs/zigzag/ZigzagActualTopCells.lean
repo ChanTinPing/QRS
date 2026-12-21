@@ -1,4 +1,7 @@
-import ZigzagWeightedTopExtraction
+module
+
+public import ZigzagWeightedTopExtraction
+@[expose] public section
 
 /-! The extracted top classes are exactly the full-size active cells
 of the row-column placement. -/

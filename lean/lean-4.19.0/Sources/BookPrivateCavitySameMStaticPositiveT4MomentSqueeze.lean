@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4ChooseMean
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4ChooseMean
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture
 noncomputable section

@@ -1,6 +1,9 @@
-import Response.Zigzag.SharpRate
-import Response.Zigzag.Pay
-import Response.Zigzag.Options
+module
+
+public import Response.Zigzag.SharpRate
+public import Response.Zigzag.Pay
+public import Response.Zigzag.Options
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

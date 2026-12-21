@@ -1,4 +1,7 @@
-import ERHistoryIID
+module
+
+public import ERHistoryIID
+@[expose] public section
 
 /-! Plugging the history means into any fixed finite-degree continuous
 test has vanishing mean absolute error. In particular this holds for

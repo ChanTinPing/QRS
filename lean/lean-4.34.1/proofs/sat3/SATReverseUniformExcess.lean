@@ -1,4 +1,7 @@
-import SATReverseExcessBound
+module
+
+public import SATReverseExcessBound
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

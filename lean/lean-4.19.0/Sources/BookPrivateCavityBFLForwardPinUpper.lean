@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLForwardPhysicalGate
+module
+
+public import BookPrivateCavityBFLForwardPhysicalGate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open scoped BigOperators

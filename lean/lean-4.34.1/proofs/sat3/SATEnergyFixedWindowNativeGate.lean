@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowClauseEntry
+module
+
+public import SATEnergyFixedWindowClauseEntry
+@[expose] public section
 
 /-! A clause bound after fixing an arbitrary entrance-event test,
 before moving the entrance position. -/

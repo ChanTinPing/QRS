@@ -1,4 +1,7 @@
-import CriticalQueryMonotoneBernoulli
+module
+
+public import CriticalQueryMonotoneBernoulli
+@[expose] public section
 
 /-!
 # Compare visible exploration paths without assuming independent hidden labels

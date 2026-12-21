@@ -1,5 +1,8 @@
-import SATDotRayArms
-import Response.SATModel.Certified
+module
+
+public import SATDotRayArms
+public import Response.SATModel.Certified
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite
 namespace Response.SATModel.Field.Mesh.Ray
 abbrev Entry := ℕ × ℕ × ℤ

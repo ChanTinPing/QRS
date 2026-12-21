@@ -1,5 +1,8 @@
-import SATEnergyActualStarClockEvent
-import SATEnergyPhysicalCalibration
+module
+
+public import SATEnergyActualStarClockEvent
+public import SATEnergyPhysicalCalibration
+@[expose] public section
 
 /-!
 # Actual continuous round-state masses consume one root vacancy budget

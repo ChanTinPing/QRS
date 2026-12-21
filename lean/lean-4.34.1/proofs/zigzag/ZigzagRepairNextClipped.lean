@@ -1,4 +1,7 @@
-import ZigzagRepairNextPair
+module
+
+public import ZigzagRepairNextPair
+@[expose] public section
 
 /-! The large-overlap part of a pair sum can discard the truncation
 on the first term. Only the second cutoff and the number of shared

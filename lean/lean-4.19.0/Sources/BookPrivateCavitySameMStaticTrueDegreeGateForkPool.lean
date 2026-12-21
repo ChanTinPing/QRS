@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set intervalIntegral JSP960.BookPrivateCavity

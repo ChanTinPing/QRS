@@ -1,5 +1,8 @@
-import TrueFourCycleThinPositiveShortPrice
-import TrueFourCycleLongInjectiveFullZeroPositiveShortBank
+module
+
+public import TrueFourCycleThinPositiveShortPrice
+public import TrueFourCycleLongInjectiveFullZeroPositiveShortBank
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalInvariants

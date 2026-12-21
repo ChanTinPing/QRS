@@ -1,5 +1,8 @@
-import BookPrivateCavityRoots
-import CriticalQueryTrueResidualSimplePathsFormalDeficit
+module
+
+public import BookPrivateCavityRoots
+public import CriticalQueryTrueResidualSimplePathsFormalDeficit
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset MeasureTheory BigOperators JSP960.RemovalProcess JSP960.TerminalInvariants
 open JSP960.BookSingleSurvival.Eager JSP960.BookSingleSurvival.BlockAssembly JSP960.BookSingleSurvival.Observable

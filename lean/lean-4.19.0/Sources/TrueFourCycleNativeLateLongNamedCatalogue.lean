@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongNamedRejectedChart
+module
+
+public import TrueFourCycleNativeLateLongNamedRejectedChart
+@[expose] public section
 
 /-! For a named pivot the physical clock key is the prescribed cone
 face itself. An accepted-prefix dictionary needs only a forest code,

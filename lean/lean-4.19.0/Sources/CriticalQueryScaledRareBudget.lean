@@ -1,6 +1,9 @@
-import CriticalQueryMixedGenealogySum
-import CriticalQueryForcedRootLedger
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryMixedGenealogySum
+public import CriticalQueryForcedRootLedger
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-!
 # Combined rare-cost scaling at the critical population

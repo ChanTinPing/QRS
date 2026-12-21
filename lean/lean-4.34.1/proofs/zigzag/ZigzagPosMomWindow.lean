@@ -1,4 +1,7 @@
-import ZigzagPosMomRates
+module
+
+public import ZigzagPosMomRates
+@[expose] public section
 
 /-! The normalized total of all charged cells with few large-cell
 vertices, without any restriction on local edge or top counts. -/

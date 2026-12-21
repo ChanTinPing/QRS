@@ -1,6 +1,9 @@
-import ERResidualJoint
-import ERReportLateOldBudget
-import ERReportOldStage
+module
+
+public import ERResidualJoint
+public import ERReportLateOldBudget
+public import ERReportOldStage
+@[expose] public section
 
 /-! Uniform control after removing the nominated star. An empty
 sibling list loses a hole but its offer carries no information. -/

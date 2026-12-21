@@ -1,5 +1,8 @@
-import SATEnergyActualKeptBranch
-import SATEnergyActualSelectedStar
+module
+
+public import SATEnergyActualKeptBranch
+public import SATEnergyActualSelectedStar
+@[expose] public section
 
 /-!
 # An appended physical clause, with all retained address names fixed

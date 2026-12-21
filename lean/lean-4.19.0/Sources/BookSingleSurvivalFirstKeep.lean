@@ -1,5 +1,8 @@
-import BookSingleSurvivalSiteReady
-import BookSingleSurvivalConcreteBlocks
+module
+
+public import BookSingleSurvivalSiteReady
+public import BookSingleSurvivalConcreteBlocks
+@[expose] public section
 
 /-! # First-level retention uses the same physical cavity bound -/
 namespace JSP960.BookSingleSurvival.FirstKeep

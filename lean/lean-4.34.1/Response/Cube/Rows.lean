@@ -1,5 +1,8 @@
-import Response.Cube.Geometry
-import Response.Cube.Comparison
+module
+
+public import Response.Cube.Geometry
+public import Response.Cube.Comparison
+@[expose] public section
 
 open Finset
 namespace Response.Cube

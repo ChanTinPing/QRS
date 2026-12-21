@@ -1,4 +1,7 @@
-import ERScalarPrices
+module
+
+public import ERScalarPrices
+@[expose] public section
 
 /-! The two scalar reference changes contribute identical expected
 fees, because they are evaluated at the same actual socket. -/

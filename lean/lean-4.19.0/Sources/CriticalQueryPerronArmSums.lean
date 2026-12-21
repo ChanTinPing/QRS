@@ -1,5 +1,8 @@
-import CriticalQueryPrivateOccWalk
-import CriticalQueryHostBranchSurvival
+module
+
+public import CriticalQueryPrivateOccWalk
+public import CriticalQueryHostBranchSurvival
+@[expose] public section
 
 /-!
 # Per-leg payoff in the positive three-mark sum

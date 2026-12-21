@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhysicalRowSharp
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCompletion
+module
+
+public import TrueFourCycleLongInjectivePhysicalRowSharp
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCompletion
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.BookJointSurvival.Timeline

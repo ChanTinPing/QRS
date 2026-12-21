@@ -1,4 +1,7 @@
-import ZigzagWeightedCells
+module
+
+public import ZigzagWeightedCells
+@[expose] public section
 
 /-! The weighted placement expansion after fixing a disjoint block
 of slots. The catalogue can exclude the cells already extracted. -/

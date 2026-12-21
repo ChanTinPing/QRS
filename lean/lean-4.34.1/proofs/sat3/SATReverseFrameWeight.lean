@@ -1,5 +1,8 @@
-import SATReverseOracleMark
-import SATReverseTiltedScoring
+module
+
+public import SATReverseOracleMark
+public import SATReverseTiltedScoring
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

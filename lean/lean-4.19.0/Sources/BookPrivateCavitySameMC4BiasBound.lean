@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4PhysicalCancellation
+module
+
+public import BookPrivateCavitySameMC4PhysicalCancellation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

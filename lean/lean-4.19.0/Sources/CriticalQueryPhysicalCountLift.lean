@@ -1,4 +1,7 @@
-import CriticalQueryActualExactCandidate
+module
+
+public import CriticalQueryActualExactCandidate
+@[expose] public section
 
 /-! The common-update lift really uses the physical row-conditioned law.
 Its "given the next offspring count" update is the uniform fresh-neighbor

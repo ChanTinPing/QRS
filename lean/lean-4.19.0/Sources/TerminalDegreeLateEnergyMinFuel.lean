@@ -1,8 +1,11 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
-import BookSingleSurvivalFuelChoice
-import BookPrivateCavitySameMStaticPositiveT4HostRank
-import BookPrivateCavityIntegerBanned
+
+public import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
+public import BookSingleSurvivalFuelChoice
+public import BookPrivateCavitySameMStaticPositiveT4HostRank
+public import BookPrivateCavityIntegerBanned
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival

@@ -1,4 +1,7 @@
-import Response.SATGraph.Puncture
+module
+
+public import Response.SATGraph.Puncture
+@[expose] public section
 
 /-!
 # The role is a uniformly selected actual hole

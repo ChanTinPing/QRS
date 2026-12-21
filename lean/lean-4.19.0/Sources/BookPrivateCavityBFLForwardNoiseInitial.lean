@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardNoiseAllRoots
-import RemovalTerminalLawEarlyTrackingBFLRoleComplete
+module
+
+public import BookPrivateCavityBFLForwardNoiseAllRoots
+public import RemovalTerminalLawEarlyTrackingBFLRoleComplete
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

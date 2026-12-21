@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeGoodCalendar
-import CriticalQueryActualLateNativeVetoPower
-import CriticalQueryActualLateNativeIndependentEnergy
+module
+
+public import CriticalQueryActualLateNativeGoodCalendar
+public import CriticalQueryActualLateNativeVetoPower
+public import CriticalQueryActualLateNativeIndependentEnergy
+@[expose] public section
 
 /-! Close the exact-rank endpoint layer against literal TF ER with
 quantitative size-calibrated data. Only the count-compare inequality

@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentLiteralLimit
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import TrueFourCycleNonincidentLiteralLimit
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

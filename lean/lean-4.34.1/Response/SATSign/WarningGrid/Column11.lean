@@ -1,4 +1,7 @@
-import Response.SATSign.WarningGrid.Basic
+module
+
+public import Response.SATSign.WarningGrid.Basic
+@[expose] public section
 
 namespace Response.SATSign.WarningGrid
 

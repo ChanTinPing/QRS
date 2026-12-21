@@ -1,6 +1,9 @@
-import RegularOrdinary
-import RegularLength
-import RegularNearPairCost
+module
+
+public import RegularOrdinary
+public import RegularLength
+public import RegularNearPairCost
+@[expose] public section
 
 /-! Positive-side criterion for the full inner window. The ordinary
 pairing law and the non-low overlap regimes are discharged here. -/

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowVisible
+module
+
+public import SATEnergyFixedWindowVisible
+@[expose] public section
 
 /-! The two branch experiments query one marked edge. Each reads the
 actual attached tree, never a resampled copy. After averaging out just

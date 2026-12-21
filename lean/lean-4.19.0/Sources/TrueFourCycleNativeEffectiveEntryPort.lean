@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualOldDensityCompiled
+module
+
+public import TrueFourCycleNativeActualOldDensityCompiled
+@[expose] public section
 
 /-! Outside a non-induced preplant the correct effective entry
 port is the unique *currently focused* source edge, not a

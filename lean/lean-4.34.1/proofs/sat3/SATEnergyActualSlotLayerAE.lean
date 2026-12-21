@@ -1,5 +1,8 @@
-import SATEnergyActualPoissonLayerAE
-import SATEnergyThreeProductRegroup
+module
+
+public import SATEnergyActualPoissonLayerAE
+public import SATEnergyThreeProductRegroup
+@[expose] public section
 
 /-!
 # All three physical bare environments are valid together at a marked slot

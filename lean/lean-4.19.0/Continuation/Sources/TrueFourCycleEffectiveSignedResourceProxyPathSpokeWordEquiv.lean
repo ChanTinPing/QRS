@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedSpokeLabelPath
+module
+
+public import TrueFourCycleEffectiveSharedSpokeLabelPath
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

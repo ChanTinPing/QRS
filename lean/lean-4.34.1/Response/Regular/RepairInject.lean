@@ -1,4 +1,7 @@
-import Response.Regular.RepairChoices
+module
+
+public import Response.Regular.RepairChoices
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

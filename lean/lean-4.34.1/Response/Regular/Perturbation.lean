@@ -1,5 +1,8 @@
-import Response.Regular.Hellinger
-import Response.Regular.Gibbs
+module
+
+public import Response.Regular.Hellinger
+public import Response.Regular.Gibbs
+@[expose] public section
 
 open Real
 noncomputable section

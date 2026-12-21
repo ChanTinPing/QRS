@@ -1,5 +1,8 @@
-import TerminalDegreeGridEventTransfer
-import TerminalDegreeCensoredIndicators
+module
+
+public import TerminalDegreeGridEventTransfer
+public import TerminalDegreeCensoredIndicators
+@[expose] public section
 
 /-! A usable finite wrapper for the uniform terminal degree gate.
 The only allowed comparison with a discrete clock mesh is the single

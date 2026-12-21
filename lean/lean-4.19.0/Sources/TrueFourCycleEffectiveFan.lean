@@ -1,4 +1,7 @@
-import TrueFourCycleOwnedBraceTransfer
+module
+
+public import TrueFourCycleOwnedBraceTransfer
+@[expose] public section
 
 /-! A clean open effective core is a fan over an ordinary link path,
 with the initial planted triangle's rim edge still present but its

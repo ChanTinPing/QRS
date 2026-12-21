@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRawPhysicalTail
-import BookPrivateCavitySameMStaticTrueDegreeGateRawTailUniform
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRawPhysicalTail
+public import BookPrivateCavitySameMStaticTrueDegreeGateRawTailUniform
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

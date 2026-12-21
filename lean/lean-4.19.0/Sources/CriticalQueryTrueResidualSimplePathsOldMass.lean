@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsOldShortCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsOldShortCount
+@[expose] public section
 
 /-! The probability of touching one prescribed old label, averaged
 over the real root neighbor. A beginning already inside the old

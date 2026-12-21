@@ -1,7 +1,10 @@
-import SATEnergyActualAppendedRelay
-import SATEnergyActualNorthState
-import SATEnergyActualPoissonAE
-import SATEnergyMeasuredMarkedRelay
+module
+
+public import SATEnergyActualAppendedRelay
+public import SATEnergyActualNorthState
+public import SATEnergyActualPoissonAE
+public import SATEnergyMeasuredMarkedRelay
+@[expose] public section
 
 /-!
 # Direct substitution of actual clock probabilities into the analytic relay weight

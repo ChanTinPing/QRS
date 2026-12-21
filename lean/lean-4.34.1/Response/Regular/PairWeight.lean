@@ -1,6 +1,9 @@
-import Response.Regular.SourceWeight
-import Response.Regular.PinRemainder
-import Response.Regular.Coupling
+module
+
+public import Response.Regular.SourceWeight
+public import Response.Regular.PinRemainder
+public import Response.Regular.Coupling
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

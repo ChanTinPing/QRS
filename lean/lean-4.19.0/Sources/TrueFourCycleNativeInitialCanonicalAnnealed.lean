@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialActualAnnealed
-import TrueFourCycleNativeTerminalCanonicalNoise
-import TrueFourCycleNativeSeedSixHost
+module
+
+public import TrueFourCycleNativeInitialActualAnnealed
+public import TrueFourCycleNativeTerminalCanonicalNoise
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! Canonical actual integer prefix result for the initial physical
 defect. This bounds the one oriented open-link signed sector only;

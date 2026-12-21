@@ -1,5 +1,8 @@
-import BookSingleSurvivalOwnerLedger
-import CriticalQueryTrueResidualSimplePathsSeedHistory
+module
+
+public import BookSingleSurvivalOwnerLedger
+public import CriticalQueryTrueResidualSimplePathsSeedHistory
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival
 open JSP960.BookSingleSurvival BirthLedger OwnerLedger

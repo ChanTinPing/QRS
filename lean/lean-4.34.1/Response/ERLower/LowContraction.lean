@@ -1,4 +1,7 @@
-import Response.ERLower.PriceDegree
+module
+
+public import Response.ERLower.PriceDegree
+@[expose] public section
 
 /-! Quantitative low-information contraction for the real cavity
 recursion, including the good sector and both kinds of rare tails. -/

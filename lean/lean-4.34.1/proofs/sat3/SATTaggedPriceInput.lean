@@ -1,4 +1,7 @@
-import SATTaggedHorner
+module
+
+public import SATTaggedHorner
+@[expose] public section
 
 /-! Directed endpoint arithmetic. Positive and negative parts of the
 price polynomial are rounded separately; the knot allowance may have

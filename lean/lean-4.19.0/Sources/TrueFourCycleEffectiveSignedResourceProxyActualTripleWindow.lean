@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhysicalTripleLink
-import TrueFourCycleEffectiveMixedNativeMaskMass
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhysicalTripleLink
+public import TrueFourCycleEffectiveMixedNativeMaskMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival

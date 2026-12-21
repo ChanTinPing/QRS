@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpBound
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpBound
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 /-! Pass the normalized log baseline to the literal private endpoint
 probability; this controls the uncentered mass, not only differences. -/

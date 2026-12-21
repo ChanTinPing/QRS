@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Response.Regular.PivotWays
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Response.Regular.PivotWays
+@[expose] public section
 
 open Finset Filter Topology Real Stirling
 noncomputable section

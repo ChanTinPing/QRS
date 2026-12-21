@@ -1,6 +1,9 @@
-import SATEnergyEdgeCap
-import SATEnergyWholeAverages
-import SATReverseEdgeTrial
+module
+
+public import SATEnergyEdgeCap
+public import SATEnergyWholeAverages
+public import SATReverseEdgeTrial
+@[expose] public section
 
 /-! True integrable prices on untruncated physical flags. The two
 single-report prices and the two actual errors are transported through

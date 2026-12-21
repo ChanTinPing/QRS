@@ -1,5 +1,8 @@
-import ZigzagMenuWindow
-import Response.Zigzag.Conditional
+module
+
+public import ZigzagMenuWindow
+public import Response.Zigzag.Conditional
+@[expose] public section
 
 /-! On each observed fibre we need only the smallest failing budget.
 This avoids summing the failure estimate over the colour range. -/

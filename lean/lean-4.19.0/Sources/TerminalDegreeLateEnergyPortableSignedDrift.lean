@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFinalPhysical
-import TerminalDegreeLateEnergyPortableAllAux
-import TerminalDegreeLateEnergyPortableDriftScalars
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFinalPhysical
+public import TerminalDegreeLateEnergyPortableAllAux
+public import TerminalDegreeLateEnergyPortableDriftScalars
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity BookPrivateCavity.SameM BookJointSurvival BookJointSurvival.Timeline Filter

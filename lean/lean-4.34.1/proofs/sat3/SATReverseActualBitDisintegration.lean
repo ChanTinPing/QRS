@@ -1,5 +1,8 @@
-import SATReverseActualBitRefresh
-import SATReverseActualSocketKLLimit
+module
+
+public import SATReverseActualBitRefresh
+public import SATReverseActualSocketKLLimit
+@[expose] public section
 
 /-! Disintegrate the true marked experiment, not a separately
 postulated bit channel. Conditioning jointly on a visible set and

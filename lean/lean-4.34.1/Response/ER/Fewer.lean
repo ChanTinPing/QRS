@@ -1,5 +1,8 @@
-import Response.ER.Amplify
-import Response.ER.Optimal
+module
+
+public import Response.ER.Amplify
+public import Response.ER.Optimal
+@[expose] public section
 open Real Finset Filter
 open scoped Topology
 noncomputable section

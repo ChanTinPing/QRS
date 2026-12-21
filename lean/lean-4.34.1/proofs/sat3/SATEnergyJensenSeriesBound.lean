@@ -1,5 +1,8 @@
-import SATEnergyJensenReadBounds
-import SATEnergyWeightedMomentSeries
+module
+
+public import SATEnergyJensenReadBounds
+public import SATEnergyWeightedMomentSeries
+@[expose] public section
 
 /-! Sum the certified first 27 moment coefficients and their positive
 geometric tail. The fixed polynomial endpoint is the actual inequality

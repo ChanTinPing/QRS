@@ -1,4 +1,7 @@
-import RegularDensityFibre
+module
+
+public import RegularDensityFibre
+@[expose] public section
 
 /-! The exact cost of the missing two-replica samples can be deducted
 from an upper bound on the unscreened second moment. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleThinFreshAtlas
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshReplayRecognition
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshCompleteRowAdmit
+module
+
+public import TrueFourCycleThinFreshAtlas
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshReplayRecognition
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshCompleteRowAdmit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import TrueFourCycleOffFixedPaidMass
+module
+
+public import TrueFourCycleOffFixedPaidMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

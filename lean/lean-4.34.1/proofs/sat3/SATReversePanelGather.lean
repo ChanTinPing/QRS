@@ -1,5 +1,8 @@
-import SATReverseTowerVariable
-import SATReversePanelRealization
+module
+
+public import SATReverseTowerVariable
+public import SATReversePanelRealization
+@[expose] public section
 
 noncomputable section
 open scoped Classical

@@ -1,6 +1,9 @@
-import TrueFourCycleForwardActualPivotPrune
-import TrueFourCycleForwardInvokeTransport
-import TrueFourCycleForwardNamedSlots
+module
+
+public import TrueFourCycleForwardActualPivotPrune
+public import TrueFourCycleForwardInvokeTransport
+public import TrueFourCycleForwardNamedSlots
+@[expose] public section
 
 /-! Exact handoff from two accepting raw-clock worlds to the
 pivot-removed common physical tape in the zero-extra case. The full

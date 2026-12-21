@@ -1,4 +1,7 @@
-import TerminalDegreeNativePredictorGridBudget
+module
+
+public import TerminalDegreeNativePredictorGridBudget
+@[expose] public section
 
 /-! Positive extension of the physical drift schedule off the
 accepted-index window. The positive predictable weights required by

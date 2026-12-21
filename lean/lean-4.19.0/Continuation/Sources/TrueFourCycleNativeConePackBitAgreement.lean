@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConePortPack
-import TrueFourCycleEffectiveFinitePathCovariance
+module
+
+public import TrueFourCycleNativeConePortPack
+public import TrueFourCycleEffectiveFinitePathCovariance
+@[expose] public section
 
 /-! All three literal routed seed bits agree with their measured
 cone pack on the common shallow-private event. The a.e. guard is

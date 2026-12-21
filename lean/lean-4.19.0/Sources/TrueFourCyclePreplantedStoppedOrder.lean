@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedMixedPaidOrder
+module
+
+public import TrueFourCycleStoppedMixedPaidOrder
+@[expose] public section
 
 /-! The real decreasing-time ancestry comparison with named core
 types still enabled in the physical program. At each use of admission

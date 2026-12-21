@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxRootedImage
-import RemovalTerminalLawEarlyTrackingBFLMomentRoster
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxRootedImage
+public import RemovalTerminalLawEarlyTrackingBFLMomentRoster
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.RemovalTerminalLaw

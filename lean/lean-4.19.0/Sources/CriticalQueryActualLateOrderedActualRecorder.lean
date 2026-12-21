@@ -1,5 +1,8 @@
-import CriticalQueryActualLateOrderedJointLaw
-import CriticalQueryReferenceVisibleSplice
+module
+
+public import CriticalQueryActualLateOrderedJointLaw
+public import CriticalQueryReferenceVisibleSplice
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

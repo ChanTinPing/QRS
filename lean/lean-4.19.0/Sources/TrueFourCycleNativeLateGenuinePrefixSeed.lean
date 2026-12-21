@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateGenuineExtraReclassify
-import BookJointSurvivalBirthPrefix
+module
+
+public import TrueFourCycleNativeLateGenuineExtraReclassify
+public import BookJointSurvivalBirthPrefix
+@[expose] public section
 
 /-! Freeze the genuine preplant from a prefix, not with knowledge of
 its continuation. The same relative-extra formula holds for every

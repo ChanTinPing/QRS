@@ -1,5 +1,8 @@
-import TerminalDegreeRootedChartCount
-import TerminalDegreeMarkedSpreadScale
+module
+
+public import TerminalDegreeRootedChartCount
+public import TerminalDegreeMarkedSpreadScale
+@[expose] public section
 
 /-! Pay the two actual cut-template rooted counting bills. The remaining
 shape hypotheses are integer edge counts of the literal encoded recipe,

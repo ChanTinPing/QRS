@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicFrozenKey
+module
+
+public import CriticalQueryActualLateNativeCyclicFrozenKey
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRowRemovedFactor
-import BookPrivateCavityPairCalibration
+module
+
+public import TrueFourCycleNativeRowRemovedFactor
+public import BookPrivateCavityPairCalibration
+@[expose] public section
 
 /-! A retained side assay is a singleton at an actual private child
 history. Its ordinary parent is present in the graph's catalogue but

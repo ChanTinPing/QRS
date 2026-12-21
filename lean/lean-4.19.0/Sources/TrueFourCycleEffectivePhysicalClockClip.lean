@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveArmConvolution
-import TrueFourCycleEffectiveFactorPathWeights
+module
+
+public import TrueFourCycleEffectiveArmConvolution
+public import TrueFourCycleEffectiveFactorPathWeights
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

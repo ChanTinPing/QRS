@@ -1,4 +1,7 @@
-import SATEnergyWholeStar
+module
+
+public import SATEnergyWholeStar
+@[expose] public section
 
 /-!
 # Reading actual child halves out of a coherent Poisson window sequence

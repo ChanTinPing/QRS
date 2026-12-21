@@ -1,5 +1,8 @@
-import SATEnergyNamedPhysicalPorts
-import SATEnergyUnbiasedOnwardBudget
+module
+
+public import SATEnergyNamedPhysicalPorts
+public import SATEnergyUnbiasedOnwardBudget
+@[expose] public section
 
 /-! Counting budget for one physical query, before any labels are
 coarsened. An entering socket is always counted with its actual root

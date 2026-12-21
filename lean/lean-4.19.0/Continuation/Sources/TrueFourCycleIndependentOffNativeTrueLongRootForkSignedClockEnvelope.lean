@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkClockEnvelope
-import TrueFourCycleLongInjectiveActualWindowCommonRate
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkClockEnvelope
+public import TrueFourCycleLongInjectiveActualWindowCommonRate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Real

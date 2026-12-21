@@ -1,5 +1,8 @@
-import RegularLongPins
-import RegularEmbeddingCount
+module
+
+public import RegularLongPins
+public import RegularEmbeddingCount
+@[expose] public section
 
 /-! Marking one of the distinct sockets of a cycle gives a bijection
 with directed tours. This also counts cycles avoiding an arbitrary vertex set. -/

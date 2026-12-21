@@ -1,4 +1,7 @@
-import Response.Zigzag.Opt
+module
+
+public import Response.Zigzag.Opt
+@[expose] public section
 
 /-! The probability of the top class is 1-Lipschitz in the target
 mean. Both the top-class indicator and the size minus that indicator

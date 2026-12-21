@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveNativeMiddleCell
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
-import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+module
+
+public import TrueFourCycleLongInjectiveNativeMiddleCell
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
+public import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

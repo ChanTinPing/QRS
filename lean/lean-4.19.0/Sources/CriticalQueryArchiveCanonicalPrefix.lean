@@ -1,5 +1,8 @@
-import CriticalQueryTrueProcessedEnergyTail
-import CriticalQueryArchiveWidth
+module
+
+public import CriticalQueryTrueProcessedEnergyTail
+public import CriticalQueryArchiveWidth
+@[expose] public section
 
 /-! Every boundary of the recorded cohort archive is at the corresponding
 canonical preaction cursor. In particular, the archive borrows the width

@@ -1,4 +1,7 @@
-import Response.SAT.Gate
+module
+
+public import Response.SAT.Gate
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
-import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedPoissonReference
+public import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

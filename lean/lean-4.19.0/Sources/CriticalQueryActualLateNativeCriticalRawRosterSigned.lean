@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeGrowingCyclicPGWResidualComplete
-import CriticalQueryActualLateNativeCriticalSignedComplete
+module
+
+public import CriticalQueryActualLateNativeGrowingCyclicPGWResidualComplete
+public import CriticalQueryActualLateNativeCriticalSignedComplete
+@[expose] public section
 
 /-! Whole labelled quenched adjacency at every admissible roster simultaneously.
 The exceptional host gate is independent of the chosen roster. -/

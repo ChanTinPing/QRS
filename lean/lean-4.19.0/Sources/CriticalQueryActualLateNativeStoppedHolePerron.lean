@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeStoppedHoleDensity
-import CriticalQueryTrueResidualForestNativeRayleighRMS
-import CriticalQueryTrueResidualForestNativeHolePerron
+module
+
+public import CriticalQueryActualLateNativeStoppedHoleDensity
+public import CriticalQueryTrueResidualForestNativeRayleighRMS
+public import CriticalQueryTrueResidualForestNativeHolePerron
+@[expose] public section
 
 /-! Interface to the existing Perron theorem on the literal production
 hole. Any relative degree energy bounded by a constant times the

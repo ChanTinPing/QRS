@@ -1,4 +1,7 @@
-import Response.Regular.WeightedSelections
+module
+
+public import Response.Regular.WeightedSelections
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

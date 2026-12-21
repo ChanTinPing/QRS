@@ -1,5 +1,8 @@
-import Response.SAT.Jump
-import Response.SAT.Chord
+module
+
+public import Response.SAT.Jump
+public import Response.SAT.Chord
+@[expose] public section
 open Real
 open scoped RealInnerProductSpace
 noncomputable section

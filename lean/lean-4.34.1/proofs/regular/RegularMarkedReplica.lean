@@ -1,5 +1,8 @@
-import RegularMarkedPins
-import RegularMarks
+module
+
+public import RegularMarkedPins
+public import RegularMarks
+@[expose] public section
 
 /-! The two tapes are independent in the local reference law. The
 matching itself is shared, so the two-replica kernel pays 1/d only once. -/

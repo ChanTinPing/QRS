@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairBackwardValue
-import CriticalQueryOrderedRankPhysicalHits
+module
+
+public import CriticalQueryPhysicalPairBackwardValue
+public import CriticalQueryOrderedRankPhysicalHits
+@[expose] public section
 
 /-! An entire physical birth batch can contain a selected ancestry rank
 and still be tested against the ordinary walk. Conditioning is only on

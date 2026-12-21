@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathEqualSignedNumerics
-import TrueFourCycleEffectiveSignedPrefixSingleFaceTop
-import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathEqualSignedNumerics
+public import TrueFourCycleEffectiveSignedPrefixSingleFaceTop
+public import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory Filter

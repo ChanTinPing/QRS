@@ -1,4 +1,7 @@
-import Response.SATModel.Multiply
+module
+
+public import Response.SATModel.Multiply
+@[expose] public section
 
 /-!
 # The compound-Poisson product is Lipschitz in the warning Gram norm

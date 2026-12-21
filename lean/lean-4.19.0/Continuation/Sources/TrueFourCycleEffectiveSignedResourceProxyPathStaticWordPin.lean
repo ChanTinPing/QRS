@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOccupiedRepeatPairFold
-import TrueFourCycleEffectiveUnrestrictedWalkConvolution
+module
+
+public import TrueFourCycleEffectiveOccupiedRepeatPairFold
+public import TrueFourCycleEffectiveUnrestrictedWalkConvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

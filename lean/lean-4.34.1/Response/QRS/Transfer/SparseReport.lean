@@ -1,6 +1,9 @@
-import Response.QRS.Transfer.DyadicReport
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import Response.QRS.Transfer.DyadicReport
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+@[expose] public section
 
 /-!
 # An unconditional finite binary compression bound

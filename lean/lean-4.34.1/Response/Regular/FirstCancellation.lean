@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Response.Regular.LocalLimit
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Response.Regular.LocalLimit
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

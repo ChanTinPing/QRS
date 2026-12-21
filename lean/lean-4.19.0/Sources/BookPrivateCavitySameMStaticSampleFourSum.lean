@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticSampleMarginals
+module
+
+public import BookPrivateCavitySameMStaticSampleMarginals
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

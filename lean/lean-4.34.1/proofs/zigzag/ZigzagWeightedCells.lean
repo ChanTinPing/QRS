@@ -1,4 +1,7 @@
-import ZigzagWeightedSlots
+module
+
+public import ZigzagWeightedSlots
+@[expose] public section
 
 /-! Insert an arbitrary nonnegative completion weight into the
 disjoint-cell activity expansion. -/

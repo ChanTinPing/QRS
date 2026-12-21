@@ -1,6 +1,9 @@
-import Mathlib.Basic.NNReal.Basic
-import Response.QRS.Coarse
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.NNReal.Basic
+public import Response.QRS.Coarse
+public import Mathlib.Tactic.Ring
+@[expose] public section
 open NNReal Finset
 noncomputable section
 namespace Response.QRS

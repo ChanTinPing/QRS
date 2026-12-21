@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateProjectPositive
-import BookPrivateCavitySameMStaticTrueDegreeGateMarkedClock
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateProjectPositive
+public import BookPrivateCavitySameMStaticTrueDegreeGateMarkedClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

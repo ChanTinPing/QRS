@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialFreshPrice
+module
+
+public import TrueFourCycleNativeInitialFreshPrice
+@[expose] public section
 
 /-! A shared routed private pivot has one shared attachment
 resource, not just a matching physical triangle. From opposite

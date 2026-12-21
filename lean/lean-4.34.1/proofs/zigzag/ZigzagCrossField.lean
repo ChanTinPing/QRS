@@ -1,4 +1,7 @@
-import ZigzagCrossEdgeForm
+module
+
+public import ZigzagCrossEdgeForm
+@[expose] public section
 
 /-! Effective field on equal-size residues with different vertex sets. -/
 open Finset Real

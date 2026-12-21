@@ -1,5 +1,8 @@
-import TrueFourCycleNativeShortConeCovariance
-import TrueFourCycleNativeTetraPackedComparison
+module
+
+public import TrueFourCycleNativeShortConeCovariance
+public import TrueFourCycleNativeTetraPackedComparison
+@[expose] public section
 
 /-! Time parameters vary measurably while all named-mark and port
 laws remain fixed. This is distinct from pointwise measurability

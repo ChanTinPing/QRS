@@ -1,7 +1,10 @@
+module
+
 -- Source only. Actual trimmed jointly-open K versus one common signed K' on missing pairs.
-import TrueFourCycleAdjacentOpenActualBoundaryRows
-import TrueFourCycleAdjacentOpenActualInteriorTail
-import TrueFourCycleAdjacentOpenSamePrivateWedgeMain
+public import TrueFourCycleAdjacentOpenActualBoundaryRows
+public import TrueFourCycleAdjacentOpenActualInteriorTail
+public import TrueFourCycleAdjacentOpenSamePrivateWedgeMain
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

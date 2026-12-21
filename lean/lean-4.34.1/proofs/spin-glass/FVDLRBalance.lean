@@ -1,4 +1,7 @@
-import FVGibbsFields
+module
+
+public import FVGibbsFields
+@[expose] public section
 
 /-!
 # Exact single-spin transport

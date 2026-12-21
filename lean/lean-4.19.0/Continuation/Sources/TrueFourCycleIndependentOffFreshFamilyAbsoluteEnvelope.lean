@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshLongCellsTotal
-import TrueFourCycleIndependentOffOldAnchorClockSum
-import TrueFourCycleIndependentOffFreshSignedCutAssembly
+module
+
+public import TrueFourCycleIndependentOffFreshLongCellsTotal
+public import TrueFourCycleIndependentOffOldAnchorClockSum
+public import TrueFourCycleIndependentOffFreshSignedCutAssembly
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

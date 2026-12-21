@@ -1,5 +1,8 @@
-import MetastateSupport
-import Mathlib.MeasureTheory.Measure.Support
+module
+
+public import MetastateSupport
+public import Mathlib.MeasureTheory.Measure.Support
+@[expose] public section
 
 namespace FVGibbs.Metastate
 open MeasureTheory ProbabilityTheory Filter FVExterior BoundaryGap TopologicalSpace

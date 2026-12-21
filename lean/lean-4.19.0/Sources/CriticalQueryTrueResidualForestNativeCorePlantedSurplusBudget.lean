@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedSurplusGeometry
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedSurplusGeometry
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-! Uniform fixed-quota row surplus hazard. It is charged at the current
 actual seen history, not from a putative independent-edge law. -/

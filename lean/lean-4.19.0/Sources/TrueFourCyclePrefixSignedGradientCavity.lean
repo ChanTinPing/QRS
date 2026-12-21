@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientAssembly
-import TerminalDegreeNativePredictorRootCalibration
+module
+
+public import TrueFourCyclePrefixSignedGradientAssembly
+public import TerminalDegreeNativePredictorRootCalibration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

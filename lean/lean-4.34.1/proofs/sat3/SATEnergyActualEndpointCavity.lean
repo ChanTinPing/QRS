@@ -1,5 +1,8 @@
-import SATEnergyRerootEndpointClock
-import SATEnergyActualRelayCover
+module
+
+public import SATEnergyRerootEndpointClock
+public import SATEnergyActualRelayCover
+@[expose] public section
 
 /-!
 # The two marked-clause reads are precisely those same labeled child halves

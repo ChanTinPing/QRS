@@ -1,6 +1,9 @@
-import TrueFourCycleFreshShortStoppedSeedCharge
-import TrueFourCycleIndependentOffSameCutStoppedGate
-import BookJointSurvivalCanonicalGuard
+module
+
+public import TrueFourCycleFreshShortStoppedSeedCharge
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+public import BookJointSurvivalCanonicalGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalDegreeAdaptive

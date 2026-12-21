@@ -1,4 +1,7 @@
-import Response.Cube.Cavity
+module
+
+public import Response.Cube.Cavity
+@[expose] public section
 
 noncomputable section
 open Filter Finset

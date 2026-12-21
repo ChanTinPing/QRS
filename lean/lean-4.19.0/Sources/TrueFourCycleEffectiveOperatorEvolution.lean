@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDissipation
-import TrueFourCycleEffectiveFlatProjector
+module
+
+public import TrueFourCycleEffectiveDissipation
+public import TrueFourCycleEffectiveFlatProjector
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped RealInnerProductSpace

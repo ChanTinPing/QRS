@@ -1,5 +1,8 @@
-import HEAGaussian
-import FinitePositivity
+module
+
+public import HEAGaussian
+public import FinitePositivity
+@[expose] public section
 
 /-!
 # Gaussian rectangles at a specified dyadic level

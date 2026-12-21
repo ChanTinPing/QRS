@@ -1,4 +1,7 @@
-import CriticalQueryTrueOldSignedDrive
+module
+
+public import CriticalQueryTrueOldSignedDrive
+@[expose] public section
 
 /-! Pack the processed-column martingale, live boundary, restart
 charges and host spectral residual into one explicit actual bound. -/

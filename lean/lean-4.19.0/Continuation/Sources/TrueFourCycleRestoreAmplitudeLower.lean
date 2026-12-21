@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreRawClosingBudget
+module
+
+public import TrueFourCycleRestoreRawClosingBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline Filter

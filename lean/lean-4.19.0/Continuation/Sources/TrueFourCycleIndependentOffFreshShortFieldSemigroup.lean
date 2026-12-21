@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualShortExclusions
-import TrueFourCycleEffectiveLinkMixing
+module
+
+public import TrueFourCycleIndependentOffFreshActualShortExclusions
+public import TrueFourCycleEffectiveLinkMixing
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix MeasureTheory Set JSP960.TrueFourCycle

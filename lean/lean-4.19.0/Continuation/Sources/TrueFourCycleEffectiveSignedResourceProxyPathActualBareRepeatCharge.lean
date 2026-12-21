@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualBareRepeat
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualBareRepeat
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory Matrix

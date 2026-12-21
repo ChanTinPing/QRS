@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedNativeMaskMass
-import TrueFourCycleEffectiveMixedNativeScalars
-import TrueFourCycleEffectiveMixedDuplicateNativeScalar
+module
+
+public import TrueFourCycleEffectiveMixedNativeMaskMass
+public import TrueFourCycleEffectiveMixedNativeScalars
+public import TrueFourCycleEffectiveMixedDuplicateNativeScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

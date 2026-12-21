@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeRingRetainedLong
-import CriticalQueryTrueResidualSimplePathsSeedRoster
-import Mathlib.Data.Matrix.Notation
+module
+
+public import CriticalQueryTrueResidualForestNativeRingRetainedLong
+public import CriticalQueryTrueResidualSimplePathsSeedRoster
+public import Mathlib.Data.Matrix.Notation
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

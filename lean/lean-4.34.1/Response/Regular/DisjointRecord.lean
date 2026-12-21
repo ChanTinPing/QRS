@@ -1,4 +1,7 @@
-import Response.Regular.SupportCover
+module
+
+public import Response.Regular.SupportCover
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

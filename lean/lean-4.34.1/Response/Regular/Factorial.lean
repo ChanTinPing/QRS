@@ -1,5 +1,8 @@
-import Response.Regular.Sieve
-import Response.Regular.Lower
+module
+
+public import Response.Regular.Sieve
+public import Response.Regular.Lower
+@[expose] public section
 
 open Filter
 noncomputable section

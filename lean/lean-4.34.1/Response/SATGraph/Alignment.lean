@@ -1,4 +1,7 @@
-import Response.SATGraph.Inventory
+module
+
+public import Response.SATGraph.Inventory
+@[expose] public section
 
 /-!
 # Matching every possible equal type simultaneously

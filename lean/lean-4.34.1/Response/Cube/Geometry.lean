@@ -1,4 +1,7 @@
-import Response.Cube.Process
+module
+
+public import Response.Cube.Process
+@[expose] public section
 
 namespace Response.Cube
 open Finset

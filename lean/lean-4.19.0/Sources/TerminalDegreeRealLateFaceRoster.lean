@@ -1,4 +1,7 @@
-import TerminalDegreeLateBoundaryTrim
+module
+
+public import TerminalDegreeLateBoundaryTrim
+@[expose] public section
 
 /-! All physical tests in an actual late path are on its new births
 and the at most four endpoints of its own untouched start focus.

@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideChart
-import BookPrivateCavityBFLForwardSideCutoff
+module
+
+public import BookPrivateCavityBFLForwardSideChart
+public import BookPrivateCavityBFLForwardSideCutoff
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter

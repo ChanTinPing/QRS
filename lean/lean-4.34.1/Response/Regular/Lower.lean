@@ -1,6 +1,9 @@
-import Response.Regular.Conditioning
-import Response.Regular.Distribution
-import Response.Regular.Forest
+module
+
+public import Response.Regular.Conditioning
+public import Response.Regular.Distribution
+public import Response.Regular.Forest
+@[expose] public section
 
 open Filter SimpleGraph Real
 open scoped Classical

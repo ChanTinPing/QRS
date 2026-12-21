@@ -1,4 +1,7 @@
-import SATDotRayCumulative
+module
+
+public import SATDotRayCumulative
+@[expose] public section
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur
 open MeasureTheory Finset

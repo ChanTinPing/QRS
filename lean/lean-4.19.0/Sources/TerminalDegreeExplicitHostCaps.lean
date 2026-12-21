@@ -1,4 +1,7 @@
-import TerminalDegreeTailPower
+module
+
+public import TerminalDegreeTailPower
+@[expose] public section
 
 /-! Concrete two-sided host caps from the same ratio gate. The upper
 target 0.715 sqrt n leaves strict slack; the lower target is stronger

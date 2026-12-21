@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJet
-import BookPrivateCavitySameMStaticTrueDegreeGatePicardDepth
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJet
+public import BookPrivateCavitySameMStaticTrueDegreeGatePicardDepth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset

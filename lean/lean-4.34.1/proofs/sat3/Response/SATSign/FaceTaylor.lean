@@ -1,4 +1,7 @@
-import Response.SATSign.FaceJoin
+module
+
+public import Response.SATSign.FaceJoin
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset Filter

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDisjointOrdersMass
-import TrueFourCycleEffectiveSignedResourceProxyPathWeightedPrefix
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDisjointOrdersMass
+public import TrueFourCycleEffectiveSignedResourceProxyPathWeightedPrefix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity

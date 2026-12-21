@@ -1,4 +1,7 @@
-import SATEnergyFreshSocketQueue
+module
+
+public import SATEnergyFreshSocketQueue
+@[expose] public section
 
 /-!
 # The actual mate trace obeys the fresh breadth-first queue invariant

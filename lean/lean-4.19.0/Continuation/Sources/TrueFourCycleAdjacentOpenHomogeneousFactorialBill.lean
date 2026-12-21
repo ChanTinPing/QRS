@@ -1,5 +1,8 @@
+module
+
 -- Source only. Uniform factorial bill before short-path relative calibration.
-import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousBillsFullFactorial
+public import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousBillsFullFactorial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity

@@ -1,7 +1,10 @@
-import TrueFourCycleSameMOrdinaryThickNumbers
-import TrueFourCycleSameMOrdinaryThickGuard
-import TerminalDegreeNativeMovingStripeFeasible
-import TrueFourCyclePrefixSignedGradientCavity
+module
+
+public import TrueFourCycleSameMOrdinaryThickNumbers
+public import TrueFourCycleSameMOrdinaryThickGuard
+public import TerminalDegreeNativeMovingStripeFeasible
+public import TrueFourCyclePrefixSignedGradientCavity
+@[expose] public section
 
 /-! Source-only natural nominal calibration of the actual independent
 private field on the same live physical support as the thick initial

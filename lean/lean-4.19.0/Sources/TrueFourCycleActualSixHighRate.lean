@@ -1,4 +1,7 @@
-import TrueFourCycleActualSixModerateRate
+module
+
+public import TrueFourCycleActualSixModerateRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline Filter

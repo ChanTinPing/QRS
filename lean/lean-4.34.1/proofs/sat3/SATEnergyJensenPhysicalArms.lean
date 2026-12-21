@@ -1,5 +1,8 @@
-import SATEnergyJensenScalarSeries
-import SATEnergyTrueArmJensen
+module
+
+public import SATEnergyJensenScalarSeries
+public import SATEnergyTrueArmJensen
+@[expose] public section
 
 /-! Use the actual independent Poisson arms: condition on D first, apply
 the true Jensen bound to A, then integrate D. Only the resulting field

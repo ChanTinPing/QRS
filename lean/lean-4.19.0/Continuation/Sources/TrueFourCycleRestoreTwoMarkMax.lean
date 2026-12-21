@@ -1,4 +1,7 @@
-import TrueFourCycleRawProxyTriangleFubini
+module
+
+public import TrueFourCycleRawProxyTriangleFubini
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory JSP960.BookPrivateCavity intervalIntegral

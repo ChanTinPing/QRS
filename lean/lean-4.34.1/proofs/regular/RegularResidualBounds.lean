@@ -1,4 +1,7 @@
-import RegularHardRing
+module
+
+public import RegularHardRing
+@[expose] public section
 
 /-! The forbidden contribution is bounded by the unrestricted trace.
 The allowed contribution is strictly positive in every length ≥ 3. -/

@@ -1,5 +1,8 @@
-import Response.Cube.Forest
-import Response.Cube.Rules
+module
+
+public import Response.Cube.Forest
+public import Response.Cube.Rules
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

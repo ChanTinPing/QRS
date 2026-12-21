@@ -1,4 +1,7 @@
-import ERMacroDensity
+module
+
+public import ERMacroDensity
+@[expose] public section
 
 /-! Exact expected degree counts. Size bias of the public macro type is
 cancelled by the number of whole stars in a macro of that type. -/

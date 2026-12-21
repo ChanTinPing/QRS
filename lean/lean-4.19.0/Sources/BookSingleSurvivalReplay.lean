@@ -1,4 +1,7 @@
-import BookSingleSurvivalCatalog
+module
+
+public import BookSingleSurvivalCatalog
+@[expose] public section
 
 /-!
 # Canonical eager log replay, block-locality, and the positive event

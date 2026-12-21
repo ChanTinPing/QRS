@@ -1,5 +1,8 @@
-import Response.SAT.Jet
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.SAT.Jet
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.SAT.Reflection

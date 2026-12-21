@@ -1,5 +1,8 @@
-import Response.SAT.GHorner
-import Response.SAT.GDiagonalTable
+module
+
+public import Response.SAT.GHorner
+public import Response.SAT.GDiagonalTable
+@[expose] public section
 
 namespace Response.SAT.Frame.Margin
 

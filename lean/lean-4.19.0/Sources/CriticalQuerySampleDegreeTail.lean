@@ -1,4 +1,7 @@
-import CriticalQueryTrueNeighborArrival
+module
+
+public import CriticalQueryTrueNeighborArrival
+@[expose] public section
 
 /-!
 # Maximum sample-neighborhood count from exact hypergeometric factorials

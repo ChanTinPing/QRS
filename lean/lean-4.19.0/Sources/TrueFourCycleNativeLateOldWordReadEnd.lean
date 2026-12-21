@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualPrototypeWords
-import TrueFourCycleNativePredictableLogicalScope
+module
+
+public import TrueFourCycleNativeActualPrototypeWords
+public import TrueFourCycleNativePredictableLogicalScope
+@[expose] public section
 
 /-! A retained old resource is not just a possible word in the
 birth forest: its prototype ends in a specific marked read in its

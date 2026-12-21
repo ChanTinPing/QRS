@@ -1,5 +1,8 @@
-import SATReverseActualBitDisintegration
-import SATReverseActualVariableLimit
+module
+
+public import SATReverseActualBitDisintegration
+public import SATReverseActualVariableLimit
+@[expose] public section
 
 /-! Identify the bare-cell likelihood from the genuine variable
 record, including the selected bit and its exact mass in the

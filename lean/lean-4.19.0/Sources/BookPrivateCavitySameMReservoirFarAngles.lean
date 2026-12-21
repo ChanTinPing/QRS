@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirGaussianIntegralLimit
+module
+
+public import BookPrivateCavitySameMReservoirGaussianIntegralLimit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

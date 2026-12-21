@@ -1,5 +1,8 @@
-import SATSchurBitPack
-import SATNullSchurCertificate
+module
+
+public import SATSchurBitPack
+public import SATNullSchurCertificate
+@[expose] public section
 
 /-! Each split is an equality of natural numbers checked by the kernel.
 The metaprogram selects the width and proposes intermediate values. -/

@@ -1,5 +1,8 @@
-import CriticalQueryActualVisibleTotalBill
-import CriticalQueryActualTotalSquare
+module
+
+public import CriticalQueryActualVisibleTotalBill
+public import CriticalQueryActualTotalSquare
+@[expose] public section
 
 /-! The squared total-offspring error in the concrete visible TV is
 the decomposition for the genuine fixed-size sample, with the unseen

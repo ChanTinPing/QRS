@@ -1,5 +1,8 @@
-import ZigzagPositiveRoot
-import ZigzagPositiveProfile
+module
+
+public import ZigzagPositiveRoot
+public import ZigzagPositiveProfile
+@[expose] public section
 
 /-! Extract a family of actual disjoint pairs of matchings, all with the
 same sizes, from the pruned two-size partition function. -/

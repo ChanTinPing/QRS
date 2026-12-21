@@ -1,5 +1,8 @@
-import SATEnergyActualSelectedStar
-import SATEnergyActualMeasuredClock
+module
+
+public import SATEnergyActualSelectedStar
+public import SATEnergyActualMeasuredClock
+@[expose] public section
 
 /-!
 # The same complete root clock under the raw child law and the physical law

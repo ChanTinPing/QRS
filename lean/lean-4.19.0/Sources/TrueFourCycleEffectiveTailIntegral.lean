@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedColumn
+module
+
+public import TrueFourCycleEffectiveSignedColumn
+@[expose] public section
 
 /-! Column budgets for the actual integrals of the signed long tail
 after a right-hand opening. Entrywise integration happens only after

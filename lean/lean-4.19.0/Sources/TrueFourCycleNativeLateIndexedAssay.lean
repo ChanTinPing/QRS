@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateRosterActualCheck
+module
+
+public import TrueFourCycleNativeLateRosterActualCheck
+@[expose] public section
 
 /-! Use a literal index of the mixed stopped program rather
 than naming a decomposition of its phase list by hand. -/

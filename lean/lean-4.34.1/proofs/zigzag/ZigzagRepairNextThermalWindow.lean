@@ -1,4 +1,7 @@
-import ZigzagRepairNextThermal
+module
+
+public import ZigzagRepairNextThermal
+@[expose] public section
 
 /-! Uniform version of the single-mass estimate on the ambient
 graph, with the intensity determined by the smaller residue. -/

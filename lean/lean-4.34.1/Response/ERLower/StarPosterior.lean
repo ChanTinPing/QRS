@@ -1,5 +1,8 @@
-import Response.ERLower.StarBayes
-import Response.ERLower.ReportTilt
+module
+
+public import Response.ERLower.StarBayes
+public import Response.ERLower.ReportTilt
+@[expose] public section
 
 /-! The finite star posterior of the output letter is exactly the R(P)
 which enters the low- and high-information contractions. -/

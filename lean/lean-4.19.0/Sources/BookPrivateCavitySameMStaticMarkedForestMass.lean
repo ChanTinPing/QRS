@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticForestCompositions
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import BookPrivateCavitySameMStaticForestCompositions
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

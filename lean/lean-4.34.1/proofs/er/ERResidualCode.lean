@@ -1,6 +1,9 @@
-import ERResidualVisible
-import ERResidualPinBayes
-import ERResidualStage
+module
+
+public import ERResidualVisible
+public import ERResidualPinBayes
+public import ERResidualStage
+@[expose] public section
 
 /-! The real joint output used in physical comparisons has the same
 conditional reads as the stage with a numbered row and true pins. -/

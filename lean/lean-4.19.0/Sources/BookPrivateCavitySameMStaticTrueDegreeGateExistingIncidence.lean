@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateClosedStability
-import BookPrivateCavityBridge
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateClosedStability
+public import BookPrivateCavityBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter NormedSpace

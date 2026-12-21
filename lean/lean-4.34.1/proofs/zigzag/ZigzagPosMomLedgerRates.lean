@@ -1,4 +1,7 @@
-import ZigzagPosMomLedger
+module
+
+public import ZigzagPosMomLedger
+@[expose] public section
 
 /-! Exponents of the deterministic error terms at the critical peak. -/
 open Finset Real Filter

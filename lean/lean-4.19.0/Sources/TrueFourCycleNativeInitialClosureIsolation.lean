@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialActualChartMembership
+module
+
+public import TrueFourCycleNativeInitialActualChartMembership
+@[expose] public section
 
 /-! On the effective open link the third seed resource is the
 closure edge. It touches no named gate, and its private tag

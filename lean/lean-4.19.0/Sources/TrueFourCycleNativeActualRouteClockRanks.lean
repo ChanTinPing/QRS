@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialPaidChart
+module
+
+public import TrueFourCycleNativeInitialPaidChart
+@[expose] public section
 
 /-! A paid selector inherits the true order on its own leg.
 Comparing two names by their clocks reverses catalogue depth;

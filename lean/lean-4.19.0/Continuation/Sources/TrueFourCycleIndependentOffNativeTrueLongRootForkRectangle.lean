@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkClosedLink
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkClosedLink
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

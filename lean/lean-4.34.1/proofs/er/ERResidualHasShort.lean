@@ -1,4 +1,7 @@
-import ERResidualCutRestored
+module
+
+public import ERResidualCutRestored
+@[expose] public section
 
 /-! A small L1 distance to one such restored output suffices, uniformly in the physical location. -/
 noncomputable section

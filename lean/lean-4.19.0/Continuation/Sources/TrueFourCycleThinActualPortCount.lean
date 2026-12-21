@@ -1,6 +1,9 @@
-import TrueFourCycleThinPhysicalCarrier
-import TrueFourCycleIndependentOffNativeTrueLongRootForkActualCountSchedule
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshRowCount
+module
+
+public import TrueFourCycleThinPhysicalCarrier
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkActualCountSchedule
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshRowCount
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set Filter Matrix JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

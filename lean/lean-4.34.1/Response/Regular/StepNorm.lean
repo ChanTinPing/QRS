@@ -1,4 +1,7 @@
-import Response.Regular.StepMass
+module
+
+public import Response.Regular.StepMass
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

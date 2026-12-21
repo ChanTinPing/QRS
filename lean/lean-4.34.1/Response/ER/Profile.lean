@@ -1,5 +1,8 @@
-import Response.ER.Bridge
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Response.ER.Bridge
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 open Real Finset Filter
 open scoped Topology
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.Regular.Locator
-import Response.Regular.Quantitative
+module
+
+public import Response.Regular.Locator
+public import Response.Regular.Quantitative
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

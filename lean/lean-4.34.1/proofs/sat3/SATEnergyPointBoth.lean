@@ -1,9 +1,12 @@
-import SATEnergyInvoicePositive
-import SATEnergyPointRow
-import SATEnergyVariableWitness
-import SATEnergyFixedWindowFresh
-import SATReverseClauseWitness
-import SATReverseVertexEstimate
+module
+
+public import SATEnergyInvoicePositive
+public import SATEnergyPointRow
+public import SATEnergyVariableWitness
+public import SATEnergyFixedWindowFresh
+public import SATReverseClauseWitness
+public import SATReverseVertexEstimate
+@[expose] public section
 noncomputable section
 open scoped Classical Topology ENNReal ProbabilityTheory
 open Finset MeasureTheory ProbabilityTheory Response.SATGraph Filter Real

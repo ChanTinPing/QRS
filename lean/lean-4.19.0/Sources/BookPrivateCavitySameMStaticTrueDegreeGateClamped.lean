@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateIncidence
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateIncidence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral

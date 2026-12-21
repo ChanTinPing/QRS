@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowEvent
-import Mathlib.MeasureTheory.Integral.Pi
-import SATEnergyActualDepthZeroProductRead
+module
+
+public import SATEnergyFixedWindowEvent
+public import Mathlib.MeasureTheory.Integral.Pi
+public import SATEnergyActualDepthZeroProductRead
+@[expose] public section
 
 /- Integrate -/
 /-! Integrate the actual fresh slots (and only those) before the

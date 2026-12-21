@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickPrivateRate
-import TrueFourCycleSameMOrdinaryThickAdjacencyCosts
+module
+
+public import TrueFourCycleSameMOrdinaryThickPrivateRate
+public import TrueFourCycleSameMOrdinaryThickAdjacencyCosts
+@[expose] public section
 
 /-! Source-only fixed-host occupied flux bound; the average accepted
 triangle count remains the actual one on the same live catalogue. -/

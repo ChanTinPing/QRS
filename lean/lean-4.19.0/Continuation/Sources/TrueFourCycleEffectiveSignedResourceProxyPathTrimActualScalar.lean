@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathTrimCountSmall
-import TrueFourCycleEffectiveSignedResourceProxyPathOmitRebaseScalar
-import TrueFourCycleEffectiveRelativeCoreBanGrowth
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathTrimCountSmall
+public import TrueFourCycleEffectiveSignedResourceProxyPathOmitRebaseScalar
+public import TrueFourCycleEffectiveRelativeCoreBanGrowth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Set Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline

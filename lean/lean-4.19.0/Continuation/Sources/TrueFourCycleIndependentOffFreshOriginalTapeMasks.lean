@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualWalkJoinEquiv
+module
+
+public import TrueFourCycleIndependentOffFreshActualWalkJoinEquiv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

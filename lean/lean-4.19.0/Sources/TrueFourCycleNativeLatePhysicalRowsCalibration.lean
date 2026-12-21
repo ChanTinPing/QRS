@@ -1,6 +1,9 @@
-import TrueFourCycleNativeIntegerOmittedRows
-import TrueFourCycleNativeInitialEndpointRows
-import TrueFourCycleNativeLateFixedOldRows
+module
+
+public import TrueFourCycleNativeIntegerOmittedRows
+public import TrueFourCycleNativeInitialEndpointRows
+public import TrueFourCycleNativeLateFixedOldRows
+@[expose] public section
 
 /-! All actual old and deep fresh charged row estimates on the
 shared integer prefix. Any finite uniform row-loss cap J is allowed;

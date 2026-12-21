@@ -1,4 +1,7 @@
-import ERMixLowScale
+module
+
+public import ERMixLowScale
+@[expose] public section
 
 /-! Absorption of the explicit low-block and mixing errors.
 For small positive blocks the only extra cutoff is a fixed number

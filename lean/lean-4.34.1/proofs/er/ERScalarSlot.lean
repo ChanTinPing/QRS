@@ -1,5 +1,8 @@
-import ERPriceBase
-import ERHistoryStrict
+module
+
+public import ERPriceBase
+public import ERHistoryStrict
+@[expose] public section
 
 /-! The unconditioned observation of a single input scalar and
 its conditional expected log density. -/

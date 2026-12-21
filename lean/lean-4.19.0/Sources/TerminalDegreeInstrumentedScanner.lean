@@ -1,5 +1,8 @@
-import TerminalDegreeCensoredProgram
-import BookSingleSurvivalVisits
+module
+
+public import TerminalDegreeCensoredProgram
+public import BookSingleSurvivalVisits
+@[expose] public section
 
 /-!
 # Expose literal entry checkpoints to the censored actual scanner

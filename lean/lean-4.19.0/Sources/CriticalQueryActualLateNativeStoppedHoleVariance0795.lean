@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleRMSHost
-import CriticalQueryActualLateNativeHoleRMSGeometry
+module
+
+public import CriticalQueryActualLateNativeHoleRMSHost
+public import CriticalQueryActualLateNativeHoleRMSGeometry
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline

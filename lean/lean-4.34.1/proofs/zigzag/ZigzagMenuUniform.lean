@@ -1,6 +1,9 @@
-import ZigzagPosMomActualWindow
-import ZigzagRepairNextHighPeak
-import ZigzagMenuRealize
+module
+
+public import ZigzagPosMomActualWindow
+public import ZigzagRepairNextHighPeak
+public import ZigzagMenuRealize
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

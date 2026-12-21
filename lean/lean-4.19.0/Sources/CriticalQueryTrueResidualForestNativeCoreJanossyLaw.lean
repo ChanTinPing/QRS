@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyTapeAtom
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyTapeAtom
+@[expose] public section
 
 /-! The compared laws use the literal sampled catalogue and the finite
 eager tape in true and planted worlds. A lower likelihood on the good

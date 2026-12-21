@@ -1,4 +1,7 @@
-import PowerTiltRate
+module
+
+public import PowerTiltRate
+@[expose] public section
 
 /-!
 # Terminal smoothing and the abstract power law

@@ -1,6 +1,9 @@
-import Response.Cube.Scan
-import Response.Cube.History
-import Response.Cube.Reduction
+module
+
+public import Response.Cube.Scan
+public import Response.Cube.History
+public import Response.Cube.Reduction
+@[expose] public section
 
 noncomputable section
 open Finset Filter

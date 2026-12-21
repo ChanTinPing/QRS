@@ -1,6 +1,9 @@
-import MetastateCovSwap
-import MetastateJoint
-import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+module
+
+public import MetastateCovSwap
+public import MetastateJoint
+public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+@[expose] public section
 
 /-! # Almost sure constancy under finite independent resampling
 

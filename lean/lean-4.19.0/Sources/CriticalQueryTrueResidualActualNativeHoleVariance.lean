@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualActualNativeGram
-import CriticalQueryTrueResidualForestActualHoleRMSTransfer
-import CriticalQueryTrueResidualForestSpectralProbability
+module
+
+public import CriticalQueryTrueResidualActualNativeGram
+public import CriticalQueryTrueResidualForestActualHoleRMSTransfer
+public import CriticalQueryTrueResidualForestSpectralProbability
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph CriticalQuery.Predictable

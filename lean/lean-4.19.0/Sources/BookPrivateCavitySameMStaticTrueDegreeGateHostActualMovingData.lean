@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
-import TerminalDegreeNativeMovingStripeNoise
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
+public import TerminalDegreeNativeMovingStripeNoise
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Set Filter NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

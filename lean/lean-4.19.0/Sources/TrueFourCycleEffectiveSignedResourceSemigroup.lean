@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceCoefficient
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalOneSemigroup
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualCal
+module
+
+public import TrueFourCycleEffectiveSignedResourceCoefficient
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalOneSemigroup
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualCal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix Filter Set NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPaths
+module
+
+public import SATEnergyFixedWindowPaths
+@[expose] public section
 
 /- Ordinal -/
 /-! Visit ordinals assigned to jobs. Both the decoded queue and the

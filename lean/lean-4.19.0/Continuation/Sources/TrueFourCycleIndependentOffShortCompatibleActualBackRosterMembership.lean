@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualBackCardPower
-import TrueFourCycleIndependentOffShortActualOrientedToPortsWeight
+module
+
+public import TrueFourCycleIndependentOffShortActualBackCardPower
+public import TrueFourCycleIndependentOffShortActualOrientedToPortsWeight
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

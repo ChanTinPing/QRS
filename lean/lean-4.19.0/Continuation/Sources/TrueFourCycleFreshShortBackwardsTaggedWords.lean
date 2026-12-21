@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortBackwardsTimePayment
+module
+
+public import TrueFourCycleFreshShortBackwardsTimePayment
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators Classical

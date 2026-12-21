@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyEndpoint
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordRepeat
-import TrueFourCycleEffectiveOccupiedRepeatPositionsPayment
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordRepeat
+public import TrueFourCycleEffectiveOccupiedRepeatPositionsPayment
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

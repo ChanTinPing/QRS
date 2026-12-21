@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceLongCore
-import CriticalQueryReferenceVetoSparseNumeric
-import CriticalQueryActualLateNativeCyclicForestRefinement
+module
+
+public import CriticalQueryActualLateNativeReferenceLongCore
+public import CriticalQueryReferenceVetoSparseNumeric
+public import CriticalQueryActualLateNativeCyclicForestRefinement
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

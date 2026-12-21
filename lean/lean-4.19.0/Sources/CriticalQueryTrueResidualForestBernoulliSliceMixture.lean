@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestRelativeJanson
-import CriticalQueryTrueResidualForestSliceAzuma
+module
+
+public import CriticalQueryTrueResidualForestRelativeJanson
+public import CriticalQueryTrueResidualForestSliceAzuma
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

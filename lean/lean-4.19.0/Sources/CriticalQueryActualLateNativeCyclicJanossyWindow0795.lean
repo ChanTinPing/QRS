@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicJanossyPay
-import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
+module
+
+public import CriticalQueryActualLateNativeCyclicJanossyPay
+public import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
+@[expose] public section
 
 /-! Cash out each distinct part of the moving-window physical
 Janossy margin. The reach cutoff is a large constant times R^.41;

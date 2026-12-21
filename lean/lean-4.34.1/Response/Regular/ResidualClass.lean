@@ -1,5 +1,8 @@
-import Response.Regular.SelfVariance
-import Response.Regular.TwinSites
+module
+
+public import Response.Regular.SelfVariance
+public import Response.Regular.TwinSites
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning
 open scoped Classical

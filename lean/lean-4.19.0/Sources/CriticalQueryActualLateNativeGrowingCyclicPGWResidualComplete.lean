@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeGrowingCyclicPGWTrueComplete
-import CriticalQueryActualLateNativeGrowingCyclicOnlyDebt0795
+module
+
+public import CriticalQueryActualLateNativeGrowingCyclicPGWTrueComplete
+public import CriticalQueryActualLateNativeGrowingCyclicOnlyDebt0795
+@[expose] public section
 
 /-! Both forests and the labelled cyclic marginal are now comparison
 theorems, not stopped-hole hypotheses. The true terminal energy remains

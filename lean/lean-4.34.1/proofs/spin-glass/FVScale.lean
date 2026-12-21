@@ -1,4 +1,7 @@
-import Scales
+module
+
+public import Scales
+@[expose] public section
 
 /-!
 # Scales for a finite-variance chain

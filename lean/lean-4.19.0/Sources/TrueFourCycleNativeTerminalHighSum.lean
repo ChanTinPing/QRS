@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalEndpoint
-import TrueFourCycleNativeTerminalHighFixed
-import TrueFourCycleNativeTerminalPhysicalIndex
+module
+
+public import TrueFourCycleNativeTerminalEndpoint
+public import TrueFourCycleNativeTerminalHighFixed
+public import TrueFourCycleNativeTerminalPhysicalIndex
+@[expose] public section
 
 /-! Pay every true high pair by a fixed label in the original
 complete roster. The injection changes with the prefix only before

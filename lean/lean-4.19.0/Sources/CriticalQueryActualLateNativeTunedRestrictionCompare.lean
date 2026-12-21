@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeTunedRestrictionVeto
-import CriticalQueryActualLateNativeTunedRestriction
-import CriticalQueryActualLateNativeTFLabels
+module
+
+public import CriticalQueryActualLateNativeTunedRestrictionVeto
+public import CriticalQueryActualLateNativeTunedRestriction
+public import CriticalQueryActualLateNativeTFLabels
+@[expose] public section
 
 /-! Finite positional projection and honest reference veto error.
 The retained set does not need to be random or independent of the

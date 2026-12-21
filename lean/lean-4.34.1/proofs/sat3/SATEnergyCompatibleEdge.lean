@@ -1,5 +1,8 @@
-import SATEnergyFiniteReportCover
-import Response.SATGraph.Suffix
+module
+
+public import SATEnergyFiniteReportCover
+public import Response.SATGraph.Suffix
+@[expose] public section
 
 /-!
 # Edge gluing with exact conditional independence at its two warning bits

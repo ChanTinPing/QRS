@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLForwardNoiseMoving
+module
+
+public import BookPrivateCavityBFLForwardNoiseMoving
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics

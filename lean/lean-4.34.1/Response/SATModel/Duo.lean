@@ -1,6 +1,9 @@
-import Response.SATModel.RealEnd
-import Response.SATSign.PriorPowers
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import Response.SATModel.RealEnd
+public import Response.SATSign.PriorPowers
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+@[expose] public section
 
 /-! The two signed survival probabilities on a selected variable share
 one clock. Mixed monomials diagonalize one tick. Independence of the two

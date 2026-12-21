@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreNamedPair
-import TrueFourCycleEffectiveHeterogeneousMarginal
+module
+
+public import TrueFourCycleRestoreNamedPair
+public import TrueFourCycleEffectiveHeterogeneousMarginal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

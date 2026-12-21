@@ -1,4 +1,7 @@
-import Response.Regular.TypicalTapes
+module
+
+public import Response.Regular.TypicalTapes
+@[expose] public section
 
 open Finset Real Response.ER.Warning
 open scoped Classical

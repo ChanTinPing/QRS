@@ -1,6 +1,9 @@
-import CriticalQueryActualStencilFarTriple
-import CriticalQueryActualOldHostLossWitness
-import CriticalQueryActualProcessedReplay
+module
+
+public import CriticalQueryActualStencilFarTriple
+public import CriticalQueryActualOldHostLossWitness
+public import CriticalQueryActualProcessedReplay
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

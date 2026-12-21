@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingPair
-import BookPrivateCavitySameMStaticTrueDegreeGateSharpHarmonic
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingPair
+public import BookPrivateCavitySameMStaticTrueDegreeGateSharpHarmonic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw

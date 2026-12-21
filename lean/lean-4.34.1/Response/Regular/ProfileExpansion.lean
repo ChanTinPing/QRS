@@ -1,6 +1,9 @@
-import Response.Regular.ProfileFirst
-import Response.Regular.ProfileFloor
-import Response.Regular.ExpansionLoss
+module
+
+public import Response.Regular.ProfileFirst
+public import Response.Regular.ProfileFloor
+public import Response.Regular.ExpansionLoss
+@[expose] public section
 
 open Finset Real Filter Topology
 open scoped Classical

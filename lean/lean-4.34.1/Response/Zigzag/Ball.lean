@@ -1,5 +1,8 @@
-import Response.Zigzag.Good
-import Response.Zigzag.Limit
+module
+
+public import Response.Zigzag.Good
+public import Response.Zigzag.Limit
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

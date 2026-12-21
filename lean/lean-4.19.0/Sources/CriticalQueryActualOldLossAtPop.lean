@@ -1,5 +1,8 @@
-import CriticalQueryActualProcessedReplay
-import CriticalQueryActualOldHostLossWitness
+module
+
+public import CriticalQueryActualProcessedReplay
+public import CriticalQueryActualOldHostLossWitness
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

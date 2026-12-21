@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreOneDiagActualTransfer
+module
+
+public import TrueFourCycleRestoreOneDiagActualTransfer
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

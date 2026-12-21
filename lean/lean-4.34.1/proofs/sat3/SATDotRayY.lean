@@ -1,5 +1,8 @@
-import SATDotRayTruth
-import SATDotRayBudget
+module
+
+public import SATDotRayTruth
+public import SATDotRayBudget
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

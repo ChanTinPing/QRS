@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighOuter
+module
+
+public import Response.SATSign.FaceHighOuter
+@[expose] public section
 /-!
 # Chord allowance for the martingale envelope
 Each degree costs at most ten units of curvature; no derivative estimate

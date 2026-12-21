@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreForcedPhysical
-import BookJointSurvivalZeroBranch
+module
+
+public import TrueFourCycleRestoreForcedPhysical
+public import BookJointSurvivalZeroBranch
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

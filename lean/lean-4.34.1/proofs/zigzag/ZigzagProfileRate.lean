@@ -1,4 +1,7 @@
-import ZigzagProfileMoment
+module
+
+public import ZigzagProfileMoment
+@[expose] public section
 
 /-! A finite certificate for two lower bounds on the tilt parameter.
 The exponential moment controls the remainder beyond gap four. -/

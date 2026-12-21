@@ -1,5 +1,8 @@
-import SATEnergyRoundedProjectedReadDraft
-import SATEnergyWordPortContinuation
+module
+
+public import SATEnergyRoundedProjectedReadDraft
+public import SATEnergyWordPortContinuation
+@[expose] public section
 
 /-! Identify the finite weighted marked point probabilities
 with the literal projected `markContinuation` at fixed depth and cutoff.

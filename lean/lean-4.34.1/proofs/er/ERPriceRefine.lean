@@ -1,4 +1,7 @@
-import ERPriceCondition
+module
+
+public import ERPriceCondition
+@[expose] public section
 
 /-! The price deficit under mixing is bounded by the entropy of
 the original finite letter experiment, independently of the reader. -/

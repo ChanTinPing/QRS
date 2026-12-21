@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsLogBudget
-import TerminalDegreeNativePathLaw
+module
+
+public import CriticalQueryTrueResidualSimplePathsLogBudget
+public import TerminalDegreeNativePathLaw
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookPrivateCavity JSP960.BookJointSurvival

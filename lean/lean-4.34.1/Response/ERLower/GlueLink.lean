@@ -1,5 +1,8 @@
-import Response.ERLower.PoissonMissing
-import Response.ERLower.IsolatedSoft
+module
+
+public import Response.ERLower.PoissonMissing
+public import Response.ERLower.IsolatedSoft
+@[expose] public section
 
 open Real Response.ER Response.ER.Probe
 open scoped Classical BigOperators

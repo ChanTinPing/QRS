@@ -1,4 +1,7 @@
-import Response.ER.Monotone
+module
+
+public import Response.ER.Monotone
+@[expose] public section
 noncomputable section
 open Real
 namespace Response.ER

@@ -1,4 +1,7 @@
-import CriticalQuerySparseStencilDomination
+module
+
+public import CriticalQuerySparseStencilDomination
+@[expose] public section
 
 /-! Full fine-path comparison for the reverse count lift. The stopping
 bill is measured under the **lifted reference**, with its genuine

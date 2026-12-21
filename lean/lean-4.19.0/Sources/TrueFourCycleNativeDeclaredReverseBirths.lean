@@ -1,4 +1,7 @@
-import TrueFourCycleNativeDeclaredReverseExtra
+module
+
+public import TrueFourCycleNativeDeclaredReverseExtra
+@[expose] public section
 
 /-! Preplanting cannot conceal an actual birth with a parent outside
 the declared support. The first-introduction filter removes exactly

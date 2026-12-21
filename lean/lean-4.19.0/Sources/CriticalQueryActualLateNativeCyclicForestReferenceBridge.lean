@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicForestAverage
-import CriticalQueryActualLateNativeCyclicDebt
+module
+
+public import CriticalQueryActualLateNativeCyclicForestAverage
+public import CriticalQueryActualLateNativeCyclicDebt
+@[expose] public section
 
 /-! Join the two conditional analyses through a common, labelled
 ER conditioned to be a forest on the complement of the cyclic key.

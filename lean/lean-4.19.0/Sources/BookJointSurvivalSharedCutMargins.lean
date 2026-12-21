@@ -1,4 +1,7 @@
-import BookJointSurvivalSharedWheelCut
+module
+
+public import BookJointSurvivalSharedWheelCut
+@[expose] public section
 
 /-! The pure margins in PaddedLoggedUpperTracker at the common cut.
 In particular neither log-time spreading nor logical history capacity

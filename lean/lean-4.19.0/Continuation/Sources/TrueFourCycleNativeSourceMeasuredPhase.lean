@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveLinkTimeRecovered
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import TrueFourCycleEffectiveLinkTimeRecovered
+public import Mathlib.MeasureTheory.Function.Jacobian
+@[expose] public section
 
 /-! Measured time change for genuine source errors. The integrands may
 include moving-domain indicators and absolute values; continuity of

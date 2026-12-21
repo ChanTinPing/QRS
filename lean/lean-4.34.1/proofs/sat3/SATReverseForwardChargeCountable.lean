@@ -1,5 +1,8 @@
-import SATReverseFixedCavityDisintegration
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+module
+
+public import SATReverseFixedCavityDisintegration
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+@[expose] public section
 
 /-! Nonnegative sum of the actual forward (7) charge over all
 positive literal report cells. This transports the same measured

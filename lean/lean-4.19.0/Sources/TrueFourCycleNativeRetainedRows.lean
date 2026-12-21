@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRetainedIntegral
+module
+
+public import TrueFourCycleNativeRetainedIntegral
+@[expose] public section
 
 /-! Fixed-code late payment, now in terms of complete *rows* of
 retained private calls in a common tape. Distinct competitors of a

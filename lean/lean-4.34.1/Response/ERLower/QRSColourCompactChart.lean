@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourGram
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import Response.ERLower.QRSColourGram
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+@[expose] public section
 
 /-! Compact Gram without atomic or density approximations. Uniform
 majorants include the fully revealed endpoint. A rank-one response

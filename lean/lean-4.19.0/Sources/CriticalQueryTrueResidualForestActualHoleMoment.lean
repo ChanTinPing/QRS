@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHoleAdaptive
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import CriticalQueryTrueResidualForestActualHoleAdaptive
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

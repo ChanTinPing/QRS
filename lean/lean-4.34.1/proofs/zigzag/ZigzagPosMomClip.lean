@@ -1,4 +1,7 @@
-import ZigzagPosMomSquareWindow
+module
+
+public import ZigzagPosMomSquareWindow
+@[expose] public section
 
 /-! Upper truncation on the common event. Clipping at the cap
 rather than deleting the whole term also gives the same bound. -/

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestTraceControl
-import CriticalQueryTrueResidualForestSpectralCore
+module
+
+public import CriticalQueryTrueResidualForestTraceControl
+public import CriticalQueryTrueResidualForestSpectralCore
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

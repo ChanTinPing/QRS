@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraMixedPhaseIntegral
-import TrueFourCycleEffectiveSignedResourceProxyGlobalInputs
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraMixedPhaseIntegral
+public import TrueFourCycleEffectiveSignedResourceProxyGlobalInputs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory intervalIntegral JSP960.BookPrivateCavity JSP960.BookJointSurvival

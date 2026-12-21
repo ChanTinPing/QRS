@@ -1,5 +1,8 @@
-import ERMixCrossRate
-import ERMixLowBlock
+module
+
+public import ERMixCrossRate
+public import ERMixLowBlock
+@[expose] public section
 
 /-! Pay the whole low block in one comparison. The tangent for the
 square root is chosen after the block size is fixed. -/

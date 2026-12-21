@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffActualMiddleGuard
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoeffMean
+module
+
+public import TrueFourCycleIndependentOffActualMiddleGuard
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoeffMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

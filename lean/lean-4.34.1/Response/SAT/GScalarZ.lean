@@ -1,5 +1,8 @@
-import Response.SAT.GIsometry
-import Response.SATModel.Certified
+module
+
+public import Response.SAT.GIsometry
+public import Response.SATModel.Certified
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

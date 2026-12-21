@@ -1,4 +1,7 @@
-import Response.Regular.AlmostUnit
+module
+
+public import Response.Regular.AlmostUnit
+@[expose] public section
 
 open Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyTypedInventoryRounding
+module
+
+public import SATEnergyTypedInventoryRounding
+@[expose] public section
 
 /-! The exact integer socket repair is asymptotically invisible at
 fixed finite type alphabet, including in the original clause/variable

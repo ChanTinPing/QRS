@@ -1,4 +1,7 @@
-import Response.Regular.FromCycles
+module
+
+public import Response.Regular.FromCycles
+@[expose] public section
 
 /-! Small-subgraph conditioning before passing to the simple graph.
 The input weights are restricted to simple configurations but retain

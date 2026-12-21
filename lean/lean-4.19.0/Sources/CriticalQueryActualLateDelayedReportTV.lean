@@ -1,4 +1,7 @@
-import CriticalQueryActualLateFrozenLastRaw
+module
+
+public import CriticalQueryActualLateFrozenLastRaw
+@[expose] public section
 
 /-! A delayed window keeps the literal recent mark tape. The current
 row genuinely uses its conditional raw law, and the replacement sees

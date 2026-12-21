@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedPositiveTermOrientation
-import TrueFourCycleEffectiveOccupiedClosedRepeatScale
+module
+
+public import TrueFourCycleEffectiveMixedPositiveTermOrientation
+public import TrueFourCycleEffectiveOccupiedClosedRepeatScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set Filter Asymptotics

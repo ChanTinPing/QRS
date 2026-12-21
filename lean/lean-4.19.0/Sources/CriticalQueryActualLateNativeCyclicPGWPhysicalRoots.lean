@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWPhysicalProfile
-import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPhysicalProfile
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

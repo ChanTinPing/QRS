@@ -1,5 +1,8 @@
-import ZigzagPosMomTransfer
-import ZigzagPosMomPairScreen
+module
+
+public import ZigzagPosMomTransfer
+public import ZigzagPosMomPairScreen
+@[expose] public section
 
 /-! A single error tolerance for the relative second moment and
 the two losses in the first moment. -/

@@ -1,7 +1,10 @@
-import TrueFourCycleHigherOffActualRootIsolation
-import TrueFourCycleHigherOffTimedReplay
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Perm.Basic
+module
+
+public import TrueFourCycleHigherOffActualRootIsolation
+public import TrueFourCycleHigherOffTimedReplay
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.Perm.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

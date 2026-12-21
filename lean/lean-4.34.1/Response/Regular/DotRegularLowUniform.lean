@@ -1,6 +1,9 @@
-import Response.Regular.DotRegularLowActualRow
-import Response.Regular.DotRegularLowTail
-import Response.Regular.DotRegularLowRate
+module
+
+public import Response.Regular.DotRegularLowActualRow
+public import Response.Regular.DotRegularLowTail
+public import Response.Regular.DotRegularLowRate
+@[expose] public section
 
 noncomputable section
 open Real Finset

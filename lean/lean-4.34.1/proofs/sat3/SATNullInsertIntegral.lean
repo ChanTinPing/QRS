@@ -1,6 +1,9 @@
-import SATNullInsertDerivative
-import SATNullSchurThreeTail
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import SATNullInsertDerivative
+public import SATNullSchurThreeTail
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+@[expose] public section
 
 /-! Interchange the two inserted-report derivatives with the actual star integral. -/
 

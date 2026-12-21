@@ -1,5 +1,8 @@
-import Response.ER.Leaf
-import Response.ER.Consequences
+module
+
+public import Response.ER.Leaf
+public import Response.ER.Consequences
+@[expose] public section
 open Equiv Finset Real Set Filter Response.Regular
 open scoped Classical
 noncomputable section

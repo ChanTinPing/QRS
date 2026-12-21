@@ -1,6 +1,9 @@
-import Response.Regular.ProperExtensions
-import Response.Regular.SocketType
-import Response.Regular.BalancedMatrix
+module
+
+public import Response.Regular.ProperExtensions
+public import Response.Regular.SocketType
+public import Response.Regular.BalancedMatrix
+@[expose] public section
 
 open Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

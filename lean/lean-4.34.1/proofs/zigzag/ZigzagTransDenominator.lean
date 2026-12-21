@@ -1,4 +1,7 @@
-import ZigzagTransGeneric
+module
+
+public import ZigzagTransGeneric
+@[expose] public section
 
 /-! On the denominator side, charge each clean activated label to
 one of its forced pairs. Dirty labels enter only through their

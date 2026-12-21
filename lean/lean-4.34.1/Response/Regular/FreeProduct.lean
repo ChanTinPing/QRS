@@ -1,4 +1,7 @@
-import Response.Regular.RemainingBound
+module
+
+public import Response.Regular.RemainingBound
+@[expose] public section
 
 open Finset Real
 open scoped Classical

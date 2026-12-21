@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNativeLongFamily
+module
+
+public import TrueFourCycleIndependentOffFreshNativeLongFamily
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

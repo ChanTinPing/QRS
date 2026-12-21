@@ -1,6 +1,9 @@
-import ERReverseBare
-import ERReverseProbe
-import ERReversePayment
+module
+
+public import ERReverseBare
+public import ERReverseProbe
+public import ERReversePayment
+@[expose] public section
 
 /-! Outside the supported alphabet, use the lower endpoint on the
 left test and the upper endpoint on the right test. This makes the

@@ -1,5 +1,8 @@
-import Response.Regular.BasicWeights
-import Response.Regular.CappedSoftRow
+module
+
+public import Response.Regular.BasicWeights
+public import Response.Regular.CappedSoftRow
+@[expose] public section
 
 open Real
 noncomputable section

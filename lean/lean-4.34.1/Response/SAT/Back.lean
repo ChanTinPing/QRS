@@ -1,4 +1,7 @@
-import Response.SAT.Scale
+module
+
+public import Response.SAT.Scale
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.SAT.Disk

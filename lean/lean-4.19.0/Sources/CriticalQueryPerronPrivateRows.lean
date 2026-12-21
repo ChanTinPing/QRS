@@ -1,4 +1,7 @@
-import CriticalQueryPerronSmoothing
+module
+
+public import CriticalQueryPerronSmoothing
+@[expose] public section
 
 /-!
 # True host point-to-point transition powers

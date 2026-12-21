@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Scale
+module
+
+public import Response.QRS.Gram.Scale
+@[expose] public section
 
 /-!
 # A line-coefficient obstruction to bounded Gram amplification

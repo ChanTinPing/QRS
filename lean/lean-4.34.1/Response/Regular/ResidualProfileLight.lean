@@ -1,5 +1,8 @@
-import Response.Regular.ResidualWeightPayment
-import Response.Regular.ResidualLight
+module
+
+public import Response.Regular.ResidualWeightPayment
+public import Response.Regular.ResidualLight
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile Response.Regular.SelfClass
 open scoped Classical

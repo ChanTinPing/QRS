@@ -1,4 +1,7 @@
-import Response.SAT.GMoving
+module
+
+public import Response.SAT.GMoving
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Barrier

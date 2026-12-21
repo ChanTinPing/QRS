@@ -1,5 +1,8 @@
-import ERHistoryEdgeMix
-import ERHistoryStarPrice
+module
+
+public import ERHistoryEdgeMix
+public import ERHistoryStarPrice
+@[expose] public section
 
 /-! The edge price pays at least the two history terms and the
 conditional price, up to the loss on mixing the letter pair. -/

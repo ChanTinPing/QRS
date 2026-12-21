@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLForwardSideNumericAsym
+module
+
+public import BookPrivateCavityBFLForwardSideNumericAsym
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter

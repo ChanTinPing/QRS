@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergySuffixAbs
+module
+
+public import TerminalDegreeLateEnergySuffixAbs
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
 open JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

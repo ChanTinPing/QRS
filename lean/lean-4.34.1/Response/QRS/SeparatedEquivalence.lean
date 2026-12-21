@@ -1,4 +1,7 @@
-import Response.QRS.SeparatedCriterion
+module
+
+public import Response.QRS.SeparatedCriterion
+@[expose] public section
 open Finset
 open Response.ER.Probe (Law avg)
 open scoped Classical NNReal

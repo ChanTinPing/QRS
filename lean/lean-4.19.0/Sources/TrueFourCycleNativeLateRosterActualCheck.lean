@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldRosterDecodedReset
-import TrueFourCycleNativeLateActualAssayCheck
+module
+
+public import TrueFourCycleNativeLateOldRosterDecodedReset
+public import TrueFourCycleNativeLateActualAssayCheck
+@[expose] public section
 
 /-! Take the old paying row supplied by the actual roster and
 pass it directly to the observable assay check. The length cut

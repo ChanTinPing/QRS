@@ -1,5 +1,8 @@
-import TrueFourCycleFreezeCoreStop
-import TrueFourCycleFiniteOwnedConeGeometry
+module
+
+public import TrueFourCycleFreezeCoreStop
+public import TrueFourCycleFiniteOwnedConeGeometry
+@[expose] public section
 
 /-! Preset all named-core physical clock values at their actual shared labels.
 The preserved first conflict is literally the one in the unmodified exploration;

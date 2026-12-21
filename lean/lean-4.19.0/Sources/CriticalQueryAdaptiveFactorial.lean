@@ -1,6 +1,9 @@
-import CriticalQueryPredictableRareStop
-import Mathlib.Data.Nat.Choose.Vandermonde
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import CriticalQueryPredictableRareStop
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 
 /-!
 # Factorial moments of adaptive sparse arrivals without any independence

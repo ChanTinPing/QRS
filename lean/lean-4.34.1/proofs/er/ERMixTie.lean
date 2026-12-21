@@ -1,4 +1,7 @@
-import ERMixSelf
+module
+
+public import ERMixSelf
+@[expose] public section
 
 /-! A single application of the lower bound for the inverse
 normalization suffices for the marked entropy loss, including ties. -/

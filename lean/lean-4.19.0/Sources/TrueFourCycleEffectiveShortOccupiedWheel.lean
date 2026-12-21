@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelHorizon
-import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+module
+
+public import BookPrivateCavityWheelHorizon
+public import RemovalTerminalLawEarlyTrackingBFLMomentPhysical
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

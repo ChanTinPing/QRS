@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDuplicateKernel
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import TrueFourCycleEffectiveDuplicateKernel
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real MeasureTheory Set intervalIntegral

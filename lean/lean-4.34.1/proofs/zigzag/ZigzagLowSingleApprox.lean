@@ -1,5 +1,8 @@
-import ZigzagLowSingleExponent
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import ZigzagLowSingleExponent
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 
 /-! The explicit error of the lower single expectation (VII, equation 2). -/
 open Finset Filter Real

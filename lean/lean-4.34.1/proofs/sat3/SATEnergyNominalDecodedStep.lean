@@ -1,5 +1,8 @@
-import SATEnergyNominalActualRead
-import SATEnergyNominalEventCode
+module
+
+public import SATEnergyNominalActualRead
+public import SATEnergyNominalEventCode
+@[expose] public section
 
 /-! Adaptively compare the original physical root report to its finite ideal reader.
 This is not a population limit: the charge is still paid on the given tape. -/

@@ -1,5 +1,8 @@
-import FVGibbsWitness
-import FVGibbsCode
+module
+
+public import FVGibbsWitness
+public import FVGibbsCode
+@[expose] public section
 
 /-!
 # A fixed single-site cylinder for every site

@@ -1,4 +1,7 @@
-import Response.ER.Determinant
+module
+
+public import Response.ER.Determinant
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Reverse

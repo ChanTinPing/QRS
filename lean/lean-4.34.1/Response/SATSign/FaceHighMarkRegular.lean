@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighActualExcess
+module
+
+public import Response.SATSign.FaceHighActualExcess
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRetainedReplica
-import TrueFourCycleNativeScopedConeFresh
+module
+
+public import TrueFourCycleNativeRetainedReplica
+public import TrueFourCycleNativeScopedConeFresh
+@[expose] public section
 
 /-! Pull the fixed-code late likelihood through a stopped history's
 unread coordinates. Only the pinned gate clocks and *the complete

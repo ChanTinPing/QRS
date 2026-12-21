@@ -1,6 +1,9 @@
-import SATEnergyJointGraftActualEdge
-import SATEnergyActualNamedWordWorld
-import SATEnergyVariableLastMark
+module
+
+public import SATEnergyJointGraftActualEdge
+public import SATEnergyActualNamedWordWorld
+public import SATEnergyVariableLastMark
+@[expose] public section
 
 /-! A whole-edge record gives the literal variable word obtained by
 reinstalling this edge in the last physical position of its sign arm.

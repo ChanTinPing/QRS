@@ -1,4 +1,7 @@
-import CriticalQueryExceptionalCenters
+module
+
+public import CriticalQueryExceptionalCenters
+@[expose] public section
 
 /-!
 # Complete deterministic clipping bill on the genuine terminal FIFO

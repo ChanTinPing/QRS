@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualGlobalRootRoster
+module
+
+public import TrueFourCycleIndependentOffShortActualGlobalRootRoster
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

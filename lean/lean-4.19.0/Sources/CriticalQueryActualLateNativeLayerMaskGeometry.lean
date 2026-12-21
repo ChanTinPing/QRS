@@ -1,4 +1,7 @@
-import CriticalQueryReferenceERTriangleGeometry
+module
+
+public import CriticalQueryReferenceERTriangleGeometry
+@[expose] public section
 
 /-! Two hidden replicas share exactly the masked edges. A triangle
 that is fully visible is counted once, not twice. -/

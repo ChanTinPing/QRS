@@ -1,5 +1,8 @@
-import ERStageCost
-import Response.SATGraph.ShortOrder
+module
+
+public import ERStageCost
+public import Response.SATGraph.ShortOrder
+@[expose] public section
 
 /-! Compare the actual source and window observations by decoding the
 visible data. Auxiliary symbols may depend on the input. -/

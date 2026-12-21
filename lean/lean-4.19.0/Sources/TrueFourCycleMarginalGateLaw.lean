@@ -1,4 +1,7 @@
-import TrueFourCycleMarginalEquation
+module
+
+public import TrueFourCycleMarginalEquation
+@[expose] public section
 
 /-! Global single-gate law directly on the actual physical marginals. -/
 namespace JSP960.TrueFourCycle

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedColumn
-import BookPrivateCavityResourceSemigroup
+module
+
+public import TrueFourCycleEffectiveSignedColumn
+public import BookPrivateCavityResourceSemigroup
+@[expose] public section
 
 /-! A genuinely time-dependent negative link evolution is stable in
 Euclidean norm. Large positive row budget is not exponentiated:

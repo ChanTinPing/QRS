@@ -1,5 +1,8 @@
-import SATEnergyActualNegativeWordPalm
-import SATEnergyActualVariableWordLaw
+module
+
+public import SATEnergyActualNegativeWordPalm
+public import SATEnergyActualVariableWordLaw
+@[expose] public section
 
 /-! The two physical word laws have the same socket measure on the full
 native signed (countable, fixed-depth) report. Multiplicity is literal:

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveT4Clock
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Clock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set

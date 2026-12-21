@@ -1,5 +1,8 @@
-import Response.SATGraph.Smoothed
-import Response.SATGraph.Normalization
+module
+
+public import Response.SATGraph.Smoothed
+public import Response.SATGraph.Normalization
+@[expose] public section
 
 /-! Count smoothing requires only pairwise couplings of the physical
 output laws under single request swaps.  A common global sampler

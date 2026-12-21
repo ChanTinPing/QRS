@@ -1,4 +1,7 @@
-import SATTaggedAges
+module
+
+public import SATTaggedAges
+@[expose] public section
 
 /-! Exact tagged expansion and the positive lower bound. -/
 noncomputable section

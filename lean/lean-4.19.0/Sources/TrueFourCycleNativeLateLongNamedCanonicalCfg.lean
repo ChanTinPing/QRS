@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedEffectiveCanonical
-import TrueFourCycleNativeLateLongExteriorCanonicalCfg
+module
+
+public import TrueFourCycleNativeLateLongNamedEffectiveCanonical
+public import TrueFourCycleNativeLateLongExteriorCanonicalCfg
+@[expose] public section
 
 /-! In the literal canonical named experiment the inert private
 address can be chosen from the actual trimmed row at the passive

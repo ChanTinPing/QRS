@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedFactorIntegratedTail
+module
+
+public import TrueFourCycleEffectiveSharedFactorIntegratedTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Finset Set

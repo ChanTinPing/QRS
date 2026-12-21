@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedNativeTail
-import TrueFourCycleEffectiveSignedTailScalar
+module
+
+public import TrueFourCycleEffectiveSignedNativeTail
+public import TrueFourCycleEffectiveSignedTailScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPayload
+module
+
+public import SATEnergyFixedWindowPayload
+@[expose] public section
 
 /-! The physical root entrance can be tested on any Borel set of its
 actual public stream. The finer payload does not reveal sibling marks. -/

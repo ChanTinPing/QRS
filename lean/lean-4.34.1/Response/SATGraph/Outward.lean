@@ -1,4 +1,7 @@
-import Response.SATGraph.Marked
+module
+
+public import Response.SATGraph.Marked
+@[expose] public section
 
 /-!
 # Marked sockets all face outside

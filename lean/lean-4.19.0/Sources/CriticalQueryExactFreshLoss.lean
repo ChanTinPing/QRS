@@ -1,5 +1,8 @@
-import CriticalQueryActualLateGenerationCut
-import CriticalQueryPrivateCodegreeCenter
+module
+
+public import CriticalQueryActualLateGenerationCut
+public import CriticalQueryPrivateCodegreeCenter
+@[expose] public section
 
 /-! Physical old-neighborhood losses for exact candidate slots. Every
 lost shared neighbor is charged to a genuine previously processed row.

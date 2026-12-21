@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveActualClockNumbers
+module
+
+public import TrueFourCycleLongInjectiveActualClockNumbers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowCompare
-import SATEnergyActualMarkedEdgeRoot
-import SATEnergyEdgeFullPublicBridge
+module
+
+public import SATEnergyFixedWindowCompare
+public import SATEnergyActualMarkedEdgeRoot
+public import SATEnergyEdgeFullPublicBridge
+@[expose] public section
 
 /-! Both orientations use the same edge disintegration.  Remember the
 complete bare halves, but among the marks retain only the two port bits.

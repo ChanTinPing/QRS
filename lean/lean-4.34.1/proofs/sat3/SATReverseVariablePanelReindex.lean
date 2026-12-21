@@ -1,5 +1,8 @@
-import SATReverseVariableArmSnapshot
-import SATEnergyPhysicalHistoryReindex
+module
+
+public import SATReverseVariableArmSnapshot
+public import SATEnergyPhysicalHistoryReindex
+@[expose] public section
 
 /-! Local formula for the full depth-d ordered variable word at a
 literal position. Reindexing is performed on the same child reports:

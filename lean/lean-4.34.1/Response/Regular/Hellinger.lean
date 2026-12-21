@@ -1,5 +1,8 @@
-import Response.Regular.Gauge
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Response.Regular.Gauge
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 open Real
 noncomputable section

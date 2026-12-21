@@ -1,4 +1,7 @@
-import Response.ERLower.PairingRatio
+module
+
+public import Response.ERLower.PairingRatio
+@[expose] public section
 
 /-! The matching contribution to CAVITY (1), for a genuine observed
 physical partial matching. No positivity condition on letter frequencies. -/

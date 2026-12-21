@@ -1,5 +1,8 @@
-import SATEnergyRelayColumn
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import SATEnergyRelayColumn
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-!
 # Exact pointwise response of the physical relay to an entire test series

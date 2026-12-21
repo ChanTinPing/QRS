@@ -1,5 +1,8 @@
-import ERMacroFactory
-import Response.SATGraph.Shannon
+module
+
+public import ERMacroFactory
+public import Response.SATGraph.Shannon
+@[expose] public section
 
 /-! The public mark contributes exactly one tag entropy per macro. -/
 noncomputable section

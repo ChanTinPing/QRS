@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeActualHost
-import TrueFourCycleOpenWedgeExteriorCanonicalSum
-import TrueFourCycleOpenWedgeNamedCanonicalSum
+public import TrueFourCycleOpenWedgeActualHost
+public import TrueFourCycleOpenWedgeExteriorCanonicalSum
+public import TrueFourCycleOpenWedgeNamedCanonicalSum
+@[expose] public section
 
 /-! Deterministic native configuration, on the genuine accepted
 prefix. The virtual closing edge never enters the real list of

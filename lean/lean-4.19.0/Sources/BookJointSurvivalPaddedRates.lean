@@ -1,4 +1,7 @@
-import BookJointSurvivalPaddedAsymptoticUpper
+module
+
+public import BookJointSurvivalPaddedAsymptoticUpper
+@[expose] public section
 
 /-! The permitted polynomial support width enters only through
 cap/(n p). This scalar lemma is what makes the common integer

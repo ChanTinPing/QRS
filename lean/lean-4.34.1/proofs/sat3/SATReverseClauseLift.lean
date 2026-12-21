@@ -1,4 +1,7 @@
-import SATReverseVisibleAgreement
+module
+
+public import SATReverseVisibleAgreement
+@[expose] public section
 
 /-! Lift ancestral agreement through one complete clause, recording the
 rank of the entrance among the two *remaining* slots at each exit. -/

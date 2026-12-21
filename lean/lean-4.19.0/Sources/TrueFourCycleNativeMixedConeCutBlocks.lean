@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualConePortfolio
-import TrueFourCycleNativeStagePriority
+module
+
+public import TrueFourCycleNativeActualConePortfolio
+public import TrueFourCycleNativeStagePriority
+@[expose] public section
 
 /-! Canonical length slicing of a literal mixed timed tape. A
 stopped action belongs to one local prefix, and every such prefix

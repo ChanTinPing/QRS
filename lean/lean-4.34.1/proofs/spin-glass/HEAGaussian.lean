@@ -1,4 +1,7 @@
-import SpinChain
+module
+
+public import SpinChain
+@[expose] public section
 
 /-!
 # Independent Gaussian occurrences of the same edge

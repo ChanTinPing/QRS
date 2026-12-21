@@ -1,6 +1,9 @@
-import BookJointSurvivalMixedSeries
-import TrueFourCyclePreplantedDiagnosticSpread
-import TrueFourCycleNativeLateActualMismatchChart
+module
+
+public import BookJointSurvivalMixedSeries
+public import TrueFourCyclePreplantedDiagnosticSpread
+public import TrueFourCycleNativeLateActualMismatchChart
+@[expose] public section
 
 /-! Fixed decoded late charts are paid against the genuine
 unconditional prefix. Paying the full preplant together with the

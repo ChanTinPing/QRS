@@ -1,7 +1,10 @@
-import TrueFourCycleSameMOrdinaryThickRawActual
-import TrueFourCycleSameMOrdinaryThickRawOriented
-import TrueFourCycleSameMOrdinaryQuarterPrivateAbsoluteRate
-import TrueFourCycleSameMOrdinaryAbsoluteWindow
+module
+
+public import TrueFourCycleSameMOrdinaryThickRawActual
+public import TrueFourCycleSameMOrdinaryThickRawOriented
+public import TrueFourCycleSameMOrdinaryQuarterPrivateAbsoluteRate
+public import TrueFourCycleSameMOrdinaryAbsoluteWindow
+@[expose] public section
 
 /-! Source only. Both orientations of the private quarter initializer
 on the genuine accepted rank and the original base guard. -/

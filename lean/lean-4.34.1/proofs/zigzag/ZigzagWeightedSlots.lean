@@ -1,4 +1,7 @@
-import ZigzagSlotHypergeometric
+module
+
+public import ZigzagSlotHypergeometric
+@[expose] public section
 
 /-! Weighted slot assignment, by the exact injection into slot codes. -/
 open Finset Real

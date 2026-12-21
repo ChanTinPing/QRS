@@ -1,4 +1,7 @@
-import BookJointSurvivalPricedCap
+module
+
+public import BookJointSurvivalPricedCap
+@[expose] public section
 
 /-! Uniform annealing interface for a finite decoder. The support is
 selected by the decoder alone, never by the host or priority tape.

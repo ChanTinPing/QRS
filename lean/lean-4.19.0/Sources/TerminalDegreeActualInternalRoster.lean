@@ -1,6 +1,9 @@
-import TerminalDegreeCanonicalEntryCount
-import TerminalDegreeRealForkWindow
-import TerminalDegreePrivateForkMass
+module
+
+public import TerminalDegreeCanonicalEntryCount
+public import TerminalDegreeRealForkWindow
+public import TerminalDegreePrivateForkMass
+@[expose] public section
 
 /-! A deterministic feasible roster for the actual private defect.
 Feasibility only asks that the two chronological paths occur on

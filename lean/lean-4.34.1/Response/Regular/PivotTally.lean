@@ -1,5 +1,8 @@
-import Response.Regular.PivotDivergence
-import Response.Regular.LowCosts
+module
+
+public import Response.Regular.PivotDivergence
+public import Response.Regular.LowCosts
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

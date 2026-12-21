@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveArmConvolution
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import TrueFourCycleEffectiveArmConvolution
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

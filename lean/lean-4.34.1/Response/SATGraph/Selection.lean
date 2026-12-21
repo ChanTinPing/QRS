@@ -1,6 +1,9 @@
-import Response.SATGraph.Bulk
-import Response.SATGraph.RepairCost
-import Response.SATGraph.CountLaw
+module
+
+public import Response.SATGraph.Bulk
+public import Response.SATGraph.RepairCost
+public import Response.SATGraph.CountLaw
+@[expose] public section
 
 /-!
 # Conditioning on support before drawing injections

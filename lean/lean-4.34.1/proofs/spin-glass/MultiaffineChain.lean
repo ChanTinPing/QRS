@@ -1,5 +1,8 @@
-import Multiaffine
-import FVGibbsSpec
+module
+
+public import Multiaffine
+public import FVGibbsSpec
+@[expose] public section
 
 /-! # The multiaffine bound for the actual line couplings -/
 

@@ -1,6 +1,9 @@
-import SATEnergyCountableReadFiltration
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.Probability.Kernel.MeasurableIntegral
+module
+
+public import SATEnergyCountableReadFiltration
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.Probability.Kernel.MeasurableIntegral
+@[expose] public section
 
 /-! A true normalized conditional atom, with an arbitrary retained outer
 state. The mark is computed on the same sampled record. This form avoids

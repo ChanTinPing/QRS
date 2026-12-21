@@ -1,5 +1,8 @@
-import Response.SAT.Place
-import Response.SAT.PaintProd
+module
+
+public import Response.SAT.Place
+public import Response.SAT.PaintProd
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Green

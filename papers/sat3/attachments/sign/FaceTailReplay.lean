@@ -1,4 +1,7 @@
-import Response.SATSign.FaceTailInteger
+module
+
+public import Response.SATSign.FaceTailInteger
+@[expose] public section
 
 open Response.SATSign
 

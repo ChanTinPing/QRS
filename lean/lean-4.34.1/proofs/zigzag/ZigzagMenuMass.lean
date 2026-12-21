@@ -1,5 +1,8 @@
-import ZigzagTopVariation
-import Response.Zigzag.Location
+module
+
+public import ZigzagTopVariation
+public import Response.Zigzag.Location
+@[expose] public section
 
 /-! A positive, absolute fraction of the tilted mass lies in the largest
 permitted class. This uses the cap *minus one*. -/

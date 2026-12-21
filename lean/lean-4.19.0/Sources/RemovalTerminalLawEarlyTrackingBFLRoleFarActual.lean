@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFarFeedback
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFarFeedback
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookJointSurvival BookPrivateCavity

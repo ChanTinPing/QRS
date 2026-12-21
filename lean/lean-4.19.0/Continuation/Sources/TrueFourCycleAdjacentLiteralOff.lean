@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNaturalMeanDecomposition
-import TrueFourCycleCanonicalSeedSixRaw
-import BookPrivateCavityUnitSupport
+public import TrueFourCycleNaturalMeanDecomposition
+public import TrueFourCycleCanonicalSeedSixRaw
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 /-! On the diagonal-absent slice the full-off offer deletion removes
 no live proposal. This is a pathwise statement before any average. -/

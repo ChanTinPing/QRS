@@ -1,4 +1,7 @@
-import SATReversePathCoding
+module
+
+public import SATReversePathCoding
+@[expose] public section
 
 /-! Physical rank, after removal of the entering position, amongst
 the slots of the same arm. Clause sockets are a single arm. Thus all

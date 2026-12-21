@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicKeyFibre
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import CriticalQueryActualLateNativeCyclicKeyFibre
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph

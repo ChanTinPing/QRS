@@ -1,6 +1,9 @@
+module
+
 -- Source-only: true passive row at the actual accepted prefix, before any private approximation.
-import TrueFourCycleAdjacentOpenCompareLedger
-import TrueFourCycleAdjacentTruePassiveBudget
+public import TrueFourCycleAdjacentOpenCompareLedger
+public import TrueFourCycleAdjacentTruePassiveBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

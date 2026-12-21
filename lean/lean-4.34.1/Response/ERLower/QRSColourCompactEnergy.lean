@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourCompactChart
-import Response.ERLower.QRSColourCompact
+module
+
+public import Response.ERLower.QRSColourCompactChart
+public import Response.ERLower.QRSColourCompact
+@[expose] public section
 
 open scoped Classical BigOperators
 open Finset Real

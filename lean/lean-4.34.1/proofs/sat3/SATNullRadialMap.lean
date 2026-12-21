@@ -1,4 +1,7 @@
-import SATNullRadialVector
+module
+
+public import SATNullRadialVector
+@[expose] public section
 
 /-! The two complex insertion maps obey the disk contraction needed for
 the radial calculation, including the opposite orientation. -/

@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableBFLNumerics
-import BookPrivateCavityBFLActualSideFamily
+module
+
+public import TerminalDegreeLateEnergyPortableBFLNumerics
+public import BookPrivateCavityBFLActualSideFamily
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open JSP960.BookPrivateCavity.SameM
 open JSP960.BookSingleSurvival.IntegerCut

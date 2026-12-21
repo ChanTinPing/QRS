@@ -1,5 +1,8 @@
-import ChainOrder
-import GaussianFloor
+module
+
+public import ChainOrder
+public import GaussianFloor
+@[expose] public section
 
 /-!
 # The finite Gaussian chain, with a fixed arbitrary prior

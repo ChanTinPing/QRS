@@ -1,5 +1,8 @@
-import TrueFourCycleRestorePrivatePortRebase
-import TrueFourCycleRestorePrivateScoreIdentity
+module
+
+public import TrueFourCycleRestorePrivatePortRebase
+public import TrueFourCycleRestorePrivateScoreIdentity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset

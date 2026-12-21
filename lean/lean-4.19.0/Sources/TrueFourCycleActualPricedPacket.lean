@@ -1,5 +1,8 @@
-import TrueFourCycleStampedWord
-import TrueFourCycleActualRawCertificate
+module
+
+public import TrueFourCycleStampedWord
+public import TrueFourCycleActualRawCertificate
+@[expose] public section
 
 /-! A positive-extra genuine mixed signed witness produces a fixed,
 priced and decoded packet. It pays only one log-time clock per

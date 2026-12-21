@@ -1,5 +1,8 @@
-import Response.Regular.PlantedTypical
-import Response.Regular.UniformExpansion
+module
+
+public import Response.Regular.PlantedTypical
+public import Response.Regular.UniformExpansion
+@[expose] public section
 
 open Finset Real Equiv Filter Topology Response.ER
 open scoped Classical

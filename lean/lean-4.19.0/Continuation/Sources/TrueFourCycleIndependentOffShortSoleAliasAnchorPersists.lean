@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasStoppedWheelBank
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasStoppedWheelBank
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

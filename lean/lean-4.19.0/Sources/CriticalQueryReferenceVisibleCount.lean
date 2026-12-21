@@ -1,5 +1,8 @@
-import CriticalQueryReferencePhysicalVisibleKernel
-import CriticalQueryVisibleCommonOracle
+module
+
+public import CriticalQueryReferencePhysicalVisibleKernel
+public import CriticalQueryVisibleCommonOracle
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

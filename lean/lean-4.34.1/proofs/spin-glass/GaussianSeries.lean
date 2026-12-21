@@ -1,9 +1,12 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.CharacteristicFunction
-import Mathlib.MeasureTheory.Measure.LevyConvergence
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.CharacteristicFunction
+public import Mathlib.MeasureTheory.Measure.LevyConvergence
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+@[expose] public section
 
 /-!
 # A countable Gaussian series in mean square

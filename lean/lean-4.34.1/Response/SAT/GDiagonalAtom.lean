@@ -1,4 +1,7 @@
-import Response.SAT.GDiagonalCode
+module
+
+public import Response.SAT.GDiagonalCode
+@[expose] public section
 
 /-! Outward comparison for a geometric diagonal of bilinear queries.
 No rounding hypotheses are used: the ring identities and both directed

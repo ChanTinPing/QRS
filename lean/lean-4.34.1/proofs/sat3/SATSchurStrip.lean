@@ -1,4 +1,7 @@
-import SATSchurMasks
+module
+
+public import SATSchurMasks
+@[expose] public section
 
 /-! Project onto one row of the strided grid. Both orientations share
 the same proof, including the case when a grid has a single column. -/

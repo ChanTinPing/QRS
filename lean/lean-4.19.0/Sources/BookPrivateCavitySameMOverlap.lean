@@ -1,4 +1,7 @@
-import CodegreeMomentAssembly
+module
+
+public import CodegreeMomentAssembly
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Asymptotics JSP960.CodegreeMomentAssembly

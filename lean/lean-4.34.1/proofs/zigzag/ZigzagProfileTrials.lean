@@ -1,6 +1,9 @@
-import ZigzagProfileBudget
-import ZigzagProfileEdges
-import ZigzagPosMomSparse
+module
+
+public import ZigzagProfileBudget
+public import ZigzagProfileEdges
+public import ZigzagPosMomSparse
+@[expose] public section
 
 /-! Produce the weighted trials on the actual observed fibre. -/
 open Finset Real

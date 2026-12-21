@@ -1,5 +1,8 @@
-import BookSingleSurvivalPriorCompetition
-import BookSingleSurvivalConcreteBlocks
+module
+
+public import BookSingleSurvivalPriorCompetition
+public import BookSingleSurvivalConcreteBlocks
+@[expose] public section
 
 /-!
 # Private competitor tests use disjoint occurrence-coordinate cones

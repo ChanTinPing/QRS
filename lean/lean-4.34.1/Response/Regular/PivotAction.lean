@@ -1,4 +1,7 @@
-import Response.Regular.PivotRatioIdentity
+module
+
+public import Response.Regular.PivotRatioIdentity
+@[expose] public section
 
 open Finset Filter Topology Real Response.ER.Profile
 noncomputable section

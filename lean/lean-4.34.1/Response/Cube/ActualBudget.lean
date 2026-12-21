@@ -1,4 +1,7 @@
-import Response.Cube.Route
+module
+
+public import Response.Cube.Route
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

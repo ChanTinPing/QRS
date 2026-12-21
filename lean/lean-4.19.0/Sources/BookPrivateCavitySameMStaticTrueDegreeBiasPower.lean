@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreePhysicalBias
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreePhysicalBias
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped BigOperators Topology
 open Filter

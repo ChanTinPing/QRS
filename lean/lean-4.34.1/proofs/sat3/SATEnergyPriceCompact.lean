@@ -1,7 +1,10 @@
-import SATEnergyCountableBayes
-import SATEnergyPartialProjection
-import SATEnergyCountableUltrafilter
-import SATEnergyFixedWindowRedraw
+module
+
+public import SATEnergyCountableBayes
+public import SATEnergyPartialProjection
+public import SATEnergyCountableUltrafilter
+public import SATEnergyFixedWindowRedraw
+@[expose] public section
 
 /-! Fixed-depth projection passage on the *same* redrawn macro.
 A counterexample is allowed to choose a different positive channel bound

@@ -1,4 +1,7 @@
-import Response.Regular.DerivativePrice
+module
+
+public import Response.Regular.DerivativePrice
+@[expose] public section
 
 open Real
 noncomputable section

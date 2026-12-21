@@ -1,4 +1,7 @@
-import ERReportStageRateStock
+module
+
+public import ERReportStageRateStock
+@[expose] public section
 
 /-! The original left sample chooses a hole, not a hole whose siblings
 happen to leave. This connector removes precisely that extra visible

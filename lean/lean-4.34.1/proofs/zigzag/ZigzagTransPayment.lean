@@ -1,4 +1,7 @@
-import ZigzagTransTop
+module
+
+public import ZigzagTransTop
+@[expose] public section
 
 /-! The entire local defect of a single placement is paid by
 two types of small-set occupancy. No uniform bound on the mass

@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentNativePhysicalScan
-import TrueFourCycleNonincidentCoupledMarginals
-import TrueFourCycleNonincidentAmbientRawPrefix
+module
+
+public import TrueFourCycleNonincidentNativePhysicalScan
+public import TrueFourCycleNonincidentCoupledMarginals
+public import TrueFourCycleNonincidentAmbientRawPrefix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

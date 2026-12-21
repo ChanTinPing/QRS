@@ -1,5 +1,8 @@
-import TrueFourCycleNativePreStableConeMismatch
-import TrueFourCycleNativeConeReverseLabels
+module
+
+public import TrueFourCycleNativePreStableConeMismatch
+public import TrueFourCycleNativeConeReverseLabels
+@[expose] public section
 
 /-! Freeze the complement of each short prefix in a single cone's
 effective tape. These two prefix coordinate sets are disjoint before

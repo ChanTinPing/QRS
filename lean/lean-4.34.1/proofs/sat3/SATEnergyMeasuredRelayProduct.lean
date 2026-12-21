@@ -1,4 +1,7 @@
-import SATEnergyMeasuredMarkedRelay
+module
+
+public import SATEnergyMeasuredMarkedRelay
+@[expose] public section
 
 /-!
 # Three real independent branches give exactly the paid relay integral

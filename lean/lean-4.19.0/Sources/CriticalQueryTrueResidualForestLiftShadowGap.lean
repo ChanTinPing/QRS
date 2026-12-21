@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestLiftShadowUp
-import CriticalQueryTrueResidualForestGraphicAllLinks
+module
+
+public import CriticalQueryTrueResidualForestLiftShadowUp
+public import CriticalQueryTrueResidualForestGraphicAllLinks
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

@@ -1,4 +1,7 @@
-import SATTaggedLower
+module
+
+public import SATTaggedLower
+@[expose] public section
 
 /-! The first adjacent product uses *both* monotone corner bounds. Any
 cross-term not represented on the affine plane has nonnegative sign. -/

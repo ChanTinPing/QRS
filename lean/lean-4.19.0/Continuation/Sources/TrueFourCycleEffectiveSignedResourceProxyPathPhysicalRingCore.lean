@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeWheelInverse
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeWheelInverse
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookPrivateCavity JSP960.BookJointSurvival

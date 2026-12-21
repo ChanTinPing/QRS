@@ -1,11 +1,14 @@
+module
+
 -- Source only. Actual degree and off-diagonal codegree, independent of any OFF model.
-import TrueFourCycleAdjacentOpenLocalBoxSupport
-import TrueFourCycleAdjacentOpenLocalBoxNumbers
-import TrueFourCyclePrefixSignedGradientPhysicalRows
-import TerminalDegreeNativeMovingStripeFeasible
-import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
-import BookJointSurvivalCanonicalGuard
-import TrueFourCycleEffectiveLinkTimeRecovered
+public import TrueFourCycleAdjacentOpenLocalBoxSupport
+public import TrueFourCycleAdjacentOpenLocalBoxNumbers
+public import TrueFourCyclePrefixSignedGradientPhysicalRows
+public import TerminalDegreeNativeMovingStripeFeasible
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
+public import BookJointSurvivalCanonicalGuard
+public import TrueFourCycleEffectiveLinkTimeRecovered
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Real Filter JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

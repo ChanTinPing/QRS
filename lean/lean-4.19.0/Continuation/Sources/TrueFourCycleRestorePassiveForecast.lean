@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreOrderedCoefficient
-import TrueFourCycleRestoreSingleGateGram
-import BookPrivateCavityStability
+module
+
+public import TrueFourCycleRestoreOrderedCoefficient
+public import TrueFourCycleRestoreSingleGateGram
+public import BookPrivateCavityStability
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM JSP960.BookJointSurvival.Timeline

@@ -1,6 +1,9 @@
-import ERResidualEqual
-import ERResidualPhysical
-import ERResidualFinalPhysical
+module
+
+public import ERResidualEqual
+public import ERResidualPhysical
+public import ERResidualFinalPhysical
+@[expose] public section
 
 /-! Large-colour threshold and chromatic-number location for the Erdős–Rényi graph. -/
 noncomputable section

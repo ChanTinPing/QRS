@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeTipWord
-import TrueFourCycleEffectiveSignedResourceProxyPathWeightedTips
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeTipWord
+public import TrueFourCycleEffectiveSignedResourceProxyPathWeightedTips
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

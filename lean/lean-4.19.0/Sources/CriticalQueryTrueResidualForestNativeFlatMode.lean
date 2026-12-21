@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeRayleighRMS
-import CriticalQueryTrueResidualForestKernelPower
-import CriticalQueryTrueResidualForestSixthWalk
+module
+
+public import CriticalQueryTrueResidualForestNativeRayleighRMS
+public import CriticalQueryTrueResidualForestKernelPower
+public import CriticalQueryTrueResidualForestSixthWalk
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

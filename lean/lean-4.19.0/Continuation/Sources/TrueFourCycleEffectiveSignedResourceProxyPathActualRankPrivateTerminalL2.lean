@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalL1
-import TrueFourCycleEffectiveSignedResourceProxyPathActualSquareLedger
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalL1
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualSquareLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory JSP960.CodegreeMomentAssembly

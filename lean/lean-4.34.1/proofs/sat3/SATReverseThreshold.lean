@@ -1,4 +1,7 @@
-import SATReverseRealization
+module
+
+public import SATReverseRealization
+@[expose] public section
 
 /-!
 # From the stationary bill to ordinary random 3-SAT

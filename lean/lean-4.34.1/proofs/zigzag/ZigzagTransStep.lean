@@ -1,4 +1,7 @@
-import ZigzagTransResponse
+module
+
+public import ZigzagTransResponse
+@[expose] public section
 
 /-! The fair-to-tilted log likelihood difference in terms of the
 total single-list and joint-neighbor errors, with no volume loss. -/

@@ -1,4 +1,7 @@
-import Response.Regular.GroupedNet
+module
+
+public import Response.Regular.GroupedNet
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning
 open scoped Classical

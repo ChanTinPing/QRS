@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleAllBins
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import CriticalQueryFixedSampleAllBins
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-!
 # Real FIFO exposure depletion: pair, triple and forced-root accounting

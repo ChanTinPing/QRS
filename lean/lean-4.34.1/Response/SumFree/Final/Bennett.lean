@@ -1,4 +1,7 @@
-import Response.SumFree.Final.Endpoint
+module
+
+public import Response.SumFree.Final.Endpoint
+@[expose] public section
 
 namespace Response.SumFree
 open Filter Real Auxiliary.Witness.Day.Rates.Spectral.Endpoint

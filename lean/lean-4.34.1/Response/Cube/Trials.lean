@@ -1,7 +1,10 @@
-import Response.Cube.Endpoint
-import Response.Cube.Stopping
-import Response.Cube.Comparison
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Cube.Endpoint
+public import Response.Cube.Stopping
+public import Response.Cube.Comparison
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 noncomputable section
 open Finset

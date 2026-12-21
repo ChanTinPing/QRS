@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeClockSplit
-import TrueFourCycleEffectiveSharedMarkFubini
+module
+
+public import TrueFourCycleEffectiveSharedSpokeClockSplit
+public import TrueFourCycleEffectiveSharedMarkFubini
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

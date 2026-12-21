@@ -1,4 +1,7 @@
-import RegularExcess
+module
+
+public import RegularExcess
+@[expose] public section
 
 /-! Disjoint circuits form a compatible prescription. Conversely every
 selection not using the maximum number of vertices has strict excess. -/

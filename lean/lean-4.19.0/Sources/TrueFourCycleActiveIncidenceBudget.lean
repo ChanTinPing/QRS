@@ -1,4 +1,7 @@
-import TrueFourCycleTrueForwardForest
+module
+
+public import TrueFourCycleTrueForwardForest
+@[expose] public section
 
 /-! At a genuinely differing deletion, each of its three edges is
 discrepant in either the before or the after state, and an edge can

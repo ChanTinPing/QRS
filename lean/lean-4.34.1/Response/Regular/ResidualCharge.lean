@@ -1,4 +1,7 @@
-import Response.Regular.ResidualMean
+module
+
+public import Response.Regular.ResidualMean
+@[expose] public section
 
 open Finset
 open scoped Classical

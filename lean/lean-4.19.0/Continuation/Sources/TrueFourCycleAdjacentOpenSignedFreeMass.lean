@@ -1,7 +1,10 @@
+module
+
 -- Source-only: unrestricted free-endpoint signed mass, with no occupied closing letter.
-import TrueFourCycleEffectiveAnchorEntrySum
-import TrueFourCycleEffectiveSignedPrefixSpokeCentre
-import Mathlib.Analysis.SpecialFunctions.Integrals
+public import TrueFourCycleEffectiveAnchorEntrySum
+public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+public import Mathlib.Analysis.SpecialFunctions.Integrals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set intervalIntegral

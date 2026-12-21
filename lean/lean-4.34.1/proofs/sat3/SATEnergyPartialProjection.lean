@@ -1,4 +1,7 @@
-import SATEnergyCountableProjection
+module
+
+public import SATEnergyCountableProjection
+@[expose] public section
 
 /-! Keep precisely the singleton columns of a finite report.
 A nonretained colour is omitted, never charged to a retained column. -/

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedParity
-import BookPrivateCavitySameMStaticObservedEdgeCount
+module
+
+public import BookPrivateCavitySameMStaticObservedParity
+public import BookPrivateCavitySameMStaticObservedEdgeCount
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

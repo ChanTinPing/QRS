@@ -1,6 +1,9 @@
-import CriticalQueryActualLateRootGeometry
-import CriticalQueryActualLateTallyTelescope
-import CriticalQueryActualLateRegularRoom
+module
+
+public import CriticalQueryActualLateRootGeometry
+public import CriticalQueryActualLateTallyTelescope
+public import CriticalQueryActualLateRegularRoom
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

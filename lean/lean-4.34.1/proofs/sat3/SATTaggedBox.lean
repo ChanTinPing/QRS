@@ -1,4 +1,7 @@
-import SATTaggedBudget
+module
+
+public import SATTaggedBudget
+@[expose] public section
 
 /-! Jointly increasing endpoint readout of the first two probabilities.
 The second coordinate is capped by the first before taking a corner. -/

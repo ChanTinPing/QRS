@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveIntersectingGates
-import TrueFourCycleNativeEffectiveCorePortDecompose
+module
+
+public import TrueFourCycleEffectiveIntersectingGates
+public import TrueFourCycleNativeEffectiveCorePortDecompose
+@[expose] public section
 
 /-! Applying the abstract intersecting-gate scanner to actual named
 physical offers after separating the private banks. This is a

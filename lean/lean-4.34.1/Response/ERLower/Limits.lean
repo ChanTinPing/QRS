@@ -1,6 +1,9 @@
-import Response.ER.MixedRate
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Response.ER.MixedRate
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 open Finset Filter Real Response.ER Response.ER.Profile
 open scoped Topology

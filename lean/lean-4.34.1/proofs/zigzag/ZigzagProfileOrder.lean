@@ -1,4 +1,7 @@
-import ZigzagProfileTests
+module
+
+public import ZigzagProfileTests
+@[expose] public section
 
 /-! Bookkeeping for passing to an arbitrary sequence of menu types. -/
 open Finset Real Filter

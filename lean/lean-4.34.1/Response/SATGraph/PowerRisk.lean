@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerWindow
+module
+
+public import Response.SATGraph.PowerWindow
+@[expose] public section
 
 /-! A single allowance for every inventory shortage. -/
 open scoped Classical Topology

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingGenerator
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingGenerator
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset
 open scoped BigOperators

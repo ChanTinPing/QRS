@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWCountMass
-import CriticalQueryActualLateNativeCyclicCanvasBridge
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCountMass
+public import CriticalQueryActualLateNativeCyclicCanvasBridge
+@[expose] public section
 
 /-! Shared finite labelled PGW reference. The explicit failure value avoids
 mixing truncated forests with the genuinely empty cyclic footprint. -/

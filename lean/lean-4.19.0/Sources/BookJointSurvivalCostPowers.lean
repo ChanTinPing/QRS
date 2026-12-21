@@ -1,4 +1,7 @@
-import BookJointSurvivalRelativeLimits
+module
+
+public import BookJointSurvivalRelativeLimits
+@[expose] public section
 
 /-! Uniform polynomial-scale bounds for the closed explicit costs.
 These use the actual calibration d=n*p², so the exponential simplex

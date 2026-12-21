@@ -1,5 +1,8 @@
-import Response.SATModel.Metrization
-import Response.SATSign.OrbitBoxClosed
+module
+
+public import Response.SATModel.Metrization
+public import Response.SATSign.OrbitBoxClosed
+@[expose] public section
 
 /-!
 # A compact selection lemma

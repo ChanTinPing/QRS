@@ -1,5 +1,8 @@
-import Response.Zigzag.Opt
-import Response.Zigzag.Ball
+module
+
+public import Response.Zigzag.Opt
+public import Response.Zigzag.Ball
+@[expose] public section
 open Real Finset Filter
 open scoped Classical Topology
 noncomputable section

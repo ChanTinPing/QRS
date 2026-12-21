@@ -1,5 +1,8 @@
-import SATTaggedUses
-import Response.SATSign.FaceHighActualPrice
+module
+
+public import SATTaggedUses
+public import Response.SATSign.FaceHighActualPrice
+@[expose] public section
 
 /-! Cost of the tagged residual, with the real warning probability p,
 rather than the former lower approximation by a common hit. -/

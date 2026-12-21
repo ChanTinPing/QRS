@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkActualCoeff
-import TrueFourCycleLongInjectiveActualClockCellRate
-import TrueFourCycleLongInjectiveActualWindowCommonRate
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkActualCoeff
+public import TrueFourCycleLongInjectiveActualClockCellRate
+public import TrueFourCycleLongInjectiveActualWindowCommonRate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

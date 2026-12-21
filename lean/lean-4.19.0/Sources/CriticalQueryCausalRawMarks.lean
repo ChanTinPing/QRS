@@ -1,4 +1,7 @@
-import CriticalQueryDelayedEndpointTV
+module
+
+public import CriticalQueryDelayedEndpointTV
+@[expose] public section
 
 /-! A randomized mark can be installed after the actual new host labels
 have been drawn, without perturbing any future label kernel. -/

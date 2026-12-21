@@ -1,6 +1,9 @@
-import TrueFourCycleForwardForkGeometry
-import BookJointSurvivalRetainedScaffold
-import TrueFourCycleForwardNativeRoot
+module
+
+public import TrueFourCycleForwardForkGeometry
+public import BookJointSurvivalRetainedScaffold
+public import TrueFourCycleForwardNativeRoot
+@[expose] public section
 
 /-! The natural forward scaffold retains both spokes of each named
 birth. Unlike a reverse path cut, it is closed under the actual parent

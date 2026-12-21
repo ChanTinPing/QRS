@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateExteriorChartWord
-import TrueFourCycleNativeLateExactRejectedChartMarks
+module
+
+public import TrueFourCycleNativeLateExteriorChartWord
+public import TrueFourCycleNativeLateExactRejectedChartMarks
+@[expose] public section
 
 /-! The old frontier comes from the literal rejected physical
 marker, not from a new postselection on unseen data. The

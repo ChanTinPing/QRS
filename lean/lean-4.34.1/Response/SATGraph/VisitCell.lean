@@ -1,4 +1,7 @@
-import Response.SATGraph.Visit
+module
+
+public import Response.SATGraph.Visit
+@[expose] public section
 
 /-!
 # Undoing the private conditioning inside one public observation

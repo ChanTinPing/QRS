@@ -1,4 +1,7 @@
-import BookJointSurvivalDistinctChainClocks
+module
+
+public import BookJointSurvivalDistinctChainClocks
+@[expose] public section
 
 /-! Feed actual shared priorities into the cut physical birth forest.
 Every chain link is strictly decreasing at its distinct physical type;

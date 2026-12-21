@@ -1,4 +1,7 @@
-import BookJointSurvivalMixedSeries
+module
+
+public import BookJointSurvivalMixedSeries
+@[expose] public section
 
 /-! An actual normal outcome supplies its own finite code, while the
 probability bound is about *every* tape satisfying that fixed code.

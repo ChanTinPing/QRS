@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPropagatorDifference
+module
+
+public import TrueFourCycleEffectiveSignedPropagatorDifference
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

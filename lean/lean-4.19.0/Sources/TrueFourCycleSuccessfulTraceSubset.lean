@@ -1,5 +1,8 @@
-import TrueFourCycleForwardInvokeTransport
-import BookJointSurvivalCommonFuel
+module
+
+public import TrueFourCycleForwardInvokeTransport
+public import BookJointSurvivalCommonFuel
+@[expose] public section
 
 /-! Positive calls in a successful prerecorded scan contain every
 eligible child subtree. At a fixed threshold, changing the root

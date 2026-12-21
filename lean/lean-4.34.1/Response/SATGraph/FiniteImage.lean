@@ -1,6 +1,9 @@
-import Response.SATGraph.Occupancy
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Response.SATGraph.Occupancy
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 /-! Exact finite readings inside the weak probability space. -/
 open scoped Classical Topology BoundedContinuousFunction

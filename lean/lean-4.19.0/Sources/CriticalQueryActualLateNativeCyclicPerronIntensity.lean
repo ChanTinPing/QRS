@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicIntensityWindow
-import CriticalQueryTrueResidualForestNativeEarWeight
-import CriticalQueryTrueResidualForestNativeRingHost
+module
+
+public import CriticalQueryActualLateNativeCyclicIntensityWindow
+public import CriticalQueryTrueResidualForestNativeEarWeight
+public import CriticalQueryTrueResidualForestNativeRingHost
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

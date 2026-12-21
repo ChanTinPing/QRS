@@ -1,4 +1,7 @@
-import SATNullCasteljau
+module
+
+public import SATNullCasteljau
+@[expose] public section
 
 /-! A signed two-dimensional Bernstein subdivision checker with
 kernel-proved soundness of its downward rounding. -/

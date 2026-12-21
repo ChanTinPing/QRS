@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreActualCalibrationRoster
+module
+
+public import TrueFourCycleRestoreActualCalibrationRoster
+@[expose] public section
 
 /-! Source only. The five literal v5 remainders give a two-sided
 arbitrary-tolerance raw estimate with their original common witness. -/

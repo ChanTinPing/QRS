@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsActualMass
-import TerminalDegreeActualOldMass
+module
+
+public import CriticalQueryTrueResidualSimplePathsActualMass
+public import TerminalDegreeActualOldMass
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open scoped Classical

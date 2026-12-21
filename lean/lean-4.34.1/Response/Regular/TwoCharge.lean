@@ -1,4 +1,7 @@
-import Response.Regular.DiscountedTwice
+module
+
+public import Response.Regular.DiscountedTwice
+@[expose] public section
 
 open Real
 noncomputable section

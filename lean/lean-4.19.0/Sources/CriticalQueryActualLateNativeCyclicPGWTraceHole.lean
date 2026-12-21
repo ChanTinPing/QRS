@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicPGWTraceGate
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWTraceGate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

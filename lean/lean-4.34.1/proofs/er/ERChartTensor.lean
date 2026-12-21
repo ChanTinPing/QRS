@@ -1,4 +1,7 @@
-import ERChartStationary
+module
+
+public import ERChartStationary
+@[expose] public section
 
 /-! Lift the scalar calibration identity to all ordered words.
 After one coordinate has been integrated, the remaining test is

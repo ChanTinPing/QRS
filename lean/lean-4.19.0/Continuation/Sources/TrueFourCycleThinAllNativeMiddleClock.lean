@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostLongCoeff
-import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostLongCoeff
+public import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+@[expose] public section
 
 /-! Source only. Crude tilted clock budget on the complete native
 middle atlas, including all repeated or old-alias histories. -/

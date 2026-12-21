@@ -1,9 +1,12 @@
-import SATTaggedCertified0
-import SATTaggedCertified1
-import SATTaggedCertified4
-import SATTaggedCertified5
-import SATTaggedCertified6
-import SATTaggedDual
+module
+
+public import SATTaggedCertified0
+public import SATTaggedCertified1
+public import SATTaggedCertified4
+public import SATTaggedCertified5
+public import SATTaggedCertified6
+public import SATTaggedDual
+@[expose] public section
 
 namespace Response.SATSign.Tagged.Packing.Book
 set_option maxHeartbeats 20000000

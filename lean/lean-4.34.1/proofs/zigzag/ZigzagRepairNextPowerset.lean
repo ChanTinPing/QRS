@@ -1,4 +1,7 @@
-import ZigzagRepairNextMidRange
+module
+
+public import ZigzagRepairNextMidRange
+@[expose] public section
 
 /-! Summing reciprocal binomial costs over all attainable intersections. -/
 open Finset Real

@@ -1,4 +1,7 @@
-import TrueFourCycleMixedLocalProduct
+module
+
+public import TrueFourCycleMixedLocalProduct
+@[expose] public section
 
 /-! The necessary mixed certificate has genuine calibrated mass on
 the actual trimmed optical catalogue. Its bound retains the paid

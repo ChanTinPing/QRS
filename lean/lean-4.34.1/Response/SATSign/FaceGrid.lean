@@ -1,5 +1,8 @@
-import Response.SATSign.FaceRadical
-import Response.SATSign.FaceIntegerKernel
+module
+
+public import Response.SATSign.FaceRadical
+public import Response.SATSign.FaceIntegerKernel
+@[expose] public section
 
 namespace Response.SATSign
 

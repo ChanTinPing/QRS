@@ -1,4 +1,7 @@
-import PriorCodeWords
+module
+
+public import PriorCodeWords
+@[expose] public section
 
 /-! # A code with the original exponential size and two simultaneous distances
 

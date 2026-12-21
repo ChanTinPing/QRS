@@ -1,7 +1,10 @@
-import Response.Cube.Sampling
-import Response.Cube.Trials
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Response.Cube.Sampling
+public import Response.Cube.Trials
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 noncomputable section
 open Filter

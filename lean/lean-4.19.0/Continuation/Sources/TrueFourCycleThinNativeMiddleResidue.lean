@@ -1,8 +1,11 @@
-import TrueFourCycleThinAllNativeMiddleClock
-import TrueFourCycleLongInjectiveActualMiddleStep
-import TrueFourCycleIndependentOffPaidSectorStep
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
-import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+module
+
+public import TrueFourCycleThinAllNativeMiddleClock
+public import TrueFourCycleLongInjectiveActualMiddleStep
+public import TrueFourCycleIndependentOffPaidSectorStep
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMiddleWindow
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+@[expose] public section
 
 /-! Source only. Original one-orientation middle payments for any
 selected set of native atoms, including the non-clean complement. -/

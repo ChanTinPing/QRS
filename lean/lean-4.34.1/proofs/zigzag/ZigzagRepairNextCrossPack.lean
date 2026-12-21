@@ -1,5 +1,8 @@
-import ZigzagTransTop
-import ZigzagPosMomRow
+module
+
+public import ZigzagTransTop
+public import ZigzagPosMomRow
+@[expose] public section
 
 /-! For a pair, keep all complete rows. From the columns retain
 only those with no forced pair shared with a row. -/

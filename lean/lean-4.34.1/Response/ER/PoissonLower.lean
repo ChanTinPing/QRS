@@ -1,5 +1,8 @@
-import Response.ER.RawPower
-import Response.ER.Mean
+module
+
+public import Response.ER.RawPower
+public import Response.ER.Mean
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

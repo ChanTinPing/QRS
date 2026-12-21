@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExcessHost
-import TrueFourCycleActualSixOverflowAnnealed
+public import TrueFourCycleOpenWedgeExcessHost
+public import TrueFourCycleActualSixOverflowAnnealed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import Response.Regular.DiscountedSite
+module
+
+public import Response.Regular.DiscountedSite
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

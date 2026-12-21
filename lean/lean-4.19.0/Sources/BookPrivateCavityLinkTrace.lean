@@ -1,4 +1,7 @@
-import BookPrivateCavityLocalLinks
+module
+
+public import BookPrivateCavityLocalLinks
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open scoped BigOperators

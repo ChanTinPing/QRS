@@ -1,5 +1,8 @@
-import DotRegularNegative
-import Response.Regular.Boundary
+module
+
+public import DotRegularNegative
+public import Response.Regular.Boundary
+@[expose] public section
 
 /-! Instantiate the direct regular negative theorem at the project's actual
 bracketed boundary parameter. -/

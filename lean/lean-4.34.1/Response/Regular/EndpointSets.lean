@@ -1,5 +1,8 @@
-import Response.Regular.EndpointBlock
-import Response.Regular.BareLaw
+module
+
+public import Response.Regular.EndpointBlock
+public import Response.Regular.BareLaw
+@[expose] public section
 
 open Real
 noncomputable section

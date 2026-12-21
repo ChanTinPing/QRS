@@ -1,4 +1,7 @@
-import BookJointSurvivalNativePair
+module
+
+public import BookJointSurvivalNativePair
+@[expose] public section
 
 /-! The earlier-cutoff paired replay is literally a prefix of the
 original call's read/entry timeline. Each reached call itself occurs as

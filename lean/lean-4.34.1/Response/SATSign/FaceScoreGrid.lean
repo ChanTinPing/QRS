@@ -1,4 +1,7 @@
-import Response.SATSign.FaceInt
+module
+
+public import Response.SATSign.FaceInt
+@[expose] public section
 
 namespace Response.SATSign
 open Set

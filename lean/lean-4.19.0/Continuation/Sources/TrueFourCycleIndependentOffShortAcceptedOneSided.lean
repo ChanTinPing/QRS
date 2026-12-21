@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortOriginalWeightedFibre
-import TrueFourCycleIndependentOffPaidMiddleTail
+module
+
+public import TrueFourCycleIndependentOffShortOriginalWeightedFibre
+public import TrueFourCycleIndependentOffPaidMiddleTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.CodegreeMomentAssembly

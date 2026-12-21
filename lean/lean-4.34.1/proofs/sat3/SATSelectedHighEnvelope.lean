@@ -1,5 +1,8 @@
-import SATSelectedHighRounded
-import Response.SATSign.FaceHighScalar
+module
+
+public import SATSelectedHighRounded
+public import Response.SATSign.FaceHighScalar
+@[expose] public section
 
 /-! The selected scalar box supplies the analytic prices in the high-moment cut. -/
 

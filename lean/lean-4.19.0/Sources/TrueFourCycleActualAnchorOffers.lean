@@ -1,5 +1,8 @@
-import TrueFourCycleOutsideAttachment
-import TrueFourCycleFirstExtraOffers
+module
+
+public import TrueFourCycleOutsideAttachment
+public import TrueFourCycleFirstExtraOffers
+@[expose] public section
 
 /-! Match the actual labellings of ordinary and cross-colour offers
 to the link-arm geometry. The planted seed face is never a legal link

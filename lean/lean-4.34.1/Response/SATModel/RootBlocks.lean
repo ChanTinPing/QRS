@@ -1,4 +1,7 @@
-import Response.SATModel.Cost12000
+module
+
+public import Response.SATModel.Cost12000
+@[expose] public section
 
 namespace Response.SATModel.Field.Mesh
 

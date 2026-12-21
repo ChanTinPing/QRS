@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPathGaps
-import BookPrivateCavitySameMReservoirActualPins
+module
+
+public import BookPrivateCavitySameMStaticPathGaps
+public import BookPrivateCavitySameMReservoirActualPins
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

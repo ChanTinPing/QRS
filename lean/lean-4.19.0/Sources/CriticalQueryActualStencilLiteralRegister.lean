@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilHostDomination
+module
+
+public import CriticalQueryActualStencilHostDomination
+@[expose] public section
 
 /-! A single deterministic connector register reads only its named
 literal birth ordinals. The anchor and all intermediate labels are

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateGenuineActualPaths
-import TrueFourCycleCanonicalSeedSixModerateUnion
-import TrueFourCycleCanonicalSeedSixOverflow
-import TrueFourCycleNativeTerminalHighTransport
+module
+
+public import TrueFourCycleNativeLateGenuineActualPaths
+public import TrueFourCycleCanonicalSeedSixModerateUnion
+public import TrueFourCycleCanonicalSeedSixOverflow
+public import TrueFourCycleNativeTerminalHighTransport
+@[expose] public section
 
 /-! The literal genuine six-tape brace is the already charged
 canonical six-job law, even on failed histories. This identification

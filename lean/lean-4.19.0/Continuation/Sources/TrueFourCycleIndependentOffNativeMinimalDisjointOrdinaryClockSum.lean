@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointOrdinaryActualChart
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointOrdinaryActualChart
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

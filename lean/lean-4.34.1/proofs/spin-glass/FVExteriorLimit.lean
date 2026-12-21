@@ -1,4 +1,7 @@
-import FiniteVariance
+module
+
+public import FiniteVariance
+@[expose] public section
 
 /-!
 # Vanishing negative overlap under a fixed plus exterior

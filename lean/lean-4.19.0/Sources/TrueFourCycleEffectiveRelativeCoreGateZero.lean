@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCorePairedField
-import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorBridge
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterNormalized
+module
+
+public import TrueFourCycleEffectiveRelativeCorePairedField
+public import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorBridge
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterNormalized
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Filter JSP960.BookPrivateCavity

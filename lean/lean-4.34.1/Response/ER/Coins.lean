@@ -1,4 +1,7 @@
-import Response.ER.Law
+module
+
+public import Response.ER.Law
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER

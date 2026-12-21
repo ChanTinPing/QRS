@@ -1,4 +1,7 @@
-import BookSingleSurvivalVisits
+module
+
+public import BookSingleSurvivalVisits
+@[expose] public section
 
 /-!
 # A canonical physical call is not entered twice at a logical address

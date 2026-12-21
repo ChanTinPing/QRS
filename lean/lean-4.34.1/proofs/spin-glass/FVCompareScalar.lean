@@ -1,5 +1,8 @@
-import FVCompareMoments
-import FVCompareJet
+module
+
+public import FVCompareMoments
+public import FVCompareJet
+@[expose] public section
 
 /-! # One step of the comparison -/
 

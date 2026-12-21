@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortInjectiveTailThreeNativeCosts
-import TrueFourCycleIndependentOffShortActualLocalPortProjection
+module
+
+public import TrueFourCycleIndependentOffShortInjectiveTailThreeNativeCosts
+public import TrueFourCycleIndependentOffShortActualLocalPortProjection
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

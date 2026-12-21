@@ -1,4 +1,7 @@
-import BookJointSurvivalAssembly
+module
+
+public import BookJointSurvivalAssembly
+@[expose] public section
 
 /-!
 # Inserting the stopped witness estimates into the real priority scan

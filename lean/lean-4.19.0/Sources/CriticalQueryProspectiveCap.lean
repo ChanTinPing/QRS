@@ -1,6 +1,9 @@
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryActualPopulationRate
-import CriticalQueryEagerPrivateReplay
+module
+
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryActualPopulationRate
+public import CriticalQueryEagerPrivateReplay
+@[expose] public section
 
 /-!
 # One deterministic prospective Bernoulli cap for the genuine fixed-size sample

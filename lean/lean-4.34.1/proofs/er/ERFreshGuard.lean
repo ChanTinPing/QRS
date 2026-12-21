@@ -1,5 +1,8 @@
-import ERFreshAverage
-import Response.SATGraph.Bulk
+module
+
+public import ERFreshAverage
+public import Response.SATGraph.Bulk
+@[expose] public section
 
 /-! Drop the buffered-prefix conditioning once the experiment has
 been extended to arbitrary word and request data. -/

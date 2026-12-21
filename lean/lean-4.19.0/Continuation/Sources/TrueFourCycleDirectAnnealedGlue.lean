@@ -1,6 +1,9 @@
-import TrueFourCycleDirectNativeDirtyPrefix
-import TrueFourCycleDirectProductGlue
-import TrueFourCycleNonincidentLiteralTimeIntegral
+module
+
+public import TrueFourCycleDirectNativeDirtyPrefix
+public import TrueFourCycleDirectProductGlue
+public import TrueFourCycleNonincidentLiteralTimeIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

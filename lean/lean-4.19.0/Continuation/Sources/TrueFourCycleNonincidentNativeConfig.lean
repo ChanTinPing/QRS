@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentActualCarrier
-import TrueFourCycleNonincidentActualFaceMask
-import TrueFourCycleNativeTerminalEndpoint
+module
+
+public import TrueFourCycleNonincidentActualCarrier
+public import TrueFourCycleNonincidentActualFaceMask
+public import TrueFourCycleNativeTerminalEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

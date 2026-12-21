@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSidePhysicalScale
-import BookPrivateCavityBFLForwardSideDecay
+module
+
+public import BookPrivateCavityBFLForwardSidePhysicalScale
+public import BookPrivateCavityBFLForwardSideDecay
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess

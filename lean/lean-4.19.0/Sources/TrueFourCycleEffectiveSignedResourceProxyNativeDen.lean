@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeAnalytic
-import TrueFourCycleEffectiveSignedResourceProxyCoreInputs
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeAnalytic
+public import TrueFourCycleEffectiveSignedResourceProxyCoreInputs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity

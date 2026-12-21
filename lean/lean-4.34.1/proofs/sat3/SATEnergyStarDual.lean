@@ -1,4 +1,7 @@
-import SATEnergyEnvelopeDual
+module
+
+public import SATEnergyEnvelopeDual
+@[expose] public section
 
 /-! Localized variational bound. After revealing a label block S, only
 the mass of S under the output mixture matters. -/

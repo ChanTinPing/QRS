@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestCyclicOpenArcs
-import CriticalQueryTrueResidualForestInducedDecoration
+module
+
+public import CriticalQueryTrueResidualForestCyclicOpenArcs
+public import CriticalQueryTrueResidualForestInducedDecoration
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

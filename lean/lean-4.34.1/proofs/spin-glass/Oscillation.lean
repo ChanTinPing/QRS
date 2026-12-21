@@ -1,8 +1,11 @@
-import Phase
-import Gauge
-import CylinderSymmetry
-import OriginSection
-import GaussianSection
+module
+
+public import Phase
+public import Gauge
+public import CylinderSymmetry
+public import OriginSection
+public import GaussianSection
+@[expose] public section
 
 /-!
 # Almost sure sign oscillation at the origin

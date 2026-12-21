@@ -1,4 +1,7 @@
-import BookJointSurvivalCapture
+module
+
+public import BookJointSurvivalCapture
+@[expose] public section
 
 /-! Actual eligible chains contribute the native paired preceding assay
 on the same chronological sample, including when that sample is stopped

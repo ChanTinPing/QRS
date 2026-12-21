@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualRootSizeTail
+module
+
+public import CriticalQueryTrueResidualRootSizeTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO Predictable Reference

@@ -1,5 +1,8 @@
-import CriticalQueryActualCohortCaps
-import CriticalQueryActualCohortPropagation
+module
+
+public import CriticalQueryActualCohortCaps
+public import CriticalQueryActualCohortPropagation
+@[expose] public section
 
 /-!
 # The same real cohort book inherits prior actual width bounds

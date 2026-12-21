@@ -1,4 +1,7 @@
-import CriticalQueryActualHistoryChernoff
+module
+
+public import CriticalQueryActualHistoryChernoff
+@[expose] public section
 
 /-!
 # Coarse true exposure caps are sufficient for the signed FIFO estimate

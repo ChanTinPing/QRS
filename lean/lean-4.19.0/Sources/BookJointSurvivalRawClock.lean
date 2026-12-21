@@ -1,5 +1,8 @@
-import PriorityClockLaw
-import Mathlib.Tactic
+module
+
+public import PriorityClockLaw
+public import Mathlib.Tactic
+@[expose] public section
 
 /-! Raw time cutoffs for a finite family of genuine distinct-clock paths. -/
 

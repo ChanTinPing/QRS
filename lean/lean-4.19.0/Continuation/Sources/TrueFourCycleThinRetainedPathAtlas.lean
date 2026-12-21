@@ -1,6 +1,9 @@
-import TrueFourCycleThinCommonDepthNativeSplit
-import TrueFourCycleThinGuardedComponentTail
-import TrueFourCycleThinOriginalBankScore
+module
+
+public import TrueFourCycleThinCommonDepthNativeSplit
+public import TrueFourCycleThinGuardedComponentTail
+public import TrueFourCycleThinOriginalBankScore
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import Response.SAT.Cycle
-import Response.SAT.Path
+module
+
+public import Response.SAT.Cycle
+public import Response.SAT.Path
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

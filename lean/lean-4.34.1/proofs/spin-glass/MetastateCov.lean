@@ -1,5 +1,8 @@
-import MetastateCovKernel
-import MetastateConst
+module
+
+public import MetastateCovKernel
+public import MetastateConst
+@[expose] public section
 
 /-!
 # The asymmetric mass of the conditional distribution

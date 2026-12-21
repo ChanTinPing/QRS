@@ -1,5 +1,8 @@
-import TrueFourCycleForwardOuterMoment
-import TrueFourCycleForwardGoodPairs
+module
+
+public import TrueFourCycleForwardOuterMoment
+public import TrueFourCycleForwardGoodPairs
+@[expose] public section
 
 /-! Exact bridge from the original raw clock pair events to the
 quadratic Efron--Stein cascade input. No conditioning of the raw

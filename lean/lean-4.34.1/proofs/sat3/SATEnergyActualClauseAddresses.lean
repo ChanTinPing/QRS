@@ -1,4 +1,7 @@
-import SATEnergyActualRootedClause
+module
+
+public import SATEnergyActualRootedClause
+@[expose] public section
 
 /-!
 # Literal port names of the actual clause-rooted tree

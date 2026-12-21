@@ -1,5 +1,8 @@
-import TrueFourCycleNormalizedGate
-import BookPrivateCavityHost
+module
+
+public import TrueFourCycleNormalizedGate
+public import BookPrivateCavityHost
+@[expose] public section
 
 /-! The exact genuine minus private marginal drift on the same
 physical host. Only nonzero private survival is required to divide. -/

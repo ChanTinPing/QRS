@@ -1,6 +1,9 @@
-import CodegreeMomentAssembly
-import PriorityClockLaw
-import RemovalProcess
+module
+
+public import CodegreeMomentAssembly
+public import PriorityClockLaw
+public import RemovalProcess
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

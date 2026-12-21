@@ -1,6 +1,9 @@
-import CriticalQueryProcessedPoissonEquation
-import CriticalQueryTrueTimestamp
-import CriticalQueryClippedQueueRates
+module
+
+public import CriticalQueryProcessedPoissonEquation
+public import CriticalQueryTrueTimestamp
+public import CriticalQueryClippedQueueRates
+@[expose] public section
 
 /-!
 # Real FIFO processed-history signed column telescope

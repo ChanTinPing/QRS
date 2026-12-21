@@ -1,4 +1,7 @@
-import Response.Regular.SupportRate
+module
+
+public import Response.Regular.SupportRate
+@[expose] public section
 
 open Finset Real
 open scoped Classical

@@ -1,4 +1,7 @@
-import Response.ERLower.PoissonLow
+module
+
+public import Response.ERLower.PoissonLow
+@[expose] public section
 
 /-! Elementary scalar simplifications of the finite-degree window. -/
 open Finset Real Response.ER

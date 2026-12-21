@@ -1,4 +1,7 @@
-import Response.Regular.Displacement
+module
+
+public import Response.Regular.Displacement
+@[expose] public section
 
 open Real
 noncomputable section

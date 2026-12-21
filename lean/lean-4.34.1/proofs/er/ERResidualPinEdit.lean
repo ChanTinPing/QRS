@@ -1,5 +1,8 @@
-import ERResidualProjection
-import ERReportActualD2
+module
+
+public import ERResidualProjection
+public import ERReportActualD2
+@[expose] public section
 
 /-! Pin edit budget on the actual nominal star, followed by joint projection. -/
 noncomputable section

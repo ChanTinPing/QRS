@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPrefixNativeRim
+module
+
+public import TrueFourCycleEffectiveSignedPrefixNativeRim
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

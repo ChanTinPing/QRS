@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleReadout
-import CriticalQueryTrueResidualForestActualUniformRetained
+module
+
+public import CriticalQueryActualLateNativeHoleReadout
+public import CriticalQueryTrueResidualForestActualUniformRetained
+@[expose] public section
 
 /-! The late-hole labelled kernel is precisely sampling a uniform
 injective list of physical vertices and inspecting its ordered graph. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReleaseFixedSum
-import BookSingleSurvivalGlobalRankLaw
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseFixedSum
+public import BookSingleSurvivalGlobalRankLaw
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Classical Filter Finset JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

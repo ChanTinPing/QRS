@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourSelectorDerivative
+module
+
+public import Response.ERLower.QRSColourSelectorDerivative
+@[expose] public section
 
 open scoped Classical BigOperators
 open Finset Real

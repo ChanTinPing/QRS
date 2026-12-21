@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateDistance
-import BookJointSurvivalRawClock
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateDistance
+public import BookJointSurvivalRawClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOpenFirstRole
-import TrueFourCycleNativeOpenBraceFiniteLength
+module
+
+public import TrueFourCycleNativeOpenFirstRole
+public import TrueFourCycleNativeOpenBraceFiniteLength
+@[expose] public section
 
 /-! Forward retention is decided from the original order of six
 sweeps. Either secondary slot can contain the opposite active

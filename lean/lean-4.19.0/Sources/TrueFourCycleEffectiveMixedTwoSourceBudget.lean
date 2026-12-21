@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMixedPhysicalBudget
+module
+
+public import TrueFourCycleEffectiveMixedPhysicalBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral

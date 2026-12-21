@@ -1,4 +1,7 @@
-import SATDotRayAtom
+module
+
+public import SATDotRayAtom
+@[expose] public section
 
 /-! A finite energy proof for the signed Hardy factor. No divisions by v,
 radial limits or infinite series occur. The last nonnegative state is

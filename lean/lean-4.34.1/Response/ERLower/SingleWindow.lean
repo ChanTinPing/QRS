@@ -1,4 +1,7 @@
-import Response.SATGraph.ActualStep
+module
+
+public import Response.SATGraph.ActualStep
+@[expose] public section
 
 /-! The common-base entropy comparison for a pool with no public sides.
 Every hidden letter uses the same physical numbering of the holes;

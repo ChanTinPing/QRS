@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortSignedTrunkPowers
+module
+
+public import TrueFourCycleFreshShortSignedTrunkPowers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

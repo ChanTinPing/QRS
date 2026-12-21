@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowTrace
-import SATEnergyWordPortContinuation
+module
+
+public import SATEnergyFixedWindowTrace
+public import SATEnergyWordPortContinuation
+@[expose] public section
 
 /-! A single clause-rooted ordered read. Before the first draw there is
 no queue. A root records its full word (its distinguished index is ignored);

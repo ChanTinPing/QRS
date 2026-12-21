@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedPrivatePayment
+module
+
+public import TrueFourCycleNativeRoutedPrivatePayment
+@[expose] public section
 
 /-! One paid private suffix has a linearly ordered physical word.
 Its addresses are never identified by a truncated history; all

@@ -1,5 +1,8 @@
-import TerminalDegreeLongCutRoleCount
-import TerminalDegreeChronologicalRoleCode
+module
+
+public import TerminalDegreeLongCutRoleCount
+public import TerminalDegreeChronologicalRoleCode
+@[expose] public section
 
 /-! Word counting for the actual fixed-size tail of a retained ancestry.
 Every frozen cutoff suffix word is decoded from its physical labelling

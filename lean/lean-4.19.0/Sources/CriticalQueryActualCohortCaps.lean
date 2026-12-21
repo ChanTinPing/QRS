@@ -1,5 +1,8 @@
-import CriticalQueryActualCohortIntervals
-import CriticalQueryActualCoarseCaps
+module
+
+public import CriticalQueryActualCohortIntervals
+public import CriticalQueryActualCoarseCaps
+@[expose] public section
 
 /-!
 # Actual batch lengths and archived-width caps for signed cohort tests

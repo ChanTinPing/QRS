@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticObservedTrueInputs
-import BookJointSurvivalUniformDeletionTheorem
+
+public import BookPrivateCavitySameMStaticObservedTrueInputs
+public import BookJointSurvivalUniformDeletionTheorem
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter

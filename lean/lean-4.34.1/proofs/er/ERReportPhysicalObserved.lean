@@ -1,4 +1,7 @@
-import ERReportPinLift
+module
+
+public import ERReportPinLift
+@[expose] public section
 
 /-! On a supported fixed physical nominal branch, the complete
 observation (old public label, graph, actual target locations, true

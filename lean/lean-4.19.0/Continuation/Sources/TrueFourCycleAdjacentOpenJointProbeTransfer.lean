@@ -1,7 +1,10 @@
+module
+
 -- Source-only: physical a.e. deadlines and relative probability of a literal ordered probe.
-import TrueFourCycleAdjacentOpenDeadlineTelescope
-import TrueFourCycleEffectiveSignedResourceProxyPathTailProbes
-import BookPrivateCavityUnitSupport
+public import TrueFourCycleAdjacentOpenDeadlineTelescope
+public import TrueFourCycleEffectiveSignedResourceProxyPathTailProbes
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Finset Set JSP960.BookPrivateCavity

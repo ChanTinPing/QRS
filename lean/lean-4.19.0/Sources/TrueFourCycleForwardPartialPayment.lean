@@ -1,4 +1,7 @@
-import TrueFourCycleForwardNamedPayment
+module
+
+public import TrueFourCycleForwardNamedPayment
+@[expose] public section
 
 /-! Dropping a bounded set of actual tainted assays never drops their
 clock ordering. Their cost is one factor 1+2D per omitted test; the

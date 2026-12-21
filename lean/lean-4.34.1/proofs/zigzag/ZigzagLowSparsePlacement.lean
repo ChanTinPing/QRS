@@ -1,4 +1,7 @@
-import ZigzagTopCellActivity
+module
+
+public import ZigzagTopCellActivity
+@[expose] public section
 
 /-! The product-law placement estimate on one residue in the
 small-occupancy range of VII (3). -/

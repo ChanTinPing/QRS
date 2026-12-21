@@ -1,4 +1,7 @@
-import SATReverseCountablePosteriorCompact
+module
+
+public import SATReverseCountablePosteriorCompact
+@[expose] public section
 
 /-! The actual positive-symbol size bias q_j/p_j is continuous in
 the weak posterior law. No fixed lower bound on the masses of all

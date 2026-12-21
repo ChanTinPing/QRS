@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTrueStoppedScope
-import TrueFourCycleNativeLateFailedEffectiveChart
+module
+
+public import TrueFourCycleNativeLateTrueStoppedScope
+public import TrueFourCycleNativeLateFailedEffectiveChart
+@[expose] public section
 
 /-! Actual six-phase stopped cell, exterior pivot case. The
 brace, its two paths, its read-only old record and the remaining

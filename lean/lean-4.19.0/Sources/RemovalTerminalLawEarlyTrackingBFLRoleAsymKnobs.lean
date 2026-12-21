@@ -1,5 +1,8 @@
-import BookJointSurvivalBFLPhysicalScalars
-import RemovalTerminalLawEarlyTrackingBFLRoleBudgetNumeric
+module
+
+public import BookJointSurvivalBFLPhysicalScalars
+public import RemovalTerminalLawEarlyTrackingBFLRoleBudgetNumeric
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open Filter

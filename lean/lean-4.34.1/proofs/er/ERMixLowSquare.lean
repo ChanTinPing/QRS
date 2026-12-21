@@ -1,4 +1,7 @@
-import ERMixLowGamma
+module
+
+public import ERMixLowGamma
+@[expose] public section
 
 /-! Reduction of the random squared block sums to two-colour products. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyTruncated
-import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
+module
+
+public import TerminalDegreeLateEnergyTruncated
+public import BookPrivateCavitySameMStaticPositiveRootTemplateDegreeInput
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

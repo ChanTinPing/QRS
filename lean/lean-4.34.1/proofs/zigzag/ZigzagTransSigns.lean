@@ -1,4 +1,7 @@
-import ZigzagTransRepeat
+module
+
+public import ZigzagTransRepeat
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

@@ -1,6 +1,9 @@
-import RegularSpectrum
-import RegularRetained
-import RegularMarkedAtoms
+module
+
+public import RegularSpectrum
+public import RegularRetained
+public import RegularMarkedAtoms
+@[expose] public section
 
 /-! A common local limit on a fixed set of incident stars for each law
 suffices. The colourability witness and marked moment limits follow from

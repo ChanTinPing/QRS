@@ -1,4 +1,7 @@
-import BookJointSurvivalCompletedCover
+module
+
+public import BookJointSurvivalCompletedCover
+@[expose] public section
 
 /-! The decoded certificate event can be bounded using independent
 selected-clock coordinates chosen once from a fixed realization. The

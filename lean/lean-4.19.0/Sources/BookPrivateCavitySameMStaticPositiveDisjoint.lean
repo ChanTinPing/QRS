@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveJointTest
-import BookPrivateCavitySameMStaticExactPositiveCells
+
+public import BookPrivateCavitySameMStaticPositiveJointTest
+public import BookPrivateCavitySameMStaticExactPositiveCells
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

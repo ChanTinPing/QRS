@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFORowReadout
+module
+
+public import CriticalQueryReferenceFIFORowReadout
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

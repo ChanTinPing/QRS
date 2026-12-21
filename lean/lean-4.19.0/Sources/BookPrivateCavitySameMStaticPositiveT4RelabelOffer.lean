@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Relabel
-import BookPrivateCavityPhysicalComplete
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Relabel
+public import BookPrivateCavityPhysicalComplete
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival Finset

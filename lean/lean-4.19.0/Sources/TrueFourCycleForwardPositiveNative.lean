@@ -1,5 +1,8 @@
-import TrueFourCycleForwardRepairBoundary
-import TrueFourCycleForwardPivotGate
+module
+
+public import TrueFourCycleForwardRepairBoundary
+public import TrueFourCycleForwardPivotGate
+@[expose] public section
 
 /-! An untainted positive-extra assay has the same exact native
 orientation as in the clean case. Only this assay is certified; the

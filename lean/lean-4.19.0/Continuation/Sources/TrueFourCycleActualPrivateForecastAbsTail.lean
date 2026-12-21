@@ -1,7 +1,10 @@
-import TrueFourCycleSameMOrdinaryThinAnnealedAbsolute
-import TrueFourCycleEffectiveProxyForecastNativeFinish
-import TrueFourCycleRawProxyNativeReferenceRows
-import BookPrivateCavitySameMStaticPositiveT4EdgeScale
+module
+
+public import TrueFourCycleSameMOrdinaryThinAnnealedAbsolute
+public import TrueFourCycleEffectiveProxyForecastNativeFinish
+public import TrueFourCycleRawProxyNativeReferenceRows
+public import BookPrivateCavitySameMStaticPositiveT4EdgeScale
+@[expose] public section
 
 /-! Source only. Carry the guarded nominal private score to the same
 actual rank and the actual forecast center. -/

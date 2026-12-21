@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualVariance
-import Mathlib.Data.Nat.Choose.Cast
-import CriticalQueryTrueResidualForestActualHoleAnchorTail
+module
+
+public import CriticalQueryTrueResidualVariance
+public import Mathlib.Data.Nat.Choose.Cast
+public import CriticalQueryTrueResidualForestActualHoleAnchorTail
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

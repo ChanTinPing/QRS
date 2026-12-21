@@ -1,6 +1,9 @@
-import Response.Regular.Clip
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Option
+module
+
+public import Response.Regular.Clip
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Option
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

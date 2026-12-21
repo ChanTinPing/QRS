@@ -1,5 +1,8 @@
-import Response.Regular.GradedMark
-import Response.Regular.SwitchLines
+module
+
+public import Response.Regular.GradedMark
+public import Response.Regular.SwitchLines
+@[expose] public section
 
 open Real
 noncomputable section

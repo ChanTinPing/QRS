@@ -1,4 +1,7 @@
-import Response.Regular.SquareCost
+module
+
+public import Response.Regular.SquareCost
+@[expose] public section
 
 open Real
 noncomputable section

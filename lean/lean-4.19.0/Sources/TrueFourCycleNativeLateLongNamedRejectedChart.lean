@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongNamedChartAdmission
-import TrueFourCycleNativeLateLongNamedOldCover
-import TrueFourCycleNativeInitialActualBraceLegs
+module
+
+public import TrueFourCycleNativeLateLongNamedChartAdmission
+public import TrueFourCycleNativeLateLongNamedOldCover
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! A true rejected named-pivot brace has one decoded labelled
 forest cover and one ordered plan. The chosen named index is given;

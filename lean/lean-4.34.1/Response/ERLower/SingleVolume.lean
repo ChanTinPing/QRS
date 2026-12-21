@@ -1,7 +1,10 @@
-import Response.ERLower.MatchingPrice
-import Response.SATGraph.Volume
-import Response.SATGraph.Shannon
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import Response.ERLower.MatchingPrice
+public import Response.SATGraph.Volume
+public import Response.SATGraph.Shannon
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 /-! Bare ordinary reference for the single pool. The repair-list
 orientations contribute a true factor of two per marked pair. -/

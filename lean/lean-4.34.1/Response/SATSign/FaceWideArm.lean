@@ -1,4 +1,7 @@
-import Response.SATSign.FaceSeries
+module
+
+public import Response.SATSign.FaceSeries
+@[expose] public section
 
 namespace Response.SATSign
 

@@ -1,5 +1,8 @@
-import SATDotRayTax
-import SATDotRaySegment
+module
+
+public import SATDotRayTax
+public import SATDotRaySegment
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur
 open Pack PackBill Finset

@@ -1,5 +1,8 @@
-import ERResidualAddress
-import ERResidualPairs
+module
+
+public import ERResidualAddress
+public import ERResidualPairs
+@[expose] public section
 
 /-! Both sides of the late comparison use a joint law on one
 physical output space and the same posterior of the inventory. -/

@@ -1,5 +1,8 @@
-import Response.ER.Histogram
-import Response.ERLower.MatchingPrice
+module
+
+public import Response.ER.Histogram
+public import Response.ERLower.MatchingPrice
+@[expose] public section
 
 /-! Conditioning on public types does not make stars of different types
 identical. Their product likelihood is charged against the actual joint

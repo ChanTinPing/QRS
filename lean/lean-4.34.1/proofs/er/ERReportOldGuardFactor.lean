@@ -1,5 +1,8 @@
-import ERReportStarPhysical
-import Response.SATGraph.Suffix
+module
+
+public import ERReportStarPhysical
+public import Response.SATGraph.Suffix
+@[expose] public section
 
 /-! Keeping only the old stock band does not condition the hidden
 fresh star on good stock. The *actual whole* typed short prefix

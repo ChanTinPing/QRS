@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxNormalize
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxNormalize
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 noncomputable section

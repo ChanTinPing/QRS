@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowQueue
+module
+
+public import SATEnergyFixedWindowQueue
+@[expose] public section
 
 /-! Uniform finite stopping for bounded ordered windows. This bound
 depends on the arity cutoff and radius, not on the macro population.

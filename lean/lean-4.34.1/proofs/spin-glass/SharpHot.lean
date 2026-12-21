@@ -1,5 +1,8 @@
-import SharpHotGraph
-import ChainHigh
+module
+
+public import SharpHotGraph
+public import ChainHigh
+@[expose] public section
 
 /-!
 # Uniform high-temperature test for a chain

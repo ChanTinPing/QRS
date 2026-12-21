@@ -1,5 +1,8 @@
-import TrueFourCycleNativePrefixEndpointRoot
-import TrueFourCycleNativeIncomingInvocationPaid
+module
+
+public import TrueFourCycleNativePrefixEndpointRoot
+public import TrueFourCycleNativeIncomingInvocationPaid
+@[expose] public section
 
 /-! Extract the exact real invocation paying every nonfinal spoke/rim
 port of one recorded interval. A merely eligible next face does not

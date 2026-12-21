@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
-import TrueFourCycleEffectiveSharedSpokeBoundaryReflected
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveJointClock
+public import TrueFourCycleEffectiveSharedSpokeBoundaryReflected
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreBridgeSlice
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreBridgeSlice
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

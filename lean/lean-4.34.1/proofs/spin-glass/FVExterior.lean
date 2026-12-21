@@ -1,5 +1,8 @@
-import FVExteriorMiddle
-import LocalSeparation
+module
+
+public import FVExteriorMiddle
+public import LocalSeparation
+@[expose] public section
 
 /-!
 # Low-temperature failure of weak uniqueness

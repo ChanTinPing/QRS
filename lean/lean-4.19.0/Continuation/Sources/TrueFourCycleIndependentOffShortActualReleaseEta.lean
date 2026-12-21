@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReleaseRelaxationScalar
-import TrueFourCycleIndependentOffNativeRetainedNumeric
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseRelaxationScalar
+public import TrueFourCycleIndependentOffNativeRetainedNumeric
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

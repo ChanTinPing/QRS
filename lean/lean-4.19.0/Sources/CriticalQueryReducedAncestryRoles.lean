@@ -1,4 +1,7 @@
-import CriticalQueryStencilShapeCounting
+module
+
+public import CriticalQueryStencilShapeCounting
+@[expose] public section
 
 /-! Suppressing unmarked, non-branching vertices leaves O(k) reduced
 ancestry roles. Each node has at most one parent, so the bound is a

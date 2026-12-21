@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyNonlinearity
-import TrueFourCycleEffectiveLinkTimeRecovered
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNonlinearity
+public import TrueFourCycleEffectiveLinkTimeRecovered
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

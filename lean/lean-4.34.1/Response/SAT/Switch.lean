@@ -1,5 +1,8 @@
-import Response.SAT.Random
-import Response.SAT.Insert
+module
+
+public import Response.SAT.Random
+public import Response.SAT.Insert
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

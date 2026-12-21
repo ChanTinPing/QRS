@@ -1,4 +1,7 @@
-import RegularNearSecond
+module
+
+public import RegularNearSecond
+@[expose] public section
 
 open Finset Real Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

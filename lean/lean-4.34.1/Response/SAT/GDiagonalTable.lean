@@ -1,4 +1,7 @@
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 
 /-! Outward-moving Gram grid bounds, in units of 10⁻¹⁰.
 The numerical inequalities below are interpreted only at their declared indices:

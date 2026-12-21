@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickRescale
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpActual
+module
+
+public import TrueFourCycleSameMOrdinaryThickRescale
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalJumpActual
+@[expose] public section
 
 /-! Source-only raw adjacency Taylor cost of a genuine accepted step:
 three physical deletions and one deterministic exact-grid center

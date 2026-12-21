@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowAtoms
-import SATEnergyFixedWindowFitClock
+module
+
+public import SATEnergyFixedWindowAtoms
+public import SATEnergyFixedWindowFitClock
+@[expose] public section
 
 /- Witness -/
 /-! Only the positive atoms of a putative physical coupling need

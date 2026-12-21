@@ -1,4 +1,7 @@
-import Response.Regular.PlantedExpansion
+module
+
+public import Response.Regular.PlantedExpansion
+@[expose] public section
 
 open Finset Real Equiv Filter Topology Response.ER
 open scoped Classical

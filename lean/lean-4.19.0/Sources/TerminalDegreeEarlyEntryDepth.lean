@@ -1,6 +1,9 @@
-import TerminalDegreeVisitCap
-import TerminalDegreeActualRoleEmbedding
-import BookSingleSurvivalPathLayout
+module
+
+public import TerminalDegreeVisitCap
+public import TerminalDegreeActualRoleEmbedding
+public import BookSingleSurvivalPathLayout
+@[expose] public section
 
 /-! A stopped visit proof needs calibrated depths only up through the
 entry cap, not all potential leaf levels of the very large full exact

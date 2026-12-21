@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighBlueMark
+module
+
+public import Response.SATSign.FaceHighBlueMark
+@[expose] public section
 
 /-!
 # Positive formula for tagged warning moments

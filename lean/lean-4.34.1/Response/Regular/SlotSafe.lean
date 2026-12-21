@@ -1,5 +1,8 @@
-import Response.Regular.SlotFlagDet
-import Response.Regular.SlotDouble
+module
+
+public import Response.Regular.SlotFlagDet
+public import Response.Regular.SlotDouble
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

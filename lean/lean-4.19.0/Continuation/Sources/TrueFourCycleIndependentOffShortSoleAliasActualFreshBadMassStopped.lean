@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshPortBadBank
-import TrueFourCycleIndependentOffShortLocalPortPhysicalCardCap
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshPortBadBank
+public import TrueFourCycleIndependentOffShortLocalPortPhysicalCardCap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalDegreeAdaptive

@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreMaskTerminal
-import TrueFourCycleRestoreCleanScoreCompare
+module
+
+public import TrueFourCycleRestoreMaskTerminal
+public import TrueFourCycleRestoreCleanScoreCompare
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

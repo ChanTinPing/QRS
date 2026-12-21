@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarIntegrand
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarIntegrand
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set NormedSpace intervalIntegral

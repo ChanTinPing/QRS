@@ -1,4 +1,7 @@
-import ZigzagTransScreen
+module
+
+public import ZigzagTransScreen
+@[expose] public section
 
 /-! Summing the generic and extension costs on the forced side.
 The full conditioning list remains intact. -/

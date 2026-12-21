@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshTerminalMarkedCone
+module
+
+public import TrueFourCycleIndependentOffFreshTerminalMarkedCone
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set JSP960.BookPrivateCavity

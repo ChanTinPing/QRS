@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleGramDiagonal
-import CriticalQueryActualLateNativeGrowingStoppedHoleDensity
+module
+
+public import CriticalQueryActualLateNativeHoleGramDiagonal
+public import CriticalQueryActualLateNativeGrowingStoppedHoleDensity
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline
 open JSP960.TerminalDegreeAdaptive

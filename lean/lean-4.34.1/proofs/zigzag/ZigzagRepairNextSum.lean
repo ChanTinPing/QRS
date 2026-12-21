@@ -1,4 +1,7 @@
-import ZigzagRepairNextAssign
+module
+
+public import ZigzagRepairNextAssign
+@[expose] public section
 
 /-! Sum over the common blocks and slots before using the residual estimate. -/
 open Finset Real

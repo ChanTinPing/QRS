@@ -1,5 +1,8 @@
-import Response.SAT.Maximum
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SAT.Maximum
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Shape

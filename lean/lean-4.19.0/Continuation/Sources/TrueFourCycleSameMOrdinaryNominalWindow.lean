@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryQuarterInitializer
+module
+
+public import TrueFourCycleSameMOrdinaryQuarterInitializer
+@[expose] public section
 
 /-! Source-only: actual signed nominal private lower tail after a
 random guarded quarter start. The sole new stochastic input here is

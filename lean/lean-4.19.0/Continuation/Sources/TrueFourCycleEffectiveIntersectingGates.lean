@@ -1,8 +1,11 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.SDiff
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.SDiff
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Real.Basic
+@[expose] public section
 
 /-! A finite family of pairwise-intersecting gates subject to
 independent (or deterministic) outside port deaths. The statement

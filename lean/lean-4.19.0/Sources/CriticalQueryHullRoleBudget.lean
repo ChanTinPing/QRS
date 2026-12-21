@@ -1,4 +1,7 @@
-import CriticalQueryAncestorHull
+module
+
+public import CriticalQueryAncestorHull
+@[expose] public section
 
 /-! The support compression bound applied to the real closed hull,
 without an assumed low count of branch or root vertices. -/

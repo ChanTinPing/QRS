@@ -1,4 +1,7 @@
-import ZigzagRepairNextDeck
+module
+
+public import ZigzagRepairNextDeck
+@[expose] public section
 
 /-! A large intersection between retained labels forces an
 intersection in the forbidden middle range between two b-sets. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveNonautonomousDyson
-import Mathlib.Analysis.SpecialFunctions.Integrals
+module
+
+public import TrueFourCycleEffectiveNonautonomousDyson
+public import Mathlib.Analysis.SpecialFunctions.Integrals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral

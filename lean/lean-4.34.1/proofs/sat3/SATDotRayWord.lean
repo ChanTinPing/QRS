@@ -1,6 +1,9 @@
-import SATDotRaySample
-import SATDotRayTest
-import Response.ER.Compact
+module
+
+public import SATDotRaySample
+public import SATDotRayTest
+public import Response.ER.Compact
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

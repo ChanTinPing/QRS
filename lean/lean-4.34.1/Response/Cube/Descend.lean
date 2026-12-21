@@ -1,4 +1,7 @@
-import Response.Cube.Cursor
+module
+
+public import Response.Cube.Cursor
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

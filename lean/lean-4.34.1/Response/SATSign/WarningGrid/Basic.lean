@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighGridSum
+module
+
+public import Response.SATSign.FaceHighGridSum
+@[expose] public section
 
 namespace Response.SATSign.WarningGrid
 open Response.SATModel.Field

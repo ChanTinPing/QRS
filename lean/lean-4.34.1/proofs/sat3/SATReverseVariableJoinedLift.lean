@@ -1,4 +1,7 @@
-import SATReverseVariableRank
+module
+
+public import SATReverseVariableRank
+@[expose] public section
 
 noncomputable section
 open scoped Classical

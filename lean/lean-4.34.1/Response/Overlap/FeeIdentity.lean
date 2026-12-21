@@ -1,4 +1,7 @@
-import Response.Overlap.DegreeTest
+module
+
+public import Response.Overlap.DegreeTest
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.Overlap.Shift

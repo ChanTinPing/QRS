@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualFirstExtraFrame
-import TrueFourCycleNativeLateGenuineActualPaths
+module
+
+public import TrueFourCycleNativeActualFirstExtraFrame
+public import TrueFourCycleNativeLateGenuineActualPaths
+@[expose] public section
 
 /-! Reach the physical frame theorem from the literal six scans on the
 original two arrays. The frame is drawn from their shared completed

@@ -1,4 +1,7 @@
-import TerminalDegreeCensoredProgram
+module
+
+public import TerminalDegreeCensoredProgram
+@[expose] public section
 
 /-! Exact pathwise meaning of a censored priority program. The checker
 fails at the first disallowed event of its **uncensored** full tape.

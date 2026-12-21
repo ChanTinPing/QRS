@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMeetingMatrixRecovered
-import TrueFourCycleEffectiveOutputLedger
+module
+
+public import TrueFourCycleEffectiveMeetingMatrixRecovered
+public import TrueFourCycleEffectiveOutputLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

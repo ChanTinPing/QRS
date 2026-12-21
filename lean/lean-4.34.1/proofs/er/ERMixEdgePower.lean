@@ -1,4 +1,7 @@
-import ERMixEdge
+module
+
+public import ERMixEdge
+@[expose] public section
 
 /-! The coordinate terms extract the entire entropy gain. Only the
 quadratic block needs a two-colour moment. -/

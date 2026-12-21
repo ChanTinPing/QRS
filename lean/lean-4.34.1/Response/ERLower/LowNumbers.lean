@@ -1,5 +1,8 @@
-import Response.ERLower.LowScoreMean
-import Response.ERLower.MissingState
+module
+
+public import Response.ERLower.LowScoreMean
+public import Response.ERLower.MissingState
+@[expose] public section
 
 /-! Numerical margins in the one-colour low-information mean estimate.
 The final statements only need some fixed sufficiently large k. -/

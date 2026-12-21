@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedCrossEndpoint
+module
+
+public import BookPrivateCavitySameMStaticObservedCrossEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Topology

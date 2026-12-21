@@ -1,5 +1,8 @@
-import TrueFourCycleNativeNonfinalPortPayment
-import TrueFourCycleNativeLocalPrefixLanes
+module
+
+public import TrueFourCycleNativeNonfinalPortPayment
+public import TrueFourCycleNativeLocalPrefixLanes
+@[expose] public section
 
 /-! For a finite genuine portfolio of open-cone jobs, the same
 stopped tape provides the old payable pairs and determines which

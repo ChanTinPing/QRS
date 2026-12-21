@@ -1,6 +1,9 @@
-import NorthButterfly
-import NorthProduction
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import NorthButterfly
+public import NorthProduction
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite.Pack
 open Response.SATSign.Middle.NorthFinite.Pack.Batch
 namespace NorthCert.Kernel

@@ -1,4 +1,7 @@
-import ERMixLog
+module
+
+public import ERMixLog
+@[expose] public section
 
 /-! The tilted Poisson log likelihood has a controlled mean and
 variance. At a zero likelihood the marks need not equal its logarithm. -/

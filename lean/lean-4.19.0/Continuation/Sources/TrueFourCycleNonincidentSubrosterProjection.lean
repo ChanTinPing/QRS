@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentIndividualTape
-import TrueFourCycleNonincidentTwoPivotUnion
+module
+
+public import TrueFourCycleNonincidentIndividualTape
+public import TrueFourCycleNonincidentTwoPivotUnion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticSusceptibilityCount
+module
+
+public import BookPrivateCavitySameMStaticSusceptibilityCount
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

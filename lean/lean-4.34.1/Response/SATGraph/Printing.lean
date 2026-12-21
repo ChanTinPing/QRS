@@ -1,4 +1,7 @@
-import Response.SATGraph.Decode
+module
+
+public import Response.SATGraph.Decode
+@[expose] public section
 
 /-!
 # From indexed tests to printed incidences

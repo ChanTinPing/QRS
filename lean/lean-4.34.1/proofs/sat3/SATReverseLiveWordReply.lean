@@ -1,6 +1,9 @@
-import SATEnergyCountableFixed
-import SATReverseEntropyReadout
-import SATReverseProjectedWordLaw
+module
+
+public import SATEnergyCountableFixed
+public import SATReverseEntropyReadout
+public import SATReverseProjectedWordLaw
+@[expose] public section
 
 /-! Countable fixed replies in the original direction. A tilt has
 to be a probability on the genuine socket support. Elsewhere we use

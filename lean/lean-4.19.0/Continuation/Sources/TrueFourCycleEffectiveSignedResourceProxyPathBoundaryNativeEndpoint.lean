@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryMeasuredIntegral
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryMeasuredIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

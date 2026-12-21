@@ -1,4 +1,7 @@
-import ZigzagIntegratedHighWeight
+module
+
+public import ZigzagIntegratedHighWeight
+@[expose] public section
 
 /-! The forced-top factors of one proper partition have an exact
 independent mark integral. -/

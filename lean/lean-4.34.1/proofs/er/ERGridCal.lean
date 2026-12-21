@@ -1,4 +1,7 @@
-import ERGridRows
+module
+
+public import ERGridRows
+@[expose] public section
 
 /-! Preserve calibration exactly, including the rows of zero mass. -/
 noncomputable section

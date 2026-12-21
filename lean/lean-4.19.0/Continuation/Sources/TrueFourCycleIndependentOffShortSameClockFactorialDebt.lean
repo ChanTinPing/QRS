@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueClockVolumeAndStoppedFirstDebt
-import TrueFourCycleFreshShortTrunkTail
+module
+
+public import TrueFourCycleIndependentOffShortTrueClockVolumeAndStoppedFirstDebt
+public import TrueFourCycleFreshShortTrunkTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

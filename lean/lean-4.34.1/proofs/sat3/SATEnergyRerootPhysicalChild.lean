@@ -1,4 +1,7 @@
-import SATEnergyActualKeptBranch
+module
+
+public import SATEnergyActualKeptBranch
+@[expose] public section
 
 /-!
 # Re-root an actual open child region with no incoming hard hit

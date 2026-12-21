@@ -1,4 +1,7 @@
-import SATReverseRouteExchangeCore
+module
+
+public import SATReverseRouteExchangeCore
+@[expose] public section
 
 /-! A prescribed route address is worth at most one path in expectation.
 Pointwise injection only needs to hold within the single realised word;

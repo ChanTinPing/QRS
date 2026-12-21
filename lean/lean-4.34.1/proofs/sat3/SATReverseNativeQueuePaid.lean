@@ -1,4 +1,7 @@
-import SATReverseNativeQueueSkeleton
+module
+
+public import SATReverseNativeQueueSkeleton
+@[expose] public section
 
 /-! A local path credit on the **original** bounded native scan pays
 all visited node charges, with any leftover credit nonnegative. Local

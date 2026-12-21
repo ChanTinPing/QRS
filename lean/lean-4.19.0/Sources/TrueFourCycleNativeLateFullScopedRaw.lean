@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateTetraExteriorCanonical
-import TrueFourCycleNativeEffectiveRawMarkedLoss
-import TrueFourCycleNativeInitialRawRosterTail
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCanonical
+public import TrueFourCycleNativeEffectiveRawMarkedLoss
+public import TrueFourCycleNativeInitialRawRosterTail
+@[expose] public section
 
 /-! Raw depth on the full physical catalogue read on a scope tape.
 Both replicas are allowed at every step, even with a selector

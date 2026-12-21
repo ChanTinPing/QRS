@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLOuterRelative
+module
+
+public import BookPrivateCavityBFLOuterRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

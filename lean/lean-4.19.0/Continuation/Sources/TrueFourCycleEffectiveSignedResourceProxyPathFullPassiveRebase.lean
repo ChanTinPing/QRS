@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathFullProbeRebase
-import TrueFourCycleEffectiveSignedResourceProxyPathPassiveRebase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathFullProbeRebase
+public import TrueFourCycleEffectiveSignedResourceProxyPathPassiveRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

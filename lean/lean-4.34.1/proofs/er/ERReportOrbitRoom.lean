@@ -1,4 +1,7 @@
-import ERReportOrbitStock
+module
+
+public import ERReportOrbitStock
+@[expose] public section
 /-! A corrected stock with the actual room inequality gives a physically
 compatible old pool. The witness comes from the actual retained
 oriented requests, not from integer stock feasibility assumed by fiat. -/

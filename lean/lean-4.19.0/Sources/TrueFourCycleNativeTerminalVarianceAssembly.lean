@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalVariance
-import TrueFourCycleNativeTerminalPhysicalIndex
+module
+
+public import TrueFourCycleNativeTerminalVariance
+public import TrueFourCycleNativeTerminalPhysicalIndex
+@[expose] public section
 
 /-! From endpoint variance to a finite accepted-prefix expectation.
 The two annealed contributions use the actual prefix law; a bad

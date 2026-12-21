@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighAverage
+module
+
+public import Response.SATSign.FaceHighAverage
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

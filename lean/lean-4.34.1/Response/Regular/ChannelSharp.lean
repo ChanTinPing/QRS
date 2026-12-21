@@ -1,4 +1,7 @@
-import Response.Regular.ChannelSpectrum
+module
+
+public import Response.Regular.ChannelSpectrum
+@[expose] public section
 
 open Response.ER Response.ER.Profile Real Finset Filter Topology MeasureTheory Response.Regular.Pivot
 open scoped Classical

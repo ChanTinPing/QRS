@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedReach
-import CriticalQueryTrueResidualForestCyclicLongPath
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkDecomp
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedReach
+public import CriticalQueryTrueResidualForestCyclicLongPath
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkDecomp
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

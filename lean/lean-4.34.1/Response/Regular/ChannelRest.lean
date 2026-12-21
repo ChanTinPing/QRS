@@ -1,4 +1,7 @@
-import Response.Regular.ChannelConditional
+module
+
+public import Response.Regular.ChannelConditional
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

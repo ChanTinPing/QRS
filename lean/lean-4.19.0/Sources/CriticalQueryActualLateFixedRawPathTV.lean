@@ -1,6 +1,9 @@
-import CriticalQueryFrozenCausalMarkLabels
-import CriticalQueryRawMultiMarkBound
-import CriticalQueryDelayedRawJoint
+module
+
+public import CriticalQueryFrozenCausalMarkLabels
+public import CriticalQueryRawMultiMarkBound
+public import CriticalQueryDelayedRawJoint
+@[expose] public section
 
 /-! A mismatched categorical surplus record is charged on the same
 trajectory that produced the real label. Past auxiliary choices never

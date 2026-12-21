@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedLengthSelection
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedLengthSelection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

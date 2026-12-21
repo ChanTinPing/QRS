@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeBiasSpectral
-import BookPrivateCavitySameMStaticPositiveT4NativeTerminalCap
-import CriticalQueryTrueResidualForestTerminalSpectralHoles
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeBiasSpectral
+public import BookPrivateCavitySameMStaticPositiveT4NativeTerminalCap
+public import CriticalQueryTrueResidualForestTerminalSpectralHoles
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.CriticalQuery.FixedSample

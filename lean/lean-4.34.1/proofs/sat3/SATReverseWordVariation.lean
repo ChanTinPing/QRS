@@ -1,4 +1,7 @@
-import SATReverseCanonicalRegeneration
+module
+
+public import SATReverseCanonicalRegeneration
+@[expose] public section
 
 /-! A TV bound for two hypothetical words at the same entrance.
 The public reader, including its ordered list of public signs,

@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowDual
-import SATEnergyFixedWindowScoreR
-import SATEnergyFixedWindowClauseBridge
+module
+
+public import SATEnergyFixedWindowDual
+public import SATEnergyFixedWindowScoreR
+public import SATEnergyFixedWindowClauseBridge
+@[expose] public section
 
 /-! Before projecting, the signed-entrance restriction of the named
 measure is a single arm sum. No independence of the address and labels

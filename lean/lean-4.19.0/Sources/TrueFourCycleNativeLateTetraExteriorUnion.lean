@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTypedSuffixEnvelope
+module
+
+public import TrueFourCycleNativeLateTypedSuffixEnvelope
+@[expose] public section
 
 /-! Finite redistribution of the two length indices and flag
 over the unchanged accepted prefix. The full marked event may

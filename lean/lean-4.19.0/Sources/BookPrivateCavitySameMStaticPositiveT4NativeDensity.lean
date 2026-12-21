@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4EdgeConcentration
-import BookPrivateCavitySameMStaticObservedCenterL2
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4EdgeConcentration
+public import BookPrivateCavitySameMStaticObservedCenterL2
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival.Timeline
 open JSP960.RemovalProcess JSP960.TerminalInvariants Reservoir

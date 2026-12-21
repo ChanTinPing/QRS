@@ -1,4 +1,7 @@
-import ERHistoryApprox
+module
+
+public import ERHistoryApprox
+@[expose] public section
 
 /-! A finite-table substitute for the full marked star. The test can
 depend on the complete record, or any report computed from it, and

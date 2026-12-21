@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrivateEffectiveContinuation
+module
+
+public import TrueFourCycleNativePrivateEffectiveContinuation
+@[expose] public section
 
 /-! Actual effective split at a core caller: one independent
 singleton occurrence tape for each resource, plus its explicitly

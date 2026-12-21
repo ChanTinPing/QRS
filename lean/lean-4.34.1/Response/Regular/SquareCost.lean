@@ -1,5 +1,8 @@
-import Response.Regular.EnergyAbs
-import Response.Regular.CellGap
+module
+
+public import Response.Regular.EnergyAbs
+public import Response.Regular.CellGap
+@[expose] public section
 
 open Real
 noncomputable section

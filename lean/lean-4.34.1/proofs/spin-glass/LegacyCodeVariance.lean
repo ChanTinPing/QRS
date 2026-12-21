@@ -1,4 +1,7 @@
-import LegacyCodeDistance
+module
+
+public import LegacyCodeDistance
+@[expose] public section
 
 /-! # The same Gaussian increment separation as in the comparison proof
 

@@ -1,4 +1,7 @@
-import Response.QRS.SeparatedFreeze
+module
+
+public import Response.QRS.SeparatedFreeze
+@[expose] public section
 open Finset Polynomial
 open Response.ER.Probe (Law avg)
 open scoped Classical NNReal

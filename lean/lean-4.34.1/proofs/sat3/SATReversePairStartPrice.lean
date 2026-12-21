@@ -1,6 +1,9 @@
-import SATReverseSiblingSwap
-import SATReverseBareConcealment
-import SATReverseHellingerLimit
+module
+
+public import SATReverseSiblingSwap
+public import SATReverseBareConcealment
+public import SATReverseHellingerLimit
+@[expose] public section
 
 /-! At initial distance zero conceal both child shapes. The unchanged
 input here is only the bit. We do not replace its tilt with a cavity

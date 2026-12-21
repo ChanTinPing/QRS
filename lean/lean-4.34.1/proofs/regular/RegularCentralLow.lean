@@ -1,4 +1,7 @@
-import RegularPackedLow
+module
+
+public import RegularPackedLow
+@[expose] public section
 
 /-! The retained low-overlap term is bounded by the mass of retained
 central pairs plus a vanishing error. -/

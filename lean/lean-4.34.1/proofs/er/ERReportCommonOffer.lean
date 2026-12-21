@@ -1,4 +1,7 @@
-import ERReportActualAttachLocations
+module
+
+public import ERReportActualAttachLocations
+@[expose] public section
 
 /-! A single true joint report supplies both posteriors: the old tape
 for the paid drift and the fresh free-port word for the response.

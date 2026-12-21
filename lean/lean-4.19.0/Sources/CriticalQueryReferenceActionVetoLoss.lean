@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionFirstHit
-import CriticalQueryReferenceVetoWeight
+module
+
+public import CriticalQueryReferenceActionFirstHit
+public import CriticalQueryReferenceVetoWeight
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

@@ -1,4 +1,7 @@
-import Response.SATGraph.VisitCell
+module
+
+public import Response.SATGraph.VisitCell
+@[expose] public section
 
 /-!
 # Raw law of a marked deletion

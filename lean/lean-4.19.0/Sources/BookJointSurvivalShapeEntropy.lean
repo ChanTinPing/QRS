@@ -1,4 +1,7 @@
-import BookJointSurvivalStreamLengths
+module
+
+public import BookJointSurvivalStreamLengths
+@[expose] public section
 
 /-! The complete numerical codebook for a fixed birth count includes the
 plane shape, the exact vertex stream, exceptional corners selected from

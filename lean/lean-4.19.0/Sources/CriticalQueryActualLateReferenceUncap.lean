@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCanonicalFullTV
-import CriticalQueryActualLateCountWidthTail
+module
+
+public import CriticalQueryActualLateCanonicalFullTV
+public import CriticalQueryActualLateCountWidthTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

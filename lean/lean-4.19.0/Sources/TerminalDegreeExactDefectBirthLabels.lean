@@ -1,4 +1,7 @@
-import BookSingleSurvivalActualShapeLabels
+module
+
+public import BookSingleSurvivalActualShapeLabels
+@[expose] public section
 
 /-! Retain exact pre-extra birth owners and exclude all frozen seed
 vertices from the actual selected physical labels. -/

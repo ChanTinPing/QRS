@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualPairedSideCalibration
-import TrueFourCycleNativeCleanCoreChronological
+module
+
+public import TrueFourCycleNativeActualPairedSideCalibration
+public import TrueFourCycleNativeCleanCoreChronological
+@[expose] public section
 
 /-! Every retained ordinary invocation obtained from a singleton
 actual root has the physical two-spoke shape. This survives the

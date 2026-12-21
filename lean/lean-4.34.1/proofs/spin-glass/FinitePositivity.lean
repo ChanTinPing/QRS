@@ -1,6 +1,9 @@
-import LocalField
-import Signed
-import TiltFluctuation
+module
+
+public import LocalField
+public import Signed
+public import TiltFluctuation
+@[expose] public section
 
 /-!
 # Quantitative positivity for an arbitrary finite prior

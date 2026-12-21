@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrivateLogicalCatalog
+module
+
+public import TrueFourCycleNativePrivateLogicalCatalog
+@[expose] public section
 
 /-! Every deep read of an old physical branch has a genuine
 origin-tagged private address. The logical word follows actual

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicFrozenLaw
+module
+
+public import CriticalQueryActualLateNativeCyclicFrozenLaw
+@[expose] public section
 
 /-! The two actual exposure stages cut one and the same original host:
 the far remainder excludes exactly the original neighbours of the

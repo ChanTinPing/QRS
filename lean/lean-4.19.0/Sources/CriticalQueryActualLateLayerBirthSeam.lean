@@ -1,5 +1,8 @@
-import CriticalQueryActualLateLayerCleanCut
-import CriticalQueryActualLateLayerDepth
+module
+
+public import CriticalQueryActualLateLayerCleanCut
+public import CriticalQueryActualLateLayerDepth
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

@@ -1,5 +1,8 @@
-import TrueFourCycleAppendOffPivotLast
-import BookSingleSurvivalRealRankBridge
+module
+
+public import TrueFourCycleAppendOffPivotLast
+public import BookSingleSurvivalRealRankBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

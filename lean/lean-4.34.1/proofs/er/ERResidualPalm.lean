@@ -1,4 +1,7 @@
-import ERResidualNomination
+module
+
+public import ERResidualNomination
+@[expose] public section
 
 /-! Return from actual weighted nominations to the original hidden
 inventory, keeping the price conditional on the whole observed graph. -/

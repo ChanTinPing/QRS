@@ -1,4 +1,7 @@
-import Response.ER.Dual
+module
+
+public import Response.ER.Dual
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.ER

@@ -1,4 +1,7 @@
-import SATReverseUniformSubstitution
+module
+
+public import SATReverseUniformSubstitution
+@[expose] public section
 
 /-! Extend the physical blind readout canonically to all (including
 null) words before the child substitution. Thus even an untilted

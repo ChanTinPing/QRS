@@ -1,5 +1,8 @@
+module
+
 -- Source-only: collapse disjoint endpoint fibres before pricing a positive arrival.
-import TrueFourCycleAdjacentOpenFixedEndpointWord
+public import TrueFourCycleAdjacentOpenFixedEndpointWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

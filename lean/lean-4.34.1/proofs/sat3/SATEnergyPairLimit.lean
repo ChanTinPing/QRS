@@ -1,5 +1,8 @@
-import SATEnergyPairFinite
-import SATEnergyPairIdentification
+module
+
+public import SATEnergyPairFinite
+public import SATEnergyPairIdentification
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology

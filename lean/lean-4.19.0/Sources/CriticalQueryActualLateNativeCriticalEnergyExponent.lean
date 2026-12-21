@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalAnnealedComplete
+module
+
+public import CriticalQueryActualLateNativeCriticalAnnealedComplete
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter JSP960.BookJointSurvival.Timeline JSP960.TerminalDegreeAdaptive

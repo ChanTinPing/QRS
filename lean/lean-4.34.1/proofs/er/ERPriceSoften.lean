@@ -1,4 +1,7 @@
-import ERPriceRefine
+module
+
+public import ERPriceRefine
+@[expose] public section
 
 /-! Approximate a continuous reader by strictly positive readers.
 The reference posterior space and its probability measure stay fixed. -/

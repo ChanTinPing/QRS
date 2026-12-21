@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: true conditional terminal row cap without a max-edge hypothesis.
-import TrueFourCycleIndependentTwoSidedNaturalOn
-import BookPrivateCavitySameMStaticTrueDegreeNativeBands
-import TerminalDegreeLateEnergyOriginalTransfer
+public import TrueFourCycleIndependentTwoSidedNaturalOn
+public import BookPrivateCavitySameMStaticTrueDegreeNativeBands
+public import TerminalDegreeLateEnergyOriginalTransfer
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

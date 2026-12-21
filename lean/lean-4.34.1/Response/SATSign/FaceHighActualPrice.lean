@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighPriorCoeff
+module
+
+public import Response.SATSign.FaceHighPriorCoeff
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

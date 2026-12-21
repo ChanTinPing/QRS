@@ -1,6 +1,9 @@
-import RegularShort
-import Response.Regular.TapeSignals
-import Response.Regular.TwinLaw
+module
+
+public import RegularShort
+public import Response.Regular.TapeSignals
+public import Response.Regular.TwinLaw
+@[expose] public section
 
 /-! Recover the directed warnings and vertex lists on the underlying
 simple graph from a viable socket tape. -/

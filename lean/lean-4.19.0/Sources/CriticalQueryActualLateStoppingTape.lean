@@ -1,4 +1,7 @@
-import CriticalQueryActualLateMissTransfer
+module
+
+public import CriticalQueryActualLateMissTransfer
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

@@ -1,4 +1,7 @@
-import SATNullSchurThree
+module
+
+public import SATNullSchurThree
+@[expose] public section
 
 /-! A direct bound on the actual order-three response at the last scalar cells. -/
 

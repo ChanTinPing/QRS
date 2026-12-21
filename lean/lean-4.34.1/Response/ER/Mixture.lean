@@ -1,4 +1,7 @@
-import Response.ER.Delay
+module
+
+public import Response.ER.Delay
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

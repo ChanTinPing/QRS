@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedNativeDuplicateChart
-import TrueFourCycleEffectiveMixedDuplicateFinite
+module
+
+public import TrueFourCycleEffectiveMixedNativeDuplicateChart
+public import TrueFourCycleEffectiveMixedDuplicateFinite
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory Filter

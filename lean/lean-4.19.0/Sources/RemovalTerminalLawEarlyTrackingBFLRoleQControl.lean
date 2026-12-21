@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleQCalibrate
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleQCalibrate
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

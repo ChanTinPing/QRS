@@ -1,5 +1,8 @@
-import PriorCodeLower
-import Mathlib.Analysis.PSeries
+module
+
+public import PriorCodeLower
+public import Mathlib.Analysis.PSeries
+@[expose] public section
 
 /-!
 # Appendix B: small overlaps at fixed temperature

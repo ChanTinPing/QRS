@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedSpokeConditionalIntegral
+module
+
+public import TrueFourCycleEffectiveSharedSpokeConditionalIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateSharedSuffixCount
-import TrueFourCycleNativeOldWordBatch
-import TrueFourCycleNativeFixedPrivateChartRows
+module
+
+public import TrueFourCycleNativeLateSharedSuffixCount
+public import TrueFourCycleNativeOldWordBatch
+public import TrueFourCycleNativeFixedPrivateChartRows
+@[expose] public section
 
 /-! The shared exterior arm of a true effective marked brace is
 split at the *observed* old read, not at a clock revealed after

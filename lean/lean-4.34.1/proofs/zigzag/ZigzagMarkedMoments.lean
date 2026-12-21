@@ -1,5 +1,8 @@
-import ZigzagTagWeight
-import ZigzagRepairTransfer
+module
+
+public import ZigzagTagWeight
+public import ZigzagRepairTransfer
+@[expose] public section
 
 /-! Products of marked proper terms combine their forced edges, fields,
 and private-tag exponents exactly. A kept-pair restriction may be used

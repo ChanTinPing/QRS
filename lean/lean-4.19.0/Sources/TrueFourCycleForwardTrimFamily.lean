@@ -1,6 +1,9 @@
-import TrueFourCycleForwardZeroFork
-import BookJointSurvivalReducedFamily
-import BookJointSurvivalZeroCanonical
+module
+
+public import TrueFourCycleForwardZeroFork
+public import BookJointSurvivalReducedFamily
+public import BookJointSurvivalZeroCanonical
+@[expose] public section
 
 /-! Reduce the actual clean forward family to independently addressable
 trimmed cavity calls. This is scored on the same physical priorities;

@@ -1,4 +1,7 @@
-import Response.Zigzag.Compare
+module
+
+public import Response.Zigzag.Compare
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

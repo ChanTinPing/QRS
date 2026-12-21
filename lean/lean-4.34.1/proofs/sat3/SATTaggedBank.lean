@@ -1,6 +1,9 @@
-import SATTaggedAffine
-import SATTaggedShift
-import SATTaggedPay
+module
+
+public import SATTaggedAffine
+public import SATTaggedShift
+public import SATTaggedPay
+@[expose] public section
 
 /-! Integrate the rounded affine substitution only after proving its
 pointwise direction on the unit interval. -/

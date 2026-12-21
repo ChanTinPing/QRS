@@ -1,4 +1,7 @@
-import BookJointSurvivalCavityInterior
+module
+
+public import BookJointSurvivalCavityInterior
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set NormedSpace intervalIntegral

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRectangularArms
-import TrueFourCycleEffectiveMixedEnvelopeClosure
+module
+
+public import TrueFourCycleEffectiveRectangularArms
+public import TrueFourCycleEffectiveMixedEnvelopeClosure
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Matrix

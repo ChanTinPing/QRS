@@ -1,4 +1,7 @@
-import Response.Cube.Tape
+module
+
+public import Response.Cube.Tape
+@[expose] public section
 
 noncomputable section
 open Finset

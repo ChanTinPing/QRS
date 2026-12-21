@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyConstruct
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyConstruct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Metric

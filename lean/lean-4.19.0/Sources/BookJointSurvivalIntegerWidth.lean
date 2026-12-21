@@ -1,4 +1,7 @@
-import BookJointSurvivalIntegerPadded
+module
+
+public import BookJointSurvivalIntegerPadded
+@[expose] public section
 
 /-! A concrete nonempty shared-cut width envelope and raw-depth choice.
 The lower proof's actual accepted index is unchanged. -/

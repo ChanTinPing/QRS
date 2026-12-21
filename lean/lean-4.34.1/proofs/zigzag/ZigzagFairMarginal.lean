@@ -1,4 +1,7 @@
-import ZigzagRetainedIntensityWindow
+module
+
+public import ZigzagRetainedIntensityWindow
+@[expose] public section
 
 /-! Specializing the retained intensity at the fair field controls the
 unweighted complement and identifies the fair single marginal. -/

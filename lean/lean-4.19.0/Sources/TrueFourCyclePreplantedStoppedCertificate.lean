@@ -1,7 +1,10 @@
-import TrueFourCyclePreplantedStoppedPairReplay
-import TrueFourCyclePreplantedStoppedOrder
-import TrueFourCycleActualStoppedMixedRawCertificate
-import TrueFourCycleStoppedMixedSupportCap
+module
+
+public import TrueFourCyclePreplantedStoppedPairReplay
+public import TrueFourCyclePreplantedStoppedOrder
+public import TrueFourCycleActualStoppedMixedRawCertificate
+public import TrueFourCycleStoppedMixedSupportCap
+@[expose] public section
 
 /-! Decode the real mixed chronology into clock-order chambers and
 physical paired-cavity events without globally erasing the planted

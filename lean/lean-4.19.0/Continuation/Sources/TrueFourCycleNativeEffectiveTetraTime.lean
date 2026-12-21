@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTetraCanonicalCell
+module
+
+public import TrueFourCycleNativeTetraCanonicalCell
+@[expose] public section
 
 /-! The tetrahedron winner is a function of its one shared tape,
 not of which of the three horizons is inspected. Variable-time

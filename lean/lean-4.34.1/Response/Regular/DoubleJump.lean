@@ -1,4 +1,7 @@
-import Response.Regular.SingleJump
+module
+
+public import Response.Regular.SingleJump
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

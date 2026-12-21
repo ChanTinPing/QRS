@@ -1,4 +1,7 @@
-import CriticalQueryReverseCountLiftTV
+module
+
+public import CriticalQueryReverseCountLiftTV
+@[expose] public section
 
 /-! Single exact integer offspring comparison through the common
 one-color Poisson law. Unlike a likelihood-ratio argument, the symmetric

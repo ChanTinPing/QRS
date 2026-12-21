@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePaths
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import CriticalQueryTrueResidualSimplePaths
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

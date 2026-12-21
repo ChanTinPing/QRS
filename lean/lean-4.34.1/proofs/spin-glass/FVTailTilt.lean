@@ -1,4 +1,7 @@
-import FVTerminalEdge
+module
+
+public import FVTerminalEdge
+@[expose] public section
 
 /-!
 # The cost of restoring a finite family of bonds

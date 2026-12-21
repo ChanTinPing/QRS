@@ -1,6 +1,9 @@
-import SATReverseSpineMobius
-import SATReverseSpineGeometric
-import SATReverseMobiusIntegrated
+module
+
+public import SATReverseSpineMobius
+public import SATReverseSpineGeometric
+public import SATReverseMobiusIntegrated
+@[expose] public section
 
 /-! Close the physical signed spine Hellinger estimate using its exact
 .999 nonnegative derivative envelope. This covers the paired variable

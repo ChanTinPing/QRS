@@ -1,5 +1,8 @@
-import SATEnergyActualSideMark
-import SATEnergyWeightedSlotRecord
+module
+
+public import SATEnergyActualSideMark
+public import SATEnergyWeightedSlotRecord
+@[expose] public section
 
 /-! One true signed Poisson arm accepts an arbitrary nonnegative
 leaf burden and bounded or unbounded measurable root test. The marked

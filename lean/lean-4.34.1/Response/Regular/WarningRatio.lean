@@ -1,5 +1,8 @@
-import Response.Regular.Pairings
-import Mathlib.Tactic.Ring
+module
+
+public import Response.Regular.Pairings
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 open Equiv
 noncomputable section

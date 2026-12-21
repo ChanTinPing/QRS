@@ -1,6 +1,9 @@
-import Response.QRS.Foundation
-import Response.QRS.MomentClosure
-import Response.QRS.MomentTwoCopy
+module
+
+public import Response.QRS.Foundation
+public import Response.QRS.MomentClosure
+public import Response.QRS.MomentTwoCopy
+@[expose] public section
 
 namespace Response.QRS
 open Finset Function

@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeRawSixCapacity
-import TrueFourCycleOpenWedgeDirtyCover
+public import TrueFourCycleNativeRawSixCapacity
+public import TrueFourCycleOpenWedgeDirtyCover
+@[expose] public section
 
 /-! The owner roster uses storage 2q, while the common stopped
 tracking/cavity estimate is written at storage q. Both use the

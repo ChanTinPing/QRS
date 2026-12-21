@@ -1,4 +1,7 @@
-import ZigzagPosMomTagEdge
+module
+
+public import ZigzagPosMomTagEdge
+@[expose] public section
 
 /-! Scalar remainder of the count shift. It is enough that the tag
 intensity agrees with the number of forced classes up to x^(2/3). -/

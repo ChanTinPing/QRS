@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshPositivePortWidth
-import TrueFourCycleIndependentOffShortActualRowsFromPortIdentity
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshPositivePortWidth
+public import TrueFourCycleIndependentOffShortActualRowsFromPortIdentity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory NormedSpace JSP960.TrueFourCycle

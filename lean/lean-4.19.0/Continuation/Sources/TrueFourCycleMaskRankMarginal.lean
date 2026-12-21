@@ -1,6 +1,9 @@
-import TrueFourCycleNormalizedSectorLedger
-import TrueFourCycleDirectLiteralRank
-import BookJointSurvivalOrderLaw
+module
+
+public import TrueFourCycleNormalizedSectorLedger
+public import TrueFourCycleDirectLiteralRank
+public import BookJointSurvivalOrderLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

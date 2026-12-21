@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: exact raw mixed and equal source slot charts.
-import TrueFourCycleRawProxyNativeSourceSlots
-import TrueFourCycleRawProxyGateSubtraction
+public import TrueFourCycleRawProxyNativeSourceSlots
+public import TrueFourCycleRawProxyGateSubtraction
+@[expose] public section
 
 /-! The positive product in the root equation is one common product on
 all three output slots. In the one-gate history the two siblings may

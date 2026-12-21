@@ -1,4 +1,7 @@
-import BookJointSurvivalParameterizedShape
+module
+
+public import BookJointSurvivalParameterizedShape
+@[expose] public section
 
 /-! A capped certificate extends the pre-crossing plane code by one
 vertex label, one pivot reference, and one old endpoint per selected

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshGridRateSmall
+module
+
+public import TrueFourCycleIndependentOffFreshGridRateSmall
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.TerminalDegreeAdaptive

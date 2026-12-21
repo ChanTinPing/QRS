@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerLiteral
-import TrueFourCycleNativeTetraGreedyTape
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerLiteral
+public import TrueFourCycleNativeTetraGreedyTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

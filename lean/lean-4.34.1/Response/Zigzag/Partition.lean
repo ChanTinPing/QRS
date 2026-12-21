@@ -1,5 +1,8 @@
-import Response.Zigzag.Palm
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import Response.Zigzag.Palm
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

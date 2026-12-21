@@ -1,6 +1,9 @@
-import HEALoss
-import HEAHigh
-import QuantitativeChainScale
+module
+
+public import HEALoss
+public import HEAHigh
+public import QuantitativeChainScale
+@[expose] public section
 
 /-! # Hierarchical bounds with explicit scales and temperature threshold -/
 

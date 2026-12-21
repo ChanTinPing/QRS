@@ -1,4 +1,7 @@
-import Response.Regular.ResidualBlanks
+module
+
+public import Response.Regular.ResidualBlanks
+@[expose] public section
 
 open Finset
 open scoped Classical

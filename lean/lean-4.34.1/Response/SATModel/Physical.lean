@@ -1,4 +1,7 @@
-import Response.SATModel.Window
+module
+
+public import Response.SATModel.Window
+@[expose] public section
 
 /-!
 # Uniform weighted approximations for the physical readouts

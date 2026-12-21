@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeCoefficientSwap
+module
+
+public import TrueFourCycleIndependentOffNativeCoefficientSwap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity

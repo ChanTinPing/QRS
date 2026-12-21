@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLSignedFamily
-import BookJointSurvivalPhysicalConditionalSigned
+module
+
+public import BookPrivateCavityBFLSignedFamily
+public import BookJointSurvivalPhysicalConditionalSigned
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter JSP960.RemovalTerminalLaw JSP960.BookJointSurvival.Timeline

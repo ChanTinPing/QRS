@@ -1,5 +1,8 @@
-import BookJointSurvivalZeroBranch
-import BookSingleSurvivalVisitUnique
+module
+
+public import BookJointSurvivalZeroBranch
+public import BookSingleSurvivalVisitUnique
+@[expose] public section
 
 /-! Actual finite occurrence addresses supply all deterministic
 hypotheses for the zero-extra no-conflict branch. -/

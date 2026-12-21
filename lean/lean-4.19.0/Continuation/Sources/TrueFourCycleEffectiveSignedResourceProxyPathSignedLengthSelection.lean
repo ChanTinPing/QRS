@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSpokeLengthChart
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedTotal
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSpokeLengthChart
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedTotal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

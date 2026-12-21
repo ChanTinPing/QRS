@@ -1,4 +1,7 @@
-import BookJointSurvivalBootstrap
+module
+
+public import BookJointSurvivalBootstrap
+@[expose] public section
 
 /-! Uniform numerical stability of the finite normalized cavity system. -/
 

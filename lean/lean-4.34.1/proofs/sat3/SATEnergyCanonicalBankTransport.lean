@@ -1,5 +1,8 @@
-import SATEnergyFiniteBankRestrict
-import SATEnergyNamedPacketClock
+module
+
+public import SATEnergyFiniteBankRestrict
+public import SATEnergyNamedPacketClock
+@[expose] public section
 
 /-! Assign the private rows after choosing the signed geometry. Restrict the
 two independent iid banks to the same list of actually stored variables.

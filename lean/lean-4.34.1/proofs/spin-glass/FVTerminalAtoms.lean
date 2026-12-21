@@ -1,4 +1,7 @@
-import FVTerminal
+module
+
+public import FVTerminal
+@[expose] public section
 
 /-!
 # Why atoms can obstruct uniformity over priors

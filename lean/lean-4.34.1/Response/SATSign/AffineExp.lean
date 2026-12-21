@@ -1,5 +1,8 @@
-import Response.SATSign.Faces
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Response.SATSign.Faces
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! One exponential Taylor remainder serves both the selected-prior orbit
 and all signed Schur row sums. Keep the signed affine dependence; only the

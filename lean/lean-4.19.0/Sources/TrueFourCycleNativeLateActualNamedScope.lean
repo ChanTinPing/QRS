@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateTrueStoppedScope
-import TrueFourCycleNativeMixedConeDistinctPositive
-import TrueFourCycleNativeReservedNamedScope
+module
+
+public import TrueFourCycleNativeLateTrueStoppedScope
+public import TrueFourCycleNativeMixedConeDistinctPositive
+public import TrueFourCycleNativeReservedNamedScope
+@[expose] public section
 
 /-! Unread named clocks in the very same stopped answer tape.
 The exclusion is of the physical type and thus covers *all*

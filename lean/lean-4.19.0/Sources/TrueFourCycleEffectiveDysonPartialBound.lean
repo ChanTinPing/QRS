@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDysonRectangleLimit
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import TrueFourCycleEffectiveDysonRectangleLimit
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

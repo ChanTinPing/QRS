@@ -1,4 +1,7 @@
-import Response.SATGraph.WholeTray
+module
+
+public import Response.SATGraph.WholeTray
+@[expose] public section
 
 /-!
 # Recenter the two empirical distributions once

@@ -1,5 +1,8 @@
-import BookSingleSurvivalPrefixMixture
-import BookSingleSurvivalPrivacyMass
+module
+
+public import BookSingleSurvivalPrefixMixture
+public import BookSingleSurvivalPrivacyMass
+@[expose] public section
 
 /-! # A genuine single-book first moment through the deletion prefix -/
 namespace JSP960.BookSingleSurvival.FirstMoment

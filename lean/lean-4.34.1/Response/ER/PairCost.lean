@@ -1,6 +1,9 @@
-import Response.ER.Clash
-import Response.Overlap.Across
-import Response.Overlap.Row
+module
+
+public import Response.ER.Clash
+public import Response.Overlap.Across
+public import Response.Overlap.Row
+@[expose] public section
 open Finset Real Response.Overlap
 noncomputable section
 namespace Response.ER.Profile

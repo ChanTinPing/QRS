@@ -1,4 +1,7 @@
-import Response.SAT.GFull
+module
+
+public import Response.SAT.GFull
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

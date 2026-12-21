@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSpokeBudget
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import TrueFourCycleEffectiveSpokeBudget
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 /-! Full product-domain integrals of the paired and triangular shared
 spoke kernels. The bounds have the h^(-3/2) order used in the finite

@@ -1,5 +1,8 @@
-import Response.Cube.Costs
-import Response.Cube.Observed
+module
+
+public import Response.Cube.Costs
+public import Response.Cube.Observed
+@[expose] public section
 
 noncomputable section
 open Finset

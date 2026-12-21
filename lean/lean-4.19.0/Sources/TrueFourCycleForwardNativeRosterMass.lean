@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeWordEvent
-import TrueFourCycleForwardBoundedMoment
+module
+
+public import TrueFourCycleForwardNativeWordEvent
+public import TrueFourCycleForwardBoundedMoment
+@[expose] public section
 
 /-! At the actual accepted-step handoff, a satisfiable word has
 deterministic row loss at most three. Calibrate its fixed ban using

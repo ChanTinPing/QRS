@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualPhaseFold
-import TrueFourCycleLongInjectiveActualRetainedEndpoint
+module
+
+public import TrueFourCycleLongInjectiveActualPhaseFold
+public import TrueFourCycleLongInjectiveActualRetainedEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set MeasureTheory

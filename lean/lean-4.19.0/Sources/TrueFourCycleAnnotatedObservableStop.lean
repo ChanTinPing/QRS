@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedStopExact
-import BookJointSurvivalTranscriptMeasurable
+module
+
+public import TrueFourCycleAnnotatedStopExact
+public import BookJointSurvivalTranscriptMeasurable
+@[expose] public section
 
 /-! The stopped geometric trace is a deterministic truncation of a
 fully annotated read/invoke history. This turns measurability of the

@@ -1,4 +1,7 @@
-import Response.SATGraph.Costing
+module
+
+public import Response.SATGraph.Costing
+@[expose] public section
 
 /-!
 # Removing the auxiliary posterior instruments from the price

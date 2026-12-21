@@ -1,4 +1,7 @@
-import CriticalQueryDeepParentRoots
+module
+
+public import CriticalQueryDeepParentRoots
+@[expose] public section
 
 /-! A genuine three-role query is cheap once one marked role has a
 uniform-density upper bound within the dominating product. Coincident

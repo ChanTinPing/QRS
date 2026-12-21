@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestPinsDirected
-import CriticalQueryActualLateNativeReferenceForestTailSum
+module
+
+public import CriticalQueryActualLateNativeReferenceForestPinsDirected
+public import CriticalQueryActualLateNativeReferenceForestTailSum
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

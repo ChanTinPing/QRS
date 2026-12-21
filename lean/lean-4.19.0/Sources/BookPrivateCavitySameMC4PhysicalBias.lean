@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4SpectralError
+module
+
+public import BookPrivateCavitySameMC4SpectralError
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

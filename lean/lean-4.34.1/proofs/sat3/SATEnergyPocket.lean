@@ -1,7 +1,10 @@
-import SATEnergyCavityCalibration
-import SATEnergyFiniteHidden
-import SATReverseIndependentSlotLikelihood
-import SATReverseOwnerCost
+module
+
+public import SATEnergyCavityCalibration
+public import SATEnergyFiniteHidden
+public import SATReverseIndependentSlotLikelihood
+public import SATReverseOwnerCost
+@[expose] public section
 
 /-! Binary experiments under the unconditioned cavity reference.
 Zero priors are real (a leaf need not warn). Replace just the

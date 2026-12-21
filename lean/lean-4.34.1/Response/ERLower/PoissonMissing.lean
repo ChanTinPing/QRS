@@ -1,4 +1,7 @@
-import Response.ERLower.MissingState
+module
+
+public import Response.ERLower.MissingState
+@[expose] public section
 
 /-! Average the exact *conditioned* missing-set law over the genuine
 Poisson number of bare inputs. This is not the collapsed distribution

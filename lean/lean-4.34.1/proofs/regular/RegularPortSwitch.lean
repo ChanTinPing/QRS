@@ -1,4 +1,7 @@
-import RegularMarkedAtoms
+module
+
+public import RegularMarkedAtoms
+@[expose] public section
 
 /-! Exact exposure inside a colour-compatible matching. The available
 opposite class excludes both endpoints of all previously fixed pairs,

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedConePort
+module
+
+public import TrueFourCycleNativeRoutedConePort
+@[expose] public section
 
 /-! Every actual positive routed pivot word traverses an honest
 named interval. Its last named gate, or its eventual physical

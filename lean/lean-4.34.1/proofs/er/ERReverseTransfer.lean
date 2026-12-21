@@ -1,5 +1,8 @@
-import ERReverseOutside
-import ERReverseMax
+module
+
+public import ERReverseOutside
+public import ERReverseMax
+@[expose] public section
 
 /-! The transmission estimate after averaging the incoming letter.
 The ordinary prior on the new forward half is recovered exactly. -/

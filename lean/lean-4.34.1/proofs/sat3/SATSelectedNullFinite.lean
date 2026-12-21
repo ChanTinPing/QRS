@@ -1,5 +1,8 @@
-import SATNullFiniteRows
-import SATNullFiniteCheckedSmall
+module
+
+public import SATNullFiniteRows
+public import SATNullFiniteCheckedSmall
+@[expose] public section
 
 /-! Interpret the checked finite harmonic rows on the actual selected channel. -/
 

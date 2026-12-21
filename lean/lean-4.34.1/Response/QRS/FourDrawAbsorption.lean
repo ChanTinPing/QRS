@@ -1,4 +1,7 @@
-import Response.QRS.FourDraw
+module
+
+public import Response.QRS.FourDraw
+@[expose] public section
 
 /-! Local four-draw witness for a positively weighted absorbing table.
 The assumptions are the output laws of the table on uniform and point mass

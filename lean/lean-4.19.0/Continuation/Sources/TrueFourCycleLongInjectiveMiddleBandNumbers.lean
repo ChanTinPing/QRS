@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveDegreeNumbers
-import TrueFourCycleLongInjectiveFiniteDepth
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import TrueFourCycleLongInjectiveDegreeNumbers
+public import TrueFourCycleLongInjectiveFiniteDepth
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Real Asymptotics JSP960.TrueFourCycle JSP960.BookPrivateCavity

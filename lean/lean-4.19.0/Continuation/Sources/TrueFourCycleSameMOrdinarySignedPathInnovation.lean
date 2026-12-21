@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryWindowRank
+module
+
+public import TrueFourCycleSameMOrdinaryWindowRank
+@[expose] public section
 
 /-! Source only. The variation bound pays the centered innovation.
 The signed predictable sum can be supplied on the same accepted path. -/

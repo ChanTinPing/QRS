@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentNativeRoster
+public import TrueFourCycleAdjacentNativeRoster
+@[expose] public section
 
 /-! The actual open-wedge transfer error is negligible at (n^{3/2})
 on the original accepted-prefix draw, not merely on one fixed label

@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticObservedBlockMoment
-import BookPrivateCavitySameMStaticPhysicalRatio
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import BookPrivateCavitySameMStaticObservedBlockMoment
+public import BookPrivateCavitySameMStaticPhysicalRatio
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

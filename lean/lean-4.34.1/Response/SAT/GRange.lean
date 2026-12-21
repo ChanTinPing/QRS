@@ -1,6 +1,9 @@
-import Response.SAT.GRadial
-import Response.SAT.GMini
-import Response.SAT.GMargin
+module
+
+public import Response.SAT.GRadial
+public import Response.SAT.GMini
+public import Response.SAT.GMargin
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

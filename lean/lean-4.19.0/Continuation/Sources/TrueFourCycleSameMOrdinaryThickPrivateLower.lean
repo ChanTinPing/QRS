@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickGram
-import TrueFourCycleEffectiveProxySignedCycleOneSided
+module
+
+public import TrueFourCycleSameMOrdinaryThickGram
+public import TrueFourCycleEffectiveProxySignedCycleOneSided
+@[expose] public section
 
 /-! Source-only lower thick calibration. Only the linear term pays the
 restricted Gram. The already strict one-sided fourth-trace convexity

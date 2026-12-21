@@ -1,4 +1,7 @@
-import ERPathPoisson
+module
+
+public import ERPathPoisson
+@[expose] public section
 
 /-! A finite incidence table suffices. One column records the
 history of the continuing port; its marginals can be estimated

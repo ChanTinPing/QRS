@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveOverlapMoment
+
+public import BookPrivateCavitySameMStaticPositiveOverlapMoment
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 

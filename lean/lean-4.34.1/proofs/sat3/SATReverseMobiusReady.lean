@@ -1,5 +1,8 @@
-import SATReverseHellingerPath
-import SATEnergyLeafMobius
+module
+
+public import SATReverseHellingerPath
+public import SATEnergyLeafMobius
+@[expose] public section
 
 /-! The input contract for the angular Hellinger theorem reduces to
 the actual Möbius coefficients: positive denominators, endpoint

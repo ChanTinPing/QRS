@@ -1,4 +1,7 @@
-import ERBandCounts
+module
+
+public import ERBandCounts
+@[expose] public section
 
 /-! Explicit cost of conditioning on simultaneous stock control. -/
 noncomputable section

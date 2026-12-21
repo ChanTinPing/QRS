@@ -1,4 +1,7 @@
-import Response.Cube.History
+module
+
+public import Response.Cube.History
+@[expose] public section
 
 noncomputable section
 open Finset

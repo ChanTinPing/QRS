@@ -1,4 +1,7 @@
-import SATNullHarmonic
+module
+
+public import SATNullHarmonic
+@[expose] public section
 
 /-! The null-end quadratic penalty and its outward rounded weights. -/
 

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeUnbranchedWords
-import TrueFourCycleNativeScopedConeFresh
+module
+
+public import TrueFourCycleNativeUnbranchedWords
+public import TrueFourCycleNativeScopedConeFresh
+@[expose] public section
 
 /-! Every fresh marked arrival below a decoded private word's
 first unread prefix lies in a cone disjoint from all actual old

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowClauseRoot
+module
+
+public import SATEnergyFixedWindowClauseRoot
+@[expose] public section
 
 /-! The two rounded marked-point laws converge on every reachable colour,
 for the very same projection, cutoff and integer populations as the root.

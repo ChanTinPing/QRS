@@ -1,5 +1,8 @@
-import ZigzagMarkBoundedDifferences
-import ZigzagMarkTiltDifference
+module
+
+public import ZigzagMarkBoundedDifferences
+public import ZigzagMarkTiltDifference
+@[expose] public section
 
 /-! Combining a centered quadratic perturbation with a small
 absolute off-diagonal exponential moment. -/

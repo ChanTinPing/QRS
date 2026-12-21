@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowTrueChart
+module
+
+public import SATEnergyFixedWindowTrueChart
+@[expose] public section
 
 /- Detached -/
 /- Limbs -/

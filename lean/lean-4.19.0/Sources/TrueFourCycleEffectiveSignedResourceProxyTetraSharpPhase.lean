@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

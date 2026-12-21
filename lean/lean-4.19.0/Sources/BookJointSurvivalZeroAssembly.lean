@@ -1,5 +1,8 @@
-import BookJointSurvivalZeroMass
-import BookPrivateCavityBookLaw
+module
+
+public import BookJointSurvivalZeroMass
+public import BookPrivateCavityBookLaw
+@[expose] public section
 
 /-! Assemble the canonical zero-extra mass with the verified product and
 calibration of the actual private root law. -/

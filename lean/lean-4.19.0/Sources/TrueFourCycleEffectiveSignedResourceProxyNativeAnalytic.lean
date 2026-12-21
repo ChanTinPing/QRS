@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeClosure
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeClosure
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity

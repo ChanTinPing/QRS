@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestChordActualEndpoint
-import CriticalQueryTrueResidualForestChordFullFactor
-import CriticalQueryTrueResidualForestChordNearBound
+module
+
+public import CriticalQueryTrueResidualForestChordActualEndpoint
+public import CriticalQueryTrueResidualForestChordFullFactor
+public import CriticalQueryTrueResidualForestChordNearBound
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

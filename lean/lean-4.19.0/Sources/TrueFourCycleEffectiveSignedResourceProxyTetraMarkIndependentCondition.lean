@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraConditionalProduct
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraConditionalProduct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset

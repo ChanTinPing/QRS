@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentNativeGram
+public import TrueFourCycleAdjacentNativeGram
+@[expose] public section
 
 /-! Absolute cost of the occupied fourth diagonal in the *effective*
 wedge approximation. There is one true triple-codegree term, two

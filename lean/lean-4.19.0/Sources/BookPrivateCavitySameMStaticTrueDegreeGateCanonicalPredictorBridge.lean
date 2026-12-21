@@ -1,7 +1,10 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeCavity
-import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalGenerator
-import BookPrivateCavityEndToEnd
-import BookSingleSurvivalPreparedCalibration
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeCavity
+public import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalGenerator
+public import BookPrivateCavityEndToEnd
+public import BookSingleSurvivalPreparedCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Finset Filter MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

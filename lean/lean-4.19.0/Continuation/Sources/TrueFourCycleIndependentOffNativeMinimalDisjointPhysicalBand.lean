@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointTwoChordStock
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointTwoChordStock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

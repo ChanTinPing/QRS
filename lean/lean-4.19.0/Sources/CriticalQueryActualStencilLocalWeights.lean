@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilParentRead
+module
+
+public import CriticalQueryActualStencilParentRead
+@[expose] public section
 
 /-! A reduced-stencil factor is a pointwise-safely-started ordinary
 walk, a pinned short edge, or an actual uniformly sampled root.

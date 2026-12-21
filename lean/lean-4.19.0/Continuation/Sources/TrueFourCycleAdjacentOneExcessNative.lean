@@ -1,7 +1,10 @@
+module
+
 -- Unverified adjacent-OFF threshold-one specialization of the actual capped series.
-import TrueFourCycleHigherOffActualMaskedClockTail
-import TrueFourCycleAdjacentOneExcessActualCell
-import TrueFourCycleSharedPaddedCorridor
+public import TrueFourCycleHigherOffActualMaskedClockTail
+public import TrueFourCycleAdjacentOneExcessActualCell
+public import TrueFourCycleSharedPaddedCorridor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

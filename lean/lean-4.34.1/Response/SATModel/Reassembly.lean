@@ -1,4 +1,7 @@
-import Response.SATModel.Smoothing
+module
+
+public import Response.SATModel.Smoothing
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

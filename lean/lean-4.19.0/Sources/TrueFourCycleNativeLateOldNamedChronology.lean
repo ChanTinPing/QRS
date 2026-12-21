@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldEntireClockOrder
-import TrueFourCycleNativeRoutedPivotalInterval
+module
+
+public import TrueFourCycleNativeLateOldEntireClockOrder
+public import TrueFourCycleNativeRoutedPivotalInterval
+@[expose] public section
 
 /-! Ordering of the old named portion. A paid call in a single
 true old phase cannot reorder the cone: every earlier named

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCorePhysicalInputs
+module
+
+public import TrueFourCycleEffectiveRelativeCorePhysicalInputs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

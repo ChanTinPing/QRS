@@ -1,4 +1,7 @@
-import Response.Cube.Link
+module
+
+public import Response.Cube.Link
+@[expose] public section
 
 noncomputable section
 open Finset

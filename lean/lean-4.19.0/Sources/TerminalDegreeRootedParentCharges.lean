@@ -1,4 +1,7 @@
-import TerminalDegreeMarkedSpreadScale
+module
+
+public import TerminalDegreeMarkedSpreadScale
+@[expose] public section
 
 /-! Every retained free birth pays its actual two backward incidences
 or fewer. At the rooted marker, only incidences to genuinely free

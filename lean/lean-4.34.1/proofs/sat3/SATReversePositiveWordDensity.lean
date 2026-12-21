@@ -1,5 +1,8 @@
-import SATReverseIndependentSlotLikelihood
-import SATReverseCountablePosteriorPortTilt
+module
+
+public import SATReverseIndependentSlotLikelihood
+public import SATReverseCountablePosteriorPortTilt
+@[expose] public section
 
 /-! Specialization to the true size-biased fixed reports. For one word
 the original independent report experiment has exactly the factor

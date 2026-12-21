@@ -1,4 +1,7 @@
-import ZigzagRetainedPair
+module
+
+public import ZigzagRetainedPair
+@[expose] public section
 
 /-! The covariance when two actual retained labels share a single free
 edge. Its fair leading term has a uniform signed-field error. -/

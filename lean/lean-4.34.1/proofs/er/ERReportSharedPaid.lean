@@ -1,5 +1,8 @@
-import ERReportOldPoolPaid
-import ERReportCommonOffer
+module
+
+public import ERReportOldPoolPaid
+public import ERReportCommonOffer
+@[expose] public section
 
 /-! The paid old pre/post read can be taken on exactly the same
 indexed attachment report as the fresh free-port posterior. -/

@@ -1,5 +1,8 @@
-import ZigzagSparsePlacementMain
-import ZigzagHighPairMarkAsymptotic
+module
+
+public import ZigzagSparsePlacementMain
+public import ZigzagHighPairMarkAsymptotic
+@[expose] public section
 
 /-! Identify coincidence and overlap statistics of the true top
 placements with the slot statistics. -/

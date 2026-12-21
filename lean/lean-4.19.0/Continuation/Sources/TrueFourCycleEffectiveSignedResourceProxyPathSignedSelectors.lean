@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedHeadGeometry
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalLengthReindex
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedHeadGeometry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

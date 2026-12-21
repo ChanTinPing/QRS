@@ -1,4 +1,7 @@
-import ERMixSelf
+module
+
+public import ERMixSelf
+@[expose] public section
 
 /-! Uniform first and second log moments of the tilted input.
 The upper bound on the first moment retains the exact gain. -/

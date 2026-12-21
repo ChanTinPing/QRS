@@ -1,5 +1,8 @@
-import Response.Regular.BasicWeights
-import Response.Regular.CentreMargins
+module
+
+public import Response.Regular.BasicWeights
+public import Response.Regular.CentreMargins
+@[expose] public section
 
 open Real
 noncomputable section

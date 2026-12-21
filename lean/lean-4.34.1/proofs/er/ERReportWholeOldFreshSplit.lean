@@ -1,4 +1,7 @@
-import ERReportShortFreshSplit
+module
+
+public import ERReportShortFreshSplit
+@[expose] public section
 
 /-! After the actual public degree and old-only guard, every read of the
 retained labelled inventory and requests (including a random old pool

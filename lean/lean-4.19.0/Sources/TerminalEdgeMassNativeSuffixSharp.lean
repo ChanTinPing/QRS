@@ -1,4 +1,7 @@
-import TerminalEdgeMassNativeSuffixBiasEndpoint
+module
+
+public import TerminalEdgeMassNativeSuffixBiasEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

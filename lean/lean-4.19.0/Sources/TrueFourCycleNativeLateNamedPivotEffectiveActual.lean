@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateNamedPivotActual
-import TrueFourCycleNativeLateNamedPivotEffective
+module
+
+public import TrueFourCycleNativeLateNamedPivotActual
+public import TrueFourCycleNativeLateNamedPivotEffective
+@[expose] public section
 
 /-! The tetrahedron's bounded named-pivot sector has a genuine
 annealed bound for the effective stopped experiment. The optional

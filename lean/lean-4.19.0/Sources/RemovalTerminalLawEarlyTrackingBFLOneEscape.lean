@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLOneEscapeMore
-import RemovalTerminalLawEarlyTrackingBFLOneEscapeBalance
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLOneEscapeMore
+public import RemovalTerminalLawEarlyTrackingBFLOneEscapeBalance
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants

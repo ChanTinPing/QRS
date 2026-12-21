@@ -1,4 +1,7 @@
-import TrueFourCycleMixedLexChamber
+module
+
+public import TrueFourCycleMixedLexChamber
+@[expose] public section
 
 /-! The ordered mixed replay permits any additional physical end marks
 (pivot, core boundary). They cut a chain but cannot falsify the native

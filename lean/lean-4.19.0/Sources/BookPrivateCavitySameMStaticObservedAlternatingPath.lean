@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedBookVariance
+module
+
+public import BookPrivateCavitySameMStaticObservedBookVariance
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

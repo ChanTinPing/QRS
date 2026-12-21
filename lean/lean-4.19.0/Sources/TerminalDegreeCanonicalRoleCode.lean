@@ -1,5 +1,8 @@
-import TerminalDegreeChartRoles
-import Mathlib.Data.List.OfFn
+module
+
+public import TerminalDegreeChartRoles
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

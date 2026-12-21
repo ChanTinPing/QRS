@@ -1,4 +1,7 @@
-import SATEnergyIsolateSocketTrim
+module
+
+public import SATEnergyIsolateSocketTrim
+@[expose] public section
 
 /-! Assemble an actual fixed macro from exact integer word counts and a
 certificate of isolate-only population fit. The returned PaperFactory

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshGridWidthPayment
+module
+
+public import TrueFourCycleIndependentOffFreshGridWidthPayment
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset JSP960.BookPrivateCavity.SameM.DegreeEnergy

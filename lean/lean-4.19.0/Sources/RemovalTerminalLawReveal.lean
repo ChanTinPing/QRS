@@ -1,4 +1,7 @@
-import PriorityClockLaw
+module
+
+public import PriorityClockLaw
+@[expose] public section
 
 /-! Product clock factorization for a fixed realized reveal scope and transcript
 cell. A cell must be determined by the read coordinates alone. This statement

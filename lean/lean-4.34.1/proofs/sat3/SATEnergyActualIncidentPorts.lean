@@ -1,5 +1,8 @@
-import SATEnergyActualClockRepair
-import SATEnergyActualUpwardCut
+module
+
+public import SATEnergyActualClockRepair
+public import SATEnergyActualUpwardCut
+@[expose] public section
 
 /-!
 # The physical clock reads a finite incident list at each variable

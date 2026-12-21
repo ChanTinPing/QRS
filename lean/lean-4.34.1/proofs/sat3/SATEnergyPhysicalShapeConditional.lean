@@ -1,4 +1,7 @@
-import SATEnergyShapeConditionalStep
+module
+
+public import SATEnergyShapeConditionalStep
+@[expose] public section
 
 /-! Actual conditional law of the real frontier given the literal
 finite signed bare shape. Fibres, including impossible shapes, share

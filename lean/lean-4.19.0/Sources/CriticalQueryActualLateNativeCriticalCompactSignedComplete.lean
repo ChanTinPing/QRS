@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalCompactWindow
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
+module
+
+public import CriticalQueryActualLateNativeCriticalCompactWindow
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable Poissonization Reference

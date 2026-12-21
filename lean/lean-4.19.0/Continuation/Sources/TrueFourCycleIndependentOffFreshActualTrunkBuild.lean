@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffFreshNativeTrunkInduction
-import TrueFourCycleIndependentOffFreshActualCutForkShape
-import BookPrivateCavitySameMStaticTrueDegreeGateSpineVisits
+module
+
+public import TrueFourCycleIndependentOffFreshNativeTrunkInduction
+public import TrueFourCycleIndependentOffFreshActualCutForkShape
+public import BookPrivateCavitySameMStaticTrueDegreeGateSpineVisits
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

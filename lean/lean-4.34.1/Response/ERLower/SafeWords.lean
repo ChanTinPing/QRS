@@ -1,4 +1,7 @@
-import Response.ERLower.RareWitness
+module
+
+public import Response.ERLower.RareWitness
+@[expose] public section
 
 /-! Exact restriction of independent inputs to a per-slot predicate.
 The conditional law is only used for a one-colour veto, never after a

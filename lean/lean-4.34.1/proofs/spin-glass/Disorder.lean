@@ -1,4 +1,7 @@
-import GibbsEquations
+module
+
+public import GibbsEquations
+@[expose] public section
 
 /-!
 # Order, separation and limit states under an ordinary variance hypothesis

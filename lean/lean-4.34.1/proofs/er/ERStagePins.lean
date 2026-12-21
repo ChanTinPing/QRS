@@ -1,4 +1,7 @@
-import ERStageDecode
+module
+
+public import ERStageDecode
+@[expose] public section
 
 /-! Side information is retained at consecutive stages. When the entropy
 differences telescope only the last transcript needs to be paid for. -/

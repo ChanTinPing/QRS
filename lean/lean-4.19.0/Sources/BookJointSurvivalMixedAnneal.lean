@@ -1,5 +1,8 @@
-import BookJointSurvivalClosedMass
-import BookJointSurvivalAnneal
+module
+
+public import BookJointSurvivalClosedMass
+public import BookJointSurvivalAnneal
+@[expose] public section
 
 /-! Anneal finite prefix randomness against original continuous iid
 suffix clocks. The prefix support price is paid once for each fixed

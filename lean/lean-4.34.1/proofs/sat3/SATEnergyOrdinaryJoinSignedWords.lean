@@ -1,4 +1,7 @@
-import SATEnergyOrdinarySignedCutoff
+module
+
+public import SATEnergyOrdinarySignedCutoff
+@[expose] public section
 
 /-! Tag and concatenate the two actual variable arms. The sign component is
 retained by every coordinatewise read, and its census is exactly arm degree. -/

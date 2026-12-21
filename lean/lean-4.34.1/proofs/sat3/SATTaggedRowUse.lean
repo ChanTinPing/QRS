@@ -1,4 +1,7 @@
-import SATTaggedResidual
+module
+
+public import SATTaggedResidual
+@[expose] public section
 
 /-! Extract the positive and adjacent residual inequalities needed
 at every surviving row coordinate. -/

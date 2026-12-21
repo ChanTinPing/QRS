@@ -1,6 +1,9 @@
+module
+
 -- Source-only: exact oriented-endpoint L1 transport on the original accepted host.
-import TrueFourCycleAdjacentNativeGramFromField
-import TrueFourCycleAdjacentTrueRowGuard
+public import TrueFourCycleAdjacentNativeGramFromField
+public import TrueFourCycleAdjacentTrueRowGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

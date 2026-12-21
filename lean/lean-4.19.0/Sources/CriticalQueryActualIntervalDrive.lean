@@ -1,5 +1,8 @@
-import CriticalQueryActualCohortIntervals
-import CriticalQueryTruePopDiffusion
+module
+
+public import CriticalQueryActualCohortIntervals
+public import CriticalQueryTruePopDiffusion
+@[expose] public section
 
 /-!
 # Bounded chronological score windows drive any actual cohort prefix

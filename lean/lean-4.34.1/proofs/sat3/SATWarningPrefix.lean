@@ -1,4 +1,7 @@
-import Response.SATModel.Samples
+module
+
+public import Response.SATModel.Samples
+@[expose] public section
 
 /-!
 Three warning coefficients: a one-sided prefix certificate.

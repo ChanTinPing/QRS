@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortInjectiveActualFromPortCosts
+module
+
+public import TrueFourCycleIndependentOffShortInjectiveActualFromPortCosts
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory NormedSpace JSP960.TerminalDegreeAdaptive

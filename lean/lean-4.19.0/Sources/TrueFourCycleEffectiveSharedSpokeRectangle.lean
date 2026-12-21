@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeLogWeight
-import TrueFourCycleEffectiveSharedMarkDyson
+module
+
+public import TrueFourCycleEffectiveSharedSpokeLogWeight
+public import TrueFourCycleEffectiveSharedMarkDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set intervalIntegral

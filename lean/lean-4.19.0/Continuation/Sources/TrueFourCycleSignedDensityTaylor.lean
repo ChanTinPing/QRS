@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSourceSectorBridge
+module
+
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 /-! Exact signed density-change polynomial. The coefficient inputs
 are signed path/square sums, not an unsigned C4 Lipschitz bound. -/

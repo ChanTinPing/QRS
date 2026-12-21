@@ -1,4 +1,7 @@
-import ZigzagRepairNextPlacement
+module
+
+public import ZigzagRepairNextPlacement
+@[expose] public section
 
 /-! A monotone weighted law on the exact observation fibre after forcing
 a partition. Restoring free edges preserves both the observation and the

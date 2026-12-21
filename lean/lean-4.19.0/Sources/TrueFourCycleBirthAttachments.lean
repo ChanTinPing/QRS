@@ -1,5 +1,8 @@
-import TrueFourCycleAttachmentForest
-import TrueFourCycleCanonicalSharedCore
+module
+
+public import TrueFourCycleAttachmentForest
+public import TrueFourCycleCanonicalSharedCore
+@[expose] public section
 
 /-! Expose both resources of every retained ordinary birth, plus all
 seed/exceptional resources. This converts the actual repaired physical

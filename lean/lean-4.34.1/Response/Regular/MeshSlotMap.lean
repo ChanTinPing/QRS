@@ -1,4 +1,7 @@
-import Response.Regular.MeshOrient
+module
+
+public import Response.Regular.MeshOrient
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot
 open scoped Matrix Classical

@@ -1,4 +1,7 @@
-import Response.Regular.SwitchRate
+module
+
+public import Response.Regular.SwitchRate
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

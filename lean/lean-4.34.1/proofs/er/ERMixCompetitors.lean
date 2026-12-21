@@ -1,6 +1,9 @@
-import ERMixRate
-import ERMixLowScatter
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import ERMixRate
+public import ERMixLowScatter
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! A chord estimate controls the full row of competing likelihoods. -/
 noncomputable section

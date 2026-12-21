@@ -1,6 +1,9 @@
-import TrueFourCycleNativeActualActiveBasin
-import TrueFourCycleInitialEndpointModes
-import TrueFourCycleSharedCoreOneExtra
+module
+
+public import TrueFourCycleNativeActualActiveBasin
+public import TrueFourCycleInitialEndpointModes
+public import TrueFourCycleSharedCoreOneExtra
+@[expose] public section
 
 /-! A nonzero two-active mark on distinct physical roots can only
 belong to nonisolated seed colours. In particular one exceptional

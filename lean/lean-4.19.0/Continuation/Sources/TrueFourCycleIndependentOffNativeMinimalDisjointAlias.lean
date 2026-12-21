@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMultipleRepeatDisjointShortEmpty
+module
+
+public import TrueFourCycleIndependentOffNativeMultipleRepeatDisjointShortEmpty
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

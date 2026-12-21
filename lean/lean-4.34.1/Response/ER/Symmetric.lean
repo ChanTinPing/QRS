@@ -1,4 +1,7 @@
-import Response.ER.ShuffleBound
+module
+
+public import Response.ER.ShuffleBound
+@[expose] public section
 open Finset Real Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

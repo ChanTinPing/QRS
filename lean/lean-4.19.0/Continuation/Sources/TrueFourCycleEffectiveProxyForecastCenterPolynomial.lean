@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveProxyForecastPathDistinct
+module
+
+public import TrueFourCycleEffectiveProxyForecastPathDistinct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set

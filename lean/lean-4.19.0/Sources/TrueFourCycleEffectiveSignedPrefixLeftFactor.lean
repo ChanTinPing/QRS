@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPrefixStar
+module
+
+public import TrueFourCycleEffectiveSignedPrefixStar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Matrix Finset

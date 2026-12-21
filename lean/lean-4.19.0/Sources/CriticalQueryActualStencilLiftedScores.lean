@@ -1,5 +1,8 @@
-import CriticalQueryActualStencilIndependentIntegrals
-import CriticalQueryActualShortPieceMarginal
+module
+
+public import CriticalQueryActualStencilIndependentIntegrals
+public import CriticalQueryActualShortPieceMarginal
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

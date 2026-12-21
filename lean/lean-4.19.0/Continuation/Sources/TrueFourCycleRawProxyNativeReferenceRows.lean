@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: exact true-minus-reference derivative on the actual accepted host.
-import TrueFourCycleRawProxyCatalogSlots
-import TrueFourCycleRawProxyNativeHistoryExact
+public import TrueFourCycleRawProxyCatalogSlots
+public import TrueFourCycleRawProxyNativeHistoryExact
+@[expose] public section
 
 /-! The proxy fields select precisely the true output resource's
 unique slot in its physical face. The same slot fixes the source and

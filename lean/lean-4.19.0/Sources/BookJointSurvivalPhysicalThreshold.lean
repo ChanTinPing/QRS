@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalWheelGate
+module
+
+public import BookJointSurvivalCanonicalWheelGate
+@[expose] public section
 
 /-! Complete-start entry point with the wheel concentration already
 paid. Only the live codegree stopped estimate and relative single-book

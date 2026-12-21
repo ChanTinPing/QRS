@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshFiniteRelativeLinkPowers
+module
+
+public import TrueFourCycleIndependentOffFreshFiniteRelativeLinkPowers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

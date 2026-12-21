@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
-import TrueFourCyclePrefixSignedGradientPower
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+public import TrueFourCyclePrefixSignedGradientPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import TrueFourCycleMixedPairReplay
-import TrueFourCyclePaidChainMeasure
+module
+
+public import TrueFourCycleMixedPairReplay
+public import TrueFourCyclePaidChainMeasure
+@[expose] public section
 
 /-! Fixed-code mass of mixed actual pair replays on finite raw replica
 arrays. After pinning the actual birth keys the complement remains iid.

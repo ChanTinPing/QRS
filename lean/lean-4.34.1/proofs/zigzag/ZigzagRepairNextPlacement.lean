@@ -1,5 +1,8 @@
-import ZigzagRepairNextClipped
-import ZigzagRepairNextMoments
+module
+
+public import ZigzagRepairNextClipped
+public import ZigzagRepairNextMoments
+@[expose] public section
 
 /-! Average a retained weight over placements before summing over
 matching types. All pair estimates may be taken on different residues. -/

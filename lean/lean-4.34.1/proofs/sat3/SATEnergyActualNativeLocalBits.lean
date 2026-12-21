@@ -1,6 +1,9 @@
-import SATEnergyVariableWordBitsShallow
-import SATEnergyGroupedPhysicalClauseProduct
-import SATEnergyVariablePortReindexBits
+module
+
+public import SATEnergyVariableWordBitsShallow
+public import SATEnergyGroupedPhysicalClauseProduct
+public import SATEnergyVariablePortReindexBits
+@[expose] public section
 
 /-! The clause hit bits recovered from the native public word are exactly the
 coordinates of d427's true decoded child vector, under the same `halfFullKernel`.

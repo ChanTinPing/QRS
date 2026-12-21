@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: exact proxy gate history on matched cyclic siblings.
-import TrueFourCycleRawProxyNativeReferenceRows
+public import TrueFourCycleRawProxyNativeReferenceRows
+@[expose] public section
 
 /-! The output source keeps its named swap. The product of the two
 other physical resource coordinates admits either cyclic order,

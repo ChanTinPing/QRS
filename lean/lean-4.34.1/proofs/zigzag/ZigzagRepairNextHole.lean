@@ -1,4 +1,7 @@
-import ZigzagRepairNextLarge
+module
+
+public import ZigzagRepairNextLarge
+@[expose] public section
 
 /-! Conditional graphs pay only for the new holes, those in the
 second placement but not forced by the first. -/

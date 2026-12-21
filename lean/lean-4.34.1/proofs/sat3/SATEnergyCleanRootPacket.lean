@@ -1,6 +1,9 @@
-import SATEnergyNominalRootStart
-import SATEnergyPacketHardRead
-import SATEnergyNominalNoAbort
+module
+
+public import SATEnergyNominalRootStart
+public import SATEnergyPacketHardRead
+public import SATEnergyNominalNoAbort
+@[expose] public section
 
 /-! Start the canonical packet from the real root word and its local clause
 index. On a nonaborting transcript it decodes exactly the actual named edges;

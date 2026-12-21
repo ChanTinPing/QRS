@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHomScalar
-import CriticalQueryTrueResidualForestChordForestSignedRate
+module
+
+public import CriticalQueryTrueResidualForestActualHomScalar
+public import CriticalQueryTrueResidualForestChordForestSignedRate
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 noncomputable section

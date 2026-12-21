@@ -1,6 +1,9 @@
-import TrueFourCycleNormalizedSectorLedger
-import TrueFourCycleNaturalMeanDecomposition
-import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleWhp
+module
+
+public import TrueFourCycleNormalizedSectorLedger
+public import TrueFourCycleNaturalMeanDecomposition
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleWhp
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory JSP960.CodegreeMomentAssembly

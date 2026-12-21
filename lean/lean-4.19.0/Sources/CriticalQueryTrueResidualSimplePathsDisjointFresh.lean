@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsDisjointTriples
-import TerminalDegreeForkFreshRoster
+module
+
+public import CriticalQueryTrueResidualSimplePathsDisjointTriples
+public import TerminalDegreeForkFreshRoster
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits DefectPaths

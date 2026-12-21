@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalStarMatrix
-import TrueFourCycleNativeTetraNamedSeed
+module
+
+public import TrueFourCycleEffectivePhysicalStarMatrix
+public import TrueFourCycleNativeTetraNamedSeed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import Response.Regular.SelfRegion
+module
+
+public import Response.Regular.SelfRegion
+@[expose] public section
 
 open Finset
 open scoped Classical

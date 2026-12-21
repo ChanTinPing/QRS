@@ -1,5 +1,8 @@
-import SATEnergyActualProjectedProfileDraft
-import Response.SATModel.Release
+module
+
+public import SATEnergyActualProjectedProfileDraft
+public import Response.SATModel.Release
+@[expose] public section
 
 /-! A shared projection and fee offer for both sides. All letters
 retain both warning bits, including the nonretained class. -/

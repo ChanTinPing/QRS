@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathLocalOccupiedBill
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedPhysicalWordBill
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathLocalOccupiedBill
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedPhysicalWordBill
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Matrix

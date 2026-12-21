@@ -1,7 +1,10 @@
-import Response.Regular.FromCycles
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Data.Prod.Lex
+module
+
+public import Response.Regular.FromCycles
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Data.Prod.Lex
+@[expose] public section
 
 open Matrix
 noncomputable section

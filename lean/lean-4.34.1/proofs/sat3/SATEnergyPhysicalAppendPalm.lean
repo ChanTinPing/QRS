@@ -1,6 +1,9 @@
-import SATEnergyPhysicalMarkedEdgeLaw
-import SATEnergyActualPoissonLayerAE
-import SATEnergyActualDegreeTail
+module
+
+public import SATEnergyPhysicalMarkedEdgeLaw
+public import SATEnergyActualPoissonLayerAE
+public import SATEnergyActualDegreeTail
+@[expose] public section
 
 /-! Every statement holding almost surely under the actual stationary
 bare law still holds when a distinguished opposite Poisson occurrence

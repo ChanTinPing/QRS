@@ -1,6 +1,9 @@
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-! The exact four-vertex internal support classification in the true
 C4 restoration. This is a finite checker replayed by the Lean kernel,

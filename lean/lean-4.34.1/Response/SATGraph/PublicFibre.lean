@@ -1,4 +1,7 @@
-import Response.SATGraph.Printing
+module
+
+public import Response.SATGraph.Printing
+@[expose] public section
 
 /-!
 # Cancelling the entire random base

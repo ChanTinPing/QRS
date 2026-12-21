@@ -1,7 +1,10 @@
-import TrueFourCycleNativeTerminalPhysicalEndpoint
-import BookPrivateCavityIntegerSuperWheel
-import TrueFourCycleInducedTracker
-import BookJointSurvivalCanonicalWheelGate
+module
+
+public import TrueFourCycleNativeTerminalPhysicalEndpoint
+public import BookPrivateCavityIntegerSuperWheel
+public import TrueFourCycleInducedTracker
+public import BookJointSurvivalCanonicalWheelGate
+@[expose] public section
 
 /-! Canonical high-probability prefix shared by the actual noisy
 suffix and the annealed support price. The all-pair/degree/cycle

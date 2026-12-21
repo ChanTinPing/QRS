@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentCodeSupportCap
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import TrueFourCycleNonincidentCodeSupportCap
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

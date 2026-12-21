@@ -1,4 +1,7 @@
-import SATReverseEntropyReadout
+module
+
+public import SATReverseEntropyReadout
+@[expose] public section
 
 /-! The common-port reference pays conditional entropy on an
 arbitrary selected group of sockets. This is an exact inequality,

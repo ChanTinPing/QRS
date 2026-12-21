@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFiberIntegral
+module
+
+public import TrueFourCycleNativeLateFiberIntegral
+@[expose] public section
 
 /-! Adding old-real support ownership to the signed per-core fibre law.
 The owning event is a function of the unchanged action history. Cross-core

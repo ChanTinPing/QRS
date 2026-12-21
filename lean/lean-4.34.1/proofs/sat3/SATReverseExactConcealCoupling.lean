@@ -1,4 +1,7 @@
-import SATReverseActualSubtreeConceal
+module
+
+public import SATReverseActualSubtreeConceal
+@[expose] public section
 
 /-! The common sample for (5) is not an independent pair of
 root fields. Across a specified named path it keeps every

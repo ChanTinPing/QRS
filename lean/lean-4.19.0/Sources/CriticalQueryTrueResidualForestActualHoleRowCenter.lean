@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHoleCenters
-import CriticalQueryTrueResidualForestActualHoleAdaptive
+module
+
+public import CriticalQueryTrueResidualForestActualHoleCenters
+public import CriticalQueryTrueResidualForestActualHoleAdaptive
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

@@ -1,4 +1,7 @@
-import BookSingleSurvivalLayoutCoverage
+module
+
+public import BookSingleSurvivalLayoutCoverage
+@[expose] public section
 
 /-!
 # Regroup the concrete tilted witness factors by parent call

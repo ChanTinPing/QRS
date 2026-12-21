@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsJointAbort
-import CriticalQueryTrueResidualSimplePathsPrivateProduct
-import TerminalDegreeScoutRates
+module
+
+public import CriticalQueryTrueResidualSimplePathsJointAbort
+public import CriticalQueryTrueResidualSimplePathsPrivateProduct
+public import TerminalDegreeScoutRates
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set CriticalQuery CriticalQuery.Predictable

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateFrozenCalendarSplit
-import CriticalQueryFrozenRawDelayedTV
+module
+
+public import CriticalQueryActualLateFrozenCalendarSplit
+public import CriticalQueryFrozenRawDelayedTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeMeasuredFreshHorizons
-import TrueFourCycleNativeUnifiedScopeEmbedding
+module
+
+public import TrueFourCycleNativeMeasuredFreshHorizons
+public import TrueFourCycleNativeUnifiedScopeEmbedding
+@[expose] public section
 
 /-! The independent suffix bank is selected before compiling a
 fixed decoded cell, and may hold both as-yet unread named core

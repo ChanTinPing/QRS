@@ -1,4 +1,7 @@
-import Response.Regular.OrdinaryMiddle
+module
+
+public import Response.Regular.OrdinaryMiddle
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

@@ -1,5 +1,8 @@
-import BookJointSurvivalTrackerAssembly
-import BookJointSurvivalRealInput
+module
+
+public import BookJointSurvivalTrackerAssembly
+public import BookJointSurvivalRealInput
+@[expose] public section
 
 /-! Relative normalization of the global raw depth, whose number of
 starting physical candidates is different from the number of roots. -/

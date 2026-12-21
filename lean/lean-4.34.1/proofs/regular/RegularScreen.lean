@@ -1,4 +1,7 @@
-import Response.Regular.Factorial
+module
+
+public import Response.Regular.Factorial
+@[expose] public section
 
 /-!
 # Screening forbidden cycles before conditioning

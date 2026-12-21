@@ -1,4 +1,7 @@
-import ZigzagTransTestRate
+module
+
+public import ZigzagTransTestRate
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

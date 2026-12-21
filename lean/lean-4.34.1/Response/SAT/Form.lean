@@ -1,7 +1,10 @@
-import Response.SAT.Pay
-import Response.SAT.Tangent
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Pow
+module
+
+public import Response.SAT.Pay
+public import Response.SAT.Tangent
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

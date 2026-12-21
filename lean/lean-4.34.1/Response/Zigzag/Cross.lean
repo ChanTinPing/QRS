@@ -1,5 +1,8 @@
-import Response.Zigzag.Covar
-import Response.Zigzag.Geom
+module
+
+public import Response.Zigzag.Covar
+public import Response.Zigzag.Geom
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

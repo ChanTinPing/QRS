@@ -1,5 +1,8 @@
+module
+
 -- Source-only: restore the two true heterogeneous common-field endpoint factors after grouping.
-import TrueFourCycleAdjacentOpenSignedFreeMass
+public import TrueFourCycleAdjacentOpenSignedFreeMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

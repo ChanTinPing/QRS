@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOccupiedOfferInjection
+module
+
+public import TrueFourCycleEffectiveOccupiedOfferInjection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set JSP960.BookJointSurvival JSP960.BookPrivateCavity JSP960.TerminalInvariants

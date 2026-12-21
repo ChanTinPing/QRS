@@ -1,6 +1,9 @@
-import Response.SATSign.SchurBounds
-import Response.SATSign.PriorPowers
-import Mathlib.Algebra.Polynomial.Degree.Support
+module
+
+public import Response.SATSign.SchurBounds
+public import Response.SATSign.PriorPowers
+public import Mathlib.Algebra.Polynomial.Degree.Support
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset Polynomial MeasureTheory Response.ER

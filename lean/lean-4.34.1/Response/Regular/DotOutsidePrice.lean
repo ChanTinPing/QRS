@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+@[expose] public section
 
 /-! Small positive fractional powers recover the hard occupancy rate with the
 correct one-half edge price for a conditioned sequence of queries. -/

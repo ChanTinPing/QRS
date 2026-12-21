@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongFreshScope
+module
+
+public import TrueFourCycleNativeLateLongFreshScope
+@[expose] public section
 
 /-! Whole old read lists may be checked separately against the
 named port reserve and the deep private reserve. Their

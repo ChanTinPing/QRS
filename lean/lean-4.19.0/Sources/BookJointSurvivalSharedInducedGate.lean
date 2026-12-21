@@ -1,4 +1,7 @@
-import BookJointSurvivalTrackerBadEvent
+module
+
+public import BookJointSurvivalTrackerBadEvent
+@[expose] public section
 
 /-! The induced-set strengthening of the common guard costs only a
 stopped true-prefix bad event. This proof transfers the bad probability

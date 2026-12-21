@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshCompleteRowRead
-import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshCompleteRowRead
+public import TrueFourCycleIndependentOffShortFinitePortNegativeKernel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

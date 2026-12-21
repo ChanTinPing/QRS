@@ -1,5 +1,8 @@
-import Response.Regular.DiscountRate
-import Response.Regular.HardEndpointLog
+module
+
+public import Response.Regular.DiscountRate
+public import Response.Regular.HardEndpointLog
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

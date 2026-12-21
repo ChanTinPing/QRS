@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeFiberRebaseFold
-import TrueFourCycleEffectiveShortOccupiedPathCount
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeFiberRebaseFold
+public import TrueFourCycleEffectiveShortOccupiedPathCount
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPhys
+module
+
+public import SATEnergyFixedWindowPhys
+@[expose] public section
 
 /-! Read the selected variable back from the complete edge.
 The only extra randomness is its original rank in the occurrence arm. -/

@@ -1,4 +1,7 @@
-import ERWarningRecord
+module
+
+public import ERWarningRecord
+@[expose] public section
 
 /-! At an ordered pair of distinct sockets, a continuation contributes
 only when both incoming letters are blank and two colours are missing.

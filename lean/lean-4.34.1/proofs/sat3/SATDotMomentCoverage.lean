@@ -1,4 +1,7 @@
-import SATDotMomentGridLedger
+module
+
+public import SATDotMomentGridLedger
+@[expose] public section
 
 /-! Deterministic coverage of checked integer endpoints, then transfer
 to the normalized real interval. Same-strip data are never mixed. -/

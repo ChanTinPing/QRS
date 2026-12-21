@@ -1,4 +1,7 @@
-import QuantitativeChain
+module
+
+public import QuantitativeChain
+@[expose] public section
 
 /-! # The loss on one specified interval of the Gaussian chain -/
 

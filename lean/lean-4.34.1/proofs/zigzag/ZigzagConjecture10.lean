@@ -1,5 +1,8 @@
-import ZigzagMenuFinish
-import ZigzagRepairNextQualified
+module
+
+public import ZigzagMenuFinish
+public import ZigzagRepairNextQualified
+@[expose] public section
 
 /-!
 # Zigzag concentration of the chromatic number

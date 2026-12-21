@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirLogActivity
-import Mathlib.Analysis.Complex.Liouville
+module
+
+public import BookPrivateCavitySameMReservoirLogActivity
+public import Mathlib.Analysis.Complex.Liouville
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

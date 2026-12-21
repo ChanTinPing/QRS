@@ -1,4 +1,7 @@
-import SATReverseActualReciprocal
+module
+
+public import SATReverseActualReciprocal
+@[expose] public section
 
 /-! Exact distinguished-edge transition with the two independent
 pre-compatibility cavity halves kept in the product. The normalized

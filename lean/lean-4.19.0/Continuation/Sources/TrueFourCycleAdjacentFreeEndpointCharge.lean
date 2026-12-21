@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentDiagonalEffectiveLoss
+public import TrueFourCycleAdjacentDiagonalEffectiveLoss
+@[expose] public section
 
 /-! A nonnegative heterogeneous link word, constrained to a final
 common-neighbor target. The first visit to a fixed trap or the final

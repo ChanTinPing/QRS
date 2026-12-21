@@ -1,5 +1,8 @@
-import TrueFourCycleNativePositiveCorePrune
-import BookJointSurvivalZeroCanonical
+module
+
+public import TrueFourCycleNativePositiveCorePrune
+public import BookJointSurvivalZeroCanonical
+@[expose] public section
 
 /-! Complete positive assays extracted from the real clean stopped
 record are jointly disjoint after the complete named core is

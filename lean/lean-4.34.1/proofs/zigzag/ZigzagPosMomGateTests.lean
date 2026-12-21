@@ -1,4 +1,7 @@
-import ZigzagPosMomGateBound
+module
+
+public import ZigzagPosMomGateBound
+@[expose] public section
 
 /-! The gate is a linear combination of finitely many one-sided
 Laplace tests, all at nonnegative, fixed, real arguments. -/

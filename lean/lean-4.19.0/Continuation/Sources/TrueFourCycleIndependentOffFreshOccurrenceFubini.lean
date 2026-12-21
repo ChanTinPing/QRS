@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshTerminalMarkedCone
-import BookPrivateCavitySameMStaticTrueDegreeGateActualPathFubini
+module
+
+public import TrueFourCycleIndependentOffFreshTerminalMarkedCone
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualPathFubini
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

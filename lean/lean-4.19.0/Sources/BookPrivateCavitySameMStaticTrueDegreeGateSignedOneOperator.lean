@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedLift
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedLift
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset NormedSpace

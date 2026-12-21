@@ -1,5 +1,8 @@
-import ERReportRootPhysical
-import ERReportCutJoint
+module
+
+public import ERReportRootPhysical
+public import ERReportCutJoint
+@[expose] public section
 
 /-! The actual physical rooted conditional parent and the cut-law kernel
 used by the averaged orbit-offset comparison emit exactly the same

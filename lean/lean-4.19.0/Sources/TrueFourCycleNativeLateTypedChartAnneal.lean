@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateDecodedPrefixSpread
+module
+
+public import TrueFourCycleNativeLateDecodedPrefixSpread
+@[expose] public section
 
 /-! The pending pivot here is a scoped occurrence of the actual
 handoff host. Its finite type therefore depends on the prefix.

@@ -1,4 +1,7 @@
-import Response.QRS.MomentWitness
+module
+
+public import Response.QRS.MomentWitness
+@[expose] public section
 
 namespace Response.QRS
 open Finset Polynomial

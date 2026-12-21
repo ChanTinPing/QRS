@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalEnergyExponent
-import BookJointSurvivalOriginalDeletionMaximum
+module
+
+public import CriticalQueryActualLateNativeCriticalEnergyExponent
+public import BookJointSurvivalOriginalDeletionMaximum
+@[expose] public section
 
 /-! This optional semantic wrapper spells out the original removal
 generator in terms of `greedyMean`, with the two queries evaluated

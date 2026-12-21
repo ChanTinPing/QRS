@@ -1,5 +1,8 @@
-import ERHistoryStrict
-import ERHistoryApproximation
+module
+
+public import ERHistoryStrict
+public import ERHistoryApproximation
+@[expose] public section
 
 /-! Reduction of actual repair to the empirical recursion residual
 and the scalar score on strictly positive reference experiments. -/

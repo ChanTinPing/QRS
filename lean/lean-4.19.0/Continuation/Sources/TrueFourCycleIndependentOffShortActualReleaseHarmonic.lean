@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReleaseGradient
-import TrueFourCycleIndependentOffShortActualReciprocalBudgetSmall
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseGradient
+public import TrueFourCycleIndependentOffShortActualReciprocalBudgetSmall
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity

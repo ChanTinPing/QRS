@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedFixedDuhamel
+module
+
+public import TrueFourCycleEffectiveSignedFixedDuhamel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open NormedSpace

@@ -1,5 +1,8 @@
-import ZigzagPosMomBackMean
-import ZigzagPosMomDiagonal
+module
+
+public import ZigzagPosMomBackMean
+public import ZigzagPosMomDiagonal
+@[expose] public section
 
 /-! Integrated marked square with one count tilt undone. -/
 open Finset Real Filter

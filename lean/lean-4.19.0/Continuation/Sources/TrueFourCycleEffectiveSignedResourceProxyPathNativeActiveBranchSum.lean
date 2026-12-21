@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeActualSlotRoster
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedRosterCollapse
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeActualSlotRoster
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedRosterCollapse
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceRestriction
-import CriticalQueryActualLateDiscardWholeTape
+module
+
+public import CriticalQueryActualLateReferenceRestriction
+public import CriticalQueryActualLateDiscardWholeTape
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

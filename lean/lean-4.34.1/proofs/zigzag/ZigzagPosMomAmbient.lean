@@ -1,5 +1,8 @@
-import ZigzagPosMomSigned
-import ZigzagShadowProduct
+module
+
+public import ZigzagPosMomSigned
+public import ZigzagShadowProduct
+@[expose] public section
 
 /-! Ambient probability weights normalized by the common single
 benchmark. Signed fields cause at most a factor two for the small

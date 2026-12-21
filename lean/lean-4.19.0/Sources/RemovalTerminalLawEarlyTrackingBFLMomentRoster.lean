@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLQuotientCopies
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLQuotientCopies
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open scoped BigOperators

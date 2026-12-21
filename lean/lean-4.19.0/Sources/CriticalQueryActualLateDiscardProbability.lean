@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMaskNesting
-import CriticalQueryActualLateLiteralRowGeometry
+module
+
+public import CriticalQueryActualLateMaskNesting
+public import CriticalQueryActualLateLiteralRowGeometry
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

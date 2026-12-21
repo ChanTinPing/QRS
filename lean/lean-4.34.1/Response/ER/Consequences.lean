@@ -1,6 +1,9 @@
-import Response.ER.Adjacent
-import Response.ER.FixedLaw
-import Response.ER.PairCounts
+module
+
+public import Response.ER.Adjacent
+public import Response.ER.FixedLaw
+public import Response.ER.PairCounts
+@[expose] public section
 open Filter Finset Real
 open scoped Topology
 noncomputable section

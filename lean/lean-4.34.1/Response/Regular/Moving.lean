@@ -1,4 +1,7 @@
-import Response.Regular.Band
+module
+
+public import Response.Regular.Band
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

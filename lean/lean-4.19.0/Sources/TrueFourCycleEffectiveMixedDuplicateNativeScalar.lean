@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedNativePositive
-import TrueFourCycleEffectiveMixedDuplicateShortFactor
+module
+
+public import TrueFourCycleEffectiveMixedNativePositive
+public import TrueFourCycleEffectiveMixedDuplicateShortFactor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Filter Set Asymptotics

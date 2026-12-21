@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestGarlandEigen
-import CriticalQueryTrueResidualForestLinkPositive
+module
+
+public import CriticalQueryTrueResidualForestGarlandEigen
+public import CriticalQueryTrueResidualForestLinkPositive
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset Matrix
 open scoped Classical

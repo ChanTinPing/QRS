@@ -1,5 +1,8 @@
-import SATReverseEdgeTrial
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import SATReverseEdgeTrial
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

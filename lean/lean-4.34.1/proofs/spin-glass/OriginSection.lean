@@ -1,4 +1,7 @@
-import BoundaryTail
+module
+
+public import BoundaryTail
+@[expose] public section
 
 /-!
 # Single-coordinate sections of the origin convergence event

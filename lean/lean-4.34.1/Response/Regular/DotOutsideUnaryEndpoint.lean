@@ -1,7 +1,10 @@
-import Response.Regular.DotOutsideCavityList
-import Response.Regular.DotOutsideSchedule
-import Response.ER.Words
-import Mathlib.Data.Finset.Insert
+module
+
+public import Response.Regular.DotOutsideCavityList
+public import Response.Regular.DotOutsideSchedule
+public import Response.ER.Words
+public import Mathlib.Data.Finset.Insert
+@[expose] public section
 
 /-! The all-unary endpoint: complete the selected physical sockets by erasing
 the missing marks, then evaluate the full occupancy product exactly. -/

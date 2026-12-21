@@ -1,5 +1,8 @@
-import ZigzagProfileUniform
-import ZigzagMenuPositive
+module
+
+public import ZigzagProfileUniform
+public import ZigzagMenuPositive
+@[expose] public section
 
 /-! Substituting the actual integer top count and the smaller graph
 changes the quadratic penalty by less than the fluctuation scale. -/

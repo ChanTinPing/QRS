@@ -1,4 +1,7 @@
-import Response.Regular.IncidenceTransfer
+module
+
+public import Response.Regular.IncidenceTransfer
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

@@ -1,7 +1,10 @@
-import SATEnergyPriceCompact
-import SATEnergyRoundedProjectedAtomDraft
-import SATEnergyRedrawGarden
-import SATReverseActualEntropyTail
+module
+
+public import SATEnergyPriceCompact
+public import SATEnergyRoundedProjectedAtomDraft
+public import SATEnergyRedrawGarden
+public import SATReverseActualEntropyTail
+@[expose] public section
 
 /-! The actual retained colour marginal in the inseparable macro.
 No approximation in total variation on a hidden history is needed:

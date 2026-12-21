@@ -1,4 +1,7 @@
-import SATEnergyFullPositiveWordPalm
+module
+
+public import SATEnergyFullPositiveWordPalm
+@[expose] public section
 
 /-! Disintegrate the physical socket law over its actual edge and
 then draw only a uniform insertion position. The position is uniform

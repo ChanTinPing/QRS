@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedNeutralUnitBudget
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleEffectiveMixedNeutralUnitBudget
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set

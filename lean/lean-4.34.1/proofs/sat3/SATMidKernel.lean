@@ -1,4 +1,7 @@
-import SATMidSampling
+module
+
+public import SATMidSampling
+@[expose] public section
 
 /-! The actual inserted pair can have posterior one. The fixed opposite
 arm keeps the Möbius denominator positive even at that endpoint. -/

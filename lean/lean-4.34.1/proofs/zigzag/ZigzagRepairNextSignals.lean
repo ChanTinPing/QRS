@@ -1,5 +1,8 @@
-import ZigzagRepairNextMarked
-import ZigzagRepairNextRent
+module
+
+public import ZigzagRepairNextMarked
+public import ZigzagRepairNextRent
+@[expose] public section
 
 /-! Two ordered lists of disjoint large classes, with the second
 list required to cover more than half the vertices of the first. -/

@@ -1,4 +1,7 @@
-import SATEnergyFactoryRootRepair
+module
+
+public import SATEnergyFactoryRootRepair
+@[expose] public section
 
 /-!
 # Extra clock marks cost no change to the true factory law

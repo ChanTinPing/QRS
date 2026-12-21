@@ -1,5 +1,8 @@
-import TrueFourCycleMarkedRate
-import TrueFourCycleCappedMixedInitial
+module
+
+public import TrueFourCycleMarkedRate
+public import TrueFourCycleCappedMixedInitial
+@[expose] public section
 
 /-! At a fixed cap 40 and seed size 3, the capped certificate loses
 at most a fixed power of the polynomial cavity degree. Even after

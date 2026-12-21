@@ -1,4 +1,7 @@
-import BookSingleSurvivalFirstNormalization
+module
+
+public import BookSingleSurvivalFirstNormalization
+@[expose] public section
 
 /-! # Polynomial cut: exact finite pool, depth, and witness budgets -/
 namespace JSP960.BookSingleSurvival.ThinCutNumerics

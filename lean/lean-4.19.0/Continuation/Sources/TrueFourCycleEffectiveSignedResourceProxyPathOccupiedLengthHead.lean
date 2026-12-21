@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathRectangularLimitCut
-import TrueFourCycleEffectiveSignedPrefixTwoArm
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathRectangularLimitCut
+public import TrueFourCycleEffectiveSignedPrefixTwoArm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset Matrix

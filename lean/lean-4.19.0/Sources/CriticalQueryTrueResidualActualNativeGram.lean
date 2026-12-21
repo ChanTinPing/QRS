@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsNativeHost
-import CriticalQueryTrueResidualActualSignedGram
-import CriticalQueryTrueResidualActualResidualLocalCenterRMS
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeHost
+public import CriticalQueryTrueResidualActualSignedGram
+public import CriticalQueryTrueResidualActualResidualLocalCenterRMS
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset CriticalQuery.Predictable

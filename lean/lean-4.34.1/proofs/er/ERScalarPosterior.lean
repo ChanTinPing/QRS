@@ -1,5 +1,8 @@
-import ERScalarSlot
-import ERChart
+module
+
+public import ERScalarSlot
+public import ERChart
+@[expose] public section
 
 /-! Bayes' formula for a single positive reference experiment in
 the compact colour coordinates. -/

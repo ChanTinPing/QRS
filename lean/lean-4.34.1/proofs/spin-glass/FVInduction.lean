@@ -1,4 +1,7 @@
-import FVStep
+module
+
+public import FVStep
+@[expose] public section
 
 /-!
 # Uniform summation by a decreasing reserve

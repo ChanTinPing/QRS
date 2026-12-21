@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirSharpSizeGeometry
-import BookPrivateCavitySameMReservoirFixedMask
+module
+
+public import BookPrivateCavitySameMReservoirSharpSizeGeometry
+public import BookPrivateCavitySameMReservoirFixedMask
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical
 open scoped BigOperators

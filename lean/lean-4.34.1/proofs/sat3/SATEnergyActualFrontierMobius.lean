@@ -1,4 +1,7 @@
-import SATEnergyFrontierUpdates
+module
+
+public import SATEnergyFrontierUpdates
+@[expose] public section
 
 /-! Every physical one-leaf path is a composition of the true local
 Mobius maps. Its fixed-shape derivative is a product of those actual

@@ -1,4 +1,7 @@
-import Response.SATModel.Certified
+module
+
+public import Response.SATModel.Certified
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray
 open MeasureTheory Real Finset Pack

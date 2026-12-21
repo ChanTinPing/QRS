@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedConditionalColor
+
+public import BookPrivateCavitySameMStaticObservedConditionalColor
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir JSP960.CriticalQuery.FixedSample
 open scoped BigOperators Topology

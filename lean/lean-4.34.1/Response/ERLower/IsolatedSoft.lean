@@ -1,4 +1,7 @@
-import Response.ERLower.SoftWindow
+module
+
+public import Response.ERLower.SoftWindow
+@[expose] public section
 
 open Real Response.ER MeasureTheory
 noncomputable section

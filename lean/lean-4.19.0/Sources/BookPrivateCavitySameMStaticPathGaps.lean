@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPathOverlap
+module
+
+public import BookPrivateCavitySameMStaticPathOverlap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

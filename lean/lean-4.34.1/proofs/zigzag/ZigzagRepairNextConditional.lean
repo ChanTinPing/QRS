@@ -1,4 +1,7 @@
-import ZigzagRepairNextTrial
+module
+
+public import ZigzagRepairNextTrial
+@[expose] public section
 
 /-! At the transition, work on the observed fibre itself. No new
 colours are charged and the retained statistic may use the full graph. -/

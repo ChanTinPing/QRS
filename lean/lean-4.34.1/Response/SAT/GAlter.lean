@@ -1,4 +1,7 @@
-import Response.SAT.GSafe
+module
+
+public import Response.SAT.GSafe
+@[expose] public section
 open Complex MeasureTheory
 noncomputable section
 namespace Response.SAT.Disk.Geo

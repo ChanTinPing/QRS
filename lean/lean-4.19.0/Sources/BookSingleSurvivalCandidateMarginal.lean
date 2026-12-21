@@ -1,4 +1,7 @@
-import BookSingleSurvivalCandidateIntegral
+module
+
+public import BookSingleSurvivalCandidateIntegral
+@[expose] public section
 
 /-!
 # A fixed-threshold child law equals the whole private tape marginal

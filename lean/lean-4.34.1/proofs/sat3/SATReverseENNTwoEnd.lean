@@ -1,5 +1,8 @@
-import SATReverseActualIter
-import SATEnergyPhysicalSlotEnvironment
+module
+
+public import SATReverseActualIter
+public import SATEnergyPhysicalSlotEnvironment
+@[expose] public section
 
 /-! Nonnegative-valued version for the actual Poisson Campbell measure.
 It uses the same exact retained reports and local signed Jacobians. -/

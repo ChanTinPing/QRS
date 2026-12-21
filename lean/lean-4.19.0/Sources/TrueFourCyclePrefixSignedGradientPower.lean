@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixCenterPolynomial
+module
+
+public import TrueFourCyclePrefixCenterPolynomial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.TerminalDegreeAdaptive

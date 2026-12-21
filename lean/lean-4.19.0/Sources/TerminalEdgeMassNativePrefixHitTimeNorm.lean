@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixFrobeniusIntegral
-import TerminalEdgeMassNativePrefixHitResidualForceNorm
+module
+
+public import TerminalEdgeMassNativePrefixFrobeniusIntegral
+public import TerminalEdgeMassNativePrefixHitResidualForceNorm
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory intervalIntegral JSP960.TerminalInvariants JSP960.RemovalProcess

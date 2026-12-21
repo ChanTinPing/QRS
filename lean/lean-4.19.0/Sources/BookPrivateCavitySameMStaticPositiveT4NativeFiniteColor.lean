@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeFiniteWindow
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeFiniteWindow
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir JSP960.BookJointSurvival.Timeline
 open scoped BigOperators Topology

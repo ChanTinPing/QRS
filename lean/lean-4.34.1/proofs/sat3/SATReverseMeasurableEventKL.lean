@@ -1,5 +1,8 @@
-import SATReverseMeasurableKLHistory
-import SATReverseContinuousHellinger
+module
+
+public import SATReverseMeasurableKLHistory
+public import SATReverseContinuousHellinger
+@[expose] public section
 
 /-! A fixed measurable event can be read after the measurable
 history KL comparison. No countable support of the posterior vector

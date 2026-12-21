@@ -1,5 +1,8 @@
-import ZigzagTransAssembly
-import ZigzagTransSites
+module
+
+public import ZigzagTransAssembly
+public import ZigzagTransSites
+@[expose] public section
 
 /-! Flatten a mixture over retained sites into the single finite index
 set used by the conditional second moment. -/

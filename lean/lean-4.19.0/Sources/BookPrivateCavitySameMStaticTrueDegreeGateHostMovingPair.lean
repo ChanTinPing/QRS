@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleUniformPrefix
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookJointSurvival BookJointSurvival.Timeline

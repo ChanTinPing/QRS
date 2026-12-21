@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyMinFuel
+module
+
+public import TerminalDegreeLateEnergyMinFuel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

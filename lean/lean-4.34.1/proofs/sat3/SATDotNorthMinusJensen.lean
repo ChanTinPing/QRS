@@ -1,6 +1,9 @@
-import SATDotNorthMinusPerspective
-import SATDotMomentCore
-import Response.SATModel.Orbit
+module
+
+public import SATDotNorthMinusPerspective
+public import SATDotMomentCore
+public import Response.SATModel.Orbit
+@[expose] public section
 
 /-! Use a single calibrated report law (later the product law).
 Linearity of the calibration cancels exactly the slope of each

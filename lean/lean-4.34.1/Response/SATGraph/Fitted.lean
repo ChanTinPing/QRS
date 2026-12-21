@@ -1,4 +1,7 @@
-import Response.SATGraph.Selection
+module
+
+public import Response.SATGraph.Selection
+@[expose] public section
 
 /-!
 # Repair on the feasible mixed law

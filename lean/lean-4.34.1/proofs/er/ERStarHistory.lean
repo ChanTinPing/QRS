@@ -1,5 +1,8 @@
-import ERBandSteps
-import ERPathExterior
+module
+
+public import ERBandSteps
+public import ERPathExterior
+@[expose] public section
 
 /-! It suffices to check a local two-port estimate and the physical
 entropy increments for the chosen family of stars. -/

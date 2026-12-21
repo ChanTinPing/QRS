@@ -1,5 +1,8 @@
-import SATEnergyActualNorthState
-import SATEnergyPhysicalCalibration
+module
+
+public import SATEnergyActualNorthState
+public import SATEnergyPhysicalCalibration
+@[expose] public section
 
 open scoped Classical
 open MeasureTheory ProbabilityTheory Filter Response.ER

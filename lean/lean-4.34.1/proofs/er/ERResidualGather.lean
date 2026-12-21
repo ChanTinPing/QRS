@@ -1,6 +1,9 @@
-import ERResidualRestore
-import ERResidualBack
-import ERResidualGenerate
+module
+
+public import ERResidualRestore
+public import ERResidualBack
+public import ERResidualGenerate
+@[expose] public section
 
 /-! The old graph row, its true pin transcript and an ordered
 attachment form the visible output of the short experiment. -/

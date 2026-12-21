@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighAdjacent
+module
+
+public import Response.SATSign.FaceHighAdjacent
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset Filter Topology MeasureTheory

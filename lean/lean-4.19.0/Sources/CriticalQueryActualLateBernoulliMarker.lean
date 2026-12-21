@@ -1,7 +1,10 @@
-import CriticalQueryReferenceERLaw
-import CriticalQueryRawMarkPairs
-import CriticalQueryTrueRankHits
-import CriticalQueryActualLateMarkProductTV
+module
+
+public import CriticalQueryReferenceERLaw
+public import CriticalQueryRawMarkPairs
+public import CriticalQueryTrueRankHits
+public import CriticalQueryActualLateMarkProductTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

@@ -1,5 +1,8 @@
-import SATMidPrior
-import SATMidReveal
+module
+
+public import SATMidPrior
+public import SATMidReveal
+@[expose] public section
 
 /-! The price cutoff at 0.411 for the stationary middle and upper ranges. -/
 

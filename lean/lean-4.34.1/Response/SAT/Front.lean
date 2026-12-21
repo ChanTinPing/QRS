@@ -1,4 +1,7 @@
-import Response.SAT.Ratio
+module
+
+public import Response.SAT.Ratio
+@[expose] public section
 open Complex
 noncomputable section
 namespace Response.SAT.Disk

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFOInventory
-import CriticalQueryReferenceReadTrace
+module
+
+public import CriticalQueryReferenceFIFOInventory
+public import CriticalQueryReferenceReadTrace
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

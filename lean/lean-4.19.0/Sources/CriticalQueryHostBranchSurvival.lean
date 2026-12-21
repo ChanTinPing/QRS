@@ -1,5 +1,8 @@
-import CriticalQuerySurvivalRecursion
-import CriticalQueryNarrowGeneration
+module
+
+public import CriticalQuerySurvivalRecursion
+public import CriticalQueryNarrowGeneration
+@[expose] public section
 
 /-!
 # The reference private tree really has the O(1/R) height survival bound

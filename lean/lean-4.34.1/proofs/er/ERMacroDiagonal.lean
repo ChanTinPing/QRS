@@ -1,4 +1,7 @@
-import ERStageReserve
+module
+
+public import ERStageReserve
+@[expose] public section
 
 /-! Block size is fixed before the large graph limit. A countable
 family of tests can use a common growing cutoff chosen afterwards. -/

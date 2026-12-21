@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicDebt
-import CriticalQueryTrueResidualForestNativeCorePlantedReach
-import CriticalQueryTrueResidualForestNativeCoreHoleMap
+module
+
+public import CriticalQueryActualLateNativeCyclicDebt
+public import CriticalQueryTrueResidualForestNativeCorePlantedReach
+public import CriticalQueryTrueResidualForestNativeCoreHoleMap
+@[expose] public section
 
 /-! Exact identity of the natural labelled cyclic key under the
 physical sample-label bijection. No limit theorem is used. -/

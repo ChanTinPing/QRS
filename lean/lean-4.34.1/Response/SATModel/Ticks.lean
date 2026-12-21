@@ -1,4 +1,7 @@
-import Response.SATModel.Widths
+module
+
+public import Response.SATModel.Widths
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

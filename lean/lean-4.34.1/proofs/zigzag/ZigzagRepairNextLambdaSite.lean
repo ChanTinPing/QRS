@@ -1,4 +1,7 @@
-import ZigzagRepairNextLambda
+module
+
+public import ZigzagRepairNextLambda
+@[expose] public section
 
 /-! Summing the long kernel at fixed outer placement over the
 actual retained law of the inner placement. -/

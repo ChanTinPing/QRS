@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalReplay
-import CriticalQueryTrueChronology
+module
+
+public import CriticalQueryCanonicalReplay
+public import CriticalQueryTrueChronology
+@[expose] public section
 
 /-!
 # Fixed-length chronology extracted from a supported canonical transcript

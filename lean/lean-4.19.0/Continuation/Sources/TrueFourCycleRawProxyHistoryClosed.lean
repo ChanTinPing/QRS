@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: close one history inequality with its weight held fixed.
-import TrueFourCycleRawProxyVolterraFactor
+public import TrueFourCycleRawProxyVolterraFactor
+@[expose] public section
 
 /-! The weights in the (16) application will be the accept-by-t
 probabilities at the output horizon. Here W is the curve after the

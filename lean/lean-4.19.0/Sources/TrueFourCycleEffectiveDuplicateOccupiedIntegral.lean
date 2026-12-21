@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuplicateOccupiedFlat
+module
+
+public import TrueFourCycleEffectiveDuplicateOccupiedFlat
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

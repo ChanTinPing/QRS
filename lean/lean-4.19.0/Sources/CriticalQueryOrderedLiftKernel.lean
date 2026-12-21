@@ -1,5 +1,8 @@
-import CriticalQueryOrderedCanonicalCursor
-import CriticalQueryLiftedPhysicalSupport
+module
+
+public import CriticalQueryOrderedCanonicalCursor
+public import CriticalQueryLiftedPhysicalSupport
+@[expose] public section
 
 /-! The exact one-step law of the ordered cursor. The genuine visible
 count remains the actual hypergeometric count. Both kernels attach the

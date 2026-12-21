@@ -1,4 +1,7 @@
-import TrueFourCycleJobClockSplit
+module
+
+public import TrueFourCycleJobClockSplit
+@[expose] public section
 
 /-! The true physical first-introduction list has monotone job indices.
 This keeps two different master arrays from silently imposing false

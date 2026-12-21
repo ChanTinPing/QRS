@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestFactorList
+module
+
+public import CriticalQueryTrueResidualForestFactorList
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxScalar
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxScalar
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped BigOperators

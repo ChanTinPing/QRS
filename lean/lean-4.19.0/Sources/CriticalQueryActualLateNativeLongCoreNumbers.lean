@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLTriangleActual
+module
+
+public import BookPrivateCavityBFLTriangleActual
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter

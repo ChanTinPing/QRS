@@ -1,5 +1,8 @@
-import ERGridMask
-import Response.SATGraph.Processing
+module
+
+public import ERGridMask
+public import Response.SATGraph.Processing
+@[expose] public section
 
 /-! Split the law by a partition in the scalar coordinate, then
 independently by a partition in the hard coordinates. -/

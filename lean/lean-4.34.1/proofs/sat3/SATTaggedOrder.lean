@@ -1,4 +1,7 @@
-import SATTaggedEndpoint
+module
+
+public import SATTaggedEndpoint
+@[expose] public section
 
 /-!
 Pointwise replacement for arbitrary continuous scalar readouts.

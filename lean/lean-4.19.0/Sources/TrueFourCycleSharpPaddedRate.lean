@@ -1,5 +1,8 @@
-import TrueFourCyclePaddedRemainderRate
-import BookJointSurvivalIntegerPadded
+module
+
+public import TrueFourCyclePaddedRemainderRate
+public import BookJointSurvivalIntegerPadded
+@[expose] public section
 
 /-! The signed two-extra count uses the near-one padded/live ratio,
 not their crude factors two and four. An explicit fixed exponent

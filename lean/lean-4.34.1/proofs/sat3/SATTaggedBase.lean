@@ -1,5 +1,8 @@
-import SATTaggedIncome
-import SATTaggedProfile
+module
+
+public import SATTaggedIncome
+public import SATTaggedProfile
+@[expose] public section
 
 /-! The exact integral bound discharged by each accepted finite mesh. -/
 noncomputable section

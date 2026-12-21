@@ -1,4 +1,7 @@
-import CriticalQueryProtectedOrdinalChains
+module
+
+public import CriticalQueryProtectedOrdinalChains
+@[expose] public section
 
 /-! Counting the already born vertices of a fixed ancestry chain is an
 exact integer state variable. A selected ordinal advances its own chain

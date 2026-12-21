@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalProjectedSeparation
-import CriticalQuerySupercriticalOneRoundVariance
-import CriticalQuerySupercriticalFiniteChebyshev
+module
+
+public import CriticalQuerySupercriticalProjectedSeparation
+public import CriticalQuerySupercriticalOneRoundVariance
+public import CriticalQuerySupercriticalFiniteChebyshev
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

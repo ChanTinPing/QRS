@@ -1,4 +1,7 @@
-import TrueFourCycleNativePhysicalPairSplit
+module
+
+public import TrueFourCycleNativePhysicalPairSplit
+@[expose] public section
 
 /-! After trimming the named parent triangle, a physical pair again
 splits into singleton survival checks, now with the parent absent.

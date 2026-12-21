@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFixedTaggedAdmission
+module
+
+public import TrueFourCycleNativeFixedTaggedAdmission
+@[expose] public section
 
 /-! The fixed direction of a paid named rotor determines its
 two resources. Given the actual leg, its two retained rows on

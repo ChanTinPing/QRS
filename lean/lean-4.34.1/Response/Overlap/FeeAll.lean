@@ -1,6 +1,9 @@
-import Response.Overlap.Fee
-import Response.Overlap.Row
-import Response.Overlap.RowBound
+module
+
+public import Response.Overlap.Fee
+public import Response.Overlap.Row
+public import Response.Overlap.RowBound
+@[expose] public section
 open Real Finset
 open scoped Classical
 noncomputable section

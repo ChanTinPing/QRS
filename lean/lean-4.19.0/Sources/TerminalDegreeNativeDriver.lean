@@ -1,7 +1,10 @@
-import TerminalDegreeTagProgram
-import TerminalDegreeBoundedSkyPath
-import TerminalDegreeGridProjection
-import TerminalDegreeScoutRates
+module
+
+public import TerminalDegreeTagProgram
+public import TerminalDegreeBoundedSkyPath
+public import TerminalDegreeGridProjection
+public import TerminalDegreeScoutRates
+@[expose] public section
 
 /-! Literal tagged scheduler. A valid history keeps every old physical
 type, and synthetic keys of the next trial are still fresh. The size

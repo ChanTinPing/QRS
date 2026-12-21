@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveCoreChronology
+module
+
+public import TrueFourCycleEffectiveCoreChronology
+@[expose] public section
 
 /-! Deterministic replay for uniquely attached branches. The private
 branch states are advanced even after a boundary is killed by a

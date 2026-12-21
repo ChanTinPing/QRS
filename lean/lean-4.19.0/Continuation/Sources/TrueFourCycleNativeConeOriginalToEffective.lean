@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeComparisonOrder
+module
+
+public import TrueFourCycleNativeConeComparisonOrder
+@[expose] public section
 
 /-! At an actual oriented open-cone cell the true original owned
 integral is compared with the explicit heterogeneous effective

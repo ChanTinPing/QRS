@@ -1,5 +1,8 @@
-import Response.SATGraph.Mask
-import Response.SATGraph.Ledger
+module
+
+public import Response.SATGraph.Mask
+public import Response.SATGraph.Ledger
+@[expose] public section
 
 /-!
 # The repair bill with two different retention events

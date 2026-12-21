@@ -1,5 +1,8 @@
-import TrueFourCycleNativeFreshRowEnvelope
-import TrueFourCycleNativeFixedWordPreplant
+module
+
+public import TrueFourCycleNativeFreshRowEnvelope
+public import TrueFourCycleNativeFixedWordPreplant
+@[expose] public section
 
 /-! Actual old/fresh fixed-code time payment. Fresh retained
 competitors are priced on the exact unread cones, not on a

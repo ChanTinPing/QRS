@@ -1,5 +1,8 @@
-import SATDotRayTray
-import SATDotRayDiff
+module
+
+public import SATDotRayTray
+public import SATDotRayDiff
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

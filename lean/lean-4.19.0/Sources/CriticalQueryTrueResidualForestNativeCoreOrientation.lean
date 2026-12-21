@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeEarContained
-import CriticalQueryTrueResidualForestNativeEarChunkIndex
-import Mathlib.Data.List.FinRange
+module
+
+public import CriticalQueryTrueResidualForestNativeEarContained
+public import CriticalQueryTrueResidualForestNativeEarChunkIndex
+public import Mathlib.Data.List.FinRange
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicDebt
-import CriticalQueryTrueResidualForestActualAverageSqrt
-import CriticalQueryTrueResidualForestActualOriginalStoppedCost
+module
+
+public import CriticalQueryActualLateNativeCyclicDebt
+public import CriticalQueryTrueResidualForestActualAverageSqrt
+public import CriticalQueryTrueResidualForestActualOriginalStoppedCost
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization
 open scoped Classical

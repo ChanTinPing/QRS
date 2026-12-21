@@ -1,5 +1,8 @@
-import ZigzagMenuFrame
-import ZigzagPosMomPlain
+module
+
+public import ZigzagMenuFrame
+public import ZigzagPosMomPlain
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

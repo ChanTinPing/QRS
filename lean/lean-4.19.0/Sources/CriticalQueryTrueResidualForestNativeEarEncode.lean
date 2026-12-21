@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeEarWeightDomain
-import CriticalQueryTrueResidualForestNativeEarShort
+module
+
+public import CriticalQueryTrueResidualForestNativeEarWeightDomain
+public import CriticalQueryTrueResidualForestNativeEarShort
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

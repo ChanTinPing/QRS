@@ -1,4 +1,7 @@
-import ZigzagLowMomentCutoff
+module
+
+public import ZigzagLowMomentCutoff
+@[expose] public section
 
 /-! Constant-field lower product pairs on the same residue. The
 overlap in properness and the common top classes remain explicit. -/

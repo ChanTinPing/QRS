@@ -1,4 +1,7 @@
-import Response.Regular.PortSquares
+module
+
+public import Response.Regular.PortSquares
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

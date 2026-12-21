@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualReleaseGuard
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseGuard
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

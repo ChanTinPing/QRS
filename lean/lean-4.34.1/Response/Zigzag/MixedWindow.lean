@@ -1,8 +1,11 @@
-import Response.Zigzag.Sampling
-import Response.Zigzag.Actual
-import Response.Zigzag.Median
-import Response.Zigzag.Upper
-import Response.Zigzag.Global
+module
+
+public import Response.Zigzag.Sampling
+public import Response.Zigzag.Actual
+public import Response.Zigzag.Median
+public import Response.Zigzag.Upper
+public import Response.Zigzag.Global
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

@@ -1,6 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Analysis.SpecialFunctions.Artanh
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+@[expose] public section
 
 /-! # A nonvanishing bound for multiaffine polynomials
 

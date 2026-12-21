@@ -1,4 +1,7 @@
-import CriticalQueryOldTripleStencilRoles
+module
+
+public import CriticalQueryOldTripleStencilRoles
+@[expose] public section
 
 /-! A first isolated mark belongs to only one of the two triple
 factors; the second may be the common parent. In that order a

@@ -1,4 +1,7 @@
-import Response.Regular.TwinSettings
+module
+
+public import Response.Regular.TwinSettings
+@[expose] public section
 
 open Finset Real Filter Topology Equiv
 open Response.Regular.Residual Response.Regular.Coloured

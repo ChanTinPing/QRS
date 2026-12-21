@@ -1,5 +1,8 @@
-import ZigzagLowSameResidue
-import ZigzagLowTruncationWindow
+module
+
+public import ZigzagLowSameResidue
+public import ZigzagLowTruncationWindow
+@[expose] public section
 
 /-! The same-residue case of VII (3), normalized by the actual
 first moments of the two lower product-graph terms. -/

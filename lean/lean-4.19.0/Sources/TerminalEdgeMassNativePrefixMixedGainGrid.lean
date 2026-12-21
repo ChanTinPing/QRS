@@ -1,4 +1,7 @@
-import TerminalEdgeMassNativePrefixLinearGainGrid
+module
+
+public import TerminalEdgeMassNativePrefixLinearGainGrid
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw

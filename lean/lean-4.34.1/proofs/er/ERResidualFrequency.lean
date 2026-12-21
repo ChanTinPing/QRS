@@ -1,5 +1,8 @@
-import ERResidualWeights
-import ERResidualSocket
+module
+
+public import ERResidualWeights
+public import ERResidualSocket
+@[expose] public section
 
 /-! Use the actual typed frequency estimate with the correlated
 individual price on the same selected graph and its transcript. -/

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCashClosure
+module
+
+public import CriticalQueryActualLateNativeCashClosure
+@[expose] public section
 
 /-! Population-energy terms of the actual count-driven FIFO tail.
 The three signed/unsigned host scores share the same deterministic degree energy. -/

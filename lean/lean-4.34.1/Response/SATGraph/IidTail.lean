@@ -1,4 +1,7 @@
-import Response.SATGraph.Pressure
+module
+
+public import Response.SATGraph.Pressure
+@[expose] public section
 
 /-!
 # Bounded differences on arbitrary finite iid laws

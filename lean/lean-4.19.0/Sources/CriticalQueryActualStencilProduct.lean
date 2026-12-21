@@ -1,6 +1,9 @@
-import CriticalQueryActualShortComponents
-import CriticalQueryActualGeometricStencil
-import CriticalQueryActualReducedPieceDomination
+module
+
+public import CriticalQueryActualShortComponents
+public import CriticalQueryActualGeometricStencil
+public import CriticalQueryActualReducedPieceDomination
+@[expose] public section
 
 /-! The marked finite-rank law of actual lifted FIFO labels is dominated
 by an explicit constant times independently generated normalized

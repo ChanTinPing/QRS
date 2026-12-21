@@ -1,5 +1,8 @@
-import SATTaggedOffer
-import SATTaggedBudget
+module
+
+public import SATTaggedOffer
+public import SATTaggedBudget
+@[expose] public section
 
 /-! The same 167 tail planes are used for all 73 pricing rectangles.
 There is no cumulative per-term rounding of the constant coefficient:

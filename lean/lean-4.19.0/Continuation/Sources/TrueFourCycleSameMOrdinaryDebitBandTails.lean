@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryDebitBands
-import TrueFourCycleSameMOrdinaryNominalWindow
+module
+
+public import TrueFourCycleSameMOrdinaryDebitBands
+public import TrueFourCycleSameMOrdinaryNominalWindow
+@[expose] public section
 
 /-! Outer Markov/finite-band interface. All signed per-step hypotheses
 remain explicit; no signed path sector is assumed to coincide with

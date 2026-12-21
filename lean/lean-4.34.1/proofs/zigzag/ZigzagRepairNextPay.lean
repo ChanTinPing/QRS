@@ -1,4 +1,7 @@
-import ZigzagRepairNextCensus
+module
+
+public import ZigzagRepairNextCensus
+@[expose] public section
 
 /-! Sum the tilted catalogue using the same falling factorial costs
 as for the unrestricted placement activity. -/

@@ -1,4 +1,7 @@
-import CriticalQueryTrueRankHits
+module
+
+public import CriticalQueryTrueRankHits
+@[expose] public section
 
 /-! Two protected walks advance only at deterministic designated reveals.
 Their ideal endpoint law remains the product of the corresponding

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOwnedConeStop
-import TrueFourCycleUnreadFirst
+module
+
+public import TrueFourCycleNativeOwnedConeStop
+public import TrueFourCycleUnreadFirst
+@[expose] public section
 
 /-! Erasing physical-only markers sends the stopped reverse replay to
 the existing first-read query program without changing a single

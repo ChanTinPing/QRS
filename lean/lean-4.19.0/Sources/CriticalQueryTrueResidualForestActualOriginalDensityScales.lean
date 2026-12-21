@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalDensityPhysical
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensityPhysical
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

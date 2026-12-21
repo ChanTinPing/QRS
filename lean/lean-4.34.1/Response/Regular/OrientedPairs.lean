@@ -1,4 +1,7 @@
-import Response.Regular.PrescribedPairs
+module
+
+public import Response.Regular.PrescribedPairs
+@[expose] public section
 
 open Finset Real
 open scoped Classical

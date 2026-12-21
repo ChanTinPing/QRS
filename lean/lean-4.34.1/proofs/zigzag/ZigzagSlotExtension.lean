@@ -1,5 +1,8 @@
-import ZigzagCellOccupancyBound
-import Response.Zigzag.Fall
+module
+
+public import ZigzagCellOccupancyBound
+public import Response.Zigzag.Fall
+@[expose] public section
 
 /-! A partial slot assignment leaves the exact falling factorial
 bound on new specified points. -/

@@ -1,5 +1,8 @@
-import SATReverseActualWordPaths
-import SATEnergyActualClauseWords
+module
+
+public import SATReverseActualWordPaths
+public import SATEnergyActualClauseWords
+@[expose] public section
 
 /-! The countable reversal interface at the physical signed
 XXV alphabet. The clause socket law is not a supplied equality.

@@ -1,4 +1,7 @@
-import ERWholeRecord
+module
+
+public import ERWholeRecord
+@[expose] public section
 
 /-! Compare both conditioning events on the very same receipt kernel. -/
 noncomputable section

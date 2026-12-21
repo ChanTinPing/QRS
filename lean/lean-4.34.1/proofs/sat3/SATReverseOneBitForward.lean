@@ -1,6 +1,9 @@
-import SATReverseOneBitTilt
-import SATReverseContinuousPair
-import SATReverseHellingerLimit
+module
+
+public import SATReverseOneBitTilt
+public import SATReverseContinuousPair
+public import SATReverseHellingerLimit
+@[expose] public section
 
 /-! True tilted compatibility at a fixed reverse bit. The actual tilt
 marginals are recovered from a single common-sample coupling; the

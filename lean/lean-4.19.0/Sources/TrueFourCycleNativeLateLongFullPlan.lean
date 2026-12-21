@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongPlanCodec
-import TrueFourCycleNativeLateLongExteriorAlphabet
-import TrueFourCycleNativeRoutedBrace
+module
+
+public import TrueFourCycleNativeLateLongPlanCodec
+public import TrueFourCycleNativeLateLongExteriorAlphabet
+public import TrueFourCycleNativeRoutedBrace
+@[expose] public section
 
 /-! The complete additional finite code for a long exterior
 chart can be used in a dependent prefix sum: it does not

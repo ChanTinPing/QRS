@@ -1,4 +1,7 @@
-import SATEnergyAssembledExactWindows
+module
+
+public import SATEnergyAssembledExactWindows
+@[expose] public section
 
 /-!
 # The genuine full conditional mark law is one local selected product

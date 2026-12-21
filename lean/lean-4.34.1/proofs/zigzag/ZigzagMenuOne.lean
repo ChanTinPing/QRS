@@ -1,4 +1,7 @@
-import ZigzagMenuCollisions
+module
+
+public import ZigzagMenuCollisions
+@[expose] public section
 
 /-! A clean matching itself attains almost all of the log weight.
 The entropy price is bounded by the expected number of omitted labels. -/

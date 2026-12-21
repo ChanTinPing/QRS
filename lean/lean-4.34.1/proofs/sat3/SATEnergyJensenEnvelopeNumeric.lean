@@ -1,7 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Fixed exact polynomial envelope from verify_jensen_derivative.py.
 The field operator comparison preceding this isolated numeric

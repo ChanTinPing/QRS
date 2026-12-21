@@ -1,6 +1,9 @@
-import Response.Regular.PivotSpread
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Response.Regular.PivotSpread
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FreeModule.PID
+@[expose] public section
 
 open Finset
 open scoped Classical

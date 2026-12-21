@@ -1,4 +1,7 @@
-import TrueFourCycleBirthAttachments
+module
+
+public import TrueFourCycleBirthAttachments
+@[expose] public section
 
 /-! Two registered attachment lanes do not share an unbanned physical
 candidate. Its third vertex need not have been positively used: two

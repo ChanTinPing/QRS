@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionVetoLoss
-import CriticalQueryReferenceActionTilt
+module
+
+public import CriticalQueryReferenceActionVetoLoss
+public import CriticalQueryReferenceActionTilt
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

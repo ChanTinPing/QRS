@@ -1,4 +1,7 @@
-import ZigzagHighMarkMass
+module
+
+public import ZigzagHighMarkMass
+@[expose] public section
 
 /-! Deterministic simplification of the high-side pair mark exponent. -/
 open Finset Real

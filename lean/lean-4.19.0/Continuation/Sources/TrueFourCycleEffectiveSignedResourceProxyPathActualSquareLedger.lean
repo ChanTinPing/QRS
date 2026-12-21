@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeStopLocal
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeStopLocal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Real MeasureTheory

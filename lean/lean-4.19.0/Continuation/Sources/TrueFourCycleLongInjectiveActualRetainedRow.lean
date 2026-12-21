@@ -1,7 +1,10 @@
-import TrueFourCycleLongInjectiveActualWholeRowBudget
-import TrueFourCycleLongInjectiveActualPhaseNumbers
-import TrueFourCycleLongInjectiveActualUniformCellBillCoarse
-import TrueFourCycleLongInjectiveMiddleBandNumbers
+module
+
+public import TrueFourCycleLongInjectiveActualWholeRowBudget
+public import TrueFourCycleLongInjectiveActualPhaseNumbers
+public import TrueFourCycleLongInjectiveActualUniformCellBillCoarse
+public import TrueFourCycleLongInjectiveMiddleBandNumbers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

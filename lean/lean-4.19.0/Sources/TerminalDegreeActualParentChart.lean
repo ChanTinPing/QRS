@@ -1,5 +1,8 @@
-import TerminalDegreeActualOldType
-import BookSingleSurvivalLongBin
+module
+
+public import TerminalDegreeActualOldType
+public import BookSingleSurvivalLongBin
+@[expose] public section
 
 /-!
 # A real marked path induces an ordered child-parent chart

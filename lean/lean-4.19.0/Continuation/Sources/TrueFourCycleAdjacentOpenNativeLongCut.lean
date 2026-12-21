@@ -1,5 +1,8 @@
+module
+
 -- Source only. Sum genuine long native open cells over actual rows, once each.
-import TrueFourCycleAdjacentOpenLiteralCoarseRowTransport
+public import TrueFourCycleAdjacentOpenLiteralCoarseRowTransport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

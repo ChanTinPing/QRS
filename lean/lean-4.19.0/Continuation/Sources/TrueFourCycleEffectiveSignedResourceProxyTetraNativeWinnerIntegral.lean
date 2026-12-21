@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeProduct
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerStrictFocal
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeProduct
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerStrictFocal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral JSP960.BookPrivateCavity

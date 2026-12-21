@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOwnedSecondaryTransport
-import TrueFourCycleNativeConeOwnedIntegral
+module
+
+public import TrueFourCycleNativeOwnedSecondaryTransport
+public import TrueFourCycleNativeConeOwnedIntegral
+@[expose] public section
 
 /-! The canonical comparison order is a function of the declared
 oriented core and the original root edges only. It is independent

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceLimbBlocks
+module
+
+public import Response.SATSign.FaceLimbBlocks
+@[expose] public section
 
 namespace Response.SATSign
 

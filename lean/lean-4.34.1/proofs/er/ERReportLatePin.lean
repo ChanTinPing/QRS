@@ -1,4 +1,7 @@
-import ERReportNamedGuard
+module
+
+public import ERReportNamedGuard
+@[expose] public section
 /-! Physical rooted pin coverage at the actual fixed-window sizes.
 Using floors only costs a factor two in the lower bounds. -/
 open scoped Classical Topology

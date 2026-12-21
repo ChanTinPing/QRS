@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffThickRestrictedGramPhysicalWeights
-import BookPrivateCavitySameMStaticTrueDegreeGateHostScaledMassGrid
+module
+
+public import TrueFourCycleIndependentOffThickRestrictedGramPhysicalWeights
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostScaledMassGrid
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set Real JSP960.TrueFourCycle JSP960.BookPrivateCavity

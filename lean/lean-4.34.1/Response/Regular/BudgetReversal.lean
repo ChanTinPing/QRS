@@ -1,4 +1,7 @@
-import Response.Regular.BudgetScale
+module
+
+public import Response.Regular.BudgetScale
+@[expose] public section
 
 open Real
 noncomputable section

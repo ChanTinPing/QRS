@@ -1,5 +1,8 @@
-import Response.QRS.Gram.Core
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Response.QRS.Gram.Core
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 /-!
 # Common real coordinates for a signed log test

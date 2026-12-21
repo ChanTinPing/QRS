@@ -1,4 +1,7 @@
-import SATDotPilotInt
+module
+
+public import SATDotPilotInt
+@[expose] public section
 
 namespace Response.SATModel.Field.Mesh.Ray.Pilot
 

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateReadableDensity
+module
+
+public import TrueFourCycleNativeLateReadableDensity
+@[expose] public section
 
 /-! Add a Boolean test of the **values already returned** to the
 stopped command without issuing new asks. The final response

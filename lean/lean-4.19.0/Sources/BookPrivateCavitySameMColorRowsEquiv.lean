@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMColorRows
+module
+
+public import BookPrivateCavitySameMColorRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

@@ -1,9 +1,12 @@
-import SATEnergyFixedWindowRounded
-import SATEnergyWordPortDisintegrate
-import SATEnergyNestedActualWordReads
-import SATEnergyActualCappedRepair
-import SATEnergyFixedWindowSelection
-import SATEnergyFixedWindowOffers
+module
+
+public import SATEnergyFixedWindowRounded
+public import SATEnergyWordPortDisintegrate
+public import SATEnergyNestedActualWordReads
+public import SATEnergyActualCappedRepair
+public import SATEnergyFixedWindowSelection
+public import SATEnergyFixedWindowOffers
+@[expose] public section
 
 /-! Pass from the finite alphabet to the literal signed reports. A report
 outside the retained bank loses its bare tree but retains both warning

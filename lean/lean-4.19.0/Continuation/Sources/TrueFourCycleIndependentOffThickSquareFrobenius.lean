@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffThickActualMatrixEnvelope
+module
+
+public import TrueFourCycleIndependentOffThickActualMatrixEnvelope
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Matrix JSP960.TrueFourCycle

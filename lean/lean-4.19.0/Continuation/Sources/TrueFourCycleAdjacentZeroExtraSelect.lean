@@ -1,6 +1,9 @@
+module
+
 -- Uncompiled native zero-extra selector on any nonempty active rim set.
-import TrueFourCycleHigherOffNativePlanTotal
-import TrueFourCycleAdjacentZeroExtraRoot
+public import TrueFourCycleHigherOffNativePlanTotal
+public import TrueFourCycleAdjacentZeroExtraRoot
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

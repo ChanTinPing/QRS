@@ -1,4 +1,7 @@
-import RegularPatterns
+module
+
+public import RegularPatterns
+@[expose] public section
 
 /-! From the combinatorics of compatible unions to mixed Poisson moments.
 The disjoint term needs its leading count. Every non-leading class uses

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialPrivateCodeTransport
+module
+
+public import TrueFourCycleNativeInitialPrivateCodeTransport
+@[expose] public section
 
 /-! The real private-pivot branch lies in the charged event
 of its FIXED decoded code, not merely in an event with some

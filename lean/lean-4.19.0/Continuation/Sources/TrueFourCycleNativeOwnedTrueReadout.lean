@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOwnedPartitionIntegral
-import TrueFourCycleNativeHighSeedSixBridge
-import TrueFourCycleNativeConnectedPhysicalBraces
+module
+
+public import TrueFourCycleNativeOwnedPartitionIntegral
+public import TrueFourCycleNativeHighSeedSixBridge
+public import TrueFourCycleNativeConnectedPhysicalBraces
+@[expose] public section
 
 /-! The same raw tape measures the original physical-root brace
 and the literal capped six rows. Exact comparison is on the common

@@ -1,5 +1,8 @@
-import Response.SATGraph.Census
-import Response.SATGraph.Smoothed
+module
+
+public import Response.SATGraph.Census
+public import Response.SATGraph.Smoothed
+@[expose] public section
 
 /-!
 # A common physical implementation for every request histogram

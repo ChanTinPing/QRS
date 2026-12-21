@@ -1,5 +1,8 @@
-import Response.ERLower.OfferCap
-import Response.SATGraph.OpenReport
+module
+
+public import Response.ERLower.OfferCap
+public import Response.SATGraph.OpenReport
+@[expose] public section
 
 /-! At a fixed actual old visible graph (so the hole numbering is
 common), the physical attachment and Tables.kernel have the same

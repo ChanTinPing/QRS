@@ -1,5 +1,8 @@
-import ERPoolMean
-import ERPoolLegal
+module
+
+public import ERPoolMean
+public import ERPoolLegal
+@[expose] public section
 
 /-! No spatial convergence hypothesis remains after the matching
 estimate and iid concentration. The final finite test is an incidence

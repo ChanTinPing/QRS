@@ -1,6 +1,9 @@
-import RegularShortPins
-import RegularSupport
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import RegularShortPins
+public import RegularSupport
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 
 /-! Counting short socket prescriptions that avoid a set of vertices. -/
 

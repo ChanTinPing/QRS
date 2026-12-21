@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSectorIndices
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSectorIndices
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

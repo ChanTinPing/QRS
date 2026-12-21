@@ -1,4 +1,7 @@
-import TerminalDegreePrivateKernelTransfer
+module
+
+public import TerminalDegreePrivateKernelTransfer
+@[expose] public section
 
 /-! Exact step likelihood on a physically realized transcript. The
 latent common clock vector is never resampled: fixing a history exposes

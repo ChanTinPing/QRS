@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCommonTotalNorm
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedSelectedPhysicalWord
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCommonTotalNorm
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedSelectedPhysicalWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix MeasureTheory

@@ -1,4 +1,7 @@
-import ERReportStageRoot
+module
+
+public import ERReportStageRoot
+@[expose] public section
 
 /-! A public macro degree can be fixed without changing the independent
 ordered-request generator. The new SingleStage's original law is exactly

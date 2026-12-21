@@ -1,4 +1,7 @@
-import Response.Regular.TwinForest
+module
+
+public import Response.Regular.TwinForest
+@[expose] public section
 
 open Finset Response.ER Response.ER.Warning
 open scoped Classical

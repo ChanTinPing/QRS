@@ -1,4 +1,7 @@
-import SATDotMomentPanels
+module
+
+public import SATDotMomentPanels
+@[expose] public section
 
 /-! Endpoint rounding for the two factors of the actual QRS kernel.
 A pair of checked rational square brackets controls the whole tangent. -/

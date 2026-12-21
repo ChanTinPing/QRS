@@ -1,6 +1,9 @@
-import CriticalQueryArchiveWidth
-import CriticalQueryActualHostBins
-import CriticalQueryBoundedCohortWindows
+module
+
+public import CriticalQueryArchiveWidth
+public import CriticalQueryActualHostBins
+public import CriticalQueryBoundedCohortWindows
+@[expose] public section
 
 /-!
 # Signed raw codegree bin accuracy from the actual archived FIFO tape

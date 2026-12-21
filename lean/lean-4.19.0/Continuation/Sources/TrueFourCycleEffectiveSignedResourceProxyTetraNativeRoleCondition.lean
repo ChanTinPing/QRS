@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeRolePermute
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeMomentEvents
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeRolePermute
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeMomentEvents
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity

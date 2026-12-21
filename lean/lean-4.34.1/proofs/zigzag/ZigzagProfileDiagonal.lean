@@ -1,6 +1,9 @@
-import ZigzagProfileTrials
-import ZigzagLowMomentCutoff
-import ZigzagLowSingleApprox
+module
+
+public import ZigzagProfileTrials
+public import ZigzagLowMomentCutoff
+public import ZigzagLowSingleApprox
+@[expose] public section
 
 /-! The diagonal of the two-residue bound suffices to cut off
 exceptionally heavy terms. No second change of measure is needed. -/

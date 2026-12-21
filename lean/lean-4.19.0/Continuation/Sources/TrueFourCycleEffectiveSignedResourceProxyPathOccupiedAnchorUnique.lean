@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOrientedIncidenceBranches
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOrientedIncidenceBranches
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

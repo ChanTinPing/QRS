@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsGridScanner
-import TerminalDegreeVisitMass
+module
+
+public import CriticalQueryTrueResidualSimplePathsGridScanner
+public import TerminalDegreeVisitMass
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set TerminalInvariants RemovalProcess BookJointSurvival
 open BookPrivateCavity BookSingleSurvival Catalog Visits PriorCompetition ScaffoldClosure SeedAndAncestors

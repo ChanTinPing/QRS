@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticObservedCodegreeFromMaximum
-import BookPrivateCavityBFLActualDegree
+
+public import BookPrivateCavitySameMStaticObservedCodegreeFromMaximum
+public import BookPrivateCavityBFLActualDegree
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.RemovalProcess
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.CodegreeMomentAssembly

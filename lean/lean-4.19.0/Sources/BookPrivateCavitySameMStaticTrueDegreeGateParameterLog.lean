@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorLog
-import BookPrivateCavitySameMStaticTrueDegreeGateRegODE
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorLog
+public import BookPrivateCavitySameMStaticTrueDegreeGateRegODE
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset

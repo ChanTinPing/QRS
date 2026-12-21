@@ -1,4 +1,7 @@
-import Response.Regular.DotOutsideSchedule
+module
+
+public import Response.Regular.DotOutsideSchedule
+@[expose] public section
 
 /-! Exactly one lower endpoint of the physical interpolation: the
 all-real-edge colourability mass for a full pairing times the retained

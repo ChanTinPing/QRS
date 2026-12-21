@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalScheduleMGF
+module
+
+public import CriticalQueryCanonicalScheduleMGF
+@[expose] public section
 
 /-! A bounded finite-law MGF for use under a truncated count lift.
 The cap is needed only on positive-mass readouts. -/

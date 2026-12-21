@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceSemigroup
-import TrueFourCycleEffectiveSignedTwoArmDifference
+module
+
+public import TrueFourCycleEffectiveSignedResourceSemigroup
+public import TrueFourCycleEffectiveSignedTwoArmDifference
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix Filter Set NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival

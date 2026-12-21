@@ -1,4 +1,7 @@
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Literal two-cohort FIFO geometry of active surplus bins

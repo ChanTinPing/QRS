@@ -1,5 +1,8 @@
-import Response.SAT.Cohere
-import Response.SAT.Poisson
+module
+
+public import Response.SAT.Cohere
+public import Response.SAT.Poisson
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

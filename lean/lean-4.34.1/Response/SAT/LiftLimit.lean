@@ -1,4 +1,7 @@
-import Response.Observation.Delta
+module
+
+public import Response.Observation.Delta
+@[expose] public section
 open Filter MeasureTheory
 open scoped Topology
 noncomputable section

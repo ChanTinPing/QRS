@@ -1,4 +1,7 @@
-import TrueFourCycleBirthColour
+module
+
+public import TrueFourCycleBirthColour
+@[expose] public section
 
 /-! The abstract first-extra colour classification holds on the actual
 zero-extra chronological birth log of a planted, disabled triangle.

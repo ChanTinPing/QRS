@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualLinkWindow
-import TrueFourCycleEffectivePhysicalAnchorNativePower
-import BookPrivateCavityIntegerCut
+module
+
+public import TrueFourCycleLongInjectiveActualLinkWindow
+public import TrueFourCycleEffectivePhysicalAnchorNativePower
+public import BookPrivateCavityIntegerCut
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

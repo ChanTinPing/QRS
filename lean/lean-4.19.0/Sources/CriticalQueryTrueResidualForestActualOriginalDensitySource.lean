@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalDensityEnergy
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensityEnergy
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

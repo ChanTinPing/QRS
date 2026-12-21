@@ -1,4 +1,7 @@
-import Response.ER.Iid
+module
+
+public import Response.ER.Iid
+@[expose] public section
 open Finset Response.ER
 noncomputable section
 namespace Response.Observation

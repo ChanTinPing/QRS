@@ -1,6 +1,9 @@
-import Mathlib.Probability.Independence.ZeroOne
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import Mathlib.Probability.Independence.ZeroOne
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.MeasureTheory.Measure.Real
+@[expose] public section
 
 /-!
 # A zero-one law for an event invariant under changing one coordinate

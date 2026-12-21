@@ -1,4 +1,7 @@
-import CriticalQueryActualCanonicalRareTail
+module
+
+public import CriticalQueryActualCanonicalRareTail
+@[expose] public section
 
 /-! The historical-repeat square alone never needs an active-width
 bound. This is useful while bootstrapping that very width estimate. -/

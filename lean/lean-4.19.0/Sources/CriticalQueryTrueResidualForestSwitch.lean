@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestAffinity
+module
+
+public import CriticalQueryTrueResidualForestAffinity
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirCropNumerics
+module
+
+public import BookPrivateCavitySameMReservoirCropNumerics
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical Filter
 open scoped Topology BigOperators

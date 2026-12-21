@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeQueryObservationAtoms
-import CriticalQueryActualLateNativeNominalDensityTV
+module
+
+public import CriticalQueryActualLateNativeQueryObservationAtoms
+public import CriticalQueryActualLateNativeNominalDensityTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open JSP960.TerminalDegreeAdaptive

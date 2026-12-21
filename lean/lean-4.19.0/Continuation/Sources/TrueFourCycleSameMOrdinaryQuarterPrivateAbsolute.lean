@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickPrivateActual
-import TrueFourCyclePrefixSignedGradientWeighted
+module
+
+public import TrueFourCycleSameMOrdinaryThickPrivateActual
+public import TrueFourCyclePrefixSignedGradientWeighted
+@[expose] public section
 
 /-! Source only. The native private quarter comparison uses the restricted Gram from each endpoint. -/
 namespace JSP960.TrueFourCycle

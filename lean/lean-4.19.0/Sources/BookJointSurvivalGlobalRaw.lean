@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalRawCap
+module
+
+public import BookJointSurvivalPhysicalRawCap
+@[expose] public section
 
 /-! The compulsory raw-depth discard may forbid every decreasing
 physical offer walk, not just root-started paths. This pays at most a

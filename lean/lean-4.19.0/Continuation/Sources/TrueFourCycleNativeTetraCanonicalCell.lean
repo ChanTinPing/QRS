@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTetraCanonicalRoles
+module
+
+public import TrueFourCycleNativeTetraCanonicalRoles
+@[expose] public section
 
 /-! Local same-cut transfer for an actual tetra owner. The three
 named marks and the six distinct measured deaths are packed

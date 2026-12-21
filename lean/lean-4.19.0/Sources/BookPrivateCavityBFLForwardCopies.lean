@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLPrefix
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLPrefix
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

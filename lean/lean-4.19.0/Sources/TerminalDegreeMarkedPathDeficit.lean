@@ -1,4 +1,7 @@
-import BookSingleSurvivalShortCodeHit
+module
+
+public import BookSingleSurvivalShortCodeHit
+@[expose] public section
 
 /-!
 # Rooted scale for a single path with one prescribed terminal label

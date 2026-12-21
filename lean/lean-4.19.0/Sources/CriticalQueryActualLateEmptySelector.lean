@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceGraphMarked
-import CriticalQueryReferenceFIFOLateDensity
+module
+
+public import CriticalQueryActualLateReferenceGraphMarked
+public import CriticalQueryReferenceFIFOLateDensity
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeQueryObservationAtoms
+module
+
+public import CriticalQueryActualLateNativeQueryObservationAtoms
+@[expose] public section
 
 /-! The reported vertices are numbered by sample position. Knowing
 the actual host is allowed; revealing the physical-address map is not. -/

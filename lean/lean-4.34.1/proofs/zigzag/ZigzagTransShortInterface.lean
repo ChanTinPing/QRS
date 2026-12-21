@@ -1,6 +1,9 @@
-import ZigzagTransInner
-import ZigzagPosMomLedger
-import ZigzagMenuQualified
+module
+
+public import ZigzagTransInner
+public import ZigzagPosMomLedger
+public import ZigzagMenuQualified
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

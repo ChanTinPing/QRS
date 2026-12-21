@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyL1History
-import TrueFourCycleEffectiveSignedResourceProxyMixedTime
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyL1History
+public import TrueFourCycleEffectiveSignedResourceProxyMixedTime
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

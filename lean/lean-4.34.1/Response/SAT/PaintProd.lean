@@ -1,4 +1,7 @@
-import Response.SAT.Paint
+module
+
+public import Response.SAT.Paint
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Green

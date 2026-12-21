@@ -1,6 +1,9 @@
-import ERReportBufferPalm
-import ERReportPublicPrice
-import ERReportGuard
+module
+
+public import ERReportBufferPalm
+public import ERReportPublicPrice
+public import ERReportGuard
+@[expose] public section
 
 /-! The last frequency substitution is directly on the original guarded
 stage, including a correlated comparison price from its same pinned

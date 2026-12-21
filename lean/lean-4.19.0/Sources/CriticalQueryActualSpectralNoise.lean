@@ -1,4 +1,7 @@
-import CriticalQueryActualSignedCursorCaps
+module
+
+public import CriticalQueryActualSignedCursorCaps
+@[expose] public section
 
 /-! One common good event supplies the full-history old-column score and
 all bounded-generation score windows for the actual FIFO. Its probability

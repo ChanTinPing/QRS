@@ -1,4 +1,7 @@
-import Response.SATModel.RootPrice
+module
+
+public import Response.SATModel.RootPrice
+@[expose] public section
 
 /-!
 # A two-sided transfer of the computed prices

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeDisjointAttachmentReads
-import TrueFourCycleNativeUniqueCoreGateStep
-import BookJointSurvivalPrune
+module
+
+public import TrueFourCycleNativeDisjointAttachmentReads
+public import TrueFourCycleNativeUniqueCoreGateStep
+public import BookJointSurvivalPrune
+@[expose] public section
 
 /-! Scrub a genuinely successful core caller by deleting the named
 gates. The resulting gate-free **action** word is a sublist of

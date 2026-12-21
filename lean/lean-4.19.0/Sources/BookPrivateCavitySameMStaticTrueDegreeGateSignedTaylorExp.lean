@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

@@ -1,4 +1,7 @@
-import Response.Regular.PivotShift
+module
+
+public import Response.Regular.PivotShift
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

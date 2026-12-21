@@ -1,5 +1,8 @@
-import SATEnergyCountedPoisson
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import SATEnergyCountedPoisson
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+@[expose] public section
 
 /-!
 # Counted child lists form a standard Borel space

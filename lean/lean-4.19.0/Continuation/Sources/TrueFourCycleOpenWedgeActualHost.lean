@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeTransport
-import TrueFourCycleOpenWedgeOnlyFaces
-import TrueFourCycleOpenWedgeExteriorMarkerCover
-import TrueFourCycleNativeLateLongExteriorCanonicalHost
+public import TrueFourCycleOpenWedgeTransport
+public import TrueFourCycleOpenWedgeOnlyFaces
+public import TrueFourCycleOpenWedgeExteriorMarkerCover
+public import TrueFourCycleNativeLateLongExteriorCanonicalHost
+@[expose] public section
 
 /-! The chart geometry uses one dummy closing position, but its offer
 pool and every paid real cavity row belong to the original graph. -/

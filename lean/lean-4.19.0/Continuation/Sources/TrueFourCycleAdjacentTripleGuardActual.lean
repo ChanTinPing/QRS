@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentTripleGuardGeometry
-import TrueFourCycleSharedPaddedCorridor
-import TrueFourCycleNativeTerminalGuards
+public import TrueFourCycleAdjacentTripleGuardGeometry
+public import TrueFourCycleSharedPaddedCorridor
+public import TrueFourCycleNativeTerminalGuards
+@[expose] public section
 
 /-! A uniform triple-codegree guard on the same genuine accepted
 trace: all triples are covered by an unconditional guarded spread

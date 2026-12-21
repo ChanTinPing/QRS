@@ -1,5 +1,8 @@
-import SATTaggedCompact
-import SATTaggedOuter
+module
+
+public import SATTaggedCompact
+public import SATTaggedOuter
+@[expose] public section
 
 /-! Validation target for the continuous envelope. The small interval
 uses the explicit root tangent. On the remainder no smooth choice of

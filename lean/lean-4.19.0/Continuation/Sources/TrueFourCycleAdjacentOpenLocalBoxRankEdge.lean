@@ -1,6 +1,9 @@
+module
+
 -- Source only. Ordered endpoint transport of the raw physical edge L1.
-import TrueFourCycleAdjacentOpenLocalBoxGram
-import TrueFourCycleRawProxyNativeComparison
+public import TrueFourCycleAdjacentOpenLocalBoxGram
+public import TrueFourCycleRawProxyNativeComparison
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

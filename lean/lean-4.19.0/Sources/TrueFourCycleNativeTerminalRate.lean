@@ -1,11 +1,14 @@
-import TrueFourCycleNativeTerminalHighTransport
-import TrueFourCycleNativeTerminalBanned
-import TrueFourCycleNativeTerminalPairIntegral
-import TrueFourCycleNativeTerminalRawFailure
-import TrueFourCycleSharedPaddedCorridor
-import TrueFourCycleSharpPaddedRate
-import TrueFourCycleDepthStrength
-import BookJointSurvivalIntegerWidth
+module
+
+public import TrueFourCycleNativeTerminalHighTransport
+public import TrueFourCycleNativeTerminalBanned
+public import TrueFourCycleNativeTerminalPairIntegral
+public import TrueFourCycleNativeTerminalRawFailure
+public import TrueFourCycleSharedPaddedCorridor
+public import TrueFourCycleSharpPaddedRate
+public import TrueFourCycleDepthStrength
+public import BookJointSurvivalIntegerWidth
+@[expose] public section
 
 /-! Numerical choices for the same accepted integer cut. The terminal
 two-branch word uses a smaller polynomial depth than the many-root

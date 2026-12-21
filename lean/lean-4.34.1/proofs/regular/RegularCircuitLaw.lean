@@ -1,8 +1,11 @@
-import RegularPack
-import RegularDisjointCount
-import RegularShortCount
-import RegularShortCircuit
-import RegularBasePairing
+module
+
+public import RegularPack
+public import RegularDisjointCount
+public import RegularShortCount
+public import RegularShortCircuit
+public import RegularBasePairing
+@[expose] public section
 
 /-! A one-circuit counting formula implies all joint binomial moments
 for the uniform pairing. This includes the actual loop and parallel pair

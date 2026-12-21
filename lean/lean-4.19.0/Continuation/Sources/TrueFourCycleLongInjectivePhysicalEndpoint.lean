@@ -1,7 +1,10 @@
-import TrueFourCycleLongInjectiveEndpointProjection
-import TrueFourCycleLongInjectiveSpokeCoords
-import Mathlib.Data.List.Chain
-import Mathlib.Data.List.OfFn
+module
+
+public import TrueFourCycleLongInjectiveEndpointProjection
+public import TrueFourCycleLongInjectiveSpokeCoords
+public import Mathlib.Data.List.Chain
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOwnedCoreRoster
+module
+
+public import TrueFourCycleNativeOwnedCoreRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

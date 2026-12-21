@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickPrivateActual
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+module
+
+public import TrueFourCycleSameMOrdinaryThickPrivateActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+@[expose] public section
 
 /-! Source-only. Absorb only explicit tiny positive powers from the
 strict cavity/stripe providers. The quarter-cut private correction

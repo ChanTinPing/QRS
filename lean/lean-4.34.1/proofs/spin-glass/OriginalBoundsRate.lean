@@ -1,5 +1,8 @@
-import FVConditional
-import FVRateIndependent
+module
+
+public import FVConditional
+public import FVRateIndependent
+@[expose] public section
 
 /-!
 # Original crossing and joint bounds

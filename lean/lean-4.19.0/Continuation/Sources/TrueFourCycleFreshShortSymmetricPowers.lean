@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortColumn
+module
+
+public import TrueFourCycleFreshShortColumn
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators Matrix

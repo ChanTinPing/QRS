@@ -1,4 +1,7 @@
-import Response.Cube.RankReveal
+module
+
+public import Response.Cube.RankReveal
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

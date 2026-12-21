@@ -1,5 +1,8 @@
-import SATMidProjection
-import SATMidWeights
+module
+
+public import SATMidProjection
+public import SATMidWeights
+@[expose] public section
 
 /-! The real conjugations are dominated by the actual rounded count
 energy. This comparison does not impose any variance cap. -/

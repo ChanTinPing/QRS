@@ -1,4 +1,7 @@
-import Response.Regular.ExpansionBound
+module
+
+public import Response.Regular.ExpansionBound
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

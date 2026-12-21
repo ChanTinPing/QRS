@@ -1,5 +1,8 @@
-import Response.Cube.Inverse
-import Response.Cube.Machine
+module
+
+public import Response.Cube.Inverse
+public import Response.Cube.Machine
+@[expose] public section
 
 noncomputable section
 open Finset Filter

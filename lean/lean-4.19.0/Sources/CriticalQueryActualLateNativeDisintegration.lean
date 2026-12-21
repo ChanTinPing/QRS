@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceTailFibre
-import CriticalQueryActualLateNativeStopDecomposition
+module
+
+public import CriticalQueryActualLateNativeReferenceTailFibre
+public import CriticalQueryActualLateNativeStopDecomposition
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

@@ -1,5 +1,8 @@
-import SharpHotOdd
-import HighTemperature
+module
+
+public import SharpHotOdd
+public import HighTemperature
+@[expose] public section
 
 /-! # High-temperature bounds with the sharp recursion constant -/
 

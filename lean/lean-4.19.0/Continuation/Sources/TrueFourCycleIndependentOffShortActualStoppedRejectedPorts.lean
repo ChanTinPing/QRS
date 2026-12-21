@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualRejectedPortForkDebt
-import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
+module
+
+public import TrueFourCycleIndependentOffShortActualRejectedPortForkDebt
+public import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.TerminalDegreeAdaptive

@@ -1,5 +1,8 @@
-import SATEnergyActualSoftReflectionLaw
-import SATEnergyActualAskUnion
+module
+
+public import SATEnergyActualSoftReflectionLaw
+public import SATEnergyActualAskUnion
+@[expose] public section
 
 /-!
 # The true product labels are invariant under reversing root proposals

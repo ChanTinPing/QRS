@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedPay
+module
+
+public import BookJointSurvivalCappedPay
+@[expose] public section
 
 /-! The cap uses a purely paired weighted simplex. The unexecuted new
 vertex is in the prefix support only, not a falsely paid private query. -/

@@ -1,4 +1,7 @@
-import ZigzagPosMomExchange
+module
+
+public import ZigzagPosMomExchange
+@[expose] public section
 
 /-! The count threshold and the colouring test share the same fresh
 graph. No independence between these events is needed. -/

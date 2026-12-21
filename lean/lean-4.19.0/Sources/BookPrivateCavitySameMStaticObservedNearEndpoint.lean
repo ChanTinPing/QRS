@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedNearRate
+
+public import BookPrivateCavitySameMStaticObservedNearRate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

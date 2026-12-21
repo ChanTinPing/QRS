@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWChartProfile
-import CriticalQueryActualLateNativeCyclicPGWRootOrder
-import CriticalQueryActualLateNativeCyclicPGWChartChildren
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWChartProfile
+public import CriticalQueryActualLateNativeCyclicPGWRootOrder
+public import CriticalQueryActualLateNativeCyclicPGWChartChildren
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph

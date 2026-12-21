@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedCoreBits
+module
+
+public import TrueFourCycleNativeRoutedCoreBits
+@[expose] public section
 
 /-! Even if the preplanted core already has a physical extra,
 a positive abstract pivot path has one named prefix and at most

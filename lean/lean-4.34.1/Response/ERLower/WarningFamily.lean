@@ -1,4 +1,7 @@
-import Response.ERLower.WarningPairs
+module
+
+public import Response.ERLower.WarningPairs
+@[expose] public section
 
 /-! The pair count only needs plentiful true extensions, not their
 particular choice of centring. In particular the forward family can be

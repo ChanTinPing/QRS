@@ -1,4 +1,7 @@
-import Response.SATGraph.ReportSpace
+module
+
+public import Response.SATGraph.ReportSpace
+@[expose] public section
 
 /-! Integrals on paired report laws agree exactly with the old finite
 observation functionals, including arbitrary schedules of both sides. -/

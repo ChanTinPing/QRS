@@ -1,4 +1,7 @@
-import TrueFourCycleActualStampBridge
+module
+
+public import TrueFourCycleActualStampBridge
+@[expose] public section
 
 /-! A genuine positive-extra marked tape directly meets the fixed
 stopped-prefix decoder's witness format. The cutoff is the structural

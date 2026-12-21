@@ -1,4 +1,7 @@
-import Response.Regular.Changes
+module
+
+public import Response.Regular.Changes
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

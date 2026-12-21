@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestEmbedding
-import CriticalQueryCodegreeCentering
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryTrueResidualForestEmbedding
+public import CriticalQueryCodegreeCentering
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

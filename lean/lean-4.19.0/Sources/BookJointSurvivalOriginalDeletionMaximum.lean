@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalConditionalSigned
+module
+
+public import BookJointSurvivalPhysicalConditionalSigned
+@[expose] public section
 
 /-! Phrase the normalized conclusion directly for uniformly choosing a
 currently live triangle and deleting its three edges. The rank

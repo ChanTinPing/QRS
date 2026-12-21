@@ -1,7 +1,10 @@
-import RegularPlantedTotal
-import RegularNearWindow
-import Response.Regular.ProfileExpansion
-import Response.Regular.TwinErrors
+module
+
+public import RegularPlantedTotal
+public import RegularNearWindow
+public import Response.Regular.ProfileExpansion
+public import Response.Regular.TwinErrors
+@[expose] public section
 
 /-! The empirical tape law needs no parity restriction. In particular,
 a matched pair of distinct reversed labels can have odd multiplicity. -/

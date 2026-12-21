@@ -1,6 +1,9 @@
-import Response.SAT.Chord
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.SAT.Chord
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 open Real Set
 noncomputable section
 namespace Response.SAT.Reflection

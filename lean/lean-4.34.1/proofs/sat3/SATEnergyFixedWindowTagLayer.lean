@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowLayers
-import SATEnergyFixedWindowGrow
+module
+
+public import SATEnergyFixedWindowLayers
+public import SATEnergyFixedWindowGrow
+@[expose] public section
 
 /-! At fixed arm sizes the public signs are deterministic. The incoming
 bare clause words nevertheless remain independent *as whole labels*. -/

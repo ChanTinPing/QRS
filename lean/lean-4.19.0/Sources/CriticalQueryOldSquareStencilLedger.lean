@@ -1,5 +1,8 @@
-import CriticalQueryTwoIsolatedRoleProduct
-import CriticalQueryOrderedCountDisintegration
+module
+
+public import CriticalQueryTwoIsolatedRoleProduct
+public import CriticalQueryOrderedCountDisintegration
+@[expose] public section
 
 /-! The double-triple ledgers sum to an actual squared old-exposure
 bound. Terms are counted once as ordered pairs of triple witnesses;

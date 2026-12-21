@@ -1,4 +1,7 @@
-import CriticalQueryShortPieceReferenceLaw
+module
+
+public import CriticalQueryShortPieceReferenceLaw
+@[expose] public section
 
 /-! Splitting at the last vertex of a topological short-piece order
 is exact also for tests, not just for the normalizing partition sum. -/

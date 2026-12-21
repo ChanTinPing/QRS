@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyThinSameMMeanFinish
-import TerminalEdgeMassNativeSuffixCanonicalNoise
+module
+
+public import TerminalDegreeLateEnergyThinSameMMeanFinish
+public import TerminalEdgeMassNativeSuffixCanonicalNoise
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

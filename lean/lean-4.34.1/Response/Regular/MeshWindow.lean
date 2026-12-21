@@ -1,4 +1,7 @@
-import Response.Regular.MeshMotion
+module
+
+public import Response.Regular.MeshMotion
+@[expose] public section
 
 open Real Finset Filter Topology Response.Regular.Pivot Response.ER.Profile
 open scoped Classical

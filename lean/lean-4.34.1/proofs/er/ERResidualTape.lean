@@ -1,4 +1,7 @@
-import ERResidualOutput
+module
+
+public import ERResidualOutput
+@[expose] public section
 
 /-! Forget private tape coordinates after retaining every physical
 letter. A joint-law comparison on the original tape may thus be

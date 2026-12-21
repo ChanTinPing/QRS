@@ -1,4 +1,7 @@
-import TrueFourCycleNativeIncomingRepick
+module
+
+public import TrueFourCycleNativeIncomingRepick
+@[expose] public section
 
 /-! Choose one real job per ordinal cell, giving priority to the
 earliest job that contains it. Each route contributes at most two

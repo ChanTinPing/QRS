@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatSchedule
-import BookPrivateCavitySameMStaticTrueDegreeGateHostReindexedPlan
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatSchedule
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostReindexedPlan
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

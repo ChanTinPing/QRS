@@ -1,4 +1,7 @@
-import TerminalDegreeTrialRoster
+module
+
+public import TerminalDegreeTrialRoster
+@[expose] public section
 
 /-!
 # Exact true-to-private conditional kernel for a fresh degree trial

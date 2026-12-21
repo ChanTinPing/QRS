@@ -1,5 +1,8 @@
-import Response.SATGraph.Bulk
-import Response.SATGraph.SocketCode
+module
+
+public import Response.SATGraph.Bulk
+public import Response.SATGraph.SocketCode
+@[expose] public section
 
 /-!
 # Macroscopic reserve, microscopic response

@@ -1,5 +1,8 @@
-import SATNullHarmonicTail
-import SATSelectedNullMoments
+module
+
+public import SATNullHarmonicTail
+public import SATSelectedNullMoments
+@[expose] public section
 
 /-! The selected low-end channel satisfies the harmonic tail at every count above 1200. -/
 

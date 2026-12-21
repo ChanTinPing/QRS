@@ -1,4 +1,7 @@
-import BookSingleSurvivalTapeSupport
+module
+
+public import BookSingleSurvivalTapeSupport
+@[expose] public section
 
 /-!
 # Chronological defect extraction for an occurrence tape

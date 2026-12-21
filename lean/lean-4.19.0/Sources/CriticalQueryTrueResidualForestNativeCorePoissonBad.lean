@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
-import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
+public import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
+@[expose] public section
 
 /-! Bad packet events under the independent clipped Poisson catalogue.
 An overlap or cross-root edge is paid via two distinct active coordinates,

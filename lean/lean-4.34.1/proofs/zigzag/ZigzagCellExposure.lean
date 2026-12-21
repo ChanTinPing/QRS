@@ -1,5 +1,8 @@
-import ZigzagSparseCells
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import ZigzagSparseCells
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! Counting disjoint recorded cells in the actual permutation model. -/
 open Finset Real

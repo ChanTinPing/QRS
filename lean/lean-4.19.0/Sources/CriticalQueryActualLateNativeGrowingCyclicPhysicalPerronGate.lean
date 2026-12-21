@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicTerminalA3
-import CriticalQueryActualLateNativeCyclicVetoNumbers0795
-import CriticalQueryActualLateNativeGrowingStoppedModeGate
+module
+
+public import CriticalQueryActualLateNativeCyclicTerminalA3
+public import CriticalQueryActualLateNativeCyclicVetoNumbers0795
+public import CriticalQueryActualLateNativeGrowingStoppedModeGate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Real FIFO Predictable Poissonization JSP960.BookJointSurvival.Timeline

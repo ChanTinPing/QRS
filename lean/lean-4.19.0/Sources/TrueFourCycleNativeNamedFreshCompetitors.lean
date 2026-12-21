@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGenericFreshBank
-import BookSingleSurvivalCandidateIntegral
+module
+
+public import TrueFourCycleNativeGenericFreshBank
+public import BookSingleSurvivalCandidateIntegral
+@[expose] public section
 
 /-! A common unread bank can carry arbitrary (including named
 core) pinned marks and literal rawFailed competitor cones.

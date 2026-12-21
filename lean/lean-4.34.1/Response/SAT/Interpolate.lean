@@ -1,5 +1,8 @@
-import Response.SAT.Hankel
-import Response.SAT.Modes
+module
+
+public import Response.SAT.Hankel
+public import Response.SAT.Modes
+@[expose] public section
 open Real Set
 noncomputable section
 namespace Response.SAT.Reflection

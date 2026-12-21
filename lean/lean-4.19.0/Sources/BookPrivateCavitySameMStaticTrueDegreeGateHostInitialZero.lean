@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCompleteInitialPay
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixScoreBridge
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCompleteInitialPay
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixScoreBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.TerminalDegreeAdaptive

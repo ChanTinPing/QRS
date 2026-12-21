@@ -1,6 +1,9 @@
-import CriticalQueryTrueMarkBuckets
-import CriticalQueryActualTwoMarked
-import CriticalQueryActualTotalSquare
+module
+
+public import CriticalQueryTrueMarkBuckets
+public import CriticalQueryActualTwoMarked
+public import CriticalQueryActualTotalSquare
+@[expose] public section
 
 /-!
 # Genuine clipped-product step: source rates, signed and rare budgets

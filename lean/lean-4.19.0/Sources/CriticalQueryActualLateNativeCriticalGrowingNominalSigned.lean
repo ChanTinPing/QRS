@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalGrowingRosterSigned
-import CriticalQueryActualLateNativeCriticalNominalSignedComplete
+module
+
+public import CriticalQueryActualLateNativeCriticalGrowingRosterSigned
+public import CriticalQueryActualLateNativeCriticalNominalSignedComplete
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable Poissonization FIFO Reference

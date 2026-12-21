@@ -1,6 +1,9 @@
-import ERResidualWordPins
-import ERResidualReindex
-import ERReportActualD2
+module
+
+public import ERResidualWordPins
+public import ERResidualReindex
+public import ERReportActualD2
+@[expose] public section
 
 /-! Use one conditional read for a given old pairing and a complete fresh word. -/
 noncomputable section

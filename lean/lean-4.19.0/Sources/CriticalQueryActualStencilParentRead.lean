@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilLiteralRegister
+module
+
+public import CriticalQueryActualStencilLiteralRegister
+@[expose] public section
 
 /-! A connector's next literal birth ordinal is owned by the actual
 processed parent. The fixed count script determines that ownership

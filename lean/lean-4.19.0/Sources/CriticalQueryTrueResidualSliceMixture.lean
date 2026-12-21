@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualWeightedSlice
-import CriticalQueryTrueBatchKernel
+module
+
+public import CriticalQueryTrueResidualWeightedSlice
+public import CriticalQueryTrueBatchKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

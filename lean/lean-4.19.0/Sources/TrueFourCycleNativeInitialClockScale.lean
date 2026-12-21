@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialSeamCertificate
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import TrueFourCycleNativeInitialSeamCertificate
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 
 /-! The actual fixed-chart bound uses 3 colors and 16 times
 the pair weight. Removing the unpaid pivot/seam before sorting

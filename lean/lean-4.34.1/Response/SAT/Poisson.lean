@@ -1,5 +1,8 @@
-import Response.SAT.Op
-import Response.ER.Transform
+module
+
+public import Response.SAT.Op
+public import Response.ER.Transform
+@[expose] public section
 open MeasureTheory Real
 open scoped ENNReal
 noncomputable section

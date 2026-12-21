@@ -1,5 +1,8 @@
-import Response.SATSign.Interval
-import Mathlib.Analysis.Convex.Function
+module
+
+public import Response.SATSign.Interval
+public import Mathlib.Analysis.Convex.Function
+@[expose] public section
 
 /-! Fixed-face interpolation for a semiconvex score. Other coordinates can
 remain arbitrary, as long as both bounds use the same box. -/

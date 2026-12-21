@@ -1,4 +1,7 @@
-import SATMidDust
+module
+
+public import SATMidDust
+@[expose] public section
 
 /-! The selected prior pays the conditional polynomial using nine of its
 first twelve moments. -/

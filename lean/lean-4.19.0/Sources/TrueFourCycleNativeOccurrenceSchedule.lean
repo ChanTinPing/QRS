@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualEffectiveBrace
+module
+
+public import TrueFourCycleNativeActualEffectiveBrace
+@[expose] public section
 
 /-! A fixed equality code on retained occurrences determines all
 backwards copy pointers. The roster does not depend on the clock

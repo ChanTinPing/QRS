@@ -1,5 +1,8 @@
-import CriticalQueryActualTraceRead
-import CriticalQueryTrueTimestamp
+module
+
+public import CriticalQueryActualTraceRead
+public import CriticalQueryTrueTimestamp
+@[expose] public section
 
 /-!
 # An actual finite FIFO scheduler using only its observed answers

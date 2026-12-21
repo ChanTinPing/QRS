@@ -1,4 +1,7 @@
-import BookSingleSurvivalGatedMoment
+module
+
+public import BookSingleSurvivalGatedMoment
+@[expose] public section
 
 /-! # Finite numerical calibration of the assembled first moment -/
 namespace JSP960.BookSingleSurvival.FirstNormalization

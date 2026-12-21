@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalScheduleMGF
-import CriticalQueryActualCohortTape
+module
+
+public import CriticalQueryCanonicalScheduleMGF
+public import CriticalQueryActualCohortTape
+@[expose] public section
 
 /-!
 # Deterministic interval indices for the true chronological score MGF

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveShortOccupiedPathCount
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeWheelInjection
+module
+
+public import TrueFourCycleEffectiveShortOccupiedPathCount
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeWheelInjection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

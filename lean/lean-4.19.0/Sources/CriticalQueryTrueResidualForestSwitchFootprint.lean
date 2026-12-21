@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestGuardedEnergy
-import CriticalQueryTrueResidualRootSizeMoment
+module
+
+public import CriticalQueryTrueResidualForestGuardedEnergy
+public import CriticalQueryTrueResidualRootSizeMoment
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

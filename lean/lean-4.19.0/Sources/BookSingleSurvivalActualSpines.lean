@@ -1,4 +1,7 @@
-import BookSingleSurvivalScaffoldClosure
+module
+
+public import BookSingleSurvivalScaffoldClosure
+@[expose] public section
 
 /-! # Actual selected spines close the finite short-defect support -/
 namespace JSP960.BookSingleSurvival.ActualSpines

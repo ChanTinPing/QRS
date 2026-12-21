@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighCalibrated
+module
+
+public import Response.SATSign.FaceHighCalibrated
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

@@ -1,4 +1,7 @@
-import ZigzagRepairNextPins
+module
+
+public import ZigzagRepairNextPins
+@[expose] public section
 
 /-! Two new holes in an unoccupied column cost three slots when
 incident and four slots otherwise. -/

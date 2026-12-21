@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveSeamWord
-import Mathlib.Data.List.TakeDrop
+module
+
+public import TrueFourCycleLongInjectiveSeamWord
+public import Mathlib.Data.List.TakeDrop
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

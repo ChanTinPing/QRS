@@ -1,4 +1,7 @@
-import BookJointSurvivalRawAsymptotic
+module
+
+public import BookJointSurvivalRawAsymptotic
+@[expose] public section
 
 /-! Uniform numeric closure of the two-book certificate ledger. A single
 envelope works for every positive seed of size at most m, including

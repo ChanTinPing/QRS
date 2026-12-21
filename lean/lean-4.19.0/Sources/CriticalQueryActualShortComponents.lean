@@ -1,6 +1,9 @@
-import CriticalQueryActualKeptDisjoint
-import CriticalQueryReducedPieceNormalization
-import Mathlib.Data.Finset.Sort
+module
+
+public import CriticalQueryActualKeptDisjoint
+public import CriticalQueryReducedPieceNormalization
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 
 /-! A short parent is the only edge within a normalized component. A
 mixed connector contributes a new unbiased start rather than joining

@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourER
+module
+
+public import Response.ERLower.QRSColourER
+@[expose] public section
 
 /-! At a finite report extremum the actual cavity pushforward, not its
 unweighted version, has the same law on the reported fibres. A finite

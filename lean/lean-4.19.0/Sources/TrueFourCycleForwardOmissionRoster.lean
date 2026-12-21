@@ -1,5 +1,8 @@
-import TrueFourCycleForwardCleanUnionMass
-import TrueFourCycleForwardPartialPayment
+module
+
+public import TrueFourCycleForwardCleanUnionMass
+public import TrueFourCycleForwardPartialPayment
+@[expose] public section
 
 /-! Budget all choices of a bounded omitted set without opening any
 extra ancestor clocks. The omission alphabet is polynomial in word

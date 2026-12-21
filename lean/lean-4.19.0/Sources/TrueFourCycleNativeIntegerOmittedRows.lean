@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualPairedSideShape
-import BookPrivateCavityIntegerBanned
+module
+
+public import TrueFourCycleNativeActualPairedSideShape
+public import BookPrivateCavityIntegerBanned
+@[expose] public section
 
 /-! Uniform omitted-parent row bounds on the same integer cut
 and same globally trimmed offer catalogue as the other cavity

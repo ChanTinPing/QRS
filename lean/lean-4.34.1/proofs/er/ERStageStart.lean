@@ -1,5 +1,8 @@
-import ERStageCost
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import ERStageCost
+public import Mathlib.NumberTheory.Harmonic.Bounds
+@[expose] public section
 
 /-! Initial reference cost and a harmonic bound for all the stage
 boundary terms, including a fixed reserve of hidden pairs. -/

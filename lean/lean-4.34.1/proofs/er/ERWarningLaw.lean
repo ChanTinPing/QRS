@@ -1,5 +1,8 @@
-import ERPathExterior
-import Response.ERLower.StarBayes
+module
+
+public import ERPathExterior
+public import Response.ERLower.StarBayes
+@[expose] public section
 
 /-! Condition the actual product law of incoming letters on a
 nonempty missing set. No history is used in this conditioning. -/

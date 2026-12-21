@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCoveredFullLink
-import TrueFourCycleNativeRoutedNamedRows
+module
+
+public import TrueFourCycleNativeCoveredFullLink
+public import TrueFourCycleNativeRoutedNamedRows
+@[expose] public section
 
 /-! Each used nonpivot named factor has a genuine successful
 paired continuation in one of its two actual hybrid variants.

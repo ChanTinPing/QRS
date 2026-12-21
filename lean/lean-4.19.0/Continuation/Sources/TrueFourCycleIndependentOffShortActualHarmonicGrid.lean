@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortActualConcreteRetainedEndpoint
-import TrueFourCycleIndependentOffInverseGrid
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import TrueFourCycleIndependentOffShortActualConcreteRetainedEndpoint
+public import TrueFourCycleIndependentOffInverseGrid
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

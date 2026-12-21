@@ -1,4 +1,7 @@
-import TrueFourCycleNativePaidAncestorCover
+module
+
+public import TrueFourCycleNativePaidAncestorCover
+@[expose] public section
 
 /-! The actual stopped read at a private cut is enough to mark one
 physical terminal resource. Its eager last gate may not have been

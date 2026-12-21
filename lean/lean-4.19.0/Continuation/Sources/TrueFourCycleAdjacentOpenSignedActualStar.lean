@@ -1,8 +1,11 @@
+module
+
 -- Source only. Literal physical star labels for the fully grouped
 -- signed kernel, and the actual n * degree endpoint census.
-import TrueFourCycleAdjacentOpenSignedStarPullback
-import TrueFourCycleAdjacentOpenLocalBoxSupport
-import TrueFourCycleEffectivePhysicalStarMatrix
+public import TrueFourCycleAdjacentOpenSignedStarPullback
+public import TrueFourCycleAdjacentOpenLocalBoxSupport
+public import TrueFourCycleEffectivePhysicalStarMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

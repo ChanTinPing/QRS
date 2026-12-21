@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeExactPrefixPower
-import CriticalQueryActualLateNativeLogScale
+module
+
+public import CriticalQueryActualLateNativeExactPrefixPower
+public import CriticalQueryActualLateNativeLogScale
+@[expose] public section
 
 /-! Real-window production wrapper: all auxiliary algorithmic scales
 are selected inside the theorem. The sharp degree population energy

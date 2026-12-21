@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialRosterAnneal
+module
+
+public import TrueFourCycleNativeInitialRosterAnneal
+@[expose] public section
 
 /-! Canonical all-fresh terminal words. Before any physical
 search, the sole private attachment is named and its one

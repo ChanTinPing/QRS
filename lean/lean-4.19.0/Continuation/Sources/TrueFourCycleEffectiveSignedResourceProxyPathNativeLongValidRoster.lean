@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseClosedRosterCount
-import TrueFourCycleNativeOwnedCoreRoster
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseClosedRosterCount
+public import TrueFourCycleNativeOwnedCoreRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

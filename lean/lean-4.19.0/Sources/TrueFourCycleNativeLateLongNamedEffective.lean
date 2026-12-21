@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedCover
-import TrueFourCycleNativeLateOrdinaryEffectiveLoss
+module
+
+public import TrueFourCycleNativeLateLongNamedCover
+public import TrueFourCycleNativeLateOrdinaryEffectiveLoss
+@[expose] public section
 
 /-! At a named pivot, one bad raw event pays for the gap between
 the true effective stop and the fine low-raw named certificate. -/

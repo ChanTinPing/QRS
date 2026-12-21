@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualMixedWordCut
-import TrueFourCycleNativeFreshRowCalibration
+module
+
+public import TrueFourCycleNativeActualMixedWordCut
+public import TrueFourCycleNativeFreshRowCalibration
+@[expose] public section
 
 /-! Keep the old frontier read and every actual incoming paid
 invocation in the same chosen job. The physical priority used when

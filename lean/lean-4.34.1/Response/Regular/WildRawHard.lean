@@ -1,4 +1,7 @@
-import Response.Regular.CappedSoftRow
+module
+
+public import Response.Regular.CappedSoftRow
+@[expose] public section
 
 open Real
 noncomputable section

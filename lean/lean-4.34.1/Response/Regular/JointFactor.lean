@@ -1,4 +1,7 @@
-import Response.Regular.HardJoint
+module
+
+public import Response.Regular.HardJoint
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

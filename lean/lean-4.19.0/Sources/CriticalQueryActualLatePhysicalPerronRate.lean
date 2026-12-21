@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePhysicalPerronNormalize
+module
+
+public import CriticalQueryActualLatePhysicalPerronNormalize
+@[expose] public section
 
 /-! Mean-one signed eigenmode is controlled by mean-square physical
 degree deviation, not by a supremum estimate on the individual rows. -/

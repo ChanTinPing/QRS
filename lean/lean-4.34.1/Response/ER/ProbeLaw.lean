@@ -1,5 +1,8 @@
-import Response.ER.Law
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Response.ER.Law
+public import Mathlib.Analysis.SpecialFunctions.Exp
+@[expose] public section
 open Real Finset Set
 noncomputable section
 namespace Response.ER.Probe

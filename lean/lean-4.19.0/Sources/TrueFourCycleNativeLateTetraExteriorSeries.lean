@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateExteriorScalarSlack
-import TrueFourCycleNativeLateTetraExteriorPrice
+module
+
+public import TrueFourCycleNativeLateExteriorScalarSlack
+public import TrueFourCycleNativeLateTetraExteriorPrice
+@[expose] public section
 
 /-! Paying both the free final chart vertex and the choice of
 tetrahedron label adds (np²)². The following generic inequality

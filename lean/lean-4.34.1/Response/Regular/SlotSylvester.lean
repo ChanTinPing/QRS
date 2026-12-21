@@ -1,6 +1,9 @@
-import Response.Regular.SlotCentred
-import Response.Regular.SlotFlip
-import Response.Regular.SlotIdentity
+module
+
+public import Response.Regular.SlotCentred
+public import Response.Regular.SlotFlip
+public import Response.Regular.SlotIdentity
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

@@ -1,5 +1,8 @@
-import Response.ER.CavityLaw
-import Response.ER.TiltSum
+module
+
+public import Response.ER.CavityLaw
+public import Response.ER.TiltSum
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Channel

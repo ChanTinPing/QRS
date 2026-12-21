@@ -1,4 +1,7 @@
-import SATEnergyActualDeletedClock
+module
+
+public import SATEnergyActualDeletedClock
+@[expose] public section
 
 /-!
 # The literal one-round false request and its paid marked occurrence

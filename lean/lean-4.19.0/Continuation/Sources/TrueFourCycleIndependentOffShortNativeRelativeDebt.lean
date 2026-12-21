@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffRawAtomCleanPrice
-import TrueFourCycleIndependentOffShortActualSignedJoin
+module
+
+public import TrueFourCycleIndependentOffRawAtomCleanPrice
+public import TrueFourCycleIndependentOffShortActualSignedJoin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

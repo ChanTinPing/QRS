@@ -1,5 +1,8 @@
-import BookSingleSurvivalGlobalRankLaw
-import BookSingleSurvivalGatedMoment
+module
+
+public import BookSingleSurvivalGlobalRankLaw
+public import BookSingleSurvivalGatedMoment
+@[expose] public section
 
 /-! # The paired moment lower certificate holds for a single global rank -/
 namespace JSP960.BookSingleSurvival.GlobalThreshold

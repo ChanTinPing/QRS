@@ -1,4 +1,7 @@
-import Response.Regular.ExteriorBound
+module
+
+public import Response.Regular.ExteriorBound
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

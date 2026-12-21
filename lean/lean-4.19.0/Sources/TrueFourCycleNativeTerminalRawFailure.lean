@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalLowPairMass
-import BookPrivateCavityUnitSupport
-import BookJointSurvivalRawSupportBound
+module
+
+public import TrueFourCycleNativeTerminalLowPairMass
+public import BookPrivateCavityUnitSupport
+public import BookJointSurvivalRawSupportBound
+@[expose] public section
 
 /-! All physical replica selectors share one raw walk cut. A walk on
 the doubled catalogue permits even more choices, so its factorial

@@ -1,6 +1,9 @@
-import Response.Regular.MarkSquare
-import Response.Regular.NoHardPin
-import Response.Regular.PinScaleBound
+module
+
+public import Response.Regular.MarkSquare
+public import Response.Regular.NoHardPin
+public import Response.Regular.PinScaleBound
+@[expose] public section
 
 open Real
 noncomputable section

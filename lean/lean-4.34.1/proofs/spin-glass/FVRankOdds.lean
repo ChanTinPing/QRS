@@ -1,5 +1,8 @@
-import FVTerminalScalar
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import FVTerminalScalar
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! # The single-edge jump for arbitrary odds
 

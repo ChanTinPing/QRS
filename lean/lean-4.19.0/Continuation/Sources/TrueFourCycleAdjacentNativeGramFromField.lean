@@ -1,7 +1,10 @@
+module
+
 -- Source-only: passive Gram and absolute rows on the *same* actual accepted-prefix host.
-import TrueFourCycleAdjacentNativeGram
-import TrueFourCyclePrefixSignedGradientNative
-import TrueFourCyclePrefixCenterScalar
+public import TrueFourCycleAdjacentNativeGram
+public import TrueFourCyclePrefixSignedGradientNative
+public import TrueFourCyclePrefixCenterScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

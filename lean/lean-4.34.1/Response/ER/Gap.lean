@@ -1,5 +1,8 @@
-import Response.ER.Profile
-import Response.ER.Series
+module
+
+public import Response.ER.Profile
+public import Response.ER.Series
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

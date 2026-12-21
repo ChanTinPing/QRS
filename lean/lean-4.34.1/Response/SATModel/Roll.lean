@@ -1,4 +1,7 @@
-import Response.SATModel.Price
+module
+
+public import Response.SATModel.Price
+@[expose] public section
 
 /-! Finite independent unary insertions, with deterministic old graph. -/
 noncomputable section

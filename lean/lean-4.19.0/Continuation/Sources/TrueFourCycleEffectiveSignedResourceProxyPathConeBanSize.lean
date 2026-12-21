@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeConeReadout
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeConeReadout
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

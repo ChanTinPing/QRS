@@ -1,4 +1,7 @@
-import ZigzagHighRelativeSparse
+module
+
+public import ZigzagHighRelativeSparse
+@[expose] public section
 
 /-! The exact lower single exponent for a constant private tag field,
 with the residual centered edge term retained explicitly. -/

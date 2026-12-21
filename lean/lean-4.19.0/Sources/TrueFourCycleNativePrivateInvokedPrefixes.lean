@@ -1,5 +1,8 @@
-import TrueFourCycleNativeAncestorGateRead
-import TrueFourCycleNativeNonfinalPortPayment
+module
+
+public import TrueFourCycleNativeAncestorGateRead
+public import TrueFourCycleNativeNonfinalPortPayment
+@[expose] public section
 
 /-! If a stopped query has read a deeper private word, every
 proper prefix of that word was actually invoked in the same

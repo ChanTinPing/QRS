@@ -1,4 +1,7 @@
-import ZigzagPosMomCountLaw
+module
+
+public import ZigzagPosMomCountLaw
+@[expose] public section
 
 /-! Uniform one-sided comparison of count tails under the normalized
 single and pair-envelope laws, including the unweighted graph. -/

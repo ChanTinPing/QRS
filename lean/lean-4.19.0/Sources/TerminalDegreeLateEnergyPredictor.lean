@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDegreeEnergyCarrier
+module
+
+public import CriticalQueryActualLateNativeDegreeEnergyCarrier
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable
 open scoped Classical

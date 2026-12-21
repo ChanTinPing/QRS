@@ -1,7 +1,10 @@
-import TrueFourCycleSameMOrdinaryJumpNumbers
-import TrueFourCycleSameMOrdinaryRankBridge
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalNoiseRate
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+module
+
+public import TrueFourCycleSameMOrdinaryJumpNumbers
+public import TrueFourCycleSameMOrdinaryRankBridge
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalNoiseRate
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTrueScale
+@[expose] public section
 
 /-! Source-only true pre-state rates. The target strip is from the same
 accepted graph: pre-state live support, degree, and all-pair codegree.

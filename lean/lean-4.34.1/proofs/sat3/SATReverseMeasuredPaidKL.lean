@@ -1,5 +1,8 @@
-import SATReverseContinuousKL
-import SATReverseMeasurableEventKL
+module
+
+public import SATReverseContinuousKL
+public import SATReverseMeasurableEventKL
+@[expose] public section
 
 /-! The analytic selected relative-entropy price is precisely the
 measured KL charged by an actual history step. Fixed positive

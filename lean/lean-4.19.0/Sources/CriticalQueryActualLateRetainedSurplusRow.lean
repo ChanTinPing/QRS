@@ -1,5 +1,8 @@
-import CriticalQueryOrderedRankPhysicalHits
-import CriticalQueryRawMarkPairs
+module
+
+public import CriticalQueryOrderedRankPhysicalHits
+public import CriticalQueryRawMarkPairs
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

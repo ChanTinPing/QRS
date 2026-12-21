@@ -1,7 +1,10 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Endpoint
-import BookPrivateCavitySameMStaticObservedActualRankCarrier
-import BookPrivateCavitySameMStaticPositiveHostTests
+
+public import BookPrivateCavitySameMStaticPositiveT4Endpoint
+public import BookPrivateCavitySameMStaticObservedActualRankCarrier
+public import BookPrivateCavitySameMStaticPositiveHostTests
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeCanonicalCell
-import TrueFourCycleEffectiveSignedResourceProxyPathNativePassivePacked
+module
+
+public import TrueFourCycleNativeConeCanonicalCell
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativePassivePacked
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

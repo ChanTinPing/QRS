@@ -1,6 +1,9 @@
-import TrueFourCycleCappedMixedSeries
-import TrueFourCycleMixedClosedMass
-import TrueFourCycleStampedWord
+module
+
+public import TrueFourCycleCappedMixedSeries
+public import TrueFourCycleMixedClosedMass
+public import TrueFourCycleStampedWord
+@[expose] public section
 
 /-! Decode each first-crossing packet *before* sampling the prefix.
 Its good-prefix gate asserts the exact padded spread support,

@@ -1,4 +1,7 @@
-import Response.ER.Tails
+module
+
+public import Response.ER.Tails
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

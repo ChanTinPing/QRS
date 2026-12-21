@@ -1,6 +1,9 @@
-import TrueFourCycleNativeEffectivePortLife
-import TrueFourCycleNativeStaticCatalogueRawCap
-import TrueFourCycleNativeEffectiveRoutedRawGuard
+module
+
+public import TrueFourCycleNativeEffectivePortLife
+public import TrueFourCycleNativeStaticCatalogueRawCap
+public import TrueFourCycleNativeEffectiveRoutedRawGuard
+@[expose] public section
 
 /-! A union bound for the actual occurrence-indexed shallow private
 ports after the full logical pivot sum has been telescoped. No

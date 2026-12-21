@@ -1,4 +1,7 @@
-import BookSingleSurvivalFirstMoment
+module
+
+public import BookSingleSurvivalFirstMoment
+@[expose] public section
 
 /-! # The lower book moment on the same prefix gate as the pair upper -/
 namespace JSP960.BookSingleSurvival.GatedMoment

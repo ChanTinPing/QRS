@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualRosterERMaskedKernel
-import CriticalQueryActualLateNativeReferenceCyclicPin
+module
+
+public import CriticalQueryTrueResidualForestActualRosterERMaskedKernel
+public import CriticalQueryActualLateNativeReferenceCyclicPin
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference

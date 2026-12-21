@@ -1,5 +1,8 @@
-import Response.SAT.GSumTwo
-import Response.SAT.GCost
+module
+
+public import Response.SAT.GSumTwo
+public import Response.SAT.GCost
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

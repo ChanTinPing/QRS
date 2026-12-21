@@ -1,4 +1,7 @@
-import BookSingleSurvivalSelectedChildren
+module
+
+public import BookSingleSurvivalSelectedChildren
+@[expose] public section
 
 /-!
 # A stopped path template is a genuine two-block conditioning event

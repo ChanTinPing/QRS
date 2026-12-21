@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionMarks
-import CriticalQueryReferenceVetoConditional
+module
+
+public import CriticalQueryReferenceActionMarks
+public import CriticalQueryReferenceVetoConditional
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

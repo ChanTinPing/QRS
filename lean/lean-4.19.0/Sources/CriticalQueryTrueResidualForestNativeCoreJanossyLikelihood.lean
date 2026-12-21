@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyProduct
-import CriticalQueryTrueResidualForestRetentionRelative
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyProduct
+public import CriticalQueryTrueResidualForestRetentionRelative
+@[expose] public section
 
 /-! Physical lower likelihood against independent clipped Poisson cores
 with the exact same conditional planted tape. The reference atom is not

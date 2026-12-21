@@ -1,5 +1,8 @@
-import RegularTapeGraph
-import RegularMarkLaw
+module
+
+public import RegularTapeGraph
+public import RegularMarkLaw
+@[expose] public section
 
 /-! Reject every short cycle and every longer cycle whose consecutive
 vertices share a colour on each edge. The test only reads the prescribed

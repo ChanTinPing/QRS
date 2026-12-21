@@ -1,5 +1,8 @@
-import SATEnergyActualHalfKernel
-import SATEnergyActualWarningTrajectory
+module
+
+public import SATEnergyActualHalfKernel
+public import SATEnergyActualWarningTrajectory
+@[expose] public section
 
 /-!
 # The full conditional half kernel has all actual finite component reads

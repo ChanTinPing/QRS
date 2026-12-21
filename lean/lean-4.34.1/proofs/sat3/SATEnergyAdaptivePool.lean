@@ -1,4 +1,7 @@
-import SATEnergyPinnedPool
+module
+
+public import SATEnergyPinnedPool
+@[expose] public section
 
 /-!
 # Revealing an adaptive mate transcript is exactly a pin history

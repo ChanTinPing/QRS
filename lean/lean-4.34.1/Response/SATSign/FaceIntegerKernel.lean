@@ -1,4 +1,7 @@
-import Response.SATSign.GridCore
+module
+
+public import Response.SATSign.GridCore
+@[expose] public section
 
 /-! The executable verifier shares these literal integer definitions with
 the formal proof, without loading any analytic proof dependencies. -/

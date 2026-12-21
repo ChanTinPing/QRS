@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshRelativeAtActualCut
-import TrueFourCycleIndependentOffFixedDialGoodEndpoint
+module
+
+public import TrueFourCycleIndependentOffFreshRelativeAtActualCut
+public import TrueFourCycleIndependentOffFixedDialGoodEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

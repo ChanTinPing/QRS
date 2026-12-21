@@ -1,4 +1,7 @@
-import Response.SAT.GFactorK
+module
+
+public import Response.SAT.GFactorK
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

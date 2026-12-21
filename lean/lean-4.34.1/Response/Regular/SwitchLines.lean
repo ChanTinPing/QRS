@@ -1,5 +1,8 @@
-import Response.Regular.SignedCharge
-import Response.Regular.GradientCrude
+module
+
+public import Response.Regular.SignedCharge
+public import Response.Regular.GradientCrude
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

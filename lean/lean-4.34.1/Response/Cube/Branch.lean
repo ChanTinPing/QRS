@@ -1,5 +1,8 @@
-import Response.Cube.Choose
-import Response.Cube.Finished
+module
+
+public import Response.Cube.Choose
+public import Response.Cube.Finished
+@[expose] public section
 
 noncomputable section
 open Finset

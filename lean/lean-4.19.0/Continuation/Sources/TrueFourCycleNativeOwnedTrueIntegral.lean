@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOwnedTrueReadout
+module
+
+public import TrueFourCycleNativeOwnedTrueReadout
+@[expose] public section
 
 /-! Replacing a genuine original physical-root integral by the finite
 owner sum costs the already-priced canonical signed loss and one

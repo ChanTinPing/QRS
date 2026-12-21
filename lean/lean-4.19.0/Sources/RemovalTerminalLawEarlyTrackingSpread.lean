@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingMartingale
+module
+
+public import RemovalTerminalLawEarlyTrackingMartingale
+@[expose] public section
 
 /-! Relative seed spread upper bound on a common good prefix of the
 unprotected accepted triangle-removal chain. -/

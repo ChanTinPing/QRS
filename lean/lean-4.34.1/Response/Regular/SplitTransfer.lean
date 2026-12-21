@@ -1,4 +1,7 @@
-import Response.Regular.TransferDeriv
+module
+
+public import Response.Regular.TransferDeriv
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

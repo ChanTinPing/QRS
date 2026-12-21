@@ -1,4 +1,7 @@
-import Response.SATModel.Basis
+module
+
+public import Response.SATModel.Basis
+@[expose] public section
 
 /-!
 # Only the first 62 coefficients of a probe are needed

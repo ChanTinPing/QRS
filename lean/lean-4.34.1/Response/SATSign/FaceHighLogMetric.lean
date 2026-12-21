@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighTheta
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Response.SATSign.FaceHighTheta
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Finset Set Filter

@@ -1,4 +1,7 @@
-import Response.Cube.Solve
+module
+
+public import Response.Cube.Solve
+@[expose] public section
 
 noncomputable section
 open Finset

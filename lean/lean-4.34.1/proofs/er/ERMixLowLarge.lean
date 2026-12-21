@@ -1,6 +1,9 @@
-import ERMixLowMiss
-import ERMixLowMoment
-import ERMixLowEntropy
+module
+
+public import ERMixLowMiss
+public import ERMixLowMoment
+public import ERMixLowEntropy
+@[expose] public section
 
 /-! Combine centred and allocation errors when the low group
 occupies at least half of the alphabet. -/

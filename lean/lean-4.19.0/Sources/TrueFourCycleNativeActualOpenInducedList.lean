@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualOpenReplay
+module
+
+public import TrueFourCycleNativeActualOpenReplay
+@[expose] public section
 
 /-! Exact host induced support of an actual open path, in list form.
 The only nonordinary edge is its selected rim. This is the full

@@ -1,7 +1,10 @@
-import ERPortReveal
-import Response.ERLower.BlankSew
-import Response.SATGraph.Supply
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import ERPortReveal
+public import Response.ERLower.BlankSew
+public import Response.SATGraph.Supply
+public import Mathlib.Logic.Equiv.Fintype
+@[expose] public section
 
 /-! A request fixes the colours of the visible slots. Remaining sockets
 are shuffled freely. The feasibility test includes both orientations. -/

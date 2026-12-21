@@ -1,4 +1,7 @@
-import SATEnergyStarTable
+module
+
+public import SATEnergyStarTable
+@[expose] public section
 noncomputable section
 open scoped Classical Topology ENNReal ProbabilityTheory
 open Finset MeasureTheory ProbabilityTheory Response.SATGraph Filter Real

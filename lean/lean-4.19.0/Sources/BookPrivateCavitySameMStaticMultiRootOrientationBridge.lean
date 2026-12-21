@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticMultiRootVariance
-import BookPrivateCavitySameMColorRowsParity
+module
+
+public import BookPrivateCavitySameMStaticMultiRootVariance
+public import BookPrivateCavitySameMColorRowsParity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

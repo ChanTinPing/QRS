@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveOverlapCertificate
-import BookPrivateCavitySameMStaticPositiveMomentTransfer
+
+public import BookPrivateCavitySameMStaticPositiveOverlapCertificate
+public import BookPrivateCavitySameMStaticPositiveMomentTransfer
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]

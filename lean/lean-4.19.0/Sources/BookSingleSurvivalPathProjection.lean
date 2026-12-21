@@ -1,4 +1,7 @@
-import BookSingleSurvivalOffPathTiming
+module
+
+public import BookSingleSurvivalOffPathTiming
+@[expose] public section
 
 /-!
 # Extract the selected priorities from the untouched outer tape

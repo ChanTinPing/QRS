@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixHitResidualClosure
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorLog
+module
+
+public import TerminalEdgeMassNativePrefixHitResidualClosure
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorLog
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

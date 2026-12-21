@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 namespace JSP960.PriorityClockLaw
 open MeasureTheory Set

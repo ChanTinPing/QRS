@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowGeneral
+module
+
+public import SATEnergyFixedWindowGeneral
+@[expose] public section
 
 /-! Exchange of adjacent live tasks. The actual table exposes children
 in physical owner order, while the limiting tree exposes them in word

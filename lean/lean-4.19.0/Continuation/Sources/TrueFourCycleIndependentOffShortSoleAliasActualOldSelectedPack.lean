@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldPackedDispatch
-import TrueFourCycleIndependentOffShortSoleAliasSigmaPivotTag
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldPackedDispatch
+public import TrueFourCycleIndependentOffShortSoleAliasSigmaPivotTag
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

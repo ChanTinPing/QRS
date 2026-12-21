@@ -1,6 +1,9 @@
-import CriticalQueryReferenceVetoWeight
-import CriticalQueryReferenceVetoFibers
-import CriticalQueryReferenceVetoStability
+module
+
+public import CriticalQueryReferenceVetoWeight
+public import CriticalQueryReferenceVetoFibers
+public import CriticalQueryReferenceVetoStability
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

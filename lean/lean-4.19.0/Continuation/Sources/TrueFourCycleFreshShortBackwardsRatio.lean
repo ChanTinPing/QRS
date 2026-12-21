@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortBackwardsUnion
+module
+
+public import TrueFourCycleFreshShortBackwardsUnion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

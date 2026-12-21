@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualRootUnion
+module
+
+public import CriticalQueryTrueResidualRootUnion
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

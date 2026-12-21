@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualOldDensityCompiled
-import TrueFourCycleNativeLateStageOldPins
+module
+
+public import TrueFourCycleNativeActualOldDensityCompiled
+public import TrueFourCycleNativeLateStageOldPins
+@[expose] public section
 
 /-! Density of the actual stopped clock cell from certified positive
 assays. No raw-depth condition is imposed on the unqueried suffix of

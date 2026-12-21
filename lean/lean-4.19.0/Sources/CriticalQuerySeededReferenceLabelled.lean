@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceOrdinal
-import CriticalQueryTrueResidualForestNativeCorePlantedCanvasExact
+module
+
+public import CriticalQuerySeededReferenceOrdinal
+public import CriticalQueryTrueResidualForestNativeCorePlantedCanvasExact
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

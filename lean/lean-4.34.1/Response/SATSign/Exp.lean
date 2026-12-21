@@ -1,5 +1,8 @@
-import Response.SATSign.Interval
-import Mathlib.Analysis.Complex.Exponential
+module
+
+public import Response.SATSign.Interval
+public import Mathlib.Analysis.Complex.Exponential
+@[expose] public section
 
 /-! Elementary positive-argument exponential enclosure, on the same integer grid. -/
 namespace Response.SATSign

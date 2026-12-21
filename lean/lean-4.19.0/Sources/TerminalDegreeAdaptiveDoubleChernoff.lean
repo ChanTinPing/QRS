@@ -1,4 +1,7 @@
-import TerminalDegreeAdaptiveTrialTails
+module
+
+public import TerminalDegreeAdaptiveTrialTails
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable

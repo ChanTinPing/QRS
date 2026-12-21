@@ -1,4 +1,7 @@
-import SATEnergyMeasuredClockWitness
+module
+
+public import SATEnergyMeasuredClockWitness
+@[expose] public section
 
 /-!
 # Exact paired derivative-energy factor of the actual variable response

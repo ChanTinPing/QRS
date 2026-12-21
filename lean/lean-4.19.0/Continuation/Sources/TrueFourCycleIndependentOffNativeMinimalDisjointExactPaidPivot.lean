@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointNewTerminalBirth
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualPaidPivot
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointNewTerminalBirth
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualPaidPivot
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

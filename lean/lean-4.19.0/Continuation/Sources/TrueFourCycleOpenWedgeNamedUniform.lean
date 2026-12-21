@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOneChartMass
-import TrueFourCycleNativeLateLongNamedCatalogue
-import TrueFourCycleNativeLateLongExteriorUniform
+public import TrueFourCycleOpenWedgeOneChartMass
+public import TrueFourCycleNativeLateLongNamedCatalogue
+public import TrueFourCycleNativeLateLongExteriorUniform
+@[expose] public section
 
 /-! Named rejected charts use the same paid clock inequality
 with an empty private-coordinate set. Their two active inputs are

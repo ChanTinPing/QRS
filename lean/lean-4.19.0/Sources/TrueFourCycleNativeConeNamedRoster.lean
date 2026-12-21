@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeDirectedGate
-import TrueFourCycleNativeCoreExactSplit
+module
+
+public import TrueFourCycleNativeConeDirectedGate
+public import TrueFourCycleNativeCoreExactSplit
+@[expose] public section
 
 /-! Executable order in the preplanted cone: every available next
 named gate has the actual candidate in the true roster, and there

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeConnectedSourceAssembly
-import TrueFourCycleNativeEffectiveCanonicalTime
-import TrueFourCycleNativeEffectiveTetraTime
-import TrueFourCycleNormalizedGate
+module
+
+public import TrueFourCycleNativeConnectedSourceAssembly
+public import TrueFourCycleNativeEffectiveCanonicalTime
+public import TrueFourCycleNativeEffectiveTetraTime
+public import TrueFourCycleNormalizedGate
+@[expose] public section
 
 /-! The complete physical and effective connected-source functions
 are measurable in the three deterministic horizons, for every

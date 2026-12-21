@@ -1,4 +1,7 @@
-import ZigzagPosMomGateTests
+module
+
+public import ZigzagPosMomGateTests
+@[expose] public section
 
 /-! Test comparison independent of the size of the graph or the
 sample spaces. No limiting distribution is assumed. -/

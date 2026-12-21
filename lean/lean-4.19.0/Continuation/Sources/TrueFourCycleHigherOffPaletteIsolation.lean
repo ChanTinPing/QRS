@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffExceptionalHome
-import TrueFourCycleHigherOffFourCornerBlocks
-import TrueFourCycleHigherOffFiniteCells
+module
+
+public import TrueFourCycleHigherOffExceptionalHome
+public import TrueFourCycleHigherOffFourCornerBlocks
+public import TrueFourCycleHigherOffFiniteCells
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped Classical

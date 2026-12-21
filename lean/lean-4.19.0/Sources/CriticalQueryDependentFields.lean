@@ -1,4 +1,7 @@
-import CriticalQueryIndependentFields
+module
+
+public import CriticalQueryIndependentFields
+@[expose] public section
 
 /-!
 # Dependent products permit each color to have its own finite tape length

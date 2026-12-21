@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveShortOccupiedNativeMean
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TrueFourCycleEffectiveShortOccupiedNativeMean
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter Asymptotics

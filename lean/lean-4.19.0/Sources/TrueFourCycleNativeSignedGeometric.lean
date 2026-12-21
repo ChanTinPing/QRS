@@ -1,5 +1,8 @@
-import TrueFourCycleGeometryAndTypeOwnerStop
-import TrueFourCycleMarkedLedgerCompiler
+module
+
+public import TrueFourCycleGeometryAndTypeOwnerStop
+public import TrueFourCycleMarkedLedgerCompiler
+@[expose] public section
 
 /-! The two-stop measure change retains every actual root bit, not
 just the physical marker history. This is the finite signed kernel

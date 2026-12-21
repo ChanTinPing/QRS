@@ -1,5 +1,8 @@
-import TrueFourCycleActualMixedScaffold
-import BookJointSurvivalExtraMarkedAssays
+module
+
+public import TrueFourCycleActualMixedScaffold
+public import BookJointSurvivalExtraMarkedAssays
+@[expose] public section
 
 /-! A true mixed-clock history can acquire an authenticated, common-fuel
 off-path assay from an actual invocation. The enclosing sweeps need not

@@ -1,4 +1,7 @@
-import ZigzagConditionalTagBound
+module
+
+public import ZigzagConditionalTagBound
+@[expose] public section
 
 /-! Exact ordered factorization of the tagged avoidance probability. -/
 open Finset

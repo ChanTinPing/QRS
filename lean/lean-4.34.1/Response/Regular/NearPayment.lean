@@ -1,5 +1,8 @@
-import Response.Regular.NearPairs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.Regular.NearPairs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

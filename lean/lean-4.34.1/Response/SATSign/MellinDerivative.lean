@@ -1,8 +1,11 @@
-import Response.SATSign.MellinMajorant
-import Response.SATSign.IteratedDifference
-import Response.SAT.Branch
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import Response.SATSign.MellinMajorant
+public import Response.SATSign.IteratedDifference
+public import Response.SAT.Branch
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Filter Set

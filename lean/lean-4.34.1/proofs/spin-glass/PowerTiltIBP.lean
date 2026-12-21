@@ -1,4 +1,7 @@
-import PowerTiltPath
+module
+
+public import PowerTiltPath
+@[expose] public section
 
 /-!
 # Conditional Gaussian integration by parts

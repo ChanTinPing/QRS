@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairOrdinalStep
-import CriticalQueryPhysicalPairRawRate
+module
+
+public import CriticalQueryPhysicalPairOrdinalStep
+public import CriticalQueryPhysicalPairRawRate
+@[expose] public section
 
 /-! A supported physical count replay can be certified row by row.
 Under that deterministic certificate the gated registers track the

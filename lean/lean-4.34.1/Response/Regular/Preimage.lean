@@ -1,5 +1,8 @@
-import Response.Regular.StarSum
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Response.Regular.StarSum
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

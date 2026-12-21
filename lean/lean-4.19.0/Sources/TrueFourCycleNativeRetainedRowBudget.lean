@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRetainedRows
-import TrueFourCycleNativeRowRemovedFactor
+module
+
+public import TrueFourCycleNativeRetainedRows
+public import TrueFourCycleNativeRowRemovedFactor
+@[expose] public section
 
 /-! The retained row can exclude at most one different candidate per
 terminal marked word. All later tests after departure use the original

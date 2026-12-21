@@ -1,4 +1,7 @@
-import SATMixedMomentEnvelope
+module
+
+public import SATMixedMomentEnvelope
+@[expose] public section
 
 /-! A harmonic row check implies the diagonal comparison for the null-end test. -/
 

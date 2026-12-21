@@ -1,5 +1,8 @@
-import Response.Regular.SubMean
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Response.Regular.SubMean
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

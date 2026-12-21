@@ -1,4 +1,7 @@
-import BookJointSurvivalActualChains
+module
+
+public import BookJointSurvivalActualChains
+@[expose] public section
 
 /-! Chronological off-core orientation. A physical resource outside the
 ancestrally closed repair core can only be entered with its unique birth

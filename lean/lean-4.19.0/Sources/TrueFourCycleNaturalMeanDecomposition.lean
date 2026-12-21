@@ -1,7 +1,10 @@
-import TrueFourCycleNativeTerminalCanonicalNoise
-import TrueFourCycleNativeTerminalGeometry
-import TrueFourCycleConditionalParts
-import TrueFourCycleRimRestoration
+module
+
+public import TrueFourCycleNativeTerminalCanonicalNoise
+public import TrueFourCycleNativeTerminalGeometry
+public import TrueFourCycleConditionalParts
+public import TrueFourCycleRimRestoration
+@[expose] public section
 
 /-! Exact natural C4 conditional mean on the same accepted cutoff used
 by the late-noise theorem. For each rim, disabling the internal types

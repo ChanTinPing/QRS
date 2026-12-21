@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLatePrivateProduct
+module
+
+public import TrueFourCycleNativeLatePrivateProduct
+@[expose] public section
 
 /-! Post-diagnostic paid calls in one attachment need not use different
 attachment ports. They can be separated by the first side offer in the

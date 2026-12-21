@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeRates
-import CriticalQueryTrueResidualSimplePathsBookRates
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeRates
+public import CriticalQueryTrueResidualSimplePathsBookRates
+@[expose] public section
 
 /-! All rates of the literal packed kernel are the rates of the
 continuous private scout with its true abort cost, plus a single

@@ -1,5 +1,8 @@
-import Response.SATGraph.Census
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Response.SATGraph.Census
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 /-! Quotient counting for actual typed, unoriented partial pairings.
 The fixed inventory is a word on physical sockets, not an additional random draw. -/

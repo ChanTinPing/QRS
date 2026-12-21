@@ -1,4 +1,7 @@
-import Response.SATModel.Certified
+module
+
+public import Response.SATModel.Certified
+@[expose] public section
 /-!
 # A single common prior for sign, planting and model transfer
 

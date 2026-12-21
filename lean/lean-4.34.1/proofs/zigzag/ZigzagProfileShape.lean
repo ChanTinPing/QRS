@@ -1,5 +1,8 @@
-import ZigzagPositiveProfile
-import ZigzagMenuMass
+module
+
+public import ZigzagPositiveProfile
+public import ZigzagMenuMass
+@[expose] public section
 
 /-! An integral residual class histogram. The last two coordinates
 absorb the two rounding errors, preserving both constraints exactly. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveTrunkRosterLift
-import TrueFourCycleLongInjectiveForkAnchor
+module
+
+public import TrueFourCycleLongInjectiveTrunkRosterLift
+public import TrueFourCycleLongInjectiveForkAnchor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

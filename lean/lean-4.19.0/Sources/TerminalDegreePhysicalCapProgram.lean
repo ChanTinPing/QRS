@@ -1,5 +1,8 @@
-import TerminalDegreePhysicalTrialTokens
-import TerminalDegreeEarlyEntryDepth
+module
+
+public import TerminalDegreePhysicalTrialTokens
+public import TerminalDegreeEarlyEntryDepth
+@[expose] public section
 
 /-! The actual verifier rejects only a repeated physical key or an
 entry beyond a deterministic visit budget. The structural abort terms

@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Binary
+module
+
+public import Response.QRS.Gram.Binary
+@[expose] public section
 
 /-!
 # Two-state callers without a chart, an eigenvalue test or an anchor hypothesis

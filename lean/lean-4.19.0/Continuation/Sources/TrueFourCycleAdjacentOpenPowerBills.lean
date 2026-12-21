@@ -1,5 +1,8 @@
+module
+
 -- Source-only: numerical scale of the exact passive, trim and signed-Gram bills.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter

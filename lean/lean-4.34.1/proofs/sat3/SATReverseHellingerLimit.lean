@@ -1,5 +1,8 @@
-import SATReverseHellingerPath
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATReverseHellingerPath
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Uniform interior charge bounds extend to endpoint realizations in
 a finite path counting measure. No positive lower bound on a field or

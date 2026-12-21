@@ -1,6 +1,9 @@
-import ERScalarStar
-import ERScalarEdge
-import ERChartCompact
+module
+
+public import ERScalarStar
+public import ERScalarEdge
+public import ERChartCompact
+@[expose] public section
 
 /-! Reindex the size-biased excess law at the actual cutoff. The
 degree-zero term of the compact potential is exactly zero. -/

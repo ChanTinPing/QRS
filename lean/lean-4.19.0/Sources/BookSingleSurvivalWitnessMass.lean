@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 # Quantitative summation for first-repeat witnesses

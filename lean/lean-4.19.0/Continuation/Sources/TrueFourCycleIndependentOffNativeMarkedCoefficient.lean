@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeNested
-import TrueFourCycleIndependentOffFreshActualLongSignedFromCells
+module
+
+public import TrueFourCycleIndependentOffNativeNested
+public import TrueFourCycleIndependentOffFreshActualLongSignedFromCells
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.RemovalProcess JSP960.TerminalInvariants

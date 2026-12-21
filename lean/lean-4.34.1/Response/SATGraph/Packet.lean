@@ -1,5 +1,8 @@
-import Response.SATGraph.IndexedHoles
-import Response.SATGraph.Transcript
+module
+
+public import Response.SATGraph.IndexedHoles
+public import Response.SATGraph.Transcript
+@[expose] public section
 
 /-!
 # One physical packet and its predicted information cost

@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionLatchedHellinger
+module
+
+public import CriticalQueryReferenceActionLatchedHellinger
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

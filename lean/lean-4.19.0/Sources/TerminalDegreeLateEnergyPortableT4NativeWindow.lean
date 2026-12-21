@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeFiniteWindow
-import TerminalDegreeLateEnergyPortableT4NativeCycle
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeFiniteWindow
+public import TerminalDegreeLateEnergyPortableT4NativeCycle
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir

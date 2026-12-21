@@ -1,4 +1,7 @@
-import ZigzagTaggedEnvelope
+module
+
+public import ZigzagTaggedEnvelope
+@[expose] public section
 
 /-! The centered graph expectation with the actual private tags.
 The uniform exponent is the retained envelope of VII (4) and X (1). -/

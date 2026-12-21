@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveRootTemplateAttachment
-import BookPrivateCavitySameMStaticPositiveT4Physical
+module
+
+public import BookPrivateCavitySameMStaticPositiveRootTemplateAttachment
+public import BookPrivateCavitySameMStaticPositiveT4Physical
+@[expose] public section
 namespace JSP960.RemovalTerminalLaw
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookPrivateCavity.SameM JSP960.BookJointSurvival
 open Finset

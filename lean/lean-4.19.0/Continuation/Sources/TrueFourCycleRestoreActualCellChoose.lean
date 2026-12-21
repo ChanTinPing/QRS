@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreFullPacketChoice
-import TrueFourCycleRestoreActualCellMean
+module
+
+public import TrueFourCycleRestoreFullPacketChoice
+public import TrueFourCycleRestoreActualCellMean
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory

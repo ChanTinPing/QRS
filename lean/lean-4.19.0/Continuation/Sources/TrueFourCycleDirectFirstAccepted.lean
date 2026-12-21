@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentTwoPivotUnion
-import TrueFourCycleDirectMixedMaskUpper
+module
+
+public import TrueFourCycleNonincidentTwoPivotUnion
+public import TrueFourCycleDirectMixedMaskUpper
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import LegacyCodeEnergy
-import LegacyCodeVariance
+module
+
+public import LegacyCodeEnergy
+public import LegacyCodeVariance
+@[expose] public section
 
 /-! # Both forms of the fixed-temperature prior obstruction
 

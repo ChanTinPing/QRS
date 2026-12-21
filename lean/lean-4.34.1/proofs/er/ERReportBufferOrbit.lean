@@ -1,5 +1,8 @@
-import ERReportOrbitPrefix
-import ERShorter
+module
+
+public import ERReportOrbitPrefix
+public import ERShorter
+@[expose] public section
 /-! The actual buffered and shortened source guards see demand counts,
 not orientations or the ordering of the requests. -/
 open scoped Classical

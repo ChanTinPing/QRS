@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestPhysicalCycleCount
-import CriticalQueryTrueResidualWeightedSlice
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import CriticalQueryTrueResidualForestPhysicalCycleCount
+public import CriticalQueryTrueResidualWeightedSlice
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

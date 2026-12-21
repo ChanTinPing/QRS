@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateChainInterleavings
-import TrueFourCycleNativeLateFixedOldPinProjection
+module
+
+public import TrueFourCycleNativeLateChainInterleavings
+public import TrueFourCycleNativeLateFixedOldPinProjection
+@[expose] public section
 
 /-! Reindex the old and fresh banks by one increasing clock order.
 This partition is computed from the chosen interleaving, not a

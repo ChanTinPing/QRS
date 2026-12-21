@@ -1,4 +1,7 @@
-import Response.Regular.MeshStock
+module
+
+public import Response.Regular.MeshStock
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot
 open scoped Matrix Classical

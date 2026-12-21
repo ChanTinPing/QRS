@@ -1,4 +1,7 @@
-import Response.SATGraph.Occupancy
+module
+
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-!
 # Absolute error for signed type counts

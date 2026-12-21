@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFiniteLength
-import TrueFourCycleOpenWedgeOwnerHull
-import TrueFourCycleOpenWedgeOnlyFaces
-import TrueFourCycleNativeForwardOwnedCore
-import TrueFourCycleNativeInitialPlantRoster
+public import TrueFourCycleOpenWedgeFiniteLength
+public import TrueFourCycleOpenWedgeOwnerHull
+public import TrueFourCycleOpenWedgeOnlyFaces
+public import TrueFourCycleNativeForwardOwnedCore
+public import TrueFourCycleNativeInitialPlantRoster
+@[expose] public section
 
 /-! The physical raw score needs at most two named legs on its
 clean owner. The catalogue is only complete for available real

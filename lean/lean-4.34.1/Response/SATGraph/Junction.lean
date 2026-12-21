@@ -1,4 +1,7 @@
-import Response.SATGraph.Unroll
+module
+
+public import Response.SATGraph.Unroll
+@[expose] public section
 
 /-!
 # The two laws at the junction

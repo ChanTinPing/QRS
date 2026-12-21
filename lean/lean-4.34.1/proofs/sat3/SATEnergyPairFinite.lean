@@ -1,5 +1,8 @@
-import SATEnergyNativeTaxes
-import SATEnergyRedrawTotal
+module
+
+public import SATEnergyNativeTaxes
+public import SATEnergyRedrawTotal
+@[expose] public section
 
 /-! A single supporting line of x log x pays for every discarded
 coordinate of the edge. -/

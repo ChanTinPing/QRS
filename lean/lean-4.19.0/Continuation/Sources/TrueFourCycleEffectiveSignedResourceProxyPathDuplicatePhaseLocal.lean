@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhaseDisintegrate
-import TrueFourCycleEffectiveSignedResourceProxyPathArmLocalCongr
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhaseDisintegrate
+public import TrueFourCycleEffectiveSignedResourceProxyPathArmLocalCongr
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

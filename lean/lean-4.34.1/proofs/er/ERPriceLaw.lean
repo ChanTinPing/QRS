@@ -1,5 +1,8 @@
-import ERPriceScore
-import ERPriceIndex
+module
+
+public import ERPriceScore
+public import ERPriceIndex
+@[expose] public section
 
 /-! A common empirical channel for every value of the independent
 public degree. The report measure is taken before adding new data. -/

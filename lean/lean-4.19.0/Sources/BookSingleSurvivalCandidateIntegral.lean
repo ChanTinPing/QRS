@@ -1,4 +1,7 @@
-import BookSingleSurvivalCompetitionConditioning
+module
+
+public import BookSingleSurvivalCompetitionConditioning
+@[expose] public section
 
 /-!
 # Candidate success pays its raw clock exactly once

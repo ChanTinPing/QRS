@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedFoci
+module
+
+public import TrueFourCycleNativeRoutedFoci
+@[expose] public section
 
 /-! Select one actual leg for each named ordinal. Dropping the
 named pivot (if any) and the single turn leaves a disjoint family

@@ -1,5 +1,8 @@
-import ERPriceFibres
-import EROneSide
+module
+
+public import ERPriceFibres
+public import EROneSide
+@[expose] public section
 
 /-! Disintegrating the actual star into a bare input vector and a
 mixture of conditioned warning words. Only live records are decoded. -/

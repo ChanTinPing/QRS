@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingGrid
-import CriticalQueryIndependentFields
-import CriticalQueryPredictableRareStop
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingGrid
+public import CriticalQueryIndependentFields
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 /-! The pivot is genuinely unread on the event that both of its tips
 still survive: an already-rung pair with those endpoints would have
 matched them. Finite clock fibres then give the correct conditional

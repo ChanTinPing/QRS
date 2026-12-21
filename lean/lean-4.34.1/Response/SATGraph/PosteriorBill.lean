@@ -1,5 +1,8 @@
-import Response.SATGraph.Recenter
-import Response.SATGraph.Packet
+module
+
+public import Response.SATGraph.Recenter
+public import Response.SATGraph.Packet
+@[expose] public section
 
 /-!
 # Replacing the uncentred empirical posterior in the score

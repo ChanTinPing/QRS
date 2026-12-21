@@ -1,4 +1,7 @@
-import Response.SATGraph.DeletedSeed
+module
+
+public import Response.SATGraph.DeletedSeed
+@[expose] public section
 
 /-!
 # A marked location in the actual random graph stage

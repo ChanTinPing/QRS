@@ -1,6 +1,9 @@
-import Response.ER.Realize
-import Response.ER.Fibre
-import Response.ER.ExtensionPairs
+module
+
+public import Response.ER.Realize
+public import Response.ER.Fibre
+public import Response.ER.ExtensionPairs
+@[expose] public section
 
 open Finset Equiv Real Response.ER Response.ER.Profile Response.ER.Warning Response.Regular
 open scoped Classical

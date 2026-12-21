@@ -1,5 +1,8 @@
-import SATEnergyPortUniform
-import SATEnergyPortMatch
+module
+
+public import SATEnergyPortUniform
+public import SATEnergyPortMatch
+@[expose] public section
 
 /-! A finite public cohort can pay for any disjoint collection of
 positive complete-word atoms which it represents exactly. -/

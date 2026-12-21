@@ -1,6 +1,9 @@
-import Response.Regular.Bonferroni
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Pi
+module
+
+public import Response.Regular.Bonferroni
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,4 +1,7 @@
-import ZigzagPosMomPoint
+module
+
+public import ZigzagPosMomPoint
+@[expose] public section
 
 /-! Failure on the actual conditional fibre, away from excessive
 numbers of affected labels. -/

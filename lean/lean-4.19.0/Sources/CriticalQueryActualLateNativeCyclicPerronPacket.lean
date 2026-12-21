@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeCyclicPerronIntensity
-import CriticalQueryTrueResidualForestNativeCoreBridgeRoot
-import CriticalQueryActualLateNativeCyclicPacketBounds
-import CriticalQueryActualLateNativeLongCorePerron
+module
+
+public import CriticalQueryActualLateNativeCyclicPerronIntensity
+public import CriticalQueryTrueResidualForestNativeCoreBridgeRoot
+public import CriticalQueryActualLateNativeCyclicPacketBounds
+public import CriticalQueryActualLateNativeLongCorePerron
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

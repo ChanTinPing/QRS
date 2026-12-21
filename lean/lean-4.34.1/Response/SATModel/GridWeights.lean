@@ -1,4 +1,7 @@
-import Response.SATModel.PriorCap
+module
+
+public import Response.SATModel.PriorCap
+@[expose] public section
 
 /-!
 # The 62-coordinate diagonal threshold

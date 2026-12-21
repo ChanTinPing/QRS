@@ -1,4 +1,7 @@
-import ZigzagRepairNextReference
+module
+
+public import ZigzagRepairNextReference
+@[expose] public section
 
 /-! The one-sided test on an arbitrary admissible menu. -/
 open Finset Real

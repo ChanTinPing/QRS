@@ -1,5 +1,8 @@
-import CriticalQueryActualMarkedHellinger
-import CriticalQueryVisibleFIFO
+module
+
+public import CriticalQueryActualMarkedHellinger
+public import CriticalQueryVisibleFIFO
+@[expose] public section
 
 /-!
 # Enrich the actual path with visible outputs without changing its fine law

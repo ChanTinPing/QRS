@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedEncodeUntouched
+module
+
+public import TrueFourCycleAnnotatedEncodeUntouched
+@[expose] public section
 
 /-! Exact stop transport with a measurable reward of the future
 effective lanes. The no-read constraint is checked on the stopped

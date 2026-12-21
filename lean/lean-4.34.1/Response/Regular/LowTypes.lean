@@ -1,5 +1,8 @@
-import Response.Regular.LowRobust
-import Response.Regular.Classify
+module
+
+public import Response.Regular.LowRobust
+public import Response.Regular.Classify
+@[expose] public section
 
 open Real Finset Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

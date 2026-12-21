@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowCanopyFit
+module
+
+public import SATEnergyFixedWindowCanopyFit
+@[expose] public section
 
 /- Tape -/
 /- Receiver -/

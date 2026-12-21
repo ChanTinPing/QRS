@@ -1,5 +1,8 @@
-import CriticalQueryActualOldHostLossWitness
-import CriticalQueryActualProcessedReplay
+module
+
+public import CriticalQueryActualOldHostLossWitness
+public import CriticalQueryActualProcessedReplay
+@[expose] public section
 
 /-! The old-history loss bound is now a nonasymptotic theorem for
 the actual count-driven label law. Its assumptions are just physical

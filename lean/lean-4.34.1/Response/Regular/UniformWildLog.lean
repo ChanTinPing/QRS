@@ -1,5 +1,8 @@
-import Response.Regular.UniformHardLarge
-import Response.Regular.WildEndpointLog
+module
+
+public import Response.Regular.UniformHardLarge
+public import Response.Regular.WildEndpointLog
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

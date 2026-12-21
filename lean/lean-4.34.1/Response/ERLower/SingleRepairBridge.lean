@@ -1,6 +1,9 @@
-import Response.ERLower.SingleMarkSym
-import Response.SATGraph.Suffix
-import Response.SATGraph.RepairCost
+module
+
+public import Response.ERLower.SingleMarkSym
+public import Response.SATGraph.Suffix
+public import Response.SATGraph.RepairCost
+@[expose] public section
 
 /-! The full and prefix guards pay only as reweightings of the same
 actual latent source and the same physical kernel. Neither symmetry

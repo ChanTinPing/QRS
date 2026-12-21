@@ -1,5 +1,8 @@
-import TerminalDegreeNativePredictorGridExtension
-import TerminalDegreeLateEnergyThinActualGuard
+module
+
+public import TerminalDegreeNativePredictorGridExtension
+public import TerminalDegreeLateEnergyThinActualGuard
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalDegreeAdaptive
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.RemovalTerminalLaw

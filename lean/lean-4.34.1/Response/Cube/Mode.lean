@@ -1,4 +1,7 @@
-import Response.Cube.Ledger
+module
+
+public import Response.Cube.Ledger
+@[expose] public section
 
 noncomputable section
 open Finset

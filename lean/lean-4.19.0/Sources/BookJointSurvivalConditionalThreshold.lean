@@ -1,4 +1,7 @@
-import BookJointSurvivalDiagonalError
+module
+
+public import BookJointSurvivalDiagonalError
+@[expose] public section
 
 /-! The true terminal codegree thresholds, conditional only on base
 corridor/wheels and the base single-book lower. The induction, rare

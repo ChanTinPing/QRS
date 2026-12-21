@@ -1,4 +1,7 @@
-import Response.ERLower.PairPortfolio
+module
+
+public import Response.ERLower.PairPortfolio
+@[expose] public section
 
 /-! Greedy two-list extension on a residual graph. The leaf predicate is
 checked only on the retained list-intersection graph. -/

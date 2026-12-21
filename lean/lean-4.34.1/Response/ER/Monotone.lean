@@ -1,4 +1,7 @@
-import Response.ER.Early
+module
+
+public import Response.ER.Early
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.ER

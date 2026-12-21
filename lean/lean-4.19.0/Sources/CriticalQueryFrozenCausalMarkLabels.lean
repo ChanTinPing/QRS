@@ -1,5 +1,8 @@
-import CriticalQueryCausalMaximalPaths
-import CriticalQueryOrderedCountDisintegration
+module
+
+public import CriticalQueryCausalMaximalPaths
+public import CriticalQueryOrderedCountDisintegration
+@[expose] public section
 
 /-! Auxiliary real/raw mark couplings can be inserted in the frozen
 integer replay without changing the conditional fine-label law, even

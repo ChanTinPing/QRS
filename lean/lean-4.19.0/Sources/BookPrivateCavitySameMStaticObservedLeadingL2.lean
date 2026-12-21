@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedCenterL2
+
+public import BookPrivateCavitySameMStaticObservedCenterL2
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]

@@ -1,5 +1,8 @@
-import Response.Regular.HardInput
-import Response.Regular.PortCell
+module
+
+public import Response.Regular.HardInput
+public import Response.Regular.PortCell
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

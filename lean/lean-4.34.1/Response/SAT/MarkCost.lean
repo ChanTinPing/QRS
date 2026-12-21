@@ -1,7 +1,10 @@
-import Response.SAT.PlaneModel
-import Response.SAT.Joint
-import Response.SAT.Reveal
-import Response.SAT.FixedEnd
+module
+
+public import Response.SAT.PlaneModel
+public import Response.SAT.Joint
+public import Response.SAT.Reveal
+public import Response.SAT.FixedEnd
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Green

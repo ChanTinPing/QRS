@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairReplayLive
+module
+
+public import CriticalQueryPhysicalPairReplayLive
+@[expose] public section
 
 /-! Global numerical replay invariant. Its queue meaning is the literal
 ordered FIFO, its fresh set is the complement of queried neighborhoods

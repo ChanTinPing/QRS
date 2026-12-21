@@ -1,4 +1,7 @@
-import SATEnergyPoissonBackground
+module
+
+public import SATEnergyPoissonBackground
+@[expose] public section
 
 /-!
 # True last-clause bound on a Poisson state with the same extra randomness

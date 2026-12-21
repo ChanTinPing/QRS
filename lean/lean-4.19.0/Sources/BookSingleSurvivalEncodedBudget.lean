@@ -1,4 +1,7 @@
-import BookSingleSurvivalActualShapeLabels
+module
+
+public import BookSingleSurvivalActualShapeLabels
+@[expose] public section
 
 /-! # The finite shape alphabet covers the actual marked birth labels -/
 namespace JSP960.BookSingleSurvival.EncodedBudget

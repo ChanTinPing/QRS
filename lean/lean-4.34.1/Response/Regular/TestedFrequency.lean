@@ -1,4 +1,7 @@
-import Response.Regular.LiftedMiddle
+module
+
+public import Response.Regular.LiftedMiddle
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 open scoped Classical

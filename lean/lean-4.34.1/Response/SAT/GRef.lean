@@ -1,5 +1,8 @@
-import Response.SAT.GArc
-import Response.SAT.GMoving
+module
+
+public import Response.SAT.GArc
+public import Response.SAT.GMoving
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

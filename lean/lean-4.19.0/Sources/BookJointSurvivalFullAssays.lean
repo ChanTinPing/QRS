@@ -1,6 +1,9 @@
-import BookJointSurvivalDecodedCuts
-import BookJointSurvivalCommonFuel
-import BookJointSurvivalBanPrune
+module
+
+public import BookJointSurvivalDecodedCuts
+public import BookJointSurvivalCommonFuel
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! The actual completed book supplies every untouched root, and every
 selected native pair has the same deterministic raw-depth cap, including

@@ -1,5 +1,8 @@
-import ERStageWindow
-import ERStageSum
+module
+
+public import ERStageWindow
+public import ERStageSum
+@[expose] public section
 
 /-! A late array of comparisons with a uniformly chosen number of pins.
 The start can be any sublinear initial segment containing the reserve. -/

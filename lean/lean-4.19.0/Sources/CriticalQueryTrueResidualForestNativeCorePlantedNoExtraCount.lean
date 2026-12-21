@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedClosedDecoder
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedClosedDecoder
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
+@[expose] public section
 
 /-! Cardinality-based no-extra-edge test. A planted root packet with
 two directed ring incidences per root plus a closed unicyclic

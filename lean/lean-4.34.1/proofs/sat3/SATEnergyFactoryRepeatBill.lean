@@ -1,5 +1,8 @@
-import SATEnergyRepeatCount
-import SATEnergyMacroInventory
+module
+
+public import SATEnergyRepeatCount
+public import SATEnergyMacroInventory
+@[expose] public section
 
 /-!
 # The repeated-name term under the actual unconditioned PaperFactory

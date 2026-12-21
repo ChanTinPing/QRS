@@ -1,5 +1,8 @@
-import TrueFourCycleRestorePackedMeasurable
-import TrueFourCycleRestoreActualCellCompare
+module
+
+public import TrueFourCycleRestorePackedMeasurable
+public import TrueFourCycleRestoreActualCellCompare
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Filter

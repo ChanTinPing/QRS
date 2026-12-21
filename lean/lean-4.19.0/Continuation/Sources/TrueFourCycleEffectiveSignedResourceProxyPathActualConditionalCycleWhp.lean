@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleAtGoodRank
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleAtGoodRank
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory JSP960.CodegreeMomentAssembly

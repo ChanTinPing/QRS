@@ -1,6 +1,9 @@
-import Response.SATSign.FaceTailJensen
-import Response.SATSign.InverseBudget
-import Response.SATSign.SchurPrior
+module
+
+public import Response.SATSign.FaceTailJensen
+public import Response.SATSign.InverseBudget
+public import Response.SATSign.SchurPrior
+@[expose] public section
 
 namespace Response.SATSign
 open Response.ER (Law UnitInterval)

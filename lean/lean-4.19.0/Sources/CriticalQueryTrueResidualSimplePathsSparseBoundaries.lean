@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsLateWordCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsLateWordCount
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset
 noncomputable section

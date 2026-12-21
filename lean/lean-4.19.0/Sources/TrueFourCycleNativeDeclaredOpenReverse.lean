@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualIndexedReplay
-import TrueFourCycleNativeCoveredFullLink
+module
+
+public import TrueFourCycleNativeActualIndexedReplay
+public import TrueFourCycleNativeCoveredFullLink
+@[expose] public section
 
 /-! For a declared open cone whose named gates occur as actual
 invocations, clean completion on that preplant reconstructs its

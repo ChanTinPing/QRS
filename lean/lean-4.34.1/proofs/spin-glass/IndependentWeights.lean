@@ -1,4 +1,7 @@
-import Order
+module
+
+public import Order
+@[expose] public section
 
 /-!
 # Independent random weights

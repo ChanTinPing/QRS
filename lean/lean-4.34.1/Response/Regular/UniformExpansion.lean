@@ -1,4 +1,7 @@
-import Response.Regular.SupportInputs
+module
+
+public import Response.Regular.SupportInputs
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 noncomputable section

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostAnnealedBudget
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSchedulePhysical
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostAnnealedBudget
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSchedulePhysical
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Set Filter MeasureTheory intervalIntegral JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

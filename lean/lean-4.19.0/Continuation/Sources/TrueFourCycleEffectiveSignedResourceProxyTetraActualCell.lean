@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeActive
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeTimeZero
-import TrueFourCycleNativeTetraCanonicalCell
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeActive
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeTimeZero
+public import TrueFourCycleNativeTetraCanonicalCell
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

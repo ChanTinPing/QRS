@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFamilyHit
-import BookPrivateCavityBFLForwardNoiseFinal
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFamilyHit
+public import BookPrivateCavityBFLForwardNoiseFinal
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

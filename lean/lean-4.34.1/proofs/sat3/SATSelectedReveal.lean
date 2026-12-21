@@ -1,6 +1,9 @@
-import Response.SAT.GCertifiedGrid
-import Response.SAT.AtZero
-import SATGapRigidity
+module
+
+public import Response.SAT.GCertifiedGrid
+public import Response.SAT.AtZero
+public import SATGapRigidity
+@[expose] public section
 
 /-! The certified price grid gives a strict score sign away from full
 revelation on the selected-zero branch with large second moment and low price. -/

@@ -1,5 +1,8 @@
-import Response.SATGraph.Stage
-import SATEnergyColourReveal
+module
+
+public import Response.SATGraph.Stage
+public import SATEnergyColourReveal
+@[expose] public section
 
 /-!
 # A genuinely selected pairing: uniform partner after exact pin history

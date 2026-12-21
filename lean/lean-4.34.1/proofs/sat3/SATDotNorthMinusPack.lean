@@ -1,5 +1,8 @@
-import SATDotNorthArms
-import SATDotNorthMinus
+module
+
+public import SATDotNorthArms
+public import SATDotNorthMinus
+@[expose] public section
 
 /-! 427 outward moment intervals from one fixed-point recurrence.
 Packed sums have no carries because the total mass is one and each

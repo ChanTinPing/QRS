@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowSheet
-import SATEnergyFixedWindowLiftR
+module
+
+public import SATEnergyFixedWindowSheet
+public import SATEnergyFixedWindowLiftR
+@[expose] public section
 
 /-! Transport all billed children, not only a marginal, to the true
 variable gate. The random address is independent of the real input. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedPositiveFibre
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedPositiveFibre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity

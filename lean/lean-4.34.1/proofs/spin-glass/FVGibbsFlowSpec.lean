@@ -1,4 +1,7 @@
-import FVGibbsSpec
+module
+
+public import FVGibbsSpec
+@[expose] public section
 
 /-!
 # Single-site detailed balance with distance-ordered fields

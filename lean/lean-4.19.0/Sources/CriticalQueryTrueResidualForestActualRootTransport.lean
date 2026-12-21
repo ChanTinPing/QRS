@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualCubicRoot
-import CriticalQueryTrueResidualWholeSampleCut
-import CriticalQueryTrueResidualForestSliceRootBudget
+module
+
+public import CriticalQueryTrueResidualForestActualCubicRoot
+public import CriticalQueryTrueResidualWholeSampleCut
+public import CriticalQueryTrueResidualForestSliceRootBudget
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable
 open scoped Classical

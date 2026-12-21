@@ -1,5 +1,8 @@
-import ZigzagPosMomCompare
-import ZigzagPosMomScale
+module
+
+public import ZigzagPosMomCompare
+public import ZigzagPosMomScale
+@[expose] public section
 
 /-! Deterministic shift of the tag exponent for a one-sided Laplace
 test. The field is unchanged and the new edge intensities differ by

@@ -1,4 +1,7 @@
-import Response.Regular.UniformWildLog
+module
+
+public import Response.Regular.UniformWildLog
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

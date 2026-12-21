@@ -1,4 +1,7 @@
-import Response.SATModel.CubicBox
+module
+
+public import Response.SATModel.CubicBox
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeConePortPack
-import TrueFourCycleOpenWedgeTransport
+public import TrueFourCycleNativeConePortPack
+public import TrueFourCycleOpenWedgeTransport
+@[expose] public section
 
 /-! The native clipped exterior lifetime really has the tested private
 singleton tail with its specified finite depth. Removing a virtual

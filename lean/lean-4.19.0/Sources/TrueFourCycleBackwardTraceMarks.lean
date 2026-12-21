@@ -1,5 +1,8 @@
-import TrueFourCyclePivotalAncestry
-import TrueFourCycleTimedChildSupport
+module
+
+public import TrueFourCyclePivotalAncestry
+public import TrueFourCycleTimedChildSupport
+@[expose] public section
 
 /-! Every nonpivot mark on a backward alternating witness was
 actually invoked in both original endpoint scans. This does not

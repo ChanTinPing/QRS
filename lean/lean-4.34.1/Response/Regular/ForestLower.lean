@@ -1,4 +1,7 @@
-import Response.Regular.RepairTape
+module
+
+public import Response.Regular.RepairTape
+@[expose] public section
 
 open Finset Equiv Real Filter Topology Response.ER.Profile Response.Regular.SelfClass Response.Regular.Repair
 open scoped Classical

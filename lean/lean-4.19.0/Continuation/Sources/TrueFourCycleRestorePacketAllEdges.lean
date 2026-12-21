@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreActualCellChoose
+module
+
+public import TrueFourCycleRestoreActualCellChoose
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

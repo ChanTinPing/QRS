@@ -1,6 +1,9 @@
-import GibbsLimits
-import Mathlib.Probability.Kernel.Disintegration.StandardBorel
-import Mathlib.Probability.Kernel.Disintegration.Unique
+module
+
+public import GibbsLimits
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+public import Mathlib.Probability.Kernel.Disintegration.Unique
+@[expose] public section
 
 namespace FVGibbs.Metastate
 open MeasureTheory ProbabilityTheory Filter FVExterior BoundaryGap TopologicalSpace

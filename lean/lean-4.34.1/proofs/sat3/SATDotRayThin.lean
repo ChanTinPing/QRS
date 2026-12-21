@@ -1,5 +1,8 @@
-import Response.SATSign.StoppingWeights
-import Response.SAT.Fee
+module
+
+public import Response.SATSign.StoppingWeights
+public import Response.SAT.Fee
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.SAT.Reflection.Ray

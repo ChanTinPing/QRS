@@ -1,5 +1,8 @@
-import CriticalQueryTrueFactorialMoments
-import CriticalQueryTrueResidualHole
+module
+
+public import CriticalQueryTrueFactorialMoments
+public import CriticalQueryTrueResidualHole
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

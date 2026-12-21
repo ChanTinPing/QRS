@@ -1,6 +1,9 @@
-import Response.SAT.Chord
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Response.SAT.Chord
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.SAT.Reflection

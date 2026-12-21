@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMaskedProjectionRelative
+module
+
+public import CriticalQueryActualLateNativeMaskedProjectionRelative
+@[expose] public section
 
 /-! Pure-visible and pure-hidden triangle vetoes form an exact product
 base. Only mixed triangles may convey hidden information to reads. -/

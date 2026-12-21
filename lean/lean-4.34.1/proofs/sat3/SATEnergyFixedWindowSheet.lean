@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowObserveR
+module
+
+public import SATEnergyFixedWindowObserveR
+@[expose] public section
 
 /-! Exact zero-depth public word, in the same order as the true
 variable. The argument works for either sign of the designated slot. -/

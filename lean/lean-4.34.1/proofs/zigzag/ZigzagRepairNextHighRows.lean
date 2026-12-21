@@ -1,4 +1,7 @@
-import ZigzagRepairNextHighPrepared
+module
+
+public import ZigzagRepairNextHighPrepared
+@[expose] public section
 
 /-! Restricted high_trials on residues deleting only the selected b-classes.
 The room predicate enforces the same size bound as the damage estimate. -/

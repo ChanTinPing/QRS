@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialFixedHostActualBound
-import TrueFourCycleNativeSeedSignedDiscard
-import BookJointSurvivalMeasurable
+module
+
+public import TrueFourCycleNativeInitialFixedHostActualBound
+public import TrueFourCycleNativeSeedSignedDiscard
+public import BookJointSurvivalMeasurable
+@[expose] public section
 
 /-! Measurability and the signed initial effective brace. The support
 uses the *common* all-selector raw guard, not a guard sampled

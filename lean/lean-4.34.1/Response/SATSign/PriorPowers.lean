@@ -1,5 +1,8 @@
-import Response.SATSign.PoissonMoment
-import Response.SAT.Branch
+module
+
+public import Response.SATSign.PoissonMoment
+public import Response.SAT.Branch
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Finset

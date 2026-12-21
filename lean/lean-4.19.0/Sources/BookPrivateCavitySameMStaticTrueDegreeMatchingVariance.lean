@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingGrid
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingGrid
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped BigOperators
 noncomputable section

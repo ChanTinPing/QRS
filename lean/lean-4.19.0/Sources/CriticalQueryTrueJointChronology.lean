@@ -1,5 +1,8 @@
-import CriticalQueryTrueSampleJointLaw
-import CriticalQueryRealCursorRateCaps
+module
+
+public import CriticalQueryTrueSampleJointLaw
+public import CriticalQueryRealCursorRateCaps
+@[expose] public section
 
 /-! On a positive *joint* sample/trace atom, the verified actual
 chronology has that same sample and the same scheduler cursor at every

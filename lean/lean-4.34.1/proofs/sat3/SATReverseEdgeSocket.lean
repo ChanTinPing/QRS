@@ -1,5 +1,8 @@
-import SATEnergyLocalComparison
-import SATEnergyEntropyPair
+module
+
+public import SATEnergyLocalComparison
+public import SATEnergyEntropyPair
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

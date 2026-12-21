@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathOppositeOrder
-import TrueFourCycleEffectivePathCovariance
+module
+
+public import TrueFourCycleEffectivePathOppositeOrder
+public import TrueFourCycleEffectivePathCovariance
+@[expose] public section
 
 /-! Omit every unread physical coordinate under the actual separated
 effective product, even when the lifetime laws are heterogeneous.

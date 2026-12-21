@@ -1,5 +1,8 @@
-import ERReportWindow
-import Response.SATGraph.Smoothed
+module
+
+public import ERReportWindow
+public import Response.SATGraph.Smoothed
+@[expose] public section
 
 /-! Product additivity of normalized report prices, including zero
 densities. -/

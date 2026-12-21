@@ -1,5 +1,8 @@
-import ERResidualRate
-import ERReportOpen
+module
+
+public import ERResidualRate
+public import ERReportOpen
+@[expose] public section
 
 /-! Identify the predictor on the raw empirical channel with a
 finite independent draw of real addresses. -/

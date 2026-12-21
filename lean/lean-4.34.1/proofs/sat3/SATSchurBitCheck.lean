@@ -1,5 +1,8 @@
-import SATSchurSubdivision
-import SATNullBernsteinTableCheck
+module
+
+public import SATSchurSubdivision
+public import SATNullBernsteinTableCheck
+@[expose] public section
 
 /-! The packed certificate implies the original integer rectangle check,
 including for nodes whose proof stops before the maximum depth. -/

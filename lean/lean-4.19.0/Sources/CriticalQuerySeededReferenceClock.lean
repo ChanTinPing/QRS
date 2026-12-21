@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferencePhysicalCount
-import CriticalQueryReferenceBirthCalendarExact
+module
+
+public import CriticalQueryActualLateReferencePhysicalCount
+public import CriticalQueryReferenceBirthCalendarExact
+@[expose] public section
 namespace JSP960.CriticalQuery.Reference
 open Finset
 open scoped Classical

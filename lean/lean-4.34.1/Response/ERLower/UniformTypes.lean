@@ -1,4 +1,7 @@
-import Response.ERLower.TypeUpper
+module
+
+public import Response.ERLower.TypeUpper
+@[expose] public section
 
 open Finset Filter Real Response.ER Response.ER.Profile Response.Regular Response.Overlap
 open scoped Topology

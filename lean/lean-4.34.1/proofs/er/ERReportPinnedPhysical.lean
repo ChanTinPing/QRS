@@ -1,6 +1,9 @@
-import ERReportTypedSplice
-import ERReportHistory
-import ERReportCommonPins
+module
+
+public import ERReportTypedSplice
+public import ERReportHistory
+public import ERReportCommonPins
+@[expose] public section
 
 /-! A concrete D2 output: keep the original hidden tape, visible public
 macro label, whole physical graph, and literal true pin transcript at

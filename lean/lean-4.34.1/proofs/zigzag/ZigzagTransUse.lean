@@ -1,4 +1,7 @@
-import ZigzagTransRealize
+module
+
+public import ZigzagTransRealize
+@[expose] public section
 
 /-! For a fixed completed placement, selecting a subset of its
 internal holes determines the whole compatible slot prescription.

@@ -1,8 +1,11 @@
-import TrueFourCycleDirectNativeCenter
-import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
-import CriticalQueryTrueResidualActualNativeGram
-import BookJointSurvivalCanonicalFailure
-import BookJointSurvivalNormalizedMax
+module
+
+public import TrueFourCycleDirectNativeCenter
+public import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
+public import CriticalQueryTrueResidualActualNativeGram
+public import BookJointSurvivalCanonicalFailure
+public import BookJointSurvivalNormalizedMax
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.CriticalQuery.FixedSample JSP960.TerminalDegreeAdaptive

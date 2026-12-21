@@ -1,5 +1,8 @@
-import CriticalQueryActualLateOrderedRecordedPath
-import CriticalQueryTrueResidualHole
+module
+
+public import CriticalQueryActualLateOrderedRecordedPath
+public import CriticalQueryTrueResidualHole
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

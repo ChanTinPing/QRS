@@ -1,5 +1,8 @@
-import TrueFourCycleNativeReadScopeDensity
-import TrueFourCycleNativePriorDisableCalibration
+module
+
+public import TrueFourCycleNativeReadScopeDensity
+public import TrueFourCycleNativePriorDisableCalibration
+@[expose] public section
 
 /-! Slice the genuine old event itself. The fixed-code containment
 does not introduce a separate arbitrary measurable proxy or

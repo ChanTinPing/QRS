@@ -1,4 +1,7 @@
-import PowerTiltTerminal
+module
+
+public import PowerTiltTerminal
+@[expose] public section
 
 /-!
 # A smooth upper test for a fixed negative threshold

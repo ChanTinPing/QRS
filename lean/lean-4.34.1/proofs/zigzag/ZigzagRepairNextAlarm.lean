@@ -1,5 +1,8 @@
-import ZigzagRepairNextScale
-import ZigzagRepairNextNearby
+module
+
+public import ZigzagRepairNextScale
+public import ZigzagRepairNextNearby
+@[expose] public section
 
 /-! Sum the exchange signals and convert their first moment into a
 fraction of ambient graphs. -/

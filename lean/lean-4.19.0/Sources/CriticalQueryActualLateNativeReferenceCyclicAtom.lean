@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCyclicCondition
-import CriticalQueryTrueResidualForestActualRosterAcyclicVeto
+module
+
+public import CriticalQueryActualLateNativeReferenceCyclicCondition
+public import CriticalQueryTrueResidualForestActualRosterAcyclicVeto
+@[expose] public section
 
 /-! An exact joint-atom mass for the labelled cyclic key and the
 acyclic complement of the actual ER|TF remainder. The two factors

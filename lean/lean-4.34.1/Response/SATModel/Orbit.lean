@@ -1,4 +1,7 @@
-import Response.SAT.Node
+module
+
+public import Response.SAT.Node
+@[expose] public section
 
 /-!
 A selected scalar solution is defined by its half-initialized orbit, not by

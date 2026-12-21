@@ -1,4 +1,7 @@
-import Response.Zigzag.Phase
+module
+
+public import Response.Zigzag.Phase
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

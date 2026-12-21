@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFanData
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFanData
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

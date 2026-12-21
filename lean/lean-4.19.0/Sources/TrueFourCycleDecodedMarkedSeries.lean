@@ -1,5 +1,8 @@
-import TrueFourCycleActualPricedPacket
-import TrueFourCycleStampedSeries
+module
+
+public import TrueFourCycleActualPricedPacket
+public import TrueFourCycleStampedSeries
+@[expose] public section
 
 /-! Feed the fixed decoded prices into the absolute marked expectation.
 All decoded supports are fixed before the prefix is sampled. The true

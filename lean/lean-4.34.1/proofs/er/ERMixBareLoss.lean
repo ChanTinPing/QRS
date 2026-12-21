@@ -1,4 +1,7 @@
-import ERMixSelf
+module
+
+public import ERMixSelf
+@[expose] public section
 
 /-! The small additive term in each allocation is charged at the
 bare single-colour loss. Its expectation is uniform in the channel. -/

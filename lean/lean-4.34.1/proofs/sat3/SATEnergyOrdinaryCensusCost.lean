@@ -1,4 +1,7 @@
-import Response.ERLower.CountEntropy
+module
+
+public import Response.ERLower.CountEntropy
+@[expose] public section
 
 /-! A finite census probability bound for bounded signed occurrence profiles. -/
 

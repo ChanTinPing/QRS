@@ -1,5 +1,8 @@
-import Response.ER.Decay
-import Response.ER.Discretize
+module
+
+public import Response.ER.Decay
+public import Response.ER.Discretize
+@[expose] public section
 open Real Filter MeasureTheory
 open scoped Topology
 noncomputable section

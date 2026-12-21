@@ -1,4 +1,7 @@
-import Response.SATGraph.OneSeat
+module
+
+public import Response.SATGraph.OneSeat
+@[expose] public section
 
 /-!
 # Average over every possible location and public word

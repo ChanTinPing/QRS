@@ -1,5 +1,8 @@
-import SATEnergyNestedActualWordReads
-import SATEnergyWordCylinder
+module
+
+public import SATEnergyNestedActualWordReads
+public import SATEnergyWordCylinder
+@[expose] public section
 
 /-! A cylinder's next-word reading under the actual finite-depth word
 sampler is exactly the conditional expectation in the unchanged

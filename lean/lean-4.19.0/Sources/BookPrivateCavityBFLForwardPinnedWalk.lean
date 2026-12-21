@@ -1,5 +1,8 @@
-import BookPrivateCavityWalkExposure
-import BookPrivateCavityBFLForwardSideLink
+module
+
+public import BookPrivateCavityWalkExposure
+public import BookPrivateCavityBFLForwardSideLink
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 section

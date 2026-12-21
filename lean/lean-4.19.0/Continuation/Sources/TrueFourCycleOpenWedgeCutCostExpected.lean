@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCanonicalCovariance
-import TrueFourCycleOpenWedgeDirtyMass
+public import TrueFourCycleOpenWedgeCanonicalCovariance
+public import TrueFourCycleOpenWedgeDirtyMass
+@[expose] public section
 
 /-! The literal cap discard matches the stamped moderate and
 overflow counts summed over actual physical pivots. Extending that

@@ -1,5 +1,8 @@
-import SATEnergyFiniteReportCover
-import Response.ER.Iid
+module
+
+public import SATEnergyFiniteReportCover
+public import Response.ER.Iid
+@[expose] public section
 
 /-!
 # The true hard/soft coverage law at a fixed signed variable

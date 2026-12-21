@@ -1,4 +1,7 @@
-import Response.Cube.Guards
+module
+
+public import Response.Cube.Guards
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

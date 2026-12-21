@@ -1,6 +1,9 @@
+module
+
 -- Source-only: actual selected native open cfg on each supported oriented wedge cell.
-import TrueFourCycleAdjacentOpenCanonicalSupport
-import TrueFourCycleOpenWedgeCanonicalConfig
+public import TrueFourCycleAdjacentOpenCanonicalSupport
+public import TrueFourCycleOpenWedgeCanonicalConfig
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter MeasureTheory Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

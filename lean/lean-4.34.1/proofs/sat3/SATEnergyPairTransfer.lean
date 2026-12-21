@@ -1,6 +1,9 @@
-import SATEnergyPhysicalCharges
-import SATReverseTrialPrice
-import SATReverseFlagDomination
+module
+
+public import SATEnergyPhysicalCharges
+public import SATReverseTrialPrice
+public import SATReverseFlagDomination
+@[expose] public section
 
 /-! Transport the two socket charges across a genuine selected edge.
 This uses only the public labels, not any posterior-independent

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestOdds
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import CriticalQueryTrueResidualForestOdds
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section

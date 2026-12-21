@@ -1,4 +1,7 @@
-import BookPrivateCavityAcyclicSupport
+module
+
+public import BookPrivateCavityAcyclicSupport
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open SimpleGraph SimpleGraph.Walk

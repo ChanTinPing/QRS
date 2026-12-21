@@ -1,6 +1,9 @@
-import CriticalQueryVisibleFIFO
-import CriticalQueryForcedRootLedger
-import CriticalQueryFIFOCohorts
+module
+
+public import CriticalQueryVisibleFIFO
+public import CriticalQueryForcedRootLedger
+public import CriticalQueryFIFOCohorts
+@[expose] public section
 
 /-!
 # Genuine sequential FIFO states for a fixed terminal-host sample

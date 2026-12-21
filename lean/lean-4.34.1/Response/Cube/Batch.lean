@@ -1,4 +1,7 @@
-import Response.Cube.Chart
+module
+
+public import Response.Cube.Chart
+@[expose] public section
 
 noncomputable section
 open Finset

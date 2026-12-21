@@ -1,5 +1,8 @@
-import RegularPruneScale
-import RegularLowError
+module
+
+public import RegularPruneScale
+public import RegularLowError
+@[expose] public section
 
 /-! Conversion from tested means to vanishing deleted probability.
 The exponential term controls changes on the whole window at once. -/

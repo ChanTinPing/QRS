@@ -1,4 +1,7 @@
-import Response.Regular.PivotProbability
+module
+
+public import Response.Regular.PivotProbability
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

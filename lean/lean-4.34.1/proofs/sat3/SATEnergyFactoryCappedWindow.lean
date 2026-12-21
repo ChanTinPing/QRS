@@ -1,6 +1,9 @@
-import SATEnergyFormulaPhysicalPorts
-import SATEnergyCappedBallsLive
-import SATEnergyMacroRootQueue
+module
+
+public import SATEnergyFormulaPhysicalPorts
+public import SATEnergyCappedBallsLive
+public import SATEnergyMacroRootQueue
+@[expose] public section
 
 /-! On a good, nonaborting real factory window the entire capped formula
 dependency ball is actually read, with no use of the arbitrary completion. -/

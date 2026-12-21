@@ -1,5 +1,8 @@
-import Response.ERLower.ProductBayes
-import Response.ERLower.Calibration
+module
+
+public import Response.ERLower.ProductBayes
+public import Response.ERLower.Calibration
+@[expose] public section
 
 /-! The actual validity event for a finite star is exactly the missing-set
 readout. Its posterior law is not an abstract letter table. -/

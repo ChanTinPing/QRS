@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativePhysicalHoleRows
-import CriticalQueryActualLateNativeHolePerronNumerics
-import CriticalQueryActualLateNativeStoppedHolePerron
+module
+
+public import CriticalQueryActualLateNativePhysicalHoleRows
+public import CriticalQueryActualLateNativeHolePerronNumerics
+public import CriticalQueryActualLateNativeStoppedHolePerron
+@[expose] public section
 
 /-! Actual-terminal specialization of the existing deterministic
 near-flat Perron theorem. Variance remains a separate production gate. -/

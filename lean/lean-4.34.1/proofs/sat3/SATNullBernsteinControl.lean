@@ -1,6 +1,9 @@
-import SATNullBernsteinRect
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import SATNullBernsteinRect
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! Convert a signed monomial table to exact integer tensor Bernstein
 controls. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleMixedLexChamber
-import TrueFourCycleMixedPhysicalMass
+module
+
+public import TrueFourCycleMixedLexChamber
+public import TrueFourCycleMixedPhysicalMass
+@[expose] public section
 
 /-! Fixed physical and raw numbering for a decoded mixed shape. Exactly
 one raw clock is keyed per retained physical birth. The metadata is a

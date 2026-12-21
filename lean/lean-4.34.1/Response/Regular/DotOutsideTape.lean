@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideBlend
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Response.Regular.DotOutsideBlend
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 
 /-! Explicit exact one-step recursion for the annealed fair query programme. -/
 

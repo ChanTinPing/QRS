@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedPolylogPower
+module
+
+public import TrueFourCycleEffectiveSignedPolylogPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter

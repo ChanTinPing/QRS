@@ -1,6 +1,9 @@
-import SATEnergyActualMarkedReservoir
-import SATEnergyDecodedReader
-import SATEnergyExplorationScale
+module
+
+public import SATEnergyActualMarkedReservoir
+public import SATEnergyDecodedReader
+public import SATEnergyExplorationScale
+@[expose] public section
 
 /-!
 # One literal physical read in the decoded finite state

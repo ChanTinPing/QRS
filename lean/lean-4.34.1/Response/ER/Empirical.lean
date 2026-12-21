@@ -1,4 +1,7 @@
-import Response.ER.Mode
+module
+
+public import Response.ER.Mode
+@[expose] public section
 open Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

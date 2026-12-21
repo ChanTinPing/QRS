@@ -1,4 +1,7 @@
-import ERPriceProduct
+module
+
+public import ERPriceProduct
+@[expose] public section
 
 /-! A packet made from independent subpackets has exactly the sum
 of their read costs. Its port ordering can be arbitrary. -/

@@ -1,4 +1,7 @@
-import ZigzagPosMomMixSparse
+module
+
+public import ZigzagPosMomMixSparse
+@[expose] public section
 
 /-! The centering condition is implied by concentration of the
 sum of the independent marks. The relevant linear tilts can be

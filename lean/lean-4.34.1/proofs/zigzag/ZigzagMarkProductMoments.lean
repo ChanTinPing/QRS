@@ -1,4 +1,7 @@
-import ZigzagMarkSubgaussian
+module
+
+public import ZigzagMarkSubgaussian
+@[expose] public section
 
 /-! The first and second moments of sums of independent normalized
 marks over an actual finite vertex set. -/

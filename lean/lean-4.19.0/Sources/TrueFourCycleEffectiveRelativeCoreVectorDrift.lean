@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreFields
-import TrueFourCycleEffectiveRelativeCoreDriftEnvelope
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFields
+public import TrueFourCycleEffectiveRelativeCoreDriftEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialActualScore
+module
+
+public import TrueFourCycleNativeInitialActualScore
+@[expose] public section
 
 /-! The full finite sum of the actual stopped initial-preplant
 sector, over both open-link lengths and marks. There is no

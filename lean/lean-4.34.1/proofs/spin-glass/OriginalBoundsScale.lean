@@ -1,5 +1,8 @@
-import FVConditional
-import FVFlexible
+module
+
+public import FVConditional
+public import FVFlexible
+@[expose] public section
 
 /-! # Parameters and constants of the original large-scale estimate -/
 

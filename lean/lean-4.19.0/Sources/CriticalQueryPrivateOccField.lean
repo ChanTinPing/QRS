@@ -1,5 +1,8 @@
-import CriticalQueryReferenceResidual
-import CriticalQueryMonotoneBernoulli
+module
+
+public import CriticalQueryReferenceResidual
+public import CriticalQueryMonotoneBernoulli
+@[expose] public section
 
 /-!
 # A private occurrence field can be fully sampled in advance

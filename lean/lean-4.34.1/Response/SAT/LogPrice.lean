@@ -1,5 +1,8 @@
-import Response.Observation.LogPrice
-import Response.SAT.Fee
+module
+
+public import Response.Observation.LogPrice
+public import Response.SAT.Fee
+@[expose] public section
 
 /-!
 # SAT site entropy under a logarithmic prior budget

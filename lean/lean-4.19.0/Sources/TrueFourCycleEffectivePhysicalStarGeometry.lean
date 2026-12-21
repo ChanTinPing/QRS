@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePhysicalAnchorNativePower
+module
+
+public import TrueFourCycleEffectivePhysicalAnchorNativePower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

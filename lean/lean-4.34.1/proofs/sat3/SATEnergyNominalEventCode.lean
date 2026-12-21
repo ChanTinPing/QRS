@@ -1,6 +1,9 @@
-import SATEnergyNominalActualEvent
-import SATEnergyDecodedSupport
-import SATEnergyLiteralMarkDecoder
+module
+
+public import SATEnergyNominalActualEvent
+public import SATEnergyDecodedSupport
+public import SATEnergyLiteralMarkDecoder
+@[expose] public section
 
 /-! Finite bounded event transcripts retain no physical copy label. The decoded fold
 is the query state of the replacement reader; arbitrary inconsistent codes are harmless. -/

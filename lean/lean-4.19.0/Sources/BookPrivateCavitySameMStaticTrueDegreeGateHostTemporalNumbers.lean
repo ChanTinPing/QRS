@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCalNumbers
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCalNumbers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Filter Set NormedSpace Real Asymptotics

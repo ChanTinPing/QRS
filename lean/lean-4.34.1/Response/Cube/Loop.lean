@@ -1,4 +1,7 @@
-import Response.Cube.Resume
+module
+
+public import Response.Cube.Resume
+@[expose] public section
 
 noncomputable section
 open Finset

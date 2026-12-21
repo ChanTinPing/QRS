@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestCleanChordLaw
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import CriticalQueryTrueResidualForestCleanChordLaw
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

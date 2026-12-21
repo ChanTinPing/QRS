@@ -1,5 +1,8 @@
-import Response.SATGraph.Completion
-import Response.SATGraph.Strict
+module
+
+public import Response.SATGraph.Completion
+public import Response.SATGraph.Strict
+@[expose] public section
 
 /-!
 # The observable partial graph suffices

@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceGatedTV
-import CriticalQuerySeededReferencePins
+module
+
+public import CriticalQuerySeededReferenceGatedTV
+public import CriticalQuerySeededReferencePins
+@[expose] public section
 
 /-! Seed-pinned birth comparison with a fixed gate; no subcriticality is used. -/
 namespace JSP960.CriticalQuery.FixedSample

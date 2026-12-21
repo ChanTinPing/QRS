@@ -1,5 +1,8 @@
-import TrueFourCycleMixedBraceChronology
-import BookSingleSurvivalCatalog
+module
+
+public import TrueFourCycleMixedBraceChronology
+public import BookSingleSurvivalCatalog
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffSignedPathLedger
-import Mathlib.Tactic
+module
+
+public import TrueFourCycleIndependentOffSignedPathLedger
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

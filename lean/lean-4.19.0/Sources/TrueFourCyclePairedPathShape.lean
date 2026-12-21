@@ -1,4 +1,7 @@
-import TrueFourCyclePairedPriorOrder
+module
+
+public import TrueFourCyclePairedPriorOrder
+@[expose] public section
 
 /-! On the genuine physical pivotal route, every cut after the
 singleton entrance has exactly two focus resources and omits its

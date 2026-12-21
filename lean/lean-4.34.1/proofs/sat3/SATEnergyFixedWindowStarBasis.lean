@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowStarCash
-import SATEnergyStarContract
+module
+
+public import SATEnergyFixedWindowStarCash
+public import SATEnergyStarContract
+@[expose] public section
 
 /-! Exactly one variable public type for every pair of Poisson counts,
 and one clause public type. Extend the atomic sum by zero elsewhere. -/

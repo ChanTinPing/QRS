@@ -1,5 +1,8 @@
-import ERTargetOrder
-import ERPrefixPrice
+module
+
+public import ERTargetOrder
+public import ERPrefixPrice
+@[expose] public section
 
 /-! The iid comparison target is the unconditioned public experiment.
 Only an infeasible order can cause different fallbacks, and every

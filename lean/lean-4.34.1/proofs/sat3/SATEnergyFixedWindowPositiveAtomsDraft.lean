@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Dirac.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Positive-atom/complement bridge for ONE fixed normalized
 discrete window. This does not construct a window law, prove physical

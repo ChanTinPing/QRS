@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterMask
-import TrueFourCycleEffectiveSignedResourceProxyPathActualShortRebase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterMask
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualShortRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

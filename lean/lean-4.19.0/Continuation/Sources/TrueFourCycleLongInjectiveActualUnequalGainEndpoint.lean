@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualRetainedScore
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TrueFourCycleLongInjectiveActualRetainedScore
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import ERResidualBridge
-import ERResidualBranch
+module
+
+public import ERResidualBridge
+public import ERResidualBranch
+@[expose] public section
 
 /-! Transfer the difference on a supported branch in a single
 comparison on the physical output. Both conditional tests use the

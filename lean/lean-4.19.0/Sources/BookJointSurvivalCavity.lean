@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Tactic
+@[expose] public section
 
 /-!
 Explicit deterministic remainder estimates for the disabled private cavity

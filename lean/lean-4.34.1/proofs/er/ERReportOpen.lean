@@ -1,5 +1,8 @@
-import ERReportPrice
-import Response.SATGraph.OpenReport
+module
+
+public import ERReportPrice
+public import Response.SATGraph.OpenReport
+@[expose] public section
 
 /-! Identify the ideal half of the existing actual-vs-product joint
 packet comparison with the measured single-star update, including zero

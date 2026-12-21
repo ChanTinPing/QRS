@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRetainedTaggedCones
+module
+
+public import TrueFourCycleNativeRetainedTaggedCones
+@[expose] public section
 
 /-! Conditional on a genuine stopped cell, *full* retained side
 rows in many tagged private attachments still have the product

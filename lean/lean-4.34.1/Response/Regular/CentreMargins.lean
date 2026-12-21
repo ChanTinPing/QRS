@@ -1,4 +1,7 @@
-import Response.Regular.CentreBounds
+module
+
+public import Response.Regular.CentreBounds
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,4 +1,7 @@
-import Response.Regular.PrunedSecond
+module
+
+public import Response.Regular.PrunedSecond
+@[expose] public section
 
 open Real Finset Filter Topology Equiv
 open scoped Classical

@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrivateLogicalReroot
+module
+
+public import TrueFourCycleNativePrivateLogicalReroot
+@[expose] public section
 
 /-! Exact private catalogue correspondence for a scoped caller.
 An outside face hitting two planted resources would have all three

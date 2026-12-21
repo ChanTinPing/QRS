@@ -1,4 +1,7 @@
-import SATEnergyMicroClock
+module
+
+public import SATEnergyMicroClock
+@[expose] public section
 
 /-!
 # Earliest-request clocks: adding a testing-clause request

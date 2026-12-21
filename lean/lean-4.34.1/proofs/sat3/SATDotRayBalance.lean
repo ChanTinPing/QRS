@@ -1,4 +1,7 @@
-import SATDotRayMoments
+module
+
+public import SATDotRayMoments
+@[expose] public section
 
 /-! Updated high-price budget. An exact rational matrix comparison incurs
 no BLAS or binary conversion overhead. Rebalance the two signed-tail

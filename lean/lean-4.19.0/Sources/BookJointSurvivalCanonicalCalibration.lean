@@ -1,6 +1,9 @@
-import BookJointSurvivalCompletedMass
-import BookPrivateCavityShapeReplayMass
-import BookPrivateCavityBannedSingletonIntegration
+module
+
+public import BookJointSurvivalCompletedMass
+public import BookPrivateCavityShapeReplayMass
+public import BookPrivateCavityBannedSingletonIntegration
+@[expose] public section
 
 /-! Connect the decoded finite request types to the actual one-focus and
 two-focus cavity calibration, on the exact same trimmed host catalogue. -/

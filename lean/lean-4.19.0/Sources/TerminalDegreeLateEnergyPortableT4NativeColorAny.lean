@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableT4NativeColor
+module
+
+public import TerminalDegreeLateEnergyPortableT4NativeColor
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir JSP960.BookJointSurvival.Timeline
 open scoped BigOperators Topology

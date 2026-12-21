@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreDrift
-import TrueFourCycleEffectiveLinkTimeRecovered
+module
+
+public import TrueFourCycleEffectiveRelativeCoreDrift
+public import TrueFourCycleEffectiveLinkTimeRecovered
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

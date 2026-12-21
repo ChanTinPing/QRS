@@ -1,5 +1,8 @@
-import CriticalQueryTrueCanonicalWidthTail
-import CriticalQueryTrueTFExplicitBill
+module
+
+public import CriticalQueryTrueCanonicalWidthTail
+public import CriticalQueryTrueTFExplicitBill
+@[expose] public section
 
 /-! A deterministic sufficient condition for the actual rank-bin read guard.
 Only the decoded width and discovered count enter the reference rates. -/

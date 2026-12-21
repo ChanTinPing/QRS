@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialActualBraceLegs
+module
+
+public import TrueFourCycleNativeInitialActualBraceLegs
+@[expose] public section
 
 /-! The shared private mark is the last decoded site. Hence a
 labelled private chart is charged against one exact marked index,

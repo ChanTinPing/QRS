@@ -1,6 +1,9 @@
-import TrueFourCycleDirectMixedNuisanceUnion
-import TrueFourCycleMarginalGateLaw
-import TrueFourCycleNonincidentSubrosterProjection
+module
+
+public import TrueFourCycleDirectMixedNuisanceUnion
+public import TrueFourCycleMarginalGateLaw
+public import TrueFourCycleNonincidentSubrosterProjection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

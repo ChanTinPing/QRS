@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedPrefixLocalField
-import TrueFourCycleEffectiveSharedSpokeSignedClipped
-import TrueFourCycleEffectiveSharedSpokePhaseSigned
-import TrueFourCycleAdjacentOpenPhysicalClip
+module
+
+public import TrueFourCycleEffectiveSignedPrefixLocalField
+public import TrueFourCycleEffectiveSharedSpokeSignedClipped
+public import TrueFourCycleEffectiveSharedSpokePhaseSigned
+public import TrueFourCycleAdjacentOpenPhysicalClip
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

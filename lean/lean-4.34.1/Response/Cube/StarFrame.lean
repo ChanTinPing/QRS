@@ -1,4 +1,7 @@
-import Response.Cube.Frontier
+module
+
+public import Response.Cube.Frontier
+@[expose] public section
 
 noncomputable section
 open Finset

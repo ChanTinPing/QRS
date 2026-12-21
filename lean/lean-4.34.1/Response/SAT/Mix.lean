@@ -1,5 +1,8 @@
-import Response.SAT.Positive
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Response.SAT.Positive
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+@[expose] public section
 open MeasureTheory Real
 open scoped ENNReal
 noncomputable section

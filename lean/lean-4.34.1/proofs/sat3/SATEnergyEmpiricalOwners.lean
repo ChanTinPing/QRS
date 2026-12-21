@@ -1,6 +1,9 @@
-import SATEnergyTableSaving
-import SATEnergyRedrawTotal
-import SATEnergyFrameAccess
+module
+
+public import SATEnergyTableSaving
+public import SATEnergyRedrawTotal
+public import SATEnergyFrameAccess
+@[expose] public section
 
 /-! Adding the per-owner tax caps is exactly a double count of the
 socket entropy, once at each endpoint of every matched occurrence. -/

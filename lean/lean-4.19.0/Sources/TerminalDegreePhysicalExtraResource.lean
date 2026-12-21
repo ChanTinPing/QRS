@@ -1,4 +1,7 @@
-import TerminalDegreeExactDefectSpines
+module
+
+public import TerminalDegreeExactDefectSpines
+@[expose] public section
 
 /-! The diagnosed extra is a distinct physical resource. No retained
 ordinary triangle other than the final entered one contains the fresh

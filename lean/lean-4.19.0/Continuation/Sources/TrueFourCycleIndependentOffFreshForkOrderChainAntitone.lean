@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshWeightedSchedulesExact
+module
+
+public import TrueFourCycleIndependentOffFreshWeightedSchedulesExact
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped Classical

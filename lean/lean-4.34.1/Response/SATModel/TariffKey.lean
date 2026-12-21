@@ -1,5 +1,8 @@
-import Response.SATModel.Drip
-import Response.SATModel.UnitLog
+module
+
+public import Response.SATModel.Drip
+public import Response.SATModel.UnitLog
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

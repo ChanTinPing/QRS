@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCappedPartition
-import TrueFourCycleNativeInitialAcceptedPrefixAverage
+public import TrueFourCycleOpenWedgeCappedPartition
+public import TrueFourCycleNativeInitialAcceptedPrefixAverage
+@[expose] public section
 
 /-! Reindex the exact finite owner roster by the same fixed length,
 anchor and two endpoints used by the annealed exterior envelopes. -/

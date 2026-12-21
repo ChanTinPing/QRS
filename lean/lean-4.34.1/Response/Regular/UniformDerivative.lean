@@ -1,5 +1,8 @@
-import Response.Regular.DerivativeEstimate
-import Response.Regular.PointwiseCriterion
+module
+
+public import Response.Regular.DerivativeEstimate
+public import Response.Regular.PointwiseCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

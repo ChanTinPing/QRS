@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeOldNewBudget
+module
+
+public import TrueFourCycleNativeConeOldNewBudget
+@[expose] public section
 
 /-! Inward repicking can create a second kind of seam: two distinct
 and disjoint paid ports may point to the same named gate. This is

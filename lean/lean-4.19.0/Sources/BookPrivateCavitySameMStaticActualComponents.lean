@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPathTail
-import Mathlib.Combinatorics.SimpleGraph.Path
+module
+
+public import BookPrivateCavitySameMStaticPathTail
+public import Mathlib.Combinatorics.SimpleGraph.Path
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

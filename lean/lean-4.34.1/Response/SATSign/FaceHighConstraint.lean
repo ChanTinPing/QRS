@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighCommonRows
+module
+
+public import Response.SATSign.FaceHighCommonRows
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

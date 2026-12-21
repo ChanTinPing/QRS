@@ -1,5 +1,8 @@
-import DotRegularNegative
-import Response.Regular.DotOutsidePersistence
+module
+
+public import DotRegularNegative
+public import Response.Regular.DotOutsidePersistence
+@[expose] public section
 
 /-! Extend one strictly negative hard table to all higher fixed degrees
 without an assumption of monotonicity across regular graph distributions. -/

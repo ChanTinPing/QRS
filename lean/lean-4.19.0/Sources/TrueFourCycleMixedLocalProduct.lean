@@ -1,6 +1,9 @@
-import TrueFourCycleMixedNumbering
-import BookJointSurvivalCappedPay
-import BookPrivateCavityUnitSupport
+module
+
+public import TrueFourCycleMixedNumbering
+public import BookJointSurvivalCappedPay
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 /-! Fully calibrated mass of a fixed mixed certificate. We may drop
 initial singleton tests entirely. A bounded number of unpaid marked

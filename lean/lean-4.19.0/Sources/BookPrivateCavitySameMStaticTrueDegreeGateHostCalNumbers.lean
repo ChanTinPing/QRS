@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualCal
-import BookPrivateCavityBannedAsymptotic
-import BookPrivateCavitySpectralAsymptotic
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualCal
+public import BookPrivateCavityBannedAsymptotic
+public import BookPrivateCavitySpectralAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Filter Set NormedSpace Asymptotics Real

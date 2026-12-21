@@ -1,5 +1,8 @@
-import NorthRows79x32
-import SATDotNorthActualRow
+module
+
+public import NorthRows79x32
+public import SATDotNorthActualRow
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite Response.SATSign.Middle.NorthFinite.Pack
 open Response.SATSign.Middle.NorthFinite.Pack.Batch
 namespace NorthRaw

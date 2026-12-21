@@ -1,4 +1,7 @@
-import SATTaggedLift
+module
+
+public import SATTaggedLift
+@[expose] public section
 
 /-! Price the omitted marks at the full arm, with a quadratic correction. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import ERReportRootPhysical
-import ERReportOutward
+module
+
+public import ERReportRootPhysical
+public import ERReportOutward
+@[expose] public section
 
 /-! Outward failure of a true sibling packet, in the original physical
 parent conditioned on its nominated root being a hole. -/

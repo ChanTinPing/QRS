@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateGenuineCanonicalSix
-import TrueFourCycleNativeLateGenuinePrefixSeed
-import TrueFourCycleNativeSeedDirtyMass
+module
+
+public import TrueFourCycleNativeLateGenuineCanonicalSix
+public import TrueFourCycleNativeLateGenuinePrefixSeed
+public import TrueFourCycleNativeSeedDirtyMass
+@[expose] public section
 
 /-! Feed a late genuine rejection, using exactly the earlier
 prefix-frozen chart and unchanged physical tape, to the canonical

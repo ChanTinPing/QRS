@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePoissonPacket
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePoissonPacket
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO
 open scoped Classical

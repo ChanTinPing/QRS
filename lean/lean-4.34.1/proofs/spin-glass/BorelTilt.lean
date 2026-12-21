@@ -1,6 +1,9 @@
-import BorelTiltSimple
-import FinitePositivity
-import Signed
+module
+
+public import BorelTiltSimple
+public import FinitePositivity
+public import Signed
+@[expose] public section
 
 /-!
 # Signed log moment and linear positivity for arbitrary probability priors

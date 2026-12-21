@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualCommonCount
-import TrueFourCycleIndependentOffShortTrueRootForkRoster
-import TrueFourCycleIndependentOffShortActualFootprintTable
+module
+
+public import TrueFourCycleLongInjectiveActualCommonCount
+public import TrueFourCycleIndependentOffShortTrueRootForkRoster
+public import TrueFourCycleIndependentOffShortActualFootprintTable
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

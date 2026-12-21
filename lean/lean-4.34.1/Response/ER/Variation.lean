@@ -1,5 +1,8 @@
-import Response.ER.Transform
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import Response.ER.Transform
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Real Filter Finset
 open scoped NNReal ENNReal Topology

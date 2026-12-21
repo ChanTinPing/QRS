@@ -1,5 +1,8 @@
-import ZigzagSparseExtraction
-import Response.Zigzag.Occupancy
+module
+
+public import ZigzagSparseExtraction
+public import Response.Zigzag.Occupancy
+@[expose] public section
 
 /-! The large-top-coincidence tail of the sparse high-side sum.
 It uses the same finite extraction factor and a signed exponential

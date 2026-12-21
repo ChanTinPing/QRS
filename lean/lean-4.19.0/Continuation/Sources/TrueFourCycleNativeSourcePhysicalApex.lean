@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: intended for the sole serial Lean checker.
-import TrueFourCycleNativeSourcePhysicalBudget
+public import TrueFourCycleNativeSourcePhysicalBudget
+@[expose] public section
 
 /-! The actual annealed equal/mixed raw-source bounds with the concrete
 shared accepted-cut scales substituted. No signed effective-kernel

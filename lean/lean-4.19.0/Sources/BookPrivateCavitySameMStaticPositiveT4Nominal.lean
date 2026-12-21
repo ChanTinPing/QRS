@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Endpoint
+
+public import BookPrivateCavitySameMStaticPositiveT4Endpoint
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival
 open IntegerCut OffPathEnvelope Filter

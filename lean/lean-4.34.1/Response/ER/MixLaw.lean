@@ -1,6 +1,9 @@
-import Response.Overlap.FeeIdentity
-import Response.Overlap.RowBound
-import Response.ER.Compact
+module
+
+public import Response.Overlap.FeeIdentity
+public import Response.Overlap.RowBound
+public import Response.ER.Compact
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.Overlap.Shift

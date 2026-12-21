@@ -1,5 +1,8 @@
-import ZigzagRetainedIntensity
-import Response.Zigzag.Generic
+module
+
+public import ZigzagRetainedIntensity
+public import Response.Zigzag.Generic
+@[expose] public section
 
 /-! Baseline mass of the labels excluded by the retained rule. Two
 forced edges use three or four vertices, so this cost is of second order. -/

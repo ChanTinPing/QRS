@@ -1,169 +1,172 @@
-import Response.ER.Star
-import Response.ER.Moments
-import Response.ER.Law
-import Response.ER.Kernel
-import Response.ER.Inclusion
-import Response.ER.Compact
-import Response.ER.Transform
-import Response.ER.Variation
-import Response.ER.Telescope
-import Response.ER.Slope
-import Response.ER.Occupancy
-import Response.ER.Mean
-import Response.ER.Lip
-import Response.ER.Dual
-import Response.ER.Replace
-import Response.ER.Contract
-import Response.ER.Window
-import Response.ER.Second
-import Response.ER.Jensen
-import Response.ER.Lower
-import Response.ER.Middle
-import Response.ER.Tilt
-import Response.ER.Low
-import Response.ER.LowRange
-import Response.ER.Classify
-import Response.ER.Minimum
-import Response.ER.Density
-import Response.ER.Early
-import Response.ER.Monotone
-import Response.ER.Scalar
-import Response.ER.Sharp
-import Response.ER.Integrated
-import Response.ER.Endpoints
-import Response.ER.Iteration
-import Response.ER.Branch
-import Response.ER.Schur
-import Response.ER.Gram
-import Response.ER.Forced
-import Response.ER.Feature
-import Response.ER.Compare
-import Response.ER.Ensemble
-import Response.ER.Operator
-import Response.ER.Flow
-import Response.ER.Split
-import Response.ER.Slots
-import Response.ER.Coins
-import Response.ER.Simple
-import Response.ER.Diag
-import Response.ER.Cut
-import Response.ER.CutError
-import Response.ER.Free
-import Response.ER.Words
-import Response.ER.Sites
-import Response.ER.Atomic
-import Response.ER.Quadratic
-import Response.ER.Decay
-import Response.ER.Discretize
-import Response.ER.Upper
-import Response.ER.ProbeLaw
-import Response.ER.Reject
-import Response.ER.Iid
-import Response.ER.Adaptive
-import Response.ER.Transversal
-import Response.ER.Array
-import Response.ER.Peel
-import Response.ER.Condition
-import Response.ER.Palette
-import Response.ER.Parameters
-import Response.ER.Three
-import Response.ER.Shift
-import Response.ER.Delay
-import Response.ER.Mixture
-import Response.ER.Edges
-import Response.ER.Partial
-import Response.ER.Loops
-import Response.ER.Prescribed
-import Response.ER.Bridge
-import Response.ER.Profile
-import Response.ER.Series
-import Response.ER.Gap
-import Response.ER.Deletion
-import Response.ER.Times
-import Response.ER.Optimal
-import Response.ER.Repair
-import Response.ER.Reciprocal
-import Response.ER.Raw
-import Response.ER.Tails
-import Response.ER.Amplify
-import Response.ER.Fewer
-import Response.ER.RawPower
-import Response.ER.PoissonLower
-import Response.ER.BinLower
-import Response.ER.Binomial
-import Response.ER.Samples
-import Response.ER.Counts
-import Response.ER.Histogram
-import Response.ER.Mode
-import Response.ER.Empirical
-import Response.ER.Paired
-import Response.ER.Within
-import Response.ER.Record
-import Response.ER.DegreeLaw
-import Response.ER.Shuffle
-import Response.ER.Forget
-import Response.ER.Price
-import Response.ER.PairCounts
-import Response.ER.EdgeOrth
-import Response.ER.Alternate
-import Response.ER.OneLayer
-import Response.ER.Observe
-import Response.ER.Pointed
-import Response.ER.Information
-import Response.ER.Slice
-import Response.ER.Variance
-import Response.ER.Sandwich
-import Response.ER.FixedLaw
-import Response.ER.Adjacent
-import Response.ER.Consequences
-import Response.ER.Circuit
-import Response.ER.Pack
-import Response.ER.Net
-import Response.ER.SendBit
-import Response.ER.ManyBits
-import Response.ER.Shared
-import Response.ER.Distinguish
-import Response.ER.Multiplicity
-import Response.ER.Leaf
-import Response.ER.Choices
-import Response.ER.Realize
-import Response.ER.Balance
-import Response.ER.Component
-import Response.ER.Fair
-import Response.ER.Double
-import Response.ER.Rescale
-import Response.ER.Fibre
-import Response.ER.Letters
-import Response.ER.Absence
-import Response.ER.AddLetter
-import Response.ER.Affinity
-import Response.ER.Marked
-import Response.ER.ChannelMean
-import Response.ER.NearLetter
-import Response.ER.NearReport
-import Response.ER.PriorPrice
-import Response.ER.TiltSum
-import Response.ER.CavityLaw
-import Response.ER.Reveal
-import Response.ER.ChannelRate
-import Response.ER.Posterior
-import Response.ER.Pinning
-import Response.ER.PinBudget
-import Response.ER.Replica
-import Response.ER.ReplicaVariance
-import Response.ER.CrossPin
-import Response.ER.Determinant
-import Response.ER.DetChange
-import Response.ER.Priced
-import Response.ER.CrossTilt
-import Response.ER.ReversePrice
-import Response.ER.MixLaw
-import Response.ER.PoissonMatrix
-import Response.ER.ShuffleBound
-import Response.ER.Symmetric
-import Response.ER.Clash
-import Response.ER.PairCost
-import Response.ER.MixedRate
-import Response.ER.Joint
-import Response.ER.ExtensionPairs
-import Response.ER.RateLimit
+module
+
+public import Response.ER.Star
+public import Response.ER.Moments
+public import Response.ER.Law
+public import Response.ER.Kernel
+public import Response.ER.Inclusion
+public import Response.ER.Compact
+public import Response.ER.Transform
+public import Response.ER.Variation
+public import Response.ER.Telescope
+public import Response.ER.Slope
+public import Response.ER.Occupancy
+public import Response.ER.Mean
+public import Response.ER.Lip
+public import Response.ER.Dual
+public import Response.ER.Replace
+public import Response.ER.Contract
+public import Response.ER.Window
+public import Response.ER.Second
+public import Response.ER.Jensen
+public import Response.ER.Lower
+public import Response.ER.Middle
+public import Response.ER.Tilt
+public import Response.ER.Low
+public import Response.ER.LowRange
+public import Response.ER.Classify
+public import Response.ER.Minimum
+public import Response.ER.Density
+public import Response.ER.Early
+public import Response.ER.Monotone
+public import Response.ER.Scalar
+public import Response.ER.Sharp
+public import Response.ER.Integrated
+public import Response.ER.Endpoints
+public import Response.ER.Iteration
+public import Response.ER.Branch
+public import Response.ER.Schur
+public import Response.ER.Gram
+public import Response.ER.Forced
+public import Response.ER.Feature
+public import Response.ER.Compare
+public import Response.ER.Ensemble
+public import Response.ER.Operator
+public import Response.ER.Flow
+public import Response.ER.Split
+public import Response.ER.Slots
+public import Response.ER.Coins
+public import Response.ER.Simple
+public import Response.ER.Diag
+public import Response.ER.Cut
+public import Response.ER.CutError
+public import Response.ER.Free
+public import Response.ER.Words
+public import Response.ER.Sites
+public import Response.ER.Atomic
+public import Response.ER.Quadratic
+public import Response.ER.Decay
+public import Response.ER.Discretize
+public import Response.ER.Upper
+public import Response.ER.ProbeLaw
+public import Response.ER.Reject
+public import Response.ER.Iid
+public import Response.ER.Adaptive
+public import Response.ER.Transversal
+public import Response.ER.Array
+public import Response.ER.Peel
+public import Response.ER.Condition
+public import Response.ER.Palette
+public import Response.ER.Parameters
+public import Response.ER.Three
+public import Response.ER.Shift
+public import Response.ER.Delay
+public import Response.ER.Mixture
+public import Response.ER.Edges
+public import Response.ER.Partial
+public import Response.ER.Loops
+public import Response.ER.Prescribed
+public import Response.ER.Bridge
+public import Response.ER.Profile
+public import Response.ER.Series
+public import Response.ER.Gap
+public import Response.ER.Deletion
+public import Response.ER.Times
+public import Response.ER.Optimal
+public import Response.ER.Repair
+public import Response.ER.Reciprocal
+public import Response.ER.Raw
+public import Response.ER.Tails
+public import Response.ER.Amplify
+public import Response.ER.Fewer
+public import Response.ER.RawPower
+public import Response.ER.PoissonLower
+public import Response.ER.BinLower
+public import Response.ER.Binomial
+public import Response.ER.Samples
+public import Response.ER.Counts
+public import Response.ER.Histogram
+public import Response.ER.Mode
+public import Response.ER.Empirical
+public import Response.ER.Paired
+public import Response.ER.Within
+public import Response.ER.Record
+public import Response.ER.DegreeLaw
+public import Response.ER.Shuffle
+public import Response.ER.Forget
+public import Response.ER.Price
+public import Response.ER.PairCounts
+public import Response.ER.EdgeOrth
+public import Response.ER.Alternate
+public import Response.ER.OneLayer
+public import Response.ER.Observe
+public import Response.ER.Pointed
+public import Response.ER.Information
+public import Response.ER.Slice
+public import Response.ER.Variance
+public import Response.ER.Sandwich
+public import Response.ER.FixedLaw
+public import Response.ER.Adjacent
+public import Response.ER.Consequences
+public import Response.ER.Circuit
+public import Response.ER.Pack
+public import Response.ER.Net
+public import Response.ER.SendBit
+public import Response.ER.ManyBits
+public import Response.ER.Shared
+public import Response.ER.Distinguish
+public import Response.ER.Multiplicity
+public import Response.ER.Leaf
+public import Response.ER.Choices
+public import Response.ER.Realize
+public import Response.ER.Balance
+public import Response.ER.Component
+public import Response.ER.Fair
+public import Response.ER.Double
+public import Response.ER.Rescale
+public import Response.ER.Fibre
+public import Response.ER.Letters
+public import Response.ER.Absence
+public import Response.ER.AddLetter
+public import Response.ER.Affinity
+public import Response.ER.Marked
+public import Response.ER.ChannelMean
+public import Response.ER.NearLetter
+public import Response.ER.NearReport
+public import Response.ER.PriorPrice
+public import Response.ER.TiltSum
+public import Response.ER.CavityLaw
+public import Response.ER.Reveal
+public import Response.ER.ChannelRate
+public import Response.ER.Posterior
+public import Response.ER.Pinning
+public import Response.ER.PinBudget
+public import Response.ER.Replica
+public import Response.ER.ReplicaVariance
+public import Response.ER.CrossPin
+public import Response.ER.Determinant
+public import Response.ER.DetChange
+public import Response.ER.Priced
+public import Response.ER.CrossTilt
+public import Response.ER.ReversePrice
+public import Response.ER.MixLaw
+public import Response.ER.PoissonMatrix
+public import Response.ER.ShuffleBound
+public import Response.ER.Symmetric
+public import Response.ER.Clash
+public import Response.ER.PairCost
+public import Response.ER.MixedRate
+public import Response.ER.Joint
+public import Response.ER.ExtensionPairs
+public import Response.ER.RateLimit
+@[expose] public section

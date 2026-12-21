@@ -1,6 +1,9 @@
-import ERResidualParts
-import ERReportActualRestoredRead
-import ERReportActualD2
+module
+
+public import ERResidualParts
+public import ERReportActualRestoredRead
+public import ERReportActualD2
+@[expose] public section
 
 /-! Pin transcripts depend on the retained letters alone. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualActiveGate
-import TrueFourCycleNativeActualThirdSeedOpenCore
+module
+
+public import TrueFourCycleNativeActualActiveGate
+public import TrueFourCycleNativeActualThirdSeedOpenCore
+@[expose] public section
 
 /-! A registered cross-colour gate returns the actual root colours
 and the canonical open shape. A one-born contact with two gates

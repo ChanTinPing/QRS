@@ -1,5 +1,8 @@
-import Response.ERLower.PoissonProfile
-import Response.ERLower.PairUpper
+module
+
+public import Response.ERLower.PoissonProfile
+public import Response.ERLower.PairUpper
+@[expose] public section
 
 open Finset Filter Real Response.ER Response.ER.Profile Response.Overlap
 open scoped Topology

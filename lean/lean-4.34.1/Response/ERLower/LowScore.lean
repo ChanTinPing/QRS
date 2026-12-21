@@ -1,5 +1,8 @@
-import Response.ERLower.AvailableSecond
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.ERLower.AvailableSecond
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! A six-Lipschitz readout of many missing-colour opportunities.
 A large input can veto only one colour. The remaining coordinates pay

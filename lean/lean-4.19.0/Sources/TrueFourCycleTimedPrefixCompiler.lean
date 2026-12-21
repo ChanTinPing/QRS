@@ -1,5 +1,8 @@
-import TrueFourCycleTimedStrict
-import TrueFourCycleRegisteredCompiler
+module
+
+public import TrueFourCycleTimedStrict
+public import TrueFourCycleRegisteredCompiler
+@[expose] public section
 
 /-! Precision bridge for observations at a genuine time t:
 compilation of the observed prefix may consult the private schedules

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhysicalL1
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhysicalL1
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

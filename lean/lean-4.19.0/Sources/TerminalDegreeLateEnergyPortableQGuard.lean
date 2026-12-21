@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLTriangleAll
-import BookPrivateCavityIntegerWheel
-import TerminalDegreeLateEnergyPortableMovingRows
+module
+
+public import BookPrivateCavityBFLTriangleAll
+public import BookPrivateCavityIntegerWheel
+public import TerminalDegreeLateEnergyPortableMovingRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.BookPrivateCavity.SameM

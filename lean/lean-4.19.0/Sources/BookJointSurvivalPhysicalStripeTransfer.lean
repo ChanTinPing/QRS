@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalAggregateEndpoint
+module
+
+public import BookJointSurvivalPhysicalAggregateEndpoint
+@[expose] public section
 
 /-! The only remaining BFL-to-maximum interface: convert a uniform
 row error C n^-gamma on its common moving stripe to the canonical

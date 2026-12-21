@@ -1,5 +1,8 @@
-import ERResidualOffer
-import ERResidualReduction
+module
+
+public import ERResidualOffer
+public import ERResidualReduction
+@[expose] public section
 
 /-! The only physical comparison needed is between two finite
 averages on the same row and pin observation. The late-row

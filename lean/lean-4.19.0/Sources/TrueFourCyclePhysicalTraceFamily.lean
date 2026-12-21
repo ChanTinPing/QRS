@@ -1,5 +1,8 @@
-import TrueFourCycleSuccessfulTraceFamily
-import BookJointSurvivalTrimReset
+module
+
+public import TrueFourCycleSuccessfulTraceFamily
+public import BookJointSurvivalTrimReset
+@[expose] public section
 
 /-! The support of a successful paired replay may be assigned to two
 actual earlier sources. The only physical restriction is that each

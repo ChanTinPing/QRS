@@ -1,6 +1,9 @@
-import CriticalQueryActualActiveTail
-import CriticalQueryActualOldTail
-import CriticalQueryCanonicalReplay
+module
+
+public import CriticalQueryActualActiveTail
+public import CriticalQueryActualOldTail
+public import CriticalQueryCanonicalReplay
+@[expose] public section
 
 /-!
 # Joint live and historical error budgets on one true FIFO law

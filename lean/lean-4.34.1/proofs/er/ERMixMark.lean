@@ -1,7 +1,10 @@
-import ERMixStarGrowth
-import Response.ER.Transversal
-import Response.ERLower.QRSColourHighWitness
-import Response.ER.Slope
+module
+
+public import ERMixStarGrowth
+public import Response.ER.Transversal
+public import Response.ERLower.QRSColourHighWitness
+public import Response.ER.Slope
+@[expose] public section
 
 /-! An additive mark on a Poisson product. No division by a
 one-input weight is needed, including when that weight is zero. -/

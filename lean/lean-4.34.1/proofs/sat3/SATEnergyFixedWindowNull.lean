@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowFull
+module
+
+public import SATEnergyFixedWindowFull
+@[expose] public section
 
 /-! Null events on true edge flags remain null at *every* slot in a
 reinserted star, not just the distinguished one. The proof pays for

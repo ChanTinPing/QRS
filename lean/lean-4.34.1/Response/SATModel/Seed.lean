@@ -1,4 +1,7 @@
-import Response.SATModel.GridWeights
+module
+
+public import Response.SATModel.GridWeights
+@[expose] public section
 
 /-!
 # Center residual to an exact stationary law in the release box

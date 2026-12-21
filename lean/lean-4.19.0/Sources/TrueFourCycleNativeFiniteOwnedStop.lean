@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOwnedObservable
-import TrueFourCycleAnnotatedUnreadKernel
+module
+
+public import TrueFourCycleNativeOwnedObservable
+public import TrueFourCycleAnnotatedUnreadKernel
+@[expose] public section
 
 /-! Finite cone-owned coordinate types use actual eligible triangles
 and actual present resources, not a hypothetical clock at every

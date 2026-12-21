@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowAtomBridge
+module
+
+public import SATEnergyFixedWindowAtomBridge
+@[expose] public section
 
 /-! The clock's intrinsic clause ball is precisely the physical
 clause tree stopped at generation sum(caps)+1. Its final variables

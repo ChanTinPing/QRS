@@ -1,6 +1,9 @@
-import SATEnergyNamedPacketClock
-import SATEnergyPacketLiteralOrigin
-import SATEnergyWordTrialHard
+module
+
+public import SATEnergyNamedPacketClock
+public import SATEnergyPacketLiteralOrigin
+public import SATEnergyWordTrialHard
+@[expose] public section
 
 /-! The actual and named packets have the same complete clauses and variable
 incidences. Incomplete physical clauses may leave one or two reported ports;

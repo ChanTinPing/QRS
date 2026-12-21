@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableSignedDrift
-import TerminalDegreeLateEnergyPortableStripeFamily
+module
+
+public import TerminalDegreeLateEnergyPortableSignedDrift
+public import TerminalDegreeLateEnergyPortableStripeFamily
+@[expose] public section
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity BookPrivateCavity.SameM Filter
 

@@ -1,6 +1,9 @@
-import Response.Regular.ShortCross
-import Response.Regular.ShortHardMark
-import Response.Regular.ShortSum
+module
+
+public import Response.Regular.ShortCross
+public import Response.Regular.ShortHardMark
+public import Response.Regular.ShortSum
+@[expose] public section
 
 open Real
 noncomputable section

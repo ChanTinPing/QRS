@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowRootRevenue
+module
+
+public import SATEnergyFixedWindowRootRevenue
+@[expose] public section
 
 /-! Pointwise upper comparison of a single incoming branch suffices. The
 root test is not tilted. In particular no division by the probability

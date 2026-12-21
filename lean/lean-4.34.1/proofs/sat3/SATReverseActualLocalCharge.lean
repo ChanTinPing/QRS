@@ -1,6 +1,9 @@
-import SATReverseReciprocalRealConnector
-import SATReverseFixedCavityDisintegration
-import SATReverseForwardChargeCountable
+module
+
+public import SATReverseReciprocalRealConnector
+public import SATReverseFixedCavityDisintegration
+public import SATReverseForwardChargeCountable
+@[expose] public section
 
 /-! The local paid KL of the actual signed socket on either
 orientation, against the unchanged native cavity on the same

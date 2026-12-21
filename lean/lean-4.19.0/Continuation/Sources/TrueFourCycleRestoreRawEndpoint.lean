@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreOrderedCoefficient
-import BookJointSurvivalNormalizedMax
+module
+
+public import TrueFourCycleRestoreOrderedCoefficient
+public import BookJointSurvivalNormalizedMax
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

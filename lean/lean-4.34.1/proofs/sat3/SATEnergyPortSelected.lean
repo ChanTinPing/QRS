@@ -1,7 +1,10 @@
-import SATEnergyShiftedRead
-import SATEnergyPortHead
-import SATEnergyCountableFixed
-import SATEnergyRedrawPortAvg
+module
+
+public import SATEnergyShiftedRead
+public import SATEnergyPortHead
+public import SATEnergyCountableFixed
+public import SATEnergyRedrawPortAvg
+@[expose] public section
 
 /-! Finite selection of matching rows. A word may occur many times;
 rows are grouped before normalising the missing-letter posterior. -/

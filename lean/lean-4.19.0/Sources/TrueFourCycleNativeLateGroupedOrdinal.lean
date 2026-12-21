@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualMismatchChart
-import TrueFourCycleNativeRankedClockChambers
+module
+
+public import TrueFourCycleNativeLateActualMismatchChart
+public import TrueFourCycleNativeRankedClockChambers
+@[expose] public section
 
 /-! Group the logical repivot order by physical type. Away from
 a differently owned read of the pivot's own physical type, each

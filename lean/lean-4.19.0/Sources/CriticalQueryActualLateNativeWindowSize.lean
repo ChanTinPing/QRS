@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeJointGate
+module
+
+public import CriticalQueryActualLateNativeJointGate
+@[expose] public section
 
 /-! Deterministic width, quota and fresh-row room following from the
 literal high-probability rank event. Scale r between sqrt n and

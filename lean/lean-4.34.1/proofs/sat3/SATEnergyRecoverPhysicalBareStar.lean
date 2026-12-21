@@ -1,4 +1,7 @@
-import SATEnergyGraftSelectedActualEdge
+module
+
+public import SATEnergyGraftSelectedActualEdge
+@[expose] public section
 
 /-! A coherent half reveals its actual ordered old star: recover the
 counts from depth one and each literal subtree from its indexed reads.

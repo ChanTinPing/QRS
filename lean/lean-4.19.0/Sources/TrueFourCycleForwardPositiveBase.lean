@@ -1,4 +1,7 @@
-import TrueFourCycleForwardSelectedCore
+module
+
+public import TrueFourCycleForwardSelectedCore
+@[expose] public section
 
 /-! Exact positive-extra forward base. Earlier paid faces contribute
 their physical pivot and two born spokes when fresh; an older

@@ -1,5 +1,8 @@
-import RegularRaw
-import Response.Regular.Uniform
+module
+
+public import RegularRaw
+public import Response.Regular.Uniform
+@[expose] public section
 
 /-! A socket-dependent witness needs no averaging at a fixed graph.
 Every positive configuration projects to a colourable graph. -/

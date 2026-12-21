@@ -1,4 +1,7 @@
-import CriticalQueryProtectedOrdinalProgress
+module
+
+public import CriticalQueryProtectedOrdinalProgress
+@[expose] public section
 
 /-! The two scalar registers are exactly the protected chains' latest
 physical labels and exact number of outstanding designated births.

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathMarginals
+module
+
+public import TrueFourCycleEffectivePathMarginals
+@[expose] public section
 
 /-! Each effective probe is a measurable 0/1 readout of finitely many
 possibly heterogeneous clock coordinates. Finite covariance expansion

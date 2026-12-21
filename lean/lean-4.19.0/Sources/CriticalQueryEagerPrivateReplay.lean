@@ -1,6 +1,9 @@
-import CriticalQueryPrivateOccField
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryPrivateOccField
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-!
 # Exact preassigned-clock replay for the entire genuine adaptive trace

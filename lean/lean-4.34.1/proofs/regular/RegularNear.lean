@@ -1,5 +1,8 @@
-import Response.Regular.UniformNear
-import Response.Regular.TwinNear
+module
+
+public import Response.Regular.UniformNear
+public import Response.Regular.TwinNear
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile Response.ER.Warning
 open scoped Classical

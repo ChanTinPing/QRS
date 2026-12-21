@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMappedPathCovariance
+module
+
+public import TrueFourCycleEffectiveMappedPathCovariance
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

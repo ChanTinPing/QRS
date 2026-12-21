@@ -1,4 +1,7 @@
-import CriticalQueryActualLateSevenTermBillBreakdown
+module
+
+public import CriticalQueryActualLateSevenTermBillBreakdown
+@[expose] public section
 
 /-! These are the powers in the late physical debt, not asymptotic
 assumptions about the true random host. The dominant exponent is

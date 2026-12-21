@@ -1,4 +1,7 @@
-import SATMidRay
+module
+
+public import SATMidRay
+@[expose] public section
 
 /-! Elementary weighted maps on real generating rays. -/
 

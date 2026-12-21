@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortActualRelativeWordBank
-import TrueFourCycleIndependentOffShortTableRawCard
-import TrueFourCycleIndependentOffShortNativeInjectiveRelativeDebt
+module
+
+public import TrueFourCycleIndependentOffShortActualRelativeWordBank
+public import TrueFourCycleIndependentOffShortTableRawCard
+public import TrueFourCycleIndependentOffShortNativeInjectiveRelativeDebt
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

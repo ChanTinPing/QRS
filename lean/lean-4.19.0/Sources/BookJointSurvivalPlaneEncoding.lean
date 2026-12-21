@@ -1,5 +1,8 @@
-import BookJointSurvivalShapes
-import BookJointSurvivalForest
+module
+
+public import BookJointSurvivalShapes
+public import BookJointSurvivalForest
+@[expose] public section
 
 /-! A finite forest obeying the resource time order has an actual plane
 encoding. Existence is by deleting a deepest leaf and reinserting it,

@@ -1,4 +1,7 @@
-import Response.Cube.Transcript
+module
+
+public import Response.Cube.Transcript
+@[expose] public section
 
 noncomputable section
 open Finset

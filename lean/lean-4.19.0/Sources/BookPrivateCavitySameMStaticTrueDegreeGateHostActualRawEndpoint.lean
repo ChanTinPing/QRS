@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostGeneratorFromData
-import BookPrivateCavitySameMStaticTrueDegreeGateHostFinalRawReduction
-import TerminalDegreeNativeLateRawKnobs
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostGeneratorFromData
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostFinalRawReduction
+public import TerminalDegreeNativeLateRawKnobs
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Set Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

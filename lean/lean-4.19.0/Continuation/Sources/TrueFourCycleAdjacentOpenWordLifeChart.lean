@@ -1,7 +1,10 @@
+module
+
 -- Source-only: the exact same limiting measure at every actual open conduit port.
-import TrueFourCycleAdjacentOpenWordChart
-import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
-import TrueFourCycleEffectiveFactorPathWeights
+public import TrueFourCycleAdjacentOpenWordChart
+public import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
+public import TrueFourCycleEffectiveFactorPathWeights
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

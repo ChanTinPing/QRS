@@ -1,5 +1,8 @@
-import RegularMenuRule
-import RegularLiftCycle
+module
+
+public import RegularMenuRule
+public import RegularLiftCycle
+@[expose] public section
 
 /-! A retained tape already witnesses a colouring. An underlying
 residual cycle would give a forbidden socket prescription. -/

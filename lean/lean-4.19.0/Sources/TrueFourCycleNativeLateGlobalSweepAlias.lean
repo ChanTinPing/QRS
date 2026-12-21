@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateStageDiscrepancy
+module
+
+public import TrueFourCycleNativeLateStageDiscrepancy
+@[expose] public section
 
 /-! The actual six-stage brace comparison uses one global old
 history. Cleanliness lives in that history; it is not assumed

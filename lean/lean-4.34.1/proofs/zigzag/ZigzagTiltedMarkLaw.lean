@@ -1,5 +1,8 @@
-import ZigzagMarkSubgaussian
-import ZigzagActualLocalMarks
+module
+
+public import ZigzagMarkSubgaussian
+public import ZigzagActualLocalMarks
+@[expose] public section
 
 /-! Exact change of measure for the independent local marks, with
 uniform bounds on the one-site tilted means. -/

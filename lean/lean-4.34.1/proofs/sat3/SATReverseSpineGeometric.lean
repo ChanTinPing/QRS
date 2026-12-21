@@ -1,6 +1,9 @@
-import SATReverseConditionalSpine
-import SATReverseENNTwoEnd
-import SATEnergyENNSquaredCertificate
+module
+
+public import SATReverseConditionalSpine
+public import SATReverseENNTwoEnd
+public import SATEnergyENNSquaredCertificate
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal

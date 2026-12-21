@@ -1,5 +1,8 @@
-import BookSingleSurvivalActualSpines
-import CriticalQueryTrueResidualSimplePathsPrivateProduct
+module
+
+public import BookSingleSurvivalActualSpines
+public import CriticalQueryTrueResidualSimplePathsPrivateProduct
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits Chronological RegisteredSupport SeedOrigin CanonicalDefect

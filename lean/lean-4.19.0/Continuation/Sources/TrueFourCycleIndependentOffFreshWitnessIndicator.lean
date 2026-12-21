@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshWitnessCleanFullValue
+module
+
+public import TrueFourCycleIndependentOffFreshWitnessCleanFullValue
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.TerminalInvariants JSP960.RemovalProcess

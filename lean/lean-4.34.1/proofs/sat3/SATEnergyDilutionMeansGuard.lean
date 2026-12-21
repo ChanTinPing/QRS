@@ -1,4 +1,7 @@
-import SATEnergyActualDilutionMeans
+module
+
+public import SATEnergyActualDilutionMeans
+@[expose] public section
 
 /-!
 # Strict rational exponential checks for the actual dilution means

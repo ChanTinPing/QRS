@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathShiftedPhaseTail
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathShiftedPhaseTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set

@@ -1,4 +1,7 @@
-import ERResidualRow
+module
+
+public import ERResidualRow
+@[expose] public section
 
 /-! Physical old-only row comparison at every fixed residual
 degree. The short-prefix guard and the typed star are explicit. -/

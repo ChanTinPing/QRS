@@ -1,4 +1,7 @@
-import CriticalQueryReducedPieceNormalization
+module
+
+public import CriticalQueryReducedPieceNormalization
+@[expose] public section
 
 /-! The pointwise physical law is dominated by a constant times an
 actual normalized product of independent short tree pieces. The bound

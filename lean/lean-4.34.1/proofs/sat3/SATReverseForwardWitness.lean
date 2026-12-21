@@ -1,4 +1,7 @@
-import SATReverseVisiblePrice
+module
+
+public import SATReverseVisiblePrice
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory BoundedContinuousFunction

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeCanonicalCell
+module
+
+public import TrueFourCycleNativeConeCanonicalCell
+@[expose] public section
 
 /-! One fixed oriented anchor triple. Exterior and depth errors
 are summed in absolute value under the same literal prefix law.

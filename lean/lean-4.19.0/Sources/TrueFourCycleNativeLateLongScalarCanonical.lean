@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongScalar
+module
+
+public import TrueFourCycleNativeLateLongScalar
+@[expose] public section
 
 /-! At the actual shared handoff exponent there is room for the
 long named sector's prefix and chamber entropy, including the

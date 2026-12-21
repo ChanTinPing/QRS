@@ -1,6 +1,9 @@
-import TerminalDegreePrivatePriorityOrder
-import TerminalDegreeFiniteRecordAlphabet
-import TerminalDegreeHistoricalRoster
+module
+
+public import TerminalDegreePrivatePriorityOrder
+public import TerminalDegreeFiniteRecordAlphabet
+public import TerminalDegreeHistoricalRoster
+@[expose] public section
 
 /-! Each real past record has at most J+1 exposed rows, including the
 initial root row. Eager losing candidates remain in this count; the

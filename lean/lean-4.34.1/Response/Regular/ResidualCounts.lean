@@ -1,4 +1,7 @@
-import Response.Regular.ResidualUse
+module
+
+public import Response.Regular.ResidualUse
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile
 open scoped Classical

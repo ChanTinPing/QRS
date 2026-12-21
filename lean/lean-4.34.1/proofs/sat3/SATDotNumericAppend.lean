@@ -1,4 +1,7 @@
-import SATDotMomentCoverage
+module
+
+public import SATDotMomentCoverage
+@[expose] public section
 
 /-! Minimal list append connector for exact finite chart shards.  Avoids
 importing the separate 59-probe high-moment tail solely for this lemma. -/

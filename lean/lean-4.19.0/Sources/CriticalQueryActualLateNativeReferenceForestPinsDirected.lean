@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceForestPinsInside
-import CriticalQueryActualLateNativeReferenceCyclicPin
-import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+module
+
+public import CriticalQueryActualLateNativeReferenceForestPinsInside
+public import CriticalQueryActualLateNativeReferenceCyclicPin
+public import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

@@ -1,6 +1,9 @@
-import Response.Zigzag.Ceiling
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import Response.Zigzag.Ceiling
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

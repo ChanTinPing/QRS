@@ -1,5 +1,8 @@
-import SATReverseVariableSignalCost
-import SATReverseGenuineTravel
+module
+
+public import SATReverseVariableSignalCost
+public import SATReverseGenuineTravel
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

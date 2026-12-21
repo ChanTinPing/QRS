@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryNominalWindow
-import TrueFourCycleEffectiveProxyForecastNativeFinish
-import TrueFourCycleEffectiveSignedResourceProxyPathActualDirectDebtAtForecast
+module
+
+public import TrueFourCycleSameMOrdinaryNominalWindow
+public import TrueFourCycleEffectiveProxyForecastNativeFinish
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualDirectDebtAtForecast
+@[expose] public section
 
 /-! Source-only shortest ordinary OFF rank endpoint. The conditional
 private comparison is at q_H, not q0; the ON/OFF change is a separate

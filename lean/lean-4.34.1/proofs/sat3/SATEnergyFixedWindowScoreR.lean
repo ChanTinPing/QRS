@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowRoster
+module
+
+public import SATEnergyFixedWindowRoster
+@[expose] public section
 
 /-! Two orientations of the variable gate. Each has exactly the same
 payoff as the corresponding physical variable, including the read

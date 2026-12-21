@@ -1,4 +1,7 @@
-import BookJointSurvivalExtraMarkedAssays
+module
+
+public import BookJointSurvivalExtraMarkedAssays
+@[expose] public section
 
 /-! The stopped cap pays only its native paired cutoffs in the actual
 pre-overshoot prefix. It never requires a full untouched-root answer

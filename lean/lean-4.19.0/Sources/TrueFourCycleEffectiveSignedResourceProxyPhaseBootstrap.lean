@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyLocalBox
-import TrueFourCycleEffectiveRelativeCoreFirstExit
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyLocalBox
+public import TrueFourCycleEffectiveRelativeCoreFirstExit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

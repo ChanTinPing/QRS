@@ -1,4 +1,7 @@
-import SATEnergyNominalWordGeometry
+module
+
+public import SATEnergyNominalWordGeometry
+@[expose] public section
 
 /-!
 # Project one physical queue step to the real marked-state transition

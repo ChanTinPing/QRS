@@ -1,5 +1,8 @@
-import ZigzagCellActivities
-import ZigzagPlacementScale
+module
+
+public import ZigzagCellActivities
+public import ZigzagPlacementScale
+@[expose] public section
 
 /-! Activity estimates for arbitrary finite row and column capacities. -/
 open Finset

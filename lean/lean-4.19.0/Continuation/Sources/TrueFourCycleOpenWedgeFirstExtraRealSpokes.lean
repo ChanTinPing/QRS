@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeRealSeedSides
-import TrueFourCycleOpenWedgeFirstExtraFrame
-import TrueFourCycleOpenWedgeThirdSeedArm
+public import TrueFourCycleOpenWedgeRealSeedSides
+public import TrueFourCycleOpenWedgeFirstExtraFrame
+public import TrueFourCycleOpenWedgeThirdSeedArm
+@[expose] public section
 
 /-! Pool-free extraction of a one-extra active link. Length two is
 kept; full geometric K4 classification is never applied to its

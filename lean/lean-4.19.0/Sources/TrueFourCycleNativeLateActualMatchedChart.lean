@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateExteriorCaptureBirthLog
-import TrueFourCycleNativeLateActualDeepFullReplica
+module
+
+public import TrueFourCycleNativeLateExteriorCaptureBirthLog
+public import TrueFourCycleNativeLateActualDeepFullReplica
+@[expose] public section
 
 /-! The actual exterior failure has one decoded finite spread
 chart and one private word on the original master tape. The

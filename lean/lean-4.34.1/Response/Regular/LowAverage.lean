@@ -1,5 +1,8 @@
-import Response.Regular.LowCover
-import Response.Regular.LowCount
+module
+
+public import Response.Regular.LowCover
+public import Response.Regular.LowCount
+@[expose] public section
 
 open Real Finset Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

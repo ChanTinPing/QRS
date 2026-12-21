@@ -1,5 +1,8 @@
-import TrueFourCycleThinLinkArmGraft
-import TrueFourCycleIndependentOffShortPairFootprintGraft
+module
+
+public import TrueFourCycleThinLinkArmGraft
+public import TrueFourCycleIndependentOffShortPairFootprintGraft
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordPatternDefect
-import Mathlib.Combinatorics.SimpleGraph.Path
+module
+
+public import CriticalQueryTrueResidualForestChordPatternDefect
+public import Mathlib.Combinatorics.SimpleGraph.Path
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section
 open Classical

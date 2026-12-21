@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOwnPivotRowInvariant
+module
+
+public import TrueFourCycleNativeOwnPivotRowInvariant
+@[expose] public section
 
 /-! The chronological chamber for the paid marks is chosen from
 an exponentially sized family, not m! chambers. A color records

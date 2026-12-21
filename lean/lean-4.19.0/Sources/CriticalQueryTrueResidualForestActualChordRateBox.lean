@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualChordTotalRate
-import CriticalQueryTrueResidualForestActualChordVisibleSiteRate
+module
+
+public import CriticalQueryTrueResidualForestActualChordTotalRate
+public import CriticalQueryTrueResidualForestActualChordVisibleSiteRate
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

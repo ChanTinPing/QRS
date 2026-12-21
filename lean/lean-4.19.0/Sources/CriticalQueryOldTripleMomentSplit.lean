@@ -1,6 +1,9 @@
-import CriticalQueryAdaptiveFactorial
-import CriticalQueryFrozenNeighbors
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import CriticalQueryAdaptiveFactorial
+public import CriticalQueryFrozenNeighbors
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 /-!
 # Split the one owning-child batch from the old-neighbor arrival count

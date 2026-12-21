@@ -1,4 +1,7 @@
-import SATEnergyFiniteClockBank
+module
+
+public import SATEnergyFiniteClockBank
+@[expose] public section
 
 /-! The same finite law of fresh clock labels is obtained by restricting the
 actual factory-wide private bank, not only by sampling a new ideal tree bank. -/

@@ -1,5 +1,8 @@
-import CriticalQueryOrderedRankPhysicalHits
-import CriticalQueryRawMarkPairs
+module
+
+public import CriticalQueryOrderedRankPhysicalHits
+public import CriticalQueryRawMarkPairs
+@[expose] public section
 
 /-! Real old-active marks: one newborn carrying two marks pays the
 literal intersection, and two newborns pay the two-draw denominator. -/

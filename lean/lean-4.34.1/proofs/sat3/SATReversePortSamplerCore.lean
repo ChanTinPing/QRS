@@ -1,6 +1,9 @@
-import SATReverseActualWordPaths
-import SATEnergyWordPortContinuation
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+module
+
+public import SATReverseActualWordPaths
+public import SATEnergyWordPortContinuation
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+@[expose] public section
 
 /-! The actual continuation at a sampled word and its marked occurrence,
 before choosing one physical example of the common socket law. -/

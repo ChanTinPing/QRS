@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOmissionPerturbation
+module
+
+public import TrueFourCycleEffectiveOmissionPerturbation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

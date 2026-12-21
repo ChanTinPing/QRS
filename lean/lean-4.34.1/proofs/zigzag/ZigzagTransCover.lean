@@ -1,5 +1,8 @@
-import ZigzagTransRepeated
-import ZigzagTransCylinder
+module
+
+public import ZigzagTransRepeated
+public import ZigzagTransCylinder
+@[expose] public section
 
 /-! Every exposed hole is either inside one of the selected cells
 or charged to a column containing two different selected cells. -/

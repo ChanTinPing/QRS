@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED source draft; the component providers are from the serial overlay.
-import TrueFourCycleNativeConePortPack
-import Mathlib.MeasureTheory.Measure.Dirac
+public import TrueFourCycleNativeConePortPack
+public import Mathlib.MeasureTheory.Measure.Dirac
+@[expose] public section
 
 /-! The virtual closing resource has no physical proposal row.
 It contributes exactly the constant lifetime 2, never a calibrated

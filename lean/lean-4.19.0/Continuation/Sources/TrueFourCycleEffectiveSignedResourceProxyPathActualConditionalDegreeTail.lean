@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalWhp
-import TerminalDegreeActualPolynomial
-import BookSingleSurvivalGlobalRankLaw
-import TerminalDegreeLateEnergyOriginalTransfer
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalWhp
+public import TerminalDegreeActualPolynomial
+public import BookSingleSurvivalGlobalRankLaw
+public import TerminalDegreeLateEnergyOriginalTransfer
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory JSP960.CodegreeMomentAssembly

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNoAliasCleanProgram
+module
+
+public import TrueFourCycleNativeNoAliasCleanProgram
+@[expose] public section
 
 /-! With the predictable lane coordinates, a clock-owner conflict
 cannot beat the genuine geometry diagnostic. The attempted

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeCoreExactSplit
+module
+
+public import TrueFourCycleNativeCoreExactSplit
+@[expose] public section
 
 /-! A clean physical trace can be replaced by a finite named core
 recursion even when a call has several competing internal gates.

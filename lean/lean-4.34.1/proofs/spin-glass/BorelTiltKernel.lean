@@ -1,4 +1,7 @@
-import BorelTiltApprox
+module
+
+public import BorelTiltApprox
+@[expose] public section
 
 /-! # The normalized linear tilt and its two-replica integral -/
 

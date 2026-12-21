@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxPoly
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxPoly
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.RemovalProcess JSP960.TerminalInvariants

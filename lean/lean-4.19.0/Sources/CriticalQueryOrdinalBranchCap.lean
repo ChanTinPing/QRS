@@ -1,4 +1,7 @@
-import CriticalQueryOrdinalFIFO
+module
+
+public import CriticalQueryOrdinalFIFO
+@[expose] public section
 
 /-! A capped integer transcript has bounded branching in its exact
 discovery-rank forest. An active parent has no children yet; after

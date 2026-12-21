@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestLinkPositive
+module
+
+public import CriticalQueryTrueResidualForestLinkPositive
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

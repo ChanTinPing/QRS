@@ -1,4 +1,7 @@
-import Response.SATGraph.Roles
+module
+
+public import Response.SATGraph.Roles
+@[expose] public section
 
 /-!
 # Physical coordinates on equal-slot two-sided blocks

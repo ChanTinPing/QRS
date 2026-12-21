@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativePassivePacked
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeTimeZero
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativePassivePacked
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeTimeZero
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset JSP960.BookPrivateCavity

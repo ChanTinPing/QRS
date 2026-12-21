@@ -1,5 +1,8 @@
-import BookJointSurvivalGeometry
-import TerminalDegreeAdaptiveUniformGate
+module
+
+public import BookJointSurvivalGeometry
+public import TerminalDegreeAdaptiveUniformGate
+@[expose] public section
 
 /-! Deterministic roster and finite stop ledger for the sequential degree
 experiment. The labels include all eager reads, not only accepted or

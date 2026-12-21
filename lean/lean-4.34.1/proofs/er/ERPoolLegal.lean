@@ -1,4 +1,7 @@
-import ERPoolGeometry
+module
+
+public import ERPoolGeometry
+@[expose] public section
 
 /-! Legal star words and a single decoding function on the alphabet
 suffice for legal glued marks on every successful shuffle. -/

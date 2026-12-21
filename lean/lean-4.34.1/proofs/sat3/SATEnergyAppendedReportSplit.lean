@@ -1,4 +1,7 @@
-import SATEnergyMarkedRelayThreeInputs
+module
+
+public import SATEnergyMarkedRelayThreeInputs
+@[expose] public section
 
 /-!
 # Exact split of the true raw child law at an appended clause

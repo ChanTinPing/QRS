@@ -1,4 +1,7 @@
-import ERMixInteriorBound
+module
+
+public import ERMixInteriorBound
+@[expose] public section
 
 /-! A uniform interior estimate with an explicit square-root error.
 An interior second moment is used only when extracting the margin. -/

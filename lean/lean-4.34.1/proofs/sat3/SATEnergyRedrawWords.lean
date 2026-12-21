@@ -1,4 +1,7 @@
-import SATEnergyRedrawSites
+module
+
+public import SATEnergyRedrawSites
+@[expose] public section
 
 /-! A word is drawn uniformly among records of the requisite type,
 not uniformly among distinct words: repeated records count repeatedly. -/

@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixFaceColumns
-import TerminalEdgeMassNativePrefixSignedAdjMean
+module
+
+public import TerminalEdgeMassNativePrefixFaceColumns
+public import TerminalEdgeMassNativePrefixSignedAdjMean
+@[expose] public section
 
 /-! The scalar face square is an exact quadratic form of the physical
 incidence Gram. No pointwise codegree approximation is needed. -/

@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLZigzag
-import RemovalTerminalLawEarlyTrackingBFLWords
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLZigzag
+public import RemovalTerminalLawEarlyTrackingBFLWords
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

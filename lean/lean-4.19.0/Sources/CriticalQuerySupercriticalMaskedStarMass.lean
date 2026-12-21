@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalIndependentMasks
+module
+
+public import CriticalQuerySupercriticalIndependentMasks
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

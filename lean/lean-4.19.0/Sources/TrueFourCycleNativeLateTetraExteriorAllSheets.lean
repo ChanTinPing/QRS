@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
-import TrueFourCycleNativeLateTetraExteriorUnion
+module
+
+public import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
+public import TrueFourCycleNativeLateTetraExteriorUnion
+@[expose] public section
 
 /-! One fixed pair of lengths and one of the two mark budgets
 on the genuine accepted-prefix distribution. Both chart support

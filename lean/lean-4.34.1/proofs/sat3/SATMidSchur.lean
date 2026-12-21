@@ -1,5 +1,8 @@
-import SATMidBill
-import SATMidReduce
+module
+
+public import SATMidBill
+public import SATMidReduce
+@[expose] public section
 
 /-! Two scalar checks control both Hilbert subspaces. In the complement
 we interpolate the two secant factors by the cubic Young inequality. -/

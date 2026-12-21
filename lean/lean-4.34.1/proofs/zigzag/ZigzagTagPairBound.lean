@@ -1,4 +1,7 @@
-import Response.Zigzag.OffDiagonal
+module
+
+public import Response.Zigzag.OffDiagonal
+@[expose] public section
 
 /-! Retained-tag neighbor sums and the part of the pair sum where two
 distinct labels meet in at least three vertices. The two-point term is

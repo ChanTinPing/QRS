@@ -1,5 +1,8 @@
-import Response.Regular.GradedHard
-import Response.Regular.ShortMark
+module
+
+public import Response.Regular.GradedHard
+public import Response.Regular.ShortMark
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import Response.QRS.Gram.RawConverse
+module
+
+public import Response.QRS.Gram.RawConverse
+@[expose] public section
 
 /-!
 # Conditional selection on one prior fibre

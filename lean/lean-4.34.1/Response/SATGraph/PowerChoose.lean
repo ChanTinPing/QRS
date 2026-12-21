@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerReady
+module
+
+public import Response.SATGraph.PowerReady
+@[expose] public section
 
 /-! Existence of an ample integer window along every sufficiently
 large value of the common scale. -/

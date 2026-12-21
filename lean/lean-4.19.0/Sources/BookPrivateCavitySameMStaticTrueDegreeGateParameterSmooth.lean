@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterWeightBound
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterWeightBound
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set

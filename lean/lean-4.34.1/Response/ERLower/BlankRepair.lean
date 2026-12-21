@@ -1,4 +1,7 @@
-import Response.ERLower.BlankSew
+module
+
+public import Response.ERLower.BlankSew
+@[expose] public section
 
 /-! Ordered old requests followed by ordered repair requests are exactly
 one list with its suffix retained. This uses neither a bipartition nor

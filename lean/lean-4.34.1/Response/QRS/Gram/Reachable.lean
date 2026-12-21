@@ -1,4 +1,7 @@
-import Response.QRS.Gram.CalibratedConverse
+module
+
+public import Response.QRS.Gram.CalibratedConverse
+@[expose] public section
 
 /-!
 # Testing Gram geometry on reachable columns

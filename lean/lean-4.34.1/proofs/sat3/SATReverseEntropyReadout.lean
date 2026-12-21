@@ -1,5 +1,8 @@
-import SATReverseEntropyReference
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+module
+
+public import SATReverseEntropyReference
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+@[expose] public section
 
 /-! Finite entropy survives deterministic readout, including
 a.e. aliases on an actual observed native variable. -/

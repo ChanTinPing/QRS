@@ -1,6 +1,9 @@
-import TrueFourCyclePreplantedAssayLink
-import TrueFourCyclePreplantedAssayBlock
-import TrueFourCycleStoppedMixedAssayPosition
+module
+
+public import TrueFourCyclePreplantedAssayLink
+public import TrueFourCyclePreplantedAssayBlock
+public import TrueFourCycleStoppedMixedAssayPosition
+@[expose] public section
 
 /-! The actual stopped native pair extraction survives preplanting:
 the true core chronology stays in the source job and the paid witness

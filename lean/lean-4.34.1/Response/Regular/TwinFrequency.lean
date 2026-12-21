@@ -1,6 +1,9 @@
-import Response.Regular.Twin
-import Response.Regular.TwinCompare
-import Response.Regular.TestedFrequency
+module
+
+public import Response.Regular.Twin
+public import Response.Regular.TwinCompare
+public import Response.Regular.TestedFrequency
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile Response.ER.Warning
 open scoped Classical

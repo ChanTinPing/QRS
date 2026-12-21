@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxL2Log
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxL2Log
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

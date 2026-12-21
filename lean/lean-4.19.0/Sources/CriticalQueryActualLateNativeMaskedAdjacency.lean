@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMaskedProjectionTV
-import CriticalQueryActualLateNativeTunedAdjacency
+module
+
+public import CriticalQueryActualLateNativeMaskedProjectionTV
+public import CriticalQueryActualLateNativeTunedAdjacency
+@[expose] public section
 
 /-! A deterministic set of queried unordered pairs is a projection of
 the labelled block. Its iid reference retains just the triangles whose

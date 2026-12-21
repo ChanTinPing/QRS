@@ -1,4 +1,7 @@
-import SATReverseActualEdgeCavityRead
+module
+
+public import SATReverseActualEdgeCavityRead
+@[expose] public section
 
 /-! Literal form of XXV(4), on a compatible two-sided observation.
 Normalize the two raw cavity fibres first; then read the reciprocal

@@ -1,5 +1,8 @@
-import QuantitativeChainLoss
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import QuantitativeChainLoss
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-! # Exact telescoping on the recursively rounded interval tree
 

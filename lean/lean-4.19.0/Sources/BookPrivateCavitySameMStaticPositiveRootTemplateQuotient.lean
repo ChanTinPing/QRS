@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveRootTemplateCap
+module
+
+public import BookPrivateCavitySameMStaticPositiveRootTemplateCap
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants
 noncomputable section

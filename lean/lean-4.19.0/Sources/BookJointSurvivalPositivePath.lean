@@ -1,4 +1,7 @@
-import BookJointSurvivalRetainedChecks
+module
+
+public import BookJointSurvivalRetainedChecks
+@[expose] public section
 
 /-! Project a recorded ordinary resource to an actual visited birth,
 then source its genuine priority path and preceding checks. The

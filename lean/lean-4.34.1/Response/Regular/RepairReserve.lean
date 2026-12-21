@@ -1,4 +1,7 @@
-import Response.Regular.RepairMove
+module
+
+public import Response.Regular.RepairMove
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

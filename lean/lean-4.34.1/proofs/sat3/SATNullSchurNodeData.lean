@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 namespace Response.SATSign
 
 /-! The null Schur dual price rows in the manuscript's basis order.

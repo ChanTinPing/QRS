@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTetraNamedSeed
-import BookSingleSurvivalPrefixMixture
+module
+
+public import TrueFourCycleNativeTetraNamedSeed
+public import BookSingleSurvivalPrefixMixture
+@[expose] public section
 
 /-! Actual accepted-step K4 drift counting. An eligible triangle
 touches either zero, one, or three edges of a complete four-set.

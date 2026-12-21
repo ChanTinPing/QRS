@@ -1,4 +1,7 @@
-import CriticalQuerySeededReferenceUngatedPGW
+module
+
+public import CriticalQuerySeededReferenceUngatedPGW
+@[expose] public section
 
 /-! Dropping the total-born gate for a fixed number of rows does not
 require a subcritical offspring mean. -/

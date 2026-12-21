@@ -1,5 +1,8 @@
-import BookSingleSurvivalLongBin
-import TerminalDegreeHistoricalRoster
+module
+
+public import BookSingleSurvivalLongBin
+public import TerminalDegreeHistoricalRoster
+@[expose] public section
 
 /-! Close the dimensionless sums for the one-path old-label and visit
 charges. The caller supplies deterministic route counts, so clipping an

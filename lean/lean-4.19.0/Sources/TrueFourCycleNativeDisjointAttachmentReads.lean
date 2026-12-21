@@ -1,4 +1,7 @@
-import TrueFourCycleNativePreplantedAttachment
+module
+
+public import TrueFourCycleNativePreplantedAttachment
+@[expose] public section
 
 /-! On one clean physical prefix, two off-core scans rooted in
 disjoint preplanted resource sets cannot read the same raw type.

@@ -1,7 +1,10 @@
+module
+
 -- Uncompiled adjacent cell cancellation before annealed pricing.
-import TrueFourCycleHigherOffNativeLowSelect
-import TrueFourCycleAdjacentZeroExtraSelect
-import TrueFourCycleAdjacentOneExcessMeasurable
+public import TrueFourCycleHigherOffNativeLowSelect
+public import TrueFourCycleAdjacentZeroExtraSelect
+public import TrueFourCycleAdjacentOneExcessMeasurable
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

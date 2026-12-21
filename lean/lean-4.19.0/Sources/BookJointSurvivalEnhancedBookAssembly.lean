@@ -1,4 +1,7 @@
-import BookJointSurvivalRelativeInducedSlack
+module
+
+public import BookJointSurvivalRelativeInducedSlack
+@[expose] public section
 
 /-! A book lower on the base codegree/wheel guard transfers to the
 same strengthened guard as the two-book upper. No polynomial

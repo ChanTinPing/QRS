@@ -1,6 +1,9 @@
-import TrueFourCycleDirectDebtLimit
-import TrueFourCycleDirectCrossingGeometry
-import TrueFourCycleNonincidentOrderedRimLimit
+module
+
+public import TrueFourCycleDirectDebtLimit
+public import TrueFourCycleDirectCrossingGeometry
+public import TrueFourCycleNonincidentOrderedRimLimit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

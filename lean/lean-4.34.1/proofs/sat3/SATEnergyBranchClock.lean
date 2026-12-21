@@ -1,4 +1,7 @@
-import SATEnergyMicroClock
+module
+
+public import SATEnergyMicroClock
+@[expose] public section
 
 /-!
 # Physical three-branch soft tie bill

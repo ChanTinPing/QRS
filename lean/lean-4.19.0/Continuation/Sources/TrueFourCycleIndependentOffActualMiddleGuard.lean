@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffActualMiddlePrice
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualLimitBound
+module
+
+public import TrueFourCycleIndependentOffActualMiddlePrice
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualLimitBound
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TrueFourCycle JSP960.TerminalInvariants

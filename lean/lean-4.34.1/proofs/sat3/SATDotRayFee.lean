@@ -1,5 +1,8 @@
-import SATDotRayDot
-import SATDotRayStream
+module
+
+public import SATDotRayDot
+public import SATDotRayStream
+@[expose] public section
 
 /-! An a-priori bound for the discarded positive branch.  Each arm pair
 is shared in the two products; we never multiply averaged factors. -/

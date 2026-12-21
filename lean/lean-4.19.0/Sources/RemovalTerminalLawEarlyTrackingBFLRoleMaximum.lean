@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleClosePhysical
-import BookPrivateCavityBFLFinalMaximum
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleClosePhysical
+public import BookPrivateCavityBFLFinalMaximum
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open BookPrivateCavity BookJointSurvival.Timeline CodegreeMomentAssembly

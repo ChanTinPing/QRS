@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeCyclicJanossyClosedVeto
-import CriticalQueryTrueResidualForestNativeCorePlantedNoOtherCycle
-import CriticalQueryTrueResidualForestNativeCorePlantedSurplusClean
-import CriticalQueryActualOrdinalScriptCap
+module
+
+public import CriticalQueryActualLateNativeCyclicJanossyClosedVeto
+public import CriticalQueryTrueResidualForestNativeCorePlantedNoOtherCycle
+public import CriticalQueryTrueResidualForestNativeCorePlantedSurplusClean
+public import CriticalQueryActualOrdinalScriptCap
+@[expose] public section
 
 /-! The planted good atom is certified by the actual reachable-size and
 surplus events, together with deterministic packet and veto budgets. -/

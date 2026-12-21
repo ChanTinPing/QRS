@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPathEvent
+module
+
+public import BookPrivateCavitySameMStaticPathEvent
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

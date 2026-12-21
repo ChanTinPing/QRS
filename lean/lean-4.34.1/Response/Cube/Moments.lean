@@ -1,5 +1,8 @@
-import Response.Cube.Endpoint
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Cube.Endpoint
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 noncomputable section
 open Finset Filter

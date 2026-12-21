@@ -1,6 +1,9 @@
-import Response.SATSign.FaceHighMobius
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import Response.SATSign.FaceHighMobius
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Ring.Pow
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

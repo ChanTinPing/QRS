@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterProduct
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterProduct
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set

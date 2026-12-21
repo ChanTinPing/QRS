@@ -1,4 +1,7 @@
-import Response.SATModel.MatrixRows
+module
+
+public import Response.SATModel.MatrixRows
+@[expose] public section
 
 /-!
 # A streaming table for the signed integer poles

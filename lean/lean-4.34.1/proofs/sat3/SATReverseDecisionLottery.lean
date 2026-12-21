@@ -1,5 +1,8 @@
-import SATReverseCommonDecision
-import SATReverseDecisionProduct
+module
+
+public import SATReverseCommonDecision
+public import SATReverseDecisionProduct
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

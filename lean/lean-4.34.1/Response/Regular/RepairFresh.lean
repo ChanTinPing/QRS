@@ -1,4 +1,7 @@
-import Response.Regular.RepairLeaf
+module
+
+public import Response.Regular.RepairLeaf
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

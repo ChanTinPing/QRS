@@ -1,5 +1,8 @@
-import TrueFourCycleActualAnchorLink
-import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
+module
+
+public import TrueFourCycleActualAnchorLink
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkIntegral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateActualMixedChamber
-import TrueFourCycleNativeLateFixedDeepLayout
-import TrueFourCycleNativeLateOriginalMeasure
-import TrueFourCycleNativeLateFixedOldProgram
+module
+
+public import TrueFourCycleNativeLateActualMixedChamber
+public import TrueFourCycleNativeLateFixedDeepLayout
+public import TrueFourCycleNativeLateOriginalMeasure
+public import TrueFourCycleNativeLateFixedOldProgram
+@[expose] public section
 
 /-! One fixed ordinary exterior chart chamber: exact old read
 certificate and untouched deep row assays imply its simultaneous

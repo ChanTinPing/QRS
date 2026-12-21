@@ -1,5 +1,8 @@
-import SATReverseNativeQueuePaid
-import SATReversePortSamplerCore
+module
+
+public import SATReverseNativeQueuePaid
+public import SATReversePortSamplerCore
+@[expose] public section
 
 /-! An address-preserving overlay on the original queue. Invalid letters
 are totalized by a missing path, without altering the raw queue. The

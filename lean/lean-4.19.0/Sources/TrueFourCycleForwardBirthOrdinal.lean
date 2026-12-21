@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNovelBirth
-import BookJointSurvivalCappedSupport
+module
+
+public import TrueFourCycleForwardNovelBirth
+public import BookJointSurvivalCappedSupport
+@[expose] public section
 
 /-! Select the physical birth ordinal of the actual paid forward mark.
 Its ordinal is fixed by the preceding compiled history, not chosen by

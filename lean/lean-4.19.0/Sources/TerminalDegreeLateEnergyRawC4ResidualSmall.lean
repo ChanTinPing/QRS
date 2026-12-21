@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyRawC4ObservedIdentity
+module
+
+public import TerminalDegreeLateEnergyRawC4ObservedIdentity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.CodegreeMomentAssembly JSP960.TerminalDegreeAdaptive Reservoir

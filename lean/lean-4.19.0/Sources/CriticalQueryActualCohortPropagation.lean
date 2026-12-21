@@ -1,5 +1,8 @@
-import CriticalQueryActualCohortIntervals
-import CriticalQueryActualHostBins
+module
+
+public import CriticalQueryActualCohortIntervals
+public import CriticalQueryActualHostBins
+@[expose] public section
 
 /-!
 # Actual full-generation ancestry supplies finite signed propagation

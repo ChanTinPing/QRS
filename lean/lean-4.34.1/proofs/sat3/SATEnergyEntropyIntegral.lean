@@ -1,4 +1,7 @@
-import SATEnergyEntropyHomogeneous
+module
+
+public import SATEnergyEntropyHomogeneous
+@[expose] public section
 
 /-! Integrated modulus, uniform over arbitrary dominating measures, including
 continuous report alphabets. The mixing weights may vanish. -/

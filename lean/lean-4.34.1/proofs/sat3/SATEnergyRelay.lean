@@ -1,5 +1,8 @@
-import SATEnergyBridge
-import Response.SATGraph.Selection
+module
+
+public import SATEnergyBridge
+public import Response.SATGraph.Selection
+@[expose] public section
 
 /-!
 # Exact physical selected relay of an extra child clause

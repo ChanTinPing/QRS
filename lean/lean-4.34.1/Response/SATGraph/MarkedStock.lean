@@ -1,5 +1,8 @@
-import Response.SATGraph.Unpin
-import Response.SATGraph.Pivot
+module
+
+public import Response.SATGraph.Unpin
+public import Response.SATGraph.Pivot
+@[expose] public section
 
 /-!
 # The deletion comparison in physical coordinates

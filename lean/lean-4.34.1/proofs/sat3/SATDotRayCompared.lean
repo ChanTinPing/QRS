@@ -1,4 +1,7 @@
-import SATDotRayMerge
+module
+
+public import SATDotRayMerge
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

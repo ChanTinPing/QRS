@@ -1,4 +1,7 @@
-import Response.Regular.StarSetCost
+module
+
+public import Response.Regular.StarSetCost
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

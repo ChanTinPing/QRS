@@ -1,5 +1,8 @@
-import BookJointSurvivalAnnealedTails
-import BookJointSurvivalOrderLaw
+module
+
+public import BookJointSurvivalAnnealedTails
+public import BookJointSurvivalOrderLaw
+@[expose] public section
 
 /-! Finite stopped ledger in the actual annealed physical-clock law:
 all branch events refer to one prefix gate. The only probabilistic

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedCoreBits
+module
+
+public import TrueFourCycleNativeRoutedCoreBits
+@[expose] public section
 
 /-! On an induced core, raw chronological reach transfers from the
 old physical-address logical presentation to the correctly routed

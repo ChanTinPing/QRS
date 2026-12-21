@@ -1,4 +1,7 @@
-import Response.Regular.MaskSize
+module
+
+public import Response.Regular.MaskSize
+@[expose] public section
 
 open Real
 noncomputable section

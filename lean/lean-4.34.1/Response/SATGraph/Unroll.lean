@@ -1,4 +1,7 @@
-import Response.SATGraph.Screens
+module
+
+public import Response.SATGraph.Screens
+@[expose] public section
 
 /-!
 # Unrolling both observation mixtures

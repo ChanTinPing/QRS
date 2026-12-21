@@ -1,5 +1,8 @@
-import BookSingleSurvivalThinCutNumerics
-import CodegreeAsymptotic
+module
+
+public import BookSingleSurvivalThinCutNumerics
+public import CodegreeAsymptotic
+@[expose] public section
 
 /-! # Rounding the thin cut to an actual number of accepted deletions -/
 namespace JSP960.BookSingleSurvival.IntegerCut

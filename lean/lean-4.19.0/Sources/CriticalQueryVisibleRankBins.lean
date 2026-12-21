@@ -1,4 +1,7 @@
-import CriticalQueryTrueCommonOracleStep
+module
+
+public import CriticalQueryTrueCommonOracleStep
+@[expose] public section
 
 /-! The common bins are consecutive positions in the current live
 tail. A bin's size depends only on the visible width. No physical

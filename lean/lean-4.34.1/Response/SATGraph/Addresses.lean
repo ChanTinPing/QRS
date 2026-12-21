@@ -1,4 +1,7 @@
-import Response.SATGraph.Roles
+module
+
+public import Response.SATGraph.Roles
+@[expose] public section
 
 /-!
 # Moving one active role against an ambient pin address space

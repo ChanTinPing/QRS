@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveIntegratedVertex
-import TrueFourCycleEffectiveMarkIntegrable
+module
+
+public import TrueFourCycleEffectiveIntegratedVertex
+public import TrueFourCycleEffectiveMarkIntegrable
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

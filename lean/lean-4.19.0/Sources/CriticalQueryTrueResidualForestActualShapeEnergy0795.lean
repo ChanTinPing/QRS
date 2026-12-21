@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualChordSitePower0795
-import CriticalQueryTrueResidualForestActualNativeComponentPowers
+module
+
+public import CriticalQueryTrueResidualForestActualChordSitePower0795
+public import CriticalQueryTrueResidualForestActualNativeComponentPowers
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section
 

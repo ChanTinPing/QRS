@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleNoiseAdapter
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleNoiseAdapter
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

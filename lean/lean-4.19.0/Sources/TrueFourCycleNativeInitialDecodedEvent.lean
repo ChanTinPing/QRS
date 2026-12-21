@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialNamedSeamDecode
+module
+
+public import TrueFourCycleNativeInitialNamedSeamDecode
+@[expose] public section
 
 /-! The full all-fresh clock geometry is a deterministic
 function of a finite effective code. The measured event below

@@ -1,6 +1,9 @@
-import ZigzagPosMomLedgerSite
-import ZigzagPosMomLedgerShort
-import ZigzagPosMomLedgerTail
+module
+
+public import ZigzagPosMomLedgerSite
+public import ZigzagPosMomLedgerShort
+public import ZigzagPosMomLedgerTail
+@[expose] public section
 
 /-! Pointwise estimates for retained trial sites. -/
 open Finset Real Filter

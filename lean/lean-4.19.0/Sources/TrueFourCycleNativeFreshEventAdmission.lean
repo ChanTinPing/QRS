@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTaggedRowBridge
+module
+
+public import TrueFourCycleNativeTaggedRowBridge
+@[expose] public section
 
 /-! A genuine positive side row and its actual pinned clock imply
 the fresh half of the fixed-code certificate after zeroing all

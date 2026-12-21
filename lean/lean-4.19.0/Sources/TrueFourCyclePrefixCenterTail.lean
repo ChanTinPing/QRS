@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixCenterTerminalMean
-import TrueFourCyclePrefixCenterScalar
+module
+
+public import TrueFourCyclePrefixCenterTerminalMean
+public import TrueFourCyclePrefixCenterScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.CriticalQuery.FixedSample JSP960.TerminalDegreeAdaptive

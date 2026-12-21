@@ -1,5 +1,8 @@
-import SATEnergyActualTapeCode
-import SATEnergyActualTapeWeights
+module
+
+public import SATEnergyActualTapeCode
+public import SATEnergyActualTapeWeights
+@[expose] public section
 
 /-!
 # The probability of each finite warning word is measurable in the bare tree

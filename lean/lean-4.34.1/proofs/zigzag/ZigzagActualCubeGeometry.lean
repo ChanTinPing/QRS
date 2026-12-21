@@ -1,5 +1,8 @@
-import ZigzagTagAvoidLaw
-import ZigzagCubeLogAvoidance
+module
+
+public import ZigzagTagAvoidLaw
+public import ZigzagCubeLogAvoidance
+@[expose] public section
 
 /-! The abstract neighbors in the cube are joined by a common free pair.
 Every ordered triple from the hazard bound is therefore counted by the

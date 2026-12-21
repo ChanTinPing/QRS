@@ -1,4 +1,7 @@
-import BookSingleSurvivalLocalCavityCertificate
+module
+
+public import BookSingleSurvivalLocalCavityCertificate
+@[expose] public section
 
 /-! # Finite tape depth never adds an extra asymptotic hypothesis -/
 namespace JSP960.BookSingleSurvival.FuelChoice

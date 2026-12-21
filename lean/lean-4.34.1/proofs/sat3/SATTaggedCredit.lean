@@ -1,5 +1,8 @@
-import SATTaggedNormal
-import SATSelectedHighCuts
+module
+
+public import SATTaggedNormal
+public import SATSelectedHighCuts
+@[expose] public section
 
 /-! A common channel price for all boxes; the local caps on r_j may be
 substituted after taking the tangent, not inside its base point. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorCatalogued
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCatalogued
+@[expose] public section
 
 /-! Canonical ordinary loss event and its coverage by the actual
 priceable deck entries. Each entry yields exactly one marker

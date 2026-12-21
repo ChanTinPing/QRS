@@ -1,5 +1,8 @@
-import SATTaggedSlope
-import SATTaggedPriceInput
+module
+
+public import SATTaggedSlope
+public import SATTaggedPriceInput
+@[expose] public section
 
 /-! A signed price curve as a single real polynomial. The negative
 coefficients can be discarded from the upper curvature bound only. -/

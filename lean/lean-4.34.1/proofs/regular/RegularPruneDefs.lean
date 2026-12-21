@@ -1,5 +1,8 @@
-import RegularPruneProfile
-import RegularDecodeTapes
+module
+
+public import RegularPruneProfile
+public import RegularDecodeTapes
+@[expose] public section
 
 /-! All tests other than the marked cycles are applied directly to the
 decoded message and its centre. -/

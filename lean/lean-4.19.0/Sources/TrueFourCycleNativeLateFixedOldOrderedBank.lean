@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFixedOldPaidBank
-import TrueFourCycleNativeLateKnownScopeClocks
+module
+
+public import TrueFourCycleNativeLateFixedOldPaidBank
+public import TrueFourCycleNativeLateKnownScopeClocks
+@[expose] public section
 
 /-! With the physical phase indices fixed per endpoint, the
 charged decoded old slots on each owner word occur in their

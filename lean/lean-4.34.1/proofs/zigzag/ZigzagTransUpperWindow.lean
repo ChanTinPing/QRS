@@ -1,5 +1,8 @@
-import ZigzagTransOverhead
-import ZigzagTransWeightRate
+module
+
+public import ZigzagTransOverhead
+public import ZigzagTransWeightRate
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

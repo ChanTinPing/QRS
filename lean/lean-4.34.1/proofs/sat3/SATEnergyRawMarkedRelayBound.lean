@@ -1,5 +1,8 @@
-import SATEnergyTrueMarkedInputProduct
-import SATEnergyActualInsertionNormalizer
+module
+
+public import SATEnergyTrueMarkedInputProduct
+public import SATEnergyActualInsertionNormalizer
+@[expose] public section
 
 /-!
 # The true three-part last-occurrence charge on one appended clause

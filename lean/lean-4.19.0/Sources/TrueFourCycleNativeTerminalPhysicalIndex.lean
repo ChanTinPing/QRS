@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 /-! The annealed union bound is over fixed physical labels, not
 host-dependent root ordinals, so each prefix support probability is

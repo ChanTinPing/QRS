@@ -1,7 +1,10 @@
-import TrueFourCycleMixedCleanProbability
-import TrueFourCycleThreePhysicalGateJobs
-import TrueFourCycleDirectAllOffCatalogue
-import BookPrivateCavityDisjointPairCalibration
+module
+
+public import TrueFourCycleMixedCleanProbability
+public import TrueFourCycleThreePhysicalGateJobs
+public import TrueFourCycleDirectAllOffCatalogue
+public import BookPrivateCavityDisjointPairCalibration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

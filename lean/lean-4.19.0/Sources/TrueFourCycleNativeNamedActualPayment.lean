@@ -1,4 +1,7 @@
-import TrueFourCycleNativeChamberDensityVolume
+module
+
+public import TrueFourCycleNativeChamberDensityVolume
+@[expose] public section
 
 /-! Final scalar price of a fixed stopped cell with mixed named
 and private marks. The actual fresh rows may pay old clocks;

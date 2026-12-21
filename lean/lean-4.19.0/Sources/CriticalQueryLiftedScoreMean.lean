@@ -1,5 +1,8 @@
-import CriticalQueryLiftedPhysicalFiber
-import CriticalQueryCanonicalScheduleMGF
+module
+
+public import CriticalQueryLiftedPhysicalFiber
+public import CriticalQueryCanonicalScheduleMGF
+@[expose] public section
 
 /-! Signed drift in the lifted, not true, filtration. First prove the
 physical score mean under the conditional row and then center using the

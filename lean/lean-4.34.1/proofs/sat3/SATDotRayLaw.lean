@@ -1,7 +1,10 @@
-import SATDotRayMarkov
-import SATDotRayConvDigits
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import SATDotRayMarkov
+public import SATDotRayConvDigits
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov

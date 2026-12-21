@@ -1,3 +1,5 @@
+module
+
 /-
 Lean 4.19 strict replay worker. The header is specific to the pinned private
 sources (ordinary imports, no prelude). Reuse only the mapped module data
@@ -6,7 +8,8 @@ within a single coordinator invocation over immutable verified dependencies.
 The traversal and initial command state follow Lean/Environment.lean and
 Lean/Language/Lean.lean in 4.19 (Apache-2.0, Microsoft Corporation).
 -/
-import Lean
+public import Lean
+@[expose] public section
 
 open Lean Lean.Elab Lean.Language
 

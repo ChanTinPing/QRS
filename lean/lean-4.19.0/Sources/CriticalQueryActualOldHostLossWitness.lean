@@ -1,7 +1,10 @@
-import CriticalQueryActualProcessedPartition
-import CriticalQueryActualOldOrdinalSquare
-import CriticalQueryOrderedTripleWitness
-import CriticalQueryOldDriftQuadratic
+module
+
+public import CriticalQueryActualProcessedPartition
+public import CriticalQueryActualOldOrdinalSquare
+public import CriticalQueryOrderedTripleWitness
+public import CriticalQueryOldDriftQuadratic
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

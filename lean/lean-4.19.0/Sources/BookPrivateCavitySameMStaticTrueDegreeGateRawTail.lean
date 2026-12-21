@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRawCoefficient
-import BookPrivateCavitySameMStaticTrueDegreeGateMarkRosterUsed
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRawCoefficient
+public import BookPrivateCavitySameMStaticTrueDegreeGateMarkRosterUsed
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped Classical

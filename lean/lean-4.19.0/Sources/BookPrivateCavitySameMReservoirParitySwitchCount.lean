@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirRowExact
+module
+
+public import BookPrivateCavitySameMReservoirRowExact
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical
 open scoped BigOperators

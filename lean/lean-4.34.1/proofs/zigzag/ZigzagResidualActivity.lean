@@ -1,4 +1,7 @@
-import ZigzagSparsePlacementMain
+module
+
+public import ZigzagSparsePlacementMain
+@[expose] public section
 
 /-! Uniform control of the residual activity and its exact size-two
 constant. -/

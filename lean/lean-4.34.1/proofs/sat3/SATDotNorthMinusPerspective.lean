@@ -1,5 +1,8 @@
-import SATDotMomentCurves
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import SATDotMomentCurves
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 /-! Negative generating row as a perspective of a power. Its lower
 support and upper chord use the same reported prior value. -/

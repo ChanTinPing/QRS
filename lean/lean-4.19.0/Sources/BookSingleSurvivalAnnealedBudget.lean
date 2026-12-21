@@ -1,5 +1,8 @@
-import BookSingleSurvivalWitnessMass
-import BookSingleSurvivalOffPathTiming
+module
+
+public import BookSingleSurvivalWitnessMass
+public import BookSingleSurvivalOffPathTiming
+@[expose] public section
 
 /-!
 # Quantitative aggregation for the stopped single-book lower bound

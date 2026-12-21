@@ -1,5 +1,8 @@
-import Response.Overlap.WindowCost
-import Response.Overlap.Band
+module
+
+public import Response.Overlap.WindowCost
+public import Response.Overlap.Band
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

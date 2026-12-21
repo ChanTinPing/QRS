@@ -1,5 +1,8 @@
-import TerminalDegreeNativePathLaw
-import TerminalDegreeCensoredIndicators
+module
+
+public import TerminalDegreeNativePathLaw
+public import TerminalDegreeCensoredIndicators
+@[expose] public section
 
 /-! All rates of the literal packed kernel are the rates of the
 continuous private scout with its true abort cost, plus a single

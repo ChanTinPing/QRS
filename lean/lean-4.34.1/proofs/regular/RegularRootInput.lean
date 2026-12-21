@@ -1,6 +1,9 @@
-import RegularNearWindow
-import Response.Regular.Boundary
-import Response.Regular.ResidualProfileLight
+module
+
+public import RegularNearWindow
+public import Response.Regular.Boundary
+public import Response.Regular.ResidualProfileLight
+@[expose] public section
 
 /-! The positive warning-rate window implies the numerical residual-load
 conditions. At the locator the certified warning root supplies the

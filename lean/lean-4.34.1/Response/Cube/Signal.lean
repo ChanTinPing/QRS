@@ -1,4 +1,7 @@
-import Response.Cube.Agenda
+module
+
+public import Response.Cube.Agenda
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

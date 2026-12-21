@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4Expansion
+module
+
+public import BookPrivateCavitySameMC4Expansion
+@[expose] public section
 
 /-! Deterministic edit bound on a common handoff. Both terminal
 continuations are subgraphs of that handoff, including the

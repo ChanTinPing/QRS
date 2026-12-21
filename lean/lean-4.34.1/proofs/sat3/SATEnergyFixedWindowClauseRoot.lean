@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowSockets
-import SATEnergyRoundedProjectedAtomDraft
+module
+
+public import SATEnergyFixedWindowSockets
+public import SATEnergyRoundedProjectedAtomDraft
+@[expose] public section
 
 /-! The actual projected clause population, not its size-biased socket
 version, is the root law. The extra marker is fixed at slot zero and

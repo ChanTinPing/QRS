@@ -1,4 +1,7 @@
-import BookJointSurvivalRepairMarks
+module
+
+public import BookJointSurvivalRepairMarks
+@[expose] public section
 
 /-! A static deletion of candidate types can be replayed without the old
 transcript as an oracle, provided it deletes no actually invoked child.

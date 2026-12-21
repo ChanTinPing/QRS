@@ -1,4 +1,7 @@
-import TerminalDegreeActualParentChart
+module
+
+public import TerminalDegreeActualParentChart
+@[expose] public section
 
 /-! The long old-label calculation uses only the last fixed number of
 ancestral births. Its fixed boundary is just the endpoints of the

@@ -1,4 +1,7 @@
-import BookPrivateCavityEndToEnd
+module
+
+public import BookPrivateCavityEndToEnd
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants

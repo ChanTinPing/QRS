@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualCommonHole
-import CriticalQueryTrueResidualForestChordCard
-import CriticalQueryTrueResidualForestChordReroot
+module
+
+public import CriticalQueryTrueResidualCommonHole
+public import CriticalQueryTrueResidualForestChordCard
+public import CriticalQueryTrueResidualForestChordReroot
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

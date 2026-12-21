@@ -1,5 +1,8 @@
-import SATMidBridge
-import SATTaggedOuter
+module
+
+public import SATMidBridge
+public import SATTaggedOuter
+@[expose] public section
 
 /-! Integrating any certified (piecewise) affine correction at the actual
 prior. Slopes may diverge as fast as inverse prior mass at the origin. -/

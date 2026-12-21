@@ -1,4 +1,7 @@
-import Lean
+module
+
+public import Lean
+@[expose] public section
 
 /-!
 # Deterministic invariants of the terminal triangle-removal graph

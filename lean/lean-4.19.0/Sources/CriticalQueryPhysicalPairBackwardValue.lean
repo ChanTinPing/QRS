@@ -1,5 +1,8 @@
-import CriticalQueryActualMixedEndpointCodegree
-import CriticalQueryFixedOrderedPotential
+module
+
+public import CriticalQueryActualMixedEndpointCodegree
+public import CriticalQueryFixedOrderedPotential
+@[expose] public section
 
 /-! Two deterministic ancestry arms can be interleaved with arbitrary physical
 reveals. At each protected reveal, the ordinary-neighbor backward payoff

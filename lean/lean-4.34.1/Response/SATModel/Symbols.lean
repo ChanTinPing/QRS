@@ -1,4 +1,7 @@
-import Response.SATModel.ArmNorm
+module
+
+public import Response.SATModel.ArmNorm
+@[expose] public section
 
 /-!
 # Moment vectors for marked updates

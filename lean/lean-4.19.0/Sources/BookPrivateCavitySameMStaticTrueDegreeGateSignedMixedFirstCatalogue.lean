@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedFirstRow
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstExact
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedExponent
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedFirstRow
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstExact
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedExponent
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Finset JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import ZigzagPosMomLedgerCross
-import ZigzagRepairNextCrossPack
+module
+
+public import ZigzagPosMomLedgerCross
+public import ZigzagRepairNextCrossPack
+@[expose] public section
 
 /-! Short-overlap graph bounds for both occupancy regimes. -/
 open Finset Real Filter

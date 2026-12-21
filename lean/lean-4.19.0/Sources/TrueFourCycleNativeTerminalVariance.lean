@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalEndpoint
+module
+
+public import TrueFourCycleNativeTerminalEndpoint
+@[expose] public section
 
 /-! Efron--Stein for the genuine C4 score under the actual fresh
 suffix, then anneal over kept prefixes. The score is centered at the

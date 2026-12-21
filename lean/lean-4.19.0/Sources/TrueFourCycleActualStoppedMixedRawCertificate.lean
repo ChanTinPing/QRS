@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedLexClock
-import TrueFourCycleMixedClosedMass
+module
+
+public import TrueFourCycleStoppedMixedLexClock
+public import TrueFourCycleMixedClosedMass
+@[expose] public section
 
 /-! The capped old-forest mixed clock certificate: actual stopped
 trace implies the same fixed-key chamber and disjoint paid replay as a

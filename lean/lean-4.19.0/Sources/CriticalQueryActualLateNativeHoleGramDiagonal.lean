@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualActualNativeLateRMS0795
-import CriticalQueryTrueResidualActualNativeGram
-import CriticalQueryActualLateNativeStoppedHoleDensity
-import CriticalQueryTrueResidualForestNativeCodegreeSecond
+module
+
+public import CriticalQueryTrueResidualActualNativeLateRMS0795
+public import CriticalQueryTrueResidualActualNativeGram
+public import CriticalQueryActualLateNativeStoppedHoleDensity
+public import CriticalQueryTrueResidualForestNativeCodegreeSecond
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline
 open JSP960.TerminalDegreeAdaptive

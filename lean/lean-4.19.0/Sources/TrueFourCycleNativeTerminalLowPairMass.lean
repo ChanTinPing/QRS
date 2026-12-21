@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalLowOrOverflow
+module
+
+public import TrueFourCycleNativeTerminalLowOrOverflow
+@[expose] public section
 
 /-! Low-excess terminal discrepancies on the actual resampling pair:
 only the winning word is required to have bounded excess. -/

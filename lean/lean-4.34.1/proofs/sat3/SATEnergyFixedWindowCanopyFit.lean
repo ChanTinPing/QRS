@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowDepth
+module
+
+public import SATEnergyFixedWindowDepth
+@[expose] public section
 
 /- CanopyLedger -/
 /- Tree -/

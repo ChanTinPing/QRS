@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowStarBasis
-import SATEnergyFixedWindowStarMap
+module
+
+public import SATEnergyFixedWindowStarBasis
+public import SATEnergyFixedWindowStarMap
+@[expose] public section
 
 /-! The three signs are hidden, fresh and independent of the entire
 legal mark at the clause. Reorder the same variables, not just bits. -/

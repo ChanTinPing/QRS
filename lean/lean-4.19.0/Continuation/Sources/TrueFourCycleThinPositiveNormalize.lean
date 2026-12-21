@@ -1,5 +1,8 @@
-import TrueFourCycleThinPositiveFreshAbsPrice
-import TrueFourCycleIndependentOffNativeTrueLongRootForkPriceScale
+module
+
+public import TrueFourCycleThinPositiveFreshAbsPrice
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkPriceScale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

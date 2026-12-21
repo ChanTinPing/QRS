@@ -1,5 +1,8 @@
-import CriticalQueryActualLiteralSignedDrive
-import CriticalQueryProcessedPoissonEquation
+module
+
+public import CriticalQueryActualLiteralSignedDrive
+public import CriticalQueryProcessedPoissonEquation
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

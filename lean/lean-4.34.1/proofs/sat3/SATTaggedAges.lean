@@ -1,5 +1,8 @@
-import SATTaggedEndpoint
-import SATTaggedInterp
+module
+
+public import SATTaggedEndpoint
+public import SATTaggedInterp
+@[expose] public section
 
 /-! Positive representation of interpolated moments by two independent
 ordinary clouds; the weight is A B², not a probability kernel. -/

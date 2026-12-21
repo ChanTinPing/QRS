@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveUnrestrictedWalkDyson
-import TrueFourCycleEffectiveSharedMarkClockIndex
+module
+
+public import TrueFourCycleEffectiveUnrestrictedWalkDyson
+public import TrueFourCycleEffectiveSharedMarkClockIndex
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

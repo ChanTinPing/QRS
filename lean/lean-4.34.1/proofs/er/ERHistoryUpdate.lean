@@ -1,5 +1,8 @@
-import ERHistoryDepth
-import Response.ER.Branch
+module
+
+public import ERHistoryDepth
+public import Response.ER.Branch
+@[expose] public section
 
 /-! The truncated excess recursion on scalar probability laws.
 The cutoff is part of the update and the normalization is exact. -/

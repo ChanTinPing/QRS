@@ -1,5 +1,8 @@
-import FVRankIdentity
-import FVRankOdds
+module
+
+public import FVRankIdentity
+public import FVRankOdds
+@[expose] public section
 
 /-! # The original rank estimate on a terminal edge
 

@@ -1,5 +1,8 @@
-import Response.SATGraph.OneRecord
-import Response.SATGraph.WeakGarden
+module
+
+public import Response.SATGraph.OneRecord
+public import Response.SATGraph.WeakGarden
+@[expose] public section
 
 /-!
 # The actual record in a bipartite growth window

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceMaximizers
+module
+
+public import Response.SATSign.FaceMaximizers
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

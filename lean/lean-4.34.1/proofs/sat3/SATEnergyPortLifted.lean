@@ -1,5 +1,8 @@
-import SATEnergyPortableTest
-import SATEnergyPortTruth
+module
+
+public import SATEnergyPortableTest
+public import SATEnergyPortTruth
+@[expose] public section
 
 /-! We only have to test the one-sided inequalities for shifted,
 universally pullable functions. Shift constants cancel by mass equality. -/

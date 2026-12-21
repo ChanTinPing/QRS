@@ -1,5 +1,8 @@
-import Response.SAT.Disk
-import Response.SAT.Back
+module
+
+public import Response.SAT.Disk
+public import Response.SAT.Back
+@[expose] public section
 open Complex
 noncomputable section
 namespace Response.SAT.Disk

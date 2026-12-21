@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualLocalTopWidth
-import CriticalQueryTrueResidualForestActualEditFootprintExact
+module
+
+public import CriticalQueryTrueResidualForestActualLocalTopWidth
+public import CriticalQueryTrueResidualForestActualEditFootprintExact
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

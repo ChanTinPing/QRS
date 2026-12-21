@@ -1,5 +1,8 @@
-import ZigzagRepairNextProfiles
-import ZigzagRepairNextWindow
+module
+
+public import ZigzagRepairNextProfiles
+public import ZigzagRepairNextWindow
+@[expose] public section
 
 /-! Numerical preparation for all residues of at least half the
 ambient size. The estimates are uniform in the selected matching. -/

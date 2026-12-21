@@ -1,6 +1,9 @@
-import SATEnergyActualVariablePort
-import SATEnergyPhysicalSelectedReindex
-import SATEnergyActualMovedMark
+module
+
+public import SATEnergyActualVariablePort
+public import SATEnergyPhysicalSelectedReindex
+public import SATEnergyActualMovedMark
+@[expose] public section
 
 /-! For a variable word, moving a named occurrence to the last slot uses
 the same physical permutation for the histories and the two arm bits.

@@ -1,4 +1,7 @@
-import TrueFourCycleFullLedgerTransfer
+module
+
+public import TrueFourCycleFullLedgerTransfer
+@[expose] public section
 
 /-! Each ordinary step of a genuine polarized pivotal ancestry fixes
 a real priority and proves the full earlier-candidate failure tests

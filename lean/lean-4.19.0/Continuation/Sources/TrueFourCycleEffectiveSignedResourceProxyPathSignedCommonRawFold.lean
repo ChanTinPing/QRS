@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedSlotStarChart
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedChosenCommon
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedSlotStarChart
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedChosenCommon
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

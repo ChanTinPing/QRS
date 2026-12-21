@@ -1,4 +1,7 @@
-import ZigzagProfileRemoval
+module
+
+public import ZigzagProfileRemoval
+@[expose] public section
 
 open Finset Real
 open scoped Classical

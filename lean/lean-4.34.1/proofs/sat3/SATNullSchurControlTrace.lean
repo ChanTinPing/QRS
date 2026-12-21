@@ -1,5 +1,8 @@
-import SATNullSchurPolynomialCheck
-import SATNullSchurEvalTrace
+module
+
+public import SATNullSchurPolynomialCheck
+public import SATNullSchurEvalTrace
+@[expose] public section
 
 /-! Check each pass of the Bernstein conversion on materialized integer tables. -/
 

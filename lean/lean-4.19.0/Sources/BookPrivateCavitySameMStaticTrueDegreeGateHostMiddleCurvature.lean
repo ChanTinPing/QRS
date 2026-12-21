@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostWindowCurvature
-import BookPrivateCavitySameMStaticTrueDegreeGateHostLongCoeff
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostWindowCurvature
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostLongCoeff
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Filter Set JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

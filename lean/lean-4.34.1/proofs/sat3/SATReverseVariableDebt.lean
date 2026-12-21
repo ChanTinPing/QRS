@@ -1,4 +1,7 @@
-import SATReverseSoftDebt
+module
+
+public import SATReverseSoftDebt
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

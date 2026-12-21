@@ -1,6 +1,9 @@
-import ERReportTypedGuardedD2
-import ERReportNominalPrior
-import ERReportNominalSiblingIndex
+module
+
+public import ERReportTypedGuardedD2
+public import ERReportNominalPrior
+public import ERReportNominalSiblingIndex
+@[expose] public section
 
 /-! Genuine physical fixed-address/type D2 before specializing the
 joint emission to actual pins and rerouted pins. The output may carry the complete

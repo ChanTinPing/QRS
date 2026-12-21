@@ -1,5 +1,8 @@
-import Response.Regular.Poisson
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.Regular.Poisson
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 open Filter Real
 open scoped Classical

@@ -1,4 +1,7 @@
-import ERPortSwap
+module
+
+public import ERPortSwap
+@[expose] public section
 
 /-! Independent continuation costs for an empirical pool. The mass
 estimate pays one additive error per alphabet symbol and never uses

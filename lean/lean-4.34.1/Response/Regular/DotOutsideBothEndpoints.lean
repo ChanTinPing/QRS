@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideRealEndpoint
-import Response.Regular.DotOutsideUnaryEndpoint
-import Response.Regular.DotOutsideTiltTail
+module
+
+public import Response.Regular.DotOutsideRealEndpoint
+public import Response.Regular.DotOutsideUnaryEndpoint
+public import Response.Regular.DotOutsideTiltTail
+@[expose] public section
 
 /-! Explicit finite bridge from the physical schedule to full-pairing
 colourability. This divides by the exact retained dummy-count price. -/

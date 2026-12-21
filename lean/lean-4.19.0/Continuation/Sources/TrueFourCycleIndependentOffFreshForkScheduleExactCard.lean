@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateForkSchedules
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkSchedules
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.PriorityClockLaw

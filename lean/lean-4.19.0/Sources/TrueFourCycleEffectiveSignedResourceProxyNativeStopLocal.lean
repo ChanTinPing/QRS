@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeLocalStep
-import TrueFourCycleEffectiveSignedResourceProxyNativeClipped
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeLocalStep
+public import TrueFourCycleEffectiveSignedResourceProxyNativeClipped
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

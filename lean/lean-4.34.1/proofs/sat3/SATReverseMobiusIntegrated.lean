@@ -1,6 +1,9 @@
-import SATReversePaidHellinger
-import SATReversePathEndpoints
-import SATReverseMobiusReady
+module
+
+public import SATReversePaidHellinger
+public import SATReversePathEndpoints
+public import SATReverseMobiusReady
+@[expose] public section
 
 /-! End-to-end analytic converter for a real finite path-counting
 measure, once its squared derivative estimate has been established by

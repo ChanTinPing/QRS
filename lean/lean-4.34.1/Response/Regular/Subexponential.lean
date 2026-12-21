@@ -1,5 +1,8 @@
-import Response.Regular.LowRoot
-import Response.Regular.LowColourable
+module
+
+public import Response.Regular.LowRoot
+public import Response.Regular.LowColourable
+@[expose] public section
 
 open Real Filter Topology Equiv
 open scoped Classical

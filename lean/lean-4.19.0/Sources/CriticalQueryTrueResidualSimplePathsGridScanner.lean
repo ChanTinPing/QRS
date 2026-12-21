@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsActualMassCapped
-import TerminalDegreePrivateScoutGrid
+module
+
+public import CriticalQueryTrueResidualSimplePathsActualMassCapped
+public import TerminalDegreePrivateScoutGrid
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set CriticalQuery CriticalQuery.Predictable
 open TerminalInvariants RemovalProcess BookJointSurvival

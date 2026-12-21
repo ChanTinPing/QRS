@@ -1,5 +1,8 @@
-import TrueFourCycleActualTwoActiveEnrollment
-import TrueFourCycleActualSixOverflowAnnealed
+module
+
+public import TrueFourCycleActualTwoActiveEnrollment
+public import TrueFourCycleActualSixOverflowAnnealed
+@[expose] public section
 
 /-! The genuine moderate two-extra sector carries a stamped physical
 pivot. In contrast to the large-overflow discard, summing this sector

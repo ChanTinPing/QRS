@@ -1,4 +1,7 @@
-import Response.Cube.Transport
+module
+
+public import Response.Cube.Transport
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

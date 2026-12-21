@@ -1,4 +1,7 @@
-import TrueFourCycleForwardEnumeration
+module
+
+public import TrueFourCycleForwardEnumeration
+@[expose] public section
 
 /-! An actual paired forward ancestry belongs to the fixed two-ended
 catalogue. Dropping the switched head removes only a seed mark:

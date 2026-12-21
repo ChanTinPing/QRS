@@ -1,4 +1,7 @@
-import Response.SATModel.Sandwich
+module
+
+public import Response.SATModel.Sandwich
+@[expose] public section
 
 /-!
 # Moment vectors under probability laws

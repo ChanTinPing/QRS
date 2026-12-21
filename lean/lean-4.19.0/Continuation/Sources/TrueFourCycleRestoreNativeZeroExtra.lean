@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreCleanForcedLeaf
-import TrueFourCycleNaturalMeanDecomposition
-import TrueFourCycleNativeTetraNamedSeed
+module
+
+public import TrueFourCycleRestoreCleanForcedLeaf
+public import TrueFourCycleNaturalMeanDecomposition
+public import TrueFourCycleNativeTetraNamedSeed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

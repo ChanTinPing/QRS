@@ -1,4 +1,7 @@
-import ERGridContraction
+module
+
+public import ERGridContraction
+@[expose] public section
 
 /-! Single-input probabilities and scaled second moments of a finite experiment. -/
 noncomputable section

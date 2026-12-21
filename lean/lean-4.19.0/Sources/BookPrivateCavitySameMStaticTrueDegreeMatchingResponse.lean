@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingDiscrepancy
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingDiscrepancy
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture
 open scoped BigOperators

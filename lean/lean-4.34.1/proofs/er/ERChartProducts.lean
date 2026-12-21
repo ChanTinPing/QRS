@@ -1,4 +1,7 @@
-import ERChartMix
+module
+
+public import ERChartMix
+@[expose] public section
 
 /-! Continuous tests on finitely many compact report coordinates
 are determined by products of continuous one-coordinate tests. -/

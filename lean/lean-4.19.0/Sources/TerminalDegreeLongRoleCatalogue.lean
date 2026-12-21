@@ -1,4 +1,7 @@
-import TerminalDegreeRootedParentCharges
+module
+
+public import TerminalDegreeRootedParentCharges
+@[expose] public section
 
 /-! The long old-label suffix has B frozen boundary positions, L freely
 labelled births, and one final frozen marker. This fixes the full

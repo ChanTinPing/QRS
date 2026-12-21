@@ -1,5 +1,8 @@
+module
+
 -- Source-only: fix one observed passive edge endpoint before summing over anchors.
-import TrueFourCycleAdjacentOpenWedgeFold
+public import TrueFourCycleAdjacentOpenWedgeFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,4 +1,7 @@
-import ZigzagRepairNextTrial
+module
+
+public import ZigzagRepairNextTrial
+@[expose] public section
 
 /-! The exact fibre transfer needs only an upper bound on the retained
 density and an L² approximation to one. In particular monotonicity of

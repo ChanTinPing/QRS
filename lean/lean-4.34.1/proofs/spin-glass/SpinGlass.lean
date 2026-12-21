@@ -1,27 +1,30 @@
-import Disorder
-import FVConcentration
-import FVExteriorLimit
-import FVRank
-import FVRateTerminal
-import FVTerminalTriangle
-import GaussianGap
-import GaussianOrder
-import LegacyCode
-import LegacyHEA
-import MetastateSites
-import MultiaffineChain
-import OriginalBounds
-import Oscillation
-import QuantitativeChainCross
-import QuantitativeChainTree
-import QuantitativeGraph
-import QuantitativePairs
-import QuantitativeSigned
-import QuantitativeSoft
-import QuantitativeTilt
-import QuantitativeTiltLocal
-import SharpHot
-import Transitive
+module
+
+public import Disorder
+public import FVConcentration
+public import FVExteriorLimit
+public import FVRank
+public import FVRateTerminal
+public import FVTerminalTriangle
+public import GaussianGap
+public import GaussianOrder
+public import LegacyCode
+public import LegacyHEA
+public import MetastateSites
+public import MultiaffineChain
+public import OriginalBounds
+public import Oscillation
+public import QuantitativeChainCross
+public import QuantitativeChainTree
+public import QuantitativeGraph
+public import QuantitativePairs
+public import QuantitativeSigned
+public import QuantitativeSoft
+public import QuantitativeTilt
+public import QuantitativeTiltLocal
+public import SharpHot
+public import Transitive
+@[expose] public section
 
 /-!
 # Low-temperature order in one-dimensional spin glasses with power-law interactions

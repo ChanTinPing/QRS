@@ -1,4 +1,7 @@
-import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+module
+
+public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+@[expose] public section
 
 /-! Chain rule on a genuinely measurable scan of the finite search
 history. The per-step bill is always measured using the original

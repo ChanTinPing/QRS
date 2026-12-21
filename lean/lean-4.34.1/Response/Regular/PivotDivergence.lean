@@ -1,4 +1,7 @@
-import Response.Regular.PivotQuadratic
+module
+
+public import Response.Regular.PivotQuadratic
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

@@ -1,5 +1,8 @@
-import SATReverseActualVariableLimit
-import SATReverseActualClauseTilt
+module
+
+public import SATReverseActualVariableLimit
+public import SATReverseActualClauseTilt
+@[expose] public section
 
 /-! A concealment is specified by the *larger* set of admissible
 bare records. Its conditional measure is computed before introducing

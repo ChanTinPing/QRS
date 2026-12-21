@@ -1,5 +1,8 @@
-import Response.Regular.Decay
-import Response.Regular.Speed
+module
+
+public import Response.Regular.Decay
+public import Response.Regular.Speed
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

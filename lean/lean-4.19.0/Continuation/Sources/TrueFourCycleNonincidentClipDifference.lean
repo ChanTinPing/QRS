@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentDebtEndpoint
+module
+
+public import TrueFourCycleIndependentDebtEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

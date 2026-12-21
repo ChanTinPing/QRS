@@ -1,4 +1,7 @@
-import Response.Regular.DotOutsideCoinTail
+module
+
+public import Response.Regular.DotOutsideCoinTail
+@[expose] public section
 
 /-! A tiny upward tilt of a fair tape still pays an exponential tail.
 This controls the exact denominator after reweighting the dummy transactions. -/

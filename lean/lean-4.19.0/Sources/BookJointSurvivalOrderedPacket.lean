@@ -1,5 +1,8 @@
-import BookJointSurvivalPaidCoordinates
-import BookJointSurvivalTimedIntegral
+module
+
+public import BookJointSurvivalPaidCoordinates
+public import BookJointSurvivalTimedIntegral
+@[expose] public section
 
 /-! The exact fixed-certificate product is integrated in the actual
 independent selected clock coordinates. Warm-site weights are charged

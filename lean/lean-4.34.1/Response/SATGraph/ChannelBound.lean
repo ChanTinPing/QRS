@@ -1,5 +1,8 @@
-import Response.SATGraph.FinitePenalty
-import Response.SATGraph.WeakGarden
+module
+
+public import Response.SATGraph.FinitePenalty
+public import Response.SATGraph.WeakGarden
+@[expose] public section
 
 /-!
 # The finite graph bound from fixed channels

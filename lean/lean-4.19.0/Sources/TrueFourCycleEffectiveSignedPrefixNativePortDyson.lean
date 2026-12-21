@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixLocalField
-import TrueFourCycleEffectiveSignedPrefixNativePortChart
+module
+
+public import TrueFourCycleEffectiveSignedPrefixLocalField
+public import TrueFourCycleEffectiveSignedPrefixNativePortChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

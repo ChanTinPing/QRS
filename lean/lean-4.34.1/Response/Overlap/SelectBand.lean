@@ -1,5 +1,8 @@
-import Response.Overlap.CostPrice
-import Response.Overlap.Band
+module
+
+public import Response.Overlap.CostPrice
+public import Response.Overlap.Band
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Overlap

@@ -1,4 +1,7 @@
-import BookJointSurvivalForwardOwnership
+module
+
+public import BookJointSurvivalForwardOwnership
+@[expose] public section
 
 /-! A native ordinary unmarked focus expands only forward in the
 physical birth forest. At an eligible cutoff the sole retained spine

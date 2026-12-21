@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterForce
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterFlatten
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterForce
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterFlatten
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 noncomputable section

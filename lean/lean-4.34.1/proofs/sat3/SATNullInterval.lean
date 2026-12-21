@@ -1,4 +1,7 @@
-import SATMixedMomentEnvelope
+module
+
+public import SATMixedMomentEnvelope
+@[expose] public section
 
 /-! An exact interval check for the variance price polynomials. -/
 

@@ -1,5 +1,8 @@
-import SATEnergyActualNamedWordWorld
-import SATReverseActualEdgeCavityRead
+module
+
+public import SATEnergyActualNamedWordWorld
+public import SATReverseActualEdgeCavityRead
+@[expose] public section
 
 /-! A named clause word can be read deterministically from the
 two complete forward marked variable halves and the fixed reverse

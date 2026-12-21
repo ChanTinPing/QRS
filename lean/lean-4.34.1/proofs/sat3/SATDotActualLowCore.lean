@@ -1,6 +1,9 @@
-import SATDotSchur2SparseFinal
-import SATDotSchurOverall
-import SATMidSpectrum
+module
+
+public import SATDotSchur2SparseFinal
+public import SATDotSchurOverall
+public import SATMidSpectrum
+@[expose] public section
 
 /-! Extract precisely the low score declarations at 81edd9363016c39b889253bb64144a2f18fab4cb.
 No old six-probe enclosure or late mesh is needed by these proof terms. -/

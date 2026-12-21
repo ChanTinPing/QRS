@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowRein
-import SATEnergyWholePalmGoal
+module
+
+public import SATEnergyFixedWindowRein
+public import SATEnergyWholePalmGoal
+@[expose] public section
 
 /-! Every restored root, at its actual named position, has the
 untruncated selected edge bare triple and its own two warning bits. -/

@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyPortableWheel
-import TerminalDegreeLateEnergyPortableRisk
-import BookPrivateCavityBFLActualDegree
+module
+
+public import TerminalDegreeLateEnergyPortableWheel
+public import TerminalDegreeLateEnergyPortableRisk
+public import BookPrivateCavityBFLActualDegree
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Finset

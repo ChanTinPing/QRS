@@ -1,5 +1,8 @@
-import Response.ERLower.LowAssembly
-import Response.ERLower.StepExchange
+module
+
+public import Response.ERLower.LowAssembly
+public import Response.ERLower.StepExchange
+@[expose] public section
 
 /-! One common bounded test works for the whole readout, so a path of
 replacements pays a single L1 charge, not a separate charge per colour. -/

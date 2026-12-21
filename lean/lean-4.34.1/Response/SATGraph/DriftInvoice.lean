@@ -1,5 +1,8 @@
-import Response.SATGraph.OpenReport
-import Response.SATGraph.Tariff
+module
+
+public import Response.SATGraph.OpenReport
+public import Response.SATGraph.Tariff
+@[expose] public section
 
 /-!
 # An explicit price for the free letter and the common multiplier

@@ -1,5 +1,8 @@
-import BookJointSurvivalBaselineInput
-import BookSingleSurvivalSpreadFromGuard
+module
+
+public import BookJointSurvivalBaselineInput
+public import BookSingleSurvivalSpreadFromGuard
+@[expose] public section
 
 /-! Convert the stopped tracking spread to the exact accepted-prefix
 probability used by the annealed upper. A padded dead trace neither

@@ -1,4 +1,7 @@
-import Response.Regular.DotOutsideRotation
+module
+
+public import Response.Regular.DotOutsideRotation
+@[expose] public section
 
 /-! Reindexing uniform permutations to read an ordered pair of slots, while
 preserving every already-seen physical socket. -/

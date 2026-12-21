@@ -1,4 +1,7 @@
-import ERHistoryEdgePrice
+module
+
+public import ERHistoryEdgePrice
+@[expose] public section
 
 /-! The two orientations of the scalar socket have the same expected
 slot cost, including the conditional prior and its actual letter. -/

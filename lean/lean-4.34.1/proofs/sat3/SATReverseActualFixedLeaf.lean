@@ -1,5 +1,8 @@
-import SATReverseSpineGeometric
-import SATEnergyLiteralSpineReverse
+module
+
+public import SATReverseSpineGeometric
+public import SATEnergyLiteralSpineReverse
+@[expose] public section
 
 /-! Plug the arbitrary frozen starting value into the actual finite
 Poisson tree after peeling the physical labels, never conditioning

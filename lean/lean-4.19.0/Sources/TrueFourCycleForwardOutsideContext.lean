@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeRoot
-import BookJointSurvivalBlockContext
+module
+
+public import TrueFourCycleForwardNativeRoot
+public import BookJointSurvivalBlockContext
+@[expose] public section
 
 /-! Chronological certification for forward jobs: their artificial write
 parent is already on the retained scaffold, not necessarily a seed.

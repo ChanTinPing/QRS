@@ -1,4 +1,7 @@
-import Response.SATSign.FaceScoreTotal
+module
+
+public import Response.SATSign.FaceScoreTotal
+@[expose] public section
 
 namespace Response.SATSign
 open Set

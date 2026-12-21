@@ -1,10 +1,13 @@
-import DotRegularSwitchCounts
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.Ring
+module
+
+public import DotRegularSwitchCounts
+public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! A two-socket repair for finding a simple blue 2-factor disjoint
 from an arbitrary fixed red simple graph. A pairing is represented

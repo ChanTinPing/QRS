@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFrontierResource
-import TrueFourCycleNativeLateSharedSuffixCount
+module
+
+public import TrueFourCycleNativeLateFrontierResource
+public import TrueFourCycleNativeLateSharedSuffixCount
+@[expose] public section
 
 /-! Condition on a decoded stopped shape, not on a completed
 physical history. A retained marker and its visible birth rows

@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortActualBackwardSmall
-import TrueFourCycleFreshShortNativeSignedTransport
+module
+
+public import TrueFourCycleFreshShortActualBackwardSmall
+public import TrueFourCycleFreshShortNativeSignedTransport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

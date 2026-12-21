@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsOneAnchorPath
-import TerminalDegreeCanonicalRoleCode
+module
+
+public import CriticalQueryTrueResidualSimplePathsOneAnchorPath
+public import TerminalDegreeCanonicalRoleCode
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset
 open scoped Classical

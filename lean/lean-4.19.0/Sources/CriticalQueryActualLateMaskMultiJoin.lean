@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMaskPhysicalLaw
-import CriticalQueryActualLateMultiPhysicalBill
+module
+
+public import CriticalQueryActualLateMaskPhysicalLaw
+public import CriticalQueryActualLateMultiPhysicalBill
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

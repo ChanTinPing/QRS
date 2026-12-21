@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedPathCore
+module
+
+public import TrueFourCyclePreplantedPathCore
+@[expose] public section
 
 /-! Source-only reconstruction of the induced cone-path test used by the
 actual open-word adapter. The closure edge belongs to the given support. -/

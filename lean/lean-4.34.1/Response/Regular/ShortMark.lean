@@ -1,6 +1,9 @@
-import Response.Regular.GradedMark
-import Response.Regular.SmallAvoid
-import Response.Regular.BareLaw
+module
+
+public import Response.Regular.GradedMark
+public import Response.Regular.SmallAvoid
+public import Response.Regular.BareLaw
+@[expose] public section
 
 open Real
 noncomputable section

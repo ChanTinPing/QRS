@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualSimplePathsNativeActualSuffix
-import RemovalTerminalLawEarlyTrackingBFLRoleMaximum
-import BookPrivateCavityBFLStripeTransfer
-import BookJointSurvivalPhysicalAggregateEndpoint
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeActualSuffix
+public import RemovalTerminalLawEarlyTrackingBFLRoleMaximum
+public import BookPrivateCavityBFLStripeTransfer
+public import BookJointSurvivalPhysicalAggregateEndpoint
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Filter Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

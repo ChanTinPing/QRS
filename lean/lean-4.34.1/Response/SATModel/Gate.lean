@@ -1,4 +1,7 @@
-import Response.SATModel.Frozen
+module
+
+public import Response.SATModel.Frozen
+@[expose] public section
 
 /-!
 The log of a finite mixture of the minimum costs, tilted by 1−q. The

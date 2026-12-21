@@ -1,8 +1,11 @@
+module
+
 -- Source only. The actual same-K generator pays the signed triangle tail.
-import TrueFourCycleAdjacentOpenActualBoundaryInterior
-import TrueFourCycleAdjacentOpenNativeInteriorTailScale
-import TrueFourCycleEffectiveSignedNativeTailCalibration
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualCentreCaps
+public import TrueFourCycleAdjacentOpenActualBoundaryInterior
+public import TrueFourCycleAdjacentOpenNativeInteriorTailScale
+public import TrueFourCycleEffectiveSignedNativeTailCalibration
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualCentreCaps
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

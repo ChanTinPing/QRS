@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDeadlineRelative
-import TrueFourCycleEffectiveProbeEvent
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDeadlineRelative
+public import TrueFourCycleEffectiveProbeEvent
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

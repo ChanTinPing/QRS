@@ -1,6 +1,9 @@
-import SATReverseActualEdgeBits
-import SATReverseCommonWeight
-import SATReverseStationaryAtom
+module
+
+public import SATReverseActualEdgeBits
+public import SATReverseCommonWeight
+public import SATReverseStationaryAtom
+@[expose] public section
 
 /-! The genuine common starting mass for two legal reverse-bit
 values. There is no lower bound on an individual conditional

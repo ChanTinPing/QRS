@@ -1,5 +1,8 @@
-import CriticalQueryTrueFactorialMoments
-import CriticalQueryTrueResidualForestActualNativeComponentScalars
+module
+
+public import CriticalQueryTrueFactorialMoments
+public import CriticalQueryTrueResidualForestActualNativeComponentScalars
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

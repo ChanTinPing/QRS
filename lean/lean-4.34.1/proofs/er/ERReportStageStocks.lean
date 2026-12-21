@@ -1,5 +1,8 @@
-import ERReportStageRoot
-import ERReportRealizedOrbit
+module
+
+public import ERReportStageRoot
+public import ERReportRealizedOrbit
+@[expose] public section
 
 /-! Compute the corrected cut stock from the *literal* buffered
 stage and the actually nominated physical sibling addresses. -/

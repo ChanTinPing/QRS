@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMixedMaskRelative
+module
+
+public import CriticalQueryActualLateNativeMixedMaskRelative
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable Poissonization

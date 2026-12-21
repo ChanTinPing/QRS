@@ -1,4 +1,7 @@
-import RegularInnerParameters
+module
+
+public import RegularInnerParameters
+@[expose] public section
 
 /-! No ordinary or planted moment hypotheses remain. The only deletion
 estimate is for the extra restrictions used in the near-overlap analysis. -/

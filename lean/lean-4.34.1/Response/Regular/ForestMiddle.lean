@@ -1,4 +1,7 @@
-import Response.Regular.ForestCover
+module
+
+public import Response.Regular.ForestCover
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

@@ -1,10 +1,13 @@
-import Response.SAT.Cap
-import Response.SAT.Bin
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Response.SAT.Cap
+public import Response.SAT.Bin
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 
 /-! The complex bidisk generating vectors in the actual pair-moment norm. -/
 

@@ -1,4 +1,7 @@
-import TrueFourCycleRimRestoration
+module
+
+public import TrueFourCycleRimRestoration
+@[expose] public section
 
 /-! With all nongate clocks exposed, the surviving rim only tests
 selected internal clocks against their actual times of eligibility in

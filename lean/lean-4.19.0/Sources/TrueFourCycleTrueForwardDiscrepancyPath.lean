@@ -1,4 +1,7 @@
-import TrueFourCycleSharedDeleteCascade
+module
+
+public import TrueFourCycleSharedDeleteCascade
+@[expose] public section
 
 /-! Every final discrepant edge has a genuinely active chronological
 ancestry from a switched flag. Repeated potential but unaccepted

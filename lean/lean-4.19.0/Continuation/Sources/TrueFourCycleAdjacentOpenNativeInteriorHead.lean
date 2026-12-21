@@ -1,7 +1,10 @@
+module
+
 -- Source only. The extra zero-order face does not acquire a missing closing edge.
-import TrueFourCycleAdjacentOpenNativeAnchorErrorSplice
-import TrueFourCycleAdjacentOpenRetainedInteriorPhase
-import TrueFourCycleAdjacentOpenAbsentInteriorTail
+public import TrueFourCycleAdjacentOpenNativeAnchorErrorSplice
+public import TrueFourCycleAdjacentOpenRetainedInteriorPhase
+public import TrueFourCycleAdjacentOpenAbsentInteriorTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set Matrix

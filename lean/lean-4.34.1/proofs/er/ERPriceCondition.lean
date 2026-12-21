@@ -1,4 +1,7 @@
-import ERPriceBlend
+module
+
+public import ERPriceBlend
+@[expose] public section
 
 /-! Refining the hidden scalar data increases the averaged price,
 but decreases the residual letter entropy. -/

@@ -1,4 +1,7 @@
-import Response.Cube.StarFrame
+module
+
+public import Response.Cube.StarFrame
+@[expose] public section
 
 noncomputable section
 open Finset

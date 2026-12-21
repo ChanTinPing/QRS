@@ -1,5 +1,8 @@
-import Response.QRS.Foundation
-import Response.QRS.MomentFinite
+module
+
+public import Response.QRS.Foundation
+public import Response.QRS.MomentFinite
+@[expose] public section
 
 open Finset
 open Response.ER.Probe (Law avg)

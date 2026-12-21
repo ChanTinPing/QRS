@@ -1,5 +1,8 @@
-import BookJointSurvivalAsymptoticUpper
-import RemovalTerminalLawEarlyTrackingInducedSpread
+module
+
+public import BookJointSurvivalAsymptoticUpper
+public import RemovalTerminalLawEarlyTrackingInducedSpread
+@[expose] public section
 
 /-! Large witness supports need an induced-neighborhood guard, not
 the quadratic worst-case overlap budget. Keep the resulting error

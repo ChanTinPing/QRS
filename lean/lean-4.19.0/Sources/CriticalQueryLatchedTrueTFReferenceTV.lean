@@ -1,5 +1,8 @@
-import CriticalQueryTrueGuardedOracleTV
-import CriticalQueryReferenceActionTFOracle
+module
+
+public import CriticalQueryTrueGuardedOracleTV
+public import CriticalQueryReferenceActionTFOracle
+@[expose] public section
 
 /-! Exact composition for the actual fixed-size terminal-host query
 and the actual triangle-free-conditioned independent-edge graph exploration. Their common

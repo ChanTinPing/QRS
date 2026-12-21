@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCoreChronology
-import TrueFourCycleEffectiveFirstWinner
+module
+
+public import TrueFourCycleEffectiveCoreChronology
+public import TrueFourCycleEffectiveFirstWinner
+@[expose] public section
 
 /-! Native chronological effective tetrahedral core. The first bare
 eligible factor removes its whole support. Every other enabled factor

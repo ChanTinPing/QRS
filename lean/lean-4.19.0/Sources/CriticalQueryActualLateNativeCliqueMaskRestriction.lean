@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMaskedAdjacency
-import CriticalQueryActualLateNativeTunedRestrictionCompare
+module
+
+public import CriticalQueryActualLateNativeMaskedAdjacency
+public import CriticalQueryActualLateNativeTunedRestrictionCompare
+@[expose] public section
 
 /-! A clique subquery on a smaller roster discards the large reference's
 invisible triangles at the two-replica cost, rather than a cost proportional

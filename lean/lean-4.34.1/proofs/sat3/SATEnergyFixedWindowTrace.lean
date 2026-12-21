@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPositiveAtomsDraft
+module
+
+public import SATEnergyFixedWindowPositiveAtomsDraft
+@[expose] public section
 
 /-! A normalized law of a whole adaptive window, not just a partial-cylinder
 bound. The state can contain the ordered queue, its remaining depths and all

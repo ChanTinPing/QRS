@@ -1,4 +1,7 @@
-import ZigzagExclSum
+module
+
+public import ZigzagExclSum
+@[expose] public section
 
 /-! Exceptional menus in the high phase.
 For peak exponent below one the dirt scale freezes at exponent −1.

@@ -1,5 +1,8 @@
-import Response.SAT.Barrier
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Response.SAT.Barrier
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Barrier
 inductive Trial (X : Type*)

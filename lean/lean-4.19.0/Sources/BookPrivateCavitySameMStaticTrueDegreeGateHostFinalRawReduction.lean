@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostAnnealedActual
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalNoiseRate
-import TerminalDegreeLateEnergyCriticalTail
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostAnnealedActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalNoiseRate
+public import TerminalDegreeLateEnergyCriticalTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

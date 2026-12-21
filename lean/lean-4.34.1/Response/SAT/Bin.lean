@@ -1,4 +1,7 @@
-import Response.SAT.Powers
+module
+
+public import Response.SAT.Powers
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.SAT

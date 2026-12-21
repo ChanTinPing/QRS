@@ -1,9 +1,12 @@
-import Response.Regular.Missing
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Regular.Missing
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 open Equiv
 noncomputable section

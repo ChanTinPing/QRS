@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsFirstExtraToChart
-import CriticalQueryTrueResidualSimplePathsShortCountKeys
+module
+
+public import CriticalQueryTrueResidualSimplePathsFirstExtraToChart
+public import CriticalQueryTrueResidualSimplePathsShortCountKeys
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival BookPrivateCavity.SameM
 open BookSingleSurvival Catalog Visits Chronological CanonicalDefect SeedOrigin

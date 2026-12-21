@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualFiniteRowExpandPorts
-import TrueFourCycleIndependentOffShortFixedHeadClockBudget
+module
+
+public import TrueFourCycleIndependentOffShortActualFiniteRowExpandPorts
+public import TrueFourCycleIndependentOffShortFixedHeadClockBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

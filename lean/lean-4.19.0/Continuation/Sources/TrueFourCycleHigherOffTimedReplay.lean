@@ -1,4 +1,7 @@
-import BookJointSurvivalTimeline
+module
+
+public import BookJointSurvivalTimeline
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival.InvocationProgram

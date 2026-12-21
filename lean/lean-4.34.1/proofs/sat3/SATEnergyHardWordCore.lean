@@ -1,4 +1,7 @@
-import SATEnergyOrdinaryJoinSignedWords
+module
+
+public import SATEnergyOrdinaryJoinSignedWords
+@[expose] public section
 
 /-! Whole ordered variable words and sign-preserving views retain hard
 hits exactly when the payload read retains the bit used by the test. -/

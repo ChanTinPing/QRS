@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyRawC4OrdinalCounts
-import TerminalDegreeLateEnergyRawC4DegreeProduct
+module
+
+public import TerminalDegreeLateEnergyRawC4OrdinalCounts
+public import TerminalDegreeLateEnergyRawC4DegreeProduct
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

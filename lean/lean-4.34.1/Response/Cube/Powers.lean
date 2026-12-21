@@ -1,5 +1,8 @@
-import Response.Cube.Logs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.Cube.Logs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 noncomputable section
 namespace Response.Cube

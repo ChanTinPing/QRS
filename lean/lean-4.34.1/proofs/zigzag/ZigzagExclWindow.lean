@@ -1,7 +1,10 @@
-import ZigzagExclTypical
-import ZigzagExclRates
-import ZigzagExclEvent
-import ZigzagMenuWindow
+module
+
+public import ZigzagExclTypical
+public import ZigzagExclRates
+public import ZigzagExclEvent
+public import ZigzagMenuWindow
+@[expose] public section
 
 /-! The negative comparison in the largest-class menu.
 The high-probability conclusion holds at once for all admissible k,

@@ -1,5 +1,8 @@
-import CriticalQueryActualOldPhysicalLiftedMean
-import CriticalQueryActualOldOverlapPower
+module
+
+public import CriticalQueryActualOldPhysicalLiftedMean
+public import CriticalQueryActualOldOverlapPower
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

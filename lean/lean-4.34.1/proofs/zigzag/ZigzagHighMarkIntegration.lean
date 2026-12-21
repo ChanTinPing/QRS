@@ -1,4 +1,7 @@
-import ZigzagHighMarkWindow
+module
+
+public import ZigzagHighMarkWindow
+@[expose] public section
 
 /-! The actual two top-class families in high-side equations (6)-(7).
 The remaining mark factor is uniformly one in relative scale. -/

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSiteSupersolution
-import CriticalQueryTrueResidualWeightedSlice
+module
+
+public import CriticalQueryTrueResidualSiteSupersolution
+public import CriticalQueryTrueResidualWeightedSlice
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

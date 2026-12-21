@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHoleAnchorTail
-import CriticalQueryTrueResidualForestActualHoleNeighborRMS
+module
+
+public import CriticalQueryTrueResidualForestActualHoleAnchorTail
+public import CriticalQueryTrueResidualForestActualHoleNeighborRMS
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable

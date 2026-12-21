@@ -1,5 +1,8 @@
-import ZigzagHighPlacementPair
-import ZigzagSparseRate
+module
+
+public import ZigzagHighPlacementPair
+public import ZigzagSparseRate
+@[expose] public section
 
 /-! Rates of the actual small-occupancy placement error. -/
 open Finset Filter Real

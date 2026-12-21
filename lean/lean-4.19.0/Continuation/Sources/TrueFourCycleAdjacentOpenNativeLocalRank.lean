@@ -1,8 +1,11 @@
+module
+
 -- Source only. Unconditional actual jointly-open adjacent tail via local boxes and one guard union.
-import TrueFourCycleAdjacentOpenNativeLocalClose
-import TrueFourCycleAdjacentOpenLocalBoxPrefixGuard
-import TrueFourCycleAdjacentOpenExtraGuardPower
-import TrueFourCycleAdjacentTripleGuardActual
+public import TrueFourCycleAdjacentOpenNativeLocalClose
+public import TrueFourCycleAdjacentOpenLocalBoxPrefixGuard
+public import TrueFourCycleAdjacentOpenExtraGuardPower
+public import TrueFourCycleAdjacentTripleGuardActual
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

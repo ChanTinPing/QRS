@@ -1,4 +1,7 @@
-import Response.SAT.GCut
+module
+
+public import Response.SAT.GCut
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Green

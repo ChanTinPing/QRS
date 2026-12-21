@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedParentPair
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeForce
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterActualFlow
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedParentPair
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeForce
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset Set JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import SATMidStationary
-import SATMidJoined
+module
+
+public import SATMidStationary
+public import SATMidJoined
+@[expose] public section
 
 /-! Common-warning and moving-price comparison using the same calibrated pair. -/
 

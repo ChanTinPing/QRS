@@ -1,5 +1,8 @@
-import SATEnergyFiniteReadMean
-import Mathlib.Probability.Martingale.Convergence
+module
+
+public import SATEnergyFiniteReadMean
+public import Mathlib.Probability.Martingale.Convergence
+@[expose] public section
 
 /-!
 # Upward L1 convergence for actual finite label fibres

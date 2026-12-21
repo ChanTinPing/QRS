@@ -1,8 +1,11 @@
+module
+
 -- Source only. Literal effective K receives the two all-endpoint coarse rows.
-import TrueFourCycleAdjacentOpenLiteralCoarseRowsFinal
-import TrueFourCycleAdjacentOpenExactActiveLength
-import TrueFourCycleAdjacentOpenEndpointCharges
-import TrueFourCycleAdjacentOpenLocalBoxSupport
+public import TrueFourCycleAdjacentOpenLiteralCoarseRowsFinal
+public import TrueFourCycleAdjacentOpenExactActiveLength
+public import TrueFourCycleAdjacentOpenEndpointCharges
+public import TrueFourCycleAdjacentOpenLocalBoxSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

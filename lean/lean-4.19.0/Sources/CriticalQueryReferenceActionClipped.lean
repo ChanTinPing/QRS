@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVisibleLatch
+module
+
+public import CriticalQueryReferenceVisibleLatch
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

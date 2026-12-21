@@ -1,5 +1,8 @@
-import Response.Zigzag.Curve
-import Response.Zigzag.Proj
+module
+
+public import Response.Zigzag.Curve
+public import Response.Zigzag.Proj
+@[expose] public section
 open Filter Real Finset
 open scoped Classical Topology
 noncomputable section

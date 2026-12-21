@@ -1,5 +1,8 @@
-import SATReverseClauseTrialPrice
-import SATReverseLedgerFee
+module
+
+public import SATReverseClauseTrialPrice
+public import SATReverseLedgerFee
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

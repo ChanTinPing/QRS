@@ -1,5 +1,8 @@
-import SATSelectedReveal
-import SATSelectedHighEnvelope
+module
+
+public import SATSelectedReveal
+public import SATSelectedHighEnvelope
+@[expose] public section
 
 /-! The selected low-price sign comparison covers an entire interval near full revelation. -/
 

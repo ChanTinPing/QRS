@@ -1,5 +1,8 @@
-import Response.Regular.RepairScales
-import Response.Regular.RepairPenalty
+module
+
+public import Response.Regular.RepairScales
+public import Response.Regular.RepairPenalty
+@[expose] public section
 
 open Real
 noncomputable section

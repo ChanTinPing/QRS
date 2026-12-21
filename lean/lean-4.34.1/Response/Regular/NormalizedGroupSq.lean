@@ -1,4 +1,7 @@
-import Response.Regular.TensorSquares
+module
+
+public import Response.Regular.TensorSquares
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

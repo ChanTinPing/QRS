@@ -1,5 +1,8 @@
-import Response.ER.Balance
-import Response.ER.Component
+module
+
+public import Response.ER.Balance
+public import Response.ER.Component
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

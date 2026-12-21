@@ -1,4 +1,7 @@
-import Response.Regular.BitPair
+module
+
+public import Response.Regular.BitPair
+@[expose] public section
 
 open Real
 noncomputable section

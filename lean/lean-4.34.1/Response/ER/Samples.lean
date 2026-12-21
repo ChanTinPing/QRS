@@ -1,5 +1,8 @@
-import Response.ER.Binomial
-import Response.ER.Moments
+module
+
+public import Response.ER.Binomial
+public import Response.ER.Moments
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

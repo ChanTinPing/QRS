@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
-import CriticalQueryTrueResidualForestActualOriginalHoleSpectral
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
+public import CriticalQueryTrueResidualForestActualOriginalHoleSpectral
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable FIFO JSP960.BookJointSurvival.Timeline JSP960.TerminalDegreeAdaptive
 open scoped Topology Classical

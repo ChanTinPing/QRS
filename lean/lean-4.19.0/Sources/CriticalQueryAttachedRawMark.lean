@@ -1,4 +1,7 @@
-import CriticalQueryMaximalMarkCoupling
+module
+
+public import CriticalQueryMaximalMarkCoupling
+@[expose] public section
 
 /-! Lift the maximal raw/genuine coupling back to actual child labels by
 conditioning on the deterministic genuine-mark readout. The labels are

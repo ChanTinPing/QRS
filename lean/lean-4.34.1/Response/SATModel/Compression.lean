@@ -1,4 +1,7 @@
-import Response.SATModel.OutputNorm
+module
+
+public import Response.SATModel.OutputNorm
+@[expose] public section
 
 /-!
 # Signed tests may now be arbitrary moment vectors

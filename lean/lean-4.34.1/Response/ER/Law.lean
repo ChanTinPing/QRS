@@ -1,9 +1,12 @@
-import Response.ER.Star
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Response.ER.Star
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+@[expose] public section
 
 /-! The binomial graph is sampled on unordered pairs, once per pair. The
 variational domain contains every probability law on the closed unit interval. -/

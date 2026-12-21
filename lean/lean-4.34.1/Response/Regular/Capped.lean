@@ -1,4 +1,7 @@
-import Response.Regular.Gauge
+module
+
+public import Response.Regular.Gauge
+@[expose] public section
 
 open Real
 noncomputable section

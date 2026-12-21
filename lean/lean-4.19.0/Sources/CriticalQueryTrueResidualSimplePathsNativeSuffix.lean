@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeCount
-import TerminalDegreeActualCutBridge
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeCount
+public import TerminalDegreeActualCutBridge
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

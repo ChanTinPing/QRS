@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialHybridSelectors
+module
+
+public import TrueFourCycleNativeInitialHybridSelectors
+@[expose] public section
 
 /-! Actual nonzero open-link telescope terms necessarily have
 the two endpoint legs. The third seed resource really is the

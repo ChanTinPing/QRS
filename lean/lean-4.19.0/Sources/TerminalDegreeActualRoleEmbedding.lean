@@ -1,5 +1,8 @@
-import TerminalDegreeCanonicalRoleCode
-import TerminalDegreeRootedChartCount
+module
+
+public import TerminalDegreeCanonicalRoleCode
+public import TerminalDegreeRootedChartCount
+@[expose] public section
 
 /-! This is the literal connector between a bounded retained degree
 route and the actual cut's rooted chart counter. Frozen original labels

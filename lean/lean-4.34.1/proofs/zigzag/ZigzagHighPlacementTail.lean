@@ -1,7 +1,10 @@
-import ZigzagChargedResidualWindow
-import ZigzagHighSparsePlacementWindow
-import ZigzagHighMarkCoarse
-import ZigzagTopTail
+module
+
+public import ZigzagChargedResidualWindow
+public import ZigzagHighSparsePlacementWindow
+public import ZigzagHighMarkCoarse
+public import ZigzagTopTail
+@[expose] public section
 
 /-! The actual placement tail at a fixed top coincidence count,
 with the separately integrated mark ratio. -/

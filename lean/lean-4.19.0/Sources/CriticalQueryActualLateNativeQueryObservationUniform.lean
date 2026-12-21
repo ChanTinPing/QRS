@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeQueryObservationScope
-import CriticalQueryActualLateNativeHoleUniformInjection
+module
+
+public import CriticalQueryActualLateNativeQueryObservationScope
+public import CriticalQueryActualLateNativeHoleUniformInjection
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

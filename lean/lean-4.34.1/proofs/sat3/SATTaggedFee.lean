@@ -1,4 +1,7 @@
-import SATTaggedKnot
+module
+
+public import SATTaggedKnot
+@[expose] public section
 
 /-! Each endpoint pays the same increase in the envelope price.
 The two endpoint slacks may be signed. -/

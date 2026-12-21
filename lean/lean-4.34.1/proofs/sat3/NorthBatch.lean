@@ -1,4 +1,7 @@
-import SATDotNorthPackList
+module
+
+public import SATDotNorthPackList
+@[expose] public section
 /-! Kernel verification of signed int64 matrix rows via packed arithmetic. -/
 namespace Response.SATSign.Middle.NorthFinite.Pack.Batch
 open Finset

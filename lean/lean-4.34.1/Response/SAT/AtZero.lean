@@ -1,6 +1,9 @@
-import Response.SAT.FixedEnd
-import Response.SAT.Reveal
-import Response.SATModel.Strict
+module
+
+public import Response.SAT.FixedEnd
+public import Response.SAT.Reveal
+public import Response.SATModel.Strict
+@[expose] public section
 noncomputable section
 namespace Response.SAT.End
 open ER (Law)

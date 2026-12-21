@@ -1,8 +1,11 @@
-import TrueFourCycleSameMOrdinaryTaylorBudget
-import TrueFourCycleSameMOrdinaryStoppedRank
-import TrueFourCyclePrefixSignedGradientNative
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCompleteInitialPay
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDrift
+module
+
+public import TrueFourCycleSameMOrdinaryTaylorBudget
+public import TrueFourCycleSameMOrdinaryStoppedRank
+public import TrueFourCyclePrefixSignedGradientNative
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCompleteInitialPay
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDrift
+@[expose] public section
 
 /-! Source-only: the score is exactly the unbanned native private field.
 The same deterministic q₀ is used before and after each removal. No

@@ -1,7 +1,10 @@
-import Response.SATSign.FaceHighStationary
-import Response.SAT.Four
-import Response.SATModel.Boundary
-import Response.SATModel.Hull
+module
+
+public import Response.SATSign.FaceHighStationary
+public import Response.SAT.Four
+public import Response.SATModel.Boundary
+public import Response.SATModel.Hull
+@[expose] public section
 
 /-! Direct bounds for the first price and second moment at a selected
 stationary channel. The Eighth-order inequality is just a pointwise tangent

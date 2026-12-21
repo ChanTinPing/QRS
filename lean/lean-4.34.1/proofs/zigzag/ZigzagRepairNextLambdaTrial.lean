@@ -1,4 +1,7 @@
-import ZigzagRepairNextLambdaSite
+module
+
+public import ZigzagRepairNextLambdaSite
+@[expose] public section
 
 /-! Both placements are sampled from their actual conditional site laws. -/
 open Finset Real

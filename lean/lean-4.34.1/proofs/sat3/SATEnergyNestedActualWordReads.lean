@@ -1,5 +1,8 @@
-import SATEnergyActualNamedWordWorld
-import SATEnergyCountableReadFiltration
+module
+
+public import SATEnergyActualNamedWordWorld
+public import SATEnergyCountableReadFiltration
+@[expose] public section
 
 /-! The two true named experiments are projective in the *same* root
 world. Raising the public depth reveals more within an already sampled

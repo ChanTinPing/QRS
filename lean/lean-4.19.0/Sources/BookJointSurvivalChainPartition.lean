@@ -1,4 +1,7 @@
-import BookJointSurvivalCertificateProduct
+module
+
+public import BookJointSurvivalCertificateProduct
+@[expose] public section
 
 /-! Each retained nonroot arc has a unique finite chain component.
 Sorting by its deterministic physical birth rank gives the actual

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateGroupedOrdinal
+module
+
+public import TrueFourCycleNativeLateGroupedOrdinal
+@[expose] public section
 
 /-! Apply the grouped ordering to actual eager query tapes.
 A selector-only discrepancy yields an actual physical-selected

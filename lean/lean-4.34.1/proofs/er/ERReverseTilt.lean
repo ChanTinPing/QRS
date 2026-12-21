@@ -1,5 +1,8 @@
-import ERReverseMetric
-import Response.ERLower.ReverseTest
+module
+
+public import ERReverseMetric
+public import Response.ERLower.ReverseTest
+@[expose] public section
 
 /-! A determinant estimate for arbitrary conditional scalar laws on
 the unit interval. The ratio is anchored at the forward conditional

@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairReplayLedger
+module
+
+public import CriticalQueryPhysicalPairReplayLedger
+@[expose] public section
 
 /-! Every positive label atom propagates the numerical replay ledger;
 hence uniform feasibility is inherited all the way down a frozen good

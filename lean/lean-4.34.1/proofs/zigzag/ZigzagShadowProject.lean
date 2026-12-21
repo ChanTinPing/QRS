@@ -1,5 +1,8 @@
-import ZigzagShadowDiscard
-import ZigzagRepairNextProjection
+module
+
+public import ZigzagShadowDiscard
+public import ZigzagRepairNextProjection
+@[expose] public section
 
 /-! The fresh graph restricted to an ordered residual vertex set. -/
 open Finset Real

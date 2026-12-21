@@ -1,5 +1,8 @@
-import PriorCodeEnergy
-import ChainBoundary
+module
+
+public import PriorCodeEnergy
+public import ChainBoundary
+@[expose] public section
 
 /-!
 # Uniform code priors, with simultaneous reversal included

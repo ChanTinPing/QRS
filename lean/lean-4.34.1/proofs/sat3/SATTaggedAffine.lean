@@ -1,4 +1,7 @@
-import SATTaggedPhysical
+module
+
+public import SATTaggedPhysical
+@[expose] public section
 
 /-! Before packing finite coefficients, prove the price for the affine
 substitution at the level of every nonnegative moment. -/

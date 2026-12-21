@@ -1,4 +1,7 @@
-import Response.Zigzag.Inversion
+module
+
+public import Response.Zigzag.Inversion
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

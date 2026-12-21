@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalFilterNumeric37
+module
+
+public import CriticalQuerySupercriticalFilterNumeric37
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Reference

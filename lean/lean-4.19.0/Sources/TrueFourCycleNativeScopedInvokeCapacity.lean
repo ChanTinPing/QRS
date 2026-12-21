@@ -1,5 +1,8 @@
-import TrueFourCycleNativeScopedAnnotated
-import TrueFourCycleTimedChildSupport
+module
+
+public import TrueFourCycleNativeScopedAnnotated
+public import TrueFourCycleTimedChildSupport
+@[expose] public section
 
 /-! No truncated history word is used by a real invoked caller.
 The capacity is physical address length, not the subcritical

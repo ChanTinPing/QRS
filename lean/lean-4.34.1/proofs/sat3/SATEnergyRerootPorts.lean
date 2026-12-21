@@ -1,4 +1,7 @@
-import SATEnergyRerootPhysicalChild
+module
+
+public import SATEnergyRerootPhysicalChild
+@[expose] public section
 
 /-!
 # Exact typed port correspondence under one physical address prefix

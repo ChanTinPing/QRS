@@ -1,5 +1,8 @@
-import Response.Regular.MeshLinear
-import Response.Regular.PivotSlots
+module
+
+public import Response.Regular.MeshLinear
+public import Response.Regular.PivotSlots
+@[expose] public section
 
 open Finset Response.Regular.Pivot
 open scoped Classical

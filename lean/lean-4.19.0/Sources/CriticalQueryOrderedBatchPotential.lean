@@ -1,4 +1,7 @@
-import CriticalQueryOrderedSiblingPrefix
+module
+
+public import CriticalQueryOrderedSiblingPrefix
+@[expose] public section
 
 /-! Microscopic stencil potentials through an entire physical batch.
 The proof uses the actual without-replacement recursion, so different

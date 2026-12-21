@@ -1,7 +1,10 @@
-import Response.SATSign.FiniteResponse
-import Response.SATSign.AffineExp
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+module
+
+public import Response.SATSign.FiniteResponse
+public import Response.SATSign.AffineExp
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

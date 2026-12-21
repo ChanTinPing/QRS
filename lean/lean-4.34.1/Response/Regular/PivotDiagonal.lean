@@ -1,6 +1,9 @@
-import Response.Regular.PivotStock
-import Response.Regular.PivotOrbits
-import Response.Regular.LowTypes
+module
+
+public import Response.Regular.PivotStock
+public import Response.Regular.PivotOrbits
+public import Response.Regular.LowTypes
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

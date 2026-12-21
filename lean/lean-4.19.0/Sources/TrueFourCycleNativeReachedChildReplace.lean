@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRootTrimWords
+module
+
+public import TrueFourCycleNativeRootTrimWords
+@[expose] public section
 
 /-! The root result can be rewritten using replacement child values
 only at actually invoked candidates. Irrelevant child values after the

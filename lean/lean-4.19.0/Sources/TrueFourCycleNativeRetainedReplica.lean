@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRetainedRows
+module
+
+public import TrueFourCycleNativeRetainedRows
+@[expose] public section
 
 /-! The designated private rows need not all use the same X/Y/W
 replica. One predictable selector stitches the incomparable

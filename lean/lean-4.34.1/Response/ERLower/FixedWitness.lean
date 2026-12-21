@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 /-! From bounded continuous multiplier tests to support on actual
 fixed points. No convergence in total variation or countable

@@ -1,4 +1,7 @@
-import SATTaggedFeeSum
+module
+
+public import SATTaggedFeeSum
+@[expose] public section
 
 /-! Store only the varying fields of a pricing certificate. Rounding
 is always reconstructed from the literal integer inputs in the kernel. -/

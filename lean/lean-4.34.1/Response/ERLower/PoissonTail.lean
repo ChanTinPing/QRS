@@ -1,5 +1,8 @@
-import Response.ER.Quadratic
-import Response.ERLower.PriorWindow
+module
+
+public import Response.ER.Quadratic
+public import Response.ERLower.PriorWindow
+@[expose] public section
 
 /-! A single signed exponential tilt pays either tail of the actual
 Poisson degree, including the deterministic validity-floor penalty. -/

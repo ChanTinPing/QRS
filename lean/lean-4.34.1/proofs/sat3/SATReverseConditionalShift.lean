@@ -1,5 +1,8 @@
-import SATReverseUniformExcess
-import SATReverseActualRefreshAverage
+module
+
+public import SATReverseUniformExcess
+public import SATReverseActualRefreshAverage
+@[expose] public section
 
 /-! Transfer a price depending on a full forward record through
 the same observable fibre. This identity does not replace the

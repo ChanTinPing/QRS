@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialClosureIsolation
+module
+
+public import TrueFourCycleNativeInitialClosureIsolation
+@[expose] public section
 
 /-! On the named-pivot sector the effective scanners never
 enter any retained private spine. The paid marked word consists

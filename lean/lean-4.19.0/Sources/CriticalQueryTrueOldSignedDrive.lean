@@ -1,6 +1,9 @@
-import CriticalQueryActualCanonicalRareTail
-import CriticalQueryAllSignedWindows
-import CriticalQueryNominalOldColumn
+module
+
+public import CriticalQueryActualCanonicalRareTail
+public import CriticalQueryAllSignedWindows
+public import CriticalQueryNominalOldColumn
+@[expose] public section
 
 /-! The long signed processed-column statistic is driven by exactly the
 same actual predictable innovations as the short live cohort windows.

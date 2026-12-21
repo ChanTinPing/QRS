@@ -1,7 +1,10 @@
+module
+
 -- Source only. Fixed-start trim/repeat/chord/duplicate positive bills are polynomial in log.
-import TrueFourCycleAdjacentOpenExactLogSquareCut
-import TrueFourCycleAdjacentOpenRetainedKernelRow
-import TrueFourCycleAdjacentOpenShortStaticSameField
+public import TrueFourCycleAdjacentOpenExactLogSquareCut
+public import TrueFourCycleAdjacentOpenRetainedKernelRow
+public import TrueFourCycleAdjacentOpenShortStaticSameField
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

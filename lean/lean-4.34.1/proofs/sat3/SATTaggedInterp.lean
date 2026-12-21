@@ -1,5 +1,8 @@
-import SATTaggedDifferences
-import Response.SATSign.FaceHighRelax
+module
+
+public import SATTaggedDifferences
+public import Response.SATSign.FaceHighRelax
+@[expose] public section
 
 /-! The integral of two consecutive unnormalized cloud moments,
 with no division by an intensity gap that may be zero. -/

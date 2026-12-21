@@ -1,5 +1,8 @@
-import SATMidMix
-import SATNullFiniteRows
+module
+
+public import SATMidMix
+public import SATNullFiniteRows
+@[expose] public section
 
 /-! Compare exact real dilation moments with the downward-rounded count
 weights. The complementary mixture has one power already in its secant. -/

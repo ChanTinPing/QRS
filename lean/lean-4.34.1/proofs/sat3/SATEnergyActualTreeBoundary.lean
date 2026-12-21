@@ -1,4 +1,7 @@
-import SATEnergyActualBareBoundaryBits
+module
+
+public import SATEnergyActualBareBoundaryBits
+@[expose] public section
 
 /-!
 # All actual variable addresses use strictly legal cavity normalization

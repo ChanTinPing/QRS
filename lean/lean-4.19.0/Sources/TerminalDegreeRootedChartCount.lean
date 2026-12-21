@@ -1,5 +1,8 @@
-import TerminalDegreeActualRouteCount
-import BookPrivateCavitySameMStaticPositiveRootTemplateQuotient
+module
+
+public import TerminalDegreeActualRouteCount
+public import BookPrivateCavitySameMStaticPositiveRootTemplateQuotient
+@[expose] public section
 
 /-!
 # Finite deterministic charts turn actual tagged words into cut-host counts

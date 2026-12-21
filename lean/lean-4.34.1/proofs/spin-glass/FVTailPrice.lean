@@ -1,4 +1,7 @@
-import FVTailTilt
+module
+
+public import FVTailTilt
+@[expose] public section
 
 /-!
 # Average cost of a finite window of independent couplings

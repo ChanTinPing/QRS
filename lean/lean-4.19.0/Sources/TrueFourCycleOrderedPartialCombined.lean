@@ -1,5 +1,8 @@
-import TrueFourCycleFixedPreplantedJointPayment
-import TrueFourCycleForwardPartialPayment
+module
+
+public import TrueFourCycleFixedPreplantedJointPayment
+public import TrueFourCycleForwardPartialPayment
+@[expose] public section
 
 /-! A stop may land between the two lanes of a single paid slot.
 Discarding a declared bounded set of such slots pays the floor of the

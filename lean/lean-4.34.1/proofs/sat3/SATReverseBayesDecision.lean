@@ -1,5 +1,8 @@
-import SATReverseOptimalTilt
-import SATEnergyCountableBayes
+module
+
+public import SATReverseOptimalTilt
+public import SATEnergyCountableBayes
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

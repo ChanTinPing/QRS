@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordLocalOdds
-import CriticalQueryTrueResidualForestBound
+module
+
+public import CriticalQueryTrueResidualForestChordLocalOdds
+public import CriticalQueryTrueResidualForestBound
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

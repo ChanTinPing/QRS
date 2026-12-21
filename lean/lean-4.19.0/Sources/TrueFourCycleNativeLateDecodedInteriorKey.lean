@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldIntrinsicTags
-import TrueFourCycleNativeLateOldMixedAssayBank
+module
+
+public import TrueFourCycleNativeLateOldIntrinsicTags
+public import TrueFourCycleNativeLateOldMixedAssayBank
+@[expose] public section
 
 /-! The scoped old read key and its physically trimmed assay
 are both determined by the same decoded word and birth rows.

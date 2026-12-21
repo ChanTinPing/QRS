@@ -1,4 +1,7 @@
-import CriticalQueryLiftedScoreMean
+module
+
+public import CriticalQueryLiftedScoreMean
+@[expose] public section
 
 /-! Pointwise difference between the real lifted score drift and the
 Poisson-field approximation. The degree discrepancy, total count

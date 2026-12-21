@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordRelative
+module
+
+public import CriticalQueryTrueResidualForestChordRelative
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyPhysicalHardLaw
+module
+
+public import SATEnergyPhysicalHardLaw
+@[expose] public section
 
 /-!
 # Check the compatible boundary-bit law from actual SAT star fields

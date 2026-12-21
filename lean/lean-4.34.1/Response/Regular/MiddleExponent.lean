@@ -1,4 +1,7 @@
-import Response.Regular.CellExponent
+module
+
+public import Response.Regular.CellExponent
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

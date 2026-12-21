@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveT4Finish
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Finish
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival JSP960.BookSingleSurvival

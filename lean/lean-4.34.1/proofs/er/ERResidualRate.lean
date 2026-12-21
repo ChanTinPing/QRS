@@ -1,5 +1,8 @@
-import ERResidualRaw
-import ERPublicScale
+module
+
+public import ERResidualRaw
+public import ERPublicScale
+@[expose] public section
 
 /-! The stock, collision and coverage costs after the physical cut.
 The number of removed siblings is fixed before the row limit. -/

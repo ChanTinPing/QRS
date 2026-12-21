@@ -1,6 +1,9 @@
-import CriticalQueryTotalClipping
-import CriticalQueryOldTripleMomentSplit
-import CriticalQueryClippedQueueRates
+module
+
+public import CriticalQueryTotalClipping
+public import CriticalQueryOldTripleMomentSplit
+public import CriticalQueryClippedQueueRates
+@[expose] public section
 
 /-!
 # Actual processed-history overcount and its quadratic bill

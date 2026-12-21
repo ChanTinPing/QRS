@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsOldMass
-import CriticalQueryTrueResidualSimplePathsThreeRootPlan
-import TerminalDegreePrivateAbortCover
+module
+
+public import CriticalQueryTrueResidualSimplePathsOldMass
+public import CriticalQueryTrueResidualSimplePathsThreeRootPlan
+public import TerminalDegreePrivateAbortCover
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits CanonicalDefect Chronological SeedOrigin RegisteredSupport

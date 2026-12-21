@@ -1,5 +1,8 @@
-import FiniteField
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import FiniteField
+public import Mathlib.Analysis.Calculus.MeanValue
+@[expose] public section
 
 /-!
 # A dimension-free second order comparison of coupled fields

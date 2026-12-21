@@ -1,4 +1,7 @@
-import ZigzagTransNet
+module
+
+public import ZigzagTransNet
+@[expose] public section
 
 /-! The paired forcing charge uses a single deterministic collision
 estimate for the union of two partitions. Local weighted errors can

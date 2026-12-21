@@ -1,4 +1,7 @@
-import Response.Regular.PinActivity
+module
+
+public import Response.Regular.PinActivity
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

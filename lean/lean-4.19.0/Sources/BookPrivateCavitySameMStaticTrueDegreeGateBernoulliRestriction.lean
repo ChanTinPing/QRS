@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialCompare
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialCompare
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

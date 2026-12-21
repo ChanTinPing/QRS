@@ -1,6 +1,9 @@
-import Response.SATSign.FaceSeriesEval
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+
+public import Response.SATSign.FaceSeriesEval
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

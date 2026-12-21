@@ -1,5 +1,8 @@
-import Response.Regular.SlotReplica
-import Response.Regular.SlotRead
+module
+
+public import Response.Regular.SlotReplica
+public import Response.Regular.SlotRead
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

@@ -1,4 +1,7 @@
-import Response.Cube.Scan
+module
+
+public import Response.Cube.Scan
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4BiasBound
+module
+
+public import BookPrivateCavitySameMC4BiasBound
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter

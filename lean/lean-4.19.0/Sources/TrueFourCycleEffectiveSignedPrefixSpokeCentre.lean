@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDuplicateKernel
-import TrueFourCycleEffectiveSharedSpokeJacobian
-import TrueFourCycleEffectiveSharedSpokeRectangle
+module
+
+public import TrueFourCycleEffectiveDuplicateKernel
+public import TrueFourCycleEffectiveSharedSpokeJacobian
+public import TrueFourCycleEffectiveSharedSpokeRectangle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

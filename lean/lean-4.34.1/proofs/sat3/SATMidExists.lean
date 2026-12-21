@@ -1,7 +1,10 @@
-import SATMidMean
-import SATMidTotal
-import SATMidPacket
-import SATMidOperator
+module
+
+public import SATMidMean
+public import SATMidTotal
+public import SATMidPacket
+public import SATMidOperator
+@[expose] public section
 
 /-! The selected blind-end curvature is a genuine self-adjoint radial
 operator, constructed without a full-support assumption on the prior. -/

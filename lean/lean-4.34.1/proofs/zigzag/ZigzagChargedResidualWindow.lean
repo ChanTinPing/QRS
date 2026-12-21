@@ -1,4 +1,7 @@
-import ZigzagChargedResidualRate
+module
+
+public import ZigzagChargedResidualRate
+@[expose] public section
 
 /-! Uniform logarithmic-order activity budget for the residual
 large-occupancy bound. -/

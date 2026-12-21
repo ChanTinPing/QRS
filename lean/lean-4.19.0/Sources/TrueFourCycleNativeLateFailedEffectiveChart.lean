@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateExactRejectedChart
-import TrueFourCycleNativeLateThreeRootLanes
+module
+
+public import TrueFourCycleNativeLateExactRejectedChart
+public import TrueFourCycleNativeLateThreeRootLanes
+@[expose] public section
 
 /-! A positive effective brace and a failed old six-phase geometry
 stop give one simultaneous certificate. The rejected candidate is

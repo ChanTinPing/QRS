@@ -1,5 +1,8 @@
-import Response.SATModel.Seed
-import Response.SATModel.Strict
+module
+
+public import Response.SATModel.Seed
+public import Response.SATModel.Strict
+@[expose] public section
 
 /-!
 # Common-rate comparison

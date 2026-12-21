@@ -1,4 +1,7 @@
-import FVTailPrice
+module
+
+public import FVTailPrice
+@[expose] public section
 
 /-!
 # A finite maximal inequality with simultaneous arrivals

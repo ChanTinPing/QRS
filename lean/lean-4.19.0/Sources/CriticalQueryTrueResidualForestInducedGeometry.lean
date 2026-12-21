@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestPhysicalInduced
+module
+
+public import CriticalQueryTrueResidualForestPhysicalInduced
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

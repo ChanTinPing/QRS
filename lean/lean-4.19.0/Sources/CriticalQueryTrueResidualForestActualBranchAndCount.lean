@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualCountRMS
-import CriticalQueryTrueResidualForestPhysicalMessages
+module
+
+public import CriticalQueryTrueResidualForestActualCountRMS
+public import CriticalQueryTrueResidualForestPhysicalMessages
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 noncomputable section

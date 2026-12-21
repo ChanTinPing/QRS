@@ -1,4 +1,7 @@
-import Response.SATGraph.Runway
+module
+
+public import Response.SATGraph.Runway
+@[expose] public section
 
 /-!
 # A single error allowance for every observed volume and test

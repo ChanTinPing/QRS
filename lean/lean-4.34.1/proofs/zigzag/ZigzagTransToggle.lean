@@ -1,4 +1,7 @@
-import ZigzagTransHazard
+module
+
+public import ZigzagTransHazard
+@[expose] public section
 
 /-! A one-coordinate interpolation for a product avoidance law. The old
 coordinate is fair. If r is the conditional probability of the removed

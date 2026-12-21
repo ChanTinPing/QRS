@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalOrderedAtom
-import CriticalQueryMixingConnectorPotential
+module
+
+public import CriticalQueryPhysicalOrderedAtom
+public import CriticalQueryMixingConnectorPotential
+@[expose] public section
 
 /-! Mid-row microsteps of the physical ordered draw. After an
 admissible sibling prefix the exact law of the next sibling is

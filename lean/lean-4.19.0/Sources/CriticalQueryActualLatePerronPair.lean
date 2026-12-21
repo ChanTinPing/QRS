@@ -1,5 +1,8 @@
-import CriticalQueryActualLatePredictableDebtPath
-import CriticalQueryActualCodegreePerronL2
+module
+
+public import CriticalQueryActualLatePredictableDebtPath
+public import CriticalQueryActualCodegreePerronL2
+@[expose] public section
 
 /-! The signed column's main rank-one term is not bounded by uniform
 degree error. Its parent variation and its column coefficient are both

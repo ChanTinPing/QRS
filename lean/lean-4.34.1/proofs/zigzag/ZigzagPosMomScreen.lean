@@ -1,5 +1,8 @@
-import ZigzagPosMomReference
-import ZigzagRepairNextOccupancy
+module
+
+public import ZigzagPosMomReference
+public import ZigzagRepairNextOccupancy
+@[expose] public section
 
 /-! Combining the one-sided combinatorial screen with the common
 count cut. Nothing is changed in the uncensored reference law. -/

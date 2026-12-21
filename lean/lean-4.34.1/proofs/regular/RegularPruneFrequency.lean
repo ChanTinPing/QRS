@@ -1,4 +1,7 @@
-import RegularPruneProfile
+module
+
+public import RegularPruneProfile
+@[expose] public section
 
 /-! Regularity of a single empirical tape controls all the vertex
 averages needed for the mixed cut and all the hit counts for isolation. -/

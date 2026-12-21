@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRootTrimWords
+module
+
+public import TrueFourCycleNativeRootTrimWords
+@[expose] public section
 
 /-! A full paired native query at a triangle's two child resources is
 literally the conjunction of two singleton checks **on the same

@@ -1,4 +1,7 @@
-import SATNullSchurBasis
+module
+
+public import SATNullSchurBasis
+@[expose] public section
 
 /-! Sharper direct actual order-three tail; only one arm mean is needed. -/
 

@@ -1,4 +1,7 @@
-import Response.SAT.Affine
+module
+
+public import Response.SAT.Affine
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

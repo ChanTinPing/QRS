@@ -1,4 +1,7 @@
-import Response.SATSign.FaceWideArm
+module
+
+public import Response.SATSign.FaceWideArm
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

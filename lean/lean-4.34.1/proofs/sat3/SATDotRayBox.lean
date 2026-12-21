@@ -1,5 +1,8 @@
-import SATDotRayPrior
-import SATDotNorthInteger
+module
+
+public import SATDotRayPrior
+public import SATDotNorthInteger
+@[expose] public section
 
 /-! The actual channel in the middle strip, without pruning or a
 stationarity assumption, is enclosed by the same integer box as in the

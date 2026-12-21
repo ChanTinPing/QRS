@@ -1,6 +1,9 @@
-import ERScalarCompatibility
-import ERScalarDouble
-import ERScalarCancel
+module
+
+public import ERScalarCompatibility
+public import ERScalarDouble
+public import ERScalarCancel
+@[expose] public section
 
 /-! Identification of the actual relative edge price with the
 compact two-input compatibility kernel. -/

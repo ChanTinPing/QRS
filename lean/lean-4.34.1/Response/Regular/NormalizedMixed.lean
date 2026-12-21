@@ -1,4 +1,7 @@
-import Response.Regular.ProfileRatios
+module
+
+public import Response.Regular.ProfileRatios
+@[expose] public section
 
 open Real
 noncomputable section

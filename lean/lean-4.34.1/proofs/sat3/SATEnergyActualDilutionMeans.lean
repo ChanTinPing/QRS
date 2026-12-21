@@ -1,4 +1,7 @@
-import SATEnergyScalarPoissonBias
+module
+
+public import SATEnergyScalarPoissonBias
+@[expose] public section
 
 /-!
 # The two Poisson dilution means use only the actual SAT priors

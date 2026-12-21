@@ -1,5 +1,8 @@
-import SATDotRayCompound
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import SATDotRayCompound
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray
 open MeasureTheory Real Finset Pack

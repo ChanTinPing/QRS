@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowStirling
-import Response.Regular.DotRegularLowKL
+module
+
+public import Response.Regular.DotRegularLowStirling
+public import Response.Regular.DotRegularLowKL
+@[expose] public section
 
 noncomputable section
 open Real

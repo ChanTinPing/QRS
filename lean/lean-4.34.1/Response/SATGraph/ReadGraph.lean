@@ -1,5 +1,8 @@
-import Response.SATGraph.SideHoles
-import Response.SATGraph.Completion
+module
+
+public import Response.SATGraph.SideHoles
+public import Response.SATGraph.Completion
+@[expose] public section
 
 /-!
 # From hidden pairings to the ordinary open graph

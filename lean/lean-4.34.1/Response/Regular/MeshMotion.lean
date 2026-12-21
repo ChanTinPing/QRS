@@ -1,4 +1,7 @@
-import Response.Regular.MeshTypes
+module
+
+public import Response.Regular.MeshTypes
+@[expose] public section
 
 open Real Finset Filter Topology Response.Regular.Pivot
 open scoped Classical

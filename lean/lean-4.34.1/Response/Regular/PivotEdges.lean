@@ -1,5 +1,8 @@
-import Response.Regular.PivotGaussian
-import Response.Regular.PivotIntegral
+module
+
+public import Response.Regular.PivotGaussian
+public import Response.Regular.PivotIntegral
+@[expose] public section
 
 open Finset Filter Topology Real
 open scoped Classical

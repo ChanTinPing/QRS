@@ -1,4 +1,7 @@
-import SATReverseClauseEntryFlip
+module
+
+public import SATReverseClauseEntryFlip
+@[expose] public section
 
 /-! On the full ordered word erase only the sign *at* the entrance.
 All other symbols and the original slot remain exactly as they were.

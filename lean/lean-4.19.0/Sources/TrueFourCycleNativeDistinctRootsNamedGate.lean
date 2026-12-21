@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCleanOpenReversePhysical
-import TrueFourCycleNativeRoutedNamedPayPair
+module
+
+public import TrueFourCycleNativeCleanOpenReversePhysical
+public import TrueFourCycleNativeRoutedNamedPayPair
+@[expose] public section
 
 /-! At least one named face is genuinely invoked by a nonzero
 connected brace on distinct singleton roots. Thus a tetrahedron,

@@ -1,5 +1,8 @@
-import ZigzagMenuPrice
-import Response.Zigzag.Inversion
+module
+
+public import ZigzagMenuPrice
+public import Response.Zigzag.Inversion
+@[expose] public section
 
 /-! A coarse deterministic bound on the corrected score at the reference
 root. The cancellation in the offset costs only the quadratic term. -/

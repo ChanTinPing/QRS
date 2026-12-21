@@ -1,5 +1,8 @@
-import TrueFourCycleNativeVariableOldCalls
-import TrueFourCycleNativeReadScopeMarginal
+module
+
+public import TrueFourCycleNativeVariableOldCalls
+public import TrueFourCycleNativeReadScopeMarginal
+@[expose] public section
 
 /-! Obtain the physical-density bound on the *same restricted
 read-scope marginal* used by the actual continuation integral.

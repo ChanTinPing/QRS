@@ -1,4 +1,7 @@
-import Response.Zigzag.Factor
+module
+
+public import Response.Zigzag.Factor
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

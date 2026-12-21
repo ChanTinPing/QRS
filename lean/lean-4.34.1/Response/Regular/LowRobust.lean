@@ -1,4 +1,7 @@
-import Response.Regular.LowExact
+module
+
+public import Response.Regular.LowExact
+@[expose] public section
 
 open Real Finset Filter Topology Response.ER Response.ER.Profile
 noncomputable section

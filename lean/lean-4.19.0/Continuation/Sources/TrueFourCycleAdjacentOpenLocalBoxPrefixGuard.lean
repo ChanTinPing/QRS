@@ -1,9 +1,12 @@
+module
+
 -- Source only. One accepted transcript supplies both actual guards,
 -- its own terminal density forecast, and its own raw Markov envelope.
-import TrueFourCycleEffectiveMixedActualSharedGuard
-import TrueFourCycleRawProxyNativeErrorTail
-import TrueFourCyclePrefixCenterPolynomial
-import TrueFourCyclePrefixSourceSectorBridge
+public import TrueFourCycleEffectiveMixedActualSharedGuard
+public import TrueFourCycleRawProxyNativeErrorTail
+public import TrueFourCyclePrefixCenterPolynomial
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

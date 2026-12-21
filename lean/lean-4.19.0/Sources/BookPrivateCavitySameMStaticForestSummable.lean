@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticForestCutNumerics
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import BookPrivateCavitySameMStaticForestCutNumerics
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Topology

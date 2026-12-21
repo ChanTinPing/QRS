@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCliqueMaskRestriction
+module
+
+public import CriticalQueryActualLateNativeCliqueMaskRestriction
+@[expose] public section
 
 /-! A uniform o(1) bound for every smaller induced roster, including
 ones much smaller than the original critical support. -/

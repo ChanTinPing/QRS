@@ -1,4 +1,7 @@
-import CriticalQueryProtectedChildStep
+module
+
+public import CriticalQueryProtectedChildStep
+@[expose] public section
 
 /-! True fixed-count batch hit probabilities. A common child uses the
 intersection of two fresh-neighbor constraints; distinct children use

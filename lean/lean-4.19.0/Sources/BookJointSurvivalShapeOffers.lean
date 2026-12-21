@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeRequests
+module
+
+public import BookJointSurvivalShapeRequests
+@[expose] public section
 
 /-! Physical birth types depend only on the visible vertex and pivot. A
 decoded request fixes that actual cutoff, bans the real parent, and

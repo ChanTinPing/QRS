@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: continuity of the physical packed tetra source.
-import TrueFourCycleNativeMarkedHorizonStability
-import TrueFourCycleNativePortLifeNoAtom
-import TrueFourCycleNativeEffectiveTetraTime
+public import TrueFourCycleNativeMarkedHorizonStability
+public import TrueFourCycleNativePortLifeNoAtom
+public import TrueFourCycleNativeEffectiveTetraTime
+@[expose] public section
 
 /-! The winner selection uses only the original marks and lifetimes,
 not the requested readout horizons. Both joint and marginal readout

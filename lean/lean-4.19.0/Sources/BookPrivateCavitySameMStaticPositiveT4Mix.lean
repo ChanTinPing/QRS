@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4SeedLower
-import BookSingleSurvivalGlobalRankLaw
+
+public import BookPrivateCavitySameMStaticPositiveT4SeedLower
+public import BookSingleSurvivalGlobalRankLaw
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
 open JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival

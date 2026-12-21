@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyWedgeRisk
-import CriticalQueryTrueResidualForestT4ErrorRate
+module
+
+public import TerminalDegreeLateEnergyWedgeRisk
+public import CriticalQueryTrueResidualForestT4ErrorRate
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Topology
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM JSP960.BookJointSurvival.Timeline

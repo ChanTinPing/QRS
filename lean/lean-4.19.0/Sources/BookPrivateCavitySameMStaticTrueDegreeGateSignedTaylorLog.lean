@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorExp
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedTaylorExp
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

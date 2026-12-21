@@ -1,5 +1,8 @@
-import Response.Regular.MarkedProduct
-import Response.Regular.StarSetCost
+module
+
+public import Response.Regular.MarkedProduct
+public import Response.Regular.StarSetCost
+@[expose] public section
 
 open Real
 noncomputable section

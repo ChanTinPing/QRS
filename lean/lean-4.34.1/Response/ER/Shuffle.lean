@@ -1,5 +1,8 @@
-import Response.ER.DegreeLaw
-import Response.ER.Empirical
+module
+
+public import Response.ER.DegreeLaw
+public import Response.ER.Empirical
+@[expose] public section
 open Equiv Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

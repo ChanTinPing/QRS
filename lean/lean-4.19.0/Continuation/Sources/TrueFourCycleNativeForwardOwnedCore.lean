@@ -1,8 +1,11 @@
-import TrueFourCycleNativeActualOwnedIndexedFrame
-import TrueFourCycleNativeOpenUnorderedBraceCover
-import TrueFourCycleNativeOwnedCoreCatalogue
-import TrueFourCycleNativeOwnedCoreRoster
-import TrueFourCycleNativeRawToRoutedWitness
+module
+
+public import TrueFourCycleNativeActualOwnedIndexedFrame
+public import TrueFourCycleNativeOpenUnorderedBraceCover
+public import TrueFourCycleNativeOwnedCoreCatalogue
+public import TrueFourCycleNativeOwnedCoreRoster
+public import TrueFourCycleNativeRawToRoutedWitness
+@[expose] public section
 
 /-! The actual nonzero capped raw six-score always has a core in the
 finite owner roster. The old ledger stays in its original order;

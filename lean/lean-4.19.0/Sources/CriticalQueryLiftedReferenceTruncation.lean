@@ -1,4 +1,7 @@
-import CriticalQueryOrderedLiftPathTV
+module
+
+public import CriticalQueryOrderedLiftPathTV
+@[expose] public section
 
 /-! Explicit reference offspring conditioning: the cap costs at
 most twice the rejected probability in squared Hellinger, and the

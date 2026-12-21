@@ -1,5 +1,8 @@
-import Response.SATGraph.BranchPay
-import Response.SATGraph.DriftInvoice
+module
+
+public import Response.SATGraph.BranchPay
+public import Response.SATGraph.DriftInvoice
+@[expose] public section
 
 /-!
 # A single common charge at each old gallery

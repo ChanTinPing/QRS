@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWReferenceComplete
-import CriticalQueryActualLateNativeLongCoreProduction
-import CriticalQueryActualLateReferencePhysicalEdgediff
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWReferenceComplete
+public import CriticalQueryActualLateNativeLongCoreProduction
+public import CriticalQueryActualLateReferencePhysicalEdgediff
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Filter

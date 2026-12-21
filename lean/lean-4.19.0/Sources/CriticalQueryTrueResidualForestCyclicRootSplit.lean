@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestCyclicArcFactor
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import CriticalQueryTrueResidualForestCyclicArcFactor
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

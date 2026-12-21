@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshFiniteRegularAtDepth
-import TrueFourCycleIndependentOffFreshJointUniformPhysicalCalibration
+module
+
+public import TrueFourCycleIndependentOffFreshFiniteRegularAtDepth
+public import TrueFourCycleIndependentOffFreshJointUniformPhysicalCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory NormedSpace

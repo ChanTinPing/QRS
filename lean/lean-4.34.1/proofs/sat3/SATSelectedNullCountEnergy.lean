@@ -1,5 +1,8 @@
-import SATSelectedNullSpectrum
-import SATSelectedNullGrouped
+module
+
+public import SATSelectedNullSpectrum
+public import SATSelectedNullGrouped
+@[expose] public section
 
 /-! Sum the count comparisons on the actual pair-moment defect. -/
 

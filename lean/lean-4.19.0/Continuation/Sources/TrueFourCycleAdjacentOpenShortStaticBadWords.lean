@@ -1,6 +1,9 @@
+module
+
 -- Source only. One prescribed later landing on a constant bare row, in arbitrary Fin positions.
-import TrueFourCycleAdjacentOpenNominatedPayment
-import TrueFourCycleAdjacentOpenFreeMarkedUnion
+public import TrueFourCycleAdjacentOpenNominatedPayment
+public import TrueFourCycleAdjacentOpenFreeMarkedUnion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

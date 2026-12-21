@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryThickPrivateCalibration
-import TrueFourCycleSameMOrdinaryThickGramRates
+module
+
+public import TrueFourCycleSameMOrdinaryThickPrivateCalibration
+public import TrueFourCycleSameMOrdinaryThickGramRates
+@[expose] public section
 
 /-! Source-only private initializer comparison at the actual quarter
 cut. The random raw centered adjacency score is kept as a separate

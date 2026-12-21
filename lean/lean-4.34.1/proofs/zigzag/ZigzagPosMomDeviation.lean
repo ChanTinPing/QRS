@@ -1,5 +1,8 @@
-import ZigzagPosMomSafe
-import ZigzagShadowHits
+module
+
+public import ZigzagPosMomSafe
+public import ZigzagShadowHits
+@[expose] public section
 
 /-! The normalization change costs half the slack. A failed threshold
 then forces a large centered count on the discarded labels. -/

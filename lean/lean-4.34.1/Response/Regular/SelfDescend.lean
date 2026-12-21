@@ -1,4 +1,7 @@
-import Response.Regular.SelfLoad
+module
+
+public import Response.Regular.SelfLoad
+@[expose] public section
 
 open Finset
 open scoped Classical

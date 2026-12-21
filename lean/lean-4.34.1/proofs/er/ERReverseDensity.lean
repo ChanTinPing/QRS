@@ -1,4 +1,7 @@
-import ERReverseReveal
+module
+
+public import ERReverseReveal
+@[expose] public section
 
 /-! Conditional report densities at every live symbol. At the
 posterior update, the paid absolute discrepancy is exactly an

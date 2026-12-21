@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterSmooth
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterSmooth
+public import Mathlib.Analysis.Calculus.MeanValue
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Metric

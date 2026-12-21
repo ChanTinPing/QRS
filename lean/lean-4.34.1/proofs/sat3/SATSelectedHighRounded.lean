@@ -1,6 +1,9 @@
-import SATSelectedHighCuts
-import Response.SATSign.FaceHighAffine
-import SATWarningDirect
+module
+
+public import SATSelectedHighCuts
+public import Response.SATSign.FaceHighAffine
+public import SATWarningDirect
+@[expose] public section
 
 /-! The rounded high-price cut uses the checked integer warning rows at the selected prior. -/
 

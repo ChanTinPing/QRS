@@ -1,4 +1,7 @@
-import Response.Regular.Absorb
+module
+
+public import Response.Regular.Absorb
+@[expose] public section
 
 open Real
 noncomputable section

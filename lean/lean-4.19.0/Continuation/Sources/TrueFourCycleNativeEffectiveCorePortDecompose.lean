@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRoutedCoreBits
-import TrueFourCycleNativeCoreResourceLifetime
+module
+
+public import TrueFourCycleNativeRoutedCoreBits
+public import TrueFourCycleNativeCoreResourceLifetime
+@[expose] public section
 
 /-! Exact recursion of a routed core call into independent-address
 outside banks and named children. The outside observations at a given

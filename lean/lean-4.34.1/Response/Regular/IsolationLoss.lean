@@ -1,5 +1,8 @@
-import Response.Regular.ResidualTransfer
-import Response.Regular.ResidualIsolated
+module
+
+public import Response.Regular.ResidualTransfer
+public import Response.Regular.ResidualIsolated
+@[expose] public section
 
 open Finset Real Filter Topology Equiv Response.ER.Profile Response.ER.Warning
 open scoped Classical

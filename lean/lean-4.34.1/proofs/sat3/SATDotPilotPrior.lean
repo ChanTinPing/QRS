@@ -1,6 +1,9 @@
-import SATDotPilotBand
-import SATDotPilotCheck
-import SATDotRayPilotTail
+module
+
+public import SATDotPilotBand
+public import SATDotPilotCheck
+public import SATDotRayPilotTail
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray.Pilot
 open Finset Pack

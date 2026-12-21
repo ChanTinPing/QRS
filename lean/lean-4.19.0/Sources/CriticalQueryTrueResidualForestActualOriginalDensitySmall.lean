@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeClosedComponents
-import CriticalQueryTrueResidualForestActualOriginalDensitySource
+module
+
+public import CriticalQueryActualLateNativeClosedComponents
+public import CriticalQueryTrueResidualForestActualOriginalDensitySource
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Filter
 open scoped Topology

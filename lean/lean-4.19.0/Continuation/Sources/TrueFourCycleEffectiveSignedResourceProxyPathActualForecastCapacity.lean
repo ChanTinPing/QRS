@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientRank
-import TerminalDegreeLateEnergyThinSameMPrefixCapacity
+module
+
+public import TrueFourCyclePrefixSignedGradientRank
+public import TerminalDegreeLateEnergyThinSameMPrefixCapacity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter Real

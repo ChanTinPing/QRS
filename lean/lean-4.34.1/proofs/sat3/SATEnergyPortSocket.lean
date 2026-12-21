@@ -1,5 +1,8 @@
-import SATEnergyPortCharge
-import SATEnergyFrameAtoms
+module
+
+public import SATEnergyPortCharge
+public import SATEnergyFrameAtoms
+@[expose] public section
 
 /-! Cash the available sum using the two exact finite update identities.
 The orientation of the weak test is opposite that of the target word. -/

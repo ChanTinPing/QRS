@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateTetraExteriorCanonicalDisabled
-import TrueFourCycleNativeLateOrdinaryEffectiveLoss
-import TrueFourCycleNativeLateEndpointWidth
-import TrueFourCycleNativeLateFullScopedRawRate
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCanonicalDisabled
+public import TrueFourCycleNativeLateOrdinaryEffectiveLoss
+public import TrueFourCycleNativeLateEndpointWidth
+public import TrueFourCycleNativeLateFullScopedRawRate
+@[expose] public section
 
 /-! Tetra exterior on the genuine shared prefix with an additional fixed
 seed face disabled throughout the six physical sweeps. The prefix law

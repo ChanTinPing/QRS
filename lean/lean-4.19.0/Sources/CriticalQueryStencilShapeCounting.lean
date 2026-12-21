@@ -1,4 +1,7 @@
-import CriticalQueryOrderedCountDisintegration
+module
+
+public import CriticalQueryOrderedCountDisintegration
+@[expose] public section
 
 /-! Deterministic count-list combinatorics: for a prescribed shape
 with h short pieces, selecting one representative per piece costs

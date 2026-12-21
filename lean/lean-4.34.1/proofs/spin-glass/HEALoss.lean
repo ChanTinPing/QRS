@@ -1,4 +1,7 @@
-import HEAOrder
+module
+
+public import HEAOrder
+@[expose] public section
 
 /-!
 # The original binary losses, without grouping levels

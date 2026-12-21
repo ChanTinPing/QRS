@@ -1,4 +1,7 @@
-import SATSchurBitTrace
+module
+
+public import SATSchurBitTrace
+@[expose] public section
 
 /-! Kernel check of order 2, row 0 (zero based). -/
 namespace Response.SATSign

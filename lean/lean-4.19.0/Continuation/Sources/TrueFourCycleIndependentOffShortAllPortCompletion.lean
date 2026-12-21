@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortPortMultiplicity
-import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+module
+
+public import TrueFourCycleIndependentOffShortPortMultiplicity
+public import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

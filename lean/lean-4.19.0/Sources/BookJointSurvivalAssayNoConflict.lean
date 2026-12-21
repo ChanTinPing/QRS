@@ -1,4 +1,7 @@
-import BookJointSurvivalPortPropagation
+module
+
+public import BookJointSurvivalPortPropagation
+@[expose] public section
 
 /-! Joint no-conflict for native cutoff checks plus untouched seeds.
 Both mechanisms are used: different focuses cannot read a common

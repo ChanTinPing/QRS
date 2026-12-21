@@ -1,6 +1,9 @@
-import Response.Regular.ResidualWeightScale
-import Response.Regular.ResidualWeighted
-import Response.Regular.ResidualScalar
+module
+
+public import Response.Regular.ResidualWeightScale
+public import Response.Regular.ResidualWeighted
+public import Response.Regular.ResidualScalar
+@[expose] public section
 
 open Real
 noncomputable section

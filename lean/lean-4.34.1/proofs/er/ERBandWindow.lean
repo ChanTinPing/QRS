@@ -1,5 +1,8 @@
-import ERBandRoom
-import ERBandUniform
+module
+
+public import ERBandRoom
+public import ERBandUniform
+@[expose] public section
 
 /-! Every late size has a genuine single-pool stage. The same exceptional
 probability and relative tolerance work throughout the telescope. -/

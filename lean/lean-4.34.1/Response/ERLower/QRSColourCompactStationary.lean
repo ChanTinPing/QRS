@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourCompactPush
-import Mathlib.Analysis.Calculus.Deriv.Pow
+module
+
+public import Response.ERLower.QRSColourCompactPush
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+@[expose] public section
 
 open scoped Classical BigOperators Topology ENNReal
 open MeasureTheory Real Finset Filter Response.ER

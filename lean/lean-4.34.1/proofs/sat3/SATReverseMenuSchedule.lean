@@ -1,4 +1,7 @@
-import SATReverseShapePrice
+module
+
+public import SATReverseShapePrice
+@[expose] public section
 
 /-! Every lawful address length has its own menu, and lengths exceeding
 the radius are charged zero. The cost comparison itself permits *all*

@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowBudget
-import SATEnergyWholeWarnings
+module
+
+public import SATEnergyFixedWindowBudget
+public import SATEnergyWholeWarnings
+@[expose] public section
 
 /-! Direct bridge from the finite factory's real-valued Probe averages
 to the probability-valued queue; empty fibres may be padded, but a

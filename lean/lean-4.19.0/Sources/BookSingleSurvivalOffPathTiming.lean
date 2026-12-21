@@ -1,7 +1,10 @@
-import BookSingleSurvivalOffPathEnvelope
-import BookSingleSurvivalOrderedMass
-import BookSingleSurvivalWitnessMass
-import BookPrivateCavityTape
+module
+
+public import BookSingleSurvivalOffPathEnvelope
+public import BookSingleSurvivalOrderedMass
+public import BookSingleSurvivalWitnessMass
+public import BookPrivateCavityTape
+@[expose] public section
 
 /-!
 # Integrating the allocated path envelope

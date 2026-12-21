@@ -1,4 +1,7 @@
-import SATDotRayBill
+module
+
+public import SATDotRayBill
+@[expose] public section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.PackBill
 open Pack Finset
 set_option maxHeartbeats 1200000

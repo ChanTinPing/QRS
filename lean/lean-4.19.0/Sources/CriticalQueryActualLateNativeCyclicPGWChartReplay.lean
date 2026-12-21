@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWRowBound
-import CriticalQueryActualLateNativeCyclicPGWChartChildren
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWRowBound
+public import CriticalQueryActualLateNativeCyclicPGWChartChildren
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

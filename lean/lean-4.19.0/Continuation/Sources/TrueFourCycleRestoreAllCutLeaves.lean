@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreNativeCompleteWord
-import BookJointSurvivalEarlierBlock
-import BookJointSurvivalRawSupportBound
+module
+
+public import TrueFourCycleRestoreNativeCompleteWord
+public import BookJointSurvivalEarlierBlock
+public import BookJointSurvivalRawSupportBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

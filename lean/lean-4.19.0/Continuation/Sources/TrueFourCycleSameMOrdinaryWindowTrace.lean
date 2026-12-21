@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryStoppedRank
+module
+
+public import TrueFourCycleSameMOrdinaryStoppedRank
+@[expose] public section
 
 /-! Source-only. Start the ordinary C4 drift at a real intermediate
 accepted index by zero padding its increments, not by replacing the

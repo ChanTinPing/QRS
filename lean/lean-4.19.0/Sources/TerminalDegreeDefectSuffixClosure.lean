@@ -1,5 +1,8 @@
-import TerminalDegreeRootedParentCharges
-import Mathlib.Logic.Relation
+module
+
+public import TerminalDegreeRootedParentCharges
+public import Mathlib.Logic.Relation
+@[expose] public section
 
 /-!
 # A long internal extra has no bad proper rooted quotient

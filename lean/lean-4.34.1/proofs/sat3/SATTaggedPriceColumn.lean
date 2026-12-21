@@ -1,5 +1,8 @@
-import SATTaggedTerms
-import SATTaggedNodePrice
+module
+
+public import SATTaggedTerms
+public import SATTaggedNodePrice
+@[expose] public section
 
 /-! Connect a signed slope price to a genuine vertical witness on the
 martingale grid, including both rounding directions. -/

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeStopWeights
-import CriticalQueryActualLateNativeRelabelSplice
-import CriticalQueryActualLateStoppedGraphAssembler
+module
+
+public import CriticalQueryActualLateNativeStopWeights
+public import CriticalQueryActualLateNativeRelabelSplice
+public import CriticalQueryActualLateStoppedGraphAssembler
+@[expose] public section
 
 /-! Embed both late residue laws into the *same* final ordinal
 coordinates, using the actual physical quota on one side and the

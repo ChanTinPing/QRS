@@ -1,5 +1,8 @@
-import ZigzagRepairNextSiteTerms
-import ZigzagTransShortInterface
+module
+
+public import ZigzagRepairNextSiteTerms
+public import ZigzagTransShortInterface
+@[expose] public section
 
 /-! All trial families share the same graph screen. The remaining
 sparse estimate is pairwise and uniform over the two residual templates. -/

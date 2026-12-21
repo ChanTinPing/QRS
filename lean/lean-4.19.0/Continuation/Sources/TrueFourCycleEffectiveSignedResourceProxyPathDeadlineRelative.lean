@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveRelativePortProductCentre
-import TrueFourCycleEffectiveSharedSpokeDeadline
-import TrueFourCycleEffectiveMarkIntegrable
-import TrueFourCycleEffectiveFactorPathWeights
+module
+
+public import TrueFourCycleEffectiveRelativePortProductCentre
+public import TrueFourCycleEffectiveSharedSpokeDeadline
+public import TrueFourCycleEffectiveMarkIntegrable
+public import TrueFourCycleEffectiveFactorPathWeights
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

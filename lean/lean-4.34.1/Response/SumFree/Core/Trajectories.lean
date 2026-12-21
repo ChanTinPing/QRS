@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Drift
+module
+
+public import Response.SumFree.Core.Drift
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Classical Real Protected

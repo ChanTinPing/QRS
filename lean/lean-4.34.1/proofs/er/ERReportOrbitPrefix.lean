@@ -1,5 +1,8 @@
-import ERReportOrbitStock
-import Response.ERLower.SingleStage
+module
+
+public import ERReportOrbitStock
+public import Response.ERLower.SingleStage
+@[expose] public section
 /-! When the source guard depends only on the true reversal census, the
 original conditional stage can forget the full ordered request list,
 even jointly with its realized word and entire visible matching. -/

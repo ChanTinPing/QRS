@@ -1,4 +1,7 @@
-import TrueFourCycleTimedCore
+module
+
+public import TrueFourCycleTimedCore
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

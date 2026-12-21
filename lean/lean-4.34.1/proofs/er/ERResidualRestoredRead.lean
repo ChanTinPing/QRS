@@ -1,5 +1,8 @@
-import ERResidualTwoMove
-import ERResidualShortRead
+module
+
+public import ERResidualTwoMove
+public import ERResidualShortRead
+@[expose] public section
 
 /-! Compare moments on the physical graph and the old pool with the same posterior. -/
 noncomputable section

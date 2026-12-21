@@ -1,6 +1,9 @@
-import TrueFourCycleActualMixedCappedGeometry
-import BookJointSurvivalSeedRun
-import TrueFourCyclePreplantedDiagnosticSpread
+module
+
+public import TrueFourCycleActualMixedCappedGeometry
+public import BookJointSurvivalSeedRun
+public import TrueFourCyclePreplantedDiagnosticSpread
+@[expose] public section
 
 /-! Reverse diagnostic geometry on a fixed entire preplanted cone.
 A nonrequired old--old edge is paid without an enrollment; otherwise

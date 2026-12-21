@@ -1,4 +1,7 @@
-import Response.SATGraph.Transfer
+module
+
+public import Response.SATGraph.Transfer
+@[expose] public section
 
 /-!
 # Forgetting labels and randomized decoding

@@ -1,6 +1,9 @@
-import SATDotRayPhysical
-import SATDotNorthMinusPerspective
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SATDotRayPhysical
+public import SATDotNorthMinusPerspective
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-! Row generating function at every point of the *closed* unit
 interval. The denominator is separated from zero by each fixed arm. -/

@@ -1,5 +1,8 @@
-import SATReverseVariablePanelKernel
-import SATEnergyShapeFrontier
+module
+
+public import SATReverseVariablePanelKernel
+public import SATEnergyShapeFrontier
+@[expose] public section
 
 /-! Realize a panel in the domain of the decoder. This is a
 deterministic totalization, not a claim of positive mass or consistency

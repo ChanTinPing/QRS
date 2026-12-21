@@ -1,4 +1,7 @@
-import SATReverseActualJointMarginals
+module
+
+public import SATReverseActualJointMarginals
+@[expose] public section
 
 /-! The old full shape, *not* the masked distribution, pays for
 the joint coupling. The two children are refreshed inside a single

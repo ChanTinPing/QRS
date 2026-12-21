@@ -1,4 +1,7 @@
-import Response.Regular.PriceLimit
+module
+
+public import Response.Regular.PriceLimit
+@[expose] public section
 
 open Real
 noncomputable section

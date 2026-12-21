@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongScalarCanonical
+module
+
+public import TrueFourCycleNativeLateLongScalarCanonical
+@[expose] public section
 
 /-! Match the literal long-sheet prefix price to the canonical
 three-length scalar at the actual integer cut. A link of L=a+1

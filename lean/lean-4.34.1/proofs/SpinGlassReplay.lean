@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2023 Kim Morrison. All rights reserved.
 The Apache 2.0 license in SpinGlassReplay.LICENSE applies to this file.
@@ -12,9 +14,10 @@ flat snapshot. LEAN_PATH must list only external dependencies. This tool
 uses Lean's own kernel and trusts the external objects. The audit module
 is excluded and is checked separately.
 -/
-import Lean.CoreM
-import Lean.Replay
-import Lean.Data.Json
+public import Lean.CoreM
+public import Lean.Replay
+public import Lean.Data.Json
+@[expose] public section
 
 open Lean
 

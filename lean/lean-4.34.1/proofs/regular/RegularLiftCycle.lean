@@ -1,6 +1,9 @@
-import RegularLongPins
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Tactic.FinCases
+module
+
+public import RegularLongPins
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-!
 # Lift an actual graph cycle to its paired sockets

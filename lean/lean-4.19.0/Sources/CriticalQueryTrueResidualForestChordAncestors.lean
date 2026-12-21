@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordMarginalSup
+module
+
+public import CriticalQueryTrueResidualForestChordMarginalSup
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 

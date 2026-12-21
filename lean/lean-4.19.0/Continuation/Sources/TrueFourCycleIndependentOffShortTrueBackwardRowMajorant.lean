@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
-import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+module
+
+public import TrueFourCycleIndependentOffShortTrueRerootNormalizedCount
+public import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

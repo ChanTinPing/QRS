@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshEnrolledEndpointsAncestry
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+module
+
+public import TrueFourCycleIndependentOffFreshEnrolledEndpointsAncestry
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset

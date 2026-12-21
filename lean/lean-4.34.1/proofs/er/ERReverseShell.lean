@@ -1,5 +1,8 @@
-import ERReverseFlow
-import ERReverseSpread
+module
+
+public import ERReverseFlow
+public import ERReverseSpread
+@[expose] public section
 
 /-! Sum the one-step recursion over all entering symbols and combine
 the error factors from the independent bare labels. -/

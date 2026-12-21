@@ -1,4 +1,7 @@
-import Response.Cube.Schedules
+module
+
+public import Response.Cube.Schedules
+@[expose] public section
 
 noncomputable section
 open Finset

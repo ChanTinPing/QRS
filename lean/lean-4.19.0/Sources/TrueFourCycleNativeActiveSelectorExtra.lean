@@ -1,4 +1,7 @@
-import TrueFourCycleNativeEffectiveMarkedAncestry
+module
+
+public import TrueFourCycleNativeEffectiveMarkedAncestry
+@[expose] public section
 
 /-! A real selector-mismatch record paired with a nonzero effective
 signed mark forces a *new physical defect* on a jointly enrolled

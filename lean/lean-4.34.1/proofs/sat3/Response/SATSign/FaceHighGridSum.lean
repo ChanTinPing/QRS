@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighGridRound
+module
+
+public import Response.SATSign.FaceHighGridRound
+@[expose] public section
 
 namespace Response.SATSign.WarningGrid
 open Response.SATModel.Field.Mesh

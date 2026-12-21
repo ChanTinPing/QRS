@@ -1,4 +1,7 @@
-import Response.Regular.LostDistance
+module
+
+public import Response.Regular.LostDistance
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 noncomputable section

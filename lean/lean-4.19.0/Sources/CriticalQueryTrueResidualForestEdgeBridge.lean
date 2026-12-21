@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestReferencePoincare
+module
+
+public import CriticalQueryTrueResidualForestReferencePoincare
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open SimpleGraph
 open scoped Classical

@@ -1,5 +1,8 @@
-import Response.ERLower.PairDecode
-import Response.SATGraph.Alignment
+module
+
+public import Response.ERLower.PairDecode
+public import Response.SATGraph.Alignment
+@[expose] public section
 
 /-! A single name permutation and single physical slot permutation keep
 all attainable degree-class overlaps simultaneously. -/

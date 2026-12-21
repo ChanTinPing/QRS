@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWSuccessfulAtom
-import CriticalQueryActualLateNativeReferenceForestAtomPGWExactBridge
-import CriticalQueryActualLateNativeReferenceForestAtomPGWProject
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWSuccessfulAtom
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWExactBridge
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWProject
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Predictable Reference

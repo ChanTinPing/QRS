@@ -1,5 +1,8 @@
-import BookSingleSurvivalActualSpines
-import BookSingleSurvivalSiteReady
+module
+
+public import BookSingleSurvivalActualSpines
+public import BookSingleSurvivalSiteReady
+@[expose] public section
 
 /-! # The clock integration and host spread use the same witness length -/
 namespace JSP960.BookSingleSurvival.LayoutCharge

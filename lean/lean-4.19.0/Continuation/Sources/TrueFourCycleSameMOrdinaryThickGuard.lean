@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveJointGuard
-import TrueFourCycleSameMOrdinaryWindowActual
-import BookJointSurvivalSharedInducedGate
+module
+
+public import TrueFourCycleLongInjectiveJointGuard
+public import TrueFourCycleSameMOrdinaryWindowActual
+public import BookJointSurvivalSharedInducedGate
+@[expose] public section
 
 /-! Source-only. The new sharp guard is on the same true accepted
 prefix as the existing ordinary-window statement, not an independent

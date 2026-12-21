@@ -1,4 +1,7 @@
-import Response.ER.Endpoints
+module
+
+public import Response.ER.Endpoints
+@[expose] public section
 open MeasureTheory Real Set Filter
 open scoped Topology
 noncomputable section

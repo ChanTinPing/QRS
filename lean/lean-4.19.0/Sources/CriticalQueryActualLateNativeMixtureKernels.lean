@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMixtureTV
-import CriticalQueryActualLateNativeStopWeights
+module
+
+public import CriticalQueryActualLateNativeMixtureTV
+public import CriticalQueryActualLateNativeStopWeights
+@[expose] public section
 
 /-! A common finite output canvas for a host-adaptive sample size.
 The size is recorded, so the canvas loses no selected graph identity. -/

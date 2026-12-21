@@ -1,4 +1,7 @@
-import SpinChain
+module
+
+public import SpinChain
+@[expose] public section
 
 /-!
 # Interfaces for the terminal interval and fixed-volume estimates

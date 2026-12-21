@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalBitFieldVariance
-import CriticalQuerySupercriticalOneRoundFilter
+module
+
+public import CriticalQuerySupercriticalBitFieldVariance
+public import CriticalQuerySupercriticalOneRoundFilter
+@[expose] public section
 
 /-! Direct finite reference concentration ingredient for the sampled
 one-round degree filter. The TF reweighting is separate. -/

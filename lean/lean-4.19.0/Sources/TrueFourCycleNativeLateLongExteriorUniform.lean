@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongExteriorCatalogued
+module
+
+public import TrueFourCycleNativeLateLongExteriorCatalogued
+@[expose] public section
 
 /-! Every catalogue entry that can be selected by a true
 rejected long-cone clock has the same mass budget for its two

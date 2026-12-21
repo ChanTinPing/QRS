@@ -1,5 +1,8 @@
-import Response.SAT.Scale
-import Response.SAT.BlindDirection
+module
+
+public import Response.SAT.Scale
+public import Response.SAT.BlindDirection
+@[expose] public section
 
 namespace Response.SAT.Blind
 open MeasureTheory Finset Filter Set

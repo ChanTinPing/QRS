@@ -1,5 +1,8 @@
-import SATEnergyActualMacroSlack
-import SATEnergyRetainedFactoryProfilesDraft
+module
+
+public import SATEnergyActualMacroSlack
+public import SATEnergyRetainedFactoryProfilesDraft
+@[expose] public section
 
 /-! Fix the actual report depth, projection and cutoff
 before the integer scale. This module does not assume repair or score. -/

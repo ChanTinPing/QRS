@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
-import CriticalQueryActualLateNativeCriticalOriginalEnergyAPI
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
+public import CriticalQueryActualLateNativeCriticalOriginalEnergyAPI
+@[expose] public section
 
 /-! Exact labelled critical adjacency from uniform live-triangle deletion.
 The size is tuned to the observed terminal edge density; the reference

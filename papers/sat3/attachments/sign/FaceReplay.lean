@@ -1,4 +1,7 @@
-import Response.SATSign.FaceIntegerKernel
+module
+
+public import Response.SATSign.FaceIntegerKernel
+@[expose] public section
 
 open Response.SATSign
 

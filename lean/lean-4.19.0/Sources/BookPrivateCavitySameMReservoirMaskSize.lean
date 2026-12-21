@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirPhysicalSites
+module
+
+public import BookPrivateCavitySameMReservoirPhysicalSites
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators
 open Classical

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootPhysicalWindow
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootWeightedClosure
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootPhysicalWindow
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootWeightedClosure
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset Set Filter JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

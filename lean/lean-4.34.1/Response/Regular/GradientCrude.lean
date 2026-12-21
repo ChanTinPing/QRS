@@ -1,6 +1,9 @@
-import Response.Regular.StarSetCost
-import Response.Regular.MaskedBase
-import Response.Regular.TransferDeriv
+module
+
+public import Response.Regular.StarSetCost
+public import Response.Regular.MaskedBase
+public import Response.Regular.TransferDeriv
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

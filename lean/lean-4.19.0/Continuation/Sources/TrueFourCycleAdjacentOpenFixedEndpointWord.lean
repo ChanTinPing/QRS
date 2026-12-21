@@ -1,6 +1,9 @@
+module
+
 -- Source-only: exact same-start word pricing on the actual physical endpoint fibre.
-import TrueFourCycleAdjacentOpenNominatedPayment
-import TrueFourCycleAdjacentOpenPhysicalBadPairs
+public import TrueFourCycleAdjacentOpenNominatedPayment
+public import TrueFourCycleAdjacentOpenPhysicalBadPairs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathShortWheelActualRank
-import TrueFourCycleEffectiveSignedResourceProxyTetraActualRankCount
-import BookJointSurvivalNormalizedMax
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathShortWheelActualRank
+public import TrueFourCycleEffectiveSignedResourceProxyTetraActualRankCount
+public import BookJointSurvivalNormalizedMax
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory JSP960.CodegreeMomentAssembly

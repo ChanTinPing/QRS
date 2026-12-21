@@ -1,4 +1,7 @@
-import SATDotMomentPanels
+module
+
+public import SATDotMomentPanels
+@[expose] public section
 
 /-! The division-free endpoint ledgers, with all positive denominators
 visible. Here e is twice the displacement from the panel midpoint in

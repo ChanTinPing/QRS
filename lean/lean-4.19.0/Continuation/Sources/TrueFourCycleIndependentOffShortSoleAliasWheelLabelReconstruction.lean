@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasWheelSeedSizes
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasWheelSeedSizes
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

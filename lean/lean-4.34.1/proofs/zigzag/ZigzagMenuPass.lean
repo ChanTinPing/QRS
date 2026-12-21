@@ -1,4 +1,7 @@
-import ZigzagMenuPaid
+module
+
+public import ZigzagMenuPaid
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

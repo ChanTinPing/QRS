@@ -1,5 +1,8 @@
-import TrueFourCycleFirstExtraOffers
-import BookJointSurvivalOutsideOrientation
+module
+
+public import TrueFourCycleFirstExtraOffers
+public import BookJointSurvivalOutsideOrientation
+@[expose] public section
 
 /-! A physical type read eagerly from two colours cannot be charged
 as a new ordinary candidate. Once the two focus resources have been

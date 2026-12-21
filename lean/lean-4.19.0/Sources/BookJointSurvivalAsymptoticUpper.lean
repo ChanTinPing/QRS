@@ -1,4 +1,7 @@
-import BookJointSurvivalCommonWidth
+module
+
+public import BookJointSurvivalCommonWidth
+@[expose] public section
 
 /-! Actual original-rank two-book upper through the common stopped
 tracked prefix, then the relative-survival input of the maximum

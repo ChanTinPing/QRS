@@ -1,6 +1,9 @@
-import SATEnergyActualPhysicalTape
-import SATEnergyCompatibleEdge
-import SATEnergyWholeWarnings
+module
+
+public import SATEnergyActualPhysicalTape
+public import SATEnergyCompatibleEdge
+public import SATEnergyWholeWarnings
+@[expose] public section
 
 /-!
 # Actual warning laws project under erasing the last physical generation

@@ -1,5 +1,8 @@
-import SATReverseCountableConditionalTV
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import SATReverseCountableConditionalTV
+public import Mathlib.MeasureTheory.Constructions.Pi
+@[expose] public section
 
 /-! Exact-coefficient total-variation transport for a changing warning.
 There is no factor 2 per branching step. -/

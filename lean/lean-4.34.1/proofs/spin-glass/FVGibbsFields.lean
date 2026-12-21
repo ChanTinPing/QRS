@@ -1,6 +1,9 @@
-import FVGibbsLimit
-import FVGibbsFlowSpec
-import Mathlib.MeasureTheory.Measure.Portmanteau
+module
+
+public import FVGibbsLimit
+public import FVGibbsFlowSpec
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+@[expose] public section
 
 /-!
 # Distance-ordered fields on a good weak limit

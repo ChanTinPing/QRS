@@ -1,5 +1,8 @@
-import Response.SAT.Front
-import Response.SAT.Analytic
+module
+
+public import Response.SAT.Front
+public import Response.SAT.Analytic
+@[expose] public section
 open Complex
 noncomputable section
 namespace Response.SAT.Disk

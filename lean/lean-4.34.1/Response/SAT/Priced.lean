@@ -1,6 +1,9 @@
-import Response.SAT.Plus
-import Response.SAT.Minus
-import Response.SAT.Form
+module
+
+public import Response.SAT.Plus
+public import Response.SAT.Minus
+public import Response.SAT.Form
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.SAT.Reflection

@@ -1,4 +1,7 @@
-import CodegreeMomentAssembly
+module
+
+public import CodegreeMomentAssembly
+@[expose] public section
 
 /-! # The maximum codegree limit uses an aggregate first moment
 

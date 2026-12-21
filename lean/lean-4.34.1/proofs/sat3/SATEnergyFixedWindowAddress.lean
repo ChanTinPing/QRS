@@ -1,8 +1,11 @@
-import SATEnergyFixedWindowIndex
-import SATEnergyFixedWindowGeneral
-import SATEnergyFixedWindowSchedule
-import SATEnergyFiniteGardenTable
-import SATEnergyWordPortDisintegrate
+module
+
+public import SATEnergyFixedWindowIndex
+public import SATEnergyFixedWindowGeneral
+public import SATEnergyFixedWindowSchedule
+public import SATEnergyFiniteGardenTable
+public import SATEnergyWordPortDisintegrate
+@[expose] public section
 
 /-! Ordered labels for the disordered physical queue. A child is named
 by its slot in the *original* word (including the hole left by its

@@ -1,7 +1,10 @@
-import SATEnergyActualClausePortSymmetry
-import SATEnergyActualProposalMeasure
-import SATEnergyUnbiasedOnwardBudget
-import SATEnergySplitHighDegreeWords
+module
+
+public import SATEnergyActualClausePortSymmetry
+public import SATEnergyActualProposalMeasure
+public import SATEnergyUnbiasedOnwardBudget
+public import SATEnergySplitHighDegreeWords
+@[expose] public section
 
 /-! Actual ordered clause words, with all three original literal ports.
 Every port gives the signed report of the same unbiased physical edge

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateOrderedOrdinalEdges
-import CriticalQueryActualLateOrderedStoppedResidual
+module
+
+public import CriticalQueryActualLateOrderedOrdinalEdges
+public import CriticalQueryActualLateOrderedStoppedResidual
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

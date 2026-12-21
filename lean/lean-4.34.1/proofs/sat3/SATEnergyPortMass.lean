@@ -1,5 +1,8 @@
-import SATEnergyPortSum
-import SATEnergyPortableTest
+module
+
+public import SATEnergyPortSum
+public import SATEnergyPortableTest
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal NNReal Topology BoundedContinuousFunction

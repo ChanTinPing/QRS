@@ -1,4 +1,7 @@
-import RegularPatterns
+module
+
+public import RegularPatterns
+@[expose] public section
 
 /-! Socket prescriptions for the two actual short counts. -/
 

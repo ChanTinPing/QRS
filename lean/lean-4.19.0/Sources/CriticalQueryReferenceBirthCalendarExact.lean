@@ -1,7 +1,10 @@
-import CriticalQueryReferenceFIFORowFresh
-import CriticalQueryReferenceTraceRemainder
-import CriticalQueryReferenceFIFOPositive
-import CriticalQueryReferenceFIFORowReadout
+module
+
+public import CriticalQueryReferenceFIFORowFresh
+public import CriticalQueryReferenceTraceRemainder
+public import CriticalQueryReferenceFIFOPositive
+public import CriticalQueryReferenceFIFORowReadout
+@[expose] public section
 namespace JSP960.CriticalQuery.Reference
 open Finset
 noncomputable section

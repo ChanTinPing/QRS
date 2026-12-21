@@ -1,4 +1,7 @@
-import Response.SAT.GJump
+module
+
+public import Response.SAT.GJump
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWFailure
-import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWFailure
+public import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Reference
 open scoped Topology Classical

@@ -1,4 +1,7 @@
-import ERMixBase
+module
+
+public import ERMixBase
+@[expose] public section
 
 /-! In the small low block regime charge the complementary edge
 at every colour. Elsewhere charge just the direct square. -/

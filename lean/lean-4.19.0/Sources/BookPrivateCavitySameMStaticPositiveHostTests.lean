@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveActualOverlap
-import BookPrivateCavitySameMStaticPositiveDisjoint
+
+public import BookPrivateCavitySameMStaticPositiveActualOverlap
+public import BookPrivateCavitySameMStaticPositiveDisjoint
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]

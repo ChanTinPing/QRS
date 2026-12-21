@@ -1,4 +1,7 @@
-import Response.Regular.SlotRotate
+module
+
+public import Response.Regular.SlotRotate
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

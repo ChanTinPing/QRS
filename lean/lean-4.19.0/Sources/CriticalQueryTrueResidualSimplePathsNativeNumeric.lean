@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativePoolWindow
-import TerminalDegreeNativeLimits
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativePoolWindow
+public import TerminalDegreeNativeLimits
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Filter CriticalQuery CriticalQuery.FixedSample

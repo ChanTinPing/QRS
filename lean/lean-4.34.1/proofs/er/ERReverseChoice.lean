@@ -1,5 +1,8 @@
-import ERReverseCommon
-import ERReverseContraction
+module
+
+public import ERReverseCommon
+public import ERReverseContraction
+@[expose] public section
 
 /-! A single representative for each forward half is chosen from
 the actual supported letters. The first comparison changes only

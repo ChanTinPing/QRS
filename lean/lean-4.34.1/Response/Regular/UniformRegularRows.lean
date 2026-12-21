@@ -1,5 +1,8 @@
-import Response.Regular.HardEnergy
-import Response.Regular.UniformSelected
+module
+
+public import Response.Regular.HardEnergy
+public import Response.Regular.UniformSelected
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

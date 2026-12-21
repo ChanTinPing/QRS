@@ -1,4 +1,7 @@
-import ZigzagRepairNextHighPrepared
+module
+
+public import ZigzagRepairNextHighPrepared
+@[expose] public section
 
 /-! The S/2 truncation surcharge cancels the same term in the
 near-pair mass. The residual-distance payment absorbs it separately. -/

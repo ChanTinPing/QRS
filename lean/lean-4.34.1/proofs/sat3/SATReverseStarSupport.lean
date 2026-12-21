@@ -1,4 +1,7 @@
-import SATReverseJoinedStarTV
+module
+
+public import SATReverseJoinedStarTV
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

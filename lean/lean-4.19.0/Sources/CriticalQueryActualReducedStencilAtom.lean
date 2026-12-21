@@ -1,5 +1,8 @@
-import CriticalQueryReducedStencilSources
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import CriticalQueryReducedStencilSources
+public import Mathlib.Topology.Algebra.Monoid
+@[expose] public section
 
 /-! The reduced source description gives the exact (zero weights included)
 pointwise product upper bound on assigned retained vertices in the

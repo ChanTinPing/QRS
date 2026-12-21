@@ -1,5 +1,8 @@
-import TrueFourCycleForwardRootCap
-import BookJointSurvivalPhysicalRawCap
+module
+
+public import TrueFourCycleForwardRootCap
+public import BookJointSurvivalPhysicalRawCap
+@[expose] public section
 
 /-! A long genuine forward ancestry would already violate the existing
 raw-walk depth cap. The switched mark is its root and removed once;

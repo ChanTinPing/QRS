@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentPhysicalWitness
-import TrueFourCycleNonincidentAmbientTape
-import TrueFourCycleNonincidentAllShapes
+module
+
+public import TrueFourCycleNonincidentPhysicalWitness
+public import TrueFourCycleNonincidentAmbientTape
+public import TrueFourCycleNonincidentAllShapes
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

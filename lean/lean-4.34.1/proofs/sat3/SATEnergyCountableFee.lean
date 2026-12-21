@@ -1,4 +1,7 @@
-import SATEnergyCountableFixed
+module
+
+public import SATEnergyCountableFixed
+@[expose] public section
 
 /-! XXIV (2), normalized per original variable.  The native word laws are
 intensities: total variable mass one, total clause mass α, socket mass 3α.

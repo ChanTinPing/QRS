@@ -1,5 +1,8 @@
-import Response.SAT.GCollect
-import Response.SAT.GWeave
+module
+
+public import Response.SAT.GCollect
+public import Response.SAT.GWeave
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,5 +1,8 @@
-import Response.SAT.GCell
-import Response.SAT.GZMass
+module
+
+public import Response.SAT.GCell
+public import Response.SAT.GZMass
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

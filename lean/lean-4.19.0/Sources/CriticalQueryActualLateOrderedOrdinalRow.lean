@@ -1,5 +1,8 @@
-import CriticalQueryActualLateAdmissibleStep
-import CriticalQueryActualLateOrderedLocalPosterior
+module
+
+public import CriticalQueryActualLateAdmissibleStep
+public import CriticalQueryActualLateOrderedLocalPosterior
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

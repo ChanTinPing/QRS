@@ -1,8 +1,11 @@
-import Response.Regular.DotRegularLowOverlapMGF
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Response.Regular.DotRegularLowOverlapMGF
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 noncomputable section
 open Finset Nat

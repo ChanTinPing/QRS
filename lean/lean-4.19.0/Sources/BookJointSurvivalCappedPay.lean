@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedCover
+module
+
+public import BookJointSurvivalCappedCover
+@[expose] public section
 
 /-! Exact charged cutoff indices and row budgets for an enlarged marked
 pre-crossing core. There is no survival charge at the prescribed book

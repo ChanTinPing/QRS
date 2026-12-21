@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateExteriorScalarSlack
-import TrueFourCycleNativeLateGlobalSeries
+module
+
+public import TrueFourCycleNativeLateExteriorScalarSlack
+public import TrueFourCycleNativeLateGlobalSeries
+@[expose] public section
 
 /-! The named, ordinary-prefix and ordinary-suffix inventories
 are combined before bounding the handoff loss. In particular

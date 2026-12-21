@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateScaffoldRowsProjection
-import TrueFourCycleNativeLateExactRejectedChartMarks
-import TrueFourCycleNativeEnlargedBanIncidences
+module
+
+public import TrueFourCycleNativeLateScaffoldRowsProjection
+public import TrueFourCycleNativeLateExactRejectedChartMarks
+public import TrueFourCycleNativeEnlargedBanIncidences
+@[expose] public section
 
 /-! Uniform per-resource budget for the declared tetrahedron
 and its enlarged old preplant. Its source is the actual retained

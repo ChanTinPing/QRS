@@ -1,7 +1,10 @@
-import TrueFourCycleNativeEffectivePaidSide
-import TrueFourCycleNativeRetainedRowBudget
-import TrueFourCycleNativeRetainedParent
-import BookPrivateCavityBannedPairIntegration
+module
+
+public import TrueFourCycleNativeEffectivePaidSide
+public import TrueFourCycleNativeRetainedRowBudget
+public import TrueFourCycleNativeRetainedParent
+public import BookPrivateCavityBannedPairIntegration
+@[expose] public section
 
 /-! The ordinary parent is forbidden only at its own row. Distinct
 spokes of that parent cannot belong to the same other triangle.

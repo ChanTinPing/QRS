@@ -1,4 +1,7 @@
-import CriticalQueryActualSmoothMoments
+module
+
+public import CriticalQueryActualSmoothMoments
+@[expose] public section
 
 /-! The delayed-mark inequality in the exact critical endpoint argument.
 Recent records are not conditioned on pointwise: the price for retaining

@@ -1,5 +1,8 @@
-import Response.Regular.WarningMiddle
-import Response.Regular.UniformNear
+module
+
+public import Response.Regular.WarningMiddle
+public import Response.Regular.UniformNear
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 open scoped Classical

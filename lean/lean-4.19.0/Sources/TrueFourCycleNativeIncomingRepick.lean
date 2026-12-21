@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeGateRoute
-import Mathlib.Data.Finset.Option
+module
+
+public import TrueFourCycleNativeConeGateRoute
+public import Mathlib.Data.Finset.Option
+@[expose] public section
 
 /-! Move a charged physical port one step back along each genuine
 named-gate route. Removing the last parent in every route drops

@@ -1,4 +1,7 @@
-import Response.Regular.WeightedHits
+module
+
+public import Response.Regular.WeightedHits
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRoutedPivotalInterval
+module
+
+public import TrueFourCycleNativeRoutedPivotalInterval
+@[expose] public section
 
 /-! A genuine shared pivot from opposite endpoint scans forces
 both actual named ancestries, together, to cover the *entire*

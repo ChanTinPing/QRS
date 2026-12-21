@@ -1,4 +1,7 @@
-import CriticalQueryActualLateDelayedReportTV
+module
+
+public import CriticalQueryActualLateDelayedReportTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

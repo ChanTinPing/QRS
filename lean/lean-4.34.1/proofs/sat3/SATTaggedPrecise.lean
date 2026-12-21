@@ -1,4 +1,7 @@
-import SATTaggedTransport
+module
+
+public import SATTaggedTransport
+@[expose] public section
 
 /-! Keep the upper endpoint of the ratio at double precision. The first
 moment needs 12 digits; rounding the ratio before multiplying by the

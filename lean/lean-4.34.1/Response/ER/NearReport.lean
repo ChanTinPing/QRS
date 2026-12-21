@@ -1,6 +1,9 @@
-import Response.ER.ChannelMean
-import Response.ER.NearLetter
-import Response.ER.Marked
+module
+
+public import Response.ER.ChannelMean
+public import Response.ER.NearLetter
+public import Response.ER.Marked
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

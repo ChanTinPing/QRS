@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortPhysicalTrunkWalk
-import TrueFourCycleFreshShortBackwardsRatio
+module
+
+public import TrueFourCycleFreshShortPhysicalTrunkWalk
+public import TrueFourCycleFreshShortBackwardsRatio
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

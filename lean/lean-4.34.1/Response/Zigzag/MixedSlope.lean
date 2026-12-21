@@ -1,5 +1,8 @@
-import Response.Zigzag.Slope
-import Response.Zigzag.Mix
+module
+
+public import Response.Zigzag.Slope
+public import Response.Zigzag.Mix
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

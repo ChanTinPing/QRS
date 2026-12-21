@@ -1,6 +1,9 @@
-import RegularTraceWords
-import RegularMarkLaw
-import Response.Regular.ChannelSpectrum
+module
+
+public import RegularTraceWords
+public import RegularMarkLaw
+public import Response.Regular.ChannelSpectrum
+@[expose] public section
 
 /-! A transfer matrix identity for the actual planted word kernel. -/
 open Finset

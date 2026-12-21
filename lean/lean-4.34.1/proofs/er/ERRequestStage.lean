@@ -1,6 +1,9 @@
-import ERRequestGraph
-import ERPoolData
-import ERLateLimit
+module
+
+public import ERRequestGraph
+public import ERPoolData
+public import ERLateLimit
+@[expose] public section
 
 /-! The stage law takes exactly the same public and private samples
 as the marked experiment, and reports only the set of old pairs. -/

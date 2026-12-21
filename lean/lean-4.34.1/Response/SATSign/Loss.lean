@@ -1,9 +1,12 @@
-import Response.SATSign.Faces
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SATSign.Faces
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Response.SATSign
 

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeAnnealedAdjacency
-import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
-import CriticalQueryTrueHostRWEndpoint
+module
+
+public import CriticalQueryActualLateNativeAnnealedAdjacency
+public import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
+public import CriticalQueryTrueHostRWEndpoint
+@[expose] public section
 
 /-! The critical query energy and the independent cavity/structure
 seat's Boolean-carrier energy are literally the same sum, not merely

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTaggedLatePayment
-import TrueFourCycleNativeConcretePaidOffcore
+module
+
+public import TrueFourCycleNativeTaggedLatePayment
+public import TrueFourCycleNativeConcretePaidOffcore
+@[expose] public section
 
 /-! Private rows from different attachment tags are already
 independent even if their raw words coincide. Within one attachment,

@@ -1,4 +1,7 @@
-import TrueFourCycleSignedMeasurableTransfer
+module
+
+public import TrueFourCycleSignedMeasurableTransfer
+@[expose] public section
 
 /-! The diagnostic stops *before* the first conflicting read. Therefore
 both first-read compilations have exactly the same stopped mass, even

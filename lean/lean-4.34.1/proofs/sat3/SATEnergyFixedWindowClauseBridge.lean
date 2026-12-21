@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowClauseEntry
-import SATEnergyFixedWindowNativeGate
+module
+
+public import SATEnergyFixedWindowClauseEntry
+public import SATEnergyFixedWindowNativeGate
+@[expose] public section
 
 /- ClauseNaming -/
 

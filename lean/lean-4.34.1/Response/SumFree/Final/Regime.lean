@@ -1,4 +1,7 @@
-import Response.SumFree.Final.Rates
+module
+
+public import Response.SumFree.Final.Rates
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Classical Real Protected Paths

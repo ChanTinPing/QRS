@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientCavity
+module
+
+public import TrueFourCyclePrefixSignedGradientCavity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

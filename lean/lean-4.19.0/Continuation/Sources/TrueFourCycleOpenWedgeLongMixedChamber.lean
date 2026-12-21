@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeLateChamberOrderReindex
-import TrueFourCycleNativeLateLongFreshScope
-import TrueFourCycleOpenWedgeActualMixedChamber
+public import TrueFourCycleNativeLateChamberOrderReindex
+public import TrueFourCycleNativeLateLongFreshScope
+public import TrueFourCycleOpenWedgeActualMixedChamber
+@[expose] public section
 
 /-! Simultaneous old and fresh payment on an actual chart of
 an arbitrary named cone. The read reservation is allowed to

@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleMarkedLaw
-import CriticalQueryFixedSampleMoments
+module
+
+public import CriticalQueryFixedSampleMarkedLaw
+public import CriticalQueryFixedSampleMoments
+@[expose] public section
 
 /-!
 # Deterministic raw-to-single surplus budget for actual terminal batches

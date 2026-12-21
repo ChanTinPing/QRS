@@ -1,6 +1,9 @@
-import Response.Regular.UniformHardLarge
-import Response.Regular.UniformRegularLocal
-import Response.Regular.RemainderCriterion
+module
+
+public import Response.Regular.UniformHardLarge
+public import Response.Regular.UniformRegularLocal
+public import Response.Regular.RemainderCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

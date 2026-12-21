@@ -1,4 +1,7 @@
-import SATTaggedGram
+module
+
+public import SATTaggedGram
+@[expose] public section
 
 /-! The reference row pays every surviving adjacent product and square. -/
 noncomputable section

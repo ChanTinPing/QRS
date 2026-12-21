@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialMarkedCodeDecode
+module
+
+public import TrueFourCycleNativeInitialMarkedCodeDecode
+@[expose] public section
 
 /-! Different declared physical cores may live on different
 scoped effective master clock spaces. Annealing their summed

@@ -1,5 +1,8 @@
-import RegularPruned
-import RegularRates
+module
+
+public import RegularPruned
+public import RegularRates
+@[expose] public section
 
 /-! A bound on the number of cyclic sockets controls screening and
 summability simultaneously. Only the longest forbidden cycle has to fit

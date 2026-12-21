@@ -1,4 +1,7 @@
-import SATEnergyWholeFlags
+module
+
+public import SATEnergyWholeFlags
+@[expose] public section
 /-! Change of variables for signed prices from a positive averaging
 identity. The test may be unbounded; both halves are integrable. -/
 noncomputable section

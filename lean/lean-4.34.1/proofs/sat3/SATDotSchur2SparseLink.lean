@@ -1,5 +1,8 @@
-import SATDotSchur2SparseScalar
-import SATSchurRanges
+module
+
+public import SATDotSchur2SparseScalar
+public import SATSchurRanges
+@[expose] public section
 
 /-! The sparse certificate compares the same selected-prior response.
 It modifies only the intermediate upper chordal envelope. -/

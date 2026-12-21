@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinActualGuard
+module
+
+public import TerminalDegreeLateEnergyThinActualGuard
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

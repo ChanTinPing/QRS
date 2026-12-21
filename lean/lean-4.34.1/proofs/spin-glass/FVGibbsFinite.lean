@@ -1,4 +1,7 @@
-import FVGibbsFiniteFields
+module
+
+public import FVGibbsFiniteFields
+@[expose] public section
 
 /-!
 # Detailed balance of every finite plus exterior

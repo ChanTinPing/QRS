@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsWordVertices
-import CriticalQueryTrueResidualSimplePathsLayoutMass
-import CriticalQueryTrueResidualSimplePathsFirstExtraEarly
+module
+
+public import CriticalQueryTrueResidualSimplePathsWordVertices
+public import CriticalQueryTrueResidualSimplePathsLayoutMass
+public import CriticalQueryTrueResidualSimplePathsFirstExtraEarly
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity.SameM BookSingleSurvival Catalog Visits SeedAndAncestors

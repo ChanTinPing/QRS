@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshFixedDialNumericCavity
+module
+
+public import TrueFourCycleIndependentOffFreshFixedDialNumericCavity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory NormedSpace JSP960.TerminalDegreeAdaptive

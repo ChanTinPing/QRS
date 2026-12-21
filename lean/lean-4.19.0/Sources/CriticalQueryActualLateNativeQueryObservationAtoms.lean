@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestPins
-import CriticalQueryActualLateNativeCriticalSignedComplete
+module
+
+public import CriticalQueryActualLateNativeReferenceForestPins
+public import CriticalQueryActualLateNativeCriticalSignedComplete
+@[expose] public section
 
 /-! A sample position and its physical host address are different
 observables. This supplies the exact atom bound for the consistency test

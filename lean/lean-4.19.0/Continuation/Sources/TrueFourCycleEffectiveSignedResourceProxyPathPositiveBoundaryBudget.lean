@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundarySpokePacket
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveBoundaryClock
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundarySpokePacket
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveBoundaryClock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral JSP960.BookPrivateCavity

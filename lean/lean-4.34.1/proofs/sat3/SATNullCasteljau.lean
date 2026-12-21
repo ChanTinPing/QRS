@@ -1,4 +1,7 @@
-import Response.SATSign.Interval
+module
+
+public import Response.SATSign.Interval
+@[expose] public section
 
 /-! Real de Casteljau evaluation and the soundness of downward integer
 rounding at subdivision. -/

@@ -1,6 +1,9 @@
-import Response.Regular.RecordMenu
-import Response.Regular.PrescribedTape
-import Response.Regular.LargeChanges
+module
+
+public import Response.Regular.RecordMenu
+public import Response.Regular.PrescribedTape
+public import Response.Regular.LargeChanges
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

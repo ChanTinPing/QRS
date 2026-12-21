@@ -1,4 +1,7 @@
-import SATEnergyActualClockRegion
+module
+
+public import SATEnergyActualClockRegion
+@[expose] public section
 
 /-!
 # Exact retained-clause equality and monotonicity at a soft root

@@ -1,4 +1,7 @@
-import Response.ER.Classify
+module
+
+public import Response.ER.Classify
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.ER

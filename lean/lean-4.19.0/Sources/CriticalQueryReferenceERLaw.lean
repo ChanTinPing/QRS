@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

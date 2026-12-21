@@ -1,4 +1,7 @@
-import Response.Regular.MarkedFamilies
+module
+
+public import Response.Regular.MarkedFamilies
+@[expose] public section
 
 open Finset Real
 noncomputable section

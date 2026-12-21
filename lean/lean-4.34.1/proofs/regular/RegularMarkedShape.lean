@@ -1,5 +1,8 @@
-import RegularPack
-import RegularDisjointCount
+module
+
+public import RegularPack
+public import RegularDisjointCount
+@[expose] public section
 
 /-! Distinct marks can be attached to a single circuit length. Selections
 with repeated circuits are ruled out by the marks, not by their sizes. -/

@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideProgram
-import Response.Regular.DotOutsideSuffixDraw
+module
+
+public import Response.Regular.DotOutsideProgram
+public import Response.Regular.DotOutsideSuffixDraw
+@[expose] public section
 
 /-! The actual averaged regular-query hybrid step. Every conditional draw is
 from the live physical sockets of a uniform permutation. -/

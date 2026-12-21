@@ -1,4 +1,7 @@
-import ZigzagRepairNextScreen
+module
+
+public import ZigzagRepairNextScreen
+@[expose] public section
 
 /-! Deterministic consequences of screening both placements. A large
 nonidentical cell is charged to a short explicit list of rows or columns. -/

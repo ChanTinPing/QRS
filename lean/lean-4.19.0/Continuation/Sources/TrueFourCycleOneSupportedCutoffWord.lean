@@ -1,5 +1,8 @@
-import TrueFourCycleTwoSupportedTerminalWord
-import TrueFourCycleNativeCutoffSupportedPath
+module
+
+public import TrueFourCycleTwoSupportedTerminalWord
+public import TrueFourCycleNativeCutoffSupportedPath
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import Response.Regular.TwoMarks
-import Mathlib.Data.Fintype.Prod
+module
+
+public import Response.Regular.TwoMarks
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 open Finset Real
 noncomputable section

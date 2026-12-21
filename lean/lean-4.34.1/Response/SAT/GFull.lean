@@ -1,4 +1,7 @@
-import Response.SAT.GEstimate
+module
+
+public import Response.SAT.GEstimate
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Green

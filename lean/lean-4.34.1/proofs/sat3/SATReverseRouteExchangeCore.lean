@@ -1,4 +1,7 @@
-import SATReversePortSamplerCore
+module
+
+public import SATReversePortSamplerCore
+@[expose] public section
 
 /-! Actual named route sums and reversal at a common socket, without
 an independence assumption between the named descendants of a word. -/

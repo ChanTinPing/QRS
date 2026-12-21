@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOccupiedRepeatPairFold
-import TrueFourCycleEffectiveOccupiedClosedRepeatScale
+module
+
+public import TrueFourCycleEffectiveOccupiedRepeatPairFold
+public import TrueFourCycleEffectiveOccupiedClosedRepeatScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

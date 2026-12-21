@@ -1,4 +1,7 @@
-import Response.SAT.Log
+module
+
+public import Response.SAT.Log
+@[expose] public section
 open Real Set
 noncomputable section
 namespace Response.SAT.Shape

@@ -1,4 +1,7 @@
-import ERReverseTilt
+module
+
+public import ERReverseTilt
+@[expose] public section
 
 /-! Disintegrate a physical star at one socket, preserving an arbitrary
 bounded test of the other incoming letters and of the bare histories.

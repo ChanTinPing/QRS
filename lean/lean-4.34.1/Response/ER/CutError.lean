@@ -1,4 +1,7 @@
-import Response.ER.Cut
+module
+
+public import Response.ER.Cut
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Cut

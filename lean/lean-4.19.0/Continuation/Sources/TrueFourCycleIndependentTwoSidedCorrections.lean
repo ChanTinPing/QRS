@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: absolute correction for opposite repeats and diagonal overlaps.
-import TrueFourCycleIndependentTwoSidedTrace
+public import TrueFourCycleIndependentTwoSidedTrace
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.BookPrivateCavity.SameM

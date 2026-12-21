@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticListPins
-import BookPrivateCavitySameMStaticChordBudget
+module
+
+public import BookPrivateCavitySameMStaticListPins
+public import BookPrivateCavitySameMStaticChordBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

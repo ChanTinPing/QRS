@@ -1,4 +1,7 @@
-import BookJointSurvivalRelativeLimits
+module
+
+public import BookJointSurvivalRelativeLimits
+@[expose] public section
 
 /-! A polynomial envelope closes uniform errors for growing roots.
 All exponents and fixed constants are visible. -/

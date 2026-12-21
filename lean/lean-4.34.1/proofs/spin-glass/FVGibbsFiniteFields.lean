@@ -1,4 +1,7 @@
-import FVGibbsFields
+module
+
+public import FVGibbsFields
+@[expose] public section
 
 /-!
 # Relating interval cutoffs to distance-ordered local fields

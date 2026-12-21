@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOrdinaryEffectiveLoss
-import TrueFourCycleNativeLateEndpointWidth
-import TrueFourCycleNativeLateFullScopedRawRate
+module
+
+public import TrueFourCycleNativeLateOrdinaryEffectiveLoss
+public import TrueFourCycleNativeLateEndpointWidth
+public import TrueFourCycleNativeLateFullScopedRawRate
+@[expose] public section
 
 /-! Remove the arbitrary host configuration from the ordinary
 tetra exterior bound. Sources are the actual accepted complete-

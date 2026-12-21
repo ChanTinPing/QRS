@@ -1,6 +1,9 @@
-import SATEnergyOrdinarySignedCutoff
-import SATEnergyProjectedWordSockets
-import SATEnergyWordPortDisintegrate
+module
+
+public import SATEnergyOrdinarySignedCutoff
+public import SATEnergyProjectedWordSockets
+public import SATEnergyWordPortDisintegrate
+@[expose] public section
 
 /-! Cutoff atoms at fixed retained words/addresses. The normalization
 at a retained color is exact. Only high-degree singleton additions

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveLinkMixing
-import Mathlib.Tactic.NoncommRing
+module
+
+public import TrueFourCycleEffectiveLinkMixing
+public import Mathlib.Tactic.NoncommRing
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

@@ -1,5 +1,8 @@
-import Response.SAT.RealGram
-import Response.SAT.EdgePair
+module
+
+public import Response.SAT.RealGram
+public import Response.SAT.EdgePair
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

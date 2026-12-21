@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeClosedComponents
+module
+
+public import CriticalQueryActualLateNativeClosedComponents
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Filter JSP960.BookJointSurvival.Timeline
 open scoped Topology

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMixedMaskScales
+module
+
+public import CriticalQueryActualLateNativeMixedMaskScales
+@[expose] public section
 
 /-! A single polynomial budget covering growable triangular query
 scaffolds, both sparse masks and masks with a small hidden complement. -/

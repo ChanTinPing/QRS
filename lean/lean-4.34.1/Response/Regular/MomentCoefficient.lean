@@ -1,5 +1,8 @@
-import Response.Regular.RegularDecay
-import Response.Regular.ProfileMoments
+module
+
+public import Response.Regular.RegularDecay
+public import Response.Regular.ProfileMoments
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

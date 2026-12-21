@@ -1,5 +1,8 @@
-import Response.Regular.SelfGrowth
-import Response.Regular.SelfTilt
+module
+
+public import Response.Regular.SelfGrowth
+public import Response.Regular.SelfTilt
+@[expose] public section
 
 open Finset
 open scoped Classical

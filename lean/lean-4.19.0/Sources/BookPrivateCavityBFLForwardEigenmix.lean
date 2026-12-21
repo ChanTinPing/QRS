@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardPinnedWalk
-import BookPrivateCavityLinkWalk
+module
+
+public import BookPrivateCavityBFLForwardPinnedWalk
+public import BookPrivateCavityLinkWalk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

@@ -1,4 +1,7 @@
-import Response.Regular.TensorLines
+module
+
+public import Response.Regular.TensorLines
+@[expose] public section
 
 open Real
 noncomputable section

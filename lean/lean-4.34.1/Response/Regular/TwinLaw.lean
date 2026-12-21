@@ -1,4 +1,7 @@
-import Response.Regular.StarDist
+module
+
+public import Response.Regular.StarDist
+@[expose] public section
 
 open Finset Real Equiv
 open scoped Classical

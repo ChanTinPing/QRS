@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshFlatPowerTelescoping
+module
+
+public import TrueFourCycleIndependentOffFreshFlatPowerTelescoping
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix JSP960.TrueFourCycle

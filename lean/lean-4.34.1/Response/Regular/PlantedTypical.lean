@@ -1,4 +1,7 @@
-import Response.Regular.TapeMass
+module
+
+public import Response.Regular.TapeMass
+@[expose] public section
 
 open Finset Real Equiv Response.ER
 open scoped Classical

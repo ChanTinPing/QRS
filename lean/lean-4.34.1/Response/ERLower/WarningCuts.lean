@@ -1,5 +1,8 @@
-import Response.ERLower.SocketProfile
-import Response.ERLower.Mixture
+module
+
+public import Response.ERLower.SocketProfile
+public import Response.ERLower.Mixture
+@[expose] public section
 
 open Finset Equiv Real Response.ER Response.ER.Profile Response.Regular
 open scoped Classical

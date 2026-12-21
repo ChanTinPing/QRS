@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Error
-import CriticalQueryTrueResidualForestT4SpreadExponent
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Error
+public import CriticalQueryTrueResidualForestT4SpreadExponent
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival
 open IntegerCut SpreadFromGuard PrefixMultiplierRates OffPathEnvelope

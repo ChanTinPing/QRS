@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreReindex
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import TrueFourCycleEffectiveRelativeCoreReindex
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.BookPrivateCavity

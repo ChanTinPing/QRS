@@ -1,5 +1,8 @@
-import BookPrivateCavityMixedSemigroup
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import BookPrivateCavityMixedSemigroup
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open NormedSpace Set

@@ -1,5 +1,8 @@
-import TrueFourCycleActualBraceNoConflict
-import TrueFourCycleTriangleSeed
+module
+
+public import TrueFourCycleActualBraceNoConflict
+public import TrueFourCycleTriangleSeed
+@[expose] public section
 
 /-! No abstract owner assumption is needed for chronological
 addresses of the actual physical presentation. Each genuine catalog

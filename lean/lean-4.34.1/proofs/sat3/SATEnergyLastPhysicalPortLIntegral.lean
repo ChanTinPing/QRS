@@ -1,4 +1,7 @@
-import SATEnergyVariableLastMark
+module
+
+public import SATEnergyVariableLastMark
+@[expose] public section
 
 /-! After the exact physical last occurrence is installed, averaging its
 literal signed query gives the genuine rooted-clause single-edge read.

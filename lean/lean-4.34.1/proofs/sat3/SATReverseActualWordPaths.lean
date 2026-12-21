@@ -1,4 +1,7 @@
-import SATEnergySplitHighDegreeWords
+module
+
+public import SATEnergySplitHighDegreeWords
+@[expose] public section
 
 /-! Exact path reversal on the original countable port words.
 Each turn keeps the whole word and the two literal distinct slots,

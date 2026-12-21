@@ -1,8 +1,11 @@
-import TrueFourCycleBackwardPivotInvocation
-import TrueFourCycleOneSupportedCutoffWord
-import TrueFourCycleNativeTerminalLowPairMass
-import BookJointSurvivalEarlierBlock
-import TrueFourCycleSuccessfulTraceSubset
+module
+
+public import TrueFourCycleBackwardPivotInvocation
+public import TrueFourCycleOneSupportedCutoffWord
+public import TrueFourCycleNativeTerminalLowPairMass
+public import BookJointSurvivalEarlierBlock
+public import TrueFourCycleSuccessfulTraceSubset
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

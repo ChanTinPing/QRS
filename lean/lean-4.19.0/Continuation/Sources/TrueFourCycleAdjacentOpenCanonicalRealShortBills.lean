@@ -1,7 +1,10 @@
+module
+
 -- Source-only: both exact open covariance bills, for every actual accepted prefix cell.
-import TrueFourCycleAdjacentOpenCanonicalActiveRoster
-import TrueFourCycleAdjacentOpenNativeShortCommonLaw
-import TrueFourCycleAdjacentOpenCovarianceLong
+public import TrueFourCycleAdjacentOpenCanonicalActiveRoster
+public import TrueFourCycleAdjacentOpenNativeShortCommonLaw
+public import TrueFourCycleAdjacentOpenCovarianceLong
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter MeasureTheory Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import RegularMarkedShape
+module
+
+public import RegularMarkedShape
+@[expose] public section
 
 /-! Expand mixed binomial moments under a weighted law. The local tests
 may distinguish mutually exclusive marks of the same length. -/

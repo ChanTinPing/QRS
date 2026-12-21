@@ -1,5 +1,8 @@
-import RegularBroad
-import RegularLowError
+module
+
+public import RegularBroad
+public import RegularLowError
+@[expose] public section
 
 /-! The sharp low-overlap upper bound pays simultaneously for retained
 pairs and for all rejected samples of the central two-copy ensemble. -/

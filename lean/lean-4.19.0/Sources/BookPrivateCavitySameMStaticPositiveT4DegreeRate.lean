@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Degree
-import BookPrivateCavitySameMStaticPositiveT4MomentRate
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Degree
+public import BookPrivateCavitySameMStaticPositiveT4MomentRate
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity

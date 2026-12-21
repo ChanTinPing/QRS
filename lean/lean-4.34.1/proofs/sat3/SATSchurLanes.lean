@@ -1,5 +1,8 @@
-import SATSchurStrip
-import SATNullCasteljauTable
+module
+
+public import SATSchurStrip
+public import SATNullCasteljauTable
+@[expose] public section
 
 /-! Signed decoding uses a fixed bias. The integer average uses floor
 division even when a Bernstein coefficient is negative. -/

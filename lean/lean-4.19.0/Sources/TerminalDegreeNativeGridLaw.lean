@@ -1,5 +1,8 @@
-import TerminalDegreePhysicalGrid
-import TerminalDegreeTailPower
+module
+
+public import TerminalDegreePhysicalGrid
+public import TerminalDegreeTailPower
+@[expose] public section
 
 /-! Actual mixed scout experiment gives a uniform relative degree
 bound on the physical-only grid. Projecting out dummy bits is exact. -/

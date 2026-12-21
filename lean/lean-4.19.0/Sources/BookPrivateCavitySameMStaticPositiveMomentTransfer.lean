@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticFiniteMoments
-import BookPrivateCavitySameMStaticMaskTransfer
+
+public import BookPrivateCavitySameMStaticFiniteMoments
+public import BookPrivateCavitySameMStaticMaskTransfer
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {I Ω : Type*} [Fintype I] [Fintype Ω]

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualBetaFork
-import TrueFourCycleIndependentOffShortActualRelaxedPortPowerSum
+module
+
+public import TrueFourCycleIndependentOffShortActualBetaFork
+public import TrueFourCycleIndependentOffShortActualRelaxedPortPowerSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

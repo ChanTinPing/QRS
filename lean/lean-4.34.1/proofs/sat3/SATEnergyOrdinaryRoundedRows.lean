@@ -1,5 +1,8 @@
-import SATEnergyTypedInventoryRounding
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import SATEnergyTypedInventoryRounding
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! Pay all added singleton words in a single bounded rounding bill. This one
 inequality applies to every coarser signed-census cell, even after isolate

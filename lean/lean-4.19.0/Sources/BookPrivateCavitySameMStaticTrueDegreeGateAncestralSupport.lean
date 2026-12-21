@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateInjectiveAtomIsolation
-import BookPrivateCavitySameMStaticTrueDegreeGatePositiveTop
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateInjectiveAtomIsolation
+public import BookPrivateCavitySameMStaticTrueDegreeGatePositiveTop
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

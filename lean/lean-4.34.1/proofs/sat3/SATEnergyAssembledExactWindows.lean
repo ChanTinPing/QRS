@@ -1,4 +1,7 @@
-import SATEnergyAssembledWindowMeasure
+module
+
+public import SATEnergyAssembledWindowMeasure
+@[expose] public section
 
 /-!
 # Actual normalizer and exact selected product law at each finite window

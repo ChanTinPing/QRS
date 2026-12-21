@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicatePhaseAggregate
-import TrueFourCycleEffectiveOverlapGeometric
+module
+
+public import TrueFourCycleEffectiveDuplicatePhaseAggregate
+public import TrueFourCycleEffectiveOverlapGeometric
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset MeasureTheory

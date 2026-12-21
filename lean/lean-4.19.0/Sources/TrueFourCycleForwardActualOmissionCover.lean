@@ -1,6 +1,9 @@
-import TrueFourCycleForwardMixedPartialMass
-import TrueFourCycleForwardNamedPositiveGeometry
-import TrueFourCycleForwardOmissionRoster
+module
+
+public import TrueFourCycleForwardMixedPartialMass
+public import TrueFourCycleForwardNamedPositiveGeometry
+public import TrueFourCycleForwardOmissionRoster
+@[expose] public section
 
 /-! The mixed positive-excess gate on the original clock array admits
 a bounded omission roster. Its count and all its clock penalties are

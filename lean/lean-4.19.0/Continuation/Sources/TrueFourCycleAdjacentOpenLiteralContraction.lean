@@ -1,8 +1,11 @@
+module
+
 -- Source-only: exact signed four-label contraction on the genuine jointly open slice.
-import TrueFourCycleAdjacentOffCanonicalSplit
-import TrueFourCycleAdjacentCycleFold
-import TrueFourCycleAdjacentNativeIdentification
-import TrueFourCycleRawProxyTerminalRank
+public import TrueFourCycleAdjacentOffCanonicalSplit
+public import TrueFourCycleAdjacentCycleFold
+public import TrueFourCycleAdjacentNativeIdentification
+public import TrueFourCycleRawProxyTerminalRank
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

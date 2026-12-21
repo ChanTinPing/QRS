@@ -1,5 +1,8 @@
-import CriticalQuerySparsePoissonization
-import CriticalQueryHellingerProjection
+module
+
+public import CriticalQuerySparsePoissonization
+public import CriticalQueryHellingerProjection
+@[expose] public section
 
 /-!
 # A common Poisson overflow projection does not increase Hellinger distance.

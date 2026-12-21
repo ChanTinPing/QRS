@@ -1,6 +1,9 @@
-import TerminalDegreeForkLayerCount
-import TerminalDegreeCountedFirstExtraFork
-import TerminalDegreeShortForkWordCount
+module
+
+public import TerminalDegreeForkLayerCount
+public import TerminalDegreeCountedFirstExtraFork
+public import TerminalDegreeShortForkWordCount
+@[expose] public section
 
 /-! The finite strict scan itself now gives the two witness chart
 classes that enter the probability budget. There are no ad hoc

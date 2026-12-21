@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: finite reference-only gate comparison.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! A weighted gate fold for the *actual-to-proxy* comparison, not the
 proxy-to-private Duhamel estimate. The output triangle weights may

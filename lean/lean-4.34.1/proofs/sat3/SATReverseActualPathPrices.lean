@@ -1,6 +1,9 @@
-import SATReversePathComparison
-import SATReverseActualNativeSignedPalm
-import SATReverseVariableContinuation
+module
+
+public import SATReversePathComparison
+public import SATReverseActualNativeSignedPalm
+public import SATReverseVariableContinuation
+@[expose] public section
 
 /-! Total comparison on the actual signed alphabet. Complete only the
 *forward* null cells, never the reverse labels: in particular a test

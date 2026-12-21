@@ -1,4 +1,7 @@
-import ZigzagRepairNextElementary
+module
+
+public import ZigzagRepairNextElementary
+@[expose] public section
 
 /-! A tilted count for a single uniformly chosen label. -/
 open Finset Real

@@ -1,6 +1,9 @@
-import RegularActualPort
-import RegularPlantedLimit
-import RegularDensityLength
+module
+
+public import RegularActualPort
+public import RegularPlantedLimit
+public import RegularDensityLength
+@[expose] public section
 
 /-! A common finite sample space for both planted laws. A further
 restriction is allowed after testing all forbidden cycles. -/

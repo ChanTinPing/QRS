@@ -1,5 +1,8 @@
-import CriticalQueryNearTimeTriples
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import CriticalQueryNearTimeTriples
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 /-!
 # Oriented close birth times and their readout on a genuine path

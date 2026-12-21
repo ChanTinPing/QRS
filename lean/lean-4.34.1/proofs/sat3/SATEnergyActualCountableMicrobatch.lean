@@ -1,6 +1,9 @@
-import SATEnergyActualRootHardCover
-import SATEnergyCountableClockClosure
-import SATEnergySharedAssignment
+module
+
+public import SATEnergyActualRootHardCover
+public import SATEnergyCountableClockClosure
+public import SATEnergySharedAssignment
+@[expose] public section
 
 /-!
 # Actual synchronous clocks on the named countable rooted formula

@@ -1,4 +1,7 @@
-import BookPrivateCavityResourceSemigroup
+module
+
+public import BookPrivateCavityResourceSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open NormedSpace Set

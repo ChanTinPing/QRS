@@ -1,5 +1,8 @@
-import CriticalQueryTrueSmoothMeanEnergy
-import CriticalQueryAllSignedWindows
+module
+
+public import CriticalQueryTrueSmoothMeanEnergy
+public import CriticalQueryAllSignedWindows
+@[expose] public section
 
 /-! At every point of a true width-controlled canonical trace, the
 label-free counts really decode the current cursor. No reverse decoder

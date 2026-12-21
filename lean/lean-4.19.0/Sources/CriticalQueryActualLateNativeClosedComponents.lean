@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeProductionPrefix
-import CriticalQueryActualLateNativeEmptyWindow
-import CriticalQueryActualLateStoppedGraphAssembler
+module
+
+public import CriticalQueryActualLateNativeProductionPrefix
+public import CriticalQueryActualLateNativeEmptyWindow
+public import CriticalQueryActualLateStoppedGraphAssembler
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization Reference JSP960.TerminalDegreeAdaptive

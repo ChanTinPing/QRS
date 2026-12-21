@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicPGWCanonical
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCanonical
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Poissonization
 open Finset Predictable Reference FixedSample

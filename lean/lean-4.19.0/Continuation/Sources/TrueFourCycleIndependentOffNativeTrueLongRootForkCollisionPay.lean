@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClock
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSignedClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

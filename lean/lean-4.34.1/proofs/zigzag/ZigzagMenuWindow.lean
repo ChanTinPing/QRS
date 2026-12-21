@@ -1,4 +1,7 @@
-import ZigzagMenuTests
+module
+
+public import ZigzagMenuTests
+@[expose] public section
 
 /-! The same short-bracket tests give both high-phase windows. The tested
 radius may exceed the fluctuation scale, but the error and repair budget

@@ -1,4 +1,7 @@
-import Response.Regular.ChannelBounds
+module
+
+public import Response.Regular.ChannelBounds
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read Response.Regular.Slot Response.Regular.Pivot
 open Real

@@ -1,6 +1,9 @@
-import SATEnergyProjectiveTrajectory
-import SATEnergyWindowMarginals
-import SATEnergyFieldWindowBorel
+module
+
+public import SATEnergyProjectiveTrajectory
+public import SATEnergyWindowMarginals
+public import SATEnergyFieldWindowBorel
+@[expose] public section
 
 /-!
 # A common probability law for the real bare windows

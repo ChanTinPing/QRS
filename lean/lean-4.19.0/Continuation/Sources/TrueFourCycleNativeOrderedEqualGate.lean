@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: same literal role map for equal and mixed physical forcing.
-import TrueFourCycleNativeMixedForcingWiring
+public import TrueFourCycleNativeMixedForcingWiring
+@[expose] public section
 
 /-! The physical equal-time connected correction is symmetric in the
 three roots. The *effective* half-brace representation need not be

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowReadback
+module
+
+public import SATEnergyFixedWindowReadback
+@[expose] public section
 
 /-! The charge of any one child clause depends on the port's *true*
 bare histories and two bits, not on a version at an artificial input.

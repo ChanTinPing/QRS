@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Asym
-import BookPrivateCavitySameMStaticPositiveT4Nominal
+
+public import BookPrivateCavitySameMStaticPositiveT4Asym
+public import BookPrivateCavitySameMStaticPositiveT4Nominal
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival
 open IntegerCut OffPathEnvelope SpreadFromGuard

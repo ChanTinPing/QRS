@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Response.Regular.OrdinaryPairBound
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Response.Regular.OrdinaryPairBound
+@[expose] public section
 
 open Real Filter Topology Response.ER Response.ER.Profile
 noncomputable section

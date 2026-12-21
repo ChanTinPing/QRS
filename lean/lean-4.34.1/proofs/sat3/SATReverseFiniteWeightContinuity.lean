@@ -1,4 +1,7 @@
-import SATReverseCountablePosteriorCompact
+module
+
+public import SATReverseCountablePosteriorCompact
+@[expose] public section
 
 /-! Fixed d, fixed finite set of latent words. The posterior of the
 outgoing symbol is a likelihood ratio. In the sampled report law it

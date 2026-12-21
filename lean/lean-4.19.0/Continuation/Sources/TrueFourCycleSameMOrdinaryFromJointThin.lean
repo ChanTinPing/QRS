@@ -1,7 +1,10 @@
-import TrueFourCycleThinJointGuardLoss
-import TrueFourCycleThinOrdinaryDebitFold
-import TrueFourCycleSameMOrdinaryActualThickDebit
-import TrueFourCycleSameMOrdinarySameMFromDebit
+module
+
+public import TrueFourCycleThinJointGuardLoss
+public import TrueFourCycleThinOrdinaryDebitFold
+public import TrueFourCycleSameMOrdinaryActualThickDebit
+public import TrueFourCycleSameMOrdinarySameMFromDebit
+@[expose] public section
 
 /-! Use a sector budget only after it bounds the negative part of the
 full, same-host signed debit. The thin budget may use annealed sector

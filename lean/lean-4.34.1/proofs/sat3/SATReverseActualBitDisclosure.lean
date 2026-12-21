@@ -1,5 +1,8 @@
-import SATReverseActualBitRefresh
-import SATReverseWholeReverseDisclosure
+module
+
+public import SATReverseActualBitRefresh
+public import SATReverseWholeReverseDisclosure
+@[expose] public section
 
 /-! Compare two old-shape cells after their own bit selections.
 The payment uses the ORIGINAL bit mass, never the probability of

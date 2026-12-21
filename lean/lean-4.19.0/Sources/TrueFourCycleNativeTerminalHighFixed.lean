@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalHighRate
+module
+
+public import TrueFourCycleNativeTerminalHighRate
+@[expose] public section
 
 /-! Pay the high four-query branch for one fixed physical pivot and
 pair on the shared accepted cut. The configurations can depend on

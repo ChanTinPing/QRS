@@ -1,7 +1,10 @@
-import SATReverseActualNativeSignedPalm
-import SATEnergyWordPortContinuation
-import SATReverseCountablePosteriorPortTilt
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+module
+
+public import SATReverseActualNativeSignedPalm
+public import SATEnergyWordPortContinuation
+public import SATReverseCountablePosteriorPortTilt
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+@[expose] public section
 
 /-! The XXV observation alphabet, fixed depth, in the generative direction.
 The sign lives on the variable slot. A clause sees none of its hidden word

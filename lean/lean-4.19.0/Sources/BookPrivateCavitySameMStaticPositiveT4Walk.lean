@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Named
-import CriticalQueryTrueResidualForestSpectralDeletion
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Named
+public import CriticalQueryTrueResidualForestSpectralDeletion
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
 open JSP960.CriticalQuery.FixedSample JSP960.CodegreeMomentAssembly

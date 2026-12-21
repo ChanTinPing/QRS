@@ -1,6 +1,9 @@
-import ERResidualGather
-import ERResidualBack
-import ERResidualGenerate
+module
+
+public import ERResidualGather
+public import ERResidualBack
+public import ERResidualGenerate
+@[expose] public section
 
 /-! Supported short observations attach all siblings to distinct old holes. -/
 noncomputable section

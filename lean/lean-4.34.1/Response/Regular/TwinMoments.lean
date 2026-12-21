@@ -1,5 +1,8 @@
-import Response.Regular.TwinFraction
-import Response.Regular.TwinColouring
+module
+
+public import Response.Regular.TwinFraction
+public import Response.Regular.TwinColouring
+@[expose] public section
 
 open Finset Real Filter Topology Equiv
 open scoped Classical

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeRingLong
-import CriticalQueryTrueResidualForestSixthMass
+module
+
+public import CriticalQueryTrueResidualForestNativeRingLong
+public import CriticalQueryTrueResidualForestSixthMass
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

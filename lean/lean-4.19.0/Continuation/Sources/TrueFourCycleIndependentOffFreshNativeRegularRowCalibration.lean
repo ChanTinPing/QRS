@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeFiniteRow
-import TrueFourCycleIndependentOffFreshFiniteRegularTwoSided
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeFiniteRow
+public import TrueFourCycleIndependentOffFreshFiniteRegularTwoSided
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral NormedSpace

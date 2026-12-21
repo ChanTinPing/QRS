@@ -1,4 +1,7 @@
-import SATReverseActualSocketKL
+module
+
+public import SATReverseActualSocketKL
+@[expose] public section
 
 /-! Upper bounds for the true complete-record KL summed against the
 genuine socket law. This is the one-step input for a fixed-window

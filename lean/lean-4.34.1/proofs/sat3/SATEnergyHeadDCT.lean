@@ -1,5 +1,8 @@
-import SATEnergyHeadTest
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATEnergyHeadTest
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Integrable total mass controls every finite-head perspective. -/
 noncomputable section

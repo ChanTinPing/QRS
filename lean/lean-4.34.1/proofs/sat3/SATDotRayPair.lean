@@ -1,5 +1,8 @@
-import SATDotRayRace
-import SATDotRayPin
+module
+
+public import SATDotRayRace
+public import SATDotRayPin
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Race

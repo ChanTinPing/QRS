@@ -1,4 +1,7 @@
-import CriticalQueryActualCohortBook
+module
+
+public import CriticalQueryActualCohortBook
+@[expose] public section
 
 /-!
 # The book's ordered cohorts cover one contiguous real tape suffix

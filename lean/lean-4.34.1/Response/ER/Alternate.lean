@@ -1,4 +1,7 @@
-import Response.ER.EdgeOrth
+module
+
+public import Response.ER.EdgeOrth
+@[expose] public section
 open Real Finset
 open scoped RealInnerProductSpace
 noncomputable section

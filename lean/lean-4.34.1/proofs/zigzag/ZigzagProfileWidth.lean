@@ -1,5 +1,8 @@
-import ZigzagProfileSupport
-import ZigzagRepairNextWindow
+module
+
+public import ZigzagProfileSupport
+public import ZigzagRepairNextWindow
+@[expose] public section
 
 /-! Realize the rounded histogram with exactly the class-width input
 required by the one-sided screening estimate. -/

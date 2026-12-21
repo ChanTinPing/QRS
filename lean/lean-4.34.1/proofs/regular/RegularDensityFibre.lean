@@ -1,5 +1,8 @@
-import RegularDensityData
-import RegularPlantedSingle
+module
+
+public import RegularDensityData
+public import RegularPlantedSingle
+@[expose] public section
 
 /-! Exact fibre counts for constant weights on a prescribed type window. -/
 open Filter Finset Response.ER.Profile

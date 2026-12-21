@@ -1,7 +1,10 @@
+module
+
 -- Source only. Exact signed split of the same actual physical short head.
-import TrueFourCycleAdjacentOpenNativeRetainedRow
-import TrueFourCycleAdjacentOpenNativeInteriorHead
-import TrueFourCycleAdjacentOpenSamePrivateMain
+public import TrueFourCycleAdjacentOpenNativeRetainedRow
+public import TrueFourCycleAdjacentOpenNativeInteriorHead
+public import TrueFourCycleAdjacentOpenSamePrivateMain
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

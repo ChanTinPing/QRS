@@ -1,4 +1,7 @@
-import SATEnergyReadingCode
+module
+
+public import SATEnergyReadingCode
+@[expose] public section
 
 /-! Per-edge penalty of exposing both labels. The estimator of the
 binary pair does not learn the sign; its expected logarithmic score

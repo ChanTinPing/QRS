@@ -1,7 +1,10 @@
-import Response.Regular.WitnessSum
-import Response.Regular.SupportSubsets
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pi
+module
+
+public import Response.Regular.WitnessSum
+public import Response.Regular.SupportSubsets
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 open Finset Real
 open scoped Classical

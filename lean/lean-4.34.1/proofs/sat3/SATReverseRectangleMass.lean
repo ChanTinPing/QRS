@@ -1,5 +1,8 @@
-import SATReverseReciprocalRealConnector
-import SATReverseFixedCavityDisintegration
+module
+
+public import SATReverseReciprocalRealConnector
+public import SATReverseFixedCavityDisintegration
+@[expose] public section
 
 /-! A literal positive side-cell pays exactly both cavity masses
 times the *same* real normalizer used in the selected KL. This

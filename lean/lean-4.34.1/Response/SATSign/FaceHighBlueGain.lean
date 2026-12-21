@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighBlueCommon
+module
+
+public import Response.SATSign.FaceHighBlueCommon
+@[expose] public section
 
 namespace Response.SATSign
 set_option maxHeartbeats 600000

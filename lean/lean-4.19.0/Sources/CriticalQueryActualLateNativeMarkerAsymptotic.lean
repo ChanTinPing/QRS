@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMarkerPower
+module
+
+public import CriticalQueryActualLateNativeMarkerPower
+@[expose] public section
 
 /-! Entire exact-marker probability budget tends to zero on the
 actual host corridor under an explicit population degree-energy

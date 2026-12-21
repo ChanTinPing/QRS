@@ -1,6 +1,9 @@
-import SATEnergyFrameAccess
-import SATEnergyActiveWords
-import SATEnergyNonnegativeHead
+module
+
+public import SATEnergyFrameAccess
+public import SATEnergyActiveWords
+public import SATEnergyNonnegativeHead
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology ENNReal

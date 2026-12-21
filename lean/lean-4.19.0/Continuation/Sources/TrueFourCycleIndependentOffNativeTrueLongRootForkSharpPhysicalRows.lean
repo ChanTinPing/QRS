@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkPhysicalRow
-import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpReturn
-import TrueFourCycleLongInjectiveSingleFace
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkPhysicalRow
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkSharpReturn
+public import TrueFourCycleLongInjectiveSingleFace
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

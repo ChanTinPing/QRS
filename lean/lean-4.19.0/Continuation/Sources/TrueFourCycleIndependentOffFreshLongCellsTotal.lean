@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualCutWidthBound
+module
+
+public import TrueFourCycleIndependentOffFreshActualCutWidthBound
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

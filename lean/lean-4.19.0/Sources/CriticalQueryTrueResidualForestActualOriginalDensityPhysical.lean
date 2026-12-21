@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalDensityMoment
-import CriticalQueryTrueResidualForestActualHoleSignedTail
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensityMoment
+public import CriticalQueryTrueResidualForestActualHoleSignedTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph

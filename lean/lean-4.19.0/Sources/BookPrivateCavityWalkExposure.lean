@@ -1,4 +1,7 @@
-import BookPrivateCavityWheelInitial
+module
+
+public import BookPrivateCavityWheelInitial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open scoped BigOperators

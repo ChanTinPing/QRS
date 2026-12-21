@@ -1,5 +1,8 @@
-import SATReverseNormalizedActualTransition
-import SATReverseLiteralFixedEdgeStep
+module
+
+public import SATReverseNormalizedActualTransition
+public import SATReverseLiteralFixedEdgeStep
+@[expose] public section
 
 /-! Exact XXV(4) in the reverse (clause) orientation. The endpoint
 is a normalized conditional measure on the complete original right

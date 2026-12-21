@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOWholeSplice
+module
+
+public import CriticalQueryReferenceFIFOWholeSplice
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

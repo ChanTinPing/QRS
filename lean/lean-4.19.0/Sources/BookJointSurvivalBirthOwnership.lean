@@ -1,4 +1,7 @@
-import BookJointSurvivalPrune
+module
+
+public import BookJointSurvivalPrune
+@[expose] public section
 
 /-! Birth ancestry connects a mathematical birth face back to an actual
 invocation. In particular the paired descendants of a fresh birth are

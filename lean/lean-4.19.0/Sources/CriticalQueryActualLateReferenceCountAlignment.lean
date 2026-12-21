@@ -1,4 +1,7 @@
-import CriticalQueryActualLateReferencePhysicalCount
+module
+
+public import CriticalQueryActualLateReferencePhysicalCount
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

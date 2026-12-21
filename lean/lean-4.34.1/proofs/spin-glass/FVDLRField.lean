@@ -1,4 +1,7 @@
-import FVGibbsFields
+module
+
+public import FVGibbsFields
+@[expose] public section
 
 /-!
 # The exterior field of a finite region

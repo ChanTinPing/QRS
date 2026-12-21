@@ -1,7 +1,10 @@
-import SATReverseWholeRecordCavity
-import SATReverseTrueClauseForward
-import SATReverseClauseStep
-import SATReverseActualCommonZero
+module
+
+public import SATReverseWholeRecordCavity
+public import SATReverseTrueClauseForward
+public import SATReverseClauseStep
+public import SATReverseActualCommonZero
+@[expose] public section
 
 /-! Identify the entire actual selected fibre law with the same
 real likelihood used in the paid KL bound; reciprocal normalization

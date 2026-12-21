@@ -1,6 +1,9 @@
+module
+
 -- Source draft: retain the cheaper first-excess exponent while reusing the shared scalar envelope.
-import TrueFourCycleAdjacentOneExcessNative
-import TrueFourCycleHigherOffActualCappedScalar
+public import TrueFourCycleAdjacentOneExcessNative
+public import TrueFourCycleHigherOffActualCappedScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.WitnessMass JSP960.BookSingleSurvival.IntegerCut

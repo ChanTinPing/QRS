@@ -1,5 +1,8 @@
-import TrueFourCycleActualSixModerate
-import TrueFourCycleGuardedMarkedSeries
+module
+
+public import TrueFourCycleActualSixModerate
+public import TrueFourCycleGuardedMarkedSeries
+@[expose] public section
 
 /-! The moderate real mixed-history stratum, summed over distinct physical
 pivot triangles. Its prefix charge is n-independent per stamped support:

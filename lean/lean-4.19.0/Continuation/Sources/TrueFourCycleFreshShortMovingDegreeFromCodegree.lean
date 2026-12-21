@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientNative
-import TrueFourCycleFreshShortGridGradientMargin
+module
+
+public import TrueFourCyclePrefixSignedGradientNative
+public import TrueFourCycleFreshShortGridGradientMargin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

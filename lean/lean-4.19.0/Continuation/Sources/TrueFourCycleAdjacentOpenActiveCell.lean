@@ -1,8 +1,11 @@
+module
+
 -- Source-only: drop the dummy passive reader before transporting to common lifetimes.
-import TrueFourCycleOpenWedgeCanonicalCell
-import TrueFourCycleOpenWedgePortRelativeRebase
-import TrueFourCycleEffectiveCovarianceSectors
-import TrueFourCycleEffectiveSignedEventCovariance
+public import TrueFourCycleOpenWedgeCanonicalCell
+public import TrueFourCycleOpenWedgePortRelativeRebase
+public import TrueFourCycleEffectiveCovarianceSectors
+public import TrueFourCycleEffectiveSignedEventCovariance
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import SATReverseOracleLift
+module
+
+public import SATReverseOracleLift
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

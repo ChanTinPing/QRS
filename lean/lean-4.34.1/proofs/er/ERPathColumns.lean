@@ -1,4 +1,7 @@
-import ERPathSides
+module
+
+public import ERPathSides
+@[expose] public section
 
 /-! Scale by the joint mass of one incoming history and a blank
 letter. Summing the resulting inequalities only needs column totals,

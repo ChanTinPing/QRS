@@ -1,5 +1,8 @@
-import ZigzagRepairNextPayRates
-import ZigzagRepairNextPayOne
+module
+
+public import ZigzagRepairNextPayRates
+public import ZigzagRepairNextPayOne
+@[expose] public section
 
 open Finset Real
 open scoped Classical

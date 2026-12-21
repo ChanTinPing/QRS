@@ -1,4 +1,7 @@
-import SATTaggedCorrection
+module
+
+public import SATTaggedCorrection
+@[expose] public section
 
 /-! Convert a full vertical point slate and two neighboring x-knots
 to a uniform (x,y)-certificate for a fixed, measurable affine price.

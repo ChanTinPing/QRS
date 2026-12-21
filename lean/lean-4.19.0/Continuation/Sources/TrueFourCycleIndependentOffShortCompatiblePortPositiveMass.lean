@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueWeightedPivotCap
-import TrueFourCycleIndependentOffShortActualWeightedPorts
+module
+
+public import TrueFourCycleIndependentOffShortTrueWeightedPivotCap
+public import TrueFourCycleIndependentOffShortActualWeightedPorts
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

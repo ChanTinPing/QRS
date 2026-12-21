@@ -1,4 +1,7 @@
-import TrueFourCyclePassiveRoster
+module
+
+public import TrueFourCyclePassiveRoster
+@[expose] public section
 
 /-! At a real clean-core boundary, a physical offer seen off the
 retained core cannot also be seen from a different core or noncore

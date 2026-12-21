@@ -1,4 +1,7 @@
-import Response.Regular.SingleMark
+module
+
+public import Response.Regular.SingleMark
+@[expose] public section
 
 open Real
 noncomputable section

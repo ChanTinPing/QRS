@@ -1,7 +1,10 @@
-import ERMixEdgeBill
-import ERChartEdgeAnchor
-import ERMixedTransfer
-import ERMixStar
+module
+
+public import ERMixEdgeBill
+public import ERChartEdgeAnchor
+public import ERMixedTransfer
+public import ERMixStar
+@[expose] public section
 
 /-! Reconstruct the compact price and the actual scalar potential
 from the same finite experiment. -/

@@ -1,4 +1,7 @@
-import Response.Regular.StepNorm
+module
+
+public import Response.Regular.StepNorm
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.Observation.Tuple
-import Response.SATGraph.Pressure
+module
+
+public import Response.Observation.Tuple
+public import Response.SATGraph.Pressure
+@[expose] public section
 
 /-!
 # From a single pin experiment to every fixed request word

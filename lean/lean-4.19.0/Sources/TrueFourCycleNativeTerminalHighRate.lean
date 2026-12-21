@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 /-! The numerical price for an actual high terminal pair is smaller
 than n^(-19) per fixed physical pivot and pair. No approximate counts

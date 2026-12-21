@@ -1,5 +1,8 @@
-import ERReportOldBand
-import ERReportTypedNamed
+module
+
+public import ERReportOldBand
+public import ERReportTypedNamed
+@[expose] public section
 
 /-! Bad rate of the *old-only* guard under the actual typed-shorter
 prefix law. Only the stock part pays the fixed public type's rate;

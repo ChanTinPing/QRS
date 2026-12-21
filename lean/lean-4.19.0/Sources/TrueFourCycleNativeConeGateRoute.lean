@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeDirectedGate
-import Mathlib.Data.List.Chain
+module
+
+public import TrueFourCycleNativeConeDirectedGate
+public import Mathlib.Data.List.Chain
+@[expose] public section
 
 /-! A real chain of internal invocations in a planted open cone is a
 consecutive ordinal interval in each orientation. In particular no

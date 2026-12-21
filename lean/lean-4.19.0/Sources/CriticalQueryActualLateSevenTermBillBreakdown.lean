@@ -1,8 +1,11 @@
-import CriticalQueryActualLateSevenTermPathTV
-import CriticalQueryActualLatePerronPair
-import CriticalQueryActualLateSeenPopulation
-import CriticalQueryActualLatePopHostScore
-import CriticalQueryActualOldCostTape
+module
+
+public import CriticalQueryActualLateSevenTermPathTV
+public import CriticalQueryActualLatePerronPair
+public import CriticalQueryActualLateSeenPopulation
+public import CriticalQueryActualLatePopHostScore
+public import CriticalQueryActualOldCostTape
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

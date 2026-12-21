@@ -1,4 +1,7 @@
-import Response.SAT.Endpoint
+module
+
+public import Response.SAT.Endpoint
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.End

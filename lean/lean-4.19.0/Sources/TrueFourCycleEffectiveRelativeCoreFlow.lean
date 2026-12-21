@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreFlowContinuous
-import TrueFourCycleEffectiveRelativeCoreVectorParent
-import TrueFourCycleEffectiveRelativeCoreNumbers
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFlowContinuous
+public import TrueFourCycleEffectiveRelativeCoreVectorParent
+public import TrueFourCycleEffectiveRelativeCoreNumbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

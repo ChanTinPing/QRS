@@ -1,4 +1,7 @@
-import Response.ERLower.LowContraction
+module
+
+public import Response.ERLower.LowContraction
+@[expose] public section
 
 /-! The finite joint-to-posterior stability used in the one-sided ER
 report. The comparison posterior on a zero-mass observation is arbitrary. -/

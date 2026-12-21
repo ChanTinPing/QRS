@@ -1,4 +1,7 @@
-import SATTaggedExps
+module
+
+public import SATTaggedExps
+@[expose] public section
 
 /-! Each scalar ticket uses a positive common denominator and signed
 integer numerators. The zero argument for Ψ is verified separately. -/

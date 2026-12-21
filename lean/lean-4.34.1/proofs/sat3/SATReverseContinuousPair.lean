@@ -1,4 +1,7 @@
-import SATReverseContinuousForward
+module
+
+public import SATReverseContinuousForward
+@[expose] public section
 
 /-! Continuous form of XXV (6), with the second centering value drawn
 under the very same conditional forward cavity law, not a new tilted

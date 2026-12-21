@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryPhysicalGradient
+module
+
+public import TrueFourCycleSameMOrdinaryPhysicalGradient
+@[expose] public section
 
 /-! Source-only. The local bracket cost uses only pre-state physical
 rows and the exact same-support edit. No next-state good event. -/

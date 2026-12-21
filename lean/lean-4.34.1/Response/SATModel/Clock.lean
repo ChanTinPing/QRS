@@ -1,5 +1,8 @@
-import Response.SATModel.Model
-import Mathlib.Probability.Distributions.Poisson.Basic
+module
+
+public import Response.SATModel.Model
+public import Mathlib.Probability.Distributions.Poisson.Basic
+@[expose] public section
 
 /-!
 The count error is exactly the one-dimensional clock error. No regularity

@@ -1,5 +1,8 @@
-import Response.Regular.UniformSoftRates
-import Response.Regular.EndpointSets
+module
+
+public import Response.Regular.UniformSoftRates
+public import Response.Regular.EndpointSets
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

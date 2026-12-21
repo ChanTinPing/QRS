@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualNativeFrozenKernel
-import CriticalQueryTrueResidualForestActualPhysicalFibreTransfer
+module
+
+public import CriticalQueryTrueResidualForestActualNativeFrozenKernel
+public import CriticalQueryTrueResidualForestActualPhysicalFibreTransfer
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph
 open scoped Classical

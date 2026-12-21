@@ -1,5 +1,8 @@
-import CriticalQueryShortPieceReferenceLaw
-import CriticalQueryActualStencilPositiveProjection
+module
+
+public import CriticalQueryShortPieceReferenceLaw
+public import CriticalQueryActualStencilPositiveProjection
+@[expose] public section
 
 /-! Different reduced short pieces are independent in the positive
 reference, not in the physical replay. Product factorization survives

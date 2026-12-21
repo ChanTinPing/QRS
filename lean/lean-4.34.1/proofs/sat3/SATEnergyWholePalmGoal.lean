@@ -1,5 +1,8 @@
-import SATEnergyCavityPorts
-import SATEnergyEntropyPair
+module
+
+public import SATEnergyCavityPorts
+public import SATEnergyEntropyPair
+@[expose] public section
 
 /-! The phase before entropy is evaluated: one socket seen at a variable or
 at a clause has the Palm edge law, with the full (untruncated) local

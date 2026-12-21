@@ -1,4 +1,7 @@
-import SATEnergyBareWindowProjective
+module
+
+public import SATEnergyBareWindowProjective
+@[expose] public section
 
 /-!
 # Every actual bare window uses the same AV prior and independent arms

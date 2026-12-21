@@ -1,4 +1,7 @@
-import Response.Regular.SelfPin
+module
+
+public import Response.Regular.SelfPin
+@[expose] public section
 
 open Finset Equiv Response.Regular.SelfClass
 open scoped Classical

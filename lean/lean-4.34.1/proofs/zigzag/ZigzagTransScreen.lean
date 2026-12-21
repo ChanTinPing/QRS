@@ -1,4 +1,7 @@
-import ZigzagTransUnique
+module
+
+public import ZigzagTransUnique
+@[expose] public section
 
 /-! Verification of the star-layer screening estimates for the
 actual observed list and the first generic layer. -/

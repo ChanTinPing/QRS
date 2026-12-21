@@ -1,6 +1,9 @@
-import SATEnergySplitHighDegreeWords
-import SATEnergyWholeStar
-import Response.SATModel.Clock
+module
+
+public import SATEnergySplitHighDegreeWords
+public import SATEnergyWholeStar
+public import Response.SATModel.Clock
+@[expose] public section
 
 /-! In the actual finite degree cutoff, long variable words contribute only their
 individual singleton ports; deleting isolated words cannot increase any count.

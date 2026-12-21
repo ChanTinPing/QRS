@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreActualExcessInputs
-import TrueFourCycleSharpPaddedRate
+module
+
+public import TrueFourCycleRestoreActualExcessInputs
+public import TrueFourCycleSharpPaddedRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.WitnessMass

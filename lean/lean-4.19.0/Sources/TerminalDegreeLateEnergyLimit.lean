@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyMinFuel
-import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorTail
+module
+
+public import TerminalDegreeLateEnergyMinFuel
+public import BookPrivateCavitySameMStaticTrueDegreeGateCanonicalPredictorTail
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Topology
 open scoped Topology

@@ -1,5 +1,8 @@
-import Response.SATModel.Clock
-import Response.ER.Peel
+module
+
+public import Response.SATModel.Clock
+public import Response.ER.Peel
+@[expose] public section
 
 /-!
 # Thinning a fixed list of clauses

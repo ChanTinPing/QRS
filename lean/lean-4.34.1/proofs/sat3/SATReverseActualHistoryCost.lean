@@ -1,4 +1,7 @@
-import SATReversePhysicalDischarge
+module
+
+public import SATReversePhysicalDischarge
+@[expose] public section
 
 /-! Chain rule and Palm reversal with all denominators paid by the
 original edge law. What remains after this step is a bare nonnegative

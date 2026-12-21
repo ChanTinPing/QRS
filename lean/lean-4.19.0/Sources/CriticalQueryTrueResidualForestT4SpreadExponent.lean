@@ -1,4 +1,7 @@
-import BookSingleSurvivalPrefixMultiplierRates
+module
+
+public import BookSingleSurvivalPrefixMultiplierRates
+@[expose] public section
 namespace JSP960.BookSingleSurvival.PrefixMultiplierRates
 open Filter Topology
 open JSP960.CodegreeAsymptotic ThinCutAsymptotic SpreadFromGuard

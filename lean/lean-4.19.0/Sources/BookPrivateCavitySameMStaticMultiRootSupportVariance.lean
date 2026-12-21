@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticMultiRootPhysicalPayoff
-import BookPrivateCavitySameMColorCrossBudget
+module
+
+public import BookPrivateCavitySameMStaticMultiRootPhysicalPayoff
+public import BookPrivateCavitySameMColorCrossBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

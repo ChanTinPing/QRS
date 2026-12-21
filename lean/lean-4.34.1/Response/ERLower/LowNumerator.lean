@@ -1,4 +1,7 @@
-import Response.ERLower.LowMoments
+module
+
+public import Response.ERLower.LowMoments
+@[expose] public section
 
 /-! Deterministic quadratic charges for the low-information numerator.
 The two-arm cross terms are summed in L¹ before squaring, so the

@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Chain
+module
+
+public import Response.QRS.Gram.Chain
+@[expose] public section
 
 /-!
 # The exact interval of Gram comparison scales

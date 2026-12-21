@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOrderedPhaseVolume
-import TrueFourCycleEffectiveArmConvolution
+module
+
+public import TrueFourCycleEffectiveOrderedPhaseVolume
+public import TrueFourCycleEffectiveArmConvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory intervalIntegral

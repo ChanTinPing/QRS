@@ -1,4 +1,7 @@
-import TrueFourCycleInitialEndpointModes
+module
+
+public import TrueFourCycleInitialEndpointModes
+@[expose] public section
 
 /-! Fix a true isolated passive seed in the combined geometry. Its
 complete observed eager roster has no physical clock type in common

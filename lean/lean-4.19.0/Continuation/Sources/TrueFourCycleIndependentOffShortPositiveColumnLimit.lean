@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortPositiveInfiniteTail
+module
+
+public import TrueFourCycleIndependentOffShortPositiveInfiniteTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortReleaseCutCost
-import Mathlib.Analysis.Normed.Algebra.Exponential
+module
+
+public import TrueFourCycleIndependentOffShortReleaseCutCost
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

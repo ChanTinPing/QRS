@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPivotGate
-import BookJointSurvivalBanPrune
+module
+
+public import TrueFourCycleForwardPivotGate
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! A clean completed forward run first lives on the original,
 possibly switched pivot catalogue. Its paired probes never read any

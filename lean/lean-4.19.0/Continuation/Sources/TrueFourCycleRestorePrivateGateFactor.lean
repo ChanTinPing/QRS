@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreTwoGateAlgebra
-import TrueFourCycleRestoreTwoMarkMax
+module
+
+public import TrueFourCycleRestoreTwoGateAlgebra
+public import TrueFourCycleRestoreTwoMarkMax
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestRankTwoRaw
+module
+
+public import CriticalQueryTrueResidualForestRankTwoRaw
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import BookPrivateCavityStability
-import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+module
+
+public import BookPrivateCavityStability
+public import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set intervalIntegral JSP960.BookPrivateCavity

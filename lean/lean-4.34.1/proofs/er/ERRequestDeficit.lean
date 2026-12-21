@@ -1,4 +1,7 @@
-import ERRequestCount
+module
+
+public import ERRequestCount
+@[expose] public section
 
 /-! A failed shuffle forces a deficit in some tag. Impossible requests
 are charged to their exact count and require no positivity hypothesis. -/

@@ -1,5 +1,8 @@
-import CriticalQueryVisiblePathLift
-import CriticalQueryPoissonWindowAddition
+module
+
+public import CriticalQueryVisiblePathLift
+public import CriticalQueryPoissonWindowAddition
+@[expose] public section
 
 /-!
 # Independent finite fields with unequal block sizes

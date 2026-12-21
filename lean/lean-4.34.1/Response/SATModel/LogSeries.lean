@@ -1,5 +1,8 @@
-import Response.SATModel.Concentration
-import Response.SATSign.InverseBudget
+module
+
+public import Response.SATModel.Concentration
+public import Response.SATSign.InverseBudget
+@[expose] public section
 
 /-!
 Translate the moment objective into the ordinary logarithmic site and edge

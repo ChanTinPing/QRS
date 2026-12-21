@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConeInterpreter
-import TrueFourCycleNativePhysicalDeadlines
-import TrueFourCycleEffectivePathExpansion
+module
+
+public import TrueFourCycleNativeConeInterpreter
+public import TrueFourCycleNativePhysicalDeadlines
+public import TrueFourCycleEffectivePathExpansion
+@[expose] public section
 
 /-! A clean true directed path has the literal effective path Boolean
 with outside cutoffs obtained from the actual gate-free bank. The

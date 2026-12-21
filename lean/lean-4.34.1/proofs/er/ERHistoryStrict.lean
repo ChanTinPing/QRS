@@ -1,5 +1,8 @@
-import ERHistoryScore
-import ERPriceSoften
+module
+
+public import ERHistoryScore
+public import ERPriceSoften
+@[expose] public section
 
 /-! It suffices to bound the experiment with positive reference
 densities. Continuity then covers every zero-mass posterior. -/

@@ -1,5 +1,8 @@
-import CriticalQueryActualWidthFromDrift
-import CriticalQueryTrueJointChronology
+module
+
+public import CriticalQueryActualWidthFromDrift
+public import CriticalQueryTrueJointChronology
+@[expose] public section
 
 /-! A width estimate from the *true* exploration, without using the
 conclusion of a comparison theorem. A feedback proportional to the

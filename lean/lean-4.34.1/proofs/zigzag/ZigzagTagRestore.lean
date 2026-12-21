@@ -1,4 +1,7 @@
-import ZigzagOddsHarris
+module
+
+public import ZigzagOddsHarris
+@[expose] public section
 
 /-! Restoration of omitted tags under a signed edge field. The relative
 loss is bounded by the tilted active mean of the omitted tags. -/

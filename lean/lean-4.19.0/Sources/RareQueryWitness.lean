@@ -1,5 +1,8 @@
-import RareQueryConditioning
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import RareQueryConditioning
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+@[expose] public section
 
 /-!
 # First repeats are witnessed by at most two occurrence blocks

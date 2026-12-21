@@ -1,4 +1,7 @@
-import ERHistoryParse
+module
+
+public import ERHistoryParse
+@[expose] public section
 
 /-! The finite star's bare history contributes exactly its product
 entropy. The residual word price is bounded by the scalar mixture. -/

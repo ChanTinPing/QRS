@@ -1,4 +1,7 @@
-import Response.Regular.Residue
+module
+
+public import Response.Regular.Residue
+@[expose] public section
 
 open Finset
 open scoped Classical

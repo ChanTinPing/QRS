@@ -1,8 +1,11 @@
-import Response.SATSign.StencilSound
-import Response.SATSign.QuadratureGrid
-import Response.SATSign.CoeffRound
-import Response.SATSign.QuadratureCosts
-import Response.SATSign.Packed
+module
+
+public import Response.SATSign.StencilSound
+public import Response.SATSign.QuadratureGrid
+public import Response.SATSign.CoeffRound
+public import Response.SATSign.QuadratureCosts
+public import Response.SATSign.Packed
+@[expose] public section
 
 namespace Response.SATSign
 

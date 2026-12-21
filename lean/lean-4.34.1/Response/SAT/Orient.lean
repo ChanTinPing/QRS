@@ -1,4 +1,7 @@
-import Response.SAT.Twin
+module
+
+public import Response.SAT.Twin
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

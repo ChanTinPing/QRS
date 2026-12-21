@@ -1,4 +1,7 @@
-import Response.SATGraph.Deck
+module
+
+public import Response.SATGraph.Deck
+@[expose] public section
 
 /-!
 # Removing one macro from iid real-valued type weights

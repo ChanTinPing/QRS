@@ -1,5 +1,8 @@
-import RegularWindow
-import Response.Regular.ChannelSpectrum
+module
+
+public import RegularWindow
+public import Response.Regular.ChannelSpectrum
+@[expose] public section
 
 /-! The two normalizing constants and the spectral hypotheses in the
 window criterion are forced by the planted channel. -/

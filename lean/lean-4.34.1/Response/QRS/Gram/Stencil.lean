@@ -1,5 +1,8 @@
-import Response.QRS.Gram.Probe
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import Response.QRS.Gram.Probe
+public import Mathlib.LinearAlgebra.Vandermonde
+@[expose] public section
 
 /-!
 # Extract a diagonal test by ordinary finite differences

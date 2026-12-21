@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongNamedFixedPlan
-import TrueFourCycleNativeLateLongOldPhysicalDecoder
-import TrueFourCycleNativeLateActualDeepProgram
+module
+
+public import TrueFourCycleNativeLateLongNamedFixedPlan
+public import TrueFourCycleNativeLateLongOldPhysicalDecoder
+public import TrueFourCycleNativeLateActualDeepProgram
+@[expose] public section
 
 /-! Pair the named positive rows and the private continuation
 with the exact deterministic fresh coordinate map needed by the

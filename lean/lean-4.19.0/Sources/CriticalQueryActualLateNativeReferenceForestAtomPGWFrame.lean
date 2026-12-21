@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWOverflow
-import CriticalQueryActualLateNativeCyclicPGWCanonical
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWOverflow
+public import CriticalQueryActualLateNativeCyclicPGWCanonical
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEdgeCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

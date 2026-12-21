@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReciprocalBudgetSmall
-import TrueFourCycleIndependentOffNativeRetainedNumeric
+module
+
+public import TrueFourCycleIndependentOffShortActualReciprocalBudgetSmall
+public import TrueFourCycleIndependentOffNativeRetainedNumeric
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.TerminalDegreeAdaptive

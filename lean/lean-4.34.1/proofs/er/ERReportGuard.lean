@@ -1,5 +1,8 @@
-import ERReportOutward
-import Response.ERLower.SingleStage
+module
+
+public import ERReportOutward
+public import Response.ERLower.SingleStage
+@[expose] public section
 
 /-! Remove the original stock guard from a bounded prefix test with an
 explicit cost. Outside the safe set the physical continuation is given

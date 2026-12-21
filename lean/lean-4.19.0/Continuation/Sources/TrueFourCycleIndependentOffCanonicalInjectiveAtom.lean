@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffInjectiveNativeAtomBridge
-import TrueFourCycleIndependentOffActualRosterEndpoint
+module
+
+public import TrueFourCycleIndependentOffInjectiveNativeAtomBridge
+public import TrueFourCycleIndependentOffActualRosterEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity

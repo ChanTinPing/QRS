@@ -1,5 +1,8 @@
-import Response.ER.AddLetter
-import Response.ER.Absence
+module
+
+public import Response.ER.AddLetter
+public import Response.ER.Absence
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

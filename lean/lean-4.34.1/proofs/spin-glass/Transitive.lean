@@ -1,7 +1,10 @@
-import TransitivePairs
-import TransitiveGeometry
-import HEAOrder
-import Order
+module
+
+public import TransitivePairs
+public import TransitiveGeometry
+public import HEAOrder
+public import Order
+@[expose] public section
 
 /-!
 # All distances on the cycle and all pairs of hierarchical leaves

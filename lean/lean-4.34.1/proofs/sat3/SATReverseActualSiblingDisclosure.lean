@@ -1,4 +1,7 @@
-import SATReverseActualVariableSeries
+module
+
+public import SATReverseActualVariableSeries
+@[expose] public section
 
 /-! Insert an independent *bare* sibling, treating the product as
 one bit source before any conditioning on its outgoing bit. This

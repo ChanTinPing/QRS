@@ -1,5 +1,8 @@
-import FVDLRSpec
-import FVDLRBalance
+module
+
+public import FVDLRSpec
+public import FVDLRBalance
+@[expose] public section
 
 /-!
 # Comparing single-step flows

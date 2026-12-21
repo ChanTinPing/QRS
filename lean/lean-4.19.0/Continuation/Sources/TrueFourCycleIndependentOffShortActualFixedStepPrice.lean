@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualReleasePriceFactor
+module
+
+public import TrueFourCycleIndependentOffShortActualReleasePriceFactor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive

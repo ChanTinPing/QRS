@@ -1,6 +1,9 @@
-import CriticalQueryActualLateMaskPhysicalLaw
-import CriticalQueryActualLateLayerAlignment
-import CriticalQueryActualOldHostLossWitness
+module
+
+public import CriticalQueryActualLateMaskPhysicalLaw
+public import CriticalQueryActualLateLayerAlignment
+public import CriticalQueryActualOldHostLossWitness
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

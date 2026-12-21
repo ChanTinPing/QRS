@@ -1,4 +1,7 @@
-import Response.SAT.GPivot
+module
+
+public import Response.SAT.GPivot
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsSmallBoundary
-import TerminalDegreeFixedEarlyFoci
+module
+
+public import CriticalQueryTrueResidualSimplePathsSmallBoundary
+public import TerminalDegreeFixedEarlyFoci
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation
 open scoped Classical List

@@ -1,5 +1,8 @@
-import Response.SATGraph.Sew
-import Response.SATGraph.Bipartite
+module
+
+public import Response.SATGraph.Sew
+public import Response.SATGraph.Bipartite
+@[expose] public section
 
 /-!
 # The unordered law of an ordered pairing experiment

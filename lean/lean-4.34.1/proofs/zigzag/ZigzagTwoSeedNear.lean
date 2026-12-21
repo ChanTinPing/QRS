@@ -1,5 +1,8 @@
-import ZigzagTwoSeedGeometry
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import ZigzagTwoSeedGeometry
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 /-! Finite counting in the near two-seed range. The asymmetric slice
 records the outside count and the count on the less-used exclusive side. -/

@@ -1,4 +1,7 @@
-import ZigzagRepairNextWide
+module
+
+public import ZigzagRepairNextWide
+@[expose] public section
 
 /-! The first range of the overlap estimate, where at most half
 of all vertices lie in the common classes. -/

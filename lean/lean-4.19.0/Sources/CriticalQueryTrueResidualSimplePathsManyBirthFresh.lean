@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsShortQuotient
+module
+
+public import CriticalQueryTrueResidualSimplePathsShortQuotient
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival
 open BookSingleSurvival Catalog Visits BirthLedger OwnerLedger Chronological CanonicalDefect

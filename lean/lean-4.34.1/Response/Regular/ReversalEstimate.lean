@@ -1,5 +1,8 @@
-import Response.Regular.GroupedNet
-import Response.ER.Symmetric
+module
+
+public import Response.Regular.GroupedNet
+public import Response.ER.Symmetric
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile
 open scoped Classical

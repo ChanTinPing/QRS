@@ -1,4 +1,7 @@
-import ZigzagRepairNextReady
+module
+
+public import ZigzagRepairNextReady
+@[expose] public section
 
 /-! Uniform finite preparation from a single peak sequence. -/
 open Finset Real

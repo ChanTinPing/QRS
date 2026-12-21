@@ -1,5 +1,8 @@
-import Response.Regular.Bonferroni
-import Mathlib.Tactic.Linarith
+module
+
+public import Response.Regular.Bonferroni
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Persistence of a strict occupancy sign as the fixed degree increases.
 There is no use of graph-model monotonicity. -/

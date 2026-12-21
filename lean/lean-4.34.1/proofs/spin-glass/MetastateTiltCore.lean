@@ -1,5 +1,8 @@
-import FVGibbsCode
-import Mathlib.MeasureTheory.Measure.Tilted
+module
+
+public import FVGibbsCode
+public import Mathlib.MeasureTheory.Measure.Tilted
+@[expose] public section
 
 /-! # Finite changes of the coupling array act on all spin laws
 

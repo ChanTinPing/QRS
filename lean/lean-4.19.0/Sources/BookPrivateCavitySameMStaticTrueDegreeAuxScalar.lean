@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxGeometry
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxGeometry
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.CriticalQuery.FixedSample JSP960.TerminalInvariants
 open scoped BigOperators

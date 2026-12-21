@@ -1,5 +1,8 @@
-import GaussianPairLaw
-import FiniteField
+module
+
+public import GaussianPairLaw
+public import FiniteField
+@[expose] public section
 
 /-!
 # Finite spin model and field derivatives

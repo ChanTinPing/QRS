@@ -1,6 +1,9 @@
-import BookPrivateCavityPhysicalCompleteState
-import RemovalTerminalLawEarlyTrackingBFLOuterCopies
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavityPhysicalCompleteState
+public import RemovalTerminalLawEarlyTrackingBFLOuterCopies
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

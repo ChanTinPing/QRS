@@ -1,6 +1,9 @@
-import CriticalQueryActualLateOrderedOrdinalPath
-import CriticalQueryActualLateMarkDecodeGeometry
-import CriticalQueryActualLateOrderedRecordedPath
+module
+
+public import CriticalQueryActualLateOrderedOrdinalPath
+public import CriticalQueryActualLateMarkDecodeGeometry
+public import CriticalQueryActualLateOrderedRecordedPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

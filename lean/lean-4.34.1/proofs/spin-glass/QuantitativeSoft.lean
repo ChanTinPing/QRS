@@ -1,4 +1,7 @@
-import QuantitativeTiltCenter
+module
+
+public import QuantitativeTiltCenter
+@[expose] public section
 
 /-! # The pointwise soft maximum, with its exact logarithmic remainder -/
 

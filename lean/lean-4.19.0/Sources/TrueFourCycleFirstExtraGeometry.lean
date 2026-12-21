@@ -1,4 +1,7 @@
-import TrueFourCycleTriangleSeed
+module
+
+public import TrueFourCycleTriangleSeed
+@[expose] public section
 
 /-! Local first-extra geometry for the rooted three-colour comparison.
 The only input about an ordinary branch is its explicit tagged

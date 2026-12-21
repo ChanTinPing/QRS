@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualRouteClockRanks
+module
+
+public import TrueFourCycleNativeActualRouteClockRanks
+@[expose] public section
 
 /-! Convert paid positive Unit-rooted rows to the canonical
 tagged chart. The retained row does not need to remember which

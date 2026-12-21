@@ -1,6 +1,9 @@
-import SATEnergyCavityPorts
-import Mathlib.Probability.Kernel.RadonNikodym
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+module
+
+public import SATEnergyCavityPorts
+public import Mathlib.Probability.Kernel.RadonNikodym
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+@[expose] public section
 
 /-! Measurable cavity lifting. Use the *kernel* Radon–Nikodym derivative
 rather than choosing a version separately for each full bare tree. -/

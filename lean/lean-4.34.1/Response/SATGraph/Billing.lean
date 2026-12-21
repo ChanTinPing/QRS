@@ -1,5 +1,8 @@
-import Response.SATGraph.Collapse
-import Response.SATGraph.Close
+module
+
+public import Response.SATGraph.Collapse
+public import Response.SATGraph.Close
+@[expose] public section
 
 /-!
 # One finite bound for the ordinary conditional graph law

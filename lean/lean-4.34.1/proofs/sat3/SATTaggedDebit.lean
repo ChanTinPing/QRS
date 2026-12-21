@@ -1,6 +1,9 @@
-import SATTaggedMeter
-import SATTaggedTransport
-import SATTaggedNet
+module
+
+public import SATTaggedMeter
+public import SATTaggedTransport
+public import SATTaggedNet
+@[expose] public section
 
 /-! Reuse a single affine lower bound for the first two rows and the
 site term. Every slope may be rounded down, including a negative one,

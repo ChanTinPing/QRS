@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMarkedCoefficient
+module
+
+public import TrueFourCycleIndependentOffNativeMarkedCoefficient
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 

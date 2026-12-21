@@ -1,5 +1,8 @@
-import Response.Regular.ChannelTails
-import Response.Regular.SlotDouble
+module
+
+public import Response.Regular.ChannelTails
+public import Response.Regular.SlotDouble
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

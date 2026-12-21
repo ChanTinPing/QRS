@@ -1,7 +1,10 @@
-import SATReverseFixedReportPair
-import SATReverseForwardWeight
-import SATReverseForwardReader
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+module
+
+public import SATReverseFixedReportPair
+public import SATReverseForwardWeight
+public import SATReverseForwardReader
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+@[expose] public section
 
 /-! The actual one-sided expectation in XXV(7) only needs the
 stationary inverse moment and a vanishing deterministic shape fit.

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialThreeColor
+module
+
+public import TrueFourCycleNativeInitialThreeColor
+@[expose] public section
 
 /-! The two routed active legs on their one literal scoped tape.
 All selected fresh named rows belong simultaneously to their

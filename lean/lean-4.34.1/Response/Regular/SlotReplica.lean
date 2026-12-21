@@ -1,5 +1,8 @@
-import Response.Regular.SlotJoint
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import Response.Regular.SlotJoint
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix Kronecker

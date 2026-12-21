@@ -1,4 +1,7 @@
-import TrueFourCycleRestorationClocks
+module
+
+public import TrueFourCycleRestorationClocks
+@[expose] public section
 
 /-! A shared true chord lifetime gives the square in the two-gate
 intervention.  This is a conditional identity on the actual exposed

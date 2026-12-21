@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: finite physical drift row after changing only the gate shifts.
-import TrueFourCycleRawProxyTriadicLoss
+public import TrueFourCycleRawProxyTriadicLoss
+@[expose] public section
 
 /-! The first comparison uses the same true shift (signed triadic
 bound). This separately pays the difference between true and proxy

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestUniformTripleSupport
+module
+
+public import CriticalQueryTrueResidualForestUniformTripleSupport
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

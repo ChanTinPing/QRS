@@ -1,4 +1,7 @@
-import SATNullGroupedRows
+module
+
+public import SATNullGroupedRows
+@[expose] public section
 
 /-! Kernel replay of the compressed harmonic rows for counts 65 through 1200. -/
 

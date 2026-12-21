@@ -1,6 +1,9 @@
-import ZigzagPlacementScale
-import Response.Zigzag.Share
-import Response.Zigzag.Shift
+module
+
+public import ZigzagPlacementScale
+public import Response.Zigzag.Share
+public import Response.Zigzag.Shift
+@[expose] public section
 
 /-! In the peak window the size-two placement term has order minus one.
 The cap term is controlled using the expected number of independent

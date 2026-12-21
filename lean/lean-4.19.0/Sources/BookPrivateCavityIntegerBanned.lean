@@ -1,5 +1,8 @@
-import BookPrivateCavityIntegerSemigroup
-import BookPrivateCavityBannedSingletonIntegration
+module
+
+public import BookPrivateCavityIntegerSemigroup
+public import BookPrivateCavityBannedSingletonIntegration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics MeasureTheory Set

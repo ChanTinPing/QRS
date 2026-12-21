@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOccurrenceSchedule
-import TrueFourCycleNativeVariableOldCalls
+module
+
+public import TrueFourCycleNativeOccurrenceSchedule
+public import TrueFourCycleNativeVariableOldCalls
+@[expose] public section
 
 /-! Exclude the bounded set of retained *outgoing* gates at
 ambiguous stems, not the potentially long common private prefixes.

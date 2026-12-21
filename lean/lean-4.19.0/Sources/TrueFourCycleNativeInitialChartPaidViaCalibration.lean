@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialUniqueDecodedPivot
+module
+
+public import TrueFourCycleNativeInitialUniqueDecodedPivot
+@[expose] public section
 
 /-! Initial effective chart on a real trimmed cut host, priced
 from the calibrated physical catalogue only. The hypotheses

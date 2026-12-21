@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerSharp
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerSharp
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

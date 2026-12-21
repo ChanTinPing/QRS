@@ -1,4 +1,7 @@
-import BookSingleSurvivalPairScore
+module
+
+public import BookSingleSurvivalPairScore
+@[expose] public section
 
 /-! # An exact linear expectation operator on the real deletion prefixValue -/
 namespace JSP960.BookSingleSurvival.PrefixExpectation

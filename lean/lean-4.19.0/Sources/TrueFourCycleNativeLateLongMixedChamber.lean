@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateChamberOrderReindex
-import TrueFourCycleNativeLateLongFreshScope
+module
+
+public import TrueFourCycleNativeLateChamberOrderReindex
+public import TrueFourCycleNativeLateLongFreshScope
+@[expose] public section
 
 /-! Simultaneous old and fresh payment on an actual chart of
 an arbitrary named cone. The read reservation is allowed to

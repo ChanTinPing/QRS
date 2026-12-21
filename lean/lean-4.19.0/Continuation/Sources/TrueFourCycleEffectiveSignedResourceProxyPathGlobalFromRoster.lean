@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedEnvelope
-import TrueFourCycleEffectiveSignedResourceProxyPathNeutralEnvelope
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedEnvelope
+public import TrueFourCycleEffectiveSignedResourceProxyPathNeutralEnvelope
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

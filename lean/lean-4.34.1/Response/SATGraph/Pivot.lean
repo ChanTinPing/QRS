@@ -1,4 +1,7 @@
-import Response.SATGraph.PaidAddition
+module
+
+public import Response.SATGraph.PaidAddition
+@[expose] public section
 
 /-!
 # Conditioning with an unnamed fresh role

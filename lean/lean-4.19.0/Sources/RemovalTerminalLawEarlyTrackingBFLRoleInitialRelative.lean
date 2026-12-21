@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleInitialLedger
-import BookPrivateCavityBFLForwardSideRoleDrift
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleInitialLedger
+public import BookPrivateCavityBFLForwardSideRoleDrift
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity BookJointSurvival

@@ -1,7 +1,10 @@
-import RemovalTerminalLawEarlyHazard
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import RemovalTerminalLawEarlyHazard
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+@[expose] public section
 
 /-! One-step drift of the genuine ordinary suppressed triangle-removal scan. -/
 namespace JSP960.RemovalTerminalLaw

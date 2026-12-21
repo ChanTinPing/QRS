@@ -1,4 +1,7 @@
-import SATEnergySelectedRootRefinement
+module
+
+public import SATEnergySelectedRootRefinement
+@[expose] public section
 
 /-!
 # Exact projection on a locally finite marked tree with no degree bound

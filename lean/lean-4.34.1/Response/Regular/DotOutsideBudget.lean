@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideExponents
-import Response.Regular.DotOutsideBothEndpoints
+module
+
+public import Response.Regular.DotOutsideExponents
+public import Response.Regular.DotOutsideBothEndpoints
+@[expose] public section
 
 /-! Deterministic budget conversion from the joined finite oracle bound to
 an exponential decay form. -/

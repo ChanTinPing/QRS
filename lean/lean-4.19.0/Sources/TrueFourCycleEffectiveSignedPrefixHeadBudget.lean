@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixHeadCap
-import TrueFourCycleEffectiveDysonJointClock
+module
+
+public import TrueFourCycleEffectiveSignedPrefixHeadCap
+public import TrueFourCycleEffectiveDysonJointClock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set Finset

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalDecoder
-import CriticalQueryTrueResidualForestNativeCorePlantedFinish
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalDecoder
+public import CriticalQueryTrueResidualForestNativeCorePlantedFinish
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

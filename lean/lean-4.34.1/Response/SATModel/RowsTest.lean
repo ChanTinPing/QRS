@@ -1,4 +1,7 @@
-import Response.SATModel.RankTwo
+module
+
+public import Response.SATModel.RankTwo
+@[expose] public section
 
 /-!
 # A scale-invariant finite positive-form certificate

@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+@[expose] public section
 
 /-! Transfer a uniform finite-record averaged error through a
 deterministic time integral and a bounded, record-dependent multiplier.

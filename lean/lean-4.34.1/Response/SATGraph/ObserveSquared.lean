@@ -1,4 +1,7 @@
-import Response.SATGraph.Corridor
+module
+
+public import Response.SATGraph.Corridor
+@[expose] public section
 
 /-!
 # The same observation used for the entropy inequality is calibrated

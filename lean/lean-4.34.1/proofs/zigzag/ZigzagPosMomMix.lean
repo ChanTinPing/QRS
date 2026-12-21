@@ -1,4 +1,7 @@
-import ZigzagPosMomChoose
+module
+
+public import ZigzagPosMomChoose
+@[expose] public section
 
 /-! Integrating the retained marks after taking the cut. -/
 open Finset Real Filter

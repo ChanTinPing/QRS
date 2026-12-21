@@ -1,9 +1,12 @@
+module
+
 -- Source-only: relative trimmed→common comparison ONLY for short actual open words.
 -- The large-length discard uses the separate coarse factorial rows;
 -- no sparse relative solver or all-length port convergence is imported.
-import TrueFourCycleAdjacentOpenCanonicalPortField
-import TrueFourCycleAdjacentOpenNativeLifetime
-import TrueFourCycleAdjacentOpenWordLifeChart
+public import TrueFourCycleAdjacentOpenCanonicalPortField
+public import TrueFourCycleAdjacentOpenNativeLifetime
+public import TrueFourCycleAdjacentOpenWordLifeChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set MeasureTheory Finset JSP960.TerminalInvariants JSP960.RemovalProcess

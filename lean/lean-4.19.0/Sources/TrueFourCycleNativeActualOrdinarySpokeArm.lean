@@ -1,5 +1,8 @@
-import TrueFourCycleNativeUniqueDeclaredRim
-import TrueFourCycleActualAnchorOffers
+module
+
+public import TrueFourCycleNativeUniqueDeclaredRim
+public import TrueFourCycleActualAnchorOffers
+@[expose] public section
 
 /-! Existence, not only uniqueness, of an anchored arm in the
 actual ordinary registry. Follow the true older parent of the far

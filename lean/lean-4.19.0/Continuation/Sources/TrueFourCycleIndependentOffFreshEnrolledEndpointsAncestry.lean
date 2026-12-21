@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshShortWheelPrice
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeSector
+module
+
+public import TrueFourCycleIndependentOffFreshShortWheelPrice
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeSector
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

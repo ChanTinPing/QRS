@@ -1,4 +1,7 @@
-import ZigzagRepairNextLoss
+module
+
+public import ZigzagRepairNextLoss
+@[expose] public section
 
 /-! Compare observations on an arbitrary graph law to the law with
 the first template forced proper and all other edges fair. This

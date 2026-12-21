@@ -1,4 +1,7 @@
-import TrueFourCycleNativeFixedPrivateChartRows
+module
+
+public import TrueFourCycleNativeFixedPrivateChartRows
+@[expose] public section
 
 /-! The two active named legs and the one chosen private suffix
 supply one three-color ranked schedule. A shared physical pivot

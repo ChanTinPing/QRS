@@ -1,4 +1,7 @@
-import ERReverseChoice
+module
+
+public import ERReverseChoice
+@[expose] public section
 
 /-! Uniform reverse-information suppression for calibrated fixed
 reports, with one explicit bound for all cutoffs and depths. -/

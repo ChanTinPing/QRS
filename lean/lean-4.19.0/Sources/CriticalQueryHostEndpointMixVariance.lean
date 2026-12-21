@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSpectralVariance
-import CriticalQueryTrueResidualForestTiltedEndpoint
+module
+
+public import CriticalQueryTrueResidualForestSpectralVariance
+public import CriticalQueryTrueResidualForestTiltedEndpoint
+@[expose] public section
 
 /- Mathematical draft; requires strict Lean replay. -/
 namespace JSP960.CriticalQuery.FixedSample

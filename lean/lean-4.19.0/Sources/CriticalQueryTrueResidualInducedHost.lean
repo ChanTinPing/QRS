@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualRootSizeMoment
+module
+
+public import CriticalQueryTrueResidualRootSizeMoment
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

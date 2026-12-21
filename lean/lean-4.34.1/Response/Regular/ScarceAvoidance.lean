@@ -1,5 +1,8 @@
-import Response.Regular.DefectiveAvoidance
-import Response.Regular.ScarceBound
+module
+
+public import Response.Regular.DefectiveAvoidance
+public import Response.Regular.ScarceBound
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import SATReverseEdgeSocket
+module
+
+public import SATReverseEdgeSocket
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

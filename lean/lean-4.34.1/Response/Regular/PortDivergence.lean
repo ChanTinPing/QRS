@@ -1,4 +1,7 @@
-import Response.Regular.EdgeEntropy
+module
+
+public import Response.Regular.EdgeEntropy
+@[expose] public section
 
 open Real
 noncomputable section

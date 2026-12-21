@@ -1,5 +1,8 @@
-import SATEnergyIntegerWordSockets
-import SATEnergyInventoryIsolateSlack
+module
+
+public import SATEnergyIntegerWordSockets
+public import SATEnergyInventoryIsolateSlack
+@[expose] public section
 
 /-! Fitting the variable population deletes only certified degree-zero rows.
 This supplies the missing deterministic proof that the rounded occurrence

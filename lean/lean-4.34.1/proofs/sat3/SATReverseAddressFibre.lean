@@ -1,5 +1,8 @@
-import SATReverseMaskBlind
-import SATReverseMenuSchedule
+module
+
+public import SATReverseMaskBlind
+public import SATReverseMenuSchedule
+@[expose] public section
 
 /-! A physical ancestral censor can be described without finding the
 node it deletes. Compare the labels at all *other* addresses. This

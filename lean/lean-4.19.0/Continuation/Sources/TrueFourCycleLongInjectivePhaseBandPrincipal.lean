@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectivePhaseBand
+module
+
+public import TrueFourCycleLongInjectivePhaseBand
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

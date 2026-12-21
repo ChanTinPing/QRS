@@ -1,6 +1,9 @@
-import SATTaggedPath
-import SATTaggedOrigin
-import SATTaggedDust
+module
+
+public import SATTaggedPath
+public import SATTaggedOrigin
+public import SATTaggedDust
+@[expose] public section
 
 /-! The finite certificate only verifies a single fixed template.
 No posterior, interval or optimizer is an input to the verifier. -/

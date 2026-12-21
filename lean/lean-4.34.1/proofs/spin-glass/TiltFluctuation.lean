@@ -1,5 +1,8 @@
-import GaussianFluctuation
-import SignedThermal
+module
+
+public import GaussianFluctuation
+public import SignedThermal
+@[expose] public section
 
 /-!
 # Mean absolute fluctuation of a diagonal tilted pressure

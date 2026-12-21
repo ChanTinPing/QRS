@@ -1,4 +1,7 @@
-import ERResidualOld
+module
+
+public import ERResidualOld
+@[expose] public section
 
 /-! The full old row law after the physical cut. All public tags and
 graphs share a single modulus, including residual degree zero. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathShortSpokeTrimWord
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathShortSpokeTrimWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

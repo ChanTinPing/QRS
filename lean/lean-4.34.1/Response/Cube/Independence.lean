@@ -1,4 +1,7 @@
-import Response.Cube.Registry
+module
+
+public import Response.Cube.Registry
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCyclicProduction
-import CriticalQueryTrueResidualForestActualCyclicNativeFinish
+module
+
+public import CriticalQueryActualLateNativeReferenceCyclicProduction
+public import CriticalQueryTrueResidualForestActualCyclicNativeFinish
+@[expose] public section
 
 /-! Conditional on the same production host-energy gate, late labelled
 adjacency TV is controlled solely by the cyclic marginal, plus a

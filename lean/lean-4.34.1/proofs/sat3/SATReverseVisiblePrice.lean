@@ -1,4 +1,7 @@
-import SATReverseVisibleTest
+module
+
+public import SATReverseVisibleTest
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory BoundedContinuousFunction

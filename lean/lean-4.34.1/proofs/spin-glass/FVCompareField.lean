@@ -1,6 +1,9 @@
-import FVCompareProduct
-import GaussianFloor
-import FinitePositivity
+module
+
+public import FVCompareProduct
+public import GaussianFloor
+public import FinitePositivity
+@[expose] public section
 
 /-!
 # Applying the comparison to a finite spin image

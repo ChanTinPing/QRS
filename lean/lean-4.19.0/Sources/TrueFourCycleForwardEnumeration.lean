@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPivotTransport
-import TrueFourCycleForwardActualSupport
+module
+
+public import TrueFourCycleForwardPivotTransport
+public import TrueFourCycleForwardActualSupport
+@[expose] public section
 
 /-! There are at most nine codegree rows per position in the sorted
 two-ancestry word. The two current path ends are sufficient, including

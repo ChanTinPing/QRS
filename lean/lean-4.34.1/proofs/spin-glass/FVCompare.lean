@@ -1,5 +1,8 @@
-import FVCompareSpec
-import FVCompareField
+module
+
+public import FVCompareSpec
+public import FVCompareField
+@[expose] public section
 
 /-!
 # Finite-variance crossing bound

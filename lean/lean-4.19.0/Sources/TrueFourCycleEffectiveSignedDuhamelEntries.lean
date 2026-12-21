@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedFixedDuhamel
-import TrueFourCycleEffectiveSignedVolterraRow
+module
+
+public import TrueFourCycleEffectiveSignedFixedDuhamel
+public import TrueFourCycleEffectiveSignedVolterraRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory NormedSpace intervalIntegral

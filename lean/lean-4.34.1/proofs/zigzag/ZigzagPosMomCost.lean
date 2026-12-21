@@ -1,5 +1,8 @@
-import ZigzagPosMomEnvelope
-import ZigzagRepairNextTrial
+module
+
+public import ZigzagPosMomEnvelope
+public import ZigzagRepairNextTrial
+@[expose] public section
 
 /-! Uniform tail estimates for sparse observations at every positive power. -/
 open Finset Real Filter

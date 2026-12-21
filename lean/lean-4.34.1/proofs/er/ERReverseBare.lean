@@ -1,5 +1,8 @@
-import ERReverseReveal
-import ERHistoryTransfer
+module
+
+public import ERReverseReveal
+public import ERHistoryTransfer
+@[expose] public section
 
 /-! Forgetting one level of every child history gives the stored
 outgoing history. Induction therefore reads every level from a

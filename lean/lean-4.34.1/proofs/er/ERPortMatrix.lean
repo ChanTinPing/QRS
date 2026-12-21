@@ -1,4 +1,7 @@
-import ERPortCost
+module
+
+public import ERPortCost
+@[expose] public section
 
 /-! Compare the empirical transfer matrix to any finite sequence of
 test vectors. Each discrepancy is a sum of single-star quantities.

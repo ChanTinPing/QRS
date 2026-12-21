@@ -1,5 +1,8 @@
-import Response.SATModel.Ticks
-import Mathlib.Data.Nat.Sqrt
+module
+
+public import Response.SATModel.Ticks
+public import Mathlib.Data.Nat.Sqrt
+@[expose] public section
 
 namespace Response.SATModel.Field.Mesh
 

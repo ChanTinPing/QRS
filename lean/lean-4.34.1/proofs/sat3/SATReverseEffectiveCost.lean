@@ -1,4 +1,7 @@
-import SATReverseEffectiveContinuation
+module
+
+public import SATReverseEffectiveContinuation
+@[expose] public section
 
 /-! One-step untilted replacement costs o(1) under the actual socket
 law. The real degree law is retained; truncation is not used here. -/

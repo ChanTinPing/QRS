@@ -1,5 +1,8 @@
-import BookSingleSurvivalMarkedReplay
-import BookSingleSurvivalPreparedCalibration
+module
+
+public import BookSingleSurvivalMarkedReplay
+public import BookSingleSurvivalPreparedCalibration
+@[expose] public section
 
 /-!
 # Genuine clock repeats reduce to a short defect or an actual long path

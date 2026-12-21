@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirPins
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import BookPrivateCavitySameMReservoirPins
+public import Mathlib.Analysis.Complex.Basic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

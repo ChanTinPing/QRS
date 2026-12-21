@@ -1,5 +1,8 @@
-import CriticalQueryOrderedLiftKernel
-import CriticalQueryLiftedCountDisintegration
+module
+
+public import CriticalQueryOrderedLiftKernel
+public import CriticalQueryLiftedCountDisintegration
+@[expose] public section
 
 /-! The correctly ordered reference lift disintegrates over the
 entire prescribed count list. In the fixed-count conditional law

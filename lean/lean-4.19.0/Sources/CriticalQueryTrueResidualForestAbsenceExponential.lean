@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestRelativeJanson
+module
+
+public import CriticalQueryTrueResidualForestRelativeJanson
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference
 open scoped Classical

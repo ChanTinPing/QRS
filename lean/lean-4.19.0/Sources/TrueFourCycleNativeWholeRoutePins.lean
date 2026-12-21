@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualPrivatePortfolio
+module
+
+public import TrueFourCycleNativeActualPrivatePortfolio
+@[expose] public section
 
 /-! Disjoint literal pins for the entire REQUIRED preplanted link
 and its one effective private suffix. Even an unpaid named

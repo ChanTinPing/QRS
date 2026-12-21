@@ -1,6 +1,9 @@
-import TrueFourCycleFreshShortNativeMovingGradient
-import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
-import TerminalDegreeNativePredictorRootCalibration
+module
+
+public import TrueFourCycleFreshShortNativeMovingGradient
+public import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
+public import TerminalDegreeNativePredictorRootCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set NormedSpace JSP960.TerminalDegreeAdaptive

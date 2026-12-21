@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowClauseBridge
+module
+
+public import SATEnergyFixedWindowClauseBridge
+@[expose] public section
 
 /-! For a stream-measurable price, either rooted occurrence law gives
 the same signed payment; in particular the normalization is 3α/2. -/

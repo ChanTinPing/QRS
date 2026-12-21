@@ -1,7 +1,10 @@
+module
+
 -- Source-only: literal open support is the unrestricted signed endpoint sum
 -- minus a positive repeat/chord bill. Missing real links cost exactly zero.
-import TrueFourCycleAdjacentOpenAnchoredWordChart
-import TrueFourCycleAdjacentOpenMissingLinkZero
+public import TrueFourCycleAdjacentOpenAnchoredWordChart
+public import TrueFourCycleAdjacentOpenMissingLinkZero
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

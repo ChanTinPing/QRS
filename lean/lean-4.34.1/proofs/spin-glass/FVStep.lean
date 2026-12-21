@@ -1,6 +1,9 @@
-import FVNear
-import FVLoss
-import FVScaleError
+module
+
+public import FVNear
+public import FVLoss
+public import FVScaleError
+@[expose] public section
 
 /-!
 # One step of the finite-variance induction

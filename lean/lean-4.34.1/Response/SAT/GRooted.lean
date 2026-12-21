@@ -1,4 +1,7 @@
-import Response.SAT.GAverage
+module
+
+public import Response.SAT.GAverage
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

@@ -1,10 +1,13 @@
-import FVTail
-import FVGibbsCylinder
-import FVGibbsLimit
-import FVGibbsFinite
-import FVGibbsFlow
-import FVDLR
-import FiniteVariance
+module
+
+public import FVTail
+public import FVGibbsCylinder
+public import FVGibbsLimit
+public import FVGibbsFinite
+public import FVGibbsFlow
+public import FVDLR
+public import FiniteVariance
+@[expose] public section
 
 /-!
 # Gibbs limits along a deterministic exhaustion

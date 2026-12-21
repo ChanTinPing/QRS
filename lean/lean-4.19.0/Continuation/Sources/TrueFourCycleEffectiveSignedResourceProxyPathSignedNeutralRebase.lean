@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyNeutralForcing
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNeutralForcing
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateObservedPositions
+module
+
+public import TrueFourCycleNativeLateObservedPositions
+@[expose] public section
 
 /-! The exact earlier slot of an old read can be extracted by its
 position within its own physical stage. It is not identified from

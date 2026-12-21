@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectiveCorePortDecompose
-import BookJointSurvivalCommonFuel
+module
+
+public import TrueFourCycleNativeEffectiveCorePortDecompose
+public import BookJointSurvivalCommonFuel
+@[expose] public section
 
 /-! A routed bank has a single per-port death clock on its actual full
 logical address tape. Use sentinel 2 so it is distinguished from all

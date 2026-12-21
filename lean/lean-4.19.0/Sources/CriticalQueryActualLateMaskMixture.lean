@@ -1,5 +1,8 @@
-import CriticalQueryActualLateExactMaskTapeTV
-import CriticalQueryOrderedCountDisintegration
+module
+
+public import CriticalQueryActualLateExactMaskTapeTV
+public import CriticalQueryOrderedCountDisintegration
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

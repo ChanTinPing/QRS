@@ -1,6 +1,9 @@
-import SATEnergyBitForecast
-import SATEnergyLocalComparison
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import SATEnergyBitForecast
+public import SATEnergyLocalComparison
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 /-! Product coding of the two labels and an ε-protected predictor of
 the four bits. Independence of the labels need not be assumed. -/

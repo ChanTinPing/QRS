@@ -1,6 +1,9 @@
-import ERMixLowScatter
-import ERMixLowSquare
-import ERMixLowExp
+module
+
+public import ERMixLowScatter
+public import ERMixLowSquare
+public import ERMixLowExp
+@[expose] public section
 
 /-! First and second order expansions of the Poisson likelihood
 moment for the whole low block. -/

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestRatio
-import Mathlib.Data.Complex.Exponential
+module
+
+public import CriticalQueryTrueResidualForestRatio
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

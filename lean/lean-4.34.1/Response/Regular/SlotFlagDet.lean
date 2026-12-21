@@ -1,5 +1,8 @@
-import Response.Regular.SlotFlag
-import Response.Regular.Trace
+module
+
+public import Response.Regular.SlotFlag
+public import Response.Regular.Trace
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

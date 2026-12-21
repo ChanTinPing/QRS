@@ -1,4 +1,7 @@
-import BookSingleSurvivalCanonicalDefect
+module
+
+public import BookSingleSurvivalCanonicalDefect
+@[expose] public section
 
 /-!
 # The charged defect carries actual decreasing ancestry chains

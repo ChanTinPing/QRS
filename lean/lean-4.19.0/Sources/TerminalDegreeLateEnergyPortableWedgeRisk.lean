@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyWedgeRisk
-import TerminalDegreeLateEnergyPortableRisk
+module
+
+public import TerminalDegreeLateEnergyWedgeRisk
+public import TerminalDegreeLateEnergyPortableRisk
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

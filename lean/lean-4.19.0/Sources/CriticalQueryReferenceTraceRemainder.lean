@@ -1,5 +1,8 @@
-import CriticalQueryReferenceReadTrace
-import CriticalQueryReferenceERLaw
+module
+
+public import CriticalQueryReferenceReadTrace
+public import CriticalQueryReferenceERLaw
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

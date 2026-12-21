@@ -1,5 +1,8 @@
-import ERGraphCode
-import ERBandDepth
+module
+
+public import ERGraphCode
+public import ERBandDepth
+@[expose] public section
 
 /-! A polynomial count of the actual bit positions, uniform in the
 row and in the transcript depth. -/

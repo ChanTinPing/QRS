@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualMatchedChart
-import TrueFourCycleNativeLateFixedOldOrderedBank
+module
+
+public import TrueFourCycleNativeLateActualMatchedChart
+public import TrueFourCycleNativeLateFixedOldOrderedBank
+@[expose] public section
 
 /-! Both the original geometry price and the trimmed old assay
 ban use the very same fixed decoded scaffold. An equal row set

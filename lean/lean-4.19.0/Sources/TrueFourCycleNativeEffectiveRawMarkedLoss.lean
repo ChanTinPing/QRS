@@ -1,4 +1,7 @@
-import TrueFourCycleNativeEffectiveRawReachableMarks
+module
+
+public import TrueFourCycleNativeEffectiveRawReachableMarks
+@[expose] public section
 
 /-! Integrate the complement of the common raw guard, keeping the
 finite reachable-pivot factor. Null ties and out-of-window values

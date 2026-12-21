@@ -1,4 +1,7 @@
-import SATTaggedBudget
+module
+
+public import SATTaggedBudget
+@[expose] public section
 
 /-! Only the first intensity is used to interpolate the selected second
 moment. The two lower approximants (the exponential chord after negation

@@ -1,5 +1,8 @@
-import ExteriorSeries
-import WeakUniqueness
+module
+
+public import ExteriorSeries
+public import WeakUniqueness
+@[expose] public section
 
 /-!
 # Exterior fields of the finite-variance chain

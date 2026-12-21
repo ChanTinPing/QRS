@@ -1,5 +1,8 @@
-import Response.Regular.ForestPairs
-import Response.ER.ExtensionPairs
+module
+
+public import Response.Regular.ForestPairs
+public import Response.ER.ExtensionPairs
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning Response.ER.Profile
 open scoped Classical

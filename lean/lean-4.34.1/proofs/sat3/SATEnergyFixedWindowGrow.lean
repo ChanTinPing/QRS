@@ -1,5 +1,8 @@
-import SATReverseVariablePanelReindex
-import SATEnergyFixedWindowRein
+module
+
+public import SATReverseVariablePanelReindex
+public import SATEnergyFixedWindowRein
+@[expose] public section
 
 /-! Keep the complete bare offspring and the physical warning pulses
 when restoring the true variable. Positive owner here means the entrance

@@ -1,4 +1,7 @@
-import SATEnergyNominalActualEvent
+module
+
+public import SATEnergyNominalActualEvent
+@[expose] public section
 
 /-! A nominal report without an abort is a clean actual window. The failure probe
 can therefore simply return one on an abort, without inspecting hidden geometry. -/

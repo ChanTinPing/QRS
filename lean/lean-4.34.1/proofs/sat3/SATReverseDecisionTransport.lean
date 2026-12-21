@@ -1,5 +1,8 @@
-import SATReverseReportValue
-import Mathlib.MeasureTheory.Integral.Layercake
+module
+
+public import SATReverseReportValue
+public import Mathlib.MeasureTheory.Integral.Layercake
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

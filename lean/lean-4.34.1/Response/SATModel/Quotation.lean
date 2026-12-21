@@ -1,6 +1,9 @@
-import Response.SATModel.FeeTruth
-import Response.SATModel.Accumulation
-import Response.SATModel.Billed
+module
+
+public import Response.SATModel.FeeTruth
+public import Response.SATModel.Accumulation
+public import Response.SATModel.Billed
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFreshNamedPhysicalTags
-import TrueFourCycleNativeFreshRowEnvelope
+module
+
+public import TrueFourCycleNativeLateFreshNamedPhysicalTags
+public import TrueFourCycleNativeFreshRowEnvelope
+@[expose] public section
 
 /-! A paid fresh cone's two resource rows have a canonical
 ordering (spoke, rim) once its actual leg is recorded. Choosing

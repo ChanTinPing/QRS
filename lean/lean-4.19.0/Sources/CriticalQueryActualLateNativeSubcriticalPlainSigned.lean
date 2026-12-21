@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeDropVeto
-import CriticalQueryActualLateNativeSubcriticalNominalSigned
+module
+
+public import CriticalQueryActualLateNativeDropVeto
+public import CriticalQueryActualLateNativeSubcriticalNominalSigned
+@[expose] public section
 
 /-! The veto does not survive below a vanishing fraction of the
 critical width. Singly calibrated q_G and fixed q_0 are kept separate. -/

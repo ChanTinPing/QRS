@@ -1,5 +1,8 @@
-import Response.Regular.HeadTable
-import Response.Regular.Excess
+module
+
+public import Response.Regular.HeadTable
+public import Response.Regular.Excess
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

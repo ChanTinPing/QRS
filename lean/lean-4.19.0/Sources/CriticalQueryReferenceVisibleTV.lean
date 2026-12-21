@@ -1,4 +1,7 @@
-import CriticalQueryReferenceVisiblePathLaw
+module
+
+public import CriticalQueryReferenceVisiblePathLaw
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

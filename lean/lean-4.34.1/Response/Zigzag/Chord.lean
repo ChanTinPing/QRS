@@ -1,6 +1,9 @@
-import Response.Zigzag.Strong
-import Response.Zigzag.Fall
-import Mathlib.Data.Nat.Choose.Vandermonde
+module
+
+public import Response.Zigzag.Strong
+public import Response.Zigzag.Fall
+public import Mathlib.Data.Nat.Choose.Vandermonde
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

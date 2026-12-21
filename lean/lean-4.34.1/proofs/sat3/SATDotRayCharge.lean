@@ -1,6 +1,9 @@
-import SATDotRaySup
-import SATDotRayGram
-import SATDotRayThin
+module
+
+public import SATDotRaySup
+public import SATDotRayGram
+public import SATDotRayThin
+@[expose] public section
 
 open Finset MeasureTheory Filter
 open scoped Topology

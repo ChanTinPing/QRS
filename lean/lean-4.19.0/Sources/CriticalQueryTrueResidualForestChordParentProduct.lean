@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordForestSplit
+module
+
+public import CriticalQueryTrueResidualForestChordForestSplit
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

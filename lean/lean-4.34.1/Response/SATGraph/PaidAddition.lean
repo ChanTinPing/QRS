@@ -1,4 +1,7 @@
-import Response.SATGraph.Insertion
+module
+
+public import Response.SATGraph.Insertion
+@[expose] public section
 
 /-!
 # The addition experiment, disintegrated at the common old graph

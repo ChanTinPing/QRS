@@ -1,4 +1,7 @@
-import Response.SAT.Optimize
+module
+
+public import Response.SAT.Optimize
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateActualTetraBudget
-import TrueFourCycleNativeLateLongChartPrice
-import TrueFourCycleNativeOpenCoreIncidences
+module
+
+public import TrueFourCycleNativeLateActualTetraBudget
+public import TrueFourCycleNativeLateLongChartPrice
+public import TrueFourCycleNativeOpenCoreIncidences
+@[expose] public section
 
 /-! True enlarged stopped diagram for a long path: the entire
 old programme remains priceable with 44 deletions per incident

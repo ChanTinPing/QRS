@@ -1,7 +1,10 @@
-import SATEnergyPhysicalPortMoveLast
-import SATEnergyActualVariableWords
-import SATEnergyActualSlotLayerAE
-import SATEnergyPoissonCampbellNonnegative
+module
+
+public import SATEnergyPhysicalPortMoveLast
+public import SATEnergyActualVariableWords
+public import SATEnergyActualSlotLayerAE
+public import SATEnergyPoissonCampbellNonnegative
+@[expose] public section
 
 /-! Average the true positive variable sockets by Campbell **after** the
 named-occurrence reindexing identity, so the old selected configuration

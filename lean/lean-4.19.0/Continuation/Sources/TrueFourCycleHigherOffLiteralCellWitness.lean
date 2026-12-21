@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffReplicaJobs
-import TrueFourCycleHigherOffNativeCellRoster
+module
+
+public import TrueFourCycleHigherOffReplicaJobs
+public import TrueFourCycleHigherOffNativeCellRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

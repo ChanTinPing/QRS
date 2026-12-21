@@ -1,5 +1,8 @@
-import ZigzagRepairNextProfiles
-import ZigzagPositiveBatch
+module
+
+public import ZigzagRepairNextProfiles
+public import ZigzagPositiveBatch
+@[expose] public section
 
 /-! Matching distance after deleting all common labels. Work with a
 single set of blocks covering both adjacent label sizes. -/

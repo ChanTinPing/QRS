@@ -1,4 +1,7 @@
-import ERReverseFree
+module
+
+public import ERReverseFree
+@[expose] public section
 
 /-! The other children are independent of the selected child.
 Integrating the two missed colours against their cavity law costs

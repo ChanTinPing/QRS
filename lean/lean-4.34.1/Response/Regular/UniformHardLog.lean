@@ -1,5 +1,8 @@
-import Response.Regular.EndpointInputs
-import Response.Regular.UniformHardRows
+module
+
+public import Response.Regular.EndpointInputs
+public import Response.Regular.UniformHardRows
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

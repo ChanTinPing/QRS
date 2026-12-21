@@ -1,4 +1,7 @@
-import ERReverseColour
+module
+
+public import ERReverseColour
+@[expose] public section
 
 /-! Forget the outgoing letter and drop the survival indicator.
 Only the cavity denominator needs to be retained. -/

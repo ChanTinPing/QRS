@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionHistory
-import CriticalQueryReferenceActionDecode
+module
+
+public import CriticalQueryReferenceActionHistory
+public import CriticalQueryReferenceActionDecode
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

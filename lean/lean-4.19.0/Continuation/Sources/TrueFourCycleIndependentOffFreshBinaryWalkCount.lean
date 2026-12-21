@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshMatrixPathCode
+module
+
+public import TrueFourCycleIndependentOffFreshMatrixPathCode
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

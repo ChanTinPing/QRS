@@ -1,5 +1,8 @@
-import TrueFourCycleActualSixCapped
-import TrueFourCycleGuardedCappedMixedSeries
+module
+
+public import TrueFourCycleActualSixCapped
+public import TrueFourCycleGuardedCappedMixedSeries
+@[expose] public section
 
 /-! The actual six-sweep high-excess diagnostic on one named pivot,
 as a function of the true accepted prefix and its original two

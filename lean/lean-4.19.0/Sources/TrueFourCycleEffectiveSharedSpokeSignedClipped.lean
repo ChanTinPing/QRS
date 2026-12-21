@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSharedSpokeSignedLength
-import TrueFourCycleEffectivePhysicalDyson
-import TrueFourCycleEffectivePhysicalClockClip
+module
+
+public import TrueFourCycleEffectiveSharedSpokeSignedLength
+public import TrueFourCycleEffectivePhysicalDyson
+public import TrueFourCycleEffectivePhysicalClockClip
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

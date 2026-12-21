@@ -1,9 +1,12 @@
-import CriticalQueryActualLateNativeCyclicPGWCompose
-import CriticalQueryActualLateNativeGrowingCyclicPGWActualProfile0795
-import CriticalQueryActualLateNativeGrowingCyclicPGWProduction0795
-import CriticalQueryActualLateNativeGrowingCyclicTruePlantedSharedHorizon0795
-import CriticalQueryActualLateNativeCyclicPGWSeedExpectation
-import CriticalQuerySeededReferenceNumeric0795
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCompose
+public import CriticalQueryActualLateNativeGrowingCyclicPGWActualProfile0795
+public import CriticalQueryActualLateNativeGrowingCyclicPGWProduction0795
+public import CriticalQueryActualLateNativeGrowingCyclicTruePlantedSharedHorizon0795
+public import CriticalQueryActualLateNativeCyclicPGWSeedExpectation
+public import CriticalQuerySeededReferenceNumeric0795
+@[expose] public section
 
 /-! The two actual `.795` residual cyclic marginals, on the literal
 first-late-empty tape and at the same observed terminal activity. -/

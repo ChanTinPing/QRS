@@ -1,5 +1,8 @@
-import Response.SATSign.OrbitTangentSound
-import Response.SATSign.FiniteResponse
+module
+
+public import Response.SATSign.OrbitTangentSound
+public import Response.SATSign.FiniteResponse
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

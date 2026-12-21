@@ -1,5 +1,8 @@
-import Response.Regular.PivotSoft
-import Response.Regular.Displacement
+module
+
+public import Response.Regular.PivotSoft
+public import Response.Regular.Displacement
+@[expose] public section
 
 open Finset
 open scoped Classical

@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualClockCellRate
-import TrueFourCycleLongInjectiveActualClockCountFold
-import TrueFourCycleLongInjectiveActualShapePrice
+module
+
+public import TrueFourCycleLongInjectiveActualClockCellRate
+public import TrueFourCycleLongInjectiveActualClockCountFold
+public import TrueFourCycleLongInjectiveActualShapePrice
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

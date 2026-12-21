@@ -1,6 +1,9 @@
-import SATEnergyFiniteClauseInventory
-import SATEnergyFactoryRootRepair
-import SATEnergyFactoryRepeatBill
+module
+
+public import SATEnergyFiniteClauseInventory
+public import SATEnergyFactoryRootRepair
+public import SATEnergyFactoryRepeatBill
+@[expose] public section
 
 /-!
 # The finite factory's clock window has bounded physical inventory

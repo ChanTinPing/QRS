@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalRankTransfer
+module
+
+public import TrueFourCycleNativeTerminalRankTransfer
+@[expose] public section
 
 /-! Translate the true kept-prefix variance into an explicit
 probability bound on one original terminal ranking. This is exactly

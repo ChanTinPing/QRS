@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceGeometry
-import CriticalQuerySupercriticalWarningLocal
+module
+
+public import CriticalQuerySeededReferenceGeometry
+public import CriticalQuerySupercriticalWarningLocal
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

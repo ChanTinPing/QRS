@@ -1,4 +1,7 @@
-import SATDotSchur2SparseScalar
+module
+
+public import SATDotSchur2SparseScalar
+@[expose] public section
 
 namespace Response.SATSign.DotSparse2
 

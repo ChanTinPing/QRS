@@ -1,6 +1,9 @@
-import ERResidualAgreement
-import ERResidualGuardedBound
-import ERReportActualD2
+module
+
+public import ERResidualAgreement
+public import ERResidualGuardedBound
+public import ERReportActualD2
+@[expose] public section
 
 /-! The only remaining identification concerns the guarded finite experiment. -/
 noncomputable section

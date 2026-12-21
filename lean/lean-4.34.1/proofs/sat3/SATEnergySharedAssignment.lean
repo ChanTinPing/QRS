@@ -1,5 +1,8 @@
-import SATEnergyOpenClock
-import SATEnergyFirstRequest
+module
+
+public import SATEnergyOpenClock
+public import SATEnergyFirstRequest
+@[expose] public section
 
 /-!
 # A single physical assignment from the same cavity/full schedule

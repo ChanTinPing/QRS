@@ -1,5 +1,8 @@
-import ZigzagResidueTagCounts
-import ZigzagLowSameResidue
+module
+
+public import ZigzagResidueTagCounts
+public import ZigzagLowSameResidue
+@[expose] public section
 
 /-! Exact tag intensities for two distinct residues, including the
 subtraction on the common residue where both exponents are present. -/

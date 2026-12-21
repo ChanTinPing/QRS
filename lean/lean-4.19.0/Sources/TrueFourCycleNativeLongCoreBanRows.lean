@@ -1,4 +1,7 @@
-import TrueFourCycleNativeEnlargedBanIncidences
+module
+
+public import TrueFourCycleNativeEnlargedBanIncidences
+@[expose] public section
 
 /-! Long named cores also permit the omitted-row scale: charge
 the actual original core's incidences, not its total squared

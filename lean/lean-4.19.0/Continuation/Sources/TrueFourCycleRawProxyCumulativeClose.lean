@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: terminal physical-time comparison (18) from raw budgets.
-import TrueFourCycleRawProxyGrowthBudget
-import TrueFourCycleRawProxyIntegratedRight
-import TrueFourCycleRawProxyHistoryClosed
+public import TrueFourCycleRawProxyGrowthBudget
+public import TrueFourCycleRawProxyIntegratedRight
+public import TrueFourCycleRawProxyHistoryClosed
+@[expose] public section
 
 /-! This is the actual→proxy cumulative comparison, distinct from
 the signed proxy→private semigroup. The weighted W-curves have the

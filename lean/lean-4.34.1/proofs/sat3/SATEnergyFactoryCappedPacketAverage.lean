@@ -1,5 +1,8 @@
-import SATEnergyCleanRootPacket
-import SATEnergyCanonicalBankTransport
+module
+
+public import SATEnergyCleanRootPacket
+public import SATEnergyCanonicalBankTransport
+@[expose] public section
 
 /-! Equality of the actual factory's capped root test and its single named
 packet, conditional on a nonaborting physical read and a fitted macro tape.

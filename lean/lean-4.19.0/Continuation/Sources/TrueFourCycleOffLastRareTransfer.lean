@@ -1,5 +1,8 @@
-import TrueFourCycleOffLastRankBudget
-import BookPrivateCavityTape
+module
+
+public import TrueFourCycleOffLastRankBudget
+public import BookPrivateCavityTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

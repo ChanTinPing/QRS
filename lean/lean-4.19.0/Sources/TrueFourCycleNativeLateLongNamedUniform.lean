@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongNamedCatalogue
-import TrueFourCycleNativeLateLongExteriorUniform
+module
+
+public import TrueFourCycleNativeLateLongNamedCatalogue
+public import TrueFourCycleNativeLateLongExteriorUniform
+@[expose] public section
 
 /-! Named rejected charts use the same paid clock inequality
 with an empty private-coordinate set. Their two active inputs are

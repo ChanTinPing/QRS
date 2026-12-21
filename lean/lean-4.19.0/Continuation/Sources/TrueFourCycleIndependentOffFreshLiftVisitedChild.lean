@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualSignedRelativeCoefficientOne
-import TrueFourCycleIndependentOffFreshActualRepeatEnds
+module
+
+public import TrueFourCycleIndependentOffFreshActualSignedRelativeCoefficientOne
+public import TrueFourCycleIndependentOffFreshActualRepeatEnds
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

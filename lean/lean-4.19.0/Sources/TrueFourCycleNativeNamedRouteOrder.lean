@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialSectorNormalization
+module
+
+public import TrueFourCycleNativeInitialSectorNormalization
+@[expose] public section
 
 /-! The named part of each real active leg moves monotonically
 through its physical link. This is required before a paid

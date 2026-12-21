@@ -1,5 +1,8 @@
-import SATReverseMeasurableKLHistory
-import Mathlib.Probability.Kernel.Composition.RadonNikodym
+module
+
+public import SATReverseMeasurableKLHistory
+public import Mathlib.Probability.Kernel.Composition.RadonNikodym
+@[expose] public section
 
 /-! An actual reverse scan may have continuous fields and countable
 addresses. A common-prefix KL bill is the integral of its genuine

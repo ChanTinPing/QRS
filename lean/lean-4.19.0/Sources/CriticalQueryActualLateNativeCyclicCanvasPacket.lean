@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicCanvasBridge
-import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+module
+
+public import CriticalQueryActualLateNativeCyclicCanvasBridge
+public import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+@[expose] public section
 
 /-! Removing bad packets costs their ordinary Poisson probability once.
 The good packet type is exactly what the next finite staged theorem

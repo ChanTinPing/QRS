@@ -1,4 +1,7 @@
-import Response.QRS.SeparatedPath
+module
+
+public import Response.QRS.SeparatedPath
+@[expose] public section
 open Finset Polynomial
 open Response.ER.Probe (Law avg)
 open scoped Classical NNReal

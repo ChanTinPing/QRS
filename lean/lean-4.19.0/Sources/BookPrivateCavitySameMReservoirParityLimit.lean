@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirRelativeParity
+module
+
+public import BookPrivateCavitySameMReservoirRelativeParity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators Topology

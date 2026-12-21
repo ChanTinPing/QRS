@@ -1,6 +1,9 @@
-import Response.Regular.PivotRatio
-import Response.Regular.PivotClasses
-import Response.Regular.PivotRealize
+module
+
+public import Response.Regular.PivotRatio
+public import Response.Regular.PivotClasses
+public import Response.Regular.PivotRealize
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

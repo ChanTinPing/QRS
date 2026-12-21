@@ -1,4 +1,7 @@
-import Response.Regular.TestedFrequency
+module
+
+public import Response.Regular.TestedFrequency
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Warning
 open scoped Classical

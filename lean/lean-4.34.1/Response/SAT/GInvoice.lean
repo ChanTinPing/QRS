@@ -1,5 +1,8 @@
-import Response.SAT.GPhysical
-import Response.SAT.GTwice
+module
+
+public import Response.SAT.GPhysical
+public import Response.SAT.GTwice
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Frame

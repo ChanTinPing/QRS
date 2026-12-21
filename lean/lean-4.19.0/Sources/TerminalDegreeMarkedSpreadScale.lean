@@ -1,5 +1,8 @@
-import TerminalDegreeMarkedPathDeficit
-import Mathlib.Tactic
+module
+
+public import TerminalDegreeMarkedPathDeficit
+public import Mathlib.Tactic
+@[expose] public section
 
 /-! Convert rooted birth deficits to the normalized marked path count.
 Every ratio compares the full shape to an **induced rooted quotient**,

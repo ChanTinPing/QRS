@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativePooledSign
-import BookPrivateCavitySameMStaticTrueDegreeGateHostExactForkCard
+module
+
+public import TrueFourCycleIndependentOffFreshNativePooledSign
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostExactForkCard
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

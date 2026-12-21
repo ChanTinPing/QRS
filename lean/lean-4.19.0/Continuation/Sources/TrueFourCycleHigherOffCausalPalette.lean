@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffPaletteIsolation
-import TrueFourCycleMixedBraceChronology
+module
+
+public import TrueFourCycleHigherOffPaletteIsolation
+public import TrueFourCycleMixedBraceChronology
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline

@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Barrier
 

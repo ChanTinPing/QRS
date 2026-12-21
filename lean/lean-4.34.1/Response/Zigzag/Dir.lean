@@ -1,5 +1,8 @@
-import Response.Zigzag.Price
-import Response.Zigzag.Free
+module
+
+public import Response.Zigzag.Price
+public import Response.Zigzag.Free
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Zigzag.Tilt

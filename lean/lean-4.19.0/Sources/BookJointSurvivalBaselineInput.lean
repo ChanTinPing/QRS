@@ -1,6 +1,9 @@
-import BookJointSurvivalRealRankUpper
-import BookPrivateCavityBannedSingletonIntegration
-import BookPrivateCavityBannedPairIntegration
+module
+
+public import BookJointSurvivalRealRankUpper
+public import BookPrivateCavityBannedSingletonIntegration
+public import BookPrivateCavityBannedPairIntegration
+@[expose] public section
 
 /-! The real paid decoder receives its calibration from a full
 pre-ban physical incidence semigroup by paying the actual disabled

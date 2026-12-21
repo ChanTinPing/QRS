@@ -1,5 +1,8 @@
-import BookJointSurvivalLedger
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import BookJointSurvivalLedger
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+@[expose] public section
 
 /-!
 # Numerical estimates for the rare-event ledger

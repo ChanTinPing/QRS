@@ -1,6 +1,9 @@
-import CriticalQueryActualLateCountWidthTail
-import CriticalQueryActualLateJointTailTV
-import CriticalQueryActualLateChronologicalDebtSum
+module
+
+public import CriticalQueryActualLateCountWidthTail
+public import CriticalQueryActualLateJointTailTV
+public import CriticalQueryActualLateChronologicalDebtSum
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

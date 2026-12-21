@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateMixedCalibratedWitness
-import BookJointSurvivalTimedIntegral
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateMixedCalibratedWitness
+public import BookJointSurvivalTimedIntegral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

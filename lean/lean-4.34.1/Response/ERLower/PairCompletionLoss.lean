@@ -1,4 +1,7 @@
-import Response.ERLower.PairCompletion
+module
+
+public import Response.ERLower.PairCompletion
+@[expose] public section
 
 /-! The same assignment extends across a uniform one-pool completion,
 paying at most one conflict for each newly exposed pair. -/

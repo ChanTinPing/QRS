@@ -1,4 +1,7 @@
-import SATNullInterval
+module
+
+public import SATNullInterval
+@[expose] public section
 
 /-! Integer variance price records and their checked polynomial signs. -/
 

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathFactorOrdered
-import TrueFourCycleEffectiveDisjointMarks
+module
+
+public import TrueFourCycleEffectivePathFactorOrdered
+public import TrueFourCycleEffectiveDisjointMarks
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

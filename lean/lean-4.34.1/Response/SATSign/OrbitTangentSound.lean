@@ -1,5 +1,8 @@
-import Response.SATSign.OrbitUpdate
-import Response.SATSign.AffineExp
+module
+
+public import Response.SATSign.OrbitUpdate
+public import Response.SATSign.AffineExp
+@[expose] public section
 
 namespace Response.SATSign
 

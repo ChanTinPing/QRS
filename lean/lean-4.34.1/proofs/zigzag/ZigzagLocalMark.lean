@@ -1,5 +1,8 @@
-import ZigzagMarkCubic
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import ZigzagMarkCubic
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-! The two-point random vertex marks and the second-order exponential
 moment of the local term in the high-side pair field. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNamedActualPayment
+module
+
+public import TrueFourCycleNativeNamedActualPayment
+@[expose] public section
 
 /-! A fixed decoder may reserve later named core clocks (with
 their chosen replicas) as unread, as well as entire untouched

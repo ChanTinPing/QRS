@@ -1,5 +1,8 @@
-import CriticalQuerySignedMeanIdentity
-import CriticalQueryPopulationExposureCap
+module
+
+public import CriticalQuerySignedMeanIdentity
+public import CriticalQueryPopulationExposureCap
+@[expose] public section
 
 /-!
 # True offspring error split into exactly five measurable terms

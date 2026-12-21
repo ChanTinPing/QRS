@@ -1,6 +1,9 @@
-import Response.SATGraph.Sites
-import Response.SATGraph.Addresses
-import Response.SATGraph.Payments
+module
+
+public import Response.SATGraph.Sites
+public import Response.SATGraph.Addresses
+public import Response.SATGraph.Payments
+@[expose] public section
 
 /-!
 # Equal-size iid macro sampler

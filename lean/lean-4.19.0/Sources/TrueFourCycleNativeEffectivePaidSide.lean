@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectivePaidMarkers
-import TrueFourCycleNativeRetainedReplica
+module
+
+public import TrueFourCycleNativeEffectivePaidMarkers
+public import TrueFourCycleNativeRetainedReplica
+@[expose] public section
 
 /-! A full-fuel paid step entering an ordinary lane is a sweep of
 that lane's genuine trimmed private array. Consequently it forces

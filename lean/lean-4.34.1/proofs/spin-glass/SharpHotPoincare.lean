@@ -1,5 +1,8 @@
-import PowerTiltSmooth
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import PowerTiltSmooth
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 /-!
 # Gaussian Poincaré inequality with constant one

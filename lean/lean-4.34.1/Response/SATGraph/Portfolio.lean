@@ -1,5 +1,8 @@
-import Response.SATGraph.OpenFormula
-import Response.SATGraph.Shannon
+module
+
+public import Response.SATGraph.OpenFormula
+public import Response.SATGraph.Shannon
+@[expose] public section
 
 /-!
 # Averaging public profiles before returning to the genuine formula

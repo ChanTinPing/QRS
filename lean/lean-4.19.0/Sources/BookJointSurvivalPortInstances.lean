@@ -1,4 +1,7 @@
-import BookJointSurvivalAssayPorts
+module
+
+public import BookJointSurvivalAssayPorts
+@[expose] public section
 
 /-! Realize the disjoint port descriptions for native paired chain
 checks and for complete untouched seed-root checks. -/

@@ -1,5 +1,8 @@
-import SATEnergyStoredFailure
-import SATEnergyNamedLiteralRows
+module
+
+public import SATEnergyStoredFailure
+public import SATEnergyNamedLiteralRows
+@[expose] public section
 
 /-! A normalized signed-literal packet is sufficient to replay a capped
 repair rule, with the same private marks copied into its visit names.

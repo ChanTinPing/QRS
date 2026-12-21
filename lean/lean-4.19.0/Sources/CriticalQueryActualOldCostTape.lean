@@ -1,4 +1,7 @@
-import CriticalQueryActualOldLossAtPop
+module
+
+public import CriticalQueryActualOldLossAtPop
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

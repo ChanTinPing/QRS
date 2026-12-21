@@ -1,5 +1,8 @@
-import ZigzagTagOverlap
-import ZigzagCellActivityBounds
+module
+
+public import ZigzagTagOverlap
+public import ZigzagCellActivityBounds
+@[expose] public section
 
 /-! A candidate label is sampled without replacement. Distinct traced
 groups of the candidate receive their own falling-factorial budgets. -/

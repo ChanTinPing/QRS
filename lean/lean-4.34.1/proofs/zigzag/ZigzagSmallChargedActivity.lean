@@ -1,4 +1,7 @@
-import ZigzagCellActivityRates
+module
+
+public import ZigzagCellActivityRates
+@[expose] public section
 
 /-! Charging an exponential factor per point still leaves the
 sizes between three and four fifths of the cap negligible. -/

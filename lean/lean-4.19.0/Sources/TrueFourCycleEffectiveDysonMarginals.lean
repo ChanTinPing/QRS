@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDuhamelRemainderConversion
-import TrueFourCycleEffectiveDuhamelSpectralStep
-import TrueFourCycleEffectiveDysonDissipative
+module
+
+public import TrueFourCycleEffectiveDuhamelRemainderConversion
+public import TrueFourCycleEffectiveDuhamelSpectralStep
+public import TrueFourCycleEffectiveDysonDissipative
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set

@@ -1,4 +1,7 @@
-import SATEnergyFactoryReservoir
+module
+
+public import SATEnergyFactoryReservoir
+@[expose] public section
 
 /-!
 # Both physical reservoirs lose at most the original hole stock

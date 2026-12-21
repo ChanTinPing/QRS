@@ -1,6 +1,9 @@
-import CriticalQuerySeededReferenceLabelled
-import CriticalQuerySupercriticalWarningEmbedding
-import CriticalQueryActualLateNativeReferenceForestAtomPGWDecorated
+module
+
+public import CriticalQuerySeededReferenceLabelled
+public import CriticalQuerySupercriticalWarningEmbedding
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWDecorated
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRankedClockChambers
-import TrueFourCycleNativeInitialPaidOnlyCorrection
+module
+
+public import TrueFourCycleNativeRankedClockChambers
+public import TrueFourCycleNativeInitialPaidOnlyCorrection
+@[expose] public section
 
 /-! Union the fixed exact ordered row chambers using only the
 actual source color alphabet. Named and private omitted marks

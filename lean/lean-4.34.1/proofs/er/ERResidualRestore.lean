@@ -1,5 +1,8 @@
-import ERResidualCode
-import ERReportRestoredVisible
+module
+
+public import ERResidualCode
+public import ERReportRestoredVisible
+@[expose] public section
 
 /-! Encode the actual shorter row and its attachment on the original
 physical addresses. The map is injective even for tuples with zero

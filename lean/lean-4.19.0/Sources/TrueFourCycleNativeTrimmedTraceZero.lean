@@ -1,4 +1,7 @@
-import TrueFourCycleNativeCleanBirthVisit
+module
+
+public import TrueFourCycleNativeCleanBirthVisit
+@[expose] public section
 
 /-! An off-core subscan of a clean preplanted tape is clean on its
 own. Other jobs may have discovered some of those labels first

@@ -1,4 +1,7 @@
-import BookSingleSurvivalRegisteredSupport
+module
+
+public import BookSingleSurvivalRegisteredSupport
+@[expose] public section
 
 /-! The ordinary no-repeat lemma intentionally weakens its output; the
 short scaffold must additionally know where its seed and rank-zero labels

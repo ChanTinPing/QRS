@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeReverseLabels
-import TrueFourCycleNativeOpenFirstRole
+module
+
+public import TrueFourCycleNativeConeReverseLabels
+public import TrueFourCycleNativeOpenFirstRole
+@[expose] public section
 
 /-! From a geometrically selected clean cone to its actual named roster.
 Only the literal completeness of the T-disabled offer catalogue is used. -/

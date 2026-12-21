@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeInteriorClock
-import TrueFourCycleEffectiveArmMassChart
+module
+
+public import TrueFourCycleEffectiveSharedSpokeInteriorClock
+public import TrueFourCycleEffectiveArmMassChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

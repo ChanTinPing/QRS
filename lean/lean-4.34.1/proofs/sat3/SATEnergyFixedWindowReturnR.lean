@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowMountR
-import SATEnergyFixedWindowPaidR
+module
+
+public import SATEnergyFixedWindowMountR
+public import SATEnergyFixedWindowPaidR
+@[expose] public section
 
 /-! The actual variable entrance inequality closes the second transfer.
 Window approximation and repair use exactly the same sampler as the price. -/

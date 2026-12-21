@@ -1,4 +1,7 @@
-import ERChartCompact
+module
+
+public import ERChartCompact
+@[expose] public section
 
 /-! Segment comparisons on a calibrated fibre. The normalization of
 a postulated output law is tested against the same continuous scalar

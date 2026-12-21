@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOrdinaryOrder
-import TrueFourCycleNativeLateFixedOldProgram
+module
+
+public import TrueFourCycleNativeLateOrdinaryOrder
+public import TrueFourCycleNativeLateFixedOldProgram
+@[expose] public section
 
 /-! Complete simultaneous price for one fixed ordinary exterior
 chart, including all possible phase choices and chronological

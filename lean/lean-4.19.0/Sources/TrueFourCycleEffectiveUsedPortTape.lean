@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveNamedPortTape
-import TrueFourCycleEffectiveHeterogeneousMarginal
+module
+
+public import TrueFourCycleEffectiveNamedPortTape
+public import TrueFourCycleEffectiveHeterogeneousMarginal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

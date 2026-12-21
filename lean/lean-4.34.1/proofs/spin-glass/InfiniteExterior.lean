@@ -1,6 +1,9 @@
-import GaussianSeries
-import ChainExterior
-import SpinChain
+module
+
+public import GaussianSeries
+public import ChainExterior
+public import SpinChain
+@[expose] public section
 
 /-!
 # One disorder on ℤ for every finite interval

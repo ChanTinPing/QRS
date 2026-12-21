@@ -1,4 +1,7 @@
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

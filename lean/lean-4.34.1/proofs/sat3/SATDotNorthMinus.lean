@@ -1,6 +1,9 @@
-import SATDotNorthCalc
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import SATDotNorthCalc
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 /-! Bounds uniform in both finite truncations. Only the same
 122 true-prior moments used by the eight windows enter the prices. -/

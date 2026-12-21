@@ -1,5 +1,8 @@
-import ZigzagTwoSeedSmall
-import ZigzagTwoSeedNearSum
+module
+
+public import ZigzagTwoSeedSmall
+public import ZigzagTwoSeedNearSum
+@[expose] public section
 
 /-! The conditional third-tag sum for two actual seeds under a bounded
 signed field, uniformly in the forced pairs and retained labels. -/

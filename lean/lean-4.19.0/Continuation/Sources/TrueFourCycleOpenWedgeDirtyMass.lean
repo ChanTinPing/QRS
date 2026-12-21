@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCanonicalDirty
-import TrueFourCycleOpenWedgeModerateUnion
-import TrueFourCycleNativeSeedDirtyMass
+public import TrueFourCycleOpenWedgeCanonicalDirty
+public import TrueFourCycleOpenWedgeModerateUnion
+public import TrueFourCycleNativeSeedDirtyMass
+@[expose] public section
 
 /-! On the actual accepted prefix, all marked genuine dirty terms,
 including the common raw-depth failure, have total absolute budget

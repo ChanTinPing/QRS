@@ -1,5 +1,8 @@
-import TerminalDegreePrivateMarkedPath
-import TerminalDegreeAdaptiveUniformGate
+module
+
+public import TerminalDegreePrivateMarkedPath
+public import TerminalDegreeAdaptiveUniformGate
+@[expose] public section
 
 /-! A visit cap is paid by a count of distinct *entered* route codes,
 not by multiplying an individual deep-route probability by the number

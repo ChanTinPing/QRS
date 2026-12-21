@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourHighWitness
+module
+
+public import Response.ERLower.QRSColourHighWitness
+@[expose] public section
 
 /-! Exact coefficient before asymptotics in the high-information branch.
 The rare physical witness pays one site; the other sites stay under the

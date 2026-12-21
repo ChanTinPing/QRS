@@ -1,5 +1,8 @@
-import BookSingleSurvivalPrefixMixture
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import BookSingleSurvivalPrefixMixture
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! Exact conditional four-root centering on the genuine finite
 suffix law. A single centered factor drops out identically; the

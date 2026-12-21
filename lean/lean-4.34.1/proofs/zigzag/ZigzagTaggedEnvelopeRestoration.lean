@@ -1,5 +1,8 @@
-import ZigzagTaggedEnvelope
-import ZigzagTagRestore
+module
+
+public import ZigzagTaggedEnvelope
+public import ZigzagTagRestore
+@[expose] public section
 
 /-! The single-weight envelope is recovered to relative accuracy when
 the actual omitted tagged intensity is small. -/

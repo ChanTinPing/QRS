@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientPairing
-import TerminalDegreeLateEnergyThinSameMC4Motifs
+module
+
+public import TrueFourCyclePrefixSignedGradientPairing
+public import TerminalDegreeLateEnergyThinSameMC4Motifs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

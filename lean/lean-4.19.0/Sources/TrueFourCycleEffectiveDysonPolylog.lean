@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDysonMarginals
-import TrueFourCycleEffectiveDuhamelPower
+module
+
+public import TrueFourCycleEffectiveDysonMarginals
+public import TrueFourCycleEffectiveDuhamelPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set

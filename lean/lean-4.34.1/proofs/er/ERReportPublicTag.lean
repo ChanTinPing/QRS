@@ -1,5 +1,8 @@
-import ERBandRisk
-import Response.SATGraph.MacroMean
+module
+
+public import ERBandRisk
+public import Response.SATGraph.MacroMean
+@[expose] public section
 
 /-! Public degree plus designated within-star position on the original iid
 inventory. The private word symbols need not be independent of the report. -/

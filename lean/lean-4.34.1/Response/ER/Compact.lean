@@ -1,10 +1,13 @@
-import Response.ER.Inclusion
-import Mathlib.Probability.Distributions.Poisson.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
 
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Response.ER.Inclusion
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Real
 open scoped NNReal

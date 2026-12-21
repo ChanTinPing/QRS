@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOwnedObservable
-import TrueFourCycleSignedMeasurableTransfer
+module
+
+public import TrueFourCycleNativeOwnedObservable
+public import TrueFourCycleSignedMeasurableTransfer
+@[expose] public section
 
 /-! Exact product-to-product transfer for the first alias readout,
 including its entire prior physical history, using only measured

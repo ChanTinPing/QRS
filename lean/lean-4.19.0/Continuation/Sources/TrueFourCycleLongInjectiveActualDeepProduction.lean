@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveActualDeepStep
+module
+
+public import TrueFourCycleLongInjectiveActualDeepStep
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory Set JSP960.TrueFourCycle JSP960.BookPrivateCavity

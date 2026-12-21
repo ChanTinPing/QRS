@@ -1,5 +1,8 @@
-import Response.Observation.Pin
-import Response.Observation.Affine
+module
+
+public import Response.Observation.Pin
+public import Response.Observation.Affine
+@[expose] public section
 open Finset Response.ER Real
 noncomputable section
 namespace Response.Observation

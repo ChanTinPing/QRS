@@ -1,4 +1,7 @@
-import Response.Regular.InputMenu
+module
+
+public import Response.Regular.InputMenu
+@[expose] public section
 
 open Finset
 open scoped Classical

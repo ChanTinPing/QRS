@@ -1,6 +1,9 @@
-import Response.SAT.Interpolate
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Response.SAT.Interpolate
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+@[expose] public section
 open Real Set Filter MeasureTheory
 open scoped Topology
 noncomputable section

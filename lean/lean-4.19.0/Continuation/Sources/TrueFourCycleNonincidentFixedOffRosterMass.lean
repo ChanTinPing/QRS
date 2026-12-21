@@ -1,6 +1,9 @@
-import TrueFourCycleForwardNativeRosterMass
-import TrueFourCycleNonincidentMaskedCalibration
-import TrueFourCycleOffFixedPaidMass
+module
+
+public import TrueFourCycleForwardNativeRosterMass
+public import TrueFourCycleNonincidentMaskedCalibration
+public import TrueFourCycleOffFixedPaidMass
+@[expose] public section
 /-! At the actual accepted-step handoff, a satisfiable word has
 deterministic row loss at most three. Calibrate its fixed ban using
 any one witness of satisfiability, then bound its unconditional raw

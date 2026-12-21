@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalIntegerLift
+module
+
+public import CriticalQueryCanonicalIntegerLift
+@[expose] public section
 
 /-! The fine law on the genuine side of the reverse lift is precisely
 the canonical sampled-graph FIFO law with a deterministic extra count

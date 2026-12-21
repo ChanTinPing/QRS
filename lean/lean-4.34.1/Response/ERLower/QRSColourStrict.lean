@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourGram
+module
+
+public import Response.ERLower.QRSColourGram
+@[expose] public section
 
 /-! Exact kernel of the true colouring Gram on finite signed supports.
 Features, not list indices, are the degrees of freedom; duplicate

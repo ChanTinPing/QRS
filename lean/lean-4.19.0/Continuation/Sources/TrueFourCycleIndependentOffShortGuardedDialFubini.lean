@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortFullPrefixProjection
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import TrueFourCycleIndependentOffShortFullPrefixProjection
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory intervalIntegral

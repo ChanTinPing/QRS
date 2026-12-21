@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongSixModes
-import TrueFourCycleNativeLateLongFreshScope
-import TrueFourCycleNativeLateFixedOldPinProjection
+module
+
+public import TrueFourCycleNativeLateLongSixModes
+public import TrueFourCycleNativeLateLongFreshScope
+public import TrueFourCycleNativeLateFixedOldPinProjection
+@[expose] public section
 
 /-! Concrete physical key decoders for the two ends of a fixed
 long chart. Mixed old rows are injective even at the raw level;

@@ -1,5 +1,8 @@
-import SATEnergyActualEndpointCavity
-import SATEnergyActualRoundMass
+module
+
+public import SATEnergyActualEndpointCavity
+public import SATEnergyActualRoundMass
+@[expose] public section
 
 /-!
 # Every marked relay is covered by the exact three physical events

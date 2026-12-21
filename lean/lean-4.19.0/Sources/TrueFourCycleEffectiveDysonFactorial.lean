@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveNonautonomousDyson
+module
+
+public import TrueFourCycleEffectiveNonautonomousDyson
+@[expose] public section
 
 /-! Absolute factorial bound for a genuinely time-ordered effective
 Dyson tail. It uses the remaining interval at every continuation

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshLiteralWalkLists
+module
+
+public import TrueFourCycleIndependentOffFreshLiteralWalkLists
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

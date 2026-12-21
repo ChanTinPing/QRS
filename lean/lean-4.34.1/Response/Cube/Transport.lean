@@ -1,4 +1,7 @@
-import Response.Cube.Shuffle
+module
+
+public import Response.Cube.Shuffle
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

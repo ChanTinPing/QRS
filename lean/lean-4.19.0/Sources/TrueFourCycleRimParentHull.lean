@@ -1,4 +1,7 @@
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Data.Finset.Basic
+@[expose] public section
 
 /-! Geometry of an indexed rim cut at its one non-ordinary edge.
 Each interior indexed site has at most one earlier rim neighbor, since

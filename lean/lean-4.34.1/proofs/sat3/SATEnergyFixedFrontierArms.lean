@@ -1,6 +1,9 @@
-import SATEnergyShapeFrontier
-import SATEnergyBooleanProduct
-import SATEnergyDependentFrontierProduct
+module
+
+public import SATEnergyShapeFrontier
+public import SATEnergyBooleanProduct
+public import SATEnergyDependentFrontierProduct
+@[expose] public section
 
 /-! Reading the independent genuine leaves of a fixed bare shape may
 be done by disjoint slot, then paired child, then the signed arm. -/

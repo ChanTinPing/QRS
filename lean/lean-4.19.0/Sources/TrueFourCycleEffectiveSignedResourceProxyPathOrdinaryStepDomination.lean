@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathArmDomination
-import TrueFourCycleEffectiveFactorPathWeights
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathArmDomination
+public import TrueFourCycleEffectiveFactorPathWeights
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral JSP960.BookPrivateCavity

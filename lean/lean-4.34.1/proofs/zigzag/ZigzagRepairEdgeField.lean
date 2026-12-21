@@ -1,4 +1,7 @@
-import Response.Zigzag.Family
+module
+
+public import Response.Zigzag.Family
+@[expose] public section
 
 /-! The edge-field normalization for the sparse second moment factors
 exactly, including for two different residual vertex sets. -/

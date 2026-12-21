@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDysonJointClock
-import TrueFourCycleEffectiveSignedResourceProxyConstruct
+module
+
+public import TrueFourCycleEffectiveDysonJointClock
+public import TrueFourCycleEffectiveSignedResourceProxyConstruct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral

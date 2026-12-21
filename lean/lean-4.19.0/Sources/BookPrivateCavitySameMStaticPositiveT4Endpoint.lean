@@ -1,7 +1,10 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Risk
-import BookPrivateCavitySameMStaticPositiveT4Numerics
-import BookSingleSurvivalSpreadFromGuard
+
+public import BookPrivateCavitySameMStaticPositiveT4Risk
+public import BookPrivateCavitySameMStaticPositiveT4Numerics
+public import BookSingleSurvivalSpreadFromGuard
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.BookSingleSurvival
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly

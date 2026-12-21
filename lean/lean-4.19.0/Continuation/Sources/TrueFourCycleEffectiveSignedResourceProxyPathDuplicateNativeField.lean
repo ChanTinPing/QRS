@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedPrefixLocalField
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateEndpointEntry
-import TrueFourCycleEffectiveSignedResourceProxyPathOneClockMatrixPhase
+module
+
+public import TrueFourCycleEffectiveSignedPrefixLocalField
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateEndpointEntry
+public import TrueFourCycleEffectiveSignedResourceProxyPathOneClockMatrixPhase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

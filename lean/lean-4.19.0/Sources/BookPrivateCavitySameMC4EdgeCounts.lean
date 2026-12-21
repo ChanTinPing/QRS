@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMC4Path4Count
+module
+
+public import BookPrivateCavitySameMC4Path4Count
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

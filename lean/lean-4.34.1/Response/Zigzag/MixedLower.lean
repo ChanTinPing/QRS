@@ -1,5 +1,8 @@
-import Response.Zigzag.Trim
-import Response.Zigzag.MixWindows
+module
+
+public import Response.Zigzag.Trim
+public import Response.Zigzag.MixWindows
+@[expose] public section
 open Filter Real
 open scoped Classical Topology
 noncomputable section

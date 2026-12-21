@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
-import BookPrivateCavitySameMStaticTrueDegreeGateInteriorPerturbed
-import BookPrivateCavitySameMStaticTrueDegreeGateStabilityPhysical
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+public import BookPrivateCavitySameMStaticTrueDegreeGateInteriorPerturbed
+public import BookPrivateCavitySameMStaticTrueDegreeGateStabilityPhysical
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral

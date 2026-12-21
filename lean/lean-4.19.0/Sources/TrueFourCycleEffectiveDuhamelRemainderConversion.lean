@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuhamelOrdinaryStep
-import TrueFourCycleEffectiveOperatorEvolution
+module
+
+public import TrueFourCycleEffectiveDuhamelOrdinaryStep
+public import TrueFourCycleEffectiveOperatorEvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

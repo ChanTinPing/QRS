@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortBackwardsWidth
+module
+
+public import TrueFourCycleFreshShortBackwardsWidth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalSupport
-import TrueFourCycleFourTerminalOverflowAnnealed
+module
+
+public import TrueFourCycleNativeTerminalSupport
+public import TrueFourCycleFourTerminalOverflowAnnealed
+@[expose] public section
 
 /-! The four actual terminal scanner jobs are already the two given
 raw replicas at each of two prescribed roots. The Bool and Fin 2

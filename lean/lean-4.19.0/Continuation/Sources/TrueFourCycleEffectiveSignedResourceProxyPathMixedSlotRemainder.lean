@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedSlotSum
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedTail
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedSlotSum
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeSimpleBound
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeSimpleBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory

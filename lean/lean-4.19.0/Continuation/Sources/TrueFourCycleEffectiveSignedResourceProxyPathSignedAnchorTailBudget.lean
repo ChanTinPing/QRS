@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedFloor
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCentreNorm
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedFloor
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCentreNorm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Matrix Finset

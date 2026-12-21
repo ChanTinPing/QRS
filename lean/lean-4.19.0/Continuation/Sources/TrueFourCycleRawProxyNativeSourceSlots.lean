@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: literal effective half-braces and true omitted slot.
-import TrueFourCycleNativeRawHistorySource
-import TrueFourCycleRawProxyPhysicalRows
+public import TrueFourCycleNativeRawHistorySource
+public import TrueFourCycleRawProxyPhysicalRows
+@[expose] public section
 
 /-! These are the actual finite reference kernels for the proxy ODE.
 The omitted mean multiplying the neutral source is the same

@@ -1,5 +1,8 @@
-import ZigzagCellActivityEndpoints
-import ZigzagPlacementWindow
+module
+
+public import ZigzagCellActivityEndpoints
+public import ZigzagPlacementWindow
+@[expose] public section
 
 /-! The total activity of intermediate cells in the peak window. -/
 open Finset Filter Real

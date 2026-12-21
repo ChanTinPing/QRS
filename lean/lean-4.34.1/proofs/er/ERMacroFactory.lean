@@ -1,6 +1,9 @@
-import ERMacroScale
-import ERFactorySpare
-import ERMacroMean
+module
+
+public import ERMacroScale
+public import ERFactorySpare
+public import ERMacroMean
+@[expose] public section
 
 /-! A concrete source factory for the raw-repair transfer. The number
 of macro slots, degree laws, and failure probability are all derived. -/

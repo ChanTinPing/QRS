@@ -1,4 +1,7 @@
-import Response.SATModel.Funded
+module
+
+public import Response.SATModel.Funded
+@[expose] public section
 
 /-!
 # Exact readout of the two probe columns

@@ -1,4 +1,7 @@
-import ERWarningInput
+module
+
+public import ERWarningInput
+@[expose] public section
 
 /-! The finite star sampler: iid history draws, conditionally independent
 scalar inputs, then the conditioned colour word. The history builder can

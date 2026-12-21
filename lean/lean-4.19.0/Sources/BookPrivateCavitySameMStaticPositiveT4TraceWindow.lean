@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedSpectralTrace
+module
+
+public import BookPrivateCavitySameMStaticObservedSpectralTrace
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Matrix
 open Reservoir

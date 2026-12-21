@@ -1,5 +1,8 @@
-import CriticalQueryActualLatePhysicalInvariant
-import CriticalQueryActualLatePotentialPop
+module
+
+public import CriticalQueryActualLatePhysicalInvariant
+public import CriticalQueryActualLatePotentialPop
+@[expose] public section
 
 /-! The signed processed tally uses the exact ordered physical rows.
 The innovation is precisely the one in the previously proved

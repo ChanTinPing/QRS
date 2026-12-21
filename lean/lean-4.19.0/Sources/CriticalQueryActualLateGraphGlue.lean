@@ -1,5 +1,8 @@
-import CriticalQueryOrderedChildRanks
-import CriticalQueryActualLateExactPrefixTF
+module
+
+public import CriticalQueryOrderedChildRanks
+public import CriticalQueryActualLateExactPrefixTF
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

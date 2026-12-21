@@ -1,5 +1,8 @@
-import SATEnergyRawMarkedRelayBound
-import SATEnergyActualBootFalse
+module
+
+public import SATEnergyRawMarkedRelayBound
+public import SATEnergyActualBootFalse
+@[expose] public section
 
 /-!
 # One actual marked clause pays its true normalized relay charge

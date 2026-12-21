@@ -1,5 +1,8 @@
-import CriticalQueryActualJointView
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryActualJointView
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset Reference

@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreExcessRate
+module
+
+public import TrueFourCycleRestoreExcessRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set JSP960.BookPrivateCavity JSP960.RemovalProcess JSP960.TerminalInvariants

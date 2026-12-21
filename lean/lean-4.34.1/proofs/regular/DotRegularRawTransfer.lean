@@ -1,4 +1,7 @@
-import DotRegularRawCore
+module
+
+public import DotRegularRawCore
+@[expose] public section
 
 open Finset Equiv SimpleGraph
 open scoped Classical

@@ -1,6 +1,9 @@
-import SATEnergyActualMacroSlack
-import SATEnergyRoundedIdealColour
-import Mathlib.Topology.Algebra.Order.Field
+module
+
+public import SATEnergyActualMacroSlack
+public import SATEnergyRoundedIdealColour
+public import Mathlib.Topology.Algebra.Order.Field
+@[expose] public section
 
 /-!
 Fixed physical report depth, finite payload projection and

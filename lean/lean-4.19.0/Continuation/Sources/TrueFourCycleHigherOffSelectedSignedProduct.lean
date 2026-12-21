@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffActualSelectedTraceSwap
-import TrueFourCycleHigherOffReplicaIdentity
+module
+
+public import TrueFourCycleHigherOffActualSelectedTraceSwap
+public import TrueFourCycleHigherOffReplicaIdentity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

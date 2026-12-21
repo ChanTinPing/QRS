@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualPaidPivot
-import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualPaidPivot
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import FVTailWindow
+module
+
+public import FVTailWindow
+@[expose] public section
 
 /-!
 # Deletion of the incident bonds in a band of distances

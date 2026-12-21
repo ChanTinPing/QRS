@@ -1,5 +1,8 @@
-import Response.ERLower.LowNumerator
-import Response.ERLower.Calibration
+module
+
+public import Response.ERLower.LowNumerator
+public import Response.ERLower.Calibration
+@[expose] public section
 
 /-! Sector estimates averaged over the actual independent exterior. The two
 head letters are arbitrary; in the application they share a prior. -/

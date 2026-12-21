@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLSignedFamily
-import TerminalDegreeLateEnergyPortableAllAux
+module
+
+public import BookPrivateCavityBFLSignedFamily
+public import TerminalDegreeLateEnergyPortableAllAux
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open JSP960.BookPrivateCavity.SameM JSP960.BookSingleSurvival.IntegerCut
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

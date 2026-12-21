@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualCyclicFibreMean
-import CriticalQueryActualLateNativeCyclicForestReferenceBridge
-import CriticalQueryTrueResidualForestActualAverageSqrt
+module
+
+public import CriticalQueryTrueResidualForestActualCyclicFibreMean
+public import CriticalQueryActualLateNativeCyclicForestReferenceBridge
+public import CriticalQueryTrueResidualForestActualAverageSqrt
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph
 open scoped Classical

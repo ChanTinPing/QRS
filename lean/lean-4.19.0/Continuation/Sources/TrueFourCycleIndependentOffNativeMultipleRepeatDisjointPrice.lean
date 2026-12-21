@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeOrdinaryRepeatPartition
+module
+
+public import TrueFourCycleIndependentOffNativeOrdinaryRepeatPartition
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

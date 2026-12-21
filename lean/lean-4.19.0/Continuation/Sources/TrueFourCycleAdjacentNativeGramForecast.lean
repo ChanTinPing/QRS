@@ -1,7 +1,10 @@
+module
+
 -- Source-only: actual passive Gram at the original centre c=E[terminal density|accepted prefix].
-import TrueFourCycleAdjacentNativeGramTerminalField
-import TrueFourCyclePrefixSignedGradientPower
-import TrueFourCyclePrefixSourceSectorBridge
+public import TrueFourCycleAdjacentNativeGramTerminalField
+public import TrueFourCyclePrefixSignedGradientPower
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointSurvival

@@ -1,4 +1,7 @@
-import Response.SATGraph.Processing
+module
+
+public import Response.SATGraph.Processing
+@[expose] public section
 
 /-!
 # Recoding an inventory of literal slots into the ordinary formula model

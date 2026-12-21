@@ -1,4 +1,7 @@
-import BookPrivateCavitySpectralBook
+module
+
+public import BookPrivateCavitySpectralBook
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open scoped BigOperators

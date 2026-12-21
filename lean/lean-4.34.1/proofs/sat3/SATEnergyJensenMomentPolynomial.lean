@@ -1,4 +1,7 @@
-import SATEnergyPolynomialDilation
+module
+
+public import SATEnergyPolynomialDilation
+@[expose] public section
 
 /-! Put the existing exact diluted cumulative estimate in coefficient
 form for direct use by the rational interval rows. -/

@@ -1,5 +1,8 @@
-import Response.ER.Star
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.ER.Star
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Reverse

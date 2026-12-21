@@ -1,4 +1,7 @@
-import ZigzagPosMomExcess
+module
+
+public import ZigzagPosMomExcess
+@[expose] public section
 
 /-! All edge, slot and combinatorial overheads are negligible
 on the fluctuation scale for the exchange regime. -/

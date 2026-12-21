@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTetraTrimBudget
-import TrueFourCycleNativeLateTetraExteriorPrice
+module
+
+public import TrueFourCycleNativeLateTetraTrimBudget
+public import TrueFourCycleNativeLateTetraExteriorPrice
+@[expose] public section
 
 /-! Extract both deterministic tetra bounds from one admitted
 literal old trace: the canonical enlarged trim loses at most

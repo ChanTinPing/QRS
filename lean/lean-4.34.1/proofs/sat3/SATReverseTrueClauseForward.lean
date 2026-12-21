@@ -1,5 +1,8 @@
-import SATReverseLiteralFixedEdgeStep
-import SATReverseCommonForwardLimit
+module
+
+public import SATReverseLiteralFixedEdgeStep
+public import SATReverseCommonForwardLimit
+@[expose] public section
 
 /-! Actual XXV(7) on the clause orientation. A clause's field is
 the product of its two original variable fields, while its public

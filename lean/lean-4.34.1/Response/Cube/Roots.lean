@@ -1,6 +1,9 @@
-import Response.Cube.Posterior
-import Response.Cube.Trials
-import Response.Cube.Locality
+module
+
+public import Response.Cube.Posterior
+public import Response.Cube.Trials
+public import Response.Cube.Locality
+@[expose] public section
 
 open Finset
 namespace Response.Cube

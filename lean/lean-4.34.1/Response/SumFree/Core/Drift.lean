@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Mixing
+module
+
+public import Response.SumFree.Core.Mixing
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Matrix

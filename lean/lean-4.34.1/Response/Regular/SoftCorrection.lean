@@ -1,5 +1,8 @@
-import Response.Regular.CapCorrection
-import Response.Regular.CappedTable
+module
+
+public import Response.Regular.CapCorrection
+public import Response.Regular.CappedTable
+@[expose] public section
 
 open Real
 noncomputable section

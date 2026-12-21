@@ -1,5 +1,8 @@
-import TerminalDegreeExactRoleEdgeCounts
-import TerminalDegreeRootedScalePayoff
+module
+
+public import TerminalDegreeExactRoleEdgeCounts
+public import TerminalDegreeRootedScalePayoff
+@[expose] public section
 
 /-! The tested rooted shape omits root-internal edges. Its actual induced
 exposed-resource count is the exact sum of the two retained parent

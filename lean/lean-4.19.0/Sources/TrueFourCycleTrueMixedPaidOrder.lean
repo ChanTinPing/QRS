@@ -1,4 +1,7 @@
-import TrueFourCycleMixedBirthJobIndex
+module
+
+public import TrueFourCycleMixedBirthJobIndex
+@[expose] public section
 
 /-! Actual same-job retained-clock ordering indexed by the genuine
 first introductions. The rank pair determines job order even when

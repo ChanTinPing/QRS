@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeReferenceAcyclicRoster
+module
+
+public import CriticalQueryActualLateNativeReferenceAcyclicRoster
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 noncomputable section

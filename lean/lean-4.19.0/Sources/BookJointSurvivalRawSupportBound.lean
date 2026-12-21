@@ -1,4 +1,7 @@
-import BookJointSurvivalGlobalRaw
+module
+
+public import BookJointSurvivalGlobalRaw
+@[expose] public section
 
 /-! Global raw clock paths cover both the original eager-call cutoff
 and every retained physical chain. Their adjacency bound uses only the

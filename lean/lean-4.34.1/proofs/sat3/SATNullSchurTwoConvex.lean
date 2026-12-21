@@ -1,6 +1,9 @@
-import SATNullSchurTwoEndpoint
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+module
+
+public import SATNullSchurTwoEndpoint
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+@[expose] public section
 
 /-! Convexity of the actual selected order-two response on the Schur interval. -/
 

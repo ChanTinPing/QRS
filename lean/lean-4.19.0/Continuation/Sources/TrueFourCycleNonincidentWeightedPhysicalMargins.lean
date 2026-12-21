@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentSubrosterProjection
-import TrueFourCycleNonincidentClipDifference
-import TrueFourCycleNonincidentActualMarkov
+module
+
+public import TrueFourCycleNonincidentSubrosterProjection
+public import TrueFourCycleNonincidentClipDifference
+public import TrueFourCycleNonincidentActualMarkov
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.CodegreeMomentAssembly

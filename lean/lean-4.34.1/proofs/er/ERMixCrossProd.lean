@@ -1,4 +1,7 @@
-import ERMixRate
+module
+
+public import ERMixRate
+@[expose] public section
 
 /-! A useful product inequality with the true prior denominator.
 The correction for the random priors costs at most a factor 3k. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffNativeBinGeometry
-import TrueFourCycleHigherOffNativeCappedRate
-import TrueFourCyclePrefixSourceSectorBridge
+module
+
+public import TrueFourCycleHigherOffNativeBinGeometry
+public import TrueFourCycleHigherOffNativeCappedRate
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

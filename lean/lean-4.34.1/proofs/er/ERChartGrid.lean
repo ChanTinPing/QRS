@@ -1,5 +1,8 @@
-import ERChartTilt
-import Response.ERLower.ConditionalMix
+module
+
+public import ERChartTilt
+public import Response.ERLower.ConditionalMix
+@[expose] public section
 
 /-! Finite calibrated experiments. In particular a posterior record
 may keep the selector, so merging distinct bare priors is unnecessary. -/

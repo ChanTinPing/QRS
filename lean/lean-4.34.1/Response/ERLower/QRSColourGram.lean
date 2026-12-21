@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourSeries
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Response.ERLower.QRSColourSeries
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! The collision edge of actual colouring, with a separately reported
 (different at different roots) hard-colour probability. The signed

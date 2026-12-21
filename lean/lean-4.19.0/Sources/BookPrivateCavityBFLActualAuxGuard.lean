@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLOuterFamily
-import BookPrivateCavityBFLForwardNoiseProcess
-import RemovalTerminalLawEarlyTrackingBFLRoleCodegreeCorridor
+module
+
+public import BookPrivateCavityBFLOuterFamily
+public import BookPrivateCavityBFLForwardNoiseProcess
+public import RemovalTerminalLawEarlyTrackingBFLRoleCodegreeCorridor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess

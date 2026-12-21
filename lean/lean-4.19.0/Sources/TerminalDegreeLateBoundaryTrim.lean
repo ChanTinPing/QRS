@@ -1,5 +1,8 @@
-import TerminalDegreeClippedForkReach
-import TerminalDegreeLongActualExtraCount
+module
+
+public import TerminalDegreeClippedForkReach
+public import TerminalDegreeLongActualExtraCount
+@[expose] public section
 
 /-! Reducing the frozen parent roster of a late chart. Every earlier
 vertex irrelevant to the surviving paths is erased; neither the

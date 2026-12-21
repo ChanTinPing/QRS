@@ -1,6 +1,9 @@
-import TrueFourCycleFreshShortWheelChart
-import TrueFourCycleIndependentOffFreshActualSpokeLink
-import Mathlib.Data.List.Chain
+module
+
+public import TrueFourCycleFreshShortWheelChart
+public import TrueFourCycleIndependentOffFreshActualSpokeLink
+public import Mathlib.Data.List.Chain
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

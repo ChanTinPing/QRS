@@ -1,7 +1,10 @@
-import SATDotRayCombine
-import SATDotPilotPrior
-import Response.SATModel.Dyadic
-import Response.SATModel.Ramp
+module
+
+public import SATDotRayCombine
+public import SATDotPilotPrior
+public import Response.SATModel.Dyadic
+public import Response.SATModel.Ramp
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray

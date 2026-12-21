@@ -1,5 +1,8 @@
-import SATTaggedDebit
-import SATTaggedPrecise
+module
+
+public import SATTaggedDebit
+public import SATTaggedPrecise
+@[expose] public section
 
 /-! Close one cell for a calibrated, stationary law. None of the
 quantities checked by reflection depends on that unknown law. -/

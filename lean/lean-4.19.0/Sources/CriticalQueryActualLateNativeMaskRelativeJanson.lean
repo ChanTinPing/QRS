@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeLayerMaskVeto
-import CriticalQueryReferenceERTriangleVeto
-import CriticalQueryTrueResidualForestRelativeJanson
+module
+
+public import CriticalQueryActualLateNativeLayerMaskVeto
+public import CriticalQueryReferenceERTriangleVeto
+public import CriticalQueryTrueResidualForestRelativeJanson
+@[expose] public section
 
 /-! Relative normalizer costs do not divide by the potentially tiny
 triangle-free probability of a growing block. -/

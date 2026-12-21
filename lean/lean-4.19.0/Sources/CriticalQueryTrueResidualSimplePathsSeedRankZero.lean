@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsManyBirthFresh
+module
+
+public import CriticalQueryTrueResidualSimplePathsManyBirthFresh
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits BirthLedger OwnerLedger Chronological CanonicalDefect

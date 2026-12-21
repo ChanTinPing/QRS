@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedFiniteLimits
+
+public import BookPrivateCavitySameMStaticObservedFiniteLimits
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir
 open scoped BigOperators Topology

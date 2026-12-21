@@ -1,5 +1,8 @@
-import ZigzagShadowDiscard
-import ZigzagMenuPositive
+module
+
+public import ZigzagShadowDiscard
+public import ZigzagMenuPositive
+@[expose] public section
 
 /-! At and below the exchange, deleting both ends of every collision
 costs only a subpower number of labels, even on crossing sequences. -/

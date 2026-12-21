@@ -1,5 +1,8 @@
-import SATMidDustPolynomials
-import SATSelectedNearReveal
+module
+
+public import SATMidDustPolynomials
+public import SATSelectedNearReveal
+@[expose] public section
 
 /-! A scalar majorant of the moving price. The multiplier on the small
 survival branch vanishes in the calibrated expectation. -/

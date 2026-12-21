@@ -1,5 +1,8 @@
-import Response.Regular.MeanCells
-import Response.Regular.ShortMark
+module
+
+public import Response.Regular.MeanCells
+public import Response.Regular.ShortMark
+@[expose] public section
 
 open Real
 noncomputable section

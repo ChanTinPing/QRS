@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreNativeTapeCoupling
-import TrueFourCycleNativeTaggedRowBridge
-import TrueFourCycleEffectiveNamedPortTape
+module
+
+public import TrueFourCycleRestoreNativeTapeCoupling
+public import TrueFourCycleNativeTaggedRowBridge
+public import TrueFourCycleEffectiveNamedPortTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffActualTypedBit
-import TrueFourCycleHigherOffPaidCellAggregate
-import TrueFourCycleHigherOffNativeCappedRate
+module
+
+public import TrueFourCycleHigherOffActualTypedBit
+public import TrueFourCycleHigherOffPaidCellAggregate
+public import TrueFourCycleHigherOffNativeCappedRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM JSP960.BookJointSurvival.Timeline

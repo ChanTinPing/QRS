@@ -1,6 +1,9 @@
-import Response.SAT.PairWt
-import Response.SAT.Improved
-import Response.SAT.Priced
+module
+
+public import Response.SAT.PairWt
+public import Response.SAT.Improved
+public import Response.SAT.Priced
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Reflection

@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleClassify
-import RemovalTerminalLawEarlyTrackingCritical
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleClassify
+public import RemovalTerminalLawEarlyTrackingCritical
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

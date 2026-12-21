@@ -1,4 +1,7 @@
-import Response.Regular.SlotStep
+module
+
+public import Response.Regular.SlotStep
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

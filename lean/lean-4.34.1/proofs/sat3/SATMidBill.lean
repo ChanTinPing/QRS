@@ -1,5 +1,8 @@
-import SATMidStable
-import SATMidSecant
+module
+
+public import SATMidStable
+public import SATMidSecant
+@[expose] public section
 
 /-! Scalar cost of one application of the conjugated operator. -/
 

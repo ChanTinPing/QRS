@@ -1,4 +1,7 @@
-import ZigzagPosMomClip
+module
+
+public import ZigzagPosMomClip
+@[expose] public section
 
 /-! Uniform gated first moment with both truncations incorporated. -/
 open Finset Real Filter

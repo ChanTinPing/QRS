@@ -1,4 +1,7 @@
-import ZigzagTransPrices
+module
+
+public import ZigzagTransPrices
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

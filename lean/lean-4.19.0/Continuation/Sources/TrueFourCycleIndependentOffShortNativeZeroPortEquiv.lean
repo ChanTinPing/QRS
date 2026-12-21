@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortBoundedActualPortEquiv
-import TrueFourCycleIndependentOffShortSoleAliasGraftDefect
+module
+
+public import TrueFourCycleIndependentOffShortBoundedActualPortEquiv
+public import TrueFourCycleIndependentOffShortSoleAliasGraftDefect
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

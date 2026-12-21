@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffMarkedOrientation
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+module
+
+public import TrueFourCycleIndependentOffMarkedOrientation
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

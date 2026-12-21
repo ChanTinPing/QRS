@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedSecondKernel
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedSecondKernel
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set NormedSpace intervalIntegral

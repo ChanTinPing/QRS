@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWResidualComplete
-import CriticalQueryActualLateNativeAnnealedAdjacency
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWResidualComplete
+public import CriticalQueryActualLateNativeAnnealedAdjacency
+@[expose] public section
 
 /-! The conditional true-host result no longer assumes an averaged
 residual comparison. Only the explicit polynomial terminal degree

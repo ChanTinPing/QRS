@@ -1,4 +1,7 @@
-import BookJointSurvivalBirthLog
+module
+
+public import BookJointSurvivalBirthLog
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

@@ -1,11 +1,14 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExteriorAllSheets
-import TrueFourCycleNativeLateLongExteriorCanonicalSum
-import TrueFourCycleNativeLateLongExteriorAllSheets
-import TrueFourCycleNativeLateLongExteriorFinalScalar
-import TrueFourCycleNativeLateLongExteriorCanonicalHost
-import TrueFourCycleNativeLateTetraExteriorCanonicalSum
-import TrueFourCycleNativeLateLongTwoSparse
+public import TrueFourCycleOpenWedgeExteriorAllSheets
+public import TrueFourCycleNativeLateLongExteriorCanonicalSum
+public import TrueFourCycleNativeLateLongExteriorAllSheets
+public import TrueFourCycleNativeLateLongExteriorFinalScalar
+public import TrueFourCycleNativeLateLongExteriorCanonicalHost
+public import TrueFourCycleNativeLateTetraExteriorCanonicalSum
+public import TrueFourCycleNativeLateLongTwoSparse
+@[expose] public section
 
 /-! Sum the actual true-prefix, low-raw ordinary rejected
 pivots for every allowable induced long core on one fixed

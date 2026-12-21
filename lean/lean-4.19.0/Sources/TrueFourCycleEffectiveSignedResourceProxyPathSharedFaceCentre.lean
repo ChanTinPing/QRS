@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSharedCentre
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSharedCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

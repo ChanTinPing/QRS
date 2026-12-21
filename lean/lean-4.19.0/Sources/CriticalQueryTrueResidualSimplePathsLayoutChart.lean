@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsAlignedArm
+module
+
+public import CriticalQueryTrueResidualSimplePathsAlignedArm
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits Chronological CanonicalDefect SeedOrigin

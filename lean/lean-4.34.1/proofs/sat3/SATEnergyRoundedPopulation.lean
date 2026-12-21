@@ -1,4 +1,7 @@
-import SATEnergyRoundedWordFactory
+module
+
+public import SATEnergyRoundedWordFactory
+@[expose] public section
 
 /-! Population and isolate asymptotics for the concrete rounded table.
 These are about numbers of literal rows in that table; they do not

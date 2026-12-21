@@ -1,4 +1,7 @@
-import CriticalQueryActualLateGraphGlue
+module
+
+public import CriticalQueryActualLateGraphGlue
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

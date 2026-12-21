@@ -1,5 +1,8 @@
-import SATTaggedBudget
-import SATTaggedIncome
+module
+
+public import SATTaggedBudget
+public import SATTaggedIncome
+@[expose] public section
 
 /-! Signed pricing of decreasing moment sequences. A suffix only has
 to expose its largest nonnegative prefix sum; no individual clipping

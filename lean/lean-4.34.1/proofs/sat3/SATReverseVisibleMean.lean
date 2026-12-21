@@ -1,4 +1,7 @@
-import SATReverseBoundedClauseTilt
+module
+
+public import SATReverseBoundedClauseTilt
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

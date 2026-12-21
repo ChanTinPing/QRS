@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathRetainedNearUnit
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathRetainedNearUnit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset

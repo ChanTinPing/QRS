@@ -1,5 +1,8 @@
-import Response.Regular.InputFloor
-import Response.Regular.RestrictedSquares
+module
+
+public import Response.Regular.InputFloor
+public import Response.Regular.RestrictedSquares
+@[expose] public section
 
 open Real
 noncomputable section

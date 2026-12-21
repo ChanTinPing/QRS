@@ -1,5 +1,8 @@
-import Response.Cube.Normalize
-import Mathlib.Data.List.Permutation
+module
+
+public import Response.Cube.Normalize
+public import Mathlib.Data.List.Permutation
+@[expose] public section
 
 noncomputable section
 open Finset

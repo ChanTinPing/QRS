@@ -1,5 +1,8 @@
-import SATTaggedRPrice
-import SATTaggedPrior
+module
+
+public import SATTaggedRPrice
+public import SATTaggedPrior
+@[expose] public section
 
 /-! The three prices are signed. Scale up by 10²⁴ to avoid any
 floating-point division, or even integer rounding, in the final test. -/

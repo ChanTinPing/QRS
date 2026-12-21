@@ -1,7 +1,10 @@
-import Response.Regular.Decay
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Response.Regular.Decay
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 open Finset
 open scoped Classical

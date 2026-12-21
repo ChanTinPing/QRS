@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldWordCard
-import TrueFourCycleNativeUnbranchedWords
+module
+
+public import TrueFourCycleNativeLateOldWordCard
+public import TrueFourCycleNativeUnbranchedWords
+@[expose] public section
 
 /-! Deduplicate old requested rows without charging an entire common
 ancestry twice. Only the first outgoing gate at a fork of two

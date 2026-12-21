@@ -1,4 +1,7 @@
-import Response.Cube.UniformClocks
+module
+
+public import Response.Cube.UniformClocks
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

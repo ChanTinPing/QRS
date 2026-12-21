@@ -1,5 +1,8 @@
-import TransitiveAction
-import BlockLoss
+module
+
+public import TransitiveAction
+public import BlockLoss
+@[expose] public section
 
 /-!
 # Uniform correlation bounds from the invariant replica law

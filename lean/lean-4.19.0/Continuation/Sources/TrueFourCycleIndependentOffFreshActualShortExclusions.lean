@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshCanonicalCellRelative
-import TrueFourCycleIndependentOffFreshLongForkEntry
+module
+
+public import TrueFourCycleIndependentOffFreshCanonicalCellRelative
+public import TrueFourCycleIndependentOffFreshLongForkEntry
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

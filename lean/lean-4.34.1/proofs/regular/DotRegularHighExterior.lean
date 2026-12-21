@@ -1,7 +1,10 @@
-import DotRegularHigh
-import Response.Regular.Quantitative
-import Response.Regular.Endpoint
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import DotRegularHigh
+public import Response.Regular.Quantitative
+public import Response.Regular.Endpoint
+public import Mathlib.Algebra.Order.Floor.Semiring
+@[expose] public section
 
 /-! The high-degree exterior does not use a cross-degree regular coupling:
 one negative scaled test, followed by checked occupancy persistence. -/

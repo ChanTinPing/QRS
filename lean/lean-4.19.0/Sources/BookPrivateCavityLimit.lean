@@ -1,6 +1,9 @@
-import BookPrivateCavityDepth
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import BookPrivateCavityDepth
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.ContinuousMap.Compact
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory intervalIntegral Set Filter

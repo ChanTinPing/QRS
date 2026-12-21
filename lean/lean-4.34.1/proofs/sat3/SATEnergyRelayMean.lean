@@ -1,6 +1,9 @@
-import SATEnergyFullRelayResponse
-import SATEnergyAVRelayRows
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATEnergyFullRelayResponse
+public import SATEnergyAVRelayRows
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-!
 # Expectation of the actual relay row under two independent bare arms

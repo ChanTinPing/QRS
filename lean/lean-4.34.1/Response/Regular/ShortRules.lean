@@ -1,4 +1,7 @@
-import Response.Regular.MeanCells
+module
+
+public import Response.Regular.MeanCells
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

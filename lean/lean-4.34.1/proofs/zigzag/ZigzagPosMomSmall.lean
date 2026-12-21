@@ -1,4 +1,7 @@
-import ZigzagPosMomCost
+module
+
+public import ZigzagPosMomCost
+@[expose] public section
 
 /-! A residual set of asymptotically full size has negligible damage
 after any prescribed positive power of extra colours. -/

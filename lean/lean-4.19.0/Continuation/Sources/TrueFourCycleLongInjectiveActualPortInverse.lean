@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveRawLocalFootprint
-import TrueFourCycleLongInjectiveActualLocalPort
-import TrueFourCycleLongInjectiveNativeMiddleCell
+module
+
+public import TrueFourCycleLongInjectiveRawLocalFootprint
+public import TrueFourCycleLongInjectiveActualLocalPort
+public import TrueFourCycleLongInjectiveNativeMiddleCell
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

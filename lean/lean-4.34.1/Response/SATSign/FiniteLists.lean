@@ -1,4 +1,7 @@
-import Response.SATSign.SchurBounds
+module
+
+public import Response.SATSign.SchurBounds
+@[expose] public section
 
 namespace Response.SATSign.Schur
 

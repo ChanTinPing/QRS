@@ -1,4 +1,7 @@
-import TrueFourCycleNativeScopedInvokeCapacity
+module
+
+public import TrueFourCycleNativeScopedInvokeCapacity
+@[expose] public section
 
 /-! A clean prefix of the genuine mixed scanner never creates a
 logical alias. This includes a pending eager read whose labels and

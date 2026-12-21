@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkPriceScale
-import TrueFourCyclePrefixSignedGradientPower
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkPriceScale
+public import TrueFourCyclePrefixSignedGradientPower
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TrueFourCycle JSP960.BookPrivateCavity

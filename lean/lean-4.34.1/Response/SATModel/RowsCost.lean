@@ -1,4 +1,7 @@
-import Response.SATModel.Rows62
+module
+
+public import Response.SATModel.Rows62
+@[expose] public section
 
 /-!
 # Denominator accounting for the 62 by 62 certificate

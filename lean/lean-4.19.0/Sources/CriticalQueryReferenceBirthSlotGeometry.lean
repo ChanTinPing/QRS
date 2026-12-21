@@ -1,5 +1,8 @@
-import CriticalQueryReferenceBirthCalendarExact
-import CriticalQueryReferenceFIFORowFinish
+module
+
+public import CriticalQueryReferenceBirthCalendarExact
+public import CriticalQueryReferenceFIFORowFinish
+@[expose] public section
 namespace JSP960.CriticalQuery.Reference
 open Finset
 noncomputable section

@@ -1,5 +1,8 @@
-import SATEnergyTrueEdgeReadFiltration
-import SATReverseInvMoments
+module
+
+public import SATEnergyTrueEdgeReadFiltration
+public import SATReverseInvMoments
+@[expose] public section
 
 /-! XXVI(4)'s true cancellation at the distinguished clause port.
 The density fixes the first incoming variable bit to zero. It does

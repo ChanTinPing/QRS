@@ -1,4 +1,7 @@
-import Response.ERLower.RateBridge
+module
+
+public import Response.ERLower.RateBridge
+@[expose] public section
 
 open Real Response.ER Response.Overlap
 noncomputable section

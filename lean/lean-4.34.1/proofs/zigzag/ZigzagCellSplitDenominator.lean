@@ -1,4 +1,7 @@
-import ZigzagCellOccupancyBound
+module
+
+public import ZigzagCellOccupancyBound
+@[expose] public section
 
 /-! Pay the large cells at their own occupancy scale before the
 remaining cells. -/

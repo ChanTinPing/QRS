@@ -1,6 +1,9 @@
-import Response.SATSign.FaceHighRho
-import Response.SATSign.FaceHighTaylor
-import Response.SATSign.FaceHighAffine
+module
+
+public import Response.SATSign.FaceHighRho
+public import Response.SATSign.FaceHighTaylor
+public import Response.SATSign.FaceHighAffine
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

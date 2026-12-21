@@ -1,8 +1,11 @@
-import SATTaggedResidual
-import SATTaggedCloud
-import SATTaggedMean
-import SATTaggedAmount
-import Response.SATSign.FaceHighPressureRows
+module
+
+public import SATTaggedResidual
+public import SATTaggedCloud
+public import SATTaggedMean
+public import SATTaggedAmount
+public import Response.SATSign.FaceHighPressureRows
+@[expose] public section
 
 /-!
 # The new finite warning price

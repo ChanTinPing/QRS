@@ -1,6 +1,9 @@
-import Response.ER.Kernel
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Response.ER.Kernel
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Algebra.MvPolynomial.Eval
+@[expose] public section
 
 /-! Comparison of genuine compact report distributions. The functions
 need only separate points; prior and posterior coordinates can both be

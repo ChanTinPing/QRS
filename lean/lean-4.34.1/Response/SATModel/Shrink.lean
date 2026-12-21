@@ -1,4 +1,7 @@
-import Response.SATModel.Diagonal
+module
+
+public import Response.SATModel.Diagonal
+@[expose] public section
 
 /-!
 # Contracting the actual nonlinear map

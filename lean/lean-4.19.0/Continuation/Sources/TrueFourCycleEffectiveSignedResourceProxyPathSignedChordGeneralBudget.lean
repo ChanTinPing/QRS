@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedChordEndpoint
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedChordEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

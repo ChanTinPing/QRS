@@ -1,5 +1,8 @@
-import SATDotSelectedMiddle
-import SATDotActualLowCore
+module
+
+public import SATDotSelectedMiddle
+public import SATDotActualLowCore
+@[expose] public section
 
 /-! No remaining estimate on a stationary report is assumed. This
 statement concerns the score, not the finite random-graph realization. -/

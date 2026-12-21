@@ -1,5 +1,8 @@
-import BookSingleSurvivalFirstMoment
-import BookSingleSurvivalUniformCalibration
+module
+
+public import BookSingleSurvivalFirstMoment
+public import BookSingleSurvivalUniformCalibration
+@[expose] public section
 
 /-! # One physical host certificate supplies all local lower-book fields -/
 namespace JSP960.BookSingleSurvival.LocalCavityCertificate

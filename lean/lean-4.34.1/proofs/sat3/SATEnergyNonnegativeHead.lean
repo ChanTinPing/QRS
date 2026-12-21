@@ -1,5 +1,8 @@
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 /-! Lower bounds via finite dictionaries. No uniform cardinality estimate
 over public types is needed. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleForwardAssayPrune
-import BookJointSurvivalBirthOwnership
+module
+
+public import TrueFourCycleForwardAssayPrune
+public import BookJointSurvivalBirthOwnership
+@[expose] public section
 
 /-! Future positive forward marks cannot be claimed as births by older
 backward probes. If their third label is already enrolled nevertheless,

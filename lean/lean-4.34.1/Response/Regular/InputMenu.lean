@@ -1,5 +1,8 @@
-import Response.Regular.StarLaw
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+module
+
+public import Response.Regular.StarLaw
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+@[expose] public section
 
 open Finset
 open scoped Classical

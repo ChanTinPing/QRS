@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyEquationSlots
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyEquationSlots
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

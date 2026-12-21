@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4MomentSqueeze
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4MomentSqueeze
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity

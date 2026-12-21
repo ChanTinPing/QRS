@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateDecodedCoreReplay
-import TrueFourCycleNativeLateFiberIntegral
-import TrueFourCycleNativePairedFirstExtraChart
+module
+
+public import TrueFourCycleNativeLateDecodedCoreReplay
+public import TrueFourCycleNativeLateFiberIntegral
+public import TrueFourCycleNativePairedFirstExtraChart
+@[expose] public section
 
 /-! Extract a capped chart at the *literal rejected marker* of the
 shared six-phase read program. Positively paid paths may be attached

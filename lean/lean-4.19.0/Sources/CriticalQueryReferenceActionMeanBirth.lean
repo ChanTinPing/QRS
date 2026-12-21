@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionVetoLoss
-import CriticalQueryReferenceActionDecode
+module
+
+public import CriticalQueryReferenceActionVetoLoss
+public import CriticalQueryReferenceActionDecode
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

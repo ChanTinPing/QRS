@@ -1,5 +1,8 @@
-import ZigzagMarkOccupancy
-import ZigzagSparseExtraction
+module
+
+public import ZigzagMarkOccupancy
+public import ZigzagSparseExtraction
+@[expose] public section
 
 /-! The local exponential moment for the actual pair of top-class
 placements, with independent two-point vertex marks. -/

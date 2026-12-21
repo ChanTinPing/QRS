@@ -1,4 +1,7 @@
-import ZigzagRepairNextMasks
+module
+
+public import ZigzagRepairNextMasks
+@[expose] public section
 
 /-! A complete finite assembly for a single type of larger matching.
 The distance term occurs only against the absolute mean margin. -/

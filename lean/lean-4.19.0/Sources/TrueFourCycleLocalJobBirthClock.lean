@@ -1,5 +1,8 @@
-import TrueFourCycleJobClockSplit
-import BookJointSurvivalBirthTimeOrder
+module
+
+public import TrueFourCycleJobClockSplit
+public import BookJointSurvivalBirthTimeOrder
+@[expose] public section
 
 /-! The strict physical birth-clock proof uses only invocations at the same unmarked focus before the selected job endpoint. It does not assume unrelated raw tapes have a shared timeline. -/
 namespace JSP960.TrueFourCycle

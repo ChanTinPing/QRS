@@ -1,4 +1,7 @@
-import Response.SATSign.FaceLoss
+module
+
+public import Response.SATSign.FaceLoss
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

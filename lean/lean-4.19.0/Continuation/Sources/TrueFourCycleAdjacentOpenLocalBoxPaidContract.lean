@@ -1,6 +1,9 @@
+module
+
 -- Source only. Preserve the exact already-priced true→trimmed contraction debt.
-import TrueFourCycleAdjacentOpenLocalBoxContract
-import TrueFourCycleAdjacentTrueTransferPaid
+public import TrueFourCycleAdjacentOpenLocalBoxContract
+public import TrueFourCycleAdjacentTrueTransferPaid
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

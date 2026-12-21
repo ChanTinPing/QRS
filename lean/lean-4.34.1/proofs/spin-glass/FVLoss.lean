@@ -1,4 +1,7 @@
-import ChainOrder
+module
+
+public import ChainOrder
+@[expose] public section
 
 /-!
 # Loss from a small set of exceptional pairs

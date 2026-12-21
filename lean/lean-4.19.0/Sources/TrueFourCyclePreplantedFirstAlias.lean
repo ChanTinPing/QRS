@@ -1,5 +1,8 @@
-import TrueFourCycleCoreOwnedClockKeys
-import TrueFourCyclePreplantedActualStop
+module
+
+public import TrueFourCycleCoreOwnedClockKeys
+public import TrueFourCyclePreplantedActualStop
+@[expose] public section
 
 /-! A genuine attempted alias in a preplanted effective cone cannot
 be the first geometric event merely because it was an eager read.

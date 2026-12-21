@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleUniformInjection
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalDecoder
+module
+
+public import CriticalQueryActualLateNativeHoleUniformInjection
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalDecoder
+@[expose] public section
 
 /-! Uniform labels on the whole original sample imply uniform injective
 positions of the cyclic decorations, even if those decorations were

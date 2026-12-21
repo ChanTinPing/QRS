@@ -1,6 +1,9 @@
-import TrueFourCycleThinOriginalSectorReadout
-import TrueFourCycleIndependentOffNativePhysicalCoverage
-import TrueFourCycleIndependentOffNativeOrdinaryRepeatPartition
+module
+
+public import TrueFourCycleThinOriginalSectorReadout
+public import TrueFourCycleIndependentOffNativePhysicalCoverage
+public import TrueFourCycleIndependentOffNativeOrdinaryRepeatPartition
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity

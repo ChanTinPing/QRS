@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsTwoCutChart
-import CriticalQueryTrueResidualSimplePathsSparseBoundaries
+module
+
+public import CriticalQueryTrueResidualSimplePathsTwoCutChart
+public import CriticalQueryTrueResidualSimplePathsSparseBoundaries
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset
 noncomputable section

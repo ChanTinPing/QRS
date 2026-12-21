@@ -1,5 +1,8 @@
-import HighTemperature
-import Mathlib.Analysis.PSeries
+module
+
+public import HighTemperature
+public import Mathlib.Analysis.PSeries
+@[expose] public section
 
 /-!
 # A common high-temperature window for free and periodic chains

@@ -1,4 +1,7 @@
-import Response.SAT.Log
+module
+
+public import Response.SAT.Log
+@[expose] public section
 
 /-! Two univariate certificates for a conditional upper price on the warning.
 The squared polynomials and the positive remainder are checked over the rationals. -/

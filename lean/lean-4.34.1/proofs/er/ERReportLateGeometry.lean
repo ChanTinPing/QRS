@@ -1,5 +1,8 @@
-import ERReportTypedNamed
-import ERReportLatePin
+module
+
+public import ERReportTypedNamed
+public import ERReportLatePin
+@[expose] public section
 
 /-! Concrete uniform numerical hypotheses for D2 along the actual late
 shortened macro rows. These are the source floors, not a limit through

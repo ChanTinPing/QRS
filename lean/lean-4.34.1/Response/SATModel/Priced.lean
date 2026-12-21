@@ -1,4 +1,7 @@
-import Response.SATModel.UnitEntry
+module
+
+public import Response.SATModel.UnitEntry
+@[expose] public section
 
 /-!
 # Two-column finite comparison

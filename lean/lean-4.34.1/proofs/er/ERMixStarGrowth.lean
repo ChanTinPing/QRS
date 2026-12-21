@@ -1,4 +1,7 @@
-import ERMixStarBounds
+module
+
+public import ERMixStarBounds
+@[expose] public section
 
 /-! Closure estimates for nonlinear star reads. -/
 noncomputable section

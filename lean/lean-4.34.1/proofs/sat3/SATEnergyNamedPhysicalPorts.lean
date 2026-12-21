@@ -1,4 +1,7 @@
-import SATEnergyWordPortDisintegrate
+module
+
+public import SATEnergyWordPortDisintegrate
+@[expose] public section
 
 /-! A fixed physical root word with one actual selected occurrence
 does not redraw marks between label depths. The source intensity

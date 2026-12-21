@@ -1,4 +1,7 @@
-import ZigzagTransEnvelope
+module
+
+public import ZigzagTransEnvelope
+@[expose] public section
 
 /-! Uniform cost for the unexposed part of a marked placement.
 The same local estimate applies after exposing all points of a

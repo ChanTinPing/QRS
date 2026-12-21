@@ -1,5 +1,8 @@
-import Response.SATSign.FiniteLists
-import Response.SATSign.SchurPolynomial
+module
+
+public import Response.SATSign.FiniteLists
+public import Response.SATSign.SchurPolynomial
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset

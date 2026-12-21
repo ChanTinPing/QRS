@@ -1,4 +1,7 @@
-import TrueFourCycleCrossColourPivot
+module
+
+public import TrueFourCycleCrossColourPivot
+@[expose] public section
 
 /-! Registration roots include the physical extra itself. This version
 does not assume later births all pivot on ordinary resources:

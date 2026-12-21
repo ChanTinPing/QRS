@@ -1,6 +1,9 @@
-import ERStitchBits
-import ERMarkedSteps
-import ERShorter
+module
+
+public import ERStitchBits
+public import ERMarkedSteps
+public import ERShorter
+@[expose] public section
 
 /-! Specialization to the prefix with one block removed. Only the
 ordered whole list supplies the marked entropy. -/

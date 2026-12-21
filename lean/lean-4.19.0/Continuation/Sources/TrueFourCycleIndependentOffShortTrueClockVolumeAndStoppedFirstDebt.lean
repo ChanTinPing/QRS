@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueBackwardRowMajorant
-import Mathlib.Data.Complex.Exponential
+module
+
+public import TrueFourCycleIndependentOffShortTrueBackwardRowMajorant
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

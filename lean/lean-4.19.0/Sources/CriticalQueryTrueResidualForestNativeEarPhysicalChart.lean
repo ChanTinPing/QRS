@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualForestNativeEarArcLift
-import CriticalQueryTrueResidualForestNativeEarChunkIndex
-import CriticalQueryTrueResidualForestNativeEarRotate
-import CriticalQueryTrueResidualForestNativeEarContained
+module
+
+public import CriticalQueryTrueResidualForestNativeEarArcLift
+public import CriticalQueryTrueResidualForestNativeEarChunkIndex
+public import CriticalQueryTrueResidualForestNativeEarRotate
+public import CriticalQueryTrueResidualForestNativeEarContained
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import SignedLaw
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import SignedLaw
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+@[expose] public section
 
 /-!
 # Correlation derivative

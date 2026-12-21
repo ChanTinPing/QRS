@@ -1,4 +1,7 @@
-import ERWarningProjection
+module
+
+public import ERWarningProjection
+@[expose] public section
 
 /-! Conditional history weights of the continuing child. Summing
 over the parent removes its deterministic history builder. -/

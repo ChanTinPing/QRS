@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairRankPayoff
+module
+
+public import CriticalQueryPhysicalPairRankPayoff
+@[expose] public section
 
 /-! The protected-pair ledger runs on the actual ordered FIFO, including
 dummy/inactive attempts. A gate can reject such a row without advancing

@@ -1,4 +1,7 @@
-import Response.SAT.Improved
+module
+
+public import Response.SAT.Improved
+@[expose] public section
 open MeasureTheory Set
 noncomputable section
 namespace Response.SAT.Reflection

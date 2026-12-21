@@ -1,6 +1,9 @@
+module
+
 -- Source-only: relative law replacement on each *independent* probe tape.
-import TrueFourCycleAdjacentOpenJointProbeTransfer
-import TrueFourCycleEffectiveProbeMarginals
+public import TrueFourCycleAdjacentOpenJointProbeTransfer
+public import TrueFourCycleEffectiveProbeMarginals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Finset Set JSP960.BookPrivateCavity

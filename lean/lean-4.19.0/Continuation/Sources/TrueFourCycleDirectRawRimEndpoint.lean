@@ -1,6 +1,9 @@
-import TrueFourCycleDirectNativeMixedBudget
-import TrueFourCycleDirectLiteralCells
-import TrueFourCycleIndependentClipRecovery
+module
+
+public import TrueFourCycleDirectNativeMixedBudget
+public import TrueFourCycleDirectLiteralCells
+public import TrueFourCycleIndependentClipRecovery
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

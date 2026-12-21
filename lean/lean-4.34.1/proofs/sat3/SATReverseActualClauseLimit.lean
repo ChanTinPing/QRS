@@ -1,5 +1,8 @@
-import SATReverseActualSiblingSeries
-import SATReverseActualVariableLimit
+module
+
+public import SATReverseActualSiblingSeries
+public import SATReverseActualVariableLimit
+@[expose] public section
 
 /-! The clause root has two arms and keeps the other arm's bare shape
 in the comparison. A zero-distance clause mask may discard the entire

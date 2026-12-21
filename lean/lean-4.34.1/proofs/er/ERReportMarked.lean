@@ -1,5 +1,8 @@
-import ERReportRootEmit
-import ERReportBufferOrbit
+module
+
+public import ERReportRootEmit
+public import ERReportBufferOrbit
+@[expose] public section
 
 /-! Exact finite, globally rooted read of the literal original tape and
 pairing. First guard the original prefix; do not draw a fresh word or

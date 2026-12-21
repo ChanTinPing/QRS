@@ -1,6 +1,9 @@
-import Response.Regular.DisjointRecord
-import Response.Regular.InputMenu
-import Mathlib.Data.Fintype.Prod
+module
+
+public import Response.Regular.DisjointRecord
+public import Response.Regular.InputMenu
+public import Mathlib.Data.Fintype.Prod
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

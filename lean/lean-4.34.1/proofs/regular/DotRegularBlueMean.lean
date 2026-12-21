@@ -1,4 +1,7 @@
-import DotRegularBlueSwitch
+module
+
+public import DotRegularBlueSwitch
+@[expose] public section
 
 /-! To feed the finite switching estimate, only the probabilities of
 one or two specified disjoint blue partners are needed. This is a

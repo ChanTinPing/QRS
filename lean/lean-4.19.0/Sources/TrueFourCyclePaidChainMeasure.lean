@@ -1,6 +1,9 @@
-import TrueFourCyclePairedPathShape
-import BookPrivateCavityPaidPairWindow
-import BookJointSurvivalTimedIntegral
+module
+
+public import TrueFourCyclePairedPathShape
+public import BookPrivateCavityPaidPairWindow
+public import BookJointSurvivalTimedIntegral
+@[expose] public section
 
 /-! Exact scalar clock payment for a retained decreasing pivotal chain,
 after the completed geometric and private-section comparison. No

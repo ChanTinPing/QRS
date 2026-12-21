@@ -1,5 +1,8 @@
-import ERReportLateGeometry
-import ERReportOldBandTail
+module
+
+public import ERReportLateGeometry
+public import ERReportOldBandTail
+@[expose] public section
 
 /-! The uniform late old-only guard yields a physical bucket lower count,
 with enough mass to pay the genuine offer of every residual degree. -/

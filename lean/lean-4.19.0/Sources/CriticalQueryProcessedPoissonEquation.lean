@@ -1,5 +1,8 @@
-import CriticalQueryActualHostBins
-import CriticalQueryFIFORegulator
+module
+
+public import CriticalQueryActualHostBins
+public import CriticalQueryFIFORegulator
+@[expose] public section
 
 /-!
 # Truncated host Poisson equation for the *processed* signed codegree sum

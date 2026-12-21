@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixHilbertIntegral
-import BookJointSurvivalCavityInterior
+module
+
+public import TerminalEdgeMassNativePrefixHilbertIntegral
+public import BookJointSurvivalCavityInterior
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset MeasureTheory intervalIntegral NormedSpace

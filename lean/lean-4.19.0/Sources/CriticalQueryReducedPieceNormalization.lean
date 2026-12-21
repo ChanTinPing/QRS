@@ -1,5 +1,8 @@
-import CriticalQueryIndependentShortPieces
-import CriticalQueryShortPieceMarginal
+module
+
+public import CriticalQueryIndependentShortPieces
+public import CriticalQueryShortPieceMarginal
+@[expose] public section
 
 /-! A checked geometric reduced-piece description turns the physical
 pointwise upper into a genuine normalized independent forest reference.

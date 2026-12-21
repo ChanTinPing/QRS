@@ -1,4 +1,7 @@
-import TrueFourCycleForwardNativeRosterMass
+module
+
+public import TrueFourCycleForwardNativeRosterMass
+@[expose] public section
 
 /-! The actual low-excess contribution to the forward cascade square
 on the original two-world clock array at the accepted-step handoff.

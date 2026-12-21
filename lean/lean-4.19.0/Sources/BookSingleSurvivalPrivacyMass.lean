@@ -1,5 +1,8 @@
-import BookSingleSurvivalPairScore
-import BookPrivateCavityBookLaw
+module
+
+public import BookSingleSurvivalPairScore
+public import BookPrivateCavityBookLaw
+@[expose] public section
 
 /-! # The actual rectangle probability is the calibrated private book mass -/
 namespace JSP960.BookSingleSurvival.PrivacyMass

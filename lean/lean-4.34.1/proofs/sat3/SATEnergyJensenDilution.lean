@@ -1,4 +1,7 @@
-import SATEnergyActualNorthCalibration
+module
+
+public import SATEnergyActualNorthCalibration
+@[expose] public section
 
 /-!
 # One-moment dilution replaces the three-scale Hermite envelope

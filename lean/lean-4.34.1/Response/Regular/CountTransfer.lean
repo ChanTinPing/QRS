@@ -1,4 +1,7 @@
-import Response.Regular.HardOutSmall
+module
+
+public import Response.Regular.HardOutSmall
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,6 +1,9 @@
-import SATEnergyCavityPorts
-import Response.SAT.Batch
-import Response.SAT.Cont
+module
+
+public import SATEnergyCavityPorts
+public import Response.SAT.Batch
+public import Response.SAT.Cont
+@[expose] public section
 
 /-! Pass from (8) to a single scalar score using the complementary
 coordinates for Poisson products and the same two-arm price everywhere. -/

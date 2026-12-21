@@ -1,5 +1,8 @@
-import SATTaggedSlope
-import SATTaggedFlow
+module
+
+public import SATTaggedSlope
+public import SATTaggedFlow
+@[expose] public section
 
 /-! A signed derivative cap gives the root tangent over the entire
 unmeshed interval. No limiting argument at x=0 is required. -/

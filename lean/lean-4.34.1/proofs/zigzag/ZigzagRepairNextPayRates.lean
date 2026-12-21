@@ -1,6 +1,9 @@
-import ZigzagRepairNextPay
-import ZigzagRepairNextPayment
-import ZigzagCellActivityRates
+module
+
+public import ZigzagRepairNextPay
+public import ZigzagRepairNextPayment
+public import ZigzagCellActivityRates
+@[expose] public section
 
 /-! Joint bounds for the unrestricted first contact and the restricted
 second contact at the 4/3 transition. -/

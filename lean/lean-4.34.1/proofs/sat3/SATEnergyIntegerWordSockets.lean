@@ -1,5 +1,8 @@
-import SATEnergyFiniteGardenTable
-import SATEnergyFiniteWordInventoryRound
+module
+
+public import SATEnergyFiniteGardenTable
+public import SATEnergyFiniteWordInventoryRound
+@[expose] public section
 
 /-! Turn rounded multiplicities into the literal finite words and sockets,
 including one born row per counted singleton deficit. No substitute local

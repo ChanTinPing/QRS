@@ -1,4 +1,7 @@
-import ERMixLowBlock
+module
+
+public import ERMixLowBlock
+@[expose] public section
 
 /-! Exact likelihood moments via calibration before averaging over the
 degree. The centred scalar remains valid for random priors. -/

@@ -1,5 +1,8 @@
-import ERStarSampler
-import Response.SATGraph.Bulk
+module
+
+public import ERStarSampler
+public import Response.SATGraph.Bulk
+@[expose] public section
 
 /-! The two concentration bands use independent whole macros for supply
 and independent oriented requests for demand. -/

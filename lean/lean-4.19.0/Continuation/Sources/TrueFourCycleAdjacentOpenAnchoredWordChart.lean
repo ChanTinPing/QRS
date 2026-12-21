@@ -1,6 +1,9 @@
+module
+
 -- Source-only: real live induced open roster reindexed exactly to direct physical words.
-import TrueFourCycleAdjacentOpenWordInduced
-import TrueFourCycleNativeInitialAcceptedPrefixAverage
+public import TrueFourCycleAdjacentOpenWordInduced
+public import TrueFourCycleNativeInitialAcceptedPrefixAverage
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

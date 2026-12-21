@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleCodegreeCorridor
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleCodegreeCorridor
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

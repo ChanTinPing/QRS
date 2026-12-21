@@ -1,4 +1,7 @@
-import ERWarningLaw
+module
+
+public import ERWarningLaw
+@[expose] public section
 
 /-! The exact cavity output of a free, symmetric input list. -/
 noncomputable section

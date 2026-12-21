@@ -1,4 +1,7 @@
-import ZigzagPosMomLedgerCross
+module
+
+public import ZigzagPosMomLedgerCross
+@[expose] public section
 
 /-! In the long-overlap estimate the full forcing charge remains.
 The power of two counts only common edges outside the observed holes. -/

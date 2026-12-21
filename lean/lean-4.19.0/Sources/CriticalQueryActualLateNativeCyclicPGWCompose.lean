@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWAveragePacket
-import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
-import CriticalQueryExactMarkTV
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWAveragePacket
+public import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
+public import CriticalQueryExactMarkTV
+@[expose] public section
 
 /-! Compose the literal planted-tape law, the clean physical canvas,
 and the canonical labelled PGW canvas. Rejected packets are paid

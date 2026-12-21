@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourBaseline
-import Response.ERLower.QRSColourPoisson
+module
+
+public import Response.ERLower.QRSColourBaseline
+public import Response.ERLower.QRSColourPoisson
+@[expose] public section
 
 /-! Genuine ordinary ER star response. The complete Poisson
 distribution stays in the theorem; it is not a fixed-degree proxy. -/

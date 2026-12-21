@@ -1,5 +1,8 @@
-import SATEnergyShapeStreamDecoder
-import SATEnergyActualSelectedStar
+module
+
+public import SATEnergyShapeStreamDecoder
+public import SATEnergyActualSelectedStar
+@[expose] public section
 
 /-! Extend scalar stationary endogeny to the entire genuine bare environment.
 A finite frame has its counted signed shape plus finitely many leaf fields,

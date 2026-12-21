@@ -1,4 +1,7 @@
-import ZigzagLocalHazard
+module
+
+public import ZigzagLocalHazard
+@[expose] public section
 
 /-! Append a finite list of avoidance rules to a possibly very rare
 initial event. Only the appended list pays the squared-marginal and

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeCleanSixNamedReplay
+module
+
+public import TrueFourCycleNativeCleanSixNamedReplay
+@[expose] public section
 
 /-! The reverse direction for one literal clean open-core mark:
 nonzero score forces a fully enrolled real preplant and exactly

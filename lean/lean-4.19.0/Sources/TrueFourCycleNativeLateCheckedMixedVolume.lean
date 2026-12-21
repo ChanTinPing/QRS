@@ -1,5 +1,8 @@
-import TrueFourCycleNativeNamedActualPayment
-import TrueFourCycleNativeLateCheckedDensity
+module
+
+public import TrueFourCycleNativeNamedActualPayment
+public import TrueFourCycleNativeLateCheckedDensity
+@[expose] public section
 
 /-! A stopped old-clock density that is only sharp on the unit box
 is sufficient for the actual mixed-cell payment. Outside the box

@@ -1,4 +1,7 @@
-import ZigzagProfileTests
+module
+
+public import ZigzagProfileTests
+@[expose] public section
 
 /-! A fractional-power threshold test. The ratio of two graph masses
 is evaluated directly on the ambient graph. -/

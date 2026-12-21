@@ -1,4 +1,7 @@
-import SATReversePaidVolumes
+module
+
+public import SATReversePaidVolumes
+@[expose] public section
 
 /-! The actual vs concealed marked history price vanishes. This
 is uniform in the queue's depth, degree guard and finite trace length.

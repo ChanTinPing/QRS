@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualCenter
+module
+
+public import CriticalQueryTrueResidualCenter
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

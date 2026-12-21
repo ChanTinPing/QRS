@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleWeights
-import RemovalTerminalLawEarlyTrackingBFLWords
-import RemovalTerminalLawEarlyTrackingBFLOuterAll
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleWeights
+public import RemovalTerminalLawEarlyTrackingBFLWords
+public import RemovalTerminalLawEarlyTrackingBFLOuterAll
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeAcceptingWorld
-import TrueFourCycleForwardNativeChargedWord
+module
+
+public import TrueFourCycleForwardNativeAcceptingWorld
+public import TrueFourCycleForwardNativeChargedWord
+@[expose] public section
 
 /-! Genuine, raw, bounded-excess forward word. Selecting the actual
 accepting replica (not any surviving auxiliary pair) allows support

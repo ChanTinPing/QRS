@@ -1,6 +1,9 @@
+module
 
-import BookSingleSurvivalFixedGate
-import BookSingleSurvivalRareCover
+
+public import BookSingleSurvivalFixedGate
+public import BookSingleSurvivalRareCover
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

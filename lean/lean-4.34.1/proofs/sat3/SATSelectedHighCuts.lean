@@ -1,7 +1,10 @@
-import Response.SATSign.FaceHighStationary
-import Response.SATSign.FaceHighDualActual
-import Response.SAT.GBox
-import Response.SATModel.Boundary
+module
+
+public import Response.SATSign.FaceHighStationary
+public import Response.SATSign.FaceHighDualActual
+public import Response.SAT.GBox
+public import Response.SATModel.Boundary
+@[expose] public section
 
 /-! The selected stationary channel satisfies the actual common-warning cut. -/
 

@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryActualOff
-import TrueFourCycleSameMOrdinaryRawInterface
-import TrueFourCycleSameMCommonCutOrdinaryOnly
+module
+
+public import TrueFourCycleSameMOrdinaryActualOff
+public import TrueFourCycleSameMOrdinaryRawInterface
+public import TrueFourCycleSameMCommonCutOrdinaryOnly
+@[expose] public section
 
 /-! Source-only final one-sided same-M consumer. The conditional signed
 post-quarter debit is the only explicit probability hypothesis. -/

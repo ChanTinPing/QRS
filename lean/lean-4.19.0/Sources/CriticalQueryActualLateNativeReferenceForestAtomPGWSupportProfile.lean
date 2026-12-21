@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWRecognizeExact
-import CriticalQueryActualLateNativeReferenceForestAtomPGWLegalKey
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWRecognizeExact
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWLegalKey
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable SimpleGraph
 open scoped Classical

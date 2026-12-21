@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeCyclicPerronPacket
-import CriticalQueryTrueResidualSimplePathsNativeHost
-import CriticalQueryPhysicalHostCodegree
-import CriticalQueryTrueResidualForestNativeRingThreeCap
+module
+
+public import CriticalQueryActualLateNativeCyclicPerronPacket
+public import CriticalQueryTrueResidualSimplePathsNativeHost
+public import CriticalQueryPhysicalHostCodegree
+public import CriticalQueryTrueResidualForestNativeRingThreeCap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset JSP960.TerminalDegreeAdaptive JSP960.TerminalDegreeAdaptive.ManySpines

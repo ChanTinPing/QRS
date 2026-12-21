@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickRawRank
+module
+
+public import TrueFourCycleSameMOrdinaryThickRawRank
+@[expose] public section
 
 /-! Source only. Both orientations of the native raw quarter score on the original accepted rank. -/
 namespace JSP960.TrueFourCycle

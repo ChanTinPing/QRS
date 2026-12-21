@@ -1,6 +1,9 @@
-import TrueFourCycleForwardEnumeration
-import BookSingleSurvivalOffPathTiming
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import TrueFourCycleForwardEnumeration
+public import BookSingleSurvivalOffPathTiming
+public import Mathlib.MeasureTheory.Measure.Real
+@[expose] public section
 
 /-! Sum the true clean paired certificates without a factorial loss
 from the ordering word. All addresses are in a fixed host catalogue.

@@ -1,4 +1,7 @@
-import TerminalDegreeGridEventTransfer
+module
+
+public import TerminalDegreeGridEventTransfer
+@[expose] public section
 
 /-! Exact transfer of any comparison-invariant cutoff event between
 the continuous fresh tape and a finite grid. Ties are charged once;

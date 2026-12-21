@@ -1,5 +1,8 @@
-import ERMixStarGrowth
-import Response.ER.Monotone
+module
+
+public import ERMixStarGrowth
+public import Response.ER.Monotone
+@[expose] public section
 
 /-! Numerical consequences of the scalar comparison window. -/
 noncomputable section

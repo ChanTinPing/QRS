@@ -1,5 +1,8 @@
-import Response.Regular.CountTransfer
-import Response.Regular.FineBalance
+module
+
+public import Response.Regular.CountTransfer
+public import Response.Regular.FineBalance
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,6 +1,9 @@
-import TrueFourCyclePreplantedDiagnosticSpread
-import BookJointSurvivalMixedAnneal
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import TrueFourCyclePreplantedDiagnosticSpread
+public import BookJointSurvivalMixedAnneal
+public import Mathlib.MeasureTheory.Measure.Real
+@[expose] public section
 
 /-! Suffix enumeration after a physical diagnostic stops. The
 preplanted core steps have known labels even when they were not read

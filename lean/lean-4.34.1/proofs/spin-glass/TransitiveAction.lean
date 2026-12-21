@@ -1,5 +1,8 @@
-import SpinChain
-import Mathlib.Probability.Independence.InfinitePi
+module
+
+public import SpinChain
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # Site permutations of an upper-triangular Gaussian spin system

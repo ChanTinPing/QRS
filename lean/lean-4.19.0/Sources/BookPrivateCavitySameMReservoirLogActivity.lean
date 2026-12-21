@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirCountDeleteMany
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import BookPrivateCavitySameMReservoirCountDeleteMany
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickRawRank
+module
+
+public import TrueFourCycleSameMOrdinaryThickRawRank
+@[expose] public section
 
 /-! Source-only actual guarded pre-state instantiation through the
 quarter cut; every bound concerns the reached host before its next

@@ -1,4 +1,7 @@
-import Response.SATModel.UnitLog
+module
+
+public import Response.SATModel.UnitLog
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

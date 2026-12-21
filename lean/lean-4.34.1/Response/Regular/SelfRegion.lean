@@ -1,5 +1,8 @@
-import Response.Regular.SelfPin
-import Response.ER.Fibre
+module
+
+public import Response.Regular.SelfPin
+public import Response.ER.Fibre
+@[expose] public section
 
 open Finset
 open scoped Classical

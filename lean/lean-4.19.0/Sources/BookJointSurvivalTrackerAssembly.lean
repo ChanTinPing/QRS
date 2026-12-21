@@ -1,4 +1,7 @@
-import BookJointSurvivalPrefixGuard
+module
+
+public import BookJointSurvivalPrefixGuard
+@[expose] public section
 
 /-! End-to-end finite *real* upper input from a single stopped tracker.
 Its only graph-control assumptions are common prefix tracking and full

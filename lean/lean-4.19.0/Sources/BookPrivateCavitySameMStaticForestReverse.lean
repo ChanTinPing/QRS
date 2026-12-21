@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMarkedForestMass
+module
+
+public import BookPrivateCavitySameMStaticMarkedForestMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

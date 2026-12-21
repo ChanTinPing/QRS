@@ -1,5 +1,8 @@
-import CriticalQueryReferenceTriangleDiscoveries
-import CriticalQueryReferenceVetoConditional
+module
+
+public import CriticalQueryReferenceTriangleDiscoveries
+public import CriticalQueryReferenceVetoConditional
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

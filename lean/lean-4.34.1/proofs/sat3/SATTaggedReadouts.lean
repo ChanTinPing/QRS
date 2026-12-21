@@ -1,5 +1,8 @@
-import SATTaggedExpansion
-import SATTaggedCredit
+module
+
+public import SATTaggedExpansion
+public import SATTaggedCredit
+@[expose] public section
 
 /-! Only the first two intensity coordinates enter the low-row costs. -/
 noncomputable section

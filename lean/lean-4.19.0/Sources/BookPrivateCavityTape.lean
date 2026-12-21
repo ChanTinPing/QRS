@@ -1,6 +1,9 @@
-import BookPrivateCavityLimit
-import BookPrivateCavityProbability
-import Mathlib.Tactic
+module
+
+public import BookPrivateCavityLimit
+public import BookPrivateCavityProbability
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set intervalIntegral

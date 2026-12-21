@@ -1,4 +1,7 @@
-import BookJointSurvivalMixedAnneal
+module
+
+public import BookJointSurvivalMixedAnneal
+@[expose] public section
 
 /-! The exact first-crossing cap. Extra edges omitted at the crossing
 all touch the one fresh endpoint. No prior evaluated triangle touches it,

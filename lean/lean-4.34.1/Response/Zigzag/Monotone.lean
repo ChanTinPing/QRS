@@ -1,5 +1,8 @@
-import Response.Zigzag.Good
-import Response.Zigzag.SharpRate
+module
+
+public import Response.Zigzag.Good
+public import Response.Zigzag.SharpRate
+@[expose] public section
 open Real Filter Finset
 open scoped Topology Classical
 noncomputable section

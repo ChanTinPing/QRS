@@ -1,5 +1,8 @@
-import Response.ER.Affinity
-import Response.ER.ProbeLaw
+module
+
+public import Response.ER.Affinity
+public import Response.ER.ProbeLaw
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Channel

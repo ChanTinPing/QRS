@@ -1,5 +1,8 @@
-import Response.Regular.LocatorBound
-import Response.Regular.Window
+module
+
+public import Response.Regular.LocatorBound
+public import Response.Regular.Window
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

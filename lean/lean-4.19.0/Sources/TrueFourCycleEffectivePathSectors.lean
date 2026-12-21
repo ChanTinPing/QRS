@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathIntegrable
+module
+
+public import TrueFourCycleEffectivePathIntegrable
+@[expose] public section
 
 /-! Exact covariance sectors for a separated path under one specified
 heterogeneous product probability law. No independent reference root

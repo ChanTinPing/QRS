@@ -1,6 +1,9 @@
-import ERHistoryTolerance
-import ERReverseLimit
-import ERFixedBills
+module
+
+public import ERHistoryTolerance
+public import ERReverseLimit
+public import ERFixedBills
+@[expose] public section
 
 /-! At any sufficiently large cutoff there is a depth at which the
 actual calibrated fixed reports obey the one-sided scalar comparison.

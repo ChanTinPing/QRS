@@ -1,4 +1,7 @@
-import QuantitativeTiltCenter
+module
+
+public import QuantitativeTiltCenter
+@[expose] public section
 
 /-!
 # Change of scale for the positive part of the normalized log moment

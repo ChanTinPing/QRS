@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: derive the weighted history input from the two gate laws.
-import TrueFourCycleRawProxyWeightedGateFold
-import TrueFourCycleRawProxyGrowthBudget
+public import TrueFourCycleRawProxyWeightedGateFold
+public import TrueFourCycleRawProxyGrowthBudget
+@[expose] public section
 
 /-! The effective neutral kernel contributes both to the reference
 denominator and to the true-minus-reference history difference.

@@ -1,5 +1,8 @@
-import SATEnergyRedrawPortAvg
-import SATEnergyCountableFixed
+module
+
+public import SATEnergyRedrawPortAvg
+public import SATEnergyCountableFixed
+@[expose] public section
 
 /-! One incoming probability factor per non-entrance slot. The extra
 copy of the entrance report on the full product contributes exactly one. -/

@@ -1,5 +1,8 @@
-import ERInsertRole
-import ERFullRecord
+module
+
+public import ERInsertRole
+public import ERFullRecord
+@[expose] public section
 
 /-! Injectivity at a fixed role permits anonymizing the insertion by
 entropy concavity. No public copy of the role appears in the record. -/

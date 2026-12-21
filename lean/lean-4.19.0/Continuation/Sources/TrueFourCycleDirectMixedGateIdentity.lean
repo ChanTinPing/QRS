@@ -1,7 +1,10 @@
-import TrueFourCycleMarginalGateLaw
-import TrueFourCycleDirectMixedNuisanceUnion
-import TrueFourCycleDirectMixedActualUpper
-import TrueFourCycleNonincidentLiteralTimeIntegral
+module
+
+public import TrueFourCycleMarginalGateLaw
+public import TrueFourCycleDirectMixedNuisanceUnion
+public import TrueFourCycleDirectMixedActualUpper
+public import TrueFourCycleNonincidentLiteralTimeIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

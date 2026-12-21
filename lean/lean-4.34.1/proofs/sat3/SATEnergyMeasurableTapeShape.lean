@@ -1,4 +1,7 @@
-import SATEnergyActualWarningTrajectory
+module
+
+public import SATEnergyActualWarningTrajectory
+@[expose] public section
 
 /-!
 # The actual finite address set is a measurable read of the bare half

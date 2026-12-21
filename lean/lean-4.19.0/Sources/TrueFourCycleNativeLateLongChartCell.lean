@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongOneChartMass
+module
+
+public import TrueFourCycleNativeLateLongOneChartMass
+@[expose] public section
 
 /-! For one decoded long chart, all chronologies are paid by
 the same actual stopped record and its two kinds of fresh

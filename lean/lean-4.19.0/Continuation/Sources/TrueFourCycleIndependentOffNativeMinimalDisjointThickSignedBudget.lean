@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointTwoExtraActualTail
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointTwoExtraActualTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

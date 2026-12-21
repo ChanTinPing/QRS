@@ -1,4 +1,7 @@
-import SATReversePaidAncestors
+module
+
+public import SATReversePaidAncestors
+@[expose] public section
 
 /-! The full volume of each row: first aggregate the prices at a
 fixed forward record, then average under that actual cavity law. -/

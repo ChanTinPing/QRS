@@ -1,6 +1,9 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Normed.Order.Lattice
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Normed.Order.Lattice
+@[expose] public section
 
 /-! The deletion flow for a triple subtracts the *same* product
 from each of its three coordinates. Its positive contribution to

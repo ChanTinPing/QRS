@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+@[expose] public section
 
 /-! In the true random triangle-deletion process a deterministic critical-size
 sample has the same labelled adjacency law, in asymptotic total variation,

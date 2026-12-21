@@ -1,4 +1,7 @@
-import ERReportStageStocks
+module
+
+public import ERReportStageStocks
+@[expose] public section
 
 /-! Whole D2 finite bound using the actual original stage: global root,
 guard from the original tape, and iid offset of the shorter orbit census.

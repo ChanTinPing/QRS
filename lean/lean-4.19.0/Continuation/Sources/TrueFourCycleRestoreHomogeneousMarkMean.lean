@@ -1,4 +1,7 @@
-import TrueFourCycleRestorePackedInnerCalibrated
+module
+
+public import TrueFourCycleRestorePackedInnerCalibrated
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory Filter JSP960.BookPrivateCavity JSP960.BookSingleSurvival.OffPathTiming

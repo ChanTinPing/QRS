@@ -1,6 +1,9 @@
-import SATEnergyFiniteGardenTable
-import SATEnergyNominalQueueStep
-import Mathlib.Data.List.FinRange
+module
+
+public import SATEnergyFiniteGardenTable
+public import SATEnergyNominalQueueStep
+public import Mathlib.Data.List.FinRange
+@[expose] public section
 
 /-! The nominal tree lists variable sockets in physical table order,
 not in the order of the retained word. They are a permutation even

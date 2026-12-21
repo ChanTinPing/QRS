@@ -1,5 +1,8 @@
-import SATEnergyActualRootedClause
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import SATEnergyActualRootedClause
+public import Mathlib.Probability.ConditionalProbability
+@[expose] public section
 
 /-!
 # Conditioning on true edge bits separates the two whole marked halves

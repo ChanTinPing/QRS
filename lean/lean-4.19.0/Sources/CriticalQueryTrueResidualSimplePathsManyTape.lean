@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsManySpines
+module
+
+public import CriticalQueryTrueResidualSimplePathsManySpines
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits Chronological RegisteredSupport SeedOrigin CanonicalDefect

@@ -1,5 +1,8 @@
-import SATReverseActualJointPrice
-import SATReverseActualBitDisclosure
+module
+
+public import SATReverseActualJointPrice
+public import SATReverseActualBitDisclosure
+@[expose] public section
 
 /-! For a fixed forward cavity, charge the two-child masked comparison
 under the full old shape law. The price uses the true bit mass and

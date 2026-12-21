@@ -1,6 +1,9 @@
-import ZigzagTransTelescope
-import ZigzagTransField
-import Response.Zigzag.Generic
+module
+
+public import ZigzagTransTelescope
+public import ZigzagTransField
+public import Response.Zigzag.Generic
+@[expose] public section
 
 /-! Uniform single- and two-label estimates under nonnegative edge
 fields. A clean label pays only the usual ambient pair-overlap mass,

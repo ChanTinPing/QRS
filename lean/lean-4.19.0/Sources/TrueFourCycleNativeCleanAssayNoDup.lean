@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTrimmedTraceZero
-import TrueFourCycleNativeOldCoreAssayDisjoint
+module
+
+public import TrueFourCycleNativeTrimmedTraceZero
+public import TrueFourCycleNativeOldCoreAssayDisjoint
+@[expose] public section
 
 /-! Within one requested positive cut assay there is also no
 raw-type duplication. We do not infer it from pairwise

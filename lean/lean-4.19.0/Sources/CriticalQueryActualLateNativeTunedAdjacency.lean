@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDensityTuning
+module
+
+public import CriticalQueryActualLateNativeDensityTuning
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.TerminalDegreeAdaptive

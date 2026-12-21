@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceForcingClosed
-import TrueFourCycleEffectiveSignedResourceForcingBound
-import TrueFourCycleEffectiveSignedResourceProxyAbsorb
+module
+
+public import TrueFourCycleEffectiveSignedResourceForcingClosed
+public import TrueFourCycleEffectiveSignedResourceForcingBound
+public import TrueFourCycleEffectiveSignedResourceProxyAbsorb
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset NormedSpace intervalIntegral JSP960.BookPrivateCavity

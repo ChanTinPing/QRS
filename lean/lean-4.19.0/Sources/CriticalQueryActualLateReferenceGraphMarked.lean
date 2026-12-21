@@ -1,7 +1,10 @@
-import CriticalQueryActualLateReferencePhysicalSlots
-import CriticalQueryActualLateReferenceUnreadIID
-import CriticalQueryActualLateReferenceSigmaProduct
-import CriticalQueryActualLateCanonicalMarkedMixture
+module
+
+public import CriticalQueryActualLateReferencePhysicalSlots
+public import CriticalQueryActualLateReferenceUnreadIID
+public import CriticalQueryActualLateReferenceSigmaProduct
+public import CriticalQueryActualLateCanonicalMarkedMixture
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

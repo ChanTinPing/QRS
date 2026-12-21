@@ -1,5 +1,8 @@
-import SATReverseVariableJoinedLift
-import SATReversePanelBits
+module
+
+public import SATReverseVariableJoinedLift
+public import SATReversePanelBits
+@[expose] public section
 
 noncomputable section
 open scoped Classical

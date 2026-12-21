@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: two-sided Gram and quartic budgets for sparse marginal differences.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! These finite bounds support a two-sided comparison of independent
 C4 scores. The quadratic term keeps the *signed* base Gram matrix.

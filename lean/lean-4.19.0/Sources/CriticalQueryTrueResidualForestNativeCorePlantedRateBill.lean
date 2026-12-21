@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedParentMean
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedParentMean
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO
 open scoped Classical

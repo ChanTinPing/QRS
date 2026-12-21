@@ -1,4 +1,7 @@
-import CriticalQueryActualOrdinalScriptCap
+module
+
+public import CriticalQueryActualOrdinalScriptCap
+@[expose] public section
 
 /-! Under the real good-count scheduler, vertices are popped in their
 absolute discovery order, even across root insertions. At any cut all

@@ -1,4 +1,7 @@
-import ERNoiseDeck
+module
+
+public import ERNoiseDeck
+@[expose] public section
 
 /-! The auxiliary deck agrees with the actual uniform order when a
 prefix can accommodate any suffix. At a failed inventory it costs

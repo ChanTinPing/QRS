@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirNoncrossMask
+module
+
+public import BookPrivateCavitySameMReservoirNoncrossMask
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators
 open Classical

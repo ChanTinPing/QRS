@@ -1,4 +1,7 @@
-import ERFactoryMargin
+module
+
+public import ERFactoryMargin
+@[expose] public section
 
 /-! A macro contains equally sized stars. Its public tag is the excess
 degree and its physical slots are indexed independently of that tag. -/

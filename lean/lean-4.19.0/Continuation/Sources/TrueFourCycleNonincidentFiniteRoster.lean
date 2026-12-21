@@ -1,4 +1,7 @@
-import TrueFourCycleForwardOmissionRoster
+module
+
+public import TrueFourCycleForwardOmissionRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

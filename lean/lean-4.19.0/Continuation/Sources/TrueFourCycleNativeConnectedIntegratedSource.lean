@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConnectedTimeMeasurable
-import TrueFourCycleNativeIntegratedTransferBound
-import TrueFourCycleNativeMixedForcingWiring
+module
+
+public import TrueFourCycleNativeConnectedTimeMeasurable
+public import TrueFourCycleNativeIntegratedTransferBound
+public import TrueFourCycleNativeMixedForcingWiring
+@[expose] public section
 
 /-! Joint time integral of the actual-to-effective connected error.
 The variables integrated over are exogenous; the measurable

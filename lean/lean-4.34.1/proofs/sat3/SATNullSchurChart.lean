@@ -1,5 +1,8 @@
-import SATNullSchurNodePrices
-import SATNullSchurTwoEndpoint
+module
+
+public import SATNullSchurNodePrices
+public import SATNullSchurTwoEndpoint
+@[expose] public section
 
 /-! Match the square coordinates of the polynomial node tests to the
 actual selected two-list prior. -/

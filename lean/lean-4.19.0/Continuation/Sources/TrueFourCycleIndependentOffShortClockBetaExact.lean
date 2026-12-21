@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualFiniteRowExpandPorts
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+module
+
+public import TrueFourCycleIndependentOffShortActualFiniteRowExpandPorts
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Set

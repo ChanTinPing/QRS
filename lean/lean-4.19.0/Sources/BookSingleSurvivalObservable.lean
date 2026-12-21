@@ -1,6 +1,9 @@
-import BookSingleSurvivalContinuous
-import BookSingleSurvivalEager
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+module
+
+public import BookSingleSurvivalContinuous
+public import BookSingleSurvivalEager
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+@[expose] public section
 
 /-!
 # Observable order controls the eager no-repeat coupling

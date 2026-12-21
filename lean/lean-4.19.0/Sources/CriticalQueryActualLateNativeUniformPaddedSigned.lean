@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeUniformPadding
-import CriticalQueryActualLateNativeCriticalNominalSignedComplete
-import CriticalQueryActualLateNativeTunedMaskedAdjacency
+module
+
+public import CriticalQueryActualLateNativeUniformPadding
+public import CriticalQueryActualLateNativeCriticalNominalSignedComplete
+public import CriticalQueryActualLateNativeTunedMaskedAdjacency
+@[expose] public section
 
 /-! One quenched comparison for all block sizes from zero to a
 deterministically centered critical size. Each smaller reference is

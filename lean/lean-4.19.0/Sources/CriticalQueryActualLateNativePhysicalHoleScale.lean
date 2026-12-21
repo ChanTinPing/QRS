@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeHoleDensityInterface
-import CriticalQueryActualLateNativeDensityTuning
-import CriticalQueryActualLateNativeProductionPrefix
+module
+
+public import CriticalQueryActualLateNativeHoleDensityInterface
+public import CriticalQueryActualLateNativeDensityTuning
+public import CriticalQueryActualLateNativeProductionPrefix
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline

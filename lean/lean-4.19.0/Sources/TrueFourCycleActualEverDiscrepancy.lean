@@ -1,5 +1,8 @@
-import TrueFourCycleActiveIncidenceBudget
-import TrueFourCycleTrueSharedClockOrder
+module
+
+public import TrueFourCycleActiveIncidenceBudget
+public import TrueFourCycleTrueSharedClockOrder
+@[expose] public section
 
 /-! The physical variable entering the late-noise argument is the
 number of resources that ever differ. It is exactly the union of

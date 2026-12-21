@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateNamedPivotAnnealed
-import TrueFourCycleNativeTetraNamedSeed
-import TrueFourCycleCanonicalSeedSixOverflow
+module
+
+public import TrueFourCycleNativeLateNamedPivotAnnealed
+public import TrueFourCycleNativeTetraNamedSeed
+public import TrueFourCycleCanonicalSeedSixOverflow
+@[expose] public section
 
 /-! The fixed named pivot estimate at the actual, shared integer
 cut. The tetrahedron index may range over all n exterior labels

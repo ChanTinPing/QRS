@@ -1,5 +1,8 @@
-import TerminalDegreeCensoredProgram
-import TerminalDegreeAdaptiveCensoredJoint
+module
+
+public import TerminalDegreeCensoredProgram
+public import TerminalDegreeAdaptiveCensoredJoint
+@[expose] public section
 
 /-! Failure censorship never changes the success bit on a completed
 trial. This theorem constructs the two usable Chernoff rates from an

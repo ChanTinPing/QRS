@@ -1,5 +1,8 @@
-import TrueFourCycleNativeDeclaredReverseBirths
-import TrueFourCycleNativeParentHullDefs
+module
+
+public import TrueFourCycleNativeDeclaredReverseBirths
+public import TrueFourCycleNativeParentHullDefs
+@[expose] public section
 
 /-! The literal old-enrollment test on a declared cell supplies actual
 parent closure, using its unchanged actions and the original first-birth

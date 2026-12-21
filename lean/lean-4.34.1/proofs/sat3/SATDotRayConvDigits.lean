@@ -1,4 +1,7 @@
-import NorthBatch
+module
+
+public import NorthBatch
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.Pack
 open Finset

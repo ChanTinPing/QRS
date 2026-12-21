@@ -1,4 +1,7 @@
-import SATEnergyOccurrenceNames
+module
+
+public import SATEnergyOccurrenceNames
+@[expose] public section
 
 /-! The drained clean active replay covers the whole nonbacktracking window.
 Coverage ignores the arbitrary padded source even if its mate is a genuine port. -/

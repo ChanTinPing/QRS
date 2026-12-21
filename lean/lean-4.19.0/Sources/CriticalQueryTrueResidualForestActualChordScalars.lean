@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualLocalBudget
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import CriticalQueryTrueResidualForestActualLocalBudget
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateReducedPrune
-import BookPrivateCavitySameMStaticTrueDegreeGateSynchronized
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateReducedPrune
+public import BookPrivateCavitySameMStaticTrueDegreeGateSynchronized
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

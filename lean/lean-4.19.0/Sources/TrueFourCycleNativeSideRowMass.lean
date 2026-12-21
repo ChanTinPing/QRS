@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSideCatalog
-import BookSingleSurvivalPreparedCalibration
+module
+
+public import TrueFourCycleNativeSideCatalog
+public import BookSingleSurvivalPreparedCalibration
+@[expose] public section
 
 /-! A private query inside one untouched attachment excludes the
 finitely many named onward spine tips only at its first row. All

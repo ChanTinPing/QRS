@@ -1,4 +1,7 @@
-import Response.ER.Operator
+module
+
+public import Response.ER.Operator
+@[expose] public section
 
 /-! Transport a finite query ensemble from vertex colourings to the physical
 socket assignments that are constant on vertex fibres. -/

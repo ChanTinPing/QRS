@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveSharpStripe
-import BookPrivateCavityBFLForwardDegreeAsymptotic
+module
+
+public import TrueFourCycleLongInjectiveSharpStripe
+public import BookPrivateCavityBFLForwardDegreeAsymptotic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Real Asymptotics JSP960.BookPrivateCavity

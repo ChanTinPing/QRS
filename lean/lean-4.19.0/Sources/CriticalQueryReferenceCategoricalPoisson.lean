@@ -1,5 +1,8 @@
-import CriticalQueryReferenceMarkedRates
-import CriticalQueryColorPoissonization
+module
+
+public import CriticalQueryReferenceMarkedRates
+public import CriticalQueryColorPoissonization
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

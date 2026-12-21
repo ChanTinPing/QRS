@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveRootTemplateMoments
-import BookPrivateCavitySameMStaticPositiveT4Asym
+module
+
+public import BookPrivateCavitySameMStaticPositiveRootTemplateMoments
+public import BookPrivateCavitySameMStaticPositiveT4Asym
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

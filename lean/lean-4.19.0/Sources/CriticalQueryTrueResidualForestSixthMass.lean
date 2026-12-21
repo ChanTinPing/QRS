@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestSixthOperator
+module
+
+public import CriticalQueryTrueResidualForestSixthOperator
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

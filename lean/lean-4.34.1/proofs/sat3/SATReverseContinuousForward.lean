@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import SATReverseContinuousKL
-import SATReverseContinuousCoupling
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import SATReverseContinuousKL
+public import SATReverseContinuousCoupling
+@[expose] public section
 
 /-! The true reciprocal boundary kernel and its continuous paired
 forward score. All comparisons are under the actual forward cavity law

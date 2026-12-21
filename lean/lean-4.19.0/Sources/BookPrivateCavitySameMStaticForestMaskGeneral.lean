@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticRowForest
+module
+
+public import BookPrivateCavitySameMStaticRowForest
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

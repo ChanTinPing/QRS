@@ -1,5 +1,8 @@
-import Response.Regular.ProfilePorts
-import Response.Regular.UniformExpansion
+module
+
+public import Response.Regular.ProfilePorts
+public import Response.Regular.UniformExpansion
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

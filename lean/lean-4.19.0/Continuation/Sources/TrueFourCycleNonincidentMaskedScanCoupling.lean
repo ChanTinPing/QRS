@@ -1,6 +1,9 @@
-import TrueFourCycleOneSupportedCutoffWord
-import RemovalTerminalLawEarly
-import TrueFourCycleSingleGateIntegral
+module
+
+public import TrueFourCycleOneSupportedCutoffWord
+public import RemovalTerminalLawEarly
+public import TrueFourCycleSingleGateIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

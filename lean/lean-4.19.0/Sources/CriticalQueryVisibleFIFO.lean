@@ -1,5 +1,8 @@
-import CriticalQueryMarkedRateAccounting
-import CriticalQueryActualColorReadout
+module
+
+public import CriticalQueryMarkedRateAccounting
+public import CriticalQueryActualColorReadout
+@[expose] public section
 
 /-!
 # One-call comparison of the finite visible FIFO trace

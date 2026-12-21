@@ -1,8 +1,11 @@
-import Response.ER.Operator
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Operator.CompleteCodomain
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Response.ER.Operator
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Operator.CompleteCodomain
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+@[expose] public section
 open Real Finset Filter
 open scoped Topology
 noncomputable section

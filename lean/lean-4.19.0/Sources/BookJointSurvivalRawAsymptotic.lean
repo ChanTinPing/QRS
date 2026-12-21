@@ -1,4 +1,7 @@
-import BookJointSurvivalUniformNominal
+module
+
+public import BookJointSurvivalUniformNominal
+@[expose] public section
 
 /-! Global raw tails beat the normalization even with logarithmically
 many roots. The polynomial candidate count and polylogarithmic

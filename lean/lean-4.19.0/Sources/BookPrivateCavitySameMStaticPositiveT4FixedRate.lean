@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticPositiveT4BetaRate
-import BookPrivateCavitySameMStaticPositiveT4LowerNormalized
-import CriticalQueryTrueResidualForestT4SixPower
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4BetaRate
+public import BookPrivateCavitySameMStaticPositiveT4LowerNormalized
+public import CriticalQueryTrueResidualForestT4SixPower
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookJointSurvival JSP960.BookSingleSurvival

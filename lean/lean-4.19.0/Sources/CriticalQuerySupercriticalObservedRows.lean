@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceUnreadGlobal
-import CriticalQuerySupercriticalWarningLocal
+module
+
+public import CriticalQuerySeededReferenceUnreadGlobal
+public import CriticalQuerySupercriticalWarningLocal
+@[expose] public section
 
 /-! Literal row reconstruction of the seeded birth-only prefix.  Extra
 unread bits are the sole possible loss, even before the queue empties. -/

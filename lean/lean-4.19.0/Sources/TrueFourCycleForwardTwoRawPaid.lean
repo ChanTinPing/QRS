@@ -1,5 +1,8 @@
-import TrueFourCycleForwardPivotTransport
-import TrueFourCycleForwardNamedPayment
+module
+
+public import TrueFourCycleForwardPivotTransport
+public import TrueFourCycleForwardNamedPayment
+@[expose] public section
 
 /-! The actual two-world raw array, including both independent pivot
 clocks, is bounded by the paid trimmed-clock law. This uses a marginal

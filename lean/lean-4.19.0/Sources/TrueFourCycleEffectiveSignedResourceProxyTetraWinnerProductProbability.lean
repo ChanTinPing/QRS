@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerWindowIntegral
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerWindowIntegral
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

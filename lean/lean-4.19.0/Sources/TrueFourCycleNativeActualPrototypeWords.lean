@@ -1,5 +1,8 @@
-import TrueFourCycleNativeFixedWordPreplant
-import TrueFourCycleNativeActualMixedPayment
+module
+
+public import TrueFourCycleNativeFixedWordPreplant
+public import TrueFourCycleNativeActualMixedPayment
+@[expose] public section
 
 /-! Each enrolled ordinary resource at the genuine physical stop
 has its own recorded prototype word, even a just-born child that

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongRejectedDeck
-import TrueFourCycleNativeLateLongExteriorDeck
+module
+
+public import TrueFourCycleNativeLateLongRejectedDeck
+public import TrueFourCycleNativeLateLongExteriorDeck
+@[expose] public section
 
 /-! The deterministic accepted-prefix dictionary: a word and
 a finite plan identify at most one ordinary pivot and one paid

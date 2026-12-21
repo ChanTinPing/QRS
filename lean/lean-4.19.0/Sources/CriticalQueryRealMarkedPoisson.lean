@@ -1,5 +1,8 @@
-import CriticalQueryColorReshape
-import CriticalQueryActualHistoryChernoff
+module
+
+public import CriticalQueryColorReshape
+public import CriticalQueryActualHistoryChernoff
+@[expose] public section
 
 /-!
 # Single genuine fixed-size FIFO emission versus independent Poisson bins

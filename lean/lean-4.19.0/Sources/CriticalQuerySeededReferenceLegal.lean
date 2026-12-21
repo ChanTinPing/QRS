@@ -1,6 +1,9 @@
-import CriticalQuerySeededReferenceCompletion
-import CriticalQuerySeededReferenceLabelled
-import CriticalQueryActualLateNativeCyclicPGWCanonical
+module
+
+public import CriticalQuerySeededReferenceCompletion
+public import CriticalQuerySeededReferenceLabelled
+public import CriticalQueryActualLateNativeCyclicPGWCanonical
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

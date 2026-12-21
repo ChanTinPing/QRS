@@ -1,6 +1,9 @@
-import ERResidualMatch
-import ERResidualNamedL1
-import ERReportActualD2
+module
+
+public import ERResidualMatch
+public import ERResidualNamedL1
+public import ERReportActualD2
+@[expose] public section
 
 /-! The only remaining identification concerns the guarded finite experiment. -/
 noncomputable section

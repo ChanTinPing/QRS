@@ -1,4 +1,7 @@
-import ERTariffBound
+module
+
+public import ERTariffBound
+@[expose] public section
 
 /-! Vanishing normalized tariff at the fixed alphabet and block size. -/
 noncomputable section

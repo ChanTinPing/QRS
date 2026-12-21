@@ -1,6 +1,9 @@
-import SATEnergyEntropyPair
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import SATEnergyEntropyPair
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+@[expose] public section
 
 /-! A bounded logarithmic forecast on a coarse label. We add ε to
 each of the four letters, spending at most 4ε on the mass side.

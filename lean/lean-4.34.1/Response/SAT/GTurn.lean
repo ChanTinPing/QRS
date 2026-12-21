@@ -1,6 +1,9 @@
-import Response.SAT.GIsometry
-import Response.SAT.GWeight
-import Response.SATModel.UniformArm
+module
+
+public import Response.SAT.GIsometry
+public import Response.SAT.GWeight
+public import Response.SATModel.UniformArm
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Disk.Geo

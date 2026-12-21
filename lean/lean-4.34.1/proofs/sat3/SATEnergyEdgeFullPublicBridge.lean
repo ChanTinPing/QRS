@@ -1,6 +1,9 @@
-import SATEnergyTrueEdgeReadFiltration
-import SATEnergyFullBareShapeDecoder
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import SATEnergyTrueEdgeReadFiltration
+public import SATEnergyFullBareShapeDecoder
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+@[expose] public section
 
 /-!
 The limiting edge-label filtration has exactly the conditioning strength

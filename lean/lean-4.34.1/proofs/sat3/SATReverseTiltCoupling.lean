@@ -1,4 +1,7 @@
-import SATReverseSharedMass
+module
+
+public import SATReverseSharedMass
+@[expose] public section
 
 /-! Lift the original report coupling after two different positive
 tilts. An optimal common part is kept on the same sampled record;

@@ -1,4 +1,7 @@
-import Response.SAT.Kernel
+module
+
+public import Response.SAT.Kernel
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.SAT.Disk

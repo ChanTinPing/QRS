@@ -1,4 +1,7 @@
-import SATDotMomentCertifiedAxisReal
+module
+
+public import SATDotMomentCertifiedAxisReal
+@[expose] public section
 
 /-! A single midpoint square bracket feeds both endpoints in the exact
 signed axis ledger. The endpoint displacement and denominator are

@@ -1,5 +1,8 @@
-import TrueFourCycleCanonicalNativeSeedSignedLoss
-import TrueFourCycleMarkedBraceCutoffMass
+module
+
+public import TrueFourCycleCanonicalNativeSeedSignedLoss
+public import TrueFourCycleMarkedBraceCutoffMass
+@[expose] public section
 
 /-! Exact normalization between the physical three-root connected
 moment and the two genuine, finite marked-brace sums. The second term

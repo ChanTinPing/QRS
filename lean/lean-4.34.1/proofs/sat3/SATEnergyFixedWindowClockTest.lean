@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowMarkLaw
-import SATEnergyActualFactoryCappedLimit
+module
+
+public import SATEnergyFixedWindowMarkLaw
+public import SATEnergyActualFactoryCappedLimit
+@[expose] public section
 
 /- Fresh -/
 /-! The conditional step seen at any incidence in a newly redrawn table

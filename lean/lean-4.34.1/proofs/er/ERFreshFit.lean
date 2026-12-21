@@ -1,4 +1,7 @@
-import ERFreshRead
+module
+
+public import ERFreshRead
+@[expose] public section
 
 /-! A bound on the total reserve and lower bounds on the old counts
 suffice for all fresh letters, including self-reversing ones. -/

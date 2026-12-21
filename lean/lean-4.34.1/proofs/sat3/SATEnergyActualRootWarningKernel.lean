@@ -1,4 +1,7 @@
-import SATEnergyActualGlobalWarnings
+module
+
+public import SATEnergyActualGlobalWarnings
+@[expose] public section
 
 /-!
 # Exact conditional root bit after retaining the entire bare half

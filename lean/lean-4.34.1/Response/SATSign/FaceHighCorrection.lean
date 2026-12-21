@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighMoments
+module
+
+public import Response.SATSign.FaceHighMoments
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

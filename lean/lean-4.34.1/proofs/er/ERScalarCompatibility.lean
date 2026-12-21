@@ -1,4 +1,7 @@
-import ERScalarPosterior
+module
+
+public import ERScalarPosterior
+@[expose] public section
 
 /-! Compatible letter mass is one minus the hard-colour overlap. -/
 noncomputable section

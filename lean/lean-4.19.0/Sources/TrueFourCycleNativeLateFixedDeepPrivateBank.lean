@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateDeepPrivateBank
-import TrueFourCycleNativeLateActualDeepFullReplica
+module
+
+public import TrueFourCycleNativeLateDeepPrivateBank
+public import TrueFourCycleNativeLateActualDeepFullReplica
+@[expose] public section
 
 /-! From one actual full active leg, the whole deep private bank
 is the deterministic list obtained by decoding the suffix.

@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighConstraint
+module
+
+public import Response.SATSign.FaceHighConstraint
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

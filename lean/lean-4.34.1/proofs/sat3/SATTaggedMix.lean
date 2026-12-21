@@ -1,7 +1,10 @@
-import SATTaggedBank
-import SATTaggedCover
-import SATTaggedDual
-import SATTaggedSupport
+module
+
+public import SATTaggedBank
+public import SATTaggedCover
+public import SATTaggedDual
+public import SATTaggedSupport
+@[expose] public section
 
 /-! Before the signed cut is paid, remove the two linear corrections
 coming from the early terms, then transport the polynomial coefficients. -/

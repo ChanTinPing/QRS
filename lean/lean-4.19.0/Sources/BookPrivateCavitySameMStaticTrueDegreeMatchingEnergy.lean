@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingResponse
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingResponse
+@[expose] public section
 /-! Coarse signless response energy inequality (the sharp Gaussian
 constant is not needed for the static-vs-true bridge). -/
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy

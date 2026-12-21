@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCanonicalPortWord
-import TrueFourCycleNativeRetainedCoreClosure
-import BookJointSurvivalCappedCode
+module
+
+public import TrueFourCycleNativeCanonicalPortWord
+public import TrueFourCycleNativeRetainedCoreClosure
+public import BookJointSurvivalCappedCode
+@[expose] public section
 
 /-! The retained physical birth rows, not the full stopped
 transcript, recover every selected old private word. Different

@@ -1,7 +1,10 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMass
-import TerminalDegreeNativeMovingStripeFeasible
-import TerminalDegreeActualPolynomial
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMass
+public import TerminalDegreeNativeMovingStripeFeasible
+public import TerminalDegreeActualPolynomial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

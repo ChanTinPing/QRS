@@ -1,5 +1,8 @@
-import CriticalQueryActualOrdinalHullSegments
-import CriticalQueryReducedStencilSources
+module
+
+public import CriticalQueryActualOrdinalHullSegments
+public import CriticalQueryReducedStencilSources
+@[expose] public section
 
 /-! Keep all special nodes and all vertices on genuinely short
 compressed paths. Each kept node has the actual short parent, an

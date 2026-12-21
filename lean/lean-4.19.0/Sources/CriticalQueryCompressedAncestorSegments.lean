@@ -1,5 +1,8 @@
-import CriticalQueryReducedSegments
-import CriticalQueryAncestorHull
+module
+
+public import CriticalQueryReducedSegments
+public import CriticalQueryAncestorHull
+@[expose] public section
 
 /-! Construct the real compressed ancestry segments (rather than
 postulating a disjoint stencil): climb to the first special ancestor,

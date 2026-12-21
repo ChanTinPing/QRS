@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedSpectralTrace
-import BookPrivateCavitySameMStaticCoefficientLimit
+module
+
+public import BookPrivateCavitySameMStaticObservedSpectralTrace
+public import BookPrivateCavitySameMStaticCoefficientLimit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir Filter JSP960.CriticalQuery.FixedSample

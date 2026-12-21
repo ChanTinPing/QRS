@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalPinnedGatedReference
-import CriticalQuerySupercriticalAnyMeanGatedTail
+module
+
+public import CriticalQuerySupercriticalPinnedGatedReference
+public import CriticalQuerySupercriticalAnyMeanGatedTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

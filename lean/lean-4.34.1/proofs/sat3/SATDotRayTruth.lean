@@ -1,6 +1,9 @@
-import SATDotRayBatch
-import SATDotRayPin
-import Response.SAT.FixedEnd
+module
+
+public import SATDotRayBatch
+public import SATDotRayPin
+public import Response.SAT.FixedEnd
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped ENNReal
 noncomputable section

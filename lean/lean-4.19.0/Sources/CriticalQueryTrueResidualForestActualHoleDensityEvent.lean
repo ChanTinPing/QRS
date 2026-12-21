@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualHoleSignedTail
+module
+
+public import CriticalQueryTrueResidualForestActualHoleSignedTail
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

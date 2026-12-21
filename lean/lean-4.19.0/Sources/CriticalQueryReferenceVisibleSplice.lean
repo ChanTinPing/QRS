@@ -1,5 +1,8 @@
-import CriticalQueryReferenceVisibleDecoder
-import CriticalQueryActualCohortTape
+module
+
+public import CriticalQueryReferenceVisibleDecoder
+public import CriticalQueryActualCohortTape
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO

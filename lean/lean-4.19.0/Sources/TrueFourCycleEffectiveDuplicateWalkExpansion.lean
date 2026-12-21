@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuplicateClockProduct
+module
+
+public import TrueFourCycleEffectiveDuplicateClockProduct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

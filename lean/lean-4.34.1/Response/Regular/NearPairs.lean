@@ -1,4 +1,7 @@
-import Response.Regular.PermutationBalls
+module
+
+public import Response.Regular.PermutationBalls
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 noncomputable section

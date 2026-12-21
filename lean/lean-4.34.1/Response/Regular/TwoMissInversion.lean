@@ -1,5 +1,8 @@
-import Response.Regular.PinTail
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+module
+
+public import Response.Regular.PinTail
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

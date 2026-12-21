@@ -1,5 +1,8 @@
-import SpinChain
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import SpinChain
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+@[expose] public section
 
 /-!
 # A deterministic code with free signs on a short initial segment

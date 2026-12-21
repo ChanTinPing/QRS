@@ -1,5 +1,8 @@
-import ERMixRate
-import ERMixProduct2
+module
+
+public import ERMixRate
+public import ERMixProduct2
+@[expose] public section
 
 /-! The one-colour entropy deficit under a marked absence.
 The mark uses the continuous zero convention for the weighted loss. -/

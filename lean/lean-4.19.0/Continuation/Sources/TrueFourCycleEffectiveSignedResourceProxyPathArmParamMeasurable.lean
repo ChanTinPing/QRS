@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOrdinaryStepDomination
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOrdinaryStepDomination
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookPrivateCavity

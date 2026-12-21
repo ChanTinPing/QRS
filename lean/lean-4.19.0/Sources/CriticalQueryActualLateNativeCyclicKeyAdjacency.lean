@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicKeyTransport
+module
+
+public import CriticalQueryActualLateNativeCyclicKeyTransport
+@[expose] public section
 
 /-! Exact cyclic keys carry no invisible isolated labels. Thus the
 existing uniformly placed labelled edge canvas retains the full key. -/

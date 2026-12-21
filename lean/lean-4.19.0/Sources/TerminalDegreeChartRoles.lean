@@ -1,4 +1,7 @@
-import TerminalDegreeActualSuffixChart
+module
+
+public import TerminalDegreeActualSuffixChart
+@[expose] public section
 
 /-!
 # Actual labelled births have a finite parent-role encoding

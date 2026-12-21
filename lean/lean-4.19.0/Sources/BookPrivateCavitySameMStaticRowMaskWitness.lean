@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticForestMaskGeneral
+module
+
+public import BookPrivateCavitySameMStaticForestMaskGeneral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

@@ -1,5 +1,8 @@
-import CriticalQueryOrderedTruePop
-import CriticalQueryBoundedIidMean
+module
+
+public import CriticalQueryOrderedTruePop
+public import CriticalQueryBoundedIidMean
+@[expose] public section
 
 /-! Signed drift to the *actual offspring query rate*. The denominator
 is kept until after cancellation: comparing the two site fractions

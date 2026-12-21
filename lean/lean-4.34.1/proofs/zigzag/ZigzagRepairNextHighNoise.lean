@@ -1,5 +1,8 @@
-import ZigzagExclWindow
-import ZigzagMenuFrame
+module
+
+public import ZigzagExclWindow
+public import ZigzagMenuFrame
+@[expose] public section
 
 /-! The lower-layer count can fluctuate. Its weighted contribution is
 smaller than the high-phase test margin, uniformly over colour budgets. -/

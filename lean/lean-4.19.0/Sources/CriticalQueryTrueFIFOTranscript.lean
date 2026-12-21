@@ -1,4 +1,7 @@
-import CriticalQueryTrueFIFOCursor
+module
+
+public import CriticalQueryTrueFIFOCursor
+@[expose] public section
 
 /-!
 # Actual terminal BFS reaches the quantitative fresh-neighbor identities

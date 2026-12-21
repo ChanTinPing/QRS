@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Comparison
+module
+
+public import Response.SumFree.Core.Comparison
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Real

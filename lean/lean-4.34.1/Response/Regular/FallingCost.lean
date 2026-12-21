@@ -1,6 +1,9 @@
-import Response.Regular.EndpointMarks
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Analysis.Complex.Exponential
+module
+
+public import Response.Regular.EndpointMarks
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Analysis.Complex.Exponential
+@[expose] public section
 
 open Finset Real
 noncomputable section

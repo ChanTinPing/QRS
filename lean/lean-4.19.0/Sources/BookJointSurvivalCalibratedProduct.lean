@@ -1,4 +1,7 @@
-import BookJointSurvivalShapeNumbering
+module
+
+public import BookJointSurvivalShapeNumbering
+@[expose] public section
 
 /-! Local pair factors are charged at distinct child coordinates. Seed
 factors and pair factors occupy disjoint tested slots; omitted local

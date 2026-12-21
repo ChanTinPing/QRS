@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrunkClockGlue
-import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+module
+
+public import TrueFourCycleIndependentOffShortTrunkClockGlue
+public import TrueFourCycleIndependentOffShortDecoratedTrunkPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory intervalIntegral JSP960.BookPrivateCavity JSP960.BookJointSurvival

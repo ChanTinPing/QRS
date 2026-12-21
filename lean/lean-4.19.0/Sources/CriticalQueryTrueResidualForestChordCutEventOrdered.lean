@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordFilledChart
+module
+
+public import CriticalQueryTrueResidualForestChordFilledChart
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

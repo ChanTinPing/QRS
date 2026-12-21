@@ -1,5 +1,8 @@
-import BookJointSurvivalFullAssays
-import BookJointSurvivalCertificatePhysical
+module
+
+public import BookJointSurvivalFullAssays
+public import BookJointSurvivalCertificatePhysical
+@[expose] public section
 
 /-! All checks in an actual extracted certificate survive together after
 trimming the retained clocks and resetting to fresh history addresses.

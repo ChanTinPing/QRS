@@ -1,6 +1,9 @@
-import CriticalQueryActualLateReferenceGraphMarked
-import CriticalQueryReferenceActionVetoTV
-import CriticalQueryReferenceActionMean
+module
+
+public import CriticalQueryActualLateReferenceGraphMarked
+public import CriticalQueryReferenceActionVetoTV
+public import CriticalQueryReferenceActionMean
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

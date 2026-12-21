@@ -1,4 +1,7 @@
-import ZigzagExclTypical
+module
+
+public import ZigzagExclTypical
+@[expose] public section
 
 /-! Extending a smaller class in every possible way bounds its exposure
 to forced holes by the existing dirty mass at the larger size. -/

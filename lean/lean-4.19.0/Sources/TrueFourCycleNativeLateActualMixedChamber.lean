@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateMixedPaidCell
-import TrueFourCycleNativeLateCheckedScopeAdmission
+module
+
+public import TrueFourCycleNativeLateMixedPaidCell
+public import TrueFourCycleNativeLateCheckedScopeAdmission
+@[expose] public section
 
 /-! Joint old-and-fresh pricing for a fixed decoded chronological
 chamber. The old restriction is the read-only assay program,

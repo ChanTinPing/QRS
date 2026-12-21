@@ -1,4 +1,7 @@
-import BookSingleSurvivalPrefixExpectation
+module
+
+public import BookSingleSurvivalPrefixExpectation
+@[expose] public section
 
 /-! # Marked risk depends only on its two physical tips -/
 namespace JSP960.BookSingleSurvival.MarkedInvariance

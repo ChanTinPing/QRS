@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualBranchSupPick
-import CriticalQueryTrueResidualForestActualOriginalSize
+module
+
+public import CriticalQueryTrueResidualForestActualBranchSupPick
+public import CriticalQueryTrueResidualForestActualOriginalSize
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 noncomputable section

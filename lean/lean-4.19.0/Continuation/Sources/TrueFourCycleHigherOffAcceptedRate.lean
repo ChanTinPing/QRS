@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffSameMOneSided
-import TrueFourCycleHigherOffFixedCellAverage
+module
+
+public import TrueFourCycleHigherOffSameMOneSided
+public import TrueFourCycleHigherOffFixedCellAverage
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeRoleCondition
-import TrueFourCycleEffectiveSignedResourceProxyTetraNativeWinnerBudget
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeRoleCondition
+public import TrueFourCycleEffectiveSignedResourceProxyTetraNativeWinnerBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral Finset JSP960.BookPrivateCavity

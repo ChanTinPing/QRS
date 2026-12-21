@@ -1,6 +1,9 @@
-import Response.Regular.MeshPath
-import Response.Regular.MeshPrice
-import Response.Regular.MeshGaussian
+module
+
+public import Response.Regular.MeshPath
+public import Response.Regular.MeshPrice
+public import Response.Regular.MeshGaussian
+@[expose] public section
 
 open MeasureTheory Real Finset Matrix Response.Regular.Pivot
 open scoped Matrix Classical

@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowCompat
-import Mathlib.Logic.Equiv.Sum
+module
+
+public import Response.Regular.DotRegularLowCompat
+public import Mathlib.Logic.Equiv.Sum
+@[expose] public section
 
 noncomputable section
 open Equiv Finset

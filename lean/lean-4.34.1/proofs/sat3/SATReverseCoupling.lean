@@ -1,5 +1,8 @@
-import SATReverseCompatibility
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import SATReverseCompatibility
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 open scoped BigOperators
 

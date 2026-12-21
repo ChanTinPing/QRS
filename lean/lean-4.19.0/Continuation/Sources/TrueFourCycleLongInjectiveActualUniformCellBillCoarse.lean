@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveActualCellAssemble
+module
+
+public import TrueFourCycleLongInjectiveActualCellAssemble
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 noncomputable section

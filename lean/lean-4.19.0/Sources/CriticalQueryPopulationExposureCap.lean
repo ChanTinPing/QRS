@@ -1,4 +1,7 @@
-import CriticalQueryActualOldSquareBill
+module
+
+public import CriticalQueryActualOldSquareBill
+@[expose] public section
 
 /-!
 # Coarse true-population depletion bound for the cancellation term

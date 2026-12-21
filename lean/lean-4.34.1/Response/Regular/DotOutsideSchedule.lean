@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideCoinTail
-import Response.Regular.DotOutsideTape
-import Response.Regular.DotOutsideNormalized
+module
+
+public import Response.Regular.DotOutsideCoinTail
+public import Response.Regular.DotOutsideTape
+public import Response.Regular.DotOutsideNormalized
+@[expose] public section
 
 /-! Explicit control of the whole finite query schedule. It is an exact
 finite inequality in the actual permutation model, not an input about an

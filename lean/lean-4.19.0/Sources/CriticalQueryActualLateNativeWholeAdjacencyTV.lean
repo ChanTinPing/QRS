@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCompletionTV
-import CriticalQueryActualLateNativeClosedComponents
+module
+
+public import CriticalQueryActualLateNativeReferenceCompletionTV
+public import CriticalQueryActualLateNativeClosedComponents
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference FIFO

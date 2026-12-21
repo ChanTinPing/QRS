@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointOrdinaryActualRoster
-import TrueFourCycleIndependentOffNativeMinimalDisjointTwoExtraActualRoster
-import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatPrefix
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointOrdinaryActualRoster
+public import TrueFourCycleIndependentOffNativeMinimalDisjointTwoExtraActualRoster
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatPrefix
+@[expose] public section
 
 /-! Source only. Exhaust the native, nonnested formal-disjoint minimum
 by the two owner rosters on the same canonical marked tape. -/

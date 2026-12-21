@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSwitch
-import CriticalQueryHellingerProjection
+module
+
+public import CriticalQueryTrueResidualForestSwitch
+public import CriticalQueryHellingerProjection
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

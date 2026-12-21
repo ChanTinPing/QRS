@@ -1,4 +1,7 @@
-import ZigzagResidueTagPair
+module
+
+public import ZigzagResidueTagPair
+@[expose] public section
 
 /-! Edge contributions to the logarithm of a two-residue expectation.
 The shared-edge count is kept explicit, with no sparsity hypothesis. -/

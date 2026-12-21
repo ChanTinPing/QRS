@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostVertexJumpBudget
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostVertexJumpBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

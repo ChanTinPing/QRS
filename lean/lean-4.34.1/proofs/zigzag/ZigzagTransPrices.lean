@@ -1,4 +1,7 @@
-import ZigzagTransColumns
+module
+
+public import ZigzagTransColumns
+@[expose] public section
 
 /-! An untouched hole costs the exact two-slot numerator. Once
 one endpoint is fixed, it can use at most one class, its cost being

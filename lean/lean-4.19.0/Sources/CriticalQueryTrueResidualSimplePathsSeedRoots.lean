@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsSeedClean
+module
+
+public import CriticalQueryTrueResidualSimplePathsSeedClean
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset SimpleGraph JSP960.BookJointSurvival
 open JSP960.BookSingleSurvival BirthLedger OwnerLedger

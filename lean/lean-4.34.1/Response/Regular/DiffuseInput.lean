@@ -1,4 +1,7 @@
-import Response.Regular.DiffuseStrip
+module
+
+public import Response.Regular.DiffuseStrip
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

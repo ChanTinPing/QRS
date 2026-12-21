@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeErasedArms
-import TrueFourCycleEffectiveSharedFactorArmSplit
+module
+
+public import TrueFourCycleEffectiveSharedSpokeErasedArms
+public import TrueFourCycleEffectiveSharedFactorArmSplit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

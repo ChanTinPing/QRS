@@ -1,6 +1,9 @@
-import Response.SATGraph.Panel
-import Response.SATGraph.Smoothed
-import Response.SATGraph.Occupancy
+module
+
+public import Response.SATGraph.Panel
+public import Response.SATGraph.Smoothed
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-!
 # An ordered tuple sampled from the empirical panel

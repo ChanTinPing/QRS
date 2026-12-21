@@ -1,4 +1,7 @@
-import CriticalQueryColorPoissonization
+module
+
+public import CriticalQueryColorPoissonization
+@[expose] public section
 
 /-!
 # Relabel an ordered bit vector into its actual FIFO mark colors

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalRate
-import BookPrivateCavityWheelMartingale
+module
+
+public import TrueFourCycleNativeTerminalRate
+public import BookPrivateCavityWheelMartingale
+@[expose] public section
 
 /-! The suffix sum ranges over live triangles, not over an n³ pool.
 At the actual handoff total live edge incidence supplies the required

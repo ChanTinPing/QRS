@@ -1,4 +1,7 @@
-import SATDotRayPackets
+module
+
+public import SATDotRayPackets
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.RayMoment
 open Pack Arms

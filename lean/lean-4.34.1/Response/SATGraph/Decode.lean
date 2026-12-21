@@ -1,5 +1,8 @@
-import Response.SATGraph.Packet
-import Response.SATGraph.Exchangeable
+module
+
+public import Response.SATGraph.Packet
+public import Response.SATGraph.Exchangeable
+@[expose] public section
 
 /-!
 # Observable coordinates for growing and repairing a physical graph

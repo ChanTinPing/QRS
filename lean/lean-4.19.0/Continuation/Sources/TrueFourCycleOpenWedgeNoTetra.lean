@@ -1,8 +1,11 @@
--- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleNativeActualTetraReplay
-import BookJointSurvivalZeroExtra
+module
 
-import BookSingleSurvivalAllPairPool
+-- UNVERIFIED recovery draft: awaiting sole-compiler replay.
+public import TrueFourCycleNativeActualTetraReplay
+public import BookJointSurvivalZeroExtra
+
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! A two-face geometric K4 is not an actual tetra frame.  The
 ordinary-born vertex in a true tetra frame supplies the third real

@@ -1,5 +1,8 @@
-import SATReverseNamedHellinger
-import SATEnergyTrueShapeVariance
+module
+
+public import SATReverseNamedHellinger
+public import SATEnergyTrueShapeVariance
+@[expose] public section
 
 /-! Same true shape, exactly one fresh independent leaf, no
 re-sampling inside the retained tree. This is the paired-layer part

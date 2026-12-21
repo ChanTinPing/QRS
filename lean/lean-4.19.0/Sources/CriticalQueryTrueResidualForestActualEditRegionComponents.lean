@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualEditDegree
-import CriticalQueryTrueResidualForestActualCubicRoot
+module
+
+public import CriticalQueryTrueResidualForestActualEditDegree
+public import CriticalQueryTrueResidualForestActualCubicRoot
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

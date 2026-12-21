@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalDeepSum
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostTemporalDeepSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

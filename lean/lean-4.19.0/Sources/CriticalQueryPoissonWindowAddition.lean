@@ -1,7 +1,10 @@
-import CriticalQueryPoissonHellinger
-import CriticalQuerySparsePoissonization
-import CriticalQueryHellingerProjection
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import CriticalQueryPoissonHellinger
+public import CriticalQuerySparsePoissonization
+public import CriticalQueryHellingerProjection
+public import Mathlib.Data.Nat.Choose.Sum
+@[expose] public section
 
 /-!
 # Exact Poisson addition at every finite output atom

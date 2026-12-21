@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialNamedChargedCover
+module
+
+public import TrueFourCycleNativeInitialNamedChargedCover
+@[expose] public section
 
 /-! Extensional transport for the one private branch of a
 decoded initial chart. It identifies the literal parent call

@@ -1,5 +1,8 @@
-import Response.Regular.PairBudget
-import Response.Regular.TestNormal
+module
+
+public import Response.Regular.PairBudget
+public import Response.Regular.TestNormal
+@[expose] public section
 
 open Real
 noncomputable section

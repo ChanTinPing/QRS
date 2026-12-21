@@ -1,5 +1,8 @@
-import BookSingleSurvivalShapeCode
-import BookSingleSurvivalAnnealedBudget
+module
+
+public import BookSingleSurvivalShapeCode
+public import BookSingleSurvivalAnnealedBudget
+@[expose] public section
 
 /-! # Annealed templates must have a support independent of the host -/
 namespace JSP960.BookSingleSurvival.HostFreeShape

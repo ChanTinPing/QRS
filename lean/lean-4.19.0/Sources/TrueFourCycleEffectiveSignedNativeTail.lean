@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedPhysicalTail
-import TrueFourCycleEffectiveSignedNativeTailCalibration
-import TrueFourCycleEffectivePhysicalAnchorPackage
-import TrueFourCycleEffectiveSignedConstantEvolution
+module
+
+public import TrueFourCycleEffectiveSignedPhysicalTail
+public import TrueFourCycleEffectiveSignedNativeTailCalibration
+public import TrueFourCycleEffectivePhysicalAnchorPackage
+public import TrueFourCycleEffectiveSignedConstantEvolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryThickGrid
-import TrueFourCycleSameMOrdinaryPhysicalGradient
-import BookJointSurvivalSharedGraphGuard
+module
+
+public import TrueFourCycleSameMOrdinaryThickGrid
+public import TrueFourCycleSameMOrdinaryPhysicalGradient
+public import BookJointSurvivalSharedGraphGuard
+@[expose] public section
 
 /-! Source-only exact physical adjacency C4 Euler and accepted-step
 linear drift. Both before and after use the current actual grid. -/

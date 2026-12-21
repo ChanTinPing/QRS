@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeForestSplice
-import CriticalQueryTrueResidualForestActualFrozenUniform
+module
+
+public import CriticalQueryActualLateNativeForestSplice
+public import CriticalQueryTrueResidualForestActualFrozenUniform
+@[expose] public section
 
 /-! Averaging an exact frozen physical fibre. Extra conditioning on the
 physical pins (and on a good acyclicity indicator, if used) increases

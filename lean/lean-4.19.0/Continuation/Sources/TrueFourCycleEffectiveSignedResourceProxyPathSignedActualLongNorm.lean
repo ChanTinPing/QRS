@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualLongCast
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedNativeLongNorm
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualLongCast
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedNativeLongNorm
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

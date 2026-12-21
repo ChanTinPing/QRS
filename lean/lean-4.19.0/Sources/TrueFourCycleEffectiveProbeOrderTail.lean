@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveNamedOrderTail
-import TrueFourCycleEffectiveProbeMarginals
+module
+
+public import TrueFourCycleEffectiveNamedOrderTail
+public import TrueFourCycleEffectiveProbeMarginals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

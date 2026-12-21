@@ -1,5 +1,8 @@
-import Response.Regular.PivotProject
-import Response.Regular.PivotWays
+module
+
+public import Response.Regular.PivotProject
+public import Response.Regular.PivotWays
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

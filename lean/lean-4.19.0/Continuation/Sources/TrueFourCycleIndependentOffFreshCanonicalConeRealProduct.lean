@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshRelativeLIntegral
-import TrueFourCycleIndependentOffFreshNativeNoExtraAtomLift
+module
+
+public import TrueFourCycleIndependentOffFreshRelativeLIntegral
+public import TrueFourCycleIndependentOffFreshNativeNoExtraAtomLift
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

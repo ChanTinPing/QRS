@@ -1,5 +1,8 @@
-import Response.SATGraph.MacroMean
-import Response.SATGraph.IidTail
+module
+
+public import Response.SATGraph.MacroMean
+public import Response.SATGraph.IidTail
+@[expose] public section
 
 /-!
 # The stock event for random stars

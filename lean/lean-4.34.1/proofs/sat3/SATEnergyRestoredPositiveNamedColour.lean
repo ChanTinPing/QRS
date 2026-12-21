@@ -1,6 +1,9 @@
-import SATEnergyRestoredVariablePortSymbol
-import SATEnergyActualHistoryReassembly
-import SATEnergyFullPositiveWordPalm
+module
+
+public import SATEnergyRestoredVariablePortSymbol
+public import SATEnergyActualHistoryReassembly
+public import SATEnergyFullPositiveWordPalm
+@[expose] public section
 
 /-! Coupled marked-word Palm measurement: the output marked colour is the
 original selected literal's colour, on the same graft/selection history.

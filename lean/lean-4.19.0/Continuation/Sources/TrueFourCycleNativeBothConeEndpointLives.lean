@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLeftConeEndpointLife
-import TrueFourCycleNativeConeReverseLabels
+module
+
+public import TrueFourCycleNativeLeftConeEndpointLife
+public import TrueFourCycleNativeConeReverseLabels
+@[expose] public section
 
 /-! Reversing the rim changes no physical bank or clock. The remaining
 seed closure is an ordinary singleton bank, separate from every path

@@ -1,5 +1,8 @@
-import TerminalDegreeLongActualQuotient
-import TerminalDegreeLongFullRoster
+module
+
+public import TerminalDegreeLongActualQuotient
+public import TerminalDegreeLongFullRoster
+@[expose] public section
 
 /-! A genuinely encoded long chronology with a frozen target has at
 most the rooted-cut error factor n^σ physical labellings. -/

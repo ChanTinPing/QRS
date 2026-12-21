@@ -1,6 +1,9 @@
-import BookSingleSurvivalThinCutNumerics
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import CodegreeAsymptotic
+module
+
+public import BookSingleSurvivalThinCutNumerics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CodegreeAsymptotic
+@[expose] public section
 
 /-! # Any strictly thin polynomial cut pays the aggregate lower witness loss -/
 namespace JSP960.BookSingleSurvival.ThinCutAsymptotic

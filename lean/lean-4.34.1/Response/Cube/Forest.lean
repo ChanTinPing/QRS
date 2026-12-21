@@ -1,4 +1,7 @@
-import Response.Cube.ActualBudget
+module
+
+public import Response.Cube.ActualBudget
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

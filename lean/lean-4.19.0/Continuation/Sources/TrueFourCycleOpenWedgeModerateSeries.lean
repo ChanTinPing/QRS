@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeModeratePricing
-import TrueFourCycleActualStampBridge
+public import TrueFourCycleOpenWedgeModeratePricing
+public import TrueFourCycleActualStampBridge
+@[expose] public section
 
 /-! A genuine positive-extra marked tape directly meets the fixed
 stopped-prefix decoder's witness format. The cutoff is the structural

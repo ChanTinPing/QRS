@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeHoleUniformInjection
-import CriticalQueryActualLateNativeQueryObservationScope
+module
+
+public import CriticalQueryActualLateNativeHoleUniformInjection
+public import CriticalQueryActualLateNativeQueryObservationScope
+@[expose] public section
 
 /-! A quenched support bound. Only one ordered injection is drawn; the
 physical host is treated as fixed. -/

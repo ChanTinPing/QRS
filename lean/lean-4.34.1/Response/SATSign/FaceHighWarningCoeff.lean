@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighOpposite
+module
+
+public import Response.SATSign.FaceHighOpposite
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Set MeasureTheory

@@ -1,4 +1,7 @@
-import ERHistoryLimit
+module
+
+public import ERHistoryLimit
+@[expose] public section
 
 /-! Conditional mean absolute deviation. Replacing a child by its
 conditional mean preserves the one-colour absence factor exactly. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDeadlineRectangle
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import TrueFourCycleEffectiveDeadlineRectangle
+public import Mathlib.MeasureTheory.Measure.Real
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

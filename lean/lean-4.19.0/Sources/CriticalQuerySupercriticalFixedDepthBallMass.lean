@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalFixedDepthPathGeometry
-import CriticalQuerySupercriticalOneRoundMeans
+module
+
+public import CriticalQuerySupercriticalFixedDepthPathGeometry
+public import CriticalQuerySupercriticalOneRoundMeans
+@[expose] public section
 
 /-! Population- and veto-free moment bound for the finite reference ball.
 Used only at fixed depth; it is not a giant-component tail. -/

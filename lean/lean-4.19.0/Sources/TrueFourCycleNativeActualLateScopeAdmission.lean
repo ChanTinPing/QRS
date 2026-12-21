@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGeometryLateScopeKernel
-import TrueFourCycleNativeScopedInvokeCapacity
+module
+
+public import TrueFourCycleNativeGeometryLateScopeKernel
+public import TrueFourCycleNativeScopedInvokeCapacity
+@[expose] public section
 
 /-! A selected late set of full occurrence lanes is admitted to
 the exact product cell by the genuine chart, at any finite depth.

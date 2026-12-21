@@ -1,5 +1,8 @@
-import SATReverseAtomOrigin
-import SATEnergyTrueArmJensen
+module
+
+public import SATReverseAtomOrigin
+public import SATEnergyTrueArmJensen
+@[expose] public section
 
 /-! The genuine zero-field atom is small on the selected stationary
 prior. This is an exact Poisson no-fertile fixed point, not a numerical

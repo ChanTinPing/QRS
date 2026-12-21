@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourGram
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Response.ERLower.QRSColourGram
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+@[expose] public section
 
 /-! An exact marked-input identity for real colouring stars. This is
 the finite (possibly nonuniform) conditional law, not a replacement

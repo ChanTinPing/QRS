@@ -1,6 +1,9 @@
+module
+
 -- Source-only: literal true owner cell, no declared-effective or quantitative inputs.
-import TrueFourCycleOpenWedgePartitionIntegral
-import TrueFourCycleOpenWedgePoolCompleteness
+public import TrueFourCycleOpenWedgePartitionIntegral
+public import TrueFourCycleOpenWedgePoolCompleteness
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

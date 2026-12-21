@@ -1,5 +1,8 @@
-import SATDotRayArms
-import SATDotRayRead
+module
+
+public import SATDotRayArms
+public import SATDotRayRead
+@[expose] public section
 
 /-! Signed moment error transport.  The amplified initial error is paid
 *before* rounding each combined digit; the two signs share a base. -/

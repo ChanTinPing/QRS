@@ -1,4 +1,7 @@
-import TrueFourCyclePhysicalPivotCutoff
+module
+
+public import TrueFourCyclePhysicalPivotCutoff
+@[expose] public section
 
 /-! An iid raw array bound uniform over every deterministic or adaptive
 choice of one replica per type. It does not union over all hybrids. -/

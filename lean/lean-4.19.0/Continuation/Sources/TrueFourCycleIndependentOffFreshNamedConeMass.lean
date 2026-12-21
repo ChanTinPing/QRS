@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNamedBranchFlatten
+module
+
+public import TrueFourCycleIndependentOffFreshNamedBranchFlatten
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set JSP960.BookPrivateCavity

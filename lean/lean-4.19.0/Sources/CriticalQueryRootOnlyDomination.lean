@@ -1,5 +1,8 @@
-import CriticalQueryAdaptiveRootDomination
-import CriticalQueryEagerPrivateReplay
+module
+
+public import CriticalQueryAdaptiveRootDomination
+public import CriticalQueryEagerPrivateReplay
+@[expose] public section
 
 /-!
 # Adaptive root-only density comparison

@@ -1,4 +1,7 @@
-import Response.Regular.Positive
+module
+
+public import Response.Regular.Positive
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

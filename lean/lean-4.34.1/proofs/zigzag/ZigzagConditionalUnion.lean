@@ -1,5 +1,8 @@
-import ZigzagTagUnionBounds
-import ZigzagOrderedHazards
+module
+
+public import ZigzagTagUnionBounds
+public import ZigzagOrderedHazards
+@[expose] public section
 
 /-! Conditional union estimates in probability units, including the
 same bounds with a common required monomial in each event. -/

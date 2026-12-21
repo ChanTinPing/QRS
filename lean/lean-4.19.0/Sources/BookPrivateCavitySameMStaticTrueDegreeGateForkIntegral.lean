@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateChainIntegral
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateChainIntegral
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set intervalIntegral JSP960.BookPrivateCavity

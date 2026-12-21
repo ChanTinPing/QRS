@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialClockScale
+module
+
+public import TrueFourCycleNativeInitialClockScale
+@[expose] public section
 
 /-! Explicit scalar envelope for the initial physical defect.
 The already named extra edge pays in the (p^5) factor. The

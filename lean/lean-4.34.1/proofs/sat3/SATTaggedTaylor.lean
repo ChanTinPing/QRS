@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighBlueGain
+module
+
+public import Response.SATSign.FaceHighBlueGain
+@[expose] public section
 
 /-!
 # A second-difference replacement for the inverse-survival price

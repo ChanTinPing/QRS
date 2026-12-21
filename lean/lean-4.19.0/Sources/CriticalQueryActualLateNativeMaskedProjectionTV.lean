@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeMaskedNormalizers
-import CriticalQueryActualLateNativeMaskProjectionLaw
-import CriticalQueryActualLateNativeNominalDensityTV
+module
+
+public import CriticalQueryActualLateNativeMaskedNormalizers
+public import CriticalQueryActualLateNativeMaskProjectionLaw
+public import CriticalQueryActualLateNativeNominalDensityTV
+@[expose] public section
 
 /-! Uniform in each deterministic mask: globally conditioned ER
 becomes its iid visible coordinates conditioned on the fully visible

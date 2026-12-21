@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsLongLayer
-import CriticalQueryTrueResidualSimplePathsLateWordCount
+module
+
+public import CriticalQueryTrueResidualSimplePathsLongLayer
+public import CriticalQueryTrueResidualSimplePathsLateWordCount
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation TerminalInvariants RemovalProcess RemovalTerminalLaw BookJointSurvival
 open BookPrivateCavity.SameM

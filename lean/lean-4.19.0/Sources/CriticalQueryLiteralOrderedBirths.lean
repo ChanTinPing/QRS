@@ -1,5 +1,8 @@
-import CriticalQueryOrdinalReadSchedule
-import CriticalQueryPhysicalOrderedAtom
+module
+
+public import CriticalQueryOrdinalReadSchedule
+public import CriticalQueryPhysicalOrderedAtom
+@[expose] public section
 
 /-! The source of each ordinal label is the literal ordered discovery
 list, not an independently sampled replacement. -/

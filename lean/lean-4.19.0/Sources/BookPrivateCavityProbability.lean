@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set

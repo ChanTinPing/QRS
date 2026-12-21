@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFirstHit
+module
+
+public import CriticalQueryReferenceFirstHit
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

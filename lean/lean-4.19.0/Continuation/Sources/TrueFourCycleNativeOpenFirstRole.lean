@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOpenNamedCoverReplay
-import TrueFourCycleNativeOpenBraceFiniteLength
+module
+
+public import TrueFourCycleNativeOpenNamedCoverReplay
+public import TrueFourCycleNativeOpenBraceFiniteLength
+@[expose] public section
 
 /-! In a nonzero raw or routed open-core brace, the first (full
 polarization) root is one of the two rim spokes. A closure call cannot

@@ -1,5 +1,8 @@
-import Response.Regular.CellWeight
-import Response.Regular.PricedGradients
+module
+
+public import Response.Regular.CellWeight
+public import Response.Regular.PricedGradients
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

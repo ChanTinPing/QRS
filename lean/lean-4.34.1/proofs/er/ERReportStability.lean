@@ -1,6 +1,9 @@
-import ERReportLimit
-import ERReportPrice
-import ERReportTest
+module
+
+public import ERReportLimit
+public import ERReportPrice
+public import ERReportTest
+@[expose] public section
 
 /-! If paired empirical reports agree in mean on their countable
 determining tests, any continuous multiplier can be carried across that

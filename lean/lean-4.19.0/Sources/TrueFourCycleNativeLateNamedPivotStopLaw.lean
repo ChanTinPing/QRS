@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateScopedStoppedBits
-import TrueFourCycleNativeLateNamedPivotCap
-import TrueFourCycleNativeLateCheckedScopeAdmission
+module
+
+public import TrueFourCycleNativeLateScopedStoppedBits
+public import TrueFourCycleNativeLateNamedPivotCap
+public import TrueFourCycleNativeLateCheckedScopeAdmission
+@[expose] public section
 
 /-! On a fixed preplanted core, unmarked late geometry rejection
 has exactly the same probability under the effective and the

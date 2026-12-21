@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCavityPhaseSemantics
-import BookPrivateCavityLimit
+module
+
+public import TrueFourCycleEffectiveCavityPhaseSemantics
+public import BookPrivateCavityLimit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

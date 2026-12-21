@@ -1,5 +1,8 @@
-import CriticalQueryFiniteKL
-import CriticalQueryPoissonHellinger
+module
+
+public import CriticalQueryFiniteKL
+public import CriticalQueryPoissonHellinger
+@[expose] public section
 
 /-!
 # Sparse site Poissonization with a genuine overflow atom

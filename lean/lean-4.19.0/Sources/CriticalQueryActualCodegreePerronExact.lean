@@ -1,5 +1,8 @@
-import CriticalQueryUniformRootPayoff
-import CriticalQueryActualHostBins
+module
+
+public import CriticalQueryUniformRootPayoff
+public import CriticalQueryActualHostBins
+@[expose] public section
 
 /-! At the late horizon, the uniform centering error is too expensive.
 The actual Perron coefficient retains its exact diagonal correction,

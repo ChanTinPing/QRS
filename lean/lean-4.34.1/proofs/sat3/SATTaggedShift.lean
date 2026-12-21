@@ -1,4 +1,7 @@
-import SATTaggedFlow
+module
+
+public import SATTaggedFlow
+@[expose] public section
 
 /-! Round the coefficients of P(u + (1-u)z) down with Horner steps.
 At every stage the old coefficient becomes the carry into the next

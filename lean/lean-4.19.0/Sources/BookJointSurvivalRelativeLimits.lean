@@ -1,4 +1,7 @@
-import BookJointSurvivalNormalizedUpper
+module
+
+public import BookJointSurvivalNormalizedUpper
+@[expose] public section
 
 /-! Numerically sufficient convergence conditions for the explicit
 two-book upper. They retain a uniform bracket before passing to a

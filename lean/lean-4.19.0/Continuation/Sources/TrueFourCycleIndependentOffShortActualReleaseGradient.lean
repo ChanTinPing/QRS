@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReleaseRelativeMoment
-import TrueFourCycleFreshShortDeepGradientParameters
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseRelativeMoment
+public import TrueFourCycleFreshShortDeepGradientParameters
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

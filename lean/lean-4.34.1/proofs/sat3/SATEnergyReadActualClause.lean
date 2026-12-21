@@ -1,6 +1,9 @@
-import SATEnergyPhysicalHardLaw
-import SATEnergySameHistoryCover
-import Response.SATGraph.Suffix
+module
+
+public import SATEnergyPhysicalHardLaw
+public import SATEnergySameHistoryCover
+public import Response.SATGraph.Suffix
+@[expose] public section
 
 /-!
 # Read one tagged old clause without altering the other histories

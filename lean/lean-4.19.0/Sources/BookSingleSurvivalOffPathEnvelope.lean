@@ -1,4 +1,7 @@
-import BookSingleSurvivalCandidateIntegral
+module
+
+public import BookSingleSurvivalCandidateIntegral
+@[expose] public section
 
 /-!
 # Pointwise allocation of the path-likelihood factors

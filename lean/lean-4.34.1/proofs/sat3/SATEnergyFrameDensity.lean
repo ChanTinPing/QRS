@@ -1,6 +1,9 @@
-import SATEnergyFrameAtoms
-import SATEnergyFixedWindowBridge
-import SATEnergyWordProjectionAtomsBase
+module
+
+public import SATEnergyFrameAtoms
+public import SATEnergyFixedWindowBridge
+public import SATEnergyWordProjectionAtomsBase
+@[expose] public section
 
 /-! Fixed retained words are unique decoded atoms when every position
 survives. A long variable word produces only singleton errors, paid

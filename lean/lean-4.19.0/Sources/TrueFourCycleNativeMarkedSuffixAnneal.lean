@@ -1,5 +1,8 @@
-import TrueFourCycleAbstractSuffixChoices
-import TrueFourCycleMarkedAnneal
+module
+
+public import TrueFourCycleAbstractSuffixChoices
+public import TrueFourCycleMarkedAnneal
+@[expose] public section
 
 /-! The active pivot of a bad effective term can occur in the
 unregistered suffix, so it need not be identified by the fixed

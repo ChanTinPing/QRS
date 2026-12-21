@@ -1,4 +1,7 @@
-import BookSingleSurvivalSeedOrigin
+module
+
+public import BookSingleSurvivalSeedOrigin
+@[expose] public section
 
 /-! # No outside label is needed to realize the selected scaffold
 

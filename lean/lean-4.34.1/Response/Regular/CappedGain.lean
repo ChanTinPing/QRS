@@ -1,4 +1,7 @@
-import Response.Regular.Capped
+module
+
+public import Response.Regular.Capped
+@[expose] public section
 
 open Real
 noncomputable section

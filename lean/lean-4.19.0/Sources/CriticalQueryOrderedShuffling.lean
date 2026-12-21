@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalOrderedAtom
+module
+
+public import CriticalQueryPhysicalOrderedAtom
+@[expose] public section
 
 /-! Conditional on its image, an ordered query is a uniform permutation
 of that image. This is the bridge from 'sample once, reveal sets, then

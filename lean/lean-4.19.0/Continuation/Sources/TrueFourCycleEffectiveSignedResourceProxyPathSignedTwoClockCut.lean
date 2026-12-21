@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedIntegralCut
-import TrueFourCycleEffectiveSharedSpokeDyson
-import TrueFourCycleEffectiveDysonRectangleLimit
-import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedIntegralCut
+public import TrueFourCycleEffectiveSharedSpokeDyson
+public import TrueFourCycleEffectiveDysonRectangleLimit
+public import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

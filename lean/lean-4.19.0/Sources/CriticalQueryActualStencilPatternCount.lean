@@ -1,4 +1,7 @@
-import CriticalQueryActualShortPieceBalls
+module
+
+public import CriticalQueryActualShortPieceBalls
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

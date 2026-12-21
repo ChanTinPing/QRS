@@ -1,5 +1,8 @@
-import CriticalQueryOrderedCountDisintegration
-import CriticalQueryActualLateCountWidthTail
+module
+
+public import CriticalQueryOrderedCountDisintegration
+public import CriticalQueryActualLateCountWidthTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

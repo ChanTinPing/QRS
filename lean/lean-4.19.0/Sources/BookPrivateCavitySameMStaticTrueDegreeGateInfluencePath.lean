@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateInfluence
-import Mathlib.Data.List.Chain
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateInfluence
+public import Mathlib.Data.List.Chain
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalInvariants JSP960.RemovalProcess

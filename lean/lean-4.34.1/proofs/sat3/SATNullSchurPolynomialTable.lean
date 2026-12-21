@@ -1,5 +1,8 @@
-import SATNullSchurChartPolynomial
-import SATNullBernsteinControl
+module
+
+public import SATNullSchurChartPolynomial
+public import SATNullBernsteinControl
+@[expose] public section
 
 /-! Kernel-computable signed coefficient tables for the cleared
 Schur-node chart polynomial. -/

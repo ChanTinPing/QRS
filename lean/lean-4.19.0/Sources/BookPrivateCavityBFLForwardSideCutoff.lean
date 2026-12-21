@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideComplete
-import BookPrivateCavityThinWheelInstantiation
+module
+
+public import BookPrivateCavityBFLForwardSideComplete
+public import BookPrivateCavityThinWheelInstantiation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real

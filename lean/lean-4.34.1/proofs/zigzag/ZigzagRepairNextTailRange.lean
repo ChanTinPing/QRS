@@ -1,4 +1,7 @@
-import ZigzagRepairNextWide
+module
+
+public import ZigzagRepairNextWide
+@[expose] public section
 
 /-! Uniform residual estimate down to the very last class. -/
 open Finset Real

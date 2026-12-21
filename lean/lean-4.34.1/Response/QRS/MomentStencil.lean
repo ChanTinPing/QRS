@@ -1,5 +1,8 @@
-import Response.QRS.MomentBase
-import Mathlib.Algebra.Group.ForwardDiff
+module
+
+public import Response.QRS.MomentBase
+public import Mathlib.Algebra.Group.ForwardDiff
+@[expose] public section
 
 namespace Response.QRS
 open Finset Polynomial Function

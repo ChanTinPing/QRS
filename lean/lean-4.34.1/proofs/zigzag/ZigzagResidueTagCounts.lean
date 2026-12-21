@@ -1,4 +1,7 @@
-import ZigzagLowSingleExponent
+module
+
+public import ZigzagLowSingleExponent
+@[expose] public section
 
 /-! A label field supported on a residue has its exact fair intensity
 and its exact through-edge intensity in the ambient graph. -/

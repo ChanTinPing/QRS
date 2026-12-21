@@ -1,5 +1,8 @@
-import SATEnergyWholeBareLaw
-import SATEnergyProjectiveUniqueness
+module
+
+public import SATEnergyWholeBareLaw
+public import SATEnergyProjectiveUniqueness
+@[expose] public section
 
 /-!
 # The whole bare variable half has independent Poisson child halves

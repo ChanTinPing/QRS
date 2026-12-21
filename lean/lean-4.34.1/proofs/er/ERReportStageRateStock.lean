@@ -1,6 +1,9 @@
-import ERReportStageSplice
-import ERReportOutwardFloor
-import ERReportStock
+module
+
+public import ERReportStageSplice
+public import ERReportOutwardFloor
+public import ERReportStock
+@[expose] public section
 
 /-! Evaluate the rate that appears in the genuine-stage orbit splice
 using exactly the old parent's inventories. The named-hole and outward

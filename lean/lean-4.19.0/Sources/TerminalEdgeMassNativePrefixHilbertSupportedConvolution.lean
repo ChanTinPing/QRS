@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixHilbertConvolution
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstKernel
+module
+
+public import TerminalEdgeMassNativePrefixHilbertConvolution
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstKernel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset MeasureTheory intervalIntegral NormedSpace

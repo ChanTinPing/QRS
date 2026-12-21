@@ -1,6 +1,9 @@
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

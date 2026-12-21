@@ -1,4 +1,7 @@
-import Response.SATModel.Ridge
+module
+
+public import Response.SATModel.Ridge
+@[expose] public section
 
 /-!
 # A single auxiliary law screens all pairs in the box

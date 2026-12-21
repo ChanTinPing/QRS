@@ -1,5 +1,8 @@
-import Response.ERLower.PriceGood
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.ERLower.PriceGood
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 /-! Elementary scalar cost for a rare high bare-prior sum. -/
 open Finset Real Response.ER

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualFrozenLabelEquiv
-import CriticalQueryActualLateNativeReferenceTailFibre
-import CriticalQueryActualLatePositiveCut
+module
+
+public import CriticalQueryTrueResidualForestActualFrozenLabelEquiv
+public import CriticalQueryActualLateNativeReferenceTailFibre
+public import CriticalQueryActualLatePositiveCut
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

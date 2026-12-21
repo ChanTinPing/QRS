@@ -1,4 +1,7 @@
-import SATDotSchurChunkCertificate
+module
+
+public import SATDotSchurChunkCertificate
+@[expose] public section
 
 /-! Kernel check of order 2, row 11 (zero based). -/
 namespace Response.SATSign

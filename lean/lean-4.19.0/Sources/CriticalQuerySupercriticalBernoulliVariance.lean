@@ -1,4 +1,7 @@
-import CriticalQueryOrderedIidCountTail
+module
+
+public import CriticalQueryOrderedIidCountTail
+@[expose] public section
 
 /-! Bernoulli-weighted bounded differences in exact finite paths.
 This is the conditional-variance proof of the Efron–Stein bound needed

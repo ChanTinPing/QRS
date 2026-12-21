@@ -1,4 +1,7 @@
-import Response.Cube.Signal
+module
+
+public import Response.Cube.Signal
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

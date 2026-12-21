@@ -1,6 +1,9 @@
-import ZigzagMenuGate
-import ZigzagMenuBand
-import Response.Zigzag.Conditional
+module
+
+public import ZigzagMenuGate
+public import ZigzagMenuBand
+public import Response.Zigzag.Conditional
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

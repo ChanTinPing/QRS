@@ -1,4 +1,7 @@
-import BookSingleSurvivalScaffoldClosure
+module
+
+public import BookSingleSurvivalScaffoldClosure
+@[expose] public section
 
 /-! An eager candidate can coincide with a historical physical type only
 if the current trial has already touched a historical mark in its seed

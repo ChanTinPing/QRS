@@ -1,6 +1,9 @@
+module
+
 -- Source-only: the restricted-row L1 fold on the actual native wedge carrier.
-import TrueFourCycleAdjacentPhysicalL1
-import TrueFourCycleAdjacentOpenCompareLedger
+public import TrueFourCycleAdjacentPhysicalL1
+public import TrueFourCycleAdjacentOpenCompareLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

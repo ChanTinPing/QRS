@@ -1,4 +1,7 @@
-import ZigzagPosMomBadBound
+module
+
+public import ZigzagPosMomBadBound
+@[expose] public section
 
 /-! Uniform negligibility of discarded marks for arbitrary
 placements throughout the high phase. -/

@@ -1,6 +1,9 @@
-import SATEnergyBareChildReads
-import SATEnergyBoundaryBits
-import SATEnergyActualRootFields
+module
+
+public import SATEnergyBareChildReads
+public import SATEnergyBoundaryBits
+public import SATEnergyActualRootFields
+@[expose] public section
 
 /-!
 # Actual bare Poisson windows supply the compatible boundary-bit check

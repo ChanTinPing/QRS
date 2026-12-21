@@ -1,5 +1,8 @@
-import TrueFourCycleChronologicalFutureParent
-import TrueFourCycleTrueInvokeCallerData
+module
+
+public import TrueFourCycleChronologicalFutureParent
+public import TrueFourCycleTrueInvokeCallerData
+@[expose] public section
 
 /-! In an exhaustive literal scan, genuine invocation proves that all
 outer focus resources are still live just before the selected clock.

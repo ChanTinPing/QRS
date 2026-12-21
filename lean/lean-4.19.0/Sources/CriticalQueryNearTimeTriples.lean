@@ -1,4 +1,7 @@
-import CriticalQueryFixedTimeFactorial
+module
+
+public import CriticalQueryFixedTimeFactorial
+@[expose] public section
 
 /-!
 # Near-time factorial triples: O(K²(W+1)) tests, not the O(K³) old–old sum

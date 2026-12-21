@@ -1,4 +1,7 @@
-import TerminalDegreeCensoredProgram
+module
+
+public import TerminalDegreeCensoredProgram
+@[expose] public section
 
 /-! All the actual clock answers in a censored adaptive trial, including
 an aborted trial, form a true conditioning cylinder for the next round.

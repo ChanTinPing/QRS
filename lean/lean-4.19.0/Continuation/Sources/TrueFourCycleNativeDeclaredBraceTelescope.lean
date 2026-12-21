@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateSignedCoreSum
-import TrueFourCycleNativeConePackBitAgreement
+module
+
+public import TrueFourCycleNativeLateSignedCoreSum
+public import TrueFourCycleNativeConePackBitAgreement
+@[expose] public section
 
 /-! Sum the entire signed logical pivot fibre, not absolute marker
 probabilities. The output is the genuine three-root effective

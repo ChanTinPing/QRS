@@ -1,4 +1,7 @@
-import Response.SAT.Pass
+module
+
+public import Response.SAT.Pass
+@[expose] public section
 open MeasureTheory Complex
 noncomputable section
 namespace Response.SAT.Disk

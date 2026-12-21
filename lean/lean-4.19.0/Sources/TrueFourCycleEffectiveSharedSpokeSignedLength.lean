@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeWholeWalk
-import TrueFourCycleEffectivePhysicalDyson
+module
+
+public import TrueFourCycleEffectiveSharedSpokeWholeWalk
+public import TrueFourCycleEffectivePhysicalDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

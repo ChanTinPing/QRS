@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirMaskSize
+module
+
+public import BookPrivateCavitySameMReservoirMaskSize
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Filter
 open scoped Topology

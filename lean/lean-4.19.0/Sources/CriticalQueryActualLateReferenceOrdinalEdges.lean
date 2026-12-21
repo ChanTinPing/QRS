@@ -1,4 +1,7 @@
-import CriticalQueryActualLateReferenceOrdinalRowEdges
+module
+
+public import CriticalQueryActualLateReferenceOrdinalRowEdges
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

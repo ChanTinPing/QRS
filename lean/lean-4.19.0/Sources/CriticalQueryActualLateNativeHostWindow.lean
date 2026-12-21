@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeHostSpectralGate
+module
+
+public import CriticalQueryActualLateNativeHostSpectralGate
+@[expose] public section
 
 /-! Build the physical FIFO host window from the degree, spectral,
 and codegree events on one genuine rank. -/

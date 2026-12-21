@@ -1,5 +1,8 @@
-import SATEnergyExplorationScale
-import Response.SATGraph.Cells
+module
+
+public import SATEnergyExplorationScale
+public import Response.SATGraph.Cells
+@[expose] public section
 
 /-!
 # Two genuine matching reads to the same owner are rare

@@ -1,4 +1,7 @@
-import Response.Cube.Factorial
+module
+
+public import Response.Cube.Factorial
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

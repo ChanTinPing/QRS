@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortNativeInjectiveRelativeDebt
-import TrueFourCycleIndependentOffShortActualLocalRerootRosterPrice
+module
+
+public import TrueFourCycleIndependentOffShortNativeInjectiveRelativeDebt
+public import TrueFourCycleIndependentOffShortActualLocalRerootRosterPrice
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

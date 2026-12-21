@@ -1,4 +1,7 @@
-import Response.ERLower.Mixture
+module
+
+public import Response.ERLower.Mixture
+@[expose] public section
 
 open Finset Filter Real Response.ER Response.ER.Profile Response.Regular Response.Overlap
 open scoped Topology

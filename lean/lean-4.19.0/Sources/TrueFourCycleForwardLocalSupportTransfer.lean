@@ -1,4 +1,7 @@
-import TrueFourCycleTimedChildSupport
+module
+
+public import TrueFourCycleTimedChildSupport
+@[expose] public section
 
 /-! The two source fragments for a retargeted paid pair already live
 in one actual terminal sweep. The preceding fragment is successful

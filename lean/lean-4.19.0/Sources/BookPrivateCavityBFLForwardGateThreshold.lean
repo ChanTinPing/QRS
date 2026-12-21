@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardScaling
-import BookPrivateCavityBFLForwardPinUpper
+module
+
+public import BookPrivateCavityBFLForwardScaling
+public import BookPrivateCavityBFLForwardPinUpper
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

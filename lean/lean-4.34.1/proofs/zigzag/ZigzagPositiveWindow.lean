@@ -1,5 +1,8 @@
-import ZigzagPositiveBatch
-import Response.Zigzag.Critical
+module
+
+public import ZigzagPositiveBatch
+public import Response.Zigzag.Critical
+@[expose] public section
 
 /-! Pass from a single fixed-size family on each good observation fibre to
 the unconditional one-sided chromatic window. The rare set need not be

@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourCompactChart
-import Response.ER.Kernel
+module
+
+public import Response.ERLower.QRSColourCompactChart
+public import Response.ER.Kernel
+@[expose] public section
 
 /-! The true two-copy query on compact probability measures. Signed
 copies are differences of whole laws, never independently coloured

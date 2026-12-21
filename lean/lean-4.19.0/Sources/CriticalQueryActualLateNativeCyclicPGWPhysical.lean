@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWLocalCost
-import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
-import CriticalQueryActualLateNativeCyclicLambdaBound0795
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWLocalCost
+public import CriticalQueryTrueResidualForestNativeCorePlantedPhysicalToPGW
+public import CriticalQueryActualLateNativeCyclicLambdaBound0795
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable FIFO Reference Poissonization

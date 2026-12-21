@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWAtomPlacement
-import CriticalQueryActualLateNativeCyclicPGWIndexChildren
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWAtomPlacement
+public import CriticalQueryActualLateNativeCyclicPGWIndexChildren
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

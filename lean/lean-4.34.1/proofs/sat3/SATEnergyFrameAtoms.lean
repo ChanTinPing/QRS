@@ -1,4 +1,7 @@
-import SATEnergyRedrawWords
+module
+
+public import SATEnergyRedrawWords
+@[expose] public section
 
 /-! Whole ordered word counts in the physical table. Isolate trimming
 does not touch a single word of positive arity; in particular the

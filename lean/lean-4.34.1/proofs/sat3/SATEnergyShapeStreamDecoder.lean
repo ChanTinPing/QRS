@@ -1,6 +1,9 @@
-import SATEnergyWholeShapeApproximation
-import SATEnergyBareChildReads
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import SATEnergyWholeShapeApproximation
+public import SATEnergyBareChildReads
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+@[expose] public section
 
 /-! Stationary endogeny as an explicit measurable decoder of the
 discrete shape stream alone. Reading a labelled actual child commutes

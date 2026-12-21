@@ -1,6 +1,9 @@
-import CriticalQueryActualOldReferenceTail
-import CriticalQueryActualLateNativeDepth
-import CriticalQueryActualLateSevenTermPower
+module
+
+public import CriticalQueryActualOldReferenceTail
+public import CriticalQueryActualLateNativeDepth
+public import CriticalQueryActualLateSevenTermPower
+@[expose] public section
 
 /-! The old-exposure square error is paid at the correct normalization.
 The auxiliary D in the symbolic triple estimate is a dimensionless

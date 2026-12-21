@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideRealEndpoint
-import Response.Regular.DotOutsideSocketFibre
-import Response.ER.Simple
+module
+
+public import Response.Regular.DotOutsideRealEndpoint
+public import Response.Regular.DotOutsideSocketFibre
+public import Response.ER.Simple
+@[expose] public section
 
 /-! The all-edge endpoint is the actual complete pairing generated from a
 uniform permutation of physical sockets. -/

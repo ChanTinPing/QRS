@@ -1,5 +1,8 @@
-import BookJointSurvivalCappedCode
-import TrueFourCycleNativeSelectorDecodedSupport
+module
+
+public import BookJointSurvivalCappedCode
+public import TrueFourCycleNativeSelectorDecodedSupport
+@[expose] public section
 
 /-! In addition to the geometric defect, a paid witness retains a
 fixed number of ordinary marked endpoints (for the active probes).

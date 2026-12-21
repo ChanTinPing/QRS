@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeTailKernel
+module
+
+public import CriticalQueryActualLateNativeTailKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

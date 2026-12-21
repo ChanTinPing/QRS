@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedVolterraColumn
-import Mathlib.Topology.Order.Lattice
+module
+
+public import TrueFourCycleEffectiveSignedVolterraColumn
+public import Mathlib.Topology.Order.Lattice
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Finset Set intervalIntegral

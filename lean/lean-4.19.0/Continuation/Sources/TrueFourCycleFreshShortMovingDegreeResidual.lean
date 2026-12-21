@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortMovingDegreeFromCodegree
+module
+
+public import TrueFourCycleFreshShortMovingDegreeFromCodegree
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

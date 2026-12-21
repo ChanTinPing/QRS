@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveLifetimeEnvelope
+module
+
+public import TrueFourCycleEffectiveLifetimeEnvelope
+@[expose] public section
 
 /-! In the effective disabled-seed tetrahedron, each off-core
 spoke is incident to exactly two enabled faces. Its two deadlines

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticDroppedPayoff
+module
+
+public import BookPrivateCavitySameMStaticDroppedPayoff
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

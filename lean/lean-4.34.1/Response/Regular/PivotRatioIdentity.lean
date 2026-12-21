@@ -1,5 +1,8 @@
-import Response.Regular.PivotEnergy
-import Response.Regular.PivotCoefficient
+module
+
+public import Response.Regular.PivotEnergy
+public import Response.Regular.PivotCoefficient
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

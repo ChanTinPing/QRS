@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMultiRootSupportPayoff
+module
+
+public import BookPrivateCavitySameMStaticMultiRootSupportPayoff
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

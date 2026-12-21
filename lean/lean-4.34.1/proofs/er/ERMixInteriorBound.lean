@@ -1,4 +1,7 @@
-import ERMixCap
+module
+
+public import ERMixCap
+@[expose] public section
 
 /-! Split each interior price into four terms with controlled means. -/
 noncomputable section

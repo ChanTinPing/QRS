@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortStoppedWheelSum
+module
+
+public import TrueFourCycleFreshShortStoppedWheelSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

@@ -1,4 +1,7 @@
-import Response.ER.Iid
+module
+
+public import Response.ER.Iid
+@[expose] public section
 
 /-! Heterogeneous finite-product Efron--Stein, by retaining the
 same coordinate indices after each exact integration. The kernel

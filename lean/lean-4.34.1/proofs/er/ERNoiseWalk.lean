@@ -1,5 +1,8 @@
-import Response.ERLower.HeadMoments
-import ERNoiseDeck
+module
+
+public import Response.ERLower.HeadMoments
+public import ERNoiseDeck
+@[expose] public section
 
 /-! The common noise is sampled in the original oriented alphabet.
 Folding to a reversal class happens only inside the fixed deck. -/

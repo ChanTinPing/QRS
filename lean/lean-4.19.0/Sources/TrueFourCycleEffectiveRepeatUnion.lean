@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRepeatPayment
+module
+
+public import TrueFourCycleEffectiveRepeatPayment
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

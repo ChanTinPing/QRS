@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableRows
+module
+
+public import TerminalDegreeLateEnergyPortableRows
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Topology

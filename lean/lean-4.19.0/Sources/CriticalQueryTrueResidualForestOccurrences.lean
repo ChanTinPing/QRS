@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestHostCount
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import CriticalQueryTrueResidualForestHostCount
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

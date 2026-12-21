@@ -1,4 +1,7 @@
-import Response.Regular.ResidualScale
+module
+
+public import Response.Regular.ResidualScale
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

@@ -1,5 +1,8 @@
-import ERNoiseCost
-import ERNoiseStage
+module
+
+public import ERNoiseCost
+public import ERNoiseStage
+@[expose] public section
 
 /-! Common-noise comparison for actual addition, uniformly in the
 stage and in every role-blind short test of the graph and the words. -/

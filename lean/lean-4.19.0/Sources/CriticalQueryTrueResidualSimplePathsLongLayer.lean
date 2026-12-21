@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsForkPrefix
-import CriticalQueryTrueResidualSimplePathsFocusBoundaries
+module
+
+public import CriticalQueryTrueResidualSimplePathsForkPrefix
+public import CriticalQueryTrueResidualSimplePathsFocusBoundaries
+@[expose] public section
 
 /-! Count a complete class of fork witnesses at any retained lengths.
 The same early prefix indexes one deterministic boundary roster; only

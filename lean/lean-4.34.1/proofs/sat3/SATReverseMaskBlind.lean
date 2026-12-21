@@ -1,4 +1,7 @@
-import SATReverseMaskDecoder
+module
+
+public import SATReverseMaskDecoder
+@[expose] public section
 
 /-! At a legal address the comparison uses exactly the advertised
 conditional probability. Equality holds even when the two *original*

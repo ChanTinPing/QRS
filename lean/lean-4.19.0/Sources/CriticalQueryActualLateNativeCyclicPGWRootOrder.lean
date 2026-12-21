@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWSeedMass
-import CriticalQueryTrueResidualForestNativeCoreOrbit
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWSeedMass
+public import CriticalQueryTrueResidualForestNativeCoreOrbit
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

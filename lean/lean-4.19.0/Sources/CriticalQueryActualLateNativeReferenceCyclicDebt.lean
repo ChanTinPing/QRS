@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCyclicCondition
-import CriticalQueryActualLateNativeCyclicForestReferenceBridge
+module
+
+public import CriticalQueryActualLateNativeReferenceCyclicCondition
+public import CriticalQueryActualLateNativeCyclicForestReferenceBridge
+@[expose] public section
 
 /-! The reference conditional forest cost is exactly paid by its
 own nonforest probability, not by the true sample or a uniform

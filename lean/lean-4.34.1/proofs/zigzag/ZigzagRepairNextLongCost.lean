@@ -1,5 +1,8 @@
-import ZigzagRepairNextMoved
-import ZigzagRepairNextAssembly
+module
+
+public import ZigzagRepairNextMoved
+public import ZigzagRepairNextAssembly
+@[expose] public section
 
 /-! Long contribution to the trial moment, averaged over both actual
 placement sets with no assumptions of independence of their residues. -/

@@ -1,4 +1,7 @@
-import ZigzagPlacementEndpoints
+module
+
+public import ZigzagPlacementEndpoints
+@[expose] public section
 
 /-! Quantitative estimates for the two activity endpoints when the
 candidate has size (b), the class cap is (b-1), and the residual

@@ -1,5 +1,8 @@
-import Response.Zigzag.Phase
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import Response.Zigzag.Phase
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 open Real Filter
 noncomputable section
 namespace Response.Zigzag

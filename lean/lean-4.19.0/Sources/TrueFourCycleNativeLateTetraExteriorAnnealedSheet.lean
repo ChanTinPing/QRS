@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTetraExteriorMarkerCover
-import TrueFourCycleNativeLateTypedSuffixEnvelope
+module
+
+public import TrueFourCycleNativeLateTetraExteriorMarkerCover
+public import TrueFourCycleNativeLateTypedSuffixEnvelope
+@[expose] public section
 
 /-! One fixed pair of lengths and one of the two mark budgets
 on the genuine accepted-prefix distribution. Both chart support

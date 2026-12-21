@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongEffectiveCanonical
-import TrueFourCycleNativeLateLongNamedCanonicalCfg
+module
+
+public import TrueFourCycleNativeLateLongEffectiveCanonical
+public import TrueFourCycleNativeLateLongNamedCanonicalCfg
+@[expose] public section
 
 /-! Both effective exterior sectors at the same true integer cut,
 under their actual accepted-prefix law. The named and ordinary

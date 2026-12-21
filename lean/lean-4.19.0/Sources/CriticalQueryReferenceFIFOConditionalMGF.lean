@@ -1,4 +1,7 @@
-import CriticalQueryReferenceRefiningMGF
+module
+
+public import CriticalQueryReferenceRefiningMGF
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

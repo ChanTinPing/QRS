@@ -1,5 +1,8 @@
-import FVExteriorSeries
-import TailInvariant
+module
+
+public import FVExteriorSeries
+public import TailInvariant
+@[expose] public section
 
 /-!
 # Exposing a finite family of independent couplings

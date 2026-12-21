@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighAverage
+module
+
+public import Response.SATSign.FaceHighAverage
+@[expose] public section
 
 /-! Two omitted marks: reduce the exact rational curvature to one
 bivariate polynomial test on the unit square. -/

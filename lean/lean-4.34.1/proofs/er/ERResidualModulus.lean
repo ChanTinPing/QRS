@@ -1,4 +1,7 @@
-import ERResidualPaid
+module
+
+public import ERResidualPaid
+@[expose] public section
 
 /-! Uniform weak stability of any bounded continuous multiplier.
 The row and pin probability spaces can change at every host size. -/

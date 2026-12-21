@@ -1,5 +1,8 @@
-import BookPrivateCavityLocalLinks
-import BookSingleSurvivalPreparedCalibration
+module
+
+public import BookPrivateCavityLocalLinks
+public import BookSingleSurvivalPreparedCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

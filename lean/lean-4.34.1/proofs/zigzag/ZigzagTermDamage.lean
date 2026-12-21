@@ -1,5 +1,8 @@
-import ZigzagRepairDamage
-import ZigzagDamageWindow
+module
+
+public import ZigzagRepairDamage
+public import ZigzagDamageWindow
+@[expose] public section
 
 /-!
 # From a fresh term law to the damage estimate

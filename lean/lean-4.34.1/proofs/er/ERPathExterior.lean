@@ -1,4 +1,7 @@
-import ERPathTable
+module
+
+public import ERPathTable
+@[expose] public section
 
 /-! Terminal and two-port prices for the one-sided history. After
 selecting the child and paying the two-colour exterior probability,

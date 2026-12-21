@@ -1,4 +1,7 @@
-import SATWarningDirect
+module
+
+public import SATWarningDirect
+@[expose] public section
 
 /-!
 # Tagged lower polynomial for the actual pair of arms

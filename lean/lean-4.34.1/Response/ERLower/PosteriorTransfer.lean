@@ -1,4 +1,7 @@
-import Response.ER.Posterior
+module
+
+public import Response.ER.Posterior
+@[expose] public section
 
 open Finset Real Response.ER
 open scoped Classical

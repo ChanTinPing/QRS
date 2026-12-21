@@ -1,5 +1,8 @@
-import SATNullCasteljau
-import Mathlib.Data.List.GetD
+module
+
+public import SATNullCasteljau
+public import Mathlib.Data.List.GetD
+@[expose] public section
 
 /-! Dynamic integer subdivision. A row of intermediate averages is
 materialized once at each level. -/

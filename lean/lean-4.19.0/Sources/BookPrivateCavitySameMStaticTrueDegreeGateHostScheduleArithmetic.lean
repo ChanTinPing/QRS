@@ -1,4 +1,7 @@
-import TerminalDegreeNativePredictorGridBudget
+module
+
+public import TerminalDegreeNativePredictorGridBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real

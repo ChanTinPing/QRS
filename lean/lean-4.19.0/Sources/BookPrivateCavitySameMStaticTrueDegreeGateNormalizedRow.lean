@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNormalized
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNormalized
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter

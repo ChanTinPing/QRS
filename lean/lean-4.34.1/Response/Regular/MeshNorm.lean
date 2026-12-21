@@ -1,4 +1,7 @@
-import Response.Regular.MeshSlotAct
+module
+
+public import Response.Regular.MeshSlotAct
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot
 open scoped Matrix Classical

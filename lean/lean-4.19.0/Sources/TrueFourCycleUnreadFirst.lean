@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedConflict
-import BookSingleSurvivalObservable
+module
+
+public import TrueFourCycleStoppedConflict
+public import BookSingleSurvivalObservable
+@[expose] public section
 
 /-! The original first-read change of variables already stops at
 the first alias. It fixes every private address not read by the

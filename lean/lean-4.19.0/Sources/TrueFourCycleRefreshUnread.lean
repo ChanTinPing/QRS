@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedConflict
-import BookJointSurvivalContinuous
+module
+
+public import TrueFourCycleStoppedConflict
+public import BookJointSurvivalContinuous
+@[expose] public section
 
 /-! One may refresh the genuinely unread tape after an adaptive stop.
 The transcript is fixed exactly, and the joint two-copy iid law is

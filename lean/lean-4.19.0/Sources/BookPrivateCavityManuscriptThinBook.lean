@@ -1,5 +1,8 @@
-import BookPrivateCavityThinWheelInstantiation
-import BookPrivateCavityPhysicalBookAsymptotic
+module
+
+public import BookPrivateCavityThinWheelInstantiation
+public import BookPrivateCavityPhysicalBookAsymptotic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival

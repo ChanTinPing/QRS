@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeFiniteTV
-import BookPrivateCavitySameMStaticPositiveT4FreeQuery
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeFiniteTV
+public import BookPrivateCavitySameMStaticPositiveT4FreeQuery
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly

@@ -1,6 +1,9 @@
-import ERReportPush
-import Response.ER.ProbeLaw
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import ERReportPush
+public import Response.ER.ProbeLaw
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 open Filter MeasureTheory Finset Response.ER Response.ER.Probe
 open scoped Classical ENNReal Topology BoundedContinuousFunction

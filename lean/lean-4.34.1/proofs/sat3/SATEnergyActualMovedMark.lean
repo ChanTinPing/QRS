@@ -1,5 +1,8 @@
-import SATEnergyActualReindexedMarkLaw
-import SATEnergyActualPoissonLayerAE
+module
+
+public import SATEnergyActualReindexedMarkLaw
+public import SATEnergyActualPoissonLayerAE
+@[expose] public section
 
 /-!
 # Move an arbitrary real Poisson occurrence to the appended position

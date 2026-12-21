@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
-import BookPrivateCavityBFLForwardInterior
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLSignedCovariance
+public import BookPrivateCavityBFLForwardInterior
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

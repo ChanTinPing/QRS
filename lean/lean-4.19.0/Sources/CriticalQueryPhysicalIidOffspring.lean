@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalIntegerReadout
+module
+
+public import CriticalQueryPhysicalIntegerReadout
+@[expose] public section
 
 /-! The comparison readout counts the literal positive bits of the
 reference iid row, up to the declared cap. It can therefore be reused

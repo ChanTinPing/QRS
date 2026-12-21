@@ -1,4 +1,7 @@
-import ZigzagPosMomSpend
+module
+
+public import ZigzagPosMomSpend
+@[expose] public section
 
 /-! Sum the graph-level repair bound over the permutation orbit. -/
 open Finset Real Filter

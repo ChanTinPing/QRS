@@ -1,4 +1,7 @@
-import ZigzagTransCenters
+module
+
+public import ZigzagTransCenters
+@[expose] public section
 
 /-! An extension has a unique representation by its center and
 retained class. -/

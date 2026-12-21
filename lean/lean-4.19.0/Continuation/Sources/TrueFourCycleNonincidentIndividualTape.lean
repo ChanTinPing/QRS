@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentNativePhysicalScan
-import TrueFourCycleNonincidentNativeRankTail
-import TrueFourCycleNonincidentPhysicalPrefixMass
+module
+
+public import TrueFourCycleNonincidentNativePhysicalScan
+public import TrueFourCycleNonincidentNativeRankTail
+public import TrueFourCycleNonincidentPhysicalPrefixMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

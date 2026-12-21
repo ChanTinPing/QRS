@@ -1,5 +1,8 @@
-import Response.Regular.PivotBalance
-import Response.Regular.PivotCoordinates
+module
+
+public import Response.Regular.PivotBalance
+public import Response.Regular.PivotCoordinates
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular.Pivot

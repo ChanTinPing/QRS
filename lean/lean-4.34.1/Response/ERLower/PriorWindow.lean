@@ -1,5 +1,8 @@
-import Response.ERLower.GoodSector
-import Response.ERLower.PriorCaps
+module
+
+public import Response.ERLower.GoodSector
+public import Response.ERLower.PriorCaps
+@[expose] public section
 
 /-! The bare validity floor and the prior norm in the actual degree
 window. These do not rely on approximate colour symmetry. -/

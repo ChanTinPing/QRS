@@ -1,6 +1,9 @@
-import TrueFourCycleNativeExactOldSlices
-import TrueFourCycleNativeDecodedLateCones
-import TrueFourCycleNativeConcretePaidOffcore
+module
+
+public import TrueFourCycleNativeExactOldSlices
+public import TrueFourCycleNativeDecodedLateCones
+public import TrueFourCycleNativeConcretePaidOffcore
+@[expose] public section
 
 /-! The active-path witness was priced on its Unit-rooted private
 recursion. The continuation's iid bank instead uses the initial

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveCovarianceSectors
+module
+
+public import TrueFourCycleEffectiveCovarianceSectors
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory

@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fin.VecNotation
+@[expose] public section
 
 open Finset
 open scoped Classical

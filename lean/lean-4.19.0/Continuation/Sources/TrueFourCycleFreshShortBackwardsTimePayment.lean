@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortBackwardsSeenState
+module
+
+public import TrueFourCycleFreshShortBackwardsSeenState
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

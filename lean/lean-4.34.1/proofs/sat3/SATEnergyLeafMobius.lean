@@ -1,4 +1,7 @@
-import SATEnergyPairedDerivative
+module
+
+public import SATEnergyPairedDerivative
+@[expose] public section
 
 /-! Exact stationary leaf resampling identity on a genuine one-leaf path.
 The denominator's sign is not used, and constant physical maps are allowed.

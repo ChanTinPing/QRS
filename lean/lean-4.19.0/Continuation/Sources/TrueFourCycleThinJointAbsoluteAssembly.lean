@@ -1,5 +1,8 @@
-import TrueFourCycleThinJointDebitAssembly
-import TrueFourCycleSameMOrdinaryThinAnnealedAbsolute
+module
+
+public import TrueFourCycleThinJointDebitAssembly
+public import TrueFourCycleSameMOrdinaryThinAnnealedAbsolute
+@[expose] public section
 
 /-! Source only. This file consumes the absolute bill of each signed
 native sector on the common physical host, dial, depth, and joint guard. -/

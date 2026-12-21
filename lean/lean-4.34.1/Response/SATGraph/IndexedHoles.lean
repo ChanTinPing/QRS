@@ -1,5 +1,8 @@
-import Response.SATGraph.GlobalBlock
-import Response.SATGraph.Outward
+module
+
+public import Response.SATGraph.GlobalBlock
+public import Response.SATGraph.Outward
+@[expose] public section
 
 /-!
 # Identifying the observation kernel with physical block insertion

@@ -1,4 +1,7 @@
-import Response.ER.Compact
+module
+
+public import Response.ER.Compact
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Channel

@@ -1,4 +1,7 @@
-import SATMidKappa
+module
+
+public import SATMidKappa
+@[expose] public section
 
 /-! One common-warning cut over the upper middle interval. -/
 

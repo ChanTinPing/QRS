@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveProbeEvent
-import TrueFourCycleEffectiveIntegratedVertexAuto
+module
+
+public import TrueFourCycleEffectiveProbeEvent
+public import TrueFourCycleEffectiveIntegratedVertexAuto
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset

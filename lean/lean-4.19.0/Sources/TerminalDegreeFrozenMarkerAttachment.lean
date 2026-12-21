@@ -1,5 +1,8 @@
-import TerminalDegreeLongActualWordCount
-import TerminalDegreeShortCutRoleCount
+module
+
+public import TerminalDegreeLongActualWordCount
+public import TerminalDegreeShortCutRoleCount
+@[expose] public section
 
 /-!
 # Frozen physical marker maps

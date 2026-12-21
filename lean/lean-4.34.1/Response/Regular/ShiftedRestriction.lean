@@ -1,4 +1,7 @@
-import Response.Regular.HardNormalizer
+module
+
+public import Response.Regular.HardNormalizer
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

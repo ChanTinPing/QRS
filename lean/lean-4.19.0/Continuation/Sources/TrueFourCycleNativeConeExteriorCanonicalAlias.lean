@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConeOriginalToEffective
-import TrueFourCycleNativeExteriorNamedSupport
-import TrueFourCycleNativeLateLongFullExterior
+module
+
+public import TrueFourCycleNativeConeOriginalToEffective
+public import TrueFourCycleNativeExteriorNamedSupport
+public import TrueFourCycleNativeLateLongFullExterior
+@[expose] public section
 
 /-! Both exterior prices refer to the very same canonical cone
 configuration. The named catalogue merely adds a dummy address

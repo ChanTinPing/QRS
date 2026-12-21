@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateGlobalSweepAlias
-import TrueFourCycleNativeScopedAnnotated
+module
+
+public import TrueFourCycleNativeLateGlobalSweepAlias
+public import TrueFourCycleNativeScopedAnnotated
+@[expose] public section
 
 /-! Literal compilation of the six physical-selected jobs underlying
 a marked effective-brace comparison. The clean no-disagreement case

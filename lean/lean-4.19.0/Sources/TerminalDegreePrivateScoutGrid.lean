@@ -1,6 +1,9 @@
-import TerminalDegreePrivatePriorityOrder
-import BookSingleSurvivalPreparedCalibration
-import CriticalQueryIndependentFields
+module
+
+public import TerminalDegreePrivatePriorityOrder
+public import BookSingleSurvivalPreparedCalibration
+public import CriticalQueryIndependentFields
+@[expose] public section
 
 /-! The finite grid probe is never conditioned on no ties. Strict
 ordering is used only to compare probabilities, paying the explicit

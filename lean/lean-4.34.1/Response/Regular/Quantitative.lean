@@ -1,4 +1,7 @@
-import Response.Regular.LossError
+module
+
+public import Response.Regular.LossError
+@[expose] public section
 
 open Real Filter
 noncomputable section

@@ -1,6 +1,9 @@
-import SATEnergyNestedActualWordReads
-import SATEnergyFullBareShapeDecoder
-import SATEnergyPoissonCampbellNonnegative
+module
+
+public import SATEnergyNestedActualWordReads
+public import SATEnergyFullBareShapeDecoder
+public import SATEnergyPoissonCampbellNonnegative
+@[expose] public section
 
 /-! Each right/left history of a physically real ordered arm is reconstructed
 from its complete public bare shape. This holds simultaneously for all actual

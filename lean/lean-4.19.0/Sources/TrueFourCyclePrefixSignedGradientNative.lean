@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientField
-import BookPrivateCavitySameMStaticTrueDegreeGateHostInverseRootModel
+module
+
+public import TrueFourCyclePrefixSignedGradientField
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostInverseRootModel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

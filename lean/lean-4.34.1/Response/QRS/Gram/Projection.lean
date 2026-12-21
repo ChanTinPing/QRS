@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Chart
+module
+
+public import Response.QRS.Gram.Chart
+@[expose] public section
 
 /-!
 # Removing comparison coordinates

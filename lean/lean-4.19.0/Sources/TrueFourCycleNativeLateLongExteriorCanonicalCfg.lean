@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateLongExteriorCanonicalSum
+module
+
+public import TrueFourCycleNativeLateLongExteriorCanonicalSum
+@[expose] public section
 
 /-! Deterministic endpoint configuration: the only active
 prefixes have the induced open cone and the common true

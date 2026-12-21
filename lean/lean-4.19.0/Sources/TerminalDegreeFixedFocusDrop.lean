@@ -1,4 +1,7 @@
-import TerminalDegreeRealLateFaceRoster
+module
+
+public import TerminalDegreeRealLateFaceRoster
+@[expose] public section
 
 /-! Count the external labels of a late fork from the two actual
 fully specified old prefixes. Their focussed edges are already

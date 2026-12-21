@@ -1,4 +1,7 @@
-import Response.Regular.MeshLimit
+module
+
+public import Response.Regular.MeshLimit
+@[expose] public section
 
 open Real Finset Filter Topology MeasureTheory Response.Regular.Pivot
 open scoped Classical

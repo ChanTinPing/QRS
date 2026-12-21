@@ -1,9 +1,12 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleActualSixModerateCommon
-import TrueFourCycleOpenWedgeModerateAnnealed
-import TrueFourCycleOpenWedgeReciprocal
-import TrueFourCycleActualSixModerateAnnealed
-import TrueFourCycleActualSixModerateRate
+public import TrueFourCycleActualSixModerateCommon
+public import TrueFourCycleOpenWedgeModerateAnnealed
+public import TrueFourCycleOpenWedgeReciprocal
+public import TrueFourCycleActualSixModerateAnnealed
+public import TrueFourCycleActualSixModerateRate
+@[expose] public section
 
 /-! Moderate genuine diagnostics on the shared accepted integer cut.
 Only the actual stopped spread gate and the finite physical

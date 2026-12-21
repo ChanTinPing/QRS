@@ -1,5 +1,8 @@
-import TrueFourCycleNativeNamedPathReplay
-import TrueFourCycleNativeConeNamedRoster
+module
+
+public import TrueFourCycleNativeNamedPathReplay
+public import TrueFourCycleNativeConeNamedRoster
+@[expose] public section
 
 /-! The clean recursion is instantiated by the actual internal callers
 in either orientation of a complete open cone. No oracle for the next

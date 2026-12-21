@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedCleanKeys
+module
+
+public import TrueFourCyclePreplantedCleanKeys
+@[expose] public section
 
 /-! A duplicate private address in the preplanted effective path now
 produces the actual first diagnostic support code. The full cone

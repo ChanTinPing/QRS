@@ -1,4 +1,7 @@
-import SATReverseInvMoments
+module
+
+public import SATReverseInvMoments
+@[expose] public section
 
 /-! Origin endpoint for the actual two signed fractional warning maps.
 We do not assume integrability of the inverse of the field itself. -/

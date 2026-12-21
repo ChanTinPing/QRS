@@ -1,6 +1,9 @@
-import Response.Cube.Sampling
-import Response.Cube.Kernel
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+module
+
+public import Response.Cube.Sampling
+public import Response.Cube.Kernel
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+@[expose] public section
 
 noncomputable section
 open Finset

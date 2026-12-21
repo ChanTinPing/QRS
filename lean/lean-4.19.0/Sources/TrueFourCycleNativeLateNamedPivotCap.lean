@@ -1,6 +1,9 @@
-import TrueFourCycleDecodedCappedMixedSeries
-import TrueFourCyclePreplantedStoppedPricedPacket
-import TrueFourCycleCappedMixedWitness
+module
+
+public import TrueFourCycleDecodedCappedMixedSeries
+public import TrueFourCyclePreplantedStoppedPricedPacket
+public import TrueFourCycleCappedMixedWitness
+@[expose] public section
 
 /-! A named pivot lies in a fixed finite declared roster.
 Its late diagnostic can drop the pivot mark itself and reuse

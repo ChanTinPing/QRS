@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointEndpoints
-import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatPrefix
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointEndpoints
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostRepeatPrefix
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

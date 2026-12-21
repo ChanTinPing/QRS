@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighDualInt
+module
+
+public import Response.SATSign.FaceHighDualInt
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleActualChildShape
-import RemovalTerminalLawEarlyTrackingBFLRoleRootSwap
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleActualChildShape
+public import RemovalTerminalLawEarlyTrackingBFLRoleRootSwap
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

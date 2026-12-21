@@ -1,7 +1,10 @@
-import SATReverseTowerBase
-import SATReverseTowerPairStep
-import SATReverseTowerStep
-import SATReversePairCensor
+module
+
+public import SATReverseTowerBase
+public import SATReverseTowerPairStep
+public import SATReverseTowerStep
+public import SATReversePairCensor
+@[expose] public section
 
 noncomputable section
 open scoped Classical

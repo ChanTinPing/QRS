@@ -1,5 +1,8 @@
-import TrueFourCycleThinCommonDepthNativeSplit
-import TrueFourCycleLongInjectiveActualTimePartition
+module
+
+public import TrueFourCycleThinCommonDepthNativeSplit
+public import TrueFourCycleLongInjectiveActualTimePartition
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalWarningLocal
-import Mathlib.Combinatorics.SimpleGraph.Path
+module
+
+public import CriticalQuerySupercriticalWarningLocal
+public import Mathlib.Combinatorics.SimpleGraph.Path
+@[expose] public section
 
 /-! A finite-radius ball has a certificate with distinct vertex labels
 and no more exposed edges than the radius. -/

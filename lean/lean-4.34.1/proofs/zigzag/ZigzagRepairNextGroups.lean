@@ -1,4 +1,7 @@
-import ZigzagRepairNextCharge
+module
+
+public import ZigzagRepairNextCharge
+@[expose] public section
 
 /-! Bound the entire charged catalogue, including all sizes below
 the witness size, by an absolute constant. -/

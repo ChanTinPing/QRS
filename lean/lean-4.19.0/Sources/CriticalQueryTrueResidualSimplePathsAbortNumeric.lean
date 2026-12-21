@@ -1,5 +1,8 @@
-import TerminalDegreeForkNumeric
-import CriticalQueryTrueResidualSimplePathsLongSuffix
+module
+
+public import TerminalDegreeForkNumeric
+public import CriticalQueryTrueResidualSimplePathsLongSuffix
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.BookSingleSurvival.WitnessMass JSP960.BookSingleSurvival.OffPathEnvelope
 open JSP960.BookSingleSurvival.AnnealedBudget

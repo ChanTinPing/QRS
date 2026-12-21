@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalFilterBinomialExplicit
-import CriticalQuerySupercriticalFilterExpConstants
-import CriticalQuerySupercriticalOneRoundTFBudget
+module
+
+public import CriticalQuerySupercriticalFilterBinomialExplicit
+public import CriticalQuerySupercriticalFilterExpConstants
+public import CriticalQuerySupercriticalOneRoundTFBudget
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

@@ -1,4 +1,7 @@
-import ERHistoryDegree
+module
+
+public import ERHistoryDegree
+@[expose] public section
 
 /-! Bounded tests of reports at a public degree and at a random
 physical port may use the finite mean table. The test can be chosen

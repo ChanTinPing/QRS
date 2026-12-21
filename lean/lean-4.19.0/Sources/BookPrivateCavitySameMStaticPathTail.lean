@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticChordPins
-import BookPrivateCavitySameMStaticPhysicalSeparation
-import Mathlib.Algebra.GeomSum
+module
+
+public import BookPrivateCavitySameMStaticChordPins
+public import BookPrivateCavitySameMStaticPhysicalSeparation
+public import Mathlib.Algebra.GeomSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsAbortNumeric
+module
+
+public import CriticalQueryTrueResidualSimplePathsAbortNumeric
+@[expose] public section
 
 /-! Absolute first-extra budget, after the mark endpoints have been
 determined as the actual two tips. No polynomial cost for an arbitrary

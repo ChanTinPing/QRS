@@ -1,6 +1,9 @@
-import SATEnergyGardenMarkPrior
-import SATEnergyMacroWordFactory
-import SATEnergyOrdinarySignedProfile
+module
+
+public import SATEnergyGardenMarkPrior
+public import SATEnergyMacroWordFactory
+public import SATEnergyOrdinarySignedProfile
+@[expose] public section
 
 /-! Deterministic bridge from genuinely balanced typed socket inventories
 to the existing finite macro sampler. The color-preserving equivalence only

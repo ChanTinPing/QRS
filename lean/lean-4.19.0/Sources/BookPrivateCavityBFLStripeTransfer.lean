@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLActualAuxAll
-import BookJointSurvivalPhysicalStripeTransfer
+module
+
+public import BookPrivateCavityBFLActualAuxAll
+public import BookJointSurvivalPhysicalStripeTransfer
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess

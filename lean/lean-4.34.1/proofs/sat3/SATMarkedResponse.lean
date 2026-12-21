@@ -1,4 +1,7 @@
-import SATSelectedNullTangent
+module
+
+public import SATSelectedNullTangent
+@[expose] public section
 
 /-! An exact two-mark series for the stationary response. -/
 

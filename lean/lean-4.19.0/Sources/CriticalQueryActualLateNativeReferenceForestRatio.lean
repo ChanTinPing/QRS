@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestTFNormalizer
-import CriticalQueryReferenceFIFOPositive
+module
+
+public import CriticalQueryActualLateNativeReferenceForestTFNormalizer
+public import CriticalQueryReferenceFIFOPositive
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

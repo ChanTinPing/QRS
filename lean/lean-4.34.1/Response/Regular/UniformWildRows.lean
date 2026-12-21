@@ -1,6 +1,9 @@
-import Response.Regular.ReferenceRegular
-import Response.Regular.SharpActual
-import Response.Regular.RawMixedProfile
+module
+
+public import Response.Regular.ReferenceRegular
+public import Response.Regular.SharpActual
+public import Response.Regular.RawMixedProfile
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

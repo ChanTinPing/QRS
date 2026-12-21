@@ -1,4 +1,7 @@
-import Response.Zigzag.PeakCutoff
+module
+
+public import Response.Zigzag.PeakCutoff
+@[expose] public section
 open Filter Real Finset
 open scoped Topology
 noncomputable section

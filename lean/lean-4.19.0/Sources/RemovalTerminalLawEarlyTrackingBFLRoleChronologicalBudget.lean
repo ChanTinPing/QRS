@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleInheritedBudget
-import RemovalTerminalLawEarlyTrackingBFLRoleInteriorLedger
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleInheritedBudget
+public import RemovalTerminalLawEarlyTrackingBFLRoleInteriorLedger
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

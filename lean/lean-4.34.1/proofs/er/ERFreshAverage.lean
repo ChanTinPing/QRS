@@ -1,4 +1,7 @@
-import ERFreshFit
+module
+
+public import ERFreshFit
+@[expose] public section
 
 /-! Disintegrate the actual addition at a fixed public degree.
 The old pin answers depend only on the sampled words. -/

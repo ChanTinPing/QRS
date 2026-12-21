@@ -1,5 +1,8 @@
-import SATDotRayMajor
-import SATDotRayCredit
+module
+
+public import SATDotRayMajor
+public import SATDotRayCredit
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

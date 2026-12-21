@@ -1,4 +1,7 @@
-import RegularSupport
+module
+
+public import RegularSupport
+@[expose] public section
 
 /-! Pattern selections with as many distinct vertices as their prescribed sizes allow. -/
 

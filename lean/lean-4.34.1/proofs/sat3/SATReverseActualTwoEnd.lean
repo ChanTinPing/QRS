@@ -1,5 +1,8 @@
-import SATReverseOriginNative
-import SATEnergySquaredPathCertified
+module
+
+public import SATReverseOriginNative
+public import SATEnergySquaredPathCertified
+@[expose] public section
 
 /-! The inverse-origin term is integrated against exactly the same
 actual Poisson child kernel as the certified reciprocal term. -/

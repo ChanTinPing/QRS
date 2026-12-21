@@ -1,4 +1,7 @@
-import SATNullWeight
+module
+
+public import SATNullWeight
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

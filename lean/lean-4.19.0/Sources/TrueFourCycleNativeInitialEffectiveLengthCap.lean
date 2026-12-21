@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialBannedRows
+module
+
+public import TrueFourCycleNativeInitialBannedRows
+@[expose] public section
 
 /-! Only links of length no greater than the sum of the active
 route fuels can contribute to the finite effective telescope.

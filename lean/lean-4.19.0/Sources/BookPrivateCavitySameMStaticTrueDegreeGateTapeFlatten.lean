@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateProductClock
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateProductClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set

@@ -1,5 +1,8 @@
-import Response.Overlap.Row
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.Overlap.Row
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Overlap

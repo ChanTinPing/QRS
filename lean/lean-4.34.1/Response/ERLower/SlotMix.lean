@@ -1,5 +1,8 @@
-import Response.ERLower.ChannelSlots
-import Response.ERLower.MarginalMix
+module
+
+public import Response.ERLower.ChannelSlots
+public import Response.ERLower.MarginalMix
+@[expose] public section
 
 /-! Exact joint law of a chosen physical letter, its same-prior refresh,
 and the other posterior letters. The head pair is not iid marginally. -/

@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffNativePaidCell
-import TrueFourCycleHigherOffSeriesNumerics
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import TrueFourCycleHigherOffNativePaidCell
+public import TrueFourCycleHigherOffSeriesNumerics
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.WitnessMass JSP960.BookSingleSurvival.IntegerCut

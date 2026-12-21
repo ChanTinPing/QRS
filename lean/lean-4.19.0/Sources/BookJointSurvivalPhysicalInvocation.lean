@@ -1,4 +1,7 @@
-import BookJointSurvivalInvocationProgram
+module
+
+public import BookJointSurvivalInvocationProgram
+@[expose] public section
 
 /-! Physical focus geometry for the instrumented chronological evaluator. -/
 

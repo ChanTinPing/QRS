@@ -1,4 +1,7 @@
-import SATEnergyCostHead
+module
+
+public import SATEnergyCostHead
+@[expose] public section
 
 /-! Conditional entropy of a finite hidden state with an arbitrary
 report alphabet.  A single dominating measure can be used for both

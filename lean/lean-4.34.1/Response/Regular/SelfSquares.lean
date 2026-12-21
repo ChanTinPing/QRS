@@ -1,5 +1,8 @@
-import Response.Regular.SelfDescend
-import Response.Regular.SelfLabel
+module
+
+public import Response.Regular.SelfDescend
+public import Response.Regular.SelfLabel
+@[expose] public section
 
 open Finset Response.ER.Warning.Net
 open scoped Classical

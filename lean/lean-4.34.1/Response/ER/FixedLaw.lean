@@ -1,4 +1,7 @@
-import Response.ER.Sandwich
+module
+
+public import Response.ER.Sandwich
+@[expose] public section
 open Finset Real Filter
 open scoped Topology
 noncomputable section

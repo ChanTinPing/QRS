@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticComponentPaths
-import BookPrivateCavitySameMColorCrossBudget
+module
+
+public import BookPrivateCavitySameMStaticComponentPaths
+public import BookPrivateCavitySameMColorCrossBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

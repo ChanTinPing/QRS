@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateTetraExteriorAllSheets
-import TrueFourCycleNativeLateTetraExteriorFinalScalar
-import TrueFourCycleNativeLateTetraExteriorCanonicalHost
-import TrueFourCycleNativeLateTetraNamedCanonical
+module
+
+public import TrueFourCycleNativeLateTetraExteriorAllSheets
+public import TrueFourCycleNativeLateTetraExteriorFinalScalar
+public import TrueFourCycleNativeLateTetraExteriorCanonicalHost
+public import TrueFourCycleNativeLateTetraNamedCanonical
+@[expose] public section
 
 /-! The true common-prefix complete ordinary tetra exterior loss.
 All conditional rates use the original physical graph after the

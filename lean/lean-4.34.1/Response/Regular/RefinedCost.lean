@@ -1,5 +1,8 @@
-import Response.Regular.SingleBlock
-import Response.Regular.StarSinglePin
+module
+
+public import Response.Regular.SingleBlock
+public import Response.Regular.StarSinglePin
+@[expose] public section
 
 open Real
 noncomputable section

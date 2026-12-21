@@ -1,4 +1,7 @@
-import Response.SATSign.ExpFull
+module
+
+public import Response.SATSign.ExpFull
+@[expose] public section
 
 namespace Response.SATSign
 

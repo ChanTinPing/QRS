@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedSpokeBoundary
-import TrueFourCycleEffectivePhysicalStepTime
+module
+
+public import TrueFourCycleEffectiveSharedSpokeBoundary
+public import TrueFourCycleEffectivePhysicalStepTime
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix

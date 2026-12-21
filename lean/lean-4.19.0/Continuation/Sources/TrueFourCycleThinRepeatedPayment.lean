@@ -1,6 +1,9 @@
-import TrueFourCycleThinOriginalCellPayment
-import TrueFourCycleThinSharedDirtyOwners
-import TrueFourCycleThinDisjointReadout
+module
+
+public import TrueFourCycleThinOriginalCellPayment
+public import TrueFourCycleThinSharedDirtyOwners
+public import TrueFourCycleThinDisjointReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: (18), from exact slot laws and physical local envelopes.
-import TrueFourCycleRawProxySignedRows
-import TrueFourCycleRawProxyGateSubtraction
-import TrueFourCycleRawProxyCumulativeClose
+public import TrueFourCycleRawProxySignedRows
+public import TrueFourCycleRawProxyGateSubtraction
+public import TrueFourCycleRawProxyCumulativeClose
+@[expose] public section
 
 /-! This deterministic theorem does not require the effective signed
 operator, a real pointwise survival-ratio estimate, or pointwise

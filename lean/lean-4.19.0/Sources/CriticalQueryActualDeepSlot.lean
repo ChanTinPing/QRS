@@ -1,4 +1,7 @@
-import CriticalQueryTrueCappedArchive
+module
+
+public import CriticalQueryTrueCappedArchive
+@[expose] public section
 
 /-! Same-path signed bin bound for a physical pop whose cohort has gone
 through at least the chosen number of mixing generations. The number of

@@ -1,6 +1,9 @@
-import CriticalQueryActualSignedDrift
-import CriticalQueryAdaptiveChernoff
-import CriticalQueryFixedSampleMarkedLaw
+module
+
+public import CriticalQueryActualSignedDrift
+public import CriticalQueryAdaptiveChernoff
+public import CriticalQueryFixedSampleMarkedLaw
+@[expose] public section
 
 /-!
 # Genuine history-conditional concentration for a terminal FIFO batch

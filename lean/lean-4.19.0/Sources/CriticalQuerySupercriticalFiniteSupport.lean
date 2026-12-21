@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalSupportCardinality
-import CriticalQuerySupercriticalReferenceCountTail
+module
+
+public import CriticalQuerySupercriticalSupportCardinality
+public import CriticalQuerySupercriticalReferenceCountTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable

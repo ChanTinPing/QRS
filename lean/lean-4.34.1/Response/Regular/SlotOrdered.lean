@@ -1,4 +1,7 @@
-import Response.Regular.SlotLimit
+module
+
+public import Response.Regular.SlotLimit
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix

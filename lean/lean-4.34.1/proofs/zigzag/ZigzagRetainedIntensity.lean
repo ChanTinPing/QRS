@@ -1,4 +1,7 @@
-import ZigzagTiltedMarginalExpansion
+module
+
+public import ZigzagTiltedMarginalExpansion
+@[expose] public section
 
 /-! The retained first moment is expressed using the actual fair label
 and edge intensities. The excluded labels enter only through fair mass. -/

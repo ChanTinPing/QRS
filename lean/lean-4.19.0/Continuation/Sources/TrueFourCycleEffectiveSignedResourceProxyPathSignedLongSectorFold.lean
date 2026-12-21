@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedWordHeadSplit
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedSpokeBoundaries
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedWordHeadSplit
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedSpokeBoundaries
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory

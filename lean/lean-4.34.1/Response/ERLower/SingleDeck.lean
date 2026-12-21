@@ -1,5 +1,8 @@
-import Response.ERLower.BlankRepair
-import Response.SATGraph.OrderedPool
+module
+
+public import Response.ERLower.BlankRepair
+public import Response.SATGraph.OrderedPool
+@[expose] public section
 
 /-! A saturated one-pool deck, in both the paired-colour and
 self-reversing buckets. Outside the feasible inventory it truncates

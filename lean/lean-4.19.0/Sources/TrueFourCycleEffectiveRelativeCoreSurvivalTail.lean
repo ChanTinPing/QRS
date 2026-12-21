@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreDepthTail
+module
+
+public import TrueFourCycleEffectiveRelativeCoreDepthTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.BookPrivateCavity

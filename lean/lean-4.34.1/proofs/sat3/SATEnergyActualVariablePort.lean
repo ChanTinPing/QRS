@@ -1,7 +1,10 @@
-import SATEnergyActualClauseWords
-import SATEnergyPhysicalMarkedEdgeLaw
-import SATEnergyActualDegreeTail
-import SATEnergyActualSoftReflectionLaw
+module
+
+public import SATEnergyActualClauseWords
+public import SATEnergyPhysicalMarkedEdgeLaw
+public import SATEnergyActualDegreeTail
+public import SATEnergyActualSoftReflectionLaw
+@[expose] public section
 
 /-! Literal edge symbols at actual variable socket addresses. Delete only
 the named occurrence, preserving ordered children. The deleted variable

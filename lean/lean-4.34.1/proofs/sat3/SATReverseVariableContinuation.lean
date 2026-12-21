@@ -1,6 +1,9 @@
-import SATReverseVariableLabelCell
-import SATReverseActualMaskedClauseWord
-import SATReverseActualClauseTilt
+module
+
+public import SATReverseVariableLabelCell
+public import SATReverseActualMaskedClauseWord
+public import SATReverseActualClauseTilt
+@[expose] public section
 
 /-! Actual variable continuation on every reachable literal cell. -/
 noncomputable section

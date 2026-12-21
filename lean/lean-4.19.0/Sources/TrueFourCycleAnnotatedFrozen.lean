@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedMeasuredTransfer
+module
+
+public import TrueFourCycleAnnotatedMeasuredTransfer
+@[expose] public section
 
 /-! Pinning a charged core coordinate substitutes its fixed value but
 does not delete its chronological geometric marker. On either side

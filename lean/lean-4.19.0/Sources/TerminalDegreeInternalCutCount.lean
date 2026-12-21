@@ -1,5 +1,8 @@
-import TerminalDegreeShortInternalQuotient
-import TerminalDegreeLongFullRoster
+module
+
+public import TerminalDegreeShortInternalQuotient
+public import TerminalDegreeLongFullRoster
+@[expose] public section
 
 /-! Rooted cut payoff for the two real first-extra footprint kinds.
 With a frozen short seed root, both the seed and extra resource are

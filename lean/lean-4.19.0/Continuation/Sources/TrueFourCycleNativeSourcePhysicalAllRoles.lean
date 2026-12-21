@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: follow-on to the same-ordered physical-time replay.
-import TrueFourCycleNativeSourcePhysicalApex
+public import TrueFourCycleNativeSourcePhysicalApex
+@[expose] public section
 
 /-! Reindex the pointwise actual weighted transfer over the three
 distinguished edge positions. The accepted prefix does not choose a

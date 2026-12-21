@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldRimEndpoint
-import TrueFourCycleIndependentOffShortActualReleaseRowCap
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldRimEndpoint
+public import TrueFourCycleIndependentOffShortActualReleaseRowCap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

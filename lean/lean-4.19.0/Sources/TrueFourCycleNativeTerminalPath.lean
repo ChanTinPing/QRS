@@ -1,5 +1,8 @@
-import TrueFourCycleBackwardPathChronology
-import TrueFourCycleNativeActualAcceptance
+module
+
+public import TrueFourCycleBackwardPathChronology
+public import TrueFourCycleNativeActualAcceptance
+@[expose] public section
 
 /-! A particular final edge discrepancy has a backward alternating
 pivotal path in the original two capped full scans, with exact

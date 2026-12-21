@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativeDecodedCellCount
-import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+module
+
+public import TrueFourCycleIndependentOffFreshNativeDecodedCellCount
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostForkInjectiveCode
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

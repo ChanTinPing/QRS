@@ -1,4 +1,7 @@
-import TrueFourCycleNativeUnifiedAugmentedChart
+module
+
+public import TrueFourCycleNativeUnifiedAugmentedChart
+@[expose] public section
 
 /-! The arbitrary mark callback in the augmented code can be taken
 to be a fixed finite set of genuinely selected resource endpoints,

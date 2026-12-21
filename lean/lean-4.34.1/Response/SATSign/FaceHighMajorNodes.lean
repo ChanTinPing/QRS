@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighMajorRound
+module
+
+public import Response.SATSign.FaceHighMajorRound
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

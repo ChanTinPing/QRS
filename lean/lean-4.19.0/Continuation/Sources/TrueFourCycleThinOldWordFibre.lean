@@ -1,5 +1,8 @@
-import TrueFourCycleThinPositiveOldRoster
-import TrueFourCycleThinOriginalSectorReadout
+module
+
+public import TrueFourCycleThinPositiveOldRoster
+public import TrueFourCycleThinOriginalSectorReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

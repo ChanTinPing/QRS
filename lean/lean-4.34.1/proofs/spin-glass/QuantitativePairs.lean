@@ -1,5 +1,8 @@
-import TransitivePairs
-import IndependentWeights
+module
+
+public import TransitivePairs
+public import IndependentWeights
+@[expose] public section
 
 /-! # The overlap and spin-glass susceptibility with arbitrary independent weights -/
 

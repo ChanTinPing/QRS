@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeEnergyMarkov
-import CriticalQueryActualLateNativeOldTail
-import CriticalQueryActualLateNativeFixedMixing
+module
+
+public import CriticalQueryActualLateNativeEnergyMarkov
+public import CriticalQueryActualLateNativeOldTail
+public import CriticalQueryActualLateNativeFixedMixing
+@[expose] public section
 
 /-! Conditional on the stated host energy, an exact TV bound on the
 literal, host-labeled, ordered FIFO count transcript and its reference

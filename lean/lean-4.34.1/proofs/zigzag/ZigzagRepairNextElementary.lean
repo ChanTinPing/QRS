@@ -1,4 +1,7 @@
-import ZigzagRepairNextDistance
+module
+
+public import ZigzagRepairNextDistance
+@[expose] public section
 
 /-! Elementary symmetric polynomials bounded by powers of the first
 sum. The argument applies both to selecting the blocks of a matching

@@ -1,7 +1,10 @@
+module
+
 -- Source-only: unrestricted signed open sector from a real common-field arm certificate.
-import TrueFourCycleAdjacentOpenEndpointRestore
-import TrueFourCycleEffectiveSignedPrefixHeadBudget
-import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+public import TrueFourCycleAdjacentOpenEndpointRestore
+public import TrueFourCycleEffectiveSignedPrefixHeadBudget
+public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set

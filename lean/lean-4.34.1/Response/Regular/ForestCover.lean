@@ -1,5 +1,8 @@
-import Response.Regular.SlotNet
-import Response.Regular.BitSaving
+module
+
+public import Response.Regular.SlotNet
+public import Response.Regular.BitSaving
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning Response.ER.Profile
 open scoped Classical

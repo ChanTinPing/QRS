@@ -1,4 +1,7 @@
-import Response.ER.Iteration
+module
+
+public import Response.ER.Iteration
+@[expose] public section
 open MeasureTheory Real Set Filter
 open scoped Topology
 noncomputable section

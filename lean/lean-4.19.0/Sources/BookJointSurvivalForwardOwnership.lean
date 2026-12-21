@@ -1,4 +1,7 @@
-import BookJointSurvivalStoppedNative
+module
+
+public import BookJointSurvivalStoppedNative
+@[expose] public section
 
 /-! At most one logical owner of each physical focus inside a forward
 assay. This handles same-resource repeats, which distinct-focus type

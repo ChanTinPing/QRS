@@ -1,4 +1,7 @@
-import Response.Regular.GoodWord
+module
+
+public import Response.Regular.GoodWord
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,6 +1,9 @@
-import ZigzagHighMarkIntegration
-import ZigzagTagOverlap
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import ZigzagHighMarkIntegration
+public import ZigzagTagOverlap
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 /-! Exact high-side mixed tag intensity and the cubic error in the
 fully forced tag product. -/

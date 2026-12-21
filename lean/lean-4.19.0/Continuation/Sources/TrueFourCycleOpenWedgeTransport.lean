@@ -1,9 +1,12 @@
-import TrueFourCycleDummyClosure
-import BookJointSurvivalCombineChecks
-import BookPrivateCavityRoots
-import BookPrivateCavityDisjointRoot
-import BookPrivateCavityHost
-import BookPrivateCavityDepth
+module
+
+public import TrueFourCycleDummyClosure
+public import BookJointSurvivalCombineChecks
+public import BookPrivateCavityRoots
+public import BookPrivateCavityDisjointRoot
+public import BookPrivateCavityHost
+public import BookPrivateCavityDepth
+@[expose] public section
 
 /-! Actual candidates do not use the dummy geometric edge.  The
 measurable projection is taken from a fixed address injection, not

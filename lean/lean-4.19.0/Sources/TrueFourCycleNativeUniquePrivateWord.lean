@@ -1,4 +1,7 @@
-import TrueFourCycleNativeChosenNamedPairPortfolio
+module
+
+public import TrueFourCycleNativeChosenNamedPairPortfolio
+@[expose] public section
 
 /-! If two effective legs meet the same private pivot coordinate,
 their entire private word is already determined by that coordinate.

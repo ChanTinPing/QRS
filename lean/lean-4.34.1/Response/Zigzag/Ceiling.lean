@@ -1,9 +1,12 @@
-import Response.Zigzag.Opt
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Response.Zigzag.OffDiagonal
-import Response.Zigzag.Coef
-import Response.Zigzag.Gain
-import Response.Zigzag.Curve
+module
+
+public import Response.Zigzag.Opt
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Response.Zigzag.OffDiagonal
+public import Response.Zigzag.Coef
+public import Response.Zigzag.Gain
+public import Response.Zigzag.Curve
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

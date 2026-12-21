@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeWholeAdjacencyTV
-import CriticalQueryActualLateNativeTFLabels
-import CriticalQueryPhysicalHostCodegree
+module
+
+public import CriticalQueryActualLateNativeWholeAdjacencyTV
+public import CriticalQueryActualLateNativeTFLabels
+public import CriticalQueryPhysicalHostCodegree
+@[expose] public section
 
 /-! Actual whole labelled query law reduced to two genuine stochastic
 gates: the total degree energy of the original terminal host and the

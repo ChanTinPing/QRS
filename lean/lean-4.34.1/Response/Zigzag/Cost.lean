@@ -1,6 +1,9 @@
-import Response.Zigzag.Splice
-import Response.Zigzag.Swap
-import Response.Zigzag.Median
+module
+
+public import Response.Zigzag.Splice
+public import Response.Zigzag.Swap
+public import Response.Zigzag.Median
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

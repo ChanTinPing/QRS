@@ -1,4 +1,7 @@
-import Response.SATSign.FaceCertificate
+module
+
+public import Response.SATSign.FaceCertificate
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

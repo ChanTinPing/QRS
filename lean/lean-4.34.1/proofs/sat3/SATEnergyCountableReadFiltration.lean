@@ -1,4 +1,7 @@
-import SATEnergyReadFiltration
+module
+
+public import SATEnergyReadFiltration
+@[expose] public section
 
 /-! A finite depth of the actual Poisson tree has **countably**, not finitely,
 many bare shapes. The conditional mean of a bounded fixed-cylinder probe is

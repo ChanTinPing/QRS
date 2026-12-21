@@ -1,4 +1,7 @@
-import Response.Regular.FromCycles
+module
+
+public import Response.Regular.FromCycles
+@[expose] public section
 
 /-! The two short lengths are forbidden regardless of whether a cycle
 lies in a residual graph. This correction cancels the simplicity cost. -/

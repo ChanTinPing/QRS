@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Single
-import CriticalQueryTrueResidualForestSpectralDeletion
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Single
+public import CriticalQueryTrueResidualForestSpectralDeletion
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.BookSingleSurvival.PrefixMixture
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity

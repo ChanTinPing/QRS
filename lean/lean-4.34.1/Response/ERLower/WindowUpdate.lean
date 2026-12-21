@@ -1,4 +1,7 @@
-import Response.ERLower.BadSector
+module
+
+public import Response.ERLower.BadSector
+@[expose] public section
 
 /-! The quantitative sector inequalities evaluated at the true prior
 shape. The remaining terms in the bound are scalar. -/

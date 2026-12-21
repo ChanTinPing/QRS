@@ -1,6 +1,9 @@
-import SATReverseLiveWordReply
-import SATReverseTensorTV
-import SATReverseHistoryVanish
+module
+
+public import SATReverseLiveWordReply
+public import SATReverseTensorTV
+public import SATReverseHistoryVanish
+@[expose] public section
 
 /-! Passing from information paid at the original socket to the
 actual mean of conditional total variations. -/

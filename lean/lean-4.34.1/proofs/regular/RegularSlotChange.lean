@@ -1,5 +1,8 @@
-import RegularStarTrace
-import Response.Regular.TwinLaw
+module
+
+public import RegularStarTrace
+public import Response.Regular.TwinLaw
+@[expose] public section
 
 /-! Independent changes of socket coordinates at each vertex do not
 change the value of the marked cyclic integral. -/

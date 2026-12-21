@@ -1,6 +1,9 @@
-import SATReverseHellingerLimit
-import SATReverseHellingerExtremes
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import SATReverseHellingerLimit
+public import SATReverseHellingerExtremes
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! A finite path law converts compact interior angular bounds to any
 two field inputs, including random inputs and endpoint atoms. -/

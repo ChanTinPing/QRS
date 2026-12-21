@@ -1,5 +1,8 @@
-import CriticalQueryActualAlignedLateRow
-import CriticalQueryActualAdaptiveSignedBias
+module
+
+public import CriticalQueryActualAlignedLateRow
+public import CriticalQueryActualAdaptiveSignedBias
+@[expose] public section
 
 /-! All conditional score MGFs now apply to the literal varying-count
 reference, under the actual past ledger. No conditioned future-count

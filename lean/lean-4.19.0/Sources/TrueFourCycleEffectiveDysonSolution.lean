@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDysonFactorialTwoSided
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import TrueFourCycleEffectiveDysonFactorialTwoSided
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral

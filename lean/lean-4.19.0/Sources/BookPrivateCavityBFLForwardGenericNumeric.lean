@@ -1,4 +1,7 @@
-import BookPrivateCavityThinWheelInstantiation
+module
+
+public import BookPrivateCavityThinWheelInstantiation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter

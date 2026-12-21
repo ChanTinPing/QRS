@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreHomogeneousExtensionPoint
-import TrueFourCycleRestoreCommonCalibrationGuard
+module
+
+public import TrueFourCycleRestoreHomogeneousExtensionPoint
+public import TrueFourCycleRestoreCommonCalibrationGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory Set

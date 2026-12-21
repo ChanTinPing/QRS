@@ -1,4 +1,7 @@
-import BookJointSurvivalTranscriptMeasurable
+module
+
+public import BookJointSurvivalTranscriptMeasurable
+@[expose] public section
 
 /-! The physical zero-extra event projects off all dummy coordinates
 exactly and therefore keeps the full product of initial root costs. -/

@@ -1,4 +1,7 @@
-import SATReverseActualJointRefresh
+module
+
+public import SATReverseActualJointRefresh
+@[expose] public section
 
 /-! Lift the two updates to the original finite bare-window law.
 The compared distribution loses exactly the two named child shapes,

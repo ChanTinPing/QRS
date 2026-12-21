@@ -1,5 +1,8 @@
-import BookJointSurvivalBFLPhysicalScalars
-import TerminalDegreeLateEnergyPortableBFLNumerics
+module
+
+public import BookJointSurvivalBFLPhysicalScalars
+public import TerminalDegreeLateEnergyPortableBFLNumerics
+@[expose] public section
 namespace JSP960.BookJointSurvival.Timeline
 open JSP960.BookPrivateCavity.SameM
 open JSP960.BookSingleSurvival.IntegerCut

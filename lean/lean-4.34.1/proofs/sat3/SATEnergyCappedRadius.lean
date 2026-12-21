@@ -1,4 +1,7 @@
-import SATEnergyClockViewLocal
+module
+
+public import SATEnergyClockViewLocal
+@[expose] public section
 
 /-!
 # An explicit clause-neighborhood radius for a fixed path-cap program

@@ -1,4 +1,7 @@
-import ZigzagProfileMargin
+module
+
+public import ZigzagProfileMargin
+@[expose] public section
 
 /-! Output a realizable common shape for all the selections in an
 adaptive menu type. No assumption on the number of distinct residues. -/

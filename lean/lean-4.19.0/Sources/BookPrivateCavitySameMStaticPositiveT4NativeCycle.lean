@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeQuery
-import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
-import BookPrivateCavitySameMStaticPositiveT4Walk
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeQuery
+public import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
+public import BookPrivateCavitySameMStaticPositiveT4Walk
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter JSP960.CodegreeMomentAssembly JSP960.CriticalQuery.FixedSample
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

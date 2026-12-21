@@ -1,5 +1,8 @@
-import Mathlib.Tactic.Ring
-import Init.Data.Nat.Bitwise.Lemmas
+module
+
+public import Mathlib.Tactic.Ring
+public import Init.Data.Nat.Bitwise.Lemmas
+@[expose] public section
 
 /-!
 # Parallel unsigned inequalities in one kernel arithmetic comparison

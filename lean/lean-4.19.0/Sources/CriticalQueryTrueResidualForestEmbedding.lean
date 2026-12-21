@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualCommonHole
+module
+
+public import CriticalQueryTrueResidualCommonHole
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO

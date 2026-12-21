@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsLayerRatio
+module
+
+public import CriticalQueryTrueResidualSimplePathsLayerRatio
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity BookPrivateCavity.SameM BookSingleSurvival

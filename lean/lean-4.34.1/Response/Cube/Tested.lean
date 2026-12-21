@@ -1,4 +1,7 @@
-import Response.Cube.Station
+module
+
+public import Response.Cube.Station
+@[expose] public section
 
 noncomputable section
 open Finset

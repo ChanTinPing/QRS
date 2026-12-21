@@ -1,4 +1,7 @@
-import ERHistoryUpdate
+module
+
+public import ERHistoryUpdate
+@[expose] public section
 
 /-! Uniform moment control and contraction for a sufficiently large
 cutoff, retaining the exact loss of the Poisson normalizer. -/

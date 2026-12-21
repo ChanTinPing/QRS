@@ -1,6 +1,9 @@
-import ERResidualRestoredMoment
-import ERResidualLetterLimit
-import ERResidualSupported
+module
+
+public import ERResidualRestoredMoment
+public import ERResidualLetterLimit
+public import ERResidualSupported
+@[expose] public section
 
 /-! Compare moments on the physical graph and the old pool with the same posterior. -/
 noncomputable section

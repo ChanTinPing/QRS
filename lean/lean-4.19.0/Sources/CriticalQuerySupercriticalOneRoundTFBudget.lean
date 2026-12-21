@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalOneRoundTFProjection
-import CriticalQuerySupercriticalOneRoundMeans
+module
+
+public import CriticalQuerySupercriticalOneRoundTFProjection
+public import CriticalQuerySupercriticalOneRoundMeans
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

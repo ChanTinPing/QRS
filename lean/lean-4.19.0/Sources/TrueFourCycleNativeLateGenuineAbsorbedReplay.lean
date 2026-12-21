@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateAbsorbPhysicalExtras
+module
+
+public import TrueFourCycleNativeLateAbsorbPhysicalExtras
+@[expose] public section
 
 /-! Genuine side of the marked transfer: once every actual
 extra edge is absorbed into its ancestry-closed induced

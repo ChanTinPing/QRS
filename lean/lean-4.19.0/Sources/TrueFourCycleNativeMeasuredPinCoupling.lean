@@ -1,5 +1,8 @@
-import TrueFourCycleNativeDynamicLateIntegral
-import TrueFourCycleAnnotatedMeasuredTransfer
+module
+
+public import TrueFourCycleNativeDynamicLateIntegral
+public import TrueFourCycleAnnotatedMeasuredTransfer
+@[expose] public section
 
 /-! The exact first-read permutation transports not just the
 stopped Boolean/geometry output, but *every measured pin clock*

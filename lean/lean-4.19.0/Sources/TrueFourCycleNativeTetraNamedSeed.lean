@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalGeometry
+module
+
+public import TrueFourCycleNativeTerminalGeometry
+@[expose] public section
 
 /-! Geometry of an induced four-vertex seed. On a declared
 tetrahedron any eligible row meeting two named edges is a named

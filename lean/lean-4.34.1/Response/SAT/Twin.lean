@@ -1,4 +1,7 @@
-import Response.SAT.Remove
+module
+
+public import Response.SAT.Remove
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

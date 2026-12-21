@@ -1,4 +1,7 @@
-import ERReportBeforeReattach
+module
+
+public import ERReportBeforeReattach
+@[expose] public section
 
 /-! A fresh-independent (old-only) guard reaches every actual
 fresh word. This is at the shorter oriented request length, not a

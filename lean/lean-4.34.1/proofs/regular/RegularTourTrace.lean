@@ -1,5 +1,8 @@
-import RegularMeanMap
-import RegularStarTrace
+module
+
+public import RegularMeanMap
+public import RegularStarTrace
+@[expose] public section
 
 /-! The transfer-matrix value holds for every socket tour, including
 the two exceptional lengths. -/

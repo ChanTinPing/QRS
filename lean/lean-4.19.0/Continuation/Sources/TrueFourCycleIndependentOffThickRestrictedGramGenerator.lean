@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffThickRestrictedGramGrid
-import TrueFourCycleSameMOrdinaryNegativeDrift
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
+module
+
+public import TrueFourCycleIndependentOffThickRestrictedGramGrid
+public import TrueFourCycleSameMOrdinaryNegativeDrift
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualRawEndpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

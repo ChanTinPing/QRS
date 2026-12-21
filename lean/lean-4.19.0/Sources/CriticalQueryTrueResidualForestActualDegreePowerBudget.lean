@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualActualResidualDegreeRMS
-import CriticalQueryTrueResidualForestDegreePower
-import CriticalQueryTrueResidualForestDegreeTilt
-import CriticalQueryTrueResidualForestDegreeNorm
+module
+
+public import CriticalQueryTrueResidualActualResidualDegreeRMS
+public import CriticalQueryTrueResidualForestDegreePower
+public import CriticalQueryTrueResidualForestDegreeTilt
+public import CriticalQueryTrueResidualForestDegreeNorm
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

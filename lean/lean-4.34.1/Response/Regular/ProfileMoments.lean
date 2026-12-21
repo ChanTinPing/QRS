@@ -1,5 +1,8 @@
-import Response.Regular.RegularSum
-import Response.Regular.ScaleProfile
+module
+
+public import Response.Regular.RegularSum
+public import Response.Regular.ScaleProfile
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

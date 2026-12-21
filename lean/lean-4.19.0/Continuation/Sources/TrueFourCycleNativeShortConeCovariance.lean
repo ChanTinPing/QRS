@@ -1,7 +1,10 @@
-import TrueFourCycleNativePreStableConeCovariance
-import TrueFourCycleNativeEffectivePortDepthTail
-import TrueFourCycleNativeDeclaredBraceTelescope
-import TrueFourCycleEffectivePassivePathCovariance
+module
+
+public import TrueFourCycleNativePreStableConeCovariance
+public import TrueFourCycleNativeEffectivePortDepthTail
+public import TrueFourCycleNativeDeclaredBraceTelescope
+public import TrueFourCycleEffectivePassivePathCovariance
+@[expose] public section
 
 /-! Short open cone: ordered native active/passive readout compared with
 the **heterogeneous** measured effective path, after summing its pivots.

@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortBackwardsIntegratedDebt
-import TrueFourCycleIndependentOffShortNativeGridPower
+module
+
+public import TrueFourCycleFreshShortBackwardsIntegratedDebt
+public import TrueFourCycleIndependentOffShortNativeGridPower
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

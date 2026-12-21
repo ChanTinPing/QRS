@@ -1,9 +1,12 @@
-import SATEnergySplitHighDegreeWords
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+
+public import SATEnergySplitHighDegreeWords
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 /-! Exact finite signed-word inventory rationalization. Floor the
 variable-word frequencies and ceil the clause-word frequencies. Any

@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: finite actual-to-proxy derivative and full incidence fold.
-import TrueFourCycleRawProxySourceDrift
-import TrueFourCycleRawProxyRightSign
+public import TrueFourCycleRawProxySourceDrift
+public import TrueFourCycleRawProxyRightSign
+@[expose] public section
 
 /-! The sign is chosen for the *difference of the two full marginals*
 at the current physical time. It is reused at each occurrence of a

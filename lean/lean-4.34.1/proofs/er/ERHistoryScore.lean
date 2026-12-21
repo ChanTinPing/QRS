@@ -1,4 +1,7 @@
-import ERHistoryPairLoss
+module
+
+public import ERHistoryPairLoss
+@[expose] public section
 
 /-! Cancel the bare history contribution in the physical price,
 leaving an experiment with conditionally independent input scalars. -/

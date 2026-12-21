@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGatePolynomial
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGatePolynomial
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory

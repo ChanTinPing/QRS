@@ -1,4 +1,7 @@
-import Response.SATSign.SchurResponse
+module
+
+public import Response.SATSign.SchurResponse
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset MeasureTheory Response.ER

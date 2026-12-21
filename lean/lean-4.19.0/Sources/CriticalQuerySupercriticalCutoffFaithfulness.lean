@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalLiteralLayerClock
-import CriticalQuerySeededReferenceOrdinal
+module
+
+public import CriticalQuerySupercriticalLiteralLayerClock
+public import CriticalQuerySeededReferenceOrdinal
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

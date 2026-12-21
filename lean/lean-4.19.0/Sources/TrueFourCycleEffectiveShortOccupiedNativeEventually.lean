@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveShortOccupiedNativeNumeric
+module
+
+public import TrueFourCycleEffectiveShortOccupiedNativeNumeric
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

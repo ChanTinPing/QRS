@@ -1,4 +1,7 @@
-import ERPortWalk
+module
+
+public import ERPortWalk
+@[expose] public section
 
 /-! Reveal one partner in a finite pool. The symmetry acts on the
 physical sockets. No conditioning on a positive-probability history

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTerminalSupport
-import TrueFourCycleBackwardOneForwardBranch
-import TrueFourCycleForwardNativeWordEvent
+module
+
+public import TrueFourCycleNativeTerminalSupport
+public import TrueFourCycleBackwardOneForwardBranch
+public import TrueFourCycleForwardNativeWordEvent
+@[expose] public section
 
 /-! Both final discrepant edges are covered by one fixed-roster paid
 word. Each positive visit of its true accepting-world paid assays

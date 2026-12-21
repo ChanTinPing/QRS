@@ -1,6 +1,9 @@
-import TrueFourCycleMixedCleanWords
-import TrueFourCycleMixedPhysicalMass
-import BookSingleSurvivalPreparedCalibration
+module
+
+public import TrueFourCycleMixedCleanWords
+public import TrueFourCycleMixedPhysicalMass
+public import BookSingleSurvivalPreparedCalibration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

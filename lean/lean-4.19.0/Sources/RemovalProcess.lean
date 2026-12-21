@@ -1,4 +1,7 @@
-import TerminalInvariants
+module
+
+public import TerminalInvariants
+@[expose] public section
 
 /-!
 # A finite priority scan for random greedy triangle removal

@@ -1,4 +1,7 @@
-import Response.ER.LowRange
+module
+
+public import Response.ER.LowRange
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.ER

@@ -1,4 +1,7 @@
-import SATDotRayAtom
+module
+
+public import SATDotRayAtom
+@[expose] public section
 
 /-! One triangle of moments for the entire core of the finite surrogate.
 No sign requirement is used in the expansion; the negative branch uses

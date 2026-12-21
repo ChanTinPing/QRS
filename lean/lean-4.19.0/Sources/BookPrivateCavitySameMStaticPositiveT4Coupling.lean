@@ -1,6 +1,9 @@
+module
 
-import BookSingleSurvivalObservable
-import BookJointSurvivalFirstRead
+
+public import BookSingleSurvivalObservable
+public import BookJointSurvivalFirstRead
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
 open JSP960.BookSingleSurvival JSP960.BookPrivateCavity JSP960.BookJointSurvival

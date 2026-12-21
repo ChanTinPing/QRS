@@ -1,5 +1,8 @@
-import SATEnergyRedrawProduct
-import SATEnergyRedrawBlocks
+module
+
+public import SATEnergyRedrawProduct
+public import SATEnergyRedrawBlocks
+@[expose] public section
 
 /-! A macro likelihood factors as a product of normalized owner likelihoods;
 its entropy therefore adds. Applies also to the edge packet, viewed as

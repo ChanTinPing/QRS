@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyStopMargin
-import TrueFourCycleEffectiveSignedResourceProxyLocalRow
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyStopMargin
+public import TrueFourCycleEffectiveSignedResourceProxyLocalRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

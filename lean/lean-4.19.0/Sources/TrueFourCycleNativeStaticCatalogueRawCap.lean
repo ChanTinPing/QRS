@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialBannedRows
-import BookJointSurvivalRawClock
+module
+
+public import TrueFourCycleNativeInitialBannedRows
+public import BookJointSurvivalRawClock
+@[expose] public section
 
 /-! Raw cutoff for genuine routed continuations. At each actual
 presentation call select a deterministic catalogue slot; the

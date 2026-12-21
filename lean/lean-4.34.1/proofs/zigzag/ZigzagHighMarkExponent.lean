@@ -1,4 +1,7 @@
-import ZigzagForcedLogMarks
+module
+
+public import ZigzagForcedLogMarks
+@[expose] public section
 
 /-! The fully forced log product and exact mixed intensity give the
 high-side local field and its two residual terms. -/

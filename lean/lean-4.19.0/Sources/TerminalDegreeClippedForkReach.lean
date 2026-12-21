@@ -1,5 +1,8 @@
-import TerminalDegreeActualForkChains
-import TerminalDegreeDAGForkChain
+module
+
+public import TerminalDegreeActualForkChains
+public import TerminalDegreeDAGForkChain
+@[expose] public section
 
 /-! Clipping a topological three-part first-extra roster preserves the
 ordinary parent-chain proof from the true marked tips. The right arm

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeEffectiveEntryPort
+module
+
+public import TrueFourCycleNativeEffectiveEntryPort
+@[expose] public section
 
 /-! The independent effective continuation has a concrete
 globally defined scanner, including on non-induced planted

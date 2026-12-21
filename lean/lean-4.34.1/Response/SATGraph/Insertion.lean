@@ -1,5 +1,8 @@
-import Response.SATGraph.Double
-import Response.SATGraph.PaidRepair
+module
+
+public import Response.SATGraph.Double
+public import Response.SATGraph.PaidRepair
+@[expose] public section
 
 /-!
 # Trial addition on the genuine old pool

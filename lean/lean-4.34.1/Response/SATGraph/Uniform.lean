@@ -1,5 +1,8 @@
-import Response.SATGraph.Supply
-import Response.ER.Peel
+module
+
+public import Response.SATGraph.Supply
+public import Response.ER.Peel
+@[expose] public section
 
 /-!
 # Uniform disintegration of the external matching

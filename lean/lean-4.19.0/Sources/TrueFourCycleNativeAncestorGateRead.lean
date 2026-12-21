@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRetainedReplica
-import TrueFourCycleNativeActualLateScopeAdmission
+module
+
+public import TrueFourCycleNativeRetainedReplica
+public import TrueFourCycleNativeActualLateScopeAdmission
+@[expose] public section
 
 /-! A fixed stopped eager transcript cannot have read a deep word
 without reading its ancestral gate. This holds for the *stopped*

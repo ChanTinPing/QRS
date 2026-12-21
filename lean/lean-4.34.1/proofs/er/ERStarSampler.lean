@@ -1,6 +1,9 @@
-import ERRequestPalm
-import ERRequestReserve
-import ERPoolPath
+module
+
+public import ERRequestPalm
+public import ERRequestReserve
+public import ERPoolPath
+@[expose] public section
 
 /-! The public degree, private stars and matching requests now specify
 the entire repair experiment. The remaining analytic tasks concern

@@ -1,4 +1,7 @@
-import Response.Cube.Progress
+module
+
+public import Response.Cube.Progress
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,5 +1,8 @@
-import TerminalDegreeNativeGridLaw
-import TerminalDegreePhysicalRows
+module
+
+public import TerminalDegreeNativeGridLaw
+public import TerminalDegreePhysicalRows
+@[expose] public section
 
 /-! The same physical catalogue feeds both the exact finite path law
 and the averaged private abort estimate. -/

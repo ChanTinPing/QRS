@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
-import CriticalQueryActualLateNativeCyclicHoleReadout
-import CriticalQueryTrueHostRWEndpoint
+module
+
+public import CriticalQueryActualLateNativeCyclicPhysicalPerronGate
+public import CriticalQueryActualLateNativeCyclicHoleReadout
+public import CriticalQueryTrueHostRWEndpoint
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable FIFO Reference Poissonization

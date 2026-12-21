@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseProbeDominance
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseProbeDominance
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

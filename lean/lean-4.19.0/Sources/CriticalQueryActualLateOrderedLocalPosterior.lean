@@ -1,5 +1,8 @@
-import CriticalQueryOrderedActualPosterior
-import CriticalQueryTrueJointChronology
+module
+
+public import CriticalQueryOrderedActualPosterior
+public import CriticalQueryTrueJointChronology
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

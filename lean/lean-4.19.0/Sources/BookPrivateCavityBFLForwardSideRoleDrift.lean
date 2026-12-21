@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideRoleWords
-import RemovalTerminalLawEarlyTrackingBFLRoleFeedback
+module
+
+public import BookPrivateCavityBFLForwardSideRoleWords
+public import RemovalTerminalLawEarlyTrackingBFLRoleFeedback
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

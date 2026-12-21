@@ -1,7 +1,10 @@
-import Response.SATSign.IteratedDifference
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Tactic.Ring
+module
+
+public import Response.SATSign.IteratedDifference
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset Polynomial

@@ -1,4 +1,7 @@
-import ZigzagTransSigns
+module
+
+public import ZigzagTransSigns
+@[expose] public section
 
 /-! Retaining only feasible permutations in a completion bound. -/
 open Finset Real

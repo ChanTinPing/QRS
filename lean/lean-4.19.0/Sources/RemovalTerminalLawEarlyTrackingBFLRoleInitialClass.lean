@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFan
-import RemovalTerminalLawEarlyTrackingBFLRoleInitialProxy
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFan
+public import RemovalTerminalLawEarlyTrackingBFLRoleInitialProxy
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

@@ -1,5 +1,8 @@
-import Response.SATModel.Blend
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+module
+
+public import Response.SATModel.Blend
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+@[expose] public section
 
 /-!
 # Two-arm derivatives on polynomials

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOccupiedCellMaskSum
-import TrueFourCycleEffectiveOccupiedOfferRoles
+module
+
+public import TrueFourCycleEffectiveOccupiedCellMaskSum
+public import TrueFourCycleEffectiveOccupiedOfferRoles
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity

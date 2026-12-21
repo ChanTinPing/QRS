@@ -1,6 +1,9 @@
+module
+
 -- Source only. Both directed boundary pieces kept on the same physical stars.
-import TrueFourCycleAdjacentOpenActualBoundaryInterior
-import TrueFourCycleAdjacentOpenShortBoundaryFreeSum
+public import TrueFourCycleAdjacentOpenActualBoundaryInterior
+public import TrueFourCycleAdjacentOpenShortBoundaryFreeSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

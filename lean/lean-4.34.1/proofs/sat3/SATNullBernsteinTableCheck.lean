@@ -1,5 +1,8 @@
-import SATNullBernsteinRect
-import SATNullCasteljauTable
+module
+
+public import SATNullBernsteinRect
+public import SATNullCasteljauTable
+@[expose] public section
 
 /-! Materialized row subdivision for the tensor Bernstein checker. -/
 

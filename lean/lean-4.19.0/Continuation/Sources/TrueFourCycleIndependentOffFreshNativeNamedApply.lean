@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateMixedWindow
-import TrueFourCycleIndependentOffFreshNativeNamedHitCalibration
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateMixedWindow
+public import TrueFourCycleIndependentOffFreshNativeNamedHitCalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set Filter JSP960.BookPrivateCavity

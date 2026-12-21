@@ -1,6 +1,9 @@
-import Response.Zigzag.Two
-import Response.Zigzag.Logs
-import Response.Zigzag.Smooth
+module
+
+public import Response.Zigzag.Two
+public import Response.Zigzag.Logs
+public import Response.Zigzag.Smooth
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

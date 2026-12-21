@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialAcceptedPrefixAverage
-import TrueFourCycleSeedDisabledCalibration
-import BookSingleSurvivalAllPairPool
+module
+
+public import TrueFourCycleNativeInitialAcceptedPrefixAverage
+public import TrueFourCycleSeedDisabledCalibration
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! Build the actual routed-core input from the planted open link;
 no assumed physical catalogue, distinct offer list or focus

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateExteriorSteps
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhaseLocal
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateExteriorSteps
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePhaseLocal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import SATReverseOwnerCost
+module
+
+public import SATReverseOwnerCost
+@[expose] public section
 
 /-! Product laws commute with reindexing finite blocks of unequal sizes.
 The rectangles are pulled back to genuine rectangles, including empty

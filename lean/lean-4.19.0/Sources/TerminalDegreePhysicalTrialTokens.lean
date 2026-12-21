@@ -1,6 +1,9 @@
-import TerminalDegreeTrackedSingleRoot
-import TerminalDegreeInstrumentedScanner
-import TerminalDegreeCensoredTrace
+module
+
+public import TerminalDegreeTrackedSingleRoot
+public import TerminalDegreeInstrumentedScanner
+public import TerminalDegreeCensoredTrace
+@[expose] public section
 
 /-! A concrete shared-clock token names real reads by the physical
 triangle and dummy entry checkpoints by (fresh trial index, address).

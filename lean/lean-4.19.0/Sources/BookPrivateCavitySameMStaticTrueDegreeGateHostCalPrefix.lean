@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostCalNumbers
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostCalNumbers
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Filter Set NormedSpace JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

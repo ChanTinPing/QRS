@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Exchange
+
+public import BookPrivateCavitySameMStaticPositiveT4Exchange
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 universe u
 variable {W : Type u} [Fintype W]

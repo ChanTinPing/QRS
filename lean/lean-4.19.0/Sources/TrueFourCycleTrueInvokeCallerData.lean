@@ -1,5 +1,8 @@
-import TrueFourCycleTimedChildSupport
-import TrueFourCyclePhysicalTraceFamily
+module
+
+public import TrueFourCycleTimedChildSupport
+public import TrueFourCyclePhysicalTraceFamily
+@[expose] public section
 
 /-! Any actual invoke inside a typed terminal scan comes either from
 its singleton root or from a strict earlier call inside a genuine

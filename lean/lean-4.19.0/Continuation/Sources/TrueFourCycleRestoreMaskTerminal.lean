@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreSingleDiagonalIncidence
-import TrueFourCycleRestoreActualLeafCoupling
+module
+
+public import TrueFourCycleRestoreSingleDiagonalIncidence
+public import TrueFourCycleRestoreActualLeafCoupling
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourCompactEnergy
-import Response.ERLower.QRSColourMeasure
+module
+
+public import Response.ERLower.QRSColourCompactEnergy
+public import Response.ERLower.QRSColourMeasure
+@[expose] public section
 
 open scoped Classical BigOperators
 open MeasureTheory Real Finset Response.ER

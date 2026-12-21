@@ -1,4 +1,7 @@
-import TrueFourCyclePhysicalC4Profile
+module
+
+public import TrueFourCyclePhysicalC4Profile
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedMeasuredTransfer
-import TrueFourCycleStoppedProductKernel
+module
+
+public import TrueFourCycleAnnotatedMeasuredTransfer
+public import TrueFourCycleStoppedProductKernel
+@[expose] public section
 
 /-! Assign genuinely unread coordinates after the first marker-bearing
 stop by a product kernel. Only the selected read set is exposed; the

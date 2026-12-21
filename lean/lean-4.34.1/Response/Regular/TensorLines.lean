@@ -1,4 +1,7 @@
-import Response.Regular.LineResponse
+module
+
+public import Response.Regular.LineResponse
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,5 +1,8 @@
-import ZigzagTwoSeedGeometry
-import Response.Zigzag.Slice
+module
+
+public import ZigzagTwoSeedGeometry
+public import Response.Zigzag.Slice
+@[expose] public section
 
 /-! The small and intermediate intersection ranges for a third label
 meeting two seed labels. Counting against their union only suffices in

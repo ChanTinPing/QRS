@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeChordCap
-import CriticalQueryTrueResidualForestNativeJansonHole
+module
+
+public import CriticalQueryTrueResidualForestNativeChordCap
+public import CriticalQueryTrueResidualForestNativeJansonHole
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

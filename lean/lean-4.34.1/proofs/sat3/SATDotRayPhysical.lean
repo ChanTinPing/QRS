@@ -1,5 +1,8 @@
-import SATDotRayBalance
-import SATDotRayBox
+module
+
+public import SATDotRayBalance
+public import SATDotRayBox
+@[expose] public section
 
 /-! Evaluate the two signed branches in the *same* basis as the integer
 certificate. Pair reversal removes the square roots and permits one

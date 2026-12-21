@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleMoments
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import CriticalQueryFixedSampleMoments
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-!
 # Genuine conditional KL budget for sampling without replacement

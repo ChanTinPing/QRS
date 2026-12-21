@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestLabelingFibers
+module
+
+public import CriticalQueryTrueResidualForestLabelingFibers
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference

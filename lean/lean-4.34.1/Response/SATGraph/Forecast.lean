@@ -1,5 +1,8 @@
-import Response.SATGraph.SingleQuote
-import Response.SATGraph.Sensor
+module
+
+public import Response.SATGraph.SingleQuote
+public import Response.SATGraph.Sensor
+@[expose] public section
 
 /-!
 # The multiplier defined by a fresh free port

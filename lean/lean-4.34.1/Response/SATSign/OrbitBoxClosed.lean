@@ -1,5 +1,8 @@
-import Response.SATSign.ActualOrbit
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Response.SATSign.ActualOrbit
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 namespace Response.SATSign
 open Filter Set Finset

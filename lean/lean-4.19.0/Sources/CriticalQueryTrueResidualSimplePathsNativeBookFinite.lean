@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsNativeFinite
-import CriticalQueryTrueResidualSimplePathsNativeBookRates
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeFinite
+public import CriticalQueryTrueResidualSimplePathsNativeBookRates
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference CriticalQuery.FixedSample

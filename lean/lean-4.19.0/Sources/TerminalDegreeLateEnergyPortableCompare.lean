@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyWedgeCompare
-import TerminalDegreeLateEnergyPortableWedgeRisk
-import TerminalDegreeLateEnergyPortableCatalogue
+module
+
+public import TerminalDegreeLateEnergyWedgeCompare
+public import TerminalDegreeLateEnergyPortableWedgeRisk
+public import TerminalDegreeLateEnergyPortableCatalogue
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

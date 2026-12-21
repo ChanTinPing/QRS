@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMultiRootSupportVariance
+module
+
+public import BookPrivateCavitySameMStaticMultiRootSupportVariance
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

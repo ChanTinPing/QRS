@@ -1,5 +1,8 @@
-import TrueFourCycleNativeSimultaneousForcingWiring
-import TrueFourCycleMarginalGateLaw
+module
+
+public import TrueFourCycleNativeSimultaneousForcingWiring
+public import TrueFourCycleMarginalGateLaw
+@[expose] public section
 
 /-! The mixed forcing uses the same iid priorities in all three
 factors: two siblings are read at s and the scored output edge

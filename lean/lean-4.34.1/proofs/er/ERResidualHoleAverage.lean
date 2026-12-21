@@ -1,6 +1,9 @@
-import ERResidualGraphSum
-import ERResidualAddress
-import ERReportRestoredVisible
+module
+
+public import ERResidualGraphSum
+public import ERResidualAddress
+public import ERReportRestoredVisible
+@[expose] public section
 
 /-! Numbering-independent averages over visible free addresses. -/
 noncomputable section

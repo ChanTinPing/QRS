@@ -1,4 +1,7 @@
-import ZigzagTransDegree
+module
+
+public import ZigzagTransDegree
+@[expose] public section
 
 /-! Union bound over the roots of the hole graph. -/
 open Finset Real

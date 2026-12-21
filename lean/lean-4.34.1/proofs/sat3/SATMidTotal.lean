@@ -1,5 +1,8 @@
-import SATMidRay
-import Response.SATModel.Coordinates
+module
+
+public import SATMidRay
+public import Response.SATModel.Coordinates
+@[expose] public section
 
 /-! Totality of the real elementary rays by two real power-series tests. -/
 

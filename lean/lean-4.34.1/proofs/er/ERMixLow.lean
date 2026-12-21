@@ -1,5 +1,8 @@
-import ERMixLowSmall
-import ERMixLowLarge
+module
+
+public import ERMixLowSmall
+public import ERMixLowLarge
+@[expose] public section
 
 /-! Collective low-disclosure entropy bounds for a calibrated grid,
 with explicit errors uniform over the degree window. -/

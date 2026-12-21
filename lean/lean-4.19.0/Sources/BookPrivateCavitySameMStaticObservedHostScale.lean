@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticActualPatternL2
+
+public import BookPrivateCavitySameMStaticActualPatternL2
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators Topology
 open Filter

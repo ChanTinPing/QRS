@@ -1,5 +1,8 @@
-import Response.Regular.Expansion
-import Response.Regular.PowerError
+module
+
+public import Response.Regular.Expansion
+public import Response.Regular.PowerError
+@[expose] public section
 
 open Real
 noncomputable section

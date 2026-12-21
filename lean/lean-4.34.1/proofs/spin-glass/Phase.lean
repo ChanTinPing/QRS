@@ -1,6 +1,9 @@
-import Order
-import WeakUniqueness
-import ChainHigh
+module
+
+public import Order
+public import WeakUniqueness
+public import ChainHigh
+@[expose] public section
 
 /-!
 # The two tests of low-temperature order

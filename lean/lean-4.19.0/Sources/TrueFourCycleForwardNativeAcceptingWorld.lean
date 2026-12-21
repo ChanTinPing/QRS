@@ -1,4 +1,7 @@
-import TrueFourCycleForwardNativePaidScan
+module
+
+public import TrueFourCycleForwardNativePaidScan
+@[expose] public section
 
 /-! Choose the genuinely accepting replica, not merely a replica
 in which the two nonpivot auxiliary resources survive. The latter

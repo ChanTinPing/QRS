@@ -1,5 +1,8 @@
-import SATEnergyGardenMarkPrior
-import SATEnergyActualColourRow
+module
+
+public import SATEnergyGardenMarkPrior
+public import SATEnergyActualColourRow
+@[expose] public section
 
 /-!
 # Clause-to-variable read on an actual Garden matching tape

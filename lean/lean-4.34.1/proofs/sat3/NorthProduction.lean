@@ -1,6 +1,9 @@
-import NorthBytes
-import NorthBatch
-import SATDotNorthSignedWindow
+module
+
+public import NorthBytes
+public import NorthBatch
+public import SATDotNorthSignedWindow
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.Pack.Batch
 def vec128 (z i : ℕ) : ℤ :=

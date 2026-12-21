@@ -1,5 +1,8 @@
-import Response.Overlap.UnitCost
-import Response.Overlap.Flat
+module
+
+public import Response.Overlap.UnitCost
+public import Response.Overlap.Flat
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Overlap

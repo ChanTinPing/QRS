@@ -1,5 +1,8 @@
-import Response.QRS.FourCornersPrime
-import Response.QRS.FourCornersWords
+module
+
+public import Response.QRS.FourCornersPrime
+public import Response.QRS.FourCornersWords
+@[expose] public section
 
 /-!
 # Original gates and a word retract give equivalent four-corner tests

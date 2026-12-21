@@ -1,4 +1,7 @@
-import Response.Regular.RatioSeries
+module
+
+public import Response.Regular.RatioSeries
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

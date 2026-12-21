@@ -1,6 +1,9 @@
+module
+
 -- Source-only: every surviving overlap sector spanning a missing real link has exactly zero mass.
-import TrueFourCycleAdjacentOpenCovarianceLong
-import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
+public import TrueFourCycleAdjacentOpenCovarianceLong
+public import TrueFourCycleEffectiveSignedResourceProxyPathAbsentRimLaw
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Finset Set JSP960.BookPrivateCavity JSP960.TerminalInvariants JSP960.RemovalProcess

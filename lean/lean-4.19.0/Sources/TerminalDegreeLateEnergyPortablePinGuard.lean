@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableBFLNumerics
-import BookPrivateCavityBFLActualPinFamily
+module
+
+public import TerminalDegreeLateEnergyPortableBFLNumerics
+public import BookPrivateCavityBFLActualPinFamily
+@[expose] public section
 namespace JSP960.BookPrivateCavity
 open JSP960.BookPrivateCavity.SameM
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

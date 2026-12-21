@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicJanossyRoom
-import CriticalQueryActualLateNativeCyclicJanossyScalars
-import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
+module
+
+public import CriticalQueryActualLateNativeCyclicJanossyRoom
+public import CriticalQueryActualLateNativeCyclicJanossyScalars
+public import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

@@ -1,4 +1,7 @@
-import Response.Regular.RawRow
+module
+
+public import Response.Regular.RawRow
+@[expose] public section
 
 open Real
 noncomputable section

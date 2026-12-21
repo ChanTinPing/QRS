@@ -1,5 +1,8 @@
-import CriticalQueryExposureOverlap
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import CriticalQueryExposureOverlap
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 
 /-!
 # Exact conversion of pair overcount to true triple-codegree witnesses

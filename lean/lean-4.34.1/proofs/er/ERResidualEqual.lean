@@ -1,6 +1,9 @@
-import ERResidualFreshPool
-import ERResidualOldPool
-import ERResidualResamples
+module
+
+public import ERResidualFreshPool
+public import ERResidualOldPool
+public import ERResidualResamples
+@[expose] public section
 
 /-! Identify the guarded reattachment with the restored letter law. -/
 noncomputable section

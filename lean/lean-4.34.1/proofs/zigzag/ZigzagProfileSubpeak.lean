@@ -1,4 +1,7 @@
-import ZigzagProfileOrder
+module
+
+public import ZigzagProfileOrder
+@[expose] public section
 
 /-! Every admissible residual size retains an expected count within
 a factor n^0.16 of the full count. Extract only the exponent, avoiding

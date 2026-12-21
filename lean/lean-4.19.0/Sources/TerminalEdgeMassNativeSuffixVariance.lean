@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalConcentration
+module
+
+public import TrueFourCycleNativeTerminalConcentration
+@[expose] public section
 
 /-! Reuse the same real late-coordinate cascades for the unoriented edge
 count. Unlike the four-cycle score, the mass is 1-Lipschitz in the edit size. -/

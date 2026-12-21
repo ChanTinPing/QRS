@@ -1,5 +1,8 @@
-import ERReportSample
-import ERReportStability
+module
+
+public import ERReportSample
+public import ERReportStability
+@[expose] public section
 
 /-! Connect the left side of the fixed-report residual to the true
 uniform-hole posterior read, including the finite centering error. -/

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWCanonical
-import Mathlib.Data.List.Nodup
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCanonical
+public import Mathlib.Data.List.Nodup
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open scoped Classical

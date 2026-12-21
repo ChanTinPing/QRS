@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalAnchorRMSScale
-import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalAnchorRMSScale
+public import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable JSP960.BookJointSurvival.Timeline
 open scoped Topology Classical

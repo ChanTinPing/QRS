@@ -1,4 +1,7 @@
-import Response.Regular.PolylogRate
+module
+
+public import Response.Regular.PolylogRate
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

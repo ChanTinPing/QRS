@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedAssayForward
+module
+
+public import TrueFourCyclePreplantedAssayForward
+@[expose] public section
 
 /-! The physical paid pair at a proper retained noncore link keeps its
 true source invocation even if the planted named core is executable. -/

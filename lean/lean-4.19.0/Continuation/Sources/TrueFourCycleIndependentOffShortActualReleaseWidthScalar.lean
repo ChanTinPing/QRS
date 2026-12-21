@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualReleaseCutoffScalar
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseCutoffScalar
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle

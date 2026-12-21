@@ -1,4 +1,7 @@
-import SATDotRayY
+module
+
+public import SATDotRayY
+@[expose] public section
 open Finset MeasureTheory Filter
 open scoped Topology
 noncomputable section

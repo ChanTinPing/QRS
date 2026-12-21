@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeClosedChart
-import TrueFourCycleEffectiveShortOccupiedPathChart
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeClosedChart
+public import TrueFourCycleEffectiveShortOccupiedPathChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

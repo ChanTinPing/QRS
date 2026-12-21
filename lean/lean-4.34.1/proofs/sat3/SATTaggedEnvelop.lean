@@ -1,5 +1,8 @@
-import SATTaggedChord
-import SATTaggedOuter
+module
+
+public import SATTaggedChord
+public import SATTaggedOuter
+@[expose] public section
 
 /-! A separable certificate: the same pointwise node test supplies every
 conditional law because the affine correction integrates to zero. -/

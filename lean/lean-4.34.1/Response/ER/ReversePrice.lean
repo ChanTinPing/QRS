@@ -1,4 +1,7 @@
-import Response.ER.CrossTilt
+module
+
+public import Response.ER.CrossTilt
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Reverse

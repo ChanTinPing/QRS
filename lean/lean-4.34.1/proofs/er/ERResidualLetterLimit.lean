@@ -1,4 +1,7 @@
-import ERResidualTape
+module
+
+public import ERResidualTape
+@[expose] public section
 
 /-! Both physical tests are continuous under joint L1 after projecting to letters. -/
 noncomputable section

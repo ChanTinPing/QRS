@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortCompatibleActualBackRosterMembership
+module
+
+public import TrueFourCycleIndependentOffShortCompatibleActualBackRosterMembership
+@[expose] public section
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival
 open JSP960.TerminalInvariants JSP960.RemovalProcess

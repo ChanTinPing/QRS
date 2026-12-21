@@ -1,6 +1,9 @@
-import SATEnergyActualBothStocks
-import SATEnergyMacroRootOldOwners
-import SATEnergyBoundedRootRate
+module
+
+public import SATEnergyActualBothStocks
+public import SATEnergyMacroRootOldOwners
+public import SATEnergyBoundedRootRate
+@[expose] public section
 
 /-! A uniform denominator budget for every live query of one true macro root. -/
 noncomputable section

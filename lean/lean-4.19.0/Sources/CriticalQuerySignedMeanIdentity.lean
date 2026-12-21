@@ -1,5 +1,8 @@
-import CriticalQueryActualOldTail
-import CriticalQueryClippedQueueRates
+module
+
+public import CriticalQueryActualOldTail
+public import CriticalQueryClippedQueueRates
+@[expose] public section
 
 /-!
 # Signed rate identity: residual population cancels the deterministic overlap

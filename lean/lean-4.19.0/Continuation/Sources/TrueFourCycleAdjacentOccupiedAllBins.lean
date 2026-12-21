@@ -1,8 +1,11 @@
+module
+
 -- Uncompiled expected occupied diagonal numerator at the actual common cut.
-import TrueFourCycleHigherOffNativeAllBinsEndpoint
-import TrueFourCycleAdjacentOccupiedPaidBin
-import TrueFourCycleAdjacentOneExcessNativeRate
-import TrueFourCycleAdjacentOccupiedLiteral
+public import TrueFourCycleHigherOffNativeAllBinsEndpoint
+public import TrueFourCycleAdjacentOccupiedPaidBin
+public import TrueFourCycleAdjacentOneExcessNativeRate
+public import TrueFourCycleAdjacentOccupiedLiteral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

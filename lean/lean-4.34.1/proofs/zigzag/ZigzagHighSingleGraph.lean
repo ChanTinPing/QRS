@@ -1,5 +1,8 @@
-import ZigzagSingleTaggedWindow
-import ZigzagSingleMarkerProduct
+module
+
+public import ZigzagSingleTaggedWindow
+public import ZigzagSingleMarkerProduct
+@[expose] public section
 
 /-! The actual integrated high-side single term has the benchmark
 used to normalize the same-residue graph pair window. -/

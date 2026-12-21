@@ -1,8 +1,11 @@
-import Response.Cube.Normalize
-import Mathlib.Algebra.Module.LinearMap.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Response.Cube.Normalize
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 noncomputable section
 open Finset Filter

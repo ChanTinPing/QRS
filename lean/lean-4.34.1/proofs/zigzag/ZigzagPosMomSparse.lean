@@ -1,4 +1,7 @@
-import ZigzagPosMomSide
+module
+
+public import ZigzagPosMomSide
+@[expose] public section
 
 /-! Sparse contribution to the actual second moment, averaged over
 arbitrary templates of equal size on two possibly different residues.

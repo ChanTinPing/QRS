@@ -1,5 +1,8 @@
-import SATEnergyRedrawGarden
-import Response.SATGraph.Occupancy
+module
+
+public import SATEnergyRedrawGarden
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-! Exact disintegration of the redraw sampler. Giving each owner
 a fresh independent permutation is an implementation of sampling

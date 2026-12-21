@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticObservedFarEndpoint
-import BookPrivateCavitySameMStaticPositiveT4TraceWindow
-import BookPrivateCavitySameMStaticCoefficientLimit
+module
+
+public import BookPrivateCavitySameMStaticObservedFarEndpoint
+public import BookPrivateCavitySameMStaticPositiveT4TraceWindow
+public import BookPrivateCavitySameMStaticCoefficientLimit
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir Filter JSP960.CriticalQuery.FixedSample
 open scoped BigOperators Topology

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeParentHullDefs
-import TrueFourCycleNativeDeclaredParentSpokes
-import TrueFourCycleNativeActualOrdinaryArmInduced
-import TrueFourCycleRimParentHull
+module
+
+public import TrueFourCycleNativeParentHullDefs
+public import TrueFourCycleNativeDeclaredParentSpokes
+public import TrueFourCycleNativeActualOrdinaryArmInduced
+public import TrueFourCycleRimParentHull
+@[expose] public section
 
 /-! Instantiate the checked indexed rim-cut hull criterion with an
 actual BirthLog. The no-peak input is the literal restriction to one

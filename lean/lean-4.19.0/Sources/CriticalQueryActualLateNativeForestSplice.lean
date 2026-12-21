@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeDisintegration
-import CriticalQueryActualLateNativeTrueCompletionTV
-import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
-import CriticalQueryTrueResidualForestActualCanonicalLabel
+module
+
+public import CriticalQueryActualLateNativeDisintegration
+public import CriticalQueryActualLateNativeTrueCompletionTV
+public import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
+public import CriticalQueryTrueResidualForestActualCanonicalLabel
+@[expose] public section
 
 /-! Finite positional splice: retain the exact labelled cyclic block
 and only redraw the complementary forest. The reconstruction error,

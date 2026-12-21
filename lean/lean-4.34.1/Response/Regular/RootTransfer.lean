@@ -1,4 +1,7 @@
-import Response.Regular.Transfer
+module
+
+public import Response.Regular.Transfer
+@[expose] public section
 
 open Real
 noncomputable section

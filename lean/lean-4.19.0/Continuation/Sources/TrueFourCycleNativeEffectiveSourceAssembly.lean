@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOwnedAnnealedTransfer
-import TrueFourCycleNativeConeRosterCover
-import TrueFourCycleNativeTetraCanonicalAggregate
+module
+
+public import TrueFourCycleNativeOwnedAnnealedTransfer
+public import TrueFourCycleNativeConeRosterCover
+public import TrueFourCycleNativeTetraCanonicalAggregate
+@[expose] public section
 
 /-! The bounded finite native transfer, before any analytic signed
 summation. On the original accepted-prefix law the conditional

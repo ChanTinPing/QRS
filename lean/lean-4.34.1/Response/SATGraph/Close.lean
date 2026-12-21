@@ -1,6 +1,9 @@
-import Response.SATGraph.Traverse
-import Response.SATGraph.Extract
-import Response.SATGraph.Occupancy
+module
+
+public import Response.SATGraph.Traverse
+public import Response.SATGraph.Extract
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-!
 # Publicly disintegrated terminal KL cost

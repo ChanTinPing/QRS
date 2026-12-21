@@ -1,6 +1,9 @@
-import TrueFourCycleMixedZeroExtraReads
-import BookJointSurvivalCertificateProduct
-import BookSingleSurvivalReplay
+module
+
+public import TrueFourCycleMixedZeroExtraReads
+public import BookJointSurvivalCertificateProduct
+public import BookSingleSurvivalReplay
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

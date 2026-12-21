@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreParent
+module
+
+public import TrueFourCycleEffectiveRelativeCoreParent
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 

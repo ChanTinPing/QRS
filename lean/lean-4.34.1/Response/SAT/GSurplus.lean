@@ -1,6 +1,9 @@
-import Response.SAT.GWeight
-import Response.SATModel.UniformArm
-import Response.SAT.GSurplusData
+module
+
+public import Response.SAT.GWeight
+public import Response.SATModel.UniformArm
+public import Response.SAT.GSurplusData
+@[expose] public section
 
 /-! Exact conversion from the selected reference-arm measure to the
 13 integer rows. No moment approximation or floating arithmetic. -/

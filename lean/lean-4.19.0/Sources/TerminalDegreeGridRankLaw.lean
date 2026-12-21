@@ -1,7 +1,10 @@
-import TerminalDegreeFinitePriorityReplay
-import TerminalDegreeAdaptiveUniformGate
-import CriticalQueryOrderedChildRanks
-import PriorityClockLaw
+module
+
+public import TerminalDegreeFinitePriorityReplay
+public import TerminalDegreeAdaptiveUniformGate
+public import CriticalQueryOrderedChildRanks
+public import PriorityClockLaw
+@[expose] public section
 
 /-!
 # Atomless priorities can be replaced by a fine finite priority grid

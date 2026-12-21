@@ -1,6 +1,9 @@
-import SATEnergyBoundedWordInventory
-import SATEnergyUnbiasedOnwardBudget
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import SATEnergyBoundedWordInventory
+public import SATEnergyUnbiasedOnwardBudget
+public import Mathlib.Probability.ConditionalProbability
+@[expose] public section
 
 /-! A discrete word viewed from one named occurrence. Positive rows
 are normalized restrictions of the genuine size-biased marked word

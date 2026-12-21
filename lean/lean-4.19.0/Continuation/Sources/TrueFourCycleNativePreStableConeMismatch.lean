@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLeftNamedConeChain
-import TrueFourCycleNativeEffectiveCorePortDecompose
+module
+
+public import TrueFourCycleNativeLeftNamedConeChain
+public import TrueFourCycleNativeEffectiveCorePortDecompose
+@[expose] public section
 
 /-! Pre-stabilization truncation: a change outside the first d named
 gates can only propagate back through the d consecutive original

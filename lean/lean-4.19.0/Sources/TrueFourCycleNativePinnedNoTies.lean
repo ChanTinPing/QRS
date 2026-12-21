@@ -1,4 +1,7 @@
-import TrueFourCycleNativeGeometryStopFibers
+module
+
+public import TrueFourCycleNativeGeometryStopFibers
+@[expose] public section
 
 /-! Pinning measured priorities does not create a tie obstruction.
 For every distinct vector of pinned values the remaining iid

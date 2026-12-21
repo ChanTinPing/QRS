@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedActualStop
-import TrueFourCycleNativeConeDirectedGate
+module
+
+public import TrueFourCyclePreplantedActualStop
+public import TrueFourCycleNativeConeDirectedGate
+@[expose] public section
 
 /-! A cone over a rim cycle is 2-sparse. Orient its rim forward
 including the closing last-to-first edge; the rim and spokes

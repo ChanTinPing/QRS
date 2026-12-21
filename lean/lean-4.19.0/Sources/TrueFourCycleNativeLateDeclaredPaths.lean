@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectivePaidMarkers
-import TrueFourCycleNativeLateRawProjection
+module
+
+public import TrueFourCycleNativeEffectivePaidMarkers
+public import TrueFourCycleNativeLateRawProjection
+@[expose] public section
 
 /-! Induced-core marked ancestry for the actual routed effective
 score: both clock copies and every paid older child stay tied

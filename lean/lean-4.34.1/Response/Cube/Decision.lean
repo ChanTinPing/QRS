@@ -1,4 +1,7 @@
-import Response.Cube.Aligned
+module
+
+public import Response.Cube.Aligned
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

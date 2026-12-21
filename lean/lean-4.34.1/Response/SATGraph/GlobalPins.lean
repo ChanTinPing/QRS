@@ -1,4 +1,7 @@
-import Response.SATGraph.CrossEntropy
+module
+
+public import Response.SATGraph.CrossEntropy
+@[expose] public section
 
 /-!
 # Global pins, local prediction budgets

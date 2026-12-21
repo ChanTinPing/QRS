@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairRow
+module
+
+public import CriticalQueryPhysicalPairRow
+@[expose] public section
 
 /-! The bounded error from the physical selected ranks now telescopes on
 the actual fixed-count replay law, rather than a state-free walk surrogate. -/

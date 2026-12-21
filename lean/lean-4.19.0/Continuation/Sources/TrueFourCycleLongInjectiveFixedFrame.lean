@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhysicalPathReadout
-import TrueFourCycleLongInjectiveNativeMiddleCell
+module
+
+public import TrueFourCycleLongInjectivePhysicalPathReadout
+public import TrueFourCycleLongInjectiveNativeMiddleCell
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

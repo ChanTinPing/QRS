@@ -1,4 +1,7 @@
-import SATMidAdjoint
+module
+
+public import SATMidAdjoint
+@[expose] public section
 
 /-! Integrating the elementary branch operators under the selected prior. -/
 

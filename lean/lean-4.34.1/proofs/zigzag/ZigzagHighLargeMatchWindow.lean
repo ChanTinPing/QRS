@@ -1,4 +1,7 @@
-import ZigzagHighPlacementTail
+module
+
+public import ZigzagHighPlacementTail
+@[expose] public section
 
 /-! The large common-top tail of the actual high placement sum. -/
 open Finset Real Filter

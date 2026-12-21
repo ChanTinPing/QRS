@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveGateDifference
+module
+
+public import TrueFourCycleEffectiveGateDifference
+@[expose] public section
 
 /-! Bound an effective centered moment by its genuine finite
 multiworld eligibility event, after applying signed cancellation.

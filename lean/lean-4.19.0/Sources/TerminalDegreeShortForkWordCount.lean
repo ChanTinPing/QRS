@@ -1,4 +1,7 @@
-import TerminalDegreeLateForkWordCount
+module
+
+public import TerminalDegreeLateForkWordCount
+@[expose] public section
 
 /-! Seed-averaged count for a short first-extra witness. The candidate
 root neighbor is retained in the decoded object, so multiplicities of

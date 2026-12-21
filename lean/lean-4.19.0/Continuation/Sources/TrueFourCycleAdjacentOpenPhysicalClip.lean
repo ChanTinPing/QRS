@@ -1,6 +1,9 @@
+module
+
 -- Source-only recovery draft: remove only the null endpoints of the literal central clocks.
-import TrueFourCycleEffectiveSharedSpokeTimeChange
-import TrueFourCycleEffectiveSharedFactorWholeWalk
+public import TrueFourCycleEffectiveSharedSpokeTimeChange
+public import TrueFourCycleEffectiveSharedFactorWholeWalk
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

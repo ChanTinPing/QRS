@@ -1,5 +1,8 @@
-import FVChaos
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import FVChaos
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 /-!
 # Microscopic spin laws and the distance-ordered exterior on the line

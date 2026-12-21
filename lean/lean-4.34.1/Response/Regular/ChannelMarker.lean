@@ -1,5 +1,8 @@
-import Response.Regular.ChannelHardInput
-import Response.Regular.ChannelSoftInput
+module
+
+public import Response.Regular.ChannelHardInput
+public import Response.Regular.ChannelSoftInput
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

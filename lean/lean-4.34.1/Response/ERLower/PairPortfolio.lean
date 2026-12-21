@@ -1,6 +1,9 @@
-import Response.ERLower.PairCompletionLoss
-import Response.ERLower.PairAlign
-import Response.ERLower.RawRepair
+module
+
+public import Response.ERLower.PairCompletionLoss
+public import Response.ERLower.PairAlign
+public import Response.ERLower.RawRepair
+@[expose] public section
 
 /-! Condition on each public word, perform actual completion and the
 degree-preserving slot edit, then average on the same iid reference. -/

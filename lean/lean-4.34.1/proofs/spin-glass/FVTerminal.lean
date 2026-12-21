@@ -1,4 +1,7 @@
-import FVTerminalOverlap
+module
+
+public import FVTerminalOverlap
+@[expose] public section
 
 /-!
 # Terminal scales in the finite-variance chain

@@ -1,6 +1,9 @@
-import SATEnergyAVRelayRows
-import SATEnergyRelay
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SATEnergyAVRelayRows
+public import SATEnergyRelay
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-!
 # North’s witness is integrable against the true soft mass

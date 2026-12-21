@@ -1,5 +1,8 @@
-import ZigzagTopPlacementGeometry
-import ZigzagPlacementForcedGraph
+module
+
+public import ZigzagTopPlacementGeometry
+public import ZigzagPlacementForcedGraph
+@[expose] public section
 
 /-! The actual common forced-edge count is the sum of the pair
 counts of the active cells. -/

@@ -1,8 +1,11 @@
-import TrueFourCycleLongInjectivePhysicalFrameCount
-import TrueFourCycleLongInjectivePhysicalEndpointInverse
-import TrueFourCycleLongInjectiveSeamInverse
-import TrueFourCycleLongInjectiveEndpointCleanLower
-import Mathlib.Data.List.FinRange
+module
+
+public import TrueFourCycleLongInjectivePhysicalFrameCount
+public import TrueFourCycleLongInjectivePhysicalEndpointInverse
+public import TrueFourCycleLongInjectiveSeamInverse
+public import TrueFourCycleLongInjectiveEndpointCleanLower
+public import Mathlib.Data.List.FinRange
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

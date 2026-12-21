@@ -1,4 +1,7 @@
-import SATEnergyPortTruth
+module
+
+public import SATEnergyPortTruth
+@[expose] public section
 
 /-! Accounting by a finite list of marked public records.
 For a fixed row all active marks are a subfamily of its positions. -/

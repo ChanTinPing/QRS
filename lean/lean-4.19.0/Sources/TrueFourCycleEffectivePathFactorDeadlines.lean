@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathMeetingDeadlines
+module
+
+public import TrueFourCycleEffectivePathMeetingDeadlines
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 section

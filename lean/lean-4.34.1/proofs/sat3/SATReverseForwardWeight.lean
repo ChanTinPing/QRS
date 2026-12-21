@@ -1,6 +1,9 @@
-import SATReverseContinuousForward
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Convex.Mul
+module
+
+public import SATReverseContinuousForward
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Mul
+@[expose] public section
 
 /-! One and the same actual cavity factor enters both fresh draws.
 The forward relevance weight has a second-moment budget from one

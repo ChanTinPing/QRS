@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowCount
-import Response.Regular.DotRegularLowActualRow
+module
+
+public import Response.Regular.DotRegularLowCount
+public import Response.Regular.DotRegularLowActualRow
+@[expose] public section
 
 noncomputable section
 open Finset Equiv

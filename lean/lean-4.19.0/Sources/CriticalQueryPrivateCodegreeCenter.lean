@@ -1,4 +1,7 @@
-import CriticalQueryIdealPrivateWalks
+module
+
+public import CriticalQueryIdealPrivateWalks
+@[expose] public section
 
 /-! The reference codegree of two mixed private endpoints uses the
 empirical squared-degree average. The error from replacing stationary

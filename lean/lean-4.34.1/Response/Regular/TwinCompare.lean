@@ -1,5 +1,8 @@
-import Response.Regular.TwinLaw
-import Response.Regular.ProfilePorts
+module
+
+public import Response.Regular.TwinLaw
+public import Response.Regular.ProfilePorts
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile
 open scoped Classical

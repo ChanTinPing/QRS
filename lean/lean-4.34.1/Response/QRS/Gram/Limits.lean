@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Stencil
+module
+
+public import Response.QRS.Gram.Stencil
+@[expose] public section
 
 /-!
 # Finite differences of the line kernels

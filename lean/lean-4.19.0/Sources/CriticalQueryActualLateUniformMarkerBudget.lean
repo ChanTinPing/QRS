@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCanonicalFullTV
-import CriticalQueryActualLateCountCalendar
+module
+
+public import CriticalQueryActualLateCanonicalFullTV
+public import CriticalQueryActualLateCountCalendar
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

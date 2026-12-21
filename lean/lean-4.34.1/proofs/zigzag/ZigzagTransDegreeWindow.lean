@@ -1,4 +1,7 @@
-import ZigzagTransVertex
+module
+
+public import ZigzagTransVertex
+@[expose] public section
 
 /-! Uniform maximum degree of the observed hole set. -/
 open Finset Real

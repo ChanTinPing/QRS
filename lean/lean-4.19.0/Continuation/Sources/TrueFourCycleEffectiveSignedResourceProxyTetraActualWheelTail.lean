@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelChart
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraActualWheelChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

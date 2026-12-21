@@ -1,5 +1,8 @@
-import Response.ERLower.RawVariation
-import Response.ERLower.PriorWindow
+module
+
+public import Response.ERLower.RawVariation
+public import Response.ERLower.PriorWindow
+@[expose] public section
 
 /-! Short low-sector proof: split the scalar variation into absence
 covariance plus a genuine two-missing-colour exception. -/

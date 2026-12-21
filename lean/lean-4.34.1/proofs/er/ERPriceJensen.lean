@@ -1,6 +1,9 @@
-import ERPosteriorGap
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import ERPosteriorGap
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 /-! Convexity on mixture densities, and the supporting hyperplane for
 the concave unnormalized conditional entropy. -/

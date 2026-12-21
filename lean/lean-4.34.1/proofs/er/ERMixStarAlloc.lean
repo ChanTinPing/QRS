@@ -1,5 +1,8 @@
-import ERMixStar
-import ERMixMoments
+module
+
+public import ERMixStar
+public import ERMixMoments
+@[expose] public section
 
 /-! The uniform allocation is a partition of the validity event.
 Removing ties gives a deterministic pair-absence error. -/

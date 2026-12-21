@@ -1,5 +1,8 @@
-import SATEnergyCoherentShapeVariance
-import SATEnergyTrueConditionalVarianceDecay
+module
+
+public import SATEnergyCoherentShapeVariance
+public import SATEnergyTrueConditionalVarianceDecay
+@[expose] public section
 
 /-! Stationary endogeny on the real physical bare tree (ENDOGENY §1):
 the actual AV field is determined by all finite discrete bare shape

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestReferencePoincare
-import CriticalQueryTrueResidualForestUniformFaceLaw
+module
+
+public import CriticalQueryTrueResidualForestReferencePoincare
+public import CriticalQueryTrueResidualForestUniformFaceLaw
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

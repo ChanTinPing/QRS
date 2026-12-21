@@ -1,4 +1,7 @@
-import Response.Regular.MeshBell
+module
+
+public import Response.Regular.MeshBell
+@[expose] public section
 
 open Finset Filter Topology Real MeasureTheory
 open scoped Classical

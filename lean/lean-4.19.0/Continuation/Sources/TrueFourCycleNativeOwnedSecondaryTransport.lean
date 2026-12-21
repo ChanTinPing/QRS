@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOwnedPartitionIntegral
-import TrueFourCycleNativeOwnedTrueReadout
-import TrueFourCycleNativeSixStageSwap
+module
+
+public import TrueFourCycleNativeOwnedPartitionIntegral
+public import TrueFourCycleNativeOwnedTrueReadout
+public import TrueFourCycleNativeSixStageSwap
+@[expose] public section
 
 /-! Move the opposite spoke into slot 1 after the physical owner
 has already been selected in the fixed chronology. No claim about

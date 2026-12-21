@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualForestCyclicChordKernel
-import CriticalQueryTrueResidualForestCyclicRootReturn
-import CriticalQueryTrueResidualForestPhysicalCycleCount
-import CriticalQueryTrueResidualForestCycleTrace
+module
+
+public import CriticalQueryTrueResidualForestCyclicChordKernel
+public import CriticalQueryTrueResidualForestCyclicRootReturn
+public import CriticalQueryTrueResidualForestPhysicalCycleCount
+public import CriticalQueryTrueResidualForestCycleTrace
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

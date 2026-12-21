@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualPinCoupling
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import TrueFourCycleNativeActualPinCoupling
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-! Transfer a fixed decoded stopped cell jointly with all of its
 actually read old pins. An upper bound for each physical fixed-pin

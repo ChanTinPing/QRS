@@ -1,5 +1,8 @@
-import ERRequestCost
-import ERPoolPalm
+module
+
+public import ERRequestCost
+public import ERPoolPalm
+@[expose] public section
 
 /-! Draw each oriented request directly from the port marginal. -/
 noncomputable section

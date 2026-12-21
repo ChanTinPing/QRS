@@ -1,5 +1,8 @@
-import Response.Overlap.Wall
-import Response.Overlap.TailCost
+module
+
+public import Response.Overlap.Wall
+public import Response.Overlap.TailCost
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyRoundedWordFactory
+module
+
+public import SATEnergyRoundedWordFactory
+@[expose] public section
 
 /-! Exact three-literal clause rows in a true finite projected law.
 Bounding a word by length three includes shorter words as possible type

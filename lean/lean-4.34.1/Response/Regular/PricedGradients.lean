@@ -1,6 +1,9 @@
-import Response.Regular.SwitchLineBound
-import Response.Regular.SwitchedCells
-import Response.Regular.RefinedCost
+module
+
+public import Response.Regular.SwitchLineBound
+public import Response.Regular.SwitchedCells
+public import Response.Regular.RefinedCost
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

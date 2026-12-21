@@ -1,4 +1,7 @@
-import Response.SATGraph.Stage
+module
+
+public import Response.SATGraph.Stage
+@[expose] public section
 
 /-!
 # Instantiate the posterior window on both sides of a bipartite trial

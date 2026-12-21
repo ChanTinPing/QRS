@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
-import TrueFourCycleEffectiveSignedResourceProxySourceUnits
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
+public import TrueFourCycleEffectiveSignedResourceProxySourceUnits
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

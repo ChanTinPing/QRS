@@ -1,4 +1,7 @@
-import TrueFourCycleLocalJobBirthClock
+module
+
+public import TrueFourCycleLocalJobBirthClock
+@[expose] public section
 
 /-! True local job ordering for a born physical focus. No comparison
 is made across two different raw tapes: a focus not yet covered at

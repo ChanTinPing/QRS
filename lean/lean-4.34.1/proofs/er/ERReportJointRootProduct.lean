@@ -1,4 +1,7 @@
-import ERReportJointObserved
+module
+
+public import ERReportJointObserved
+@[expose] public section
 
 /-! D2 must move the test of the named root multiplied by a function
 of the entire empirical posterior, not merely the whole-channel law.

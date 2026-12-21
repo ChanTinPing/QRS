@@ -1,7 +1,10 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Cover
-import BookSingleSurvivalPairScore
-import BookPrivateCavitySameMStaticPositiveT4Coupling
+
+public import BookPrivateCavitySameMStaticPositiveT4Cover
+public import BookSingleSurvivalPairScore
+public import BookPrivateCavitySameMStaticPositiveT4Coupling
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival JSP960.BookSingleSurvival

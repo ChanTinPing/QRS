@@ -1,4 +1,7 @@
-import CriticalQueryRealMarkedPoisson
+module
+
+public import CriticalQueryRealMarkedPoisson
+@[expose] public section
 
 /-!
 # Read actual marked offspring directly from the uniform retained set

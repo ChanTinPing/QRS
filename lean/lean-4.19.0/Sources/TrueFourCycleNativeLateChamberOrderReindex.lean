@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateOrdinaryChamber
+module
+
+public import TrueFourCycleNativeLateOrdinaryChamber
+@[expose] public section
 
 /-! Transport one fixed bank between its decoded disjoint-sum
 indices and any chronological order chamber. The operation does

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicateKernel
-import TrueFourCycleEffectiveSharedSpokePhaseCutoff
+module
+
+public import TrueFourCycleEffectiveDuplicateKernel
+public import TrueFourCycleEffectiveSharedSpokePhaseCutoff
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalOrdinalGraph
-import CriticalQuerySupercriticalCutoffFaithfulness
-import CriticalQuerySupercriticalObservedRows
+module
+
+public import CriticalQuerySupercriticalOrdinalGraph
+public import CriticalQuerySupercriticalCutoffFaithfulness
+public import CriticalQuerySupercriticalObservedRows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

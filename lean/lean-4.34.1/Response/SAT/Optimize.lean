@@ -1,7 +1,10 @@
-import Response.SAT.Slot
-import Response.SAT.Join
-import Response.SAT.Cont
-import Response.SAT.Cubic
+module
+
+public import Response.SAT.Slot
+public import Response.SAT.Join
+public import Response.SAT.Cont
+public import Response.SAT.Cubic
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

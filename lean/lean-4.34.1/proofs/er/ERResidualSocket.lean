@@ -1,5 +1,8 @@
-import ERResidualBoth
-import ERReportBufferPrice
+module
+
+public import ERResidualBoth
+public import ERReportBufferPrice
+@[expose] public section
 
 /-! Bundle a fixed socket read and its multiplier as one bounded
 continuous function of the original empirical channel. -/

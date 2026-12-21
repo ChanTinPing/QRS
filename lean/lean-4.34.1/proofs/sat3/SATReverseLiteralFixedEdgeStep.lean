@@ -1,5 +1,8 @@
-import SATReverseNormalizedActualTransition
-import SATReverseActualBareMatched
+module
+
+public import SATReverseNormalizedActualTransition
+public import SATReverseActualBareMatched
+@[expose] public section
 
 /-! XXV(4) on actual depth-d truncations and the actual two bits.
 No reader is permitted to see the unrelated unobserved sibling

@@ -1,5 +1,8 @@
-import SATReverseActualVisibleTransition
-import SATReverseClauseWordKL
+module
+
+public import SATReverseActualVisibleTransition
+public import SATReverseClauseWordKL
+@[expose] public section
 
 /-! Compare the genuine clause continuation with the continuation
 whose *sampling law* only sees the masked reverse shape and the

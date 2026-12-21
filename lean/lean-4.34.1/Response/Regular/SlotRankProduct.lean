@@ -1,5 +1,8 @@
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Response.Regular.SlotLimit
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Response.Regular.SlotLimit
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

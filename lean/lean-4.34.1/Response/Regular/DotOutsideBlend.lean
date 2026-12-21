@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 /-! Error accumulation and exact retained-count price for the finite regular
 interpolation. The tail bound and permutation semantics are separate. -/

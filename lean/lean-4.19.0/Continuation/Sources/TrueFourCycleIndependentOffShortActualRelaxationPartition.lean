@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualSameRootSignedBound
-import TrueFourCycleIndependentOffShortOriginalRejectedAllRootsStopped
+module
+
+public import TrueFourCycleIndependentOffShortActualSameRootSignedBound
+public import TrueFourCycleIndependentOffShortOriginalRejectedAllRootsStopped
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival

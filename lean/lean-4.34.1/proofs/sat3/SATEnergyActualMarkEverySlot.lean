@@ -1,7 +1,10 @@
-import SATEnergyActualSlotLayerAE
-import SATEnergyActualRelayWeight
-import SATEnergyActualMovedMark
-import SATEnergyActualNorthCalibration
+module
+
+public import SATEnergyActualSlotLayerAE
+public import SATEnergyActualRelayWeight
+public import SATEnergyActualMovedMark
+public import SATEnergyActualNorthCalibration
+@[expose] public section
 
 /-!
 # The actual response charge holds at every marked slot on every finite arity

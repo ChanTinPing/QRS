@@ -1,4 +1,7 @@
-import ERGridCover
+module
+
+public import ERGridCover
+@[expose] public section
 
 /-! Weighted barycentres of the scalar and posterior coordinates.
 Zero-mass rows use the all-wildcard prior. -/

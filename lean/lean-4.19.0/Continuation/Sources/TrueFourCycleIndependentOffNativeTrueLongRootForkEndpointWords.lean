@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkClosedWordHost
-import Mathlib.Data.Matrix.Basic
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkClosedWordHost
+public import Mathlib.Data.Matrix.Basic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

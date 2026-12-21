@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeTFLabels
-import CriticalQueryReferenceVetoStability
+module
+
+public import CriticalQueryActualLateNativeTFLabels
+public import CriticalQueryReferenceVetoStability
+@[expose] public section
 
 /-! Density mismatch pays a square-root-of-sample-size cost, not the
 union bound over a separate coupling of every possible edge. -/

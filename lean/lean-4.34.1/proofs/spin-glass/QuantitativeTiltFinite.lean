@@ -1,6 +1,9 @@
-import SharpHotPoincare
-import TiltFluctuation
-import Signed
+module
+
+public import SharpHotPoincare
+public import TiltFluctuation
+public import Signed
+@[expose] public section
 
 /-!
 # Mean absolute fluctuations with the Gaussian Poincaré constant

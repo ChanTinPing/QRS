@@ -1,5 +1,8 @@
-import Response.SATGraph.Repair
-import Response.SATGraph.Suffix
+module
+
+public import Response.SATGraph.Repair
+public import Response.SATGraph.Suffix
+@[expose] public section
 
 /-!
 # The last marked edges really are a simultaneous repair

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeNominalCalibration
+module
+
+public import CriticalQueryActualLateNativeNominalCalibration
+@[expose] public section
 
 /-! Deterministic sample size in a nominal critical window. This is not
 the density-adaptive theorem: an explicit host mean discrepancy enters. -/

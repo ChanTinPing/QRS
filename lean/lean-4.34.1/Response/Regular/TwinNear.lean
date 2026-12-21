@@ -1,4 +1,7 @@
-import Response.Regular.TwinCut
+module
+
+public import Response.Regular.TwinCut
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Warning
 open scoped Classical

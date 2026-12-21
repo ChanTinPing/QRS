@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicIntensityWindow
-import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
+module
+
+public import CriticalQueryActualLateNativeCyclicIntensityWindow
+public import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOldWordBatch
-import TrueFourCycleNativeActualSeedExpansion
+module
+
+public import TrueFourCycleNativeOldWordBatch
+public import TrueFourCycleNativeActualSeedExpansion
+@[expose] public section
 
 /-! The complete geometric data of a paid old row are retained.
 The incoming selected clock and its real predecessor are different

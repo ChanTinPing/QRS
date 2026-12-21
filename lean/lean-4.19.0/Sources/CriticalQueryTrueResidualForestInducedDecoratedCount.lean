@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestCyclicInducedWeight
-import CriticalQueryTrueResidualForestInducedDecoration
+module
+
+public import CriticalQueryTrueResidualForestCyclicInducedWeight
+public import CriticalQueryTrueResidualForestInducedDecoration
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

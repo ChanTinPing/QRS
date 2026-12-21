@@ -1,5 +1,8 @@
-import ZigzagRepairNextOccupancy
-import ZigzagFixedCellTail
+module
+
+public import ZigzagRepairNextOccupancy
+public import ZigzagFixedCellTail
+@[expose] public section
 
 /-! Uniform residual slot estimates after fixing the common classes.
 Very small residual sets will be treated without a slot estimate. -/

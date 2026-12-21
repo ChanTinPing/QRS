@@ -1,4 +1,7 @@
-import ZigzagTransClip
+module
+
+public import ZigzagTransClip
+@[expose] public section
 
 /-! The two pair estimates under the conditional law.
 The sparse cost is the exact ratio of the joint and individual partition

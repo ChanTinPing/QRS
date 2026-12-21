@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRecordedSuffixChoices
+module
+
+public import TrueFourCycleNativeRecordedSuffixChoices
+@[expose] public section
 
 /-! Chronological interleavings generally use both old and fresh
 pinned marks. The fresh-row lower-dimensional integral is allowed

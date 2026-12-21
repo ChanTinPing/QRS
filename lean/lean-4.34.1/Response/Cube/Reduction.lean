@@ -1,7 +1,10 @@
-import Response.Cube.Assembly
-import Response.Cube.Entropy
-import Response.Cube.Trials
-import Response.Cube.Moments
+module
+
+public import Response.Cube.Assembly
+public import Response.Cube.Entropy
+public import Response.Cube.Trials
+public import Response.Cube.Moments
+@[expose] public section
 
 noncomputable section
 open Filter

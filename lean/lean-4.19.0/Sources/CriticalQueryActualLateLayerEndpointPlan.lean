@@ -1,5 +1,8 @@
-import CriticalQueryActualLateLayerPrivateChain
-import CriticalQueryActualOrdinalBalls
+module
+
+public import CriticalQueryActualLateLayerPrivateChain
+public import CriticalQueryActualOrdinalBalls
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable FIFO

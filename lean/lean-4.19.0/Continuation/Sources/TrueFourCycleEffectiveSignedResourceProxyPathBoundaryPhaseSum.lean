@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPositiveBoundaryBudget
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPositiveBoundaryBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set

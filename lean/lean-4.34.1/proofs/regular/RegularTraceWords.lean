@@ -1,5 +1,8 @@
-import RegularLongPins
-import Response.Regular.SlotReplica
+module
+
+public import RegularLongPins
+public import Response.Regular.SlotReplica
+@[expose] public section
 
 /-! Expanding the planted matrix trace as a cyclic word sum. -/
 open Finset

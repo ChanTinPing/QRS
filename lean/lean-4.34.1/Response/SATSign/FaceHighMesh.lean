@@ -1,4 +1,7 @@
-import Response.SATSign.FaceTailFinish
+module
+
+public import Response.SATSign.FaceTailFinish
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

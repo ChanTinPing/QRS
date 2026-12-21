@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveDysonPartialBound
-import TrueFourCycleEffectiveDysonJointClock
-import TrueFourCycleEffectiveSharedFactorClippedWalk
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import TrueFourCycleEffectiveDysonPartialBound
+public import TrueFourCycleEffectiveDysonJointClock
+public import TrueFourCycleEffectiveSharedFactorClippedWalk
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Filter Set Finset

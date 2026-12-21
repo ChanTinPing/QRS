@@ -1,8 +1,11 @@
+module
+
 -- Source-only: the original open term follows from the paid true debt and three explicit remaining debts.
-import TrueFourCycleAdjacentOpenThreeDebtClose
-import TrueFourCycleAdjacentNativeTransferTail
-import TrueFourCycleAdjacentOffCanonicalSplit
-import TrueFourCycleHigherOffNativeAllBinsEndpoint
+public import TrueFourCycleAdjacentOpenThreeDebtClose
+public import TrueFourCycleAdjacentNativeTransferTail
+public import TrueFourCycleAdjacentOffCanonicalSplit
+public import TrueFourCycleHigherOffNativeAllBinsEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

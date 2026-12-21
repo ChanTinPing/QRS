@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateMixedCalibratedWitness
-import BookPrivateCavitySameMStaticTrueDegreeGateSpineExceptionalMass
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateMixedCalibratedWitness
+public import BookPrivateCavitySameMStaticTrueDegreeGateSpineExceptionalMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

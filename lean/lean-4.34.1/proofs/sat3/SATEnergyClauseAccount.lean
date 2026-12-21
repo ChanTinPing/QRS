@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowStarClauseRows
-import SATEnergyWholeFlags
+module
+
+public import SATEnergyFixedWindowStarClauseRows
+public import SATEnergyWholeFlags
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

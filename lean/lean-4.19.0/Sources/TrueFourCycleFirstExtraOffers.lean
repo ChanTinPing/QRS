@@ -1,4 +1,7 @@
-import TrueFourCycleFirstExtraBirthPivots
+module
+
+public import TrueFourCycleFirstExtraBirthPivots
+@[expose] public section
 
 /-! Translate common-neighbor counting back from the ordinary coloured
 host to actual physical auxiliary offer types at one extra. Distinct

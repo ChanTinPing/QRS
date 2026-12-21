@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLogScale
-import CriticalQueryActualLateMissTransfer
+module
+
+public import CriticalQueryActualLateNativeLogScale
+public import CriticalQueryActualLateMissTransfer
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization Reference JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import SATMidGeo
-import SATSelectedReveal
+module
+
+public import SATMidGeo
+public import SATSelectedReveal
+@[expose] public section
 
 /-! The weighted posterior variance prevents a loss in the first prior column. -/
 

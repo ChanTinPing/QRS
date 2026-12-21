@@ -1,4 +1,7 @@
-import GibbsLimits
+module
+
+public import GibbsLimits
+@[expose] public section
 
 /-!
 # Conditional Gibbs equations in integral form

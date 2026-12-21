@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativeNamedApply
-import TrueFourCycleIndependentOffFreshNativeRegularRelativeBudget
+module
+
+public import TrueFourCycleIndependentOffFreshNativeNamedApply
+public import TrueFourCycleIndependentOffFreshNativeRegularRelativeBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set Filter JSP960.BookPrivateCavity

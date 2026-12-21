@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualAdmittedFibrePrice
-import BookSingleSurvivalPrefixMixture
+module
+
+public import TrueFourCycleIndependentOffShortActualAdmittedFibrePrice
+public import BookSingleSurvivalPrefixMixture
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookSingleSurvival.PrefixMixture JSP960.BookJointSurvival

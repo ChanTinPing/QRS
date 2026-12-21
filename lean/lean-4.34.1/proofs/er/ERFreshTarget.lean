@@ -1,5 +1,8 @@
-import ERFullCharge
-import ERInsertLog
+module
+
+public import ERFullCharge
+public import ERInsertLog
+@[expose] public section
 
 /-! A short test on the enlarged, publicly pinned graph. -/
 noncomputable section

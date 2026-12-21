@@ -1,5 +1,8 @@
-import ERMixRepair
-import ERMixSign
+module
+
+public import ERMixRepair
+public import ERMixSign
+@[expose] public section
 
 /-! The physical multiplier residual is the remaining hypothesis.
 Neither the analytic sign nor a channel comparison is assumed. -/

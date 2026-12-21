@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMultiRootProduct
+module
+
+public import BookPrivateCavitySameMStaticMultiRootProduct
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

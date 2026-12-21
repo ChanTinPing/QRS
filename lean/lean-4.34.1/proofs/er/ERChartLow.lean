@@ -1,4 +1,7 @@
-import ERGridContraction
+module
+
+public import ERGridContraction
+@[expose] public section
 
 /-! The low-information estimate controls the full squared distance,
 including the wildcard coordinate. -/

@@ -1,4 +1,7 @@
-import BookJointSurvivalMeasurable
+module
+
+public import BookJointSurvivalMeasurable
+@[expose] public section
 
 /-!
 Preceding-failure checks are actual completed checks. A candidate in the

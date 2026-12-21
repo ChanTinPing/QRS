@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestPhysicalRows
+module
+
+public import CriticalQueryTrueResidualForestPhysicalRows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

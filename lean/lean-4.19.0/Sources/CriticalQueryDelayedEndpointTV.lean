@@ -1,4 +1,7 @@
-import CriticalQueryExactMarkTV
+module
+
+public import CriticalQueryExactMarkTV
+@[expose] public section
 
 /-! Average-cost comparison of exact categorical histories. The proof
 never divides by the probability of a rare recent mark record. -/

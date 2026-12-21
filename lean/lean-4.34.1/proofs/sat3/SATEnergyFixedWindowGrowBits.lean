@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowGrow
-import SATEnergyFixedWindowVBlock
+module
+
+public import SATEnergyFixedWindowGrow
+public import SATEnergyFixedWindowVBlock
+@[expose] public section
 
 /-! At a legal input the two arms cannot both contain a warning.
 Hence erasing one slot on the recipient arm has no effect on whether

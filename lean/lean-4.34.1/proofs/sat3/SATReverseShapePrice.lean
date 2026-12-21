@@ -1,5 +1,8 @@
-import SATReversePhysicalMenus
-import SATReverseActualSiblingSeries
+module
+
+public import SATReversePhysicalMenus
+public import SATReverseActualSiblingSeries
+@[expose] public section
 
 /-! Exact reindexing of a menu across original bare cells. There is
 no multiplicity factor proportional to depth, population, or number of

@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedStar
+module
+
+public import BookJointSurvivalCappedStar
+@[expose] public section
 
 /-! Capped overshoot support retains exactly the selected prefix extras
 and both native spokes for the final newborn vertex, even though no clock

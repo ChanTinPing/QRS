@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsNativeBracket
-import CriticalQueryTrueResidualSimplePathsNativeRates
-import TerminalDegreeAdaptiveCensoredJoint
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeBracket
+public import CriticalQueryTrueResidualSimplePathsNativeRates
+public import TerminalDegreeAdaptiveCensoredJoint
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookPrivateCavity JSP960.BookJointSurvival

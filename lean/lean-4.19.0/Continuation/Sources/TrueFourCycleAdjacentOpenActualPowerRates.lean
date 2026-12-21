@@ -1,6 +1,9 @@
+module
+
 -- Source-only: the abstract passive/trim rates at the actual accepted integer handoff.
-import TrueFourCycleAdjacentOpenPowerBills
-import TrueFourCycleNativeTerminalRate
+public import TrueFourCycleAdjacentOpenPowerBills
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

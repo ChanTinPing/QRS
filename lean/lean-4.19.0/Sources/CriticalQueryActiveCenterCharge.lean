@@ -1,6 +1,9 @@
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryRareNearFar
-import CriticalQueryActiveBirthWindow
+module
+
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryRareNearFar
+public import CriticalQueryActiveBirthWindow
+@[expose] public section
 
 /-!
 # Local active clipping charge written around its actual hidden center

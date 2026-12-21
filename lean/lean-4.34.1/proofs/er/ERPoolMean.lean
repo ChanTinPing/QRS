@@ -1,5 +1,8 @@
-import ERPoolGeometry
-import ERPoolIID
+module
+
+public import ERPoolGeometry
+public import ERPoolIID
+@[expose] public section
 
 /-! For every fixed cutoff and length, the cost of the empirical
 transition matrix differs from the independent one by at most

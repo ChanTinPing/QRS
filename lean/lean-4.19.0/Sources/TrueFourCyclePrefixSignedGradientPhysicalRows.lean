@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientActual
-import TerminalDegreePhysicalRows
+module
+
+public import TrueFourCyclePrefixSignedGradientActual
+public import TerminalDegreePhysicalRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

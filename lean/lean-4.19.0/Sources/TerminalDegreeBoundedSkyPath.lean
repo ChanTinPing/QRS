@@ -1,4 +1,7 @@
-import TerminalDegreeActualSharedPathLaw
+module
+
+public import TerminalDegreeActualSharedPathLaw
+@[expose] public section
 
 /-! Only histories before the last interpreted trial need valid
 conditional laws; all others may use a harmless continuation. -/

@@ -1,6 +1,9 @@
-import Response.Regular.CoupledDivergence
-import Response.Regular.AbsorptionLimit
-import Response.Regular.CellBounds
+module
+
+public import Response.Regular.CoupledDivergence
+public import Response.Regular.AbsorptionLimit
+public import Response.Regular.CellBounds
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

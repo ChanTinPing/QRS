@@ -1,6 +1,9 @@
-import CriticalQueryActualOldSquareBill
-import CriticalQueryActualTraceRead
-import CriticalQueryRareActiveTail
+module
+
+public import CriticalQueryActualOldSquareBill
+public import CriticalQueryActualTraceRead
+public import CriticalQueryRareActiveTail
+@[expose] public section
 
 /-!
 # True cubic tally from stopped neighborhood arrivals

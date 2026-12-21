@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPhysicalSeparation
-import BookPrivateCavitySameMStaticTrueDegreePhysicalBias
+module
+
+public import BookPrivateCavitySameMStaticPhysicalSeparation
+public import BookPrivateCavitySameMStaticTrueDegreePhysicalBias
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Finset JSP960.CodegreeMomentAssembly

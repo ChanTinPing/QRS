@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveActualShapeRoster
-import TrueFourCycleLongInjectivePhysicalFrameSandwich
-import TrueFourCycleLongInjectiveActualCellPhase
+module
+
+public import TrueFourCycleLongInjectiveActualShapeRoster
+public import TrueFourCycleLongInjectivePhysicalFrameSandwich
+public import TrueFourCycleLongInjectiveActualCellPhase
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle

@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Basic.Real.Basic
+@[expose] public section
 
 open Matrix
 namespace Response.Regular

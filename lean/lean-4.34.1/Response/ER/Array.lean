@@ -1,5 +1,8 @@
-import Response.ER.Adaptive
-import Response.ER.Transversal
+module
+
+public import Response.ER.Adaptive
+public import Response.ER.Transversal
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Probe

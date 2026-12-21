@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyL1PhysicalScale
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyL1PhysicalScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOldWordBatch
-import TrueFourCycleNativeLateOldRosterDecodedReset
+module
+
+public import TrueFourCycleNativeOldWordBatch
+public import TrueFourCycleNativeLateOldRosterDecodedReset
+@[expose] public section
 
 /-! The longest old-read prefix may end in an *eager* clock.
 Only its earlier letters are enrolled. They attach to one real

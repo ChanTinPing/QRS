@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowDensity
-import Response.Regular.DotRegularLowPorts
+module
+
+public import Response.Regular.DotRegularLowDensity
+public import Response.Regular.DotRegularLowPorts
+@[expose] public section
 
 noncomputable section
 open Finset Equiv

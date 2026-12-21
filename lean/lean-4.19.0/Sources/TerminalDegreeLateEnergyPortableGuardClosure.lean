@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyPortableMovingRows
-import TerminalDegreeLateEnergyPortableFinish
+module
+
+public import TerminalDegreeLateEnergyPortableMovingRows
+public import TerminalDegreeLateEnergyPortableFinish
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter Topology CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

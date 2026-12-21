@@ -1,4 +1,7 @@
-import SATEnergyPhysicalShapeConditional
+module
+
+public import SATEnergyPhysicalShapeConditional
+@[expose] public section
 
 /-! Cut an actual stationary finite bare tree into a realised outer
 shape and the complete physical windows at its frontier.  The former

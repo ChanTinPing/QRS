@@ -1,5 +1,8 @@
-import Response.Regular.DerivativeSum
-import Response.Regular.SplitTransfer
+module
+
+public import Response.Regular.DerivativeSum
+public import Response.Regular.SplitTransfer
+@[expose] public section
 
 open Real
 noncomputable section

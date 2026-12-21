@@ -1,4 +1,7 @@
-import SATReverseClippedScore
+module
+
+public import SATReverseClippedScore
+@[expose] public section
 
 /-! Continuous paid conditional entropy; integrates the exact
 nonnegative centering square on the original cavity probability law.

@@ -1,4 +1,7 @@
-import ERResidualContinuity
+module
+
+public import ERResidualContinuity
+@[expose] public section
 
 /-! Sample a physical row, the actual pins and a uniform remaining
 hole. These reads use the posterior before recentering. -/

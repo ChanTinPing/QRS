@@ -1,7 +1,10 @@
-import ERResidualAgreement
-import ERResidualIndependent
-import ERResidualParts
-import ERReportActualD2
+module
+
+public import ERResidualAgreement
+public import ERResidualIndependent
+public import ERResidualParts
+public import ERReportActualD2
+@[expose] public section
 
 /-! The full old record can be tested jointly with a resampled fresh word. -/
 noncomputable section

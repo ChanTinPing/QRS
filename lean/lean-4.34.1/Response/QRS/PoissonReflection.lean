@@ -1,6 +1,9 @@
-import Response.QRS.LazyReflection
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.QRS.LazyReflection
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # Poisson backgrounds from fixed-count reflection

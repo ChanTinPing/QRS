@@ -1,4 +1,7 @@
-import CriticalQueryTrueVisibleWidthDecode
+module
+
+public import CriticalQueryTrueVisibleWidthDecode
+@[expose] public section
 
 /-! Width-controlled actual read histories have the exact canonical
 rate caps and the positive unmarked floors used by the common oracle. -/

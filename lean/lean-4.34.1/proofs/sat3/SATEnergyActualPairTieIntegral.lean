@@ -1,5 +1,8 @@
-import SATEnergyActualPairTie
-import SATEnergyActualAdoptionAtom
+module
+
+public import SATEnergyActualPairTie
+public import SATEnergyActualAdoptionAtom
+@[expose] public section
 
 /-!
 # Execute the actual legal-clause tie estimate under the original root law

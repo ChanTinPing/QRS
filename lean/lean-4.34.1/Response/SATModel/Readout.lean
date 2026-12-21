@@ -1,5 +1,8 @@
-import Response.SATModel.Rebate
-import Response.SATModel.LogSeries
+module
+
+public import Response.SATModel.Rebate
+public import Response.SATModel.LogSeries
+@[expose] public section
 
 /-!
 # Readout against an atom

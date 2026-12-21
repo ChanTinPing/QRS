@@ -1,8 +1,11 @@
-import SATDotNorthMinusSeries
-import SATDotNorthMinusJensen
-import SATDotNorthMinusPrior
-import SATDotNorthArms
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SATDotNorthMinusSeries
+public import SATDotNorthMinusJensen
+public import SATDotNorthMinusPrior
+public import SATDotNorthArms
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Exactly the same two powers as the finite North rectangle, with
 the first two Taylor coefficients cancelled under calibration. -/

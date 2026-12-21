@@ -1,5 +1,8 @@
-import CriticalQueryMixingConnectorPotential
-import CriticalQueryPerronPrivateRows
+module
+
+public import CriticalQueryMixingConnectorPotential
+public import CriticalQueryPerronPrivateRows
+@[expose] public section
 
 /-! The uniform ordinary host walk reaches the entrywise Perron
 bound. This converts the actual depleted-sibling connector's start

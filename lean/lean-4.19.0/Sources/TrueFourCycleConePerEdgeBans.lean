@@ -1,4 +1,7 @@
-import TrueFourCycleConeOnlyFaces
+module
+
+public import TrueFourCycleConeOnlyFaces
+@[expose] public section
 
 /-! The long preplanted path need not be paid by its entire length
 in the cavity error. At any one physical edge, at most two enabled

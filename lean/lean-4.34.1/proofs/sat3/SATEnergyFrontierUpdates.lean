@@ -1,4 +1,7 @@
-import SATEnergyFixedSlotRoot
+module
+
+public import SATEnergyFixedSlotRoot
+@[expose] public section
 
 /-! Exact coordinate accounting: one leaf changes one and only one
 root slot, with its deterministic signed position unchanged. -/

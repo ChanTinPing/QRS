@@ -1,5 +1,8 @@
-import SATReverseQueueRouteCredit
-import SATReverseHistoryFibreKL
+module
+
+public import SATReverseQueueRouteCredit
+public import SATReverseHistoryFibreKL
+@[expose] public section
 
 /-! Route-pay the genuine KL history, not merely an abstract nonnegative
 queue score. The only substantive remaining input here is a local charge

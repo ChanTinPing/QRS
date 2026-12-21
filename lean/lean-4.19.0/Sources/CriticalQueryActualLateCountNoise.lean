@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCountReflection
-import CriticalQueryAllSignedWindows
+module
+
+public import CriticalQueryActualLateCountReflection
+public import CriticalQueryAllSignedWindows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

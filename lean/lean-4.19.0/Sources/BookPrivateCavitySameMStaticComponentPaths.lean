@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticActualComponents
+module
+
+public import BookPrivateCavitySameMStaticActualComponents
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateTetraExteriorDecode
-import TrueFourCycleNativeLateActualDeepProgram
-import TrueFourCycleNativeLateActualTetraChart
-import TrueFourCycleNativeLateScaffoldRowsProjection
+module
+
+public import TrueFourCycleNativeLateTetraExteriorDecode
+public import TrueFourCycleNativeLateActualDeepProgram
+public import TrueFourCycleNativeLateActualTetraChart
+public import TrueFourCycleNativeLateScaffoldRowsProjection
+@[expose] public section
 
 /-! The actual rejected ordinary pivotal coordinate is covered by
 one fixed finite chart and its decoded private suffix. Full literal

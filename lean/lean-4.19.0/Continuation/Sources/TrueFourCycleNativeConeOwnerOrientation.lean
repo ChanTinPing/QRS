@@ -1,6 +1,9 @@
-import TrueFourCycleNativeConeDirectedGate
-import TrueFourCycleConeOnlyFaces
-import TrueFourCycleIndexedPathUniqueness
+module
+
+public import TrueFourCycleNativeConeDirectedGate
+public import TrueFourCycleConeOnlyFaces
+public import TrueFourCycleIndexedPathUniqueness
+@[expose] public section
 
 /-! The physical owner support is enough to identify a cone frame once
 its first active root is specified. Reversals are not counted twice. -/

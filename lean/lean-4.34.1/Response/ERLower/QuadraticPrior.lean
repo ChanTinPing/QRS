@@ -1,5 +1,8 @@
-import Response.ERLower.CenteredAbsence
-import Response.ERLower.BadSector
+module
+
+public import Response.ERLower.CenteredAbsence
+public import Response.ERLower.BadSector
+@[expose] public section
 
 /-! The short cutoff-independent route pays a quadratic price in the
 bare normalizer only. No posterior lower-tail event is used. -/

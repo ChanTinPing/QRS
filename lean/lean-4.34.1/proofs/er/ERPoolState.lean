@@ -1,4 +1,7 @@
-import ERPoolPalm
+module
+
+public import ERPoolPalm
+@[expose] public section
 
 /-! The state transfer depends only on a single ordered star, with
 two different ports selected for the incoming and continuing edges. -/

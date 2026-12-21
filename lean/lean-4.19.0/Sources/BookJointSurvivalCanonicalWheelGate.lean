@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalEndpoint
+module
+
+public import BookJointSurvivalCanonicalEndpoint
+@[expose] public section
 
 /-! Compute the wheel part of the base gate from the genuine live
 codegree corridor, using the existing stopped wheel concentration at

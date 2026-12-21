@@ -1,4 +1,7 @@
-import SATEnergyMeasuredRelayBound
+module
+
+public import SATEnergyMeasuredRelayBound
+@[expose] public section
 
 /-!
 # Physical law calibrates the measured North relay

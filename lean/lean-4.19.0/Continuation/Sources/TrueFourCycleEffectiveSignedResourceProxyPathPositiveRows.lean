@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalRatioDyson
-import TrueFourCycleEffectivePhaseOrderedWord
+module
+
+public import TrueFourCycleEffectivePhysicalRatioDyson
+public import TrueFourCycleEffectivePhaseOrderedWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeCavity
-import BookPrivateCavitySameMStaticTrueDegreeGateExistingIncidence
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeCavity
+public import BookPrivateCavitySameMStaticTrueDegreeGateExistingIncidence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter NormedSpace

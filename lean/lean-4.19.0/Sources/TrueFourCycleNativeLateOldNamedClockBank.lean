@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateOldNamedChartDecode
+module
+
+public import TrueFourCycleNativeLateOldNamedChartDecode
+@[expose] public section
 
 /-! Reindex the actual old named assay bank by the charged
 gate clock. The callable addresses remain witnesses, not a part

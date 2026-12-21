@@ -1,4 +1,7 @@
-import Response.SATModel.Convolution
+module
+
+public import Response.SATModel.Convolution
+@[expose] public section
 
 /-!
 # First two contrast levels of the real field

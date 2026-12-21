@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleWord
-import RemovalTerminalLawEarlyTrackingBFLSignedTriangle
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleWord
+public import RemovalTerminalLawEarlyTrackingBFLSignedTriangle
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess JSP960.BookJointSurvival

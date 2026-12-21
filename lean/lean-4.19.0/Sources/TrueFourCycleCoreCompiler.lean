@@ -1,4 +1,7 @@
-import TrueFourCycleSeparatedCoreReplay
+module
+
+public import TrueFourCycleSeparatedCoreReplay
+@[expose] public section
 
 /-! Branch clocks can be compiled before the core: the compiler never
 uses the acceptance of a core gate. It samples each private lane only

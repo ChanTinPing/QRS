@@ -1,4 +1,7 @@
-import BookSingleSurvivalPathLayout
+module
+
+public import BookSingleSurvivalPathLayout
+@[expose] public section
 
 /-!
 # Prepare the prospective off-pattern experiment from two actual paths

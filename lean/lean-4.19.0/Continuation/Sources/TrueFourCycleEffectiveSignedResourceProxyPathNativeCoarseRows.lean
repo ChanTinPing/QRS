@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCorePortCoarseTail
-import TrueFourCycleNativeOpenCoreIncidences
-import TrueFourCycleNativeConeCfgCompare
+module
+
+public import TrueFourCycleNativeCorePortCoarseTail
+public import TrueFourCycleNativeOpenCoreIncidences
+public import TrueFourCycleNativeConeCfgCompare
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

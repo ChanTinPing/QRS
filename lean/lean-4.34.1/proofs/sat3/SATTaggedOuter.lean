@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighOuter
+module
+
+public import Response.SATSign.FaceHighOuter
+@[expose] public section
 /-!
 # Interpolation in the prior survival probability
 

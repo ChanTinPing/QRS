@@ -1,4 +1,7 @@
-import ERPathEvents
+module
+
+public import ERPathEvents
+@[expose] public section
 
 /-! A one-sided test function pays for a further residual edge by a
 sum of ordered, two-colour, two-port experiments. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyNativeAnalyticDeriv
-import TrueFourCycleEffectiveSignedResourceProxyL1Operator
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyNativeAnalyticDeriv
+public import TrueFourCycleEffectiveSignedResourceProxyL1Operator
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Matrix NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival

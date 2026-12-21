@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPathRoster
+module
+
+public import BookPrivateCavitySameMStaticPathRoster
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

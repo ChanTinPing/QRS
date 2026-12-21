@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestSpectralTraceVariance
+module
+
+public import CriticalQueryTrueResidualForestSpectralTraceVariance
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

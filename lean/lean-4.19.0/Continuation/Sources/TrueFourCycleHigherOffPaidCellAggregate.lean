@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffSameDensityCellRate
-import TrueFourCycleHigherOffOriginalGoodPrefix
+module
+
+public import TrueFourCycleHigherOffSameDensityCellRate
+public import TrueFourCycleHigherOffOriginalGoodPrefix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.PrefixMixture

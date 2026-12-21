@@ -1,5 +1,8 @@
-import ZigzagTransRatio
-import ZigzagTransTiltWindow
+module
+
+public import ZigzagTransRatio
+public import ZigzagTransTiltWindow
+@[expose] public section
 
 /-! Combine the exact fibre likelihood, the centered edge product
 and the field perturbation. The base mass is the actual size of the

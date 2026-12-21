@@ -1,5 +1,8 @@
-import CriticalQueryIndependentFields
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryIndependentFields
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-!
 # Adaptive finite-priority cylinders

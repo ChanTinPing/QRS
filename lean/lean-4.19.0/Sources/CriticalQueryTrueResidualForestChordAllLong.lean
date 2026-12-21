@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordCleaningBill
+module
+
+public import CriticalQueryTrueResidualForestChordCleaningBill
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

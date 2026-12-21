@@ -1,7 +1,10 @@
-import Response.ERLower.LowScoreMean
-import Response.ERLower.LowMoments
-import Response.ERLower.RareTail
-import Response.ERLower.LowNumerator
+module
+
+public import Response.ERLower.LowScoreMean
+public import Response.ERLower.LowMoments
+public import Response.ERLower.RareTail
+public import Response.ERLower.LowNumerator
+@[expose] public section
 
 /-! How a sufficiently large score certifies posterior validity, and
 how absence of *every* substantial local defect forces the maximal

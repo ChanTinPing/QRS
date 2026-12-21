@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuplicateOccupiedLongArms
-import Mathlib.Analysis.SpecialFunctions.Integrals
+module
+
+public import TrueFourCycleEffectiveDuplicateOccupiedLongArms
+public import Mathlib.Analysis.SpecialFunctions.Integrals
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset intervalIntegral

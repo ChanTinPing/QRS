@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreSignedProbeFold
-import TrueFourCycleRestoreSupportAggregate
+module
+
+public import TrueFourCycleRestoreSignedProbeFold
+public import TrueFourCycleRestoreSupportAggregate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline

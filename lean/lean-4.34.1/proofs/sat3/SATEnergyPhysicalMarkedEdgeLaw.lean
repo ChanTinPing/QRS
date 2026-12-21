@@ -1,4 +1,7 @@
-import SATEnergyPhysicalEdgeStitch
+module
+
+public import SATEnergyPhysicalEdgeStitch
+@[expose] public section
 
 /-! At a literally marked root socket, the two cavity sides meet under
 exactly the original selected clause law. The reflection in the first

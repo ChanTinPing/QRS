@@ -1,5 +1,8 @@
-import ZigzagProfileUnit
-import ZigzagProfileTop
+module
+
+public import ZigzagProfileUnit
+public import ZigzagProfileTop
+@[expose] public section
 
 /-! Discharge all six numerical profile conditions from a common
 rounded saddle and the actual residual first moment. -/

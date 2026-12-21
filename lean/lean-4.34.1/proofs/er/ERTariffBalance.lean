@@ -1,4 +1,7 @@
-import ERTariffScale
+module
+
+public import ERTariffScale
+@[expose] public section
 
 /-! The depth covers the ratio of old coordinates to open sockets
 with four powers of the clipping scale to spare. -/

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostFirstProfile
-import BookPrivateCavitySameMStaticTrueDegreeGateHostSecondNumbers
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostFirstProfile
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostSecondNumbers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset Set Filter NormedSpace JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

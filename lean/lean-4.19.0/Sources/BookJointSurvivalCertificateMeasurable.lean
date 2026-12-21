@@ -1,4 +1,7 @@
-import BookJointSurvivalCoreSplit
+module
+
+public import BookJointSurvivalCoreSplit
+@[expose] public section
 
 /-! Measurable necessary events for static certificate data. The event is
 defined by the replays themselves, not a measurable extraction assumption

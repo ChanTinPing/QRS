@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortBadPhysicalSuccessorCard
+module
+
+public import TrueFourCycleIndependentOffShortBadPhysicalSuccessorCard
+@[expose] public section
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity
 open JSP960.TerminalInvariants JSP960.RemovalProcess

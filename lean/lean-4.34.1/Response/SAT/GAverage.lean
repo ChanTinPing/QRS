@@ -1,5 +1,8 @@
-import Response.SAT.GLens
-import Response.SAT.GPanel
+module
+
+public import Response.SAT.GLens
+public import Response.SAT.GPanel
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.SAT.Frame

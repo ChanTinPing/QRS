@@ -1,6 +1,9 @@
-import CriticalQueryReferenceCategoricalPoisson
-import CriticalQueryRealMarkedPoisson
-import CriticalQueryPoissonWindowHellinger
+module
+
+public import CriticalQueryReferenceCategoricalPoisson
+public import CriticalQueryRealMarkedPoisson
+public import CriticalQueryPoissonWindowHellinger
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

@@ -1,4 +1,7 @@
-import ZigzagLocalHazard
+module
+
+public import ZigzagLocalHazard
+@[expose] public section
 
 /-! Summing the local second-order expansion over the actual ordered hazards. -/
 open Finset

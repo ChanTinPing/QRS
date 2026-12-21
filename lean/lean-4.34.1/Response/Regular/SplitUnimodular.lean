@@ -1,5 +1,8 @@
-import Response.Regular.SplitMatrix
-import Response.Regular.MeshLinear
+module
+
+public import Response.Regular.SplitMatrix
+public import Response.Regular.MeshLinear
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

@@ -1,4 +1,7 @@
-import ChainBoundary
+module
+
+public import ChainBoundary
+@[expose] public section
 
 /-!
 # Reweighting a finite-volume test after one edge is changed

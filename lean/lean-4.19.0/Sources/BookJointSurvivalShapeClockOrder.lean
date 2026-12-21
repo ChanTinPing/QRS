@@ -1,4 +1,7 @@
-import BookJointSurvivalActualDecoded
+module
+
+public import BookJointSurvivalActualDecoded
+@[expose] public section
 
 /-! The strict time constraints also depend only on the decoded physical
 shape. A representative realization may therefore supply its convenient

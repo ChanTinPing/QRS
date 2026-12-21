@@ -1,6 +1,9 @@
-import Response.Regular.Occupancy
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.Regular.Occupancy
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! Reconcile the finite ACG regular test with the project's occupancy
 recursion. No random graph or interpolation statement is assumed here. -/

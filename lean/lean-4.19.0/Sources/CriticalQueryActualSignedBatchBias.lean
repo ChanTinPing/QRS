@@ -1,6 +1,9 @@
-import CriticalQuerySignedMeanIdentity
-import CriticalQueryPopulationExposureCap
-import CriticalQueryTrueBatchKernel
+module
+
+public import CriticalQuerySignedMeanIdentity
+public import CriticalQueryPopulationExposureCap
+public import CriticalQueryTrueBatchKernel
+@[expose] public section
 
 /-!
 # Predictable signed drift: old-read labels only count through their mass

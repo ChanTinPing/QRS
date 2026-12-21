@@ -1,5 +1,8 @@
-import Response.ER.Occupancy
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import Response.ER.Occupancy
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 open MeasureTheory ProbabilityTheory Real
 noncomputable section
 namespace Response.ER

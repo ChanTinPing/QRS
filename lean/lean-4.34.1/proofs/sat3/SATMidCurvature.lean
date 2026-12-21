@@ -1,4 +1,7 @@
-import SATMidTaylor
+module
+
+public import SATMidTaylor
+@[expose] public section
 
 /-! The second derivatives of the two branch observations are nonnegative
 on the full closed unit interval for almost every choice of the arms. -/

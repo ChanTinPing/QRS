@@ -1,5 +1,8 @@
-import Response.SATGraph.TrialRecord
-import Response.SATGraph.Panel
+module
+
+public import Response.SATGraph.TrialRecord
+public import Response.SATGraph.Panel
+@[expose] public section
 
 /-!
 # Read the full empirical panel on the untyped graph

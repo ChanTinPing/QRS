@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourER
+module
+
+public import Response.ERLower.QRSColourER
+@[expose] public section
 
 /-! Exact values at the two disclosure endpoints. The no-disclosure
 value uses a positive physical baseline; full disclosure retains the

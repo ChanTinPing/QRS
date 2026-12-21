@@ -1,5 +1,8 @@
-import SATEnergyActualStreamOnwardLimit
-import SATEnergyOneLayerMarkovBudget
+module
+
+public import SATEnergyActualStreamOnwardLimit
+public import SATEnergyOneLayerMarkovBudget
+@[expose] public section
 
 /-! 
 

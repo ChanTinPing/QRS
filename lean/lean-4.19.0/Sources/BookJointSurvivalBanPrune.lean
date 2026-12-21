@@ -1,4 +1,7 @@
-import BookJointSurvivalRetainedScaffold
+module
+
+public import BookJointSurvivalRetainedScaffold
+@[expose] public section
 
 /-! In every required forward assay the retained birth clocks are
 merely eligible reads, never actual invocations. Deleting them has

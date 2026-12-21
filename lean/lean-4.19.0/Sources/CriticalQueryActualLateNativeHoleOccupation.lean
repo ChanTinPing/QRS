@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeTrueCompletionTV
+module
+
+public import CriticalQueryActualLateNativeTrueCompletionTV
+@[expose] public section
 
 /-! The occupation formula is the expectation of a single cost on the
 actual full tape, with zero contribution from tapes not stopping. -/

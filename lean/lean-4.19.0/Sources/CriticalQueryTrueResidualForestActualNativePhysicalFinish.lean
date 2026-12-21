@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualWeightedUniformFinalBills
-import CriticalQueryTrueResidualForestActualNativeStoppedCosts
+module
+
+public import CriticalQueryTrueResidualForestActualWeightedUniformFinalBills
+public import CriticalQueryTrueResidualForestActualNativeStoppedCosts
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable FIFO Poissonization
 open scoped Classical

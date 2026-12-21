@@ -1,5 +1,8 @@
-import TerminalDegreeMarkedSeries
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+module
+
+public import TerminalDegreeMarkedSeries
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+@[expose] public section
 
 /-! A seed-averaged route count is enough. Do not assume the pinned path
 budget is small separately for every prescribed seed. -/

@@ -1,5 +1,8 @@
-import Response.Regular.ValidTape
-import Response.Regular.WarningRatio
+module
+
+public import Response.Regular.ValidTape
+public import Response.Regular.WarningRatio
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning
 open scoped Classical

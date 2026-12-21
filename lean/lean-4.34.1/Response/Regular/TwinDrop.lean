@@ -1,4 +1,7 @@
-import Response.Regular.TwinKeep
+module
+
+public import Response.Regular.TwinKeep
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile Response.ER.Warning
 open Response.Regular.Residual Response.Regular.Coloured

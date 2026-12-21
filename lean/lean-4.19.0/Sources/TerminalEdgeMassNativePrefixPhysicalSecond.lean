@@ -1,6 +1,9 @@
-import TerminalEdgeMassNativePrefixPhysicalAggregate
-import TerminalEdgeMassNativePrefixAggregateSecond
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootEquivalence
+module
+
+public import TerminalEdgeMassNativePrefixPhysicalAggregate
+public import TerminalEdgeMassNativePrefixAggregateSecond
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootEquivalence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveActualLinkWindow
-import TrueFourCycleLongInjectiveActualMiddleStep
+module
+
+public import TrueFourCycleLongInjectiveActualLinkWindow
+public import TrueFourCycleLongInjectiveActualMiddleStep
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Real Asymptotics JSP960.TrueFourCycle JSP960.BookPrivateCavity

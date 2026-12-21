@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeCanonicalAnchored
+module
+
+public import TrueFourCycleNativeConeCanonicalAnchored
+@[expose] public section
 
 /-! A cone's anchor and two ordered ends belong to the same
 three labels of the real seed triangle. Hence 27 fixed-triple

@@ -1,4 +1,7 @@
-import Response.ER.Pinning
+module
+
+public import Response.ER.Pinning
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Pins

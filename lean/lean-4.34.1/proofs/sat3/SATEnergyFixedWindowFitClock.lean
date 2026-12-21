@@ -1,6 +1,9 @@
-import SATEnergyFixedWindowSlots
-import SATEnergyFixedWindowGauges
-import SATEnergyFixedWindowPlay
+module
+
+public import SATEnergyFixedWindowSlots
+public import SATEnergyFixedWindowGauges
+public import SATEnergyFixedWindowPlay
+@[expose] public section
 
 /-! A transport witness need only give agreement of the signed geometric
 part with the physical window. The bank restriction, permutation and

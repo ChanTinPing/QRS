@@ -1,5 +1,8 @@
-import BookSingleSurvivalActual
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import BookSingleSurvivalActual
+public import Mathlib.Data.Fintype.Powerset
+@[expose] public section
 
 /-!
 # A finite occurrence-address presentation for a fixed host

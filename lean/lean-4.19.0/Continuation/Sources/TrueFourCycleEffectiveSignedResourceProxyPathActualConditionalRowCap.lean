@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalDegreeTail
-import TerminalDegreePhysicalRows
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalDegreeTail
+public import TerminalDegreePhysicalRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter MeasureTheory JSP960.CodegreeMomentAssembly

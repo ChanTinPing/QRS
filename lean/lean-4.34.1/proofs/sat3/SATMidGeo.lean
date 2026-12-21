@@ -1,4 +1,7 @@
-import Response.SAT.Four
+module
+
+public import Response.SAT.Four
+@[expose] public section
 
 /-! The full-end geometric comparison down to a ratio of 0.7335.
 The short extension of the interval uses three more logarithmic terms

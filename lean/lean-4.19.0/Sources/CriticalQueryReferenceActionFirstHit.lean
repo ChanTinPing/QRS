@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionResidualTF
-import CriticalQueryReferenceFirstHitTriangle
+module
+
+public import CriticalQueryReferenceActionResidualTF
+public import CriticalQueryReferenceFirstHitTriangle
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

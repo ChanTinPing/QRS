@@ -1,5 +1,8 @@
-import MetastateJoint
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import MetastateJoint
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+@[expose] public section
 
 /-! # Asymmetric mass seen by every subsequential joint limit
 

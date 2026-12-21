@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateSharedScalar
+module
+
+public import TrueFourCycleNativeLateSharedScalar
+@[expose] public section
 
 /-! Uniform room below the n^(-9/4) tetra exterior target,
 including any fixed outside constant and the two extra prefix

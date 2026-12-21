@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedTypeOwnerMeasure
-import TrueFourCycleNativeFiniteOwnedStop
+module
+
+public import TrueFourCycleAnnotatedTypeOwnerMeasure
+public import TrueFourCycleNativeFiniteOwnedStop
+@[expose] public section
 
 /-! Apply the stronger ownership transducer to the actual finite
 mixed jobs. The physical product tape is still indexed by triangle

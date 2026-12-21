@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasSharedMarkAtlas
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasSharedMarkAtlas
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

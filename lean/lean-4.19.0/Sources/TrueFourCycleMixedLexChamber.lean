@@ -1,5 +1,8 @@
-import TrueFourCycleActualMixedSupportCap
-import BookJointSurvivalShapeClockOrder
+module
+
+public import TrueFourCycleActualMixedSupportCap
+public import BookJointSurvivalShapeClockOrder
+@[expose] public section
 
 /-! The fixed visible shape carries a strict *lexicographic* order:
 source job order first, real raw time second. Splitting by creation

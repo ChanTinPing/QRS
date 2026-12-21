@@ -1,4 +1,7 @@
-import BookSingleSurvivalPreparedWitness
+module
+
+public import BookSingleSurvivalPreparedWitness
+@[expose] public section
 
 /-!
 # At most two initial child steps and one non-root fork

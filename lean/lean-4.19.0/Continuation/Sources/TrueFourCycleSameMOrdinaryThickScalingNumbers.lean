@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickRawLedger
+module
+
+public import TrueFourCycleSameMOrdinaryThickRawLedger
+@[expose] public section
 
 /-! Source-only scalar terminal-unit envelope; all constants are
 uniform until the fixed quarter handoff. -/

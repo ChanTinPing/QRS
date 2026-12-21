@@ -1,4 +1,7 @@
-import TrueFourCyclePaidChainMeasure
+module
+
+public import TrueFourCyclePaidChainMeasure
+@[expose] public section
 
 /-! A fixed paid-coordinate chamber is charged once across the
 diagnostic prefix and the abstract suffix. Product measure is used

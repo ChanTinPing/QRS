@@ -1,5 +1,8 @@
-import BookPrivateCavityIncidenceSemigroup
-import BookPrivateCavityCutoff
+module
+
+public import BookPrivateCavityIncidenceSemigroup
+public import BookPrivateCavityCutoff
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open NormedSpace Set MeasureTheory

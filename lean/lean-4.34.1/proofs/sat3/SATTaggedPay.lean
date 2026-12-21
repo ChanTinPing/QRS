@@ -1,7 +1,10 @@
-import SATTaggedAmount
-import SATTaggedTerms
-import SATTaggedPriceInput
-import SATTaggedCancel
+module
+
+public import SATTaggedAmount
+public import SATTaggedTerms
+public import SATTaggedPriceInput
+public import SATTaggedCancel
+@[expose] public section
 
 /-! Integrals of the two polynomial alphabets: prior prices are
 squared moments, while the cross profile is a weighted warning rate. -/

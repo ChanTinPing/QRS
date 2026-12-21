@@ -1,4 +1,7 @@
-import SATEnergyMeasuredResampling
+module
+
+public import SATEnergyMeasuredResampling
+@[expose] public section
 
 /-! Replacing a coordinate by another independent draw preserves the
 complete measured product on a finite literal leaf set. -/

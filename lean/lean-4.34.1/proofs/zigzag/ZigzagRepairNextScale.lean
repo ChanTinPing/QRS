@@ -1,4 +1,7 @@
-import ZigzagRepairNextSignals
+module
+
+public import ZigzagRepairNextSignals
+@[expose] public section
 
 /-! Small exchanges use a stronger vertex tilt. For larger exchanges
 the unordered-list factorials supply the additional saving instead. -/

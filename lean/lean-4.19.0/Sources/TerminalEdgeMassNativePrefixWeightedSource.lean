@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
-import TerminalEdgeMassNativePrefixPhysicalSecond
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedIncidence
+public import TerminalEdgeMassNativePrefixPhysicalSecond
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

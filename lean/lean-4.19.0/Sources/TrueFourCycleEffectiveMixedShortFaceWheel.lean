@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedShortFaceWord
-import TrueFourCycleEffectiveShortOccupiedSpokeNative
-import TrueFourCycleEffectiveMixedShortNativeGate
+module
+
+public import TrueFourCycleEffectiveMixedShortFaceWord
+public import TrueFourCycleEffectiveShortOccupiedSpokeNative
+public import TrueFourCycleEffectiveMixedShortNativeGate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set Finset MeasureTheory Filter

@@ -1,5 +1,8 @@
-import ZigzagHighPairRatio
-import ZigzagSparseEdgeCharge
+module
+
+public import ZigzagHighPairRatio
+public import ZigzagSparseEdgeCharge
+@[expose] public section
 
 /-! The high-side sparse two-placement graph moment in the true
 centered graph law, normalized by the square of the single mean

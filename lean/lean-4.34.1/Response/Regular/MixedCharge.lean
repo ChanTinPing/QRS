@@ -1,6 +1,9 @@
-import Response.Regular.ProfileRatios
-import Response.Regular.PortCentreUpper
-import Response.Regular.HeavyCost
+module
+
+public import Response.Regular.ProfileRatios
+public import Response.Regular.PortCentreUpper
+public import Response.Regular.HeavyCost
+@[expose] public section
 
 open Real
 noncomputable section

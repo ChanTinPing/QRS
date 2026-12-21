@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsLayerEvent
-import CriticalQueryTrueResidualSimplePathsSeedMassCapped
+module
+
+public import CriticalQueryTrueResidualSimplePathsLayerEvent
+public import CriticalQueryTrueResidualSimplePathsSeedMassCapped
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset MeasureTheory Set TerminalInvariants RemovalProcess BookJointSurvival RemovalTerminalLaw
 open BookPrivateCavity BookPrivateCavity.SameM BookSingleSurvival

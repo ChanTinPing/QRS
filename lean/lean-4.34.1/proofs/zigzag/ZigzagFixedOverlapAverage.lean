@@ -1,5 +1,8 @@
-import ZigzagFixedCells
-import ZigzagOverlapCellAverage
+module
+
+public import ZigzagFixedCells
+public import ZigzagOverlapCellAverage
+@[expose] public section
 
 /-! The small-occupancy estimate on a prescribed top-cell
 assignment. -/

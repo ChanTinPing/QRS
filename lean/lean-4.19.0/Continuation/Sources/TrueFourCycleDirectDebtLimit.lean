@@ -1,7 +1,10 @@
-import TrueFourCycleDirectNuisancePrice
-import TrueFourCycleDirectCleanRate
-import TrueFourCycleNonincidentActualMarkov
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TrueFourCycleDirectNuisancePrice
+public import TrueFourCycleDirectCleanRate
+public import TrueFourCycleNonincidentActualMarkov
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import SATTaggedRatio
+module
+
+public import SATTaggedRatio
+@[expose] public section
 
 /-! Use either the square bound, or a product of endpoint bounds
 for the second gap. Both share the same first moment. -/

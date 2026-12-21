@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicCanvasPacket
-import CriticalQueryTrueResidualForestNativeCorePoissonBad
+module
+
+public import CriticalQueryActualLateNativeCyclicCanvasPacket
+public import CriticalQueryTrueResidualForestNativeCorePoissonBad
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

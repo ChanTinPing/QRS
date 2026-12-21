@@ -1,4 +1,7 @@
-import Response.Regular.RootTransfer
+module
+
+public import Response.Regular.RootTransfer
+@[expose] public section
 
 open Real
 noncomputable section

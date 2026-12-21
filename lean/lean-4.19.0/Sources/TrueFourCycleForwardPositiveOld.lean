@@ -1,5 +1,8 @@
-import TrueFourCycleForwardRows
-import TrueFourCycleForwardActualPivotPrune
+module
+
+public import TrueFourCycleForwardRows
+public import TrueFourCycleForwardActualPivotPrune
+@[expose] public section
 
 /-! Positive-extra audit: a common forward mark whose purported new
 label was already registered must meet an actual extra edge. Two-world

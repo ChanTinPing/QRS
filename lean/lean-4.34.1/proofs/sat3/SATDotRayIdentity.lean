@@ -1,5 +1,8 @@
-import SATDotRayRate
-import SATDotRayDiagonal
+module
+
+public import SATDotRayRate
+public import SATDotRayDiagonal
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur

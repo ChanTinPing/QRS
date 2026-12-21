@@ -1,4 +1,7 @@
-import Response.Regular.RegularEnergy
+module
+
+public import Response.Regular.RegularEnergy
+@[expose] public section
 
 open Real
 noncomputable section

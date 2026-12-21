@@ -1,5 +1,8 @@
-import ZigzagProfileRoom
-import ZigzagPositiveWindow
+module
+
+public import ZigzagProfileRoom
+public import ZigzagPositiveWindow
+@[expose] public section
 
 /-! A retained type has a common saddle and realizable integer profile,
 regardless of the underlying vertex sets. -/

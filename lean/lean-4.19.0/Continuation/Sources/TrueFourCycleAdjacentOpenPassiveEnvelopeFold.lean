@@ -1,6 +1,9 @@
+module
+
 -- Source-only: actual mask plus one common absolute envelope in both passive orientations.
-import TrueFourCycleAdjacentOpenPassiveL1Debt
-import TrueFourCycleAdjacentOpenEndpointCharges
+public import TrueFourCycleAdjacentOpenPassiveL1Debt
+public import TrueFourCycleAdjacentOpenEndpointCharges
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

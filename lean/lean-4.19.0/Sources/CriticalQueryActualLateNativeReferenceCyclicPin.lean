@@ -1,8 +1,11 @@
-import CriticalQueryTrueResidualForestActualRosterERChart
-import CriticalQueryActualLateNativeReferenceClosedCore
-import CriticalQueryActualLateNativeCyclicKeyFibre
-import CriticalQueryActualLateNativeCoreAcyclic
-import CriticalQueryActualLateNativeTFLabels
+module
+
+public import CriticalQueryTrueResidualForestActualRosterERChart
+public import CriticalQueryActualLateNativeReferenceClosedCore
+public import CriticalQueryActualLateNativeCyclicKeyFibre
+public import CriticalQueryActualLateNativeCoreAcyclic
+public import CriticalQueryActualLateNativeTFLabels
+@[expose] public section
 
 /-! Genuine (TF ER) natural key with an acyclic complement is exactly
 the fixed closed edge pins and the same acyclicity event on unopened

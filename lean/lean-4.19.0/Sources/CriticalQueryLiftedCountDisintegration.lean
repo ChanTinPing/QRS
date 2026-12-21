@@ -1,4 +1,7 @@
-import CriticalQueryLiftedPhysicalSupport
+module
+
+public import CriticalQueryLiftedPhysicalSupport
+@[expose] public section
 
 /-! Reverse lift disintegration by the entire *reference* count list.
 After fixing that list, the label update is the same causal fibre at

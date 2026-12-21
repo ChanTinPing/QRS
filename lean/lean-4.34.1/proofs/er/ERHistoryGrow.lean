@@ -1,5 +1,8 @@
-import ERHistoryProjection
-import ERWarningSocket
+module
+
+public import ERHistoryProjection
+public import ERWarningSocket
+@[expose] public section
 
 /-! Extend each half-history by one root degree and an ordered
 list of previous histories, carrying the exact conditional law of

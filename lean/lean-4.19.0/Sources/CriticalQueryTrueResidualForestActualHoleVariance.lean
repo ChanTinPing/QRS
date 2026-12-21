@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualHoleMean
-import CriticalQueryTrueResidualForestSliceVariance
+module
+
+public import CriticalQueryTrueResidualForestActualHoleMean
+public import CriticalQueryTrueResidualForestSliceVariance
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

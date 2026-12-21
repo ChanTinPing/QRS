@@ -1,4 +1,7 @@
-import TrueFourCycleVolterraAbsorption
+module
+
+public import TrueFourCycleVolterraAbsorption
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

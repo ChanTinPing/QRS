@@ -1,4 +1,7 @@
-import CriticalQueryDelayedWindowCost
+module
+
+public import CriticalQueryDelayedWindowCost
+@[expose] public section
 
 /-! Attach an ideal projected query after drawing the genuine fine
 answer. Both full causal marginals are exact; the auxiliary coins do

@@ -1,4 +1,7 @@
-import Response.SumFree.Final.Transport
+module
+
+public import Response.SumFree.Final.Transport
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Classical Real Protected Paths

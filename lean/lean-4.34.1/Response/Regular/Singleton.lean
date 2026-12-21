@@ -1,4 +1,7 @@
-import Response.Regular.Move
+module
+
+public import Response.Regular.Move
+@[expose] public section
 
 open Real
 noncomputable section

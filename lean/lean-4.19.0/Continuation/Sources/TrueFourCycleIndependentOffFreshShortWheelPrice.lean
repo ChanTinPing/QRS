@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshFamilyAbsoluteEnvelope
+module
+
+public import TrueFourCycleIndependentOffFreshFamilyAbsoluteEnvelope
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

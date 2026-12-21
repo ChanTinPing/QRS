@@ -1,5 +1,8 @@
-import TerminalDegreeNativeThirdJetEnvelope
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import TerminalDegreeNativeThirdJetEnvelope
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 /-! Polynomial third-jet losses are absorbed against the actual
 moving-stripe error with a spare copy of that error. -/

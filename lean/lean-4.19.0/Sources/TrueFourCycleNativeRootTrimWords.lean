@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRootTrimFailed
-import Mathlib.Data.List.Perm.Subperm
+module
+
+public import TrueFourCycleNativeRootTrimFailed
+public import Mathlib.Data.List.Perm.Subperm
+@[expose] public section
 
 /-! For a successful eager root, all earlier children were actually
 visited. Under root-only pruning its remaining private read multiset

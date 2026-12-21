@@ -1,5 +1,8 @@
-import SATEnergyFactoryNominalRoot
-import SATEnergyExpectedRootBill
+module
+
+public import SATEnergyFactoryNominalRoot
+public import SATEnergyExpectedRootBill
+@[expose] public section
 
 /-! Fixed factory, fixed radius: the actual ordinary uniform-root report tends
 to the ideal finite word reader. This is only the first of the two limits;

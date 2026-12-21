@@ -1,4 +1,7 @@
-import Response.Cube.Bundle
+module
+
+public import Response.Cube.Bundle
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

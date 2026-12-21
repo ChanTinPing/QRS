@@ -1,5 +1,8 @@
-import CriticalQueryNearTimeTriples
-import CriticalQueryFixedSampleColors
+module
+
+public import CriticalQueryNearTimeTriples
+public import CriticalQueryFixedSampleColors
+@[expose] public section
 
 /-!
 # Counting physical triple certificates by their time histogram

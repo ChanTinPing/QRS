@@ -1,5 +1,8 @@
-import ERChartPaid
-import Response.ERLower.QRSColourAnchor
+module
+
+public import ERChartPaid
+public import Response.ERLower.QRSColourAnchor
+@[expose] public section
 
 /-! Star values of the two pure disclosure regimes. -/
 noncomputable section

@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingSpread
+module
+
+public import RemovalTerminalLawEarlyTrackingSpread
+@[expose] public section
 
 /-! True induced-edge count drift on the same unprotected accepted prefix. -/
 namespace JSP960.RemovalTerminalLaw

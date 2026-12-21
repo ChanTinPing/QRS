@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairNumericRoom
+module
+
+public import CriticalQueryPhysicalPairNumericRoom
+@[expose] public section
 
 /-! The coarse state needed for uniform feasibility is preserved by each
 actual ordered update. The temporary S used with the deterministic FIFO

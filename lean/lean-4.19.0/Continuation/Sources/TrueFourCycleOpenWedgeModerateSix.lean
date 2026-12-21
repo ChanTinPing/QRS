@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeModerateSeries
-import TrueFourCycleActualSixBraceWitness
-import TrueFourCycleCanonicalBraceInputs
+public import TrueFourCycleOpenWedgeModerateSeries
+public import TrueFourCycleActualSixBraceWitness
+public import TrueFourCycleCanonicalBraceInputs
+@[expose] public section
 
 /-! The literal first signed covariance brace, with its true six
 sweeps, supplies the marked-series witness whenever its active bit

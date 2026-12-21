@@ -1,4 +1,7 @@
-import ZigzagPosMomOmitted
+module
+
+public import ZigzagPosMomOmitted
+@[expose] public section
 
 /-! An explicit polynomial substitute for the normal limit of XI.
 The first cubic separates inputs 2⁻ʳ apart with degree 3ʳ.  The

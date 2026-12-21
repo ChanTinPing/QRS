@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalRawRateVector
+module
+
+public import CriticalQueryPhysicalRawRateVector
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

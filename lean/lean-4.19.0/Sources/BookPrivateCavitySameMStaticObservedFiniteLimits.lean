@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedColorLimit
+
+public import BookPrivateCavitySameMStaticObservedColorLimit
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter
 open scoped BigOperators Topology

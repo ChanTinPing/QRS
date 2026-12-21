@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCanonicalRetainedTV
-import CriticalQueryActualLateReferenceNested
+module
+
+public import CriticalQueryActualLateCanonicalRetainedTV
+public import CriticalQueryActualLateReferenceNested
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

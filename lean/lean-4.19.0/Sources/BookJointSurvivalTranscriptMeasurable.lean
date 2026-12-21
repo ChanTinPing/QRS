@@ -1,4 +1,7 @@
-import BookJointSurvivalSeedRun
+module
+
+public import BookJointSurvivalSeedRun
+@[expose] public section
 
 /-! Measurable full replay transcripts, including invoke actions.
 This allows projecting off unused dummy clocks in the genuine zero

@@ -1,4 +1,7 @@
-import Response.SATSign.GammaBounds
+module
+
+public import Response.SATSign.GammaBounds
+@[expose] public section
 
 namespace Response.SATSign
 set_option exponentiation.threshold 512

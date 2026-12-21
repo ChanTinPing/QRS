@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowStarBasis
+module
+
+public import SATEnergyFixedWindowStarBasis
+@[expose] public section
 
 /-! Disintegrate the real Palm integral over ordered pairs of counts.
 Both Poisson sums are absolutely convergent. -/

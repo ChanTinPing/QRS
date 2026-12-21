@@ -1,4 +1,7 @@
-import ZigzagPosMomScore
+module
+
+public import ZigzagPosMomScore
+@[expose] public section
 
 /-! Exact cancellation scales for the two local charges on a
 common vertex set of size c. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortTrueFirstBadSuccessorWidth
+module
+
+public import TrueFourCycleIndependentOffShortTrueFirstBadSuccessorWidth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity

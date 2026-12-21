@@ -1,4 +1,7 @@
-import ZigzagHighRelativeSparse
+module
+
+public import ZigzagHighRelativeSparse
+@[expose] public section
 
 /-! The common count event in XI. Every omitted successful tag
 costs its full penalty. Losing a fixed fraction of a standard

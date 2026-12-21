@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualGlobalFromSlotBills
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualGlobalFromSlotBills
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

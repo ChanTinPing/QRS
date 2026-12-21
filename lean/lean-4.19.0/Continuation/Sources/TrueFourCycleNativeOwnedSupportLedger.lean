@@ -1,6 +1,9 @@
-import TrueFourCycleNativeOwnedPhysicalParentClosure
-import TrueFourCycleNativeIndexedParentHullAdapter
-import TrueFourCycleNativeActualOwnedIndexedFrame
+module
+
+public import TrueFourCycleNativeOwnedPhysicalParentClosure
+public import TrueFourCycleNativeIndexedParentHullAdapter
+public import TrueFourCycleNativeActualOwnedIndexedFrame
+@[expose] public section
 
 /-! A completed physically owned frame determines a card-one original
 extra on the canonical old action tape. The old vertex hull has a

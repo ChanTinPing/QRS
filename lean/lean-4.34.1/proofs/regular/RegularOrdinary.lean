@@ -1,6 +1,9 @@
-import RegularCircuitLaw
-import RegularLongCount
-import RegularPairLimit
+module
+
+public import RegularCircuitLaw
+public import RegularLongCount
+public import RegularPairLimit
+@[expose] public section
 
 /-! All ordinary cycle inputs to the pairing-space colourability criterion.
 The observable counts distinct socket tours modulo starting point and

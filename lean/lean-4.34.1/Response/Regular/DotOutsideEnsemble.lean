@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideDraw
-import Response.ER.Operator
+module
+
+public import Response.Regular.DotOutsideDraw
+public import Response.ER.Operator
+@[expose] public section
 
 /-! The actual ER finite query ensemble on a regular-graph socket reservoir.
 Only the local query comparison is transported; graph-model semantics are not

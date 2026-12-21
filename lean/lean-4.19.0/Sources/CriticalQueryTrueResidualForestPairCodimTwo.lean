@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestGroupBilinear
+module
+
+public import CriticalQueryTrueResidualForestGroupBilinear
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

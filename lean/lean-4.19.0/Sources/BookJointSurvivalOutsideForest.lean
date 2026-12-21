@@ -1,4 +1,7 @@
-import BookJointSurvivalForest
+module
+
+public import BookJointSurvivalForest
+@[expose] public section
 
 /-!
 Deleting the selected ancestral core leaves genuine disjoint ordinary

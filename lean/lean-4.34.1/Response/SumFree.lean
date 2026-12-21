@@ -1,1 +1,4 @@
-import Response.SumFree.Final.Bennett
+module
+
+public import Response.SumFree.Final.Bennett
+@[expose] public section

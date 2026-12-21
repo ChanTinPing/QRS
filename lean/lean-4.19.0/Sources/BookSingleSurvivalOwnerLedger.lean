@@ -1,5 +1,8 @@
-import BookSingleSurvivalBirthLedger
-import BookJointSurvivalRepeatGeometry
+module
+
+public import BookSingleSurvivalBirthLedger
+public import BookJointSurvivalRepeatGeometry
+@[expose] public section
 
 /-!
 # Resource ownership rules out old births during a clean replay

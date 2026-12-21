@@ -1,6 +1,9 @@
-import SATWarningPrefix
-import Response.SATSign.FaceHighGridSum
-import Response.SATModel.Certified
+module
+
+public import SATWarningPrefix
+public import Response.SATSign.FaceHighGridSum
+public import Response.SATModel.Certified
+@[expose] public section
 
 /-!
 The entrywise lower bound retains all of the original denominator, including

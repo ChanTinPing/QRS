@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowStarSeries
-import SATEnergyFixedWindowStarDualArm
+module
+
+public import SATEnergyFixedWindowStarSeries
+public import SATEnergyFixedWindowStarDualArm
+@[expose] public section
 
 /-! The selected row law gives exact conditional billing for every
 pair of finite degrees, including empty arms. -/

@@ -1,7 +1,10 @@
-import ZigzagPosMomSpendAux
-import ZigzagPosMomBlockLift
-import ZigzagPosMomSplit
-import ZigzagPosMomAppend
+module
+
+public import ZigzagPosMomSpendAux
+public import ZigzagPosMomBlockLift
+public import ZigzagPosMomSplit
+public import ZigzagPosMomAppend
+@[expose] public section
 
 /-! Repair uses one extra colour for each damaged internal edge.
 The signed tilt enters only through the local absence bound. -/

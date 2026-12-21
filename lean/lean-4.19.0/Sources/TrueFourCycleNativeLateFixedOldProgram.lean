@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateFixedOldRows
-import TrueFourCycleNativeLateCheckedScopeAdmission
-import TrueFourCycleNativeLateFixedOldPinProjection
-import TrueFourCycleNativeLatePhysicalRowsCalibration
+module
+
+public import TrueFourCycleNativeLateFixedOldRows
+public import TrueFourCycleNativeLateCheckedScopeAdmission
+public import TrueFourCycleNativeLateFixedOldPinProjection
+public import TrueFourCycleNativeLatePhysicalRowsCalibration
+@[expose] public section
 
 /-! An actual enlarged clean stopped history certifies the
 deterministic old assay programme for a phase plan. No new clock

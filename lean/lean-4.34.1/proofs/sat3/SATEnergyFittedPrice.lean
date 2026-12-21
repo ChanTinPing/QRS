@@ -1,6 +1,9 @@
-import SATEnergyFittedBayes
-import SATEnergyPairLSC
-import SATEnergyCloseScore
+module
+
+public import SATEnergyFittedBayes
+public import SATEnergyPairLSC
+public import SATEnergyCloseScore
+@[expose] public section
 
 /-! Pass to a single compact report law for both sides of the actual
 finite word experiment.  All the finite cutoff costs use the same sample. -/

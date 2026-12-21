@@ -1,5 +1,8 @@
-import ERStageArray
-import ERFixedBlock
+module
+
+public import ERStageArray
+public import ERFixedBlock
+@[expose] public section
 
 /-! A reserve larger than the actual hole count may be used for
 selecting the first comparison. This allows a late start in the array. -/

@@ -1,5 +1,8 @@
-import RegularShortPins
-import RegularExcess
+module
+
+public import RegularShortPins
+public import RegularExcess
+@[expose] public section
 
 /-! A loop and a parallel-edge pair are circuits on their actual socket prescriptions. -/
 

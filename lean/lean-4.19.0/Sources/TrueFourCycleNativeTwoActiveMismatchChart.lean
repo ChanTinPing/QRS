@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOccurrenceSchedule
+module
+
+public import TrueFourCycleNativeOccurrenceSchedule
+@[expose] public section
 
 /-! The old read of the pivot with a different logical owner can
 trigger the actual diagnostic while both active marker paths are

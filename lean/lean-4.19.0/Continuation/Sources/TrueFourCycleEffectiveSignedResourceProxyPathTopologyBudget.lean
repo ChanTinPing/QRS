@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOmitRebaseScalar
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOmitRebaseScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

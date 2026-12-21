@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Limits
+module
+
+public import Response.QRS.Gram.Limits
+@[expose] public section
 
 /-!
 # A converse from actual log energies on positive records

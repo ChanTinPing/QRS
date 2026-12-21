@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: scalar constituents of the actual-to-proxy bound.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! True-to-proxy, rather than proxy-to-private. The gate denominator
 comes from the bounded reference solution. The true gate factor only

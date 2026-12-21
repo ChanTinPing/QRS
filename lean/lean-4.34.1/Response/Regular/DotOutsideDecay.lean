@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsideBudget
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.Regular.DotOutsideBudget
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! The finite response estimate decays exponentially at every fixed degree
 with strictly negative hard occupancy rate. -/

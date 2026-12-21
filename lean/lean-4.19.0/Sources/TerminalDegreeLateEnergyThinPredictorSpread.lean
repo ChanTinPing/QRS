@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxLogSize
-import TerminalDegreeLateEnergyThinPredictorGuard
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxLogSize
+public import TerminalDegreeLateEnergyThinPredictorGuard
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

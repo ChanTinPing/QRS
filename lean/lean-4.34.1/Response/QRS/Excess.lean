@@ -1,5 +1,8 @@
-import Mathlib.Basic.NNReal.Basic
-import Response.QRS.Coarse
+module
+
+public import Mathlib.Basic.NNReal.Basic
+public import Response.QRS.Coarse
+@[expose] public section
 open NNReal Finset
 noncomputable section
 namespace Response.QRS

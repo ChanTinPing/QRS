@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialFixedHostCodeCount
+module
+
+public import TrueFourCycleNativeInitialFixedHostCodeCount
+@[expose] public section
 
 /-! A raw active brace selects one effective clock code, with
 its original ordinal recovered from that code alone. This

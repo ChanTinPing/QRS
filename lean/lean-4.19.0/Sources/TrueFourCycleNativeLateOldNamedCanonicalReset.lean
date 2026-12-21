@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFreshNamedCanonicalTags
-import TrueFourCycleNativeLateOldMixedAssayBank
+module
+
+public import TrueFourCycleNativeLateFreshNamedCanonicalTags
+public import TrueFourCycleNativeLateOldMixedAssayBank
+@[expose] public section
 
 /-! An old paid named call's reset is determined by its decoded
 parent ordinal and direction. Both reset edges lie in that

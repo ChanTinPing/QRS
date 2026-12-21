@@ -1,6 +1,9 @@
-import SATEnergyStarDual
-import SATEnergySingleTag
-import SATEnergyPairIdentification
+module
+
+public import SATEnergyStarDual
+public import SATEnergySingleTag
+public import SATEnergyPairIdentification
+@[expose] public section
 
 /-! The countable and potentially unbounded logarithms in both parts
 of the actual functional, expressed as expected log prices. -/

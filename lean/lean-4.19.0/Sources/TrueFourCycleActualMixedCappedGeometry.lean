@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedHistory
-import BookJointSurvivalCappedCode
+module
+
+public import TrueFourCycleStoppedMixedHistory
+public import BookJointSurvivalCappedCode
+@[expose] public section
 
 /-! The exact selected overshoot scaffold and canonical dictionary for
 a *mixed* physical trace. At the first crossing all prior extras

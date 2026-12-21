@@ -1,5 +1,8 @@
-import CriticalQueryAdaptiveBinBudget
-import CriticalQueryExposureOverlap
+module
+
+public import CriticalQueryAdaptiveBinBudget
+public import CriticalQueryExposureOverlap
+@[expose] public section
 
 /-!
 # Actual host codegree-column centering

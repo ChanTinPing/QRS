@@ -1,5 +1,8 @@
-import CriticalQueryLiftedReferenceTruncation
-import CriticalQueryOrderedLiftSignedDrive
+module
+
+public import CriticalQueryLiftedReferenceTruncation
+public import CriticalQueryOrderedLiftSignedDrive
+@[expose] public section
 
 /-! Exact cardinality and exponential tail of the iid reference row
 before the small-count conditioning. -/

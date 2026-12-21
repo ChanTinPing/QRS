@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFiberCollapse
+module
+
+public import TrueFourCycleNativeLateFiberCollapse
+@[expose] public section
 
 /-! The clean scoped collapse is a deterministic pathwise identity.
 It can be used on the diagonal physical pullback tape even though

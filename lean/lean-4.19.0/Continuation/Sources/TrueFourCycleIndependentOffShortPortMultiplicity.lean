@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualAdmittedFibreEquiv
+module
+
+public import TrueFourCycleIndependentOffShortActualAdmittedFibreEquiv
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

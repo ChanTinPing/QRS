@@ -1,4 +1,7 @@
-import RegularMarkedLocal
+module
+
+public import RegularMarkedLocal
+@[expose] public section
 
 /-! A fixed finite prescription is tested before choosing which cycles
 are allowed or forbidden. Its limiting edge kernel includes the factor 1/d. -/

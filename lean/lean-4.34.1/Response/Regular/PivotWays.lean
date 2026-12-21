@@ -1,4 +1,7 @@
-import Response.ER.Empirical
+module
+
+public import Response.ER.Empirical
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

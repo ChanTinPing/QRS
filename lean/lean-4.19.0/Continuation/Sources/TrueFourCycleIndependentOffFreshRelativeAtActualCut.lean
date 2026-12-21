@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualCutCard
-import TrueFourCycleIndependentOffFreshSignedTwoArmPayment
+module
+
+public import TrueFourCycleIndependentOffFreshActualCutCard
+public import TrueFourCycleIndependentOffFreshSignedTwoArmPayment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

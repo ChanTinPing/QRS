@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicKey
-import CriticalQueryActualLateNativeForestDebt
+module
+
+public import CriticalQueryActualLateNativeCyclicKey
+public import CriticalQueryActualLateNativeForestDebt
+@[expose] public section
 
 /-! Production hole-debt split with a single common deterministic
 cyclic key and zero graph reconstruction charge on both rows. -/

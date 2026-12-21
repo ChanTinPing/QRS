@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableCut
+module
+
+public import TerminalDegreeLateEnergyPortableCut
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Finset

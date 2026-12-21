@@ -1,4 +1,7 @@
-import Response.SATModel.ArmGain
+module
+
+public import Response.SATModel.ArmGain
+@[expose] public section
 
 /-!
 From a single regular stationary zero to a strict upper bound, including

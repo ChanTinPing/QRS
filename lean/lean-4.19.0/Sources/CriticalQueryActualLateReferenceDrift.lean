@@ -1,6 +1,9 @@
-import CriticalQueryActualLiteralReferenceSchedule
-import CriticalQueryBoundedIidMean
-import CriticalQueryActualOrdinalSuffix
+module
+
+public import CriticalQueryActualLiteralReferenceSchedule
+public import CriticalQueryBoundedIidMean
+public import CriticalQueryActualOrdinalSuffix
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

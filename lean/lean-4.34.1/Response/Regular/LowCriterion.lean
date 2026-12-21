@@ -1,4 +1,7 @@
-import Response.Regular.LocalFactor
+module
+
+public import Response.Regular.LocalFactor
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import BookJointSurvivalPaidDecoder
+module
+
+public import BookJointSurvivalPaidDecoder
+@[expose] public section
 
 /-! An actual atomless priority scan, with no rounding or loss of
 probability. Its raw-cap cutoff uses exhaustion of descending calls,

@@ -1,5 +1,8 @@
-import ZigzagMenuRead
-import ZigzagMenuSingle
+module
+
+public import ZigzagMenuRead
+public import ZigzagMenuSingle
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

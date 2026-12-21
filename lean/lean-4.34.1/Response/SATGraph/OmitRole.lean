@@ -1,4 +1,7 @@
-import Response.SATGraph.Pivot
+module
+
+public import Response.SATGraph.Pivot
+@[expose] public section
 
 /-!
 # No entropy charge for the new role

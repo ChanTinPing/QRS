@@ -1,5 +1,8 @@
-import SATNullVarianceData
-import SATVariancePrice
+module
+
+public import SATNullVarianceData
+public import SATVariancePrice
+@[expose] public section
 
 /-! The selected prior and checked prices pay for every retained weighted variance. -/
 

@@ -1,8 +1,11 @@
+module
+
 -- Unverified source: conditional finite actual→same-proxy endpoint at the common cut.
-import TrueFourCycleRawProxyNonlinearBound
-import TrueFourCycleRawProxyNativeWindowCaps
-import TrueFourCycleRawProxyNativeErrorRoster
-import TrueFourCycleRawProxyTerminalRank
+public import TrueFourCycleRawProxyNonlinearBound
+public import TrueFourCycleRawProxyNativeWindowCaps
+public import TrueFourCycleRawProxyNativeErrorRoster
+public import TrueFourCycleRawProxyTerminalRank
+@[expose] public section
 
 /-! Applies the deterministic nonlinear comparison to the literal
 guarded accepted prefix. The hypotheses are the same reference

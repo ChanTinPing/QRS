@@ -1,5 +1,8 @@
-import CriticalQueryActualStencilIsolatedTriple
-import CriticalQueryActualShortPieceBalls
+module
+
+public import CriticalQueryActualStencilIsolatedTriple
+public import CriticalQueryActualShortPieceBalls
+@[expose] public section
 
 /-! Physical past-row collision estimate. If two of the three marks
 are farther apart than the kept-radius bound, no possible tree

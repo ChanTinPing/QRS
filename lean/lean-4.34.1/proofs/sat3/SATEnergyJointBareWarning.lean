@@ -1,5 +1,8 @@
-import SATEnergyMeasurableTapeWeights
-import SATEnergyMeasurableReportJoin
+module
+
+public import SATEnergyMeasurableTapeWeights
+public import SATEnergyMeasurableReportJoin
+@[expose] public section
 
 /-!
 # The genuine joint random Poisson bare tree and its BP warnings

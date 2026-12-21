@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousMarginalFactorial
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousMarginalFactorial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity

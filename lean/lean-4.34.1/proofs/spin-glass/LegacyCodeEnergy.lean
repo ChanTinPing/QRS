@@ -1,4 +1,7 @@
-import LegacyCodePriors
+module
+
+public import LegacyCodePriors
+@[expose] public section
 
 /-! # Linear Gaussian maximum and the exact log M entropy cost
 

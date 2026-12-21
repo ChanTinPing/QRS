@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowBareTags
-import SATEnergyActualPositiveWordPalm
+module
+
+public import SATEnergyFixedWindowBareTags
+public import SATEnergyActualPositiveWordPalm
+@[expose] public section
 
 /-! Keep both Poisson arm counts fixed before exposing any histories. -/
 noncomputable section

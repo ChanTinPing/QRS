@@ -1,5 +1,8 @@
-import Response.Zigzag.Mix
-import Response.Zigzag.Paid
+module
+
+public import Response.Zigzag.Mix
+public import Response.Zigzag.Paid
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

@@ -1,4 +1,7 @@
-import BookSingleSurvivalReplay
+module
+
+public import BookSingleSurvivalReplay
+@[expose] public section
 
 /-!
 # Chronological visit instrumentation for eager occurrence scans

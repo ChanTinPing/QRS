@@ -1,6 +1,9 @@
-import TrueFourCycleNativeAbsoluteIntegratedSource
-import TrueFourCycleNativeSimultaneousForcingWiring
-import TrueFourCycleNativeSourceMeasuredPhase
+module
+
+public import TrueFourCycleNativeAbsoluteIntegratedSource
+public import TrueFourCycleNativeSimultaneousForcingWiring
+public import TrueFourCycleNativeSourceMeasuredPhase
+@[expose] public section
 
 /-! The two actual clock normalizations are charged on a unit interval
 or a unit square with a triangle indicator. All tested horizons are

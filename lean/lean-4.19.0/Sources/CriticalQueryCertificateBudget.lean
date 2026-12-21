@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalActiveCharges
-import CriticalQueryOrderedNearTimes
+module
+
+public import CriticalQueryPhysicalActiveCharges
+public import CriticalQueryOrderedNearTimes
+@[expose] public section
 
 /-!
 # From finite collision certificates to the actual chronological budget

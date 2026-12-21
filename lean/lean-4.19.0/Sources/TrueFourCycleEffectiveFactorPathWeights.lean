@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSharedFactorFixedEnds
-import TrueFourCycleEffectiveUnrestrictedMeetingSum
-import TrueFourCycleEffectiveMarkMeasurable
+module
+
+public import TrueFourCycleEffectiveSharedFactorFixedEnds
+public import TrueFourCycleEffectiveUnrestrictedMeetingSum
+public import TrueFourCycleEffectiveMarkMeasurable
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Finset Matrix

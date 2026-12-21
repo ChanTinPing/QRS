@@ -1,5 +1,8 @@
-import IndependentWeights
-import ChainHigh
+module
+
+public import IndependentWeights
+public import ChainHigh
+@[expose] public section
 
 /-!
 # The Gaussian overlap theorem

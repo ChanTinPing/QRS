@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Normed.Group.Tannery
-import ERHistoryWords
+module
+
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import ERHistoryWords
+@[expose] public section
 
 /-! The word approximation error also vanishes after averaging over
 the true truncated public degree. Any fixed exponential weight is

@@ -1,4 +1,7 @@
-import Response.Regular.RepairScalar
+module
+
+public import Response.Regular.RepairScalar
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile Response.Regular.SelfClass Response.Regular.Repair
 open scoped Classical

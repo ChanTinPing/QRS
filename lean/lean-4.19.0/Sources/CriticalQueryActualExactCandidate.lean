@@ -1,4 +1,7 @@
-import CriticalQueryIsolatedRoleTriple
+module
+
+public import CriticalQueryIsolatedRoleTriple
+@[expose] public section
 
 /-! The raw and genuine rate for an actual deep FIFO candidate differ
 only by the earlier processed triple-codegree bill and the two explicit

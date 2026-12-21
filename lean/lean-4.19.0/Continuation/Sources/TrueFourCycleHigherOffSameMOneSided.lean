@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSourceSectorBridge
-import TrueFourCycleHigherOffActualSeedSparsity
+module
+
+public import TrueFourCyclePrefixSourceSectorBridge
+public import TrueFourCycleHigherOffActualSeedSparsity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

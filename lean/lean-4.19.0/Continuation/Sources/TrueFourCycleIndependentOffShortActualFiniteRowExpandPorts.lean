@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualOrientedToPortsWeight
-import TrueFourCycleIndependentOffShortActualRowOperands
+module
+
+public import TrueFourCycleIndependentOffShortActualOrientedToPortsWeight
+public import TrueFourCycleIndependentOffShortActualRowOperands
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

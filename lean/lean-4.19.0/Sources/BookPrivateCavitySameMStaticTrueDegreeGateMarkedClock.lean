@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateActualPathException
-import BookPrivateCavitySameMStaticTrueDegreeGatePositiveMass
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualPathException
+public import BookPrivateCavitySameMStaticTrueDegreeGatePositiveMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

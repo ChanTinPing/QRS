@@ -1,4 +1,7 @@
-import SATReverseOddResampleSum
+module
+
+public import SATReverseOddResampleSum
+@[expose] public section
 
 /-! The actual clause root keeps one independent variable sibling and
 reads the product. One marked path lies in exactly one of its

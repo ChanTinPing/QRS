@@ -1,4 +1,7 @@
-import SATNullSchurThree
+module
+
+public import SATNullSchurThree
+@[expose] public section
 
 /-! Ordered rational chords and their real interpolation. -/
 

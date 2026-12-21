@@ -1,6 +1,9 @@
-import ZigzagTransTilt
-import ZigzagExclSingle
-import Response.Zigzag.Critical
+module
+
+public import ZigzagTransTilt
+public import ZigzagExclSingle
+public import Response.Zigzag.Critical
+@[expose] public section
 
 /-! A uniform quantitative form of V (6). The exceptional event is
 independent of the choice of field and residual vertex sets. -/

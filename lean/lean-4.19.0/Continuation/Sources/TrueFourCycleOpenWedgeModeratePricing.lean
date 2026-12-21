@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgePairMass
-import TrueFourCycleStampedWord
-import TrueFourCycleActualRawCertificate
+public import TrueFourCycleOpenWedgePairMass
+public import TrueFourCycleStampedWord
+public import TrueFourCycleActualRawCertificate
+@[expose] public section
 
 /-! A positive-extra genuine mixed signed witness produces a fixed,
 priced and decoded packet. It pays only one log-time clock per

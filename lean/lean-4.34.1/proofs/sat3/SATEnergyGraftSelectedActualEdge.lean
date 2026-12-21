@@ -1,4 +1,7 @@
-import SATEnergyUnbiasedEdgeConditional
+module
+
+public import SATEnergyUnbiasedEdgeConditional
+@[expose] public section
 
 /-! Reconstruct the whole actual variable history from the exact two
 cavity sides of a selected incident edge. This is a law of the original

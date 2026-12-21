@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeRetainedRings
+module
+
+public import CriticalQueryTrueResidualForestNativeRetainedRings
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

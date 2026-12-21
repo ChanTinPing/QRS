@@ -1,6 +1,9 @@
+module
+
 -- Source-only: absolute annealed payment for the true→literal effective covariance patch.
-import TrueFourCycleAdjacentTrueRowGuard
-import TrueFourCycleHigherOffActualForecastGuard
+public import TrueFourCycleAdjacentTrueRowGuard
+public import TrueFourCycleHigherOffActualForecastGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

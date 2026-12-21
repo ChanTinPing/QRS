@@ -1,5 +1,8 @@
-import SATEnergyFrameDensity
-import SATEnergyCountableUltrafilter
+module
+
+public import SATEnergyFrameDensity
+public import SATEnergyCountableUltrafilter
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology ENNReal

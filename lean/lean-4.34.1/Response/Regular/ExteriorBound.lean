@@ -1,4 +1,7 @@
-import Response.Regular.ChargeDual
+module
+
+public import Response.Regular.ChargeDual
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

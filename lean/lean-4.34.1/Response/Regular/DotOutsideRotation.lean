@@ -1,6 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 /-! Physical permutation invariance for moving a new pair past a previously
 sampled block of single sockets. Side conditions keep the program within the

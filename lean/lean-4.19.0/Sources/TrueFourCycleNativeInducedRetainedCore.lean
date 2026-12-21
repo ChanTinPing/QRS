@@ -1,5 +1,8 @@
-import TrueFourCycleNativeAttachmentPrefix
-import TrueFourCycleBirthColour
+module
+
+public import TrueFourCycleNativeAttachmentPrefix
+public import TrueFourCycleBirthColour
+@[expose] public section
 
 /-! Preplanting the two siblings of each retained ordinary birth
 does not silently add an uncharged edge. In a clean transcript,

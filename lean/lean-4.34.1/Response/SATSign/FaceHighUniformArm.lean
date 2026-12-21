@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighArmNear
-import Response.SATModel.UniformArm
+module
+
+public import Response.SATSign.FaceHighArmNear
+public import Response.SATModel.UniformArm
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

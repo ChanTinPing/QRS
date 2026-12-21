@@ -1,5 +1,8 @@
-import PowerTiltFinite
-import BorelTilt
+module
+
+public import PowerTiltFinite
+public import BorelTilt
+@[expose] public section
 
 /-!
 # A power law at a fixed negative threshold

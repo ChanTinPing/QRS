@@ -1,4 +1,7 @@
-import SATMidSignal
+module
+
+public import SATMidSignal
+@[expose] public section
 
 /-! The actual output response is the positive average of the two
 radial transfers at the same points as the squared input defect. -/

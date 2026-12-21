@@ -1,4 +1,7 @@
-import ZigzagPosMomBalance
+module
+
+public import ZigzagPosMomBalance
+@[expose] public section
 
 /-! A one-sided sparse estimate with the first and second placements
 both averaged. The event in the inner sum may depend on both. -/

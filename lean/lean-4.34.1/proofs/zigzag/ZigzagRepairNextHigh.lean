@@ -1,4 +1,7 @@
-import ZigzagRepairNextScore
+module
+
+public import ZigzagRepairNextScore
+@[expose] public section
 
 /-! Uniform expected costs of all high-intersection witnesses. -/
 open Finset Real

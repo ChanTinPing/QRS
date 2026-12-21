@@ -1,5 +1,8 @@
-import CriticalQueryClippedQueueRates
-import CriticalQueryActualColorReadout
+module
+
+public import CriticalQueryClippedQueueRates
+public import CriticalQueryActualColorReadout
+@[expose] public section
 
 /-!
 # Actual histogram matching: the reference warm-start rates are the true bins

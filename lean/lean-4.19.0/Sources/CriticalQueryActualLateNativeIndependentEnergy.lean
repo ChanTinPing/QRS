@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMarkerAsymptotic
+module
+
+public import CriticalQueryActualLateNativeMarkerAsymptotic
+@[expose] public section
 
 /-! The population energy appears only quadratically in the marker
 polynomial; unlike cap/codegree it does not incur the fixed high

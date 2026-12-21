@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualRootOrientation
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeSignedRoster
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualRootOrientation
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeSignedRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookJointSurvival.Timeline

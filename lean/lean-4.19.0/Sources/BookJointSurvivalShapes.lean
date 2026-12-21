@@ -1,4 +1,7 @@
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
+@[expose] public section
 
 /-! Plane forest shape entropy and short label-reference dictionaries. -/
 

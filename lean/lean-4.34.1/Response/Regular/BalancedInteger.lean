@@ -1,4 +1,7 @@
-import Response.Regular.RawCount
+module
+
+public import Response.Regular.RawCount
+@[expose] public section
 
 open Finset
 open scoped Classical

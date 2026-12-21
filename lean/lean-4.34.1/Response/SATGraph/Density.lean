@@ -1,6 +1,9 @@
-import Response.SATGraph.Tiling
-import Response.SATGraph.Transfer
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.SATGraph.Tiling
+public import Response.SATGraph.Transfer
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # Existence of the violation density and recovery from any planting diagonal

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsNativeNominal
-import CriticalQueryActualLateNativeHostGate
-import CriticalQueryTrueResidualActualMeanCenteredGram
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeNominal
+public import CriticalQueryActualLateNativeHostGate
+public import CriticalQueryTrueResidualActualMeanCenteredGram
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset CriticalQuery.Predictable

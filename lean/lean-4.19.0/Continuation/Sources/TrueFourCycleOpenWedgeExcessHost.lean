@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOverflowSix
-import TrueFourCycleOpenWedgeModerateSix
-import TrueFourCycleOpenWedgeOneFakeSpread
-import TrueFourCycleActualSixModerate
+public import TrueFourCycleOpenWedgeOverflowSix
+public import TrueFourCycleOpenWedgeModerateSix
+public import TrueFourCycleOpenWedgeOneFakeSpread
+public import TrueFourCycleActualSixModerate
+@[expose] public section
 
 
 /-! The actual six-sweep high-excess diagnostic on one named pivot,

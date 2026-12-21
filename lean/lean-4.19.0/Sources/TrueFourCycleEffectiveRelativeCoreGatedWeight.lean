@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreFaceWeight
-import TrueFourCycleEffectiveRelativeCoreGateZero
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFaceWeight
+public import TrueFourCycleEffectiveRelativeCoreGateZero
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingBaselineActual
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory Filter JSP960.BookPrivateCavity

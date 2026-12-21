@@ -1,7 +1,10 @@
-import TrueFourCycleLongInjectiveAcceptedRetainedTail
-import TrueFourCycleIndependentOffShortActualReleaseGradient
-import TrueFourCycleSameMOrdinaryThickGuard
-import BookJointSurvivalCanonicalFailure
+module
+
+public import TrueFourCycleLongInjectiveAcceptedRetainedTail
+public import TrueFourCycleIndependentOffShortActualReleaseGradient
+public import TrueFourCycleSameMOrdinaryThickGuard
+public import BookJointSurvivalCanonicalFailure
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.TerminalDegreeAdaptive

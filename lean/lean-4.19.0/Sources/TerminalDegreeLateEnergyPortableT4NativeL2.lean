@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticPositiveT4NativePatternL2
-import TerminalDegreeLateEnergyPortableT4NativeLower
-import TerminalDegreeLateEnergyPortableT4NativeUpper
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternL2
+public import TerminalDegreeLateEnergyPortableT4NativeLower
+public import TerminalDegreeLateEnergyPortableT4NativeUpper
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter Reservoir JSP960.BookJointSurvival.Timeline

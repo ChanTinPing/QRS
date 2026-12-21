@@ -1,5 +1,8 @@
-import BookSingleSurvivalEncodedBudget
-import BookSingleSurvivalFirstKeep
+module
+
+public import BookSingleSurvivalEncodedBudget
+public import BookSingleSurvivalFirstKeep
+@[expose] public section
 
 /-! # Calibrated fixed-code mass in the true positivity rectangle -/
 namespace JSP960.BookSingleSurvival.FixedCodeMass

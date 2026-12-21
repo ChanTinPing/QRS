@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLForwardHost
-import BookSingleSurvivalAllPairPool
-import RemovalTerminalLawEarlyTrackingSpread
+module
+
+public import BookPrivateCavityBFLForwardHost
+public import BookSingleSurvivalAllPairPool
+public import RemovalTerminalLawEarlyTrackingSpread
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess

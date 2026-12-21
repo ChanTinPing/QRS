@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyProduct
-import TrueFourCycleEffectiveSignedResourceForcingBound
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyProduct
+public import TrueFourCycleEffectiveSignedResourceForcingBound
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix Set JSP960.BookPrivateCavity JSP960.BookJointSurvival

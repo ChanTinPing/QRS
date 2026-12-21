@@ -1,4 +1,7 @@
-import Response.SATModel.ShortTail
+module
+
+public import Response.SATModel.ShortTail
+@[expose] public section
 
 /-!
 # Recover the two columns on the active face

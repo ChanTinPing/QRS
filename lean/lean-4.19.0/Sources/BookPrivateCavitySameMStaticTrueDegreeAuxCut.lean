@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxBudget
-import BookPrivateCavitySameMStaticPositiveT4Endpoint
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxBudget
+public import BookPrivateCavitySameMStaticPositiveT4Endpoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

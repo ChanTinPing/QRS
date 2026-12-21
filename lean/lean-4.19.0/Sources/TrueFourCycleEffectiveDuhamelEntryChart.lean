@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveDuhamelActualIteration
-import TrueFourCycleEffectivePhysicalWeightedLink
-import TrueFourCycleEffectiveDuhamelMatrixIntegral
-import TrueFourCycleEffectiveFlatMatrix
+module
+
+public import TrueFourCycleEffectiveDuhamelActualIteration
+public import TrueFourCycleEffectivePhysicalWeightedLink
+public import TrueFourCycleEffectiveDuhamelMatrixIntegral
+public import TrueFourCycleEffectiveFlatMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set intervalIntegral

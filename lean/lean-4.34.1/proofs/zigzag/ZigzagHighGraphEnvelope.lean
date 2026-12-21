@@ -1,6 +1,9 @@
-import ZigzagTaggedLawFormula
-import ZigzagHighMarkExponent
-import ZigzagActualTopCells
+module
+
+public import ZigzagTaggedLawFormula
+public import ZigzagHighMarkExponent
+public import ZigzagActualTopCells
+@[expose] public section
 
 /-! Algebra identifying the actual centered two-mark graph envelope
 with the local mark exponent and its residual edge correction. -/

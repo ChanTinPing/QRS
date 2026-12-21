@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSharedSpokeLogWeight
-import TrueFourCycleEffectiveSignedResourceProxyTetraLocalScalar
-import TrueFourCycleEffectiveRelativePortProductCentre
+module
+
+public import TrueFourCycleEffectiveSharedSpokeLogWeight
+public import TrueFourCycleEffectiveSignedResourceProxyTetraLocalScalar
+public import TrueFourCycleEffectiveRelativePortProductCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

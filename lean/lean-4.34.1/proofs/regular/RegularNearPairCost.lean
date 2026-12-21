@@ -1,5 +1,8 @@
-import RegularNearWindow
-import RegularPairLimit
+module
+
+public import RegularNearWindow
+public import RegularPairLimit
+@[expose] public section
 
 open Finset Real Filter Topology Equiv
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffActualRosterEndpoint
-import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+module
+
+public import TrueFourCycleIndependentOffActualRosterEndpoint
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostDeepRoot
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity

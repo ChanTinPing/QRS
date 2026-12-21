@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDissipation
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import TrueFourCycleEffectiveDissipation
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Exact time-dependent ordered opening of the effective link
 propagator. The two orientations have genuinely different products;

@@ -1,4 +1,7 @@
-import Response.Regular.LowTail
+module
+
+public import Response.Regular.LowTail
+@[expose] public section
 
 open Real Finset Filter Topology MeasureTheory Response.Regular.Pivot
 open Response.Regular.Mesh

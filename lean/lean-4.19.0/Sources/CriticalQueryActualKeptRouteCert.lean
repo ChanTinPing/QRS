@@ -1,4 +1,7 @@
-import CriticalQueryActualKeptStencilSources
+module
+
+public import CriticalQueryActualKeptStencilSources
+@[expose] public section
 
 /-! The literal probes for different retained vertices never read the same
 positive birth. Long-route anchors are an initial condition, not a read. -/

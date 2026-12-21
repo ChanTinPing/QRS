@@ -1,4 +1,7 @@
-import SATEnergyActualRoundMass
+module
+
+public import SATEnergyActualRoundMass
+@[expose] public section
 
 /-!
 # Fit the real clock records into the North relay state without assuming dynamics

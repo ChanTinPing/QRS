@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleOrderedBits
-import CriticalQueryFiniteKL
+module
+
+public import CriticalQueryFixedSampleOrderedBits
+public import CriticalQueryFiniteKL
+@[expose] public section
 
 /-!
 # Relative entropy of the actual fixed-size ordered-bit law

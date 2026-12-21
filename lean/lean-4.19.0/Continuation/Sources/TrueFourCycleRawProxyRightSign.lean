@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: right derivative of the actual L1 sign test.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! At a zero difference the right derivative of absolute value is the
 absolute value of the right derivative. Thus the sign at zero is

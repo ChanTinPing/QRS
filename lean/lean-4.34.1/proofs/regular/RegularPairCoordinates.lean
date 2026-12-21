@@ -1,4 +1,7 @@
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+@[expose] public section
 
 /-! Represent a fixed-point-free involution by its pairs and one endpoint
 bit, choosing the lower of the two finite ranks as representative. -/

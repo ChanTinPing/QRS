@@ -1,5 +1,8 @@
-import SATReverseReplyMask
-import SATReversePosteriorTensorKL
+module
+
+public import SATReverseReplyMask
+public import SATReversePosteriorTensorKL
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal ProbabilityTheory

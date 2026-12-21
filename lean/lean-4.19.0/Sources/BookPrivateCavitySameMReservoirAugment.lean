@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirParityError
+module
+
+public import BookPrivateCavitySameMReservoirParityError
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

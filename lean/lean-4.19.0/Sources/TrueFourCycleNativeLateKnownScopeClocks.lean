@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateClockPrefixAncestors
-import TrueFourCycleNativeScopedAnnotated
-import TrueFourCycleNativeAppendedMarkerBlocks
+module
+
+public import TrueFourCycleNativeLateClockPrefixAncestors
+public import TrueFourCycleNativeScopedAnnotated
+public import TrueFourCycleNativeAppendedMarkerBlocks
+@[expose] public section
 
 /-! A same-type equality for the actual logical getters. It is
 proved on their stopped phase reads using the exact scope key;

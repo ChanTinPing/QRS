@@ -1,6 +1,9 @@
-import Response.SAT.Kernel
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Spectrum
+module
+
+public import Response.SAT.Kernel
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+@[expose] public section
 open Real Matrix
 open scoped RealInnerProductSpace
 noncomputable section

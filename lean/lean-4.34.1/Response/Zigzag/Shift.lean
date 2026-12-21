@@ -1,5 +1,8 @@
-import Response.Zigzag.End
-import Response.Zigzag.Tracking
+module
+
+public import Response.Zigzag.End
+public import Response.Zigzag.Tracking
+@[expose] public section
 open Filter Real
 open scoped Topology
 noncomputable section

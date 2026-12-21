@@ -1,4 +1,7 @@
-import Response.SAT.GFold
+module
+
+public import Response.SAT.GFold
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

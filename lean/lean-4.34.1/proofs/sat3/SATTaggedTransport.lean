@@ -1,4 +1,7 @@
-import SATTaggedAux
+module
+
+public import SATTaggedAux
+@[expose] public section
 
 namespace Response.SATSign.Tagged.Packing
 open Real Set Response.SAT Finset

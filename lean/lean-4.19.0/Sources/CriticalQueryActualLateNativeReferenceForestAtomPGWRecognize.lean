@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWCyclicRanks
-import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCyclicRanks
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable SimpleGraph
 open scoped Classical

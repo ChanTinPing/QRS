@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixDifferenceFactor
-import TrueFourCycleEffectiveSignedWordRebase
+module
+
+public import TrueFourCycleEffectiveSignedPrefixDifferenceFactor
+public import TrueFourCycleEffectiveSignedWordRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

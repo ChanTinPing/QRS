@@ -1,4 +1,7 @@
-import SATEnergyActiveCoverage
+module
+
+public import SATEnergyActiveCoverage
+@[expose] public section
 
 /-! The arbitrary owner walk used in a formula's neighbourhood is witnessed
 by a no-longer port walk with no immediate reversal. Bound the latter directly

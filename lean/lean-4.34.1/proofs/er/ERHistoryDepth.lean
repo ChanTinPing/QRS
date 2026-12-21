@@ -1,4 +1,7 @@
-import ERHistoryGrow
+module
+
+public import ERHistoryGrow
+@[expose] public section
 
 /-! Exact finite-depth bare histories. At depth zero the only history
 is unit. Every positive depth stores the excess degree and an ordered

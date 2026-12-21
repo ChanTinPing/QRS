@@ -1,4 +1,7 @@
-import ZigzagTransUse
+module
+
+public import ZigzagTransUse
+@[expose] public section
 
 /-! The independent-mark lower bound. The hypothesis on completions
 concerns only the unweighted assignment law under isolated fixed pairs. -/

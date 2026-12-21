@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNativeSignedCoefficient
-import BookPrivateCavitySameMStaticTrueDegreeGateActualOffPath
+module
+
+public import TrueFourCycleIndependentOffFreshNativeSignedCoefficient
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualOffPath
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory

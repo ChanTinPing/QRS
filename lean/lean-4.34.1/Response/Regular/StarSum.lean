@@ -1,4 +1,7 @@
-import Response.Regular.Sparse
+module
+
+public import Response.Regular.Sparse
+@[expose] public section
 
 open Real
 noncomputable section

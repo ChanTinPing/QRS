@@ -1,4 +1,7 @@
-import Response.ER.Edges
+module
+
+public import Response.ER.Edges
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

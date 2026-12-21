@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestUniformDependentFirst
-import CriticalQueryTrueResidualForestUniformFirstVariance
+module
+
+public import CriticalQueryTrueResidualForestUniformDependentFirst
+public import CriticalQueryTrueResidualForestUniformFirstVariance
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

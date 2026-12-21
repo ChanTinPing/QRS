@@ -1,4 +1,7 @@
-import TerminalDegreePrivateForkMass
+module
+
+public import TerminalDegreePrivateForkMass
+@[expose] public section
 
 /-! Numeric envelope for the physical first-extra arm counts. The short
 roster pays one extra edge after dividing by the initial neighbor

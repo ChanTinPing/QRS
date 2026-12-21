@@ -1,6 +1,9 @@
-import Response.SATSign.IntInterpolation
-import Response.SATSign.OrbitData
-import Mathlib.Data.Rat.Floor
+module
+
+public import Response.SATSign.IntInterpolation
+public import Response.SATSign.OrbitData
+public import Mathlib.Data.Rat.Floor
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Response.ER

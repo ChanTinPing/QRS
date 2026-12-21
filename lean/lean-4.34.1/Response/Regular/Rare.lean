@@ -1,5 +1,8 @@
-import Response.Regular.Hellinger
-import Response.Regular.Reversal
+module
+
+public import Response.Regular.Hellinger
+public import Response.Regular.Reversal
+@[expose] public section
 
 open Real
 noncomputable section

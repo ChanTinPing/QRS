@@ -1,5 +1,8 @@
-import SATEnergyTwoCharges
-import SATEnergyMaskedReference
+module
+
+public import SATEnergyTwoCharges
+public import SATEnergyMaskedReference
+@[expose] public section
 
 /-! Compare a true fixed reply with a possibly imperfect one-sided
 reader, on arbitrary compatibility tables. The continuity constant

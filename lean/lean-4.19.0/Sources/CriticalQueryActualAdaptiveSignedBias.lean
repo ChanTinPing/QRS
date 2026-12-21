@@ -1,6 +1,9 @@
-import CriticalQueryActualLateReferenceDrift
-import CriticalQueryLiftedDriftError
-import CriticalQueryActualExactQuota
+module
+
+public import CriticalQueryActualLateReferenceDrift
+public import CriticalQueryLiftedDriftError
+public import CriticalQueryActualExactQuota
+@[expose] public section
 
 /-! Conditional score drift at the actual lift: current label offspring
 follow the physical fresh-neighbor slice; their prescribed count is

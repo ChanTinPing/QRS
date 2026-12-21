@@ -1,6 +1,9 @@
-import CriticalQueryOrderedTruePop
-import CriticalQueryPhysicalOrderedAtom
-import CriticalQueryTrueVisibleDecode
+module
+
+public import CriticalQueryOrderedTruePop
+public import CriticalQueryPhysicalOrderedAtom
+public import CriticalQueryTrueVisibleDecode
+@[expose] public section
 
 /-! Pure integer decoder for the independently ordered scheduler.
 Every live tag recovers the physical active width and discovered count;

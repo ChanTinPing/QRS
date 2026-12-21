@@ -1,6 +1,9 @@
-import Response.SAT.Gate
-import Response.SAT.Branch
-import Response.SAT.Site
+module
+
+public import Response.SAT.Gate
+public import Response.SAT.Branch
+public import Response.SAT.Site
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

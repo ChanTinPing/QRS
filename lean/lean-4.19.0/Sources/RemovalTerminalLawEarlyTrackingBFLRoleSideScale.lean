@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleSidePinnedChart
-import RemovalTerminalLawEarlyTrackingBFLRoleLadderScale
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleSidePinnedChart
+public import RemovalTerminalLawEarlyTrackingBFLRoleLadderScale
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

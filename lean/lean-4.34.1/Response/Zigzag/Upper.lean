@@ -1,6 +1,9 @@
-import Response.Zigzag.Cheb
-import Response.Zigzag.Cost
-import Response.Zigzag.Phase
+module
+
+public import Response.Zigzag.Cheb
+public import Response.Zigzag.Cost
+public import Response.Zigzag.Phase
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

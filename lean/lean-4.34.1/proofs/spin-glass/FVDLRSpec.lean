@@ -1,4 +1,7 @@
-import FVDLRField
+module
+
+public import FVDLRField
+@[expose] public section
 
 /-!
 # Finite-region specification

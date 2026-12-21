@@ -1,4 +1,7 @@
-import ERGridCal
+module
+
+public import ERGridCal
+@[expose] public section
 
 /-! Each positive cell is represented by a point within mesh distance
 of its support. Weak approximation follows by uniform continuity. -/

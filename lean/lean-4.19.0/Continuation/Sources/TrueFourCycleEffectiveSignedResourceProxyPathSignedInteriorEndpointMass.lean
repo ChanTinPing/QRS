@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhaseRestoreAll
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedLongPairReindex
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhaseRestoreAll
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedLongPairReindex
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

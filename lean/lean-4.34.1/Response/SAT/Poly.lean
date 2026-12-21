@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Analysis.Polynomial.Fourier
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Analysis.Polynomial.Fourier
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 open MeasureTheory Polynomial Real Filter Finset
 open scoped Topology

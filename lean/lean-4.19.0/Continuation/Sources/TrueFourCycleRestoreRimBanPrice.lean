@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreNativeZeroExtra
-import TrueFourCycleSeedDisabledCalibration
+module
+
+public import TrueFourCycleRestoreNativeZeroExtra
+public import TrueFourCycleSeedDisabledCalibration
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

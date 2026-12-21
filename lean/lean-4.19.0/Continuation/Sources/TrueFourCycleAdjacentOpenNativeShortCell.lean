@@ -1,7 +1,10 @@
+module
+
 -- Source only. Named actual angular endpoint, retaining the absent third port separately.
-import TrueFourCycleAdjacentOpenNativeShortReindex
-import TrueFourCycleAdjacentOpenCanonicalRealShortBills
-import TrueFourCycleAdjacentOpenRetainedKernelRow
+public import TrueFourCycleAdjacentOpenNativeShortReindex
+public import TrueFourCycleAdjacentOpenCanonicalRealShortBills
+public import TrueFourCycleAdjacentOpenRetainedKernelRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory Set Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

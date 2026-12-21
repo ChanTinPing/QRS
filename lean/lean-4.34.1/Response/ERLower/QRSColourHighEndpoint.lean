@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourHighRates
+module
+
+public import Response.ERLower.QRSColourHighRates
+@[expose] public section
 
 /-! The actual high-information finite channel test closes at both
 fixed-degree and Poisson stars. A physical fixed-law hypothesis is

@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryWindowActual
+module
+
+public import TrueFourCycleSameMOrdinaryWindowActual
+@[expose] public section
 
 /-! Source-only quarter-cut bills. Keep the actual integer density grid,
 the exact (n^{11/8},n^{5/4},n^{9/8}) powers, and any subpolynomial

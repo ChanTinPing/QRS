@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualNamedPortfolio
-import TrueFourCycleNativePrivateInvokedPrefixes
+module
+
+public import TrueFourCycleNativeLateActualNamedPortfolio
+public import TrueFourCycleNativePrivateInvokedPrefixes
+@[expose] public section
 
 /-! Fresh named rows spend their side banks at untouched
 physical attachments. Since the old compiled tape observes

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticMultiRootOrientationBridge
+module
+
+public import BookPrivateCavitySameMStaticMultiRootOrientationBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

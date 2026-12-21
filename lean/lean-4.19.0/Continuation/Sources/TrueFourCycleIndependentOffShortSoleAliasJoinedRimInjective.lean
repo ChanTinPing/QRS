@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualRimReadout
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualRimReadout
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 

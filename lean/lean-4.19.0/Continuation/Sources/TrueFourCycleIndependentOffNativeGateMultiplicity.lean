@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeEqualRepeat
-import TrueFourCycleIndependentOffFreshNativeTipCount
-import BookJointSurvivalPairedCut
+module
+
+public import TrueFourCycleIndependentOffNativeEqualRepeat
+public import TrueFourCycleIndependentOffFreshNativeTipCount
+public import BookJointSurvivalPairedCut
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.RemovalTerminalLaw JSP960.BookJointSurvival JSP960.RemovalProcess JSP960.TerminalInvariants

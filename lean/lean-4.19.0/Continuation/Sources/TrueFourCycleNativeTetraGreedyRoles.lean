@@ -1,6 +1,9 @@
-import TrueFourCycleNativeTetraGreedyTape
-import TrueFourCycleNativeExteriorNamedSupport
-import TrueFourCycleNativeLateLongCoreHost
+module
+
+public import TrueFourCycleNativeTetraGreedyTape
+public import TrueFourCycleNativeExteriorNamedSupport
+public import TrueFourCycleNativeLateLongCoreHost
+@[expose] public section
 
 /-! Construct the six port-role certificate from the genuine induced
 K4 around the disabled seed T. The three named faces are exactly the

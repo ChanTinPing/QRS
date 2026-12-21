@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceClosedFibre
-import CriticalQueryActualLateNativePhysicalGraphAtStop
+module
+
+public import CriticalQueryActualLateNativeReferenceClosedFibre
+public import CriticalQueryActualLateNativePhysicalGraphAtStop
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

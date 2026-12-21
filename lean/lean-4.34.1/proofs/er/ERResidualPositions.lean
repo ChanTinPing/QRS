@@ -1,4 +1,7 @@
-import ERResidualPhysicalBranch
+module
+
+public import ERResidualPhysicalBranch
+@[expose] public section
 
 /-! It suffices to exhibit the physical comparison for one supported type at a time. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import SATEnergyHoleCost
-import SATEnergyAdaptiveReveal
+module
+
+public import SATEnergyHoleCost
+public import SATEnergyAdaptiveReveal
+@[expose] public section
 
 /-!
 # One physical typed read compared to its full-colour kernel

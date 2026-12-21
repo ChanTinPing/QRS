@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedKernelBound
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalGramNorm
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedKernelBound
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalGramNorm
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Finset Set NormedSpace JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

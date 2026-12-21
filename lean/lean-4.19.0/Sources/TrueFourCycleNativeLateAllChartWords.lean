@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldIntrinsicTags
-import TrueFourCycleNativeLateDecodedInteriorKey
+module
+
+public import TrueFourCycleNativeLateOldIntrinsicTags
+public import TrueFourCycleNativeLateDecodedInteriorKey
+@[expose] public section
 
 /-! The entire old roster of a stopped shape, rather than only the
 exterior pivot's own word, comes from actual physical marker

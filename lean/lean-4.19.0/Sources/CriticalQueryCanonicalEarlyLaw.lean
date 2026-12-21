@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalReady
+module
+
+public import CriticalQueryCanonicalReady
+@[expose] public section
 
 /-!
 # The positive early canonical path law needs no assumed readiness

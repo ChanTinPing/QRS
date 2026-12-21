@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWParent
-import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWParent
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWRingCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable
 open scoped Classical

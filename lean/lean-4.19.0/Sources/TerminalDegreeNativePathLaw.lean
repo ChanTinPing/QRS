@@ -1,4 +1,7 @@
-import TerminalDegreeNativeDriver
+module
+
+public import TerminalDegreeNativeDriver
+@[expose] public section
 
 /-! The finite shared board and the repeated private conditional kernel
 give exactly the same law on the actually observable packed path.

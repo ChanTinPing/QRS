@@ -1,5 +1,8 @@
-import RegularPlantedSingle
-import Response.Regular.ResidualProfileLight
+module
+
+public import RegularPlantedSingle
+public import Response.Regular.ResidualProfileLight
+@[expose] public section
 
 /-! A shrinking histogram window for viable words inherits the residual
 load bound of the planted star law. -/

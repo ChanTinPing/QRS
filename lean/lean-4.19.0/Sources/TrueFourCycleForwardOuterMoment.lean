@@ -1,5 +1,8 @@
-import TrueFourCycleForwardTrueLowSquare
-import TrueFourCycleActualEverDiscrepancy
+module
+
+public import TrueFourCycleForwardTrueLowSquare
+public import TrueFourCycleActualEverDiscrepancy
+@[expose] public section
 
 /-! Convert the calculated genuine low-excess pair mass into a
 second-moment bound with one explicit high-event remainder. No

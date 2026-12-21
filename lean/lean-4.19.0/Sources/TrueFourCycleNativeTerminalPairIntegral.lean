@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalLowPairMass
-import TrueFourCycleOriginalForwardIntegral
+module
+
+public import TrueFourCycleNativeTerminalLowPairMass
+public import TrueFourCycleOriginalForwardIntegral
+@[expose] public section
 
 /-! Physical terminal discrepancies lift to actual old-host edges.
 On the full raw pair law, only good ordered terminal pairs pay their

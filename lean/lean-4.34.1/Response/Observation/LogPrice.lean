@@ -1,4 +1,7 @@
-import Response.Observation.Major
+module
+
+public import Response.Observation.Major
+@[expose] public section
 
 /-!
 # A log-price expansion from a calibrated rejection query

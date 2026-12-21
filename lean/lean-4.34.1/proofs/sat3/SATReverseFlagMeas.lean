@@ -1,5 +1,8 @@
-import SATReverseEdgeTrial
-import SATEnergyWholeFlags
+module
+
+public import SATReverseEdgeTrial
+public import SATEnergyWholeFlags
+@[expose] public section
 
 /-! XXVI (8): physical socket experiment. -/
 noncomputable section

@@ -1,6 +1,9 @@
-import SATTaggedActual
-import SATTaggedPrice
-import SATTaggedStationary
+module
+
+public import SATTaggedActual
+public import SATTaggedPrice
+public import SATTaggedStationary
+@[expose] public section
 
 /-! Physically selected channel: the lower price is valid including
 zero omitted intensity. The row multiplier is the exact warning fraction. -/

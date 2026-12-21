@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestCyclicLoopBudget
-import Mathlib.Algebra.Group.Fin.Basic
+module
+
+public import CriticalQueryTrueResidualForestCyclicLoopBudget
+public import Mathlib.Algebra.Group.Fin.Basic
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

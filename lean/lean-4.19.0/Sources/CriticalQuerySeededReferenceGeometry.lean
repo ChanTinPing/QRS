@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferencePath
-import CriticalQueryReferenceFIFOClosure
+module
+
+public import CriticalQuerySeededReferencePath
+public import CriticalQueryReferenceFIFOClosure
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

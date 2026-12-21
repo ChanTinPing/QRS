@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalCutoff
+module
+
+public import BookJointSurvivalPhysicalCutoff
+@[expose] public section
 
 /-! A label already known in a genuine chronological prefix has its
 unique global birth record *in that prefix*. In particular a reverse

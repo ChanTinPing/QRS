@@ -1,5 +1,8 @@
-import TerminalDegreeSharedRecordAtom
-import BookSingleSurvivalCatalog
+module
+
+public import TerminalDegreeSharedRecordAtom
+public import BookSingleSurvivalCatalog
+@[expose] public section
 
 /-! A real aborted or completed record has a finite alphabet.
 The length is at most the number of physical clock keys because the

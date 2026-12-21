@@ -1,5 +1,8 @@
-import CriticalQueryActualRates
-import CriticalQueryActualRareMarks
+module
+
+public import CriticalQueryActualRates
+public import CriticalQueryActualRareMarks
+@[expose] public section
 
 /-!
 # Split the actual rare-surplus error into near pairs and genuine triples

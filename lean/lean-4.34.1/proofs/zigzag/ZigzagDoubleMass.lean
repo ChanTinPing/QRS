@@ -1,4 +1,7 @@
-import ZigzagCrossMass
+module
+
+public import ZigzagCrossMass
+@[expose] public section
 
 /-! Pair mass on the entire graph with a separate private-tag field on
 each residue. Only the upper comparison to the envelope is needed. -/

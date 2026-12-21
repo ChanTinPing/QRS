@@ -1,4 +1,7 @@
-import ERMixLowGamma
+module
+
+public import ERMixLowGamma
+@[expose] public section
 
 /-! The aggregate linear term pays only the complement, including
 the wildcard. For the quadratic term, an entrywise change of

@@ -1,4 +1,7 @@
-import Response.SAT.Batch
+module
+
+public import Response.SAT.Batch
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.SAT.Reflection

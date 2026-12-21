@@ -1,5 +1,8 @@
-import CriticalQueryExposureOverlap
-import Mathlib.Algebra.GeomSum
+module
+
+public import CriticalQueryExposureOverlap
+public import Mathlib.Algebra.GeomSum
+@[expose] public section
 
 /-!
 # The key deterministic saving in the three-mark FIFO ledger

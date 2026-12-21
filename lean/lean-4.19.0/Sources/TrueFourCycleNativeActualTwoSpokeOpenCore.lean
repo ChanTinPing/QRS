@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualOrdinarySpokeArm
-import TrueFourCycleTwoBornColours
+module
+
+public import TrueFourCycleNativeActualOrdinarySpokeArm
+public import TrueFourCycleTwoBornColours
+@[expose] public section
 
 /-! An actual outside/outside first contact exposes the two
 different ordinary seed arms. Distinct seed colours imply

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualLocalBudget
-import CriticalQueryTrueResidualForestSliceRootBudget
+module
+
+public import CriticalQueryTrueResidualForestActualLocalBudget
+public import CriticalQueryTrueResidualForestSliceRootBudget
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

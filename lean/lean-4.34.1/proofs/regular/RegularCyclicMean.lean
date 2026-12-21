@@ -1,7 +1,10 @@
-import RegularCyclicLength
-import RegularPairCoordinates
-import RegularPlantedAtom
-import Response.Regular.ResidualProfileLight
+module
+
+public import RegularCyclicLength
+public import RegularPairCoordinates
+public import RegularPlantedAtom
+public import Response.Regular.ResidualProfileLight
+@[expose] public section
 
 /-! The residual cycle count has bounded uniform mean over every eligible
 star type and over mixtures with nonnegative histogram tilt. -/

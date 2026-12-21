@@ -1,5 +1,8 @@
-import Response.Regular.RegularTransfer
-import Response.Regular.ReferenceProfile
+module
+
+public import Response.Regular.RegularTransfer
+public import Response.Regular.ReferenceProfile
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

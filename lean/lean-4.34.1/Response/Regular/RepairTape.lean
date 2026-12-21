@@ -1,7 +1,10 @@
-import Response.Regular.RepairCount
-import Response.Regular.RepairPenaltyBound
-import Response.Regular.ResidualBlockLoss
-import Response.Regular.ResidualCycles
+module
+
+public import Response.Regular.RepairCount
+public import Response.Regular.RepairPenaltyBound
+public import Response.Regular.ResidualBlockLoss
+public import Response.Regular.ResidualCycles
+@[expose] public section
 
 open Finset Equiv Real Filter Topology Response.ER.Profile Response.Regular.SelfClass Response.Regular.Repair
 open scoped Classical

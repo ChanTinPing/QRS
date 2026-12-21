@@ -1,28 +1,31 @@
-import SATDotNorthCertificateCap00
-import SATDotNorthCertificateCap08
-import SATDotNorthCertificateCap16
-import SATDotNorthCertificateCap24
-import SATDotNorthCertificateCap32
-import SATDotNorthCertificateCap40
-import SATDotNorthCertificateCap48
-import SATDotNorthCertificateCap56
-import SATDotNorthCertificateSkew9800
-import SATDotNorthCertificateSkew9808
-import SATDotNorthCertificateSkew9816
-import SATDotNorthCertificateSkew9824
-import SATDotNorthCertificateSkew9832
-import SATDotNorthCertificateSkew9840
-import SATDotNorthCertificateSkew9848
-import SATDotNorthCertificateSkew9856
-import SATDotNorthCertificateSkew2800
-import SATDotNorthCertificateSkew2808
-import SATDotNorthCertificateSkew2816
-import SATDotNorthCertificateSkew2824
-import SATDotNorthCertificateSkew2832
-import SATDotNorthCertificateSkew2840
-import SATDotNorthCertificateSkew2848
-import SATDotNorthCertificateSkew2856
-import Mathlib.Tactic.FinCases
+module
+
+public import SATDotNorthCertificateCap00
+public import SATDotNorthCertificateCap08
+public import SATDotNorthCertificateCap16
+public import SATDotNorthCertificateCap24
+public import SATDotNorthCertificateCap32
+public import SATDotNorthCertificateCap40
+public import SATDotNorthCertificateCap48
+public import SATDotNorthCertificateCap56
+public import SATDotNorthCertificateSkew9800
+public import SATDotNorthCertificateSkew9808
+public import SATDotNorthCertificateSkew9816
+public import SATDotNorthCertificateSkew9824
+public import SATDotNorthCertificateSkew9832
+public import SATDotNorthCertificateSkew9840
+public import SATDotNorthCertificateSkew9848
+public import SATDotNorthCertificateSkew9856
+public import SATDotNorthCertificateSkew2800
+public import SATDotNorthCertificateSkew2808
+public import SATDotNorthCertificateSkew2816
+public import SATDotNorthCertificateSkew2824
+public import SATDotNorthCertificateSkew2832
+public import SATDotNorthCertificateSkew2840
+public import SATDotNorthCertificateSkew2848
+public import SATDotNorthCertificateSkew2856
+public import Mathlib.Tactic.FinCases
+@[expose] public section
 
 /-! Actual skew factors and total geometric price. These three
 checks are independent of the 427 interior moment digits. -/

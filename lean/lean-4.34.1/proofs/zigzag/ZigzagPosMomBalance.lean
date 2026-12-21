@@ -1,4 +1,7 @@
-import ZigzagPosMomWindow
+module
+
+public import ZigzagPosMomWindow
+@[expose] public section
 
 /-! Divide the relative moment into two oriented sums by AM–GM.
 The leading interaction has two negative local scores. One score

@@ -1,5 +1,8 @@
-import TrueFourCycleSeedDisabledCalibration
-import TrueFourCycleNativeTerminalCanonicalNoise
+module
+
+public import TrueFourCycleSeedDisabledCalibration
+public import TrueFourCycleNativeTerminalCanonicalNoise
+@[expose] public section
 
 /-! The genuine left-hand diagnostics of the disabled-triangle comparison
 on the complete-graph model, at the common actual checkpoint. There is

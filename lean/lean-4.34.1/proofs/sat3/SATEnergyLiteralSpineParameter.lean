@@ -1,4 +1,7 @@
-import SATEnergyLiteralSignedSpineStep
+module
+
+public import SATEnergyLiteralSignedSpineStep
+@[expose] public section
 
 /-! Uniform measurability of the literal signed marking operation with
 an arbitrary surviving reader parameter. Needed to compose exact marks,

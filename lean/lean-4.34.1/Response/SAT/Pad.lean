@@ -1,7 +1,10 @@
-import Response.SAT.Bend
-import Mathlib.Tactic.LinearCombination
-import Response.SAT.LiftLimit
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Response.SAT.Bend
+public import Mathlib.Tactic.LinearCombination
+public import Response.SAT.LiftLimit
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 open MeasureTheory Real Set Filter
 open scoped Topology
 noncomputable section

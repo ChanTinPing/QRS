@@ -1,5 +1,8 @@
-import Response.Regular.ReversalEstimate
-import Response.ER.Paired
+module
+
+public import Response.Regular.ReversalEstimate
+public import Response.ER.Paired
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Profile
 open scoped Classical

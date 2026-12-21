@@ -1,6 +1,9 @@
-import Response.Regular.ResidualStable
-import Response.Regular.ResidualProfileLight
-import Response.Regular.ResidualTransfer
+module
+
+public import Response.Regular.ResidualStable
+public import Response.Regular.ResidualProfileLight
+public import Response.Regular.ResidualTransfer
+@[expose] public section
 
 open Finset Equiv Real Filter Topology Response.ER.Profile
 open scoped Classical

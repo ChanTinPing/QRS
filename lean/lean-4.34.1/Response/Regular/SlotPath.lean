@@ -1,4 +1,7 @@
-import Response.Regular.SlotFactor
+module
+
+public import Response.Regular.SlotFactor
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

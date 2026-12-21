@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLMarkedParents
-import RemovalTerminalLawEarlyTrackingBFLOuterGap
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMarkedParents
+public import RemovalTerminalLawEarlyTrackingBFLOuterGap
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants

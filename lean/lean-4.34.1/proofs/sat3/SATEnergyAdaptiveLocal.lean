@@ -1,5 +1,8 @@
-import SATEnergyOwnerCollision
-import SATEnergyAdaptivePool
+module
+
+public import SATEnergyOwnerCollision
+public import SATEnergyAdaptivePool
+@[expose] public section
 
 /-!
 # Query the original pool after the realized adaptive transcript

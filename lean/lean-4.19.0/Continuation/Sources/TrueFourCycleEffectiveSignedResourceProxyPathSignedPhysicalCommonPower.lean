@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualCommonPolylog
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualCommonPolylog
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory

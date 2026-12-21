@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreRowRemainder
+module
+
+public import TrueFourCycleEffectiveRelativeCoreRowRemainder
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

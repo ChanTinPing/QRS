@@ -1,6 +1,9 @@
-import Response.SATModel.Proper
-import Response.SATModel.Trial
-import Response.SATGraph.Transfer
+module
+
+public import Response.SATModel.Proper
+public import Response.SATModel.Trial
+public import Response.SATGraph.Transfer
+@[expose] public section
 
 /-!
 A strictly positive trial rules out even assignments with a sufficiently

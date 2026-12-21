@@ -1,4 +1,7 @@
-import Response.SATModel.Mask
+module
+
+public import Response.SATModel.Mask
+@[expose] public section
 
 /-!
 A real clause costs one extra violation exactly when every one of its

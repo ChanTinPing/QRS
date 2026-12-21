@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreFixedGenerator
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFixedGenerator
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

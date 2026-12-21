@@ -1,4 +1,7 @@
-import BookPrivateCavityIntegerWheel
+module
+
+public import BookPrivateCavityIntegerWheel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.BookSingleSurvival.IntegerCut

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingActualVariance
-import CriticalQueryTrueResidualForestActualHoleMoment
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingActualVariance
+public import CriticalQueryTrueResidualForestActualHoleMoment
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.CodegreeMomentAssembly
 open scoped BigOperators Classical

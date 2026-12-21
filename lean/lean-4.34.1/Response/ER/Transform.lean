@@ -1,7 +1,10 @@
-import Response.ER.Compact
-import Response.ER.Kernel
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Response.ER.Compact
+public import Response.ER.Kernel
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 open MeasureTheory ProbabilityTheory Real
 open scoped NNReal ENNReal
 noncomputable section

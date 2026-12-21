@@ -1,5 +1,8 @@
-import TerminalDegreeActualSharedPathLaw
-import TerminalDegreeFiniteRecordAlphabet
+module
+
+public import TerminalDegreeActualSharedPathLaw
+public import TerminalDegreeFiniteRecordAlphabet
+@[expose] public section
 
 /-! Common finite alphabet for the literal shared tape and independent
 private tape. Both records have bounded length because they never

@@ -1,7 +1,10 @@
-import TrueFourCycleActualSuffixVariance
-import TrueFourCycleSharedDeleteCascade
-import RemovalTerminalLawEarlyTracking
-import BookJointSurvivalGeometry
+module
+
+public import TrueFourCycleActualSuffixVariance
+public import TrueFourCycleSharedDeleteCascade
+public import RemovalTerminalLawEarlyTracking
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 /-! Compile a one-clock replacement into a single chronological
 schedule on the actual candidate indices. Every nonpivot candidate

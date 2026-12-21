@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordContamAliasBound
+module
+
+public import CriticalQueryTrueResidualForestChordContamAliasBound
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

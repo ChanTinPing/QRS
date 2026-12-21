@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedPhysical
-import BookPrivateCavitySameMStaticObservedMoment
+module
+
+public import BookPrivateCavitySameMStaticObservedPhysical
+public import BookPrivateCavitySameMStaticObservedMoment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

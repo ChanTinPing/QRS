@@ -1,5 +1,8 @@
-import ERReportPrice
-import Response.ERLower.SingleCertified
+module
+
+public import ERReportPrice
+public import Response.ERLower.SingleCertified
+@[expose] public section
 
 /-! Bind both actual add/repair packets to the same calibrated report law
 in the existing physical SingleStage window. -/

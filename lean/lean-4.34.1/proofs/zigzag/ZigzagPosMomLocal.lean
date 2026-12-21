@@ -1,4 +1,7 @@
-import ZigzagPosMomLaplace
+module
+
+public import ZigzagPosMomLaplace
+@[expose] public section
 
 /-! The local score on the common part of two residues. Changing
 a bounded set of slots can only affect classes and edges they meet. -/

@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: unweighted raw forcing on the actual time triangle.
-import TrueFourCycleNativeRawSourcePhysicalEnvelope
+public import TrueFourCycleNativeRawSourcePhysicalEnvelope
+@[expose] public section
 
 /-! For the physical-time (18) comparison use no log-time weighting.
 The mixed error can be charged directly on the restricted square law;

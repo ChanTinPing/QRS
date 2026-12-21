@@ -1,6 +1,9 @@
-import Response.Zigzag.Test
-import Response.Zigzag.Independent
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Response.Zigzag.Test
+public import Response.Zigzag.Independent
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

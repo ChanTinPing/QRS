@@ -1,6 +1,9 @@
-import Response.Regular.ScaleData
-import Response.Regular.HardEndpointLog
-import Response.Regular.HardInputRows
+module
+
+public import Response.Regular.ScaleData
+public import Response.Regular.HardEndpointLog
+public import Response.Regular.HardInputRows
+@[expose] public section
 
 open Real
 noncomputable section

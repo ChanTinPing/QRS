@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFiberCollapse
+module
+
+public import TrueFourCycleNativeLateFiberCollapse
+@[expose] public section
 
 /-! On an induced core the clean *integrated* marked score matches
 the whole grouped logical fiber, not a product with the probability

@@ -1,4 +1,7 @@
-import RegularShort
+module
+
+public import RegularShort
+@[expose] public section
 
 /-! A deterministic starting matching for every admissible size. -/
 open Filter Real Finset

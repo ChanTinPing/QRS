@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentActualRosterEntry
-import TrueFourCycleNonincidentRecoveredRoster
+module
+
+public import TrueFourCycleNonincidentActualRosterEntry
+public import TrueFourCycleNonincidentRecoveredRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalPairReindex
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalPairReindex
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

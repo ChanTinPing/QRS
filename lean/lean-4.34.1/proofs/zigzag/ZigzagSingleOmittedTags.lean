@@ -1,5 +1,8 @@
-import ZigzagTwoContactGroups
-import ZigzagTaggedEnvelopeRestoration
+module
+
+public import ZigzagTwoContactGroups
+public import ZigzagTaggedEnvelopeRestoration
+@[expose] public section
 
 /-! Actual omitted private tags of a single proper placement have
 two contacts and contain no full-cap traced group. -/

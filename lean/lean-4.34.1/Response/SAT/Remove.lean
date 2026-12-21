@@ -1,4 +1,7 @@
-import Response.SAT.Side
+module
+
+public import Response.SAT.Side
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Reflection

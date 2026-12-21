@@ -1,6 +1,9 @@
-import TrueFourCycleGateActivation
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import TrueFourCycleGateActivation
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Algebra.BigOperators.Intervals
+@[expose] public section
 
 /-! Exact signed one-coordinate expansion of a two-active covariance,
 using physical raw-clock coordinates. Every pivot follows the same

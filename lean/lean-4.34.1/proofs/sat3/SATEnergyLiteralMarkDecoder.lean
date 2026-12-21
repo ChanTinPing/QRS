@@ -1,5 +1,8 @@
-import SATEnergyDecodedMarkedStep
-import Response.ERLower.PairingStabilizer
+module
+
+public import SATEnergyDecodedMarkedStep
+public import Response.ERLower.PairingStabilizer
+@[expose] public section
 
 /-!
 # The realized visit decoder implements the literal marked-step update

@@ -1,5 +1,8 @@
-import SATTaggedPay
-import SATTaggedKnot
+module
+
+public import SATTaggedPay
+public import SATTaggedKnot
+@[expose] public section
 
 /-! Evaluate the dual prices in the true channel law. The factor D/Q in
 the grid verifier is rounded down; positivity is needed before using it. -/

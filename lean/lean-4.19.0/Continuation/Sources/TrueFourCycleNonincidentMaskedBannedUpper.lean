@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalHighTransport
-import BookPrivateCavityIntegerBanned
+module
+
+public import TrueFourCycleNativeTerminalHighTransport
+public import BookPrivateCavityIntegerBanned
+@[expose] public section
 
 /-! The fixed-size ban used by four-query overflow is paid on the
 same accepted integer cut as the genuine low branch. -/

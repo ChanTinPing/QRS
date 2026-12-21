@@ -1,5 +1,8 @@
-import TrueFourCycleNativeExteriorNamedSupport
-import TrueFourCycleNativeLateOrdinaryEffectiveCanonicalDisabled
+module
+
+public import TrueFourCycleNativeExteriorNamedSupport
+public import TrueFourCycleNativeLateOrdinaryEffectiveCanonicalDisabled
+@[expose] public section
 
 /-! Complete ordinary and named exterior payment for the actual
 seed-disabled tetrahedron. The accepted prefix is still original

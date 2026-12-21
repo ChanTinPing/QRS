@@ -1,4 +1,7 @@
-import SATEnergyRoundedInventoryDensity
+module
+
+public import SATEnergyRoundedInventoryDensity
+@[expose] public section
 
 /-!
 A fixed finite cutoff may increase the number of variable words by splitting high-degree

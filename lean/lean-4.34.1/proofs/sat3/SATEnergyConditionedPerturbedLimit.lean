@@ -1,6 +1,9 @@
-import SATEnergyOneLayerMarkovBudget
-import SATEnergyReadFiltration
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+module
+
+public import SATEnergyOneLayerMarkovBudget
+public import SATEnergyReadFiltration
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+@[expose] public section
 
 /-! L¹ allows replacing the full continuation by a different coarse
 candidate at each depth. The price is the actual same-world L¹ error

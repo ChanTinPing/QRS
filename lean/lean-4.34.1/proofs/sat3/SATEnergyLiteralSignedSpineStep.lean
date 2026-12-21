@@ -1,4 +1,7 @@
-import SATEnergyLiteralSpineOneStep
+module
+
+public import SATEnergyLiteralSpineOneStep
+@[expose] public section
 
 /-! A complete signed step of the literal deleted-slot spine. The only
 weights are the two physical child positions and the Poisson rate. -/

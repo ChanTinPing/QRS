@@ -1,6 +1,9 @@
-import TrueFourCycleForwardPositiveNative
-import TrueFourCycleForwardPositiveRecords
-import TrueFourCycleForwardPositiveBase
+module
+
+public import TrueFourCycleForwardPositiveNative
+public import TrueFourCycleForwardPositiveRecords
+public import TrueFourCycleForwardPositiveBase
+@[expose] public section
 
 /-! Keep all but a bounded number of genuine paid forward tests.
 The dropped set is the union of nonfresh marks, roots touching direct

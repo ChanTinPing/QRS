@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickIncidentDrift
+module
+
+public import TrueFourCycleSameMOrdinaryThickIncidentDrift
+@[expose] public section
 
 /-! Source-only exact p⁻⁴ rescaling. The true linear multiplier
 1−12/m is compared to (1−3/m)^4 before summing, paying a tiny explicit

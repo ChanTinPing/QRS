@@ -1,5 +1,8 @@
-import Response.Regular.Pairings
-import Mathlib.Tactic.Linarith
+module
+
+public import Response.Regular.Pairings
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 open Equiv
 noncomputable section

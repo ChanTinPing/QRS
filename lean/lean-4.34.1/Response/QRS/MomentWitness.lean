@@ -1,4 +1,7 @@
-import Response.QRS.MomentFinite
+module
+
+public import Response.QRS.MomentFinite
+@[expose] public section
 
 namespace Response.QRS
 open Finset Polynomial Filter Topology

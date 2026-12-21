@@ -1,5 +1,8 @@
-import BookSingleSurvivalWitnessTilt
-import BookSingleSurvivalDefectPaths
+module
+
+public import BookSingleSurvivalWitnessTilt
+public import BookSingleSurvivalDefectPaths
+@[expose] public section
 
 /-!
 # A two-endpoint witness has three nonoverlapping priority segments

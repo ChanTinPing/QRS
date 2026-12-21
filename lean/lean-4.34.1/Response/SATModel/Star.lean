@@ -1,4 +1,7 @@
-import Response.SATModel.Risk
+module
+
+public import Response.SATModel.Risk
+@[expose] public section
 
 /-!
 A partial assignment records a deletion by `none`. A clause survives if a

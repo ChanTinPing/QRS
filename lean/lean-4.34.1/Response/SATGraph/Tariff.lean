@@ -1,4 +1,7 @@
-import Response.SATGraph.PosteriorBill
+module
+
+public import Response.SATGraph.PosteriorBill
+@[expose] public section
 
 /-!
 # A deterministic tariff for both global-pinning charges

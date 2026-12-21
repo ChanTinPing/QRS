@@ -1,4 +1,7 @@
-import ZigzagProfileRoom
+module
+
+public import ZigzagProfileRoom
+@[expose] public section
 
 /-! The entropy price of replacing the smooth histogram by the rounded
 one. Only the penultimate size can exceed its smooth multiplicity. -/

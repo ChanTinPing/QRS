@@ -1,10 +1,13 @@
-import SATDotRayPhysical
-import SATDotRayFlux
-import SATDotRayBalance
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Field
-import SATDotRayTensor
-import SATDotNorthMinusMoments
+module
+
+public import SATDotRayPhysical
+public import SATDotRayFlux
+public import SATDotRayBalance
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Field
+public import SATDotRayTensor
+public import SATDotNorthMinusMoments
+@[expose] public section
 
 /-! Triple representation of the signed left factor, by finite homogeneous
 layers. The endpoint at v=0 needs no division. -/

@@ -1,4 +1,7 @@
-import ERGraphFee
+module
+
+public import ERGraphFee
+@[expose] public section
 
 /-! The retained law has an exact price for physically marking
 specified edges. The unscreened pin law pays only the guard loss. -/

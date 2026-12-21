@@ -1,4 +1,7 @@
-import ZigzagTransRelative
+module
+
+public import ZigzagTransRelative
+@[expose] public section
 
 /-! Explicit cancellation of the single-term extension and forcing
 costs. All graph-dependent quantities left over are local errors,

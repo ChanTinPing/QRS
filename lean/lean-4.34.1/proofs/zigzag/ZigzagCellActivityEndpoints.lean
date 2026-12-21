@@ -1,4 +1,7 @@
-import ZigzagCellActivityBounds
+module
+
+public import ZigzagCellActivityBounds
+@[expose] public section
 
 /-! Explicit activity bounds for three vertices, one below the cap,
 and the cap itself. -/

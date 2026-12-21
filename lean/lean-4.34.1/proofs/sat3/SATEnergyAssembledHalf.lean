@@ -1,4 +1,7 @@
-import SATEnergyActualSoftMass
+module
+
+public import SATEnergyActualSoftMass
+@[expose] public section
 
 /-!
 # Composing actual child histories into one physical marked half

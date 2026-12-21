@@ -1,5 +1,8 @@
-import SATEnergyLiveLabelLocality
-import Mathlib.Probability.ProductMeasure
+module
+
+public import SATEnergyLiveLabelLocality
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Fresh labels can be allocated by a measurable injective address read

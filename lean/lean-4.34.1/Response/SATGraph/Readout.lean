@@ -1,6 +1,9 @@
-import Response.SATGraph.OmitRole
-import Response.SATGraph.KeepList
-import Response.SATGraph.SideLaw
+module
+
+public import Response.SATGraph.OmitRole
+public import Response.SATGraph.KeepList
+public import Response.SATGraph.SideLaw
+@[expose] public section
 
 /-!
 # Reading a full trial in the observer's order

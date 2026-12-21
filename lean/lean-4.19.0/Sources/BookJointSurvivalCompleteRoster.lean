@@ -1,5 +1,8 @@
-import BookJointSurvivalRelativeInducedSlack
-import BookPrivateCavityPhysicalCompleteState
+module
+
+public import BookJointSurvivalRelativeInducedSlack
+public import BookPrivateCavityPhysicalCompleteState
+@[expose] public section
 
 /-! Specialize the joint-book upper to the very same complete graph
 and roster used by the physical tracking modules. -/

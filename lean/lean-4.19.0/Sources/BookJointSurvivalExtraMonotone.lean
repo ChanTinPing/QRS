@@ -1,4 +1,7 @@
-import BookJointSurvivalPrefixCharges
+module
+
+public import BookJointSurvivalPrefixCharges
+@[expose] public section
 
 /-! A live extra is permanent. Read events cannot create a live extra;
 new ordinary resources always touch the newly invoked label. -/

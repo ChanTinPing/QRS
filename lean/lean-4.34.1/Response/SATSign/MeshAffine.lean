@@ -1,4 +1,7 @@
-import Response.SATSign.SignedPolynomial
+module
+
+public import Response.SATSign.SignedPolynomial
+@[expose] public section
 
 /-! The signed mesh error is paid *after* summing all mesh evaluations.
 This explicit lemma is the interval analogue of keeping the same

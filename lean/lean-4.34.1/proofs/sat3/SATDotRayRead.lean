@@ -1,5 +1,8 @@
-import SATDotRayTriple
-import SATDotRayPhysical
+module
+
+public import SATDotRayTriple
+public import SATDotRayPhysical
+@[expose] public section
 
 /-! Bound the real kernel using a natural-number readout: no negative
 input words or reliance on cancellation of rounding errors. -/

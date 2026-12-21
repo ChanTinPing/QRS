@@ -1,5 +1,8 @@
-import Response.ERLower.PairingStabilizer
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Response.ERLower.PairingStabilizer
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 /-! Finite entropy estimates for likelihoods on fixed physical inventories. -/
 open Real Finset Fintype

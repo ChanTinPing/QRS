@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointThickSignedBudget
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointThickSignedBudget
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival.IntegerCut

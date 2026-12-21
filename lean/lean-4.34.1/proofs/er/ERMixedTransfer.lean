@@ -1,5 +1,8 @@
-import ERGridApprox
-import ERChartRepair
+module
+
+public import ERGridApprox
+public import ERChartRepair
+@[expose] public section
 
 /-! The mixed-channel obstruction only has to be proved on finite
 calibrated experiments. Both endpoint regions are closed. -/

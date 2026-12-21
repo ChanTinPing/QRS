@@ -1,7 +1,10 @@
-import Response.Cube.Inverse
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import Response.Cube.Inverse
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

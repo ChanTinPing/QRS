@@ -1,5 +1,8 @@
-import BookJointSurvivalOriginalDeletionMaximum
-import RemovalTerminalLawEarlyTrackingBFLRoleMaximum
+module
+
+public import BookJointSurvivalOriginalDeletionMaximum
+public import RemovalTerminalLawEarlyTrackingBFLRoleMaximum
+@[expose] public section
 
 namespace JSP960.BookJointSurvival.Timeline
 open Filter

@@ -1,5 +1,8 @@
-import SATMidSymmetric
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import SATMidSymmetric
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+@[expose] public section
 
 /-! On a total family of tests, bounded diagonal coefficients of the powers
 of a symmetric operator suffice. This avoids any spectral integration. -/

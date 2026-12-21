@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasPostBirthDisjoint
-import TrueFourCycleIndependentOffShortSoleAliasFootprintErase
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasPostBirthDisjoint
+public import TrueFourCycleIndependentOffShortSoleAliasFootprintErase
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

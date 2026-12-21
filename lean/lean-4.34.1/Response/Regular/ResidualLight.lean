@@ -1,5 +1,8 @@
-import Response.Regular.ResidualLoad
-import Response.Regular.ResidualWeighted
+module
+
+public import Response.Regular.ResidualLoad
+public import Response.Regular.ResidualWeighted
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

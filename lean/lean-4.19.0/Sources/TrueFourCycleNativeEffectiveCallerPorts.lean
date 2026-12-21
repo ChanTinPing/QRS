@@ -1,4 +1,7 @@
-import TrueFourCycleNativeIntegerOmittedRows
+module
+
+public import TrueFourCycleNativeIntegerOmittedRows
+@[expose] public section
 
 /-! After the physical diagnostic, the positive continuation
 is the *effective* recursion. It still has a real private port:

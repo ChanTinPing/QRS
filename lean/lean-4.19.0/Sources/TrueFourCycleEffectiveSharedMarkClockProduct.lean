@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSharedMarkClockIndex
-import TrueFourCycleEffectiveTapeFactorization
+module
+
+public import TrueFourCycleEffectiveSharedMarkClockIndex
+public import TrueFourCycleEffectiveTapeFactorization
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory

@@ -1,5 +1,8 @@
-import Response.Regular.Distribution
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Response.Regular.Distribution
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 open SimpleGraph Equiv
 open scoped Classical

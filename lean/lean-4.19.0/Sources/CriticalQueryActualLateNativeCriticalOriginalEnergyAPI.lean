@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalJointHost
+module
+
+public import CriticalQueryActualLateNativeCriticalJointHost
+@[expose] public section
 
 /-! Endpoints of the complete critical-window comparison using one actual
 terminal-energy input. The terminal graph can itself be retained as an

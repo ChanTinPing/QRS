@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeModerateNative
-import TrueFourCycleOpenWedgeOverflowNative
-import TrueFourCycleOpenWedgeCapacityBridge
+public import TrueFourCycleOpenWedgeModerateNative
+public import TrueFourCycleOpenWedgeOverflowNative
+public import TrueFourCycleOpenWedgeCapacityBridge
+@[expose] public section
 
 /-! The genuine cap-complement event, in actual named native
 moderate/overflow coordinates. The type of the two tapes comes from

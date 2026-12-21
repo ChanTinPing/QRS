@@ -1,4 +1,7 @@
-import TrueFourCycleCompressedGateSupport
+module
+
+public import TrueFourCycleCompressedGateSupport
+@[expose] public section
 
 /-! A passive seed disjoint from the actual connecting gates has a
 separate physical type roster along the visited ledger, even if it

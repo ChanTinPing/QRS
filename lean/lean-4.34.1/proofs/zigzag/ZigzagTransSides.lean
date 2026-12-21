@@ -1,4 +1,7 @@
-import ZigzagTransLarge
+module
+
+public import ZigzagTransLarge
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

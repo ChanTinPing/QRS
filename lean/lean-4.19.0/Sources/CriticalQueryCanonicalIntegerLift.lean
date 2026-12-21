@@ -1,6 +1,9 @@
-import CriticalQueryPhysicalIidOffspring
-import CriticalQueryReverseCountLiftTV
-import CriticalQueryTrueCommonOracleStep
+module
+
+public import CriticalQueryPhysicalIidOffspring
+public import CriticalQueryReverseCountLiftTV
+public import CriticalQueryTrueCommonOracleStep
+@[expose] public section
 
 /-! Use the genuine fixed-size scheduler's kernel in the reverse count lift.
 A restart and an inactive step both emit none; their different actual latent

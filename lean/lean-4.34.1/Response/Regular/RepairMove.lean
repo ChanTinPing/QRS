@@ -1,4 +1,7 @@
-import Response.Regular.SelfSupported
+module
+
+public import Response.Regular.SelfSupported
+@[expose] public section
 
 open Finset Equiv Response.Regular.SelfClass
 open scoped Classical

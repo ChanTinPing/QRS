@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorCovered
+module
+
+public import TrueFourCycleNativeLateTetraExteriorCovered
+@[expose] public section
 
 /-! A fixed exterior chart's event, on its original scope tape.
 This is a test of the supplied tape; the chain order and old phase

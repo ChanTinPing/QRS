@@ -1,5 +1,8 @@
-import SignedCorrelation
-import GaussianFluctuation
+module
+
+public import SignedCorrelation
+public import GaussianFluctuation
+@[expose] public section
 
 /-!
 # Gaussian averages of a bounded function with bounded gradient

@@ -1,4 +1,7 @@
-import SATEnergyActualWordConditional
+module
+
+public import SATEnergyActualWordConditional
+@[expose] public section
 
 /-! SOURCE-ONLY pending actual named-world objects.
 Finite WordCylinder recursion is exactly the genuine positive-cell

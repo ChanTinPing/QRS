@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticPositiveT4Asym
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Asym
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline JSP960.BookSingleSurvival

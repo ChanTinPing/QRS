@@ -1,4 +1,7 @@
-import TrueFourCycleMarkedBraceCutoff
+module
+
+public import TrueFourCycleMarkedBraceCutoff
+@[expose] public section
 
 /-! Quantitative support error for the true three-root telescope.
 The same iid raw-tape exception works for all pivots and admissible

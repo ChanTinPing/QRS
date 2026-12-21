@@ -1,4 +1,7 @@
-import TrueFourCycleNativePredictableCoordInjective
+module
+
+public import TrueFourCycleNativePredictableCoordInjective
+@[expose] public section
 
 /-! The active marked occurrence need not have been queried before
 the selector mismatch. Its *declared active ancestry* can be

@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowRate
+module
+
+public import SATEnergyFixedWindowRate
+@[expose] public section
 
 /-! Single-slot incoming label marginals before observing root bits. -/
 noncomputable section

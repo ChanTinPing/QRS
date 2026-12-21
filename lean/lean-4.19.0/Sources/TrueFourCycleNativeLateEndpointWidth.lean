@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLatePhysicalRowsCalibration
+module
+
+public import TrueFourCycleNativeLatePhysicalRowsCalibration
+@[expose] public section
 
 /-! A catalogue restriction can only reduce the available row
 width, without any spectral, raw-depth or triangulation premise.

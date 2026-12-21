@@ -1,5 +1,8 @@
-import SATEnergyEntropyIntegral
-import SATReverseCountableConditionalTV
+module
+
+public import SATEnergyEntropyIntegral
+public import SATReverseCountableConditionalTV
+@[expose] public section
 
 /-! Tangent inequalities and aggregation with zero alphabet cells.
 The input rows do not have to have equal total mass. -/

@@ -1,6 +1,9 @@
-import Response.SATGraph.Exceptional
-import Response.SATGraph.ReadGraph
-import Response.SATGraph.SideLaw
+module
+
+public import Response.SATGraph.Exceptional
+public import Response.SATGraph.ReadGraph
+public import Response.SATGraph.SideLaw
+@[expose] public section
 
 /-!
 # Reading an ordinary graph, without conditioning the public marks

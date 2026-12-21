@@ -1,5 +1,8 @@
-import ERMixCrossProd
-import ERMixCrossOne
+module
+
+public import ERMixCrossProd
+public import ERMixCrossOne
+@[expose] public section
 
 /-! Poisson product bounds for a single square-root tilt, for two
 such tilts, and for one tilt with one ordinary missing colour. -/

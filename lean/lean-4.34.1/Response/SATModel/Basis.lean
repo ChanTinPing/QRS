@@ -1,4 +1,7 @@
-import Response.SATModel.Compression
+module
+
+public import Response.SATModel.Compression
+@[expose] public section
 
 /-!
 # The actual finite compression in ordinary power coordinates

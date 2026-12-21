@@ -1,4 +1,7 @@
-import Response.Regular.Compatible
+module
+
+public import Response.Regular.Compatible
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

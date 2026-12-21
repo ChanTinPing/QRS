@@ -1,6 +1,9 @@
-import FVCompareShrink
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import FVCompareShrink
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 
 /-!
 # Moment matching with a Gaussian component

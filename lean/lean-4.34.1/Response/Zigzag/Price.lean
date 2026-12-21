@@ -1,5 +1,8 @@
-import Response.Zigzag.Tilt
-import Response.Zigzag.Share
+module
+
+public import Response.Zigzag.Tilt
+public import Response.Zigzag.Share
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

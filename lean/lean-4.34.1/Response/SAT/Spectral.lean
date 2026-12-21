@@ -1,4 +1,7 @@
-import Response.SAT.Vectors
+module
+
+public import Response.SAT.Vectors
+@[expose] public section
 open Real
 open scoped RealInnerProductSpace
 noncomputable section

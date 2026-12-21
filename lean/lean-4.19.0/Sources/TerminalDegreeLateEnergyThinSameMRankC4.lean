@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyThinSameMOne
-import TrueFourCycleNativeTerminalRankTransfer
+module
+
+public import TerminalDegreeLateEnergyThinSameMOne
+public import TrueFourCycleNativeTerminalRankTransfer
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookPrivateCavity.SameM JSP960.CodegreeMomentAssembly

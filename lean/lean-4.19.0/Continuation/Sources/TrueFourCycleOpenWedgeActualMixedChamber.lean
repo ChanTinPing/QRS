@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeMixedPaidCell
-import TrueFourCycleNativeLateCheckedScopeAdmission
+public import TrueFourCycleOpenWedgeMixedPaidCell
+public import TrueFourCycleNativeLateCheckedScopeAdmission
+@[expose] public section
 
 /-! Joint old-and-fresh pricing for a fixed decoded chronological
 chamber. The old restriction is the read-only assay program,

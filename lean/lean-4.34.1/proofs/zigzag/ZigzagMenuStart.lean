@@ -1,4 +1,7 @@
-import ZigzagMenuDrift
+module
+
+public import ZigzagMenuDrift
+@[expose] public section
 
 /-! Uniform room for the corrected score on the two sides of the
 deterministic centre, with one exceptional graph event. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreActualAbsoluteResidual
+module
+
+public import TrueFourCycleRestoreActualAbsoluteResidual
+@[expose] public section
 
 /-! Source only. The actual cut supplies the same deterministic
 amplitude and size factors to both directions of the restored limit. -/

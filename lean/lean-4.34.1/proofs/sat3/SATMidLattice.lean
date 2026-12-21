@@ -1,6 +1,9 @@
-import SATMidRadial
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import SATMidRadial
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+@[expose] public section
 
 /-! Real Hilbert-space coordinates for the true blind-end direction. -/
 

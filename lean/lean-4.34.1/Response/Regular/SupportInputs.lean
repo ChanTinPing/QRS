@@ -1,6 +1,9 @@
-import Response.Regular.ExpansionBound
-import Response.Regular.ScaleData
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Regular.ExpansionBound
+public import Response.Regular.ScaleData
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 noncomputable section

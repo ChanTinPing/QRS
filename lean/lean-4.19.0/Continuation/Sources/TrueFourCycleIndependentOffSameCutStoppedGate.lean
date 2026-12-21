@@ -1,7 +1,10 @@
-import TrueFourCycleIndependentOffDeeperStripe
-import TrueFourCycleIndependentOffSameCutGateFactors
-import TerminalDegreeLateEnergyPortableGuardClosure
-import TerminalDegreeLateEnergyPortableStripeFamily
+module
+
+public import TrueFourCycleIndependentOffDeeperStripe
+public import TrueFourCycleIndependentOffSameCutGateFactors
+public import TerminalDegreeLateEnergyPortableGuardClosure
+public import TerminalDegreeLateEnergyPortableStripeFamily
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedMeasuredTransfer
+module
+
+public import TrueFourCycleAnnotatedMeasuredTransfer
+@[expose] public section
 
 /-! First ownership is attached to a physical triangle type, not
 to its currently selected replica slot. Other raw slots at that

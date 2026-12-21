@@ -1,7 +1,10 @@
-import SATEnergyCountedPoisson
-import SATEnergyPhysicalArmPrior
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import SATEnergyCountedPoisson
+public import SATEnergyPhysicalArmPrior
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 /-! Keep the actual Poisson count; integrability of a nonnegative
 one-clause product multiplier implies exponential integrability of

@@ -1,6 +1,9 @@
-import CriticalQueryStoppedArrival
-import CriticalQueryTotalClipping
-import CriticalQueryPredictableRareStop
+module
+
+public import CriticalQueryStoppedArrival
+public import CriticalQueryTotalClipping
+public import CriticalQueryPredictableRareStop
+@[expose] public section
 
 /-!
 # Cumulative rare active-neighbor error under the true adaptive law

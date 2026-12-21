@@ -1,5 +1,8 @@
-import RegularCyclicBudget
-import RegularLength
+module
+
+public import RegularCyclicBudget
+public import RegularLength
+@[expose] public section
 
 /-! The recorded forbidden cycle index is bounded by the residual cycle
 count, with a unit allowance for double edges. -/

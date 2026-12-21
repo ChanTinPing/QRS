@@ -1,7 +1,10 @@
-import Response.SATSign.FaceHighLaw
-import Response.SATSign.InverseBudget
-import Response.SAT.Node
-import Response.SAT.Prior
+module
+
+public import Response.SATSign.FaceHighLaw
+public import Response.SATSign.InverseBudget
+public import Response.SAT.Node
+public import Response.SAT.Prior
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

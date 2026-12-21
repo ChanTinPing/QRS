@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedGateTotal
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedGateTotal
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookJointSurvival JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,4 +1,7 @@
-import BookSingleSurvivalCompetitionCones
+module
+
+public import BookSingleSurvivalCompetitionCones
+@[expose] public section
 
 /-!
 # Disintegrate the private side-test product over fixed path clocks

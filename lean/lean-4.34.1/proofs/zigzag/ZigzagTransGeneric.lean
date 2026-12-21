@@ -1,4 +1,7 @@
-import ZigzagTransLayers
+module
+
+public import ZigzagTransLayers
+@[expose] public section
 
 /-! The exponent earned by the first, generic list, for either
 unforced (z=1) or forced (z=2) free pairs. -/

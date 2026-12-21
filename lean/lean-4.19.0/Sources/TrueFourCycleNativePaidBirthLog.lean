@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeWordEvent
-import TrueFourCycleActualEnrollmentInclusion
+module
+
+public import TrueFourCycleForwardNativeWordEvent
+public import TrueFourCycleActualEnrollmentInclusion
+@[expose] public section
 
 /-! Recover the actual forward chronology and its natural seed
 directly from the fixed named decoded word. Neither the acceptance

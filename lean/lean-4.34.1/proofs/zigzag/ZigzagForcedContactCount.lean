@@ -1,5 +1,8 @@
-import ZigzagTagOverlap
-import ZigzagContactWindow
+module
+
+public import ZigzagTagOverlap
+public import ZigzagContactWindow
+@[expose] public section
 
 /-! Counting two-point contacts where at least one of the retained
 labels uses a forced edge. -/

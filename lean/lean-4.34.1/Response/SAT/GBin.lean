@@ -1,4 +1,7 @@
-import Response.SAT.GRows
+module
+
+public import Response.SAT.GRows
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Disk.Geo

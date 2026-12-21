@@ -1,6 +1,9 @@
-import CriticalQueryHostEndpointMixVariance
-import CriticalQueryHostConnectorPerron
-import CriticalQueryTrueResidualForestSpectralProbability
+module
+
+public import CriticalQueryHostEndpointMixVariance
+public import CriticalQueryHostConnectorPerron
+public import CriticalQueryTrueResidualForestSpectralProbability
+@[expose] public section
 
 /-! The endpoint mixing bound is for the actual ordinary-neighbor
 walk of the terminal host, with its actual degree stationary law. -/

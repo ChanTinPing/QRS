@@ -1,5 +1,8 @@
-import SATEnergyActualAppendedRelay
-import SATEnergyActualRootTrace
+module
+
+public import SATEnergyActualAppendedRelay
+public import SATEnergyActualRootTrace
+@[expose] public section
 
 /-!
 # The true false-request mass is covered by its proposal and physical slots

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirCutCharacter
+module
+
+public import BookPrivateCavitySameMReservoirCutCharacter
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

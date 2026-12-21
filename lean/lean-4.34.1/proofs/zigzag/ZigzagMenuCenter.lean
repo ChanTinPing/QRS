@@ -1,5 +1,8 @@
-import ZigzagTopVariation
-import Response.Zigzag.Location
+module
+
+public import ZigzagTopVariation
+public import Response.Zigzag.Location
+@[expose] public section
 
 /-! A deterministic reference root for the high phase. The upper gap
 is 15/4, so the sign test works all the way down to phase 1/3. -/

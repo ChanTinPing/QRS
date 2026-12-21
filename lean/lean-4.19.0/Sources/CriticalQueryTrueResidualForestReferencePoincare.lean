@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestLiftLaw
-import CriticalQueryTrueResidualForestLiftBayes
-import CriticalQueryTrueResidualForestEdgeHeatEnergy
+module
+
+public import CriticalQueryTrueResidualForestLiftLaw
+public import CriticalQueryTrueResidualForestLiftBayes
+public import CriticalQueryTrueResidualForestEdgeHeatEnergy
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

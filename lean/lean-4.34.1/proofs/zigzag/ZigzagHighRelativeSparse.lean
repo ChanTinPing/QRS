@@ -1,5 +1,8 @@
-import ZigzagHighSingleWindow
-import ZigzagHighSparseGraphPhase
+module
+
+public import ZigzagHighSingleWindow
+public import ZigzagHighSparseGraphPhase
+@[expose] public section
 
 /-! The sparse high-side second moment of the actual integrated
 weights, divided by the product of their actual first moments. -/

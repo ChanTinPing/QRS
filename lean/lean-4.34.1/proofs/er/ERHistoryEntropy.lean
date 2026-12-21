@@ -1,4 +1,7 @@
-import ERHistoryBlend
+module
+
+public import ERHistoryBlend
+@[expose] public section
 
 /-! Independent histories contribute a linear term which cancels
 between the star and the edge. -/

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeStoppedPhysicalMode
+module
+
+public import CriticalQueryActualLateNativeStoppedPhysicalMode
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.BookJointSurvival.Timeline

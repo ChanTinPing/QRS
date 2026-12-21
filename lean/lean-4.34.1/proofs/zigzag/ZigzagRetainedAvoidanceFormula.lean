@@ -1,5 +1,8 @@
-import ZigzagCovarianceWindow
-import ZigzagActualAvoidanceWindow
+module
+
+public import ZigzagCovarianceWindow
+public import ZigzagActualAvoidanceWindow
+@[expose] public section
 
 /-! The tagged avoidance exponent for the actual retained family, in
 the edge-intensity form of VII (4) and X (1). -/

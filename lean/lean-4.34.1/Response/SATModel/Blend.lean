@@ -1,4 +1,7 @@
-import Response.SATModel.Readout
+module
+
+public import Response.SATModel.Readout
+@[expose] public section
 
 /-!
 # Survival interpolation

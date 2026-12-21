@@ -1,6 +1,9 @@
-import RegularPruneDefs
-import RegularPruneFrequency
-import RegularSurvivorsForest
+module
+
+public import RegularPruneDefs
+public import RegularPruneFrequency
+public import RegularSurvivorsForest
+@[expose] public section
 
 /-! The cycle test supplies the forest condition separately. No common
 histogram is required of two retained messages. -/

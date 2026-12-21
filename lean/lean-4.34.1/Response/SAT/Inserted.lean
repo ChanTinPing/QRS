@@ -1,5 +1,8 @@
-import Response.SAT.Site
-import Response.Observation.Delta
+module
+
+public import Response.SAT.Site
+public import Response.Observation.Delta
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalOneRoundAtomMeans
+module
+
+public import CriticalQuerySupercriticalOneRoundAtomMeans
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualNamedPortfolio
-import TrueFourCycleNativeInitialRowWeight
+module
+
+public import TrueFourCycleNativeActualNamedPortfolio
+public import TrueFourCycleNativeInitialRowWeight
+@[expose] public section
 
 /-! In a hybrid brace each visited compulsory gate is recorded
 at its literal decreasing clock. Away from the pivot that clock

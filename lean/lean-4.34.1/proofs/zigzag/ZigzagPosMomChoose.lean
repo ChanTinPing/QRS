@@ -1,4 +1,7 @@
-import ZigzagPosMomEnv
+module
+
+public import ZigzagPosMomEnv
+@[expose] public section
 
 /-! A cut simultaneously valid for all marks and all placements.
 In the pair estimate the number of identically placed top blocks

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateVisibleMask
-import CriticalQueryActualLateSurplusOrdinalReadout
-import CriticalQueryActualLateMaskedHazard
+module
+
+public import CriticalQueryActualLateVisibleMask
+public import CriticalQueryActualLateSurplusOrdinalReadout
+public import CriticalQueryActualLateMaskedHazard
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicForestRefinement
+module
+
+public import CriticalQueryActualLateNativeCyclicForestRefinement
+@[expose] public section
 
 /-! Coarse-to-frozen conditional forest TV, with the literal label mask.
 The random conditional graph is not compared to an independent sample

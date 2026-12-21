@@ -1,4 +1,7 @@
-import BookJointSurvivalBanPrune
+module
+
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! Fixed-certificate probability factorization. Distinct physical
 read supports give a product upper bound after resetting each assay

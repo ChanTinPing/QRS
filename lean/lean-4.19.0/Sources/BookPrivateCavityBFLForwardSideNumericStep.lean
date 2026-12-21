@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideNormalized
-import BookPrivateCavityBFLForwardScaling
+module
+
+public import BookPrivateCavityBFLForwardSideNormalized
+public import BookPrivateCavityBFLForwardScaling
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 

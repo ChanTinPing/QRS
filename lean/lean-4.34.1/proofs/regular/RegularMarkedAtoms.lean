@@ -1,4 +1,7 @@
-import RegularMarkedPins
+module
+
+public import RegularMarkedPins
+@[expose] public section
 
 /-! It suffices to estimate one prescribed word at each incident vertex.
 All bounds below are for fixed numbers of prescribed edges. -/

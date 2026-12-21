@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectiveTimeMeasurable
-import TrueFourCycleNativeConeCanonicalCell
+module
+
+public import TrueFourCycleNativeEffectiveTimeMeasurable
+public import TrueFourCycleNativeConeCanonicalCell
+@[expose] public section
 
 /-! The canonical existential configuration can be selected
 once at zero horizon. Its effective port laws depend only on the

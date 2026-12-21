@@ -1,5 +1,8 @@
-import CriticalQueryActualVisibleTV
-import CriticalQueryCanonicalPositive
+module
+
+public import CriticalQueryActualVisibleTV
+public import CriticalQueryCanonicalPositive
+@[expose] public section
 
 /-! Local cost only has to be proved for compatible visible/fine
 histories. Invalid combinations with zero true probability are never

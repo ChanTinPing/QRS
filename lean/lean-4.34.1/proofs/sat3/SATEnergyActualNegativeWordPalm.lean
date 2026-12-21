@@ -1,6 +1,9 @@
-import SATEnergyActualPositiveWordPalm
-import SATEnergyVariablePortReindexBits
-import SATEnergyPhysicalSelectedReindex
+module
+
+public import SATEnergyActualPositiveWordPalm
+public import SATEnergyVariablePortReindexBits
+public import SATEnergyPhysicalSelectedReindex
+@[expose] public section
 
 /-! The other physical sign uses the same marked-port argument after
 reversing the two actual signed arm lists (and their histories).

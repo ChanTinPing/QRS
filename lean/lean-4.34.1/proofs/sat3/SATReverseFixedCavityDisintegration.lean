@@ -1,6 +1,9 @@
-import SATReverseCommonForwardBudget
-import SATReverseNormalizedActualTransition
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import SATReverseCommonForwardBudget
+public import SATReverseNormalizedActualTransition
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 /-! The abstract matched-report expectation is exactly the weighted
 mixture of the normalized physical forward cavities. In particular

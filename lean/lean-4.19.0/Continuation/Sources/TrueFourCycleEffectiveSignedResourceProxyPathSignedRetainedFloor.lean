@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedTotal
-import TrueFourCycleEffectiveSignedResourceProxyPathPhysicalPhaseTailBudget
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedRetainedTotal
+public import TrueFourCycleEffectiveSignedResourceProxyPathPhysicalPhaseTailBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set

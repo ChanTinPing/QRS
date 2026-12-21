@@ -1,8 +1,11 @@
-import TrueFourCycleNativeConeRosterPayment
-import TrueFourCycleNativeShortCoreRosterTail
-import TrueFourCycleNativeLateLongNamedEffectiveCanonical
-import TrueFourCycleNativeShortConeCovariance
-import TrueFourCycleNativePreStablePassiveCovariance
+module
+
+public import TrueFourCycleNativeConeRosterPayment
+public import TrueFourCycleNativeShortCoreRosterTail
+public import TrueFourCycleNativeLateLongNamedEffectiveCanonical
+public import TrueFourCycleNativeShortConeCovariance
+public import TrueFourCycleNativePreStablePassiveCovariance
+@[expose] public section
 
 /-! The terminal live-prefix law pays the short/long cone errors over
 each anchored roster. Anneal the whole roster using bare positive

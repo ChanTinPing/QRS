@@ -1,5 +1,8 @@
-import Response.Regular.JoinedCounts
-import Mathlib.Algebra.Group.Nat.Even
+module
+
+public import Response.Regular.JoinedCounts
+public import Mathlib.Algebra.Group.Nat.Even
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

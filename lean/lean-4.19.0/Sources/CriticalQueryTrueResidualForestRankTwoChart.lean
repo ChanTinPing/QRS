@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestLiftConnected
-import CriticalQueryTrueResidualForestPairCodimTwo
+module
+
+public import CriticalQueryTrueResidualForestLiftConnected
+public import CriticalQueryTrueResidualForestPairCodimTwo
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

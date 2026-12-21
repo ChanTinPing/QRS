@@ -1,4 +1,7 @@
-import TrueFourCycleLongInjectiveEndpointWord
+module
+
+public import TrueFourCycleLongInjectiveEndpointWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

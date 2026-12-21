@@ -1,6 +1,9 @@
-import Response.SAT.Op
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Topology.Order.MonotoneConvergence
+module
+
+public import Response.SAT.Op
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Topology.Order.MonotoneConvergence
+@[expose] public section
 
 /-! Nonnegative finite-feature approximants to the physical square-root
 Gram, avoiding a fractional-power expansion at a hard posterior. -/

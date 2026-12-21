@@ -1,5 +1,8 @@
-import Response.Regular.ChannelRare
-import Response.Regular.ChannelLaws
+module
+
+public import Response.Regular.ChannelRare
+public import Response.Regular.ChannelLaws
+@[expose] public section
 
 open Finset Matrix Response.Regular.Slot.Read
 noncomputable section

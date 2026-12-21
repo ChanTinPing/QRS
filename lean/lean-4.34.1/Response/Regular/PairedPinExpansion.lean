@@ -1,4 +1,7 @@
-import Response.Regular.PinRule
+module
+
+public import Response.Regular.PinRule
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

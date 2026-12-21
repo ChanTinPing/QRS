@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceMacroUnread
-import CriticalQueryActualLateReferenceCountPath
+module
+
+public import CriticalQueryActualLateReferenceMacroUnread
+public import CriticalQueryActualLateReferenceCountPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

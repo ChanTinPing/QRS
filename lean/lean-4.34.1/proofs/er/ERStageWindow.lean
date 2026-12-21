@@ -1,5 +1,8 @@
-import ERStagePins
-import Response.ERLower.ObservedLedger
+module
+
+public import ERStagePins
+public import Response.ERLower.ObservedLedger
+@[expose] public section
 
 /-! The two readouts are directional. The repair window decodes the
 marked old observation. The enlarged observation decodes the addition

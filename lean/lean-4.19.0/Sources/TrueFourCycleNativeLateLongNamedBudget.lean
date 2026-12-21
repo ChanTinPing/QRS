@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateNamedCoverage
-import TrueFourCycleNativeLateChainInterleavings
+module
+
+public import TrueFourCycleNativeLateNamedCoverage
+public import TrueFourCycleNativeLateChainInterleavings
+@[expose] public section
 
 /-! Finite bookkeeping for arbitrarily long named cones. The
 availability/route intersection loses only a bounded number of

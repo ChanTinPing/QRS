@@ -1,6 +1,9 @@
-import Response.Zigzag.Diagonal
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Sequences
+module
+
+public import Response.Zigzag.Diagonal
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Topology.Sequences
+@[expose] public section
 open Filter Real
 open scoped Topology
 noncomputable section

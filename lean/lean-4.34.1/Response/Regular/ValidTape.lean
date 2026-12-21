@@ -1,4 +1,7 @@
-import Response.Regular.TapeSignals
+module
+
+public import Response.Regular.TapeSignals
+@[expose] public section
 
 open Finset Response.ER.Warning
 open scoped Classical

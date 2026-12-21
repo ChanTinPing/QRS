@@ -1,10 +1,13 @@
+module
+
 -- Unverified source: remove the purely virtual close before applying sparse relative calibration.
-import TrueFourCycleAdjacentNativePortStrictTail
-import TrueFourCycleOpenWedgeUnusedEffectivePort
-import TrueFourCycleSeedDisabledCalibration
-import BookSingleSurvivalFirstMoment
-import TrueFourCyclePreplantedPathCore
-import TrueFourCycleEffectiveRelativeCoreLifeRelative
+public import TrueFourCycleAdjacentNativePortStrictTail
+public import TrueFourCycleOpenWedgeUnusedEffectivePort
+public import TrueFourCycleSeedDisabledCalibration
+public import BookSingleSurvivalFirstMoment
+public import TrueFourCyclePreplantedPathCore
+public import TrueFourCycleEffectiveRelativeCoreLifeRelative
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

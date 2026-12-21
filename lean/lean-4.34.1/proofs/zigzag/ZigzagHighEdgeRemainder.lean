@@ -1,5 +1,8 @@
-import ZigzagHighGraphEnvelope
-import ZigzagForcedContactCount
+module
+
+public import ZigzagHighGraphEnvelope
+public import ZigzagForcedContactCount
+@[expose] public section
 
 /-! Uniform control of the edge-field discrepancy from the overlap
 of the two linear label probabilities. -/

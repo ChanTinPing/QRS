@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualMatchedChart
-import TrueFourCycleNativeLateScaffoldRowsProjection
+module
+
+public import TrueFourCycleNativeLateActualMatchedChart
+public import TrueFourCycleNativeLateScaffoldRowsProjection
+@[expose] public section
 
 /-! The first rejected external offer has a decoded old-parent
 cover even when the effective pivotal coordinate is a named face.

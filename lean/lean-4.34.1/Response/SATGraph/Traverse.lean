@@ -1,4 +1,7 @@
-import Response.SATGraph.Advance
+module
+
+public import Response.SATGraph.Advance
+@[expose] public section
 
 /-!
 # The finite entropy telescope on one ambient array

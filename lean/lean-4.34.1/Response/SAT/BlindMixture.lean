@@ -1,4 +1,7 @@
-import Response.SAT.Sample
+module
+
+public import Response.SAT.Sample
+@[expose] public section
 
 open MeasureTheory Finset
 namespace Response.SAT.Blind

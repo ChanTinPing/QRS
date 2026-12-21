@@ -1,6 +1,9 @@
-import TrueFourCycleForwardNativeWordEvent
-import TrueFourCycleNonincidentRecordedPack
-import TrueFourCycleNonincidentOldPartition
+module
+
+public import TrueFourCycleForwardNativeWordEvent
+public import TrueFourCycleNonincidentRecordedPack
+public import TrueFourCycleNonincidentOldPartition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

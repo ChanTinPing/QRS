@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryNormalizedCentre
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePositiveKernel
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryNormalizedCentre
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicatePositiveKernel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set Filter MeasureTheory

@@ -1,7 +1,10 @@
+module
+
 -- Source-only: a positive all-length envelope for the actual trimmed covariance.
-import TrueFourCycleAdjacentOpenCovarianceTrim
-import TrueFourCycleEffectiveSharedSpokeDeadline
-import TrueFourCycleEffectiveSharedSpokeConditionalIntegral
+public import TrueFourCycleAdjacentOpenCovarianceTrim
+public import TrueFourCycleEffectiveSharedSpokeDeadline
+public import TrueFourCycleEffectiveSharedSpokeConditionalIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Filter Finset Set JSP960.BookPrivateCavity

@@ -1,5 +1,8 @@
-import Response.ER.Priced
-import Response.ER.DetChange
+module
+
+public import Response.ER.Priced
+public import Response.ER.DetChange
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Reverse

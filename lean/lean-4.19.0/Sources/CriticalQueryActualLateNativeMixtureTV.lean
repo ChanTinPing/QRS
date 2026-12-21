@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeTunedAdjacency
+module
+
+public import CriticalQueryActualLateNativeTunedAdjacency
+@[expose] public section
 
 /-! Compare mixtures over the same literal terminal-deletion rank.
 This only averages the remaining stochastic inputs; it does not

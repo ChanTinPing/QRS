@@ -1,5 +1,8 @@
-import SATDotSchurThreeTail
-import SATSchurRanges
+module
+
+public import SATDotSchurThreeTail
+public import SATSchurRanges
+@[expose] public section
 
 /-! The actual order-three test uses just the prefix of 28 chart nodes. -/
 

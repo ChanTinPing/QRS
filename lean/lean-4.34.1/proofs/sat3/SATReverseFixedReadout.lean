@@ -1,5 +1,8 @@
-import SATReverseMixingKL
-import SATReverseLiveWordReply
+module
+
+public import SATReverseMixingKL
+public import SATReverseLiveWordReply
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal ProbabilityTheory

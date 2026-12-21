@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarIntegrated
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedScalarIntegrated
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory NormedSpace ContinuousLinearMap

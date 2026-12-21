@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedNativeLongFour
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedWholeInducedCorrection
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedNativeLongFour
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedWholeInducedCorrection
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

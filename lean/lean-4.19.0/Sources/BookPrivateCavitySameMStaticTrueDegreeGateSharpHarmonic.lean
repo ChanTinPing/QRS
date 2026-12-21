@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardNoiseFinal
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import BookPrivateCavityBFLForwardNoiseFinal
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Real Filter JSP960.BookPrivateCavity

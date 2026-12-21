@@ -1,7 +1,10 @@
-import SATEnergySingleTag
-import SATEnergyFiniteHidden
-import SATReverseIndependentSlotLikelihood
-import SATReverseOwnerCost
+module
+
+public import SATEnergySingleTag
+public import SATEnergyFiniteHidden
+public import SATReverseIndependentSlotLikelihood
+public import SATReverseOwnerCost
+@[expose] public section
 
 /-! A canonical version of the report density at all letters, including
 the null letters allowed in the four-state experiment. -/

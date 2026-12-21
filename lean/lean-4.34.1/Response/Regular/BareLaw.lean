@@ -1,6 +1,9 @@
-import Response.Regular.StarSetCost
-import Response.Regular.MaskedBase
-import Response.Regular.ExpPinTail
+module
+
+public import Response.Regular.StarSetCost
+public import Response.Regular.MaskedBase
+public import Response.Regular.ExpPinTail
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

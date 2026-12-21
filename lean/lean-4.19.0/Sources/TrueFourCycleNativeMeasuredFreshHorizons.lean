@@ -1,5 +1,8 @@
-import TrueFourCycleNativeNamedFreshCompetitors
-import TrueFourCycleNativeExactOldSlices
+module
+
+public import TrueFourCycleNativeNamedFreshCompetitors
+public import TrueFourCycleNativeExactOldSlices
+@[expose] public section
 
 /-! A freshly opened side cone may use an actual previously
 measured named clock as its horizon. A fixed old pin section and

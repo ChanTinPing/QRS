@@ -1,5 +1,8 @@
-import ZigzagTwoSeedNear
-import Mathlib.Algebra.Order.Ring.GeomSum
+module
+
+public import ZigzagTwoSeedNear
+public import Mathlib.Algebra.Order.Ring.GeomSum
+@[expose] public section
 
 /-! Summing the outside and less-used exclusive counts for the near
 two-seed range. The outside sum is geometric and the exclusive sum has

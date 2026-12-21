@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateNamedPivotPhysical
-import TrueFourCycleCanonicalBraceInputs
-import TrueFourCycleNativeLateGenuineCanonicalSix
+module
+
+public import TrueFourCycleNativeLateNamedPivotPhysical
+public import TrueFourCycleCanonicalBraceInputs
+public import TrueFourCycleNativeLateGenuineCanonicalSix
+@[expose] public section
 
 /-! The literal six-selector raw tape of a declared named pivot
 enters the one-extra cap code. The marked scalar is dropped

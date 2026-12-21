@@ -1,4 +1,7 @@
-import ZigzagPosMomLedgerWindow
+module
+
+public import ZigzagPosMomLedgerWindow
+@[expose] public section
 
 /-! The graph-level screen is independent of the trial, placement
 and the choice of the two fields. -/

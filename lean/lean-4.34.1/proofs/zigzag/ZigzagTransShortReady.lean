@@ -1,6 +1,9 @@
-import ZigzagTransSettings
-import ZigzagTransAverage
-import ZigzagTransSplit
+module
+
+public import ZigzagTransSettings
+public import ZigzagTransAverage
+public import ZigzagTransSplit
+@[expose] public section
 open Finset Real
 open scoped Classical Topology
 noncomputable section

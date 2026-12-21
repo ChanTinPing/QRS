@@ -1,5 +1,8 @@
-import Response.SATModel.Dyadic
-import Response.SATModel.Subdivision
+module
+
+public import Response.SATModel.Dyadic
+public import Response.SATModel.Subdivision
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

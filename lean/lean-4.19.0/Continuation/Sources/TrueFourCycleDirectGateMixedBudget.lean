@@ -1,4 +1,7 @@
-import BookSingleSurvivalOffPathTiming
+module
+
+public import BookSingleSurvivalOffPathTiming
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

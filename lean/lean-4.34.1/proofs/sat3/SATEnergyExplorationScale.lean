@@ -1,4 +1,7 @@
-import SATEnergyAdaptiveLocal
+module
+
+public import SATEnergyAdaptiveLocal
+@[expose] public section
 
 /-!
 # A finite typed-forest exploration scale

@@ -1,5 +1,8 @@
-import Response.Regular.ColouredPins
-import Response.Regular.ColouredRoute
+module
+
+public import Response.Regular.ColouredPins
+public import Response.Regular.ColouredRoute
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

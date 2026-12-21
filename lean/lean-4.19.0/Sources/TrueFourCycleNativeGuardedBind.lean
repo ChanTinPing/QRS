@@ -1,4 +1,7 @@
-import TrueFourCycleNativeScopeExactGeometry
+module
+
+public import TrueFourCycleNativeScopeExactGeometry
+@[expose] public section
 
 /-! Composition of an honestly stopped transcript. The second
 phase is entered only on a completed first phase, with the

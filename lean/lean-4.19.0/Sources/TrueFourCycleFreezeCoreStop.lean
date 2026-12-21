@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedFrozen
-import TrueFourCycleFiniteOwnedConeGeometry
+module
+
+public import TrueFourCycleAnnotatedFrozen
+public import TrueFourCycleFiniteOwnedConeGeometry
+@[expose] public section
 
 /-! Presetting named core clocks preserves the exact first-alias event. This
 requires the canonical shared core owner, and is false for arbitrary pinned

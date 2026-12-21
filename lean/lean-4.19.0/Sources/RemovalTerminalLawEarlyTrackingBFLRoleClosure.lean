@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleChronological
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleChronological
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open scoped BigOperators

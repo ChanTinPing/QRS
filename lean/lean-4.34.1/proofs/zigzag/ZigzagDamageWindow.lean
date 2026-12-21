@@ -1,5 +1,8 @@
-import ZigzagPlacementWindow
-import ZigzagDamageMass
+module
+
+public import ZigzagPlacementWindow
+public import ZigzagDamageMass
+@[expose] public section
 
 /-! The numerical envelope in the repair damage estimate has a power
 saving on every sufficiently large residual set, outside one rare set

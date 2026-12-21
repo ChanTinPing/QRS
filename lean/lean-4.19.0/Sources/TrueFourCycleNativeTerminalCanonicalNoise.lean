@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalGuardProbability
-import TrueFourCycleNativeTerminalRankNoise
+module
+
+public import TrueFourCycleNativeTerminalGuardProbability
+public import TrueFourCycleNativeTerminalRankNoise
+@[expose] public section
 
 /-! Genuine late noise on one original full triangle ranking.
 After the actual accepted cutoff the C4 statistic is concentrated

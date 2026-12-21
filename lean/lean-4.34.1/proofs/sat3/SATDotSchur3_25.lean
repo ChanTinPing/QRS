@@ -1,4 +1,7 @@
-import SATSchurBitTrace
+module
+
+public import SATSchurBitTrace
+@[expose] public section
 
 /-! Kernel check of the pinned order-three Schur row 25. -/
 namespace Response.SATSign

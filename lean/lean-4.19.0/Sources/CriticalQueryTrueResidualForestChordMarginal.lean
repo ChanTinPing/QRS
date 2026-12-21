@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordLeading
+module
+
+public import CriticalQueryTrueResidualForestChordLeading
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

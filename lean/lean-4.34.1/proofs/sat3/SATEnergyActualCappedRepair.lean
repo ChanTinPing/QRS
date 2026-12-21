@@ -1,4 +1,7 @@
-import SATEnergyClockCapsApprox
+module
+
+public import SATEnergyClockCapsApprox
+@[expose] public section
 
 /-!
 # One common capped physical repair rule at the actual planted clause

@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffClockSwap
-import TrueFourCycleHigherOffFiniteCells
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import TrueFourCycleHigherOffClockSwap
+public import TrueFourCycleHigherOffFiniteCells
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! Draft independent whole-replica centering identity.  It applies
 before a read trace is exposed (there is no conditional independence

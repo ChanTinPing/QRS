@@ -1,4 +1,7 @@
-import SATReversePanelGather
+module
+
+public import SATReversePanelGather
+@[expose] public section
 
 noncomputable section
 open scoped Classical

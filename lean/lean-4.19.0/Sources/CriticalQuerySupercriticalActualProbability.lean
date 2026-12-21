@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalActualHost
+module
+
+public import CriticalQuerySupercriticalActualHost
+@[expose] public section
 
 /-! Actual original deletion law: the exceptional terminal host mass
 in the supercritical support separation tends to zero. -/

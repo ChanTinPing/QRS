@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreHomogeneousMarkMean
-import TrueFourCycleRestoreHomogeneousFold
-import TrueFourCycleRestoreSingleDiagonalIncidence
+module
+
+public import TrueFourCycleRestoreHomogeneousMarkMean
+public import TrueFourCycleRestoreHomogeneousFold
+public import TrueFourCycleRestoreSingleDiagonalIncidence
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.PrefixMixture JSP960.RemovalTerminalLaw

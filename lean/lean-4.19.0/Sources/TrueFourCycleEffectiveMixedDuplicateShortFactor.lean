@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuplicateOccupiedLongArms
+module
+
+public import TrueFourCycleEffectiveDuplicateOccupiedLongArms
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleCappedMixedSeries
-import TrueFourCycleAbstractSuffixChoices
+module
+
+public import TrueFourCycleCappedMixedSeries
+public import TrueFourCycleAbstractSuffixChoices
+@[expose] public section
 
 /-! Polynomial-cost double enumeration for a stopped physical
 support plus abstract continuation. The two different label prices

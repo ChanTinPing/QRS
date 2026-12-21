@@ -1,5 +1,8 @@
-import Response.Regular.LostSupport
-import Response.Regular.OverlapLift
+module
+
+public import Response.Regular.LostSupport
+public import Response.Regular.OverlapLift
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 noncomputable section

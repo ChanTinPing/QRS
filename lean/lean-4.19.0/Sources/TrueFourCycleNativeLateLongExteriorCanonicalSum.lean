@@ -1,8 +1,11 @@
-import TrueFourCycleNativeLateLongExteriorAllSheets
-import TrueFourCycleNativeLateLongExteriorFinalScalar
-import TrueFourCycleNativeLateLongExteriorCanonicalHost
-import TrueFourCycleNativeLateTetraExteriorCanonicalSum
-import TrueFourCycleNativeLateLongTwoSparse
+module
+
+public import TrueFourCycleNativeLateLongExteriorAllSheets
+public import TrueFourCycleNativeLateLongExteriorFinalScalar
+public import TrueFourCycleNativeLateLongExteriorCanonicalHost
+public import TrueFourCycleNativeLateTetraExteriorCanonicalSum
+public import TrueFourCycleNativeLateLongTwoSparse
+@[expose] public section
 
 /-! Sum the actual true-prefix, low-raw ordinary rejected
 pivots for every allowable induced long core on one fixed

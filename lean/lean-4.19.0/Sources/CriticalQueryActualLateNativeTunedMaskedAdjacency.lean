@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeMaskedAdjacency
-import CriticalQueryActualLateNativeFullyNominalAdjacency
+module
+
+public import CriticalQueryActualLateNativeMaskedAdjacency
+public import CriticalQueryActualLateNativeFullyNominalAdjacency
+@[expose] public section
 
 /-! Native, host-calibrated full adjacency projected to an arbitrary
 deterministic edge mask at critical support size. No claim is made here

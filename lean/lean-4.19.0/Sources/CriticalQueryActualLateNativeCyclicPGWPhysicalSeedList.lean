@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWPhysicalRoots
-import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
-import CriticalQueryActualLateNativeReferenceForestAtomPGWCountProfile
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPhysicalRoots
+public import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWCountProfile
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

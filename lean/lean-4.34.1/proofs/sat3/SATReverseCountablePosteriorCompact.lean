@@ -1,5 +1,8 @@
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.Topology.UnitInterval
+@[expose] public section
 
 /-! XXVI §5: compactify only the countable posterior coordinates.
 A limit can a priori lose mass to infinity, but a preserved probability

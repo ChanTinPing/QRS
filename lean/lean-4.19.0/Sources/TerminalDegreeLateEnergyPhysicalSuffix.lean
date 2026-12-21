@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyOriginalTransfer
-import TerminalDegreeLateEnergyTwoRoot
-import TerminalDegreePhysicalGrid
+module
+
+public import TerminalDegreeLateEnergyOriginalTransfer
+public import TerminalDegreeLateEnergyTwoRoot
+public import TerminalDegreePhysicalGrid
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

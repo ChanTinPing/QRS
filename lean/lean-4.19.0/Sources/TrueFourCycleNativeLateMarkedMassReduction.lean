@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateFiberIntegral
-import TrueFourCycleNativeSeedSignedDiscard
-import TrueFourCycleNativeInitialSignedGuard
-import TrueFourCycleNativeLateObservedPositions
+module
+
+public import TrueFourCycleNativeLateFiberIntegral
+public import TrueFourCycleNativeSeedSignedDiscard
+public import TrueFourCycleNativeInitialSignedGuard
+public import TrueFourCycleNativeLateObservedPositions
+@[expose] public section
 
 /-! The exact finite reduction of a raw marked contribution to the
 two *marked* stopped losses. In particular the right-hand loss sums

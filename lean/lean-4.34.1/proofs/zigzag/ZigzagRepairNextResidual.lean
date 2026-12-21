@@ -1,5 +1,8 @@
-import ZigzagRepairNextCount
-import ZigzagRepairNextFixed
+module
+
+public import ZigzagRepairNextCount
+public import ZigzagRepairNextFixed
+@[expose] public section
 
 /-! Residual permutations whose large cells are covered by a small
 exceptional vertex set. The exceptional set need not be fixed across

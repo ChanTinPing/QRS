@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldNamedFixedPlan
-import TrueFourCycleOpenWedgeOldFixedPlan
-import TrueFourCycleNativeLateLongChartAdmission
+public import TrueFourCycleOpenWedgeOldNamedFixedPlan
+public import TrueFourCycleOpenWedgeOldFixedPlan
+public import TrueFourCycleNativeLateLongChartAdmission
+@[expose] public section
 
 /-! Named pivots have no private terminal path to pay. The bookkeeping
 can reuse the fixed-chart type by indexing its empty private branch with

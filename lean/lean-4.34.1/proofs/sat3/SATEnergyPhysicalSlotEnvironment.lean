@@ -1,5 +1,8 @@
-import SATEnergyStationarySlotLaw
-import SATEnergyPoissonCampbellNonnegative
+module
+
+public import SATEnergyStationarySlotLaw
+public import SATEnergyPoissonCampbellNonnegative
+@[expose] public section
 
 /-! Genuine slot environment: the marked child's sibling and the two
 unmarked Poisson arm cofactors have the actual stationary law. -/

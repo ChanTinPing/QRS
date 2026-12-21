@@ -1,5 +1,8 @@
-import Response.QRS.Coarse
-import Mathlib.Tactic.NormNum
+module
+
+public import Response.QRS.Coarse
+public import Mathlib.Tactic.NormNum
+@[expose] public section
 open NNReal Finset
 noncomputable section
 namespace Response.QRS.Examples

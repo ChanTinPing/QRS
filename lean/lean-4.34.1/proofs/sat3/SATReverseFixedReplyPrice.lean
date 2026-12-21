@@ -1,5 +1,8 @@
-import SATReverseReplyKL
-import SATReverseHistoryVanish
+module
+
+public import SATReverseReplyKL
+public import SATReverseHistoryVanish
+@[expose] public section
 
 /-! No clock or degree cutoff. The path reversal is applied to the
 recursive information bill of the original fixed channel itself. -/

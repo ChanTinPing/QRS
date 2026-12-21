@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualInducedHost
-import CriticalQueryTrueResidualWholeSampleCut
+module
+
+public import CriticalQueryTrueResidualInducedHost
+public import CriticalQueryTrueResidualWholeSampleCut
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO

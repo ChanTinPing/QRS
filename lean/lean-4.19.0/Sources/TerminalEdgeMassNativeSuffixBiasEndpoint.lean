@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativeSuffixMeanBiasActual
-import BookPrivateCavitySameMStaticTrueDegreeGateHostScalarPrefixTail
+module
+
+public import TerminalEdgeMassNativeSuffixMeanBiasActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostScalarPrefixTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

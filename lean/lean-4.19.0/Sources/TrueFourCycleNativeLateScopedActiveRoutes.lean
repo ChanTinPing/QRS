@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLatePairedLanes
-import TrueFourCycleNativeLateSharedSuffixCount
+module
+
+public import TrueFourCycleNativeLatePairedLanes
+public import TrueFourCycleNativeLateSharedSuffixCount
+@[expose] public section
 
 /-! Actual nonzero effective braces supply two *routed* clock
 paths with the original selectors. This also applies when the

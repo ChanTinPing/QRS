@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffSameCutStoppedGate
-import TrueFourCycleIndependentOffFreshPhysicalPairingRate
+module
+
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+public import TrueFourCycleIndependentOffFreshPhysicalPairingRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter Set JSP960.TerminalDegreeAdaptive

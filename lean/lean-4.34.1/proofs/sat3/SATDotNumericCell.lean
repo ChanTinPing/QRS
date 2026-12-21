@@ -1,5 +1,8 @@
-import SATDotNumericCorner
-import SATDotMixedCells
+module
+
+public import SATDotNumericCorner
+public import SATDotMixedCells
+@[expose] public section
 
 /-! Real meaning of an integer-cell certificate.  The very same chart
 handles the seven signed mixed rows and the positive-mass pure rows. -/

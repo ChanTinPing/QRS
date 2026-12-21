@@ -1,5 +1,8 @@
-import SATEnergyActualClockHalfLocality
-import SATEnergyActualClockRepair
+module
+
+public import SATEnergyActualClockHalfLocality
+public import SATEnergyActualClockRepair
+@[expose] public section
 
 /-!
 # The tested clause's soft cavity read is a function of just one half

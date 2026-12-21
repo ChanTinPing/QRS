@@ -1,5 +1,8 @@
-import ERReportStageSplice
-import ERReportOldBand
+module
+
+public import ERReportStageSplice
+public import ERReportOldBand
+@[expose] public section
 
 /-! The added old-only guard is paid on the actual shortened
 reattachment kernel, not on its original long prefix or a different

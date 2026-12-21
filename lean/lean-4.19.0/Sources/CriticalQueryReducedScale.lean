@@ -1,6 +1,9 @@
-import CriticalQueryCanonicalPopHsq
-import CriticalQueryJointActualError
-import CriticalQueryActualCoarseCaps
+module
+
+public import CriticalQueryCanonicalPopHsq
+public import CriticalQueryJointActualError
+public import CriticalQueryActualCoarseCaps
+@[expose] public section
 
 /-!
 # A common quantitative regime for the true early marked comparison

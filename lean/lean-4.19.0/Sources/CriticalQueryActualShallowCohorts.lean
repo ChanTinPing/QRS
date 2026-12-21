@@ -1,5 +1,8 @@
-import CriticalQueryActualCanonicalRareTail
-import CriticalQueryActualCohortBook
+module
+
+public import CriticalQueryActualCanonicalRareTail
+public import CriticalQueryActualCohortBook
+@[expose] public section
 
 /-! Count those genuine steps for which the cohort archive is still
 too shallow for a fixed number of spectral unfoldings. Each restart

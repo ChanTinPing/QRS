@@ -1,4 +1,7 @@
-import ZigzagRepairNextProfile
+module
+
+public import ZigzagRepairNextProfile
+@[expose] public section
 
 /-! Explicit convex secants controlling both overlap ranges. -/
 open Finset Real

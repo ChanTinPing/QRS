@@ -1,4 +1,7 @@
-import Response.ER.Histogram
+module
+
+public import Response.ER.Histogram
+@[expose] public section
 open Finset Real Response.Regular
 noncomputable section
 namespace Response.ER.Profile

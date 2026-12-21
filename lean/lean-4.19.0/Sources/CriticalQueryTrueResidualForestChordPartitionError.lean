@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordDefectiveSum
+module
+
+public import CriticalQueryTrueResidualForestChordDefectiveSum
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

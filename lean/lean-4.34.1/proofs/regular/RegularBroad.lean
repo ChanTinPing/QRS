@@ -1,6 +1,9 @@
-import RegularDisjoint
-import RegularPairTiltSupport
-import RegularPlantedTotal
+module
+
+public import RegularDisjoint
+public import RegularPairTiltSupport
+public import RegularPlantedTotal
+@[expose] public section
 
 /-! A finite packing inequality for the low-overlap pairs of retained
 messages and the rejected portion of the two-copy window. -/

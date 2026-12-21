@@ -1,4 +1,7 @@
-import ERHistoryDepth
+module
+
+public import ERHistoryDepth
+@[expose] public section
 
 /-! To charge all possible perturbations at depth r, take a maximum
 for one replaced subtree and add over its possible locations.

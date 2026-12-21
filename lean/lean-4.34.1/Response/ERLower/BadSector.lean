@@ -1,7 +1,10 @@
-import Response.ERLower.PriorWindow
-import Response.ERLower.PriorTail
-import Response.ERLower.RawVariation
-import Response.ERLower.PoissonTail
+module
+
+public import Response.ERLower.PriorWindow
+public import Response.ERLower.PriorTail
+public import Response.ERLower.RawVariation
+public import Response.ERLower.PoissonTail
+@[expose] public section
 
 /-! Global and bad-prior weighted charges before taking the two Poisson
 tails. Bounds are linear in the genuine joint posterior defect. -/

@@ -1,7 +1,10 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassHandshake
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassPrefix
-import TerminalDegreeLateEnergyWedgeRate
-import TerminalDegreeLateUnivariatePrefixTail
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassHandshake
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassPrefix
+public import TerminalDegreeLateEnergyWedgeRate
+public import TerminalDegreeLateUnivariatePrefixTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

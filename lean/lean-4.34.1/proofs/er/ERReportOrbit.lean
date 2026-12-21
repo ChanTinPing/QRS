@@ -1,5 +1,8 @@
-import ERReportCut
-import Response.SATGraph.Occupancy
+module
+
+public import ERReportCut
+public import Response.SATGraph.Occupancy
+@[expose] public section
 
 /-! The offset removed with the named star is counted in the actual
 unoriented-request alphabet, including the doubled self-reversing

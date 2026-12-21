@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFixedStoppedWheel
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFixedStoppedWheel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

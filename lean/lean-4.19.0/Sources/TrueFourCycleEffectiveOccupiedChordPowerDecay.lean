@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOccupiedChordWeighted
-import TrueFourCycleEffectiveMixedNeutralScalarCharges
+module
+
+public import TrueFourCycleEffectiveOccupiedChordWeighted
+public import TrueFourCycleEffectiveMixedNeutralScalarCharges
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Asymptotics

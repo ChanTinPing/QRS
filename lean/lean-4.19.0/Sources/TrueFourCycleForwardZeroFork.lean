@@ -1,6 +1,9 @@
-import TrueFourCycleForwardAllRecords
-import TrueFourCycleForwardSelectedCore
-import BookJointSurvivalBanPrune
+module
+
+public import TrueFourCycleForwardAllRecords
+public import TrueFourCycleForwardSelectedCore
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! A completed zero-extra forward fork produces jointly disjoint eager
 letter addresses for all genuine assays. Its selected ordinary resource

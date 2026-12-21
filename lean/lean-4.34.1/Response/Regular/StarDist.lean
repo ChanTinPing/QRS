@@ -1,5 +1,8 @@
-import Response.Regular.TypePayment
-import Response.Regular.TapeMass
+module
+
+public import Response.Regular.TypePayment
+public import Response.Regular.TapeMass
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

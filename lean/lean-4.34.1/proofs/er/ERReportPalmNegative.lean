@@ -1,5 +1,8 @@
-import ERReportHole
-import Response.ERLower.HeadMoments
+module
+
+public import ERReportHole
+public import Response.ERLower.HeadMoments
+@[expose] public section
 
 /-! Under the actual uniform fixed-stock typed matching, distinct named
 slots of the same symbol have negatively correlated hole indicators.

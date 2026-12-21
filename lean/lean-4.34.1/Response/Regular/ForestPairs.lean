@@ -1,4 +1,7 @@
-import Response.ER.Fibre
+module
+
+public import Response.ER.Fibre
+@[expose] public section
 
 open Finset Response.ER Response.ER.Warning
 open scoped Classical

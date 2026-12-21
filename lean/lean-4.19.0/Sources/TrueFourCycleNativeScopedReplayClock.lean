@@ -1,5 +1,8 @@
-import TrueFourCycleNativePrivateDeepOrigin
-import TrueFourCycleNativeCanonicalLogicalRaw
+module
+
+public import TrueFourCycleNativePrivateDeepOrigin
+public import TrueFourCycleNativeCanonicalLogicalRaw
+@[expose] public section
 
 /-! The finite old replay clock relation is exact. Its raw keys are
 the real triangle type and priority replica. Its logical keys keep

@@ -1,4 +1,7 @@
-import SATEnergyMeasuredPoisson
+module
+
+public import SATEnergyMeasuredPoisson
+@[expose] public section
 
 /-!
 # From a pointwise last-clause bound to the true measured Poisson budget

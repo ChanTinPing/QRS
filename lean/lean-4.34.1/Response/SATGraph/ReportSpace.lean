@@ -1,6 +1,9 @@
-import Response.SATGraph.FiniteImage
-import Response.SATGraph.CenterPanel
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Response.SATGraph.FiniteImage
+public import Response.SATGraph.CenterPanel
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+@[expose] public section
 
 /-!
 # The compact space of calibrated probability-valued reports

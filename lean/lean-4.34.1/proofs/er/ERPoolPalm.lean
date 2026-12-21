@@ -1,4 +1,7 @@
-import ERPoolTransfer
+module
+
+public import ERPoolTransfer
+@[expose] public section
 
 /-! A uniformly chosen physical port sees the excess-degree law.
 The number of stars per macro cancels the normalizing factor exactly. -/

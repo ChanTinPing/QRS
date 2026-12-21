@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualCommonHole
-import CriticalQueryTrueResidualForestSpectralProbability
-import CriticalQueryFixedSampleTrace
+module
+
+public import CriticalQueryTrueResidualCommonHole
+public import CriticalQueryTrueResidualForestSpectralProbability
+public import CriticalQueryFixedSampleTrace
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeActualActiveFrame
-import TrueFourCycleNativeLateGenuineAbsorbedReplay
+module
+
+public import TrueFourCycleNativeActualActiveFrame
+public import TrueFourCycleNativeLateGenuineAbsorbedReplay
+@[expose] public section
 
 /-! A simple actual anchor arm has enrolled spokes throughout it.
 At every noninitial arm label the literal birth parents lie in the

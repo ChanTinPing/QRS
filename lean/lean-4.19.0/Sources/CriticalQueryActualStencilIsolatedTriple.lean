@@ -1,4 +1,7 @@
-import CriticalQueryActualDistinctTriplePayoff
+module
+
+public import CriticalQueryActualDistinctTriplePayoff
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

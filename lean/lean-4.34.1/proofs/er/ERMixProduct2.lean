@@ -1,5 +1,8 @@
-import ERMixMark
-import Response.ERLower.SocketShift
+module
+
+public import ERMixMark
+public import Response.ERLower.SocketShift
+@[expose] public section
 
 /-! Two marks on the same Poisson likelihood. Diagonal marks use
 the actual second moment, even for degenerate likelihoods. -/

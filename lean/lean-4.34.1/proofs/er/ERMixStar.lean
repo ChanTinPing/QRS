@@ -1,4 +1,7 @@
-import ERMixInput
+module
+
+public import ERMixInput
+@[expose] public section
 
 /-! A sample includes the Poisson degree, then a finite list of iid
 prior and report pairs. The allocation splits a live star uniformly

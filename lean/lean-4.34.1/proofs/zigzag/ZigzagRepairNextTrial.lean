@@ -1,4 +1,7 @@
-import ZigzagRepairNextProjection
+module
+
+public import ZigzagRepairNextProjection
+@[expose] public section
 
 /-! A trial consists of observed independent classes and a residual
 template. Uniformly permute that template and average its normalized

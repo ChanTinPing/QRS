@@ -1,4 +1,7 @@
-import ERChartCut
+module
+
+public import ERChartCut
+@[expose] public section
 
 /-! The star count and the calibrated input law vary together.
 The Poisson envelope permits both limits in the same subsequence. -/

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeTrueSpliceMean
+module
+
+public import CriticalQueryActualLateNativeTrueSpliceMean
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

@@ -1,5 +1,8 @@
-import Mathlib.Data.Nat.Choose.Cast
-import Response.Zigzag.Slice
+module
+
+public import Mathlib.Data.Nat.Choose.Cast
+public import Response.Zigzag.Slice
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

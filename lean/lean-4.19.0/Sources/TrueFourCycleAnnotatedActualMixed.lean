@@ -1,5 +1,8 @@
-import TrueFourCycleAnnotatedFirstAlias
-import TrueFourCyclePreplantedAliasSupport
+module
+
+public import TrueFourCycleAnnotatedFirstAlias
+public import TrueFourCyclePreplantedAliasSupport
+@[expose] public section
 
 /-! Exact instrumented timed scanners. Unlike a terminal chronology
 readout, the instrumented one retains all genuine physical invocations

@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortPortMultiplicity
-import TrueFourCycleIndependentOffShortRerootLiteralExposures
-import TrueFourCycleIndependentOffShortInjectiveTailFromWidth
+module
+
+public import TrueFourCycleIndependentOffShortPortMultiplicity
+public import TrueFourCycleIndependentOffShortRerootLiteralExposures
+public import TrueFourCycleIndependentOffShortInjectiveTailFromWidth
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

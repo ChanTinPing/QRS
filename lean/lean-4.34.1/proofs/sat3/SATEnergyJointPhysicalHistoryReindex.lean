@@ -1,5 +1,8 @@
-import SATEnergyJointGraftActualEdge
-import SATEnergyPhysicalHistoryReindex
+module
+
+public import SATEnergyJointGraftActualEdge
+public import SATEnergyPhysicalHistoryReindex
+@[expose] public section
 
 /-! The selected source history can be moved back to its true original
 named position by a simultaneously measurable physical address

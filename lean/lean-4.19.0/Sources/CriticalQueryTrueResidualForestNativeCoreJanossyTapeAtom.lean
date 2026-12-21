@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
-import CriticalQueryTrueResidualForestNativeCorePlantedNoOtherCycle
-import CriticalQueryTrueResidualForestNativeCorePlantedParentSum
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyVeto
+public import CriticalQueryTrueResidualForestNativeCorePlantedNoOtherCycle
+public import CriticalQueryTrueResidualForestNativeCorePlantedParentSum
+@[expose] public section
 
 /-! The exact seed/tape atom is a measurable canonical eager atom,
 including absorption after the seeded queue empties. -/

@@ -1,4 +1,7 @@
-import SATTaggedEdge
+module
+
+public import SATTaggedEdge
+@[expose] public section
 
 /-! The accepted intervals form a path from the root tangent to 1.
 The certificate does not require knots to be equally spaced. -/

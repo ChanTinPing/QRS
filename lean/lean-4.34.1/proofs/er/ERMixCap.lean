@@ -1,6 +1,9 @@
-import ERMixTilt
-import ERMixCompetitors
-import ERMixBareLoss
+module
+
+public import ERMixTilt
+public import ERMixCompetitors
+public import ERMixBareLoss
+@[expose] public section
 
 /-! A deterministic envelope for an interior colour. A quadratic
 penalty around the tilted mean avoids any tail probabilities. -/

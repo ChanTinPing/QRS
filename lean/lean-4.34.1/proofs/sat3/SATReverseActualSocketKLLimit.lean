@@ -1,4 +1,7 @@
-import SATReverseActualSocketKLAverage
+module
+
+public import SATReverseActualSocketKLAverage
+@[expose] public section
 
 /-! Both variable and clause sides of the genuine socket have
 vanishing mean full-record KL to the original cavity continuation

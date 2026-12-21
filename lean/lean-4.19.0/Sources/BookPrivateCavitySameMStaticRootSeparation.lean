@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticRootL1
+module
+
+public import BookPrivateCavitySameMStaticRootL1
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly

@@ -1,4 +1,7 @@
-import FVChaosCorners
+module
+
+public import FVChaosCorners
+@[expose] public section
 
 /-!
 # Moving a local discrepancy to each specified site

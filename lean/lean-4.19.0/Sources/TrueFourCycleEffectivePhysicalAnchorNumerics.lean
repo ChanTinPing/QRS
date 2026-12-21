@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalStarGeometry
-import TrueFourCycleEffectiveDuhamelLogBudget
+module
+
+public import TrueFourCycleEffectivePhysicalStarGeometry
+public import TrueFourCycleEffectiveDuhamelLogBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

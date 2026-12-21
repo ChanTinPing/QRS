@@ -1,5 +1,8 @@
-import ZigzagProfileCosts
-import ZigzagProfileTypical
+module
+
+public import ZigzagProfileCosts
+public import ZigzagProfileTypical
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

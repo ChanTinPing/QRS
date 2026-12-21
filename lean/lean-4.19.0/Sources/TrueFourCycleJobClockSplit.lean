@@ -1,4 +1,7 @@
-import TrueFourCycleSingleChargeTags
+module
+
+public import TrueFourCycleSingleChargeTags
+@[expose] public section
 
 /-! A merged physical birth chain need not be time ordered in one
 array. Split it at monotone changes of the actual source job. Every

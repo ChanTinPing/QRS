@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticOneSidedBias
+module
+
+public import BookPrivateCavitySameMStaticOneSidedBias
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Finset

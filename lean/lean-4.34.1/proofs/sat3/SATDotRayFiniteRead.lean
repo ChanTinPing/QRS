@@ -1,4 +1,7 @@
-import SATDotRayGeometric
+module
+
+public import SATDotRayGeometric
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray

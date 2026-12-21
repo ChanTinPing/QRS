@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFrontierDecodeCount
-import TrueFourCycleNativeLateExactRejectedChart
+module
+
+public import TrueFourCycleNativeLateFrontierDecodeCount
+public import TrueFourCycleNativeLateExactRejectedChart
+@[expose] public section
 
 /-! The selected endpoint is included at the actual crossing.
 Its known word is a function of that chart's visible rows, not

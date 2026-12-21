@@ -1,4 +1,7 @@
-import Response.Regular.HitMoment
+module
+
+public import Response.Regular.HitMoment
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import CriticalQueryTruePhysicalVisibleLatch
+module
+
+public import CriticalQueryTruePhysicalVisibleLatch
+@[expose] public section
 
 /-! Turning host empirical squared-degree tails into a bound on the
 actually selected, shorter processed sequence. The adaptively processed

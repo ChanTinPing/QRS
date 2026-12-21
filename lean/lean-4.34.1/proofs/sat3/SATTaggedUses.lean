@@ -1,4 +1,7 @@
-import SATTaggedOrder
+module
+
+public import SATTaggedOrder
+@[expose] public section
 
 /-! The two uses of one-point replacement on actual UnitInterval marks. -/
 noncomputable section

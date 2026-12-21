@@ -1,7 +1,10 @@
-import TrueFourCycleNativeTetraOldEnrollment
-import TrueFourCycleNativeTetraPackedComparison
-import TrueFourCycleNativeOwnedIntegralTools
-import TrueFourCycleNativeOwnedPartitionIntegral
+module
+
+public import TrueFourCycleNativeTetraOldEnrollment
+public import TrueFourCycleNativeTetraPackedComparison
+public import TrueFourCycleNativeOwnedIntegralTools
+public import TrueFourCycleNativeOwnedPartitionIntegral
+@[expose] public section
 
 /-! One true tetra owner already chosen on the original six sweeps.
 The comparison pays exactly its exterior and a six-bank raw

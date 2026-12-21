@@ -1,4 +1,7 @@
-import TrueFourCycleExtraArmNoReturn
+module
+
+public import TrueFourCycleExtraArmNoReturn
+@[expose] public section
 
 /-! Compress actual cross-basin motion on the one-extra sector to the
 bounded set of genuine exceptional labels. The bound is independent

@@ -1,4 +1,7 @@
-import TrueFourCycleBirthColour
+module
+
+public import TrueFourCycleBirthColour
+@[expose] public section
 
 /-! An ordinary fixed-initial-anchor link is an oriented parent forest.
 Along a simple link path starting at rank zero each step is necessarily

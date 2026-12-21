@@ -1,4 +1,7 @@
-import Response.ER.Clash
+module
+
+public import Response.ER.Clash
+@[expose] public section
 open Finset Real Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

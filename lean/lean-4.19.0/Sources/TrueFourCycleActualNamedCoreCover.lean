@@ -1,4 +1,7 @@
-import TrueFourCycleSharedCoreOneExtra
+module
+
+public import TrueFourCycleSharedCoreOneExtra
+@[expose] public section
 
 /-! The fixed declared read roster only has to cover the actual
 retained ordinary birth types and the admitted exceptional types.

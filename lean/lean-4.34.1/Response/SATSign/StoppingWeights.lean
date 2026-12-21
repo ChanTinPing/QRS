@@ -1,6 +1,9 @@
-import Response.SATSign.SchurPrior
-import Response.SATSign.TailSchur
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Response.SATSign.SchurPrior
+public import Response.SATSign.TailSchur
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 namespace Response.SATSign.Schur
 open Finset MeasureTheory Response.ER

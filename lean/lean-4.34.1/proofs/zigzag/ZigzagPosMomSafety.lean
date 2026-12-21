@@ -1,6 +1,9 @@
-import ZigzagPosMomSafe
-import ZigzagPosMomSmall
-import ZigzagPosMomSbar
+module
+
+public import ZigzagPosMomSafe
+public import ZigzagPosMomSmall
+public import ZigzagPosMomSbar
+@[expose] public section
 
 /-! The joint failure bound on the observed fibre, uniform outside a
 single exceptional event independent of the residual profiles. -/

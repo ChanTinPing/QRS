@@ -1,7 +1,10 @@
+module
+
 -- Source only. The ceiling cut partitions long factorial/short relative bills exactly.
-import TrueFourCycleAdjacentOpenTrimCutoff
-import TrueFourCycleAdjacentOpenActualPowerRates
-import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+public import TrueFourCycleAdjacentOpenTrimCutoff
+public import TrueFourCycleAdjacentOpenActualPowerRates
+public import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter JSP960.BookJointSurvival.Timeline

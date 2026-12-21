@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreGatedWeight
+module
+
+public import TrueFourCycleEffectiveRelativeCoreGatedWeight
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

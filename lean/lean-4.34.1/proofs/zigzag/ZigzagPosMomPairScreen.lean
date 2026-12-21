@@ -1,4 +1,7 @@
-import ZigzagPosMomScreen
+module
+
+public import ZigzagPosMomScreen
+@[expose] public section
 
 /-! Two bounds for the screened product. A nonzero product
 certifies separation. Sparse pairs pay only the single common

@@ -1,4 +1,7 @@
-import Response.Regular.JointCaps
+module
+
+public import Response.Regular.JointCaps
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

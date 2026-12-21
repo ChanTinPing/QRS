@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositivePathEdges
+
+public import BookPrivateCavitySameMStaticPositivePathEdges
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 
 variable {U V : Type*}

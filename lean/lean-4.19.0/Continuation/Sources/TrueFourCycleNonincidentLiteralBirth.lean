@@ -1,5 +1,8 @@
-import BookJointSurvivalBirthPrefix
-import TrueFourCycleNonincidentCrossEdge
+module
+
+public import BookJointSurvivalBirthPrefix
+public import TrueFourCycleNonincidentCrossEdge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

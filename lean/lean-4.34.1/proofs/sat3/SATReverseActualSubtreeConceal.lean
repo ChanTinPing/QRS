@@ -1,5 +1,8 @@
-import SATEnergyActualMarkedEdgeRoot
-import SATEnergyProductRefreshLaw
+module
+
+public import SATEnergyActualMarkedEdgeRoot
+public import SATEnergyProductRefreshLaw
+@[expose] public section
 
 /-! Concealing one existing subtree uses an honest coordinate swap:
 the branch removed from the previous record remains available but

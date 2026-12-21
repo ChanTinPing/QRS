@@ -1,10 +1,13 @@
+module
+
 -- Source only. Static real open-word rows at the exact accepted host.
-import TrueFourCycleAdjacentOpenShortStaticBadWords
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
-import TrueFourCycleAdjacentOpenNativeBareLinkRows
-import TrueFourCycleAdjacentOpenNativeChord
-import TrueFourCycleEffectiveShortOccupiedPathChart
-import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+public import TrueFourCycleAdjacentOpenShortStaticBadWords
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
+public import TrueFourCycleAdjacentOpenNativeBareLinkRows
+public import TrueFourCycleAdjacentOpenNativeChord
+public import TrueFourCycleEffectiveShortOccupiedPathChart
+public import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

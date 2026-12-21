@@ -1,4 +1,7 @@
-import ERReportFixed
+module
+
+public import ERReportFixed
+@[expose] public section
 
 open Filter MeasureTheory Finset
 open scoped Classical ENNReal Topology BoundedContinuousFunction

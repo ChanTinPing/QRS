@@ -1,6 +1,9 @@
-import RemovalTerminalLaw
-import RemovalTerminalLawReveal
-import Mathlib.Data.List.Sort
+module
+
+public import RemovalTerminalLaw
+public import RemovalTerminalLawReveal
+public import Mathlib.Data.List.Sort
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateNamedPivotSixCap
-import TrueFourCycleGuardedCappedMixedSeries
-import TrueFourCycleActualSixHighRate
+module
+
+public import TrueFourCycleNativeLateNamedPivotSixCap
+public import TrueFourCycleGuardedCappedMixedSeries
+public import TrueFourCycleActualSixHighRate
+@[expose] public section
 
 /-! A fixed declared tetrahedron with a named physical pivot pays one
 true reached extra beyond the induced preplant. The capped code is

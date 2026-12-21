@@ -1,4 +1,7 @@
-import TrueFourCycleGeometricRawTail
+module
+
+public import TrueFourCycleGeometricRawTail
+@[expose] public section
 
 /-! Retain the denominator saving in the raw four-cycle cutoff.
 A merely geometric-in-depth bound is not enough when removing the

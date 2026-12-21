@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicFrozenChart
-import CriticalQueryTrueResidualForestActualCanonicalDirected
+module
+
+public import CriticalQueryActualLateNativeCyclicFrozenChart
+public import CriticalQueryTrueResidualForestActualCanonicalDirected
+@[expose] public section
 
 /-! Measure-preserving disintegration of a literal cyclic key refined by
 all its frozen label assignments. Uses exactly the paper's physical

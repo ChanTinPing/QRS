@@ -1,5 +1,8 @@
-import CriticalQueryActualOldPhysicalSquare
-import CriticalQueryActualStencilLiftedScores
+module
+
+public import CriticalQueryActualOldPhysicalSquare
+public import CriticalQueryActualStencilLiftedScores
+@[expose] public section
 
 /-! An arbitrary nonnegative host score is integrated under the actual
 count-driven host-label history. Crucially the bound is by its population

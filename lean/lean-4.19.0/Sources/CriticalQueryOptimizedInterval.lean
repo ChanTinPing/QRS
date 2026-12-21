@@ -1,5 +1,8 @@
-import CriticalQueryActualHistoryChernoff
-import CriticalQueryActualHostBins
+module
+
+public import CriticalQueryActualHistoryChernoff
+public import CriticalQueryActualHostBins
+@[expose] public section
 
 /-!
 # Uniform optimized signed-score bound on genuinely adaptive FIFO batches

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSlotIncidenceTranspose
-import TrueFourCycleRawProxyNativeSourceSlots
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSlotIncidenceTranspose
+public import TrueFourCycleRawProxyNativeSourceSlots
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.RemovalTerminalLaw JSP960.BookJointSurvival.Timeline

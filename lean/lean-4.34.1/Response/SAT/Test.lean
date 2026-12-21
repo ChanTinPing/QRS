@@ -1,4 +1,7 @@
-import Response.SAT.Barrier
+module
+
+public import Response.SAT.Barrier
+@[expose] public section
 noncomputable section
 namespace Response.SAT.Barrier
 variable {ι : Type*} {K L : ι → ι → ℝ} {B : ℝ}

@@ -1,4 +1,7 @@
-import ERReportJointObserved
+module
+
+public import ERReportJointObserved
+@[expose] public section
 
 /-! Re-index a finite joint experiment by any injective visible code.
 Only positive atoms need a conditional-law identity. -/

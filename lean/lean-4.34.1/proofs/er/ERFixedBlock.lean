@@ -1,5 +1,8 @@
-import ERMacroDiagonal
-import ERStarTransfer
+module
+
+public import ERMacroDiagonal
+public import ERStarTransfer
+@[expose] public section
 
 /-! The two iterated limits can be proved with a fixed finite block.
 All spatial tests and all entropy tolerances share one diagonal sequence. -/

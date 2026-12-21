@@ -1,5 +1,8 @@
-import ZigzagRepairNextExtra
-import ZigzagRepairNextCrowded
+module
+
+public import ZigzagRepairNextExtra
+public import ZigzagRepairNextCrowded
+@[expose] public section
 
 /-! A per-column charge. It pays for a second hole as well as the
 global cardinality cutoff. -/

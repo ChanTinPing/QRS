@@ -1,4 +1,7 @@
-import SATTaggedBase
+module
+
+public import SATTaggedBase
+@[expose] public section
 
 /-! Integer upper bound for each profile's constant prior term, including
 signed coefficients. No replacement of the selected prior by its proxy. -/

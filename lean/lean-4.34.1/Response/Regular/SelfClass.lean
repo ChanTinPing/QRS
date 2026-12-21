@@ -1,4 +1,7 @@
-import Response.Regular.TapeSwitch
+module
+
+public import Response.Regular.TapeSwitch
+@[expose] public section
 
 open Finset Equiv
 open scoped Classical

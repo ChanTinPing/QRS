@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowReadable
+module
+
+public import SATEnergyFixedWindowReadable
+@[expose] public section
 /-! Inserting the entrance at an arbitrary position j in its arm
 orders the two arms according to the actual variable convention:
 first all negative literals, then all positive literals. -/

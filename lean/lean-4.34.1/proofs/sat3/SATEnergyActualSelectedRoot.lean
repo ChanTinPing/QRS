@@ -1,5 +1,8 @@
-import SATEnergyReadActualClause
-import SATEnergySameFullSelection
+module
+
+public import SATEnergyReadActualClause
+public import SATEnergySameFullSelection
+@[expose] public section
 
 /-!
 # The actual full signed-root law, read at one specified old clause

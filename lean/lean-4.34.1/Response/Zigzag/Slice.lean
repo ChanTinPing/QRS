@@ -1,5 +1,8 @@
-import Response.Zigzag.Joint
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Response.Zigzag.Joint
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

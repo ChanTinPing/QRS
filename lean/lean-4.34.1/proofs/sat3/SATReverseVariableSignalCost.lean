@@ -1,4 +1,7 @@
-import SATReverseForwardResidual
+module
+
+public import SATReverseForwardResidual
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

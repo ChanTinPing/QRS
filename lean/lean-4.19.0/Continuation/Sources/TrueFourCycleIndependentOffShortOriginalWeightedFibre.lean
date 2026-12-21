@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
-import TrueFourCycleIndependentOffNativeRetainedNumeric
+module
+
+public import TrueFourCycleIndependentOffShortDecoratedTrunkEquiv
+public import TrueFourCycleIndependentOffNativeRetainedNumeric
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.TrueFourCycle

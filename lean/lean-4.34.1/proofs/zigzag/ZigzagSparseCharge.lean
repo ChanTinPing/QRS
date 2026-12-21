@@ -1,4 +1,7 @@
-import ZigzagHighSparsePlacement
+module
+
+public import ZigzagHighSparsePlacement
+@[expose] public section
 
 /-! Stability of the sparse placement window under the actual
 edge correction. The correction may be logarithmic on the tails. -/

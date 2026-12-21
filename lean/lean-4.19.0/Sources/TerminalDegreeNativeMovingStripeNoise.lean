@@ -1,4 +1,7 @@
-import TerminalDegreeNativeMovingStripeFeasible
+module
+
+public import TerminalDegreeNativeMovingStripeFeasible
+@[expose] public section
 
 /-! A numerical specialization of the true moving-stripe bounds to
 the deterministic physical jump estimates. -/

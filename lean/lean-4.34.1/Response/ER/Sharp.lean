@@ -1,4 +1,7 @@
-import Response.ER.Monotone
+module
+
+public import Response.ER.Monotone
+@[expose] public section
 open Real MeasureTheory Finset ProbabilityTheory
 noncomputable section
 namespace Response.ER

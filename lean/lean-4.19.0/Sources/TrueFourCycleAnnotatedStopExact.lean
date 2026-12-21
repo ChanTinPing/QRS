@@ -1,4 +1,7 @@
-import TrueFourCycleAnnotatedFirstReadTransfer
+module
+
+public import TrueFourCycleAnnotatedFirstReadTransfer
+@[expose] public section
 
 /-! Physical registration and alias annotations cost no additional
 clock draws. The stopped encoder is the same adaptive permutation

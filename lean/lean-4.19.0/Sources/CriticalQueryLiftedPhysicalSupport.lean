@@ -1,5 +1,8 @@
-import CriticalQueryLiftedGuardedDrive
-import CriticalQueryCanonicalIntegerPath
+module
+
+public import CriticalQueryLiftedGuardedDrive
+public import CriticalQueryCanonicalIntegerPath
+@[expose] public section
 
 /-! A physically feasible reference-lift path has genuinely possible
 canonical answers, atom by atom. This is a support comparison (for

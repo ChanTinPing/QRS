@@ -1,5 +1,8 @@
-import BookJointSurvivalPhysicalBFLMaximum
-import BookPrivateCavityBFLStripeBootstrap
+module
+
+public import BookJointSurvivalPhysicalBFLMaximum
+public import BookPrivateCavityBFLStripeBootstrap
+@[expose] public section
 
 /-! Single remaining pre-closure hypothesis: the signed strip
 first-exit probability before the already controlled physical

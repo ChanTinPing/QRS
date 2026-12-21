@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveProbeOrderTail
-import TrueFourCyclePaidChainMeasure
+module
+
+public import TrueFourCycleEffectiveProbeOrderTail
+public import TrueFourCyclePaidChainMeasure
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset JSP960.BookJointSurvival JSP960.BookPrivateCavity

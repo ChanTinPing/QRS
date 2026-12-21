@@ -1,6 +1,9 @@
-import TerminalDegreeCleanOldWitness
-import TerminalDegreeActualInternalRoster
-import TerminalDegreeSingleWordEnvelope
+module
+
+public import TerminalDegreeCleanOldWitness
+public import TerminalDegreeActualInternalRoster
+public import TerminalDegreeSingleWordEnvelope
+@[expose] public section
 
 /-! The genuine old-label event uses a deterministic roster of clean,
 actually feasible ancestral words. Its long bound freezes the actual

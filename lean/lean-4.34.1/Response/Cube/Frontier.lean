@@ -1,4 +1,7 @@
-import Response.Cube.Feasible
+module
+
+public import Response.Cube.Feasible
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreBridgeMass
-import CriticalQueryReferenceVetoDependency
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreBridgeMass
+public import CriticalQueryReferenceVetoDependency
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

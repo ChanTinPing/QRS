@@ -1,5 +1,8 @@
-import TrueFourCycleFreshShortActualAtlasJoin
-import Mathlib.Data.List.OfFn
+module
+
+public import TrueFourCycleFreshShortActualAtlasJoin
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import SATEnergyBridge
-import Response.SATGraph.Extract
+module
+
+public import SATEnergyBridge
+public import Response.SATGraph.Extract
+@[expose] public section
 
 /-!
 # Lift the actual PaperFactory readKernel to its exact hidden matching

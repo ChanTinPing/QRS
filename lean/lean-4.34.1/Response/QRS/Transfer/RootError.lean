@@ -1,4 +1,7 @@
-import Response.QRS.Transfer.Replica
+module
+
+public import Response.QRS.Transfer.Replica
+@[expose] public section
 
 /-!
 # Linear rather than quadratic cost in the number of completions

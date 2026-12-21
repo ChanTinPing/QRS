@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedInjectiveWords
-import TrueFourCycleEffectiveOccupiedChordWheel
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedInjectiveWords
+public import TrueFourCycleEffectiveOccupiedChordWheel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess

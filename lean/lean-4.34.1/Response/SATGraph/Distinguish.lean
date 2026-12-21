@@ -1,5 +1,8 @@
-import Response.SATGraph.Shannon
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import Response.SATGraph.Shannon
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 /-!
 # Cost of distinguishing edges in an exchangeable order

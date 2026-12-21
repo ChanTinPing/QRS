@@ -1,5 +1,8 @@
-import CriticalQueryOldDriftQuadratic
-import CriticalQueryActualTwoMarked
+module
+
+public import CriticalQueryOldDriftQuadratic
+public import CriticalQueryActualTwoMarked
+@[expose] public section
 
 /-! # Full old-overlap deterministic Hellinger bill on true paths -/
 namespace JSP960.CriticalQuery.FixedSample.TrueChronology

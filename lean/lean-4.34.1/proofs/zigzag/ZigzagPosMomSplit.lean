@@ -1,4 +1,7 @@
-import ZigzagPosMomExchange
+module
+
+public import ZigzagPosMomExchange
+@[expose] public section
 
 /-! Disintegration of a test over the edges outside a residual vertex set. -/
 open Finset Real Filter

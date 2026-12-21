@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalPairReplayFeasible
-import CriticalQueryProspectiveCap
+module
+
+public import CriticalQueryPhysicalPairReplayFeasible
+public import CriticalQueryProspectiveCap
+@[expose] public section
 
 /-! Numerical room for the frozen replay is provided by the host maximum
 codegree, not by the law of actual labels. Before a valid pop, charging

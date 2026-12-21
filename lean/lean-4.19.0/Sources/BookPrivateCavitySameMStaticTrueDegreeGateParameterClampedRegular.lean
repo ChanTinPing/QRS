@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterClamped
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterForceRegularity
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterClamped
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterForceRegularity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Finset Filter JSP960.BookPrivateCavity.SameM.DegreeEnergy

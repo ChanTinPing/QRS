@@ -1,5 +1,8 @@
-import SATTaggedSix
-import SATTaggedHorner
+module
+
+public import SATTaggedSix
+public import SATTaggedHorner
+@[expose] public section
 
 /-! Soundness up to the two one-dimensional low/high column prices.
 Scale S is the common denominator of the frozen directions, Q of the rate.

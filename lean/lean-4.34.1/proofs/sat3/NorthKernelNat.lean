@@ -1,4 +1,7 @@
-import NorthKernelCheck
+module
+
+public import NorthKernelCheck
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite.Pack.Batch
 namespace NorthCert.Kernel
 set_option maxRecDepth 4096

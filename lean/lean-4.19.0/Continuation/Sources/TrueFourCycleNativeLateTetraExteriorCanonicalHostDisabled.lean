@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
-import TrueFourCycleNativeLateLongDisabledRows
-import TrueFourCycleNativeLateNamedPivotEffectiveActual
+module
+
+public import TrueFourCycleNativeLateTetraExteriorAnnealedSheet
+public import TrueFourCycleNativeLateLongDisabledRows
+public import TrueFourCycleNativeLateNamedPivotEffectiveActual
+@[expose] public section
 
 /-! Tetra exterior on the genuine shared prefix with an additional fixed
 seed face disabled throughout the six physical sweeps. The prefix law

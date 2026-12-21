@@ -1,5 +1,8 @@
-import SATEnergyActualMarkEverySlot
-import SATEnergyActualAskUnion
+module
+
+public import SATEnergyActualMarkEverySlot
+public import SATEnergyActualAskUnion
+@[expose] public section
 
 /-!
 # The real false request in every actual clock round

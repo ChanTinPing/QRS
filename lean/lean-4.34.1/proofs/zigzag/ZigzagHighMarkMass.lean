@@ -1,4 +1,7 @@
-import ZigzagHighMarkExponent
+module
+
+public import ZigzagHighMarkExponent
+@[expose] public section
 
 /-! Integrating the actual high-side exponent. This is the mark ratio
 after evaluating the graph envelope at fixed placements. -/

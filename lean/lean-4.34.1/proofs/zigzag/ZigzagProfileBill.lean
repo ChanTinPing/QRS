@@ -1,4 +1,7 @@
-import ZigzagProfileRoundMoment
+module
+
+public import ZigzagProfileRoundMoment
+@[expose] public section
 
 /-! The tangent to exp at log 4 suffices on the full interval. -/
 open Finset Real

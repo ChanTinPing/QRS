@@ -1,4 +1,7 @@
-import ZigzagPosMomBackDrift
+module
+
+public import ZigzagPosMomBackDrift
+@[expose] public section
 
 /-! Distinct copies of the marks on a common placement. Removing
 one uniform penalty leaves a nonnegative tag law with the required

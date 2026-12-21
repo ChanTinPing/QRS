@@ -1,4 +1,7 @@
-import Response.Regular.MeshEndpoint
+module
+
+public import Response.Regular.MeshEndpoint
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

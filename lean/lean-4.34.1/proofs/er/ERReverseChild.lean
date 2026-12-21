@@ -1,5 +1,8 @@
-import ERReverseStep
-import ERReverseAnchor
+module
+
+public import ERReverseStep
+public import ERReverseAnchor
+@[expose] public section
 
 /-! When only the reverse history changes, incoming child symbols
 keep their entire forward half and the reverse letter. Their reverse

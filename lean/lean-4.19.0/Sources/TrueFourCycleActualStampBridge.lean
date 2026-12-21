@@ -1,4 +1,7 @@
-import TrueFourCycleDecodedMarkedSeries
+module
+
+public import TrueFourCycleDecodedMarkedSeries
+@[expose] public section
 
 /-! Adapt an actual priced packet to the completely fixed decoding
 interface of the stopped-prefix marked sum. The certificate event on

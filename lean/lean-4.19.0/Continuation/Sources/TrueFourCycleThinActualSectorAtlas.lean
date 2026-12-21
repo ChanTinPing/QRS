@@ -1,5 +1,8 @@
-import TrueFourCycleThinRetainedPathAtlas
-import TrueFourCycleThinFullZeroCoverage
+module
+
+public import TrueFourCycleThinRetainedPathAtlas
+public import TrueFourCycleThinFullZeroCoverage
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

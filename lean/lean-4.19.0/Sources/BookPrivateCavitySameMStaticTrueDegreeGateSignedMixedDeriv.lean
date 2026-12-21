@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedSemigroup
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedMixedSemigroup
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset NormedSpace

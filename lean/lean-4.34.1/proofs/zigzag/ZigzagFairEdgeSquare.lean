@@ -1,4 +1,7 @@
-import ZigzagRetainedIntensity
+module
+
+public import ZigzagRetainedIntensity
+@[expose] public section
 
 /-! The covariance target is half the sum of squares of the actual
 edge intensities. This identity records its overlap and diagonal terms. -/

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordPromote
+module
+
+public import CriticalQueryTrueResidualForestChordPromote
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 

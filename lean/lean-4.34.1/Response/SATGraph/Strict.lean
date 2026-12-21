@@ -1,5 +1,8 @@
-import Response.SATGraph.Recoding
-import Response.SATModel.Proper
+module
+
+public import Response.SATGraph.Recoding
+public import Response.SATModel.Proper
+@[expose] public section
 
 /-!
 # Strictly subcritical ordinary formulas

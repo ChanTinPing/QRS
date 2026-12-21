@@ -1,5 +1,8 @@
-import SATReverseActualRefreshAverage
-import SATReverseDoubleRefresh
+module
+
+public import SATReverseActualRefreshAverage
+public import SATReverseDoubleRefresh
+@[expose] public section
 
 /-! The exact original-conditioning KL coupling term reduces to the
 already proved scalar one-descendant bill for paired bare layers.

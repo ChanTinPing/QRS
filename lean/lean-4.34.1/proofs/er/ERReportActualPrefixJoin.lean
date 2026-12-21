@@ -1,5 +1,8 @@
-import ERReportGuardedReattach
-import ERReportOldStageWrite
+module
+
+public import ERReportGuardedReattach
+public import ERReportOldStageWrite
+@[expose] public section
 
 /-! Exactly the corrected reattached kernel at each *actual old*
 guarded row. The fresh law is still the external original draw;

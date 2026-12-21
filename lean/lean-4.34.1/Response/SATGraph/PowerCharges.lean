@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerReady
+module
+
+public import Response.SATGraph.PowerReady
+@[expose] public section
 
 /-! The pin error and the marked-channel error are smaller than
 the common scale by explicit powers. -/

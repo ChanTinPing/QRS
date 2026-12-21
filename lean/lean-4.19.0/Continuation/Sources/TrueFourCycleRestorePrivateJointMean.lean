@@ -1,6 +1,9 @@
-import TrueFourCycleRestorePrivateGateFactor
-import TrueFourCycleEffectiveDeadlineRectangle
-import TrueFourCycleRestorePrivateScoreIdentity
+module
+
+public import TrueFourCycleRestorePrivateGateFactor
+public import TrueFourCycleEffectiveDeadlineRectangle
+public import TrueFourCycleRestorePrivateScoreIdentity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.CodegreeMomentAssembly JSP960.BookPrivateCavity

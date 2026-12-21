@@ -1,4 +1,7 @@
-import ZigzagPosMomExchange
+module
+
+public import ZigzagPosMomExchange
+@[expose] public section
 
 /-! Lifting a residual partition and all of its placements. -/
 open Finset Real Filter

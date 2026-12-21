@@ -1,5 +1,8 @@
-import TrueFourCycleNativeCoreExactSplit
-import TrueFourCycleNativeReachNamedGate
+module
+
+public import TrueFourCycleNativeCoreExactSplit
+public import TrueFourCycleNativeReachNamedGate
+@[expose] public section
 
 /-! The unique next core gate of a clean real caller has the exact
 one-step path recursion. If its time is eligible and the private

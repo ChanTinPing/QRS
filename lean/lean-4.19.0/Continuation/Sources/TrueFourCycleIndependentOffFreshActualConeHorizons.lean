@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshChartMarkRoster
-import BookPrivateCavitySameMStaticTrueDegreeGateSpinePathMass
+module
+
+public import TrueFourCycleIndependentOffFreshChartMarkRoster
+public import BookPrivateCavitySameMStaticTrueDegreeGateSpinePathMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

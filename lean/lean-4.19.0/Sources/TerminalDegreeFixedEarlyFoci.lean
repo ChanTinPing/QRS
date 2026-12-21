@@ -1,4 +1,7 @@
-import TerminalDegreeFixedFocusDrop
+module
+
+public import TerminalDegreeFixedFocusDrop
+@[expose] public section
 
 /-! Both clipping input foci are determined by the early three-part
 clock word. In particular no unfrozen late birth can migrate into the

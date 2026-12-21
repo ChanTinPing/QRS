@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestLiftDown
-import CriticalQueryRealMarkedPoisson
+module
+
+public import CriticalQueryTrueResidualForestLiftDown
+public import CriticalQueryRealMarkedPoisson
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

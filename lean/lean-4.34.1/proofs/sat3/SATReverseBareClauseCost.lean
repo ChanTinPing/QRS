@@ -1,4 +1,7 @@
-import SATReversePairMean
+module
+
+public import SATReversePairMean
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

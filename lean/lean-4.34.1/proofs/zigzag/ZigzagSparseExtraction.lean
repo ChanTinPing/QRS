@@ -1,6 +1,9 @@
-import ZigzagPoissonSaddle
-import ZigzagSparseFactor
-import Response.Zigzag.Model
+module
+
+public import ZigzagPoissonSaddle
+public import ZigzagSparseFactor
+public import Response.Zigzag.Model
+@[expose] public section
 
 /-! Combining the high-side top-class extraction factor with the
 centered Poisson bound. The input exponential error can include the

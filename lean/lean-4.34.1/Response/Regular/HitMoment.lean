@@ -1,5 +1,8 @@
-import Response.Regular.LocalLimit
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.Regular.LocalLimit
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 open Real
 noncomputable section

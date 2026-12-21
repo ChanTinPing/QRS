@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleSideScale
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleSideScale
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

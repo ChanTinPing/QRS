@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMixedPositiveOccupiedFace
+module
+
+public import TrueFourCycleEffectiveMixedPositiveOccupiedFace
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Matrix MeasureTheory

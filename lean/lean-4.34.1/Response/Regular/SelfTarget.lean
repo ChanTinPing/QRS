@@ -1,4 +1,7 @@
-import Response.Regular.SelfHit
+module
+
+public import Response.Regular.SelfHit
+@[expose] public section
 
 open Finset
 open scoped Classical

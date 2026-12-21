@@ -1,4 +1,7 @@
-import ZigzagPosMomBad
+module
+
+public import ZigzagPosMomBad
+@[expose] public section
 
 /-! The forced-label product outside the centering window is
 negligible compared with its exact uncut expectation. -/

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateMixed
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateMixed
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped BigOperators

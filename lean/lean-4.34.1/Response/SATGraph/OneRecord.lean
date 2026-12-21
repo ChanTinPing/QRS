@@ -1,4 +1,7 @@
-import Response.SATGraph.FinitePenalty
+module
+
+public import Response.SATGraph.FinitePenalty
+@[expose] public section
 
 /-!
 # A single weighted observation for both response and entropy

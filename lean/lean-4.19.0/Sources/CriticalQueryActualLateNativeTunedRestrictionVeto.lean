@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeNestedCondition
-import CriticalQueryReferenceTriangleDiscoveries
+module
+
+public import CriticalQueryActualLateNativeNestedCondition
+public import CriticalQueryReferenceTriangleDiscoveries
+@[expose] public section
 
 /-! Under a common independent-edge law, the cost of replacing the
 small-roster triangle veto with the large-roster veto is bounded by

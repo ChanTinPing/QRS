@@ -1,6 +1,9 @@
-import SATEnergyJensenMomentPolynomial
-import SATEnergyJensenEnvelopeNumeric
-import Response.SATModel.PriorCap
+module
+
+public import SATEnergyJensenMomentPolynomial
+public import SATEnergyJensenEnvelopeNumeric
+public import Response.SATModel.PriorCap
+@[expose] public section
 
 /-! Exact rational coefficient checks for the one-moment squared field
 witness. All 27 rows read the already-certified stationary moment box;

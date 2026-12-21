@@ -1,5 +1,8 @@
-import SATEnergyStationaryReplicas
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+module
+
+public import SATEnergyStationaryReplicas
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+@[expose] public section
 
 /-! Refreshing a single coordinate under the physical finite iid product
 does not change a measurable bounded test. This is the measured

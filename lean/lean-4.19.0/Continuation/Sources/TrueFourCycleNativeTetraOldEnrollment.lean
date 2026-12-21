@@ -1,7 +1,10 @@
-import TrueFourCycleNativeCleanSixNamedReplay
-import TrueFourCycleNativeDistinctRootsNamedGate
-import TrueFourCycleNativeExteriorNamedSupport
-import TrueFourCycleNativePrefixTetraDrift
+module
+
+public import TrueFourCycleNativeCleanSixNamedReplay
+public import TrueFourCycleNativeDistinctRootsNamedGate
+public import TrueFourCycleNativeExteriorNamedSupport
+public import TrueFourCycleNativePrefixTetraDrift
+@[expose] public section
 
 /-! One clean nonzero tetra owner invokes a true face distinct from
 the physically disabled seed. That invocation enrolls the omitted

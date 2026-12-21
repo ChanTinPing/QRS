@@ -1,4 +1,7 @@
-import Response.SATGraph.Normalization
+module
+
+public import Response.SATGraph.Normalization
+@[expose] public section
 
 /-!
 # Finite entropy accounts on observable laws

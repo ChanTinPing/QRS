@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleSharedPaddedCorridor
-import TrueFourCycleNativeTerminalRate
+public import TrueFourCycleSharedPaddedCorridor
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 /-! Moderate and overflow prices lose at most n^(1/2) on deleting the
 one fixed dummy from each spread support, at the unchanged integer cut. -/

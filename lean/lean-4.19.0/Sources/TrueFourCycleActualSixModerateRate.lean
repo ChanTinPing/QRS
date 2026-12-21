@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 /-! At the common thin integer handoff the moderate (2≤j≤40)
 genuinely stamped sector costs o(n^(-3/2)) per fixed seed triangle,

@@ -1,5 +1,8 @@
-import Response.Regular.GradientCrude
-import Response.Regular.BareLaw
+module
+
+public import Response.Regular.GradientCrude
+public import Response.Regular.BareLaw
+@[expose] public section
 
 noncomputable section
 open Real

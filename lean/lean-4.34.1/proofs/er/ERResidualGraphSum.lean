@@ -1,5 +1,8 @@
-import ERResidualCode
-import ERReportRestoredVisible
+module
+
+public import ERResidualCode
+public import ERReportRestoredVisible
+@[expose] public section
 
 /-! Bookkeeping of free addresses under a labelled star insertion. -/
 noncomputable section

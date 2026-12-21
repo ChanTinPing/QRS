@@ -1,4 +1,7 @@
-import SATReverseForgottenReportEvent
+module
+
+public import SATReverseForgottenReportEvent
+@[expose] public section
 
 /-! At one fixed visible starting group, the hidden reverse truncation is
 re-drawn from the original group's marginal, with the answer unchanged.

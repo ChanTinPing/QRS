@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryPhysicalRim
+module
+
+public import TrueFourCycleSameMOrdinaryPhysicalRim
+@[expose] public section
 
 /-! Source-only: the native ordinary group scores use one entry per
 canonical live physical edge, not a doubled directed-pair table. -/

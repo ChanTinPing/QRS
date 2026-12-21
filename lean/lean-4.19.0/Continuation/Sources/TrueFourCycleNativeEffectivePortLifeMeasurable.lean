@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectivePortLife
-import TrueFourCycleNativeInitialSignedGuard
+module
+
+public import TrueFourCycleNativeEffectivePortLife
+public import TrueFourCycleNativeInitialSignedGuard
+@[expose] public section
 
 /-! Effective port lifetime is a measurable function of exactly its
 own raw occurrence subarray. This permits the independent product

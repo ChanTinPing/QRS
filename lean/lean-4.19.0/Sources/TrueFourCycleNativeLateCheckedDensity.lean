@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateReadableDensity
-import TrueFourCycleNativeLateRecordCheckedProgram
+module
+
+public import TrueFourCycleNativeLateReadableDensity
+public import TrueFourCycleNativeLateRecordCheckedProgram
+@[expose] public section
 
 /-! A checked geometry cell may validate each paid old assay against
 the clock values actually returned. No future clocks are revealed to

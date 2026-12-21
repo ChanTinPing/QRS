@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyRawC4Covariance
+module
+
+public import TerminalDegreeLateEnergyRawC4Covariance
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

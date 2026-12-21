@@ -1,6 +1,9 @@
-import CriticalQueryActualLateSevenTermCashOut
-import CriticalQueryActualLatePhysicalWidthTail
-import CriticalQueryActualOldReferenceTail
+module
+
+public import CriticalQueryActualLateSevenTermCashOut
+public import CriticalQueryActualLatePhysicalWidthTail
+public import CriticalQueryActualOldReferenceTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

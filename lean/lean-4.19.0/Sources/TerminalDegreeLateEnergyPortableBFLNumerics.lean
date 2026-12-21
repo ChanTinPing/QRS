@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLSharedRows
-import TerminalDegreeLateEnergyPortableMovingRows
+module
+
+public import BookPrivateCavityBFLSharedRows
+public import TerminalDegreeLateEnergyPortableMovingRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.BookPrivateCavity.SameM

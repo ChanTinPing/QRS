@@ -1,5 +1,8 @@
-import SATReverseTensorTV
-import SATReverseMixingKL
+module
+
+public import SATReverseTensorTV
+public import SATReverseMixingKL
+@[expose] public section
 
 /-! Eventwise pricing of two responses using the same countable
 marked-word draw. A degree cutoff will be applied only after capping

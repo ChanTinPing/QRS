@@ -1,4 +1,7 @@
-import ZigzagPosMomLong
+module
+
+public import ZigzagPosMomLong
+@[expose] public section
 
 /-! Row-by-row second moment, including the near-diagonal region.
 The cut and the screen are shared by all placements. -/

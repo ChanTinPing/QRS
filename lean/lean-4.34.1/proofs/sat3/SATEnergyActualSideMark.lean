@@ -1,4 +1,7 @@
-import SATEnergyPhysicalSlotEnvironment
+module
+
+public import SATEnergyPhysicalSlotEnvironment
+@[expose] public section
 
 /-! The Campbell step with both physical arms present. Only the chosen
 arm is size-biased. The other arm is kept as a fresh independent arm,

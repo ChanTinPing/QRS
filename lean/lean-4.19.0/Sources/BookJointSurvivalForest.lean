@@ -1,4 +1,7 @@
-import BookJointSurvivalGeometry
+module
+
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 /-!
 # Ancestral closure of marked ordinary resources

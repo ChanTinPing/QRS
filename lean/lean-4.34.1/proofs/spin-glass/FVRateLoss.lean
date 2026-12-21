@@ -1,4 +1,7 @@
-import FVOrder
+module
+
+public import FVOrder
+@[expose] public section
 
 /-!
 # Quantitative crossing and mean loss in finite variance

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateCapturePins
+module
+
+public import TrueFourCycleNativeLateCapturePins
+@[expose] public section
 
 /-! Positional observed-prefix facts. Erasing keys leaves the one
 physical sequence of markers, so cutting it after a known number of

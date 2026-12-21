@@ -1,7 +1,10 @@
-import SATTaggedCurve
-import SATTaggedMean
-import Response.SATSign.SchurPrior
-import Response.SATModel.Boundary
+module
+
+public import SATTaggedCurve
+public import SATTaggedMean
+public import Response.SATSign.SchurPrior
+public import Response.SATModel.Boundary
+@[expose] public section
 
 /-! The expectation of the curvature majorant on the chosen physical
 arm, computed through the existing signed Schur moment certificate. -/

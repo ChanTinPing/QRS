@@ -1,4 +1,7 @@
-import ChainOrder
+module
+
+public import ChainOrder
+@[expose] public section
 
 /-!
 # The scale sum for every positive inverse temperature

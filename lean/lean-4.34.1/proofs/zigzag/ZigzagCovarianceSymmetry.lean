@@ -1,5 +1,8 @@
-import ZigzagForcedContactWindow
-import ZigzagActualCubeAvoidance
+module
+
+public import ZigzagForcedContactWindow
+public import ZigzagActualCubeAvoidance
+@[expose] public section
 
 /-! Removing the arbitrary label order from the retained covariance
 sum, and assigning zero to pairs with no shared free coordinate. -/

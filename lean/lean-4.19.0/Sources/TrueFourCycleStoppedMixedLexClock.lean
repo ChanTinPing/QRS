@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedPaidOrder
-import TrueFourCycleMixedLexChamber
+module
+
+public import TrueFourCycleStoppedMixedPaidOrder
+public import TrueFourCycleMixedLexChamber
+@[expose] public section
 
 /-! Lexicographic clock chamber from the actual stopped mixed forest,
 including marks added at the extra cap. The partial job carries its

@@ -1,6 +1,9 @@
-import Response.Zigzag.Bulk
-import Response.Zigzag.Ratio
-import Response.Zigzag.Global
+module
+
+public import Response.Zigzag.Bulk
+public import Response.Zigzag.Ratio
+public import Response.Zigzag.Global
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

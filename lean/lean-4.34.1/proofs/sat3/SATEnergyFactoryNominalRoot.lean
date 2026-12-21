@@ -1,6 +1,9 @@
-import SATEnergyFactoryNominalCompare
-import SATEnergyRootAverage
-import SATEnergyNominalRootStart
+module
+
+public import SATEnergyFactoryNominalCompare
+public import SATEnergyRootAverage
+public import SATEnergyNominalRootStart
+@[expose] public section
 
 /-! Unconditioned root comparison for the true ordinary factory.
 All multiple reads on one matching use one common marked transcript. -/

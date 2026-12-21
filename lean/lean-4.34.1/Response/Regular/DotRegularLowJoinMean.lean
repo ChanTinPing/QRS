@@ -1,4 +1,7 @@
-import Response.Regular.DotRegularLowMixture
+module
+
+public import Response.Regular.DotRegularLowMixture
+@[expose] public section
 
 noncomputable section
 open Finset Equiv

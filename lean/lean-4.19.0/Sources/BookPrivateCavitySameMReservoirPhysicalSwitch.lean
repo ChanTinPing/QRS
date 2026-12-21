@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirParitySwitchCount
-import BookPrivateCavitySameMPositivePinPlacebo
+module
+
+public import BookPrivateCavitySameMReservoirParitySwitchCount
+public import BookPrivateCavitySameMPositivePinPlacebo
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical
 open scoped BigOperators

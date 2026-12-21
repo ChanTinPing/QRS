@@ -1,5 +1,8 @@
-import SATEnergyFactoryWordRepair
-import SATEnergyFactoryReservoir
+module
+
+public import SATEnergyFactoryWordRepair
+public import SATEnergyFactoryReservoir
+@[expose] public section
 
 /-!
 # A genuine repeated-name charge for all ordinary clauses

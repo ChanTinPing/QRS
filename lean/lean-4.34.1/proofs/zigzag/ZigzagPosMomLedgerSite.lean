@@ -1,5 +1,8 @@
-import ZigzagPosMomLedgerValid
-import ZigzagTransSites
+module
+
+public import ZigzagPosMomLedgerValid
+public import ZigzagTransSites
+@[expose] public section
 
 /-! Retained sites give admissible entries on the actual observed fibre. -/
 open Finset Real Filter

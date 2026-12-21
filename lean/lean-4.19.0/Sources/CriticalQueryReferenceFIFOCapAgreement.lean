@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOProcessedStop
+module
+
+public import CriticalQueryReferenceFIFOProcessedStop
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

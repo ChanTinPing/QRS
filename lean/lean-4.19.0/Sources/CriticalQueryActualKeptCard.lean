@@ -1,5 +1,8 @@
-import CriticalQueryActualKeptRouteCert
-import Mathlib.Data.Finset.Card
+module
+
+public import CriticalQueryActualKeptRouteCert
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

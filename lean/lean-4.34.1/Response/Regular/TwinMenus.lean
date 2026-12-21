@@ -1,4 +1,7 @@
-import Response.Regular.TwinMean
+module
+
+public import Response.Regular.TwinMean
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Warning Response.ER.Balance
 open scoped Classical

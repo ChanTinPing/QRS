@@ -1,5 +1,8 @@
-import SATEnergyShapeFrontier
-import SATEnergyStationarySlotLaw
+module
+
+public import SATEnergyShapeFrontier
+public import SATEnergyStationarySlotLaw
+@[expose] public section
 
 /-! A literal signed slot keeps its sibling and both complementary arm
 products fixed under its own resampling. This lemma is deterministic. -/

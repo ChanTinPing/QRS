@@ -1,7 +1,10 @@
-import TrueFourCycleMarginalEquation
-import BookJointSurvivalCombineChecks
-import BookJointSurvivalOrderLaw
-import BookPrivateCavityUnitSupport
+module
+
+public import TrueFourCycleMarginalEquation
+public import BookJointSurvivalCombineChecks
+public import BookJointSurvivalOrderLaw
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 /-! Draft: actual ON and OFF marginal readout over the unaltered
 accepted-prefix suffix rank. All imports are strict recovery modules;

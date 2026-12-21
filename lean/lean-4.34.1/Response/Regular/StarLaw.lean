@@ -1,5 +1,8 @@
-import Response.Regular.Signal
-import Response.Regular.Reversal
+module
+
+public import Response.Regular.Signal
+public import Response.Regular.Reversal
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

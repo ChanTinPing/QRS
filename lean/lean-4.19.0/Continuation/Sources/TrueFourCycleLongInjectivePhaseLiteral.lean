@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectivePhaseForkAtom
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+module
+
+public import TrueFourCycleLongInjectivePhaseForkAtom
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory Set JSP960.TrueFourCycle JSP960.BookPrivateCavity

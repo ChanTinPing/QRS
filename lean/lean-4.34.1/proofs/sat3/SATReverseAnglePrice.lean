@@ -1,4 +1,7 @@
-import SATReversePathCharge
+module
+
+public import SATReversePathCharge
+@[expose] public section
 
 noncomputable section
 open scoped Topology

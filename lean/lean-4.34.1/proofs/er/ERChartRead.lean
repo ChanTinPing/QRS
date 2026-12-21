@@ -1,5 +1,8 @@
-import ERChartProducts
-import ERHistoryStrict
+module
+
+public import ERChartProducts
+public import ERHistoryStrict
+@[expose] public section
 
 /-! Testing a compact joint law against a weighted mixture of
 continuous observations. It suffices to match pure tensors. -/

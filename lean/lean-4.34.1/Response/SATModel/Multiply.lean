@@ -1,4 +1,7 @@
-import Response.SATModel.Walls
+module
+
+public import Response.SATModel.Walls
+@[expose] public section
 
 /-!
 # Nonexpansion for an independent product

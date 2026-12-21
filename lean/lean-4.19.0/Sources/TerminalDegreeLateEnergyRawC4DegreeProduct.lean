@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyRawC4CenteredIdentity
+module
+
+public import TerminalDegreeLateEnergyRawC4CenteredIdentity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

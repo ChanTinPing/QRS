@@ -1,4 +1,7 @@
-import ERReversePast
+module
+
+public import ERReversePast
+@[expose] public section
 
 /-! Marginal weight of a half symbol in the cavity experiment.
 The edge weight lies between one and two times the product on

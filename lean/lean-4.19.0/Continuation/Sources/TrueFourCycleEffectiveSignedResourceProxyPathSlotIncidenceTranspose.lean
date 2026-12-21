@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathGlobalFromRoster
-import TrueFourCycleRawProxyPhysicalRows
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathGlobalFromRoster
+public import TrueFourCycleRawProxyPhysicalRows
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

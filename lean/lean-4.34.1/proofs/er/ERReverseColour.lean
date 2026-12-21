@@ -1,4 +1,7 @@
-import ERReverseMissing
+module
+
+public import ERReverseMissing
+@[expose] public section
 
 /-! The maximum over reverse histories is taken for each fixed
 forward half and each hard colour separately. Every transmission

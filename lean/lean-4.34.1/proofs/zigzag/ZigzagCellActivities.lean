@@ -1,4 +1,7 @@
-import ZigzagCellExposure
+module
+
+public import ZigzagCellExposure
+@[expose] public section
 
 /-! Summing the actual row-column cell activity by size. The size-two
 term uses the available row pairs and the actual column slots. -/

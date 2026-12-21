@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
+module
+
+public import CriticalQueryActualLateNativeCriticalNominalFromEdgeScale
+@[expose] public section
 
 /-! No multiplicity change between the actual sorted deletion-edge list and
 the unoriented edges of the same physical terminal graph. -/

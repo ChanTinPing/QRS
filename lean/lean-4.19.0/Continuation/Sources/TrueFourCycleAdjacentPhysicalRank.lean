@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentLiteralOff
+public import TrueFourCycleAdjacentLiteralOff
+@[expose] public section
 
 /-! Exact conditional rank law for a terminal pair of physical clocks.
 The horizon cutoff is removed only on the a.e. unit support. -/

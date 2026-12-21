@@ -1,4 +1,7 @@
-import SATEnergyWeightedArmMark
+module
+
+public import SATEnergyWeightedArmMark
+@[expose] public section
 
 /-! One literal Poisson mark keeps the complete marked child and
 replaces only the three off-path reads by their exact independent

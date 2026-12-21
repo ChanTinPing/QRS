@@ -1,4 +1,7 @@
-import TrueFourCycleOwnedNoConflict
+module
+
+public import TrueFourCycleOwnedNoConflict
+@[expose] public section
 
 /-! The six compiled signed raw scans have exactly the eager physical
 reads in the combined chronological geometry. The replica address is

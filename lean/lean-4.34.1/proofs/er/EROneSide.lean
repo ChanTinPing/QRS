@@ -1,5 +1,8 @@
-import ERHistorySupport
-import ERReverseDensity
+module
+
+public import ERHistorySupport
+public import ERReverseDensity
+@[expose] public section
 
 /-! Replacing the report of each physical symbol by that of a
 representative with the same outgoing history. The bound is uniform

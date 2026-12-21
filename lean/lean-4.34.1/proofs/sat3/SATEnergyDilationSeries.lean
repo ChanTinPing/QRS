@@ -1,6 +1,9 @@
-import SATEnergyPolynomialDilation
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import SATEnergyPolynomialDilation
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Nat.Choose.Cast
+@[expose] public section
 
 /-!
 # Exact cumulative expansion of the Jensen-diluted cubic read

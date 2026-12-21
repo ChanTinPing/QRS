@@ -1,4 +1,7 @@
-import TrueFourCycleNativeGeometryLateScopeKernel
+module
+
+public import TrueFourCycleNativeGeometryLateScopeKernel
+@[expose] public section
 
 /-! The remaining entire private lanes project to independent
 cavity tapes, even with different selectors per lane. Only the

@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: exact changing-limit integrals as a continuous fixed-domain field.
-import Mathlib
+public import Mathlib
+@[expose] public section
 
 /-! The two-horizon raw error need not be defined by its ordered formula
 off the time triangle. One may extend it by the same raw connected

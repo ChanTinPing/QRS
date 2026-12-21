@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleActualChildShape
-import RemovalTerminalLawEarlyTrackingBFLRoleTerminalRecenter
-import RemovalTerminalLawEarlyTrackingBFLRoleWeights
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleActualChildShape
+public import RemovalTerminalLawEarlyTrackingBFLRoleTerminalRecenter
+public import RemovalTerminalLawEarlyTrackingBFLRoleWeights
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookJointSurvival

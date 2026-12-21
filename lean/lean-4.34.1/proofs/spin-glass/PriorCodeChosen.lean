@@ -1,5 +1,8 @@
-import PriorCodeWords
-import FVTerminalThermal
+module
+
+public import PriorCodeWords
+public import FVTerminalThermal
+@[expose] public section
 
 /-!
 # A spin whose expected energy is linear in volume

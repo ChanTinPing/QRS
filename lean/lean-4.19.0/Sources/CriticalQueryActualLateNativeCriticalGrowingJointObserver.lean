@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalGrowingLiteralSigned
-import CriticalQueryActualLateNativeQueryObservationScope
+module
+
+public import CriticalQueryActualLateNativeCriticalGrowingLiteralSigned
+public import CriticalQueryActualLateNativeQueryObservationScope
+@[expose] public section
 
 /-! One experiment compares the actual host together with its hidden-address
 adjacency report. Any subsequent finite randomized decision rule, including an

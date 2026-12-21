@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortNativeExactIntegratedTail
-import TrueFourCycleIndependentOffShortTerminalConeIndex
-import TrueFourCycleIndependentOffShortAllPortCompletion
+module
+
+public import TrueFourCycleIndependentOffShortNativeExactIntegratedTail
+public import TrueFourCycleIndependentOffShortTerminalConeIndex
+public import TrueFourCycleIndependentOffShortAllPortCompletion
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

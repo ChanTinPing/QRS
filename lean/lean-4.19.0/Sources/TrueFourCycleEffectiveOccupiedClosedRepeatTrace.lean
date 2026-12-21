@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRepeatContraction
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import TrueFourCycleEffectiveRepeatContraction
+public import Mathlib.LinearAlgebra.Matrix.Trace
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

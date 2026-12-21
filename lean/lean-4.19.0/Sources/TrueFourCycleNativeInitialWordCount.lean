@@ -1,5 +1,8 @@
-import TrueFourCycleNativeWholeRoutePins
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import TrueFourCycleNativeWholeRoutePins
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+@[expose] public section
 
 /-! The effective side of an initial physical defect is counted
 conditional on the fixed cut host. Its single retained private

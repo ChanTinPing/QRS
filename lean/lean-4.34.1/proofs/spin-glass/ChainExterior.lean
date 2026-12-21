@@ -1,5 +1,8 @@
-import Mathlib.Analysis.PSeries
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-!
 # The exterior variance on an interval

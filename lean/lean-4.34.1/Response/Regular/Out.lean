@@ -1,5 +1,8 @@
-import Response.Regular.SquaresLimit
-import Response.Regular.LowUnique
+module
+
+public import Response.Regular.SquaresLimit
+public import Response.Regular.LowUnique
+@[expose] public section
 
 open Real
 noncomputable section

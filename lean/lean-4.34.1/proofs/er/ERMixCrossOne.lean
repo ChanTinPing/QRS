@@ -1,4 +1,7 @@
-import ERMixRate
+module
+
+public import ERMixRate
+@[expose] public section
 
 /-! One-input square-root estimates in terms of the deficit of a
 colour. No near-disclosure assumption is needed in these bounds. -/

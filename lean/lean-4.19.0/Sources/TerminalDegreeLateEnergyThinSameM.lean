@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyThinActualGuard
-import CriticalQueryActualLateNativeDegreeEnergyCarrier
-import BookPrivateCavitySameMStaticTrueDegreeNativeBiasTV
+module
+
+public import TerminalDegreeLateEnergyThinActualGuard
+public import CriticalQueryActualLateNativeDegreeEnergyCarrier
+public import BookPrivateCavitySameMStaticTrueDegreeNativeBiasTV
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Topology JSP960.CriticalQuery.FixedSample JSP960.CodegreeMomentAssembly

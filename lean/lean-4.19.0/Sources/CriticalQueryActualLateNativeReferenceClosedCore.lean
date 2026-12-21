@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeDensityCalibrationTV
-import CriticalQueryReferenceFIFOFullKernel
+module
+
+public import CriticalQueryActualLateNativeDensityCalibrationTV
+public import CriticalQueryReferenceFIFOFullKernel
+@[expose] public section
 
 /-! Reference residual after recording exact labelled closed components.
 Recording merely the components in the pinned block leaves conditioned

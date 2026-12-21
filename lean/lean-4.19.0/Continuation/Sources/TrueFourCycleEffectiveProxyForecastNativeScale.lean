@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveProxyForecastNativeABI
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+module
+
+public import TrueFourCycleEffectiveProxyForecastNativeABI
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Set Finset Filter JSP960.CodegreeMomentAssembly

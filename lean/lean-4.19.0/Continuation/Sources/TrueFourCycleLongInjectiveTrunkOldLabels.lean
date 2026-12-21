@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveCompatibleDecode
-import TrueFourCycleFreshShortBackwardsActualWord
+module
+
+public import TrueFourCycleLongInjectiveCompatibleDecode
+public import TrueFourCycleFreshShortBackwardsActualWord
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

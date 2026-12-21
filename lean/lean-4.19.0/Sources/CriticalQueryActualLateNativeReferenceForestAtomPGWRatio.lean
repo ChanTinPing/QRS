@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomLiteral0795
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomLiteral0795
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

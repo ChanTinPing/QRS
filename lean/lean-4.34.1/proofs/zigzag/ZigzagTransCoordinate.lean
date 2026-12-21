@@ -1,4 +1,7 @@
-import ZigzagTransRows
+module
+
+public import ZigzagTransRows
+@[expose] public section
 open Finset Real Filter
 open scoped Classical Topology
 noncomputable section

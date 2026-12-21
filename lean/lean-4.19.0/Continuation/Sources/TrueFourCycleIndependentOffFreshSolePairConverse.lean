@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshSoleRepeat
+module
+
+public import TrueFourCycleIndependentOffFreshSoleRepeat
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 

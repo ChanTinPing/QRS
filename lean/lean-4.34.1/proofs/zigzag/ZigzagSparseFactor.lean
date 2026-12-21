@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! The finite falling-factorial correction in the sparse top-class
 extraction. The cubic error remains explicit for a uniform bound when

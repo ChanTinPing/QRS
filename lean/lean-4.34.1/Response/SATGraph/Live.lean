@@ -1,6 +1,9 @@
-import Response.SATGraph.Lottery
-import Response.SATGraph.Snapshot
-import Response.SATGraph.MissingPins
+module
+
+public import Response.SATGraph.Lottery
+public import Response.SATGraph.Snapshot
+public import Response.SATGraph.MissingPins
+@[expose] public section
 
 /-!
 # Public record in the larger system

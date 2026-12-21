@@ -1,6 +1,9 @@
-import Response.Observation.Hamming
-import Response.Observation.Increment
-import Response.SATGraph.Processing
+module
+
+public import Response.Observation.Hamming
+public import Response.Observation.Increment
+public import Response.SATGraph.Processing
+@[expose] public section
 
 /-!
 # A finite count-smoothing inequality on observable laws

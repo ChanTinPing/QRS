@@ -1,4 +1,7 @@
-import Response.SATGraph.PaperFactory
+module
+
+public import Response.SATGraph.PaperFactory
+@[expose] public section
 
 /-!
 # A diagonal of fixed factories suffices

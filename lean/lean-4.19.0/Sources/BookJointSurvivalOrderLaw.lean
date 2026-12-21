@@ -1,5 +1,8 @@
-import BookJointSurvivalPhysicalZero
-import BookSingleSurvivalJointRankLaw
+module
+
+public import BookJointSurvivalPhysicalZero
+public import BookSingleSurvivalJointRankLaw
+@[expose] public section
 
 /-! The chronological real-clock law adds no extra randomness to the
 uniform finite greedy suffix. Restriction to enabled proposals is a

@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
-import TrueFourCycleEffectiveDuplicateOccupiedFlat
-import TrueFourCycleEffectiveOrderedWalkMatrix
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
+public import TrueFourCycleEffectiveDuplicateOccupiedFlat
+public import TrueFourCycleEffectiveOrderedWalkMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

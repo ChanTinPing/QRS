@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreOutsideTape
-import TrueFourCycleEffectiveRelativeCoreTrimLimit
+module
+
+public import TrueFourCycleEffectiveRelativeCoreOutsideTape
+public import TrueFourCycleEffectiveRelativeCoreTrimLimit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter MeasureTheory JSP960.BookPrivateCavity

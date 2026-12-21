@@ -1,5 +1,8 @@
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Distributions.Gaussian.Real
+@[expose] public section
 
 /-!
 # Zero-one law for events whose sections are singletons or full

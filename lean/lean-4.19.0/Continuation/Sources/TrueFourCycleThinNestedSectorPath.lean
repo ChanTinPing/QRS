@@ -1,5 +1,8 @@
-import TrueFourCycleThinActualSectorAtlas
-import TrueFourCycleThinNestedNativeCoverage
+module
+
+public import TrueFourCycleThinActualSectorAtlas
+public import TrueFourCycleThinNestedNativeCoverage
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

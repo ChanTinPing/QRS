@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalAdaptiveWindow
-import CriticalQueryActualLateNativeNominalAdjacency
+module
+
+public import CriticalQueryActualLateNativeCriticalAdaptiveWindow
+public import CriticalQueryActualLateNativeNominalAdjacency
+@[expose] public section
 
 /-! Conditional calibration only: tight degree-mean errors at the
 n^(1/3) scale suffice to place a deterministic nominal sample in one

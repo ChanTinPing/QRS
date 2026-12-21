@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualSimplePathsNativeGridLaw
-import CriticalQueryTrueResidualSimplePathsThreeQueries
-import TerminalDegreeNativeGridLaw
-import TerminalDegreeExactPhysicalAnswer
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativeGridLaw
+public import CriticalQueryTrueResidualSimplePathsThreeQueries
+public import TerminalDegreeNativeGridLaw
+public import TerminalDegreeExactPhysicalAnswer
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.Reference CriticalQuery.FixedSample

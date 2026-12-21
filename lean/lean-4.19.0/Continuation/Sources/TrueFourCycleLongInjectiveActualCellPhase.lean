@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveCellPrice
-import TrueFourCycleLongInjectivePhaseLiteral
-import TrueFourCycleLongInjectivePhaseCube
+module
+
+public import TrueFourCycleLongInjectiveCellPrice
+public import TrueFourCycleLongInjectivePhaseLiteral
+public import TrueFourCycleLongInjectivePhaseCube
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

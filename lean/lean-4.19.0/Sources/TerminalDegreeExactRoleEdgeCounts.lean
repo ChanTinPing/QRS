@@ -1,5 +1,8 @@
-import TerminalDegreeCanonicalRoleCode
-import TerminalDegreeRootedParentCharges
+module
+
+public import TerminalDegreeCanonicalRoleCode
+public import TerminalDegreeRootedParentCharges
+@[expose] public section
 
 /-!
 # Exact rooted degree word resource counts

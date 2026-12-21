@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWLabelledRows
-import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWLabelledRows
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWFrame
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

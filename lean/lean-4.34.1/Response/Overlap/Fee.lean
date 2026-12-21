@@ -1,5 +1,8 @@
-import Response.Overlap.LogCharge
-import Response.Overlap.Mgf
+module
+
+public import Response.Overlap.LogCharge
+public import Response.Overlap.Mgf
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Overlap.Shift

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyClosedCoordinates
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyClosedCoordinates
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity

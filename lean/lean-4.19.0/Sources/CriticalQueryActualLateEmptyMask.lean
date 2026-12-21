@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMaskRowJoin
-import CriticalQueryTrueCommonOracleStep
+module
+
+public import CriticalQueryActualLateMaskRowJoin
+public import CriticalQueryTrueCommonOracleStep
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

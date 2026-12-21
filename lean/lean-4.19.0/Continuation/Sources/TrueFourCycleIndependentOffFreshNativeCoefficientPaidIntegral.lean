@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshWitnessIndicator
+module
+
+public import TrueFourCycleIndependentOffFreshWitnessIndicator
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

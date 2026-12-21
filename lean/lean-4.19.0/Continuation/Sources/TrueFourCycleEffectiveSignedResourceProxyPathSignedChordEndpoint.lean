@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualChordCharge
-import TrueFourCycleEffectiveSignedResourceProxyPathFixedShortPhysicalWheel
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualChordCharge
+public import TrueFourCycleEffectiveSignedResourceProxyPathFixedShortPhysicalWheel
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

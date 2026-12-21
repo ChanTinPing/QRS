@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedFarChord
+module
+
+public import BookPrivateCavitySameMStaticObservedFarChord
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

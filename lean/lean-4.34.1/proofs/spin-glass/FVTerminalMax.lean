@@ -1,6 +1,9 @@
-import FVTerminalEdge
-import Mathlib.Probability.Moments.SubGaussian
-import Mathlib.Probability.Independence.InfinitePi
+module
+
+public import FVTerminalEdge
+public import Mathlib.Probability.Moments.SubGaussian
+public import Mathlib.Probability.Independence.InfinitePi
+@[expose] public section
 
 /-!
 # The entropy estimate on the restricted spin configurations

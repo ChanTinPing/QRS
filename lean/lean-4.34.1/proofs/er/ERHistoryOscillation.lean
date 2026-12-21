@@ -1,4 +1,7 @@
-import ERHistoryDispersion
+module
+
+public import ERHistoryDispersion
+@[expose] public section
 
 /-! Telescope through the ordered list, replacing each random input
 by its own conditional mean. Each term keeps the full product of

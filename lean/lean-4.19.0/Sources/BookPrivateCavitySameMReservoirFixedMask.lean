@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMReservoirMaskEnvelope
-import BookPrivateCavitySameMReservoirFourierInput
-import Mathlib.Data.Sym.Card
+module
+
+public import BookPrivateCavitySameMReservoirMaskEnvelope
+public import BookPrivateCavitySameMReservoirFourierInput
+public import Mathlib.Data.Sym.Card
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Filter

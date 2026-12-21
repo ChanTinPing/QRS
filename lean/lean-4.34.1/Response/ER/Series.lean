@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

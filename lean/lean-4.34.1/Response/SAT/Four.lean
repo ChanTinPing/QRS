@@ -1,6 +1,9 @@
-import Response.SAT.Secants
-import Response.SAT.Crossing
-import Response.SAT.Compact
+module
+
+public import Response.SAT.Secants
+public import Response.SAT.Crossing
+public import Response.SAT.Compact
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.Shape

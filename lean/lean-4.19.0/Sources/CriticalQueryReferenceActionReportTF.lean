@@ -1,5 +1,8 @@
-import CriticalQueryReferenceActionVetoTV
-import CriticalQueryReferenceActionLatchedTV
+module
+
+public import CriticalQueryReferenceActionVetoTV
+public import CriticalQueryReferenceActionLatchedTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

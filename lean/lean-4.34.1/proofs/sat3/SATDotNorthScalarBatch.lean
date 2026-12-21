@@ -1,6 +1,9 @@
-import SATDotNorthSignedScalar
-import SATDotRayPrior
-import NorthRayData
+module
+
+public import SATDotNorthSignedScalar
+public import SATDotRayPrior
+public import NorthRayData
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite
 open Response.SATSign.Middle.NorthFinite.Pack.Batch
 open Response.SATSign.Middle.NorthFinite.RayInt

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateLongChartCell
-import TrueFourCycleNativeLateLongNamedFixedPlan
+module
+
+public import TrueFourCycleNativeLateLongChartCell
+public import TrueFourCycleNativeLateLongNamedFixedPlan
+@[expose] public section
 
 /-! A true stopped diagram and its two actual routed endpoint
 legs supply the full deterministic paid chart. The finite plan

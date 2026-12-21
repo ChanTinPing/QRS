@@ -1,6 +1,9 @@
-import SATNullSchurThreeTail
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import SATNullSchurThreeTail
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.Convex.Deriv
+@[expose] public section
 
 /-! Convexity of the order-three Schur response after dividing out the
 cubic factor. -/

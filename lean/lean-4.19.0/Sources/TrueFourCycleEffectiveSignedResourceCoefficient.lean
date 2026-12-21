@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedNativeNonautonomous
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+module
+
+public import TrueFourCycleEffectiveSignedNativeNonautonomous
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPrefixSemigroup
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival

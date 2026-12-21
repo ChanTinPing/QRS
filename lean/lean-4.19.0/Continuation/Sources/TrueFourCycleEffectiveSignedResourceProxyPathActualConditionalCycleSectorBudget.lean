@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleSectorSplit
-import TrueFourCyclePrefixSourceSectorBridge
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualConditionalCycleSectorSplit
+public import TrueFourCyclePrefixSourceSectorBridge
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory JSP960.CodegreeMomentAssembly

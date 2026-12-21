@@ -1,5 +1,8 @@
-import TrueFourCycleThinEqualFocusOrientation
-import TrueFourCycleThinJointDebitAssembly
+module
+
+public import TrueFourCycleThinEqualFocusOrientation
+public import TrueFourCycleThinJointDebitAssembly
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

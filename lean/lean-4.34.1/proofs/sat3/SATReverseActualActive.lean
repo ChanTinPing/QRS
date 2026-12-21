@@ -1,4 +1,7 @@
-import SATReverseActualTwoEnd
+module
+
+public import SATReverseActualTwoEnd
+@[expose] public section
 
 /-! On a genuine interior starting field, the actual signed local
 update stays interior unless the corresponding derivative is zero.

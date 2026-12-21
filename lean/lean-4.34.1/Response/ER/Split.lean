@@ -1,4 +1,7 @@
-import Response.ER.Flow
+module
+
+public import Response.ER.Flow
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER

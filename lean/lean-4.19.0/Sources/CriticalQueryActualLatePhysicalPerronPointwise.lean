@@ -1,5 +1,8 @@
-import CriticalQueryActualLatePhysicalPerronL2
-import CriticalQueryPerronPrivateRows
+module
+
+public import CriticalQueryActualLatePhysicalPerronL2
+public import CriticalQueryPerronPrivateRows
+@[expose] public section
 
 /-! A fixed-depth adjacency walk recovers a bounded Perron
 eigenfunction, even when the one-step L² bound alone would allow

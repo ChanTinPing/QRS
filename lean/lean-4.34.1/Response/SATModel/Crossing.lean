@@ -1,4 +1,7 @@
-import Response.SATModel.Signs
+module
+
+public import Response.SATModel.Signs
+@[expose] public section
 
 /-!
 # Selection, crossing and the actual threshold interfaces

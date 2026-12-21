@@ -1,4 +1,7 @@
-import Response.Regular.Pruned
+module
+
+public import Response.Regular.Pruned
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER.Warning
 open scoped Classical

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerLiteralIntegral
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerLiteralIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

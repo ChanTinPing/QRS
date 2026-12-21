@@ -1,4 +1,7 @@
-import TrueFourCycleActualJobPaidOrder
+module
+
+public import TrueFourCycleActualJobPaidOrder
+@[expose] public section
 
 /-! Explicit indexing of a genuine first-introduction by its job:
 physical birth rank and source-job index are compatible, and the

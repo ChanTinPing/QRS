@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldNamedDecode
-import TrueFourCycleNativeLateOldNamedChartDecode
+public import TrueFourCycleOpenWedgeOldNamedDecode
+public import TrueFourCycleNativeLateOldNamedChartDecode
+@[expose] public section
 
 /-! Reindex the actual old named assay bank by the charged
 gate clock. The callable addresses remain witnesses, not a part

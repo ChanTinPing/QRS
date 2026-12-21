@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLatePairedLanes
-import TrueFourCycleNativeTwoActiveMismatchChart
+module
+
+public import TrueFourCycleNativeLatePairedLanes
+public import TrueFourCycleNativeTwoActiveMismatchChart
+@[expose] public section
 
 /-! A real old eager consultation of the shared physical type
 through a different logical owner produces a single concrete

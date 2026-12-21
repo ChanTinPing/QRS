@@ -1,6 +1,9 @@
-import BookJointSurvivalRawClock
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import BookJointSurvivalRawClock
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-! Weighted private-order chamber weights. -/
 

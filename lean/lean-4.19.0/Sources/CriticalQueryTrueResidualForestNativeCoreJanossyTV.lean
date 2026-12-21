@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedFIFO
-import CriticalQueryPredictableHellinger
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedFIFO
+public import CriticalQueryPredictableHellinger
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

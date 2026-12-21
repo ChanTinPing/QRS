@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLOuterStep
-import BookPrivateCavityBFLForwardGenericNumeric
-import BookPrivateCavityBFLForwardNoiseFinal
+module
+
+public import BookPrivateCavityBFLOuterStep
+public import BookPrivateCavityBFLForwardGenericNumeric
+public import BookPrivateCavityBFLForwardNoiseFinal
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw

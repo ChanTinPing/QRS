@@ -1,5 +1,8 @@
-import SATEnergyPoissonStateCover
-import SATEnergyMeasuredRelayProduct
+module
+
+public import SATEnergyPoissonStateCover
+public import SATEnergyMeasuredRelayProduct
+@[expose] public section
 
 /-!
 # From the real two-slot Poisson cover to the AV request estimate

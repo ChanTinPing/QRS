@@ -1,5 +1,8 @@
-import TrueFourCycleForwardAssayPrune
-import BookJointSurvivalPortPropagation
+module
+
+public import TrueFourCycleForwardAssayPrune
+public import BookJointSurvivalPortPropagation
+@[expose] public section
 
 /-! A forward fork may have two selected retained children at a root.
 There is no unique-successor assumption. Each private read runs down a

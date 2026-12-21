@@ -1,6 +1,9 @@
+module
+
 -- Source only. Assemble the local-box route on the literal adjacent OFF observable.
-import TrueFourCycleAdjacentOpenLocalBoxRankEdge
-import TrueFourCycleAdjacentOpenRawPassiveCoarse
+public import TrueFourCycleAdjacentOpenLocalBoxRankEdge
+public import TrueFourCycleAdjacentOpenRawPassiveCoarse
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

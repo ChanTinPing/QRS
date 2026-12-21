@@ -1,4 +1,7 @@
-import SATEnergyFiniteFormulaClock
+module
+
+public import SATEnergyFiniteFormulaClock
+@[expose] public section
 
 /-!
 # Radius bookkeeping for the actual capped variable rule

@@ -1,4 +1,7 @@
-import SATDotRayRecip
+module
+
+public import SATDotRayRecip
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray
 open MeasureTheory Real Finset Pack

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeReferenceTailFibre
-import CriticalQueryActualLateNativeTrueSpliceTVRow
-import CriticalQueryReferenceFIFOTapeAdjacency
+module
+
+public import CriticalQueryActualLateNativeReferenceTailFibre
+public import CriticalQueryActualLateNativeTrueSpliceTVRow
+public import CriticalQueryReferenceFIFOTapeAdjacency
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO Reference

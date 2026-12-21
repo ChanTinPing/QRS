@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowStarCash
+module
+
+public import SATEnergyFixedWindowStarCash
+@[expose] public section
 
 /-! A push-forward formula tested by nonnegative functions suffices
 for a real, signed and integrable conditional fee. -/

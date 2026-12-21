@@ -1,5 +1,8 @@
-import ZigzagActualTagLaw
-import ZigzagTagConditioning
+module
+
+public import ZigzagActualTagLaw
+public import ZigzagTagConditioning
+@[expose] public section
 
 /-! The avoidance probability in the actual edge-and-tag cube equals
 the normalized marked graph weight. -/

@@ -1,5 +1,8 @@
-import ZigzagExclWindow
-import Response.Zigzag.Slow
+module
+
+public import ZigzagExclWindow
+public import Response.Zigzag.Slow
+@[expose] public section
 
 /-! Permit arbitrarily small *constant* margins on the natural scale.
 This also covers subsequences crossing phase 1/2, without any power

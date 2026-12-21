@@ -1,8 +1,11 @@
+module
+
 -- Source only. Preserve the same forecast and literal fourth-label mask.
-import TrueFourCycleAdjacentOpenNativePrivateMaskGuard
-import TrueFourCycleAdjacentOpenMaskedGram
-import TrueFourCycleAdjacentOpenGlobalSamePrivateForecast
-import TrueFourCycleAdjacentOpenLocalBoxPaidContract
+public import TrueFourCycleAdjacentOpenNativePrivateMaskGuard
+public import TrueFourCycleAdjacentOpenMaskedGram
+public import TrueFourCycleAdjacentOpenGlobalSamePrivateForecast
+public import TrueFourCycleAdjacentOpenLocalBoxPaidContract
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

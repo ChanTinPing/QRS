@@ -1,5 +1,8 @@
-import ERMixLowScale
-import ERMixStarCal
+module
+
+public import ERMixLowScale
+public import ERMixStarCal
+@[expose] public section
 
 /-! Block moments. The random error of the allocation will be
 controlled using only the aggregate first-absence process. -/

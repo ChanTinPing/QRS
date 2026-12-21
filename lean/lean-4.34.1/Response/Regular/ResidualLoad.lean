@@ -1,5 +1,8 @@
-import Response.Regular.ResidualBlanks
-import Response.Regular.SelfSquares
+module
+
+public import Response.Regular.ResidualBlanks
+public import Response.Regular.SelfSquares
+@[expose] public section
 
 open Finset Response.ER.Warning Response.Regular.SelfClass
 open scoped Classical

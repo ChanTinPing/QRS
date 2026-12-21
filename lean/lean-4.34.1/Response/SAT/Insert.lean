@@ -1,5 +1,8 @@
-import Response.SAT.Flow
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Response.SAT.Flow
+public import Mathlib.Analysis.Calculus.SmoothSeries
+@[expose] public section
 open MeasureTheory Real Set
 noncomputable section
 namespace Response.SAT.Reflection

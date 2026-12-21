@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourCompactStationary
+module
+
+public import Response.ERLower.QRSColourCompactStationary
+@[expose] public section
 
 open scoped Classical BigOperators Topology
 open MeasureTheory Real Finset Filter Response.ER

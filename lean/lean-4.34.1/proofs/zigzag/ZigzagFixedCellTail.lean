@@ -1,6 +1,9 @@
-import ZigzagFixedCells
-import ZigzagCellSplitDenominator
-import ZigzagActualTopCells
+module
+
+public import ZigzagFixedCells
+public import ZigzagCellSplitDenominator
+public import ZigzagActualTopCells
+@[expose] public section
 
 /-! The tail of the residual occupancy on a fixed top-cell
 assignment. Larger cells are paid with their own denominator scale. -/

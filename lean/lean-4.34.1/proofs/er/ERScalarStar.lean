@@ -1,5 +1,8 @@
-import ERScalarTensor
-import ERScalarCancel
+module
+
+public import ERScalarTensor
+public import ERScalarCancel
+@[expose] public section
 
 /-! The exact star price under independent calibrated posterior
 inputs equals the compact missing-colour experiment. -/

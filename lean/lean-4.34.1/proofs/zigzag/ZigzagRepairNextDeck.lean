@@ -1,4 +1,7 @@
-import ZigzagRepairNextDistance
+module
+
+public import ZigzagRepairNextDistance
+@[expose] public section
 
 /-! Encode both sizes in a batch as a single collection of blocks. -/
 open Finset Real

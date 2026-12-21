@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMultipleRepeatActualChart
+module
+
+public import TrueFourCycleIndependentOffNativeMultipleRepeatActualChart
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

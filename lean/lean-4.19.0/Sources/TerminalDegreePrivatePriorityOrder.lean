@@ -1,7 +1,10 @@
-import TerminalDegreePrivateAbortCover
-import TerminalDegreeScannerTraceRank
-import TerminalDegreePrivateClockGridTransfer
-import BookPrivateCavityStrictTape
+module
+
+public import TerminalDegreePrivateAbortCover
+public import TerminalDegreeScannerTraceRank
+public import TerminalDegreePrivateClockGridTransfer
+public import BookPrivateCavityStrictTape
+@[expose] public section
 
 /-! Both censored answer and uncensored answer depend only on the
 relative ordering of real reads. Clock values returned at synthetic

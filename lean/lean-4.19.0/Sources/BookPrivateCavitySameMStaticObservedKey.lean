@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedMixture
+module
+
+public import BookPrivateCavitySameMStaticObservedMixture
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

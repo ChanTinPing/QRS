@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionMeanBirth
+module
+
+public import CriticalQueryReferenceActionMeanBirth
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

@@ -1,7 +1,10 @@
-import CriticalQueryActualLateNativeShortestCore
-import CriticalQueryTrueResidualForestRetentionRelative
-import CriticalQueryTrueResidualForestNativeCoreMass
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import CriticalQueryActualLateNativeShortestCore
+public import CriticalQueryTrueResidualForestRetentionRelative
+public import CriticalQueryTrueResidualForestNativeCoreMass
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! Long core events under a genuine uniform fixed-quota sample. The
 geometric tail uses the *physical hole* trace at the same site rate;

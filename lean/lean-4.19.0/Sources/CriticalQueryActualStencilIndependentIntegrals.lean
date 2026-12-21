@@ -1,5 +1,8 @@
-import CriticalQueryActualStencilProduct
-import Mathlib.Logic.Equiv.Prod
+module
+
+public import CriticalQueryActualStencilProduct
+public import Mathlib.Logic.Equiv.Prod
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

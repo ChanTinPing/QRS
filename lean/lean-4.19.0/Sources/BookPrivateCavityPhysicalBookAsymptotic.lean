@@ -1,6 +1,9 @@
-import BookPrivateCavitySpectralAsymptotic
-import BookPrivateCavityLinearDepth
-import BookPrivateCavityWheelRecalibration
+module
+
+public import BookPrivateCavitySpectralAsymptotic
+public import BookPrivateCavityLinearDepth
+public import BookPrivateCavityWheelRecalibration
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics MeasureTheory Set

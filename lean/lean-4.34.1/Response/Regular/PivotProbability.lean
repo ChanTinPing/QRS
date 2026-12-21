@@ -1,5 +1,8 @@
-import Response.Regular.PivotFactorial
-import Response.Regular.PivotDiagonal
+module
+
+public import Response.Regular.PivotFactorial
+public import Response.Regular.PivotDiagonal
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Profile
 open scoped Classical

@@ -1,5 +1,8 @@
-import ZigzagMarkBoundedDifferences
-import ZigzagTiltedMarkLaw
+module
+
+public import ZigzagMarkBoundedDifferences
+public import ZigzagTiltedMarkLaw
+@[expose] public section
 
 /-! The expectation shift under local exponential tilts, charged only
 to the coordinate differences of the functional. -/

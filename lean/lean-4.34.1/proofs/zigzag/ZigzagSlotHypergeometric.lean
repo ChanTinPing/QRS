@@ -1,4 +1,7 @@
-import ZigzagSlotExtension
+module
+
+public import ZigzagSlotExtension
+@[expose] public section
 
 /-! The exponential moment of the actual top-union overlap after
 prescribing cell slots. -/

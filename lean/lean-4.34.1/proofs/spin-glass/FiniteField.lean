@@ -1,6 +1,9 @@
-import GaussianMeasure
-import Covariance
-import Scales
+module
+
+public import GaussianMeasure
+public import Covariance
+public import Scales
+@[expose] public section
 
 /-!
 # Common interface for finite spin images

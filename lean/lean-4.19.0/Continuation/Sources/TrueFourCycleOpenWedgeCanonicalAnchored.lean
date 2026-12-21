@@ -1,5 +1,8 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCanonicalCell
+public import TrueFourCycleOpenWedgeCanonicalCell
+@[expose] public section
 
 /-! One fixed oriented anchor triple. Exterior and depth errors
 are summed in absolute value under the same literal prefix law.

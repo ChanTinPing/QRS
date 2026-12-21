@@ -1,4 +1,7 @@
-import BookJointSurvivalTrimReset
+module
+
+public import BookJointSurvivalTrimReset
+@[expose] public section
 
 /-! Canonically reset the history of a call after deleting named
 internal types. A surviving parent type stays omitted; precisely

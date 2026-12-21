@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeExposureSector
+module
+
+public import TrueFourCycleIndependentOffNativeExposureSector
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

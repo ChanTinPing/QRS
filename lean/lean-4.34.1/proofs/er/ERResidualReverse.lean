@@ -1,5 +1,8 @@
-import ERResidualJointLimit
-import ERResidualSocket
+module
+
+public import ERResidualJointLimit
+public import ERResidualSocket
+@[expose] public section
 
 /-! Read the weighted socket price on the post-attachment channel
 as well. This pays only the drift on that same joint experiment. -/

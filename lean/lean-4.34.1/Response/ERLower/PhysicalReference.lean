@@ -1,5 +1,8 @@
-import Response.ERLower.SingleVolume
-import Response.ERLower.PairPortfolio
+module
+
+public import Response.ERLower.SingleVolume
+public import Response.ERLower.PairPortfolio
+@[expose] public section
 
 /-! The physical matching used for the entropy comparison and that
 used by the ordinary endpoint decoder are the same observable. -/

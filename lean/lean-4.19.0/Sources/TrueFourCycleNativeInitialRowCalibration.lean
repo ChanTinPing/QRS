@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialWordCount
-import TrueFourCycleNativeInitialRowWeight
+module
+
+public import TrueFourCycleNativeInitialWordCount
+public import TrueFourCycleNativeInitialRowWeight
+@[expose] public section
 
 /-! Uniform one-terminal-per-tag row envelopes at the initial
 defect. A named row pays at most 4Q and a paired private row

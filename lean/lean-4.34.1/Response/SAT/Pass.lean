@@ -1,5 +1,8 @@
-import Response.SAT.Hit
-import Response.SAT.Walk
+module
+
+public import Response.SAT.Hit
+public import Response.SAT.Walk
+@[expose] public section
 open MeasureTheory Complex
 noncomputable section
 namespace Response.SAT.Disk

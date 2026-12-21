@@ -1,7 +1,10 @@
-import SATReverseStarBudget
-import SATEnergyEdgeJoined
-import SATEnergyStarContract
-import SATEnergyCloseScore
+module
+
+public import SATReverseStarBudget
+public import SATEnergyEdgeJoined
+public import SATEnergyStarContract
+public import SATEnergyCloseScore
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

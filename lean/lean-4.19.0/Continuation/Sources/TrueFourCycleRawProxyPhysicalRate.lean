@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: growth multiplier on the exact accepted integer cutoff.
-import TrueFourCycleRawProxyCumulativeClose
-import TrueFourCycleRawProxyMovingIntegral
-import TrueFourCycleNativeSourcePhysicalBudget
+public import TrueFourCycleRawProxyCumulativeClose
+public import TrueFourCycleRawProxyMovingIntegral
+public import TrueFourCycleNativeSourcePhysicalBudget
+@[expose] public section
 
 /-! Nat cutoff and D come from the existing actual-prefix guard.
 This growth control is physical-time, not a spectral approximation. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualConeRoster
-import BookPrivateCavitySameMStaticTrueDegreeGateSpineClock
+module
+
+public import TrueFourCycleIndependentOffFreshActualConeRoster
+public import BookPrivateCavitySameMStaticTrueDegreeGateSpineClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

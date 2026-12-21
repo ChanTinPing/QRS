@@ -1,7 +1,10 @@
-import Response.SAT.GCharges
-import Response.SAT.GHorner
-import Response.SAT.GMini
-import Response.SAT.GDiagonalCode
+module
+
+public import Response.SAT.GCharges
+public import Response.SAT.GHorner
+public import Response.SAT.GMini
+public import Response.SAT.GDiagonalCode
+@[expose] public section
 
 noncomputable section
 namespace Response.SAT.Frame.GridMenu

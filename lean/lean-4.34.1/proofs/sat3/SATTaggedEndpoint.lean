@@ -1,5 +1,8 @@
-import Response.SAT.Powers
-import SATTaggedTransfer
+module
+
+public import Response.SAT.Powers
+public import SATTaggedTransfer
+@[expose] public section
 
 /-!
 Endpoint calculation for the mother Poisson process. Here W is the

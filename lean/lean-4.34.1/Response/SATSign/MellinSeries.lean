@@ -1,8 +1,11 @@
-import Response.SATSign.OrbitCharacter
-import Response.SATSign.StripBounds
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+module
+
+public import Response.SATSign.OrbitCharacter
+public import Response.SATSign.StripBounds
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+@[expose] public section
 
 namespace Response.SATSign
 open Complex Set Metric Finset Filter

@@ -1,4 +1,7 @@
-import CriticalQueryAttachedRawMark
+module
+
+public import CriticalQueryAttachedRawMark
+@[expose] public section
 
 /-! Dropping a multi-mark batch and matching the singleton intensities
 costs only its size-weighted rare mass and the signed marginal errors. -/

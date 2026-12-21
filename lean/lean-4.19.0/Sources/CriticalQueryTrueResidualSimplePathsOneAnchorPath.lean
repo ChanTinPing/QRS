@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsSeedRankZero
-import TerminalDegreeActualParentChart
+module
+
+public import CriticalQueryTrueResidualSimplePathsSeedRankZero
+public import TerminalDegreeActualParentChart
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival
 open JSP960.BookSingleSurvival Catalog Visits PriorCompetition ScaffoldClosure SeedAndAncestors

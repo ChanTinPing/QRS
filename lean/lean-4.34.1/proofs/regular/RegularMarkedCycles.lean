@@ -1,5 +1,8 @@
-import RegularMarkedLimit
-import RegularOrdinary
+module
+
+public import RegularMarkedLimit
+public import RegularOrdinary
+@[expose] public section
 
 /-! A common cycle family for both marked laws. The index is the length
 minus one. Different marks may have the same index. -/

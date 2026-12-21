@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticPositiveT4Risk
-import TerminalDegreeLateEnergyHostRank
-import TerminalDegreeLateEnergyWitnessScore
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Risk
+public import TerminalDegreeLateEnergyHostRank
+public import TerminalDegreeLateEnergyWitnessScore
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw
 open JSP960.BookPrivateCavity JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

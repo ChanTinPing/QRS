@@ -1,4 +1,7 @@
-import BookJointSurvivalRealRankUpper
+module
+
+public import BookJointSurvivalRealRankUpper
+@[expose] public section
 
 /-! Sum the exact code spaces without exposing their marks again.
 Every ordinary birth contributes an exponential-series term; the

@@ -1,5 +1,8 @@
-import ZigzagRepairNextSiteWindow
-import ZigzagTransShortReady
+module
+
+public import ZigzagRepairNextSiteWindow
+public import ZigzagTransShortReady
+@[expose] public section
 
 /-! The transition-phase trial meets the conditional budget outside
 a set of graphs of vanishing probability. -/

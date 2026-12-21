@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryJumpActual
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDriftBudget
-import BookPrivateCavitySameMStaticTrueDegreeGateSectorL2
+module
+
+public import TrueFourCycleSameMOrdinaryJumpActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDriftBudget
+public import BookPrivateCavitySameMStaticTrueDegreeGateSectorL2
+@[expose] public section
 
 /-! Source-only exact accepted-grid cumulative Taylor and innovation
 costs. The only stochastic input of the output is the one-sided

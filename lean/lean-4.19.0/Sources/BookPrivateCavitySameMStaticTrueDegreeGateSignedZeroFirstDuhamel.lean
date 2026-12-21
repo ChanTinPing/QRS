@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstKernel
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedTypedIncidence
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedFirstKernel
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedTypedIncidence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set MeasureTheory intervalIntegral NormedSpace JSP960.BookJointSurvival

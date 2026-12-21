@@ -1,5 +1,8 @@
-import ZigzagRepairNextJensen
-import ZigzagRepairNextSecants
+module
+
+public import ZigzagRepairNextJensen
+public import ZigzagRepairNextSecants
+@[expose] public section
 
 /-! Uniform absorption of factorial and binomial errors. -/
 open Finset Real

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceBirthSlotGeometry
-import CriticalQueryReferenceActionClock
+module
+
+public import CriticalQueryReferenceBirthSlotGeometry
+public import CriticalQueryReferenceActionClock
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference

@@ -1,4 +1,7 @@
-import CriticalQueryArchiveCanonicalPrefix
+module
+
+public import CriticalQueryArchiveCanonicalPrefix
+@[expose] public section
 
 /-! Bounded genuine cohort archives from one fixed-size retained sample.
 The short prefix is taken from the same realization; no different

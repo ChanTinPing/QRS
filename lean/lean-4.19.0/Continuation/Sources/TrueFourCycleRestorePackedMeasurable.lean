@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreActualPackedIdentity
+module
+
+public import TrueFourCycleRestoreActualPackedIdentity
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.CodegreeMomentAssembly

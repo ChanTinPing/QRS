@@ -1,4 +1,7 @@
-import BookJointSurvivalForwardAssay
+module
+
+public import BookJointSurvivalForwardAssay
+@[expose] public section
 
 /-! Discharge the sole retained-spine exclusion for an actual native
 pair with its genuine earlier cutoff. Also discharge forward movement,

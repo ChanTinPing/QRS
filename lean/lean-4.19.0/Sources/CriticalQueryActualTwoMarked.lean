@@ -1,6 +1,9 @@
-import CriticalQueryTrueFactorialMoments
-import CriticalQueryClippedQueueRates
-import CriticalQueryRareActiveTail
+module
+
+public import CriticalQueryTrueFactorialMoments
+public import CriticalQueryClippedQueueRates
+public import CriticalQueryRareActiveTail
+@[expose] public section
 
 /-!
 # Two distinct retained marked children in one actual pop

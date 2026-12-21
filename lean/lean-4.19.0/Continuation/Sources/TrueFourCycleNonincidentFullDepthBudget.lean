@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalRate
+module
+
+public import TrueFourCycleNativeTerminalRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.WitnessMass

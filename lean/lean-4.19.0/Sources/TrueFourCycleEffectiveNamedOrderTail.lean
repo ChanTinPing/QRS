@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathFactorOrdered
-import BookJointSurvivalCombineChecks
+module
+
+public import TrueFourCycleEffectivePathFactorOrdered
+public import BookJointSurvivalCombineChecks
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set JSP960.BookJointSurvival

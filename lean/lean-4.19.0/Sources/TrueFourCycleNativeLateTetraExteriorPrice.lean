@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOrdinaryChart
-import TrueFourCycleNativeLateGlobalSeries
+module
+
+public import TrueFourCycleNativeLateOrdinaryChart
+public import TrueFourCycleNativeLateGlobalSeries
+@[expose] public section
 
 /-! Uniform numerical price of an ordinary tetra exterior chart.
 At most 20 marked old endpoints cost at most 440 skipped old

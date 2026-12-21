@@ -1,4 +1,7 @@
-import TrueFourCycleSharedEagerContact
+module
+
+public import TrueFourCycleSharedEagerContact
+@[expose] public section
 
 /-! Ordinary entered prefixes preserve their seed colour. Thus a
 cross-colour eager contact cannot appear on a zero-extra ledger, even

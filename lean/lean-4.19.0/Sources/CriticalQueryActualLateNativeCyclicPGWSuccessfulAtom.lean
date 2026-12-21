@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWQualifiedReplay
-import CriticalQueryActualLateNativeCyclicPGWRootChartCode
-import CriticalQueryActualLateNativeReferenceForestAtomPGWProfileUnique
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWQualifiedReplay
+public import CriticalQueryActualLateNativeCyclicPGWRootChartCode
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWProfileUnique
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

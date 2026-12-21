@@ -1,5 +1,8 @@
-import ZigzagProfileCount
-import ZigzagProfileAssembly
+module
+
+public import ZigzagProfileCount
+public import ZigzagProfileAssembly
+@[expose] public section
 
 open Finset Real
 open scoped Classical

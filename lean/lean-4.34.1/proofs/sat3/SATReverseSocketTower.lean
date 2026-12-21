@@ -1,4 +1,7 @@
-import SATReverseCensorMetric
+module
+
+public import SATReverseCensorMetric
+@[expose] public section
 
 /-! The variable step gathers the array of ordered children at its signed
 sockets. We first give an array-level interchange between gathering slots

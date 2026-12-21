@@ -1,6 +1,9 @@
+module
+
 -- Uncompiled finite expected bound, with cutoff failures paid on the original law.
-import TrueFourCycleHigherOffBinPaymentRate
-import TrueFourCycleAdjacentOneExcessDensityRate
+public import TrueFourCycleHigherOffBinPaymentRate
+public import TrueFourCycleAdjacentOneExcessDensityRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookSingleSurvival.PrefixMixture

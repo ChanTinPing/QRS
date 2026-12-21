@@ -1,7 +1,10 @@
-import ERReportFactory
-import Response.ER.Iid
-import Response.SATGraph.Recenter
-import Response.SATGraph.PosteriorBill
+module
+
+public import ERReportFactory
+public import Response.ER.Iid
+public import Response.SATGraph.Recenter
+public import Response.SATGraph.PosteriorBill
+@[expose] public section
 
 /-! The physical finite address report is a probability measure on the
 simplex. Its iid read price is literally the packet price tested in the

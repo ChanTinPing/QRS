@@ -1,4 +1,7 @@
-import ERReportHole
+module
+
+public import ERReportHole
+@[expose] public section
 
 /-! Convert the two genuine normalized stock discrepancies into the
 relative likelihood error of nominating a physical hole. -/

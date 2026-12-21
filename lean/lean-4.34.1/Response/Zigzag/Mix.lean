@@ -1,6 +1,9 @@
-import Response.Zigzag.Remain
-import Response.Zigzag.Coef
-import Response.Zigzag.Offer
+module
+
+public import Response.Zigzag.Remain
+public import Response.Zigzag.Coef
+public import Response.Zigzag.Offer
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

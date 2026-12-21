@@ -1,5 +1,8 @@
-import SATEnergyActualMicrobatchMeasurable
-import SATEnergyActualHistory
+module
+
+public import SATEnergyActualMicrobatchMeasurable
+public import SATEnergyActualHistory
+@[expose] public section
 
 /-!
 # Same physical variable assignment: testing-clause failure implies a clock tie

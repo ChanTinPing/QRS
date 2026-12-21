@@ -1,6 +1,9 @@
-import ZigzagTransExcess
-import ZigzagTransClipping
-import ZigzagPosMomScale
+module
+
+public import ZigzagTransExcess
+public import ZigzagTransClipping
+public import ZigzagPosMomScale
+@[expose] public section
 
 /-! Deterministic transition bounds, with separate treatment of
 the common edge count in the two occupancy regimes. -/

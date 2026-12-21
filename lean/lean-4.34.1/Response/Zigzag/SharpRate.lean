@@ -1,5 +1,8 @@
-import Response.Zigzag.End
-import Response.Zigzag.Row
+module
+
+public import Response.Zigzag.End
+public import Response.Zigzag.Row
+@[expose] public section
 open Real Filter Finset
 open scoped Topology
 noncomputable section

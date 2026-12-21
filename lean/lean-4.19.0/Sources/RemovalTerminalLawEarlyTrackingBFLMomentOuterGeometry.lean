@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLMomentAttachment
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMomentAttachment
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

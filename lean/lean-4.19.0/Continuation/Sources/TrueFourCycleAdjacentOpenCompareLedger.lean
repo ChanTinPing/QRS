@@ -1,7 +1,10 @@
+module
+
 -- Source-only: keep the true transfer, passive comparison, and signed effective aggregation separate.
-import TrueFourCycleAdjacentOpenLiteralContraction
-import TrueFourCycleAdjacentNativeRoster
-import TrueFourCycleAdjacentOpenMaskedGram
+public import TrueFourCycleAdjacentOpenLiteralContraction
+public import TrueFourCycleAdjacentNativeRoster
+public import TrueFourCycleAdjacentOpenMaskedGram
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

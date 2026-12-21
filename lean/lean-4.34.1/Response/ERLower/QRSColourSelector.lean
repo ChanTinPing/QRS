@@ -1,6 +1,9 @@
-import Response.ERLower.QRSColourER
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import Response.ERLower.QRSColourER
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 /-! A finite selector is a real retained first-stage record. Given its
 whole word, the physical continuous observations are integrated under

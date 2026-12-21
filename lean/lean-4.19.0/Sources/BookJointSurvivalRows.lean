@@ -1,4 +1,7 @@
-import BookJointSurvivalGeometry
+module
+
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 /-! Deterministic perturbation of the private incidence equation after
 disabling all triangles with two or more prescribed resources. -/

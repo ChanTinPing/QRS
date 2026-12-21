@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceNativeWeight
+module
+
+public import TrueFourCycleEffectiveSignedResourceNativeWeight
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix Set JSP960.BookPrivateCavity JSP960.BookJointSurvival

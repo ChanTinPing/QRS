@@ -1,4 +1,7 @@
-import Response.Regular.PivotHard
+module
+
+public import Response.Regular.PivotHard
+@[expose] public section
 
 open Finset
 open scoped Classical

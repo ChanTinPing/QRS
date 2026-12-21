@@ -1,4 +1,7 @@
-import ERHistoryBlend
+module
+
+public import ERHistoryBlend
+@[expose] public section
 
 /-! When a reader uses only the outgoing half, every active request
 in a physical star is the representative of the incoming half. -/

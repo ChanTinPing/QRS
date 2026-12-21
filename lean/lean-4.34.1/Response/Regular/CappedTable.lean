@@ -1,5 +1,8 @@
-import Response.Regular.UniformJointCaps
-import Response.Regular.PairBudget
+module
+
+public import Response.Regular.UniformJointCaps
+public import Response.Regular.PairBudget
+@[expose] public section
 
 open Real
 noncomputable section

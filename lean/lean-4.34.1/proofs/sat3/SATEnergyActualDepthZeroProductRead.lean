@@ -1,7 +1,10 @@
-import SATEnergyActualDepthZeroFibre
-import SATEnergyActualClauseDepthZeroFibre
-import SATEnergyParameterizedReadMean
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SATEnergyActualDepthZeroFibre
+public import SATEnergyActualClauseDepthZeroFibre
+public import SATEnergyParameterizedReadMean
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! Evaluate the true normalized native bit fibre against actual downstream
 bounded child tests. The variable factors are **clause-pair** tests; at a

@@ -1,6 +1,9 @@
-import Response.SAT.GMiniData
-import Response.SATModel.CertifiedTable
-import Response.SATModel.Quotation
+module
+
+public import Response.SAT.GMiniData
+public import Response.SATModel.CertifiedTable
+public import Response.SATModel.Quotation
+@[expose] public section
 
 /-! Compression of the scalar geometric reference law to eleven atoms,
 with its error certified directly in the spectral norm. -/

@@ -1,6 +1,9 @@
-import Response.Overlap.FullGap
-import Response.Regular.ComparisonLimit
-import Response.Regular.Expansion
+module
+
+public import Response.Overlap.FullGap
+public import Response.Regular.ComparisonLimit
+public import Response.Regular.Expansion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

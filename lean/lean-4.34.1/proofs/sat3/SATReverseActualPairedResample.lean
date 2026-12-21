@@ -1,6 +1,9 @@
-import SATReverseSpineRealCharge
-import SATReverseActualFixedLeaf
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SATReverseSpineRealCharge
+public import SATReverseActualFixedLeaf
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
 
 /-! The geometric Hellinger comparison lands in the actual tagged
 bare-window counting experiment. The replacement leaf is sampled

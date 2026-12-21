@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedCrossGate
+
+public import BookPrivateCavitySameMStaticObservedCrossGate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

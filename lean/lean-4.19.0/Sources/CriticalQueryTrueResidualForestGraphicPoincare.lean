@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestLiftShadowGap
+module
+
+public import CriticalQueryTrueResidualForestLiftShadowGap
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

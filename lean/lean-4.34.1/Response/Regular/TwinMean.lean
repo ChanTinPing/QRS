@@ -1,5 +1,8 @@
-import Response.ER.Fibre
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Response.ER.Fibre
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
 
 open Finset Equiv Response.ER Response.ER.Warning Response.ER.Balance
 open scoped Classical

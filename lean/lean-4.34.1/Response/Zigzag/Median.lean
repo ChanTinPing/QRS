@@ -1,4 +1,7 @@
-import Response.Zigzag.Model
+module
+
+public import Response.Zigzag.Model
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

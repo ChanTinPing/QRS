@@ -1,5 +1,8 @@
-import TrueFourCycleLongInjectiveCellPrice
-import TrueFourCycleIndependentOffShortActualWholeLeadingSigmaReadout
+module
+
+public import TrueFourCycleLongInjectiveCellPrice
+public import TrueFourCycleIndependentOffShortActualWholeLeadingSigmaReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

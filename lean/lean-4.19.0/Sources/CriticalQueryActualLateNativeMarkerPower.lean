@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeMarkerBudget
+module
+
+public import CriticalQueryActualLateNativeMarkerBudget
+@[expose] public section
 
 /-! Algebraic cash-out of the true marked FIFO budget. The exponents
 are strict and all finite stencil factors are paid before n tends to

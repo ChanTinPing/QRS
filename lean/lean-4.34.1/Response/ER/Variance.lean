@@ -1,4 +1,7 @@
-import Response.ER.Coins
+module
+
+public import Response.ER.Coins
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Fixed

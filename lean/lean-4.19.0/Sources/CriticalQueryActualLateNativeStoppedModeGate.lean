@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeStoppedModeCodegree
-import CriticalQueryActualLateNativeStoppedHoleVarianceGate
+module
+
+public import CriticalQueryActualLateNativeStoppedModeCodegree
+public import CriticalQueryActualLateNativeStoppedHoleVarianceGate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline

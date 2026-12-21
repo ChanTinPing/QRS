@@ -1,4 +1,7 @@
-import BookJointSurvivalActualChainClock
+module
+
+public import BookJointSurvivalActualChainClock
+@[expose] public section
 
 /-! The paired scans attached to interior retained births are native.
 The nonnative cases are cutpoints or retained-twin charges, not

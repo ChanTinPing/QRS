@@ -1,5 +1,8 @@
-import Response.ER.Second
-import Response.ER.Marked
+module
+
+public import Response.ER.Second
+public import Response.ER.Marked
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Channel

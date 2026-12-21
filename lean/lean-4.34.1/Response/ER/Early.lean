@@ -1,4 +1,7 @@
-import Response.ER.Density
+module
+
+public import Response.ER.Density
+@[expose] public section
 open MeasureTheory Real Filter Set
 open scoped Topology
 noncomputable section

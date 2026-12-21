@@ -1,6 +1,9 @@
-import ERStitchPrice
-import ERAddRow
-import Response.ERLower.SingleCertified
+module
+
+public import ERStitchPrice
+public import ERAddRow
+public import Response.ERLower.SingleCertified
+@[expose] public section
 
 /-! The new degree is observed. Its entropy therefore enters the
 enlarged output exactly, even when the conditional laws vary by degree. -/

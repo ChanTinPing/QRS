@@ -1,4 +1,7 @@
-import BookJointSurvivalSharedCutMargins
+module
+
+public import BookJointSurvivalSharedCutMargins
+@[expose] public section
 
 /-! The exact remaining pre-prefix graph conditions used by the
 two-book upper, after eliminating its scalar and physical addressing

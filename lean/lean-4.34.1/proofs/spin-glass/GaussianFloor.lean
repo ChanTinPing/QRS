@@ -1,7 +1,10 @@
-import FiniteField
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
+module
+
+public import FiniteField
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+@[expose] public section
 
 /-!
 # Extracting a linear Gaussian field from independent edge couplings

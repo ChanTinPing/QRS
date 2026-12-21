@@ -1,5 +1,8 @@
-import ERReportHole
-import Response.ERLower.FixedOffset
+module
+
+public import ERReportHole
+public import Response.ERLower.FixedOffset
+@[expose] public section
 
 /-! Compose the exact physical-packet deletion with the one-use iid
 orbit-histogram shift. The stock-to-matching kernel can use any bounded

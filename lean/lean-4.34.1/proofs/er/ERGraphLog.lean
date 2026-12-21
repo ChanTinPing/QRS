@@ -1,6 +1,9 @@
-import ERGraphView
-import ERRandomMark
-import ERBandGuard
+module
+
+public import ERGraphView
+public import ERRandomMark
+public import ERBandGuard
+@[expose] public section
 
 /-! Exact relation between the guarded stage and the random log of
 the matched prefix. In particular conditioning precedes edge ordering. -/

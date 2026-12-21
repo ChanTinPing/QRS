@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalScheduler
+module
+
+public import CriticalQueryCanonicalScheduler
+@[expose] public section
 
 /-!
 # Exact one-step observation atoms of the concrete FIFO scheduler

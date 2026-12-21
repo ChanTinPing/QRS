@@ -1,4 +1,7 @@
-import Response.Cube.PrefixRun
+module
+
+public import Response.Cube.PrefixRun
+@[expose] public section
 
 noncomputable section
 open Finset

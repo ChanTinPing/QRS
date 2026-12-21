@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveOrderedWalkMatrix
+module
+
+public import TrueFourCycleEffectiveOrderedWalkMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

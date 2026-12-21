@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateGlobalSeries
-import TrueFourCycleNativeInitialCanonicalAnnealed
+module
+
+public import TrueFourCycleNativeLateGlobalSeries
+public import TrueFourCycleNativeInitialCanonicalAnnealed
+@[expose] public section
 
 /-! Numeric margin for the shared integer cut. No new choice of
 cutoff exponent is hidden in the factorial summation. Once the

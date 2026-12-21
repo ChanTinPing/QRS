@@ -1,5 +1,8 @@
-import ERFreshShuffle
-import ERFreshTarget
+module
+
+public import ERFreshShuffle
+public import ERFreshTarget
+@[expose] public section
 
 /-! Move the hidden matching and pins to the enlarged socket set,
 holding the entire enlarged word array fixed. -/

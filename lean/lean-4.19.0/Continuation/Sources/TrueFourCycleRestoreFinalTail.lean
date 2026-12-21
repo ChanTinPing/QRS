@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreCommonCalibrationGuard
+module
+
+public import TrueFourCycleRestoreCommonCalibrationGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

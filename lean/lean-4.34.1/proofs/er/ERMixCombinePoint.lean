@@ -1,5 +1,8 @@
-import ERMixCross
-import Response.ERLower.QRSColourHighWitness
+module
+
+public import ERMixCross
+public import Response.ERLower.QRSColourHighWitness
+@[expose] public section
 
 /-! Deterministic splitting of a valid star. Interior contributions
 retain the full score, the other two groups mix at a square-root cost. -/

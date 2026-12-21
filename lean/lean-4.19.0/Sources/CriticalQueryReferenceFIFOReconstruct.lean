@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOFullKernel
+module
+
+public import CriticalQueryReferenceFIFOFullKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

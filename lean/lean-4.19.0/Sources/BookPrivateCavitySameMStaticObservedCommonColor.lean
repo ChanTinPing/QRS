@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedFarEndpoint
-import BookPrivateCavitySameMStaticFiniteMoments
+module
+
+public import BookPrivateCavitySameMStaticObservedFarEndpoint
+public import BookPrivateCavitySameMStaticFiniteMoments
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSliceRootBudget
-import CriticalQueryActualHistoryChernoff
+module
+
+public import CriticalQueryTrueResidualForestSliceRootBudget
+public import CriticalQueryActualHistoryChernoff
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

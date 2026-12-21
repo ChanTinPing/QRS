@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighPrice
+module
+
+public import Response.SATSign.FaceHighPrice
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset MeasureTheory

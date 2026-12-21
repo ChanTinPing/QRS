@@ -1,5 +1,8 @@
-import CriticalQueryActualCoarseCaps
-import CriticalQueryActualSignedTally
+module
+
+public import CriticalQueryActualCoarseCaps
+public import CriticalQueryActualSignedTally
+@[expose] public section
 
 /-!
 # Scalar reflection for the genuine fixed-size FIFO

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshNamedConeMass
-import BookPrivateCavitySameMStaticTrueDegreeGateSingleBranch
+module
+
+public import TrueFourCycleIndependentOffFreshNamedConeMass
+public import BookPrivateCavitySameMStaticTrueDegreeGateSingleBranch
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

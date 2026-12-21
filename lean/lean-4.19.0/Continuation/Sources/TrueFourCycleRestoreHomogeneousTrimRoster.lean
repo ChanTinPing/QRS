@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreNativeCellCalibration
-import TrueFourCycleRestoreCalibrationPaddedRatio
+module
+
+public import TrueFourCycleRestoreNativeCellCalibration
+public import TrueFourCycleRestoreCalibrationPaddedRatio
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory

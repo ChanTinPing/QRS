@@ -1,4 +1,7 @@
-import Response.SATModel.Cost1593
+module
+
+public import Response.SATModel.Cost1593
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

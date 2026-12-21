@@ -1,4 +1,7 @@
-import Response.SATModel.CashBalance
+module
+
+public import Response.SATModel.CashBalance
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

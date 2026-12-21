@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeJansonActual
-import CriticalQueryTrueResidualForestNativeHolePerron
-import CriticalQueryTrueResidualForestNativeEarWeight
+module
+
+public import CriticalQueryTrueResidualForestNativeJansonActual
+public import CriticalQueryTrueResidualForestNativeHolePerron
+public import CriticalQueryTrueResidualForestNativeEarWeight
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference
 open scoped Classical

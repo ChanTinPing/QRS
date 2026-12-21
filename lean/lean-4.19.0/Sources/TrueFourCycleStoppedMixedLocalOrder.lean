@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedPairReplay
-import TrueFourCycleActualJobPaidOrder
+module
+
+public import TrueFourCycleStoppedMixedPairReplay
+public import TrueFourCycleActualJobPaidOrder
+@[expose] public section
 
 /-! Actual raw-time order for two retained marks that were first
 registered inside the same source job (or a stopped prefix of that

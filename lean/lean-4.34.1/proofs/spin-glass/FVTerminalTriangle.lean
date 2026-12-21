@@ -1,4 +1,7 @@
-import FVTerminal
+module
+
+public import FVTerminal
+@[expose] public section
 
 /-!
 # The three-cycle obstruction with a fixed uniform prior

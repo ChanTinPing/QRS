@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOrderedArmIntegral
-import BookPrivateCavityTape
+module
+
+public import TrueFourCycleEffectiveOrderedArmIntegral
+public import BookPrivateCavityTape
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral

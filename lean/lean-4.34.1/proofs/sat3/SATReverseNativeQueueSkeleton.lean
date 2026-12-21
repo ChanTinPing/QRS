@@ -1,6 +1,9 @@
-import SATReverseMeasurableKLHistory
-import SATReverseActualWordPaths
-import SATEnergyWordPortContinuation
+module
+
+public import SATReverseMeasurableKLHistory
+public import SATReverseActualWordPaths
+public import SATEnergyWordPortContinuation
+@[expose] public section
 
 /-! An explicit original counted native-word queue, before the
 comparison kernel is specified. The queue stores physical numbered

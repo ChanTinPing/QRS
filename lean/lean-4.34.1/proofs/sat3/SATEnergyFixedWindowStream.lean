@@ -1,5 +1,8 @@
-import SATEnergyActualOpenLimit
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import SATEnergyActualOpenLimit
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+@[expose] public section
 
 /-! A true signed edge stream, not a bare depth or the disconnected
 product of finite-depth records, suffices as the state of every

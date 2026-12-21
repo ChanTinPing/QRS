@@ -1,4 +1,7 @@
-import Response.Cube.Expose
+module
+
+public import Response.Cube.Expose
+@[expose] public section
 
 noncomputable section
 open Finset

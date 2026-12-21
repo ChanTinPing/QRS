@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectivePhysicalRowCount
-import TrueFourCycleLongInjectiveSharpStripe
-import TrueFourCycleEffectivePhysicalLinkRows
+module
+
+public import TrueFourCycleLongInjectivePhysicalRowCount
+public import TrueFourCycleLongInjectiveSharpStripe
+public import TrueFourCycleEffectivePhysicalLinkRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.BookJointSurvival.Timeline

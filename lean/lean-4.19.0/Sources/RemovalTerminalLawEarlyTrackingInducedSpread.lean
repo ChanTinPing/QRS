@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingInducedUnion
+module
+
+public import RemovalTerminalLawEarlyTrackingInducedUnion
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

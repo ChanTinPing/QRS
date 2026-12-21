@@ -1,6 +1,9 @@
-import ERPathCharge
-import Response.ERLower.IsolatedSoft
-import Response.ERLower.PoissonMissing
+module
+
+public import ERPathCharge
+public import Response.ERLower.IsolatedSoft
+public import Response.ERLower.PoissonMissing
+@[expose] public section
 
 /-! Removing a further ordered port converts the excess distribution
 to the Poisson law of the independent exterior with only the cutoff

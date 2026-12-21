@@ -1,5 +1,8 @@
-import Response.SAT.Poly
-import Response.SAT.Inverse
+module
+
+public import Response.SAT.Poly
+public import Response.SAT.Inverse
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Disk

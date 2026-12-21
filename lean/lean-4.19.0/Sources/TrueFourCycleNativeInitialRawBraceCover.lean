@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialPrivateChargedCover
+module
+
+public import TrueFourCycleNativeInitialPrivateChargedCover
+@[expose] public section
 
 /-! Full raw-effective brace cover for the initially defective
 open link. Every contributing marked term outside the common

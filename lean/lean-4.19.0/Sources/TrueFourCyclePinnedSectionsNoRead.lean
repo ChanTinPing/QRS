@@ -1,4 +1,7 @@
-import TrueFourCycleMixedPhysicalMass
+module
+
+public import TrueFourCycleMixedPhysicalMass
+@[expose] public section
 
 /-! An extra pinned core coordinate does not require truncating a
 hypothetical branch of the private catalogue. Assign unused physical

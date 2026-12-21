@@ -1,4 +1,7 @@
-import ERPriceRefine
+module
+
+public import ERPriceRefine
+@[expose] public section
 
 /-! Separating a finite history label from the price of an observed word.
 The lower bound holds before any decoding hypothesis. -/

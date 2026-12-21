@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathWeightedTips
-import TrueFourCycleNativeMarkedCoreOwner
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathWeightedTips
+public import TrueFourCycleNativeMarkedCoreOwner
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

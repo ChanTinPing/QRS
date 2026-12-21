@@ -1,7 +1,10 @@
-import TrueFourCycleTwoSupportedTerminalWord
-import TrueFourCycleNativeTerminalFourJobs
-import TrueFourCycleNativePaidBirthLog
-import TrueFourCycleBackwardPivotInvocation
+module
+
+public import TrueFourCycleTwoSupportedTerminalWord
+public import TrueFourCycleNativeTerminalFourJobs
+public import TrueFourCycleNativePaidBirthLog
+public import TrueFourCycleBackwardPivotInvocation
+@[expose] public section
 
 /-! The supported physical forward word injects its whole enrolled
 label set into the four original terminal sweeps. The extra count

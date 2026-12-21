@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualLocalRerootRosterPrice
+module
+
+public import TrueFourCycleIndependentOffShortActualLocalRerootRosterPrice
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

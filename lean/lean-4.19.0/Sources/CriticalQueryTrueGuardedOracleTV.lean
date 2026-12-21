@@ -1,4 +1,7 @@
-import CriticalQueryTruePoissonTrace
+module
+
+public import CriticalQueryTruePoissonTrace
+@[expose] public section
 
 /-! Change the visible auxiliary oracle only after its own stop latch.
 Before that, the true per-step comparison uses the very same numerical

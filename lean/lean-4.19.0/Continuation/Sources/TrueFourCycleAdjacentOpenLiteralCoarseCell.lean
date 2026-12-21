@@ -1,10 +1,13 @@
+module
+
 -- Source only. Positive comparison on the literal open effective cell
 -- before the log-square cutoff. The fake passive edge costs exactly 1.
-import TrueFourCycleAdjacentOpenLiteralCoarsePorts
-import TrueFourCycleAdjacentOpenCanonicalActiveRoster
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseCovarianceDominance
-import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousLife
-import BookPrivateCavityUnitSupport
+public import TrueFourCycleAdjacentOpenLiteralCoarsePorts
+public import TrueFourCycleAdjacentOpenCanonicalActiveRoster
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseCovarianceDominance
+public import TrueFourCycleEffectiveSignedResourceProxyPathHomogeneousLife
+public import BookPrivateCavityUnitSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

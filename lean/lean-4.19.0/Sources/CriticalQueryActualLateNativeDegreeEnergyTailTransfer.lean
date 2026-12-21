@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDegreeEnergyCarrier
+module
+
+public import CriticalQueryActualLateNativeDegreeEnergyCarrier
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity

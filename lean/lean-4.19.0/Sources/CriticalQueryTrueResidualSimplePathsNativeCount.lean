@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsNativePoolWindow
-import BookSingleSurvivalAllPairPool
-import BookJointSurvivalPhysicalAggregateEndpoint
+module
+
+public import CriticalQueryTrueResidualSimplePathsNativePoolWindow
+public import BookSingleSurvivalAllPairPool
+public import BookJointSurvivalPhysicalAggregateEndpoint
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample

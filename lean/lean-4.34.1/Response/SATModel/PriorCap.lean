@@ -1,5 +1,8 @@
-import Response.SATModel.Selection
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.SATModel.Selection
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 /-!
 # Inverse cap from the stored rational endpoints

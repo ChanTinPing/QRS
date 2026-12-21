@@ -1,4 +1,7 @@
-import ZigzagProfileTests
+module
+
+public import ZigzagProfileTests
+@[expose] public section
 
 /-! High-power clipping needs only a logarithmic bound on the
 single-placement edge correction, uniformly for powers up to two. -/

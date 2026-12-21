@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceLongCoreVeto
-import CriticalQueryActualLateReferenceUncap
+module
+
+public import CriticalQueryActualLateNativeReferenceLongCoreVeto
+public import CriticalQueryActualLateReferenceUncap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

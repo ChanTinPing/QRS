@@ -1,5 +1,8 @@
-import CriticalQueryActualDeepSlot
-import CriticalQueryAdaptiveBinBudget
+module
+
+public import CriticalQueryActualDeepSlot
+public import CriticalQueryAdaptiveBinBudget
+@[expose] public section
 
 /-! Total active-rank error, with the untouched short root cohorts charged
 once per actual restart, not once per possible shape or endpoint. -/

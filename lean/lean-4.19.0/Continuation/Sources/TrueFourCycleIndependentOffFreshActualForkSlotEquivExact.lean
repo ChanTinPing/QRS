@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalFork
-import TrueFourCycleIndependentOffFreshForkOrderChainAntitone
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGatePhysicalFork
+public import TrueFourCycleIndependentOffFreshForkOrderChainAntitone
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

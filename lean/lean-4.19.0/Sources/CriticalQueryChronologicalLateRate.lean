@@ -1,5 +1,8 @@
-import CriticalQueryLateSignedDenominator
-import CriticalQuerySignedMeanIdentity
+module
+
+public import CriticalQueryLateSignedDenominator
+public import CriticalQuerySignedMeanIdentity
+@[expose] public section
 
 /-! The actual current physical rate of a supported chronological pop.
 Nothing here assumes a graph drawn from an iid comparison model. -/

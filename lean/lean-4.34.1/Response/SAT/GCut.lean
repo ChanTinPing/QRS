@@ -1,5 +1,8 @@
-import Response.SAT.GLoss
-import Response.SAT.GSchur
+module
+
+public import Response.SAT.GLoss
+public import Response.SAT.GSchur
+@[expose] public section
 open MeasureTheory Finset Filter
 open scoped Topology
 noncomputable section

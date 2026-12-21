@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticMultiRootMoments
-import BookPrivateCavitySameMStaticFiniteMoments
+module
+
+public import BookPrivateCavitySameMStaticMultiRootMoments
+public import BookPrivateCavitySameMStaticFiniteMoments
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFIFOStoppedSplice
-import CriticalQueryReferenceFIFOVeto
+module
+
+public import CriticalQueryReferenceFIFOStoppedSplice
+public import CriticalQueryReferenceFIFOVeto
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

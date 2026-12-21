@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighStationary
+module
+
+public import Response.SATSign.FaceHighStationary
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset Filter

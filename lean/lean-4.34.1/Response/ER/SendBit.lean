@@ -1,4 +1,7 @@
-import Response.ER.Net
+module
+
+public import Response.ER.Net
+@[expose] public section
 open Finset
 noncomputable section
 namespace Response.ER.Warning.Net

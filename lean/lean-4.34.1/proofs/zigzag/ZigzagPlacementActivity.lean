@@ -1,4 +1,7 @@
-import ZigzagPlacementMoment
+module
+
+public import ZigzagPlacementMoment
+@[expose] public section
 
 /-! Sum the placement activities by group size. The resulting terms
 depend only on the number of residual vertices, the candidate size,

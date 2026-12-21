@@ -1,5 +1,8 @@
-import ZigzagRepairNextFraction
-import ZigzagRepairNextThermal
+module
+
+public import ZigzagRepairNextFraction
+public import ZigzagRepairNextThermal
+@[expose] public section
 
 /-! At power 1+1/√S, the leading quadratic penalty cancels the S/2
 part of the threshold, leaving a bounded term in the log. -/

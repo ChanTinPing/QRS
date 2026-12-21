@@ -1,4 +1,7 @@
-import Response.SATGraph.Transcript
+module
+
+public import Response.SATGraph.Transcript
+@[expose] public section
 
 /-!
 # Real finite posterior perturbation without denominator bounds

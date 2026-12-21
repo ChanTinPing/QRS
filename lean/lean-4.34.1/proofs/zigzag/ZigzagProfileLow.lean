@@ -1,5 +1,8 @@
-import ZigzagProfileFund
-import Response.Zigzag.Slow
+module
+
+public import ZigzagProfileFund
+public import Response.Zigzag.Slow
+@[expose] public section
 
 /-! The full low side of the zigzag up to (but excluding) the
 two-layer transition. The choice of matching is made on the exact

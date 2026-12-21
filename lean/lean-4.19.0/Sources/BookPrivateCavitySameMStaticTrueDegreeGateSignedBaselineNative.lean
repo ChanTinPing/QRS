@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedBaselineBounds
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedBaselineBounds
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Set Finset Filter NormedSpace JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

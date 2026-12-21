@@ -1,4 +1,7 @@
-import SATEnergyJointBareWarning
+module
+
+public import SATEnergyJointBareWarning
+@[expose] public section
 
 /-!
 # A single measurable warning assignment on every physical address

@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLSignedInitial
-import BookPrivateCavityBFLSharedRows
+module
+
+public import BookPrivateCavityBFLSignedInitial
+public import BookPrivateCavityBFLSharedRows
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess JSP960.TerminalInvariants

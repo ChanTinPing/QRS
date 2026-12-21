@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveAttach
+
+public import BookPrivateCavitySameMStaticPositiveAttach
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

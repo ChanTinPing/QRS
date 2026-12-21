@@ -1,4 +1,7 @@
-import ZigzagHighSingleGraph
+module
+
+public import ZigzagHighSingleGraph
+@[expose] public section
 
 /-! The high graph pair denominator is the actual individually
 integrated single mean to uniform relative accuracy. -/

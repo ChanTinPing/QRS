@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLForwardSideRoleInterface
+module
+
+public import BookPrivateCavityBFLForwardSideRoleInterface
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw

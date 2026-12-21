@@ -1,6 +1,9 @@
-import TerminalDegreeActualInternalMass
-import TerminalDegreeActualOldMass
-import TerminalDegreeCleanOldWitness
+module
+
+public import TerminalDegreeActualInternalMass
+public import TerminalDegreeActualOldMass
+public import TerminalDegreeCleanOldWitness
+@[expose] public section
 
 /-! Four disjointly chargeable explanations for abort of the literal
 private scanner: old initial neighbor, too many real visits, first

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualConeIndex
+module
+
+public import TrueFourCycleNativeActualConeIndex
+@[expose] public section
 
 /-! The actual forward clean-frame replay now produces exactly
 the Fin-indexed physical cone model, including the base triangle

@@ -1,4 +1,7 @@
-import Response.SATModel.Gram
+module
+
+public import Response.SATModel.Gram
+@[expose] public section
 
 /-!
 # From finite Gram sums to probability mixtures

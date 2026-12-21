@@ -1,4 +1,7 @@
-import ZigzagRepairNextScoreLaplace
+module
+
+public import ZigzagRepairNextScoreLaplace
+@[expose] public section
 
 /-! Above a small cutoff, a larger Laplace parameter pays for even
 the largest admissible hole weight. Below it, use the normalizer. -/

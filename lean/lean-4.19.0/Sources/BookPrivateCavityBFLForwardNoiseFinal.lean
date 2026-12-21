@@ -1,4 +1,7 @@
-import BookPrivateCavityBFLForwardNoiseStrip
+module
+
+public import BookPrivateCavityBFLForwardNoiseStrip
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real

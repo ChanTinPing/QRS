@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathMeeting
+module
+
+public import TrueFourCycleEffectivePathMeeting
+@[expose] public section
 
 /-! The (k)-th term of the effective path expansion reads only
 the first (k) factors and the first (k+1) spokes from the chosen

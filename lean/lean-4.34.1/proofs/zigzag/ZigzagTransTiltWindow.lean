@@ -1,4 +1,7 @@
-import ZigzagTransTiltRate
+module
+
+public import ZigzagTransTiltRate
+@[expose] public section
 
 /-! Large deviations are excluded simultaneously over all
 nonnegative fields up to n^(-0.95), hence also for adaptive residues. -/

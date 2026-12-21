@@ -1,4 +1,7 @@
-import ZigzagRepairNextProfile
+module
+
+public import ZigzagRepairNextProfile
+@[expose] public section
 
 /-! A direct Jensen argument on vertices. In particular it absorbs
 the remaining mean gap without estimates of its higher moments. -/

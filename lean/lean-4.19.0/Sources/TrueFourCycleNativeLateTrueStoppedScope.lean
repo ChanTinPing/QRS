@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateStageOldPins
-import TrueFourCycleNativeLateActualPrivateArm
-import TrueFourCycleNativeLateScopedActiveRoutes
-import TrueFourCycleNativeLateScopedStoppedBits
+module
+
+public import TrueFourCycleNativeLateStageOldPins
+public import TrueFourCycleNativeLateActualPrivateArm
+public import TrueFourCycleNativeLateScopedActiveRoutes
+public import TrueFourCycleNativeLateScopedStoppedBits
+@[expose] public section
 
 /-! The old ledger used to distinguish original physical types
 is the same grouped, observable actual sweep whose unread

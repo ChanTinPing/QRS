@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateOffPathProbability
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateOffPathProbability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4Asym
-import BookJointSurvivalPrefixGuard
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4Asym
+public import BookJointSurvivalPrefixGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity

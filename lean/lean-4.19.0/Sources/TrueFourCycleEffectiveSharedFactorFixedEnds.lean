@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedFactorVertexSplit
+module
+
+public import TrueFourCycleEffectiveSharedFactorVertexSplit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

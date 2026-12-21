@@ -1,5 +1,8 @@
-import CriticalQueryOrdinalLateReflection
-import CriticalQueryActualCappedLiftTV
+module
+
+public import CriticalQueryOrdinalLateReflection
+public import CriticalQueryActualCappedLiftTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

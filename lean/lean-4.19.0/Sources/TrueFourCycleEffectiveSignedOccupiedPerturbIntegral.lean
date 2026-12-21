@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedOccupiedPerturb
-import TrueFourCycleEffectiveOccupiedClosureIntegral
+module
+
+public import TrueFourCycleEffectiveSignedOccupiedPerturb
+public import TrueFourCycleEffectiveOccupiedClosureIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset Filter

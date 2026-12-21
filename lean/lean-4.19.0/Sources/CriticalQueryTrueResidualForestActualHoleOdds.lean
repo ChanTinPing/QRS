@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestChordLocalOdds
-import CriticalQueryTrueResidualForestGuardedEnergy
-import CriticalQueryTrueResidualForestNormalizerCount
+module
+
+public import CriticalQueryTrueResidualForestChordLocalOdds
+public import CriticalQueryTrueResidualForestGuardedEnergy
+public import CriticalQueryTrueResidualForestNormalizerCount
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

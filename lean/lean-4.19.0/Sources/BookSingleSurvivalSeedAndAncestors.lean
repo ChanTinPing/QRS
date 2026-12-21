@@ -1,5 +1,8 @@
-import BookSingleSurvivalReplay
-import BookJointSurvivalRepeatGeometry
+module
+
+public import BookSingleSurvivalReplay
+public import BookJointSurvivalRepeatGeometry
+@[expose] public section
 
 /-!
 # Geometric support of one- and two-arm book witnesses

@@ -1,7 +1,10 @@
-import BlockLoss
-import Scales
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.FieldSimp
+module
+
+public import BlockLoss
+public import Scales
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 /-!
 # From a two-interval estimate to uniform order

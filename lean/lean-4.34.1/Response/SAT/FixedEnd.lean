@@ -1,5 +1,8 @@
-import Response.SAT.Stable
-import Response.SAT.PairWt
+module
+
+public import Response.SAT.Stable
+public import Response.SAT.PairWt
+@[expose] public section
 open MeasureTheory
 noncomputable section
 namespace Response.SAT.End

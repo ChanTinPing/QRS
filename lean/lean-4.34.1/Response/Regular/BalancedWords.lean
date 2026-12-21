@@ -1,5 +1,8 @@
-import Response.Regular.BalancedType
-import Response.Regular.HalfType
+module
+
+public import Response.Regular.BalancedType
+public import Response.Regular.HalfType
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

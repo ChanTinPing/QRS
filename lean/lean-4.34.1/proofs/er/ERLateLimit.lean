@@ -1,4 +1,7 @@
-import ERLateArray
+module
+
+public import ERLateArray
+@[expose] public section
 
 /-! No early row estimates are required. The terminal transcript cost and
 the first size can both use a power smaller than one of the host size. -/

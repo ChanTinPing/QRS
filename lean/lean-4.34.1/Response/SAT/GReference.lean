@@ -1,6 +1,9 @@
-import Response.SAT.GSurplus
-import Response.SAT.GTurn
-import Response.SAT.GTailCap
+module
+
+public import Response.SAT.GSurplus
+public import Response.SAT.GTurn
+public import Response.SAT.GTailCap
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Disk.Geo

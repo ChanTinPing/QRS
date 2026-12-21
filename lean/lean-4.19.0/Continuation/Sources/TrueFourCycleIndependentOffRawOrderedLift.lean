@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeMarkedCoefficient
-import TrueFourCycleIndependentOffNativeGateMultiplicity
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+module
+
+public import TrueFourCycleIndependentOffNativeMarkedCoefficient
+public import TrueFourCycleIndependentOffNativeGateMultiplicity
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoefficient
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity

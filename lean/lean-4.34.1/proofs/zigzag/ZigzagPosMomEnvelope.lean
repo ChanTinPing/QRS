@@ -1,5 +1,8 @@
-import ZigzagExclTypical
-import ZigzagDamageWindow
+module
+
+public import ZigzagExclTypical
+public import ZigzagDamageWindow
+@[expose] public section
 
 /-! The hole-weighted envelope for sparse observed families.
 The exponent loss can be arbitrarily small when the residual fraction tends to one. -/

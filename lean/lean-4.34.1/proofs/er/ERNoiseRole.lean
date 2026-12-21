@@ -1,5 +1,8 @@
-import ERNoiseWalk
-import ERPrefixPrice
+module
+
+public import ERNoiseWalk
+public import ERPrefixPrice
+@[expose] public section
 
 /-! Conditional on the entire enlarged list of words, averaging the
 unobserved role gives the empirical inventory divided by the number

@@ -1,5 +1,8 @@
-import SATTaggedFixedPay
-import SATTaggedStart
+module
+
+public import SATTaggedFixedPay
+public import SATTaggedStart
+@[expose] public section
 
 /-! Pay the shared tail once and reduce each box to three exceptional
 rows and the affine site estimate. The folded tail constant is signed. -/

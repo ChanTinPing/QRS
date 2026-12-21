@@ -1,4 +1,7 @@
-import ZigzagMenuStart
+module
+
+public import ZigzagMenuStart
+@[expose] public section
 
 /-! Integer tests suffice inside the short segment. If the construction
 uses up to r further colours, invert the positive test at χ-r-1. -/

@@ -1,4 +1,7 @@
-import Response.Cube.Prefixes
+module
+
+public import Response.Cube.Prefixes
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

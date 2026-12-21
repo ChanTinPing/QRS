@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryLongSubset
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundaryLongSubset
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set Filter MeasureTheory

@@ -1,4 +1,7 @@
-import BookJointSurvivalRepairSupport
+module
+
+public import BookJointSurvivalRepairSupport
+@[expose] public section
 
 /-! The selected ancestry splits into true ordered chains. Index their
 edges by the lower resource and cut whenever its *parent* is marked,

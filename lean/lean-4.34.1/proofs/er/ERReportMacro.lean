@@ -1,5 +1,8 @@
-import ERReportWindow
-import ERShorter
+module
+
+public import ERReportWindow
+public import ERShorter
+@[expose] public section
 
 /-! Instantiate the same measured update with the finite factory's
 macro star-word law and its physical socket marginal. -/

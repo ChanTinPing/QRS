@@ -1,4 +1,7 @@
-import BookJointSurvivalMeasurable
+module
+
+public import BookJointSurvivalMeasurable
+@[expose] public section
 
 /-!
 The private cavity message equations come from disjoint occurrence

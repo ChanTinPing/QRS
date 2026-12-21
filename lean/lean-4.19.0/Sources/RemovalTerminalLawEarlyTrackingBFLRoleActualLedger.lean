@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleActualStrip
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleActualStrip
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

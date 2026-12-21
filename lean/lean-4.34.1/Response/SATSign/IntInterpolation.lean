@@ -1,5 +1,8 @@
-import Response.SATSign.MellinInterpolation
-import Response.SATSign.MeshBase
+module
+
+public import Response.SATSign.MellinInterpolation
+public import Response.SATSign.MeshBase
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Polynomial Response.ER

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeTunedRestrictionCost
-import CriticalQueryActualLateNativeCriticalTunedComplete
+module
+
+public import CriticalQueryActualLateNativeTunedRestrictionCost
+public import CriticalQueryActualLateNativeCriticalTunedComplete
+@[expose] public section
 
 /-! One larger critical comparison certifies every smaller integer
 sample size in a compact density-tuned window, even if the particular

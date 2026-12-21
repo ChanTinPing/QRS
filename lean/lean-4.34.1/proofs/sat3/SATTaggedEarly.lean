@@ -1,5 +1,8 @@
-import SATTaggedTangent
-import SATTaggedCombined
+module
+
+public import SATTaggedTangent
+public import SATTaggedCombined
+@[expose] public section
 
 /-! Keep the initial two moments and the first half-adjacent product
 before paying individual tangent prices for all remaining rows. -/

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateCountDriftBounds
+module
+
+public import CriticalQueryActualLateCountDriftBounds
+@[expose] public section
 
 /-! Deterministic one-sided reflection for the actual count reference.
 In particular the accumulated worst negative drift is NOT added to width. -/

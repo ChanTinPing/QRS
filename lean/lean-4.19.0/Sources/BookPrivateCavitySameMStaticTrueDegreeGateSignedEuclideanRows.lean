@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedConjugation
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedOperatorRows
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedConjugation
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedOperatorRows
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset NormedSpace

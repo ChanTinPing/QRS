@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestWholeRatio
+module
+
+public import CriticalQueryTrueResidualForestWholeRatio
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

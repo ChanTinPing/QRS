@@ -1,4 +1,7 @@
-import TrueFourCycleCanonicalSeedSixModerate
+module
+
+public import TrueFourCycleCanonicalSeedSixModerate
+@[expose] public section
 
 /-! Summed moderate diagnostics on the genuine original triangle pool.
 The interval j∈[2,40] is simultaneous and its finite union loses only

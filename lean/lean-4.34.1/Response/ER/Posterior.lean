@@ -1,4 +1,7 @@
-import Response.ER.Moments
+module
+
+public import Response.ER.Moments
+@[expose] public section
 open Finset Real
 open scoped Classical
 noncomputable section

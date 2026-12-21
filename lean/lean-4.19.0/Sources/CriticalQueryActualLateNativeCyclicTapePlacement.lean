@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicKeyFromEager
-import CriticalQueryActualLateNativeCyclicKeyAdjacency
-import CriticalQueryTrueResidualForestNativeCorePlantedLabelledReadout
+module
+
+public import CriticalQueryActualLateNativeCyclicKeyFromEager
+public import CriticalQueryActualLateNativeCyclicKeyAdjacency
+public import CriticalQueryTrueResidualForestNativeCorePlantedLabelledReadout
+@[expose] public section
 
 /-! The physical processed block can be relabelled using only its tape.
 Uniform placement in the original sample labels is independent of

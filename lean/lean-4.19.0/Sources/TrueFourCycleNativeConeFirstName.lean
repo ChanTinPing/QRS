@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOppositePortCoverage
+module
+
+public import TrueFourCycleNativeOppositePortCoverage
+@[expose] public section
 
 /-! The first named step from an endpoint has the expected
 direction even on a non-induced physical host. All subsequent

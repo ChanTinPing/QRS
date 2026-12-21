@@ -1,4 +1,7 @@
-import CriticalQueryFixedSampleMarkedLaw
+module
+
+public import CriticalQueryFixedSampleMarkedLaw
+@[expose] public section
 
 /-!
 # Actual one- and two-label moments of the residual fixed-size slice

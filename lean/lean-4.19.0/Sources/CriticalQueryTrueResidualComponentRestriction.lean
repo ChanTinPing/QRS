@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualComponentCount
-import CriticalQueryCanonicalScheduler
+module
+
+public import CriticalQueryTrueResidualComponentCount
+public import CriticalQueryCanonicalScheduler
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset FIFO

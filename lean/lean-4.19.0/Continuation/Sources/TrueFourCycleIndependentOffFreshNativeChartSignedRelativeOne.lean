@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNativeChartAtomClean
+module
+
+public import TrueFourCycleIndependentOffFreshNativeChartAtomClean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import Response.ERLower.SingleMarkSym
+module
+
+public import Response.ERLower.SingleMarkSym
+@[expose] public section
 
 /-! The visible record may contain a randomized transcript sampled
 from the actual hidden input. Permuting or flipping the ordered edges

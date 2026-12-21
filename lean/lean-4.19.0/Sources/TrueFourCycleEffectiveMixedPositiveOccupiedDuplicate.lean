@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveMixedPositiveOccupiedSpoke
-import TrueFourCycleEffectiveMixedDuplicateShortFactor
+module
+
+public import TrueFourCycleEffectiveMixedPositiveOccupiedSpoke
+public import TrueFourCycleEffectiveMixedDuplicateShortFactor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set MeasureTheory Finset

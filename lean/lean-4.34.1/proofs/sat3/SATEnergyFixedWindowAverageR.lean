@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowTollR
-import SATEnergyFixedWindowPayloadTest
+module
+
+public import SATEnergyFixedWindowTollR
+public import SATEnergyFixedWindowPayloadTest
+@[expose] public section
 
 /-! Rank averaging converted to the actual physical address measure. -/
 noncomputable section

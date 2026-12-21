@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffActualMiddlePrice
-import TrueFourCycleIndependentOffSignedDebtTail
+module
+
+public import TrueFourCycleIndependentOffActualMiddlePrice
+public import TrueFourCycleIndependentOffSignedDebtTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter

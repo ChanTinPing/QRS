@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreLiteralGate
-import TrueFourCycleRestoreRankClock
+module
+
+public import TrueFourCycleRestoreLiteralGate
+public import TrueFourCycleRestoreRankClock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

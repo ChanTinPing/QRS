@@ -1,6 +1,9 @@
-import Response.SAT.Modes
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SAT.Modes
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.SAT.Reflection

@@ -1,4 +1,7 @@
-import Response.ER.Tilt
+module
+
+public import Response.ER.Tilt
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.ER

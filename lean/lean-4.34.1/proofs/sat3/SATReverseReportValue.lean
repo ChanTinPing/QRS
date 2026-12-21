@@ -1,4 +1,7 @@
-import SATReverseDecisionRule
+module
+
+public import SATReverseDecisionRule
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

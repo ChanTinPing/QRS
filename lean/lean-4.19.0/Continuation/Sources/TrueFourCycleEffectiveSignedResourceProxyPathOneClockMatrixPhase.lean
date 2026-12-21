@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedSpokePhaseSigned
+module
+
+public import TrueFourCycleEffectiveSharedSpokePhaseSigned
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set

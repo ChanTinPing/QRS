@@ -1,5 +1,8 @@
-import TerminalDegreeFiniteMeasureSeries
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+module
+
+public import TerminalDegreeFiniteMeasureSeries
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+@[expose] public section
 
 /-! A measurable envelope for each word suffices for Markov on the
 actual visit budget, even if the winning witness was chosen using

@@ -1,4 +1,7 @@
-import TrueFourCycleNonincidentRecoveredRoster
+module
+
+public import TrueFourCycleNonincidentRecoveredRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

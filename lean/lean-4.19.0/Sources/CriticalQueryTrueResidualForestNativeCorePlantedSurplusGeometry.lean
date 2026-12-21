@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedNoExtraCount
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedNoExtraCount
+@[expose] public section
 
 /-! In a triangle-free planted FIFO, the only unread non-parent edge
 at the birth of a site joins it to a different old active site.

@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFixedWheelWidth
-import TrueFourCycleIndependentOffShortSoleAliasOldAbsoluteCell
-import TrueFourCycleIndependentOffShortTrueWeightedPivotCap
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFixedWheelWidth
+public import TrueFourCycleIndependentOffShortSoleAliasOldAbsoluteCell
+public import TrueFourCycleIndependentOffShortTrueWeightedPivotCap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

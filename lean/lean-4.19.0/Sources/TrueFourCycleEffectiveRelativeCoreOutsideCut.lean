@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveRelativeCoreNativeOutside
-import TrueFourCycleEffectiveRelativeCoreHalfDepth
-import TrueFourCycleEffectiveRelativeCoreGapPower
-import TrueFourCycleEffectiveRelativeCoreBanGrowth
+module
+
+public import TrueFourCycleEffectiveRelativeCoreNativeOutside
+public import TrueFourCycleEffectiveRelativeCoreHalfDepth
+public import TrueFourCycleEffectiveRelativeCoreGapPower
+public import TrueFourCycleEffectiveRelativeCoreBanGrowth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

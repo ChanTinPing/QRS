@@ -1,5 +1,8 @@
-import SATReverseClauseMaskSplit
-import SATReverseLabelsPayment
+module
+
+public import SATReverseClauseMaskSplit
+public import SATReverseLabelsPayment
+@[expose] public section
 
 /-! Bound the entire marked address charge on a fixed edge by the
 menu at the same level. No dependence on the queue horizon or degree

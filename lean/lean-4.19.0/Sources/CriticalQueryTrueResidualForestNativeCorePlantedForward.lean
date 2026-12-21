@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreClosedCensus
-import CriticalQueryPhysicalIntegerReadout
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreClosedCensus
+public import CriticalQueryPhysicalIntegerReadout
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO
 open scoped Classical

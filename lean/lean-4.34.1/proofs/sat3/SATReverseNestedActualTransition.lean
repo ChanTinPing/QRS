@@ -1,4 +1,7 @@
-import SATReverseLiteralFixedEdgeStep
+module
+
+public import SATReverseLiteralFixedEdgeStep
+@[expose] public section
 
 /-! Every positive-mass *actual* nested socket symbol gives the
 ordinary reciprocal conditional transition. The redundant shallower

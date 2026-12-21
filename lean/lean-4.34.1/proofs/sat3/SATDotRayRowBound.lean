@@ -1,5 +1,8 @@
-import SATDotRayCumulative
-import SATDotRayHighTariff
+module
+
+public import SATDotRayCumulative
+public import SATDotRayHighTariff
+@[expose] public section
 
 /-! Each omitted row is billed directly at its physical denominator. -/
 noncomputable section

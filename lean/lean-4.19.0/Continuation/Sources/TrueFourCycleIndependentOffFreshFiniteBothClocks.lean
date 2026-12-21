@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNativeSignedClockBridge
+module
+
+public import TrueFourCycleIndependentOffFreshNativeSignedClockBridge
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOrderedPhaseVolume
-import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+module
+
+public import TrueFourCycleEffectiveOrderedPhaseVolume
+public import TrueFourCycleEffectiveSignedResourceProxyTetraTimeBills
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral JSP960.BookPrivateCavity

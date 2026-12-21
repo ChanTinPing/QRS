@@ -1,5 +1,8 @@
-import ZigzagFixedCellTail
-import ZigzagSparsePlacementMain
+module
+
+public import ZigzagFixedCellTail
+public import ZigzagSparsePlacementMain
+@[expose] public section
 
 /-! Extract the top coincidences before charging the true residual
 occupancy tail. -/

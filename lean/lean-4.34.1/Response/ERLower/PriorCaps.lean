@@ -1,4 +1,7 @@
-import Response.ERLower.PosteriorRead
+module
+
+public import Response.ERLower.PosteriorRead
+@[expose] public section
 
 /-! The vertex-normalization window needs no colour-symmetry lemma.
 An upper bound on individual absence and a lower bound on validity

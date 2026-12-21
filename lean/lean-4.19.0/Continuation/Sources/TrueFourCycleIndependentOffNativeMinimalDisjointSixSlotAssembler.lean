@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotSwitchReadback
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointSixSlotSwitchReadback
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

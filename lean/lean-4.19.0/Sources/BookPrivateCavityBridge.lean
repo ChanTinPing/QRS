@@ -1,8 +1,11 @@
-import BookPrivateCavityLogTime
-import BookPrivateCavityLimit
-import BookPrivateCavityPositive
-import BookPrivateCavityStability
-import BookJointSurvivalCavityInterior
+module
+
+public import BookPrivateCavityLogTime
+public import BookPrivateCavityLimit
+public import BookPrivateCavityPositive
+public import BookPrivateCavityStability
+public import BookJointSurvivalCavityInterior
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory intervalIntegral Set

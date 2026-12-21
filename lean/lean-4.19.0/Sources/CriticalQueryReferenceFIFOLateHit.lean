@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOBatchFiltration
+module
+
+public import CriticalQueryReferenceFIFOBatchFiltration
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

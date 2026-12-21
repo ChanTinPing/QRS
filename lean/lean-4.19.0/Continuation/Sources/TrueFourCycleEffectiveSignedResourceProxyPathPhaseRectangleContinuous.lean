@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathPhaseRectangle
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathPhaseRectangle
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory intervalIntegral

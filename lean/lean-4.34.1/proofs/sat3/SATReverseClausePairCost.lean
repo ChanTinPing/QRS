@@ -1,4 +1,7 @@
-import SATReverseWordVariation
+module
+
+public import SATReverseWordVariation
+@[expose] public section
 
 /-! At a clause the reverse bit can move to a child only if its
 sibling sends a hit. A missed output then makes the child a zero.

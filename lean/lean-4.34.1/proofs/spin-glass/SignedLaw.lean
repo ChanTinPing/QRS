@@ -1,5 +1,8 @@
-import SignedThermal
-import Interpolation
+module
+
+public import SignedThermal
+public import Interpolation
+@[expose] public section
 
 /-!
 # Conditional exponential moment and residual integration by parts

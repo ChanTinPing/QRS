@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleChronologicalScale
-import RemovalTerminalLawEarlyTrackingBFLRoleBoxBudget
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleChronologicalScale
+public import RemovalTerminalLawEarlyTrackingBFLRoleBoxBudget
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 

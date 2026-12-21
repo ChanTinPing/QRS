@@ -1,7 +1,10 @@
+module
+
 -- Source only. The four positive short debts on a literal missing-endpoint row.
-import TrueFourCycleAdjacentOpenNativeShortCell
-import TrueFourCycleAdjacentOpenShortRowSize
-import TrueFourCycleAdjacentOpenNativeAnchorErrorSplice
+public import TrueFourCycleAdjacentOpenNativeShortCell
+public import TrueFourCycleAdjacentOpenShortRowSize
+public import TrueFourCycleAdjacentOpenNativeAnchorErrorSplice
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory Set Matrix JSP960.TerminalInvariants JSP960.RemovalProcess

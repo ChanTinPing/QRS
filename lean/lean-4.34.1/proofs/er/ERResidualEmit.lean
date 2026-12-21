@@ -1,4 +1,7 @@
-import ERResidualJoined
+module
+
+public import ERResidualJoined
+@[expose] public section
 
 /-! Sample the actual shorter stage and a uniform legal attachment. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowSocket
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import SATEnergyFixedWindowSocket
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+@[expose] public section
 
 /- Resident -/
 

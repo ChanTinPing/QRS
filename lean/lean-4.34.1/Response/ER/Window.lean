@@ -1,4 +1,7 @@
-import Response.ER.Contract
+module
+
+public import Response.ER.Contract
+@[expose] public section
 
 /-! Explicit interval for the small branch. The cutoff here is only for
 invariance and fixed-point uniqueness, not the random graph theorem. -/

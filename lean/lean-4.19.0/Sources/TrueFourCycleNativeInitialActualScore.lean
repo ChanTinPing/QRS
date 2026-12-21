@@ -1,7 +1,10 @@
-import TrueFourCycleNativeInitialCombinedSeries
-import TrueFourCycleNativeInitialPlantRoster
-import TrueFourCycleNativeInitialEndpointRows
-import TrueFourCycleNativeInitialFixedHostSigned
+module
+
+public import TrueFourCycleNativeInitialCombinedSeries
+public import TrueFourCycleNativeInitialPlantRoster
+public import TrueFourCycleNativeInitialEndpointRows
+public import TrueFourCycleNativeInitialFixedHostSigned
+@[expose] public section
 
 /-! Wire the exact historical prefix gate to the stopped signed
 brace, without conditioning the prefix law on its diagnostic.

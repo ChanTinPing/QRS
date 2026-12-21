@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixHeadBudget
-import TrueFourCycleEffectiveSignedPrefixTwoArmTransposed
+module
+
+public import TrueFourCycleEffectiveSignedPrefixHeadBudget
+public import TrueFourCycleEffectiveSignedPrefixTwoArmTransposed
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

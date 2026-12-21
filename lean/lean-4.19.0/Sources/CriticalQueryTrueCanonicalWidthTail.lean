@@ -1,4 +1,7 @@
-import CriticalQueryWidthEnergy
+module
+
+public import CriticalQueryWidthEnergy
+@[expose] public section
 
 /-! Quantitative active-width and restart-cap tails under the actual
 fixed-sample canonical path law. Uniform degree regularity is not used

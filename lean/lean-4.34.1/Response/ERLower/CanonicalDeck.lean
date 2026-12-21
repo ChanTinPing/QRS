@@ -1,5 +1,8 @@
-import Response.ERLower.SingleDeck
-import Response.ERLower.OrderLens
+module
+
+public import Response.ERLower.SingleDeck
+public import Response.ERLower.OrderLens
+@[expose] public section
 
 /-! Canonical names for reversal orbits.  Choosing a name is
 independent of the word and of all physical pairing choices. -/

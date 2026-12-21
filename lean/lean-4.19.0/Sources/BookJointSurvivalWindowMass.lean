@@ -1,4 +1,7 @@
-import BookJointSurvivalNumberedPay
+module
+
+public import BookJointSurvivalNumberedPay
+@[expose] public section
 
 /-! Calibration is needed only on the support of the physical core clocks.
 The window is retrofitted by an a.e. event equality, not by extending a

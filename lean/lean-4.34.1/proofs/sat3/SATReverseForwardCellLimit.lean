@@ -1,5 +1,8 @@
-import SATReverseForwardChargeCountable
-import SATReverseCommonForwardLimit
+module
+
+public import SATReverseForwardChargeCountable
+public import SATReverseCommonForwardLimit
+@[expose] public section
 
 /-! ENNReal form of (7) as an actual sum, fitted to the local
 weighted KL and the countable exact path reversal. -/

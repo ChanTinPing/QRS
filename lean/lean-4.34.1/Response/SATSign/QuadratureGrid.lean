@@ -1,4 +1,7 @@
-import Response.SATSign.GammaMesh
+module
+
+public import Response.SATSign.GammaMesh
+@[expose] public section
 
 namespace Response.SATSign
 

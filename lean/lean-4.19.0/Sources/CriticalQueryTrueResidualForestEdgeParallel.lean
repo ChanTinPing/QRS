@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestEdgeBridge
+module
+
+public import CriticalQueryTrueResidualForestEdgeBridge
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open SimpleGraph
 open scoped Classical

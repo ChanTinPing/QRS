@@ -1,5 +1,8 @@
-import FVTerminalScalar
-import FVTerminalSpec
+module
+
+public import FVTerminalScalar
+public import FVTerminalSpec
+@[expose] public section
 
 /-!
 # Binary odds for every edge of the finite power-law model

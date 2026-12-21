@@ -1,4 +1,7 @@
-import SATEnergyActualHalfKernel
+module
+
+public import SATEnergyActualHalfKernel
+@[expose] public section
 
 /-!
 # The actual clause-root experiment on full marked halves

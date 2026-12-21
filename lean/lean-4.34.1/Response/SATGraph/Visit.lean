@@ -1,5 +1,8 @@
-import Response.SATGraph.Reinsert
-import Response.SATGraph.ConditionalOffer
+module
+
+public import Response.SATGraph.Reinsert
+public import Response.SATGraph.ConditionalOffer
+@[expose] public section
 
 /-!
 # Deleted-base sampling law

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshPortTrunkRelativeMerge
-import TrueFourCycleIndependentOffFreshNativeLongFamily
+module
+
+public import TrueFourCycleIndependentOffFreshPortTrunkRelativeMerge
+public import TrueFourCycleIndependentOffFreshNativeLongFamily
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set

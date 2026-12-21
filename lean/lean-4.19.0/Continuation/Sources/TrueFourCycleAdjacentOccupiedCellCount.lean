@@ -1,5 +1,8 @@
+module
+
 -- Source-only: occupied diagonals pay a true extra support edge, not a passive slot.
-import TrueFourCycleHigherOffNativeBinGeometry
+public import TrueFourCycleHigherOffNativeBinGeometry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

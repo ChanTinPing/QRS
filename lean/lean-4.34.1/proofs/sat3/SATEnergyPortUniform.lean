@@ -1,4 +1,7 @@
-import SATEnergyPortBill
+module
+
+public import SATEnergyPortBill
+@[expose] public section
 
 open scoped Classical NNReal BoundedContinuousFunction
 noncomputable section

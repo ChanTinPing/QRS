@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialRawRosterTail
+module
+
+public import TrueFourCycleNativeInitialRawRosterTail
+@[expose] public section
 
 /-! The common raw cutoff remains superpolynomial after summing
 all reachable marked coordinates and n tetrahedron choices. -/

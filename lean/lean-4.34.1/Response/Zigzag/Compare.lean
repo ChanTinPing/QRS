@@ -1,4 +1,7 @@
-import Response.Zigzag.Replace
+module
+
+public import Response.Zigzag.Replace
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDrift
-import BookPrivateCavitySameMStaticTrueDegreeGateHostDivideL2
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostPhysicalDrift
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostDivideL2
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set intervalIntegral JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,4 +1,7 @@
-import Response.QRS.MomentQuotient
+module
+
+public import Response.QRS.MomentQuotient
+@[expose] public section
 
 namespace Response.QRS
 open Finset MeasureTheory Polynomial

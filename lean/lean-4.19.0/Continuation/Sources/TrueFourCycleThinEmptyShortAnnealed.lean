@@ -1,6 +1,9 @@
-import TrueFourCycleThinEmptyShortScore
-import TrueFourCycleThinEmptyShortMoment
-import TrueFourCycleIndependentOffShortGuardedDialFubini
+module
+
+public import TrueFourCycleThinEmptyShortScore
+public import TrueFourCycleThinEmptyShortMoment
+public import TrueFourCycleIndependentOffShortGuardedDialFubini
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

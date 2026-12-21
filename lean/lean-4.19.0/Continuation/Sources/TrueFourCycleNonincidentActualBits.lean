@@ -1,5 +1,8 @@
-import TrueFourCycleNonincidentDigitCard
-import TrueFourCycleNonincidentOldPartition
+module
+
+public import TrueFourCycleNonincidentDigitCard
+public import TrueFourCycleNonincidentOldPartition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

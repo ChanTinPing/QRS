@@ -1,5 +1,8 @@
-import SATReverseReportPair
-import SATReverseTiltedDisintegration
+module
+
+public import SATReverseReportPair
+public import SATReverseTiltedDisintegration
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

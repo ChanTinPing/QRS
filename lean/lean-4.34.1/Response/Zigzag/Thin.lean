@@ -1,5 +1,8 @@
-import Response.Zigzag.First
-import Response.Zigzag.PeakCutoff
+module
+
+public import Response.Zigzag.First
+public import Response.Zigzag.PeakCutoff
+@[expose] public section
 open Real Filter
 open scoped Topology
 noncomputable section

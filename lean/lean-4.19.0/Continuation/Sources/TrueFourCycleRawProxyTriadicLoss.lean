@@ -1,6 +1,9 @@
+module
+
 -- Unverified source: raw-to-proxy finite triadic signed transport.
-import TrueFourCycleTriadicL1Comparison
-import TrueFourCycleRawProxyWeightedGateFold
+public import TrueFourCycleTriadicL1Comparison
+public import TrueFourCycleRawProxyWeightedGateFold
+@[expose] public section
 
 /-! All three coordinates of a physical triangle lose the same gate
 product. Its admissible L1 sign test is bounded using the reference

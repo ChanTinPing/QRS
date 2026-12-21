@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateTripleCut
-import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateTripleCut
+public import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

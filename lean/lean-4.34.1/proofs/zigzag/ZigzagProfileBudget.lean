@@ -1,5 +1,8 @@
-import ZigzagProfileWindow
-import ZigzagRepairNextProfiles
+module
+
+public import ZigzagProfileWindow
+public import ZigzagRepairNextProfiles
+@[expose] public section
 
 /-! Uniform repair costs for all the retained lower-side families,
 including either endpoint. -/

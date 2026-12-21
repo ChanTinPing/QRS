@@ -1,5 +1,8 @@
-import Response.Regular.CappedGain
-import Response.Regular.Hellinger
+module
+
+public import Response.Regular.CappedGain
+public import Response.Regular.Hellinger
+@[expose] public section
 
 open Real
 noncomputable section

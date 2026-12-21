@@ -1,5 +1,8 @@
-import ZigzagLowSamePairWindow
-import ZigzagLowTailWindow
+module
+
+public import ZigzagLowSamePairWindow
+public import ZigzagLowTailWindow
+@[expose] public section
 
 /-! The lower same-residue sparse permutation average under the
 actual product graph, normalized by the actual first moments. -/

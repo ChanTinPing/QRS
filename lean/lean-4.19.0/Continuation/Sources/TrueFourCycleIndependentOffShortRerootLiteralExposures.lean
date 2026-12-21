@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortRerootFormalExposure
-import TrueFourCycleIndependentOffShortRerootActualPair
+module
+
+public import TrueFourCycleIndependentOffShortRerootFormalExposure
+public import TrueFourCycleIndependentOffShortRerootActualPair
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TrueFourCycle JSP960.TerminalInvariants JSP960.RemovalProcess

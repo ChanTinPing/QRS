@@ -1,5 +1,8 @@
-import SATReverseReportValue
-import SATEnergyCavityCalibration
+module
+
+public import SATReverseReportValue
+public import SATEnergyCavityCalibration
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

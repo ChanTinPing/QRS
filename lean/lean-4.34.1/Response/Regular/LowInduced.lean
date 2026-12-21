@@ -1,6 +1,9 @@
-import Response.Regular.LawSubsequence
-import Response.Regular.StarProfile
-import Response.Regular.GoodWord
+module
+
+public import Response.Regular.LawSubsequence
+public import Response.Regular.StarProfile
+public import Response.Regular.GoodWord
+@[expose] public section
 
 open Real Finset Filter Topology Response.ER Response.ER.Profile
 noncomputable section

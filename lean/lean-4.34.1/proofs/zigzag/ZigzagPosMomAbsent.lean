@@ -1,4 +1,7 @@
-import ZigzagPosMomAmbient
+module
+
+public import ZigzagPosMomAmbient
+@[expose] public section
 
 /-! All ambient graph sizes share the same constants and the
 same phase threshold, determined solely by the residual size. -/

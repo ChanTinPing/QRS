@@ -1,5 +1,8 @@
-import Response.ERLower.PublicFactory
-import Response.ERLower.ProductVariance
+module
+
+public import Response.ERLower.PublicFactory
+public import Response.ERLower.ProductVariance
+@[expose] public section
 
 /-!
 # Degree shortfalls of a packed ER source factory

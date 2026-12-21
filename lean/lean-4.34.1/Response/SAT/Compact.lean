@@ -1,4 +1,7 @@
-import Response.SAT.Maximum
+module
+
+public import Response.SAT.Maximum
+@[expose] public section
 open MeasureTheory Real Filter
 open scoped Topology
 noncomputable section

@@ -1,4 +1,7 @@
-import RegularMarkedLocal
+module
+
+public import RegularMarkedLocal
+@[expose] public section
 
 /-! Marginalization along a vertex embedding under the product law. -/
 open Finset

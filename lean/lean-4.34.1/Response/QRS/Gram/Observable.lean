@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Reachable
+module
+
+public import Response.QRS.Gram.Reachable
+@[expose] public section
 
 /-!
 # The observable Gram tests require geometry only on reachable outputs

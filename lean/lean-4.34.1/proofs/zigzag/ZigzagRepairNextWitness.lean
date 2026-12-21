@@ -1,4 +1,7 @@
-import ZigzagRepairNextMiddle
+module
+
+public import ZigzagRepairNextMiddle
+@[expose] public section
 
 /-! First-moment cost of excluding middle intersections, under the
 actual single-term density on the ambient graph. -/

@@ -1,4 +1,7 @@
-import SATMidLattice
+module
+
+public import SATMidLattice
+@[expose] public section
 
 /-! Identify the action of a bounded radial operator on the actual
 calibrated direction. No integrability of the squared norm of a sampled

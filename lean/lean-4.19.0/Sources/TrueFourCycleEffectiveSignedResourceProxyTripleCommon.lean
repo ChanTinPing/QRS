@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePhysicalStarGeometry
-import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
+module
+
+public import TrueFourCycleEffectivePhysicalStarGeometry
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

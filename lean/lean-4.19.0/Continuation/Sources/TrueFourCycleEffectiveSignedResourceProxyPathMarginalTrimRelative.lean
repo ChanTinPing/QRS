@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDeadlineRelative
-import TrueFourCycleEffectiveProbeMarginals
-import TrueFourCycleEffectiveIntegratedVertexAuto
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDeadlineRelative
+public import TrueFourCycleEffectiveProbeMarginals
+public import TrueFourCycleEffectiveIntegratedVertexAuto
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

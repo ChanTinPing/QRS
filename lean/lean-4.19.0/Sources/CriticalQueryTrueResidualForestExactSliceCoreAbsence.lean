@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestBinomialSandwichTail
-import CriticalQueryTrueResidualForestPlantedCoreAbsence
+module
+
+public import CriticalQueryTrueResidualForestBinomialSandwichTail
+public import CriticalQueryTrueResidualForestPlantedCoreAbsence
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

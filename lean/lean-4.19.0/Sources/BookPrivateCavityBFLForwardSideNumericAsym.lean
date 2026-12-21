@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideAbs
-import BookPrivateCavityThinWheelInstantiation
+module
+
+public import BookPrivateCavityBFLForwardSideAbs
+public import BookPrivateCavityThinWheelInstantiation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter

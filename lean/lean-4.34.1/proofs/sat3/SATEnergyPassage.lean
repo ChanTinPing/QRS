@@ -1,5 +1,8 @@
-import SATEnergyOwnerCensus
-import SATEnergyEmpiricalOwners
+module
+
+public import SATEnergyOwnerCensus
+public import SATEnergyEmpiricalOwners
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology ENNReal

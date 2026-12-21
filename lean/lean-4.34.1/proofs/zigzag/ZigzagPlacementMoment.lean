@@ -1,4 +1,7 @@
-import Response.Zigzag.Slots
+module
+
+public import Response.Zigzag.Slots
+@[expose] public section
 
 /-!
 # Placement moments for the colour repair

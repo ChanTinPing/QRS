@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientNative
+module
+
+public import TrueFourCyclePrefixSignedGradientNative
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

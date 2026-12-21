@@ -1,6 +1,9 @@
-import ZigzagLargePlacementTail
-import ZigzagSmallChargedActivity
-import ZigzagResidualActivity
+module
+
+public import ZigzagLargePlacementTail
+public import ZigzagSmallChargedActivity
+public import ZigzagResidualActivity
+@[expose] public section
 
 /-! The residual activity after splitting the denominator and adding
 a per-vertex charge. -/

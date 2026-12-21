@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeExcessNativeHost
-import TrueFourCycleOpenWedgeHighCommon
-import TrueFourCycleCanonicalSeedSixOverflow
-import TrueFourCycleActualSixHighCommon
+public import TrueFourCycleOpenWedgeExcessNativeHost
+public import TrueFourCycleOpenWedgeHighCommon
+public import TrueFourCycleCanonicalSeedSixOverflow
+public import TrueFourCycleActualSixHighCommon
+@[expose] public section
 
 /-! Absolute high-excess diagnostics for the genuine six-sweep
 three-root calculation with the planted triangle suppressed. -/

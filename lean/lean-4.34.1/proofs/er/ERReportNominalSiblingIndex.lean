@@ -1,5 +1,8 @@
-import ERReportNominalDecode
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import ERReportNominalDecode
+public import Mathlib.Logic.Equiv.Fin.Basic
+@[expose] public section
 
 /-! Canonical residual degree and physical sibling numbering for an
 actual physical address and its supported public type. -/

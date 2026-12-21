@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongValidRoster
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongCellFactorial
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongValidRoster
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongCellFactorial
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

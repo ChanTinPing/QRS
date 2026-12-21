@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalBits
-import CriticalQueryActualVisibleTV
+module
+
+public import CriticalQueryCanonicalBits
+public import CriticalQueryActualVisibleTV
+@[expose] public section
 
 /-!
 # The actual canonical pop -> visible marked Hellinger step

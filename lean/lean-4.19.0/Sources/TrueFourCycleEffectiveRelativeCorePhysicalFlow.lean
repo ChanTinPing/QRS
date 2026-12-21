@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreFlow
-import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
-import TrueFourCycleEffectiveRelativeCorePhysicalFixedRow
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFlow
+public import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
+public import TrueFourCycleEffectiveRelativeCorePhysicalFixedRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

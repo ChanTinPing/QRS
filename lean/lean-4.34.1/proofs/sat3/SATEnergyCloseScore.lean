@@ -1,5 +1,8 @@
-import SATEnergyCavityReduction
-import Response.SAT.Compact
+module
+
+public import SATEnergyCavityReduction
+public import Response.SAT.Compact
+@[expose] public section
 
 /-! Uniform comparison on the compact calibrated law space.
 No rate of convergence of the moment window in (9) is needed. -/

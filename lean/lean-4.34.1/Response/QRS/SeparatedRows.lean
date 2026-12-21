@@ -1,4 +1,7 @@
-import Response.QRS.SeparatedEquivalence
+module
+
+public import Response.QRS.SeparatedEquivalence
+@[expose] public section
 
 open Finset
 open scoped Classical NNReal

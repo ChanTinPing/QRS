@@ -1,4 +1,7 @@
-import Response.ER.SendBit
+module
+
+public import Response.ER.SendBit
+@[expose] public section
 open Finset
 namespace Response.ER.Warning.Net
 variable {S V C : Type} {G : Net S V} {h : V → Option C} {m : S → Option C}

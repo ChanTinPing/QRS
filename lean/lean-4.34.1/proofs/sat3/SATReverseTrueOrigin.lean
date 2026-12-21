@@ -1,6 +1,9 @@
-import SATReverseOriginMeasure
-import SATReverseStationaryAtom
-import SATReverseMarkedWeight
+module
+
+public import SATReverseOriginMeasure
+public import SATReverseStationaryAtom
+public import SATReverseMarkedWeight
+@[expose] public section
 
 /-! Instantiate the extra inverse-origin correction against the same
 two true unassigned arms and independent true sibling as the forward

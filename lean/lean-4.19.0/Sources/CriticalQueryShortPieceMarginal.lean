@@ -1,4 +1,7 @@
-import CriticalQueryShortPieceExpectSimp
+module
+
+public import CriticalQueryShortPieceExpectSimp
+@[expose] public section
 
 /-! A short independent tree started with mass ≤a at any label has
 every vertex marginal ≤a C^|piece| when its transition's column sum

@@ -1,6 +1,9 @@
-import ZigzagRepairNextSiteJoin
-import ZigzagPosMomLedgerTerms
-import ZigzagPosMomLedgerTypical
+module
+
+public import ZigzagRepairNextSiteJoin
+public import ZigzagPosMomLedgerTerms
+public import ZigzagPosMomLedgerTypical
+@[expose] public section
 
 /-! Transfer the two sparse regimes to the exact conditional kernel
 and remove the common exceptional graph event. -/

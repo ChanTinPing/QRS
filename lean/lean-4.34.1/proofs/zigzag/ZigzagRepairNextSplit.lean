@@ -1,4 +1,7 @@
-import ZigzagRepairNextPlacement
+module
+
+public import ZigzagRepairNextPlacement
+@[expose] public section
 
 /-! Split arbitrary pairs of residual templates into the sparse
 calculation and the large-overlap contribution after the one-sided

@@ -1,4 +1,7 @@
-import TrueFourCycleConeOnlyFaces
+module
+
+public import TrueFourCycleConeOnlyFaces
+@[expose] public section
 
 /-! Through the actual physical caller's parent omission, an open
 planted link path has no internal turning or repeated next gate.

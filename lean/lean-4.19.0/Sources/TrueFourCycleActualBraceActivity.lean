@@ -1,4 +1,7 @@
-import TrueFourCycleActualBraceRecipe
+module
+
+public import TrueFourCycleActualBraceRecipe
+@[expose] public section
 
 /-! No measurably chosen path is assumed: if the actual first brace is
 nonzero, one of its two real end answers is positive and the other

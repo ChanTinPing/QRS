@@ -1,5 +1,8 @@
-import TrueFourCycleThinPositiveCardSchedule
-import TrueFourCycleIndependentOffNativeTrueLongRootForkWholeClockBill
+module
+
+public import TrueFourCycleThinPositiveCardSchedule
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkWholeClockBill
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

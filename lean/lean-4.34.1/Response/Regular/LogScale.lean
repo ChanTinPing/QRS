@@ -1,4 +1,7 @@
-import Response.Regular.Balance
+module
+
+public import Response.Regular.Balance
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

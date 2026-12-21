@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirCountRatios
+module
+
+public import BookPrivateCavitySameMReservoirCountRatios
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

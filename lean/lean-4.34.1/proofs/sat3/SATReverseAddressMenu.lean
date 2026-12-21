@@ -1,5 +1,8 @@
-import SATReversePathAlphabet
-import SATReverseBareConcealment
+module
+
+public import SATReversePathAlphabet
+public import SATReverseBareConcealment
+@[expose] public section
 
 /-! A menu gives a charge for each full shape and each *physical*
 address on that shape. Irrelevant strings leave the full cell unchanged.

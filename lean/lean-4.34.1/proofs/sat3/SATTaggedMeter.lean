@@ -1,5 +1,8 @@
-import SATTaggedAux
-import SATTaggedFixed
+module
+
+public import SATTaggedAux
+public import SATTaggedFixed
+@[expose] public section
 
 /-! Only the first three prices and the combined intercept depend on a
 cell. Check those rational calculations exactly, then transfer to ℝ. -/

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWTV
-import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWTV
+public import CriticalQueryActualLateNativeReferenceCyclicConditionalKernel
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Reference
 open scoped Topology Classical

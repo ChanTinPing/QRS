@@ -1,5 +1,8 @@
-import ERPrefixPrice
-import ERFreshFit
+module
+
+public import ERPrefixPrice
+public import ERFreshFit
+@[expose] public section
 
 /-! At the first late row the reserve fraction is of order
 one over the clipping scale. Use its square root as the price per

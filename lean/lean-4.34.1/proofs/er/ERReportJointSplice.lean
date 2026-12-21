@@ -1,4 +1,7 @@
-import ERReportRootBias
+module
+
+public import ERReportRootBias
+@[expose] public section
 /-! Glue the three joint changes on one common emitted hidden/public law:
 selection within good prefixes, latent guard removal, then the actual
 orbit offset after restoring the rooted original physical graph. -/

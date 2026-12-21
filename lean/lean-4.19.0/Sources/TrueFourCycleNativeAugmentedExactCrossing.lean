@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedActualStop
-import TrueFourCycleNativeEnlargedMarksEncoder
+module
+
+public import TrueFourCyclePreplantedActualStop
+public import TrueFourCycleNativeEnlargedMarksEncoder
+@[expose] public section
 
 /-! Retain the two active endpoints on the actual pre-crossing
 birth log, along with the original geometric-repair marks.

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticCoefficientLimit
-import BookPrivateCavitySameMStaticFiniteMoments
+module
+
+public import BookPrivateCavitySameMStaticCoefficientLimit
+public import BookPrivateCavitySameMStaticFiniteMoments
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

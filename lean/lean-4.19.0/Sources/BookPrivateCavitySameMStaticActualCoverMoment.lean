@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticForestRosterSum
+module
+
+public import BookPrivateCavitySameMStaticForestRosterSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

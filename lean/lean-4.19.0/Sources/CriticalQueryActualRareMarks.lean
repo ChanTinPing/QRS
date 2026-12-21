@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleKL
-import CriticalQueryOrderedTripleWitness
+module
+
+public import CriticalQueryFixedSampleKL
+public import CriticalQueryOrderedTripleWitness
+@[expose] public section
 
 /-!
 # Genuine hypergeometric Bonferroni for rare FIFO surplus marks

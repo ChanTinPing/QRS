@@ -1,4 +1,7 @@
-import BookJointSurvivalStaticSlots
+module
+
+public import BookJointSurvivalStaticSlots
+@[expose] public section
 
 /-! A numeric witness determines a finite family of transparent assay
 requests. Their controls are disjoint, including two requests with

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterUniqueness
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterUniqueness
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Filter MeasureTheory

@@ -1,6 +1,9 @@
-import Response.SATModel.Boundary
-import Mathlib.MeasureTheory.Constructions.Pi
-import SATEnergyMeasuredPoisson
+module
+
+public import Response.SATModel.Boundary
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import SATEnergyMeasuredPoisson
+@[expose] public section
 
 /-!
 # The bare signed Poisson field law is the law of the physical lists

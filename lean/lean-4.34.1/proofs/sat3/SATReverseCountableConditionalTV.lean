@@ -1,4 +1,7 @@
-import SATReverseGroupAverage
+module
+
+public import SATReverseGroupAverage
+@[expose] public section
 
 /-! For a countable old reverse label, one joint event can read a different
 measurable answer event on every label. Thus the supremum over joint events

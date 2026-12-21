@@ -1,4 +1,7 @@
-import Response.SATModel.Thinning
+module
+
+public import Response.SATModel.Thinning
+@[expose] public section
 
 /-!
 # Two-sided stationary comparison

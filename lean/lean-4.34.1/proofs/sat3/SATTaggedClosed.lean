@@ -1,24 +1,27 @@
-import SATTaggedCell
-import SATTaggedPriorBook
-import SATTaggedScalarA
-import SATTaggedScalarB
-import SATTaggedScalarC
-import SATTaggedScalarD
-import SATTaggedScalarE
-import SATTaggedScalarF
-import SATTaggedScalarG
-import SATTaggedScalarH
-import SATTaggedScalarI
-import SATTaggedScalarJ
-import SATTaggedScalarK
-import SATTaggedScalarL
-import SATTaggedScalarM
-import SATTaggedScalarN
-import SATTaggedScalarO
-import SATTaggedScalarP
-import SATTaggedScalarQ
-import SATTaggedScalarR
-import SATTaggedScalarS
+module
+
+public import SATTaggedCell
+public import SATTaggedPriorBook
+public import SATTaggedScalarA
+public import SATTaggedScalarB
+public import SATTaggedScalarC
+public import SATTaggedScalarD
+public import SATTaggedScalarE
+public import SATTaggedScalarF
+public import SATTaggedScalarG
+public import SATTaggedScalarH
+public import SATTaggedScalarI
+public import SATTaggedScalarJ
+public import SATTaggedScalarK
+public import SATTaggedScalarL
+public import SATTaggedScalarM
+public import SATTaggedScalarN
+public import SATTaggedScalarO
+public import SATTaggedScalarP
+public import SATTaggedScalarQ
+public import SATTaggedScalarR
+public import SATTaggedScalarS
+@[expose] public section
 
 namespace Response.SATSign.Tagged.Packing.Book
 open Response.SAT Set

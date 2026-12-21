@@ -1,6 +1,9 @@
-import TrueFourCycleThinActualSectorAtlas
-import TrueFourCycleThinPositiveOldOwner
-import TrueFourCycleThinEmptyOldOwner
+module
+
+public import TrueFourCycleThinActualSectorAtlas
+public import TrueFourCycleThinPositiveOldOwner
+public import TrueFourCycleThinEmptyOldOwner
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

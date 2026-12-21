@@ -1,5 +1,8 @@
-import Response.Cube.Moments
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Response.Cube.Moments
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 noncomputable section
 open Finset

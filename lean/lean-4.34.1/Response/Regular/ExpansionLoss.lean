@@ -1,5 +1,8 @@
-import Response.Regular.TapeMean
-import Response.Regular.ExpansionCost
+module
+
+public import Response.Regular.TapeMean
+public import Response.Regular.ExpansionCost
+@[expose] public section
 
 open Finset Real Equiv Filter Topology
 open scoped Classical

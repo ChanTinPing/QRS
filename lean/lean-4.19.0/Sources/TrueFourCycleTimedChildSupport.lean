@@ -1,5 +1,8 @@
-import TrueFourCycleForwardFromBackward
-import BookJointSurvivalCommonFuel
+module
+
+public import TrueFourCycleForwardFromBackward
+public import BookJointSurvivalCommonFuel
+@[expose] public section
 
 /-! A genuinely invoked child is a full contiguous body of its
 enclosing timed scan. Under the raw-depth guard it can be re-run with

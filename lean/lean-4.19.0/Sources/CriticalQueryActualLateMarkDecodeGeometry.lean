@@ -1,6 +1,9 @@
-import CriticalQueryActualLateMaskNesting
-import CriticalQueryPhysicalPairOrdinal
-import CriticalQueryReferenceVisibleSplice
+module
+
+public import CriticalQueryActualLateMaskNesting
+public import CriticalQueryPhysicalPairOrdinal
+public import CriticalQueryReferenceVisibleSplice
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

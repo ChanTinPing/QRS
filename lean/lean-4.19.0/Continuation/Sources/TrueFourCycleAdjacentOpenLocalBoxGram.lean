@@ -1,6 +1,9 @@
+module
+
 -- Source only. Local supported box error pays a fixed endpoint Gram entry.
-import TrueFourCycleAdjacentOpenSafeProxyReorder
-import TrueFourCycleAdjacentOpenLocalBoxSupport
+public import TrueFourCycleAdjacentOpenSafeProxyReorder
+public import TrueFourCycleAdjacentOpenLocalBoxSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

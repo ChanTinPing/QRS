@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldRosterClockOrder
-import TrueFourCycleNativePredictableCoordInjective
+module
+
+public import TrueFourCycleNativeLateOldRosterClockOrder
+public import TrueFourCycleNativePredictableCoordInjective
+@[expose] public section
 
 /-! With logical clock keys, use actual addressed ancestor events,
 not a priority function factored through raw triangle type on the

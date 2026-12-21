@@ -1,9 +1,12 @@
+module
+
 /-
 Independent kernel replay of the JSP960 project objects on Lean 4.19.
 The duplicate theorem rule follows Lean.Environment.finalizeImport
 (Lean/Environment.lean, Apache-2.0, Microsoft Corporation).
 -/
-import Lean
+public import Lean
+@[expose] public section
 
 open Lean
 

@@ -1,4 +1,7 @@
-import SATDotRayLaw
+module
+
+public import SATDotRayLaw
+@[expose] public section
 
 /-! Certified fixed-point geometric increments. One floor at the seed,
 then one floor per step, so the error after j steps is ≤ (j+1)/K. -/

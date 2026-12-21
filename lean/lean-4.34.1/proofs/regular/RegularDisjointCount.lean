@@ -1,4 +1,7 @@
-import RegularMaximal
+module
+
+public import RegularMaximal
+@[expose] public section
 
 /-!
 # Exact count of maximal-support selections

@@ -1,6 +1,9 @@
-import CriticalQueryActualStencilFactorFactories
-import CriticalQueryCompressedAncestorSegments
-import Mathlib.Data.List.Chain
+module
+
+public import CriticalQueryActualStencilFactorFactories
+public import CriticalQueryCompressedAncestorSegments
+public import Mathlib.Data.List.Chain
+@[expose] public section
 
 /-! Convert the genuine compressed ancestry lists to the ordered connectors.
 The last s steps of a long reduced edge are obtained by taking s+1

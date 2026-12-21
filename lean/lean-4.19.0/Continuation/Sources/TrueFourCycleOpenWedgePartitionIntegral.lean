@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCappedPartition
-import TrueFourCycleNativeOwnedPartitionIntegral
+public import TrueFourCycleOpenWedgeCappedPartition
+public import TrueFourCycleNativeOwnedPartitionIntegral
+@[expose] public section
 
 /-! The genuine finite partition may be integrated on the original
 two iid physical arrays. Every ownership cell is exactly the old

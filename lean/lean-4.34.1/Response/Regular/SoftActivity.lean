@@ -1,5 +1,8 @@
-import Response.Regular.SoftEnvelope
-import Response.Regular.DefectiveAvoidance
+module
+
+public import Response.Regular.SoftEnvelope
+public import Response.Regular.DefectiveAvoidance
+@[expose] public section
 
 open Real
 noncomputable section

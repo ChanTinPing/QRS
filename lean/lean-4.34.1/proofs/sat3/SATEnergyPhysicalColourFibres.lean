@@ -1,5 +1,8 @@
-import SATEnergyActualColourRead
-import SATEnergyBipartiteRepeat
+module
+
+public import SATEnergyActualColourRead
+public import SATEnergyBipartiteRepeat
+@[expose] public section
 
 /-!
 # Opposite-side physical colour classes are literal mark fibres

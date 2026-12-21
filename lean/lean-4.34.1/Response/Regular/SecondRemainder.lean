@@ -1,5 +1,8 @@
-import Response.Regular.FirstCancellation
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+module
+
+public import Response.Regular.FirstCancellation
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,5 +1,8 @@
-import Response.Regular.Kernel
-import Mathlib.Tactic.Positivity
+module
+
+public import Response.Regular.Kernel
+public import Mathlib.Tactic.Positivity
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

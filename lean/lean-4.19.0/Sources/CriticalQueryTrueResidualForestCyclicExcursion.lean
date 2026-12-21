@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestThetaArc
+module
+
+public import CriticalQueryTrueResidualForestThetaArc
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

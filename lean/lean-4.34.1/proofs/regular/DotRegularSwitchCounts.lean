@@ -1,5 +1,8 @@
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! A finite switching estimate for an unweighted uniform ensemble.
 A bounded defect mean and many forward/few reverse repairs imply

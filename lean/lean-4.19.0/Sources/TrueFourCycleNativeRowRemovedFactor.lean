@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRetainedIntegral
-import BookPrivateCavityPaidPairWindow
+module
+
+public import TrueFourCycleNativeRetainedIntegral
+public import BookPrivateCavityPaidPairWindow
+@[expose] public section
 
 /-! A finite named-continuation ban in the first private row costs
 only the omitted ordinary competitor probabilities, even for a very

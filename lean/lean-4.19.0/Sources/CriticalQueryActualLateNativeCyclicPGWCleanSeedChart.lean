@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWPhysicalRootChart
-import CriticalQueryActualLateNativeCyclicPGWPhysicalSeedList
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPhysicalRootChart
+public import CriticalQueryActualLateNativeCyclicPGWPhysicalSeedList
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

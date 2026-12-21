@@ -1,5 +1,8 @@
-import SATReverseNativeQueuePath
-import SATReverseRouteExchangeCore
+module
+
+public import SATReverseNativeQueuePath
+public import SATReverseRouteExchangeCore
+@[expose] public section
 
 /-! A true-queue child's weight can be paid by the exact free
 onward sum. Each named physical output is charged once, and pruning an

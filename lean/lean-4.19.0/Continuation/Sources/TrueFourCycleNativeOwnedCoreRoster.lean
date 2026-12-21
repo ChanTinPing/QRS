@@ -1,4 +1,7 @@
-import TrueFourCycleNativeMarkedCoreOwner
+module
+
+public import TrueFourCycleNativeMarkedCoreOwner
+@[expose] public section
 
 /-! A finite physical owner roster independent of the suffix tape.
 Only the valid oriented members can receive a mark; the larger

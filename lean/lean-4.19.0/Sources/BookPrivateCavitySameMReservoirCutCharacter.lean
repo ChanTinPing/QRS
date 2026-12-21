@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirSigns
+module
+
+public import BookPrivateCavitySameMReservoirSigns
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

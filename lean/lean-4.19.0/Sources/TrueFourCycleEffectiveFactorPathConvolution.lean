@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveFactorPathWeights
-import TrueFourCycleEffectiveDysonJointClock
+module
+
+public import TrueFourCycleEffectiveFactorPathWeights
+public import TrueFourCycleEffectiveDysonJointClock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Matrix

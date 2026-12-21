@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRecordedConeInterval
-import TrueFourCycleNativeConeOldNewBudget
+module
+
+public import TrueFourCycleNativeRecordedConeInterval
+public import TrueFourCycleNativeConeOldNewBudget
+@[expose] public section
 
 /-! Every touched port of one directed prefix lies on a single
 maximal finite witnessed gate interval. It is enough to pick one

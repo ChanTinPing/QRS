@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCalendarSupport
-import CriticalQueryActualLateMarkDebtRows
+module
+
+public import CriticalQueryActualLateCalendarSupport
+public import CriticalQueryActualLateMarkDebtRows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample Poissonization

@@ -1,6 +1,9 @@
-import Response.ERLower.PairRecodingLimit
-import Response.ER.DegreeLaw
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.ERLower.PairRecodingLimit
+public import Response.ER.DegreeLaw
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! Unsigned occupancy in the ordinary endpoint law. The only finite
 change of measure is moving a slot from "any other name" to one name. -/

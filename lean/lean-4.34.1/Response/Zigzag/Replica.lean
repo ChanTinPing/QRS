@@ -1,8 +1,11 @@
-import Response.Zigzag.Swap
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.Zigzag.Swap
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

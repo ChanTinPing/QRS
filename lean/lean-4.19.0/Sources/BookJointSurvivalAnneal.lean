@@ -1,4 +1,7 @@
-import BookJointSurvivalLedger
+module
+
+public import BookJointSurvivalLedger
+@[expose] public section
 
 /-!
 The genuine prefix is charged exactly once when paying for a required

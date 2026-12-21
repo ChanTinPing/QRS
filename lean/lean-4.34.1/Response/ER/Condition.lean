@@ -1,4 +1,7 @@
-import Response.ER.Array
+module
+
+public import Response.ER.Array
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Probe

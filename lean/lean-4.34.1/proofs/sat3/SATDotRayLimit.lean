@@ -1,6 +1,9 @@
-import SATDotRayFinite
-import SATDotRaySlit
-import Mathlib.Order.Filter.AtTopBot.Prod
+module
+
+public import SATDotRayFinite
+public import SATDotRaySlit
+public import Mathlib.Order.Filter.AtTopBot.Prod
+@[expose] public section
 
 /-! Negative arm closure. Both slits are read against all actual columns;
 the norm comparison is never applied to a formally infinite matrix. -/

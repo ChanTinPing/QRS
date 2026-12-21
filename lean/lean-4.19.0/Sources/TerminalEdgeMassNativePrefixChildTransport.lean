@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixWeightedLinearize
-import TerminalEdgeMassNativePrefixFrobeniusSchur
+module
+
+public import TerminalEdgeMassNativePrefixWeightedLinearize
+public import TerminalEdgeMassNativePrefixFrobeniusSchur
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

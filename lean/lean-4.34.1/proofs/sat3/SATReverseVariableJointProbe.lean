@@ -1,5 +1,8 @@
-import SATReverseVariablePanelKernel
-import SATEnergyRestoredPositiveNamedColour
+module
+
+public import SATReverseVariablePanelKernel
+public import SATEnergyRestoredPositiveNamedColour
+@[expose] public section
 
 /-! Joint law, not just the whole-word marginal. The edge used to
 condition the continuation and the distinguished position in the

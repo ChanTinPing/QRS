@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialFreshGeometry
+module
+
+public import TrueFourCycleNativeInitialFreshGeometry
+@[expose] public section
 
 /-! Pay once per marked time, not once per component resource.
 The two retained singleton assays of a named factor contribute

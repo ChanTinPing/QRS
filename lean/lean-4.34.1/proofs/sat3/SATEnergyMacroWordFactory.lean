@@ -1,4 +1,7 @@
-import SATEnergyFactoryClockInventory
+module
+
+public import SATEnergyFactoryClockInventory
+@[expose] public section
 
 /-!
 # The factory's literal port owner can be decoded in one macro

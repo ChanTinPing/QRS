@@ -1,5 +1,8 @@
-import TrueFourCycleTrueForwardForest
-import TrueFourCycleTrueSharedClockOrder
+module
+
+public import TrueFourCycleTrueForwardForest
+public import TrueFourCycleTrueSharedClockOrder
+@[expose] public section
 
 /-! Only the two appearances of the genuinely resampled priority
 can be roots of the actual forward history. No later chronology

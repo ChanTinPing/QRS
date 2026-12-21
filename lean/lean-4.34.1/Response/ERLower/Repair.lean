@@ -1,4 +1,7 @@
-import Response.ER.Consequences
+module
+
+public import Response.ER.Consequences
+@[expose] public section
 
 open Finset Real Filter Equiv Response.ER Response.ER.Profile Response.Regular
 open scoped Topology Classical

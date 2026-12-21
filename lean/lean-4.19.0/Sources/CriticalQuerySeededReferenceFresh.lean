@@ -1,4 +1,7 @@
-import CriticalQuerySeededReferenceClock
+module
+
+public import CriticalQuerySeededReferenceClock
+@[expose] public section
 namespace JSP960.CriticalQuery.Reference
 open Finset
 open scoped Classical

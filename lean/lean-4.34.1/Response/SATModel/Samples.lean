@@ -1,4 +1,7 @@
-import Response.SATModel.Ports
+module
+
+public import Response.SATModel.Ports
+@[expose] public section
 
 /-!
 # Two exact finite laws and a binary moment sampler

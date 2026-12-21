@@ -1,5 +1,8 @@
-import TrueFourCycleNativeScopedAnnotated
-import TrueFourCycleNativePrivateLogicalCatalog
+module
+
+public import TrueFourCycleNativeScopedAnnotated
+public import TrueFourCycleNativePrivateLogicalCatalog
+@[expose] public section
 
 /-! A true effective continuation keeps the original catalogue at
 the named core, and excludes named factors *permanently* after it

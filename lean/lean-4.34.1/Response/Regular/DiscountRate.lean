@@ -1,5 +1,8 @@
-import Response.Regular.PolylogRate
-import Response.Regular.DiscountedStar
+module
+
+public import Response.Regular.PolylogRate
+public import Response.Regular.DiscountedStar
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

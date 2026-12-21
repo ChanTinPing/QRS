@@ -1,5 +1,8 @@
-import Response.Regular.CapCorrection
-import Response.Regular.PortCaps
+module
+
+public import Response.Regular.CapCorrection
+public import Response.Regular.PortCaps
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

@@ -1,4 +1,7 @@
-import CriticalQueryTruePathGuard
+module
+
+public import CriticalQueryTruePathGuard
+@[expose] public section
 
 /-! The reference latch remains on for every true good-width prefix.
 It is a function of only the coarse reports, not of host labels. -/

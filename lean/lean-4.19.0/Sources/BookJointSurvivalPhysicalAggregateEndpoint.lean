@@ -1,4 +1,7 @@
-import BookJointSurvivalCanonicalAggregateGuard
+module
+
+public import BookJointSurvivalCanonicalAggregateGuard
+@[expose] public section
 
 /-! Both maximum-codegree thresholds on the complete-start rank law
 require only the stopped live-codegree corridor. One-book survival is

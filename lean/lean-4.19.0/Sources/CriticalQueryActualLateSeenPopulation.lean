@@ -1,5 +1,8 @@
-import CriticalQueryPopulationExposureCap
-import CriticalQueryPhysicalPairReplayLedger
+module
+
+public import CriticalQueryPopulationExposureCap
+public import CriticalQueryPhysicalPairReplayLedger
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable

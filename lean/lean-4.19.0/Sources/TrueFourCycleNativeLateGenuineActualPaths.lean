@@ -1,8 +1,11 @@
-import TrueFourCycleNativeLateCoupledSix
-import TrueFourCycleNativeLateFiberCollapse
-import TrueFourCycleNativePredictableCoordInjective
-import TrueFourCycleActualTwoActivePaths
-import TrueFourCycleNativeLateGenuineAbsorbedReplay
+module
+
+public import TrueFourCycleNativeLateCoupledSix
+public import TrueFourCycleNativeLateFiberCollapse
+public import TrueFourCycleNativePredictableCoordInjective
+public import TrueFourCycleActualTwoActivePaths
+public import TrueFourCycleNativeLateGenuineAbsorbedReplay
+@[expose] public section
 
 /-! A marked genuine physical loss necessarily includes two active
 paths, in the original six scanners with their actual phase clocks.

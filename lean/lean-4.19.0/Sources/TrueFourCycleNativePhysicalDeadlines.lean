@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTrimmedPairSplit
-import TrueFourCycleNativeUniqueCoreGateStep
+module
+
+public import TrueFourCycleNativeTrimmedPairSplit
+public import TrueFourCycleNativeUniqueCoreGateStep
+@[expose] public section
 
 /-! Actual first outside kill at a fixed fuel, before any effective
 model comparison. Candidate success is queried at the candidate's own

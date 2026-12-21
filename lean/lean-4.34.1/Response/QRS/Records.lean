@@ -1,4 +1,7 @@
-import Response.QRS.Foundation
+module
+
+public import Response.QRS.Foundation
+@[expose] public section
 open NNReal Finset Function
 noncomputable section
 namespace Response.QRS

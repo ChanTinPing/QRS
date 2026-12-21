@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTerminalPath
+module
+
+public import TrueFourCycleNativeTerminalPath
+@[expose] public section
 
 /-! The pivotal terminal-path tail is also positively entered in
 one of the two original scans. Its three vertices therefore already

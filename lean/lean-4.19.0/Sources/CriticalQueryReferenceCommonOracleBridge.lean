@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionPath
+module
+
+public import CriticalQueryReferenceActionPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

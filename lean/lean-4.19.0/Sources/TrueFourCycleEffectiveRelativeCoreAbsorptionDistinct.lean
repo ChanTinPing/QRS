@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveRelativeCoreAbsorption
+module
+
+public import TrueFourCycleEffectiveRelativeCoreAbsorption
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.SAT.GRooted
-import Response.SAT.GLayer
+module
+
+public import Response.SAT.GRooted
+public import Response.SAT.GLayer
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

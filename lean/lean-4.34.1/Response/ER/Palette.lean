@@ -1,5 +1,8 @@
-import Response.ER.Condition
-import Response.ER.Peel
+module
+
+public import Response.ER.Condition
+public import Response.ER.Peel
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER.Probe

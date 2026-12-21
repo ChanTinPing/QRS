@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirNoncrossAvailability
+module
+
+public import BookPrivateCavitySameMReservoirNoncrossAvailability
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]

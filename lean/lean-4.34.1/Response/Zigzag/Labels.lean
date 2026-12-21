@@ -1,5 +1,8 @@
-import Response.Zigzag.Family
-import Response.Zigzag.Partition
+module
+
+public import Response.Zigzag.Family
+public import Response.Zigzag.Partition
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

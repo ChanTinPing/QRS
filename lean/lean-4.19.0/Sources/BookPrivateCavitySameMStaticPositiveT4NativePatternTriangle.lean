@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeQuery
-import BookPrivateCavitySameMStaticActualPatternL2
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeQuery
+public import BookPrivateCavitySameMStaticActualPatternL2
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 
 theorem t4_path_triangle_free {L : ℕ} (x y z : PositivePathVertex L) :

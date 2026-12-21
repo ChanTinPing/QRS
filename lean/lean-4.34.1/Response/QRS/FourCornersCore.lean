@@ -1,4 +1,7 @@
-import Response.QRS.FourCornersRetract
+module
+
+public import Response.QRS.FourCornersRetract
+@[expose] public section
 
 /-!
 # Canonical least nonzero stable family of readings

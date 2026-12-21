@@ -1,4 +1,7 @@
-import SATEnergyActualSelectedRoot
+module
+
+public import SATEnergyActualSelectedRoot
+@[expose] public section
 
 /-!
 # The actual root field change when testing an old labelled clause

@@ -1,5 +1,8 @@
-import Response.Regular.TwoMarks
-import Mathlib.Data.Finset.Powerset
+module
+
+public import Response.Regular.TwoMarks
+public import Mathlib.Data.Finset.Powerset
+@[expose] public section
 
 open Finset Real
 noncomputable section

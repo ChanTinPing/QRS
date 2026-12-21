@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMC4MotifMean
+module
+
+public import TerminalDegreeLateEnergyThinSameMC4MotifMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

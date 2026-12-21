@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeMatchingBackward
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeMatchingBackward
+@[expose] public section
 /-! Discrete one-clock innovation energy. A time bucket can be swept
 edge by edge; the quadratic remainder is shown exactly rather than
 being silently discarded in the passage to continuous time. -/

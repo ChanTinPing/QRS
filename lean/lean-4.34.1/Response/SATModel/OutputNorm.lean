@@ -1,4 +1,7 @@
-import Response.SATModel.Symbols
+module
+
+public import Response.SATModel.Symbols
+@[expose] public section
 
 /-!
 # A stable column, not an operator-norm approximation

@@ -1,5 +1,8 @@
-import TrueFourCycleOwnedNoConflict
-import BookJointSurvivalRows
+module
+
+public import TrueFourCycleOwnedNoConflict
+public import BookJointSurvivalRows
+@[expose] public section
 
 /-! A canonical deterministic cover of all potential shared physical
 clock types of a specified retained resource core. Its per-incidence

@@ -1,5 +1,8 @@
-import Response.Regular.TwinCentres
-import Response.Regular.CentreBounds
+module
+
+public import Response.Regular.TwinCentres
+public import Response.Regular.CentreBounds
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

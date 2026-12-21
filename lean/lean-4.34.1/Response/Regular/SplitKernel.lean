@@ -1,5 +1,8 @@
-import Response.Regular.SplitProject
-import Response.Regular.SplitSchur
+module
+
+public import Response.Regular.SplitProject
+public import Response.Regular.SplitSchur
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

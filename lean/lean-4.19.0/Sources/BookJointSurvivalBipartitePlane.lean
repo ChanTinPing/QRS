@@ -1,6 +1,9 @@
-import BookJointSurvivalPlaneEncoding
-import BookJointSurvivalRetainedScaffold
-import BookJointSurvivalPaidCount
+module
+
+public import BookJointSurvivalPlaneEncoding
+public import BookJointSurvivalRetainedScaffold
+public import BookJointSurvivalPaidCount
+@[expose] public section
 
 /-! Insert a birth node between the real pivot and either of its retained
 resources. Its root remains a seed or extra resource. The plane code

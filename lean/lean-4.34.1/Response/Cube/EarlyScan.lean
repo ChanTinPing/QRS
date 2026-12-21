@@ -1,4 +1,7 @@
-import Response.Cube.Paths
+module
+
+public import Response.Cube.Paths
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,5 +1,8 @@
-import TerminalEdgeMassNativePrefixHitTimeNorm
-import TerminalEdgeMassNativePrefixHitAggregation
+module
+
+public import TerminalEdgeMassNativePrefixHitTimeNorm
+public import TerminalEdgeMassNativePrefixHitAggregation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory intervalIntegral JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreMasterCoupling
-import TrueFourCycleRestoreRankRelistedLeaf
+module
+
+public import TrueFourCycleRestoreMasterCoupling
+public import TrueFourCycleRestoreRankRelistedLeaf
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter MeasureTheory Set Finset

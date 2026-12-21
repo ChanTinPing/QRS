@@ -1,6 +1,9 @@
-import Response.SATModel.Ramp
-import Response.SATModel.Solid
-import Response.SATModel.Fitted
+module
+
+public import Response.SATModel.Ramp
+public import Response.SATModel.Solid
+public import Response.SATModel.Fitted
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestSpectralProbability
-import BookSingleSurvivalRankPermutation
-import BookPrivateCavityPhysicalComplete
+module
+
+public import CriticalQueryTrueResidualForestSpectralProbability
+public import BookSingleSurvivalRankPermutation
+public import BookPrivateCavityPhysicalComplete
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

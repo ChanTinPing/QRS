@@ -1,5 +1,8 @@
+module
+
 -- Source-only reindex of the exact natural {0,1} OFF slot, before cyclic rotations.
-import TrueFourCycleAdjacentOccupiedPaidBin
+public import TrueFourCycleAdjacentOccupiedPaidBin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

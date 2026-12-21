@@ -1,5 +1,8 @@
-import Response.Zigzag.Mass
-import Response.Zigzag.Fall
+module
+
+public import Response.Zigzag.Mass
+public import Response.Zigzag.Fall
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Zigzag

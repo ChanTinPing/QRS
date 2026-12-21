@@ -1,6 +1,9 @@
-import SATEnergyCompoundJensen
-import SATEnergyPairedDerivative
-import SATEnergyDilutedCumulative
+module
+
+public import SATEnergyCompoundJensen
+public import SATEnergyPairedDerivative
+public import SATEnergyDilutedCumulative
+@[expose] public section
 
 /-!
 # One real arm dilution on the actual SAT field

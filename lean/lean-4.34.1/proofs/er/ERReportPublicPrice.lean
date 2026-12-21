@@ -1,5 +1,8 @@
-import ERReportPublicTag
-import Response.ERLower.PosteriorStability
+module
+
+public import ERReportPublicTag
+public import Response.ERLower.PosteriorStability
+@[expose] public section
 
 /-! Replace the tag frequency in the same (inventory, pairing, pins)
 experiment. No independence between the monitored report-price and the

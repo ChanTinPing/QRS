@@ -1,4 +1,7 @@
-import ERTariffBalance
+module
+
+public import ERTariffBalance
+@[expose] public section
 
 /-! Drop the tariff uniformly over the row, before passing to the
 cutoff limit. The minimum stock mass may depend on the cutoff. -/

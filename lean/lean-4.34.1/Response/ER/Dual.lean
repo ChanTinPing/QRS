@@ -1,6 +1,9 @@
-import Response.ER.Lip
-import Response.ER.Mean
-import Response.ER.Telescope
+module
+
+public import Response.ER.Lip
+public import Response.ER.Mean
+public import Response.ER.Telescope
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.ER

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateActualMatchedChart
-import TrueFourCycleNativeLateTetraExteriorPrice
+module
+
+public import TrueFourCycleNativeLateActualMatchedChart
+public import TrueFourCycleNativeLateTetraExteriorPrice
+@[expose] public section
 
 /-! The exterior chart requires no free choice of a physical
 triangle after decoding. Its remaining fixed auxiliary alphabet

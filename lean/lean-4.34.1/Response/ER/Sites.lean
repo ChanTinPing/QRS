@@ -1,5 +1,8 @@
-import Response.ER.Words
-import Response.ER.Diag
+module
+
+public import Response.ER.Words
+public import Response.ER.Diag
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.ER

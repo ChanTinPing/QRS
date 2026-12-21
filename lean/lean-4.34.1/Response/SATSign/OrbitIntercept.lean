@@ -1,4 +1,7 @@
-import Response.SATSign.OrbitBuild
+module
+
+public import Response.SATSign.OrbitBuild
+@[expose] public section
 
 namespace Response.SATSign
 open Finset

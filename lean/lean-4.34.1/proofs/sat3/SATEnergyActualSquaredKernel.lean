@@ -1,6 +1,9 @@
-import SATEnergyJensenPhysicalArms
-import SATEnergyLeafMobius
-import Response.SATModel.Boundary
+module
+
+public import SATEnergyJensenPhysicalArms
+public import SATEnergyLeafMobius
+public import Response.SATModel.Boundary
+@[expose] public section
 
 /-! Squared transport of the two real fractional responses at a marked
 true child. The other child has the stationary prior; the two unmarked

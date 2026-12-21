@@ -1,4 +1,7 @@
-import ZigzagPlacementWindow
+module
+
+public import ZigzagPlacementWindow
+@[expose] public section
 
 open Finset Real
 open scoped Classical

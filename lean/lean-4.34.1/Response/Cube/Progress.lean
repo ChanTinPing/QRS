@@ -1,4 +1,7 @@
-import Response.Cube.Board
+module
+
+public import Response.Cube.Board
+@[expose] public section
 
 noncomputable section
 open Finset

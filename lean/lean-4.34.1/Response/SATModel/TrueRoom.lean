@@ -1,5 +1,8 @@
-import Response.SATModel.Aggregate
-import Response.SATModel.Room72
+module
+
+public import Response.SATModel.Aggregate
+public import Response.SATModel.Room72
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

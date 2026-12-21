@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterMask
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeActiveBranchSum
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeLongRosterMask
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeActiveBranchSum
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset MeasureTheory

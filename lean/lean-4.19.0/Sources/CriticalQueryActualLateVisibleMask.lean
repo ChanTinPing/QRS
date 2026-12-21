@@ -1,7 +1,10 @@
-import CriticalQueryActualLateLayerDepth
-import CriticalQueryActualLatePhysicalInvariant
-import CriticalQueryActualOrdinalBalls
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import CriticalQueryActualLateLayerDepth
+public import CriticalQueryActualLatePhysicalInvariant
+public import CriticalQueryActualOrdinalBalls
+public import Mathlib.Order.Interval.Finset.Fin
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable FIFO

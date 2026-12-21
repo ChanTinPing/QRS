@@ -1,5 +1,8 @@
-import SATReverseCompatibility
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import SATReverseCompatibility
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped Topology

@@ -1,4 +1,7 @@
-import Response.Cube.QueryClock
+module
+
+public import Response.Cube.QueryClock
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

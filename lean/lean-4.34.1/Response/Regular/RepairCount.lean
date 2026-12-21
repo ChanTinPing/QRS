@@ -1,4 +1,7 @@
-import Response.Regular.RepairTriple
+module
+
+public import Response.Regular.RepairTriple
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

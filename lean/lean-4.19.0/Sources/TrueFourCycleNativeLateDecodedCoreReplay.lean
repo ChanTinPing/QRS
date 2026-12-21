@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateDecodedOldCaller
-import TrueFourCycleNativeAugmentedExactCrossing
-import TrueFourCycleNativeActualSeedExpansion
+module
+
+public import TrueFourCycleNativeLateDecodedOldCaller
+public import TrueFourCycleNativeAugmentedExactCrossing
+public import TrueFourCycleNativeActualSeedExpansion
+@[expose] public section
 
 /-! The *one chosen* capped late-extra chart simultaneously decodes
 its pre-crossing induced assay host, holds all selected old marks,

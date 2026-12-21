@@ -1,4 +1,7 @@
-import Response.Regular.SoftLines
+module
+
+public import Response.Regular.SoftLines
+@[expose] public section
 
 open Real
 noncomputable section

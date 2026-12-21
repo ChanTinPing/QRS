@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldBranchDrop
-import TrueFourCycleNativePredictableLogicalScope
+module
+
+public import TrueFourCycleNativeLateOldBranchDrop
+public import TrueFourCycleNativePredictableLogicalScope
+@[expose] public section
 
 /-! On the literal clean old prefix, different nonempty tagged
 stems yield disjoint paying physical foci. This completes the old

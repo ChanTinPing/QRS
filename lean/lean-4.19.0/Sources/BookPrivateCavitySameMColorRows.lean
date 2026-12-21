@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMColorRootParity
+module
+
+public import BookPrivateCavitySameMColorRootParity
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 

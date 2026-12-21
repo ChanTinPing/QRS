@@ -1,5 +1,8 @@
-import SATEnergyActualIsolatedClock
-import Mathlib.Probability.ProductMeasure
+module
+
+public import SATEnergyActualIsolatedClock
+public import Mathlib.Probability.ProductMeasure
+@[expose] public section
 
 /-!
 # Genuine independent site labels on the actual countable scene

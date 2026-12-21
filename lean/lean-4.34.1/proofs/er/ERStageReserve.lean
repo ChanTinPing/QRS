@@ -1,4 +1,7 @@
-import ERStageLimit
+module
+
+public import ERStageLimit
+@[expose] public section
 
 /-! Any polynomially sublinear reserve of at most n^a pairs with
 1/2 ≤ a < 1 is compatible with the factorial block cutoff. -/

@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

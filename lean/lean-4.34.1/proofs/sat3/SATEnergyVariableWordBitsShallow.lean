@@ -1,4 +1,7 @@
-import SATEnergyActualVariableWordLaw
+module
+
+public import SATEnergyActualVariableWordLaw
+@[expose] public section
 
 /-! At one fixed real bare variable centre, the ordinary depth-zero word
 shows exactly the ordered local clause-hit bits. This is a shallow finite

@@ -1,5 +1,8 @@
-import CriticalQueryActualHistoryChernoff
-import CriticalQueryActualRareMarks
+module
+
+public import CriticalQueryActualHistoryChernoff
+public import CriticalQueryActualRareMarks
+@[expose] public section
 
 /-!
 # Forced-root support in the genuine triple collision ledger

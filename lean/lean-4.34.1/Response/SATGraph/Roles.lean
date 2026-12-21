@@ -1,4 +1,7 @@
-import Response.SATGraph.SideLaw
+module
+
+public import Response.SATGraph.SideLaw
+@[expose] public section
 
 /-!
 # Unnaming one whole iid block

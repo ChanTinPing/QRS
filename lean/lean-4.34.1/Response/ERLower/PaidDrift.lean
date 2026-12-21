@@ -1,4 +1,7 @@
-import Response.SATGraph.GlobalPins
+module
+
+public import Response.SATGraph.GlobalPins
+@[expose] public section
 
 /-! A fresh marked location may have tiny probability. Paying its
 posterior drift by its own occurrence mass avoids normalizing through

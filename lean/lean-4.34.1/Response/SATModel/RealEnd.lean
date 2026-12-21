@@ -1,4 +1,7 @@
-import Response.SATModel.Roll
+module
+
+public import Response.SATModel.Roll
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Upper
 open Finset Real

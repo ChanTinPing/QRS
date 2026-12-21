@@ -1,5 +1,8 @@
-import Response.Regular.SelectionMoments
-import Response.Regular.ShortSum
+module
+
+public import Response.Regular.SelectionMoments
+public import Response.Regular.ShortSum
+@[expose] public section
 
 open Real
 noncomputable section

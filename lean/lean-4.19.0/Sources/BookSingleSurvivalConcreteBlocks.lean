@@ -1,5 +1,8 @@
-import BookSingleSurvivalBlockAssembly
-import BookSingleSurvivalReplay
+module
+
+public import BookSingleSurvivalBlockAssembly
+public import BookSingleSurvivalReplay
+@[expose] public section
 
 /-!
 # Concrete first-level block sets for an eager book

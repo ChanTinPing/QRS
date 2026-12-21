@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateRawTail
-import Mathlib.Analysis.Normed.Algebra.Exponential
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateRawTail
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TerminalInvariants JSP960.RemovalProcess

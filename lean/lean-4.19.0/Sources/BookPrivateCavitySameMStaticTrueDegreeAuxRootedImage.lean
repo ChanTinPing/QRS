@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxRootedGeometry
-import RemovalTerminalLawEarlyTrackingBFLMomentOuterPin
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxRootedGeometry
+public import RemovalTerminalLawEarlyTrackingBFLMomentOuterPin
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

@@ -1,5 +1,8 @@
-import SATEnergyWarnings
-import SATEnergyMicroClock
+module
+
+public import SATEnergyWarnings
+public import SATEnergyMicroClock
+@[expose] public section
 
 /-!
 # Observable loss from one coupled finite timing run

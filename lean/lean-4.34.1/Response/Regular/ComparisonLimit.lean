@@ -1,4 +1,7 @@
-import Response.Regular.PortComparison
+module
+
+public import Response.Regular.PortComparison
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

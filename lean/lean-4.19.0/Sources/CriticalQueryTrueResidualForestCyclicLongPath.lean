@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualWeightedSlice
+module
+
+public import CriticalQueryTrueResidualWeightedSlice
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

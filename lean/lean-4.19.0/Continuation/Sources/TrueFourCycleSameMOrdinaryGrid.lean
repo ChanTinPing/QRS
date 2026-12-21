@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
-import TerminalDegreeNativePredictorGridExtension
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostStrongPrefixGuard
+public import TerminalDegreeNativePredictorGridExtension
+@[expose] public section
 
 /-! Source-only. Exact finite reciprocal telescoping on the integer
 accepted-mass grid; no approximate ODE or redefined cut. -/

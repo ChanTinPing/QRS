@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowPlay
+module
+
+public import SATEnergyFixedWindowPlay
+@[expose] public section
 /-! All decoded test banks, uniformly in their size, depend only on the
 zero-level projection. The arbitrary filler letter is never consumed on
 a completed queue. Thus pointwise convergence of the countably many

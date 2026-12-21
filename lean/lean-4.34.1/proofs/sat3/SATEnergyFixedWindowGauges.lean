@@ -1,7 +1,10 @@
-import SATEnergyCanonicalBankTransport
-import SATEnergyStoredFailure
-import SATEnergyFiniteClockBank
-import SATEnergyWarnings
+module
+
+public import SATEnergyCanonicalBankTransport
+public import SATEnergyStoredFailure
+public import SATEnergyFiniteClockBank
+public import SATEnergyWarnings
+@[expose] public section
 
 /- SATEnergyClockPrefixBank -/
 /-! 

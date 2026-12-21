@@ -1,9 +1,12 @@
-import SATEnergyFixedWindowAddress
-import SATEnergyRedrawGarden
-import SATEnergyActualColourRead
-import SATEnergyFixedWindowRetained
-import SATEnergyFixedWindowRounded
-import SATEnergyFixedWindowRedraw
+module
+
+public import SATEnergyFixedWindowAddress
+public import SATEnergyRedrawGarden
+public import SATEnergyActualColourRead
+public import SATEnergyFixedWindowRetained
+public import SATEnergyFixedWindowRounded
+public import SATEnergyFixedWindowRedraw
+@[expose] public section
 
 /-! Marked incidence under independent redraw. The distributional
 identity is about a fresh *joint* observation of the whole word and the

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeOrdinaryNativeClassPartition
-import TrueFourCycleIndependentOffNativeSharedUnequalActualWordBits
+module
+
+public import TrueFourCycleIndependentOffNativeOrdinaryNativeClassPartition
+public import TrueFourCycleIndependentOffNativeSharedUnequalActualWordBits
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

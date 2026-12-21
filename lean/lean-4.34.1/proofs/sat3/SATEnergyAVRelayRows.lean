@@ -1,6 +1,9 @@
-import SATEnergyClockBudget
-import Response.SATModel.Boundary
-import Response.SATSign.SchurResponse
+module
+
+public import SATEnergyClockBudget
+public import Response.SATModel.Boundary
+public import Response.SATSign.SchurResponse
+@[expose] public section
 
 /-!
 # North-II reuses the actual selected Poisson arm certificate

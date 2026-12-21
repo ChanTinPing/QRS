@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostWalkCosts
-import BookSingleSurvivalJointRankLaw
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostWalkCosts
+public import BookSingleSurvivalJointRankLaw
+@[expose] public section
 
 /-! Source-only: couple the already checked uniform-live-step innovation
 recursor to the literal accepted transcript. This is not a signed drift bound. -/

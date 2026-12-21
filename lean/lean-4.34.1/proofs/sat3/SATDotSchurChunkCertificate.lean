@@ -1,5 +1,8 @@
-import SATSchurBitTrace
-import SATDotSchurChunkTrace
+module
+
+public import SATSchurBitTrace
+public import SATDotSchurChunkTrace
+@[expose] public section
 
 /-! The same bit-packed node certificate; chart arithmetic equalities are
 checked as separate kernel declarations instead of one reduction graph. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialNamedSeamEncoder
+module
+
+public import TrueFourCycleNativeInitialNamedSeamEncoder
+@[expose] public section
 
 /-! Finite decoded initial-sector roster. A code consists of
 two orientation bits, the local named portfolio, and either

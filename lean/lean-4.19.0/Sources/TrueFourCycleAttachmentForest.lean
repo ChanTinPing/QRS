@@ -1,4 +1,7 @@
-import Mathlib.Data.Finset.Card
+module
+
+public import Mathlib.Data.Finset.Card
+@[expose] public section
 
 /-! Nearest retained ancestor makes the off-core ownership
 partition canonical. Every birth face with one retained child has

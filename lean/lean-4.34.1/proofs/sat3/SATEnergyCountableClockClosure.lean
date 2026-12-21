@@ -1,6 +1,9 @@
-import SATEnergyFirstRequest
-import Mathlib.Order.FixedPoints
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import SATEnergyFirstRequest
+public import Mathlib.Order.FixedPoints
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+@[expose] public section
 
 /-!
 # Countable one-round least closures from finite supporting paths

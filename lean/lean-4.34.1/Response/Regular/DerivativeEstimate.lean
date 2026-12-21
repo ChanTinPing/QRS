@@ -1,5 +1,8 @@
-import Response.Regular.TransferBound
-import Response.Regular.CappedCriterion
+module
+
+public import Response.Regular.TransferBound
+public import Response.Regular.CappedCriterion
+@[expose] public section
 
 open Real
 noncomputable section

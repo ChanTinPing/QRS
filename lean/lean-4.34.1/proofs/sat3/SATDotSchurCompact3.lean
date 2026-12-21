@@ -1,4 +1,7 @@
-import SATDotSchurChunkCertificate
+module
+
+public import SATDotSchurChunkCertificate
+@[expose] public section
 
 /-! Kernel check of the pinned already-checked order-three Schur row 3. -/
 namespace Response.SATSign

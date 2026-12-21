@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveDysonSolution
-import Mathlib.Analysis.NormedSpace.FunctionSeries
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import TrueFourCycleEffectiveDysonSolution
+public import Mathlib.Analysis.NormedSpace.FunctionSeries
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set Filter intervalIntegral

@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveAcceptedRetainedTail
-import TrueFourCycleLongInjectiveActualMiddleProduction
-import TrueFourCycleLongInjectiveActualDeepProduction
+module
+
+public import TrueFourCycleLongInjectiveAcceptedRetainedTail
+public import TrueFourCycleLongInjectiveActualMiddleProduction
+public import TrueFourCycleLongInjectiveActualDeepProduction
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

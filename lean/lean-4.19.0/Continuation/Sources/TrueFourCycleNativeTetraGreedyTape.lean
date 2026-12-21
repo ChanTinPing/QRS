@@ -1,7 +1,10 @@
-import TrueFourCycleNativeEffectiveNamedGates
-import TrueFourCycleNativeEffectivePortDepthTail
-import TrueFourCycleNativeConePackBitAgreement
-import TrueFourCycleEffectiveUsedPortTape
+module
+
+public import TrueFourCycleNativeEffectiveNamedGates
+public import TrueFourCycleNativeEffectivePortDepthTail
+public import TrueFourCycleNativeConePackBitAgreement
+public import TrueFourCycleEffectiveUsedPortTape
+@[expose] public section
 
 /-! The actual marked tetrahedron packs into three named marks and
 six distinct physical private banks. On raw-stable tapes the six

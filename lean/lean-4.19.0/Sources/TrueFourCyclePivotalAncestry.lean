@@ -1,5 +1,8 @@
-import BookSingleSurvivalPriorCompetition
-import TrueFourCycleTripleTelescope
+module
+
+public import BookSingleSurvivalPriorCompetition
+public import TrueFourCycleTripleTelescope
+@[expose] public section
 
 /-! A nonzero genuine raw pivot has a positive, entered ancestry in
 the failing sweep. Before the pivot, the same candidate is entered in

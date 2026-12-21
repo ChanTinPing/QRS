@@ -1,4 +1,7 @@
-import ERWarningMix
+module
+
+public import ERWarningMix
+@[expose] public section
 
 /-! Marginal at any ordered socket before and after averaging the
 excess degree. A single stationarity identity is used for the latter. -/

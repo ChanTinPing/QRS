@@ -1,4 +1,7 @@
-import ERChartWords
+module
+
+public import ERChartWords
+@[expose] public section
 
 /-! The mass and hard-letter coordinates of the pushed report
 measure are those of the scalar update, degree by degree. -/

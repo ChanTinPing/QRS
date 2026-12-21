@@ -1,5 +1,8 @@
-import TrueFourCycleNativePrefixLane
-import TrueFourCycleLaneDisjoint
+module
+
+public import TrueFourCycleNativePrefixLane
+public import TrueFourCycleLaneDisjoint
+@[expose] public section
 
 /-! Unread physical types at untouched preplanted ports. In particular
 a merely eager read would have made a genuine past contact: the old

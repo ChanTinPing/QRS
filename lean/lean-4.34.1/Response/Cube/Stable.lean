@@ -1,4 +1,7 @@
-import Response.Cube.Branch
+module
+
+public import Response.Cube.Branch
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerCylinder
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyTetraWinnerCylinder
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory

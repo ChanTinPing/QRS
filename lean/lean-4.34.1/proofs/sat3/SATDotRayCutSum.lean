@@ -1,4 +1,7 @@
-import SATDotRayHigh
+module
+
+public import SATDotRayHigh
+@[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov
 open Finset

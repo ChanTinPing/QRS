@@ -1,4 +1,7 @@
-import SATSchurBits
+module
+
+public import SATSchurBits
+@[expose] public section
 open scoped Classical
 
 /-! Finite masks for a two-dimensional array with either axis contiguous.

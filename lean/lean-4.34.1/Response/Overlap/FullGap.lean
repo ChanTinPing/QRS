@@ -1,5 +1,8 @@
-import Response.Overlap.MatrixRate
-import Response.Overlap.SelectBand
+module
+
+public import Response.Overlap.MatrixRate
+public import Response.Overlap.SelectBand
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Overlap

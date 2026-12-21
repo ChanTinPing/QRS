@@ -1,5 +1,8 @@
-import SATEnergyActualBill
-import SATEnergyMatchedWords
+module
+
+public import SATEnergyActualBill
+public import SATEnergyMatchedWords
+@[expose] public section
 
 /-!
 # Fitted typed words repair the exact released factory

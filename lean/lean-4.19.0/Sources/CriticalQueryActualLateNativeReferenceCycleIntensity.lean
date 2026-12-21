@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCycleSurvival
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import CriticalQueryActualLateNativeReferenceCycleSurvival
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference Topology
 open scoped Classical

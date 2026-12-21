@@ -1,4 +1,7 @@
-import CriticalQueryActualLateReferenceObservableSlots
+module
+
+public import CriticalQueryActualLateReferenceObservableSlots
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

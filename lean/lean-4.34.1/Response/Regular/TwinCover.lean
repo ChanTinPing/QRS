@@ -1,4 +1,7 @@
-import Response.Regular.TwinSites
+module
+
+public import Response.Regular.TwinSites
+@[expose] public section
 
 open Finset Real Equiv Response.ER Response.ER.Warning Response.ER.Profile
 open scoped Classical

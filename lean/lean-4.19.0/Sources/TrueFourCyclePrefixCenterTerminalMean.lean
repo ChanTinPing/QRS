@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixCenterJensen
-import CriticalQueryActualLateNativeHostGate
+module
+
+public import TrueFourCyclePrefixCenterJensen
+public import CriticalQueryActualLateNativeHostGate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter JSP960.CriticalQuery.FixedSample JSP960.TerminalDegreeAdaptive

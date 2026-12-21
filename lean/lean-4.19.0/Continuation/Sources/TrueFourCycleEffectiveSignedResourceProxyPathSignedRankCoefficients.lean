@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRankCoefficients
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedSize
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRankCoefficients
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedSize
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter

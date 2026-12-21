@@ -1,5 +1,8 @@
-import Response.ERLower.PairMark
-import Response.ERLower.SingleStage
+module
+
+public import Response.ERLower.PairMark
+public import Response.ERLower.SingleStage
+@[expose] public section
 
 /-! Genuine whole-list guarded words. Reindexing the list and
 physically flipping ports preserve the hidden weight, provided

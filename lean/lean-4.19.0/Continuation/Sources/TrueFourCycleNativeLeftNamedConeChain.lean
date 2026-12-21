@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConeNamedRoster
-import TrueFourCycleNativeRoutedConePort
+module
+
+public import TrueFourCycleNativeConeNamedRoster
+public import TrueFourCycleNativeRoutedConePort
+@[expose] public section
 
 /-! An actual named left-cone scan follows a single, deterministic
 ladder of real calls. It cannot jump back along the omitted parent or

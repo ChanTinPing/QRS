@@ -1,4 +1,7 @@
-import Response.Regular.SwitchCoefficients
+module
+
+public import Response.Regular.SwitchCoefficients
+@[expose] public section
 
 open Real
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyProjectedWordSockets
+module
+
+public import SATEnergyProjectedWordSockets
+@[expose] public section
 
 /-! After projection to a finite port alphabet and the degree cutoff,
 the physical word measures really do become finite type-frequency

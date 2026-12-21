@@ -1,5 +1,8 @@
-import SATEnergyMeasurableTapeShape
-import Mathlib.Data.Finset.Preimage
+module
+
+public import SATEnergyMeasurableTapeShape
+public import Mathlib.Data.Finset.Preimage
+@[expose] public section
 
 /-!
 # One countable exact code for every physical boundary shape

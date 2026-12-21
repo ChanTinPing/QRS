@@ -1,5 +1,8 @@
-import ERReportRestoredGraph
-import Response.SATGraph.Decode
+module
+
+public import ERReportRestoredGraph
+public import Response.SATGraph.Decode
+@[expose] public section
 
 /-! The actual restored visible parent pairing is a lossless recoding
 of the old graph and the emitted sibling tuple. No hidden letter is

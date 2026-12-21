@@ -1,5 +1,8 @@
-import Response.SATGraph.MarkedStage
-import Response.SATGraph.Garden
+module
+
+public import Response.SATGraph.MarkedStage
+public import Response.SATGraph.Garden
+@[expose] public section
 
 /-!
 # Removing the block containing any designated physical port

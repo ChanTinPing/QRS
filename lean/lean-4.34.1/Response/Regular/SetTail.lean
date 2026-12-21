@@ -1,4 +1,7 @@
-import Response.Regular.SetTailPoint
+module
+
+public import Response.Regular.SetTailPoint
+@[expose] public section
 
 open Real
 noncomputable section

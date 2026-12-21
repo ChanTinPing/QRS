@@ -1,5 +1,8 @@
-import Response.ERLower.QRSColourDegree
-import Response.ERLower.AvailableSecond
+module
+
+public import Response.ERLower.QRSColourDegree
+public import Response.ERLower.AvailableSecond
+@[expose] public section
 
 /-! Symmetric hard-colour priors are preserved by the actual cavity
 decoder, including mixed old priors. A fixed missing-colour event pays

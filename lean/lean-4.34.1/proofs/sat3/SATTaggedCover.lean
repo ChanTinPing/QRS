@@ -1,4 +1,7 @@
-import SATTaggedRPrice
+module
+
+public import SATTaggedRPrice
+@[expose] public section
 
 /-! Exact coverage: only one clip uses the physical relation y ≤ x.
 All other internal nodes split on one scalar coordinate. -/

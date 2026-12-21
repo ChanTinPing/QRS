@@ -1,4 +1,7 @@
-import Response.SATModel.Physical
+module
+
+public import Response.SATModel.Physical
+@[expose] public section
 
 /-!
 # Differentiation with genuine independent warnings

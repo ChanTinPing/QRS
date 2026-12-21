@@ -1,4 +1,7 @@
-import SATReversePairStartPrice
+module
+
+public import SATReversePairStartPrice
+@[expose] public section
 
 /-! Zero-distance clause comparison, with the same bit-corrected
 normalization as the comparison kernel on subsequent levels. -/

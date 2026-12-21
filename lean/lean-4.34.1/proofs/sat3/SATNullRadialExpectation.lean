@@ -1,5 +1,8 @@
-import SATNullRadialMap
-import SATNullInsertIntegral
+module
+
+public import SATNullRadialMap
+public import SATNullInsertIntegral
+@[expose] public section
 
 /-! The branchwise lattice bounds survive the true selected two-arm average. -/
 

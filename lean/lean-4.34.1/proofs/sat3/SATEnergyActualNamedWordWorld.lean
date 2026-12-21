@@ -1,5 +1,8 @@
-import SATEnergyActualSharedWordPalm
-import SATEnergyNamedPhysicalPorts
+module
+
+public import SATEnergyActualSharedWordPalm
+public import SATEnergyNamedPhysicalPorts
+@[expose] public section
 
 /-! Genuine vertex- and clause-rooted marked worlds, not rebuilt
 independently at different observation depths. Both biased worlds

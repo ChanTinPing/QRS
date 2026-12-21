@@ -1,4 +1,7 @@
-import ZigzagPosMomBackRatio
+module
+
+public import ZigzagPosMomBackRatio
+@[expose] public section
 
 /-! Undo the tilt on the common count by one copy of β. The
 resulting deterministic ratio is applied to each marked square. -/

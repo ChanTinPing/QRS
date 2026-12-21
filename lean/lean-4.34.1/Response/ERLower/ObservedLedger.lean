@@ -1,5 +1,8 @@
-import Response.ERLower.LedgerCompact
-import Response.ERLower.SingleCertified
+module
+
+public import Response.ERLower.LedgerCompact
+public import Response.ERLower.SingleCertified
+@[expose] public section
 
 /-! The reference price, observed entropy and actual finite tariff
 enter one size increment with the correct sign.  The public type

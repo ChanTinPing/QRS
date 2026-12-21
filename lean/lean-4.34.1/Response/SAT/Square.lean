@@ -1,5 +1,8 @@
-import Response.SAT.Cap
-import Response.SAT.Slope
+module
+
+public import Response.SAT.Cap
+public import Response.SAT.Slope
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

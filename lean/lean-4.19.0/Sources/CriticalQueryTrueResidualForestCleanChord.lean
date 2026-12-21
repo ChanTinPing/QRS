@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestInducedConverse
-import CriticalQueryTrueResidualForestChordOdds
+module
+
+public import CriticalQueryTrueResidualForestInducedConverse
+public import CriticalQueryTrueResidualForestChordOdds
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

@@ -1,5 +1,8 @@
-import TrueFourCycleThinRepeatedPayment
-import TrueFourCycleIndependentOffNativeMinimalDisjointJointPayment
+module
+
+public import TrueFourCycleThinRepeatedPayment
+public import TrueFourCycleIndependentOffNativeMinimalDisjointJointPayment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

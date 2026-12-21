@@ -1,5 +1,8 @@
-import ZigzagPlacementActivity
-import Mathlib.Algebra.Order.SuccPred
+module
+
+public import ZigzagPlacementActivity
+public import Mathlib.Algebra.Order.SuccPred
+@[expose] public section
 
 /-! The activity sum is dominated by the size-two and maximum-size terms.
 Its consecutive ratios increase away from the top six sizes, where the

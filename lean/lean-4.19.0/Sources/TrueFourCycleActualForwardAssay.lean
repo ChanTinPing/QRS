@@ -1,6 +1,9 @@
-import TrueFourCycleTrueSharedClockOrder
-import TrueFourCycleTrueForwardDiscrepancyPath
-import TrueFourCyclePhysicalPivot
+module
+
+public import TrueFourCycleTrueSharedClockOrder
+public import TrueFourCycleTrueForwardDiscrepancyPath
+public import TrueFourCyclePhysicalPivot
+@[expose] public section
 
 /-! Necessary forward tests come from the actual accepting world at
 the *same* raw priority. Used here with both resources live, the genuine

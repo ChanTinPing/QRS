@@ -1,5 +1,8 @@
-import Response.Regular.LowSample
-import Response.Regular.TwinKeep
+module
+
+public import Response.Regular.LowSample
+public import Response.Regular.TwinKeep
+@[expose] public section
 
 open Real Finset Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

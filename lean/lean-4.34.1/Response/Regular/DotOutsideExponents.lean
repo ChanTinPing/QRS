@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideParameters
-import Mathlib.Tactic.Linarith
+module
+
+public import Response.Regular.DotOutsideParameters
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! Rate bookkeeping with a genuinely discrete reserve. The only errors from
 rounding the number of query steps contribute a bounded multiplicative price. -/

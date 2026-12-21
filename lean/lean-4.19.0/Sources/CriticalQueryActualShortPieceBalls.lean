@@ -1,6 +1,9 @@
-import CriticalQueryActualOrdinalBalls
-import CriticalQueryActualGeometricStencil
-import CriticalQueryStencilShapeCounting
+module
+
+public import CriticalQueryActualOrdinalBalls
+public import CriticalQueryActualGeometricStencil
+public import CriticalQueryStencilShapeCounting
+@[expose] public section
 
 /-! Every role in a short piece lies inside a geometrically bounded
 radius of every other role in that piece, in the literal count forest. -/

@@ -1,5 +1,8 @@
-import SATMidShape
-import Response.SATModel.Hull
+module
+
+public import SATMidShape
+public import Response.SATModel.Hull
+@[expose] public section
 
 /-! Low-price sign on the full intermediate interval for the selected prior. -/
 

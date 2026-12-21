@@ -1,4 +1,7 @@
-import TrueFourCycleForwardOmissionRoster
+module
+
+public import TrueFourCycleForwardOmissionRoster
+@[expose] public section
 
 /-! The bounded-excess cover controls a square moment, not only the
 probability of a nonempty cascade. A named two-tip word pays for at

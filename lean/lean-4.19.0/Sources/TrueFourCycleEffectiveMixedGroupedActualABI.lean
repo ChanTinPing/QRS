@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMixedTwoSourceBudget
+module
+
+public import TrueFourCycleEffectiveMixedTwoSourceBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set

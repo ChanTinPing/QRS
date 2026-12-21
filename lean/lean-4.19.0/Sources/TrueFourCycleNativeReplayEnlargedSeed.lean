@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInducedRetainedCore
-import BookJointSurvivalExtraMonotone
+module
+
+public import TrueFourCycleNativeInducedRetainedCore
+public import BookJointSurvivalExtraMonotone
+@[expose] public section
 
 /-! Move a fixed collection of old first births into the geometric
 seed and replay exactly the same chronological actions. No new

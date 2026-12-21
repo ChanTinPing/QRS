@@ -1,4 +1,7 @@
-import SATMidExists
+module
+
+public import SATMidExists
+@[expose] public section
 
 /-! Bounded real multipliers depending only on total degree. -/
 

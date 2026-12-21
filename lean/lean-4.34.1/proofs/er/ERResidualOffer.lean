@@ -1,5 +1,8 @@
-import ERResidualTrial
-import Response.ER.Priced
+module
+
+public import ERResidualTrial
+public import Response.ER.Priced
+@[expose] public section
 
 /-! Expand the residual in actual finite addresses. The same
 physical history supplies both the multiplier and the table of

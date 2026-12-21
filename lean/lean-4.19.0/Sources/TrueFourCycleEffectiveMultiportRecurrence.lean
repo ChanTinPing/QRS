@@ -1,4 +1,7 @@
-import TrueFourCycleEffectivePathNativeGate
+module
+
+public import TrueFourCycleEffectivePathNativeGate
+@[expose] public section
 
 /-! A chronological finite core with deterministic resource lifetimes:
 arbitrarily many gates may touch the active focus. Its backward

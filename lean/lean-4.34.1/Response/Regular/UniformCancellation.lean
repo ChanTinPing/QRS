@@ -1,4 +1,7 @@
-import Response.Regular.PortCancellation
+module
+
+public import Response.Regular.PortCancellation
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

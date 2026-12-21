@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMNoiseCenter
+module
+
+public import TerminalDegreeLateEnergyThinSameMNoiseCenter
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookPrivateCavity.SameM JSP960.CodegreeMomentAssembly

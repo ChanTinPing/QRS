@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateOwnFiber
-import TrueFourCycleNativeCoreStageOrder
-import TrueFourCycleCoreSignedPartition
+module
+
+public import TrueFourCycleNativeLateOwnFiber
+public import TrueFourCycleNativeCoreStageOrder
+public import TrueFourCycleCoreSignedPartition
+@[expose] public section
 
 /-! The owning raw score can be read from the complete original record.
 Adding the geometric stop changes precisely the indicator, never the

@@ -1,6 +1,9 @@
-import Response.Regular.NormalizedLine
-import Response.Regular.WordCosts
-import Response.Regular.TransferDeriv
+module
+
+public import Response.Regular.NormalizedLine
+public import Response.Regular.WordCosts
+public import Response.Regular.TransferDeriv
+@[expose] public section
 
 open Real
 noncomputable section

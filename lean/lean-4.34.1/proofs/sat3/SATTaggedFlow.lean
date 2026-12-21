@@ -1,4 +1,7 @@
-import SATTaggedKnot
+module
+
+public import SATTaggedKnot
+@[expose] public section
 
 /-! The inner interpolation budget uses only one unsigned sum bound,
 independent of the martingale slope selected at the knot. -/

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceNested
-import CriticalQueryActualLateChronologicalDebtSum
+module
+
+public import CriticalQueryActualLateReferenceNested
+public import CriticalQueryActualLateChronologicalDebtSum
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

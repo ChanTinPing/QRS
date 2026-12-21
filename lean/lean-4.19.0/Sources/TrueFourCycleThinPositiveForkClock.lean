@@ -1,6 +1,9 @@
-import Mathlib.Data.Complex.Exponential
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

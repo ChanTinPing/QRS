@@ -1,6 +1,9 @@
-import Response.SATGraph.Uniform
-import Response.SATGraph.Processing
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import Response.SATGraph.Uniform
+public import Response.SATGraph.Processing
+public import Mathlib.Logic.Equiv.Fintype
+@[expose] public section
 
 /-!
 # Completing an observed bipartite partial matching

@@ -1,4 +1,7 @@
-import Response.SATModel.WeakStep
+module
+
+public import Response.SATModel.WeakStep
+@[expose] public section
 
 /-!
 # Lifting a finite test to the diagonal moment metric

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedForward
-import CriticalQueryVisibleCompatibleTV
-import CriticalQueryTrueVisibleDecode
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedForward
+public import CriticalQueryVisibleCompatibleTV
+public import CriticalQueryTrueVisibleDecode
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO
 open scoped Classical

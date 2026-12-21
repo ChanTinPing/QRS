@@ -1,5 +1,8 @@
-import Response.Regular.RestrictedSquares
-import Response.Regular.NormalizedSquares
+module
+
+public import Response.Regular.RestrictedSquares
+public import Response.Regular.NormalizedSquares
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWPoissonMean
-import CriticalQueryActualLateNativeCyclicJanossyPay
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWPoissonMean
+public import CriticalQueryActualLateNativeCyclicJanossyPay
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

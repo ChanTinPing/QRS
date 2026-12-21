@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreSingleGateActual
-import TrueFourCycleRestoreSupportAggregate
-import TrueFourCycleRestoreResidualFold
+module
+
+public import TrueFourCycleRestoreSingleGateActual
+public import TrueFourCycleRestoreSupportAggregate
+public import TrueFourCycleRestoreResidualFold
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM

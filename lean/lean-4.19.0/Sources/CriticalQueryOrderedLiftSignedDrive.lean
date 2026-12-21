@@ -1,5 +1,8 @@
-import CriticalQueryOrderedLiftPathTV
-import CriticalQueryLiftedGuardedDrive
+module
+
+public import CriticalQueryOrderedLiftPathTV
+public import CriticalQueryLiftedGuardedDrive
+@[expose] public section
 
 /-! The previously checked signed-score concentration applies to the
 actual randomly ordered lift: erasing only the current row's order

@@ -1,4 +1,7 @@
-import Response.SATModel.Splice
+module
+
+public import Response.SATModel.Splice
+@[expose] public section
 
 /-!
 # Recovering a positive loss by low-rank probes

@@ -1,5 +1,8 @@
-import TrueFourCycleCompiledSignedSweep
-import BookJointSurvivalMeasurable
+module
+
+public import TrueFourCycleCompiledSignedSweep
+public import BookJointSurvivalMeasurable
+@[expose] public section
 
 /-! Trace measurability suffices for exact signed continuous
 first-read transfer. This version uses the actual decode direction

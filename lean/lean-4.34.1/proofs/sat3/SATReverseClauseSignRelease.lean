@@ -1,5 +1,8 @@
-import SATReverseClauseSignBlind
-import SATReverseFixedReplyPrice
+module
+
+public import SATReverseClauseSignBlind
+public import SATReverseFixedReplyPrice
+@[expose] public section
 
 /-! When clause signs are not public the clause reader cannot observe
 the sign of the entry. The entire distribution of the output, not

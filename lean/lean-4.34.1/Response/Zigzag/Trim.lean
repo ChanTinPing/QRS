@@ -1,5 +1,8 @@
-import Response.Zigzag.MixedSlope
-import Response.Zigzag.Invert
+module
+
+public import Response.Zigzag.MixedSlope
+public import Response.Zigzag.Invert
+@[expose] public section
 open Finset Filter Real
 open scoped Classical Topology
 noncomputable section

@@ -1,5 +1,8 @@
-import SATReverseStarValid
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SATReverseStarValid
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

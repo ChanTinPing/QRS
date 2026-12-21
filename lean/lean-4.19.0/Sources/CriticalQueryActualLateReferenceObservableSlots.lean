@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceSlotOrdinal
-import CriticalQueryActualLateCountCalendar
+module
+
+public import CriticalQueryActualLateReferenceSlotOrdinal
+public import CriticalQueryActualLateCountCalendar
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

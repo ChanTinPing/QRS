@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateFullScopedRaw
+module
+
+public import TrueFourCycleNativeLateFullScopedRaw
+@[expose] public section
 
 /-! The exact effective stopped-brace loss on ordinary exterior
 coordinates differs from the raw-good chart event only by

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirZeroFree
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import BookPrivateCavitySameMReservoirZeroFree
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

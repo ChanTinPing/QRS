@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialLegExtraction
+module
+
+public import TrueFourCycleNativeInitialLegExtraction
+@[expose] public section
 
 /-! For the two witnessed endpoint legs, construct the actual
 named seam portfolio used by both chart-membership theorems.

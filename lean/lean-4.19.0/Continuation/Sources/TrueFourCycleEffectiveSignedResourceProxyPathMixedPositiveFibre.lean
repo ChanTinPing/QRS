@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeActiveFiberRebase
-import TrueFourCycleEffectiveSignedResourceProxyPathTrimRelativeCoefficients
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeActiveFiberRebase
+public import TrueFourCycleEffectiveSignedResourceProxyPathTrimRelativeCoefficients
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

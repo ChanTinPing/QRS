@@ -1,4 +1,7 @@
-import ERReverseBare
+module
+
+public import ERReverseBare
+@[expose] public section
 
 /-! Supported compressed stars are determined by their incoming bare
 histories and the incoming warning word. -/

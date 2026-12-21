@@ -1,5 +1,8 @@
-import CriticalQueryActualCanonicalRareTail
-import CriticalQueryTruePoissonTrace
+module
+
+public import CriticalQueryActualCanonicalRareTail
+public import CriticalQueryTruePoissonTrace
+@[expose] public section
 
 /-! Explicit coefficient bookkeeping for the true coarse report.
 The dominant birth mode needs a squared signed error, whereas the old

@@ -1,5 +1,8 @@
-import TrueFourCycleMixedNativeAssay
-import TrueFourCycleMixedReduceAssays
+module
+
+public import TrueFourCycleMixedNativeAssay
+public import TrueFourCycleMixedReduceAssays
+@[expose] public section
 
 /-! Actual replay for the complete family of native paired requests.
 We deliberately drop the fixed initial singleton factors here: the

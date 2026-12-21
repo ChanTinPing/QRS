@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRetainedUnreadProduct
+module
+
+public import TrueFourCycleNativeRetainedUnreadProduct
+@[expose] public section
 
 /-! Identify all outside attachments with one tagged address tape.
 Distinct attachment labels and distinct logical words survive this

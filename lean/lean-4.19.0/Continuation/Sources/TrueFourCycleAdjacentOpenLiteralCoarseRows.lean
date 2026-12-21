@@ -1,8 +1,11 @@
+module
+
 -- Source only. Both untagged coarse endpoint rows of literal genuine native cells.
-import TrueFourCycleAdjacentOpenCoarseWordRows
-import TrueFourCycleEffectivePhysicalLinkRows
-import TrueFourCycleAdjacentOpenLiteralCoarseCell
-import TrueFourCycleAdjacentOpenHomogeneousFactorialBill
+public import TrueFourCycleAdjacentOpenCoarseWordRows
+public import TrueFourCycleEffectivePhysicalLinkRows
+public import TrueFourCycleAdjacentOpenLiteralCoarseCell
+public import TrueFourCycleAdjacentOpenHomogeneousFactorialBill
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

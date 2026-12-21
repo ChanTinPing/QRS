@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirGaussianPointwise
+module
+
+public import BookPrivateCavitySameMReservoirGaussianPointwise
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

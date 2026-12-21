@@ -1,6 +1,9 @@
+module
+
 -- Source-only: a continuous probability lifetime for the exact limiting private survival.
-import TrueFourCycleEffectiveDeadlineRectangle
-import Mathlib.MeasureTheory.Measure.Stieltjes
+public import TrueFourCycleEffectiveDeadlineRectangle
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set MeasureTheory

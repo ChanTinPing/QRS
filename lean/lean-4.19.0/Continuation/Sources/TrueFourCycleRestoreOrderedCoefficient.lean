@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreSameCenter
-import BookPrivateCavitySameMC4Expansion
+module
+
+public import TrueFourCycleRestoreSameCenter
+public import BookPrivateCavitySameMC4Expansion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity.SameM

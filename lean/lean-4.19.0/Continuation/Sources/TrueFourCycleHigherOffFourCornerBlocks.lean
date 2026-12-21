@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffBirthAnchor
-import TrueFourCycleNaturalMeanDecomposition
+module
+
+public import TrueFourCycleHigherOffBirthAnchor
+public import TrueFourCycleNaturalMeanDecomposition
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

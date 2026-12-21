@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathSupport
-import TrueFourCycleNativeGuardedScopedEffective
+module
+
+public import TrueFourCycleEffectivePathSupport
+public import TrueFourCycleNativeGuardedScopedEffective
+@[expose] public section
 
 /-! A marked effective difference pays for all preceding common
 gates. This remains true past the physical diagnostic: the two

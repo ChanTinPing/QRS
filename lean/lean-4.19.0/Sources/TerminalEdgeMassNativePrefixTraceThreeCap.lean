@@ -1,6 +1,9 @@
-import TerminalEdgeMassNativePrefixTraceThreeCount
-import BookPrivateCavityPhysicalComplete
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedColumnActual
+module
+
+public import TerminalEdgeMassNativePrefixTraceThreeCount
+public import BookPrivateCavityPhysicalComplete
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedColumnActual
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.BookJointSurvival

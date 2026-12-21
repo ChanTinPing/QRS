@@ -1,5 +1,8 @@
-import ERReportOrbit
-import Response.ERLower.PosteriorStability
+module
+
+public import ERReportOrbit
+public import Response.ERLower.PosteriorStability
+@[expose] public section
 /-! The actual count-shift estimate controls the full emitted joint law,
 not only a test chosen before looking at its posterior. The emission may
 retain the hidden stem, public matching and literal pins simultaneously. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryWindowActual
-import BookPrivateCavitySameMStaticTrueDegreeGateHostGoodMean
+module
+
+public import TrueFourCycleSameMOrdinaryWindowActual
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostGoodMean
+@[expose] public section
 
 /-! Outer finite-ring bookkeeping for a thick/ thin handoff. This file
 does not prove a bound on any signed curvature sector. -/

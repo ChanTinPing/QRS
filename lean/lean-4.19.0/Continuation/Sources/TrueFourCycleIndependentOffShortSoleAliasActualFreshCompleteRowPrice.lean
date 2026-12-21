@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualFreshGraftOne
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualFreshGraftOne
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

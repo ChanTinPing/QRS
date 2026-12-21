@@ -1,4 +1,7 @@
-import TrueFourCycleCoreCompiler
+module
+
+public import TrueFourCycleCoreCompiler
+@[expose] public section
 
 /-! Turn exogenous branch histories into lifetimes without changing
 the convention at a boundary: gating reads the state *strictly before*

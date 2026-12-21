@@ -1,6 +1,9 @@
-import TerminalDegreeNativeFinite
-import TerminalDegreeActualPrefixMixture
-import TerminalDegreeNativeNumerics
+module
+
+public import TerminalDegreeNativeFinite
+public import TerminalDegreeActualPrefixMixture
+public import TerminalDegreeNativeNumerics
+@[expose] public section
 
 /-! Discharge the finite physical-catalogue premises at the genuine
 accepted common cutoff, then discard prefix information in the final law. -/

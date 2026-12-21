@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleAdjacentPhysicalRank
-import TrueFourCycleOpenWedgeCanonicalCovariance
+public import TrueFourCycleAdjacentPhysicalRank
+public import TrueFourCycleOpenWedgeCanonicalCovariance
+@[expose] public section
 
 /-! Literal match between the two-root source of the natural
 four-cycle and the open-wedge true query. The match is on one and

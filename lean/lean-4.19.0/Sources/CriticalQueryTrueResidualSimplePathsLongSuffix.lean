@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualSimplePathsShortCountKeys
+module
+
+public import CriticalQueryTrueResidualSimplePathsShortCountKeys
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Relation
 noncomputable section

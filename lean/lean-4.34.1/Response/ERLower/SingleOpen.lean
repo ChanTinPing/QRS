@@ -1,5 +1,8 @@
-import Response.ERLower.SingleCertified
-import Response.SATGraph.OpenReport
+module
+
+public import Response.ERLower.SingleCertified
+public import Response.SATGraph.OpenReport
+@[expose] public section
 
 /-! A free omitted letter is reported after the real attachment.
 Bayes's test uses the same calibrated old-hole rows as the entropy

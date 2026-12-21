@@ -1,5 +1,8 @@
-import SATEnergyJensenMomentRows
-import SATEnergyOrdinaryMomentBudget
+module
+
+public import SATEnergyJensenMomentRows
+public import SATEnergyOrdinaryMomentBudget
+@[expose] public section
 
 /-! The first 27 actual integrated coefficient rows are bounded by the
 finite rational certificate. The entire positive tail uses the single

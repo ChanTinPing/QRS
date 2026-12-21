@@ -1,4 +1,7 @@
-import SATTaggedPrefix
+module
+
+public import SATTaggedPrefix
+@[expose] public section
 
 /-! Pricing the first two intensity coordinates by their rectangle,
 and all higher ones by the second intensity times a prefix score. -/

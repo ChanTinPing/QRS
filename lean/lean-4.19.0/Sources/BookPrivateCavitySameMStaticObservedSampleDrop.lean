@@ -1,7 +1,10 @@
-import BookPrivateCavitySameMStaticObservedComponentGate
-import BookPrivateCavitySameMStaticDroppedFourSpokes
-import BookPrivateCavitySameMStaticActualSampleVariance
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavitySameMStaticObservedComponentGate
+public import BookPrivateCavitySameMStaticDroppedFourSpokes
+public import BookPrivateCavitySameMStaticActualSampleVariance
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

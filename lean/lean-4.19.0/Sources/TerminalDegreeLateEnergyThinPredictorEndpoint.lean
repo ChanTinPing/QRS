@@ -1,7 +1,10 @@
-import TerminalDegreeLateEnergyThinSameM
-import BookPrivateCavitySameMStaticTrueDegreeGateHostGeneratorFromData
-import TerminalDegreeLateEnergyThinPredictorMovingData
-import TerminalDegreeLateEnergyThinPredictorReduction
+module
+
+public import TerminalDegreeLateEnergyThinSameM
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostGeneratorFromData
+public import TerminalDegreeLateEnergyThinPredictorMovingData
+public import TerminalDegreeLateEnergyThinPredictorReduction
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Set Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import SATEnergyCountableBayes
-import SATReversePhysicalBayes
+module
+
+public import SATEnergyCountableBayes
+public import SATReversePhysicalBayes
+@[expose] public section
 
 /-! The sums are over *marked* words: the position is summed outside
 the hidden word and a whole public type is held fixed for Bayes. -/

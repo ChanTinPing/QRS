@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCleanPacketLaw
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization Reference
 open scoped Classical Topology

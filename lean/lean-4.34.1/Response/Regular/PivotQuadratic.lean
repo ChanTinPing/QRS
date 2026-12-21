@@ -1,5 +1,8 @@
-import Response.Regular.PivotLeading
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Response.Regular.PivotLeading
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

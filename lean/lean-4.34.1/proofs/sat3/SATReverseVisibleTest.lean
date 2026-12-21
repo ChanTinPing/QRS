@@ -1,5 +1,8 @@
-import SATReverseConditionalShift
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
+module
+
+public import SATReverseConditionalShift
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+@[expose] public section
 
 /-! A forward label which estimates a single field in L1 also
 prices every integrable measurable function of the field. Uniformity

@@ -1,4 +1,7 @@
-import ZigzagHighLargeMatchWindow
+module
+
+public import ZigzagHighLargeMatchWindow
+@[expose] public section
 
 /-! The high-side tail with few common top matches and many
 residual witness points. -/

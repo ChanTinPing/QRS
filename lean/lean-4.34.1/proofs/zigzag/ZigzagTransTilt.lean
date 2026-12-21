@@ -1,4 +1,7 @@
-import ZigzagTransCoordinate
+module
+
+public import ZigzagTransCoordinate
+@[expose] public section
 
 /-! The total interpolation error is controlled by the ordinary
 two-label sum, the observed hole count and the dirty mass. -/

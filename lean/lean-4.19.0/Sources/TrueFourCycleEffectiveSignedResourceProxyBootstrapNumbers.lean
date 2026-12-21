@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
-import TrueFourCycleEffectiveSignedResourceProxyPhaseBootstrap
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
+public import TrueFourCycleEffectiveSignedResourceProxyPhaseBootstrap
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

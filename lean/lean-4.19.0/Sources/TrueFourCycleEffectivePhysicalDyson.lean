@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDysonPolylog
-import TrueFourCycleEffectivePhysicalWeightedBounds
+module
+
+public import TrueFourCycleEffectiveDysonPolylog
+public import TrueFourCycleEffectivePhysicalWeightedBounds
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookJointSurvival

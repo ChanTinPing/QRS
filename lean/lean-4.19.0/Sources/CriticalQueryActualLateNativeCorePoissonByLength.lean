@@ -1,4 +1,7 @@
-import CriticalQueryColorPoissonization
+module
+
+public import CriticalQueryColorPoissonization
+@[expose] public section
 
 /-! The catalogue counts have different physical intensities. Exact
 finite Poisson addition pools all coordinates of one length, without

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeEarPolygon
-import CriticalQueryTrueResidualForestCyclicExcursion
+module
+
+public import CriticalQueryTrueResidualForestNativeEarPolygon
+public import CriticalQueryTrueResidualForestCyclicExcursion
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralCell
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeDepthSupport
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeNeutralCell
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeDepthSupport
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset

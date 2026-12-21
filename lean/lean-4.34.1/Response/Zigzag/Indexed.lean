@@ -1,6 +1,9 @@
-import Response.Zigzag.Replica
-import Response.Zigzag.Match
-import Response.Zigzag.Share
+module
+
+public import Response.Zigzag.Replica
+public import Response.Zigzag.Match
+public import Response.Zigzag.Share
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

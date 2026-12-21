@@ -1,4 +1,7 @@
-import SATEnergyStarContract
+module
+
+public import SATEnergyStarContract
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

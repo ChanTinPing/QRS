@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeReferenceForestAtomPGWIntensity
+module
+
+public import CriticalQueryActualLateNativeReferenceForestAtomPGWIntensity
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter
 open scoped Topology

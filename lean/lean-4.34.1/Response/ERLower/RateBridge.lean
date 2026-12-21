@@ -1,6 +1,9 @@
-import Response.ER.Endpoints
-import Response.ER.MixedRate
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Response.ER.Endpoints
+public import Response.ER.MixedRate
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 open Real Set Response.ER Response.Overlap
 noncomputable section

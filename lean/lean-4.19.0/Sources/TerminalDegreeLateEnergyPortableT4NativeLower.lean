@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativePatternLower
-import TerminalDegreeLateEnergyPortableT4NativeQuery
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativePatternLower
+public import TerminalDegreeLateEnergyPortableT4NativeQuery
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Finset Filter Reservoir

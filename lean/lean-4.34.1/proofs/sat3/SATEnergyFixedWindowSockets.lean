@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowDraw
-import SATEnergyFiniteWordInventoryRound
+module
+
+public import SATEnergyFixedWindowDraw
+public import SATEnergyFiniteWordInventoryRound
+@[expose] public section
 
 /-! For a bounded word law the socket marginal is finite. A live marked
 address is necessarily over a supported word, and carries the chosen

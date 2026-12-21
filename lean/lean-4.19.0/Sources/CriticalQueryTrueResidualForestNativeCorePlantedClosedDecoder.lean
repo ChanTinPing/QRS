@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEager
-import CriticalQueryTrueResidualForestNativeCorePlantedUniformPlacement
-import CriticalQueryActualLateFiniteOrdinalEdges
+module
+
+public import CriticalQueryTrueResidualForestNativeCorePlantedOrdinalEager
+public import CriticalQueryTrueResidualForestNativeCorePlantedUniformPlacement
+public import CriticalQueryActualLateFiniteOrdinalEdges
+@[expose] public section
 
 /-! The clean closed decorated-core graph has a deterministic count-tape
 readout. The packet supplies root-ring edges; the tape supplies every

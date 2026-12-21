@@ -1,4 +1,7 @@
-import ZigzagRepairNextHighEvent
+module
+
+public import ZigzagRepairNextHighEvent
+@[expose] public section
 
 /-! Above phase one half, match the positive and negative tests on the
 same bracket and use the menu inversion to locate the chromatic number. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathFullSuffixSameField
-import TrueFourCycleNativeConeSparseBanPortRebase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathFullSuffixSameField
+public import TrueFourCycleNativeConeSparseBanPortRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortActualLeadingArmPartition
+module
+
+public import TrueFourCycleIndependentOffShortActualLeadingArmPartition
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

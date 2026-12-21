@@ -1,4 +1,7 @@
-import Response.SAT.Pad
+module
+
+public import Response.SAT.Pad
+@[expose] public section
 open MeasureTheory Real Set Filter
 open scoped Topology
 noncomputable section

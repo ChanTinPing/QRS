@@ -1,6 +1,9 @@
-import SATEnergyActualFrontierMobius
-import SATEnergyTrueShapeVariance
-import SATEnergyProductRefreshLaw
+module
+
+public import SATEnergyActualFrontierMobius
+public import SATEnergyTrueShapeVariance
+public import SATEnergyProductRefreshLaw
+@[expose] public section
 
 /-! Endpoint secants on the same actual finite shape do not cost more
 than the average of the physical square derivatives at those endpoints.

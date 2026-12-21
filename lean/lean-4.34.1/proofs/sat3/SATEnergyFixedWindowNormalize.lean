@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowLayers
+module
+
+public import SATEnergyFixedWindowLayers
+@[expose] public section
 
 /-! Conditioning on the public type needs no division by the probability
 of a null degree/sign pattern. Both formulae include all null types. -/

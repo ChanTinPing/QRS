@@ -1,4 +1,7 @@
-import Response.SAT.Triple
+module
+
+public import Response.SAT.Triple
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

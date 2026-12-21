@@ -1,5 +1,8 @@
-import CriticalQueryPhysicalLiteralConnectorProduct
-import CriticalQueryPhysicalRawRateVector
+module
+
+public import CriticalQueryPhysicalLiteralConnectorProduct
+public import CriticalQueryPhysicalRawRateVector
+@[expose] public section
 
 /-! Chronological product tests can be checked only on real positive
 prefixes of the chosen script. The selected partial sibling index is

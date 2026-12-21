@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: bound the actual live-face error by the single prefix-law envelope.
-import TrueFourCycleRawProxyNativeErrorTail
-import TrueFourCycleRawProxyNativeDifference
-import TrueFourCycleRawProxyHistoryClosed
+public import TrueFourCycleRawProxyNativeErrorTail
+public import TrueFourCycleRawProxyNativeDifference
+public import TrueFourCycleRawProxyHistoryClosed
+@[expose] public section
 
 /-! Only the positive weights in a fixed accepted host are used in
 the comparison. The bound charges every possible complete-host face

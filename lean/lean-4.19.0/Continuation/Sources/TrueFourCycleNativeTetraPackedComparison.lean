@@ -1,8 +1,11 @@
-import TrueFourCycleNativeTetraGreedyTape
-import TrueFourCycleNativeDeclaredBraceTelescope
-import TrueFourCycleNativePreStableConeCovariance
-import TrueFourCycleEffectiveCovarianceMismatch
-import TrueFourCycleEffectiveMappedPathCovariance
+module
+
+public import TrueFourCycleNativeTetraGreedyTape
+public import TrueFourCycleNativeDeclaredBraceTelescope
+public import TrueFourCycleNativePreStableConeCovariance
+public import TrueFourCycleEffectiveCovarianceMismatch
+public import TrueFourCycleEffectiveMappedPathCovariance
+@[expose] public section
 
 /-! The three native tetra reads share the measured six-port pack.
 The passive root is *not* independent of the active pair here.

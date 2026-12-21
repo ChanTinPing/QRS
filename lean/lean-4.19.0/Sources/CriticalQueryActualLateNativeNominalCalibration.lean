@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeDensityTuning
+module
+
+public import CriticalQueryActualLateNativeDensityTuning
+@[expose] public section
 
 /-! Deterministic nominal centering does not follow from host-adaptive
 tuning; this is the exact extra density-sensitivity bridge. -/

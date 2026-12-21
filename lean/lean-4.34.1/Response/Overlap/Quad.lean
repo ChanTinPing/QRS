@@ -1,4 +1,7 @@
-import Response.Overlap.Debt
+module
+
+public import Response.Overlap.Debt
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.Overlap

@@ -1,6 +1,9 @@
-import ZigzagPosMomClipLower
-import ZigzagPosMomDamage
-import ZigzagShadowProject
+module
+
+public import ZigzagPosMomClipLower
+public import ZigzagPosMomDamage
+public import ZigzagShadowProject
+@[expose] public section
 
 /-! Lifting a marked term to a larger ambient graph. Every edge
 outside the chosen vertices has field zero, so the same absence

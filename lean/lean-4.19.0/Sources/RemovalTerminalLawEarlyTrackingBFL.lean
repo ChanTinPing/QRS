@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingExtensionRoles
+module
+
+public import RemovalTerminalLawEarlyTrackingExtensionRoles
+@[expose] public section
 
 /-! Deterministic triangle-ladder constructors for BFL §4, separated
 from the probabilistic closure and backward/forward density lemmas. -/

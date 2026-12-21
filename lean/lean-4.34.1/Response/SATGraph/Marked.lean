@@ -1,4 +1,7 @@
-import Response.SATGraph.Stabilizer
+module
+
+public import Response.SATGraph.Stabilizer
+@[expose] public section
 
 /-! # Conditional pairing tests at marked sockets -/
 

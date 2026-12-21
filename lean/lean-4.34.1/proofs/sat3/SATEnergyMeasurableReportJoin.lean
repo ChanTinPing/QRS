@@ -1,4 +1,7 @@
-import SATEnergyProjectiveTrajectory
+module
+
+public import SATEnergyProjectiveTrajectory
+@[expose] public section
 
 /-!
 # Join measurable conditional finite reports with one random environment

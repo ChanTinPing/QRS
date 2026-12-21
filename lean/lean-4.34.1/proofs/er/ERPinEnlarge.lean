@@ -1,4 +1,7 @@
-import ERPinReplace
+module
+
+public import ERPinReplace
+@[expose] public section
 
 /-! Inserting a disjoint set of addresses only charges its mass.
 The old record already includes the relabelled address. -/

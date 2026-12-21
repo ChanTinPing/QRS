@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeMinimalDisjointTwoChordInventory
+module
+
+public import TrueFourCycleIndependentOffNativeMinimalDisjointTwoChordInventory
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open scoped Classical

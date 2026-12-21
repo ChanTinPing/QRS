@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreActualCalibrationMean
-import TrueFourCycleRestoreHomogeneousExtensionRoster
-import TrueFourCycleRestoreFinalTail
+module
+
+public import TrueFourCycleRestoreActualCalibrationMean
+public import TrueFourCycleRestoreHomogeneousExtensionRoster
+public import TrueFourCycleRestoreFinalTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory

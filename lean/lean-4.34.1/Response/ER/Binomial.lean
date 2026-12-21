@@ -1,5 +1,8 @@
-import Response.ER.Fewer
-import Response.ER.BinLower
+module
+
+public import Response.ER.Fewer
+public import Response.ER.BinLower
+@[expose] public section
 open Real Finset Filter
 open scoped Topology
 noncomputable section

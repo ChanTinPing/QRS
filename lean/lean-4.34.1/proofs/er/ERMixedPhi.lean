@@ -1,4 +1,7 @@
-import Response.ERLower.QRSColourSeries
+module
+
+public import Response.ERLower.QRSColourSeries
+@[expose] public section
 
 /-! The entropy gain is a probability mixture of powers. The powers
 at two arguments are ordered together, giving a product lower bound. -/

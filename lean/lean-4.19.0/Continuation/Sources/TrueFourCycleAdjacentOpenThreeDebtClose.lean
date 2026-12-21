@@ -1,5 +1,8 @@
+module
+
 -- Source-only: retain the already averaged true-to-trimmed debt literally.
-import TrueFourCycleAdjacentTrueTransferPaid
+public import TrueFourCycleAdjacentTrueTransferPaid
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

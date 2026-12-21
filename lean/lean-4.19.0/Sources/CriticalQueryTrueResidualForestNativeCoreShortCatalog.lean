@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreIntensityStability
-import CriticalQueryTrueResidualForestNativeRingShortBracket
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreIntensityStability
+public import CriticalQueryTrueResidualForestNativeRingShortBracket
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

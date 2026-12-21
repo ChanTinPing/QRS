@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalConcentration
-import BookSingleSurvivalJointRankLaw
+module
+
+public import TrueFourCycleNativeTerminalConcentration
+public import BookSingleSurvivalJointRankLaw
+@[expose] public section
 
 /-! Uniformity of the fresh continuous suffix transfers the actual
 variance and conditional mean exactly to the discrete genuine

@@ -1,4 +1,7 @@
-import ERReverseHalf
+module
+
+public import ERReverseHalf
+@[expose] public section
 
 /-! Any supported history has positive wildcard mass at finite
 cutoff. Since the scalar mean is below one, one such history also

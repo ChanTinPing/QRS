@@ -1,4 +1,7 @@
-import SATMidKernel
+module
+
+public import SATMidKernel
+@[expose] public section
 
 /-! Use a single calibrated pair law in both the defect and its response. -/
 

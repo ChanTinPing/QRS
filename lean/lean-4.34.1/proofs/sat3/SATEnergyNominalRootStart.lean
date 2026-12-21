@@ -1,5 +1,8 @@
-import SATEnergyNominalQueueStep
-import SATEnergyMacroRootQueue
+module
+
+public import SATEnergyNominalQueueStep
+public import SATEnergyMacroRootQueue
+@[expose] public section
 
 /-! For a fixed real root, the ideal initial queue uses only its macro word
 and local clause index. Physical slots are not redraws of the root. -/

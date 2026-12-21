@@ -1,5 +1,8 @@
-import TrueFourCycleNativeEffectiveSourceAssembly
-import TrueFourCycleNativeNeutralClosure
+module
+
+public import TrueFourCycleNativeEffectiveSourceAssembly
+public import TrueFourCycleNativeNeutralClosure
+@[expose] public section
 
 /-! Restore the actual connected three-root source from the two
 distinct-root half-braces. The second coefficient is the actual

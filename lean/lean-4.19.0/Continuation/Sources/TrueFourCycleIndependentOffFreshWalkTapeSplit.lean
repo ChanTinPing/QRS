@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshBinaryWalkCount
+module
+
+public import TrueFourCycleIndependentOffFreshBinaryWalkCount
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

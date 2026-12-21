@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowToll
+module
+
+public import SATEnergyFixedWindowToll
+@[expose] public section
 
 /-! A finite refinement of the incoming public edge, retaining the
 conjunctions on the root variable's other sockets. -/

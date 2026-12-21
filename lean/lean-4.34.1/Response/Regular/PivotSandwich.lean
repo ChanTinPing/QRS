@@ -1,4 +1,7 @@
-import Response.Regular.PivotGaussian
+module
+
+public import Response.Regular.PivotGaussian
+@[expose] public section
 
 open Real Finset Filter Topology
 noncomputable section

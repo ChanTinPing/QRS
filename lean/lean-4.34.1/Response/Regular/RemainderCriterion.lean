@@ -1,4 +1,7 @@
-import Response.Regular.UniformDerivative
+module
+
+public import Response.Regular.UniformDerivative
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

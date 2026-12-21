@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleKL
-import CriticalQueryPredictableHellinger
+module
+
+public import CriticalQueryFixedSampleKL
+public import CriticalQueryPredictableHellinger
+@[expose] public section
 
 /-!
 # Ordered true query bits are exactly a sequential finite Bernoulli kernel.

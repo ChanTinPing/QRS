@@ -1,5 +1,8 @@
-import SATEnergyCavityLift
-import SATEnergyCavityReduction
+module
+
+public import SATEnergyCavityLift
+public import SATEnergyCavityReduction
+@[expose] public section
 
 /-! Cavity calibration from the *same* version of the posterior that
 is used for evaluating the fee. -/

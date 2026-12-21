@@ -1,6 +1,9 @@
+module
+
 -- Source only. Exact degree census for the signed kernel and coarse raw→safe row loss.
-import TrueFourCycleAdjacentOpenLocalBoxCountsCore
-import TrueFourCycleAdjacentOpenActualPowerRates
+public import TrueFourCycleAdjacentOpenLocalBoxCountsCore
+public import TrueFourCycleAdjacentOpenActualPowerRates
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

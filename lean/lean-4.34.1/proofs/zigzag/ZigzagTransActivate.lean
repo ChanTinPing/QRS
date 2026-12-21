@@ -1,5 +1,8 @@
-import ZigzagTransCompare
-import ZigzagTransTilt
+module
+
+public import ZigzagTransCompare
+public import ZigzagTransTilt
+@[expose] public section
 
 /-! Activated labels are precisely those whose remaining edge set
 shrinks under the forcing. The generic sublist loses one pair, and

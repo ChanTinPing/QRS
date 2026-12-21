@@ -1,5 +1,8 @@
-import TrueFourCycleNativeFreshRowCalibration
-import TrueFourCycleNativeMeasuredOrderPayment
+module
+
+public import TrueFourCycleNativeFreshRowCalibration
+public import TrueFourCycleNativeMeasuredOrderPayment
+@[expose] public section
 
 /-! A row with at most K retained competitors removed still
 has mass at most a constant (depending only on K) times the

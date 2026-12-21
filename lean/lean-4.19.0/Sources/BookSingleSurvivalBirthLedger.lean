@@ -1,4 +1,7 @@
-import BookJointSurvivalGeometry
+module
+
+public import BookJointSurvivalGeometry
+@[expose] public section
 
 /-!
 # A clean chronological birth and its first extra-edge obstruction

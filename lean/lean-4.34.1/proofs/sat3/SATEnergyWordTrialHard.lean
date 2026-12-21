@@ -1,4 +1,7 @@
-import SATEnergyFormulaPhysicalPorts
+module
+
+public import SATEnergyFormulaPhysicalPorts
+@[expose] public section
 
 /-! The actual finite trial hard data is read from the literal macro word at
 each represented variable; unused population slots need no invented mark. -/

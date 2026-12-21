@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortActualReleaseHarmonic
-import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
+module
+
+public import TrueFourCycleIndependentOffShortActualReleaseHarmonic
+public import TrueFourCycleIndependentOffFreshDeepActualHostAllDials
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

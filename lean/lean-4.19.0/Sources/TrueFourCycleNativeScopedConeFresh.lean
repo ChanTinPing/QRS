@@ -1,5 +1,8 @@
-import TrueFourCycleNativeAncestorGateRead
-import TrueFourCycleNativeGeometryLateScopeKernel
+module
+
+public import TrueFourCycleNativeAncestorGateRead
+public import TrueFourCycleNativeGeometryLateScopeKernel
+@[expose] public section
 
 /-! Admission at a *deep* word cone within an attachment. An older
 stage may have explored other branches at the same attachment. It

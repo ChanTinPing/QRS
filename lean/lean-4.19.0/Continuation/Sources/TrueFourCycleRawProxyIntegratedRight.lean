@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: cumulative physical-time comparison without norm differentiability.
-import TrueFourCycleRawProxyVolterraFactor
+public import TrueFourCycleRawProxyVolterraFactor
+@[expose] public section
 
 /-! The norm of the difference has only a right derivative in general.
 We use the one-sided fencing lemma on [a,1] for each a>0, then close

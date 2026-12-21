@@ -1,4 +1,7 @@
-import Response.Zigzag.Occupancy
+module
+
+public import Response.Zigzag.Occupancy
+@[expose] public section
 
 /-! Actual row-column intersection witnesses under a uniform slot
 permutation. Two distinct active cells have disjoint vertex sets. -/

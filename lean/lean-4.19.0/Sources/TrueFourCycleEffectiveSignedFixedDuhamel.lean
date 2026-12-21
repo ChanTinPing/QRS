@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveDuhamelEntryChart
-import TrueFourCycleEffectiveDysonSolution
+module
+
+public import TrueFourCycleEffectiveDuhamelEntryChart
+public import TrueFourCycleEffectiveDysonSolution
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory NormedSpace intervalIntegral

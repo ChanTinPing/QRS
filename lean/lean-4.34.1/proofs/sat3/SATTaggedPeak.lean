@@ -1,5 +1,8 @@
-import SATTaggedReadouts
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import SATTaggedReadouts
+public import Mathlib.Algebra.Order.Ring.Pow
+@[expose] public section
 
 /-! Each higher intensity gets a tighter cap from its exact scalar
 maximum. Bernoulli's inequality avoids derivatives at the endpoints. -/

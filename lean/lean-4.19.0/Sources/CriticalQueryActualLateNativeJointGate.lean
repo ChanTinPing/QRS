@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeHostWindow
+module
+
+public import CriticalQueryActualLateNativeHostWindow
+@[expose] public section
 
 /-! All three actual host conditions hold on a common event in the
 literal original-rank law. Their failure is not charged once per query. -/

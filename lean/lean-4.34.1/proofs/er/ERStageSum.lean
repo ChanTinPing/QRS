@@ -1,4 +1,7 @@
-import ERStageStart
+module
+
+public import ERStageStart
+@[expose] public section
 
 /-! Initial sizes are bounded by the reserve and three extra macros.
 The boundary terms grow only logarithmically in the number of additions. -/

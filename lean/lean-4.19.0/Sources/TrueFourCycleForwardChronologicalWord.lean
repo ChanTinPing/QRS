@@ -1,4 +1,7 @@
-import TrueFourCycleForwardActualWord
+module
+
+public import TrueFourCycleForwardActualWord
+@[expose] public section
 
 /-! An actual two-arm fork can be encoded as one strictly chronological
 word. Chronology is preserved by the exact interleaving, not imposed

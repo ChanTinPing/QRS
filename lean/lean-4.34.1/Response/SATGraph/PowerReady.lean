@@ -1,4 +1,7 @@
-import Response.SATGraph.PowerRisk
+module
+
+public import Response.SATGraph.PowerRisk
+@[expose] public section
 
 /-! All assumptions of the entropy and marked comparisons hold on
 the same window. Each inequality uses the original integer sizes. -/

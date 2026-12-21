@@ -1,5 +1,8 @@
-import TrueFourCycleEffectivePathFactorConditional
-import TrueFourCycleEffectivePathFactorPrior
+module
+
+public import TrueFourCycleEffectivePathFactorConditional
+public import TrueFourCycleEffectivePathFactorPrior
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset

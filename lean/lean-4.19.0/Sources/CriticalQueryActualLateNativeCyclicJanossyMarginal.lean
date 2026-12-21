@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicTapePlacement
-import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
-import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
+module
+
+public import CriticalQueryActualLateNativeCyclicTapePlacement
+public import CriticalQueryTrueResidualForestNativeCoreJanossyCompare
+public import CriticalQueryTrueResidualForestNativeCorePlantedActualPacketLaw
+@[expose] public section
 
 /-! Transfer the physical Janossy lower likelihood directly to the
 labelled cyclic readout. The genuine true law is not charged a separate

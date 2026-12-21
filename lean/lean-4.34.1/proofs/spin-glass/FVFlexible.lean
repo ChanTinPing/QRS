@@ -1,5 +1,8 @@
-import FVFlexibleStep
-import FVRateLoss
+module
+
+public import FVFlexibleStep
+public import FVRateLoss
+@[expose] public section
 
 /-! # Arbitrary block lengths and the original power-law grid
 

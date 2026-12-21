@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveOccupiedChordPowerDecay
-import TrueFourCycleEffectiveMixedActualGuardLoss
+module
+
+public import TrueFourCycleEffectiveOccupiedChordPowerDecay
+public import TrueFourCycleEffectiveMixedActualGuardLoss
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter

@@ -1,5 +1,8 @@
-import SATEnergyFinitePathRead
-import SATEnergyActualMicrobatchMeasurable
+module
+
+public import SATEnergyFinitePathRead
+public import SATEnergyActualMicrobatchMeasurable
+@[expose] public section
 
 /-!
 # Replacing one exact round before a finite continuation

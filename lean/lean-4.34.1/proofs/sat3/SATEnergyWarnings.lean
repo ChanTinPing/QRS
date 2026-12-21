@@ -1,4 +1,7 @@
-import SATEnergyBridge
+module
+
+public import SATEnergyBridge
+@[expose] public section
 
 /-!
 # Deterministic hard-warning reduction for a finite formula

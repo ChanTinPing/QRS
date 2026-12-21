@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveMixedPositiveOccupiedDuplicate
+module
+
+public import TrueFourCycleEffectiveMixedPositiveOccupiedDuplicate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

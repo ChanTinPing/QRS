@@ -1,5 +1,8 @@
-import ERBandPrefix
-import Response.ERLower.SingleCertified
+module
+
+public import ERBandPrefix
+public import Response.ERLower.SingleCertified
+@[expose] public section
 
 /-! A buffered row built directly from the finite star experiment.
 The visible label is the sequence of degrees. -/

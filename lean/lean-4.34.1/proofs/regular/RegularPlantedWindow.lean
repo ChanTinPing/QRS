@@ -1,7 +1,10 @@
-import RegularPlantedLimit
-import RegularPairCoordinates
-import Response.Regular.PivotTypes
-import Response.Regular.MeshWindow
+module
+
+public import RegularPlantedLimit
+public import RegularPairCoordinates
+public import Response.Regular.PivotTypes
+public import Response.Regular.MeshWindow
+@[expose] public section
 
 /-! Central type weights live on all words, with zero weight on tapes
 using letters outside the feasible alphabet. -/

@@ -1,4 +1,7 @@
-import ZigzagRepairNextBoost
+module
+
+public import ZigzagRepairNextBoost
+@[expose] public section
 
 /-! Elementary-symmetric bounds in exponential form, with a marked
 set of vertices. -/

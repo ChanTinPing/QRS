@@ -1,4 +1,7 @@
-import Response.Cube.Factors
+module
+
+public import Response.Cube.Factors
+@[expose] public section
 
 open Finset
 namespace Response.Cube

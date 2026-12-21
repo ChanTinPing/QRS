@@ -1,4 +1,7 @@
-import Response.SATModel.Shifted
+module
+
+public import Response.SATModel.Shifted
+@[expose] public section
 
 /-! # Certified averaging with separate rational spacings -/
 

@@ -1,4 +1,7 @@
-import TerminalDegreeActualRouteCount
+module
+
+public import TerminalDegreeActualRouteCount
+@[expose] public section
 
 /-! Every retained **actual** suffix of a clean visited path has a
 small rooted chart with the true predecessor constraint and no repeated

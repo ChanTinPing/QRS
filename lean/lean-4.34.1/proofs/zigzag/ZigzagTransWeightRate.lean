@@ -1,4 +1,7 @@
-import ZigzagTransEnvelope
+module
+
+public import ZigzagTransEnvelope
+@[expose] public section
 
 /-! Uniform transition rates for all choices of the residue and
 profile on the same typical event. -/

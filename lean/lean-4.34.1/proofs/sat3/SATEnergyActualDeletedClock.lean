@@ -1,4 +1,7 @@
-import SATEnergyAppendedOpposite
+module
+
+public import SATEnergyAppendedOpposite
+@[expose] public section
 
 /-!
 # The actual deleted-occurrence soft clock does not adopt earlier

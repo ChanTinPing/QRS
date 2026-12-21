@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Anchor
+module
+
+public import Response.QRS.Gram.Anchor
+@[expose] public section
 
 /-!
 # Acting on the actual posteriors

@@ -1,4 +1,7 @@
-import BookJointSurvivalExtraStop
+module
+
+public import BookJointSurvivalExtraStop
+@[expose] public section
 
 /-! Collect the precise physical resources that have to be marked:
 ordinary contacts of exceptional faces and both resources of a birth

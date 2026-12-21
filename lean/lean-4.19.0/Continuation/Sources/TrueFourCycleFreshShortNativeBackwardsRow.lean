@@ -1,7 +1,10 @@
-import TrueFourCycleFreshShortBackwardMarkedSeries
-import TrueFourCycleIndependentOffSameCutStoppedGate
-import BookPrivateCavityPhysicalLinkDrift
-import TrueFourCycleIndependentOffFreshNativeTipCount
+module
+
+public import TrueFourCycleFreshShortBackwardMarkedSeries
+public import TrueFourCycleIndependentOffSameCutStoppedGate
+public import BookPrivateCavityPhysicalLinkDrift
+public import TrueFourCycleIndependentOffFreshNativeTipCount
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualNativeComponentScalars
-import CriticalQueryTrueResidualForestActualPerronComponents
+module
+
+public import CriticalQueryTrueResidualForestActualNativeComponentScalars
+public import CriticalQueryTrueResidualForestActualPerronComponents
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable
 open scoped Topology Classical

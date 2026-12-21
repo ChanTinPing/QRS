@@ -1,4 +1,7 @@
-import BookJointSurvivalWindowMass
+module
+
+public import BookJointSurvivalWindowMass
+@[expose] public section
 
 /-! Complete the deterministic relative product for the genuine decoded
 certificate. The only probability inputs here are local private single

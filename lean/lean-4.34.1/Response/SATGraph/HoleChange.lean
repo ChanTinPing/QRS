@@ -1,4 +1,7 @@
-import Response.SATGraph.Reinsert
+module
+
+public import Response.SATGraph.Reinsert
+@[expose] public section
 
 /-!
 # Stability of a physical vacancy sample

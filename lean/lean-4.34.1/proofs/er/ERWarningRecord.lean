@@ -1,4 +1,7 @@
-import ERWarningPort
+module
+
+public import ERWarningPort
+@[expose] public section
 
 /-! Mark each port by its two directed histories and letters. The
 first direction points outwards. Only the letters are sampled here. -/

@@ -1,5 +1,8 @@
-import Response.ER.Scalar
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Response.ER.Scalar
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+@[expose] public section
 
 /-! Exact entropy series including the hard endpoint: a fully
 revealed repeated colour has compatibility zero, not positive. -/

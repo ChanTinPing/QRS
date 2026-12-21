@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWPoissonCapTransfer
-import CriticalQueryActualLateNativeCyclicPGWCatalogProduction
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWPoissonCapTransfer
+public import CriticalQueryActualLateNativeCyclicPGWCatalogProduction
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

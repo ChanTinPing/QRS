@@ -1,6 +1,9 @@
-import Response.SAT.GTwoLists
-import Response.SAT.GDiscount
-import Response.SAT.GFlatCap
+module
+
+public import Response.SAT.GTwoLists
+public import Response.SAT.GDiscount
+public import Response.SAT.GFlatCap
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

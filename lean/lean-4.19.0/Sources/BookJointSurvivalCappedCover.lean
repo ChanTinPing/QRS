@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedCode
+module
+
+public import BookJointSurvivalCappedCode
+@[expose] public section
 
 /-! The first-extra crossing on an actual canonical book has a finite
 capped certificate with no untouched-root requirements. It matches the

@@ -1,5 +1,8 @@
-import CriticalQueryLiftedCountDisintegration
-import CriticalQueryOrderedChildRanks
+module
+
+public import CriticalQueryLiftedCountDisintegration
+public import CriticalQueryOrderedChildRanks
+@[expose] public section
 
 /-! A uniformly ordered fresh batch is explicitly sampled by painting
 one child at a time, without replacement. Its image is exactly the

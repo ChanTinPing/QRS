@@ -1,5 +1,8 @@
-import ERReverseChild
-import ERReverseIncidence
+module
+
+public import ERReverseChild
+public import ERReverseIncidence
+@[expose] public section
 
 /-! Move the continuation charge to the next depth. Taking the
 transpose of ordered pairs in each individual star is enough. -/

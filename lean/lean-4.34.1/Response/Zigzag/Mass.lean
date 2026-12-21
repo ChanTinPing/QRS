@@ -1,5 +1,8 @@
-import Response.Zigzag.Match
-import Response.Zigzag.Unit
+module
+
+public import Response.Zigzag.Match
+public import Response.Zigzag.Unit
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

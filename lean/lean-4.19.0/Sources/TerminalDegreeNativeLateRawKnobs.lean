@@ -1,4 +1,7 @@
-import TerminalDegreeNativeThirdJetAbsorption
+module
+
+public import TerminalDegreeNativeThirdJetAbsorption
+@[expose] public section
 
 /-! Common polynomial knobs for the late physical raw signed estimate.
 The three-way cap r is fixed before n tends to infinity. -/

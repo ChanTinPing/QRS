@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsTwoBoundary
-import CriticalQueryTrueResidualSimplePathsSynchronizedChart
+module
+
+public import CriticalQueryTrueResidualSimplePathsTwoBoundary
+public import CriticalQueryTrueResidualSimplePathsSynchronizedChart
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset Relation TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits SeedAndAncestors ScaffoldClosure PriorCompetition

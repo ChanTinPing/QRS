@@ -1,5 +1,8 @@
+module
 
-import BookSingleSurvivalCoupling
+
+public import BookSingleSurvivalCoupling
+@[expose] public section
 
 /-!
 # First-read comparison in the upper direction

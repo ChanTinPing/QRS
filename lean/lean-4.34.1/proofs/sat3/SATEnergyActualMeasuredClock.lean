@@ -1,4 +1,7 @@
-import SATEnergyActualSoftMass
+module
+
+public import SATEnergyActualSoftMass
+@[expose] public section
 
 /-!
 # Actual branch clock records satisfy the exact vacancy and tail assumptions

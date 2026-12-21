@@ -1,4 +1,7 @@
-import TrueFourCycleNonincidentLiteralBirth
+module
+
+public import TrueFourCycleNonincidentLiteralBirth
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

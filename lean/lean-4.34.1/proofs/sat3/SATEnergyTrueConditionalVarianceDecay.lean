@@ -1,5 +1,8 @@
-import SATEnergyFixedLeafMass
-import SATEnergyENNSquaredCertificate
+module
+
+public import SATEnergyFixedLeafMass
+public import SATEnergyENNSquaredCertificate
+@[expose] public section
 
 /-! The actual bare-shape conditional variance is paid by the squared
 physical path energy (whose expectation is exactly the Poisson

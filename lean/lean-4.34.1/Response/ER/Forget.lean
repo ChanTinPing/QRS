@@ -1,5 +1,8 @@
-import Response.ER.Samples
-import Response.ER.Shuffle
+module
+
+public import Response.ER.Samples
+public import Response.ER.Shuffle
+@[expose] public section
 open Finset Real Equiv Response.Regular
 noncomputable section
 namespace Response.ER.Profile

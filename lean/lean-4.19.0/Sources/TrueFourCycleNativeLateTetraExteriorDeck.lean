@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateTetraExteriorEventCover
+module
+
+public import TrueFourCycleNativeLateTetraExteriorEventCover
+@[expose] public section
 
 /-! The fixed dictionary key resolves to at most one physical
 pivot per decoded word. Invalid chart rows carry zero mass, and

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestRetainedCycleExact
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import CriticalQueryTrueResidualForestRetainedCycleExact
+public import Mathlib.Algebra.Order.Ring.Pow
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 noncomputable section

@@ -1,4 +1,7 @@
-import Response.Regular.FreeProduct
+module
+
+public import Response.Regular.FreeProduct
+@[expose] public section
 
 open Finset Real
 open scoped Classical

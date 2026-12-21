@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeReferenceCycleSurvivalNumeric
-import CriticalQueryReferenceVetoSparseNumeric
+module
+
+public import CriticalQueryActualLateNativeReferenceCycleSurvivalNumeric
+public import CriticalQueryReferenceVetoSparseNumeric
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable Poissonization Reference
 open scoped Classical

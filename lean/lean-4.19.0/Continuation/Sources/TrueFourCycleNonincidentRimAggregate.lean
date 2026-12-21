@@ -1,6 +1,9 @@
-import TrueFourCycleNonincidentRimScale
-import TrueFourCycleActualClipEnvelope
-import TrueFourCycleNonincidentSweepBudget
+module
+
+public import TrueFourCycleNonincidentRimScale
+public import TrueFourCycleActualClipEnvelope
+public import TrueFourCycleNonincidentSweepBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open scoped BigOperators

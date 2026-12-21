@@ -1,5 +1,8 @@
-import CriticalQueryTripleGeometricLedger
-import Mathlib.Data.Complex.Exponential
+module
+
+public import CriticalQueryTripleGeometricLedger
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 /-!
 # Bounded-depth domination also works on the slightly supercritical side

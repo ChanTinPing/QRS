@@ -1,5 +1,8 @@
-import CriticalQueryActualStencilLiftedScores
-import CriticalQueryIsolatedRoleTriple
+module
+
+public import CriticalQueryActualStencilLiftedScores
+public import CriticalQueryIsolatedRoleTriple
+@[expose] public section
 
 /-! Extend the payoff to independent walk replicas by setting it
 to zero on repeated labels. The actual distinct-label payoff is

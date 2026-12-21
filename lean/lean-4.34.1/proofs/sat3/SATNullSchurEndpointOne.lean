@@ -1,4 +1,7 @@
-import SATNullSchurCertificate
+module
+
+public import SATNullSchurCertificate
+@[expose] public section
 
 /-! The proper order-three node at full weight. -/
 

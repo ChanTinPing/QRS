@@ -1,4 +1,7 @@
-import SATEnergyRedrawWordUpdate
+module
+
+public import SATEnergyRedrawWordUpdate
+@[expose] public section
 
 /-! Conversion from the slate's socket index to a uniform marked port.
 The public variable type includes degree and the full sequence of signs. -/

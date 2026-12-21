@@ -1,4 +1,7 @@
-import TrueFourCycleSupportedPaidWordOverflow
+module
+
+public import TrueFourCycleSupportedPaidWordOverflow
+@[expose] public section
 
 /-! Deterministic dichotomy on the original raw clock pair:
 two separated final discrepancies either have one bounded paid word

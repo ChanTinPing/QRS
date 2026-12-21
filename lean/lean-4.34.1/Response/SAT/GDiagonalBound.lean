@@ -1,5 +1,8 @@
-import Response.SAT.GDiagonalAtom
-import Response.SAT.GMenu
+module
+
+public import Response.SAT.GDiagonalAtom
+public import Response.SAT.GMenu
+@[expose] public section
 
 noncomputable section
 namespace Response.SAT.Frame.Diag

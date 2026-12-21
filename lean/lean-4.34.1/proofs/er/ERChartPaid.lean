@@ -1,4 +1,7 @@
-import ERChartGrid
+module
+
+public import ERChartGrid
+@[expose] public section
 
 /-! The tilted read is continuous even at a zero-weight observation.
 The reciprocal prior is bounded geometrically in the number of inputs. -/

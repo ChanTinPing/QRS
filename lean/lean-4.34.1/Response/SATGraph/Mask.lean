@@ -1,5 +1,8 @@
-import Response.SATGraph.SocketCode
-import Response.SATGraph.Cloud
+module
+
+public import Response.SATGraph.SocketCode
+public import Response.SATGraph.Cloud
+@[expose] public section
 
 /-!
 # Pins on the full address space

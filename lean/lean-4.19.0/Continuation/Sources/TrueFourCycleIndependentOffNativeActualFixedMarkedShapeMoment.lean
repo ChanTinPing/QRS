@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeActualFixedMarkedShapeCount
-import TrueFourCycleIndependentOffFixedTotalClock
+module
+
+public import TrueFourCycleIndependentOffNativeActualFixedMarkedShapeCount
+public import TrueFourCycleIndependentOffFixedTotalClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Filter Finset Set JSP960.TrueFourCycle JSP960.TerminalDegreeAdaptive JSP960.BookPrivateCavity

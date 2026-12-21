@@ -1,4 +1,7 @@
-import Response.Regular.Projection
+module
+
+public import Response.Regular.Projection
+@[expose] public section
 
 open Filter Real
 noncomputable section

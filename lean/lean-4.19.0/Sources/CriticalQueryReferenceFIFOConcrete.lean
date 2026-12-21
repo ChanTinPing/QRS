@@ -1,5 +1,8 @@
-import CriticalQueryReferenceFirstHit
-import Mathlib.Data.Finset.Dedup
+module
+
+public import CriticalQueryReferenceFirstHit
+public import Mathlib.Data.Finset.Dedup
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

@@ -1,4 +1,7 @@
-import Response.Regular.SlotSign
+module
+
+public import Response.Regular.SlotSign
+@[expose] public section
 
 open Real Finset Matrix Response.Regular.Pivot Response.Regular.Mesh
 open scoped Matrix

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshSignedCutAssembly
-import TrueFourCycleIndependentOffFreshNativeSectorSignedSum
+module
+
+public import TrueFourCycleIndependentOffFreshSignedCutAssembly
+public import TrueFourCycleIndependentOffFreshNativeSectorSignedSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory

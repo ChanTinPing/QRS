@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestInducedDecoratedCount
-import CriticalQueryTrueResidualForestHostStationary
+module
+
+public import CriticalQueryTrueResidualForestInducedDecoratedCount
+public import CriticalQueryTrueResidualForestHostStationary
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

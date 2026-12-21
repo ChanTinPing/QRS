@@ -1,4 +1,7 @@
-import ZigzagRepairNextSlots
+module
+
+public import ZigzagRepairNextSlots
+@[expose] public section
 
 /-! Charge a cell against the number of row subsets and column slots.
 The bound depends only on the size of the residual set y. -/

@@ -1,6 +1,9 @@
-import Response.Regular.DotOutsidePrice
-import Response.ER.Schur
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.Regular.DotOutsidePrice
+public import Response.ER.Schur
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-! Select the reserve fraction and a dyadic fractional power in the right
 order. Only the signed occupancy rate is an input. -/

@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeTransport
-import TrueFourCycleOpenWedgeExcessNativeHost
+public import TrueFourCycleOpenWedgeTransport
+public import TrueFourCycleOpenWedgeExcessNativeHost
+@[expose] public section
 
 /-! The full offer-row cardinality, unlike a singleton survival
 upper bound, does transfer to the augmented host, since the new

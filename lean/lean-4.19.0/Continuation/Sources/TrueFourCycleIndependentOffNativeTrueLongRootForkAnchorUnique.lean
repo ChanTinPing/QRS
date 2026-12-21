@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkExactGraft
-import TrueFourCycleIndependentOffNativeTrueLongRootForkPhysicalTips
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkExactGraft
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkPhysicalTips
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

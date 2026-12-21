@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortNativeAttachedLabels
+module
+
+public import TrueFourCycleFreshShortNativeAttachedLabels
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalDegreeAdaptive

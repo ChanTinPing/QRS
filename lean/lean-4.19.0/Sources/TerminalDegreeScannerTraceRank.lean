@@ -1,5 +1,8 @@
-import BookSingleSurvivalVisits
-import TerminalDegreeGridEventTransfer
+module
+
+public import BookSingleSurvivalVisits
+public import TerminalDegreeGridEventTransfer
+@[expose] public section
 
 /-!
 # Complete eager visit and read tapes depend only on the clock order

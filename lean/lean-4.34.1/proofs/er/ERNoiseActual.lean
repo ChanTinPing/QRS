@@ -1,7 +1,10 @@
-import ERNoiseGuard
-import ERNoiseWalk
-import Response.SATGraph.Bulk
-import Response.SATGraph.CrossEntropy
+module
+
+public import ERNoiseGuard
+public import ERNoiseWalk
+public import Response.SATGraph.Bulk
+public import Response.SATGraph.CrossEntropy
+@[expose] public section
 
 /-! The deck comparison on the original experiment. A failed
 stock test is charged even if the request prefix happens to fit. -/

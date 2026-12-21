@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshDeepStripePointwise
+module
+
+public import TrueFourCycleIndependentOffFreshDeepStripePointwise
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalDegreeAdaptive

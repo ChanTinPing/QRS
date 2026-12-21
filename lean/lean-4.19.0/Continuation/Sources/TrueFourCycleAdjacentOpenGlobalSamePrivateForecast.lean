@@ -1,7 +1,10 @@
+module
+
 -- Source only. The live-faces proxy and sorted suffix literally share private survival.
-import TrueFourCycleRawProxyNativeReferenceRows
-import TrueFourCycleAdjacentOpenLocalBoxSupport
-import TrueFourCycleAdjacentNativeGramFromField
+public import TrueFourCycleRawProxyNativeReferenceRows
+public import TrueFourCycleAdjacentOpenLocalBoxSupport
+public import TrueFourCycleAdjacentNativeGramFromField
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

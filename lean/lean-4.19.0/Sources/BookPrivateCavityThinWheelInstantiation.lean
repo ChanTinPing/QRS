@@ -1,6 +1,9 @@
-import BookPrivateCavityGuardedWheelPrefix
-import BookPrivateCavityWheelAsymptotic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import BookPrivateCavityGuardedWheelPrefix
+public import BookPrivateCavityWheelAsymptotic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Asymptotics

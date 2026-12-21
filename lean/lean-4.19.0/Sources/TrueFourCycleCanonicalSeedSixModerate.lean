@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSeedSixHost
+module
+
+public import TrueFourCycleNativeSeedSixHost
+@[expose] public section
 
 /-! Observable moderate six-query diagnostics under the complete initial
 graph. The target pivot is an original labelled triangle, with zero

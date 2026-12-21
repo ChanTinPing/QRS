@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalWarningEdge
+module
+
+public import CriticalQuerySupercriticalWarningEdge
+@[expose] public section
 
 /-! Prefix-locality of the finite warning queries: unread rows outside
 the relevant radius cannot change either the vertex or the planted-edge

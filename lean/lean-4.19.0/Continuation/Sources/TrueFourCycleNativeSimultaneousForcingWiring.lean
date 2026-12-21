@@ -1,5 +1,8 @@
-import TrueFourCycleNativeConnectedSourceAssembly
-import TrueFourCycleTripleTelescope
+module
+
+public import TrueFourCycleNativeConnectedSourceAssembly
+public import TrueFourCycleTripleTelescope
+@[expose] public section
 
 /-! Identify the equal-time actual source with the physical gate
 eligibility from the real marginal evolution. The catalogue is the

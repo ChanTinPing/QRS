@@ -1,4 +1,7 @@
-import SATReverseActualSiblingDisclosure
+module
+
+public import SATReverseActualSiblingDisclosure
+@[expose] public section
 
 /-! Read any fixed unchanged sibling next to a variable half;
 both single and double physical updates now act inside a product

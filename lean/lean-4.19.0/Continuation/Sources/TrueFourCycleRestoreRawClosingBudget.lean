@@ -1,6 +1,9 @@
-import TrueFourCycleRestoreRawEndpoint
-import TrueFourCycleRestoreDiamondWhp
-import TrueFourCycleRestoreChordScalar
+module
+
+public import TrueFourCycleRestoreRawEndpoint
+public import TrueFourCycleRestoreDiamondWhp
+public import TrueFourCycleRestoreChordScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

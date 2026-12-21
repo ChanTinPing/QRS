@@ -1,4 +1,7 @@
-import ERReverseCavity
+module
+
+public import ERReverseCavity
+@[expose] public section
 
 /-! Exact conditional tests on the finite history sampler. The original
 ordered positions are retained throughout a change of the parent. -/

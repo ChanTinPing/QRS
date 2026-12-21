@@ -1,5 +1,8 @@
-import ERMixLowExp
-import ERMixLowSquare
+module
+
+public import ERMixLowExp
+public import ERMixLowSquare
+@[expose] public section
 
 /-! Only two colours at a time are needed. In the complement each
 row has one diagonal entry, and all remaining overlaps are at most

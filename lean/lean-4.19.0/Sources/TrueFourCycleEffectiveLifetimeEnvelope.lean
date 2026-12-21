@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveHeterogeneousSchur
-import TrueFourCycleEffectiveCoreIntegrals
+module
+
+public import TrueFourCycleEffectiveHeterogeneousSchur
+public import TrueFourCycleEffectiveCoreIntegrals
+@[expose] public section
 
 /-! Exact rectangular mass of separated off-core lifetime obligations,
 conditional only on the finitely many core marks. A physical lifetime

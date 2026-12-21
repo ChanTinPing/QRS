@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateDirectIndex
-import BookPrivateCavitySameMStaticTrueDegreeGateTapeFlatten
-import BookPrivateCavityHost
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateDirectIndex
+public import BookPrivateCavitySameMStaticTrueDegreeGateTapeFlatten
+public import BookPrivateCavityHost
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

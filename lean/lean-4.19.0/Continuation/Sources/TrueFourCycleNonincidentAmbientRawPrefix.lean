@@ -1,7 +1,10 @@
-import TrueFourCycleNonincidentNativeRawTail
-import TrueFourCycleNonincidentNativeLocalPay
-import TrueFourCycleNonincidentActualCarrier
-import BookJointSurvivalMixedAnneal
+module
+
+public import TrueFourCycleNonincidentNativeRawTail
+public import TrueFourCycleNonincidentNativeLocalPay
+public import TrueFourCycleNonincidentActualCarrier
+public import BookJointSurvivalMixedAnneal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

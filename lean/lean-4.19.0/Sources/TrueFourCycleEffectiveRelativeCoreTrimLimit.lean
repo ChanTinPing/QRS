@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreTrimChart
-import TrueFourCycleEffectiveRelativeCoreReindex
+module
+
+public import TrueFourCycleEffectiveRelativeCoreTrimChart
+public import TrueFourCycleEffectiveRelativeCoreReindex
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Finset JSP960.BookPrivateCavity

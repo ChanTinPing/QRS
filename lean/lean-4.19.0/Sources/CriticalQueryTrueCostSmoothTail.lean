@@ -1,6 +1,9 @@
-import CriticalQueryVisibleActualMeanSplit
-import CriticalQueryActualProcessedColumn
-import CriticalQueryActualShallowCohorts
+module
+
+public import CriticalQueryVisibleActualMeanSplit
+public import CriticalQueryActualProcessedColumn
+public import CriticalQueryActualShallowCohorts
+@[expose] public section
 
 /-! Explicit reduction of the true trace TV cost tail to smooth inputs.
 The probability price of two genuine multiple-hit terms is already

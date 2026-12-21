@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreJanossyLaw
+@[expose] public section
 
 /-! A finite strict comparison of the physical cyclic-census/tape law
 to independently sampled cores and the same seeded tape. Its error

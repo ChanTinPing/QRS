@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowStarVarRows
+module
+
+public import SATEnergyFixedWindowStarVarRows
+@[expose] public section
 
 /-! Sum over the actual pair of Poisson arm counts, without an
 integrability assumption on a supremum over all stars. -/

@@ -1,4 +1,7 @@
-import Response.ER.Atomic
+module
+
+public import Response.ER.Atomic
+@[expose] public section
 open MeasureTheory Real Finset Filter
 noncomputable section
 namespace Response.ER

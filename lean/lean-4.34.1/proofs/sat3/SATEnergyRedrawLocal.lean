@@ -1,5 +1,8 @@
-import SATReverseOwnerCost
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SATReverseOwnerCost
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! Block density and normalization. This is the reference input space;
 single-site report densities are linear, so no pointwise control near the

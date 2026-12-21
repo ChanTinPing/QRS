@@ -1,5 +1,8 @@
-import Response.SAT.Cohere
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import Response.SAT.Cohere
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

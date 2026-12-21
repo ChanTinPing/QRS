@@ -1,5 +1,8 @@
-import CriticalQueryVisibleBillCoefficients
-import CriticalQueryTrueGuardedOracleTV
+module
+
+public import CriticalQueryVisibleBillCoefficients
+public import CriticalQueryTrueGuardedOracleTV
+@[expose] public section
 
 /-! Sum the concrete true visible cost along the actual canonical
 path. This exposes exactly three remaining random totals: squared

@@ -1,5 +1,8 @@
-import SATEnergyReportSensitivity
-import SATReverseTensorTV
+module
+
+public import SATEnergyReportSensitivity
+public import SATReverseTensorTV
+@[expose] public section
 
 /-! Relative entropy with a finite hidden alphabet. Domination is a
 calculation device only. In particular zero-mass types are allowed. -/

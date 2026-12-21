@@ -1,6 +1,9 @@
-import SATReverseGenuineTravel
-import SATEnergyAppendedReportSplit
-import SATEnergyTrueMarkedInputProduct
+module
+
+public import SATReverseGenuineTravel
+public import SATEnergyAppendedReportSplit
+public import SATEnergyTrueMarkedInputProduct
+@[expose] public section
 
 /-! The unnormalized successful mark splits into the genuine unchanged
 star and the two genuine clause endpoints.  This uses no independence

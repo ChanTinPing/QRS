@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathZeroFieldShift
-import TrueFourCycleEffectiveCavityPhaseUnique
-import TrueFourCycleEffectiveLinkTimeRecovered
-import TrueFourCycleEffectiveSignedPrefixNativeLife
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathZeroFieldShift
+public import TrueFourCycleEffectiveCavityPhaseUnique
+public import TrueFourCycleEffectiveLinkTimeRecovered
+public import TrueFourCycleEffectiveSignedPrefixNativeLife
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set MeasureTheory JSP960.BookPrivateCavity

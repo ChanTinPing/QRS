@@ -1,5 +1,8 @@
-import TrueFourCycleNativeReservedNamedScope
-import TrueFourCycleNativeActualPinCoupling
+module
+
+public import TrueFourCycleNativeReservedNamedScope
+public import TrueFourCycleNativeActualPinCoupling
+@[expose] public section
 
 /-! The genuine geometry stop has measurable output fibers and
 retains exactly one logical owner of every real clock read so far.

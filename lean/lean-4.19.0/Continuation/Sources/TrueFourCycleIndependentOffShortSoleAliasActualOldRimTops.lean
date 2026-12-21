@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldFormalRimPack
-import TrueFourCycleIndependentOffShortSoleAliasPostTopDisjoint
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldFormalRimPack
+public import TrueFourCycleIndependentOffShortSoleAliasPostTopDisjoint
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

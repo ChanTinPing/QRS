@@ -1,5 +1,8 @@
-import CriticalQuerySignedBatchMGF
-import CriticalQueryActualRates
+module
+
+public import CriticalQuerySignedBatchMGF
+public import CriticalQueryActualRates
+@[expose] public section
 
 /-!
 # Drift of signed child scores on the actual fixed-size host

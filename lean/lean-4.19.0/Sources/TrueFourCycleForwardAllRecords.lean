@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNativeRoot
-import TrueFourCycleForwardOutsideContext
+module
+
+public import TrueFourCycleForwardNativeRoot
+public import TrueFourCycleForwardOutsideContext
+@[expose] public section
 
 /-! Each paid forward job of a zero-extra completed history has its
 actual physical birth and its paired native caller. The birth ordinal

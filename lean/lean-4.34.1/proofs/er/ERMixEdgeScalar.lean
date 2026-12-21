@@ -1,4 +1,7 @@
-import ERMixedPhi
+module
+
+public import ERMixedPhi
+@[expose] public section
 
 /-! Two affine lower bounds on the entropy cost of an edge.
 The linear corrections integrate to zero at fixed bare priors. -/

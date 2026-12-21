@@ -1,5 +1,8 @@
-import ZigzagTransPayCells
-import ZigzagPosMomRow
+module
+
+public import ZigzagTransPayCells
+public import ZigzagPosMomRow
+@[expose] public section
 
 /-! The common free edge count is covered by the corresponding
 cell charges, with the withheld edges removed individually. -/

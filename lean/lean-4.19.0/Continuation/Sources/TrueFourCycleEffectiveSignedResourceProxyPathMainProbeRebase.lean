@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSpokeIntegralRebase
-import TrueFourCycleEffectiveSignedResourceProxyPathMarkIntegralRebase
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSpokeIntegralRebase
+public import TrueFourCycleEffectiveSignedResourceProxyPathMarkIntegralRebase
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

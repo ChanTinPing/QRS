@@ -1,4 +1,7 @@
-import Response.Regular.WeightedAvoid
+module
+
+public import Response.Regular.WeightedAvoid
+@[expose] public section
 
 open Real
 noncomputable section

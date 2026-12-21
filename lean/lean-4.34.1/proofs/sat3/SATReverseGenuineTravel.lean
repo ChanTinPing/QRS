@@ -1,5 +1,8 @@
-import SATReverseTruePoissonStep
-import SATEnergyActualEndpointCavity
+module
+
+public import SATReverseTruePoissonStep
+public import SATEnergyActualEndpointCavity
+@[expose] public section
 
 /-! A label-free travel test on the actual finite warning windows. Index
 zero asks only for a soft root; one step adds an opposite-slot mark and

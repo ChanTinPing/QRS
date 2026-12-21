@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathWeightedArmTime
-import TrueFourCycleEffectiveSharedSpokeOrdinaryArms
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathWeightedArmTime
+public import TrueFourCycleEffectiveSharedSpokeOrdinaryArms
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set MeasureTheory Finset intervalIntegral JSP960.BookPrivateCavity

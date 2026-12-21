@@ -1,5 +1,8 @@
-import CriticalQueryVisibleCommonOracle
-import CriticalQueryPhysicalCursorDrive
+module
+
+public import CriticalQueryVisibleCommonOracle
+public import CriticalQueryPhysicalCursorDrive
+@[expose] public section
 
 /-! Exact state decoding on genuine clipped predecessor histories:
 on the true side a successful count report agrees with both the labelled

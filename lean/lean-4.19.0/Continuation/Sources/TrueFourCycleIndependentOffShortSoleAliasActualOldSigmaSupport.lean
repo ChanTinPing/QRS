@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffShortSoleAliasActualOldTopSupport
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldTopSupport
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival

@@ -1,5 +1,8 @@
-import ERReportBufferSplice
-import ERReportStageVisible
+module
+
+public import ERReportBufferSplice
+public import ERReportStageVisible
+@[expose] public section
 
 /-! Actual D2 after fixing the public nominated macro type. Only the
 unconditional good-band failure pays the fixed type rate. The much

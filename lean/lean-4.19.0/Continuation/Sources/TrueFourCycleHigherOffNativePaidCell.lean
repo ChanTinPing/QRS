@@ -1,6 +1,9 @@
-import TrueFourCycleHigherOffActualMaskedClockTail
-import TrueFourCycleHigherOffActualCellAnnealed
-import TrueFourCycleSharedPaddedCorridor
+module
+
+public import TrueFourCycleHigherOffActualMaskedClockTail
+public import TrueFourCycleHigherOffActualCellAnnealed
+public import TrueFourCycleSharedPaddedCorridor
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

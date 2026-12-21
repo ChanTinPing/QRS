@@ -1,5 +1,8 @@
-import Response.Zigzag.Model
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Response.Zigzag.Model
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 open Finset
 open scoped Classical

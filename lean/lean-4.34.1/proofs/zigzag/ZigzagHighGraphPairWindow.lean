@@ -1,5 +1,8 @@
-import ZigzagHighEdgeRemainder
-import ZigzagHighSparsePlacementWindow
+module
+
+public import ZigzagHighEdgeRemainder
+public import ZigzagHighSparsePlacementWindow
+@[expose] public section
 
 /-! The actual two-mark graph moment is at most the local mark
 envelope, with uniform asymptotic error. -/

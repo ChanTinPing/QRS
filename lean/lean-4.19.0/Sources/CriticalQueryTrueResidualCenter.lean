@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualGram
-import CriticalQueryCodegreeCentering
+module
+
+public import CriticalQueryTrueResidualGram
+public import CriticalQueryCodegreeCentering
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalOrderedDraw
+module
+
+public import CriticalQueryPhysicalOrderedDraw
+@[expose] public section
 
 /-! A canonical FIFO cursor with independently ordered actual
 children. The unseen pool, parent labels, retained quota, and

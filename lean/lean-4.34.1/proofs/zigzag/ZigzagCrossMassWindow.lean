@@ -1,4 +1,7 @@
-import ZigzagDoubleMass
+module
+
+public import ZigzagDoubleMass
+@[expose] public section
 
 /-! VII (3) for the product graph. Uniform over two placements in
 distinct residues of a common size, with the shared top classes retained. -/

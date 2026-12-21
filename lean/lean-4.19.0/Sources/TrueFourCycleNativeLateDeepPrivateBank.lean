@@ -1,7 +1,10 @@
-import TrueFourCycleNativeLateActualSixArm
-import TrueFourCycleNativeOwnPivotRowInvariant
-import TrueFourCycleNativeInitialUniqueDecodedPivot
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import TrueFourCycleNativeLateActualSixArm
+public import TrueFourCycleNativeOwnPivotRowInvariant
+public import TrueFourCycleNativeInitialUniqueDecodedPivot
+public import Mathlib.Order.Interval.Finset.Nat
+@[expose] public section
 
 /-! A deep exterior suffix has one deterministic bank of
 paid ordinary indices, excluding only the stop seam and its

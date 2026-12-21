@@ -1,5 +1,8 @@
-import TrueFourCycleNativeVariableOldCalls
-import TrueFourCycleNativeOldResetCalibration
+module
+
+public import TrueFourCycleNativeVariableOldCalls
+public import TrueFourCycleNativeOldResetCalibration
+@[expose] public section
 
 /-! The real old catalogue may have disabled physical factors
 from the beginning (the planted T, or the rim control types).

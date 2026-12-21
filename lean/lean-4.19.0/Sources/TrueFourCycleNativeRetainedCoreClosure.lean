@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInducedRetainedCore
-import BookJointSurvivalPaidCount
+module
+
+public import TrueFourCycleNativeInducedRetainedCore
+public import BookJointSurvivalPaidCount
+@[expose] public section
 
 /-! The canonical retained ancestry supplies the required geometric
 closure for induced preplanting. This is not an assumption about

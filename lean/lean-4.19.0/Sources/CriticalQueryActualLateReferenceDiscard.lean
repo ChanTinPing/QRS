@@ -1,5 +1,8 @@
-import CriticalQueryActualLateDiscardProbability
-import CriticalQueryActualLateReferenceMarkTapeTV
+module
+
+public import CriticalQueryActualLateDiscardProbability
+public import CriticalQueryActualLateReferenceMarkTapeTV
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

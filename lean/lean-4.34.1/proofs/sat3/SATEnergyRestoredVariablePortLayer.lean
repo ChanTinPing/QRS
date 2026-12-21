@@ -1,7 +1,10 @@
-import SATEnergyWholeEdgeLastWord
-import SATEnergyJointPhysicalHistoryReindex
-import SATEnergyOrderedNamedCampbell
-import SATEnergyActualPositiveWordPalm
+module
+
+public import SATEnergyWholeEdgeLastWord
+public import SATEnergyJointPhysicalHistoryReindex
+public import SATEnergyOrderedNamedCampbell
+public import SATEnergyActualPositiveWordPalm
+@[expose] public section
 
 /-! At a fixed original positive arm layer, the forward word from a
 selected complete edge is exactly the physical root word with the parent

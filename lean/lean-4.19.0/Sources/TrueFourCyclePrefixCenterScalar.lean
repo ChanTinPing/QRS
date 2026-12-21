@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientNative
+module
+
+public import TrueFourCyclePrefixSignedGradientNative
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter JSP960.BookPrivateCavity.SameM.DegreeEnergy

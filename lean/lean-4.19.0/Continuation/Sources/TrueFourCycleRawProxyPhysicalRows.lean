@@ -1,7 +1,10 @@
+module
+
 -- Unverified source: actual physical catalog row, with each role used once.
-import TrueFourCycleRawProxySignedRows
-import TrueFourCycleRawProxyAcceptanceBudget
-import TrueFourCycleNativeOrderedEqualGate
+public import TrueFourCycleRawProxySignedRows
+public import TrueFourCycleRawProxyAcceptanceBudget
+public import TrueFourCycleNativeOrderedEqualGate
+@[expose] public section
 
 /-! The raw pool is the finite set of *eligible* triangles at the
 accepted prefix. The three finite positions enumerate its actual

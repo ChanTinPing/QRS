@@ -1,5 +1,8 @@
-import Response.QRS.Foundation
-import Response.SAT.Node
+module
+
+public import Response.QRS.Foundation
+public import Response.SAT.Node
+@[expose] public section
 
 /-!
 # The original signed SAT site as a Query–Response System

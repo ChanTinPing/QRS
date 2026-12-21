@@ -1,5 +1,8 @@
-import FVTerminalScalar
-import Mathlib.Basic.Real.Sign
+module
+
+public import FVTerminalScalar
+public import Mathlib.Basic.Real.Sign
+@[expose] public section
 
 /-! # Covariance for the centered distributional rank
 

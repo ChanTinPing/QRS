@@ -1,4 +1,7 @@
-import ERWarningTilt
+module
+
+public import ERWarningTilt
+@[expose] public section
 
 /-! The selected incoming parent is independent of every child
 price. Its complete factor is its single-sided blank mass. -/

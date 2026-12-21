@@ -1,4 +1,7 @@
-import SATReverseHellingerPath
+module
+
+public import SATReverseHellingerPath
+@[expose] public section
 
 /-! Exchange the angular integral with any genuine path counting
 measure. The actual Poisson path law supplies the integrated charge;

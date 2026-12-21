@@ -1,6 +1,9 @@
-import ERScalarFees
-import ERScalarSlot
-import ERScalarSocket
+module
+
+public import ERScalarFees
+public import ERScalarSlot
+public import ERScalarSocket
+@[expose] public section
 
 /-! Price identities relative to the two independent input
 experiments. Both use exactly the same slot cost. -/

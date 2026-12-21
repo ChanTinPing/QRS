@@ -1,5 +1,8 @@
-import DotRegularLocator
-import DotRegularHighExterior
+module
+
+public import DotRegularLocator
+public import DotRegularHighExterior
+@[expose] public section
 
 /-! Once the real model descent is available, the positive outer region
 needs only the nearest two degrees below the locator. No contiguity

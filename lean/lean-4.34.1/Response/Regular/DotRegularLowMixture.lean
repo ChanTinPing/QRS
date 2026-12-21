@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowDensity
-import Response.Regular.DotRegularLowJoin
+module
+
+public import Response.Regular.DotRegularLowDensity
+public import Response.Regular.DotRegularLowJoin
+@[expose] public section
 
 noncomputable section
 open Finset Equiv

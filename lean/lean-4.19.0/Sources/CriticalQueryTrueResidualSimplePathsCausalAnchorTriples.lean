@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualSimplePathsOneAnchorPath
-import TerminalDegreeCausalTriples
-import TerminalDegreeActualForkTriples
+module
+
+public import CriticalQueryTrueResidualSimplePathsOneAnchorPath
+public import TerminalDegreeCausalTriples
+public import TerminalDegreeActualForkTriples
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookSingleSurvival Catalog Visits SeedAndAncestors ScaffoldClosure PriorCompetition

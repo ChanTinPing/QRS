@@ -1,6 +1,9 @@
-import RegularPlantedWindow
-import RegularActualPort
-import RegularSpectrum
+module
+
+public import RegularPlantedWindow
+public import RegularActualPort
+public import RegularSpectrum
+@[expose] public section
 
 open Finset Filter Real Response.ER.Profile
 open scoped Classical Topology

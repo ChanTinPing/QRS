@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestChordLeadingPhysical
+module
+
+public import CriticalQueryTrueResidualForestChordLeadingPhysical
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

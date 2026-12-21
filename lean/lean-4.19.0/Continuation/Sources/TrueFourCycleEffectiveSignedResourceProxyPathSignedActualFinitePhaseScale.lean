@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualFinitePhase
-import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualFinitePhase
+public import TrueFourCycleEffectiveSignedResourceProxyPathPolylogScale
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter

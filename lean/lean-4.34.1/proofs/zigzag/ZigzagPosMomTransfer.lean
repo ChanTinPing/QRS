@@ -1,4 +1,7 @@
-import ZigzagPosMomPlain
+module
+
+public import ZigzagPosMomPlain
+@[expose] public section
 
 /-! A finite test transfer on a common event. The statistic need
 not be normalized to mean one and no anti-concentration estimate

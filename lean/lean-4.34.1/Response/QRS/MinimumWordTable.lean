@@ -1,4 +1,7 @@
-import Response.QRS.FourCornersRetract
+module
+
+public import Response.QRS.FourCornersRetract
+@[expose] public section
 
 /-!
 # Why restricting actual gates to a minimum word image gives two kinds of tables

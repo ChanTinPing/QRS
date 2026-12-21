@@ -1,7 +1,10 @@
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+@[expose] public section
 
 noncomputable section
 open Finset Filter

@@ -1,5 +1,8 @@
-import TrueFourCycleDecodedCappedMixedSeries
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import TrueFourCycleDecodedCappedMixedSeries
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! Capped mixed high-excess survival is averaged against the same
 true accepted prefix used by the complete marked packets. -/

@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOPhysicalRow
+module
+
+public import CriticalQueryReferenceFIFOPhysicalRow
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideEnsemble
-import Response.Regular.DotOutsideRotation
+module
+
+public import Response.Regular.DotOutsideEnsemble
+public import Response.Regular.DotOutsideRotation
+@[expose] public section
 
 /-! Finite killed regular query schedules on an explicit physical socket
 permutation. All graph-model limits are downstream. -/

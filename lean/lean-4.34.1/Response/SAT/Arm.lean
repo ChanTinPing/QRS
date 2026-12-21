@@ -1,5 +1,8 @@
-import Response.ER.Mean
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Response.ER.Mean
+public import Mathlib.MeasureTheory.Integral.Prod
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.SAT

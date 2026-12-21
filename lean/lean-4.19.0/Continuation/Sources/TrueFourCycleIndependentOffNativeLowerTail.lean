@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeJoin
+module
+
+public import TrueFourCycleIndependentOffNativeJoin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

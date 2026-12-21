@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateDecodedOldCaller
-import TrueFourCycleNativeLateOldRosterClockOrder
+module
+
+public import TrueFourCycleNativeLateDecodedOldCaller
+public import TrueFourCycleNativeLateOldRosterClockOrder
+@[expose] public section
 
 /-! For a paying old ordinary row, both its incoming priority type
 and its original parent are part of the same decoded preplant.

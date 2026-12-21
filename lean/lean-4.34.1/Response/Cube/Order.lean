@@ -1,5 +1,8 @@
-import Response.Cube.Bernoulli
-import Response.Cube.Trials
+module
+
+public import Response.Cube.Bernoulli
+public import Response.Cube.Trials
+@[expose] public section
 
 noncomputable section
 open Finset

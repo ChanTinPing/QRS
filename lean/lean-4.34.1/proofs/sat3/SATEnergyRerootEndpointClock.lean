@@ -1,4 +1,7 @@
-import SATEnergyRerootClockHistory
+module
+
+public import SATEnergyRerootClockHistory
+@[expose] public section
 
 /-!
 # Exact endpoint cavity after stripping its tested parent incidence

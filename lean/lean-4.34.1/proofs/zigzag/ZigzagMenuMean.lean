@@ -1,6 +1,9 @@
-import ZigzagMenuLong
-import ZigzagPlacementForcedGraph
-import Response.Zigzag.Discrepancy
+module
+
+public import ZigzagMenuLong
+public import ZigzagPlacementForcedGraph
+public import Response.Zigzag.Discrepancy
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

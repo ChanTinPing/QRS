@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveNonautonomousDyson
+module
+
+public import TrueFourCycleEffectiveNonautonomousDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 

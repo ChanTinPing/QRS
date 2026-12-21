@@ -1,5 +1,8 @@
-import BookJointSurvivalSharedCutEndpoint
-import RemovalTerminalLawEarlyTrackingInducedHorizon
+module
+
+public import BookJointSurvivalSharedCutEndpoint
+public import RemovalTerminalLawEarlyTrackingInducedHorizon
+@[expose] public section
 
 /-! Transfer a stopped bad-state bound to the very same accepted trace
 used in the original-rank estimate. No conditioning on reaching the cut

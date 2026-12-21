@@ -1,4 +1,7 @@
-import TrueFourCycleNativeTaggedOverlapCode
+module
+
+public import TrueFourCycleNativeTaggedOverlapCode
+@[expose] public section
 
 /-! In a genuine effective call, an ordinary private word and its
 attachment determine the exact caller, including both physical spokes

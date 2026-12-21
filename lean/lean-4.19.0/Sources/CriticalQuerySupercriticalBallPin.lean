@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalFixedDepthBallMass
-import CriticalQuerySeededReferencePins
+module
+
+public import CriticalQuerySupercriticalFixedDepthBallMass
+public import CriticalQuerySeededReferencePins
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical

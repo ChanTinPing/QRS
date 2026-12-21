@@ -1,5 +1,8 @@
-import CriticalQueryActualLateUniformMarkerBudget
-import CriticalQueryActualLateMaskMixture
+module
+
+public import CriticalQueryActualLateUniformMarkerBudget
+public import CriticalQueryActualLateMaskMixture
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

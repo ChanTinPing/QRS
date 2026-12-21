@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticPositiveT4Moment
+
+public import BookPrivateCavitySameMStaticPositiveT4Moment
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {U V : Type*} [Fintype U] [Fintype V] [DecidableEq V]

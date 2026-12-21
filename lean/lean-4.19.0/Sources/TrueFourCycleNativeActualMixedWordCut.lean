@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateRowsFixedCell
-import TrueFourCycleNativePrivateInvokedPrefixes
+module
+
+public import TrueFourCycleNativeLateRowsFixedCell
+public import TrueFourCycleNativePrivateInvokedPrefixes
+@[expose] public section
 
 /-! The physical/effective transition costs at most two neighboring
 caller depths per marked terminal word. The old section is genuinely

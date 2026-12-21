@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCriticalRawRosterSigned
-import CriticalQueryActualLateNativeGrowingOffsetCorridor
+module
+
+public import CriticalQueryActualLateNativeCriticalRawRosterSigned
+public import CriticalQueryActualLateNativeGrowingOffsetCorridor
+@[expose] public section
 
 /-! Explicit host-density-calibrated offset window. The raw detuning bound is
 checked for all offsets on the same host; no fixed-t diagonalization is used. -/

@@ -1,4 +1,7 @@
-import Response.SATGraph.Snapshot
+module
+
+public import Response.SATGraph.Snapshot
+@[expose] public section
 
 /-!
 # One offer, two consistent posterior projections

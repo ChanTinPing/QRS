@@ -1,5 +1,8 @@
-import ERReportPaidPair
-import Response.ERLower.OfferCap
+module
+
+public import ERReportPaidPair
+public import Response.ERLower.OfferCap
+@[expose] public section
 
 /-! The paid-report drift does not need a real even repair block.
 The window package can use the empty block to carry the old physical

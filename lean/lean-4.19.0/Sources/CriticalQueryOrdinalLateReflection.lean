@@ -1,4 +1,7 @@
-import CriticalQueryActualOrdinalScriptCap
+module
+
+public import CriticalQueryActualOrdinalScriptCap
+@[expose] public section
 
 /-! Good count scripts have a sharper width bound than their absolute
 regulator. Only positive interval increments affect width; the root

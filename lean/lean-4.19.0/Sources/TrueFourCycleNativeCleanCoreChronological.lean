@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCoreResourceLifetime
-import TrueFourCycleNativeCoreChronology
-import TrueFourCycleNativeEffectiveReadout
+module
+
+public import TrueFourCycleNativeCoreResourceLifetime
+public import TrueFourCycleNativeCoreChronology
+public import TrueFourCycleNativeEffectiveReadout
+@[expose] public section
 
 /-! Complete pathwise genuine clean-core comparison. Both the
 physical roster/parent geometry and the stable singleton lifetimes

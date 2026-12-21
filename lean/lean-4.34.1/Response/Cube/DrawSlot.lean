@@ -1,5 +1,8 @@
-import Response.Cube.Offer
-import Response.Cube.Stock
+module
+
+public import Response.Cube.Offer
+public import Response.Cube.Stock
+@[expose] public section
 
 noncomputable section
 open Finset

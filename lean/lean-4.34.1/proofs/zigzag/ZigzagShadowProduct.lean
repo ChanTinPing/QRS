@@ -1,4 +1,7 @@
-import ZigzagShadowProject
+module
+
+public import ZigzagShadowProject
+@[expose] public section
 
 open Finset Real
 open scoped Classical

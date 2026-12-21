@@ -1,6 +1,9 @@
-import SATMidBill
-import SATNullSchurTwoEndpoint
-import SATNullSchurThreeTail
+module
+
+public import SATMidBill
+public import SATNullSchurTwoEndpoint
+public import SATNullSchurThreeTail
+@[expose] public section
 
 /-! Recover the two actual scalar half-edge prices, with the precise
 normalizations used for the finite Schur tests. -/

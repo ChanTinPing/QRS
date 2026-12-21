@@ -1,4 +1,7 @@
-import Response.SATModel.Tariff
+module
+
+public import Response.SATModel.Tariff
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

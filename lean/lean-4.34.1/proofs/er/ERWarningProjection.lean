@@ -1,4 +1,7 @@
-import ERWarningInput
+module
+
+public import ERWarningInput
+@[expose] public section
 
 /-! Forgetting iid input histories leaves the iid scalar list law. -/
 noncomputable section

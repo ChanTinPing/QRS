@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalCommonActual
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPhysicalCommonActual
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter

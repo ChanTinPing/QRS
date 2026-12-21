@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickFlux
+module
+
+public import TrueFourCycleSameMOrdinaryThickFlux
+@[expose] public section
 
 /-! Source-only exact actual occupied flux specialization. The
 codegree-centered matrix is supported on the true pre-state edge

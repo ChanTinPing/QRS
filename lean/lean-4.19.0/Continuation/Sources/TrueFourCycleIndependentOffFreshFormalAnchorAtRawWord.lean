@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshActualPortCatalogue
-import TrueFourCycleIndependentOffFreshAtlasBirthTopReadout
+module
+
+public import TrueFourCycleIndependentOffFreshActualPortCatalogue
+public import TrueFourCycleIndependentOffFreshAtlasBirthTopReadout
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

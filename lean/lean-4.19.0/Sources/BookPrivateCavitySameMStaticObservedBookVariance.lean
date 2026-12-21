@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticObservedGlobalGate
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavitySameMStaticObservedGlobalGate
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

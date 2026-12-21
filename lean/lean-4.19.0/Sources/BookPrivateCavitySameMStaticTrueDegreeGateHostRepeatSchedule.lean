@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostForkPlan
-import Mathlib.Data.Finset.Sort
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostForkPlan
+public import Mathlib.Data.Finset.Sort
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

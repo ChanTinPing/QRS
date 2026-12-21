@@ -1,6 +1,9 @@
-import SATDotNumericCell
-import SATDotMomentCoverage
-import SATDotMomentSlopeChoice
+module
+
+public import SATDotNumericCell
+public import SATDotMomentCoverage
+public import SATDotMomentSlopeChoice
+@[expose] public section
 
 /-! Split the certificate into two one-axis tables and short four-corner
 checks. The numerical test is independent of continuity and integration. -/

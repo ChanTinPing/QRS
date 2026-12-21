@@ -1,5 +1,8 @@
+module
+
 -- Source-only: exact one-good-event finish, no independent loss assumption.
-import TrueFourCycleAdjacentOpenGuardedClose
+public import TrueFourCycleAdjacentOpenGuardedClose
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

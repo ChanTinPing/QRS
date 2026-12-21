@@ -1,4 +1,7 @@
-import BookJointSurvivalChainPartition
+module
+
+public import BookJointSurvivalChainPartition
+@[expose] public section
 
 /-! Assign each retained physical clock to one chain coordinate.
 When both spokes are selected, choose one deterministic representative,

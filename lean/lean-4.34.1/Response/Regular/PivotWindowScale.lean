@@ -1,5 +1,8 @@
-import Response.Regular.PivotRelative
-import Response.Regular.MeshOffset
+module
+
+public import Response.Regular.PivotRelative
+public import Response.Regular.MeshOffset
+@[expose] public section
 
 open Real Finset Filter Topology
 noncomputable section

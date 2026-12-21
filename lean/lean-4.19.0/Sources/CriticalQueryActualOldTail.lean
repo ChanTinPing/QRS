@@ -1,4 +1,7 @@
-import CriticalQueryOldCubicArrivals
+module
+
+public import CriticalQueryOldCubicArrivals
+@[expose] public section
 
 /-!
 # Quantitative true old-history squared-rate tail

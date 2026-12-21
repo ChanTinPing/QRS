@@ -1,7 +1,10 @@
-import TrueFourCycleRestoreDiamondGeometry
-import TrueFourCycleRestoreGuardedSpread
-import BookPrivateCavitySameMStaticDualMomentEndpoint
-import BookPrivateCavitySameMOverlap
+module
+
+public import TrueFourCycleRestoreDiamondGeometry
+public import TrueFourCycleRestoreGuardedSpread
+public import BookPrivateCavitySameMStaticDualMomentEndpoint
+public import BookPrivateCavitySameMOverlap
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter Set JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM

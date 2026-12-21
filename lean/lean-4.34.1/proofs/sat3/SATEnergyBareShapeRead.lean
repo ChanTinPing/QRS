@@ -1,5 +1,8 @@
-import SATEnergyWholeStar
-import SATEnergyCountableReadFiltration
+module
+
+public import SATEnergyWholeStar
+public import SATEnergyCountableReadFiltration
+@[expose] public section
 
 /-! Discrete bare half labels record the signed counts and labelled child
 positions, not the real AV boundary field. Shapes are countable and have

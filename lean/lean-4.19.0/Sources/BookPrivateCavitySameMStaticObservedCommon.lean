@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedPhysicalMoment
+module
+
+public import BookPrivateCavitySameMStaticObservedPhysicalMoment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

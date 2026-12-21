@@ -1,4 +1,7 @@
-import Response.SATModel.Probe
+module
+
+public import Response.SATModel.Probe
+@[expose] public section
 
 /-!
 # Two half fields give the full marked arm

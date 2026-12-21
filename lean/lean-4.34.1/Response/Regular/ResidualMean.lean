@@ -1,4 +1,7 @@
-import Response.Regular.ResidualScore
+module
+
+public import Response.Regular.ResidualScore
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning Response.ER.Profile
 open scoped Classical

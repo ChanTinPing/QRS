@@ -1,5 +1,8 @@
-import TrueFourCyclePhysicalTraceFamily
-import TrueFourCycleForwardNativeAcceptingWorld
+module
+
+public import TrueFourCyclePhysicalTraceFamily
+public import TrueFourCycleForwardNativeAcceptingWorld
+@[expose] public section
 
 /-! A retargeted forward paid pair removes the earlier discrepant
 spoke, although a backward successful child removed the outer call's

@@ -1,6 +1,9 @@
-import SATReversePhysicalVariablePalm
-import SATEnergyFullNegativeWordPalm
-import SATEnergyNamedPhysicalOnwardBudget
+module
+
+public import SATReversePhysicalVariablePalm
+public import SATEnergyFullNegativeWordPalm
+public import SATEnergyNamedPhysicalOnwardBudget
+@[expose] public section
 
 /-! Split native actual words *including their marked position* into
 the two signed Palm integrals. -/

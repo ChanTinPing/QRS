@@ -1,4 +1,7 @@
-import ZigzagTagConditioning
+module
+
+public import ZigzagTagConditioning
+@[expose] public section
 
 /-! Conditional tag bounds under avoidance. Conditioning on nonneighbors
 costs at most the sum of the joint probabilities with the remaining

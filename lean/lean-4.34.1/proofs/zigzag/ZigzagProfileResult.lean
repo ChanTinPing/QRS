@@ -1,5 +1,8 @@
-import ZigzagProfileLow
-import Response.Zigzag.Inversion
+module
+
+public import ZigzagProfileLow
+public import Response.Zigzag.Inversion
+@[expose] public section
 
 /-! Both statements of the original conjecture along every
 sequence in the open lower regime, including the phase endpoints. -/

@@ -1,4 +1,7 @@
-import BookJointSurvivalFocusOwners
+module
+
+public import BookJointSurvivalFocusOwners
+@[expose] public section
 
 /-! The zero-extra branch has no genuine shared physical type outside
 its own logical slot. The argument is by the first actual repeated

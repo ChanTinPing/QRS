@@ -1,5 +1,8 @@
-import SATEnergyRecoverPhysicalBareStar
-import SATEnergyActualVariablePort
+module
+
+public import SATEnergyRecoverPhysicalBareStar
+public import SATEnergyActualVariablePort
+@[expose] public section
 
 /-! Measurable simultaneous graft. Its tape computation uses only the
 two degrees and the literal child addresses; the actual real bare

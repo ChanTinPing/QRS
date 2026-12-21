@@ -1,4 +1,7 @@
-import Response.SATGraph.Pressure
+module
+
+public import Response.SATGraph.Pressure
+@[expose] public section
 
 /-!
 # A fixed-count split of the reference formula

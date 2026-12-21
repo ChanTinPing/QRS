@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateExactArms
-import TrueFourCycleEffectiveDuplicateWalkExpansion
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateExactArms
+public import TrueFourCycleEffectiveDuplicateWalkExpansion
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Finset Set

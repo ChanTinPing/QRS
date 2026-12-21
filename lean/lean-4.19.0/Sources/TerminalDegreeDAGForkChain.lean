@@ -1,5 +1,8 @@
-import TerminalDegreeDAGRoleCode
-import TerminalDegreeTwoSpineReach
+module
+
+public import TerminalDegreeDAGRoleCode
+public import TerminalDegreeTwoSpineReach
+@[expose] public section
 
 /-! The marked tips really reach all retained points along ordinary
 parent resources; taking a suffix only drops an initial segment. -/

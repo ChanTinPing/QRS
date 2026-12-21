@@ -1,5 +1,8 @@
-import BookPrivateCavityUnitSupport
-import TrueFourCycleHigherOffActualMaskedClockTail
+module
+
+public import BookPrivateCavityUnitSupport
+public import TrueFourCycleHigherOffActualMaskedClockTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity MeasureTheory Filter Set

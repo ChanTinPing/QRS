@@ -1,4 +1,7 @@
-import Response.ERLower.CountEntropy
+module
+
+public import Response.ERLower.CountEntropy
+@[expose] public section
 
 /-! The same physical partial matching, with or without its socket symbols.
 Catalogue counts are exact for arbitrary finite type alphabets and include

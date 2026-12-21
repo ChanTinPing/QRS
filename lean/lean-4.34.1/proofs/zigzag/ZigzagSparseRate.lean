@@ -1,5 +1,8 @@
-import ZigzagSparseExtraction
-import Response.Zigzag.Sum
+module
+
+public import ZigzagSparseExtraction
+public import Response.Zigzag.Sum
+@[expose] public section
 
 /-! The high-side power window makes the cubic falling-factorial error
 and the Poisson variance correction vanish as soon as the phase exceeds

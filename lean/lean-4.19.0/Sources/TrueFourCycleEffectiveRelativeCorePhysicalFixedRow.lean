@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveRelativeCoreFixedGenerator
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
-import BookPrivateCavityLocalLinks
+module
+
+public import TrueFourCycleEffectiveRelativeCoreFixedGenerator
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedPhysicalMatrix
+public import BookPrivateCavityLocalLinks
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set JSP960.BookPrivateCavity

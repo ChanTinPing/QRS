@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongNamedAllSheets
-import TrueFourCycleNativeLateLongNamedScalar
-import TrueFourCycleNativeLateLongExteriorCanonicalSum
+module
+
+public import TrueFourCycleNativeLateLongNamedAllSheets
+public import TrueFourCycleNativeLateLongNamedScalar
+public import TrueFourCycleNativeLateLongExteriorCanonicalSum
+@[expose] public section
 
 /-! The actual accepted-prefix named exterior budget sums over all
 anchored links and all their named pivots, not arbitrary ambient

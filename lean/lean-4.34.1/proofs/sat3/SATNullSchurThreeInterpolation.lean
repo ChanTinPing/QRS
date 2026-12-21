@@ -1,5 +1,8 @@
-import SATNullSchurThreeConvex
-import SATNullInterval
+module
+
+public import SATNullSchurThreeConvex
+public import SATNullInterval
+@[expose] public section
 
 /-! Transfer the proper order-three node bounds to the intervening cells. -/
 

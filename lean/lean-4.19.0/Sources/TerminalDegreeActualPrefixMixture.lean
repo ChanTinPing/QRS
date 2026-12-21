@@ -1,6 +1,9 @@
-import BookSingleSurvivalGlobalRankLaw
-import BookJointSurvivalOriginalDeletionMaximum
-import TerminalDegreeUniformGridAssembly
+module
+
+public import BookSingleSurvivalGlobalRankLaw
+public import BookJointSurvivalOriginalDeletionMaximum
+public import TerminalDegreeUniformGridAssembly
+@[expose] public section
 
 /-!
 # A suffix degree estimate transfers through the genuine accepted prefix

@@ -1,5 +1,8 @@
-import ZigzagTransCompletion
-import Response.Zigzag.Tails
+module
+
+public import ZigzagTransCompletion
+public import Response.Zigzag.Tails
+@[expose] public section
 
 /-! The maximal hole-degree estimate requires only the existing
 joint base payments. The moment generating function is evaluated

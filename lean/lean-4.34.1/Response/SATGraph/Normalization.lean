@@ -1,5 +1,8 @@
-import Response.SATGraph.Processing
-import Response.ER.Pinning
+module
+
+public import Response.SATGraph.Processing
+public import Response.ER.Pinning
+@[expose] public section
 
 /-!
 # Posterior sampling without an inverse supply

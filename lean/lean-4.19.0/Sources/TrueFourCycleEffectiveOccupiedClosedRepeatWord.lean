@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveOccupiedClosedOrdinaryBlock
-import TrueFourCycleEffectiveOrderedWalkMatrix
-import TrueFourCycleEffectiveOccupiedClosureFlat
+module
+
+public import TrueFourCycleEffectiveOccupiedClosedOrdinaryBlock
+public import TrueFourCycleEffectiveOrderedWalkMatrix
+public import TrueFourCycleEffectiveOccupiedClosureFlat
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

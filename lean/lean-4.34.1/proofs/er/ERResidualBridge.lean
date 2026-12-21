@@ -1,5 +1,8 @@
-import ERReportJointRootProduct
-import ERResidualBoth
+module
+
+public import ERReportJointRootProduct
+public import ERResidualBoth
+@[expose] public section
 
 /-! Use a single joint comparison in both directions. The return
 test can include any continuous weighted socket update. -/

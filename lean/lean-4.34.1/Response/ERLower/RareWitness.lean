@@ -1,4 +1,7 @@
-import Response.ER.Iid
+module
+
+public import Response.ER.Iid
+@[expose] public section
 
 /-! A rare event that has a local positive witness pays both factors.
 Replacing the witness coordinate is a fresh independent draw, while

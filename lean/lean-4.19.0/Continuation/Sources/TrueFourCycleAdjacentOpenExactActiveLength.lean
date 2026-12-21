@@ -1,5 +1,8 @@
+module
+
 -- Source only. There are no actual effective cells beyond the shrinking-depth range.
-import TrueFourCycleAdjacentNativeRoster
+public import TrueFourCycleAdjacentNativeRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

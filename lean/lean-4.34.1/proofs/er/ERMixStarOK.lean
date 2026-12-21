@@ -1,4 +1,7 @@
-import ERMixStar
+module
+
+public import ERMixStar
+@[expose] public section
 
 /-! Exponential growth is closed under products. It implies absolute
 summability against every Poisson law, without a degree cutoff. -/

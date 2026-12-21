@@ -1,7 +1,10 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMonotoneCutGuard
-import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingPair
-import BookJointSurvivalSharedInducedGate
-import BookPrivateCavityBFLStripeBootstrap
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMonotoneCutGuard
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostMovingPair
+public import BookJointSurvivalSharedInducedGate
+public import BookPrivateCavityBFLStripeBootstrap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

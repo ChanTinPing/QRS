@@ -1,4 +1,7 @@
-import Response.SATGraph.Frames
+module
+
+public import Response.SATGraph.Frames
+@[expose] public section
 
 /-!
 # Reordering the random pin addresses past the old prefix

@@ -1,4 +1,7 @@
-import ERMixStarOK
+module
+
+public import ERMixStarOK
+@[expose] public section
 
 /-! Linear expectation and comparison on the Poisson experiment. -/
 noncomputable section

@@ -1,5 +1,8 @@
-import ZigzagPosMomPlain
-import ZigzagPosMomFit
+module
+
+public import ZigzagPosMomPlain
+public import ZigzagPosMomFit
+@[expose] public section
 
 /-! Finite pigeonholing replaces anti-concentration. All normalized
 single terms are large and all retained pairs are small at one cut

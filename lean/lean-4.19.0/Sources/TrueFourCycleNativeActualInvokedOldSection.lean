@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOldPinnedCorePaid
-import TrueFourCycleNativeNonfinalPortPayment
+module
+
+public import TrueFourCycleNativeOldPinnedCorePaid
+public import TrueFourCycleNativeNonfinalPortPayment
+@[expose] public section
 
 /-! From actual incoming invocation records to the physical
 conditional product bound. The selected clock is the pinned

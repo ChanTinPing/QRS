@@ -1,5 +1,8 @@
-import ERTariffLimit
-import ERStitchFee
+module
+
+public import ERTariffLimit
+public import ERStitchFee
+@[expose] public section
 
 /-! A common scale at which the depth, reserve and stock errors
 satisfy the uniform row estimate. -/

@@ -1,5 +1,8 @@
-import Response.Cube.SeedOne
-import Response.Cube.SeedPair
+module
+
+public import Response.Cube.SeedOne
+public import Response.Cube.SeedPair
+@[expose] public section
 
 noncomputable section
 open Finset

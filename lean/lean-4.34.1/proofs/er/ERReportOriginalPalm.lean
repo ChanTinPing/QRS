@@ -1,6 +1,9 @@
-import ERReportPalmFrequency
-import ERReportStock
-import Response.ERLower.SingleCertified
+module
+
+public import ERReportPalmFrequency
+public import ERReportStock
+public import Response.ERLower.SingleCertified
+@[expose] public section
 
 /-! Apply the real typed-pool concentration to SingleStage.original
 itself, with its buffered prefix and true physical matching law. -/

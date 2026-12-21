@@ -1,5 +1,8 @@
-import TrueFourCycleStoppedMixedNativeAssay
-import TrueFourCycleMixedPairReplay
+module
+
+public import TrueFourCycleStoppedMixedNativeAssay
+public import TrueFourCycleMixedPairReplay
+@[expose] public section
 
 /-! Replay the selected capped old-forest pairs on their genuine
 source jobs, with one common physical disjointness certificate.

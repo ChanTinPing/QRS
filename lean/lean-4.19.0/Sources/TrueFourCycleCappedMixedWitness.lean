@@ -1,5 +1,8 @@
-import TrueFourCycleDecodedCappedMixedSeries
-import TrueFourCycleActualMixedCappedPacket
+module
+
+public import TrueFourCycleDecodedCappedMixedSeries
+public import TrueFourCycleActualMixedCappedPacket
+@[expose] public section
 
 /-! Turn the actual priced overshoot into the exact numerical
 certificate used by the finite annealed cover. The fallen partial

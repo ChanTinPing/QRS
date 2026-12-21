@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveDuhamelMatrixIntegral
+module
+
+public import TrueFourCycleEffectiveDuhamelMatrixIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix

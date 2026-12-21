@@ -1,5 +1,8 @@
-import SATReverseActualJointDisclosure
-import SATReverseClauseRoot
+module
+
+public import SATReverseActualJointDisclosure
+public import SATReverseClauseRoot
+@[expose] public section
 
 /-! Sum over *all* original bare labels and paths. Hidden depth k
 can vary with position in the series: the dominator never uses k.

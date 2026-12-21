@@ -1,5 +1,8 @@
-import CriticalQuerySupercriticalProjectedSupport
-import CriticalQuerySupercriticalReferenceAtoms
+module
+
+public import CriticalQuerySupercriticalProjectedSupport
+public import CriticalQuerySupercriticalReferenceAtoms
+@[expose] public section
 
 /-! Relative atom cost for a filtered report: only its positive edge
 requirements are used, and the hidden boundary is never enumerated. -/

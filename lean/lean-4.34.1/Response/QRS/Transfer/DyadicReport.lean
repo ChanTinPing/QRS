@@ -1,5 +1,8 @@
-import Response.QRS.Transfer.BinomialProxy
-import Mathlib.Algebra.Polynomial.Eval.Degree
+module
+
+public import Response.QRS.Transfer.BinomialProxy
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+@[expose] public section
 
 /-!
 # Finite binary reports with relative error for every continuation

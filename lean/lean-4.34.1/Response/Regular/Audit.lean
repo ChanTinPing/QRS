@@ -1,4 +1,7 @@
-import Response.Regular
+module
+
+public import Response.Regular
+@[expose] public section
 open Response.Regular
 #print axioms strict_sign
 #print axioms colorable

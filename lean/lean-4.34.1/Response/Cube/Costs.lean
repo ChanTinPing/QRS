@@ -1,5 +1,8 @@
-import Response.Cube.Abort
-import Mathlib.Tactic.GCongr
+module
+
+public import Response.Cube.Abort
+public import Mathlib.Tactic.GCongr
+@[expose] public section
 
 noncomputable section
 open Finset

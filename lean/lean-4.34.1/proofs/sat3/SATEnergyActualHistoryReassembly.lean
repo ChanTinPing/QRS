@@ -1,5 +1,8 @@
-import SATEnergyPhysicalHistoryReindex
-import SATEnergyActualSlotLayerAE
+module
+
+public import SATEnergyPhysicalHistoryReindex
+public import SATEnergyActualSlotLayerAE
+@[expose] public section
 
 /-! Pulling back the same genuine child arrays through a port permutation
 and back is exact. A selected actual variable history is almost surely

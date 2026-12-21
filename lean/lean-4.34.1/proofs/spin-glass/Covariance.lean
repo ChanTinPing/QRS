@@ -1,5 +1,8 @@
-import GaussianShift
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import GaussianShift
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+@[expose] public section
 
 /-!
 # Finite thermal derivatives and replica exchange

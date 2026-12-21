@@ -1,4 +1,7 @@
-import FVDLRRatio
+module
+
+public import FVDLRRatio
+@[expose] public section
 
 /-!
 # Transport between arbitrary patterns in a finite region

@@ -1,4 +1,7 @@
-import ERBandScale
+module
+
+public import ERBandScale
+@[expose] public section
 
 /-! The failure bound is uniform over the late window, even after
 multiplication by a fixed power of the terminal size. -/

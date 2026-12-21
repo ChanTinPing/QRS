@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualOriginalAnchorExponent
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalAnchorExponent
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Filter
 open scoped Topology

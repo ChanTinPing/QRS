@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalL2
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualRankPrivateTerminalL2
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Real JSP960.BookPrivateCavity

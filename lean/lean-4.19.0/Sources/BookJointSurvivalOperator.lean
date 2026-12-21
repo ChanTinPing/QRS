@@ -1,5 +1,8 @@
-import BookJointSurvivalDuhamel
-import Mathlib.Analysis.Normed.Operator.Banach
+module
+
+public import BookJointSurvivalDuhamel
+public import Mathlib.Analysis.Normed.Operator.Banach
+@[expose] public section
 
 /-! The row perturbation is genuinely an operator-norm perturbation for
 the infinity norm on the finite edge resource space. -/

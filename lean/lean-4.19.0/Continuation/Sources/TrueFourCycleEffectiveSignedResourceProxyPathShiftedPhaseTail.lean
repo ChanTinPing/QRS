@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathLogSquareTail
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathLogSquareTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory

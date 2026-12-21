@@ -1,6 +1,9 @@
-import ERMixInput
-import Response.ER.Priced
-import Response.ER.Transversal
+module
+
+public import ERMixInput
+public import Response.ER.Priced
+public import Response.ER.Transversal
+@[expose] public section
 
 /-! Elementary posterior moment bounds without colour symmetry. -/
 noncomputable section

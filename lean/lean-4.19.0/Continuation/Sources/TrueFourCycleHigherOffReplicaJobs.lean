@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffLiteralDoubleExcess
-import TrueFourCycleCanonicalBraceInputs
+module
+
+public import TrueFourCycleHigherOffLiteralDoubleExcess
+public import TrueFourCycleCanonicalBraceInputs
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess

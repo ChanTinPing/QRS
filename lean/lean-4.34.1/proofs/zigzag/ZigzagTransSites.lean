@@ -1,6 +1,9 @@
-import ZigzagTransClipping
-import ZigzagRepairNextProfiles
-import ZigzagRepairNextHole
+module
+
+public import ZigzagTransClipping
+public import ZigzagRepairNextProfiles
+public import ZigzagRepairNextHole
+@[expose] public section
 
 /-! The actual conditional placement probabilities for a residual
 template. The normalization uses only retained permutations. -/

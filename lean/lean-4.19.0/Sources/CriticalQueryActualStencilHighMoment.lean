@@ -1,4 +1,7 @@
-import CriticalQueryActualStencilTripleSets
+module
+
+public import CriticalQueryActualStencilTripleSets
+@[expose] public section
 
 /-! Pointwise expected double-triple moment for each actual ordinal
 geometry. Low/middle/high groups pay respectively zero/one/two

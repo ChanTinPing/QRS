@@ -1,5 +1,8 @@
-import SATEnergyWordCover
-import Response.SATGraph.PortChange
+module
+
+public import SATEnergyWordCover
+public import Response.SATGraph.PortChange
+@[expose] public section
 
 /-!
 # Read visible word equality from the actual pairing

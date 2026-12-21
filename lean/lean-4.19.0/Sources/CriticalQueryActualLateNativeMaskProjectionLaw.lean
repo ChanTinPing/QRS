@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLayerMaskLaw
-import CriticalQueryActualLateNativeMaskedConditioning
+module
+
+public import CriticalQueryActualLateNativeLayerMaskLaw
+public import CriticalQueryActualLateNativeMaskedConditioning
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

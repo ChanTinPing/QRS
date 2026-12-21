@@ -1,6 +1,9 @@
-import ERScalarBalanced
-import ERChartRead
-import ERScalarPrices
+module
+
+public import ERScalarBalanced
+public import ERChartRead
+public import ERScalarPrices
+@[expose] public section
 
 /-! Independent compact inputs for the two endpoints, in the order
 of the actual Boolean request layout. -/

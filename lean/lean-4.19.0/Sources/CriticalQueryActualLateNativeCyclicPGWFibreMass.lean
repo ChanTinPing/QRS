@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWCanonical
-import CriticalQueryActualLateNativeCyclicPGWAtomAlgebra
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWCanonical
+public import CriticalQueryActualLateNativeCyclicPGWAtomAlgebra
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 /-! Bounds a finite clean labelled atom by a combinatorial fibre cardinality.
 All chronological label placements here are restrictions of the same

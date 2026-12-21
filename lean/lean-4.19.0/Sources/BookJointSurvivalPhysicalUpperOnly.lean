@@ -1,4 +1,7 @@
-import BookJointSurvivalPhysicalThreshold
+module
+
+public import BookJointSurvivalPhysicalThreshold
+@[expose] public section
 
 /-! The upper threshold does not depend on any one-book lower. -/
 namespace JSP960.BookJointSurvival.Timeline

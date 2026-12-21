@@ -1,5 +1,8 @@
+module
+
 -- Source-only: split a physical chronological word at a nominated arrival.
-import TrueFourCycleAdjacentOpenPositiveBlock
+public import TrueFourCycleAdjacentOpenPositiveBlock
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

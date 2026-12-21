@@ -1,5 +1,8 @@
-import SATEnergyBoundedWordInventory
-import SATEnergyTypedInventoryRounding
+module
+
+public import SATEnergyBoundedWordInventory
+public import SATEnergyTypedInventoryRounding
+@[expose] public section
 
 /-! Assemble projected, cut bounded-degree word measures into the actual
 finite real inventory. The exact shared socket equations can now be

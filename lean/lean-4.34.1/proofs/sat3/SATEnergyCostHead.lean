@@ -1,8 +1,11 @@
-import Response.SATGraph.CrossEntropy
-import SATReverseActualFiniteWordLimit
-import SATEnergyRedrawLocal
-import SATEnergyPartialProjection
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Response.SATGraph.CrossEntropy
+public import SATReverseActualFiniteWordLimit
+public import SATEnergyRedrawLocal
+public import SATEnergyPartialProjection
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+@[expose] public section
 
 /-! Two one-sided estimates for passing the finite report bill to
 the countable limit. The errors never involve the size of the ambient

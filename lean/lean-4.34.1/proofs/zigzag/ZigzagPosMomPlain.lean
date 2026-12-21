@@ -1,5 +1,8 @@
-import ZigzagPosMomCountLaw
-import ZigzagRepairTransfer
+module
+
+public import ZigzagPosMomCountLaw
+public import ZigzagRepairTransfer
+@[expose] public section
 
 /-! The ordinary count lives in the very same family of layouts.
 Its law on the finite graph space serves as the comparison measure. -/

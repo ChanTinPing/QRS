@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientWeighted
-import TrueFourCycleAdjacentGroupedBridge
+module
+
+public import TrueFourCyclePrefixSignedGradientWeighted
+public import TrueFourCycleAdjacentGroupedBridge
+@[expose] public section
 
 /-! All passive C4 factors can use the actual prefix-centered
 cavity field: an absolute two-step sum is bounded, but the signed

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeRingOmission
-import CriticalQueryTrueResidualForestActualHoleMean
-import CriticalQueryTrueResidualSimplePaths
+module
+
+public import CriticalQueryTrueResidualForestNativeRingOmission
+public import CriticalQueryTrueResidualForestActualHoleMean
+public import CriticalQueryTrueResidualSimplePaths
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

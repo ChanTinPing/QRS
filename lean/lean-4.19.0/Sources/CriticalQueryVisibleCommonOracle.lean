@@ -1,5 +1,8 @@
-import CriticalQueryVisibleCompatibleTV
-import CriticalQueryCanonicalPopHsq
+module
+
+public import CriticalQueryVisibleCompatibleTV
+public import CriticalQueryCanonicalPopHsq
+@[expose] public section
 
 /-! Common capped integer reports and Poisson oracle for marked FIFO.
 Restart is an outer option, distinct from the unmarked bucket and from

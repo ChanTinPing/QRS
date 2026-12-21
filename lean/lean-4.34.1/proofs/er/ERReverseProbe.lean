@@ -1,4 +1,7 @@
-import ERReverseProduct
+module
+
+public import ERReverseProduct
+@[expose] public section
 
 /-! The sign of a paid discrepancy defines a finite test on actual
 word data. Its response to a changed word is at most the sum of

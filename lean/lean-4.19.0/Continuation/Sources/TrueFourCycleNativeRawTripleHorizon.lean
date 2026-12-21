@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: joint continuity of the actual same-tape three reads.
-import TrueFourCycleNativeConnectedHorizonContinuous
+public import TrueFourCycleNativeConnectedHorizonContinuous
+@[expose] public section
 
 /-! Raw connected probabilities at three heterogeneous deadlines are
 continuous, not just measurable. This uses one actual finite tape,

@@ -1,5 +1,8 @@
-import SpinChain
-import FinitePositivity
+module
+
+public import SpinChain
+public import FinitePositivity
+@[expose] public section
 
 /-!
 # Uniform overlap order with Gaussian disorder

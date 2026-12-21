@@ -1,6 +1,9 @@
-import TrueFourCycleNativeCapacityTrace
-import TrueFourCycleNativeLateGenuineActualPaths
-import TrueFourCycleCanonicalBraceInputs
+module
+
+public import TrueFourCycleNativeCapacityTrace
+public import TrueFourCycleNativeLateGenuineActualPaths
+public import TrueFourCycleCanonicalBraceInputs
+@[expose] public section
 
 /-! When the scalar cut and the local cutoff are identical, changing the
 logical history capacity q to 2q does not change the original six-sweep

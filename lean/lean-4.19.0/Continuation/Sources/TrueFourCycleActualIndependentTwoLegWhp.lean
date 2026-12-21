@@ -1,4 +1,7 @@
-import TrueFourCycleActualIndependentTwoLegAtRank
+module
+
+public import TrueFourCycleActualIndependentTwoLegAtRank
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory JSP960.CodegreeMomentAssembly

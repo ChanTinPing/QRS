@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgePartitionIntegral
-import TrueFourCycleNativeOwnedTrueIntegral
-import TrueFourCycleNativeLateGenuineCanonicalSix
+public import TrueFourCycleOpenWedgePartitionIntegral
+public import TrueFourCycleNativeOwnedTrueIntegral
+public import TrueFourCycleNativeLateGenuineCanonicalSix
+@[expose] public section
 
 /-! Exact physical to capped comparison on the single common raw
 depth gate. No fullness of the augmented catalogue is assumed. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyField
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyField
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Metric

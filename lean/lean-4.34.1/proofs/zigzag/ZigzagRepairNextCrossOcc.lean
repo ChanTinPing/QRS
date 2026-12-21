@@ -1,4 +1,7 @@
-import ZigzagRepairNextCrossPack
+module
+
+public import ZigzagRepairNextCrossPack
+@[expose] public section
 
 /-! Convert the small-occupancy branch into a bound on the number
 of shared edges, and hence a lower bound on the packed stars. -/

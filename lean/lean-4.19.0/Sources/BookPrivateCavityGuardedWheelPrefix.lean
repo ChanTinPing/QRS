@@ -1,5 +1,8 @@
-import BookPrivateCavityWheelHorizon
-import BookSingleSurvivalPrefixExpectation
+module
+
+public import BookPrivateCavityWheelHorizon
+public import BookSingleSurvivalPrefixExpectation
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

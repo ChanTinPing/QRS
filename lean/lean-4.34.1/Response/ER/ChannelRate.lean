@@ -1,4 +1,7 @@
-import Response.ER.Reveal
+module
+
+public import Response.ER.Reveal
+@[expose] public section
 open Real
 noncomputable section
 namespace Response.ER.Channel

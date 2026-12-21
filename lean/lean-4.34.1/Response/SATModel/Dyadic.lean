@@ -1,4 +1,7 @@
-import Response.SATModel.WholeRow
+module
+
+public import Response.SATModel.WholeRow
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

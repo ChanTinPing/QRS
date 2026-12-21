@@ -1,5 +1,8 @@
-import ERStitch
-import Response.ERLower.FreshOrder
+module
+
+public import ERStitch
+public import Response.ERLower.FreshOrder
+@[expose] public section
 
 /-! Average over the posterior before comparing the actual addition
 with the unconstrained enlarged pool. -/

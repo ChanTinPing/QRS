@@ -1,6 +1,9 @@
-import Response.SATGraph.Tagged
-import Response.SATGraph.Occupancy
-import Response.SATGraph.Normalization
+module
+
+public import Response.SATGraph.Tagged
+public import Response.SATGraph.Occupancy
+public import Response.SATGraph.Normalization
+@[expose] public section
 
 /-!
 # Drawing from a pool under hidden colours

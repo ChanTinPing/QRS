@@ -1,4 +1,7 @@
-import BookJointSurvivalCalibratedProduct
+module
+
+public import BookJointSurvivalCalibratedProduct
+@[expose] public section
 
 /-! The selected child of each true pair request is exactly the coordinate
 read by its finite static cutoff. The transfer is insensitive to which

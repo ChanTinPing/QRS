@@ -1,5 +1,8 @@
-import SATEnergyPhysicalArmPrior
-import Response.SAT.Poisson
+module
+
+public import SATEnergyPhysicalArmPrior
+public import Response.SAT.Poisson
+@[expose] public section
 
 /-!
 # A real Poisson list retaining the count commutes with coordinatewise reads

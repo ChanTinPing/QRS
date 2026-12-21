@@ -1,5 +1,8 @@
+module
 
-import BookSingleSurvivalPrefixExpectation
+
+public import BookSingleSurvivalPrefixExpectation
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.BookSingleSurvival
 open PrefixExpectation AnnealFixed

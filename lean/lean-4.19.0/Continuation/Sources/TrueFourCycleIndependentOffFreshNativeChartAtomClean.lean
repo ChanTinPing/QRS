@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshSolePairRimFibre
+module
+
+public import TrueFourCycleIndependentOffFreshSolePairRimFibre
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

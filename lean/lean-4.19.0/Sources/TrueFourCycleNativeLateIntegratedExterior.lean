@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateFiberIntegral
-import TrueFourCycleNativeLateLongNamedEffective
+module
+
+public import TrueFourCycleNativeLateFiberIntegral
+public import TrueFourCycleNativeLateLongNamedEffective
+@[expose] public section
 
 /-! Converting the proved stopped-exterior probabilities to the
 signed error of one declared core. The stop is in the same six

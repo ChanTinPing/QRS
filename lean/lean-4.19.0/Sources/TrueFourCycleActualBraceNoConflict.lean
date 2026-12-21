@@ -1,5 +1,8 @@
-import TrueFourCycleActualBraceReadProjection
-import TrueFourCycleCoreCoverBudget
+module
+
+public import TrueFourCycleActualBraceReadProjection
+public import TrueFourCycleCoreCoverBudget
+@[expose] public section
 
 /-! A cleaned, declared-core branch of the actual marked brace now
 satisfies the precise no-conflict event in the signed transfer.

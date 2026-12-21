@@ -1,4 +1,7 @@
-import BookJointSurvivalRawClock
+module
+
+public import BookJointSurvivalRawClock
+@[expose] public section
 
 /-! Lift the genuine logical invocation path, one selected candidate
 from its current deterministic catalog, to the clock cutoff. -/

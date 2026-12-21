@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Queries
+module
+
+public import Response.SumFree.Core.Queries
+@[expose] public section
 
 namespace Response.SumFree
 open Finset

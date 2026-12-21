@@ -1,5 +1,8 @@
-import Response.ERLower.StepExchange
-import Response.ERLower.PosteriorRead
+module
+
+public import Response.ERLower.StepExchange
+public import Response.ERLower.PosteriorRead
+@[expose] public section
 
 /-! Conditional calibration really centres the cavity numerator. The
 expectation is over distinct, conditionally independent input slots,

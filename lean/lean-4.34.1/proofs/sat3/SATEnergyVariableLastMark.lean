@@ -1,5 +1,8 @@
-import SATEnergyActualVariablePort
-import SATEnergyUnbiasedEdgeConditional
+module
+
+public import SATEnergyActualVariablePort
+public import SATEnergyUnbiasedEdgeConditional
+@[expose] public section
 
 /-! The countable variable word's last physical socket is exactly the
 same signed report as the genuine deleted-edge read. This proves the

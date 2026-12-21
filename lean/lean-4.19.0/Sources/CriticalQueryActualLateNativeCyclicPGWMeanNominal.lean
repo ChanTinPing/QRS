@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativePhysicalHoleScale
-import CriticalQueryActualLateNativeJointGate
+module
+
+public import CriticalQueryActualLateNativePhysicalHoleScale
+public import CriticalQueryActualLateNativeJointGate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.TerminalDegreeAdaptive JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualSimplePathsJointAbort
-import TerminalDegreeCensoredReadBudget
+module
+
+public import CriticalQueryTrueResidualSimplePathsJointAbort
+public import TerminalDegreeCensoredReadBudget
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive.ManySpines
 open Finset TerminalInvariants RemovalProcess BookJointSurvival
 open BookPrivateCavity BookSingleSurvival Catalog Visits PriorCompetition Eager ScaffoldClosure

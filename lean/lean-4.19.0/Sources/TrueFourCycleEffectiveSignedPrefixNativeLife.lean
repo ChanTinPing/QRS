@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPrefixCertificate
-import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+module
+
+public import TrueFourCycleEffectiveSignedPrefixCertificate
+public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

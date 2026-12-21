@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateOldWordReadEnd
-import TrueFourCycleNativeOldWordBatch
+module
+
+public import TrueFourCycleNativeLateOldWordReadEnd
+public import TrueFourCycleNativeOldWordBatch
+@[expose] public section
 
 /-! All internal positions of a retained prototype ending in an
 old read carry the real positive old assays in one and the same

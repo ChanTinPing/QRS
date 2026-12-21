@@ -1,4 +1,7 @@
-import ERPosteriorPrice
+module
+
+public import ERPosteriorPrice
+@[expose] public section
 
 /-! A one-sided entropy estimate for any finite packet with a bounded
 conditional support under the first observation rule. -/

@@ -1,6 +1,9 @@
-import Response.SATSign.MeshBase
-import Response.SATSign.GammaWeights
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Response.SATSign.MeshBase
+public import Response.SATSign.GammaWeights
+public import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace Response.SATSign
 

@@ -1,4 +1,7 @@
-import SATMidModes
+module
+
+public import SATMidModes
+@[expose] public section
 
 /-! The finitely supported count weights and the conjugated response. -/
 

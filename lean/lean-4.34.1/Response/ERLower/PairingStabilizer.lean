@@ -1,4 +1,7 @@
-import Response.ERLower.PairingOrbit
+module
+
+public import Response.ERLower.PairingOrbit
+@[expose] public section
 
 open scoped Classical
 open Equiv Fintype

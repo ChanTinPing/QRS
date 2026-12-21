@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOpenCoreIncidences
+module
+
+public import TrueFourCycleNativeOpenCoreIncidences
+@[expose] public section
 
 /-! Same actual integer-cut calibration for a paid old assay
 rerooted after banning the complete retained old support.

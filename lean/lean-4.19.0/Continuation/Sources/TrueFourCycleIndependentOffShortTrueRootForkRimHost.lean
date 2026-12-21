@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrueRootForkActualArms
-import TrueFourCycleIndependentOffShortSoleAliasActualWheelSeedHost
+module
+
+public import TrueFourCycleIndependentOffShortTrueRootForkActualArms
+public import TrueFourCycleIndependentOffShortSoleAliasActualWheelSeedHost
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

@@ -1,6 +1,9 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeGramContraction
-import TrueFourCycleConditionalParts
+public import TrueFourCycleOpenWedgeGramContraction
+public import TrueFourCycleConditionalParts
+@[expose] public section
 
 /-! Finite adjacent-sector splice. The full-off covariance can depend
 on the fourth label; only the diagonals-absent part is transferred to

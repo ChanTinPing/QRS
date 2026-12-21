@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveShortOccupiedPathChart
+module
+
+public import TrueFourCycleEffectiveShortOccupiedPathChart
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset

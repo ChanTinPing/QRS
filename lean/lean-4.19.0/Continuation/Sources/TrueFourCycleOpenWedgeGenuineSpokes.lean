@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeFirstExtraRealSpokes
-import TrueFourCycleOpenWedgeFirstExtraFrame
-import TrueFourCycleNativeActualFirstExtraFrame
-import TrueFourCycleNativeLateGenuineActualPaths
+public import TrueFourCycleOpenWedgeFirstExtraRealSpokes
+public import TrueFourCycleOpenWedgeFirstExtraFrame
+public import TrueFourCycleNativeActualFirstExtraFrame
+public import TrueFourCycleNativeLateGenuineActualPaths
+@[expose] public section
 
 /-! Reach the physical frame theorem from the literal six scans on the
 original two arrays. The frame is drawn from their shared completed

@@ -1,5 +1,8 @@
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryPerronSmoothing
+module
+
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryPerronSmoothing
+@[expose] public section
 
 /-!
 # Actual Perron queue weight and the finite root regulator

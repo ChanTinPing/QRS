@@ -1,5 +1,8 @@
-import Response.Regular.StarLaw
-import Response.Regular.Planted
+module
+
+public import Response.Regular.StarLaw
+public import Response.Regular.Planted
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

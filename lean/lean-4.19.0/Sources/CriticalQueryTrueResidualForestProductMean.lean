@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestProductTaylor
+module
+
+public import CriticalQueryTrueResidualForestProductTaylor
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

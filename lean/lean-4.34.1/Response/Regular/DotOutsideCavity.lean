@@ -1,5 +1,8 @@
-import Response.Regular.DotOutsideACG
-import Response.ER.Free
+module
+
+public import Response.Regular.DotOutsideACG
+public import Response.ER.Free
+@[expose] public section
 
 /-! The cavity endpoint: repeated unaries on one vertex give exactly the
 regular occupancy mass, not the Poisson degree law of the ER graph. -/

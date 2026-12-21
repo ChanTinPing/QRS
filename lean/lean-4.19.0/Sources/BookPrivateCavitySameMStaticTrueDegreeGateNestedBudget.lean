@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
-import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateTemporalBudget
+public import BookPrivateCavitySameMStaticTrueDegreeGateInitialAtZero
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookPrivateCavity

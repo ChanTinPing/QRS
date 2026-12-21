@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalRowPhysical
-import CriticalQueryTrueResidualForestActualOriginalOmissionRMS
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalRowPhysical
+public import CriticalQueryTrueResidualForestActualOriginalOmissionRMS
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable
 open scoped Classical

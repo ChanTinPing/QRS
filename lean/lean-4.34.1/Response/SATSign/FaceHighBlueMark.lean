@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighMarkTriple
+module
+
+public import Response.SATSign.FaceHighMarkTriple
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Set Finset

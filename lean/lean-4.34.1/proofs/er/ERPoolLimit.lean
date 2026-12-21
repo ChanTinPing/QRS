@@ -1,5 +1,8 @@
-import ERPoolSheet
-import ERFixedBlock
+module
+
+public import ERPoolSheet
+public import ERFixedBlock
+@[expose] public section
 
 /-! The finite pool estimate removes the matching and the reveal
 history from the limiting test. At any fixed alphabet and depth

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNamedRouteOrder
+module
+
+public import TrueFourCycleNativeNamedRouteOrder
+@[expose] public section
 
 /-! An actual paid retained row need not record which of the two
 versions in its leg gave the positive call. Once the onward

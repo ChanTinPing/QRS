@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedMask
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeCutoffSeam
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathMixedRetainedMask
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeCutoffSeam
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

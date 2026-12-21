@@ -1,5 +1,8 @@
-import CriticalQuerySeededReferenceCanvasTV
-import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+module
+
+public import CriticalQuerySeededReferenceCanvasTV
+public import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Topology Predictable Poissonization Reference
 open scoped Classical Topology

@@ -1,5 +1,8 @@
-import SATEnergyCountedBorel
-import SATEnergyBareWindowProjective
+module
+
+public import SATEnergyCountedBorel
+public import SATEnergyBareWindowProjective
+@[expose] public section
 
 /-!
 # Every actual finite bare window is standard Borel

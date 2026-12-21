@@ -1,5 +1,8 @@
-import TrueFourCycleForwardDecodedWord
-import TrueFourCycleTrueForwardRawCap
+module
+
+public import TrueFourCycleForwardDecodedWord
+public import TrueFourCycleTrueForwardRawCap
+@[expose] public section
 
 /-! A named marked occurrence in the true active trace recovers a
 specific original priority split, with the acceptance test carried

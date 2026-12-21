@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostActualMovingData
-import TerminalDegreeNativeLateRawKnobs
-import TerminalDegreeLateEnergyThinPredictorNoise
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostActualMovingData
+public import TerminalDegreeNativeLateRawKnobs
+public import TerminalDegreeLateEnergyThinPredictorNoise
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Set Filter NormedSpace JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

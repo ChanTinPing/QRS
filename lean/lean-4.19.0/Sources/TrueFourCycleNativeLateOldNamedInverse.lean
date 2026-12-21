@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateActualNamedPortfolio
+module
+
+public import TrueFourCycleNativeLateActualNamedPortfolio
+@[expose] public section
 
 /-! A paid old named clock is encoded by its own ordinal and one
 original phase; the old parent ordinal is not independently chosen.

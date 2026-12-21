@@ -1,5 +1,8 @@
-import ERResidualPhysicalBranch
-import ERReportActualD2
+module
+
+public import ERResidualPhysicalBranch
+public import ERReportActualD2
+@[expose] public section
 
 /-! Project the true and guarded D2 outputs to their physical letters. -/
 noncomputable section

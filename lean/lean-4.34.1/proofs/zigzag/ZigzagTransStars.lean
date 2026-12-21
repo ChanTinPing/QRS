@@ -1,4 +1,7 @@
-import ZigzagTransDenominator
+module
+
+public import ZigzagTransDenominator
+@[expose] public section
 
 /-! The star layer can be handled with a single exchange of sums.
 It suffices to keep classes whose intersections with every other

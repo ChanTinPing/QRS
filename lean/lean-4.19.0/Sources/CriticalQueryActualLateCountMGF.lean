@@ -1,5 +1,8 @@
-import CriticalQueryActualLateReferenceDrift
-import CriticalQueryLiftedBoundedMGF
+module
+
+public import CriticalQueryActualLateReferenceDrift
+public import CriticalQueryLiftedBoundedMGF
+@[expose] public section
 
 /-! The literal capped reference scheduler has sub-Gaussian centered
 integer increments at deterministic offsets; the temporal filtration is

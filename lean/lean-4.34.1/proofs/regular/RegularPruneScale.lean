@@ -1,4 +1,7 @@
-import RegularPruneIdentity
+module
+
+public import RegularPruneIdentity
+@[expose] public section
 
 /-! Payment of the absolute expansion estimate on the actual first-moment scale. -/
 open Finset Filter Real Equiv Response.ER.Warning

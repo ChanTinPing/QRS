@@ -1,5 +1,8 @@
-import FVOrder
-import FVChaos
+module
+
+public import FVOrder
+public import FVChaos
+@[expose] public section
 
 /-!
 # The finite-variance theorem, including the infinite chain

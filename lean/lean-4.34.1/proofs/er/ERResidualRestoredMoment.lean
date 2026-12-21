@@ -1,6 +1,9 @@
-import ERResidualJoined
-import ERResidualTape
-import ERResidualHoleDrift
+module
+
+public import ERResidualJoined
+public import ERResidualTape
+public import ERResidualHoleDrift
+@[expose] public section
 
 /-! Compare moments on the physical graph and the old pool with the same posterior. -/
 noncomputable section

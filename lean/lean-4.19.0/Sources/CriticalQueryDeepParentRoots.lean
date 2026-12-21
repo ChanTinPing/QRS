@@ -1,4 +1,7 @@
-import CriticalQueryExactFreshLoss
+module
+
+public import CriticalQueryExactFreshLoss
+@[expose] public section
 
 /-! Forced roots cannot block an old-queue candidate at depth at least
 two: any retained neighbor of a root is discovered during its own

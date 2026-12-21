@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateNamedPivotEffectiveActual
+module
+
+public import TrueFourCycleNativeLateNamedPivotEffectiveActual
+@[expose] public section
 
 /-! Implementation of the tetrahedral named roster in the original
 full physical suffix. The degree of a row is calibrated on the

@@ -1,5 +1,8 @@
-import ERFreshCompare
-import ERTargetRead
+module
+
+public import ERFreshCompare
+public import ERTargetRead
+@[expose] public section
 
 /-! The fresh increment is negligible uniformly over the entire late
 window, including its earliest stage and all pin depths. -/

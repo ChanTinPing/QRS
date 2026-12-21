@@ -1,5 +1,8 @@
-import SATEnergyDecodedReader
-import Response.SATGraph.PublicFibre
+module
+
+public import SATEnergyDecodedReader
+public import Response.SATGraph.PublicFibre
+@[expose] public section
 
 /-!
 # Only realized decoded histories need a correct replacement step

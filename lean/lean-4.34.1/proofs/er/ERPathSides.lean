@@ -1,4 +1,7 @@
-import ERPathBound
+module
+
+public import ERPathBound
+@[expose] public section
 
 /-! A one-sided cost test for residual paths. Its hypotheses involve
 one star, one terminal payment, and a positive transfer on functions

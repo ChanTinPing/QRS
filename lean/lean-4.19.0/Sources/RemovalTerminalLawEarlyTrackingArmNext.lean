@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingArmRoles
-import RemovalTerminalLawEarlyTrackingTriangle
+module
+
+public import RemovalTerminalLawEarlyTrackingArmRoles
+public import RemovalTerminalLawEarlyTrackingTriangle
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

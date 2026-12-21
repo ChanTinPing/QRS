@@ -1,5 +1,8 @@
-import BookJointSurvivalAssembly
-import BookJointSurvivalAnalytic
+module
+
+public import BookJointSurvivalAssembly
+public import BookJointSurvivalAnalytic
+@[expose] public section
 
 /-!
 Aggregation of the timed witness masses. Per-certificate probabilities

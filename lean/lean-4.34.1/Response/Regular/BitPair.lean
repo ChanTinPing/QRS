@@ -1,4 +1,7 @@
-import Response.Regular.Void
+module
+
+public import Response.Regular.Void
+@[expose] public section
 
 open Real
 noncomputable section

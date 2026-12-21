@@ -1,4 +1,7 @@
-import ERStockSupport
+module
+
+public import ERStockSupport
+@[expose] public section
 
 /-! Restricting to the positive supply changes neither the transfer
 on reachable states nor the total path payments. -/

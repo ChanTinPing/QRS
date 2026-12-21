@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeTailRelabel
+module
+
+public import CriticalQueryActualLateNativeTailRelabel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization FIFO

@@ -1,5 +1,8 @@
-import ZigzagRepairNextSetup
-import ZigzagRepairNextPred
+module
+
+public import ZigzagRepairNextSetup
+public import ZigzagRepairNextPred
+@[expose] public section
 
 /-! Common parameters for all two-size low-side trials. The charging
 and width estimates are uniform over the actual residue sizes. -/

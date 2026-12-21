@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreActualScaleFactors
+module
+
+public import TrueFourCycleRestoreActualScaleFactors
+@[expose] public section
 
 /-! Source only. Two-sided forecast-centred limit for the literal
 restored sector at the actual accepted thin cut. -/

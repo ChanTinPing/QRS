@@ -1,6 +1,9 @@
-import TrueFourCycleForwardRows
-import TrueFourCycleForwardNamedPayment
-import BookPrivateCavityIntegerBanned
+module
+
+public import TrueFourCycleForwardRows
+public import TrueFourCycleForwardNamedPayment
+public import BookPrivateCavityIntegerBanned
+@[expose] public section
 
 /-! Calibrate the clean forward pair reruns at the actual common
 integer cut. A preliminary fixed pivot deletion can spend one further

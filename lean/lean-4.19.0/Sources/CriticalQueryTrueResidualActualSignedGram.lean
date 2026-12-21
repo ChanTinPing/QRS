@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualActualMeanCenteredGram
+module
+
+public import CriticalQueryTrueResidualActualMeanCenteredGram
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
 open scoped Classical

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNamedChartEntropy
+module
+
+public import TrueFourCycleNativeNamedChartEntropy
+@[expose] public section
 
 /-! The terminal private address attaches to one of the
 already declared core resources. Thus its initial tag is

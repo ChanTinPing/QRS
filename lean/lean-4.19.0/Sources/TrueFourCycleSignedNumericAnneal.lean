@@ -1,5 +1,8 @@
-import TrueFourCycleActualMixedScaffold
-import BookJointSurvivalMixedSeries
+module
+
+public import TrueFourCycleActualMixedScaffold
+public import BookJointSurvivalMixedSeries
+@[expose] public section
 
 /-! Numerical annealing of a signed certificate. A bounded number of
 unpayed boundary births still pay their actual two-edge prefix price.

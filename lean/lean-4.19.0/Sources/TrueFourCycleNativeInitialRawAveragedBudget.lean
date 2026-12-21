@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialEffectiveLengthCap
-import TrueFourCycleNativeEffectiveRoutedRawGuard
-import TrueFourCycleDepthStrength
+module
+
+public import TrueFourCycleNativeInitialEffectiveLengthCap
+public import TrueFourCycleNativeEffectiveRoutedRawGuard
+public import TrueFourCycleDepthStrength
+@[expose] public section
 
 /-! Before any raw-cutoff condition, two effective active
 endpoints at depth d can cover at most 2d named gates. On that

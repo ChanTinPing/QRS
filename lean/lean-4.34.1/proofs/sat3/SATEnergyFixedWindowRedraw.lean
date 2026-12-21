@@ -1,5 +1,8 @@
-import SATEnergyFixedWindowFrame
-import SATEnergyRedrawGarden
+module
+
+public import SATEnergyFixedWindowFrame
+public import SATEnergyRedrawGarden
+@[expose] public section
 
 /-! Both offers must now be proved on this exact independently redrawn
 word sampler. No price from the old deterministic table is inherited. -/

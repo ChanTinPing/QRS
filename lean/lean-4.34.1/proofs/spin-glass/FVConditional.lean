@@ -1,5 +1,8 @@
-import FVConditionalVariance
-import FVRateLoss
+module
+
+public import FVConditionalVariance
+public import FVRateLoss
+@[expose] public section
 
 /-! # Crossing bound with a prescribed conditional standard deviation
 

@@ -1,4 +1,7 @@
-import ZigzagPosMomGate
+module
+
+public import ZigzagPosMomGate
+@[expose] public section
 
 /-! The polynomial is bounded on its useful interval. Outside this
 interval a single Laplace test controls its entire positive tail. -/

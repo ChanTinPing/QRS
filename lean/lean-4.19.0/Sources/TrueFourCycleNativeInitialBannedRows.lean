@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialNumericBound
+module
+
+public import TrueFourCycleNativeInitialNumericBound
+@[expose] public section
 
 /-! The genuine live-row calibration survives declaring the
 entire link, not just a bounded list of named faces. On an

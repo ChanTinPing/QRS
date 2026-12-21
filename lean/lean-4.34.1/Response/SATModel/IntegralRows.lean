@@ -1,4 +1,7 @@
-import Response.SATModel.Envelope
+module
+
+public import Response.SATModel.Envelope
+@[expose] public section
 
 /-!
 # Integer Cauchy coefficients of both poles

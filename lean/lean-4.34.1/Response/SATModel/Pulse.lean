@@ -1,6 +1,9 @@
-import Response.SATModel.Moments
-import Response.SATModel.Taps
-import Response.SATSign.InverseBudget
+module
+
+public import Response.SATModel.Moments
+public import Response.SATModel.Taps
+public import Response.SATSign.InverseBudget
+@[expose] public section
 
 /-!
 # The half-field test for an actual compound Poisson arm

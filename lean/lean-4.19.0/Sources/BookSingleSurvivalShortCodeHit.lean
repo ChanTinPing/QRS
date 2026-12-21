@@ -1,4 +1,7 @@
-import BookSingleSurvivalShortRoster
+module
+
+public import BookSingleSurvivalShortRoster
+@[expose] public section
 
 /-! # One genuine short defect supplies one fixed finite code -/
 namespace JSP960.BookSingleSurvival.ShortCodeHit

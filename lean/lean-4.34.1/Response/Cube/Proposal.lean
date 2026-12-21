@@ -1,4 +1,7 @@
-import Response.Cube.Logbook
+module
+
+public import Response.Cube.Logbook
+@[expose] public section
 
 noncomputable section
 open Finset

@@ -1,4 +1,7 @@
-import ZigzagTransCredit
+module
+
+public import ZigzagTransCredit
+@[expose] public section
 
 /-! On the complementary side only a single placement is involved.
 Its nongeneric, nonstar mass controls both impossible placements

@@ -1,5 +1,8 @@
-import SATPosteriorTriangle
-import SATSelectedHighEnvelope
+module
+
+public import SATPosteriorTriangle
+public import SATSelectedHighEnvelope
+@[expose] public section
 
 /-! The selected low-end posterior moments from the actual stationary pair. -/
 

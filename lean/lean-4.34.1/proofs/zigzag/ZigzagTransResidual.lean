@@ -1,4 +1,7 @@
-import ZigzagTransMerge
+module
+
+public import ZigzagTransMerge
+@[expose] public section
 
 /-! Pointwise cost inequalities. The extension normalizer cancels
 without an asymptotic approximation to the exponential of that term.

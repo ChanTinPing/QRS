@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalSupportCardinality
+module
+
+public import CriticalQuerySupercriticalSupportCardinality
+@[expose] public section
 
 /-! Geometry of a filter whose output is a vertex set and its induced
 pairs. The filter may choose positions using the entire sampled graph. -/

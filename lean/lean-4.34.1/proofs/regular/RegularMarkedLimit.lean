@@ -1,4 +1,7 @@
-import RegularMarkedMoment
+module
+
+public import RegularMarkedMoment
+@[expose] public section
 
 open Finset Filter
 open scoped Classical Topology

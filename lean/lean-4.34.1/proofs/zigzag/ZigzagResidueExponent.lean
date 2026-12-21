@@ -1,4 +1,7 @@
-import ZigzagCrossExponent
+module
+
+public import ZigzagCrossExponent
+@[expose] public section
 
 /-! Identify each subtracted term with the effective exponent of the
 corresponding individual residue, on the same ambient graph. -/

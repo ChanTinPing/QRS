@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalCompactWindow
+module
+
+public import CriticalQueryActualLateNativeCriticalCompactWindow
+@[expose] public section
 
 /-! Annealed labelled comparison for any selection of the integer
 sample size inside the supported compact, density-tuned window. Its

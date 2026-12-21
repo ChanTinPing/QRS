@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortFirstActualBadLabel
-import Mathlib.Data.Complex.Exponential
+module
+
+public import TrueFourCycleIndependentOffShortFirstActualBadLabel
+public import Mathlib.Data.Complex.Exponential
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

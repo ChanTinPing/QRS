@@ -1,4 +1,7 @@
-import ERPublicScale
+module
+
+public import ERPublicScale
+@[expose] public section
 
 /-! The two remaining terms on the same physical prefix. -/
 noncomputable section

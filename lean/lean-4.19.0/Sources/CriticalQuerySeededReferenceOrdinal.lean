@@ -1,4 +1,7 @@
-import CriticalQuerySeededReferenceExactEdges
+module
+
+public import CriticalQuerySeededReferenceExactEdges
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference
 open scoped Classical

@@ -1,4 +1,7 @@
-import CriticalQueryAdaptiveFactorial
+module
+
+public import CriticalQueryAdaptiveFactorial
+@[expose] public section
 
 /-!
 # Three fixed birth indices with multiplicities

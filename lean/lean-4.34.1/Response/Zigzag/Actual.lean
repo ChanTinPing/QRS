@@ -1,5 +1,8 @@
-import Response.Zigzag.MixedLower
-import Response.Zigzag.Shift
+module
+
+public import Response.Zigzag.MixedLower
+public import Response.Zigzag.Shift
+@[expose] public section
 open Filter Real
 open scoped Classical Topology
 noncomputable section

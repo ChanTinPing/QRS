@@ -1,5 +1,8 @@
-import SATDotRayUnweight
-import SATDotRayFiniteRead
+module
+
+public import SATDotRayUnweight
+public import SATDotRayFiniteRead
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray
 open MeasureTheory Real Finset Pack

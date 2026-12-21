@@ -1,5 +1,8 @@
-import GaussianFluctuation
-import GaussianFloor
+module
+
+public import GaussianFluctuation
+public import GaussianFloor
+@[expose] public section
 
 /-!
 # Gaussian second-moment inequality for a coordinate reflection

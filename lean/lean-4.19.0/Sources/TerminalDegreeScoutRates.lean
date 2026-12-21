@@ -1,4 +1,7 @@
-import TerminalDegreePrivateAbortMass
+module
+
+public import TerminalDegreePrivateAbortMass
+@[expose] public section
 
 /-! The calibrated true bit and the actual abort cost yield both
 certificate rates. The only additional cost of a finite private tape

@@ -1,5 +1,8 @@
-import BookJointSurvivalPaddedRates
-import BookSingleSurvivalIntegerCut
+module
+
+public import BookJointSurvivalPaddedRates
+public import BookSingleSurvivalIntegerCut
+@[expose] public section
 
 /-! Keep the lower proof's exact chosen accepted-step integer index.
 There is no floor mismatch between the upper witness sum and the

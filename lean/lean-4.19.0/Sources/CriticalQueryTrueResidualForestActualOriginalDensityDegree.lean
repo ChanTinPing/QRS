@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualOriginalDensityClip
-import CriticalQueryTrueResidualForestActualOriginalOmissionRMS
+module
+
+public import CriticalQueryTrueResidualForestActualOriginalDensityClip
+public import CriticalQueryTrueResidualForestActualOriginalOmissionRMS
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph Predictable
 open scoped Classical

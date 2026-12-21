@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualUniformL2
+module
+
+public import CriticalQueryTrueResidualForestActualUniformL2
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 noncomputable section

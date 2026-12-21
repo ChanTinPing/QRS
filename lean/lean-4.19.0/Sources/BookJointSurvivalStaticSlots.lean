@@ -1,4 +1,7 @@
-import BookJointSurvivalReducedFamily
+module
+
+public import BookJointSurvivalReducedFamily
+@[expose] public section
 
 /-! Static replay slots identify the physical cutoff as either the final
 time or one selected core coordinate. Their address space consists only

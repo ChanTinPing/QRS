@@ -1,6 +1,9 @@
-import Response.Regular.NormalizedMixed
-import Response.Regular.WildRawHard
-import Response.Regular.WildUpper
+module
+
+public import Response.Regular.NormalizedMixed
+public import Response.Regular.WildRawHard
+public import Response.Regular.WildUpper
+@[expose] public section
 
 open Real
 noncomputable section

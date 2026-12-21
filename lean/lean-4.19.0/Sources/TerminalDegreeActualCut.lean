@@ -1,5 +1,8 @@
-import TerminalDegreeActualCutBridge
-import TerminalDegreeNativeLimits
+module
+
+public import TerminalDegreeActualCutBridge
+public import TerminalDegreeNativeLimits
+@[expose] public section
 
 /-! Literal terminal degree of the actual uniform live-triangle
 deletion chain. The only additional input to the finite final window

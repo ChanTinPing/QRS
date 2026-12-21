@@ -1,4 +1,7 @@
-import BookSingleSurvivalDefectPaths
+module
+
+public import BookSingleSurvivalDefectPaths
+@[expose] public section
 
 /-!
 # Selected path witnesses include the genuinely necessary competitor losses

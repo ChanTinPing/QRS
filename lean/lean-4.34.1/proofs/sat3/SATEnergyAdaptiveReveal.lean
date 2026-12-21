@@ -1,4 +1,7 @@
-import SATEnergyColourReveal
+module
+
+public import SATEnergyColourReveal
+@[expose] public section
 
 /-!
 # Adaptive reservoir loss for a bounded local reader

@@ -1,7 +1,10 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeCfgSplit
-import TrueFourCycleOpenWedgeCanonicalOwnCell
-import TrueFourCycleOpenWedgeRosterTail
+public import TrueFourCycleOpenWedgeCfgSplit
+public import TrueFourCycleOpenWedgeCanonicalOwnCell
+public import TrueFourCycleOpenWedgeRosterTail
+@[expose] public section
 
 /-! One literal oriented owner, with the exact full ordinary/named
 loss charged on the common prefix. Exteriors ignore the dummy row. -/

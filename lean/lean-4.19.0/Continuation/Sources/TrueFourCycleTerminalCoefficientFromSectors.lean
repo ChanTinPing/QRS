@@ -1,5 +1,8 @@
-import TerminalDegreeLateEnergyThinSameMMeanTwoSided
-import TrueFourCycleNormalizedSectorLedger
+module
+
+public import TerminalDegreeLateEnergyThinSameMMeanTwoSided
+public import TrueFourCycleNormalizedSectorLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootPhysicalEndpoints
-import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootEquivalence
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootPhysicalEndpoints
+public import BookPrivateCavitySameMStaticTrueDegreeGateSignedRootEquivalence
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter intervalIntegral JSP960.BookJointSurvival JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeDirectedCatalogue
-import TrueFourCycleNormalizedDrift
+module
+
+public import TrueFourCycleEffectiveRelativeDirectedCatalogue
+public import TrueFourCycleNormalizedDrift
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory JSP960.BookPrivateCavity

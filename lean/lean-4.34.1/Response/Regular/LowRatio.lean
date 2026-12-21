@@ -1,4 +1,7 @@
-import Response.Regular.LowSurvival
+module
+
+public import Response.Regular.LowSurvival
+@[expose] public section
 
 open Real Finset Filter Topology Equiv
 noncomputable section

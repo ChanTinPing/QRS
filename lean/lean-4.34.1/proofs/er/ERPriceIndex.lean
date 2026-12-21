@@ -1,4 +1,7 @@
-import ERReportHistory
+module
+
+public import ERReportHistory
+@[expose] public section
 
 /-! The representation of the patch packet is independent of the
 choice of decidable equality on edge indices. -/

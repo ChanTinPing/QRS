@@ -1,6 +1,9 @@
-import ERGraphFee
-import ERGraphPrice
-import ERStarHistory
+module
+
+public import ERGraphFee
+public import ERGraphPrice
+public import ERStarHistory
+@[expose] public section
 
 /-! The symmetric whole-list guard removes the ordering term. The
 remaining comparison only involves actual marked and enlarged outputs. -/

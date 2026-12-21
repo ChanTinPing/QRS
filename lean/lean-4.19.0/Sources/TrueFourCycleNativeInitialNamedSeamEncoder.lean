@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialChartPaidViaCalibration
+module
+
+public import TrueFourCycleNativeInitialChartPaidViaCalibration
+@[expose] public section
 
 /-! The actual named seam injective tags are encoded in the
 five-options-per-face roster. The physical directional edge

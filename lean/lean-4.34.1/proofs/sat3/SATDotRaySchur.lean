@@ -1,4 +1,7 @@
-import SATDotRayRowBound
+module
+
+public import SATDotRayRowBound
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur

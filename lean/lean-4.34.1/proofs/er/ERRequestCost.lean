@@ -1,5 +1,8 @@
-import ERRequestDeficit
-import ERRequestStage
+module
+
+public import ERRequestDeficit
+public import ERRequestStage
+@[expose] public section
 
 /-! A fixed alphabet suffices. For each of its symbols, the expected
 deficit charge grows at most as the square root of the total edge count. -/

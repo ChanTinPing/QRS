@@ -1,6 +1,9 @@
-import ZigzagTransSides
-import ZigzagTransShortInterface
-import ZigzagRepairNextCrossOcc
+module
+
+public import ZigzagTransSides
+public import ZigzagTransShortInterface
+public import ZigzagRepairNextCrossOcc
+@[expose] public section
 
 /-! Two directions suffice. Large occupancies can be charged to
 either tail, and small occupancies are symmetrized by AM–GM. -/

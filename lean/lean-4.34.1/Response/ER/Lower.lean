@@ -1,4 +1,7 @@
-import Response.ER.Jensen
+module
+
+public import Response.ER.Jensen
+@[expose] public section
 open MeasureTheory Real Finset
 noncomputable section
 namespace Response.ER

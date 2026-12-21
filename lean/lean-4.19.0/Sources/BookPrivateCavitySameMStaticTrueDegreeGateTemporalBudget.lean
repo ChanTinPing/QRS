@@ -1,6 +1,9 @@
-import BookPrivateCavityDepth
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.GeomSum
+module
+
+public import BookPrivateCavityDepth
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Algebra.GeomSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

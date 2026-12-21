@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeExactVetoTV
-import CriticalQueryActualLateNativeUniformPaddedSigned
+module
+
+public import CriticalQueryActualLateNativeExactVetoTV
+public import CriticalQueryActualLateNativeUniformPaddedSigned
+@[expose] public section
 
 /-! At a positive fraction of the critical width the missing veto has
 a nonzero and explicitly computable TV cost; it is not a heuristic

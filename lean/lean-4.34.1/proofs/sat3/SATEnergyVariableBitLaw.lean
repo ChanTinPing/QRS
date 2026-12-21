@@ -1,4 +1,7 @@
-import SATEnergyPulseLayer
+module
+
+public import SATEnergyPulseLayer
+@[expose] public section
 noncomputable section
 open scoped Classical Topology ENNReal ProbabilityTheory
 open Finset MeasureTheory ProbabilityTheory Response.SATGraph Filter Real

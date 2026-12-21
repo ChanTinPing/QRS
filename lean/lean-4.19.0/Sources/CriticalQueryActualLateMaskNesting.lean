@@ -1,5 +1,8 @@
-import CriticalQueryActualLateEmptyMask
-import CriticalQueryActualLateDiscardMaskCounts
+module
+
+public import CriticalQueryActualLateEmptyMask
+public import CriticalQueryActualLateDiscardMaskCounts
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

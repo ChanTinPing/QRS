@@ -1,4 +1,7 @@
-import ZigzagRepairNextWitness
+module
+
+public import ZigzagRepairNextWitness
+@[expose] public section
 
 /-! Explicit losses for an intersection longer than four fifths of
 the cap. A fixed exponential charge controls the omitted row points. -/

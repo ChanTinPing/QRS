@@ -1,4 +1,7 @@
-import ERPriceAlgebra
+module
+
+public import ERPriceAlgebra
+@[expose] public section
 
 /-! Conditional report densities for each true port tag. They are
 normalized separately even at labels of very small prior mass. -/

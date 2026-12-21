@@ -1,5 +1,8 @@
-import SATEnergyFactoryCappedPacketAverage
-import SATEnergyFactoryRootLimit
+module
+
+public import SATEnergyFactoryCappedPacketAverage
+public import SATEnergyFactoryRootLimit
+@[expose] public section
 
 /-! The bounded tagged packet read used by the ordinary factory limit.
 An aborted exploration costs one; an inactive clause costs nothing.

@@ -1,5 +1,8 @@
-import BookJointSurvivalGeometry
-import BookJointSurvivalLedger
+module
+
+public import BookJointSurvivalGeometry
+public import BookJointSurvivalLedger
+@[expose] public section
 
 /-!
 # Two-book seed resources meet the moment interface

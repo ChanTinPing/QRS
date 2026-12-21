@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedCleanNoReturn
-import BookJointSurvivalBanPrune
+module
+
+public import TrueFourCyclePreplantedCleanNoReturn
+public import BookJointSurvivalBanPrune
+@[expose] public section
 
 /-! An actually entered branch outside the complete preplanted core
 can be trimmed and reset on the same physical tape. This theorem

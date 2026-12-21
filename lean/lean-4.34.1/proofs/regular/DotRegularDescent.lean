@@ -1,7 +1,10 @@
-import DotRegularBlueAverage
-import DotRegularRawTransfer
-import DotRegularAssemble
-import Response.Regular.DotRegularLowJoinMean
+module
+
+public import DotRegularBlueAverage
+public import DotRegularRawTransfer
+public import DotRegularAssemble
+public import Response.Regular.DotRegularLowJoinMean
+@[expose] public section
 
 /-! Deterministic comparison of the already verified independent
 two-port augmentation and the tilted high configurations. -/

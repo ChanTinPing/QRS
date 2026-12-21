@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshActualFixedPortRelative
+module
+
+public import TrueFourCycleIndependentOffFreshActualFixedPortRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

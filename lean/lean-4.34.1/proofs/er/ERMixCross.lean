@@ -1,4 +1,7 @@
-import ERMixCrossBudget
+module
+
+public import ERMixCrossBudget
+@[expose] public section
 
 /-! Total pairwise geometric means for mixing the high colours with
 one another and with the entire low block. -/

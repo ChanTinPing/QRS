@@ -1,4 +1,7 @@
-import ZigzagShadowCount
+module
+
+public import ZigzagShadowCount
+@[expose] public section
 
 /-! On the high side, all smaller classes created by conditional repair
 are negligible even on the scale of the smaller-layer fluctuations. -/

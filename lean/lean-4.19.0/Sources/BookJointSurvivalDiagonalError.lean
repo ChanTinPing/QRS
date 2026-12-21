@@ -1,4 +1,7 @@
-import BookJointSurvivalEnhancedBookAssembly
+module
+
+public import BookJointSurvivalEnhancedBookAssembly
+@[expose] public section
 
 /-! A deterministic positive error schedule for eventual bounds given
 separately at every fixed precision. This does not interchange the

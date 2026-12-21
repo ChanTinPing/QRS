@@ -1,4 +1,7 @@
-import ERFreshGuard
+module
+
+public import ERFreshGuard
+@[expose] public section
 
 /-! No observation of the latent success flag is needed. -/
 noncomputable section

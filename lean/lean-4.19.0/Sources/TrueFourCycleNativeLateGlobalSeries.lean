@@ -1,7 +1,10 @@
-import Mathlib.Data.Complex.ExponentialBounds
-import TrueFourCycleNativeInitialPaidOnlyCorrection
-import TrueFourCycleNativeDoubleFactorial
-import TrueFourCycleNativeFreshRowEnvelope
+module
+
+public import Mathlib.Data.Complex.ExponentialBounds
+public import TrueFourCycleNativeInitialPaidOnlyCorrection
+public import TrueFourCycleNativeDoubleFactorial
+public import TrueFourCycleNativeFreshRowEnvelope
+@[expose] public section
 
 /-! The same clock factorial pays three length inventories:
 named shape, actual old stopped births and the ordinary abstract

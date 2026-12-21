@@ -1,5 +1,8 @@
-import Response.SATGraph.Perspective
-import Response.SATGraph.Unpin
+module
+
+public import Response.SATGraph.Perspective
+public import Response.SATGraph.Unpin
+@[expose] public section
 
 /-!
 # A common observable of two empirical report laws

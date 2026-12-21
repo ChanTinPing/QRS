@@ -1,5 +1,8 @@
-import SATTaggedCap
-import SATTaggedMix
+module
+
+public import SATTaggedCap
+public import SATTaggedMix
+@[expose] public section
 
 /-! Jointly account for the signed price on row intensities and the
 downward-corrected blue prices. Rounding a cap down is not admissible. -/

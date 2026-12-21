@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortSoleAliasPositiveLength
-import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoeffMean
+module
+
+public import TrueFourCycleIndependentOffShortSoleAliasPositiveLength
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostNativeCoeffMean
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Set MeasureTheory JSP960.TrueFourCycle JSP960.BookPrivateCavity

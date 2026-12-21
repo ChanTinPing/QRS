@@ -1,4 +1,7 @@
-import Response.Regular.HardOrigin
+module
+
+public import Response.Regular.HardOrigin
+@[expose] public section
 
 open Real
 noncomputable section

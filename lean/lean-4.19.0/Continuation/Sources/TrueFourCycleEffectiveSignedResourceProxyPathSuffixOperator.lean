@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
-import TrueFourCycleEffectivePhysicalAnchorPackage
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOperatorSameField
+public import TrueFourCycleEffectivePhysicalAnchorPackage
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Real Finset Filter Set

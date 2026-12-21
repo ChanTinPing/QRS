@@ -1,4 +1,7 @@
-import SATEnergyActualUpwardCut
+module
+
+public import SATEnergyActualUpwardCut
+@[expose] public section
 
 /-!
 # Exact cavity clock locality on one physical half

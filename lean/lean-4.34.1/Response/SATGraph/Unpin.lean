@@ -1,5 +1,8 @@
-import Response.SATGraph.ConditionBill
-import Response.ERLower.CutHole
+module
+
+public import Response.SATGraph.ConditionBill
+public import Response.ERLower.CutHole
+@[expose] public section
 
 /-!
 # From a real sampled hole to a smaller graph and a fresh offer

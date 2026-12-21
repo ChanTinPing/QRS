@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryThickEuler
+module
+
+public import TrueFourCycleSameMOrdinaryThickEuler
+@[expose] public section
 
 /-! Source-only exact conditional linear drift of the true adjacency
 four-cycle. The leftover is the occupied codegree fluctuation, before

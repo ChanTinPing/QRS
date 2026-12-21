@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongExteriorAlphabet
-import TrueFourCycleNativeLateActualDeepProgram
-import TrueFourCycleNativeLateScaffoldRowsProjection
+module
+
+public import TrueFourCycleNativeLateLongExteriorAlphabet
+public import TrueFourCycleNativeLateActualDeepProgram
+public import TrueFourCycleNativeLateScaffoldRowsProjection
+@[expose] public section
 
 /-! The actual rejected ordinary pivotal coordinate is covered by
 one fixed finite chart and its decoded private suffix. Full literal

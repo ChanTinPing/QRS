@@ -1,6 +1,9 @@
-import Response.SAT.Family
-import Response.SAT.State
-import Response.SAT.Tangent
+module
+
+public import Response.SAT.Family
+public import Response.SAT.State
+public import Response.SAT.Tangent
+@[expose] public section
 open Filter Finset Real MeasureTheory
 noncomputable section
 namespace Response.SAT.Reflection

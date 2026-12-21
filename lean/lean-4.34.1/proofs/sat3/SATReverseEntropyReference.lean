@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+@[expose] public section
 
 /-! A positive reference description bounds entropy without
 assuming entropy is integrable. For actual Poisson shape alphabets

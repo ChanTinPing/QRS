@@ -1,6 +1,9 @@
-import BookJointSurvivalRelativeInducedSlack
-import BookJointSurvivalCanonicalGuard
-import BookJointSurvivalPaddedRates
+module
+
+public import BookJointSurvivalRelativeInducedSlack
+public import BookJointSurvivalCanonicalGuard
+public import BookJointSurvivalPaddedRates
+@[expose] public section
 
 /-! The same actual accepted prefix used for the maximum codegree
 proof supplies an induced-neighborhood bound on *all* support widths;

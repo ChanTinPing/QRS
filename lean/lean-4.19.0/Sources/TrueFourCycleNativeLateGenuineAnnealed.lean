@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateGenuineDirty
+module
+
+public import TrueFourCycleNativeLateGenuineDirty
+@[expose] public section
 
 /-! The genuine part of the late diagnostic can be unioned over
 all compatible decoded preplants without paying their number.

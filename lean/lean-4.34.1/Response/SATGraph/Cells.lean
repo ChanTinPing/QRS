@@ -1,4 +1,7 @@
-import Response.SATGraph.Selection
+module
+
+public import Response.SATGraph.Selection
+@[expose] public section
 
 /-!
 # Finite posterior cells

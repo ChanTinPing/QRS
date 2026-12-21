@@ -1,4 +1,7 @@
-import CriticalQueryCanonicalPositive
+module
+
+public import CriticalQueryCanonicalPositive
+@[expose] public section
 
 /-!
 # Supported canonical law and its original-slice atom, on live prefixes

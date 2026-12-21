@@ -1,4 +1,7 @@
-import TerminalDegreeUniformGridAssembly
+module
+
+public import TerminalDegreeUniformGridAssembly
+@[expose] public section
 
 /-!
 # The finite grid need not be conditioned on having no ties

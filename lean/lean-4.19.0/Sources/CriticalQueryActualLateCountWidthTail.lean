@@ -1,5 +1,8 @@
-import CriticalQueryActualLateCountNoise
-import CriticalQueryActualStencilWholeProduct
+module
+
+public import CriticalQueryActualLateCountNoise
+public import CriticalQueryActualStencilWholeProduct
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

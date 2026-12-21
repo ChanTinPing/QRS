@@ -1,6 +1,9 @@
-import ZigzagTransSites
-import ZigzagTransShortCells
-import ZigzagRepairNextWeightedScore
+module
+
+public import ZigzagTransSites
+public import ZigzagTransShortCells
+public import ZigzagRepairNextWeightedScore
+@[expose] public section
 
 /-! The normalized conditional placement law, and its
 one-sided score bound after the one-hole tilt. -/

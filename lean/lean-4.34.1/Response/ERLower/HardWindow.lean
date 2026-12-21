@@ -1,4 +1,7 @@
-import Response.ERLower.RateBridge
+module
+
+public import Response.ERLower.RateBridge
+@[expose] public section
 
 open Finset Real Response.ER Response.Overlap MeasureTheory
 noncomputable section

@@ -1,4 +1,7 @@
-import SATEnergyCountableReadFiltration
+module
+
+public import SATEnergyCountableReadFiltration
+@[expose] public section
 
 /-! An endogeny interface for the *discrete* shape filtration: a decaying
 stationary conditional-variance estimate makes the field measurable from all

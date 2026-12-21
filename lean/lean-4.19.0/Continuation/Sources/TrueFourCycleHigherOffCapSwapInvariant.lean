@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffReplicaRawCap
-import TrueFourCycleHigherOffClockSwap
+module
+
+public import TrueFourCycleHigherOffReplicaRawCap
+public import TrueFourCycleHigherOffClockSwap
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookSingleSurvival.Catalog

@@ -1,4 +1,7 @@
-import Response.Regular.TwiceProduct
+module
+
+public import Response.Regular.TwiceProduct
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

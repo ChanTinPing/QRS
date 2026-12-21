@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathActualMarginalMatrixDelta
-import TrueFourCycleEffectiveProxySignedCycleOneSided
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathActualMarginalMatrixDelta
+public import TrueFourCycleEffectiveProxySignedCycleOneSided
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter Matrix MeasureTheory Real

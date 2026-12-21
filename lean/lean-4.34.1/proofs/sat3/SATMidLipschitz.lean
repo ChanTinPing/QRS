@@ -1,4 +1,7 @@
-import SATMidScale
+module
+
+public import SATMidScale
+@[expose] public section
 
 /-! At any strictly contracted radius, the real moment rays are uniformly
 Lipschitz in the posterior coordinate, including at zero. -/

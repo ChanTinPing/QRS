@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
-import BookPrivateCavitySameMStaticTrueDegreeGatePicardLimit
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateParameterJoint
+public import BookPrivateCavitySameMStaticTrueDegreeGatePicardLimit
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset JSP960.BookPrivateCavity.SameM.DegreeEnergy

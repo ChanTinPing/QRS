@@ -1,6 +1,9 @@
-import TrueFourCycleActiveIncidenceBudget
-import TrueFourCycleForwardNamedSlots
-import TrueFourCycleTrueForwardRawCap
+module
+
+public import TrueFourCycleActiveIncidenceBudget
+public import TrueFourCycleForwardNamedSlots
+public import TrueFourCycleTrueForwardRawCap
+@[expose] public section
 
 /-! Each physical edge is consumed at most once in each of the two
 true worlds. Thus removing an arbitrary fixed subfamily of the marked

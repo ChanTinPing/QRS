@@ -1,5 +1,8 @@
-import Response.Regular.PivotPortScale
-import Response.Regular.PivotCounts
+module
+
+public import Response.Regular.PivotPortScale
+public import Response.Regular.PivotCounts
+@[expose] public section
 
 open Finset Filter Topology Real
 noncomputable section

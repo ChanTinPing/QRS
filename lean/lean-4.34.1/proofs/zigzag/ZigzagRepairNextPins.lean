@@ -1,4 +1,7 @@
-import ZigzagTransPrescribed
+module
+
+public import ZigzagTransPrescribed
+@[expose] public section
 
 /-! Fixed-slot probabilities for a single prescribed column. -/
 open Finset Real

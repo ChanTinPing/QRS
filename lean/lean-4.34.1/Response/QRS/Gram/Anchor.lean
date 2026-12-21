@@ -1,5 +1,8 @@
-import Response.QRS.Gram.Selected
-import Mathlib.Analysis.InnerProductSpace.Positive
+module
+
+public import Response.QRS.Gram.Selected
+public import Mathlib.Analysis.InnerProductSpace.Positive
+@[expose] public section
 
 /-!
 # Comparing raw and selected energies by two positive semidefinite matrices

@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWAtomLaw
-import CriticalQueryActualLateNativeCyclicPGWReplayEncoding
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWAtomLaw
+public import CriticalQueryActualLateNativeCyclicPGWReplayEncoding
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateLongExteriorCanonicalCfg
-import TrueFourCycleNativeLateOrdinaryEffectiveCanonical
-import TrueFourCycleNativeLateLongRawScalar
+module
+
+public import TrueFourCycleNativeLateLongExteriorCanonicalCfg
+public import TrueFourCycleNativeLateOrdinaryEffectiveCanonical
+public import TrueFourCycleNativeLateLongRawScalar
+@[expose] public section
 
 /-! Keep the support of the cone when paying a raw-depth loss.
 Discarding the prefix planting indicator here would cost all

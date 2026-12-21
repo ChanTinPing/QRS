@@ -1,5 +1,8 @@
-import Response.SAT.GBits
-import Response.SAT.GPaid
+module
+
+public import Response.SAT.GBits
+public import Response.SAT.GPaid
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

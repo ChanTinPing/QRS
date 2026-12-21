@@ -1,5 +1,8 @@
-import SATReverseVariablePanelDecoder
-import SATReverseVariableWholePalm
+module
+
+public import SATReverseVariablePanelDecoder
+public import SATReverseVariableWholePalm
+@[expose] public section
 
 /-! Markov reconstruction from one full variable record, a public
 clause panel and an entry sign. Its auxiliary randomness is a single

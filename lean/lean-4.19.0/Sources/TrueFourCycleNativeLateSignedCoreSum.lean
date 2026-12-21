@@ -1,4 +1,7 @@
-import TrueFourCycleNativeLateIntegratedExterior
+module
+
+public import TrueFourCycleNativeLateIntegratedExterior
+@[expose] public section
 
 /-! The finite grouped-clock errors now sum over the entire real
 physical marker roster, retaining one original iid tape and the

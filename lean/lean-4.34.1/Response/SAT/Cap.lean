@@ -1,5 +1,8 @@
-import Response.SAT.Inverse
-import Response.SAT.Deriv
+module
+
+public import Response.SAT.Inverse
+public import Response.SAT.Deriv
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

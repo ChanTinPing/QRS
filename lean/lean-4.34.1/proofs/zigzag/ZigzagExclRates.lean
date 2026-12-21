@@ -1,4 +1,7 @@
-import ZigzagExclSum
+module
+
+public import ZigzagExclSum
+@[expose] public section
 
 /-! The mixed costs of the conditional Laplace estimate have exponent zero.
 The tagged mean has order n^(1+δ) and each tag has order n^(−δ). -/

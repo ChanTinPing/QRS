@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualNativeSupPower
+module
+
+public import CriticalQueryTrueResidualForestActualNativeSupPower
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset SimpleGraph Predictable FIFO JSP960.BookJointSurvival.Timeline JSP960.TerminalDegreeAdaptive
 open scoped Topology Classical

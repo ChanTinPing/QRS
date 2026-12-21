@@ -1,4 +1,7 @@
-import ZigzagRepairNextResidual
+module
+
+public import ZigzagRepairNextResidual
+@[expose] public section
 
 /-! Exact extraction of the common classes, followed by the
 fixed-slot bound on the remaining intersections. -/

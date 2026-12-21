@@ -1,5 +1,8 @@
-import SATEnergyPriceColumnsBary
-import SATEnergyWordSaves
+module
+
+public import SATEnergyPriceColumnsBary
+public import SATEnergyWordSaves
+@[expose] public section
 
 /-! The full unnormalized tax at each public owner is exactly the
 intensity of its marked ports. No exceptional treatment of empty words. -/

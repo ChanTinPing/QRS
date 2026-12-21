@@ -1,4 +1,7 @@
-import ERResidualPositions
+module
+
+public import ERResidualPositions
+@[expose] public section
 
 /-! The physical letter experiment is the remaining input for the threshold and location results. -/
 noncomputable section

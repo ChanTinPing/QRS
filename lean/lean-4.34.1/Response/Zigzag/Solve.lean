@@ -1,4 +1,7 @@
-import Response.Zigzag.Tilt
+module
+
+public import Response.Zigzag.Tilt
+@[expose] public section
 open Filter Real Finset
 open scoped Topology Classical
 noncomputable section

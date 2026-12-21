@@ -1,7 +1,10 @@
+module
+
 -- Source-only: exact same proxy existence witness through the slim raw ABI.
 -- No extra solution, change of sources, or uniqueness theorem is used.
-import TrueFourCycleRawProxyNativeComparison
-import TrueFourCycleRawProxyEffectiveSameEquation
+public import TrueFourCycleRawProxyNativeComparison
+public import TrueFourCycleRawProxyEffectiveSameEquation
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

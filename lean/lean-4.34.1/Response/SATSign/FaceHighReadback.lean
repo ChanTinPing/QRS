@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighWarningCoeff
+module
+
+public import Response.SATSign.FaceHighWarningCoeff
+@[expose] public section
 
 namespace Response.SATSign
 open MeasureTheory Finset Set Filter Topology

@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffInjectivePositiveAtom
+module
+
+public import TrueFourCycleIndependentOffInjectivePositiveAtom
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess

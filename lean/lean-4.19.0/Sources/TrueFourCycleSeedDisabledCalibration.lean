@@ -1,7 +1,10 @@
-import TrueFourCycleNativeTerminalBanned
-import TrueFourCycleNativeTerminalEndpoint
-import TrueFourCycleTriangleSeed
-import TrueFourCycleActualSixModerateCommon
+module
+
+public import TrueFourCycleNativeTerminalBanned
+public import TrueFourCycleNativeTerminalEndpoint
+public import TrueFourCycleTriangleSeed
+public import TrueFourCycleActualSixModerateCommon
+@[expose] public section
 
 /-! Suppressing the planted seed face adds at most one ban per true
 resource row, even while the witness imposes a further adaptive ban.

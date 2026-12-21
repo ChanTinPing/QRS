@@ -1,6 +1,9 @@
-import Response.Regular.RepairMass
-import Response.Regular.RepairDecrease
-import Response.Regular.RepairReserve
+module
+
+public import Response.Regular.RepairMass
+public import Response.Regular.RepairDecrease
+public import Response.Regular.RepairReserve
+@[expose] public section
 
 open Finset Response.Regular.SelfClass
 open scoped Classical

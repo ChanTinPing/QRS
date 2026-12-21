@@ -1,6 +1,9 @@
-import ZigzagMenuFraction
-import ZigzagPosMomCover
-import ZigzagShadowWindow
+module
+
+public import ZigzagMenuFraction
+public import ZigzagPosMomCover
+public import ZigzagShadowWindow
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

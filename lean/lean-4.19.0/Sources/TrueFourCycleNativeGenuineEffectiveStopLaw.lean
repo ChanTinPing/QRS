@@ -1,4 +1,7 @@
-import TrueFourCycleNativeGuardedScopedEffective
+module
+
+public import TrueFourCycleNativeGuardedScopedEffective
+@[expose] public section
 
 /-! Exact genuine-to-effective geometry-stop identity, before
 paying any marked remainder. The second tape continues with

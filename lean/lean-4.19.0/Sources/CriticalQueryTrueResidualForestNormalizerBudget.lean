@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestDegreeTilt
+module
+
+public import CriticalQueryTrueResidualForestDegreeTilt
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

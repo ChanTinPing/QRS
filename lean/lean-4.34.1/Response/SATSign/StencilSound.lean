@@ -1,4 +1,7 @@
-import Response.SATSign.Stencils
+module
+
+public import Response.SATSign.Stencils
+@[expose] public section
 
 namespace Response.SATSign
 open Finset Response.ER

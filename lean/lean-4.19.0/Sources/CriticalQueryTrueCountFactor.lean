@@ -1,4 +1,7 @@
-import CriticalQueryMaximalMarkCoupling
+module
+
+public import CriticalQueryMaximalMarkCoupling
+@[expose] public section
 
 /-! Exact integer lift for a single physical host row. Conditional on the
 number of discoveries, their *set* is uniformly distributed among the

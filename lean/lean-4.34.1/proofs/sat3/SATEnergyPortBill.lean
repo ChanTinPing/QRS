@@ -1,5 +1,8 @@
-import SATEnergyPortSelected
-import SATEnergyPortProduct
+module
+
+public import SATEnergyPortSelected
+public import SATEnergyPortProduct
+@[expose] public section
 
 /-! The finite fixed point dominates the likelihood bill of every selected
 head. Only this inequality will pass through the cofinal weak limit. -/

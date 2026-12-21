@@ -1,4 +1,7 @@
-import ZigzagPosMomDeviation
+module
+
+public import ZigzagPosMomDeviation
+@[expose] public section
 
 /-! An actual threshold test against the repair kernel is bounded
 by the safe projected test plus the squared discarded fluctuation. -/

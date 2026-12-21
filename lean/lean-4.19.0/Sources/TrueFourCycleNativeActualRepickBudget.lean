@@ -1,4 +1,7 @@
-import TrueFourCycleNativeRepickIntervalBudget
+module
+
+public import TrueFourCycleNativeRepickIntervalBudget
+@[expose] public section
 
 /-! Re-pick actual consecutive routes. Each route loses its final
 unpayable incoming port, and at most two additional ordinal seams

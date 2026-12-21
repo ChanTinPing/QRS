@@ -1,5 +1,8 @@
-import Response.Regular.SplitShift
-import Response.Regular.SplitFrame
+module
+
+public import Response.Regular.SplitShift
+public import Response.Regular.SplitFrame
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

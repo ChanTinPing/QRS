@@ -1,4 +1,7 @@
-import TrueFourCycleActualZeroBrace
+module
+
+public import TrueFourCycleActualZeroBrace
+@[expose] public section
 
 /-! Count the *whole* preplanted path, before the actual diagnostic.
 The tested seed triangle is closed and disabled. A new diagnostic

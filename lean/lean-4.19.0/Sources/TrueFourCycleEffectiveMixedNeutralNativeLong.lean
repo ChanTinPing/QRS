@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
-import TrueFourCycleEffectiveSignedPrefixSingleFaceTop
-import TrueFourCycleEffectiveMixedNeutralUnitBudget
+module
+
+public import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+public import TrueFourCycleEffectiveSignedPrefixSingleFaceTop
+public import TrueFourCycleEffectiveMixedNeutralUnitBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set Filter MeasureTheory Matrix

@@ -1,4 +1,7 @@
-import SATEnergyLiteralFullSpine
+module
+
+public import SATEnergyLiteralFullSpine
+@[expose] public section
 
 /-! Order reversal for the finite iid marked-spine measure. This is
 only a relabelling, including for the unnormalized signed-slot measure. -/

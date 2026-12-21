@@ -1,4 +1,7 @@
-import Response.SumFree.Core.Trajectories
+module
+
+public import Response.SumFree.Core.Trajectories
+@[expose] public section
 
 namespace Response.SumFree
 open Finset Classical Real Protected Paths

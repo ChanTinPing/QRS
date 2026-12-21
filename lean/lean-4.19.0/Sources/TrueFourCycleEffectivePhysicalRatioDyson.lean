@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveCavityPhaseTail
-import TrueFourCycleEffectivePhysicalDyson
+module
+
+public import TrueFourCycleEffectiveCavityPhaseTail
+public import TrueFourCycleEffectivePhysicalDyson
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Matrix Set

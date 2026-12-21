@@ -1,4 +1,7 @@
-import BookJointSurvivalSeedRun
+module
+
+public import BookJointSurvivalSeedRun
+@[expose] public section
 
 /-! The real completed positive and first cap-crossing permits are
 identified with bounded finite code spaces uniformly in the prefix. -/

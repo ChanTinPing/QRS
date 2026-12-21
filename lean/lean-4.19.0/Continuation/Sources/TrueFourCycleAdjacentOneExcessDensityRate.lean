@@ -1,5 +1,8 @@
+module
+
 -- Uncompiled: occupied diagonal contributes the fifth rim-or-missing power.
-import TrueFourCycleHigherOffSameDensityCellRate
+public import TrueFourCycleHigherOffSameDensityCellRate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

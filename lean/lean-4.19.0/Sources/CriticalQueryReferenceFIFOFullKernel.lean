@@ -1,6 +1,9 @@
-import CriticalQueryReferenceFIFOClosure
-import CriticalQueryReferenceFIFOTapeAdjacency
-import CriticalQueryReferenceVetoKernel
+module
+
+public import CriticalQueryReferenceFIFOClosure
+public import CriticalQueryReferenceFIFOTapeAdjacency
+public import CriticalQueryReferenceVetoKernel
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

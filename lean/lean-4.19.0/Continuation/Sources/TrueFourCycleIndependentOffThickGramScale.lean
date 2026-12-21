@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffThickPhysicalSquareScale
+module
+
+public import TrueFourCycleIndependentOffThickPhysicalSquareScale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Filter JSP960.TrueFourCycle

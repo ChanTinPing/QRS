@@ -1,5 +1,8 @@
-import CriticalQueryMarkedRateAccounting
-import CriticalQueryTrueResidualForestNativeCorePlantedOccupation
+module
+
+public import CriticalQueryMarkedRateAccounting
+public import CriticalQueryTrueResidualForestNativeCorePlantedOccupation
+@[expose] public section
 namespace JSP960.CriticalQuery.Poissonization
 open Finset Predictable FixedSample
 open scoped Classical

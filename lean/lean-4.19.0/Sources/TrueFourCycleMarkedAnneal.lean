@@ -1,4 +1,7 @@
-import TrueFourCycleStampedWord
+module
+
+public import TrueFourCycleStampedWord
+@[expose] public section
 
 /-! Absolute marked errors require summing over pivots, not merely
 bounding the probability that some pivot fails. A pivot-stamped code

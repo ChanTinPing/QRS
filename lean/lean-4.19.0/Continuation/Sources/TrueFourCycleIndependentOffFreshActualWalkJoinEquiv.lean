@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshWalkExactMasks
+module
+
+public import TrueFourCycleIndependentOffFreshWalkExactMasks
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

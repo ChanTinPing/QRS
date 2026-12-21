@@ -1,7 +1,10 @@
-import TrueFourCycleNativeParentHullDefs
-import TrueFourCycleNativeConeDirectedGate
-import TrueFourCycleNativeActualOpenReplay
-import BookSingleSurvivalAllPairPool
+module
+
+public import TrueFourCycleNativeParentHullDefs
+public import TrueFourCycleNativeConeDirectedGate
+public import TrueFourCycleNativeActualOpenReplay
+public import BookSingleSurvivalAllPairPool
+@[expose] public section
 
 /-! Reverse geometry: the spokes of any fully enrolled, parent-closed
 actual induced long cone are ordinary in the original three-seed

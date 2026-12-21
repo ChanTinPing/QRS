@@ -1,5 +1,8 @@
-import TrueFourCycleTrueForwardForest
-import Mathlib.Data.Finset.Max
+module
+
+public import TrueFourCycleTrueForwardForest
+public import Mathlib.Data.Finset.Max
+@[expose] public section
 
 /-! The two genuine influence ancestries form at most three monotone
 pieces. A physical occurrence common to both ancestries cannot be

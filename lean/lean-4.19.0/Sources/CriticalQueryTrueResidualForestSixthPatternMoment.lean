@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestSixthCanonical
-import CriticalQueryTrueResidualForestSixthTail
+module
+
+public import CriticalQueryTrueResidualForestSixthCanonical
+public import CriticalQueryTrueResidualForestSixthTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

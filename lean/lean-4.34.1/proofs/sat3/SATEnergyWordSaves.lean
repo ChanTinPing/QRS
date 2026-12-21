@@ -1,5 +1,8 @@
-import SATEnergyCostHead
-import SATReverseCountablePosteriorPortTilt
+module
+
+public import SATEnergyCostHead
+public import SATReverseCountablePosteriorPortTilt
+@[expose] public section
 
 /-! The honest, unnormalised density of one word.  Its cap is exact
 at perfectly revealing incoming reports, irrespective of arity. -/

@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighBlueMark
-import Response.SAT.Mix
+module
+
+public import Response.SATSign.FaceHighBlueMark
+public import Response.SAT.Mix
+@[expose] public section
 
 /-! A one-point replacement uniformly in a deterministic background passes
 to every finite number of iid marks, then to a Poisson total. -/

@@ -1,6 +1,9 @@
-import CriticalQueryActualLateNativeCyclicPGWSeededPin
-import CriticalQueryActualLateNativeCyclicPGWSeedPairMatch
-import CriticalQuerySeededReferenceCanvasOrder
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWSeededPin
+public import CriticalQueryActualLateNativeCyclicPGWSeedPairMatch
+public import CriticalQuerySeededReferenceCanvasOrder
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestGraphicPoincare
-import CriticalQueryTrueResidualForestPhysicalSwitchEnergy
+module
+
+public import CriticalQueryTrueResidualForestGraphicPoincare
+public import CriticalQueryTrueResidualForestPhysicalSwitchEnergy
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

@@ -1,5 +1,8 @@
-import TrueFourCycleActualSixModerateAnnealed
-import TrueFourCycleActualSixModerateRate
+module
+
+public import TrueFourCycleActualSixModerateAnnealed
+public import TrueFourCycleActualSixModerateRate
+@[expose] public section
 
 /-! Moderate genuine diagnostics on the shared accepted integer cut.
 Only the actual stopped spread gate and the finite physical

@@ -1,5 +1,8 @@
-import RegularTapeSwitch
-import Response.Regular.JoinedCounts
+module
+
+public import RegularTapeSwitch
+public import Response.Regular.JoinedCounts
+@[expose] public section
 
 /-! Exact formula for a local atom in a star histogram tilt of a matching. -/
 open Finset Equiv

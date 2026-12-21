@@ -1,4 +1,7 @@
-import CriticalQueryActualLateDelayedReportTV
+module
+
+public import CriticalQueryActualLateDelayedReportTV
+@[expose] public section
 
 /-! Only the deterministic retained endpoint positions of this row are
 assigned rate. The global ordinal alphabet makes no contribution from

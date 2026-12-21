@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestPhysicalCount
-import CriticalQueryTrueResidualForestActualDegreePowerBudget
+module
+
+public import CriticalQueryTrueResidualForestPhysicalCount
+public import CriticalQueryTrueResidualForestActualDegreePowerBudget
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset FixedSample
 open scoped Classical

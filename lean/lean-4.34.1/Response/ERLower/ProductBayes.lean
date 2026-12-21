@@ -1,5 +1,8 @@
-import Response.ERLower.BayesProbe
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Response.ERLower.BayesProbe
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+@[expose] public section
 
 /-! Product reports retain exact independent posteriors before the
 single star/edge legality conditioning. -/

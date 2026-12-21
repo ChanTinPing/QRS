@@ -1,6 +1,9 @@
-import SATEnergyPortTruncation
-import SATEnergyPortPaid
-import SATEnergyPortReady
+module
+
+public import SATEnergyPortTruncation
+public import SATEnergyPortPaid
+public import SATEnergyPortReady
+@[expose] public section
 
 /-! The first half of Passage: no price, entropy bound or a priori
 fixed point in the countable alphabet is used to pass the read. -/

@@ -1,5 +1,8 @@
-import Mathlib.Algebra.Order.Star.Real
-import Response.QRS.Gram.Insertion
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Response.QRS.Gram.Insertion
+@[expose] public section
 
 /-!
 # A comparison along a chain of frozen insertions

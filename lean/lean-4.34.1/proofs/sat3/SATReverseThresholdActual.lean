@@ -1,5 +1,8 @@
-import SATReverseModel
-import SATDotSelectedActual
+module
+
+public import SATReverseModel
+public import SATDotSelectedActual
+@[expose] public section
 
 /-!
 # The strict random 3-SAT threshold

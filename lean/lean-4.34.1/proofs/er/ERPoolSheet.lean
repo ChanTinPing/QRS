@@ -1,4 +1,7 @@
-import ERPortResidual
+module
+
+public import ERPortResidual
+@[expose] public section
 
 /-! Conditional on the public partition and the private star data,
 only the displayed order is random. The independent score below

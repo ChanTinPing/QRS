@@ -1,5 +1,8 @@
-import RegularPruneDefs
-import RegularPruneTails
+module
+
+public import RegularPruneDefs
+public import RegularPruneTails
+@[expose] public section
 
 /-! Local failures have uniformly vanishing relative mass. Changes of
 linear size are charged separately against the absolute expansion estimate. -/

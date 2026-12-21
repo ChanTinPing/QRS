@@ -1,5 +1,8 @@
-import CriticalQueryPerronSmoothing
-import CriticalQueryAdaptiveBinBudget
+module
+
+public import CriticalQueryPerronSmoothing
+public import CriticalQueryAdaptiveBinBudget
+@[expose] public section
 
 /-!
 # Whole-bin error from actual terminal-host codegree columns and FIFO cohorts

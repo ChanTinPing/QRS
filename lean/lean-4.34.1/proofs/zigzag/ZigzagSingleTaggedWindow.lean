@@ -1,6 +1,9 @@
-import ZigzagSingleOmittedTags
-import ZigzagTaggedLawFormula
-import ZigzagHighGraphPairWindow
+module
+
+public import ZigzagSingleOmittedTags
+public import ZigzagTaggedLawFormula
+public import ZigzagHighGraphPairWindow
+@[expose] public section
 
 /-! The signed-field tagged graph mean of a single proper placement
 has both the upper and lower exponent from VII (4). -/

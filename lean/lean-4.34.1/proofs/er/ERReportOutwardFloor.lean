@@ -1,5 +1,8 @@
-import ERReportPhysicalOutward
-import ERReportOrbitStock
+module
+
+public import ERReportPhysicalOutward
+public import ERReportOrbitStock
+@[expose] public section
 /-! Convert the real prefix's physical stock band to the conditional
 outward estimate. Deleting the named root can remove at most one
 socket from its symbol class. -/

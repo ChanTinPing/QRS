@@ -1,5 +1,8 @@
-import Response.ERLower.PairTarget
-import Response.ERLower.PortfolioWitness
+module
+
+public import Response.ERLower.PairTarget
+public import Response.ERLower.PortfolioWitness
+@[expose] public section
 
 /-! The final transfer accepts an ordinary real public experiment:
 all averaged quantities are for its original public law, and the

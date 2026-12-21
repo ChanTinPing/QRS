@@ -1,6 +1,9 @@
-import Response.Regular.CappedLimit
-import Response.Regular.PointwiseSum
-import Response.Regular.UniformWordCosts
+module
+
+public import Response.Regular.CappedLimit
+public import Response.Regular.PointwiseSum
+public import Response.Regular.UniformWordCosts
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

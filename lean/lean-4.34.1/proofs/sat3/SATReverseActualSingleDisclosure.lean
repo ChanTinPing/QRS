@@ -1,4 +1,7 @@
-import SATReverseActualJointSummable
+module
+
+public import SATReverseActualJointSummable
+@[expose] public section
 
 /-! The other distance parity: one hidden child, same conditional
 bit. Sum under the original shape law, not the masked one. -/

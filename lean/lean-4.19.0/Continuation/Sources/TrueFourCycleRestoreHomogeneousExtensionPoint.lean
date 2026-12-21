@@ -1,4 +1,7 @@
-import TrueFourCycleRestoreHomogeneousMissing
+module
+
+public import TrueFourCycleRestoreHomogeneousMissing
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.RemovalTerminalLaw

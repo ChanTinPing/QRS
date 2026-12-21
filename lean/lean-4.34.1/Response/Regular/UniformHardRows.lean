@@ -1,5 +1,8 @@
-import Response.Regular.HardInputRows
-import Response.Regular.UniformSelected
+module
+
+public import Response.Regular.HardInputRows
+public import Response.Regular.UniformSelected
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

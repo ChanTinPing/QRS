@@ -1,5 +1,8 @@
-import Response.SATGraph.Shannon
-import Response.SATGraph.Offers
+module
+
+public import Response.SATGraph.Shannon
+public import Response.SATGraph.Offers
+@[expose] public section
 
 /-!
 # Exact calibration without changing the address law

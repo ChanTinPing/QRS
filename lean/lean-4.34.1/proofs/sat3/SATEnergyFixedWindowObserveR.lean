@@ -1,4 +1,7 @@
-import SATEnergyFixedWindowScoreR
+module
+
+public import SATEnergyFixedWindowScoreR
+@[expose] public section
 
 /-! The root stream and every child stream of the oriented read. -/
 noncomputable section

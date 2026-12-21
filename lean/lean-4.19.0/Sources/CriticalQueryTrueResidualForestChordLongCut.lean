@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestChordProjectionTraces
-import CriticalQueryTrueResidualForestChordRelativeTransfer
+module
+
+public import CriticalQueryTrueResidualForestChordProjectionTraces
+public import CriticalQueryTrueResidualForestChordRelativeTransfer
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

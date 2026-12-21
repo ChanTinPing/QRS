@@ -1,4 +1,7 @@
-import ERReportCut
+module
+
+public import ERReportCut
+@[expose] public section
 
 /-! Pay the probability of a failure to go outward under the already
 pinned pool, never via an unconditional event divided by a rare hole. -/

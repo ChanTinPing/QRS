@@ -1,4 +1,7 @@
-import Response.SATModel.Packets
+module
+
+public import Response.SATModel.Packets
+@[expose] public section
 
 /-!
 # A fixed-probe transfer from finite packets to input laws

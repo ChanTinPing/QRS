@@ -1,5 +1,8 @@
-import Response.Regular.Gaps
-import Response.Regular.Bracket
+module
+
+public import Response.Regular.Gaps
+public import Response.Regular.Bracket
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

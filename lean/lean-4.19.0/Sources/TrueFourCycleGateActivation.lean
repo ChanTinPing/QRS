@@ -1,4 +1,7 @@
-import TrueFourCycleCoordinateSplit
+module
+
+public import TrueFourCycleCoordinateSplit
+@[expose] public section
 
 /-! Cause-specific clock identity for an actual accepted triangle. The
 three tested resources use a single disabled physical clock array,

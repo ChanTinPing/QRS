@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeLongCoreProduction
-import CriticalQueryActualLateNativeGrowingStoppedModeGate
+module
+
+public import CriticalQueryActualLateNativeLongCoreProduction
+public import CriticalQueryActualLateNativeGrowingStoppedModeGate
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Real FIFO Predictable Poissonization Reference JSP960.BookJointSurvival.Timeline

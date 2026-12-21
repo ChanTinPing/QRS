@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedPropagatorBoth
-import TrueFourCycleEffectiveSignedVolterraDifference
+module
+
+public import TrueFourCycleEffectiveSignedPropagatorBoth
+public import TrueFourCycleEffectiveSignedVolterraDifference
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Set NormedSpace MeasureTheory Finset intervalIntegral

@@ -1,5 +1,8 @@
-import ERResidualCode
-import ERResidualOffer
+module
+
+public import ERResidualCode
+public import ERResidualOffer
+@[expose] public section
 
 /-! The same visible graph always supplies the same uniform physical
 hole. The fallback outside the actual hole count is immaterial. -/

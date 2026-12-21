@@ -1,4 +1,7 @@
-import Response.ERLower.CutHole
+module
+
+public import Response.ERLower.CutHole
+@[expose] public section
 /-! Relabel a subset of the *original* slot addresses as old, siblings,
 and the nominated root. The exterior restriction and hole event are
 tested on the actual parent graph, not a freshly sampled copy. -/

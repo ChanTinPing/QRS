@@ -1,4 +1,7 @@
-import TrueFourCycleNaturalMeanDecomposition
+module
+
+public import TrueFourCycleNaturalMeanDecomposition
+@[expose] public section
 
 /-! Draft finite rim geometry and active/passive weights for the
 higher/opposite OFF remainder. The physical first-extra coloring

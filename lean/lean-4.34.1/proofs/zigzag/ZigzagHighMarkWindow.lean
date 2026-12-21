@@ -1,5 +1,8 @@
-import ZigzagHighMarkCorrections
-import Response.Zigzag.Sum
+module
+
+public import ZigzagHighMarkCorrections
+public import Response.Zigzag.Sum
+@[expose] public section
 
 /-! All residual high-side mark corrections vanish uniformly above
 the one-third threshold. -/

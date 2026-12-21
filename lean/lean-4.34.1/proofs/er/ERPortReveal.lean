@@ -1,4 +1,7 @@
-import ERPortSwap
+module
+
+public import ERPortSwap
+@[expose] public section
 
 /-! A one-step estimate on the public alphabet. Using the source
 multiplicity in the denominator permits summation without inverse

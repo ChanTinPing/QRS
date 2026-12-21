@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualRepickBudget
+module
+
+public import TrueFourCycleNativeActualRepickBudget
+@[expose] public section
 
 /-! The all-reachable interval union, rather than the paid-old
 subcollection, determines which future paired ports must be

@@ -1,5 +1,8 @@
-import Response.SATModel.Samples
-import Response.SATModel.Shifted
+module
+
+public import Response.SATModel.Samples
+public import Response.SATModel.Shifted
+@[expose] public section
 
 /-!
 # Shared dyadic blocks for all powers up to 65536

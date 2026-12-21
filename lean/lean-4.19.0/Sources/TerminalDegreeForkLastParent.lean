@@ -1,4 +1,7 @@
-import TerminalDegreeActualForkTriples
+module
+
+public import TerminalDegreeActualForkTriples
+@[expose] public section
 
 /-! At a real fork, both first child rows continue the same last birth
 of the common stem. This identifies the bridge in marked ancestry

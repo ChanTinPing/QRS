@@ -1,4 +1,7 @@
-import ERPriceCancel
+module
+
+public import ERPriceCancel
+@[expose] public section
 
 /-! Only the old star and the new edge need support estimates. -/
 noncomputable section

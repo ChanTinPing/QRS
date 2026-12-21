@@ -1,4 +1,7 @@
-import Response.SATModel.IntegralRows
+module
+
+public import Response.SATModel.IntegralRows
+@[expose] public section
 
 /-!
 # The exact integer code for the baseline matrix

@@ -1,6 +1,9 @@
-import SATTaggedOffer
-import SATTaggedScalar
-import SATTaggedBox
+module
+
+public import SATTaggedOffer
+public import SATTaggedScalar
+public import SATTaggedBox
+@[expose] public section
 
 /-! Enclose only ten scalar function evaluations per cell. The
 logarithmic mean Ψ receives its continuous value at the zero corner. -/

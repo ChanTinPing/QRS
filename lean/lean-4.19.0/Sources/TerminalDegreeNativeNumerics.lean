@@ -1,5 +1,8 @@
-import TerminalDegreePrivateAbortMass
-import BookPrivateCavityBFLTriangleActual
+module
+
+public import TerminalDegreePrivateAbortMass
+public import BookPrivateCavityBFLTriangleActual
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 

@@ -1,5 +1,8 @@
-import Response.SATGraph.Perspective
-import Response.SATGraph.Tariff
+module
+
+public import Response.SATGraph.Perspective
+public import Response.SATGraph.Tariff
+@[expose] public section
 
 /-!
 # The posterior test of one free port of a partially attached packet

@@ -1,5 +1,8 @@
-import FVGibbsSpec
-import Phase
+module
+
+public import FVGibbsSpec
+public import Phase
+@[expose] public section
 
 /-!
 # A common deterministic witness across the boundary and Gibbs tests

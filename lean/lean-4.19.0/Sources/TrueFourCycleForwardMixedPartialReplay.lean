@@ -1,5 +1,8 @@
-import TrueFourCycleForwardTwoRawPaid
-import TrueFourCycleForwardPartialPayment
+module
+
+public import TrueFourCycleForwardTwoRawPaid
+public import TrueFourCycleForwardPartialPayment
+@[expose] public section
 
 /-! Direct replay of just the retained paired assays. The two clock
 worlds are allowed distinct clocks at the omitted pivot. Static

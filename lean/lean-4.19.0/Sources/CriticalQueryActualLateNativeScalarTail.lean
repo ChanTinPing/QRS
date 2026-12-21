@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeIntegerCash
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import CriticalQueryActualLateNativeIntegerCash
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Asymptotics Predictable JSP960.BookJointSurvival.Timeline

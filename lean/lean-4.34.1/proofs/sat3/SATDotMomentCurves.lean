@@ -1,5 +1,8 @@
-import SATDotMomentAxis
-import Mathlib.Analysis.Convex.Mul
+module
+
+public import SATDotMomentAxis
+public import Mathlib.Analysis.Convex.Mul
+@[expose] public section
 
 /-! Turn the rounded endpoint data into lower affine factors on one
 checked cell. No search, table of sampled probabilities or derivative

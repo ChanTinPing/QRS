@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicPGWFibreMass
-import CriticalQueryActualLateNativeCyclicPGWSeedMass
+module
+
+public import CriticalQueryActualLateNativeCyclicPGWFibreMass
+public import CriticalQueryActualLateNativeCyclicPGWSeedMass
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference

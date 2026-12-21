@@ -1,4 +1,7 @@
-import BookPrivateCavityWalkPatterns
+module
+
+public import BookPrivateCavityWalkPatterns
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open SimpleGraph SimpleGraph.Walk

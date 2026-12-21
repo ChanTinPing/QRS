@@ -1,4 +1,7 @@
-import Response.SATModel.Coffers
+module
+
+public import Response.SATModel.Coffers
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,4 +1,7 @@
-import Response.Regular.Proposal
+module
+
+public import Response.Regular.Proposal
+@[expose] public section
 
 open Finset Real
 noncomputable section

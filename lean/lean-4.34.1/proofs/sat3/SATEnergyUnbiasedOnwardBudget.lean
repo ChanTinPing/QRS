@@ -1,6 +1,9 @@
-import SATEnergyCountedPoisson
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import SATEnergyCountedPoisson
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.WithDensity
+@[expose] public section
 
 /-!
 The unbiased socket marginal controls the aggregate next-step error

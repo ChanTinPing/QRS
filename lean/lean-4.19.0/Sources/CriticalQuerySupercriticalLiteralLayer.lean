@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalLiteralRow
+module
+
+public import CriticalQuerySupercriticalLiteralRow
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference
 open scoped Classical

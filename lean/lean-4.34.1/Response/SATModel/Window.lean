@@ -1,4 +1,7 @@
-import Response.SATModel.Transport
+module
+
+public import Response.SATModel.Transport
+@[expose] public section
 
 /-!
 # A shared inverse budget for the derivative and the original test

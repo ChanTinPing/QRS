@@ -1,4 +1,7 @@
-import SATEnergyActualQueueCoverage
+module
+
+public import SATEnergyActualQueueCoverage
+@[expose] public section
 
 /-!
 # A live query in a good physical trace is a genuinely filled socket

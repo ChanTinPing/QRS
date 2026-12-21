@@ -1,4 +1,7 @@
-import Response.ERLower.PoissonTail
+module
+
+public import Response.ERLower.PoissonTail
+@[expose] public section
 
 /-! A scalar reducer for a finite-degree estimate valid on a central band
 and a polynomially/exponentially weighted charge outside the band. -/

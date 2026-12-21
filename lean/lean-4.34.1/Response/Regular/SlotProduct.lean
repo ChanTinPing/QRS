@@ -1,4 +1,7 @@
-import Response.Regular.SlotRankProduct
+module
+
+public import Response.Regular.SlotRankProduct
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

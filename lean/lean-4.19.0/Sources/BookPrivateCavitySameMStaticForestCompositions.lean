@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticForestMass
+module
+
+public import BookPrivateCavitySameMStaticForestMass
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

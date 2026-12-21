@@ -1,6 +1,9 @@
+module
+
 -- Source only. The occupied half and exact split are separately strict (4231/4231).
-import TrueFourCycleAdjacentOpenNativeLocalRank
-import TrueFourCycleAdjacentOffCanonicalSplit
+public import TrueFourCycleAdjacentOpenNativeLocalRank
+public import TrueFourCycleAdjacentOffCanonicalSplit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.CodegreeMomentAssembly JSP960.BookPrivateCavity

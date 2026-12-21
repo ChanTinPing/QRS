@@ -1,5 +1,8 @@
-import ZigzagTransCross
-import ZigzagTransAssembly
+module
+
+public import ZigzagTransCross
+public import ZigzagTransAssembly
+@[expose] public section
 
 /-! The graph cost of the sparse, cutoff, and large-overlap
 terms, in the same normalization as the conditional budget. -/

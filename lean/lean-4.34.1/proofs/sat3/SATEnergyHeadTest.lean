@@ -1,5 +1,8 @@
-import SATEnergyCountableRead
-import SATReverseActualFiniteWordLimit
+module
+
+public import SATEnergyCountableRead
+public import SATReverseActualFiniteWordLimit
+@[expose] public section
 
 /-! Exhausting the output law by finite heads.
 We approximate the likelihood-weighted test, not a naked Bayes ratio. -/

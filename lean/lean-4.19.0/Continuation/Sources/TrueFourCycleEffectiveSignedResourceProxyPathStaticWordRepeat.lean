@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

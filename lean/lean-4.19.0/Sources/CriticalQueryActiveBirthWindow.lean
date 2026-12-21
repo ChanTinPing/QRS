@@ -1,5 +1,8 @@
-import CriticalQueryTrueFIFOTranscript
-import CriticalQueryAdaptiveFactorial
+module
+
+public import CriticalQueryTrueFIFOTranscript
+public import CriticalQueryAdaptiveFactorial
+@[expose] public section
 
 /-!
 # A live pair was born in a common bounded processing-time window

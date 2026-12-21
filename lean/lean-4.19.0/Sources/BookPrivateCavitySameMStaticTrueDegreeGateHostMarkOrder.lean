@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateMarkRosterUsed
-import BookPrivateCavitySameMStaticTrueDegreeGateRawPhysicalTail
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateMarkRosterUsed
+public import BookPrivateCavitySameMStaticTrueDegreeGateRawPhysicalTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset

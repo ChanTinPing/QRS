@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticObservedPositiveCancellation
-import BookPrivateCavitySameMStaticObservedNearFamily
+
+public import BookPrivateCavitySameMStaticObservedPositiveCancellation
+public import BookPrivateCavitySameMStaticObservedNearFamily
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir

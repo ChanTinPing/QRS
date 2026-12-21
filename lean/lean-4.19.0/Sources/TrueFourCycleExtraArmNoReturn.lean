@@ -1,4 +1,7 @@
-import TrueFourCycleExtraDescendants
+module
+
+public import TrueFourCycleExtraDescendants
+@[expose] public section
 
 /-! The true one-extra geometry has no hidden later return from the
 branch grafted on the extra edge: every exceptional face through it

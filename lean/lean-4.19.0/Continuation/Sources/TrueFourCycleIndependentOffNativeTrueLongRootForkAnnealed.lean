@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkActualEndpoint
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkActualEndpoint
+@[expose] public section
 
 /-! Source only. The actual empty-common long-root payment before
 taking its original accepted-path probability bound. -/

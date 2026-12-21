@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedPathCore
-import BookJointSurvivalPaddedPrefixSpread
+module
+
+public import TrueFourCyclePreplantedPathCore
+public import BookJointSurvivalPaddedPrefixSpread
+@[expose] public section
 
 /-! The additional physical diagnostic is charged in the *same*
 accepted-prefix density bound as the entire path and its selected

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeOwnedTransportAtPrefix
+module
+
+public import TrueFourCycleNativeOwnedTransportAtPrefix
+@[expose] public section
 
 /-! Anneal the original physical-brace to owned-cell transport at
 the same accepted integer prefix. Summing the exact error before

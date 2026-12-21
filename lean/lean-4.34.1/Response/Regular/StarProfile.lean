@@ -1,5 +1,8 @@
-import Response.Regular.StarDist
-import Response.Regular.ReversalLower
+module
+
+public import Response.Regular.StarDist
+public import Response.Regular.ReversalLower
+@[expose] public section
 
 open Finset Real Filter Topology Response.ER Response.ER.Profile
 open scoped Classical

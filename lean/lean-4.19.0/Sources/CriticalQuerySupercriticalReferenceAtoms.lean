@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeQueryObservationAtoms
-import CriticalQueryTrueResidualForestAbsenceExponential
+module
+
+public import CriticalQueryActualLateNativeQueryObservationAtoms
+public import CriticalQueryTrueResidualForestAbsenceExponential
+@[expose] public section
 
 /-! The support test uses truly present unordered edges, not merely a
 global maximum atom bound, which would not give the supercritical slope. -/

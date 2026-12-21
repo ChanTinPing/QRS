@@ -1,5 +1,8 @@
-import ZigzagRepairNextExtract
-import ZigzagWeightedTopExtraction
+module
+
+public import ZigzagRepairNextExtract
+public import ZigzagWeightedTopExtraction
+@[expose] public section
 
 /-! Size-respecting assignment counts for arbitrary common blocks. -/
 open Finset Real

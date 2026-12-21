@@ -1,8 +1,11 @@
+module
+
 -- Source-only: the slim raw proof consumes the same reference ODE,
 -- not an independently postulated approximate solution.
-import TrueFourCycleRawProxyNativeReferenceRows
-import TrueFourCycleEffectiveSignedResourceProxyHistoryMask
-import TrueFourCycleEffectiveSignedResourceProxyMixedTime
+public import TrueFourCycleRawProxyNativeReferenceRows
+public import TrueFourCycleEffectiveSignedResourceProxyHistoryMask
+public import TrueFourCycleEffectiveSignedResourceProxyMixedTime
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

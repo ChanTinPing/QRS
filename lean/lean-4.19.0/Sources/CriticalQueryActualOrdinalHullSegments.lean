@@ -1,5 +1,8 @@
-import CriticalQueryReducedAncestryOrdinal
-import CriticalQueryHullRoleBudget
+module
+
+public import CriticalQueryReducedAncestryOrdinal
+public import CriticalQueryHullRoleBudget
+@[expose] public section
 
 /-! The reduced segments are now constructed for the actual ordinal
 FIFO, beginning at the minimal ancestor hull of the desired marks. -/

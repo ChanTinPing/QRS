@@ -1,6 +1,9 @@
-import Response.Regular.HardPriceSmall
-import Response.Regular.SoftPriceSmall
-import Response.Regular.UniformRegularRows
+module
+
+public import Response.Regular.HardPriceSmall
+public import Response.Regular.SoftPriceSmall
+public import Response.Regular.UniformRegularRows
+@[expose] public section
 
 open Real
 noncomputable section

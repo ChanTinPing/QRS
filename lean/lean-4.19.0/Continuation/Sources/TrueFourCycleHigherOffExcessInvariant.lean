@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffLeastSelector
-import TrueFourCycleHigherOffLiteralBirthSplit
+module
+
+public import TrueFourCycleHigherOffLeastSelector
+public import TrueFourCycleHigherOffLiteralBirthSplit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

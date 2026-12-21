@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualHoleDensityOmit
-import CriticalQueryTrueResidualForestSixthWalk
-import CriticalQueryTrueResidualForestSpectralHoles
+module
+
+public import CriticalQueryTrueResidualForestActualHoleDensityOmit
+public import CriticalQueryTrueResidualForestSixthWalk
+public import CriticalQueryTrueResidualForestSpectralHoles
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

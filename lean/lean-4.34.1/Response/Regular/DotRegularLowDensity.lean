@@ -1,5 +1,8 @@
-import Response.Regular.DotRegularLowCompat
-import Response.Regular.DotRegularLowUniform
+module
+
+public import Response.Regular.DotRegularLowCompat
+public import Response.Regular.DotRegularLowUniform
+@[expose] public section
 
 noncomputable section
 open Real Finset

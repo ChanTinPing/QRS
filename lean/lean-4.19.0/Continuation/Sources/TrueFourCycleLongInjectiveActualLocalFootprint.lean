@@ -1,6 +1,9 @@
-import TrueFourCycleLongInjectiveArmFibre
-import TrueFourCycleIndependentOffShortActualRowOperands
-import TrueFourCycleIndependentOffShortPairFootprintGraft
+module
+
+public import TrueFourCycleLongInjectiveArmFibre
+public import TrueFourCycleIndependentOffShortActualRowOperands
+public import TrueFourCycleIndependentOffShortPairFootprintGraft
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.BookJointSurvival JSP960.BookPrivateCavity

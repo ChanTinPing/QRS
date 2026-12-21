@@ -1,4 +1,7 @@
-import CriticalQuerySupercriticalFilterActual37
+module
+
+public import CriticalQuerySupercriticalFilterActual37
+@[expose] public section
 
 /-! Cached verification entrypoint; the c=18/5 three-round arguments
 are not included as formal endpoints. -/

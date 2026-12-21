@@ -1,5 +1,8 @@
-import TrueFourCycleNativeTerminalPath
-import TrueFourCycleForwardLocalSupportTransfer
+module
+
+public import TrueFourCycleNativeTerminalPath
+public import TrueFourCycleForwardLocalSupportTransfer
+@[expose] public section
 
 /-! Every nonpivot letter of a real terminal backward path represents
 one genuine common active occurrence. Its forward paid rerun with

@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualForestCyclicExtension
-import CriticalQueryTrueResidualForestWalkTrace
-import CriticalQueryTrueResidualForestHostStationary
-import CriticalQueryTrueResidualForestLabelings
+module
+
+public import CriticalQueryTrueResidualForestCyclicExtension
+public import CriticalQueryTrueResidualForestWalkTrace
+public import CriticalQueryTrueResidualForestHostStationary
+public import CriticalQueryTrueResidualForestLabelings
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

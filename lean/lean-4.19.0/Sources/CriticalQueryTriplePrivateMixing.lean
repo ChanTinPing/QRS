@@ -1,5 +1,8 @@
-import CriticalQueryCodegreeCentering
-import CriticalQueryTripleGenealogy
+module
+
+public import CriticalQueryCodegreeCentering
+public import CriticalQueryTripleGenealogy
+@[expose] public section
 
 /-!
 # Real-host payoff at a mixed private terminal leg

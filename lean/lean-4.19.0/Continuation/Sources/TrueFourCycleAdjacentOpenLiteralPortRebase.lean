@@ -1,8 +1,11 @@
+module
+
 -- Source-only: literal virtual-close to real tape, before analytic port calibration.
-import TrueFourCycleOpenWedgePortRelativeRebase
-import TrueFourCycleOpenWedgeCanonicalConfig
-import TrueFourCycleOpenWedgeCfgCompare
-import TrueFourCycleEffectiveRelativeCoreLifeTail
+public import TrueFourCycleOpenWedgePortRelativeRebase
+public import TrueFourCycleOpenWedgeCanonicalConfig
+public import TrueFourCycleOpenWedgeCfgCompare
+public import TrueFourCycleEffectiveRelativeCoreLifeTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter MeasureTheory Finset JSP960.TerminalInvariants JSP960.RemovalProcess

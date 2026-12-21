@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualChordLinear
+module
+
+public import CriticalQueryTrueResidualForestActualChordLinear
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

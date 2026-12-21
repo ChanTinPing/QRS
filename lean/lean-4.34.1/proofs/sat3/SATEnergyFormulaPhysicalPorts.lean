@@ -1,6 +1,9 @@
-import SATEnergyFactoryRootRepair
-import SATEnergyFactoryRepeatBill
-import SATEnergyMacroSocketQueue
+module
+
+public import SATEnergyFactoryRootRepair
+public import SATEnergyFactoryRepeatBill
+public import SATEnergyMacroSocketQueue
+@[expose] public section
 
 /-! Identify every filled literal of the original formula with its actual physical
 mate, not with an artificial completion. Its sign and owner are the macro inventory. -/

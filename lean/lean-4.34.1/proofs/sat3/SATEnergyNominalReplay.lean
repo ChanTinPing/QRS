@@ -1,4 +1,7 @@
-import SATEnergyNominalQueueStep
+module
+
+public import SATEnergyNominalQueueStep
+@[expose] public section
 
 /-!
 # Replay an actual physical prefix with only marked reports

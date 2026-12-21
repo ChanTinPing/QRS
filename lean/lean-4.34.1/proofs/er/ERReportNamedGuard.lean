@@ -1,4 +1,7 @@
-import ERBandWindow
+module
+
+public import ERBandWindow
+@[expose] public section
 
 /-! Paying an exceptional band after the actual named-hole nomination.
 Even at the smallest allowed row, the denominator may be small; the

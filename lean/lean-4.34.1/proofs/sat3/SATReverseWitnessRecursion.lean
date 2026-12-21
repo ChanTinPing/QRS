@@ -1,5 +1,8 @@
-import SATReverseForwardWitness
-import SATReverseActualSocketKLLimit
+module
+
+public import SATReverseForwardWitness
+public import SATReverseActualSocketKLLimit
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal Topology ProbabilityTheory

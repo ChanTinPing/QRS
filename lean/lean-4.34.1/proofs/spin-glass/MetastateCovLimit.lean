@@ -1,6 +1,9 @@
-import MetastateCovSwap
-import MetastateJoint
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+module
+
+public import MetastateCovSwap
+public import MetastateJoint
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+@[expose] public section
 
 /-!
 # Joint weak limits under a finite resampling

@@ -1,5 +1,8 @@
-import ERReportD2Rates
-import ERReportActualBandUniform
+module
+
+public import ERReportD2Rates
+public import ERReportActualBandUniform
+@[expose] public section
 
 /-! Label-preserving D2 budgets vanish together for every physical
 nomination in the late telescope, without paying for a rare root

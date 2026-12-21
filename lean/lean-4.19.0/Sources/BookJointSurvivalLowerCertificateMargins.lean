@@ -1,6 +1,9 @@
-import BookJointSurvivalPhysicalRowsOnly
-import BookSingleSurvivalLocalCavityCertificate
-import BookSingleSurvivalActualCutRates
+module
+
+public import BookJointSurvivalPhysicalRowsOnly
+public import BookSingleSurvivalLocalCavityCertificate
+public import BookSingleSurvivalActualCutRates
+@[expose] public section
 
 /-! The physical lower uses a logarithmic witness cutoff but full
 finite scanner fuel. They are not identified. -/

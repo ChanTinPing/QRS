@@ -1,6 +1,9 @@
-import TrueFourCycleNativeInitialSeamCertificate
-import TrueFourCycleNativeLateOldNamedChartDecode
-import TrueFourCycleNativeLateLongNamedBudget
+module
+
+public import TrueFourCycleNativeInitialSeamCertificate
+public import TrueFourCycleNativeLateOldNamedChartDecode
+public import TrueFourCycleNativeLateLongNamedBudget
+@[expose] public section
 
 /-! Fresh surviving cone positions are taken from the intersection
 of the actual route seam and the old-record complement. The

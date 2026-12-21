@@ -1,5 +1,8 @@
-import SATEnergyBranchClock
-import SATEnergyMeasuredRelayRequest
+module
+
+public import SATEnergyBranchClock
+public import SATEnergyMeasuredRelayRequest
+@[expose] public section
 
 /-!
 # Actual finite-clock ties after integrating continuous bare fields

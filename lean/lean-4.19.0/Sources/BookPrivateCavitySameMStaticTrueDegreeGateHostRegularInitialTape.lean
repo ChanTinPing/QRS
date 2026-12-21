@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateNativeLimitLaw
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateNativeLimitLaw
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open MeasureTheory Set Finset Filter

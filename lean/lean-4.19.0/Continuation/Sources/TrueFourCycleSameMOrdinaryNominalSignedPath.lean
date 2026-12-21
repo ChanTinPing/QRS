@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryNominalAbsolute
-import TrueFourCycleSameMOrdinaryActualSignedPath
-import TrueFourCycleActualPrivateForecastAbsTail
+module
+
+public import TrueFourCycleSameMOrdinaryNominalAbsolute
+public import TrueFourCycleSameMOrdinaryActualSignedPath
+public import TrueFourCycleActualPrivateForecastAbsTail
+@[expose] public section
 
 /-! Source only. The conditional thin input is an absolute probability
 for the signed cumulative path, through the exact original accepted law. -/

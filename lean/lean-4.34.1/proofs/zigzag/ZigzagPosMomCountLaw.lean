@@ -1,4 +1,7 @@
-import ZigzagPosMomRatio
+module
+
+public import ZigzagPosMomRatio
+@[expose] public section
 
 /-! Actual weighted graph laws for the count tests. The common
 centering cancels exactly in a normalized Laplace ratio. -/

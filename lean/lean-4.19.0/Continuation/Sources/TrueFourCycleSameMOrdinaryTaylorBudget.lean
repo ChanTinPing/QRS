@@ -1,4 +1,7 @@
-import TrueFourCycleSameMOrdinaryTaylorAlgebra
+module
+
+public import TrueFourCycleSameMOrdinaryTaylorAlgebra
+@[expose] public section
 
 /-! Source-only. Adjacent marked edges leave a genuinely off-diagonal
 two-step kernel. Opposite marked edges leave just two scalar letters. -/

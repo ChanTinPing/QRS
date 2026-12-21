@@ -1,4 +1,7 @@
-import BookJointSurvivalRetainedScaffold
+module
+
+public import BookJointSurvivalRetainedScaffold
+@[expose] public section
 
 /-! Induced geometric excess is monotone under arbitrary enlargement
 inside a realized two-parent birth log, not merely along prefixes in

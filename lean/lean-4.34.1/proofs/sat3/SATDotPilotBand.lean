@@ -1,6 +1,9 @@
-import SATDotPilotInt
-import SATDotRayPrimitive
-import Response.SATModel.Boundary
+module
+
+public import SATDotPilotInt
+public import SATDotRayPrimitive
+public import Response.SATModel.Boundary
+@[expose] public section
 noncomputable section
 namespace Response.SATModel.Field.Mesh.Ray.Pilot
 open Finset Pack

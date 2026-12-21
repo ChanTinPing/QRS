@@ -1,4 +1,7 @@
-import Response.Regular.SelfTilt
+module
+
+public import Response.Regular.SelfTilt
+@[expose] public section
 
 open Finset Equiv
 open scoped Classical

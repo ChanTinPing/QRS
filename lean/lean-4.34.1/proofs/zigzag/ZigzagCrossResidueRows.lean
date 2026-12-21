@@ -1,5 +1,8 @@
-import ZigzagLowSparsePlacement
-import ZigzagPlacementEdges
+module
+
+public import ZigzagLowSparsePlacement
+public import ZigzagPlacementEdges
+@[expose] public section
 
 /-! Restrict a first placement to the common part of two residues.
 Both the genuine shared-edge count and the full-class coincidences

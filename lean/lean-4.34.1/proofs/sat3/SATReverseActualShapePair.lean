@@ -1,6 +1,9 @@
-import SATReverseForwardReader
-import SATReverseInvMoments
-import SATEnergyWholeShapeApproximation
+module
+
+public import SATReverseForwardReader
+public import SATReverseInvMoments
+public import SATEnergyWholeShapeApproximation
+@[expose] public section
 
 /-! A true forward cavity reader test: whenever the pair sampler
 preserves both original bare marginals and records the same observed

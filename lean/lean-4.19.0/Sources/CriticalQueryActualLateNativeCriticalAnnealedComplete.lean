@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalTunedComplete
+module
+
+public import CriticalQueryActualLateNativeCriticalTunedComplete
+@[expose] public section
 
 /-! Actual rank law followed by a uniformly labelled retained sample.
 At the same random sample size and measured host density, only one

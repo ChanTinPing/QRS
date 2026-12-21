@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateDecodedOldWord
-import TrueFourCycleNativeVariableOldCalls
+module
+
+public import TrueFourCycleNativeLateDecodedOldWord
+public import TrueFourCycleNativeVariableOldCalls
+@[expose] public section
 
 /-! Fixed decoded old assay caller. A two-edge focus with a
 nonempty registered old word must be the two spokes born by

@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOWidthTail
+module
+
+public import CriticalQueryReferenceFIFOWidthTail
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable Poissonization

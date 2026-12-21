@@ -1,4 +1,7 @@
-import ZigzagRepairNextSum
+module
+
+public import ZigzagRepairNextSum
+@[expose] public section
 
 /-! The exact expectation ratio for an arbitrary common profile. -/
 open Finset Real

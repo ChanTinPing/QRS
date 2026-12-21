@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicLambdaBound0795
-import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+module
+
+public import CriticalQueryActualLateNativeCyclicLambdaBound0795
+public import CriticalQueryActualLateNativeCyclicJanossyWindow0795
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Filter Finset Predictable Poissonization FIFO Reference

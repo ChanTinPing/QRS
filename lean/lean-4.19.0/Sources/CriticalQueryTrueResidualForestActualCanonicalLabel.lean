@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualRemainderTV
+module
+
+public import CriticalQueryTrueResidualForestActualRemainderTV
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph
 open scoped Classical

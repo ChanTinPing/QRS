@@ -1,5 +1,8 @@
-import CriticalQueryFixedSampleTrace
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import CriticalQueryFixedSampleTrace
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Full joint multivariate hypergeometric kernel for the fixed-size query

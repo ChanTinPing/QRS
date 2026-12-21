@@ -1,5 +1,8 @@
-import TrueFourCycleSuccessfulTraceSubset
-import BookJointSurvivalPairedCut
+module
+
+public import TrueFourCycleSuccessfulTraceSubset
+public import BookJointSurvivalPairedCut
+@[expose] public section
 
 /-! Splice support from several *successful* true prefix calls without
 pretending their actual ancestor clock arrays are independent. Each

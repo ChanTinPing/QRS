@@ -1,6 +1,9 @@
-import ERResidualGuardSlack
-import ERResidualEmit
-import ERReportActualD2
+module
+
+public import ERResidualGuardSlack
+public import ERResidualEmit
+public import ERReportActualD2
+@[expose] public section
 
 /-! The only remaining identification concerns the guarded finite experiment. -/
 noncomputable section

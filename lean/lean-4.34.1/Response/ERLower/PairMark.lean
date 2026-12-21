@@ -1,6 +1,9 @@
-import Response.ERLower.OrderLens
-import Response.SATGraph.Distinguish
-import Response.SATGraph.Cells
+module
+
+public import Response.ERLower.OrderLens
+public import Response.SATGraph.Distinguish
+public import Response.SATGraph.Cells
+@[expose] public section
 
 /-! Actual unoriented physical edges support uniform markings.  The
 public graph determines the set of edge tokens, without needing to

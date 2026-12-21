@@ -1,4 +1,7 @@
-import Response.SATGraph.Recenter
+module
+
+public import Response.SATGraph.Recenter
+@[expose] public section
 
 /-!
 # The fixed-law repair radius is sharp already on one letter

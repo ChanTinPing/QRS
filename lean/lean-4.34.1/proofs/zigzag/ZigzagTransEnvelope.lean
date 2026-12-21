@@ -1,4 +1,7 @@
-import ZigzagTransWeight
+module
+
+public import ZigzagTransWeight
+@[expose] public section
 
 /-! Deterministic envelopes for the weighted placement estimates.
 The bounds only use the ambient size n, the cap parameter b, and

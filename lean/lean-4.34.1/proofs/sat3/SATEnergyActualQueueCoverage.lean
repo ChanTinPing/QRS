@@ -1,4 +1,7 @@
-import SATEnergyCleanQueueCoverage
+module
+
+public import SATEnergyCleanQueueCoverage
+@[expose] public section
 
 /-!
 # The literal physical replay supplies a clean coverage proof on its no-abort event

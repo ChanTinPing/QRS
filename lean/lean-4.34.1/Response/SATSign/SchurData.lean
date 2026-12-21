@@ -1,6 +1,9 @@
-import Response.SATSign.ExpFull
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import Response.SATSign.ExpFull
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Nat.Choose.Basic
+@[expose] public section
 
 /-! Exact arithmetic part of the ten-row Schur certificate. The input
 box is conditional, and the analytic identification of these rows with

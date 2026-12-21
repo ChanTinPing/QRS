@@ -1,6 +1,9 @@
-import SATMarkedResponse
-import SATSelectedNullTail
-import SATVariancePrice
+module
+
+public import SATMarkedResponse
+public import SATSelectedNullTail
+public import SATVariancePrice
+@[expose] public section
 
 /-! Recast the actual selected score tangent in the harmonic weight variables. -/
 

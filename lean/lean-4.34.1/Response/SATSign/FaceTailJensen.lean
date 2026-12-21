@@ -1,5 +1,8 @@
-import Response.SATSign.FaceTailPoint
-import Mathlib.Analysis.Convex.Integral
+module
+
+public import Response.SATSign.FaceTailPoint
+public import Mathlib.Analysis.Convex.Integral
+@[expose] public section
 
 namespace Response.SATSign
 open Set MeasureTheory

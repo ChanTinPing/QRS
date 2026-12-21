@@ -1,4 +1,7 @@
-import BookPrivateCavityPairCalibration
+module
+
+public import BookPrivateCavityPairCalibration
+@[expose] public section
 
 /-! # Physical cavity inputs on the selected single-book witness sites -/
 namespace JSP960.BookSingleSurvival.SiteReady

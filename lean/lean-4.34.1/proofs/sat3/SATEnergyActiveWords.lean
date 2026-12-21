@@ -1,5 +1,8 @@
-import SATEnergyNativeTaxes
-import SATEnergyStarRange
+module
+
+public import SATEnergyNativeTaxes
+public import SATEnergyStarRange
+@[expose] public section
 noncomputable section
 open scoped Classical ENNReal Topology
 open Filter MeasureTheory Response.SATGraph

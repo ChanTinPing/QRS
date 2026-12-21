@@ -1,4 +1,7 @@
-import ZigzagPosMomTagShift
+module
+
+public import ZigzagPosMomTagShift
+@[expose] public section
 
 /-! The absolute edge error in the shifted log ratio. -/
 open Finset Real Filter

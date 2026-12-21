@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMReservoirRowCrop
-import BookPrivateCavitySameMReservoirSharpInput
+module
+
+public import BookPrivateCavitySameMReservoirRowCrop
+public import BookPrivateCavitySameMReservoirSharpInput
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open Classical Filter
 open scoped BigOperators Topology

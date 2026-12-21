@@ -1,5 +1,8 @@
-import TerminalDegreeLongRoleCatalogue
-import TerminalDegreeExposedRoleRows
+module
+
+public import TerminalDegreeLongRoleCatalogue
+public import TerminalDegreeExposedRoleRows
+@[expose] public section
 
 /-! The actual exposed-test filter and the parent-budget notation
 agree on every chronological row of a frozen-marker suffix. -/

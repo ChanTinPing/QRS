@@ -1,5 +1,8 @@
-import TrueFourCycleForwardNamedSlots
-import BookPrivateCavityShapeReplayMass
+module
+
+public import TrueFourCycleForwardNamedSlots
+public import BookPrivateCavityShapeReplayMass
+@[expose] public section
 
 /-! Quantitative clean forward branch payment on the original product
 real-clock measure. Time ordering is charged once for the whole

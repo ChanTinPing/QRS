@@ -1,5 +1,8 @@
-import Response.SAT.Maximum
-import Response.Observation.Major
+module
+
+public import Response.SAT.Maximum
+public import Response.Observation.Major
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

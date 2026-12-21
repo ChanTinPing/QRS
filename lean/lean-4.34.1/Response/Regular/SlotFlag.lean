@@ -1,4 +1,7 @@
-import Response.Regular.SlotPowers
+module
+
+public import Response.Regular.SlotPowers
+@[expose] public section
 
 open Real Finset Matrix
 open scoped Matrix Kronecker

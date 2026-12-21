@@ -1,4 +1,7 @@
-import SATEnergyAssembledHalf
+module
+
+public import SATEnergyAssembledHalf
+@[expose] public section
 
 /-!
 # Exact finite-window atom for the actual glued conditional history

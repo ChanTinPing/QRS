@@ -1,4 +1,7 @@
-import ZigzagProfileLaw
+module
+
+public import ZigzagProfileLaw
+@[expose] public section
 
 open Finset Real
 open scoped Classical

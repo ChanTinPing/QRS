@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateActualClockTape
-import BookPrivateCavitySameMStaticTrueDegreeGateSynchronized
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateActualClockTape
+public import BookPrivateCavitySameMStaticTrueDegreeGateSynchronized
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

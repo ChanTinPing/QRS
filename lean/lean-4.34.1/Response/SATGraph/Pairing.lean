@@ -1,5 +1,8 @@
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Logic.Function.Basic
+@[expose] public section
 
 /-!
 # Cutting and attaching a block of sockets

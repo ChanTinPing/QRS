@@ -1,4 +1,7 @@
-import ZigzagLowSingleWindow
+module
+
+public import ZigzagLowSingleWindow
+@[expose] public section
 
 /-! The low product-law formulas at powers one and two control the
 normalized first-moment loss from the weight cutoff. -/

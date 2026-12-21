@@ -1,5 +1,8 @@
-import BookJointSurvivalContinuous
-import BookSingleSurvivalEager
+module
+
+public import BookJointSurvivalContinuous
+public import BookSingleSurvivalEager
+@[expose] public section
 
 /-!
 Measurable real-clock execution of the fixed finite eager scanner.

@@ -1,4 +1,7 @@
-import Response.Cube.Execution
+module
+
+public import Response.Cube.Execution
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreBridgeRoot
-import CriticalQueryFixedSampleMoments
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreBridgeRoot
+public import CriticalQueryFixedSampleMoments
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Reference Predictable
 open scoped Classical

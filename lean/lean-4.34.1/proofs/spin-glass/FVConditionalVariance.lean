@@ -1,7 +1,10 @@
-import FVCompareShrink
-import Scales
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import FVCompareShrink
+public import Scales
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Complex.ExponentialBounds
+@[expose] public section
 
 /-! # Releasing the variance in an arbitrary bounded set
 

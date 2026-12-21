@@ -1,5 +1,8 @@
-import SATEnergyActualRootReindex
-import SATEnergyIidLabelRead
+module
+
+public import SATEnergyActualRootReindex
+public import SATEnergyIidLabelRead
+@[expose] public section
 
 /-!
 # A physical permutation of the opposite-sign list

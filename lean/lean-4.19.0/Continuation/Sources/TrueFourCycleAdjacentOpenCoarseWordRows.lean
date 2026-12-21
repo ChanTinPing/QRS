@@ -1,5 +1,8 @@
+module
+
 -- Source only. Coarse positive rows also keep the true endpoint count.
-import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
+public import TrueFourCycleEffectiveSignedResourceProxyPathCoarseLongMass
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

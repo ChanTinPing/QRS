@@ -1,4 +1,7 @@
-import Response.Regular.ResidualLight
+module
+
+public import Response.Regular.ResidualLight
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning Response.ER.Warning.Net Response.Regular.SelfClass
 open scoped Classical

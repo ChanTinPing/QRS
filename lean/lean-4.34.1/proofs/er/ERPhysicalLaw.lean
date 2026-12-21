@@ -1,5 +1,8 @@
-import ERPriceLaw
-import ERPriceCalibration
+module
+
+public import ERPriceLaw
+public import ERPriceCalibration
+@[expose] public section
 
 /-! The report law on the actual reduced prefix is supported on
 calibrated channels and reads out the normalized public bill. -/

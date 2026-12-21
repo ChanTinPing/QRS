@@ -1,4 +1,7 @@
-import ERReportHole
+module
+
+public import ERReportHole
+@[expose] public section
 
 /-! Exact Palm sampling of one physical socket kept as a hole. The
 degree-bearing hidden object and any subsequent bounded test are not

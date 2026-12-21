@@ -1,5 +1,8 @@
-import CriticalQueryActualLateMaskedHazard
-import CriticalQueryActualLateLayerFarPlan
+module
+
+public import CriticalQueryActualLateMaskedHazard
+public import CriticalQueryActualLateLayerFarPlan
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

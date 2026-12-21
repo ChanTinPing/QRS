@@ -1,6 +1,9 @@
-import TrueFourCycleSameMOrdinaryThickGram
-import TrueFourCycleSameMOrdinaryThickGuard
-import TrueFourCyclePrefixSignedGradientPhysicalRows
+module
+
+public import TrueFourCycleSameMOrdinaryThickGram
+public import TrueFourCycleSameMOrdinaryThickGuard
+public import TrueFourCyclePrefixSignedGradientPhysicalRows
+@[expose] public section
 
 /-! Source-only row and Frobenius ledgers for the actual thick host.
 In particular the degree-induced part of off-diagonal B² uses the new

@@ -1,5 +1,8 @@
-import Response.Zigzag.Bracket
-import Response.Zigzag.Side
+module
+
+public import Response.Zigzag.Bracket
+public import Response.Zigzag.Side
+@[expose] public section
 open Filter Real
 open scoped Topology
 noncomputable section

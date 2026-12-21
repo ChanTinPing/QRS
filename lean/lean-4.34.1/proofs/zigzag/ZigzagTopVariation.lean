@@ -1,4 +1,7 @@
-import ZigzagTopLipschitz
+module
+
+public import ZigzagTopLipschitz
+@[expose] public section
 
 /-! The smooth largest residual class count varies by at most a linear
 function of the change in the colour budget and the number of removed

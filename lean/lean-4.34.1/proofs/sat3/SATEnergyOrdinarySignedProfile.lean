@@ -1,4 +1,7 @@
-import SATEnergySocketWords
+module
+
+public import SATEnergySocketWords
+@[expose] public section
 
 /-!
 Ordinary iid signed clause-slot words have no auxiliary per-variable incidence order.

@@ -1,4 +1,7 @@
-import TrueFourCycleActualSixHighCommon
+module
+
+public import TrueFourCycleActualSixHighCommon
+@[expose] public section
 
 /-! Absolute high-excess diagnostics for the genuine six-sweep
 three-root calculation with the planted triangle suppressed. -/

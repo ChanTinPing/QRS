@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicFrozenLaw
-import CriticalQueryActualLateNativeFrozenFibreAverage
+module
+
+public import CriticalQueryActualLateNativeCyclicFrozenLaw
+public import CriticalQueryActualLateNativeFrozenFibreAverage
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization Reference SimpleGraph

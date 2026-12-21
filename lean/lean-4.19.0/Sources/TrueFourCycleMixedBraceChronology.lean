@@ -1,6 +1,9 @@
-import TrueFourCycleActualAnchorOffers
-import TrueFourCycleMarkedBraceCutoffMass
-import BookJointSurvivalCausal
+module
+
+public import TrueFourCycleActualAnchorOffers
+public import TrueFourCycleMarkedBraceCutoffMass
+public import BookJointSurvivalCausal
+@[expose] public section
 
 /-! A mixed-horizon signed telescope uses several genuine clock
 arrays, but its geometric support is one chronological enrollment.

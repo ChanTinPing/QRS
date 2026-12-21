@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativeSixFin
-import CriticalQueryTrueResidualForestSpectralProbability
-import BookPrivateCavitySameMStaticPositiveT4Single
+module
+
+public import CriticalQueryTrueResidualForestNativeSixFin
+public import CriticalQueryTrueResidualForestSpectralProbability
+public import BookPrivateCavitySameMStaticPositiveT4Single
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM
 open JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline JSP960.CodegreeMomentAssembly

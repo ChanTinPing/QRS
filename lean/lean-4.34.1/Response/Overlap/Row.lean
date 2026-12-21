@@ -1,4 +1,7 @@
-import Response.Overlap.Quad
+module
+
+public import Response.Overlap.Quad
+@[expose] public section
 open Finset Real
 noncomputable section
 namespace Response.Overlap

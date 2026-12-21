@@ -1,5 +1,8 @@
-import Response.Regular.TestNormal
-import Response.Regular.FirstCancellation
+module
+
+public import Response.Regular.TestNormal
+public import Response.Regular.FirstCancellation
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

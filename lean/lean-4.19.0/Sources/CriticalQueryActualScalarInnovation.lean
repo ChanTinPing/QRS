@@ -1,6 +1,9 @@
-import CriticalQueryActualLinearFeedback
-import CriticalQueryAllSignedWindows
-import CriticalQueryOldNoWidth
+module
+
+public import CriticalQueryActualLinearFeedback
+public import CriticalQueryAllSignedWindows
+public import CriticalQueryOldNoWidth
+@[expose] public section
 
 /-! Actual mean of the integer number of children, and its literal
 identity with the score of the constant-one potential. Its conditional

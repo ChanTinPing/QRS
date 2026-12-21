@@ -1,5 +1,8 @@
-import Response.Regular.TensorLines
-import Response.Regular.RowCosts
+module
+
+public import Response.Regular.TensorLines
+public import Response.Regular.RowCosts
+@[expose] public section
 
 open Real
 noncomputable section

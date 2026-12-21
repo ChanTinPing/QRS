@@ -1,5 +1,8 @@
-import TrueFourCycleNativeOwnedTrueIntegral
-import TrueFourCycleNativeLateNamedPivotEffectiveActualDisabled
+module
+
+public import TrueFourCycleNativeOwnedTrueIntegral
+public import TrueFourCycleNativeLateNamedPivotEffectiveActualDisabled
+@[expose] public section
 
 /-! Original physical brace sum versus the tape-independent owned
 roster at one genuine accepted prefix. The two-vector tail is

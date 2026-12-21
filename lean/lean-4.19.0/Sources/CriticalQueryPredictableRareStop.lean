@@ -1,4 +1,7 @@
-import CriticalQueryAdaptiveChernoff
+module
+
+public import CriticalQueryAdaptiveChernoff
+@[expose] public section
 
 /-!
 # Predictable rare-error union bound without uniform integrability

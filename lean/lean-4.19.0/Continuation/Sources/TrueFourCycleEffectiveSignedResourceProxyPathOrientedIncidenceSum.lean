@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOrientedIncidenceInjection
-import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOrientedIncidenceInjection
+public import TrueFourCycleEffectiveMixedNativeSpokeFaceJoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

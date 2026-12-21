@@ -1,7 +1,10 @@
-import TrueFourCycleRestoreTagUnit
-import TrueFourCycleRestoreNamedTape
-import TrueFourCycleNativeConePortPack
-import TrueFourCycleEffectivePortNoTies
+module
+
+public import TrueFourCycleRestoreTagUnit
+public import TrueFourCycleRestoreNamedTape
+public import TrueFourCycleNativeConePortPack
+public import TrueFourCycleEffectivePortNoTies
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set

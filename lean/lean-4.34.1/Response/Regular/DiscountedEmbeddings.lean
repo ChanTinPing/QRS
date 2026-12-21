@@ -1,4 +1,7 @@
-import Response.Regular.PinCost
+module
+
+public import Response.Regular.PinCost
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

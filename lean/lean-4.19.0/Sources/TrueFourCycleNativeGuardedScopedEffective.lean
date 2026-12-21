@@ -1,5 +1,8 @@
-import TrueFourCycleNativeGuardedTimedCatalog
-import TrueFourCycleNativeLogicalEffectiveCleanCatalog
+module
+
+public import TrueFourCycleNativeGuardedTimedCatalog
+public import TrueFourCycleNativeLogicalEffectiveCleanCatalog
+@[expose] public section
 
 /-! The stopped effective replay has exactly the same observed
 prefix as the predictably reindexed raw scanner. Past the

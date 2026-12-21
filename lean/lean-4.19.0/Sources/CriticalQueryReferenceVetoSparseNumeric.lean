@@ -1,5 +1,8 @@
-import CriticalQueryReferenceVetoStability
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import CriticalQueryReferenceVetoStability
+public import Mathlib.Data.Nat.Choose.Bounds
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 

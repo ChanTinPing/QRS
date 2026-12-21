@@ -1,5 +1,8 @@
-import Response.Cube.Unpack
-import Response.Cube.SignalsStep
+module
+
+public import Response.Cube.Unpack
+public import Response.Cube.SignalsStep
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

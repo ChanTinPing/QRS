@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualSampledDegreeTail
-import CriticalQueryTrueResidualForestActualOriginalAnchorBudget
+module
+
+public import CriticalQueryTrueResidualForestActualSampledDegreeTail
+public import CriticalQueryTrueResidualForestActualOriginalAnchorBudget
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter
 open scoped Topology Classical

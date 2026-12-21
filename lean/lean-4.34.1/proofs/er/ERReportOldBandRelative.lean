@@ -1,5 +1,8 @@
-import ERReportOldBand
-import ERReportLateOldBudget
+module
+
+public import ERReportOldBand
+public import ERReportLateOldBudget
+@[expose] public section
 
 /-! Turn the actual fresh-independent old tape/short-census band into the
 relative bucket control required by the real paid-report frame. -/

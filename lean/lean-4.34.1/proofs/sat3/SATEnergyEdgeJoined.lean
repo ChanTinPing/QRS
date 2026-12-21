@@ -1,4 +1,7 @@
-import SATEnergyPairTransfer
+module
+
+public import SATEnergyPairTransfer
+@[expose] public section
 /-! Averaged edge estimate. The ε is uniform in the cutoff and in
 the fixed report. No continuity in the countable hidden colour is used. -/
 noncomputable section

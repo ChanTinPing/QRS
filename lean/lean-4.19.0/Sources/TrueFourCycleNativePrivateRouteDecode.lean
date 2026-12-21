@@ -1,4 +1,7 @@
-import TrueFourCycleNativeActualRouteClockRanks
+module
+
+public import TrueFourCycleNativeActualRouteClockRanks
+@[expose] public section
 
 /-! A retained effective private word is decoded by the actual
 next-call function, from its attachment and listed host faces.

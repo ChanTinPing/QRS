@@ -1,5 +1,8 @@
-import Response.Regular.OverlapLift
-import Response.Regular.ForestMiddle
+module
+
+public import Response.Regular.OverlapLift
+public import Response.Regular.ForestMiddle
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 open scoped Classical

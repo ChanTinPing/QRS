@@ -1,4 +1,7 @@
-import BookSingleSurvivalMarkedCover
+module
+
+public import BookSingleSurvivalMarkedCover
+@[expose] public section
 
 /-! # The true shared-clock book pays a normalized finite marked union -/
 namespace JSP960.BookSingleSurvival.MarkedLoss

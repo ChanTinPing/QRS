@@ -1,4 +1,7 @@
-import SATReverseOneSidedComplete
+module
+
+public import SATReverseOneSidedComplete
+@[expose] public section
 
 /-! XXVI (9): a bounded tilt after integrating out the entrance half.
 The unclipped experiment uses no conditioning by the total socket

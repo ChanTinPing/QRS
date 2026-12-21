@@ -1,5 +1,8 @@
-import BookSingleSurvivalContinuous
-import TrueFourCycleConditionalParts
+module
+
+public import BookSingleSurvivalContinuous
+public import TrueFourCycleConditionalParts
+@[expose] public section
 
 /-! Draft: reusable continuous-clock swap of the higher/opposite OFF
 term. A mask of physical coordinates is fixed by the chosen slice.

@@ -1,4 +1,7 @@
-import Response.Overlap.Across
+module
+
+public import Response.Overlap.Across
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

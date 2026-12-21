@@ -1,5 +1,8 @@
-import Mathlib.Data.Sym.Sym2
-import BookPrivateCavitySameMReservoirCrossAvailability
+module
+
+public import Mathlib.Data.Sym.Sym2
+public import BookPrivateCavitySameMReservoirCrossAvailability
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators

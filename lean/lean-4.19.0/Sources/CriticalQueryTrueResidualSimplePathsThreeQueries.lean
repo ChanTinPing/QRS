@@ -1,7 +1,10 @@
-import CriticalQueryTrueResidualSimplePathsSeedRoots
-import TerminalDegreeExactPhysicalAnswer
-import TerminalDegreeAdaptiveDoubleChernoff
-import CriticalQueryTrueNeighborArrival
+module
+
+public import CriticalQueryTrueResidualSimplePathsSeedRoots
+public import TerminalDegreeExactPhysicalAnswer
+public import TerminalDegreeAdaptiveDoubleChernoff
+public import CriticalQueryTrueNeighborArrival
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.BookJointSurvival
 open JSP960.BookSingleSurvival Catalog Visits

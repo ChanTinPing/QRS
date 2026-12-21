@@ -1,5 +1,8 @@
-import ZigzagTopPlacementGeometry
-import ZigzagResidualActivity
+module
+
+public import ZigzagTopPlacementGeometry
+public import ZigzagResidualActivity
+@[expose] public section
 
 /-! Actual small-occupancy high-side pair placement contribution.
 The top-union tilt and the ordinary pair activity cancel the two

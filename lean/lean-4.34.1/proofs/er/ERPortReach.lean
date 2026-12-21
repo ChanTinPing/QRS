@@ -1,5 +1,8 @@
-import ERPortCost
-import ERPortReveal
+module
+
+public import ERPortCost
+public import ERPortReveal
+@[expose] public section
 
 /-! Explore from a public port. Only the crossed pairs are exposed,
 so the history is invariant under every permutation of the other

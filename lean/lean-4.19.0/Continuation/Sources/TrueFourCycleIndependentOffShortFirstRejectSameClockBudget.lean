@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortFirstRejectFactorialMoment
-import TrueFourCycleIndependentOffShortStoppedNumericDebts
+module
+
+public import TrueFourCycleIndependentOffShortFirstRejectFactorialMoment
+public import TrueFourCycleIndependentOffShortStoppedNumericDebts
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.BookPrivateCavity JSP960.BookJointSurvival.Timeline

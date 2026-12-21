@@ -1,6 +1,9 @@
-import Response.ERLower.PairAlign
-import Response.ERLower.RawRepair
-import Response.ERLower.HeadMoments
+module
+
+public import Response.ERLower.PairAlign
+public import Response.ERLower.RawRepair
+public import Response.ERLower.HeadMoments
+@[expose] public section
 
 /-! Expected per-degree shortfalls are enough for the ER repair rate.
 No simultaneous good degree table is chosen. -/

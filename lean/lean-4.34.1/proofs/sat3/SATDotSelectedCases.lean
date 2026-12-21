@@ -1,6 +1,9 @@
-import Response.SATModel.Release
-import SATDotMomentCore
-import SATMidReveal
+module
+
+public import Response.SATModel.Release
+public import SATDotMomentCore
+public import SATMidReveal
+@[expose] public section
 
 /-! Three tests for the selected stationary score. The middle numerical
 test is needed only above the physical pressure cutoff. Both meeting

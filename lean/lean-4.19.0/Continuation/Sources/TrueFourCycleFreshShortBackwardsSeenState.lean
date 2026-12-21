@@ -1,4 +1,7 @@
-import TrueFourCycleFreshShortNativeBackwardsRow
+module
+
+public import TrueFourCycleFreshShortNativeBackwardsRow
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity JSP960.BookPrivateCavity.SameM.DegreeEnergy

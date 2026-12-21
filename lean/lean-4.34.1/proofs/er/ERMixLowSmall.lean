@@ -1,6 +1,9 @@
-import ERMixLowMiss
-import ERMixLowMoment
-import ERMixLowEntropy
+module
+
+public import ERMixLowMiss
+public import ERMixLowMoment
+public import ERMixLowEntropy
+@[expose] public section
 
 /-! The uncentred bound retains the fraction of the low group
 as a factor even for blocks with only one colour. -/

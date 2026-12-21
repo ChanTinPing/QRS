@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
-import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedInjectiveWords
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathStaticWordPin
+public import TrueFourCycleEffectiveSignedResourceProxyPathOccupiedInjectiveWords
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix

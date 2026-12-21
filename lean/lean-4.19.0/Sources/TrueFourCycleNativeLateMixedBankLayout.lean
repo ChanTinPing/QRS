@@ -1,6 +1,9 @@
-import TrueFourCycleNativeLateActualNamedPortScopes
-import TrueFourCycleNativeInitialFreshGeometry
-import TrueFourCycleNativeUnifiedScopeEmbedding
+module
+
+public import TrueFourCycleNativeLateActualNamedPortScopes
+public import TrueFourCycleNativeInitialFreshGeometry
+public import TrueFourCycleNativeUnifiedScopeEmbedding
+@[expose] public section
 
 /-! This is the actual bank to use on a fixed stopped chart:
 full untouched named port scopes and a deep untouched exterior

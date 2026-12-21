@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialRawRosterTail
-import TrueFourCycleNativeInitialActualRawLoss
+module
+
+public import TrueFourCycleNativeInitialRawRosterTail
+public import TrueFourCycleNativeInitialActualRawLoss
+@[expose] public section
 
 /-! Remove the common raw-reach cutoff from the complete finite
 initial-defect price on the actual accepted prefix. The evaluator

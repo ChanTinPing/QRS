@@ -1,4 +1,7 @@
-import ZigzagTiltedMarkLaw
+module
+
+public import ZigzagTiltedMarkLaw
+@[expose] public section
 
 /-! Exponential control of the off-diagonal line of high-side equation (7). -/
 open Finset Real

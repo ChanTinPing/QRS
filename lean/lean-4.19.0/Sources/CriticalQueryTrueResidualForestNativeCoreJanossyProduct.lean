@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestNativeCoreClosedCensus
-import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+module
+
+public import CriticalQueryTrueResidualForestNativeCoreClosedCensus
+public import CriticalQueryTrueResidualForestNativeCoreJanossyTV
+@[expose] public section
 
 /-! Exact factorization of a physical decorated-census atom. Seed
 retention, the seeded closed tape, and the still-hidden core veto have

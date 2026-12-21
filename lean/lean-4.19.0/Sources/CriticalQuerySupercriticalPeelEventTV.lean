@@ -1,6 +1,9 @@
-import CriticalQuerySupercriticalOrdinalQuery
-import CriticalQuerySupercriticalConditionedPrefixDebt
-import CriticalQuerySupercriticalFiniteBallDebt
+module
+
+public import CriticalQuerySupercriticalOrdinalQuery
+public import CriticalQuerySupercriticalConditionedPrefixDebt
+public import CriticalQuerySupercriticalFiniteBallDebt
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference Poissonization

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeFirstName
+module
+
+public import TrueFourCycleNativeConeFirstName
+@[expose] public section
 
 /-! Physical named-route state indexed by its current link
 spoke. The dynamic entry port of any following ordinary branch

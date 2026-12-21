@@ -1,5 +1,8 @@
-import Response.SATGraph.PanelTray
-import Response.SATGraph.OpenReport
+module
+
+public import Response.SATGraph.PanelTray
+public import Response.SATGraph.OpenReport
+@[expose] public section
 
 /-!
 # The perspective of a punctured batch is an admissible multiplier

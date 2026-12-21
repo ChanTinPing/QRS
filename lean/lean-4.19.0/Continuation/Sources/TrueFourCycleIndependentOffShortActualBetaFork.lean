@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortClockBetaExact
-import TrueFourCycleIndependentOffFixedTotalClock
+module
+
+public import TrueFourCycleIndependentOffShortClockBetaExact
+public import TrueFourCycleIndependentOffFixedTotalClock
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open MeasureTheory JSP960.TrueFourCycle

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateTermMatrix
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateTermMatrix
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset Set MeasureTheory JSP960.BookPrivateCavity

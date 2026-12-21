@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableT4Guard
+module
+
+public import TerminalDegreeLateEnergyPortableT4Guard
+@[expose] public section
 
 namespace JSP960.TerminalDegreeAdaptive
 open Filter Finset

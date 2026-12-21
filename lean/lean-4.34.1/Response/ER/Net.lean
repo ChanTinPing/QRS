@@ -1,5 +1,8 @@
-import Response.ER.Pack
-import Mathlib.Tactic.Tauto
+module
+
+public import Response.ER.Pack
+public import Mathlib.Tactic.Tauto
+@[expose] public section
 namespace Response.ER.Warning
 variable {S V C : Type}
 

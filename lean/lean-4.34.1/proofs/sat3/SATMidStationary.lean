@@ -1,5 +1,8 @@
-import SATMidWarnings
-import SATMidNodes
+module
+
+public import SATMidWarnings
+public import SATMidNodes
+@[expose] public section
 
 /-! Integrating the warning price: all twelve successive squares are
 charged against the same actual survival pair. -/

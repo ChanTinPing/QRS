@@ -1,4 +1,7 @@
-import Response.Zigzag.Entropy
+module
+
+public import Response.Zigzag.Entropy
+@[expose] public section
 
 open Finset Real Filter
 open scoped Classical Topology

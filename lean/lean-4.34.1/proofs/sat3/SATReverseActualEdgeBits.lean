@@ -1,5 +1,8 @@
-import SATReverseActualCavityWeight
-import SATReverseSocketLaw
+module
+
+public import SATReverseActualCavityWeight
+public import SATReverseSocketLaw
+@[expose] public section
 
 /-! Exact (1) on the genuine selected edge: the two bare scalar
 fields and the two true compatibility bits use the same local

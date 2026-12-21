@@ -1,6 +1,9 @@
-import ZigzagTransLaw
-import ZigzagSignedFieldExpansion
-import ZigzagConditionalTagBound
+module
+
+public import ZigzagTransLaw
+public import ZigzagSignedFieldExpansion
+public import ZigzagConditionalTagBound
+@[expose] public section
 
 /-! Complementing the edge cube gives an exact finite expression for
 the likelihood. The avoidance probability is on the full cube, so a

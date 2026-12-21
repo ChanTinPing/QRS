@@ -1,5 +1,8 @@
-import SATEnergyFixedFrontierArms
-import SATEnergyRawReadFibre
+module
+
+public import SATEnergyFixedFrontierArms
+public import SATEnergyRawReadFibre
+@[expose] public section
 
 /-! A fixed-shape real frontier rebuilt by its two literal signed arms.
 The factorization has exactly the same variable-length, ordered arm

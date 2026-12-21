@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePhysicalPerronLabels
+module
+
+public import CriticalQueryActualLatePhysicalPerronLabels
+@[expose] public section
 
 /-! Quantitative dependence of the signed old-column shape debt on
 the true degree energy. The population degree energy is an explicit

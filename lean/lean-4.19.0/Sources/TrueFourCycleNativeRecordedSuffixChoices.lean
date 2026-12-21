@@ -1,4 +1,7 @@
-import TrueFourCycleNativePrivateReplayIdentity
+module
+
+public import TrueFourCycleNativePrivateReplayIdentity
+@[expose] public section
 
 /-! A repeated retained gate copies its already enumerated offer;
 it is neither a fresh host label nor an independent chronologic

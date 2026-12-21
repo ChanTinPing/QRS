@@ -1,4 +1,7 @@
-import Response.ER.Gram
+module
+
+public import Response.ER.Gram
+@[expose] public section
 open Matrix Finset Real Set
 noncomputable section
 namespace Response.ER

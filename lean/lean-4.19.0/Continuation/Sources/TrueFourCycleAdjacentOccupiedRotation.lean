@@ -1,6 +1,9 @@
+module
+
 -- Source-only: actual full-off rank and its four adjacent slots by cyclic relabeling.
-import TrueFourCycleAdjacentOccupiedNormalized
-import Mathlib.Logic.Equiv.Fin.Rotate
+public import TrueFourCycleAdjacentOccupiedNormalized
+public import Mathlib.Logic.Equiv.Fin.Rotate
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

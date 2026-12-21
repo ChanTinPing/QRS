@@ -1,4 +1,7 @@
-import ZigzagActualCubeGeometry
+module
+
+public import ZigzagActualCubeGeometry
+@[expose] public section
 
 /-! The second-order logarithmic expansion for the true retained tagged
 law, with the three-label error charged directly to the two-seed bound. -/

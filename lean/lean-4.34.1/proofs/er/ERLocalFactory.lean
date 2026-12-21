@@ -1,4 +1,7 @@
-import ERLocalBudget
+module
+
+public import ERLocalBudget
+@[expose] public section
 
 /-! A local marked-walk criterion on the same observed law as the
 entropy estimate. All expectations include failed public packings. -/

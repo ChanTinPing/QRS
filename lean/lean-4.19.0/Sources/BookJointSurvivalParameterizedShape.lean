@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedDictionary
+module
+
+public import BookJointSurvivalCappedDictionary
+@[expose] public section
 
 /-! Variable mark budget for a pre-crossing certificate. The old extra
 count can be zero while the selected crossing star introduces many

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeConeRosterPayment
+module
+
+public import TrueFourCycleNativeConeRosterPayment
+@[expose] public section
 
 /-! One literal shared-cut cone configuration. Both the long-tail
 bound and the short packed comparison use its real finite catalogue

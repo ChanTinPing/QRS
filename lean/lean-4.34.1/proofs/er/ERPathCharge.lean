@@ -1,4 +1,7 @@
-import ERPathColumns
+module
+
+public import ERPathColumns
+@[expose] public section
 
 /-! A column budget for two-colour incidences. The history selected
 at the parent and the history selected at the child need not be

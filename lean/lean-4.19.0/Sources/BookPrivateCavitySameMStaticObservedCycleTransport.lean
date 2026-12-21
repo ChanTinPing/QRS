@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticObservedCycleBall
+module
+
+public import BookPrivateCavitySameMStaticObservedCycleBall
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open Reservoir

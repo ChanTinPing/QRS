@@ -1,5 +1,8 @@
-import Response.ERLower.PosteriorRead
-import Response.ERLower.RareWitness
+module
+
+public import Response.ERLower.PosteriorRead
+public import Response.ERLower.RareWitness
+@[expose] public section
 
 /-! To bound the good-prior part of a tilted update, destroy the
 denominators only where both input validity prices have their certified

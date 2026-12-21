@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLOuterBound
-import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
-import RemovalTerminalLawEarlyTrackingBFLMomentUniform
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLOuterBound
+public import RemovalTerminalLawEarlyTrackingBFLMomentTimeline
+public import RemovalTerminalLawEarlyTrackingBFLMomentUniform
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

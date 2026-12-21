@@ -1,4 +1,7 @@
-import Response.ER.Shared
+module
+
+public import Response.ER.Shared
+@[expose] public section
 namespace Response.ER.Warning.Net
 variable {S V C : Type} {G : Net S V} {h k : V → Option C} {m n : S → Option C} {f : V → C}
 

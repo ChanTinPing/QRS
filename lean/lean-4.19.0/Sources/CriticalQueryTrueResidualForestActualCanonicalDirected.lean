@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualCanonicalLabel
-import CriticalQueryTrueResidualForestActualTVConversions
-import CriticalQueryActualLateNativeForestSplice
+module
+
+public import CriticalQueryTrueResidualForestActualCanonicalLabel
+public import CriticalQueryTrueResidualForestActualTVConversions
+public import CriticalQueryActualLateNativeForestSplice
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample Poissonization
 open scoped Classical

@@ -1,6 +1,9 @@
-import ERFreshTarget
-import ERGraphLog
-import Response.SATGraph.CountLaw
+module
+
+public import ERFreshTarget
+public import ERGraphLog
+public import Response.SATGraph.CountLaw
+@[expose] public section
 
 /-! Relabel the iid requests without changing the order experiment.
 For each fixed prefix, the real public record is read from the ordinary

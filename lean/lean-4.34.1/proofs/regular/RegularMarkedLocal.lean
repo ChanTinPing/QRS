@@ -1,5 +1,8 @@
-import RegularMarkedLimit
-import Response.Regular.PrescribedTape
+module
+
+public import RegularMarkedLimit
+public import Response.Regular.PrescribedTape
+@[expose] public section
 
 /-! Local marked cycle expectations on a product tape. -/
 open Finset Filter

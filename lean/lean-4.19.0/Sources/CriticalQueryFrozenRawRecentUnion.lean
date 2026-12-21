@@ -1,5 +1,8 @@
-import CriticalQueryFrozenCausalMarkLabels
-import CriticalQueryDelayedRawJoint
+module
+
+public import CriticalQueryFrozenCausalMarkLabels
+public import CriticalQueryDelayedRawJoint
+@[expose] public section
 
 /-! The number of recent raw marks is not assumed Poisson. A causal
 one-step probability cap suffices for the union bound on a recent

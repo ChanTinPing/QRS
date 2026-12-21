@@ -1,6 +1,9 @@
-import ZigzagRepairNextRatio
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+module
+
+public import ZigzagRepairNextRatio
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+@[expose] public section
 
 /-! Elementary factorial and entropy inequalities. The estimates keep
 their signs at zero, including the empty profile at exact identity. -/

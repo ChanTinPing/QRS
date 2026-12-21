@@ -1,5 +1,8 @@
-import ZigzagTransCharges
-import ZigzagTransRetain
+module
+
+public import ZigzagTransCharges
+public import ZigzagTransRetain
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

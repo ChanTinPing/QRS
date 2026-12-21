@@ -1,5 +1,8 @@
-import ZigzagRepairNextBudget
-import ZigzagCrossMass
+module
+
+public import ZigzagRepairNextBudget
+public import ZigzagCrossMass
+@[expose] public section
 
 /-! Single and pair masses in VII are the first two expectations of a
 fresh proper term before truncation. The edge-centering factors cancel

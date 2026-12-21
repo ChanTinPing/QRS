@@ -1,5 +1,8 @@
-import ERReportOriginalPalm
-import ERShorter
+module
+
+public import ERReportOriginalPalm
+public import ERShorter
+@[expose] public section
 
 /-! The original shortened entropy row, not a substitute independent
 report law, has the required actual physical-tag concentration. -/

@@ -1,5 +1,8 @@
-import SATEnergyScalarPoissonBias
-import SATEnergyJensenDilution
+module
+
+public import SATEnergyScalarPoissonBias
+public import SATEnergyJensenDilution
+@[expose] public section
 
 /-!
 # Jensen on the actual independently diluted product

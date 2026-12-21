@@ -1,5 +1,8 @@
-import SATReverseActualWindowFrontier
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import SATReverseActualWindowFrontier
+public import Mathlib.Probability.ConditionalProbability
+@[expose] public section
 
 /-! The comparison forgets the detailed shape at precisely one real
 frontier address. It retains the visible outer Poisson shape and the

@@ -1,4 +1,7 @@
-import TrueFourCycleNativeUniquePrivateWord
+module
+
+public import TrueFourCycleNativeUniquePrivateWord
+@[expose] public section
 
 /-! Actual paid positive rows at every nonpivot private gate of
 either named-to-private pivotal route. At entry the original

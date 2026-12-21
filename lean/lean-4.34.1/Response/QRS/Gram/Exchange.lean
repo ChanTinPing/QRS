@@ -1,4 +1,7 @@
-import Response.QRS.Gram.Binary
+module
+
+public import Response.QRS.Gram.Binary
+@[expose] public section
 
 /-!
 # A lossless relabelling can amplify *both* Gram comparisons

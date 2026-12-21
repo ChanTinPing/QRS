@@ -1,5 +1,8 @@
-import CriticalQueryActualLateVisibleMask
-import CriticalQueryActualLateShallowPopRows
+module
+
+public import CriticalQueryActualLateVisibleMask
+public import CriticalQueryActualLateShallowPopRows
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable FIFO

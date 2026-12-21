@@ -1,4 +1,7 @@
-import Response.Regular.DotOutsidePhysical
+module
+
+public import Response.Regular.DotOutsidePhysical
+@[expose] public section
 
 /-! Count the live physical sockets and normalize the permutation sums. -/
 

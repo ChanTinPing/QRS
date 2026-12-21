@@ -1,4 +1,7 @@
-import ZigzagExclDebit
+module
+
+public import ZigzagExclDebit
+@[expose] public section
 
 /-! Sparse menus use a single placement cost. The entire support of all
 marked pairs belongs to the observed top classes, so the per-point

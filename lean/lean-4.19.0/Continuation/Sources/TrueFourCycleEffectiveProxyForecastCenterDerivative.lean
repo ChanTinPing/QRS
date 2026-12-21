@@ -1,6 +1,9 @@
-import TrueFourCyclePrefixSignedGradientCentered
-import BookPrivateCavitySameMC4Expansion
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import TrueFourCyclePrefixSignedGradientCentered
+public import BookPrivateCavitySameMC4Expansion
+public import Mathlib.Analysis.Calculus.MeanValue
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set

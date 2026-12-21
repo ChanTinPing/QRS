@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMReservoirGaussianRescale
+module
+
+public import BookPrivateCavitySameMReservoirGaussianRescale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
 open scoped BigOperators Topology Interval

@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldEnrollment
-import TrueFourCycleOpenWedgeCfgCompare
-import TrueFourCycleNativeConeOldEnrollment
-import TrueFourCycleNativeRawOwnedCell
+public import TrueFourCycleOpenWedgeOldEnrollment
+public import TrueFourCycleOpenWedgeCfgCompare
+public import TrueFourCycleNativeConeOldEnrollment
+public import TrueFourCycleNativeRawOwnedCell
+@[expose] public section
 
 /-! The canonical six raw sweeps, filtered by the actual old owner,
 have the same integral as the early-stopped clean catalogue score.

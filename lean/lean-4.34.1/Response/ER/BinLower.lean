@@ -1,4 +1,7 @@
-import Response.ER.PoissonLower
+module
+
+public import Response.ER.PoissonLower
+@[expose] public section
 open Real Finset
 noncomputable section
 namespace Response.ER.Delay

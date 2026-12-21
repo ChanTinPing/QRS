@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortIntegratedAcceptedTail
-import TrueFourCycleIndependentOffShortSoleAliasActualOldHarmonic
+module
+
+public import TrueFourCycleIndependentOffShortIntegratedAcceptedTail
+public import TrueFourCycleIndependentOffShortSoleAliasActualOldHarmonic
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Filter Set MeasureTheory

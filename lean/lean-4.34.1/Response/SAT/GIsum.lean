@@ -1,4 +1,7 @@
-import Response.SAT.GArc
+module
+
+public import Response.SAT.GArc
+@[expose] public section
 open MeasureTheory
 open scoped ENNReal
 noncomputable section

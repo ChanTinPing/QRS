@@ -1,5 +1,8 @@
-import ERShorter
-import ERTariffScale
+module
+
+public import ERShorter
+public import ERTariffScale
+@[expose] public section
 
 /-! The common prefix dominates the smoothing scale, even at the
 earliest admissible step. The enlarged inventory admits both suffixes. -/

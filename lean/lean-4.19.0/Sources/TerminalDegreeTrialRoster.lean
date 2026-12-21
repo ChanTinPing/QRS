@@ -1,4 +1,7 @@
-import TerminalDegreeCensoredLogKernel
+module
+
+public import TerminalDegreeCensoredLogKernel
+@[expose] public section
 
 /-!
 # Exact repeated-trial physical cylinder

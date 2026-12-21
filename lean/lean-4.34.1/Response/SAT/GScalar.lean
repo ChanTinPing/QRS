@@ -1,5 +1,8 @@
-import Response.SAT.GAverage
-import Mathlib.Topology.ContinuousMap.Weierstrass
+module
+
+public import Response.SAT.GAverage
+public import Mathlib.Topology.ContinuousMap.Weierstrass
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT.Frame

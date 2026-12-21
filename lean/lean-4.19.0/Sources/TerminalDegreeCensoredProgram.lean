@@ -1,5 +1,8 @@
-import TerminalDegreeGridEventTransfer
-import BookSingleSurvivalEager
+module
+
+public import TerminalDegreeGridEventTransfer
+public import BookSingleSurvivalEager
+@[expose] public section
 
 /-!
 # Adaptive censored read programs on one reused physical priority array

@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestNativePerronExist
-import CriticalQueryTrueResidualForestNativePerronContraction
-import CriticalQueryTrueResidualForestNativeFlatMode
+module
+
+public import CriticalQueryTrueResidualForestNativePerronExist
+public import CriticalQueryTrueResidualForestNativePerronContraction
+public import CriticalQueryTrueResidualForestNativeFlatMode
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

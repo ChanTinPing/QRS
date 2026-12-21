@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleOuterAverage
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleOuterAverage
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

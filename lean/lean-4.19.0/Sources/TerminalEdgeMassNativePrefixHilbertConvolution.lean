@@ -1,4 +1,7 @@
-import TerminalEdgeMassNativePrefixHilbertDuhamel
+module
+
+public import TerminalEdgeMassNativePrefixHilbertDuhamel
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Set Finset MeasureTheory intervalIntegral NormedSpace

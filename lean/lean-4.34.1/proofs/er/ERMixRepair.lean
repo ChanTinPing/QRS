@@ -1,6 +1,9 @@
-import ERMixedTransfer
-import ERMixLowScale
-import ERChartEndpoints
+module
+
+public import ERMixedTransfer
+public import ERMixLowScale
+public import ERChartEndpoints
+@[expose] public section
 
 /-! The remaining inputs to all three graph conclusions are a
 finite mixed-grid sign and the physical multiplier remainder. -/

@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativePhysicalHoleMode
+module
+
+public import CriticalQueryActualLateNativePhysicalHoleMode
+@[expose] public section
 
 /-! The positive mode belongs to the physical residual hole of the
 stopped native integer/endpoint tape. Its growth rate is calibrated

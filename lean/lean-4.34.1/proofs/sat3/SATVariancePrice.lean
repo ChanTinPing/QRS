@@ -1,5 +1,8 @@
-import SATMixedMomentEnvelope
-import Response.SAT.FixedEnd
+module
+
+public import SATMixedMomentEnvelope
+public import Response.SAT.FixedEnd
+@[expose] public section
 
 /-! Calibration turns a nonnegative variance price into a mixed-moment bound. -/
 

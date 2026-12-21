@@ -1,6 +1,9 @@
-import Response.ER.Peel
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
-import Response.SATModel.Clock
+module
+
+public import Response.ER.Peel
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+public import Response.SATModel.Clock
+@[expose] public section
 
 /-!
 # A finite bounded-difference estimate for the product reference law

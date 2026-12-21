@@ -1,4 +1,7 @@
-import BookSingleSurvivalLayoutDegrees
+module
+
+public import BookSingleSurvivalLayoutDegrees
+@[expose] public section
 
 /-!
 # The layout lists every selected candidate exactly once

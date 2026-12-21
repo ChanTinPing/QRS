@@ -1,5 +1,8 @@
-import ZigzagCovarianceSymmetry
-import ZigzagCovariancePointwise
+module
+
+public import ZigzagCovarianceSymmetry
+public import ZigzagCovariancePointwise
+@[expose] public section
 
 /-! Summing the actual two-label error against the edge-intensity square. -/
 open Finset

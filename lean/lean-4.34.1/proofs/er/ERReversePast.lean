@@ -1,5 +1,8 @@
-import ERReverseShell
-import Response.ERLower.ReverseTest
+module
+
+public import ERReverseShell
+public import Response.ERLower.ReverseTest
+@[expose] public section
 
 /-! All discrepancies due solely to a changed reverse bare history
 are paid by the spread of the scalar in its forward history. -/

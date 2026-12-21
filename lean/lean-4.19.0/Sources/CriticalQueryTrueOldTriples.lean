@@ -1,6 +1,9 @@
-import CriticalQueryTrueFactorialMoments
-import CriticalQueryCodegreeCentering
-import CriticalQueryTrueFIFOTranscript
+module
+
+public import CriticalQueryTrueFactorialMoments
+public import CriticalQueryCodegreeCentering
+public import CriticalQueryTrueFIFOTranscript
+@[expose] public section
 
 /-!
 # Actual third overlap charge for the processed-parent drift

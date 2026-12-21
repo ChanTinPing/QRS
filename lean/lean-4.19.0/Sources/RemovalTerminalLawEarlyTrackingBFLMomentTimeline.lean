@@ -1,5 +1,8 @@
-import RemovalTerminalLawEarlyTrackingBFLMomentOuterCutoff
-import RemovalTerminalLawEarlyTrackingInducedHorizon
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLMomentOuterCutoff
+public import RemovalTerminalLawEarlyTrackingInducedHorizon
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess

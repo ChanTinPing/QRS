@@ -1,4 +1,7 @@
-import Response.SATGraph.Experiment
+module
+
+public import Response.SATGraph.Experiment
+@[expose] public section
 
 /-!
 # Compare posteriors on different finite sample spaces

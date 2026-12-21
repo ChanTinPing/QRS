@@ -1,6 +1,9 @@
-import SATEnergyEdgeFullPublicBridge
-import SATEnergyActualChildDecodeProduct
-import SATEnergyThreeProductRegroup
+module
+
+public import SATEnergyEdgeFullPublicBridge
+public import SATEnergyActualChildDecodeProduct
+public import SATEnergyThreeProductRegroup
+@[expose] public section
 
 /-! Each of the three literal ports of the actual selected clause has
 the same unbiased rooted edge law. Bring the named variable first and

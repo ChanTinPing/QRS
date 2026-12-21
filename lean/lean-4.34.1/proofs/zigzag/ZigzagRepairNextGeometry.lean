@@ -1,5 +1,8 @@
-import ZigzagRepairNextOutside
-import ZigzagRepairNextGap
+module
+
+public import ZigzagRepairNextOutside
+public import ZigzagRepairNextGap
+@[expose] public section
 
 /-! A single choice of scales for the three kinds of witnesses.
 The profile gap g can be any sublinear function of b. -/

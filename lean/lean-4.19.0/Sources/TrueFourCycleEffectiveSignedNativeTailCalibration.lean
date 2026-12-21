@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedWordExtend
-import TrueFourCycleEffectiveSignedNativeNonautonomous
+module
+
+public import TrueFourCycleEffectiveSignedWordExtend
+public import TrueFourCycleEffectiveSignedNativeNonautonomous
+@[expose] public section
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
 open JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy

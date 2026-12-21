@@ -1,6 +1,9 @@
-import TrueFourCycleNativeSelectorMismatchExtra
-import TrueFourCycleNativeLogicalCoreSplit
-import TrueFourCyclePivotalAncestry
+module
+
+public import TrueFourCycleNativeSelectorMismatchExtra
+public import TrueFourCycleNativeLogicalCoreSplit
+public import TrueFourCyclePivotalAncestry
+@[expose] public section
 
 /-! Read the marked support from the *actual signed effective
 call difference*. Its minimal positive ancestry, not an arbitrary

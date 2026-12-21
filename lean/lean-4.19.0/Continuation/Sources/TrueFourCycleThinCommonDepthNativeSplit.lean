@@ -1,7 +1,10 @@
-import TrueFourCycleThinNativeMiddleActualPath
-import TrueFourCycleLongInjectiveActualDeepProduction
-import TrueFourCycleThinJointDebitAssembly
-import TrueFourCycleSameMOrdinaryThinSignedPrefix
+module
+
+public import TrueFourCycleThinNativeMiddleActualPath
+public import TrueFourCycleLongInjectiveActualDeepProduction
+public import TrueFourCycleThinJointDebitAssembly
+public import TrueFourCycleSameMOrdinaryThinSignedPrefix
+@[expose] public section
 
 /-! Source only. Exact three-sector equality on the original thin
 accepted path and a single pre-rank depth for all three components. -/

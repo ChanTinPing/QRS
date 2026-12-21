@@ -1,5 +1,8 @@
-import CriticalQuery
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import CriticalQuery
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 /-!
 # Conditional Hellinger bound under a predictable pathwise cap

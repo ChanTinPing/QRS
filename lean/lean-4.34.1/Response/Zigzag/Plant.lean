@@ -1,6 +1,9 @@
-import Response.Zigzag.Model
-import Response.Zigzag.Erase
-import Mathlib.Data.Finset.Prod
+module
+
+public import Response.Zigzag.Model
+public import Response.Zigzag.Erase
+public import Mathlib.Data.Finset.Prod
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

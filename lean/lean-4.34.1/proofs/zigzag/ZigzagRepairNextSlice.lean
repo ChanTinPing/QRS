@@ -1,4 +1,7 @@
-import ZigzagRepairNextDistance
+module
+
+public import ZigzagRepairNextDistance
+@[expose] public section
 
 /-! Expected cost of two distinct independent b-sets meeting in
 between three and b-2 vertices. -/

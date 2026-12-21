@@ -1,5 +1,8 @@
-import SATEnergyOwnerReveal
-import SATEnergyVariableDepthSufficiency
+module
+
+public import SATEnergyOwnerReveal
+public import SATEnergyVariableDepthSufficiency
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal

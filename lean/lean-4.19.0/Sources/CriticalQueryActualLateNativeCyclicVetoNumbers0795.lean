@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeCyclicJanossyClosedVeto
-import CriticalQueryActualLateNativeLongCoreNumbers
+module
+
+public import CriticalQueryActualLateNativeCyclicJanossyClosedVeto
+public import CriticalQueryActualLateNativeLongCoreNumbers
+@[expose] public section
 
 /-! Quantitative choice of Bernoulli inflation for the .795 moving
 subcritical Janossy veto, with R=√n of the original terminal host.

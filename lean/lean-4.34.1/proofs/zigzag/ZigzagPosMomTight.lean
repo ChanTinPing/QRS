@@ -1,5 +1,8 @@
-import ZigzagPosMomDeviation
-import Response.Zigzag.Menu
+module
+
+public import ZigzagPosMomDeviation
+public import Response.Zigzag.Menu
+@[expose] public section
 
 /-! Tightness of the standardized count and finite unions of rare bands. -/
 open Finset Real Filter

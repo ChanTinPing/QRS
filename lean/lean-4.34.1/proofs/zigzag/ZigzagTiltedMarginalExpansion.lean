@@ -1,5 +1,8 @@
-import ZigzagSignedFieldExpansion
-import ZigzagSingleContact
+module
+
+public import ZigzagSignedFieldExpansion
+public import ZigzagSingleContact
+@[expose] public section
 
 /-! First-order expansion of the tilted marginal for an actual retained tag. -/
 open Finset Real

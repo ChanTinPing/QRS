@@ -1,4 +1,7 @@
-import TrueFourCycleCanonicalSharedCore
+module
+
+public import TrueFourCycleCanonicalSharedCore
+@[expose] public section
 
 /-! In the genuine single-extra two-colour lane, the exceptional
 part of the canonical read cover is exactly the one possible

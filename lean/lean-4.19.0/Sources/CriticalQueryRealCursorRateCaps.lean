@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalCursorDrive
+module
+
+public import CriticalQueryPhysicalCursorDrive
+@[expose] public section
 
 /-! Explicit finite-time retention-rate bounds using the exact remaining
 quota and exposed-population count of the original fixed-size sample. -/

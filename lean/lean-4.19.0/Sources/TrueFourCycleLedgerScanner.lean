@@ -1,5 +1,8 @@
-import TrueFourCycleConcreteAddressOwnership
-import BookJointSurvivalTranscriptMeasurable
+module
+
+public import TrueFourCycleConcreteAddressOwnership
+public import BookJointSurvivalTranscriptMeasurable
+@[expose] public section
 
 /-! A full chronology-valued adaptive program. It returns both every
 eager read and every genuine child invocation while using the identical

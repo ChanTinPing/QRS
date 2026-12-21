@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedInducedAllLengths
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedInducedBudget
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedInducedAllLengths
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedInducedBudget
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

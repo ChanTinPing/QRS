@@ -1,5 +1,8 @@
-import BookJointSurvivalBranchCodes
-import BookJointSurvivalPhysicalZero
+module
+
+public import BookJointSurvivalBranchCodes
+public import BookJointSurvivalPhysicalZero
+@[expose] public section
 
 /-! Initial overshoot is paid only at the prefix. A raw-depth tail
 also keeps the whole bare-prefix factor. These bounds never discard

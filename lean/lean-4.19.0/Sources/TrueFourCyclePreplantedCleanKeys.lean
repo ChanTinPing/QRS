@@ -1,5 +1,8 @@
-import TrueFourCyclePreplantedFirstAlias
-import TrueFourCycleConeOnlyFaces
+module
+
+public import TrueFourCyclePreplantedFirstAlias
+public import TrueFourCycleConeOnlyFaces
+@[expose] public section
 
 /-! Physical/logical address agreement up to the first relative extra.
 The core cover is fixed before assigning any clocks. -/

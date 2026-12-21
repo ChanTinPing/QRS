@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestProductMean
+module
+
+public import CriticalQueryTrueResidualForestProductMean
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

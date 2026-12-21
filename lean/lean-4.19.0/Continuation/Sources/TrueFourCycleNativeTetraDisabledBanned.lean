@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateTetraNamedRoster
-import TrueFourCycleNativeLateLongDisabledRows
+module
+
+public import TrueFourCycleNativeLateTetraNamedRoster
+public import TrueFourCycleNativeLateLongDisabledRows
+@[expose] public section
 
 /-! The extra seed face in the true disabled suffix costs exactly
 one entry of row budget. Full-pool calibration remains attached to

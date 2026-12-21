@@ -1,6 +1,9 @@
-import CriticalQueryActiveCenterCharge
-import CriticalQueryPhysicalTripleHist
-import Mathlib.Data.Finset.Prod
+module
+
+public import CriticalQueryActiveCenterCharge
+public import CriticalQueryPhysicalTripleHist
+public import Mathlib.Data.Finset.Prod
+@[expose] public section
 
 /-!
 # Injections behind the active-neighbor collision bound

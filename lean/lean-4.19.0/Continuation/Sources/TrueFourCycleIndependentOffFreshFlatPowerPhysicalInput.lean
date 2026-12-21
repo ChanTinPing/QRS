@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshFlatPowerRelative
-import TrueFourCycleEffectiveSignedTail
+module
+
+public import TrueFourCycleIndependentOffFreshFlatPowerRelative
+public import TrueFourCycleEffectiveSignedTail
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix JSP960.TrueFourCycle

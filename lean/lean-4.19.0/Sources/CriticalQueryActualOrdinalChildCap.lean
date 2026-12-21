@@ -1,4 +1,7 @@
-import CriticalQueryPhysicalPairGlobal
+module
+
+public import CriticalQueryPhysicalPairGlobal
+@[expose] public section
 
 /-! The actual frozen FIFO count trace has at most cap children
 at any discovered ordinal. This is a property of the real parent

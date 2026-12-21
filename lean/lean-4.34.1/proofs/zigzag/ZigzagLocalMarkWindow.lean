@@ -1,5 +1,8 @@
-import ZigzagLocalMark
-import Response.Zigzag.Sum
+module
+
+public import ZigzagLocalMark
+public import Response.Zigzag.Sum
+@[expose] public section
 
 /-! Uniform local-field asymptotics for the actual two-point marks. The
 cubic rate is negative precisely above one third. -/

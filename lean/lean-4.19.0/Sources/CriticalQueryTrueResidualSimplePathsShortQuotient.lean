@@ -1,5 +1,8 @@
-import TerminalDegreeInternalCutCount
-import CriticalQueryTrueResidualSimplePathsManyEncodedDefect
+module
+
+public import TerminalDegreeInternalCutCount
+public import CriticalQueryTrueResidualSimplePathsManyEncodedDefect
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset JSP960.RemovalTerminalLaw JSP960.BookPrivateCavity.SameM
 open TerminalInvariants

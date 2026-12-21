@@ -1,4 +1,7 @@
-import SATEnergyNominalQueueStep
+module
+
+public import SATEnergyNominalQueueStep
+@[expose] public section
 
 /-! Give distinct visit numbers to fresh actual owners. Reading a whole macro word
 does not identify unrelated variables that happen to have the same word and slot. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleMixedPrecedingAssay
+module
+
+public import TrueFourCycleMixedPrecedingAssay
+@[expose] public section
 
 /-! A physical birth has a unique trace position even if the same
 canonical action is replayed across worlds. Recover its source-job

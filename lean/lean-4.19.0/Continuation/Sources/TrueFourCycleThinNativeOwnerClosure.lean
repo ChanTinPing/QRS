@@ -1,7 +1,10 @@
-import TrueFourCycleThinFullZeroSectorPath
-import TrueFourCycleThinOldSectorPath
-import TrueFourCycleThinNestedSectorPath
-import TrueFourCycleThinDirtySectorPayment
+module
+
+public import TrueFourCycleThinFullZeroSectorPath
+public import TrueFourCycleThinOldSectorPath
+public import TrueFourCycleThinNestedSectorPath
+public import TrueFourCycleThinDirtySectorPayment
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import SATDotRayHighQuote
+module
+
+public import SATDotRayHighQuote
+@[expose] public section
 
 noncomputable section
 namespace Response.SATSign.Middle.NorthFinite.Atom.Markov.Schur

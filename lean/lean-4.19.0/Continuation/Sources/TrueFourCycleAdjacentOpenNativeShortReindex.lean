@@ -1,7 +1,10 @@
+module
+
 -- Source only. The native short score reindexes to genuine physical words with directed endpoints.
-import TrueFourCycleAdjacentOpenShortPhysicalMatrix
-import TrueFourCycleAdjacentOpenAnchoredWordChart
-import TrueFourCycleAdjacentOpenExactLogSquareCut
+public import TrueFourCycleAdjacentOpenShortPhysicalMatrix
+public import TrueFourCycleAdjacentOpenAnchoredWordChart
+public import TrueFourCycleAdjacentOpenExactLogSquareCut
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess

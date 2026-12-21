@@ -1,5 +1,8 @@
-import BookPrivateCavitySameMStaticPositiveT4NativeFiniteColor
-import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
+module
+
+public import BookPrivateCavitySameMStaticPositiveT4NativeFiniteColor
+public import BookPrivateCavitySameMStaticPositiveT4NativeMaxDegree
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter JSP960.CodegreeMomentAssembly JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline
 open scoped Topology Classical

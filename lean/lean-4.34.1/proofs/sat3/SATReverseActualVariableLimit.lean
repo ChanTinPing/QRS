@@ -1,5 +1,8 @@
-import SATReverseActualVariableSeries
-import SATReverseActualSocketKLLimit
+module
+
+public import SATReverseActualVariableSeries
+public import SATReverseActualSocketKLLimit
+@[expose] public section
 
 /-! A limit on the whole forward record. Take the real forward
 clause cells, all reverse variable shapes, both bits, and the

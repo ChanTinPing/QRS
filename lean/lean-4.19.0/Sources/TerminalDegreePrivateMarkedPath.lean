@@ -1,5 +1,8 @@
-import BookSingleSurvivalLongBin
-import BookSingleSurvivalScaffoldClosure
+module
+
+public import BookSingleSurvivalLongBin
+public import BookSingleSurvivalScaffoldClosure
+@[expose] public section
 
 /-!
 # An old label on a genuine entered ancestry

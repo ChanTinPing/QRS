@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyRawC4TwoEdgeCounts
+module
+
+public import TerminalDegreeLateEnergyRawC4TwoEdgeCounts
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.CriticalQuery.FixedSample

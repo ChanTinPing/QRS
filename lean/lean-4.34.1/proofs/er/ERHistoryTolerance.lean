@@ -1,4 +1,7 @@
-import ERHistoryScore
+module
+
+public import ERHistoryScore
+@[expose] public section
 
 /-! Choose the entropy regularization after fixing the cutoff. The
 reverse-reader and mixture errors can then go to zero at fixed cutoff. -/

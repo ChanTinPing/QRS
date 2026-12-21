@@ -1,6 +1,9 @@
-import SATEnergyActualClauseProductLimit
-import SATEnergyActualVariableVectorLimit
-import SATEnergyActualCylinderStep
+module
+
+public import SATEnergyActualClauseProductLimit
+public import SATEnergyActualVariableVectorLimit
+public import SATEnergyActualCylinderStep
+@[expose] public section
 
 /-! Put back the arity and the accepted marked word. A fixed test on
 the entire depth-zero marked word includes all signs, warnings and the

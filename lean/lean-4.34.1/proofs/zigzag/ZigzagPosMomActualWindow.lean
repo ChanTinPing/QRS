@@ -1,6 +1,9 @@
-import ZigzagPosMomSafety
-import ZigzagPosMomActual
-import ZigzagRepairNextPred
+module
+
+public import ZigzagPosMomSafety
+public import ZigzagPosMomActual
+public import ZigzagRepairNextPred
+@[expose] public section
 
 /-! With probability tending to one over the observed family, the
 projected safe event controls the colouring test on the actual fibre.

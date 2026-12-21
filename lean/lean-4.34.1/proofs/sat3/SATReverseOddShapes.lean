@@ -1,5 +1,8 @@
-import SATReverseNamedHellingerSum
-import SATReverseDoubleRefresh
+module
+
+public import SATReverseNamedHellingerSum
+public import SATReverseDoubleRefresh
+@[expose] public section
 
 /-! At odd distance the last clause has two terminal variable
 children. The pairing is the literal sibling relation on the same

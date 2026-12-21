@@ -1,4 +1,7 @@
-import ERMixCrossBound
+module
+
+public import ERMixCrossBound
+@[expose] public section
 
 /-! Split only at the scale where the exponential factor is bounded
 by an absolute constant. Above it the squared deficit pays the cost. -/

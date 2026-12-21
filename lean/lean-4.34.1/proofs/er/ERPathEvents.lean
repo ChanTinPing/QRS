@@ -1,4 +1,7 @@
-import ERPoolPath
+module
+
+public import ERPoolPath
+@[expose] public section
 
 /-! A residual step uses blank letters at both ends. Two distinct
 missing colours pay for the overlap and the entire next list. -/

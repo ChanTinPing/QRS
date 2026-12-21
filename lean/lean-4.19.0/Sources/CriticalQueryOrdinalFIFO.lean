@@ -1,4 +1,7 @@
-import CriticalQueryOrderedIntegerDecode
+module
+
+public import CriticalQueryOrderedIntegerDecode
+@[expose] public section
 
 /-! The actual child ordering makes the exploration forest a
 deterministic function of the count list when vertices are numbered

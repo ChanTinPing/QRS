@@ -1,4 +1,7 @@
-import SATEnergyPortSocket
+module
+
+public import SATEnergyPortSocket
+@[expose] public section
 
 noncomputable section
 open scoped Classical NNReal BoundedContinuousFunction

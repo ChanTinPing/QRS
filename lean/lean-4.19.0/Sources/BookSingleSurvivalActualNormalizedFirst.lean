@@ -1,6 +1,9 @@
-import BookSingleSurvivalSpreadFromGuard
-import BookSingleSurvivalThinCutNumerics
-import BookSingleSurvivalCavityNormalization
+module
+
+public import BookSingleSurvivalSpreadFromGuard
+public import BookSingleSurvivalThinCutNumerics
+public import BookSingleSurvivalCavityNormalization
+@[expose] public section
 
 /-! # One finite formula for the actual normalized aggregate lower moment -/
 namespace JSP960.BookSingleSurvival.ActualNormalizedFirst

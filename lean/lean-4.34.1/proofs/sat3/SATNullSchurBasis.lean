@@ -1,6 +1,9 @@
-import SATNullSchurThreeTail
-import SATSelectedHighEnvelope
-import Response.SATSign.MeshBase
+module
+
+public import SATNullSchurThreeTail
+public import SATSelectedHighEnvelope
+public import Response.SATSign.MeshBase
+@[expose] public section
 
 /-! The outward moment boxes of the genuine two-arm law for the proper
 Schur-node dual certificates. -/

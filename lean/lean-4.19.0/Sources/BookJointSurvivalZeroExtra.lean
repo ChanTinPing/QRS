@@ -1,4 +1,7 @@
-import BookJointSurvivalCausal
+module
+
+public import BookJointSurvivalCausal
+@[expose] public section
 
 /-! In a zero-extra chronological prefix a nonfresh invocation already
 certifies a repeated *physical* read at different logical addresses.

@@ -1,4 +1,7 @@
-import TrueFourCyclePreplantedActualStop
+module
+
+public import TrueFourCyclePreplantedActualStop
+@[expose] public section
 
 /-! The first crossing inside the literal stopped history keeps its
 pre-crossing birth log and exact decoded marked ancestry. Geometry

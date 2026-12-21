@@ -1,5 +1,8 @@
-import SATNullSchurCertificate
-import SATMidSpectrum
+module
+
+public import SATNullSchurCertificate
+public import SATMidSpectrum
+@[expose] public section
 
 /-! Compose independently checked node intervals, allowing different subdivision
 depths per row. Coverage concerns the actual lists of dual prices. -/

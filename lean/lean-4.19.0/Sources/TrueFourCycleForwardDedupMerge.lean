@@ -1,4 +1,7 @@
-import TrueFourCycleBackwardPathChronology
+module
+
+public import TrueFourCycleBackwardPathChronology
+@[expose] public section
 
 /-! Two terminal backwards paths may split and rejoin more than once.
 Their union is encoded in one increasing word, keeping equal physical

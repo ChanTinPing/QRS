@@ -1,5 +1,8 @@
-import Response.Regular.SelectedBounds
-import Response.Regular.RemainderCriterion
+module
+
+public import Response.Regular.SelectedBounds
+public import Response.Regular.RemainderCriterion
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

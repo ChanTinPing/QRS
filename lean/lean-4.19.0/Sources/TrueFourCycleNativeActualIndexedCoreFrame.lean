@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateGenuineActualFrame
-import TrueFourCycleNativeActualIndexedReplay
+module
+
+public import TrueFourCycleNativeLateGenuineActualFrame
+public import TrueFourCycleNativeActualIndexedReplay
+@[expose] public section
 
 /-! Forward selection from a true marked readout to one physical
 preplant on exactly the same six-job record. Shapes are the actual

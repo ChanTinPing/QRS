@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeAuxPhysicalL2Rate
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeAuxPhysicalL2Rate
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

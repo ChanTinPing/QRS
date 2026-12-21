@@ -1,5 +1,8 @@
-import TrueFourCycleNativeRoutedBrace
-import TrueFourCycleNativeInitialFreshChart
+module
+
+public import TrueFourCycleNativeRoutedBrace
+public import TrueFourCycleNativeInitialFreshChart
+@[expose] public section
 
 /-! Existence of actual paid records for all named ordinals except
 the bounded named pivot/seam. Each pair carries the one marking time

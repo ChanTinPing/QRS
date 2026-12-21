@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingMartingale
+module
+
+public import RemovalTerminalLawEarlyTrackingMartingale
+@[expose] public section
 
 /-! Deterministic phase comparison for the accepted-index tracking argument. -/
 namespace JSP960.RemovalTerminalLaw

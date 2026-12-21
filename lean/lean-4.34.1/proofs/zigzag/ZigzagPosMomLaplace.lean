@@ -1,4 +1,7 @@
-import ZigzagPosMomSwitch
+module
+
+public import ZigzagPosMomSwitch
+@[expose] public section
 
 /-! Bound the Laplace transform of the local pair and top counts by
 a differential inequality under the finite exponentially tilted law. -/

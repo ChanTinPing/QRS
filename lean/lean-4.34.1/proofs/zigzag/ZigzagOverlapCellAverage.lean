@@ -1,4 +1,7 @@
-import ZigzagWeightedCells
+module
+
+public import ZigzagWeightedCells
+@[expose] public section
 
 /-! The actual overlap-tilted residual placement average on the
 small-occupancy range. -/

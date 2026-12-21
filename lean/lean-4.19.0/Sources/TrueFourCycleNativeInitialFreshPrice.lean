@@ -1,4 +1,7 @@
-import TrueFourCycleNativeNamedSingletonEnvelope
+module
+
+public import TrueFourCycleNativeNamedSingletonEnvelope
+@[expose] public section
 
 /-! Immediate extra adjacency in a preplanted support is a host
 event only. All retained marked clock coordinates then belong

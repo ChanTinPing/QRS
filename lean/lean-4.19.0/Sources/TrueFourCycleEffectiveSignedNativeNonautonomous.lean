@@ -1,8 +1,11 @@
-import TrueFourCycleEffectiveSignedNativeFixedSemigroup
-import TrueFourCycleEffectiveSignedPolylogPower
-import TrueFourCycleEffectiveSignedPropagatorDifference
-import TrueFourCycleEffectiveSignedPerturbMatrix
-import Mathlib.Data.Complex.ExponentialBounds
+module
+
+public import TrueFourCycleEffectiveSignedNativeFixedSemigroup
+public import TrueFourCycleEffectiveSignedPolylogPower
+public import TrueFourCycleEffectiveSignedPropagatorDifference
+public import TrueFourCycleEffectiveSignedPerturbMatrix
+public import Mathlib.Data.Complex.ExponentialBounds
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Finset Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

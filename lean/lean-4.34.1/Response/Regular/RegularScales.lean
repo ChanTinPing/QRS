@@ -1,5 +1,8 @@
-import Response.Regular.MomentCoefficient
-import Response.Regular.RegularTailSmall
+module
+
+public import Response.Regular.MomentCoefficient
+public import Response.Regular.RegularTailSmall
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

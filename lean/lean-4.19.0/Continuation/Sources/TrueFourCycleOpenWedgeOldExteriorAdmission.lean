@@ -1,8 +1,11 @@
+module
+
 -- UNVERIFIED recovery draft: awaiting sole-compiler replay.
-import TrueFourCycleOpenWedgeOldNamedFixedPlan
-import TrueFourCycleOpenWedgeOldFixedPlan
-import TrueFourCycleNativeLateLongChartCell
-import TrueFourCycleNativeLateLongNamedFixedPlan
+public import TrueFourCycleOpenWedgeOldNamedFixedPlan
+public import TrueFourCycleOpenWedgeOldFixedPlan
+public import TrueFourCycleNativeLateLongChartCell
+public import TrueFourCycleNativeLateLongNamedFixedPlan
+@[expose] public section
 
 /-! A true stopped diagram and its two actual routed endpoint
 legs supply the full deterministic paid chart. The finite plan

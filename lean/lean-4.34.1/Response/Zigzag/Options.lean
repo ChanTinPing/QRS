@@ -1,4 +1,7 @@
-import Response.Zigzag.Labels
+module
+
+public import Response.Zigzag.Labels
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

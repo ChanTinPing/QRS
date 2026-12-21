@@ -1,4 +1,7 @@
-import Response.SAT.GColumn
+module
+
+public import Response.SAT.GColumn
+@[expose] public section
 open MeasureTheory Finset
 noncomputable section
 namespace Response.SAT.Disk.Geo

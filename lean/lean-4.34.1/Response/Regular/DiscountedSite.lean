@@ -1,5 +1,8 @@
-import Response.Regular.PairedSlots
-import Response.Regular.DiscountedEmbeddings
+module
+
+public import Response.Regular.PairedSlots
+public import Response.Regular.DiscountedEmbeddings
+@[expose] public section
 
 noncomputable section
 namespace Response.Regular

@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLForwardSideSubroster
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import BookPrivateCavityBFLForwardSideSubroster
+public import Mathlib.Data.Fintype.CardEmbedding
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

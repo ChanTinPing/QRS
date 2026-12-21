@@ -1,4 +1,7 @@
-import SATReverseMaskKernelInvariance
+module
+
+public import SATReverseMaskKernelInvariance
+@[expose] public section
 
 /-! The relation remembers the actual address, not merely a common
 number of initial levels. A whole entering variable can be hidden at

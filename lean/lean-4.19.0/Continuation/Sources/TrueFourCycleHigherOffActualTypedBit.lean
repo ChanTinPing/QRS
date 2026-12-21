@@ -1,7 +1,10 @@
-import TrueFourCycleHigherOffTypedActualRank
-import TrueFourCycleHigherOffOpenUnit
-import TrueFourCycleHigherOffReplicaReadout
-import TrueFourCycleHigherOffSelectedPlanReplay
+module
+
+public import TrueFourCycleHigherOffTypedActualRank
+public import TrueFourCycleHigherOffOpenUnit
+public import TrueFourCycleHigherOffReplicaReadout
+public import TrueFourCycleHigherOffSelectedPlanReplay
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

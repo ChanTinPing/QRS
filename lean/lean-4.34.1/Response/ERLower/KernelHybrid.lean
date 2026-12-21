@@ -1,4 +1,7 @@
-import Response.ERLower.PosteriorStability
+module
+
+public import Response.ERLower.PosteriorStability
+@[expose] public section
 
 /-! A chronological hybrid of a finite run pays each row once under the
 original visited state. States may encode the entire visible history. -/

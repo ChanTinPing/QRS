@@ -1,6 +1,9 @@
-import TrueFourCycleNativeClockInterleavings
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.List.OfFn
+module
+
+public import TrueFourCycleNativeClockInterleavings
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.List.OfFn
+@[expose] public section
 
 /-! From physical chronological chains to the finite cabinet of
 paid total-order chambers. There is no enumeration of all orders

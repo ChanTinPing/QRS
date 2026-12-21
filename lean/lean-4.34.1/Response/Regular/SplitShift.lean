@@ -1,4 +1,7 @@
-import Response.Regular.SplitKernel
+module
+
+public import Response.Regular.SplitKernel
+@[expose] public section
 
 open Matrix Finset
 open scoped Matrix

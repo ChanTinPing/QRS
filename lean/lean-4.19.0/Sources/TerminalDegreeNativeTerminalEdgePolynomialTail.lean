@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassFinish
+@[expose] public section
 
 /-! Keep the power of the verified scalar mass bound, rather than
 rounding it up to the deterministic critical-centering exponent. -/

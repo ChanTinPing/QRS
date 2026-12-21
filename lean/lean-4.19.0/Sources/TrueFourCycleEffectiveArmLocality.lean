@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSharedMarkClockProduct
+module
+
+public import TrueFourCycleEffectiveSharedMarkClockProduct
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Finset Set

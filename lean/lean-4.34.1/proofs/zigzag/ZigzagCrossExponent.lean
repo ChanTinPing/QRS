@@ -1,4 +1,7 @@
-import ZigzagCrossField
+module
+
+public import ZigzagCrossField
+@[expose] public section
 
 /-! The logarithmic interaction of two tagged residues after subtracting
 their separate effective exponents. No asymptotic remainder is included

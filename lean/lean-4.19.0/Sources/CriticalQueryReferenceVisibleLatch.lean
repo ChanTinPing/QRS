@@ -1,5 +1,8 @@
-import CriticalQueryReferenceVisibleOverflow
-import CriticalQueryReferenceRankBins
+module
+
+public import CriticalQueryReferenceVisibleOverflow
+public import CriticalQueryReferenceRankBins
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

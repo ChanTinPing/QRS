@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveFirstWinner
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import TrueFourCycleEffectiveFirstWinner
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@[expose] public section
 
 /-! Signed gate-corner cancellation. A centered score that vanishes
 when any requisite gate is removed can be represented as a mixed

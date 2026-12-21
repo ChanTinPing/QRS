@@ -1,7 +1,10 @@
-import SATReverseMeanTV
-import SATReverseSingleSide
-import SATReverseFixedReplyPrice
-import SATReverseEffectiveCost
+module
+
+public import SATReverseMeanTV
+public import SATReverseSingleSide
+public import SATReverseFixedReplyPrice
+public import SATReverseEffectiveCost
+@[expose] public section
 
 /-! Uniform L¹ error bounds for both replacements. Only one fixed
 channel law appears, and the same approximation works for all

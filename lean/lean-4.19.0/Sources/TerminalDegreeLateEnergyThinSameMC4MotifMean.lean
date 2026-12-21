@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyThinSameMC4Motifs
+module
+
+public import TerminalDegreeLateEnergyThinSameMC4Motifs
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter JSP960.TrueFourCycle JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalInvariants

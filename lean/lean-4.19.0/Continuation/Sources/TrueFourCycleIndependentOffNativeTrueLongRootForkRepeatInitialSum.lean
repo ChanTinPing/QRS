@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkRepeatTapeSum
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkRepeatTapeSum
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Matrix

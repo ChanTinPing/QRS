@@ -1,6 +1,9 @@
+module
+
 -- Source only. Exact open short cutoff M-1 (not the occupied cutoff).
-import TrueFourCycleAdjacentOpenNativeInteriorHead
-import TrueFourCycleAdjacentOpenSignedTailScalar
+public import TrueFourCycleAdjacentOpenNativeInteriorHead
+public import TrueFourCycleAdjacentOpenSignedTailScalar
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Set Matrix Finset MeasureTheory

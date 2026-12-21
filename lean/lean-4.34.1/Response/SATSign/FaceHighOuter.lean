@@ -1,5 +1,8 @@
-import Response.SATSign.FaceHighGrid
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Response.SATSign.FaceHighGrid
+public import Mathlib.Analysis.Convex.Deriv
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableRisk
+module
+
+public import TerminalDegreeLateEnergyPortableRisk
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw JSP960.BookSingleSurvival

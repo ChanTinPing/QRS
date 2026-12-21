@@ -1,6 +1,9 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedPrivateRatioBand
-import TrueFourCycleEffectiveShortOccupiedSpokeNative
-import TrueFourCycleEffectivePhysicalStarGeometry
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedPrivateRatioBand
+public import TrueFourCycleEffectiveShortOccupiedSpokeNative
+public import TrueFourCycleEffectivePhysicalStarGeometry
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix MeasureTheory

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateMixedPaidCell
-import TrueFourCycleNativeLateMixedBankLayout
+module
+
+public import TrueFourCycleNativeLateMixedPaidCell
+public import TrueFourCycleNativeLateMixedBankLayout
+@[expose] public section
 
 /-! Exact event admission for the quantitative stopped-cell
 bound. Every fresh row is certified on the original array.

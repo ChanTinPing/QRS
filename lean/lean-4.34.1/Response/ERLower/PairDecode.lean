@@ -1,6 +1,9 @@
-import Response.ER.Forget
-import Response.SATGraph.Processing
-import Response.SATGraph.Shannon
+module
+
+public import Response.ER.Forget
+public import Response.SATGraph.Processing
+public import Response.SATGraph.Shannon
+@[expose] public section
 
 /-! The ER decoder targets iid unsigned endpoints, using a physical
 unordered pairing represented by its uniformly ordered/oriented slots. -/

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPositiveMarkRoster
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPositiveMarkRoster
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set

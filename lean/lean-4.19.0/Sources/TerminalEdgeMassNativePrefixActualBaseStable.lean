@@ -1,4 +1,7 @@
-import TerminalEdgeMassNativePrefixBaseMeanQuant
+module
+
+public import TerminalEdgeMassNativePrefixBaseMeanQuant
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory intervalIntegral

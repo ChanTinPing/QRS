@@ -1,4 +1,7 @@
-import CriticalQueryActualLatePhysicalPerronLabels
+module
+
+public import CriticalQueryActualLatePhysicalPerronLabels
+@[expose] public section
 
 /-! The actual degree/codegree/operator good event allows a fixed
 Perron depth uniformly for all physical labels. -/

@@ -1,4 +1,7 @@
-import SATNullFiniteRows
+module
+
+public import SATNullFiniteRows
+@[expose] public section
 
 namespace Response.SATSign
 

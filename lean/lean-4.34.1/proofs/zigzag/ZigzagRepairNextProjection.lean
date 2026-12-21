@@ -1,6 +1,9 @@
-import ZigzagRepairTransfer
-import ZigzagRepairCompletion
-import ZigzagDamageTail
+module
+
+public import ZigzagRepairTransfer
+public import ZigzagRepairCompletion
+public import ZigzagDamageTail
+@[expose] public section
 
 /-! The fresh law for a weighted colouring term is a law on the entire graph.
 Project it to the ordered free bits only after testing the repair kernel. -/

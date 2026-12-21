@@ -1,4 +1,7 @@
-import CriticalQueryActualLateNativeCriticalGrowingDeterministicMasks
+module
+
+public import CriticalQueryActualLateNativeCriticalGrowingDeterministicMasks
+@[expose] public section
 
 /-! Strict checkpoint for the quantified moving-roster critical-window endpoints. -/
 #print axioms JSP960.CriticalQuery.FixedSample.native_0795_raw_roster_critical_tv

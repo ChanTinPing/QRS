@@ -1,4 +1,7 @@
-import Response.Regular.WordLog
+module
+
+public import Response.Regular.WordLog
+@[expose] public section
 
 open Real Finset
 noncomputable section

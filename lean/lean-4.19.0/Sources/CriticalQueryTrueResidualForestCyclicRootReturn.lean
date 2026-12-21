@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestCyclicRootSplit
+module
+
+public import CriticalQueryTrueResidualForestCyclicRootSplit
+@[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical

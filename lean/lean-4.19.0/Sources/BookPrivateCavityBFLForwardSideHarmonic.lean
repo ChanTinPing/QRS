@@ -1,6 +1,9 @@
-import BookPrivateCavityBFLForwardSideSubNormalized
-import BookPrivateCavityBFLForwardSideNumericStep
-import RemovalTerminalLawEarlyTrackingBootstrap
+module
+
+public import BookPrivateCavityBFLForwardSideSubNormalized
+public import BookPrivateCavityBFLForwardSideNumericStep
+public import RemovalTerminalLawEarlyTrackingBootstrap
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess

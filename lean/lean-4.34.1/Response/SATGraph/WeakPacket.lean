@@ -1,5 +1,8 @@
-import Response.SATGraph.WeakRead
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Response.SATGraph.WeakRead
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 /-! The score and the punctured response use one reference product
 of report laws. Continuity of the punctured response is for its raw

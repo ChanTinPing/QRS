@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffShortTrunkClockGlue
-import TrueFourCycleIndependentOffShortNativeRelativeDebt
+module
+
+public import TrueFourCycleIndependentOffShortTrunkClockGlue
+public import TrueFourCycleIndependentOffShortNativeRelativeDebt
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set JSP960.TrueFourCycle

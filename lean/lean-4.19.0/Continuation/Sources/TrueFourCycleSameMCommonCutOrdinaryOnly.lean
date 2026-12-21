@@ -1,7 +1,10 @@
-import TrueFourCycleSameMNormalizedSectorFacade
-import TrueFourCycleRestoreActualCalibrationRoster
-import TrueFourCycleAdjacentNativeLocalBoxAllTail
-import TrueFourCycleHigherOffNativeAllBinsEndpoint
+module
+
+public import TrueFourCycleSameMNormalizedSectorFacade
+public import TrueFourCycleRestoreActualCalibrationRoster
+public import TrueFourCycleAdjacentNativeLocalBoxAllTail
+public import TrueFourCycleHigherOffNativeAllBinsEndpoint
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset Set JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

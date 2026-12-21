@@ -1,4 +1,7 @@
-import TrueFourCycleCoreBoundaryReads
+module
+
+public import TrueFourCycleCoreBoundaryReads
+@[expose] public section
 
 /-! Owner-canonical logical clock keys. A kept physical core type is
 named once per replica; an ordinary outside type is attributed to its

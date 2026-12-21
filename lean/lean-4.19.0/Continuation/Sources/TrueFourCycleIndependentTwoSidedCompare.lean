@@ -1,5 +1,8 @@
+module
+
 -- Unverified source: the assembled two-sided finite independent C4 comparison.
-import TrueFourCycleIndependentTwoSidedCorrections
+public import TrueFourCycleIndependentTwoSidedCorrections
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Matrix JSP960.BookPrivateCavity.SameM

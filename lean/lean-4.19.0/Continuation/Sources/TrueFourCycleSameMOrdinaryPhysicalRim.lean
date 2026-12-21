@@ -1,5 +1,8 @@
-import TrueFourCycleSameMOrdinaryFixedCenter
-import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassHandshake
+module
+
+public import TrueFourCycleSameMOrdinaryFixedCenter
+public import BookPrivateCavitySameMStaticTrueDegreeGateHostEdgeMassHandshake
+@[expose] public section
 
 /-! Source-only physical orientation ledger. The factor 1/2 in the
 ordered first variation exactly removes the two directed realizations

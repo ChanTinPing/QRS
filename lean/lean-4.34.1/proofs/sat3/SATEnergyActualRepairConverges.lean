@@ -1,5 +1,8 @@
-import SATEnergyActualSoftTieBound
-import SATEnergyActualClockRepair
+module
+
+public import SATEnergyActualSoftTieBound
+public import SATEnergyActualClockRepair
+@[expose] public section
 
 /-!
 # An actual small clause-failure probability on the planted marked tree

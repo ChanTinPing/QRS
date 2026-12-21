@@ -1,4 +1,7 @@
-import SATReverseActualHistoryCost
+module
+
+public import SATReverseActualHistoryCost
+@[expose] public section
 
 /-! Only live sockets contribute. The pair of terminal labels recovers
 all their earlier levels; no extra factor for possible prefixes. -/

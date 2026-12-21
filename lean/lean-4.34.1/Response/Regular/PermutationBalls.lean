@@ -1,5 +1,8 @@
-import Response.Regular.BallCount
-import Response.Regular.NearDistance
+module
+
+public import Response.Regular.BallCount
+public import Response.Regular.NearDistance
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Warning
 noncomputable section

@@ -1,5 +1,8 @@
-import SATEnergyMacroSocketQueue
-import SATEnergyActualQueueCoverage
+module
+
+public import SATEnergyMacroSocketQueue
+public import SATEnergyActualQueueCoverage
+@[expose] public section
 
 /-!
 # The physical root clause initializes one honest bounded port queue

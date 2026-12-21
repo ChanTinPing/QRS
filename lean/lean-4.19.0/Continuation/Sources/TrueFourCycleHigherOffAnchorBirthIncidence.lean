@@ -1,5 +1,8 @@
-import TrueFourCycleHigherOffAnchorRootIncidence
-import TrueFourCycleHigherOffInducedEnabled
+module
+
+public import TrueFourCycleHigherOffAnchorRootIncidence
+public import TrueFourCycleHigherOffInducedEnabled
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

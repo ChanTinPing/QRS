@@ -1,4 +1,7 @@
-import ERPriceCalibration
+module
+
+public import ERPriceCalibration
+@[expose] public section
 
 /-! Compactness along any sequence of late rows. The comparison at
 a fixed channel can have a cutoff-dependent allowance. -/

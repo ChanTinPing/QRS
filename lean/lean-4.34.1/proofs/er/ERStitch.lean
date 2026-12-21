@@ -1,5 +1,8 @@
-import ERReceiptLaw
-import Response.ERLower.ObservedLedger
+module
+
+public import ERReceiptLaw
+public import Response.ERLower.ObservedLedger
+@[expose] public section
 
 /-! Marginalizing the posterior restores the ordered repair on
 the actual graph. The old port questions remain visible. -/

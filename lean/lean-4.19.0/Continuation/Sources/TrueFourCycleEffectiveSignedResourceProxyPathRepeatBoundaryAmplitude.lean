@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathRepeatFaceAmplitude
-import TrueFourCycleEffectiveSignedResourceProxyPathBoundarySpokePacket
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathRepeatFaceAmplitude
+public import TrueFourCycleEffectiveSignedResourceProxyPathBoundarySpokePacket
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity

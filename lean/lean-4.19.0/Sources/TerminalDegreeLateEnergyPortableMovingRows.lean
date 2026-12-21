@@ -1,4 +1,7 @@
-import TerminalDegreeLateEnergyPortableDegreeGuard
+module
+
+public import TerminalDegreeLateEnergyPortableDegreeGuard
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Finset Real Asymptotics
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

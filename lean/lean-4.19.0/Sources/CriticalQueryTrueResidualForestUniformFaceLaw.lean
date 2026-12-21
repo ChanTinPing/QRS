@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestGarlandWeighted
+module
+
+public import CriticalQueryTrueResidualForestGarlandWeighted
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset
 open scoped Classical

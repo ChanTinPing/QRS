@@ -1,4 +1,7 @@
-import ZigzagRepairNextCatalogue
+module
+
+public import ZigzagRepairNextCatalogue
+@[expose] public section
 
 /-! Uniform estimate for small cells after fixing arbitrary points.
 For very few free slots, use only the maximum number of partners per point. -/

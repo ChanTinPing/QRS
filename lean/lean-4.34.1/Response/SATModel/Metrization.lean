@@ -1,6 +1,9 @@
-import Response.SATModel.Shrink
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.PSeries
+module
+
+public import Response.SATModel.Shrink
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.PSeries
+@[expose] public section
 
 /-!
 # Moment metrics under the inverse budget

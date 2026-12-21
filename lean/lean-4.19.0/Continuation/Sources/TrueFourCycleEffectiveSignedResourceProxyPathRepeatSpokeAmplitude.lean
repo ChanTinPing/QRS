@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathOpenSpokePositive
-import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimProbes
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathOpenSpokePositive
+public import TrueFourCycleEffectiveSignedResourceProxyPathMissingRimProbes
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset MeasureTheory JSP960.BookJointSurvival JSP960.BookPrivateCavity

@@ -1,4 +1,7 @@
-import BookSingleSurvivalAnnealFixed
+module
+
+public import BookSingleSurvivalAnnealFixed
+@[expose] public section
 
 /-! # A deep occurrence is paid for by one calibrated private path -/
 namespace JSP960.BookSingleSurvival.LongBin

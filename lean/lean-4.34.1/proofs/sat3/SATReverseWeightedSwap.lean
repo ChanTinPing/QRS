@@ -1,4 +1,7 @@
-import SATReverseSplitWitness
+module
+
+public import SATReverseSplitWitness
+@[expose] public section
 
 /-! Integrating both possible physical forward endpoints by swapping
 the children of the same ordered pair. It is the product of the

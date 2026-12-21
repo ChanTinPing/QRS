@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualForestActualChordSitePoly
+module
+
+public import CriticalQueryTrueResidualForestActualChordSitePoly
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 noncomputable section
 

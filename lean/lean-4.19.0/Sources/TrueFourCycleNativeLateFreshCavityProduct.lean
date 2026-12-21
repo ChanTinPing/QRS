@@ -1,5 +1,8 @@
-import TrueFourCycleNativeInitialChartPaidViaCalibration
-import TrueFourCycleNativeLateCheckedMixedVolume
+module
+
+public import TrueFourCycleNativeInitialChartPaidViaCalibration
+public import TrueFourCycleNativeLateCheckedMixedVolume
+@[expose] public section
 
 /-! Pointwise payment for the new part of an actual stopped
 chart: two singleton side rows are paid at each *one* named

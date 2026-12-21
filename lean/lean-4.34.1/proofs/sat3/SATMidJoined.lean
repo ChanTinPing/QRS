@@ -1,6 +1,9 @@
-import SATMidPanels
-import SATMidNodes
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import SATMidPanels
+public import SATMidNodes
+public import Mathlib.Analysis.Convex.Deriv
+@[expose] public section
 
 /-! Concavity of the common-warning response turns five scalar tests into
 a price valid on the whole regular-survival interval. -/

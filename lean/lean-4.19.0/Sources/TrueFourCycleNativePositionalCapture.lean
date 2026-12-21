@@ -1,5 +1,8 @@
-import BookJointSurvivalCommonFuel
-import BookJointSurvivalReset
+module
+
+public import BookJointSurvivalCommonFuel
+public import BookJointSurvivalReset
+@[expose] public section
 
 /-! Positional rather than membership-only capture. A selected
 invocation in a stopped prefix carries its preceding cutoff assay

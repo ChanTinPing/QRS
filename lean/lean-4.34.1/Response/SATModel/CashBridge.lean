@@ -1,4 +1,7 @@
-import Response.SATModel.ArmOmission
+module
+
+public import Response.SATModel.ArmOmission
+@[expose] public section
 
 noncomputable section
 namespace Response.SATModel.Field.Mesh

@@ -1,5 +1,8 @@
-import Response.SATGraph.Occupancy
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Response.SATGraph.Occupancy
+public import Mathlib.Analysis.SpecificLimits.Basic
+@[expose] public section
 
 /-!
 # From signed slot occupancy to Poisson shapes

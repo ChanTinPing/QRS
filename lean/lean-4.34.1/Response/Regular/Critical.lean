@@ -1,4 +1,7 @@
-import Response.Regular.Endpoint
+module
+
+public import Response.Regular.Endpoint
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

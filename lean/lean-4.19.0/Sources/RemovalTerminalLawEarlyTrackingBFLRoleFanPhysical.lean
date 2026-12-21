@@ -1,6 +1,9 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFanChart
-import BookPrivateCavityBFLForwardSideRoleInterface
-import BookPrivateCavityBFLForwardSideRoleWords
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFanChart
+public import BookPrivateCavityBFLForwardSideRoleInterface
+public import BookPrivateCavityBFLForwardSideRoleWords
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open TerminalInvariants RemovalProcess BookPrivateCavity

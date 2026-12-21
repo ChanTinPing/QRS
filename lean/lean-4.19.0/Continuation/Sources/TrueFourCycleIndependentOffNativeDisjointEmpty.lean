@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeNested
+module
+
+public import TrueFourCycleIndependentOffNativeNested
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TrueFourCycle JSP960.RemovalProcess JSP960.TerminalInvariants

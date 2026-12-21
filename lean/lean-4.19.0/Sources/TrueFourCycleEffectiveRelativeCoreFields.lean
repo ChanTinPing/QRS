@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCoreClamp
-import TrueFourCycleEffectiveRelativeCorePhaseDrift
+module
+
+public import TrueFourCycleEffectiveRelativeCoreClamp
+public import TrueFourCycleEffectiveRelativeCorePhaseDrift
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter JSP960.BookPrivateCavity

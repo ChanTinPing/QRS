@@ -1,5 +1,8 @@
-import SATEnergyActualMarkedReservoir
-import SATEnergyAdaptiveMarkBudget
+module
+
+public import SATEnergyActualMarkedReservoir
+public import SATEnergyAdaptiveMarkBudget
+@[expose] public section
 
 /-!
 # One real physical read charged to its full-reservoir conditional mark law

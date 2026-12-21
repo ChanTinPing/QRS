@@ -1,4 +1,7 @@
-import BookSingleSurvivalGlobalRankLaw
+module
+
+public import BookSingleSurvivalGlobalRankLaw
+@[expose] public section
 
 /-! # Prefix transcript jointly with the terminal graph -/
 namespace JSP960.BookSingleSurvival.JointRankLaw

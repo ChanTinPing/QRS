@@ -1,4 +1,7 @@
-import CriticalQueryReferenceActionLatchedPath
+module
+
+public import CriticalQueryReferenceActionLatchedPath
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset Predictable

@@ -1,4 +1,7 @@
-import ZigzagPosMomLocal
+module
+
+public import ZigzagPosMomLocal
+@[expose] public section
 
 /-! Negative local score averaged over actual placements. No tail
 bound for exceptional local counts is needed. -/

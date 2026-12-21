@@ -1,4 +1,7 @@
-import ZigzagExclTilt
+module
+
+public import ZigzagExclTilt
+@[expose] public section
 
 /-! The Laplace estimate for a specified residual partition.
 Each distinct class at the residual cap is charged exactly once. -/

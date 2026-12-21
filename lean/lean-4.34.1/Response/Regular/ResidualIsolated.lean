@@ -1,5 +1,8 @@
-import Response.Regular.ResidualScalar
-import Response.Regular.ResidualTail
+module
+
+public import Response.Regular.ResidualScalar
+public import Response.Regular.ResidualTail
+@[expose] public section
 
 open Real Filter Topology Equiv Finset Response.ER.Profile
 open scoped Classical

@@ -1,9 +1,12 @@
-import SATReverseFiniteWeightContinuity
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Mathlib.MeasureTheory.Measure.DiracProba
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import SATReverseFiniteWeightContinuity
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Mathlib.MeasureTheory.Measure.DiracProba
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+@[expose] public section
 
 /-! XXVI §5 on a fixed finite retained set of words. Each word has
 coefficient p(word)/∏ p(symbol at slot), and each incoming report

@@ -1,5 +1,8 @@
-import ZigzagHighGraphPairWindow
-import ZigzagPlacementEdges
+module
+
+public import ZigzagHighGraphPairWindow
+public import ZigzagPlacementEdges
+@[expose] public section
 
 /-! Integrate the actual graph envelope over the independent marks
 and put it in the normalization of XI (5). -/

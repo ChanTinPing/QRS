@@ -1,4 +1,7 @@
-import BookJointSurvivalCappedClosed
+module
+
+public import BookJointSurvivalCappedClosed
+@[expose] public section
 
 /-! Each retained component is an actual decreasing walk of physical
 triangle types before representative twins are removed. A global raw-walk

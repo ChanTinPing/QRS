@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveShortOccupiedNativeWeighted
-import TrueFourCycleEffectiveShortOccupiedSpokeNative
+module
+
+public import TrueFourCycleEffectiveShortOccupiedNativeWeighted
+public import TrueFourCycleEffectiveShortOccupiedSpokeNative
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

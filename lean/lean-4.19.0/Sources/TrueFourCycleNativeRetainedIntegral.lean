@@ -1,4 +1,7 @@
-import TrueFourCycleNativeSideRowMass
+module
+
+public import TrueFourCycleNativeSideRowMass
+@[expose] public section
 
 /-! One common occurrence tape can carry all retained late paid rows.
 After the later rows fork away from the retained gate paths, the exact

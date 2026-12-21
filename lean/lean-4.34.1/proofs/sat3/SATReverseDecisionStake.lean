@@ -1,6 +1,9 @@
-import SATReverseLotteryPartition
-import SATReverseRealWordLot
-import SATReverseOracleSandwich
+module
+
+public import SATReverseLotteryPartition
+public import SATReverseRealWordLot
+public import SATReverseOracleSandwich
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

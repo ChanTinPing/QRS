@@ -1,5 +1,8 @@
-import ZigzagTransUniform
-import ZigzagTransShortInterface
+module
+
+public import ZigzagTransUniform
+public import ZigzagTransShortInterface
+@[expose] public section
 
 open Finset Real
 open scoped Classical Topology

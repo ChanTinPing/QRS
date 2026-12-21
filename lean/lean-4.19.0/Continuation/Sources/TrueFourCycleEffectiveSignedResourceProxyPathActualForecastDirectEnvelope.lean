@@ -1,5 +1,8 @@
-import TrueFourCyclePrefixSignedGradientRank
-import TrueFourCycleDirectNativeCenter
+module
+
+public import TrueFourCyclePrefixSignedGradientRank
+public import TrueFourCycleDirectNativeCenter
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter Real

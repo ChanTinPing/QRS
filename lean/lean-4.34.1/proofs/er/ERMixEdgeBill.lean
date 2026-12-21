@@ -1,5 +1,8 @@
-import ERMixEdgePower
-import ERMixCov
+module
+
+public import ERMixEdgePower
+public import ERMixCov
+@[expose] public section
 
 /-! The two edge estimates. Prices are multiplied by k² before
 applying the Poisson prefactor. The low set B is arbitrary. -/

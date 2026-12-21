@@ -1,5 +1,8 @@
-import SATEnergyEntropyIntegral
-import SATEnergyTrueEdgeReadFiltration
+module
+
+public import SATEnergyEntropyIntegral
+public import SATEnergyTrueEdgeReadFiltration
+@[expose] public section
 
 /-! No cutoff-dependent report alphabet enters the four-state entropy
 change. The filtration here omits the bits themselves. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshOccurrenceFubini
-import BookPrivateCavitySameMStaticTrueDegreeGateVisitedFactor
+module
+
+public import TrueFourCycleIndependentOffFreshOccurrenceFubini
+public import BookPrivateCavitySameMStaticTrueDegreeGateVisitedFactor
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory Set

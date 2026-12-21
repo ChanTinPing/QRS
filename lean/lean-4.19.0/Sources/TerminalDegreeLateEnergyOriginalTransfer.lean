@@ -1,6 +1,9 @@
-import TerminalDegreeLateEnergyCenter
-import BookSingleSurvivalGlobalRankLaw
-import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
+module
+
+public import TerminalDegreeLateEnergyCenter
+public import BookSingleSurvivalGlobalRankLaw
+public import BookPrivateCavitySameMStaticTrueDegreeNativeCarrier
+@[expose] public section
 namespace JSP960.TerminalDegreeAdaptive
 open Finset Filter CriticalQuery CriticalQuery.Predictable CriticalQuery.FixedSample
 open JSP960.RemovalProcess JSP960.TerminalInvariants JSP960.RemovalTerminalLaw

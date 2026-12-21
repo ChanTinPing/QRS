@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualRepeatLength
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCutZero
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedActualRepeatLength
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCutZero
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Filter Finset Matrix MeasureTheory

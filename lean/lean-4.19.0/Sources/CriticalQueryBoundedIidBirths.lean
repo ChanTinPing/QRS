@@ -1,5 +1,8 @@
-import CriticalQueryOrderedIidCountTail
-import CriticalQueryPrivateBranchLaw
+module
+
+public import CriticalQueryOrderedIidCountTail
+public import CriticalQueryPrivateBranchLaw
+@[expose] public section
 
 /-! A physically feasible truncated iid row with an explicit local
 budget. It retains the exact old-count reference except for the

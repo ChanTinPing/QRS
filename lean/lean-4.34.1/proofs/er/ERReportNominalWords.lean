@@ -1,5 +1,8 @@
-import ERBandStage
-import Response.ERLower.MarginalMix
+module
+
+public import ERBandStage
+public import Response.ERLower.MarginalMix
+@[expose] public section
 
 /-! Fixing just the nominated public macro type does not observe the
 hidden tape. In that macro the genuinely distinguished star is drawn

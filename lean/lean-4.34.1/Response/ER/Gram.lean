@@ -1,4 +1,7 @@
-import Response.ER.Schur
+module
+
+public import Response.ER.Schur
+@[expose] public section
 open Matrix Finset Real Set
 noncomputable section
 namespace Response.ER

@@ -1,5 +1,8 @@
-import CriticalQueryFIFOPrefixPropagation
-import CriticalQueryActualRates
+module
+
+public import CriticalQueryFIFOPrefixPropagation
+public import CriticalQueryActualRates
+@[expose] public section
 
 /-!
 # Summing actual FIFO bin errors without paying the bin count for bias

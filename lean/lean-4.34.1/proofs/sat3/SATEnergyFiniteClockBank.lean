@@ -1,5 +1,8 @@
-import SATEnergyActualProposalMeasure
-import SATEnergyIidLabelRead
+module
+
+public import SATEnergyActualProposalMeasure
+public import SATEnergyIidLabelRead
+@[expose] public section
 
 /-!
 # Finite label banks are literal finite readings of the same root tape

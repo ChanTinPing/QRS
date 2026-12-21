@@ -1,4 +1,7 @@
-import TrueFourCycleStoppedConflict
+module
+
+public import TrueFourCycleStoppedConflict
+@[expose] public section
 
 /-! The first-read change of variables can stop between eager reads
 while retaining the physical invocation trace already emitted.

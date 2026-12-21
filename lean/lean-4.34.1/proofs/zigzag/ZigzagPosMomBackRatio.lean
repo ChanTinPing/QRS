@@ -1,4 +1,7 @@
-import ZigzagPosMomBackTag
+module
+
+public import ZigzagPosMomBackTag
+@[expose] public section
 
 /-! A uniform reverse log-ratio on one placement. The edge error
 may be polylogarithmic, since the truncation pays on scale √S. -/

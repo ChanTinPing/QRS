@@ -1,4 +1,7 @@
-import Response.Cube.ClockOrder
+module
+
+public import Response.Cube.ClockOrder
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

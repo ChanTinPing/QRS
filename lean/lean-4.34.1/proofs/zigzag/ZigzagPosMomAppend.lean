@@ -1,4 +1,7 @@
-import ZigzagPosMomAbsent
+module
+
+public import ZigzagPosMomAbsent
+@[expose] public section
 
 /-! On the ambient graph the repaired labels have one more vertex than
 the largest colour class. The same signed estimate covers these queries. -/

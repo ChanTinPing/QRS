@@ -1,6 +1,9 @@
+module
 
-import BookPrivateCavitySameMStaticExactPositiveCells
-import BookPrivateCavitySameMStaticPositiveOverlapScale
+
+public import BookPrivateCavitySameMStaticExactPositiveCells
+public import BookPrivateCavitySameMStaticPositiveOverlapScale
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators
 variable {U W V : Type*} [Fintype U] [Fintype W] [Fintype V] [DecidableEq W]

@@ -1,4 +1,7 @@
-import NorthKernelBase
+module
+
+public import NorthKernelBase
+@[expose] public section
 open Response.SATSign.Middle.NorthFinite
 open Response.SATSign.Middle.NorthFinite.Pack
 open Response.SATSign.Middle.NorthFinite.Pack.Batch

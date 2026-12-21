@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffFreshNamedBranchFailure
+module
+
+public import TrueFourCycleIndependentOffFreshNamedBranchFailure
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.BookPrivateCavity JSP960.TerminalInvariants JSP960.RemovalProcess

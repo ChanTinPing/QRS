@@ -1,4 +1,7 @@
-import RemovalTerminalLawEarlyTrackingBFLRoleFeedbackBudget
+module
+
+public import RemovalTerminalLawEarlyTrackingBFLRoleFeedbackBudget
+@[expose] public section
 
 namespace JSP960.RemovalTerminalLaw
 open scoped BigOperators

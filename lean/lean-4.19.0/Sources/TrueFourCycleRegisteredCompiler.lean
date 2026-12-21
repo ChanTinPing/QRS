@@ -1,5 +1,8 @@
-import TrueFourCycleBirthAttachments
-import TrueFourCycleTimedCore
+module
+
+public import TrueFourCycleBirthAttachments
+public import TrueFourCycleTimedCore
+@[expose] public section
 
 /-! A replay of actual admitted physical types on a declared registered
 support is exactly its compiled boundary dynamics plus the separate

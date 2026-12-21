@@ -1,5 +1,8 @@
-import Response.SATGraph.WeakGarden
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import Response.SATGraph.WeakGarden
+public import Mathlib.MeasureTheory.Integral.Pi
+@[expose] public section
 
 /-! After reindexing a packet as independent owner blocks, the joint
 charge is the sum of owner charges. No assumption of strict positivity

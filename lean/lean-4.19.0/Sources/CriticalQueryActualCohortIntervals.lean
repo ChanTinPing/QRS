@@ -1,4 +1,7 @@
-import CriticalQueryActualCohortTape
+module
+
+public import CriticalQueryActualCohortTape
+@[expose] public section
 
 /-!
 # A tracked cohort prefix is a literal interval of the true pop tape

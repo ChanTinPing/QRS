@@ -1,6 +1,9 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkClockNumbers
-import TrueFourCycleIndependentOffNativeTrueLongRootForkJointAcceptedGuard
-import TrueFourCycleLongInjectiveActualClockNumbers
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkClockNumbers
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkJointAcceptedGuard
+public import TrueFourCycleLongInjectiveActualClockNumbers
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset Filter Set MeasureTheory NormedSpace JSP960.TrueFourCycle JSP960.BookPrivateCavity

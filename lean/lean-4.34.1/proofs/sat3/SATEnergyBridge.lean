@@ -1,4 +1,7 @@
-import Response.SATModel.Release
+module
+
+public import Response.SATModel.Release
+@[expose] public section
 
 /-!
 # A finite repair diagonal suffices for the verified ordinary-model sides

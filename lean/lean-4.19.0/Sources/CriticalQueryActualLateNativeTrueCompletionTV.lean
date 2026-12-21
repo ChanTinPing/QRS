@@ -1,5 +1,8 @@
-import CriticalQueryActualLateNativeTrueSpliceTVRow
-import CriticalQueryActualLateNativeStopDecomposition
+module
+
+public import CriticalQueryActualLateNativeTrueSpliceTVRow
+public import CriticalQueryActualLateNativeStopDecomposition
+@[expose] public section
 
 /-! Interprets the true exact Marked FIFO prefix as an adjacency
 measurement on the original retained sample. The only residual input

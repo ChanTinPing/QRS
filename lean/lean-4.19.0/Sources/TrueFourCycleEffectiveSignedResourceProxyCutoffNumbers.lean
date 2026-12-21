@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
-import TrueFourCycleEffectiveSignedResourceProxyBootstrapNumbers
+module
+
+public import TrueFourCycleEffectiveRelativeCorePhysicalNumbers
+public import TrueFourCycleEffectiveSignedResourceProxyBootstrapNumbers
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Real Filter Set JSP960.BookPrivateCavity JSP960.BookJointSurvival JSP960.BookJointSurvival.Timeline

@@ -1,5 +1,8 @@
-import RegularCircuitLaw
-import Response.Regular.DotOutsideAsymEndpoint
+module
+
+public import RegularCircuitLaw
+public import Response.Regular.DotOutsideAsymEndpoint
+@[expose] public section
 
 /-! Direct hard negative test in the actual uniform simple regular graph.
 There is no assumed interpolation or external upper-bound theorem. -/

@@ -1,5 +1,8 @@
-import TrueFourCycleNativeLateNamedPivotAnnealed
-import TrueFourCycleCanonicalSeedSixRaw
+module
+
+public import TrueFourCycleNativeLateNamedPivotAnnealed
+public import TrueFourCycleCanonicalSeedSixRaw
+@[expose] public section
 
 /-! A named effective six-rejection at a fixed preplant is charged
 by the literal true six-sweep cap plus the raw-depth gate exception.

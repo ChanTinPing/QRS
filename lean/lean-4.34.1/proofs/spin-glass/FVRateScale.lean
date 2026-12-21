@@ -1,4 +1,7 @@
-import FVInduction
+module
+
+public import FVInduction
+@[expose] public section
 
 /-!
 # Uniform rates across the stopping scale

@@ -1,4 +1,7 @@
-import CriticalQueryTrueFIFOState
+module
+
+public import CriticalQueryTrueFIFOState
+@[expose] public section
 
 /-!
 # Sampled FIFO is the same transcript used by the uniform fixed-size law

@@ -1,7 +1,10 @@
-import TrueFourCycleMarkedPathEnrolled
-import TrueFourCycleMixedBirthJobIndex
-import BookJointSurvivalParameterizedShape
-import BookJointSurvivalPairedCut
+module
+
+public import TrueFourCycleMarkedPathEnrolled
+public import TrueFourCycleMixedBirthJobIndex
+public import BookJointSurvivalParameterizedShape
+public import BookJointSurvivalPairedCut
+@[expose] public section
 
 /-! A genuine signed pivot is recorded in a fixed-size shape extension,
 not by a separate sum over all cubic many possible physical types.

@@ -1,5 +1,8 @@
+module
+
 -- Uncompiled two-sided threshold: the one specified occupied adjacent slot, at the canonical forecast.
-import TrueFourCycleAdjacentOccupiedAllBins
+public import TrueFourCycleAdjacentOccupiedAllBins
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open JSP960.BookPrivateCavity

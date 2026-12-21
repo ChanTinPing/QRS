@@ -1,4 +1,7 @@
-import ERRequestTail
+module
+
+public import ERRequestTail
+@[expose] public section
 
 /-! Pair counts for the fixed reporting window. Physical holes come in pairs. -/
 noncomputable section

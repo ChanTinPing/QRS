@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffFreshReverseArm
-import TrueFourCycleIndependentOffFreshNativeMarkedCellRelative
+module
+
+public import TrueFourCycleIndependentOffFreshReverseArm
+public import TrueFourCycleIndependentOffFreshNativeMarkedCellRelative
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw

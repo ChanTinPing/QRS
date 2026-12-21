@@ -1,4 +1,7 @@
-import BookSingleSurvivalFirstNormalization
+module
+
+public import BookSingleSurvivalFirstNormalization
+@[expose] public section
 
 /-! # From the physical cavity rate to the terminal density scale -/
 namespace JSP960.BookSingleSurvival.CavityNormalization

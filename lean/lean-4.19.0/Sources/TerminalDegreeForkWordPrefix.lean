@@ -1,4 +1,7 @@
-import TerminalDegreeActualRouteCount
+module
+
+public import TerminalDegreeActualRouteCount
+@[expose] public section
 
 /-! The unrestricted prefix of the three-part path is paid only once
 in its actual candidate catalogue. A partially observed stem spawns

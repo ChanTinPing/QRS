@@ -1,4 +1,7 @@
-import Response.Regular.ResidualClass
+module
+
+public import Response.Regular.ResidualClass
+@[expose] public section
 
 open Finset Equiv Response.ER.Warning Response.ER.Profile
 open scoped Classical

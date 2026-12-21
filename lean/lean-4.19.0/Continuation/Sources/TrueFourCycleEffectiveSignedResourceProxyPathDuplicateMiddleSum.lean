@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateAssembledIntegral
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathDuplicateAssembledIntegral
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix Finset

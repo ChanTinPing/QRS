@@ -1,5 +1,8 @@
-import SATEnergyOneCapApprox
-import SATEnergyActualRepairConverges
+module
+
+public import SATEnergyOneCapApprox
+public import SATEnergyActualRepairConverges
+@[expose] public section
 
 /-!
 # Backward choice of separate path caps, with an exact probability budget

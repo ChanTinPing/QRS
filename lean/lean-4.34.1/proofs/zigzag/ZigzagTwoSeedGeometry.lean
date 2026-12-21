@@ -1,5 +1,8 @@
-import ZigzagRetainedPair
-import Response.Zigzag.Slots
+module
+
+public import ZigzagRetainedPair
+public import Response.Zigzag.Slots
+@[expose] public section
 
 /-! A third label requires every pair touching a vertex outside the two
 seeds, and every pair between the exclusive sides of those seeds. -/

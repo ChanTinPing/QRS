@@ -1,5 +1,8 @@
-import BookSingleSurvivalThinCutAsymptotic
-import BookSingleSurvivalSpreadFromGuard
+module
+
+public import BookSingleSurvivalThinCutAsymptotic
+public import BookSingleSurvivalSpreadFromGuard
+@[expose] public section
 
 /-! # Shared good-prefix multipliers are bounded, in fact tend to one -/
 namespace JSP960.BookSingleSurvival.PrefixMultiplierRates

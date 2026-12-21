@@ -1,4 +1,7 @@
-import SATReverseRoutedPrices
+module
+
+public import SATReverseRoutedPrices
+@[expose] public section
 
 noncomputable section
 open scoped Classical ENNReal ProbabilityTheory

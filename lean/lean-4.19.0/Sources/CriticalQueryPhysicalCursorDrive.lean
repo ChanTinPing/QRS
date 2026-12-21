@@ -1,5 +1,8 @@
-import CriticalQueryCanonicalBinnedDrive
-import CriticalQueryActualCoarseCaps
+module
+
+public import CriticalQueryCanonicalBinnedDrive
+public import CriticalQueryActualCoarseCaps
+@[expose] public section
 
 /-! The pre-read cursor is the true sample chronology, not just equal
 in its marginal birth law. The same old population supplies the signed

@@ -1,4 +1,7 @@
-import Response.SATGraph.Completion
+module
+
+public import Response.SATGraph.Completion
+@[expose] public section
 
 /-!
 # Exact colour-reservoir reveal

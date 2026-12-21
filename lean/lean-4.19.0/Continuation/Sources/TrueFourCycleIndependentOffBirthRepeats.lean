@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffExposeDeficit
+module
+
+public import TrueFourCycleIndependentOffExposeDeficit
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset

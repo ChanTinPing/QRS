@@ -1,7 +1,10 @@
+module
+
 -- Source only. Keep both signed interiors and both boundary terms;
 -- pay short trim, repeat/chord extension, and duplicated products separately.
-import TrueFourCycleAdjacentOpenPhysicalWordDiscard
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedCovariancePieces
+public import TrueFourCycleAdjacentOpenPhysicalWordDiscard
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedCovariancePieces
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset MeasureTheory Set JSP960.TerminalInvariants JSP960.RemovalProcess

@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedOccupiedPerturbIntegral
-import TrueFourCycleEffectiveSignedPrefixOccupied
-import TrueFourCycleEffectiveSignedPrefixTwoArmOrdered
-import TrueFourCycleEffectivePhysicalAnchorFixedWord
+module
+
+public import TrueFourCycleEffectiveSignedOccupiedPerturbIntegral
+public import TrueFourCycleEffectiveSignedPrefixOccupied
+public import TrueFourCycleEffectiveSignedPrefixTwoArmOrdered
+public import TrueFourCycleEffectivePhysicalAnchorFixedWord
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Matrix MeasureTheory Set Finset Filter

@@ -1,7 +1,10 @@
-import TrueFourCycleNativeBothConeEndpointLives
-import TrueFourCycleNativeEffectivePortLifeMeasurable
-import TrueFourCycleEffectiveUsedPassiveTape
-import TrueFourCycleEffectiveProbeEvent
+module
+
+public import TrueFourCycleNativeBothConeEndpointLives
+public import TrueFourCycleNativeEffectivePortLifeMeasurable
+public import TrueFourCycleEffectiveUsedPassiveTape
+public import TrueFourCycleEffectiveProbeEvent
+@[expose] public section
 
 /-! Pack the original native single effective tape into the exact
 named marks, all required port lifetimes, and the distinct closure

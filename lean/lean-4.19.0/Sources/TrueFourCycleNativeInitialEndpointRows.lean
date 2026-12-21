@@ -1,7 +1,10 @@
-import TrueFourCycleNativeIntegerOmittedRows
-import TrueFourCycleNativeInitialBannedRows
-import TrueFourCycleNativeTerminalPhysicalEndpoint
-import TrueFourCycleSeedDisabledCalibration
+module
+
+public import TrueFourCycleNativeIntegerOmittedRows
+public import TrueFourCycleNativeInitialBannedRows
+public import TrueFourCycleNativeTerminalPhysicalEndpoint
+public import TrueFourCycleSeedDisabledCalibration
+@[expose] public section
 
 /-! For the actual prefix graph, banning all named open-link faces
 after banning the anchored seed triangle removes at most three

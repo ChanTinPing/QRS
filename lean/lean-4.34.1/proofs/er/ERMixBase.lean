@@ -1,6 +1,9 @@
-import ERMixRead
-import ERMixHighSelf
-import ERMixInterior
+module
+
+public import ERMixRead
+public import ERMixHighSelf
+public import ERMixInterior
+@[expose] public section
 
 /-! Baseline edge and degree estimates. All prices below are
 per colour before averaging over the k colours. -/

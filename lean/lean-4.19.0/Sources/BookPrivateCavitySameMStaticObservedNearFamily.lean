@@ -1,5 +1,8 @@
+module
 
-import BookPrivateCavitySameMStaticObservedKeepLoss
+
+public import BookPrivateCavitySameMStaticObservedKeepLoss
+@[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir
 open scoped BigOperators

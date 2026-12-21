@@ -1,4 +1,7 @@
-import Lean.Elab.Term
+module
+
+public import Lean.Elab.Term
+@[expose] public section
 open Lean
 namespace NorthBytes
 def unpack (s : String) : Array Nat := Id.run do

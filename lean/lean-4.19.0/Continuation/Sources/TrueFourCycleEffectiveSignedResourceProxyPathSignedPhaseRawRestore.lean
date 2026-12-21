@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedIntegralCut
-import TrueFourCycleEffectiveSignedResourceProxyPathSignedRawLedger
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedIntegralCut
+public import TrueFourCycleEffectiveSignedResourceProxyPathSignedRawLedger
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Matrix

@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathHalfFactorialTail
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathHalfFactorialTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset Filter

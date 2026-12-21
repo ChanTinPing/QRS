@@ -1,4 +1,7 @@
-import CriticalQueryActualLateCountMGF
+module
+
+public import CriticalQueryActualLateCountMGF
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Poissonization

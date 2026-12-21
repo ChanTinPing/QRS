@@ -1,5 +1,8 @@
-import Response.Cube.Legal
-import Response.Cube.StarRun
+module
+
+public import Response.Cube.Legal
+public import Response.Cube.StarRun
+@[expose] public section
 
 noncomputable section
 open Finset Filter

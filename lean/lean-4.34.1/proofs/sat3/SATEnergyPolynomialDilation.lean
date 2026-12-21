@@ -1,6 +1,9 @@
-import SATEnergyDilutedCumulative
-import Response.SATModel.Moments
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import SATEnergyDilutedCumulative
+public import Response.SATModel.Moments
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+@[expose] public section
 
 /-!
 # The diluted cumulative witness is a finite linear moment bound

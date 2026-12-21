@@ -1,4 +1,7 @@
-import BookJointSurvivalPositivePath
+module
+
+public import BookJointSurvivalPositivePath
+@[expose] public section
 
 /-! Finite witness support: at most one actual root path per marked
 nonseed resource. The union, including all defect endpoints, has

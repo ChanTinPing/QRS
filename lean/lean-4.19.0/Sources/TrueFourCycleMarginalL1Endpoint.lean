@@ -1,4 +1,7 @@
-import TrueFourCyclePrefixSignedGradientPairing
+module
+
+public import TrueFourCyclePrefixSignedGradientPairing
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set

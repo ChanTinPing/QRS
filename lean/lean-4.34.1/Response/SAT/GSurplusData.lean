@@ -1,5 +1,8 @@
-import Response.SAT.GData
-import Response.SATModel.Samples
+module
+
+public import Response.SAT.GData
+public import Response.SATModel.Samples
+@[expose] public section
 
 /-! Exact 13-row reference check on the geometric 84-atom law.
 Round occurrences of a and b outwards separately, before raising

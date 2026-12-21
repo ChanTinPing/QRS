@@ -1,5 +1,8 @@
-import Response.Regular.LowSample
-import Response.Regular.PolynomialPayment
+module
+
+public import Response.Regular.LowSample
+public import Response.Regular.PolynomialPayment
+@[expose] public section
 
 open Real Finset Filter Topology Equiv Response.ER Response.ER.Profile
 open scoped Classical

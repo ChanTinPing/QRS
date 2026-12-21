@@ -1,5 +1,8 @@
-import TrueFourCycleIndependentOffNativeTrueLongRootForkJointAcceptedGuard
-import TrueFourCycleSameMOrdinaryThickGuard
+module
+
+public import TrueFourCycleIndependentOffNativeTrueLongRootForkJointAcceptedGuard
+public import TrueFourCycleSameMOrdinaryThickGuard
+@[expose] public section
 
 /-! Charge the guard loss on the same original-rank sample as the ordinary
 debit, with a tail power sufficient for the deterministic step cap. -/

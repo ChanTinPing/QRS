@@ -1,4 +1,7 @@
-import TrueFourCycleNativeInitialDecodedCodeMass
+module
+
+public import TrueFourCycleNativeInitialDecodedCodeMass
+@[expose] public section
 
 /-! The decoded word length and omitted-count arithmetic do
 not depend on the realized clock event. They recover the same

@@ -1,5 +1,8 @@
-import TrueFourCycleRestoreActualExcessInputs
-import TrueFourCycleRestoreDoubleDiagonal
+module
+
+public import TrueFourCycleRestoreActualExcessInputs
+public import TrueFourCycleRestoreDoubleDiagonal
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.BookJointSurvival

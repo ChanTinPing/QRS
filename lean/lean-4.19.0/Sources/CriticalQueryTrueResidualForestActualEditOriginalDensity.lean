@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualEditOriginalHole
-import CriticalQueryTrueResidualForestActualOriginalDensityDegree
-import CriticalQueryTrueResidualForestActualOriginalLoopless
+module
+
+public import CriticalQueryTrueResidualForestActualEditOriginalHole
+public import CriticalQueryTrueResidualForestActualOriginalDensityDegree
+public import CriticalQueryTrueResidualForestActualOriginalLoopless
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Finset SimpleGraph FixedSample
 open scoped Classical

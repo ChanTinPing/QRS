@@ -1,5 +1,8 @@
-import SATEnergyPhysicalFactory
-import SATEnergyOpenClock
+module
+
+public import SATEnergyPhysicalFactory
+public import SATEnergyOpenClock
+@[expose] public section
 
 /-!
 # Charge repair on the actual, unconditioned PaperFactory law

@@ -1,4 +1,7 @@
-import BookPrivateCavitySameMStaticSampleRootPairs
+module
+
+public import BookPrivateCavitySameMStaticSampleRootPairs
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
 open scoped BigOperators

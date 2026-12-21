@@ -1,4 +1,7 @@
-import Response.ER.Quadratic
+module
+
+public import Response.ER.Quadratic
+@[expose] public section
 open Real MeasureTheory Filter
 open scoped Topology
 noncomputable section

@@ -1,5 +1,8 @@
-import TerminalDegreeFrozenMarkerAttachment
-import TerminalDegreeOrderedRootChronology
+module
+
+public import TerminalDegreeFrozenMarkerAttachment
+public import TerminalDegreeOrderedRootChronology
+@[expose] public section
 
 /-! The seed-root first position is literal, not a noncanonical ordering
 of two vertices. The other initial vertex is sampled and remains free

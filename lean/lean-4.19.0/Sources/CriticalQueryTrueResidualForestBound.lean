@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestLatent
-import CriticalQueryTrueResidualForestClip
+module
+
+public import CriticalQueryTrueResidualForestLatent
+public import CriticalQueryTrueResidualForestClip
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Predictable
 open Finset

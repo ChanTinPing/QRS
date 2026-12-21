@@ -1,4 +1,7 @@
-import CriticalQueryReferenceFIFOBatchTime
+module
+
+public import CriticalQueryReferenceFIFOBatchTime
+@[expose] public section
 
 namespace JSP960.CriticalQuery.Reference
 open Finset

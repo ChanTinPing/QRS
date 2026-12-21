@@ -1,4 +1,7 @@
-import TrueFourCycleEffectiveCoreIntegrals
+module
+
+public import TrueFourCycleEffectiveCoreIntegrals
+@[expose] public section
 
 /-! Exact root separation when its own tetrahedral face is disabled.
 With no such gate the root keeps only its own exogenous lifetime; the

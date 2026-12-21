@@ -1,4 +1,7 @@
-import Response.SATSign.FaceHighBridge
+module
+
+public import Response.SATSign.FaceHighBridge
+@[expose] public section
 
 namespace Response.SATSign
 open Set Finset

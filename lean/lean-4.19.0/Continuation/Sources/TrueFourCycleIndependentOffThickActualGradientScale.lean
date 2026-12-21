@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffThickGramScale
+module
+
+public import TrueFourCycleIndependentOffThickGramScale
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Real Finset Matrix Filter JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.BookJointSurvival

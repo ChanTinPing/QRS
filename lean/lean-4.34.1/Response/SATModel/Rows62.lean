@@ -1,4 +1,7 @@
-import Response.SATModel.ExactPoles
+module
+
+public import Response.SATModel.ExactPoles
+@[expose] public section
 
 /-!
 # A diagonally dominant scaled certificate for the 62 by 62 form

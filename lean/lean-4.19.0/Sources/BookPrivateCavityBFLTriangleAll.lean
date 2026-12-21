@@ -1,5 +1,8 @@
-import BookPrivateCavityBFLTriangleActual
-import RemovalTerminalLawEarlyTrackingInducedHorizon
+module
+
+public import BookPrivateCavityBFLTriangleActual
+public import RemovalTerminalLawEarlyTrackingInducedHorizon
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity
 open Filter Real Asymptotics JSP960.RemovalTerminalLaw JSP960.RemovalProcess

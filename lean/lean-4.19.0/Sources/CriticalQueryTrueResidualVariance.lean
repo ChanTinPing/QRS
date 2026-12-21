@@ -1,4 +1,7 @@
-import CriticalQueryTrueResidualOverlap
+module
+
+public import CriticalQueryTrueResidualOverlap
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

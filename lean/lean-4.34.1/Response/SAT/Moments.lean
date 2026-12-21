@@ -1,6 +1,9 @@
-import Response.SAT.Arm
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+module
+
+public import Response.SAT.Arm
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+@[expose] public section
 open MeasureTheory Real
 noncomputable section
 namespace Response.SAT

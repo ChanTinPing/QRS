@@ -1,5 +1,8 @@
-import SATReversePhysicalWordBase
-import SATEnergyCountableRead
+module
+
+public import SATReversePhysicalWordBase
+public import SATEnergyCountableRead
+@[expose] public section
 
 /-! A deterministic readout at each public profile and entering slot,
 using the same punctured likelihood as the fitted finite experiment. -/

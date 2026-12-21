@@ -1,4 +1,7 @@
-import SATReverseStarPartition
+module
+
+public import SATReverseStarPartition
+@[expose] public section
 
 /-! XXVI (8): the compatible star experiments. -/
 noncomputable section

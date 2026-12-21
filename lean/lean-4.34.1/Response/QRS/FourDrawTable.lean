@@ -1,5 +1,8 @@
-import Response.QRS.MinimumWordTable
-import Response.QRS.FourDrawAbsorption
+module
+
+public import Response.QRS.MinimumWordTable
+public import Response.QRS.FourDrawAbsorption
+@[expose] public section
 
 /-! Evaluating actual deterministic tables supplies the four laws for
 the abstract fourth-degree absorption test. -/

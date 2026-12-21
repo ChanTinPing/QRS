@@ -1,4 +1,7 @@
-import SATEnergyMacroRootQueue
+module
+
+public import SATEnergyMacroRootQueue
+@[expose] public section
 
 /-! The old-owner charge for the actual finite root queue, uniform in factory size. -/
 noncomputable section

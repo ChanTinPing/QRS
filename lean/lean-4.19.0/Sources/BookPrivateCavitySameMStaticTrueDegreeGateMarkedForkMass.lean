@@ -1,6 +1,9 @@
-import BookPrivateCavitySameMStaticTrueDegreeGateForkWitnessMass
-import BookPrivateCavitySameMStaticTrueDegreeGateMarkedCalibrated
-import BookPrivateCavitySameMStaticTrueDegreeGateProjectMarked
+module
+
+public import BookPrivateCavitySameMStaticTrueDegreeGateForkWitnessMass
+public import BookPrivateCavitySameMStaticTrueDegreeGateMarkedCalibrated
+public import BookPrivateCavitySameMStaticTrueDegreeGateProjectMarked
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset JSP960.TerminalInvariants JSP960.RemovalProcess MeasureTheory Set

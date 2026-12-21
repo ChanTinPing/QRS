@@ -1,4 +1,7 @@
-import TrueFourCycleDriftTelescope
+module
+
+public import TrueFourCycleDriftTelescope
+@[expose] public section
 
 /-! Exact log-time linearization of the true/private marginal
 difference. The root's ungated normalized error cancels, leaving

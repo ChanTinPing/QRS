@@ -1,6 +1,9 @@
-import CriticalQueryTrueResidualForestActualNativeComponentPowers
-import CriticalQueryActualLateNativeGrowingStoppedMode0795
-import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
+module
+
+public import CriticalQueryTrueResidualForestActualNativeComponentPowers
+public import CriticalQueryActualLateNativeGrowingStoppedMode0795
+public import CriticalQueryTrueResidualForestActualOriginalNativeHostCaps
+@[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
 open Finset Filter Predictable Poissonization FIFO JSP960.BookJointSurvival.Timeline

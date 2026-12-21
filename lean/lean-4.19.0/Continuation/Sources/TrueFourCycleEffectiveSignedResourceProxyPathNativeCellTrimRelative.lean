@@ -1,5 +1,8 @@
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeWordTrimRelative
-import TrueFourCycleEffectiveSignedResourceProxyPathNativeConeReadout
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeWordTrimRelative
+public import TrueFourCycleEffectiveSignedResourceProxyPathNativeConeReadout
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Finset Set MeasureTheory

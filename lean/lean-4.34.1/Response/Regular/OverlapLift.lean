@@ -1,5 +1,8 @@
-import Response.Regular.SlotNet
-import Response.Regular.OrdinaryMiddle
+module
+
+public import Response.Regular.SlotNet
+public import Response.Regular.OrdinaryMiddle
+@[expose] public section
 
 open Finset Real Response.ER Response.ER.Profile
 noncomputable section

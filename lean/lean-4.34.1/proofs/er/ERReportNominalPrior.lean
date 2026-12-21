@@ -1,5 +1,8 @@
-import ERReportNominalSupport
-import ERReportNominalWords
+module
+
+public import ERReportNominalSupport
+public import ERReportNominalWords
+@[expose] public section
 
 /-! The denominator for the actual publicly chosen degree has
 a fixed positive floor at a fixed factory cutoff. It is not the

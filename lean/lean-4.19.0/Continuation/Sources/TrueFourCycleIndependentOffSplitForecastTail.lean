@@ -1,4 +1,7 @@
-import TrueFourCycleIndependentOffNativeLowerTail
+module
+
+public import TrueFourCycleIndependentOffNativeLowerTail
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Filter Finset

@@ -1,5 +1,8 @@
-import SATReverseVariableJointProbe
-import SATReverseClauseWordKL
+module
+
+public import SATReverseVariableJointProbe
+public import SATReverseClauseWordKL
+@[expose] public section
 
 /-! Exact restriction before dividing by the marked-socket mass. -/
 noncomputable section

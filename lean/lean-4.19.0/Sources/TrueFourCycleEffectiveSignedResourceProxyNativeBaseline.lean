@@ -1,7 +1,10 @@
-import TrueFourCycleEffectiveSignedResourceProxyMaskedConstruct
-import TrueFourCycleEffectiveSignedResourceProxyDerivative
-import TrueFourCycleEffectiveRelativeCoreDrift
-import BookPrivateCavityPositive
+module
+
+public import TrueFourCycleEffectiveSignedResourceProxyMaskedConstruct
+public import TrueFourCycleEffectiveSignedResourceProxyDerivative
+public import TrueFourCycleEffectiveRelativeCoreDrift
+public import BookPrivateCavityPositive
+@[expose] public section
 
 namespace JSP960.TrueFourCycle
 open Set Finset JSP960.BookPrivateCavity

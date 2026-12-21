@@ -1,4 +1,7 @@
-import SpinChain
+module
+
+public import SpinChain
+@[expose] public section
 
 /-!
 # One-edge controls for terminal intervals

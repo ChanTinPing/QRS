@@ -1,5 +1,8 @@
-import CriticalQueryTrueResidualForestActualBranchTailPower
-import CriticalQueryTrueResidualForestActualBranchSmallWidth
+module
+
+public import CriticalQueryTrueResidualForestActualBranchTailPower
+public import CriticalQueryTrueResidualForestActualBranchSmallWidth
+@[expose] public section
 namespace JSP960.CriticalQuery.Predictable
 open Filter Finset JSP960.BookJointSurvival.Timeline FixedSample
 open scoped Topology

@@ -1,5 +1,8 @@
-import SATReverseBayesDecision
-import SATReversePhysicalBayes
+module
+
+public import SATReverseBayesDecision
+public import SATReversePhysicalBayes
+@[expose] public section
 
 /-! XXVI (9): scored experiments for product moments. -/
 noncomputable section

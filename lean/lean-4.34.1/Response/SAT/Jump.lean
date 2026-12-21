@@ -1,4 +1,7 @@
-import Response.SAT.Spectral
+module
+
+public import Response.SAT.Spectral
+@[expose] public section
 open Real
 open scoped RealInnerProductSpace
 noncomputable section

@@ -1,5 +1,8 @@
-import Response.SATGraph.PowerChoose
-import Response.SATGraph.PowerBound
+module
+
+public import Response.SATGraph.PowerChoose
+public import Response.SATGraph.PowerBound
+@[expose] public section
 
 /-!
 # Asymptotic relative entropy of the observable finite graph

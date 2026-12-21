@@ -1,5 +1,8 @@
-import Response.ERLower.CanonicalDeck
-import Response.SATGraph.Outward
+module
+
+public import Response.ERLower.CanonicalDeck
+public import Response.SATGraph.Outward
+@[expose] public section
 
 /-! An outward addition has precisely the inventory obtained by
 appending one ordinary reversal request per new physical slot.

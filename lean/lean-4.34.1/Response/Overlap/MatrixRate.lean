@@ -1,5 +1,8 @@
-import Response.Overlap.CostCases
-import Response.Overlap.Mixed
+module
+
+public import Response.Overlap.CostCases
+public import Response.Overlap.Mixed
+@[expose] public section
 open Finset
 open scoped Classical
 noncomputable section

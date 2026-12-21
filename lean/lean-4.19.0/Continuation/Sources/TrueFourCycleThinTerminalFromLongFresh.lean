@@ -1,5 +1,8 @@
-import TrueFourCycleThinNativeOwnerClosure
-import TrueFourCycleThinFreshShortSectorPath
+module
+
+public import TrueFourCycleThinNativeOwnerClosure
+public import TrueFourCycleThinFreshShortSectorPath
+@[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TrueFourCycle JSP960.BookPrivateCavity JSP960.RemovalProcess

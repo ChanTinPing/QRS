@@ -1,5 +1,8 @@
-import Response.ERLower.RareWitness
-import Response.SATGraph.IidTail
+module
+
+public import Response.ERLower.RareWitness
+public import Response.SATGraph.IidTail
+@[expose] public section
 
 /-! A small probability from an iid test becomes proportional to the
 actual local defect expectation, without conditioning the iid law on

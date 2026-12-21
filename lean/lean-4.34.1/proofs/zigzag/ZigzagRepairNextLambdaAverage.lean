@@ -1,6 +1,9 @@
-import ZigzagRepairNextLambdaTrial
-import ZigzagMenuLong
-import ZigzagPosMomSide
+module
+
+public import ZigzagRepairNextLambdaTrial
+public import ZigzagMenuLong
+public import ZigzagPosMomSide
+@[expose] public section
 
 /-! Charge the complete right-hand sum against the common paid
 budget and the matching distance on the actual residual blocks. -/
