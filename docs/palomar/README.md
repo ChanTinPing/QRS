@@ -49,3 +49,16 @@ belong to their pinned source revisions; module edits require new receipts.
 Formal submission requires confirming the public snapshot, selected
 configuration and authorization. Permanent registration is a separate
 decision after the official report. No command here authorizes either.
+
+## Random 3-SAT proof sources and snapshot size
+
+The published 3-SAT replay recovers 625 omitted Lean sources from checked-in
+inputs and validates each recovered blob against its frozen source manifest.
+That replay is not a standalone Palomar configuration. Materializing those
+sources with module headers takes about 565 MiB before adding any other files;
+a direct check-in exceeds the 500 MiB snapshot limit even in a separate
+repository. The recovered sources pass the per-file source-size check, which
+does not address the snapshot size. A 3-SAT entry would require a smaller,
+revalidated source representation or a verifier-supported build layout; an
+entry-point wrapper alone is not sufficient. The original replay remains
+available as historical verification at its pinned revision.
