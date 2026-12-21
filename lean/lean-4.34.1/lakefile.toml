@@ -1,8 +1,6 @@
 name = "response"
 version = "0.1.0"
 defaultTargets = ["Response"]
-# The release intentionally retains legacy headers; permit imports from module-system dependencies.
-allowNonModules = true
 
 [[require]]
 name = "mathlib"
