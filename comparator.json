@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Response.QRS.Examples.diagonal"
+  ],
+  "definition_names": [
+    "Response.QRS.Examples.shared",
+    "Response.QRS.Examples.independent",
+    "Response.QRS.Examples.agree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
