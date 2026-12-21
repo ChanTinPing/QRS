@@ -3,6 +3,8 @@ module
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 @[expose] public section
 
 /-!
