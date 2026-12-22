@@ -2,10 +2,9 @@
 """Replay the pinned QRS theory closure in an empty Lean object directory.
 
 Run from the Lake project whose Response/ directory contains the sources:
-    lake update
     lake exe cache get
     lake env python3 proofs/qrs-4.37.1/replay.py --project . -j 2
-Keep AuditTheory.lean and QRS-THEORY-SOURCES-AND-OBJECTS.tsv next to this script.
+Keep AuditTheory.lean and QRS-THEORY-SOURCES.tsv next to this script.
 """
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -20,8 +19,8 @@ from tempfile import TemporaryDirectory
 
 MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
-LOCK_SHA256 = "5ea180a170b835764783a8132168cc17663221bd35ca24e2ea9f56d1e65e3db2"
-AUDIT_SHA256 = "abcf4941d981117367d7c7ac385dc0e3db8cc3e8e75e10a24996c8e17f00ae41"
+LOCK_SHA256 = "a4bae2ab1f13084eb5b48117d7f70585778a956de62fd45d062635ad9d962148"
+AUDIT_SHA256 = "a0c555da5397ad3d9372924036ffdb7150f05241d96d4f747a40957706612e98"
 IMPORT = re.compile(
     r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+"
     r"(?:all[ \t]+)?(Response[.A-Za-z0-9_']*)[ \t]*(?:--[^\n]*)?$",
@@ -34,7 +33,7 @@ def sha256(path):
 
 def read_plan(project, lock):
     if sha256(lock) != LOCK_SHA256:
-        raise ValueError("QRS source lock digest differs from the verified receipt")
+        raise ValueError("QRS source lock digest differs from the module edition lock")
     source_paths, imports = {}, {}
     with lock.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter="\t"):
@@ -47,7 +46,7 @@ def read_plan(project, lock):
             raw = path.read_bytes()
             git_blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
             if git_blob != row["git_blob"] or hashlib.sha256(raw).hexdigest() != row["source_sha256"]:
-                raise ValueError(f"Source bytes differ from the verified receipt: {rel}")
+                raise ValueError(f"Source bytes differ from the module edition lock: {rel}")
             name = ".".join(Path(rel).with_suffix("").parts)
             if name in source_paths:
                 raise ValueError(f"Duplicate source: {rel}")
@@ -75,7 +74,7 @@ def read_plan(project, lock):
     return source_paths, imports
 
 def run_checked(args, cwd, env=None):
-    res = subprocess.run(args, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE,
+    res = subprocess.run(args, cwd=cwd, env=env, encoding="utf-8", stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT)
     if res.stdout:
         print(res.stdout, end="", flush=True)
@@ -98,11 +97,11 @@ def main():
         a.error("Expect positive job count")
     project = o.project.resolve()
     here = Path(__file__).resolve().parent
-    lock = here / "QRS-THEORY-SOURCES-AND-OBJECTS.tsv"
+    lock = here / "QRS-THEORY-SOURCES.tsv"
     audit = here / "AuditTheory.lean"
     sources, graph = read_plan(project, lock)
     if sha256(audit) != AUDIT_SHA256:
-        raise SystemExit("QRS axiom audit source differs from the verified receipt")
+        raise SystemExit("QRS axiom audit source differs from the module edition lock")
     print(f"Verified source-byte lock for {len(graph)} modules (74 QRS + 6 shared).", flush=True)
     if o.plan_only:
         return
