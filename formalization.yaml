@@ -8,6 +8,10 @@ project:
     to decide when changing records preserves every merging response.
     Under a positive coarse mass, the coarse posterior is the average of the
     fine posteriors with weights corrected for retained mass.
+    These representation results form the core of the QRS project.
+    Other configurations cover moment and matrix criteria, compression,
+    random satisfiability and colouring, random greedy processes and
+    long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

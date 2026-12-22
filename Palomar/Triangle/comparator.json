@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Palomar.Triangle.Challenge",
+  "solution_module": "Palomar.Triangle.Solution",
+  "theorem_names": [
+    "JSP960.BookJointSurvival.Timeline.uniformDeletion_max_common_neighbours"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Maximum codegree after random triangle removal"
+  description: >-
+    Starting from the complete graph on n vertices, repeatedly choose a
+    uniformly random remaining triangle and delete its three edges.
+    The maximum number of common neighbours of a vertex pair in the
+    terminal graph, divided by log(n)/log(log(n)), converges in probability
+    to 2. The formalization includes the finite uniform deletion law,
+    the identification with a uniform priority order, and the estimates
+    that give both sides of the maximum-codegree threshold.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["05C80", "60C05"]
+sources:
+  - title: "What survives random triangle removal?"
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/abs/2612.05250v1"
+    contributors:
+      - name: "Chan Tin Ping"
+        role: "Research programme, problem formulation and submission"
+    note: >-
+      Theorem 3 of Hexagon 2612.05250v1. The public manuscript cites the
+      pre-existing proof in QRS at 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3
+      and discloses the role of ChatGPT and Codex in the research.
+  - title: "Random triangle removal"
+    type: "paper"
+    relationship: "background"
+    authors: ["Tom Bohman", "Alan Frieze", "Eyal Lubetzky"]
+    location: "https://arxiv.org/abs/1203.4223v3"
+    note: "Studies the same deletion process and establishes the terminal edge-count exponent. Early-process concentration underlies the tracking argument."
+  - title: "The terminal leave in random greedy hypergraph matching"
+    type: "paper"
+    relationship: "background"
+    authors: ["Peter Keevash"]
+    location: "https://arxiv.org/abs/2610.20414v1"
+    note: "Gives the sharp terminal edge count for the same deletion process."
+  - title: "The sharp terminal leave in random triangle removal"
+    type: "paper"
+    relationship: "background"
+    authors: ["OpenAI"]
+    location: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026"
+    note: "Establishes the sharp asymptotic terminal edge count. Controlling the maximum codegree additionally requires tail estimates across the whole collection of vertex pairs."
+  - title: "Fixed subgraphs, distances and cuts in the terminal graph of random triangle removal"
+    type: "paper"
+    relationship: "background"
+    authors: ["Xiru An"]
+    location: "https://github.com/dawncx0825/JSP000960-triangle-removal/blob/d2ec5e3174cdbe4335d0c22c27fd75aff7af312b/paper/terminal-structure-revised.tex"
+    note: "Fixed-pattern survival and fixed-sample codegree laws for the same leave."
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Mathematical arguments, Lean proofs, verification checks, manuscript and the comparison modules."
+    - method: "manual"
+      tool_setup: "Chan Tin Ping initiated the programme and proposed the comparison across observation scales."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared the Challenge with Theorem 3 in the
+    repository manuscript. The review covered uniform triangle deletion, the
+    maximum over all distinct vertex pairs, the normalization and the
+    probability limit. The historical axiom audit is separate. No independent
+    human verification is claimed.
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/188.md"
+    relationship: "independent"
+    note: "OpenAI #188 verifies L² convergence of the terminal edge count divided by n^(3/2) to 1/(2√2) under the same uniform deletion process. This entry concerns the maximum common-neighbour count over all pairs. The development does not use the OpenAI Lean code."
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.19.0/Sources/BookJointSurvivalUniformDeletionTheorem.lean"
+    relationship: "builds-on"
+    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  scope: "Theorem 3, including direct uniformly chosen triangle deletions and both sides of the convergence in probability."
+  known_gaps: "Whole-graph and sampled adjacency laws from the same manuscript are outside this configuration."
+alignment:
+  statements:
+    - source: "Theorem 3, Maximum codegree"
+      lean: "JSP960.BookJointSurvival.Timeline.uniformDeletion_max_common_neighbours"
+      module: "Palomar.Triangle.Solution"
+      status: "proved"

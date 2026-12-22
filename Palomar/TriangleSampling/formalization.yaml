@@ -1,0 +1,108 @@
+version: "v0.4"
+project:
+  name: "Critical sampling after random triangle removal"
+  description: >-
+    After successive uniform triangle removal from the complete graph, let q
+    be the terminal edge density. Compare the adjacency of a uniformly ordered
+    vertex sample with a Bernoulli graph of density q conditioned on having no
+    triangle. The total variation distance tends to zero at both critical
+    centerings and uniformly up to a growing size cap, for the averaged laws
+    and in probability for the conditional laws. The conditional bound also
+    covers prescribed edge masks, conditioning only on triangles visible
+    through the mask. For samples of size floor(c/q), conditional total
+    variation instead tends to one in probability at c = 3.7 and every
+    fixed c greater than four.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+sources:
+  - title: "What survives random triangle removal?"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/abs/2612.05250v1"
+    note: "Theorem 2, both critical centerings and the stated portion of known-host separation."
+  - title: "Random triangle removal, original Lean endpoint index"
+    authors: ["Chan Tin Ping"]
+    type: "other"
+    relationship: "formalizes"
+    location: "https://github.com/ChanTinPing/QRS/blob/3cd7ef9420273dde3acc8369a464e9565c190d1a/lean/lean-4.19.0/README.md"
+    note: "Original Lean 4.19 declarations for the growing nominal cap, mask projection, and separation."
+  - title: "Random triangle removal"
+    authors: ["Tom Bohman", "Alan Frieze", "Eyal Lubetzky"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1203.4223v3"
+    note: "Terminal edge-count exponent and trajectory estimates."
+  - title: "The terminal leave in random greedy hypergraph matching"
+    authors: ["Peter Keevash"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2610.20414v1"
+    note: "Sharp terminal edge count for triangle removal and a broader hypergraph matching theorem."
+  - title: "The sharp terminal leave in random triangle removal"
+    authors: ["OpenAI"]
+    type: "paper"
+    relationship: "background"
+    location: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026"
+    note: "Sharp terminal edge count for the same process."
+  - title: "Fixed subgraphs, distances and cuts in the terminal graph of random triangle removal"
+    authors: ["X. An"]
+    type: "paper"
+    relationship: "background"
+    location: "https://github.com/dawncx0825/JSP000960-triangle-removal/blob/d2ec5e3174cdbe4335d0c22c27fd75aff7af312b/paper/terminal-structure-revised.tex"
+    note: "Sharp fixed-pattern survival probabilities and accompanying fixed-order structure results."
+  - title: "Sampling and counting triangle-free graphs near the critical density"
+    authors: ["Matthew Jenssen", "Will Perkins", "Aditya Potukuchi", "Michael Simkin"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2410.22951v1"
+    note: "The static triangle-free-conditioned law and its sampling algorithms."
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/188.md"
+    relationship: "independent"
+    note: "OpenAI #188 verifies L² convergence of the terminal edge count divided by n^(3/2) to 1/(2√2) under the same uniform deletion process. This entry concerns the labelled sample laws and the known-host separation. The development does not use the OpenAI Lean code."
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.19.0/Sources/CriticalQueryActualLateNativeCriticalSignedComplete.lean"
+    relationship: "builds-on"
+    note: "The earlier QRS endpoints include CriticalQueryActualLateNativeCriticalSignedComplete, CriticalQueryActualLateNativeCriticalNominalSignedComplete, JSP960CriticalGrowingWindowEndpoints and JSP960SupercriticalQueryContrastEndpoints. The Solution also translates ranking statements to uniform stepwise deletion."
+status:
+  scope: >-
+    Literal successive uniform deletion, same-host observed density, internal
+    position labels, and finite event or half-L1 total variation bounds.
+    The critical bounds include fixed tuned and nominal windows, the explicit
+    growing nominal cap, and prescribed masks. For invalid tuned inputs both
+    laws return the same empty outcome. High-probability validity of tuned
+    hosts is outside the tuned distance claim. Separation covers c=3.7 and
+    fixed c>4. The written size lift for 3.7<c<=4, the 3-core improvement, and
+    larger written window results are outside the compared declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Contributed mathematical arguments, Lean proofs, manuscript writing and Palomar packaging."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked the nine Challenge statements against
+    the repository manuscript. The comparison covered the tuned and nominal
+    sizes, prescribed masks, growing-window cap, separation range and the
+    shared outcome for invalid tuned inputs. The claim about the tuned distance
+    alone does not establish high-probability validity of the host. The review
+    was limited to statements and conventions.
+alignment:
+  statements:
+    - {source: "Theorem 2, realized-density critical window, annealed", lean: "Palomar.TriangleSampling.annealed_tuned", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Theorem 2, deterministic-size critical window, annealed", lean: "Palomar.TriangleSampling.annealed_nominal", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Growing-window endpoint, annealed bound for all sizes through the cap", lean: "Palomar.TriangleSampling.annealed_growing", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Theorem 2, realized-density critical window, known-host TV", lean: "Palomar.TriangleSampling.tuned_quenched", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Theorem 2, deterministic-size critical window, known-host TV", lean: "Palomar.TriangleSampling.nominal_quenched", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Growing-window endpoint, simultaneous known-host bound", lean: "Palomar.TriangleSampling.growing_quenched", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Growing-window endpoint, all prescribed masks", lean: "Palomar.TriangleSampling.growing_masks_quenched", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Theorem 2, known-host separation at multiplier 3.7", lean: "Palomar.TriangleSampling.supercritical_37", module: "Palomar.TriangleSampling.Solution", status: "proved"}
+    - {source: "Query-contrast endpoint, known-host separation above multiplier 4", lean: "Palomar.TriangleSampling.supercritical_above_four", module: "Palomar.TriangleSampling.Solution", status: "proved"}

@@ -1,0 +1,59 @@
+# Maximum codegree after random triangle removal
+
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator](comparator.json) · [Metadata](formalization.yaml)
+
+Start from the complete graph on $n$ labelled vertices. Uniformly choose
+one of the current triangles, remove its three edges and repeat until
+the graph is triangle-free. The largest number of neighbours that two
+distinct vertices have in common, divided by $\log n/\log\log n$,
+converges in probability to $2$. This is Theorem 3 on page 2 of the
+published preprint. [Hexagon 2612.05250v1](https://hexagonmath.org/abs/2612.05250v1)
+
+| Paper statement | Lean declaration | Correspondence |
+| --- | --- | --- |
+| Theorem 3, Maximum codegree | `JSP960.BookJointSurvival.Timeline.uniformDeletion_max_common_neighbours` | For every real `ε > 0`, the probability of absolute error at least `ε` tends to zero as the natural number of vertices tends to infinity. |
+
+The graph is represented by a list of edges in increasing endpoint order.
+The finite recursion averages over exactly the triangles still present.
+The initial edge count is sufficient fuel. Each legal selection removes
+three distinct edges, and the recursion evaluates the terminal graph
+as soon as the triangle set is empty. The maximum is over two-element
+anchor sets and is zero when the collection of pairs is empty. Lean's
+totalized real division defines the normalized expression for small
+values of $n$, which do not affect the limit.
+
+The same preprint also treats total variation for the entire terminal graph
+and for the induced adjacency of a growing sample. Those results have their
+own comparison configurations. [Whole graph](../TriangleWhole/README.md) · [Critical sampling](../TriangleSampling/README.md)
+
+The proof uses a uniform priority order for the same terminal law.
+A pair with at least $k$ common neighbours gives a book consisting
+of its $2k$ required edges. At $k\sim c\log n/\log\log n$ the expected
+book count on a common good event is $n^{2-c+o(1)}$. The upper threshold
+uses the first moment. The lower threshold uses relative survival
+bounds for pairs of books and treats coincident and distinct anchors
+separately in the second moment. [Paper, §7 and Parts K–M](https://hexagonmath.org/pdf/2612.05250v1#page=9) · [Original endpoint](../../lean/lean-4.19.0/Sources/BookJointSurvivalUniformDeletionTheorem.lean)
+
+Bohman, Frieze and Lubetzky established the terminal edge-count exponent
+and early trajectory estimates for the same process. Keevash and the
+OpenAI preprint obtain the sharp total edge count. An's Theorems 1 and 2
+give sharp survival for fixed patterns and a Poisson limit for the
+codegrees of a fixed-size sample. The maximum probes growing books
+and rare tails over all vertex pairs. No priority claim is made.
+[Bohman–Frieze–Lubetzky](https://arxiv.org/abs/1203.4223v3) · [Keevash](https://arxiv.org/abs/2610.20414v1) · [OpenAI preprint](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026) · [An](https://github.com/dawncx0825/JSP000960-triangle-removal/blob/d2ec5e3174cdbe4335d0c22c27fd75aff7af312b/paper/terminal-structure-revised.tex)
+
+The Hexagon manuscript cites the original proof at a fixed QRS revision.
+QRS records a prior strict Lean 4.37.1 replay and an axiom check of this
+endpoint. The recording is evidence for the referenced proof sources.
+The local Lean 4.37.1 Comparator accepted the Palomar declaration on
+Windows with sandboxing disabled. It passed statement comparison, the
+axiom audit and Lean's default kernel replay. The theorem uses
+`propext`, `Classical.choice` and `Quot.sound`. The acceptance record
+tracks official verification of the public snapshot. [Historical replay](../../lean/lean-4.19.0/checks/lean-4.37.1-first-root/README.md) · [Acceptance record](../../docs/palomar/ACCEPTANCE.md)
+
+Chan Tin Ping initiated the research programme and proposed the comparison
+across observation scales. ChatGPT and Codex developed the arguments,
+formalization and manuscript. The Hexagon record discloses the level of
+human review. The Lean code is Apache-2.0 under the repository's licence
+notice. Hexagon publishes the preprint under CC BY 4.0.
+[Repository licence](../../LICENSE-SCOPE.md) · [Hexagon provenance](https://hexagonmath.org/abs/2612.05250v1)
