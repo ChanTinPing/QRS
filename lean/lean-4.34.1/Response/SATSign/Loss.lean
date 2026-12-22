@@ -14,7 +14,7 @@ noncomputable def loss (b n w : ℝ) : ℝ :=
   let m := Real.sqrt (n^2+w)
   ((2/3-b)*m+(1/3-b)*n)*(m-n)^2
 
-private noncomputable def lossSlope (b n w : ℝ) : ℝ :=
+noncomputable def lossSlope (b n w : ℝ) : ℝ :=
   let m := Real.sqrt (n^2+w)
   (2-3*b)*m/2-(1-b)*n + b*n^2/(2*m)
 
