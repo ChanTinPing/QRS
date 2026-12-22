@@ -114,25 +114,25 @@ private theorem total_loss (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
   simp only [f,loss,Finset.sum_sub_distrib]
   simp [Edge,sq]
 
+theorem pair_int.pair_bound (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
+    (F : Spin L × Spin L → ℝ) (g : Draw L) : |pair (gibbs per β σ p g) F| ≤ ∑ w, |F w| := by
+  let q := gibbs per β σ p g
+  have he : ∀ w, 0 ≤ Covariance.base q q w :=
+    Covariance.base_nonneg (gibbs_nonneg hp _) (gibbs_nonneg hp _)
+  have ht : ∑ w, Covariance.base q q w = 1 :=
+    Covariance.base_total (gibbs_total hp hn _) (gibbs_total hp hn _)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun w hw => ?_)
+  rw [abs_mul, abs_of_nonneg (he w)]
+  exact mul_le_of_le_one_left (abs_nonneg _) ((Finset.single_le_sum
+    (fun j _ => he j) hw).trans_eq ht)
+
 theorem pair_int (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
     (F : Spin L × Spin L → ℝ) :
     Integrable (fun g => pair (gibbs per β σ p g) F) (iid ν (Edge L)) := by
-  refine int_bound ?_ (∑ w, |F w|) fun g => pair_bound hp hn F g
+  refine int_bound ?_ (∑ w, |F w|) fun g => pair_int.pair_bound hp hn F g
   · unfold pair Covariance.mean Covariance.base
     exact Finset.measurable_fun_sum _ fun w _ =>
       ((measurable_gibbs _ _ _ _ w.1).mul (measurable_gibbs _ _ _ _ w.2)).mul_const _
-where
-  pair_bound (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0)
-      (F : Spin L × Spin L → ℝ) (g : Draw L) : |pair (gibbs per β σ p g) F| ≤ ∑ w, |F w| := by
-    let q := gibbs per β σ p g
-    have he : ∀ w, 0 ≤ Covariance.base q q w :=
-      Covariance.base_nonneg (gibbs_nonneg hp _) (gibbs_nonneg hp _)
-    have ht : ∑ w, Covariance.base q q w = 1 :=
-      Covariance.base_total (gibbs_total hp hn _) (gibbs_total hp hn _)
-    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun w hw => ?_)
-    rw [abs_mul, abs_of_nonneg (he w)]
-    exact mul_le_of_le_one_left (abs_nonneg _) ((Finset.single_le_sum
-      (fun j _ => he j) hw).trans_eq ht)
 
 theorem identity (hp : ∀ x, 0 ≤ p x) (hn : ∑ x, p x ≠ 0) (h : s+n ≤ L) :
     (n:ℝ)^2 * (1 - ∫ g, rawSq per β σ p s n g ∂iid ν (Edge L)) =
