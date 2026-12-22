@@ -81,7 +81,7 @@ $$
 - **关键技术**：对随机样本，我们先比较探索过程中发现的连边，再接上未访问顶点之间的整个诱导子图。对整张终图，我们从每条边的指示量中减去实测边密度，沿四环相乘后求和，再结合保持边数的换边估计，证明两种分布的重叠趋于零。
 - **相关工作**：[OpenAI](https://github.com/openai/math/tree/main/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026) 与 [Keevash](https://arxiv.org/abs/2610.20414) 已确定终图边数的渐近主项 $n^{3/2}/(2\sqrt2)$；上面的结果研究的是终图的结构。
 
-[Which random graph laws describe the triangle-removal leave?（PDF）](papers/triangle-removal/triangle-removal.pdf) · [Lean 核验](VERIFICATION.md#triangle-removal-lean-419)
+[What survives random triangle removal?（PDF）](papers/triangle-removal/triangle-removal.pdf) · [Lean 核验](VERIFICATION.md#triangle-removal-lean-419)
 
 ### 偶阶循环群上的随机无和集过程
 
@@ -90,7 +90,7 @@ $$
 - **关键技术**：我们用归一化冲突矩阵偶次幂的迹估计合法选项减少的速度。临近终点时，若两个元素可能共同阻止某个候选入选，就按时间顺序交错检查它们。一旦确定其中一个不会入选，就停止检查这一对。由此证明后续加入的元素数量不影响首项常数。
 - **相关工作**：[Bennett](https://arxiv.org/pdf/1502.01644v2#page=3) 证明了常数为 $1/6$ 的下界，并在[猜想 3.1](https://arxiv.org/pdf/1502.01644v2#page=7) 中预测了这一过程的准确常数。
 
-[The terminal size of the sum-free process on an even cyclic group（PDF）](papers/sumfree/bennett.pdf) · [Lean 核验](VERIFICATION.md#greedy-processes)
+[The terminal size of the random greedy sum-free process on an even cyclic group（PDF）](papers/sumfree/bennett.pdf) · [Lean 核验](VERIFICATION.md#greedy-processes)
 
 ### 超立方体上的随机禁四环过程
 
@@ -99,7 +99,7 @@ $$
 - **关键技术**：早期，我们控制判断一条边能否加入时需要检查多少条边，并与使用独立副本的树模型比较。后期，若同一顶点的两条候选边所在的正方形已有另外两条边，这两条候选边就不能同时加入。我们证明，一大批候选边同时避开这类阻碍的概率呈指数级衰减。
 - **相关工作**：[Johnson 和 Pinto](https://arxiv.org/pdf/1804.09029#page=4) 证明了 $2^d d^{2/3}$ 量级的下界，并在[猜想 4](https://arxiv.org/pdf/1804.09029#page=8) 中预测了上述量级。
 
-[The final size of the square-free process on the discrete cube（PDF）](papers/cube/cube.pdf) · [Lean 核验](papers/cube/VERIFICATION.md)
+[The final size of the square-free process on the hypercube（PDF）](papers/cube/cube.pdf) · [Lean 核验](papers/cube/VERIFICATION.md)
 
 ### 一维长程自旋玻璃的低温有序性
 

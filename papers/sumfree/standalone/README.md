@@ -1,7 +1,15 @@
-# Sum-free-process manuscript source
+# The terminal size of the random greedy sum-free process on an even cyclic group
 
 [Read the PDF](../bennett.pdf) · [Proof and formalization notes](../README.md)
 
-Run `sh papers/sumfree/standalone/build.sh` from the repository root using a complete TeX Live installation. The entry point is `bennett.tex`; the other `.tex` files contain the full proof and appendices. The script uses the [common paper style](../../cube/standalone/qrs-paper.sty) and writes `papers/sumfree/standalone/build/bennett.pdf`. The original-process theorem and Lean replay instructions are in the repository's [verification guide](../../../VERIFICATION.md#greedy-processes).
+The complete text and appendices are in [bennett.tex](bennett.tex). All three papers use the [shared style](../../cube/standalone/qrs-paper.sty). The links to the Lean sources specify the revision used for the comparison.
 
-Place the rebuilt PDF beside the [article entry](../README.md) to follow repository-relative links.
+Use a full TeX Live installation with pdfLaTeX, Latin Modern, AMS packages, TikZ, booktabs, longtable and xurl. Run the following command from the repository root.
+
+```sh
+sh papers/sumfree/standalone/build.sh
+```
+
+The script compiles three times, checks the final log and writes `papers/sumfree/standalone/build/bennett.pdf`.
+
+The other TeX files in this directory are retained for reference to the earlier version.

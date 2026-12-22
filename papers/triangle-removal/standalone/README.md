@@ -1,13 +1,15 @@
-# LaTeX source and build
+# What survives random triangle removal?
 
-- [Read the paper](../triangle-removal.pdf)
-- [Read the proof supplement](../proof-supplement.pdf): the centered four-cycle comparison, critical sampling and the maximum-codegree proof.
+[Read the PDF](../triangle-removal.pdf) · [Proof and formalization notes](../README.md)
 
-Use pdfLaTeX with a standard TeX Live installation providing AMS fonts, Latin Modern, RSFS and `xurl`. In this directory run:
+The complete text and appendices are in [triangle-removal.tex](triangle-removal.tex). All three papers use the [shared style](../../cube/standalone/qrs-paper.sty). The links to the Lean sources specify the revision used for the comparison.
+
+Use a full TeX Live installation with pdfLaTeX, Latin Modern, AMS packages, TikZ, booktabs, xurl and mathrsfs. Run the following command from the repository root.
 
 ```sh
-sh build.sh triangle-removal build-paper
-sh build.sh proof-supplement build-proof
+sh papers/triangle-removal/standalone/build.sh triangle-removal build-paper
 ```
 
-Place copies of the PDFs beside the [article entry](../README.md) to follow repository-relative links. The [Lean 4.19.0 project](../../../lean/lean-4.19.0/README.md) and the [continuation checks](../../../lean/lean-4.19.0/Continuation/README.md) identify the checked theorem statements and separate replay scopes.
+The script compiles three times, checks the final log and writes `papers/triangle-removal/standalone/build-paper/triangle-removal.pdf`.
+
+The earlier manuscript body and proof-source files are retained for reference. The earlier [supplement](../proof-supplement.pdf) has its own build command, `sh papers/triangle-removal/standalone/build.sh proof-supplement build-proof`.

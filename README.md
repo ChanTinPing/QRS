@@ -81,7 +81,7 @@ The first four problems concern random satisfiability and graph colouring. The n
 - **Key idea.** For a sample, we compare the edges revealed during exploration, then incorporate the entire induced graph on the unvisited vertices. For the full graph, we subtract the observed edge density from each edge indicator, multiply around each four-cycle and sum over all such cycles. We combine this statistic with a switching estimate at fixed edge count to prove that the overlap of the two distributions tends to zero.
 - **Related work.** [OpenAI](https://github.com/openai/math/tree/main/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026) and [Keevash](https://arxiv.org/abs/2610.20414) determined the leading edge count $n^{3/2}/(2\sqrt2)$; the results above concern the structure of the terminal graph.
 
-[Which random graph laws describe the triangle-removal leave? (PDF)](papers/triangle-removal/triangle-removal.pdf) · [Lean verification](VERIFICATION.md#triangle-removal-lean-419)
+[What survives random triangle removal? (PDF)](papers/triangle-removal/triangle-removal.pdf) · [Lean verification](VERIFICATION.md#triangle-removal-lean-419)
 
 ### The sum-free process on even cyclic groups
 
@@ -90,7 +90,7 @@ The first four problems concern random satisfiability and graph colouring. The n
 - **Key idea.** We use traces of even powers of the normalised conflict matrix to estimate how fast legal choices disappear. Near the end, when a pair of elements could jointly block a candidate, we interleave the two searches in time order. Once we rule out one member, we stop testing that pair. This bounds the remaining additions by a lower-order term.
 - **Related work.** [Bennett](https://arxiv.org/pdf/1502.01644v2#page=3) proved a lower bound with constant $1/6$ and predicted the sharp constant for this process in [Conjecture 3.1](https://arxiv.org/pdf/1502.01644v2#page=7).
 
-[The terminal size of the sum-free process on an even cyclic group (PDF)](papers/sumfree/bennett.pdf) · [Lean verification](VERIFICATION.md#greedy-processes)
+[The terminal size of the random greedy sum-free process on an even cyclic group (PDF)](papers/sumfree/bennett.pdf) · [Lean verification](VERIFICATION.md#greedy-processes)
 
 ### The square-free process on the hypercube
 
@@ -99,7 +99,7 @@ The first four problems concern random satisfiability and graph colouring. The n
 - **Key idea.** For the lower bound, we control how many edges we must examine to decide whether an early edge enters and compare the search with a tree of independent copies. Two late edges at a vertex cannot both enter if the other two sides of their square entered early. For the upper bound, we show that the probability of a large set of late edges at that vertex escaping every such obstruction is exponentially small.
 - **Related work.** [Johnson and Pinto](https://arxiv.org/pdf/1804.09029#page=4) proved a lower bound of order $2^d d^{2/3}$ and predicted the order above in [Conjecture 4](https://arxiv.org/pdf/1804.09029#page=8).
 
-[The final size of the square-free process on the discrete cube (PDF)](papers/cube/cube.pdf) · [Lean verification](papers/cube/VERIFICATION.md)
+[The final size of the square-free process on the hypercube (PDF)](papers/cube/cube.pdf) · [Lean verification](papers/cube/VERIFICATION.md)
 
 ### Low-temperature order in a long-range spin glass
 
