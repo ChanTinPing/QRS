@@ -15,7 +15,7 @@ from lake_roots import ROOT, MARK, render
 
 VERSION = "leanprover/lean4:v4.37.1"
 MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
-PIPELINE = "d066dabad07f4926a9cc6e51c0a69424d3305af0"
+PIPELINE = "4c7792e7e9c6f18ecca39492492cdfa99bc32215"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
 CONFIG_KEYS = {"challenge_module", "solution_module", "theorem_names", "permitted_axioms"}
