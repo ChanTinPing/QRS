@@ -71,7 +71,7 @@ private theorem weighted_average_sq_le {A : Type*} [MeasurableSpace A] (μ : Mea
     fun i => mul_nonneg (hc i).le (sq_nonneg _)
   exact ⟨summable_of_sum_le hF hS,Real.tsum_le_of_sum_le hF hS⟩
 
-private def priorTransferRead (aligned : Bool) (p x : ℂ) (i : Index) (u : ℝ×ℝ) : ℂ :=
+def priorTransferRead (aligned : Bool) (p x : ℂ) (i : Index) (u : ℝ×ℝ) : ℂ :=
   if aligned then nullRadialTransfer u.1 (1-u.1-u.2) u.2 ((1-u.1)*(1-u.2)) p x i
   else nullRadialTransfer u.2 (-u.2) u.2 (u.2*(1-u.2)) p x i
 

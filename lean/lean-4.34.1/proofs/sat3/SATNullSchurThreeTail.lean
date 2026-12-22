@@ -107,7 +107,7 @@ theorem nullPriorValues_meas : Measurable nullPriorValues := by
   unfold nullPriorValues
   exact hU.prodMk hV
 
-private def nullPriorRead (q : ℝ) : Input → ℝ :=
+def nullPriorRead (q : ℝ) : Input → ℝ :=
   (fun x : ℝ×ℝ => nullSchurThreeRead q x.1 x.2) ∘ nullPriorValues
 
 private theorem nullPriorRead_meas (q : ℝ) : Measurable (nullPriorRead q) := by

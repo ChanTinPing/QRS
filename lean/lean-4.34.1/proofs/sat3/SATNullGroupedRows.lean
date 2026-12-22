@@ -51,7 +51,7 @@ theorem nullGroup_representative {N t : ℕ} (ht : t∈range (N-1)) :
   unfold nullGroup
   split_ifs <;> omega
 
-private def nullNumber (x : ℕ) : ℤ := (x:ℤ)*((x:ℤ)-1)*((x:ℤ)+1)
+def nullNumber (x : ℕ) : ℤ := (x:ℤ)*((x:ℤ)-1)*((x:ℤ)+1)
 
 def nullGroupCoeff (N a : ℕ) : ℤ :=
   nullNumber (N-a)-nullNumber (N-nullGroupEnd a)

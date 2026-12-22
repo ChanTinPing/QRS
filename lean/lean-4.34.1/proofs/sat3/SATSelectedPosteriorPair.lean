@@ -26,7 +26,7 @@ private theorem report_two_orientations (a b : UnitInterval) :
     unfold w
     nlinarith only [hab]
 
-private def reportPair (p : Input × Input) : UnitInterval × UnitInterval :=
+def reportPair (p : Input × Input) : UnitInterval × UnitInterval :=
   (report p.1.2 p.2.2, report p.2.2 p.1.2)
 
 private theorem reportPair_meas : Measurable reportPair :=

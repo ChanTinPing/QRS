@@ -42,8 +42,8 @@ theorem calibrated_lower_power {ρ : Law} {ν : ChannelLaw} (hcal : Calibrated �
     (hcal (fun x => x.val^(s+1+t)) (by fun_prop)).1
   rwa [hF', hY', hX', sub_self, add_zero] at hA
 
-private def countNumerator (N t : ℕ) : ℝ := ((N-t:ℕ):ℝ)*((N-t-1:ℕ):ℝ)
-private def countDenominator (N : ℕ) : ℝ := (N:ℝ)*((N:ℝ)-1)*((N:ℝ)+1)/3
+def countNumerator (N t : ℕ) : ℝ := ((N-t:ℕ):ℝ)*((N-t-1:ℕ):ℝ)
+def countDenominator (N : ℕ) : ℝ := (N:ℝ)*((N:ℝ)-1)*((N:ℝ)+1)/3
 
 def nullCountWeight (N t : ℕ) : ℝ := countNumerator N t/countDenominator N
 

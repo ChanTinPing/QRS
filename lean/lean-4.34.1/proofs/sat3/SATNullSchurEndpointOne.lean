@@ -8,7 +8,7 @@ public import SATNullSchurCertificate
 noncomputable section
 namespace Response.SATSign
 
-private def firstRow3 : SchurNullNodeRow := nullSchurNodeRows3.headD ⟨0,0,[]⟩
+def firstRow3 : SchurNullNodeRow := nullSchurNodeRows3.headD ⟨0,0,[]⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in

@@ -33,9 +33,9 @@ private theorem schurGrid_nonneg {x : ℝ} (hx : 0≤x) : 0≤nullSchurTwoEnvelo
   rw [hz] at h
   exact (by norm_num [firstSchurKnot] : 0≤(firstSchurKnot.2:ℝ)).trans h
 
-private def schurAtom (i : Fin 11) : ℤ×ℤ := nullSpectralAtoms.getD i.val (0,0)
-private def atomSite {K : Type*} [Field K] (i : Fin 11) : K := (schurAtom i).1/1000
-private def atomWeight {K : Type*} [Field K] (i : Fin 11) : K := (schurAtom i).2/10^8
+def schurAtom (i : Fin 11) : ℤ×ℤ := nullSpectralAtoms.getD i.val (0,0)
+def atomSite {K : Type*} [Field K] (i : Fin 11) : K := (schurAtom i).1/1000
+def atomWeight {K : Type*} [Field K] (i : Fin 11) : K := (schurAtom i).2/10^8
 
 private theorem schurAtomBounds (i : Fin 11) :
     0≤(schurAtom i).1 ∧ (schurAtom i).1≤1000 ∧ 0≤(schurAtom i).2 := by
@@ -51,7 +51,7 @@ private theorem atomWeight_nonneg (i : Fin 11) : 0≤(atomWeight i:ℝ) := by
   unfold atomWeight
   exact div_nonneg (by exact_mod_cast (schurAtomBounds i).2.2) (by norm_num)
 
-private def nullSchurShare {K : Type*} [Field K] [LinearOrder K] (a p : K) : K :=
+def nullSchurShare {K : Type*} [Field K] [LinearOrder K] (a p : K) : K :=
   if a=1 then 1 else (1-p)/(1-a*p)
 
 private theorem schurShare_den {a p : ℝ} (ha : a∈Icc (0:ℝ) 1)
@@ -84,7 +84,7 @@ private theorem schurTwoP_mono {p q : ℝ} (hp : p∈Icc (0:ℝ) 1)
   have h : (0:ℝ)≤0.602-0.215*((1-p)+(1-q)) := by linarith only [hp.1, hq.1]
   nlinarith only [mul_nonneg (sub_nonneg.mpr hpq) h]
 
-private def nullSchurTwoCostRat (l h : ℚ) : ℚ :=
+def nullSchurTwoCostRat (l h : ℚ) : ℚ :=
   (1280036/100000)*(∑ i : Fin 11, atomWeight i*nullSchurShare (atomSite i) l*
     nullLinearGrid (atomSite i*h) firstSchurKnot schurKnots)
 
@@ -140,7 +140,7 @@ private theorem schurTwoCost_mono_cells {l p h : ℝ} (hl : l∈Icc (0:ℝ) 1) (
   · exact schurGrid_nonneg (mul_nonneg (atomSite_mem i).1 hp.1)
   · exact mul_nonneg (atomWeight_nonneg i) (schurShare_nonneg (atomSite_mem i) hl)
 
-private def nullSchurTwoCheck : ℕ → ℚ → ℚ → Bool
+def nullSchurTwoCheck : ℕ → ℚ → ℚ → Bool
   | 0, l, h => decide (nullSchurTwoCostRat l h≤nullSchurTwoP l)
   | k+1, l, h =>
     if nullSchurTwoCostRat l h≤nullSchurTwoP l then true

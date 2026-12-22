@@ -26,7 +26,7 @@ def signedSlotRelabel (pi : Equiv.Perm V) (tau : Equiv.Perm L) (w : L→V×Bool)
 
 def equiv_of_equal_fiber_card {T S : Type} [Finite T] (f g : T→S)
     (h : ∀ s, Nat.card {t // f t = s} = Nat.card {t // g t = s}) : Equiv.Perm T :=
-  Equiv.ofFiberEquiv (fun s => by
+  Equiv.ofFiberEquiv (f := f) (g := g) (fun s => by
     letI : Fintype {t // f t=s} := Fintype.ofFinite _
     letI : Fintype {t // g t=s} := Fintype.ofFinite _
     exact Fintype.equivOfCardEq (by simpa only [Nat.card_eq_fintype_card] using h s))
@@ -34,7 +34,7 @@ def equiv_of_equal_fiber_card {T S : Type} [Finite T] (f g : T→S)
 theorem equiv_of_equal_fiber_card_maps {T S : Type} [Finite T] (f g : T→S)
     (h : ∀ s, Nat.card {t // f t = s} = Nat.card {t // g t = s}) (t : T) :
     g (equiv_of_equal_fiber_card f g h t) = f t :=
-  Equiv.ofFiberEquiv_map _ _
+  Equiv.ofFiberEquiv_map (f := f) (g := g) _ t
 
 theorem exists_perm_of_fiber_card_eq {T S : Type} [Finite T] (f g : T→S)
     (h : ∀ s, Nat.card {t // f t = s} = Nat.card {t // g t = s}) :

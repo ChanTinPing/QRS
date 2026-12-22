@@ -46,7 +46,7 @@ abbrev LiveMacroColour (l : Fin b → A) := Set.range l
 def liveMacroColour (l : Fin b → A) (x : Fin b) : LiveMacroColour l :=
   ⟨l x,⟨x,rfl⟩⟩
 
-private def macroColourPrior (l : Fin b → A) : Probe.Law (LiveMacroColour l) :=
+def macroColourPrior (l : Fin b → A) : Probe.Law (LiveMacroColour l) :=
   push (Probe.uniform (Fin b)) (liveMacroColour l)
 
 omit [Fintype A] in

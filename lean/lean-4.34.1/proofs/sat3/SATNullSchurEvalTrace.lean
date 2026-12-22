@@ -2,6 +2,9 @@ module
 
 public import SATNullSchurPolynomialTable
 public import Lean.Elab.Tactic
+public meta import SATNullSchurPolynomialTable
+public meta import SATNullSchurNodeData
+public meta import Lean.Elab.Tactic
 @[expose] public section
 
 /-! Stage the normalization of a Schur chart table at its arithmetic nodes.
@@ -17,7 +20,6 @@ inductive SchurChartExpr where
   | sub : SchurChartExpr → SchurChartExpr → SchurChartExpr
   | mul : SchurChartExpr → SchurChartExpr → SchurChartExpr
   | pow : SchurChartExpr → ℕ → SchurChartExpr
-  deriving BEq, Hashable
 
 instance : NatCast SchurChartExpr := ⟨.natural⟩
 instance : IntCast SchurChartExpr := ⟨.integer⟩
@@ -46,36 +48,46 @@ private theorem schurTable_eq (row : SchurNullNodeRow) (three : Bool) :
     (fun _ _=>rfl) (fun _ _=>rfl) (fun _ _=>rfl) (fun _ _=>rfl)]
   rfl
 
-private theorem add_step (a b : SchurChartExpr) (u v w : SchurIntTable)
+theorem add_step (a b : SchurChartExpr) (u v w : SchurIntTable)
     (hu : a.table=u) (hv : b.table=v) (hw : u+v=w) : (.add a b : SchurChartExpr).table=w := by
   simpa only [SchurChartExpr.table,hu,hv] using hw
 
-private theorem sub_step (a b : SchurChartExpr) (u v w : SchurIntTable)
+theorem sub_step (a b : SchurChartExpr) (u v w : SchurIntTable)
     (hu : a.table=u) (hv : b.table=v) (hw : u-v=w) : (.sub a b : SchurChartExpr).table=w := by
   simpa only [SchurChartExpr.table,hu,hv] using hw
 
-private theorem mul_step (a b : SchurChartExpr) (u v w : SchurIntTable)
+theorem mul_step (a b : SchurChartExpr) (u v w : SchurIntTable)
     (hu : a.table=u) (hv : b.table=v) (hw : u*v=w) : (.mul a b : SchurChartExpr).table=w := by
   simpa only [SchurChartExpr.table,hu,hv] using hw
 
-private theorem pow_step (a : SchurChartExpr) (u v w : SchurIntTable) (n : ℕ)
+theorem pow_step (a : SchurChartExpr) (u v w : SchurIntTable) (n : ℕ)
     (hu : a.table=u) (hv : (.pow a n : SchurChartExpr).table=v) (hw : v*u=w) :
     (.pow a (n+1) : SchurChartExpr).table=w := by
   change a.table^n=v at hv
   change a.table^n*a.table=w
   rw [hv,hu,hw]
 
-private theorem chart_from_trace (row : SchurNullNodeRow) (three : Bool) (e : SchurChartExpr)
+theorem chart_from_trace (row : SchurNullNodeRow) (three : Bool) (e : SchurChartExpr)
     (t : SchurIntTable) (hExpr : nullSchurChartExpr row three=e) (hEval : e.table=t) :
     nullSchurChartTable row three=t := by
   rw [← schurTable_eq, hExpr, hEval]
 
-open Lean Meta Elab Tactic
+open Lean
 
 structure SchurCheckedValue (A : Type) where
   value : A
   literal : Expr
   proof : Expr
+
+end Response.SATSign
+end
+
+public meta section
+namespace Response.SATSign
+
+open Lean Meta Elab Tactic
+
+deriving instance BEq, Hashable for SchurChartExpr
 
 private def quoteTable (t : SchurIntTable) : Expr :=
   mkApp (mkConst ``SchurIntTable.mk) (toExpr t.rows)
@@ -151,3 +163,4 @@ elab "schur_table_trace" : tactic => withMainContext do
   replaceMainGoal []
 
 end Response.SATSign
+end

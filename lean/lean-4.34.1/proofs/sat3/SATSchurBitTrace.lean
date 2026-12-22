@@ -2,23 +2,24 @@ module
 
 public import SATSchurBitPack
 public import SATNullSchurCertificate
+public meta import SATSchurBitPack
 @[expose] public section
 
 /-! Each split is an equality of natural numbers checked by the kernel.
 The metaprogram selects the width and proposes intermediate values. -/
 namespace Response.SATSign.SchurBits
 
-private theorem leaf (d w n m a b x : ℕ) (h : positive w n m a b x = true) :
+theorem leaf (d w n m a b x : ℕ) (h : positive w n m a b x = true) :
     check d w n m a b x = true := by
   cases d <;> simp [check,h]
 
-private theorem pair (d w n m a b x l r : ℕ)
+theorem pair (d w n m a b x l r : ℕ)
     (hl : child true w n m a b x = l) (hr : child false w n m a b x = r)
     (hlc : check d w m n b a l = true) (hrc : check d w m n b a r = true) :
     check (d+1) w n m a b x = true := by
   simp [check,hl,hr,hlc,hrc]
 
-private theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
+theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
     (t : SchurIntTable) (c : List (List ℤ)) (w x : ℕ)
     (ht : nullSchurChartTable row three = t) (hc : nullSchurControlTable n m t = c)
     (hf : t.fits n m = true) (hw : 0 < w) (hr : ready w n m c = true)
@@ -29,10 +30,16 @@ private theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
   subst x
   exact ⟨hf,sound hw (row_layout n m) (ready_matches hr) h⟩
 
-def width (cs : List (List ℤ)) : ℕ :=
-  2 + cs.foldl (fun z row => row.foldl (fun p c => max p c.natAbs.log2) z) 0
+end Response.SATSign.SchurBits
+end
+
+public meta section
+namespace Response.SATSign.SchurBits
 
 open Lean Meta Elab Tactic
+
+def width (cs : List (List ℤ)) : ℕ :=
+  2 + cs.foldl (fun z row => row.foldl (fun p c => max p c.natAbs.log2) z) 0
 
 private def verifySplit (left : Bool) (w n m a b x z : ℕ) : MetaM Expr := do
   let lhs := mkAppN (mkConst ``child) #[toExpr left,mkNatLit w,mkNatLit n,mkNatLit m,
@@ -81,3 +88,4 @@ elab "schur_packed_certificate" : tactic => withMainContext do
   replaceMainGoal []
 
 end Response.SATSign.SchurBits
+end

@@ -2,13 +2,14 @@ module
 
 public import SATSchurBitTrace
 public import SATDotSchurChunkTrace
+public meta import SATDotSchurChunkTrace
 @[expose] public section
 
 /-! The same bit-packed node certificate; chart arithmetic equalities are
 checked as separate kernel declarations instead of one reduction graph. -/
 namespace Response.SATSign.SchurBits.DotChunk
-open Lean Meta Elab Tactic
-private theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
+
+theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
     (t : SchurIntTable) (c : List (List ℤ)) (w x : ℕ)
     (ht : nullSchurChartTable row three = t) (hc : nullSchurControlTable n m t = c)
     (hf : t.fits n m = true) (hw : 0 < w) (hr : ready w n m c = true)
@@ -18,6 +19,14 @@ private theorem certify (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
   rw [ht,hc]
   subst x
   exact ⟨hf,sound hw (row_layout n m) (ready_matches hr) h⟩
+
+end Response.SATSign.SchurBits.DotChunk
+end
+
+public meta section
+namespace Response.SATSign.SchurBits.DotChunk
+
+open Lean Meta Elab Tactic
 
 elab "dot_schur_chunk_certificate" : tactic => withMainContext do
   let goal ← getMainGoal
@@ -44,3 +53,4 @@ elab "dot_schur_chunk_certificate" : tactic => withMainContext do
   replaceMainGoal []
 
 end Response.SATSign.SchurBits.DotChunk
+end

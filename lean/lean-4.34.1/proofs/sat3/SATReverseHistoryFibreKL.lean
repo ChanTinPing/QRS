@@ -1,6 +1,7 @@
 module
 
 public import SATReverseMeasurableKLHistory
+public import Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous
 public import Mathlib.Probability.Kernel.Composition.RadonNikodym
 @[expose] public section
 

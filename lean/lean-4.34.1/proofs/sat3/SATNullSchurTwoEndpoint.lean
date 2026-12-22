@@ -117,7 +117,7 @@ private theorem nullSchurTwoRead_continuousAt_zero {U V : ℝ} (hV : V<1) :
   have hB : ContinuousAt (fun q : ℝ => q*V^2*(1-V)/(d q)^3) 0 := hnum.div hden hden0
   exact (hA.mul (hP.continuousAt.comp hu)).add (hB.mul (hP.continuousAt.comp hz))
 
-private def twoRead (q : ℝ) : Input→ℝ :=
+def twoRead (q : ℝ) : Input→ℝ :=
   (fun x : ℝ×ℝ => nullSchurTwoRead q x.1 x.2) ∘ nullPriorValues
 
 private theorem twoRead_meas (q : ℝ) : Measurable (twoRead q) := by

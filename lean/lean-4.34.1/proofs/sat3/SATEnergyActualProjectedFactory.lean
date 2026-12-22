@@ -28,7 +28,7 @@ private theorem negativeFirstBareLaw :
   rw [← Measure.map_map measurable_swap measurable_fst, rootedVariableMarkedLaw_bare]
   exact Measure.prod_swap
 
-private def actualProjectedArms (d : ℕ) (φ : LiteralEdgeReport d → Y) (w : RootVariableWorld) :=
+def actualProjectedArms (d : ℕ) (φ : LiteralEdgeReport d → Y) (w : RootVariableWorld) :=
   (rawRead φ (actualVariableArmWord d false w),rawRead φ (actualVariableArmWord d true w))
 
 omit [Fintype Y] [Nonempty Y] [MeasurableSingletonClass Y] in

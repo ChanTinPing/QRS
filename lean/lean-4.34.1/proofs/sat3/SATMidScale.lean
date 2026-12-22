@@ -26,7 +26,7 @@ private theorem pointwise (m : Mult) (z : Space) (i : Index) :
     Real.norm_of_nonneg m.nn]
   exact mul_le_mul_of_nonneg_right (m.le _) (norm_nonneg _)
 
-private def lin (m : Mult) : Space →ₗ[ℝ] Space where
+def lin (m : Mult) : Space →ₗ[ℝ] Space where
   toFun z := ⟨fun i => m.weight (degree i) * z i,
     (lp.memℓp (m.bound • z : Space)).mono' (m.pointwise z)⟩
   map_add' z w := by

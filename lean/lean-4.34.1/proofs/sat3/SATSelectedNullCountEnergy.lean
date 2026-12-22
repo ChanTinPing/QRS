@@ -15,12 +15,12 @@ open SAT.Reflection (penalty costPair)
 open SATModel.Boundary (rate rate_pos)
 local notation "P" => SATModel.Boundary.prior
 
-private abbrev countIndex (N t : ℕ) : Index := (N-t-2,t)
+abbrev countIndex (N t : ℕ) : Index := (N-t-2,t)
 
-private def countCoordinates (ν : ChannelLaw) (N t : ℕ) : ℝ :=
+def countCoordinates (ν : ChannelLaw) (N t : ℕ) : ℝ :=
   Real.sqrt (coeff (countIndex N t).1)*nullSquaredDefect ν (countIndex N t)
 
-private def countProjection (ν : ChannelLaw) (N : ℕ) : ℝ :=
+def countProjection (ν : ChannelLaw) (N : ℕ) : ℝ :=
   ∑ t∈range (N-1), Real.sqrt (nullCountWeight N t)*countCoordinates ν N t
 
 def nullCountEnergy (ν : ChannelLaw) (N : ℕ) : ℝ :=

@@ -2,15 +2,15 @@ module
 
 public import SATNullSchurPolynomialCheck
 public import SATNullSchurEvalTrace
+public meta import SATNullSchurPolynomialCheck
+public meta import SATNullSchurEvalTrace
 @[expose] public section
 
 /-! Check each pass of the Bernstein conversion on materialized integer tables. -/
 
 namespace Response.SATSign
 
-open Lean Meta Elab Tactic
-
-private theorem control_from_trace (n m : ℕ) (tab : SchurIntTable)
+theorem control_from_trace (n m : ℕ) (tab : SchurIntTable)
     (wn wm rows cols controls : List (List ℤ))
     (hwn : nullSchurControlWeights n=wn) (hwm : nullSchurControlWeights m=wm)
     (hr : nullSchurControlRows n m wm tab.coeff=rows)
@@ -19,11 +19,19 @@ private theorem control_from_trace (n m : ℕ) (tab : SchurIntTable)
   dsimp only [nullSchurControlTable]
   rw [hwn,hwm,hr,hc,ht]
 
-private theorem matrix_nil (f : Fin 0→List ℤ) : List.ofFn f=[] := List.ofFn_zero
+theorem matrix_nil (f : Fin 0→List ℤ) : List.ofFn f=[] := List.ofFn_zero
 
-private theorem matrix_cons (n : ℕ) (f : Fin (n+1)→List ℤ) (row : List ℤ) (rest : List (List ℤ))
+theorem matrix_cons (n : ℕ) (f : Fin (n+1)→List ℤ) (row : List ℤ) (rest : List (List ℤ))
     (hRow : f 0=row) (hRest : (List.ofFn fun i=>f i.succ)=rest) : List.ofFn f=row::rest := by
   rw [List.ofFn_succ,hRow,hRest]
+
+end Response.SATSign
+end
+
+public meta section
+namespace Response.SATSign
+
+open Lean Meta Elab Tactic
 
 private def matrixProof (f : Expr) : List (List ℤ) → MetaM (Expr × Expr)
   | [] => return (toExpr ([] : List (List ℤ)),mkApp (mkConst ``matrix_nil) f)
@@ -87,3 +95,4 @@ elab "schur_control_trace" : tactic => withMainContext do
   replaceMainGoal []
 
 end Response.SATSign
+end

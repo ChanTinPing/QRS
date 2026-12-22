@@ -14,7 +14,7 @@ open SATModel.Boundary (rate in_box)
 local notation "P" => SATModel.Boundary.prior
 set_option maxHeartbeats 2000000
 
-private def weighted (f : ℕ → ℝ) :=
+def weighted (f : ℕ → ℝ) :=
   (113011 * f 1 + 96327 * f 2 + 50043 * f 3 + 393548 * f 4 - 1129810 * f 5 + 1829677 * f 6 -
     4008991 * f 9 + 10085657 * f 11 - 6429423 * f 12)/1000000
 

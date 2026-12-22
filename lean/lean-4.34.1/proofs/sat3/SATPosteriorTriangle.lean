@@ -43,7 +43,7 @@ private theorem symmetric_power_chord (k : ℕ) {m d : ℝ} (hm : 0 ≤ m) (hd :
     convert hf using 1 <;> ring
   · simp only [F, hj.neg_pow, add_neg_cancel, zero_mul, mul_zero, le_refl]
 
-private def posteriorRemainder {K : Type*} [Semiring K] (n : ℕ) (r x : K) : K :=
+def posteriorRemainder {K : Type*} [Semiring K] (n : ℕ) (r x : K) : K :=
   ∑ j ∈ range (n+1), (j+1 : K)*r^j*x^(n-j)
 
 private theorem posteriorRemainder_mono (n : ℕ) {r x y : ℝ} (hr : 0 ≤ r)

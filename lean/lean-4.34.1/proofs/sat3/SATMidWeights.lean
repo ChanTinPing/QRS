@@ -17,11 +17,11 @@ private theorem spec_ok (i : Fin 11) :
     0 ≤ (spec i).1 ∧ (spec i).1 ≤ 1000 ∧ 0 ≤ (spec i).2 := by
   fin_cases i <;> decide +kernel
 
-private def site₂ (i : Fin 11) : Factor :=
+def site₂ (i : Fin 11) : Factor :=
   ⟨((spec i).1:ℝ)/1000,div_nonneg (by exact_mod_cast (spec_ok i).1) (by norm_num),
     (div_le_one (by norm_num)).mpr (by exact_mod_cast (spec_ok i).2.1)⟩
 
-private def weight₂ (i : Fin 11) := ((spec i).2:ℝ)/10^8
+def weight₂ (i : Fin 11) := ((spec i).2:ℝ)/10^8
 
 private theorem w₂_nn (i : Fin 11) : 0 ≤ weight₂ i :=
   div_nonneg (by exact_mod_cast (spec_ok i).2.2) (by positivity)

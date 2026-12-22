@@ -35,7 +35,7 @@ private theorem ConvexIncreasingOn.scale {S : Set ℝ} {f : ℝ→ℝ} (hf : Con
   ⟨ConvexOn.smul hc hf.convex,fun _ hy _ hz h=>mul_le_mul_of_nonneg_left (hf.mono hy hz h) hc,
     fun y hy=>mul_nonneg hc (hf.nonneg y hy)⟩
 
-private abbrev schurDomain := Ico (0:ℝ) 1
+abbrev schurDomain := Ico (0:ℝ) 1
 
 private theorem reciprocal_increasing_convex {v : ℝ} (hv : v∈Icc (0:ℝ) 1) :
     ConvexIncreasingOn schurDomain (fun y=>(1-y*v)⁻¹) := by

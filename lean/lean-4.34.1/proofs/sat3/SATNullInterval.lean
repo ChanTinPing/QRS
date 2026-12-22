@@ -11,7 +11,7 @@ open Finset
 def nullPolynomial {K : Type*} [Semiring K] (n : ℕ) (a : ℕ → K) (x : K) : K :=
   ∑ j ∈ range (n+1), a j*x^j
 
-private def nullTaylorCoeff {K : Type*} [Semiring K] (n : ℕ) (a : ℕ → K)
+def nullTaylorCoeff {K : Type*} [Semiring K] (n : ℕ) (a : ℕ → K)
     (l : K) (j : ℕ) : K :=
   ∑ i ∈ range (n+1), a i*(i.choose j : K)*l^(i-j)
 
@@ -34,7 +34,7 @@ private theorem nullPolynomial_shift (n : ℕ) (a : ℕ → ℝ) (l y : ℝ) :
   intro j _
   rw [nullTaylorCoeff, sum_mul]
 
-private def boxLower {K : Type*} [Field K] [LinearOrder K] (n : ℕ) (a : ℕ → K) (l h : K) : K :=
+def boxLower {K : Type*} [Field K] [LinearOrder K] (n : ℕ) (a : ℕ → K) (l h : K) : K :=
   nullTaylorCoeff n a l 0+
     ∑ j ∈ range n, min 0 (nullTaylorCoeff n a l (j+1))*(h-l)^(j+1)
 

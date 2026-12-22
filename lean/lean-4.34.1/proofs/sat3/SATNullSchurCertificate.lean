@@ -20,7 +20,7 @@ theorem NullSchurNodeCheck.chart {d n m : ℕ} {row : SchurNullNodeRow} {three :
   obtain ⟨hn,hm⟩ := SchurIntTable.fits_sound hFit
   exact fun _ hs _ hx => nullSchurControlTable_sound row three hn hm hCheck hy hs hx
 
-private theorem check_from_traces (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
+theorem check_from_traces (d n m : ℕ) (row : SchurNullNodeRow) (three : Bool)
     (tab : SchurIntTable) (controls : List (List ℤ))
     (ht : nullSchurChartTable row three=tab) (hc : nullSchurControlTable n m tab=controls)
     (hFit : tab.fits n m=true) (hCheck : schurBernsteinTableCheck d n m controls=true) :
@@ -29,7 +29,7 @@ private theorem check_from_traces (d n m : ℕ) (row : SchurNullNodeRow) (three 
   rw [ht,hc]
   exact ⟨hFit,hCheck⟩
 
-private def tableNonneg (tab : List (List ℤ)) : Bool :=
+def tableNonneg (tab : List (List ℤ)) : Bool :=
   tab.all fun row => row.all fun x => decide (0 ≤ x)
 
 private theorem getD_all {α : Type} {xs : List α} {p : α → Bool} {z : α}
@@ -40,7 +40,7 @@ private theorem getD_all {α : Type} {xs : List α} {p : α → Bool} {z : α}
   · rw [List.getD_eq_getElem?_getD,List.getElem?_eq_none (by omega : xs.length ≤ i)]
     exact hz
 
-private theorem check_leaf (d n m : ℕ) (tab : List (List ℤ))
+theorem check_leaf (d n m : ℕ) (tab : List (List ℤ))
     (h : tableNonneg tab = true) : schurBernsteinTableCheck d n m tab = true := by
   have hh : rectCoeffsNonneg n m (nullRectCoeff tab) = true := by
     apply List.all_eq_true.mpr
@@ -52,7 +52,7 @@ private theorem check_leaf (d n m : ℕ) (tab : List (List ℤ))
     exact getD_all (p := fun x : ℤ => decide (0 ≤ x)) (z := 0) rfl hr j
   cases d <;> simp [schurBernsteinTableCheck,hh]
 
-private theorem check_branch (d n m : ℕ) (tab left right : List (List ℤ))
+theorem check_branch (d n m : ℕ) (tab left right : List (List ℤ))
     (hl : nullRectLeftTable n m tab=left) (hr : nullRectRightTable n m tab=right)
     (h₁ : schurBernsteinTableCheck d m n left=true) (h₂ : schurBernsteinTableCheck d m n right=true) :
     schurBernsteinTableCheck (d+1) n m tab=true := by
@@ -62,10 +62,17 @@ private theorem check_branch (d n m : ℕ) (tab left right : List (List ℤ))
   · rw [hl,hr,h₁,h₂]
     rfl
 
+end Response.SATSign
+end
+
+public meta section
+namespace Response.SATSign
+
 open Lean Meta Elab Tactic
 
 private def bernsteinTrace (d n m : ℕ) (tab : List (List ℤ)) (lit : Expr) : MetaM Expr := do
-  if tableNonneg tab then
+  -- The proposed result is checked by the equality required by check_leaf.
+  if tab.all (fun row => row.all fun x => decide (0 ≤ x)) then
     return mkAppN (mkConst ``check_leaf) #[mkNatLit d,mkNatLit n,mkNatLit m,lit,← mkEqRefl (toExpr true)]
   else
     match d with
@@ -102,3 +109,4 @@ elab "schur_certificate" : tactic => withMainContext do
   replaceMainGoal []
 
 end Response.SATSign
+end

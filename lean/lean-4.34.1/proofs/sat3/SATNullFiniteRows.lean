@@ -8,7 +8,7 @@ public import SATNullFiniteMoments
 namespace Response.SATSign
 open Finset
 
-private def nullAtoms : List (ℤ × ℤ) :=
+def nullAtoms : List (ℤ × ℤ) :=
   [(20,83480),(240,751508),(420,6406306),(680,6390002),(780,1360308),(850,866664),
     (890,4672926),(930,2097009),(990,2872461),(995,208205),(1000,1411201)]
 

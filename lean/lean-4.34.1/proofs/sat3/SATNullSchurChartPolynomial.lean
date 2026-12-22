@@ -10,13 +10,13 @@ noncomputable section
 namespace Response.SATSign
 open Finset Set
 
-private def schurBasisHomogeneous {R : Type*} [Add R] [Mul R] [Pow R ℕ]
+def schurBasisHomogeneous {R : Type*} [Add R] [Mul R] [Pow R ℕ]
     (basis : SchurNullBasis) (M L U V A B : R) : R :=
   match basis with
   | .output k => (U^k.val+V^k.val)*M^(12-k.val)*L^4
   | .arm i j => M^12*(A^i.val*B^j.val*L^(4-i.val)+A^j.val*B^i.val*L^(4-j.val))
 
-private def schurPolynomialSum {R : Type*} [Add R] [NatCast R] (f : ℕ→R) : ℕ→R
+def schurPolynomialSum {R : Type*} [Add R] [NatCast R] (f : ℕ→R) : ℕ→R
   | 0 => ((0:ℕ):R)
   | n+1 => schurPolynomialSum f n+f n
 
@@ -26,13 +26,13 @@ private theorem schurPolynomialSum_eq {f : ℕ→ℝ} (n : ℕ) :
   | zero => simp [schurPolynomialSum]
   | succ n ih => rw [schurPolynomialSum,sum_range_succ,ih]
 
-private def schurPriceHomogeneous {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R] [IntCast R]
+def schurPriceHomogeneous {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R] [IntCast R]
     (row : SchurNullNodeRow) (s x : R) : R :=
   schurPolynomialSum (fun k => (row.coeffUnits.getD k 0:R)*
     schurBasisHomogeneous (nullSchurNodeBasis k) ((1:ℕ)+x) ((1:ℕ)+x-s*x)
       ((1:ℕ)+x-s) (s*x) (s*((1:ℕ)-x)) ((1:ℕ)-x)) 27
 
-private def schurMomentNumerator {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R]
+def schurMomentNumerator {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R]
     (three : Bool) (Q Z M U V : R) : R :=
   let A := M-U
   let B := M-V
@@ -44,7 +44,7 @@ private def schurMomentNumerator {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ]
     A*B^2*Z^3*(((1000:ℕ):R)*T^2-((602:ℕ):R)*(Q*A)*T+((215:ℕ):R)*(Q*A)^2)+
     Q*Z^2*V^2*B*(((1000:ℕ):R)*T^2-((602:ℕ):R)*(Z*B)*T+((215:ℕ):R)*(Z*B)^2)
 
-private def schurMomentDenominator {R : Type*} [Sub R] [Mul R] [Pow R ℕ]
+def schurMomentDenominator {R : Type*} [Sub R] [Mul R] [Pow R ℕ]
     (three : Bool) (Q Z M V : R) : R :=
   (Z*M-(Z-Q)*V)^(if three then 6 else 5)
 

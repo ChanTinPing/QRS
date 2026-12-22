@@ -13,7 +13,7 @@ open ER (UnitInterval)
 open scoped RealInnerProductSpace
 attribute [local instance] arm_prob
 
-private def clipped (x : UnitInterval) : Param :=
+def clipped (x : UnitInterval) : Param :=
   ⟨if x.val < 1 then x.val else 0,by
     split
     · exact ⟨x.property.1,by assumption⟩

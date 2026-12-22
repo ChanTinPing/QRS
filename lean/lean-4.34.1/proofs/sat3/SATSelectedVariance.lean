@@ -15,8 +15,8 @@ open SATModel.Boundary (in_box)
 open SATModel.Field.Mesh (left right order anchors)
 local notation "P" => SATModel.Boundary.prior
 
-private def nullMomentLo (j : ℕ) : ℤ := if j=0 then nullVarianceScale else (left (j-1):ℤ)
-private def nullMomentHi (j : ℕ) : ℤ := if j=0 then nullVarianceScale else (right (j-1):ℤ)
+def nullMomentLo (j : ℕ) : ℤ := if j=0 then nullVarianceScale else (left (j-1):ℤ)
+def nullMomentHi (j : ℕ) : ℤ := if j=0 then nullVarianceScale else (right (j-1):ℤ)
 
 private theorem consecutiveOrders (j : Fin 12) : order j.val = j.val+1 := by
   fin_cases j <;> decide +kernel
@@ -35,7 +35,7 @@ private theorem nullMomentBox (j : ℕ) (hj : j ≤ 12) :
       Int.cast_natCast, nullVarianceScale, Int.cast_pow, Int.cast_ofNat]
     exact h
 
-private def varianceMomentBill (t : Fin 11) : ℤ :=
+def varianceMomentBill (t : Fin 11) : ℤ :=
   ∑ j ∈ range 13, nullVarianceUnits t j *
     (if 0 ≤ nullVarianceUnits t j then nullMomentHi j else nullMomentLo j)
 

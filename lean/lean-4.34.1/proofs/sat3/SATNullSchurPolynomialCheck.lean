@@ -64,7 +64,7 @@ private theorem casteljauRect_factorialControl (n m : ℕ) (f : ℕ→ℕ→ℤ)
       intro l _
       ring
 
-private def applyControlWeights (n : ℕ) (w : List (List ℤ)) (f : ℕ→ℤ) : List ℤ :=
+def applyControlWeights (n : ℕ) (w : List (List ℤ)) (f : ℕ→ℤ) : List ℤ :=
   let coefficients := List.ofFn fun i : Fin (n+1) => f i.val
   w.map fun weights => (List.zipWith (·*·) coefficients weights).sum
 

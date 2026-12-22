@@ -11,17 +11,17 @@ noncomputable section
 namespace Response.SATSign
 open Finset
 
-private def addCoeffs {A : Type*} (add : A→A→A) : List A→List A→List A
+def addCoeffs {A : Type*} (add : A→A→A) : List A→List A→List A
   | [], ys => ys
   | x::xs, [] => x::xs
   | x::xs, y::ys => add x y::addCoeffs add xs ys
 
-private def mulCoeffs {A : Type*} (zero : A) (add mul : A→A→A) : List A→List A→List A
+def mulCoeffs {A : Type*} (zero : A) (add mul : A→A→A) : List A→List A→List A
   | [], _ => []
   | _, [] => []
   | x::xs, y::ys => addCoeffs add ((y::ys).map (mul x)) (zero::mulCoeffs zero add mul xs (y::ys))
 
-private def horner {A : Type*} (ev : A→ℝ) (t : ℝ) : List A→ℝ
+def horner {A : Type*} (ev : A→ℝ) (t : ℝ) : List A→ℝ
   | [] => 0
   | a::as => ev a+t*horner ev t as
 
@@ -65,8 +65,8 @@ private theorem horner_mul {A : Type*} (ev : A→ℝ) (t : ℝ) (zero : A) (add 
 structure SchurIntTable where
   rows : List (List ℤ)
 
-private def addRow : List ℤ→List ℤ→List ℤ := addCoeffs (·+·)
-private def mulRow : List ℤ→List ℤ→List ℤ := mulCoeffs 0 (·+·) (·*·)
+def addRow : List ℤ→List ℤ→List ℤ := addCoeffs (·+·)
+def mulRow : List ℤ→List ℤ→List ℤ := mulCoeffs 0 (·+·) (·*·)
 
 instance : NatCast SchurIntTable := ⟨fun n=>⟨[[(n:ℤ)]]⟩⟩
 instance : IntCast SchurIntTable := ⟨fun n=>⟨[[n]]⟩⟩
@@ -74,7 +74,7 @@ instance : Add SchurIntTable := ⟨fun a b=>⟨addCoeffs addRow a.rows b.rows⟩
 instance : Sub SchurIntTable := ⟨fun a b=>⟨addCoeffs addRow a.rows (b.rows.map (List.map Neg.neg))⟩⟩
 instance : Mul SchurIntTable := ⟨fun a b=>⟨mulCoeffs [] addRow mulRow a.rows b.rows⟩⟩
 
-private def tablePow (a : SchurIntTable) : ℕ→SchurIntTable
+def tablePow (a : SchurIntTable) : ℕ→SchurIntTable
   | 0 => ((1:ℕ):SchurIntTable)
   | n+1 => tablePow a n*a
 
@@ -126,8 +126,8 @@ private theorem evalPow (a : SchurIntTable) (n : ℕ) (s x : ℝ) : (a^n).eval s
     change (tablePow a n*a).eval s x=(a.eval s x)^(n+1)
     rw [evalMul,show (tablePow a n).eval s x=(a.eval s x)^n from ih,pow_succ]
 
-private def tableS : SchurIntTable := ⟨[[],[1]]⟩
-private def tableX : SchurIntTable := ⟨[[0,1]]⟩
+def tableS : SchurIntTable := ⟨[[],[1]]⟩
+def tableX : SchurIntTable := ⟨[[0,1]]⟩
 
 def nullSchurChartTable (row : SchurNullNodeRow) (three : Bool) : SchurIntTable :=
   nullSchurChartPolynomial row three tableS tableX

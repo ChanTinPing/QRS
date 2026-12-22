@@ -11,14 +11,14 @@ noncomputable section
 namespace Response.SATSign
 open Finset MeasureTheory Response.SAT
 
-private def basisOrder : List SchurNullBasis :=
+def basisOrder : List SchurNullBasis :=
   (List.finRange 13).map SchurNullBasis.output ++
     ([(0,1),(1,1),(0,2),(1,2),(2,2),(0,3),(1,3),(2,3),(3,3),(0,4),(1,4),(2,4),(3,4),(4,4)] :
       List (Fin 5×Fin 5)).map (fun p=>.arm p.1 p.2)
 
 def nullSchurNodeBasis (k : ℕ) : SchurNullBasis := basisOrder.getD k (.output 0)
 
-private def nodeBasisBox (k : ℕ) : Box :=
+def nodeBasisBox (k : ℕ) : Box :=
   let b := nullSchurNodeBasisBoxCache.getD k (0,0)
   ⟨b.1,b.2⟩
 

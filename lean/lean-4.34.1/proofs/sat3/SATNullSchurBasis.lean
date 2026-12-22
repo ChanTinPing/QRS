@@ -18,7 +18,7 @@ open SATModel.Field.Mesh (order left right anchors)
 local notation "P" => SATModel.Boundary.prior
 local notation "d₀" => SATModel.Boundary.rate
 
-private def priorDecimalBox (j : ℕ) : Box :=
+def priorDecimalBox (j : ℕ) : Box :=
   if j=0 then ⟨10^10,10^10⟩ else ⟨left (j-1),right (j-1)⟩
 
 private theorem priorDecimalBox_sound {j : ℕ} (hj : j≤12) :
@@ -35,7 +35,7 @@ private theorem priorDecimalBox_sound {j : ℕ} (hj : j≤12) :
     norm_num [Box.Holds,priorDecimalBox] at h ⊢
     exact h
 
-private def priorGridBox (j : ℕ) : Box := (priorDecimalBox j).rescale (10^10) orbitScale
+def priorGridBox (j : ℕ) : Box := (priorDecimalBox j).rescale (10^10) orbitScale
 
 private theorem priorGridBox_sound {j : ℕ} (hj : j≤12) :
     (priorGridBox j).Holds orbitScale (lawMoment P j) :=
@@ -55,9 +55,9 @@ theorem nullSchurIntervalSum_sound {f : ℕ→Box} {x : ℕ→ℝ} {d : ℤ} {n 
     exact Box.holds_add (ih (fun k hk=>h k (mem_range.mpr ((mem_range.mp hk).trans n.lt_succ_self))))
       (h n (mem_range.mpr n.lt_succ_self))
 
-private def armExpoCoefficient (j k : ℕ) : ℤ := (-1)^(k+1)*(j.choose (k+1):ℤ)
+def armExpoCoefficient (j k : ℕ) : ℤ := (-1)^(k+1)*(j.choose (k+1):ℤ)
 
-private def selectedRateBox : Box := (Box.mk 640017 640018).rescale (10^5) orbitScale
+def selectedRateBox : Box := (Box.mk 640017 640018).rescale (10^5) orbitScale
 
 private theorem selectedRateBox_sound : selectedRateBox.Holds orbitScale d₀ := by
   have h : (Box.mk 640017 640018).Holds (10^5) d₀ := by
@@ -66,7 +66,7 @@ private theorem selectedRateBox_sound : selectedRateBox.Holds orbitScale d₀ :=
     exact ⟨by linarith only [hl],by linarith only [hu]⟩
   exact Box.holds_rescale (by decide) (by decide) h
 
-private def armExpoBox (j : Fin 5) : Box :=
+def armExpoBox (j : Fin 5) : Box :=
   let f (k : ℕ) := ((priorGridBox (k+1)).squareGrid orbitScale).scale (armExpoCoefficient j.val k)
   selectedRateBox.mulGrid orbitScale (nullSchurIntervalSum f j.val)
 
@@ -93,7 +93,7 @@ private theorem armExpoBox_sound (j : Fin 5) :
   rw [pow_two]
   exact Box.holds_scale (Box.holds_squareGrid (by decide) hP hM)
 
-private def armMomentBox (j : Fin 5) : Box :=
+def armMomentBox (j : Fin 5) : Box :=
   ⟨(expEnclosure (armExpoBox j).lo).lo,(expEnclosure (armExpoBox j).hi).hi⟩
 
 private theorem armMomentBox_sound (j : Fin 5) :
