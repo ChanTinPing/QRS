@@ -9,7 +9,7 @@ namespace Response.SATSign
 open Finset Filter
 open scoped Topology
 
-private noncomputable def atanTerm (x : ℝ) (i : ℕ) : ℝ :=
+noncomputable def atanTerm (x : ℝ) (i : ℕ) : ℝ :=
   (-1)^i * (x^(2*i+1) / ((2*i+1 : ℕ) : ℝ))
 
 theorem arctan_alt_bounds {x : ℝ} (hx : 0 ≤ x) (hx' : x < 1) (n : ℕ) :

@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Group.ContinuousDiv
 public import Mathlib.Topology.Instances.Real.Lemmas
 @[expose] public section
 

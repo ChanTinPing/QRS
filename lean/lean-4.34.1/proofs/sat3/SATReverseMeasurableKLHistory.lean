@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+public import Mathlib.InformationTheory.KullbackLeibler.ChainRule
 @[expose] public section
 
 /-! Chain rule on a genuinely measurable scan of the finite search

@@ -70,7 +70,7 @@ def deleteInsertPin (i : I) (j : J) :
     rw [dite_eq_right x.property]
     exact congrArg (fun y : Without j => y.val) (congrArg e (Subtype.ext rfl))
 
-private def renameEvalFiber (i : I) (j j' : J) :
+def renameEvalFiber (i : I) (j j' : J) :
     {e : I ↪ J // e i = j} ≃ {e : I ↪ J // e i = j'} := by
   let e : (I ↪ J) ≃ (I ↪ J) :=
     { toFun := fun u => u.trans (Equiv.swap j j').toEmbedding
