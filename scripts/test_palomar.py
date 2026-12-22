@@ -62,6 +62,25 @@ class Entries(unittest.TestCase):
         self.assertGreater(lines, 0)
         self.assertGreater(size, lines)
 
+    def test_issue_record_binds_the_snapshot_and_preserves_open_decisions(self):
+        sha = "a" * 40
+        targets = self.cfg["theorem_names"]
+        result = {"version": "test", "sandboxed": False, "verdict": "accepted",
+                  **{step: "success" for step in (*p.STEPS, "Lean default")}}
+        item = {"config": "comparator.json", "theorems": targets, "lines": 301, "bytes": 1500,
+                "trusted_imports": 7, "axioms": {k: ["propext"] for k in targets}, "comparator": result}
+        receipt = {"checked_commit": sha, "headers_checked": True, "validator": p.PIPELINE,
+                   "git_tree": {"tracked_bytes": 3000, "lean_files": 10, "longest_lean_file_lines": 305},
+                   "entries": {"QRS": item}}
+        with patch.object(p, "read", return_value=self.files["formalization.yaml"]):
+            record = p.acceptance_record("QRS", receipt)
+        for key in [*targets, *p.STEPS, "Lean default", sha + "/formalization.yaml", p.PIPELINE,
+                    "沙箱关闭", "超过建议展示长度", "- [ ] 补充该 SHA 的官方 full", "单独决定是否登记"]:
+            self.assertIn(key, record)
+        self.assertNotIn("Quot.sound", record)
+        with self.assertRaisesRegex(ValueError, "clean snapshot"):
+            p.acceptance_record("QRS", receipt | {"checked_commit": None})
+
     def test_ambiguous_input(self):
         with self.assertRaisesRegex(ValueError, "duplicate key"):
             self.read(**{"comparator.json": '{"theorem_names": [],' + self.files["comparator.json"][1:]})

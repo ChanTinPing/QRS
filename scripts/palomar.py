@@ -248,6 +248,56 @@ def verdict(result, cfg, no_sandbox, name):
             "Lean default": report["kernel_reports"]["Lean default"]["judgement"]}
 
 
+def acceptance_record(name, receipt):
+    """Issue 34 draft, including only the checks performed on this commit."""
+    sha = receipt["checked_commit"]
+    require(sha and re.fullmatch("[0-9a-f]{40}", sha), "records require a clean snapshot")
+    item = receipt["entries"][name]
+    path = Path(item["config"])
+    meta = path.with_name("formalization.yaml")
+    data = yaml.load(read(meta, 256 * 1024), Loader=MetadataLoader)
+    sources = {s["lean"]: s["source"] for s in data["alignment"]["statements"]}
+    guide = Path("docs/palomar/QRS-REPRESENTATION.md") if name == "QRS" else path.with_name("README.md")
+    base = f"https://github.com/ChanTinPing/QRS/blob/{sha}"
+    stats = receipt["git_tree"]
+    report = item["comparator"]
+    warning = "，超过建议展示长度" if item["lines"] > 300 or item["bytes"] > 32 * 1024 else ""
+    lines = [
+        f"### Palomar 验收记录 · {name}", "",
+        f"[ChanTinPing/QRS](https://github.com/ChanTinPing/QRS/tree/{sha}) · `{sha}`",
+        f"项目目录为仓库根。配置 [{path.as_posix()}]({base}/{path.as_posix()}) · "
+        f"元数据 [{meta.as_posix()}]({base}/{meta.as_posix()}) · [论文对照]({base}/{guide.as_posix()})", "",
+        f"- [x] 本地 Git 快照有 {stats['tracked_bytes']:,} 字节、{stats['lean_files']:,} 个 Lean 源文件，"
+        f"最长 {stats['longest_lean_file_lines']:,} 行。源码规模和模块头检查已通过。",
+        f"- [x] 工具链 `{VERSION}`，Mathlib `{MATHLIB}`，依赖按 manifest 检出。",
+        f"- [x] Challenge 共 {item['lines']} 行、{item['bytes']:,} 字节{warning}。"
+        f"递归导入 {item['trusted_imports']:,} 个受信任模块，两端构建及公理检查通过。",
+        f"- [x] 本地 Comparator `{report['version']}` 结果为 `{report['verdict']}`，"
+        f"沙箱{'开启' if report['sandboxed'] else '关闭'}。"
+    ]
+    if receipt["headers_checked"]:
+        lines.append("- [x] 已用 Lean 解析检出目录的所有模块头。")
+    if receipt["validator"]:
+        lines.append(f"- [x] 本地使用 `{receipt['validator']}` 中的源码及元数据检查脚本。")
+    lines.extend(["", "| 论文位置 | Lean 声明 | 实际传递公理 |", "| --- | --- | --- |"])
+    for theorem in item["theorems"]:
+        source = " ".join(sources[theorem].split()).replace("|", r"\|")
+        axioms_found = ", ".join(f"`{a}`" for a in item["axioms"][theorem]) or "无"
+        lines.append(f"| {source} | `{theorem}` | {axioms_found} |")
+    lines.extend(["", "| Comparator 检查 | 结果 |", "| --- | --- |"])
+    for step in (*STEPS, "Lean default"):
+        lines.append(f"| `{step}` | {report[step]} |")
+    lines.extend(["", data["status"]["scope"], "",
+                  f"元数据中的审核状态为 `{data['review']['status']}`。本地运行不会更新平台状态。", "",
+                  "- [ ] 核实快照已公开、既有登记 ID、独立干净构建和全仓存档再分发权。",
+                  "- [ ] 复核论文版本、假设与范围、未覆盖部分、研究价值、前例、相关形式化及贡献披露。",
+                  "- [ ] 补充该 SHA 的官方 full 预检链接、验证器版本、机械报告和例外说明。",
+                  "- [ ] 由用户确认投稿快照及授权关系，另记平台正式验证结果。",
+                  "- [ ] 私下展示审核及公开范围，由用户单独决定是否登记。",
+                  "- [ ] 若已登记，记录公开 ID、版本、链接及归档核对结果。", ""])
+    return "\n".join(lines)
+
+
 def main():
     os.chdir(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -265,9 +315,10 @@ def main():
     selected = args.names or list(paths)
     require(len(selected) == len(set(selected)) and set(selected) <= paths.keys(), f"choose from {list(paths)}")
     sha = run("git", "rev-parse", "HEAD").strip()
+    stats = {}
     if args.snapshot:
         require(not run("git", "status", "--porcelain"), "commit or isolate local changes before --snapshot")
-        require(check_ref(ROOT, sha, True) == 0, "Git source audit failed")
+        require(check_ref(ROOT, sha, True, stats=stats) == 0, "Git source audit failed")
     official = None
     source_report = None
     if args.official:
@@ -310,7 +361,11 @@ def main():
         require(not run("git", "status", "--porcelain") and run("git", "rev-parse", "HEAD").strip() == sha,
                 "checkout changed during verification")
     receipt = {"checked_commit": sha if args.snapshot else None, "validator": PIPELINE if official else None,
-               "source_requirements": source_report, "headers_checked": args.headers, "entries": results}
+               "source_requirements": source_report, "headers_checked": args.headers,
+               "git_tree": stats if args.snapshot else None, "entries": results}
+    if args.snapshot and args.compare:
+        for name in configs:
+            (OUTPUT / f"{name}.md").write_text(acceptance_record(name, receipt), encoding="utf-8", newline="\n")
     out = OUTPUT / "local-check.json"
     out.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Local checks completed. Report in {out.relative_to(ROOT)}. No platform verification.")

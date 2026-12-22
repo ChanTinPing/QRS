@@ -32,12 +32,12 @@ def measure(raw: bytes) -> tuple[int, bool]:
 
 ARTIFACTS = {".olean", ".ilean", ".a", ".bc", ".dll", ".dylib", ".o", ".obj", ".so", ".trace"}
 
-def check_ref(root: Path, ref: str, show: bool) -> int:
+def check_ref(root: Path, ref: str, show: bool, *, stats: dict | None = None) -> int:
     def call(*args: str) -> bytes:
         return subprocess.check_output(["git", "-C", str(root), *args])
     sha = call("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
     entries = call("ls-tree", "-r", "-l", "-z", sha).split(b"\0")
-    size = count = errors = 0
+    size = count = errors = max_lines = 0
     def error(msg: str) -> None:
         nonlocal errors
         errors += 1
@@ -84,6 +84,7 @@ def check_ref(root: Path, ref: str, show: bool) -> int:
                 except UnicodeDecodeError:
                     error(f"{rel}: not UTF-8")
                     continue
+                max_lines = max(max_lines, lines)
                 if lines > 10_000:
                     error(f"{rel}: {lines} physical lines")
                 if not is_module and rel.name != "lakefile.lean":
@@ -93,6 +94,8 @@ def check_ref(root: Path, ref: str, show: bool) -> int:
         raise RuntimeError("git cat-file failed")
     if size > 500 * 1024**2:
         error(f"{size} bytes exceeds the 500 MiB source limit")
+    if stats is not None:
+        stats.update(lean_files=count, tracked_bytes=size, longest_lean_file_lines=max_lines, violations=errors)
     print(f"{sha}: {count} Lean files, {size} tracked regular-file bytes, {errors} violations.")
     return int(bool(errors))
 
