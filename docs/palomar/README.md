@@ -83,8 +83,25 @@ list, statement and axiom comparison, exports and Lean kernel result. The
 reports are local to `.lake/palomar/`. With `--snapshot --compare` the checker
 also writes one Chinese issue-34 checklist per selected entry, for example
 `.lake/palomar/Cube.md`. Each draft names the checked commit and the actual
-axioms of each theorem. It leaves the public URL check, rights assessment,
-clean-build provenance and platform decisions open. For the upstream metadata parser, check
+axioms of each theorem. It leaves the public URL check, rights assessment
+and platform decisions open.
+
+For a clean rebuild, prepare the dependencies in a fresh checkout at the
+intended SHA. Run this before any QRS target has been built.
+
+```sh
+lake exe cache get
+lake env python3 -B scripts/palomar.py --snapshot --headers --cold --compare
+```
+
+`--cold` requires `--snapshot` and either `--build` or `--compare`. It checks
+the standard project output directory before launching a single build
+for all selected entries. An existing nonempty `.lake/build` stops the
+run. The checker leaves every file in place. External dependency caches
+are allowed. Shared QRS modules compile once per batch. The JSON and each
+checklist record whether this initial check ran.
+
+For the upstream metadata parser, check
 out [PalomarSubmission at the pinned commit](https://github.com/PalomarRegistry/PalomarSubmission/tree/4c7792e7e9c6f18ecca39492492cdfa99bc32215)
 separately and pass `--official /path/to/PalomarSubmission`. That option
 runs the metadata parser and, with `--headers` or `--snapshot`, the upstream

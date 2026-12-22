@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
+import tempfile
 import unittest
 from unittest.mock import mock_open, patch
 
@@ -14,6 +15,28 @@ import palomar as p
 
 
 class Sources(unittest.TestCase):
+    def test_cold_build_requires_empty_local_outputs(self):
+        with tempfile.TemporaryDirectory(dir=p.ROOT) as tmp:
+            root = Path(tmp).resolve()
+            config = root / "lakefile.toml"
+            config.write_text('name = "qrs"\n', encoding="utf-8")
+            cached = root / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"
+            cached.parent.mkdir(parents=True)
+            cached.touch()
+            p.require_empty_build(root)
+            out = root / ".lake/build"
+            out.mkdir()
+            p.require_empty_build(root)
+            config.write_text('buildDir = "other"\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "standard Lake"):
+                p.require_empty_build(root)
+            config.write_text('name = "qrs"\n', encoding="utf-8")
+            obj = out / "Solution.olean"
+            obj.write_bytes(b"retained")
+            with self.assertRaisesRegex(ValueError, "fresh checkout"):
+                p.require_empty_build(root)
+            self.assertEqual(obj.read_bytes(), b"retained")
+
     def test_compiled_artifacts(self):
         for name in ("X.ir", "X.olean.private", "X.olean.server", "X.OLEAN", "Y.ILEAN",
                      "Y.oLeAn.PRIVATE", "X.TRACE", "lib/X.DLL", "lib/Y.so"):
@@ -113,6 +136,11 @@ class Entries(unittest.TestCase):
                     "沙箱关闭", "超过建议展示长度", "- [ ] 补充该 SHA 的官方 full", "单独决定是否登记"]:
             self.assertIn(key, record)
         self.assertNotIn("Quot.sound", record)
+        self.assertIn("独立干净构建", record)
+        with patch.object(p, "read", return_value=self.files["formalization.yaml"]):
+            cold = p.acceptance_record("QRS", receipt | {"empty_build_at_start": True})
+        self.assertIn("项目构建目录为空", cold)
+        self.assertNotIn("独立干净构建", cold)
         with self.assertRaisesRegex(ValueError, "clean snapshot"):
             p.acceptance_record("QRS", receipt | {"checked_commit": None})
 

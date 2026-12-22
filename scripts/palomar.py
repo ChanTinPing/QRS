@@ -55,6 +55,18 @@ def read(path, limit=1024**2):
     return path.read_bytes().decode("utf-8")
 
 
+def require_empty_build(root):
+    """Check the QRS object directory before the first target. Never clear it."""
+    lake = tomllib.loads(read(root / "lakefile.toml"))
+    require(not {"buildDir", "leanLibDir", "irDir", "nativeLibDir", "binDir"} & lake.keys(),
+            "cold build requires the standard Lake output paths")
+    build = root / ".lake/build"
+    require(not build.is_symlink() and build.resolve() == build.absolute(),
+            "indirect project build directory")
+    require(not build.exists() or (build.is_dir() and not any(build.iterdir())),
+            "project build directory is not empty, use a fresh checkout for --cold")
+
+
 def config(path, official=None):
     cfg = json.loads(read(path), object_pairs_hook=unique)
     require(isinstance(cfg, dict) and CONFIG_KEYS <= cfg.keys()
@@ -278,6 +290,8 @@ def acceptance_record(name, receipt):
         f"- [x] 本地 Comparator `{report['version']}` 结果为 `{report['verdict']}`，"
         f"沙箱{'开启' if report['sandboxed'] else '关闭'}。"
     ]
+    if receipt.get("empty_build_at_start"):
+        lines.append("- [x] 本批次构建前已确认项目构建目录为空。外部依赖可使用缓存，批内各配置共享已构建的模块。")
     if receipt["headers_checked"]:
         lines.append("- [x] 已用 Lean 解析检出目录的所有模块头。")
     if receipt["validator"]:
@@ -303,7 +317,8 @@ def acceptance_record(name, receipt):
     if data["review"].get("notes"):
         lines.extend(["", data["review"]["notes"].strip()])
     lines.extend(["", "#### 尚需单独核实", "",
-                  "- [ ] 核实此 SHA 的公开访问、既有登记 ID 和独立干净构建。",
+                  ("- [ ] 核实此 SHA 的公开访问和既有登记 ID。" if receipt.get("empty_build_at_start")
+                   else "- [ ] 核实此 SHA 的公开访问、既有登记 ID 和独立干净构建。"),
                   f"- [ ] 核实全仓存档再分发权。元数据填写 `{data['project']['license']}`，"
                   f"见[许可范围]({base}/LICENSE-SCOPE.md)。",
                   "- [ ] 投稿前复核论文版本、假设与范围、未覆盖部分、研究价值、前例、相关形式化及贡献披露。",
@@ -322,10 +337,13 @@ def main():
     parser.add_argument("--headers", action="store_true", help="confirm all local module headers with Lean")
     parser.add_argument("--official", type=Path, help="use pinned PalomarSubmission metadata and source checks")
     parser.add_argument("--build", action="store_true", help="build both modules and check #print axioms")
+    parser.add_argument("--cold", action="store_true", help="require an empty project build directory at the start")
     parser.add_argument("--compare", action="store_true", help="also run Comparator on every selected entry")
     parser.add_argument("--no-sandbox", action="store_true", help="only for a trusted checkout and local comparison")
     args = parser.parse_args()
     require(not args.no_sandbox or args.compare, "--no-sandbox requires --compare")
+    require(not args.cold or (args.snapshot and (args.build or args.compare)),
+            "--cold requires --snapshot and either --build or --compare")
     paths = {"QRS": Path("comparator.json")}
     paths.update({p.parent.name: p for p in sorted(Path("Palomar").glob("*/comparator.json"))})
     selected = args.names or list(paths)
@@ -363,12 +381,19 @@ def main():
     counts = challenge_closures(lean, trusted, configs)
     print("Trusted Challenge imports, transitively:", counts, flush=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    if args.cold:
+        require_empty_build(ROOT)
+        print(f"Verified empty project build directory at {sha}. Building all selected targets.", flush=True)
+        targets = ["+" + cfg[part] for cfg in configs.values() for part in ("challenge_module", "solution_module")]
+        subprocess.run(["lake", "build", *targets], check=True)
     for name, cfg in configs.items():
         results[name]["trusted_imports"] = counts[name]
         if args.build or args.compare:
-            print(f"Building {name} and checking axioms", flush=True)
-            subprocess.run(["lake", "build", "+" + cfg["challenge_module"],
-                            "+" + cfg["solution_module"]], check=True)
+            if not args.cold:
+                print(f"Building {name}", flush=True)
+                subprocess.run(["lake", "build", "+" + cfg["challenge_module"],
+                                "+" + cfg["solution_module"]], check=True)
+            print(f"Checking axioms for {name}", flush=True)
             results[name]["axioms"] = axioms(lean, cfg)
         if args.compare:
             results[name]["comparator"] = compare(name, paths[name], cfg, args.no_sandbox)
@@ -377,6 +402,7 @@ def main():
         require(not run("git", "status", "--porcelain") and run("git", "rev-parse", "HEAD").strip() == sha,
                 "checkout changed during verification")
     receipt = {"checked_commit": sha if args.snapshot else None, "validator": PIPELINE if official else None,
+               "empty_build_at_start": args.cold,
                "source_requirements": source_report, "headers_checked": args.headers,
                "git_tree": stats if args.snapshot else None, "entries": results}
     if args.snapshot and args.compare:
