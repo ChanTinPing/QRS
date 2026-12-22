@@ -17,9 +17,9 @@ open MeasureTheory SpinChain Real FiniteField
 
 abbrev Tag := Bool × Bool
 
-private def sgn (b : Bool) : ℤ := if b then 1 else -1
+def sgn (b : Bool) : ℤ := if b then 1 else -1
 
-private def val (t : Tag) (e : Edge 3) : ℤ :=
+def val (t : Tag) (e : Edge 3) : ℤ :=
   if e = (0,1) then sgn t.1 else if e = (0,2) then sgn t.2 else -sgn t.1*sgn t.2
 
 private def intBond (x : Spin 3) (e : Edge 3) := sgn (x e.1) * sgn (x e.2)
@@ -32,7 +32,7 @@ private theorem table : ∀ t : Tag, (∀ x : Spin 3, E t x ≤ 1) ∧
     ∀ b : Bool, ∃ x : Spin 3, E t x = 1 ∧ intBond x (0,1) = sgn b := by
   decide
 
-private def box (t : Tag) (e : Edge 3) : Set ℝ :=
+def box (t : Tag) (e : Edge 3) : Set ℝ :=
   if e.1 < e.2 then {(val t e : ℝ)} else Set.univ
 
 def pattern (t : Tag) : Set (Draw 3) := Set.pi Set.univ (box t)

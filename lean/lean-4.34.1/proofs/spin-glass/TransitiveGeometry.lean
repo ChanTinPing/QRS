@@ -62,8 +62,8 @@ theorem cycle_symmetry (β σ : ℝ) (a : Fin L) (f : Pair L → ℝ) :
 def bitFlip (a : Fin (HEA.size n)) : Equiv.Perm (Fin (HEA.size n)) where
   toFun i := ⟨i.val ^^^ a.val, Nat.xor_lt_two_pow i.isLt a.isLt⟩
   invFun i := ⟨i.val ^^^ a.val, Nat.xor_lt_two_pow i.isLt a.isLt⟩
-  left_inv i := Fin.ext (by simp)
-  right_inv i := Fin.ext (by simp)
+  left_inv i := Fin.ext (by simp [Nat.xor_assoc])
+  right_inv i := Fin.ext (by simp [Nat.xor_assoc])
 
 theorem bitFlip_to (i j : Fin (HEA.size n)) : bitFlip (bitFlip j i) i = j := by
   apply Fin.ext

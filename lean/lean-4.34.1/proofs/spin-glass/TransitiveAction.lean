@@ -44,7 +44,7 @@ def move (π : Equiv.Perm (Fin L)) (e : Edge L) : Edge L :=
   let j := π e.2
   if e.1 < e.2 then (min i j, max i j) else (max i j, min i j)
 
-private theorem undo (π : Equiv.Perm (Fin L)) : Function.LeftInverse (move π.symm) (move π) := by
+theorem undo (π : Equiv.Perm (Fin L)) : Function.LeftInverse (move π.symm) (move π) := by
   rintro ⟨i,j⟩
   rcases lt_trichotomy i j with h|h|h
   · rcases lt_or_gt_of_ne (π.injective.ne h.ne) with k|k
