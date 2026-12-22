@@ -1,5 +1,7 @@
 # Exact posterior-moment preservation under selection
 
+[QRS paper](../../docs/palomar/QRS-REPRESENTATION.md) · [Shared Challenge](../../Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
+
 A finite response table maps hidden input letters to nonnegative answer masses. A tuple of independent observations provides one posterior per slot. Evaluate the table at these posteriors, select the tuple with weight equal to the total answer mass, and sample the requested number of answers from the same updated posterior. The question is when a finite list of input moments is sufficient to determine the ordered law after this operation. [Query–Response Systems, §5](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L88)
 
 ## Statement correspondence
@@ -22,5 +24,3 @@ The retention theorem changes the experiment. After a common rescaling of the fe
 Wood describes the finite moment information of binomial mixtures and their lack of identifiability. Patil and Rao give the classical weighted-distribution formula for selection bias. Blackwell characterizes comparisons of experiments under garbling. The results compared here characterize when truncated moments suffice after an explicit selection and conditional answer map, and how to detect failure at a fixed prior. [Wood](https://doi.org/10.1214/aos/1017939148) · [Patil–Rao](https://doi.org/10.2307/2530008) · [Blackwell](https://doi.org/10.1214/aoms/1177729032)
 
 The first public QRS release on December 15, 2026 contains the manuscript and original Lean development. Chan Tin Ping initiated the programme and contributed its conceptual framework and choice of queries. ChatGPT and Codex contributed to the proofs, Lean formalization, computational checks and manuscript. The wrappers reuse the original proofs, with the full word statement obtained from the existing row factorization and word theorem. [First public manuscript and formalization](https://github.com/ChanTinPing/QRS/tree/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs) · [Formalization scope](../../papers/qrs/attachments/VERIFICATION.md#moment-preservation) · [Lean licence](../../LICENSE-SCOPE.md)
-
-Use the repository root as the Lake project and select `Palomar/Moments/formalization.yaml` and `Palomar/Moments/comparator.json`. The local Lean 4.37.1 Comparator accepted all seven declarations, including the axiom check and the Lean kernel replay, with sandboxing disabled on Windows. Record official verification of the exact public snapshot in the [Palomar acceptance record](../../docs/palomar/ACCEPTANCE.md).

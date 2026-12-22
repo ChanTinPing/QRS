@@ -2,8 +2,22 @@
   "challenge_module": "Palomar.Triangle.Challenge",
   "solution_module": "Palomar.Triangle.Solution",
   "theorem_names": [
-    "JSP960.BookJointSurvival.Timeline.uniformDeletion_max_common_neighbours"
+    "JSP960.BookJointSurvival.Timeline.uniformDeletion_max_common_neighbours",
+    "Palomar.TriangleSampling.annealed_tuned",
+    "Palomar.TriangleSampling.annealed_nominal",
+    "Palomar.TriangleSampling.annealed_growing",
+    "Palomar.TriangleSampling.tuned_quenched",
+    "Palomar.TriangleSampling.nominal_quenched",
+    "Palomar.TriangleSampling.growing_quenched",
+    "Palomar.TriangleSampling.growing_masks_quenched",
+    "Palomar.TriangleSampling.supercritical_37",
+    "Palomar.TriangleSampling.supercritical_above_four",
+    "Palomar.TriangleWhole.centered_four_cycle_limit",
+    "Palomar.TriangleWhole.matched_edge_count_tv_one",
+    "Palomar.TriangleWhole.arbitrary_mixture_tv_one",
+    "Palomar.TriangleWhole.conditional_tv_one"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

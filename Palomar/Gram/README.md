@@ -1,5 +1,7 @@
 # Gram comparison for a common linear insertion
 
+[QRS paper](../../docs/palomar/QRS-REPRESENTATION.md) · [Shared Challenge](../../Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
+
 A matrix $M$ maps input mass columns to output mass columns. Input and output pairings come from compatibility matrices $A$ and $C$. The finite criterion relates matrix order to two nonlinear quantities used to compare observations. In the raw comparison the signed coefficients are unchanged. In the selected comparison both posterior and prior columns are normalized after applying $M$, and the coefficients are reweighted within each prior label. [Query–Response Systems, §6](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L132) · [Gram-check attachment](../../papers/qrs/attachments/GRAM-CHECK.md)
 
 ## Matrix test and statement correspondence
@@ -24,5 +26,3 @@ For a calibrated pair, the coefficient is the difference of the two record weigh
 Schoenberg's work provides classical background for kernels controlled by positive quadratic forms. The forward proof here uses explicit Gram coordinates and tensor powers, with one-end terms canceled by centering or calibration. The positive comparison scale is a quadratic implication of the type studied in the S-lemma literature. The reverse direction here extracts that implication from local logarithmic energies and calibrated probability experiments. [Schoenberg](https://doi.org/10.1090/S0002-9947-1938-1501980-0) · [Pólik–Terlaky](https://doi.org/10.1137/S003614450444614X)
 
 The public QRS release on December 15, 2026 contains the manuscript, the Gram-check attachment and these Lean proofs. Chan Tin Ping initiated the programme and contributed its conceptual framing and choice of queries. ChatGPT and Codex contributed mathematical arguments, Lean formalization, computational checks and manuscript preparation. The Solution exposes the original declarations. [Publication snapshot](https://github.com/ChanTinPing/QRS/tree/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs) · [Verification scope](../../papers/qrs/attachments/VERIFICATION.md#gram-comparisons) · [Lean licence](../../LICENSE-SCOPE.md)
-
-Use the repository root as the Lake project and select `Palomar/Gram/formalization.yaml` and `Palomar/Gram/comparator.json`. The local Lean 4.37.1 Comparator accepted all eight declarations, including the axiom check and Lean kernel replay, with sandboxing disabled on Windows. The [Palomar acceptance record](../../docs/palomar/ACCEPTANCE.md) describes official verification of the exact public snapshot.

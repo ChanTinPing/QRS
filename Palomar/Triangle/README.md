@@ -1,6 +1,21 @@
-# Maximum codegree after random triangle removal
+# What survives random triangle removal?
 
 [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator](comparator.json) · [Metadata](formalization.yaml)
+
+The paper has one comparison with 14 targets. The same random process
+can look different depending on how much of its terminal graph is observed.
+
+| Part | Targets | Observable |
+| --- | ---: | --- |
+| [Maximum codegree](#maximum-codegree) | 1 | The largest common neighbourhood of a pair of vertices |
+| [Critical sampling](../TriangleSampling/README.md) | 9 | The labelled graph induced on a sample, including the known-host tests |
+| [Whole graph](../TriangleWhole/README.md) | 4 | A centred four-cycle statistic and total variation at matched edge counts |
+
+The linked guides specify the ranges proved in Lean. In particular, the
+sampling comparison excludes the paper's additional size-lifting argument
+and its sharper 3-core threshold.
+
+## Maximum codegree
 
 Start from the complete graph on $n$ labelled vertices. Uniformly choose
 one of the current triangles, remove its three edges and repeat until
@@ -22,10 +37,6 @@ anchor sets and is zero when the collection of pairs is empty. Lean's
 totalized real division defines the normalized expression for small
 values of $n$, which do not affect the limit.
 
-The same preprint also treats total variation for the entire terminal graph
-and for the induced adjacency of a growing sample. Those results have their
-own comparison configurations. [Whole graph](../TriangleWhole/README.md) · [Critical sampling](../TriangleSampling/README.md)
-
 The proof uses a uniform priority order for the same terminal law.
 A pair with at least $k$ common neighbours gives a book consisting
 of its $2k$ required edges. At $k\sim c\log n/\log\log n$ the expected
@@ -45,11 +56,10 @@ and rare tails over all vertex pairs. No priority claim is made.
 The Hexagon manuscript cites the original proof at a fixed QRS revision.
 QRS records a prior strict Lean 4.37.1 replay and an axiom check of this
 endpoint. The recording is evidence for the referenced proof sources.
-The local Lean 4.37.1 Comparator accepted the Palomar declaration on
-Windows with sandboxing disabled. It passed statement comparison, the
-axiom audit and Lean's default kernel replay. The theorem uses
-`propext`, `Classical.choice` and `Quot.sound`. The acceptance record
-tracks official verification of the public snapshot. [Historical replay](../../lean/lean-4.19.0/checks/lean-4.37.1-first-root/README.md) · [Acceptance record](../../docs/palomar/ACCEPTANCE.md)
+The maximum-codegree theorem uses `propext`, `Classical.choice` and
+`Quot.sound`. The shared acceptance record identifies the exact commit
+and the checks performed for all 14 declarations.
+[Historical replay](../../lean/lean-4.19.0/checks/lean-4.37.1-first-root/README.md) · [Acceptance record](../../docs/palomar/ACCEPTANCE.md)
 
 Chan Tin Ping initiated the research programme and proposed the comparison
 across observation scales. ChatGPT and Codex developed the arguments,

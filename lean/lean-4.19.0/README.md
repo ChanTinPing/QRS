@@ -2,7 +2,7 @@
 
 [Manuscript](../../papers/triangle-removal/README.md) · [Collection](../../README.md)
 
-The directory name preserves historical links. Use the [repository project](../../docs/palomar/README.md) for the three statement families. [Whole graph](../../Palomar/TriangleWhole/README.md), [sampled graphs](../../Palomar/TriangleSampling/README.md) and [maximum codegree](../../Palomar/Triangle/README.md) have separate comparison files.
+The directory name preserves historical links. Use the [repository project](../../docs/palomar/README.md) for the three statement families. [Whole graph](../../Palomar/TriangleWhole/README.md), [sampled graphs](../../Palomar/TriangleSampling/README.md) and [maximum codegree](../../Palomar/Triangle/README.md) share [one comparison for the paper](../../Palomar/Triangle/comparator.json).
 
 The independent base replay below has five proof roots. The sample proofs use the fork-decoding lemma and the associated import from the continuation, bringing the base closure to 3,618 modules. Run these commands in this directory with elan, Git and Python 3.10+.
 

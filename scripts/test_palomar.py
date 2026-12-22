@@ -1,5 +1,6 @@
 """Run with python3 -B scripts/test_palomar.py. No network, Lean or Git state needed."""
 import copy
+from contextlib import chdir
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -93,6 +94,37 @@ class Sources(unittest.TestCase):
             # Simulate a trusted dependency which imports a local proof.
             with self.assertRaisesRegex(ValueError, "unexpected source for Solution"):
                 p.challenge_closures(p.ROOT / "bin/lean", {trusted}, {"QRS": cfg})
+
+
+class Papers(unittest.TestCase):
+    def test_one_comparison_per_paper(self):
+        counts = {"QRS": 23, "Sat3": 2, "ER": 3, "Zigzag": 1, "Regular": 3,
+                  "Triangle": 14, "SumFree": 1, "Cube": 1, "SpinGlass": 10}
+        with chdir(p.ROOT):
+            directories = {key: Path(".") if key == "QRS" else Path("Palomar") / key
+                           for key in counts}
+            for leaf in ("comparator.json", "formalization.yaml", "Challenge.lean"):
+                actual = {Path(leaf), *Path("Palomar").rglob(leaf)}
+                self.assertEqual(actual, {d / leaf for d in directories.values()})
+            guide = Path("docs/palomar/PAPERS.zh-CN.md").read_text("utf-8")
+            rows = [line for line in guide.splitlines() if line.startswith("| [")]
+            self.assertEqual(len(rows), len(counts))
+            seen = set()
+            for paper, directory in directories.items():
+                with self.subTest(paper=paper):
+                    path = directory / "comparator.json"
+                    metadata = directory / "formalization.yaml"
+                    cfg, _ = p.config(path)
+                    names = cfg["theorem_names"]
+                    self.assertEqual(len(names), counts[paper])
+                    self.assertFalse(seen.intersection(names))
+                    seen.update(names)
+                    suffix = f"| {len(names)} | `{path.as_posix()}` | `{metadata.as_posix()}` |"
+                    self.assertEqual(sum(row.endswith(suffix) for row in rows), 1)
+                    alignment = yaml.safe_load(metadata.read_bytes())["alignment"]["statements"]
+                    self.assertCountEqual([item["lean"] for item in alignment], names)
+                    self.assertEqual({item["module"] for item in alignment}, {cfg["solution_module"]})
+            self.assertEqual(len(seen), 58)
 
 
 class Entries(unittest.TestCase):

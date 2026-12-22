@@ -30,7 +30,7 @@ abbrev Graph := List (ℕ × ℕ)
 def adjacent (g : Graph) (a b : ℕ) : Prop :=
   (a, b) ∈ g ∨ (b, a) ∈ g
 
-def nativeDegreeScale (n : ℕ) : ℝ := Real.sqrt ((n : ℝ) / 2)
+def nativeDegreeScale (n : ℕ) : ℝ := Real.sqrt ((n : ℝ) / (Nat.cast 2 : ℝ))
 
 universe u v
 variable {α : Type u}
@@ -117,7 +117,7 @@ def uniformFinite (X : Type*) [Fintype X] [Nonempty X] : FiniteLaw X where
 
 section
 variable {A : Type*} [Fintype A]
-def halfMassL1 (P Q : FiniteLaw A) : ℝ := (∑ a,|P.mass a-Q.mass a|)/2
+def halfMassL1 (P Q : FiniteLaw A) : ℝ := (∑ a, |P.mass a - Q.mass a|) / (Nat.cast 2 : ℝ)
 end
 end Predictable
 
@@ -369,7 +369,7 @@ def nativeLiteralQ (n : ℕ) (g : Graph) : ℝ :=
 
 def nativeLiteralTunedSize (n : ℕ) (g : Graph) (t : ℝ) : ℕ :=
   ⌊((n:ℝ)-1)/FixedRawHostWindow.mean (physicalSampleHost n g)
-      +t*(√(n:ℝ))^(2/3:ℝ)⌋₊
+      +t*(√(n:ℝ))^((Nat.cast 2 : ℝ) / 3)⌋₊
 
 def nativeLiteralTunedValidity (n : ℕ) (g : Graph) (t : ℝ) : Prop :=
   0<n ∧ nativeLiteralTunedSize n g t≤n ∧ 0<nativeLiteralQ n g ∧ nativeLiteralQ n g<1
@@ -399,7 +399,7 @@ def nativeLiteralFixedSizeReference (n : ℕ) (g : Graph) (k : ℕ) : FiniteLaw 
   else nativeCanvasInvalid n
 
 def nativeNominalCriticalSize (n : ℕ) (t : ℝ) : ℕ :=
-  ⌊2*nativeDegreeScale n+t*(√(n:ℝ))^(2/3:ℝ)⌋₊
+  ⌊(Nat.cast 2 : ℝ) * nativeDegreeScale n + t * (√(n:ℝ))^((Nat.cast 2 : ℝ) / 3)⌋₊
 
 abbrev nativeGrowingNominalSampleCap (n : ℕ) : ℕ :=
   nativeNominalCriticalSize n ((n:ℝ)^(1/10240:ℝ)/8)

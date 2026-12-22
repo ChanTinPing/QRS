@@ -9,6 +9,9 @@ project:
     in probability to sqrt(2/3), settling the even cyclic case of Bennett's
     conjecture. The finite probability law and the unconditional limit
     use the original successive uniform choices.
+    This is one of three random greedy processes studied in the QRS
+    collection, alongside finite response laws, random satisfiability,
+    graph colouring and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

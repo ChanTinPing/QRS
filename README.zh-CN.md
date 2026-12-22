@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-[Lean 4.37.1 定理索引](docs/palomar/README.md) · [逐项核验记录](docs/palomar/ACCEPTANCE.md)
+[按论文填写 Palomar 路径](docs/palomar/PAPERS.zh-CN.md) · [Lean 4.37.1 定理索引](docs/palomar/README.md) · [逐项核验记录](docs/palomar/ACCEPTANCE.md)
 
 从一张有 $n$ 个顶点的完全图出发，每次均匀随机选取一个三角形，删除它的三条边，直到图中不再存在三角形。
 
@@ -118,7 +118,7 @@ $$
 
 [Lean 核验指南](VERIFICATION.md)列出了[各篇论文的核验范围与复跑状态](VERIFICATION.md#coverage)，并说明了 [Lean 和 Mathlib 的版本要求及例外情况](VERIFICATION.md#toolchain-policy)。
 
-[Palomar 比对项目](docs/palomar/README.md)按成果划分 QRS 理论和八个应用。每项都提供可独立阅读的定理陈述、单独的证明入口、来源说明和比对配置。请从仓库根目录运行复验命令。[逐项核验记录](docs/palomar/ACCEPTANCE.md)分别列出本地检查、官方验证和登记状态。
+[Palomar 比对项目](docs/palomar/README.md)按论文划分，QRS 理论和八篇应用论文各有一份配置，共 58 条定理。每篇都提供可独立阅读的定理陈述、单独的证明入口、来源说明和比对配置。请从仓库根目录运行复验命令。[逐项核验记录](docs/palomar/ACCEPTANCE.md)分别列出本地检查、官方验证和登记状态。
 
 ## 人机协作
 

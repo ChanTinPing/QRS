@@ -1,4 +1,18 @@
-# When can records be changed without changing the response?
+# Query–Response Systems
+
+[Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
+
+One comparison covers 23 theorems from the paper and its verification
+supplement. The table links to the detailed correspondence for each part.
+
+| Part | Targets | Question |
+| --- | ---: | --- |
+| [§§1–3, finite responses](#when-can-records-be-changed-without-changing-the-response) | 7 | Which changes of record preserve every additive response? |
+| [§5, posterior moments](../../Palomar/Moments/README.md) | 7 | Which moments determine the observation after selection? |
+| [§6, Gram comparisons](../../Palomar/Gram/README.md) | 8 | When can a common insertion amplify a difference? |
+| [Verification supplement, error propagation](../../Palomar/Compression/README.md) | 1 | Can one finite compression rule control errors on every binary tree? |
+
+## When can records be changed without changing the response?
 
 A statistician may observe a fine record, then randomize or forget part of
 it. Suppose a second procedure selects records according to their hidden
@@ -7,7 +21,7 @@ such procedure? A test that accepts one answer tuple at a time suffices.
 It gives an exact condition on joint masses, including when testing a
 single marginal would give a wrong answer.
 
-The [Challenge](../../Challenge.lean) states the seven results below. The
+The [Challenge](../../Challenge.lean) begins with the seven results below. The
 [Solution](../../Solution.lean) imports the proofs from the QRS library.
 The [paper and proofs](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex)
 were released together on 15 December 2026. The theorem headings in this

@@ -2,7 +2,7 @@
 
 [Statement index and paper links](README.md) · [Issue 34](https://github.com/ChanTinPing/sun-prize-research/issues/34) · [Verification guide](../../VERIFICATION.md)
 
-Each of the 14 configurations has a separate record. A record names the
+Each of the nine papers has a separate record. A record names the
 full Git commit it checked. The commit that stores the completed reports
 therefore comes **after** the proof revision. Check the [record index
 on the project branch](https://github.com/ChanTinPing/QRS/blob/refs/heads/palomar/lean4371/docs/palomar/ACCEPTANCE.md)

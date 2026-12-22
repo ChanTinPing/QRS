@@ -8,6 +8,8 @@ project:
     clauses on three distinct variables sampled with or without replacement of
     signed clauses. Above the threshold, having an assignment with only a
     sufficiently small linear number of violated clauses is exponentially unlikely.
+    The QRS collection also treats finite response laws, random graph
+    colouring, greedy processes and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

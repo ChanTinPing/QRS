@@ -1,10 +1,12 @@
 # Uniform compression at every node of a binary tree
 
-This configuration formalizes the **bounded binary reports** entry in the
+[QRS paper](../../docs/palomar/QRS-REPRESENTATION.md) · [Shared Challenge](../../Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
+
+The final target of the QRS comparison formalizes the **bounded binary reports** entry in the
 [QRS verification supplement](../../papers/qrs/attachments/VERIFICATION.md#error-propagation).
 The [public development of 15 December 2026](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Transfer/SparseReport.lean)
 already contained this result. It has no separate theorem number in the main
-paper. The [Solution](Solution.lean) imports its Lean 4.37.1 port.
+paper. This [proof module](Solution.lean) imports its Lean 4.37.1 port.
 
 ## What the theorem says
 
@@ -44,5 +46,5 @@ gives the general finite positive matching principle for integrable
 features. Here the input is finite. The uniform bound after repeated
 selection requires the extra estimates above. The theorem gives existence
 only. It gives no running time, no general-alphabet compression theorem
-and no infinite-tree limit. The [metadata](formalization.yaml) records
+and no infinite-tree limit. The [metadata](../../formalization.yaml) records
 the sources, AI assistance and review scope.

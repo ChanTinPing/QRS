@@ -1,6 +1,6 @@
 # Critical sampling after random triangle removal
 
-[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator](comparator.json) · [Metadata](formalization.yaml)
+[Triangle-removal paper](../Triangle/README.md) · [Shared Challenge](../Triangle/Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../Triangle/comparator.json) · [Metadata](../Triangle/formalization.yaml)
 
 Start from the complete graph on $n$ vertices, repeatedly choose a
 current triangle uniformly and remove its three edges. Let $G$ be the
@@ -68,7 +68,7 @@ ordered sample to its first $\lfloor 3.7/q\rfloor_+$ positions and
 lower-bounding the larger reference's triangle-free probability with
 Harris's inequality. This additional size-lifting argument has no
 compared declaration here. A separate written 3-core support test
-improves the threshold to $c>c_2\approx 3.588047$. This package contains
+improves the threshold to $c>c_2\approx 3.588047$. The Lean comparison contains
 no 3-core endpoint. The polynomial cap and the prescribed-mask theorem
 come from the original growing-window Lean module. Larger written
 windows, colored sampling laws and adaptive observation protocols are

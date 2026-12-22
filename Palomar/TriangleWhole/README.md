@@ -1,11 +1,11 @@
 # Whole-graph separation after random triangle removal
 
-[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator](comparator.json) · [Metadata](formalization.yaml)
+[Triangle-removal paper](../Triangle/README.md) · [Shared Challenge](../Triangle/Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../Triangle/comparator.json) · [Metadata](../Triangle/formalization.yaml)
 
 Begin with the labelled complete graph on $N$ vertices. Repeatedly
 choose a current triangle uniformly and delete its three edges. Let
 $P_N$ be the terminal graph law, $M$ the realized number of edges and
-$q=M/\binom N2$. This package concerns the **entire labelled terminal
+$q=M/\binom N2$. This part concerns the **entire labelled terminal
 graph**. The comparison law first draws an edge count, then draws a
 uniform triangle-free graph with that count and all degrees congruent
 to $N-1$ modulo two. [Hexagon v1, Theorem 1](https://hexagonmath.org/pdf/2612.05250v1#page=1)
@@ -52,7 +52,7 @@ divided by $\varepsilon$. Zero-probability fibers make no contribution.
 [Hexagon v1, color switching](https://hexagonmath.org/pdf/2612.05250v1#page=5) · [Original arbitrary-weight proof](../../lean/lean-4.19.0/Continuation/Sources/SameMFiberNativeSpecialization.lean)
 
 The conditional comparison here gives the observer the **edge count** of
-the full graph. The critical sampling package gives the observer the
+the full graph. The critical sampling part gives the observer the
 **host** and tests a much smaller induced adjacency against a
 triangle-conditioned independent-edge model. Maximum codegree is a
 third result about the largest common-neighborhood count.

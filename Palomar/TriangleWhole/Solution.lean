@@ -51,12 +51,12 @@ def centeredC4Ratio {V : Type*} [Fintype V] [DecidableEq V] (G : NativeStaticCar
   let q := edgeDensity G
   let A := fun u v => (if G.val u v then (1 : ℝ) else 0) - q
   ((∑ a, ∑ b, ∑ c, ∑ d,
-    if distinctCycle a b c d then A a b * A b c * A c d * A d a else 0) / 8) /
-    (3 * ((Fintype.card (V ⊕ Bool)).choose 4 : ℝ) * q ^ 5)
+    if distinctCycle a b c d then A a b * A b c * A c d * A d a else 0) / (Nat.cast 8 : ℝ)) /
+    ((Nat.cast 3 : ℝ) * ((Fintype.card (V ⊕ Bool)).choose 4 : ℝ) * q ^ 5)
 
 /-- Total variation on a finite space, computed from its atom masses. -/
 def totalVariation {X : Type*} [Fintype X] (p q : X → ℝ) : ℝ :=
-  (∑ x, |p x - q x|) / 2
+  (∑ x, |p x - q x|) / (Nat.cast 2 : ℝ)
 
 /-- The uniform law on each fiber uses the exact edge count of the graph tested. -/
 def fiber (V : Type*) [Fintype V] [DecidableEq V]
@@ -79,7 +79,7 @@ probability contribute to probabilities under the observed edge count. -/
 def conditionalDistance (V : Type*) [Fintype V] [DecidableEq V]
     (m : ↥(feasibleSizes V)) : ℝ :=
   (∑ G ∈ fiber V m, |deletionMass V G / edgeCountMass V m -
-    (1 : ℝ) / (fiber V m).card|) / 2
+    (1 : ℝ) / (fiber V m).card|) / (Nat.cast 2 : ℝ)
 
 end
 
@@ -182,7 +182,7 @@ theorem matched_edge_count_tv_one {W : ℕ → Type*} [∀ n, Fintype (W n)]
     Tendsto (fun n => totalVariation (deletionMass (W n))
       (mixtureMass (W n) (edgeCountMass (W n)))) atTop (𝓝 1) := by
   simpa only [finiteTV, ← deletionMass_eq_fullWeight,
-    ← matched_atom_eq, totalVariation] using uniformDeletion_matched_edge_count_tv_one hInf
+    ← matched_atom_eq, totalVariation, Nat.cast_ofNat] using uniformDeletion_matched_edge_count_tv_one hInf
 
 /-- The literal terminal law separates from every probability mixture of
 uniform laws on the nonempty parity-constrained exact-edge-count fibers. -/
@@ -193,7 +193,7 @@ theorem arbitrary_mixture_tv_one {W : ℕ → Type*} [∀ n, Fintype (W n)]
     Tendsto (fun n => totalVariation (deletionMass (W n)) (mixtureMass (W n) (w n)))
       atTop (𝓝 1) := by
   simpa only [finiteTV, ← deletionMass_eq_fullWeight,
-    ← mixture_atom_eq, totalVariation] using uniformDeletion_same_edge_count_mixture_tv_one hInf w hw hW
+    ← mixture_atom_eq, totalVariation, Nat.cast_ofNat] using uniformDeletion_same_edge_count_mixture_tv_one hInf w hw hW
 
 private theorem sum_edgeCountMass (V : Type*) [Fintype V] [DecidableEq V] :
     (∑ m, edgeCountMass V m) = ∑ G, deletionMass V G := by

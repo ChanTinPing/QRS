@@ -1,52 +1,170 @@
 version: "v0.4"
 project:
-  name: "Finite query–response systems under coarsening and selection"
+  name: "Query–Response Systems"
   description: >-
-    For finite input alphabets, separate additivity on nonnegative masses
-    characterizes a unique response table. With finitely many outputs it
-    admits a stochastic realization with rejection. One-output tests suffice
-    to decide when changing records preserves every merging response.
-    Under a positive coarse mass, the coarse posterior is the average of the
-    fine posteriors with weights corrected for retained mass.
-    These representation results form the core of the QRS project.
-    Other configurations cover moment and matrix criteria, compression,
-    random satisfiability and colouring, random greedy processes and
-    long-range spin glasses.
+    Finite nonnegative response tables represent separately additive merging
+    rules and admit stochastic realizations with rejection. Universal record
+    tests characterize admissible changes and the retained mass determines the
+    weights for averaging fine posteriors. Exact moment criteria characterize
+    independent selected reports at fixed priors and the weights that preserve
+    order under repeated success. Finite Gram tests certify energy contraction
+    under a common insertion and give converses under guard and nondegeneracy
+    hypotheses. The companion compression theorem gives a uniform bound on the
+    number of records needed at each node of a valid finite binary tree while
+    preserving its prior and controlling the root response error.
+    The eight companion papers in this repository treat random satisfiability,
+    graph colouring, random greedy processes and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
 classification:
-  arxiv: ["math.PR", "math.ST"]
+  arxiv: ["math.PR", "math.ST", "math.FA", "math.OC"]
 sources:
   - title: "Query–Response Systems"
     type: "paper"
     relationship: "formalizes"
     authors: ["Chan Tin Ping"]
-    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L26-L73"
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L26-L136"
     note: >-
-      Public release of 15 December 2026, §§1–3. The manuscript credits
-      ChatGPT and CHAN TIN PING. The proof and source appeared together
-      in QRS. The statement map identifies each unnumbered result.
+      Public QRS release of December 15, 2026. The manuscript credits ChatGPT
+      and CHAN TIN PING. Sections 1–3 give representation, universal tests,
+      transport and calibration. Section 5 gives the one-slot and repeated
+      selection results. Section 6 describes the finite matrix criteria and
+      converses. The manuscript and earlier Lean development were released
+      together.
+  - title: "When one selection preserves a whole gate's reports"
+    type: "other"
+    relationship: "formalizes"
+    authors: ["Chan Tin Ping"]
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/attachments/SEPARATED-GATES.md"
+    note: >-
+      Companion to Section 5. It gives the fixed-product-prior whole-table
+      criterion, the independent-report contract and finite passing and
+      conflicting row examples.
+  - title: "Will one common insertion amplify a difference?"
+    type: "other"
+    relationship: "formalizes"
+    authors: ["Chan Tin Ping"]
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/attachments/GRAM-CHECK.md"
+    note: >-
+      Companion to Section 6. Sections 1–2 spell out the matrix certificate,
+      conditional selection and converse hypotheses.
+  - title: "Gram projection, Section 5, a one-line-of-records converse"
+    type: "other"
+    relationship: "formalizes"
+    authors: ["Chan Tin Ping"]
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/sat3/attachments/model/GRAM-PROJECTION.md#5-is-this-just-a-sufficient-test-a-one-line-of-records-converse"
+    note: >-
+      The Gram-check supplement points to this companion proof for the local raw
+      converse. The compared declaration stays within the finite QRS matrix test.
+  - title: "QRS verification supplement, Error propagation"
+    type: "other"
+    relationship: "formalizes"
+    authors: ["Chan Tin Ping"]
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/attachments/VERIFICATION.md#error-propagation"
+    note: >-
+      The dyadic binary compression theorem is stated in this companion and
+      in the formal development. It has no numbered main-paper counterpart.
   - title: "Equivalent Comparisons of Experiments"
     type: "paper"
-    authors: ["David Blackwell"]
     relationship: "background"
+    authors: ["David Blackwell"]
     location: "https://doi.org/10.1214/aoms/1177729032"
     note: >-
-      Annals of Mathematical Statistics 24 (1953), 265–272. Comparison by
-      randomization is background to §3. The declarations here check the
-      finite selected-mass identities and do not prove Blackwell's general theorem.
+      Comparison by randomization is background to Section 3. The aligned
+      QRS declarations prove finite selected-mass identities under explicit
+      hypotheses. Blackwell's general decision comparison theorem is separate.
+  - title: "Binomial mixtures: Geometric estimation of the mixing distribution"
+    type: "paper"
+    relationship: "background"
+    authors: ["G. R. Wood"]
+    location: "https://doi.org/10.1214/aos/1017939148"
+    note: >-
+      Finite binomial mixtures identify only finitely many moments. The QRS
+      criteria address the answer law after an additional selection.
+  - title: "Weighted distributions and size-biased sampling with applications to wildlife populations and human families"
+    type: "paper"
+    relationship: "background"
+    authors: ["G. P. Patil", "C. R. Rao"]
+    location: "https://doi.org/10.2307/2530008"
+    note: >-
+      Weighted distributions give the selection formula. The finite QRS
+      result characterizes which weights preserve fixed-order answer moments.
+  - title: "A Survey of the S-Lemma"
+    type: "paper"
+    relationship: "background"
+    authors: ["Imre Pólik", "Tamás Terlaky"]
+    location: "https://doi.org/10.1137/S003614450444614X"
+    note: >-
+      The algebraic comparison in Gram.Scale.step_iff uses the homogeneous
+      S-lemma with a strictly feasible direction. A negative direction of the
+      pullback rules out a zero multiplier. The finite raw and calibrated
+      converses also recover the quadratic implication from energy comparisons.
+  - title: "Metric Spaces and Positive Definite Functions"
+    type: "paper"
+    relationship: "background"
+    authors: ["I. J. Schoenberg"]
+    location: "https://doi.org/10.1090/S0002-9947-1938-1501980-0"
+    note: "Classical background on positive definite kernels."
+  - title: "The proof of Tchakaloff's Theorem"
+    type: "paper"
+    relationship: "background"
+    authors: ["Christian Bayer", "Josef Teichmann"]
+    location: "https://arxiv.org/abs/math/0502473v2"
+    note: >-
+      Corollary 2 gives finite positive matching for integrable features. The
+      QRS proof uses Carathéodory for finite input and separately bounds error
+      under later selections.
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Coarse.lean"
     relationship: "builds-on"
-    note: "In this release, Foundation.lean supplies the finite representation and rejection construction and Coarse.lean treats universal tests. The Solution imports the migrated QRS proofs."
+    note: >-
+      The December 15, 2026 development supplies the finite representation
+      and rejection construction in Foundation.lean and the universal
+      tests in Coarse.lean. The Solution reuses the proofs after the
+      Lean 4.37.1 module-system port.
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/MomentClosure.lean"
+    relationship: "builds-on"
+    note: >-
+      MomentClosure.lean, SeparatedRows.lean and RetentionOrder.lean cover
+      one-slot closure, whole-table criteria and repeated selection.
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Gram/Anchor.lean"
+    relationship: "builds-on"
+    note: >-
+      Gram/Anchor.lean, Gram/Insertion.lean, Gram/RawConverse.lean and
+      Gram/CalibratedConverse.lean supply the matrix results and converses.
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Transfer/SparseReport.lean"
+    relationship: "builds-on"
+    note: "The Solution reuses the original dyadic binary compression theorem."
 status:
   scope: >-
-    Representation, realization, the universal record test, independent
-    record transport and posterior averaging. The vector direction takes
-    the joint identity as a hypothesis. Conditional averaging assumes
-    nonzero coarse mass. Moment, Gram and asymptotic conclusions are
-    outside this configuration.
+    Representation uses finite input alphabets and the stochastic realization
+    uses finitely many outputs. Vector transport takes the joint identity as
+    a hypothesis. Posterior averaging requires nonzero coarse mass.
+    The separate moment criteria concern finite independent experiments and
+    fixed full-support priors. The whole-table test uses positive rows for
+    normalized answers and all rows for identifying where fees can vary.
+    Repeated success concerns positive fees and weights on the closed
+    simplex and a nonconstant posterior. Preservation at order k across
+    all matched finite experiments is equivalent to a retention weight
+    proportional to the fee to power k. The finite Gram comparisons use anchored positive
+    semidefinite tests, with positive prior diagonals and calibration for the
+    selected energy. The converses impose their terminal guard and
+    nondegeneracy hypotheses, including the interior-prior condition for
+    calibrated trials. Compression is uniform over finite binary trees. For
+    natural numbers d and R the record bound is 2(d+3)(4(R+d+1)+2)+1 per node
+    on every finite tree, including invalid ones. Normalized leaves,
+    independent children and positive original retention at each fork
+    give exact preservation of the prior and root total variation
+    error at most N times 2^(-d) for readouts of one through R+1 replicas
+    on a valid N-node tree.
+  known_gaps: >-
+    The comparison excludes the moment converse for a single interior
+    summary, approximate moment bounds and multistage retention. It also
+    excludes general prior-law integration, the rank-one Gram exception,
+    reachable-output guard variants and the multi-step Gram rate.
+    The compressor is a noncomputable existence result. An executable
+    algorithm, a time bound and an infinite-tree limit are outside the scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -55,19 +173,25 @@ automation:
     - method: "agent"
       framework: "ChatGPT and Codex"
       tool_setup: >-
-        AI assistance in mathematical development, proofs, Lean code,
-        manuscript writing, porting, statement comparison and checking.
-        Chan Tin Ping initiated and directed the research programme.
+        Mathematical arguments and proofs, Lean implementation and port,
+        manuscript drafting and revision, computational checks, and statement
+        comparison for Palomar.
+    - method: "manual"
+      tool_setup: "Chan Tin Ping initiated and directed the research programme and contributed the conceptual framing and choice of queries."
 review:
   status: "agent-reviewed"
   reviewers: ["Codex (independent statement review)"]
   notes: >-
-    An independent Codex agent compared all seven Challenge statements and the
-    declarations used by the Solution with sections 1 to 3 of the repository
-    manuscript. The review covered the finite table, rejection construction,
-    single-record tests, transport and posterior calibration, including where
-    finiteness is required. No independent human review or full proof
-    inspection is claimed.
+    Separate independent reviews compared the representation and transport
+    statements with Sections 1–3, the moment statements with Section 5 and
+    the separated-gates companion, the Gram statements with the matrix
+    supplements, and the compressor with the verification supplement and
+    SparseReport.lean. The reviews covered finite hypotheses, normalization
+    and converse conditions. The compression review also checked that one
+    rule covers every tree and that validity is needed for the prior and error
+    guarantees. These were statement reviews of the source configurations.
+    No independent human review or full proof audit is recorded.
+
 alignment:
   statements:
     - source: "§1, Representation"
@@ -96,5 +220,69 @@ alignment:
       status: "proved"
     - source: "§3, posterior averaging"
       lean: "Response.QRS.calibrated"
+      module: "Solution"
+      status: "proved"
+    - source: "Separated gates, row criterion"
+      lean: "Response.QRS.Separated.rows_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Separated gates, selected whole-table word law"
+      lean: "Response.QRS.Separated.rows_all_words"
+      module: "Solution"
+      status: "proved"
+    - source: "Separated gates, failed row test"
+      lean: "Response.QRS.Separated.conflict"
+      module: "Solution"
+      status: "proved"
+    - source: "Separated gates, agree-or-reject binary table"
+      lean: "Response.QRS.Separated.equalBits_fails"
+      module: "Solution"
+      status: "proved"
+    - source: "QRS §5, exact one-slot preservation"
+      lean: "Response.QRS.MomentWT.closesAt_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "QRS §5, finite-difference witness"
+      lean: "Response.QRS.MomentWT.exists_finite_separation"
+      module: "Solution"
+      status: "proved"
+    - source: "QRS §5, repeated success"
+      lean: "Response.QRS.MomentWT.preservesOrder_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, normalized anchor"
+      lean: "Response.QRS.Gram.anchor_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, raw comparison"
+      lean: "Response.QRS.Gram.raw_response"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, conditional barycentre"
+      lean: "Response.QRS.Gram.response_balance"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, selected comparison"
+      lean: "Response.QRS.Gram.response_energy"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, positive scale test"
+      lean: "Response.QRS.Gram.Scale.step_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, raw converse"
+      lean: "Response.QRS.Gram.Probe.raw_iff_step"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2 and Gram projection §5, one-line raw converse"
+      lean: "Response.QRS.Gram.Probe.LocalRaw.contracts"
+      module: "Solution"
+      status: "proved"
+    - source: "Gram-check §2, calibrated converse"
+      lean: "Response.QRS.Gram.Probe.trials_iff_step"
+      module: "Solution"
+      status: "proved"
+    - source: "QRS verification supplement, Error propagation, Bounded binary reports on a finite tree"
+      lean: "Response.QRS.PaidPath.Dyadic.tuned_compressor"
       module: "Solution"
       status: "proved"

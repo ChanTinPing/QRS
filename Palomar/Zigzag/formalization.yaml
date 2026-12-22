@@ -7,6 +7,9 @@ project:
     exponent error. With a fixed positive exponent gap, the probability of every
     sequence of smaller intervals tends to zero. Both limits hold along the full
     sequence of graph orders.
+    This is one of three graph-colouring papers in the QRS collection,
+    which also covers finite response laws, random 3-SAT, greedy
+    processes and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

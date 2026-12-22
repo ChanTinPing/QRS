@@ -2,27 +2,29 @@
 
 [QRS](../../README.md) · [Verification records](ACCEPTANCE.md) · [Issue 34](https://github.com/ChanTinPing/sun-prize-research/issues/34) · [Palomar contributor guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-All entries use the **repository root** as their Lake project. The first
-link in each row opens the paper-to-Lean statement map. Each JSON lists
-the declarations to compare. The adjacent YAML records the mathematical
-sources, authorship, assistance, review and statement alignment.
+Each of the nine papers has **one Comparator configuration**. Together
+they name 58 theorems. All entries use the repository root as their Lake
+project. Each row links to a paper-to-Lean guide, the statements and
+proofs, the Comparator input and the metadata for that paper.
+[按论文查找文件和填写路径](PAPERS.zh-CN.md)
 
-| Entry | Compared result | Theorems | Files |
+| Paper | Compared results | Theorems | Files |
 | --- | --- | ---: | --- |
-| [QRS](QRS-REPRESENTATION.md) | Finite table representation, realization, transport and calibration | 7 | [Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [JSON](../../comparator.json) · [YAML](../../formalization.yaml) |
-| [Moments](../../Palomar/Moments/README.md) | Exact finite posterior-moment retention and witnesses | 7 | [Challenge](../../Palomar/Moments/Challenge.lean) · [Solution](../../Palomar/Moments/Solution.lean) · [JSON](../../Palomar/Moments/comparator.json) · [YAML](../../Palomar/Moments/formalization.yaml) |
-| [Gram](../../Palomar/Gram/README.md) | Anchored finite matrix tests, selected comparison and converses | 8 | [Challenge](../../Palomar/Gram/Challenge.lean) · [Solution](../../Palomar/Gram/Solution.lean) · [JSON](../../Palomar/Gram/comparator.json) · [YAML](../../Palomar/Gram/formalization.yaml) |
-| [Compression](../../Palomar/Compression/README.md) | One finite binary compressor for all valid trees | 1 | [Challenge](../../Palomar/Compression/Challenge.lean) · [Solution](../../Palomar/Compression/Solution.lean) · [JSON](../../Palomar/Compression/comparator.json) · [YAML](../../Palomar/Compression/formalization.yaml) |
+| [QRS](QRS-REPRESENTATION.md) | Finite responses, record transport, moments, Gram comparisons and tree compression | 23 | [Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [JSON](../../comparator.json) · [YAML](../../formalization.yaml) |
 | [Sat3](../../Palomar/Sat3/README.md) | Stationary root and strict threshold in both proper-clause models | 2 | [Challenge](../../Palomar/Sat3/Challenge.lean) · [Solution](../../Palomar/Sat3/Solution.lean) · [JSON](../../Palomar/Sat3/comparator.json) · [YAML](../../Palomar/Sat3/formalization.yaml) |
 | [ER](../../Palomar/ER/README.md) | Fixed-palette sparse Erdős–Rényi colourability | 3 | [Challenge](../../Palomar/ER/Challenge.lean) · [Solution](../../Palomar/ER/Solution.lean) · [JSON](../../Palomar/ER/comparator.json) · [YAML](../../Palomar/ER/formalization.yaml) |
-| [Regular](../../Palomar/Regular/README.md) | Typical chromatic number of simple regular graphs | 3 | [Challenge](../../Palomar/Regular/Challenge.lean) · [Solution](../../Palomar/Regular/Solution.lean) · [JSON](../../Palomar/Regular/comparator.json) · [YAML](../../Palomar/Regular/formalization.yaml) |
 | [Zigzag](../../Palomar/Zigzag/README.md) | Chromatic fluctuation window for the dense random graph | 1 | [Challenge](../../Palomar/Zigzag/Challenge.lean) · [Solution](../../Palomar/Zigzag/Solution.lean) · [JSON](../../Palomar/Zigzag/comparator.json) · [YAML](../../Palomar/Zigzag/formalization.yaml) |
-| [TriangleWhole](../../Palomar/TriangleWhole/README.md) | Centred four-cycle coefficient and separation at fixed edge counts | 4 | [Challenge](../../Palomar/TriangleWhole/Challenge.lean) · [Solution](../../Palomar/TriangleWhole/Solution.lean) · [JSON](../../Palomar/TriangleWhole/comparator.json) · [YAML](../../Palomar/TriangleWhole/formalization.yaml) |
-| [TriangleSampling](../../Palomar/TriangleSampling/README.md) | Critical samples, growing windows, masks and known-host separation | 9 | [Challenge](../../Palomar/TriangleSampling/Challenge.lean) · [Solution](../../Palomar/TriangleSampling/Solution.lean) · [JSON](../../Palomar/TriangleSampling/comparator.json) · [YAML](../../Palomar/TriangleSampling/formalization.yaml) |
-| [Triangle](../../Palomar/Triangle/README.md) | Maximum codegree after uniform triangle deletion | 1 | [Challenge](../../Palomar/Triangle/Challenge.lean) · [Solution](../../Palomar/Triangle/Solution.lean) · [JSON](../../Palomar/Triangle/comparator.json) · [YAML](../../Palomar/Triangle/formalization.yaml) |
+| [Regular](../../Palomar/Regular/README.md) | Typical chromatic number of simple regular graphs | 3 | [Challenge](../../Palomar/Regular/Challenge.lean) · [Solution](../../Palomar/Regular/Solution.lean) · [JSON](../../Palomar/Regular/comparator.json) · [YAML](../../Palomar/Regular/formalization.yaml) |
+| [Triangle](../../Palomar/Triangle/README.md) | Maximum codegree, sampled adjacency laws and whole-graph separation | 14 | [Challenge](../../Palomar/Triangle/Challenge.lean) · [Solution](../../Palomar/Triangle/Solution.lean) · [JSON](../../Palomar/Triangle/comparator.json) · [YAML](../../Palomar/Triangle/formalization.yaml) |
 | [SumFree](../../Palomar/SumFree/README.md) | Greedy sum-free sets in even cyclic groups | 1 | [Challenge](../../Palomar/SumFree/Challenge.lean) · [Solution](../../Palomar/SumFree/Solution.lean) · [JSON](../../Palomar/SumFree/comparator.json) · [YAML](../../Palomar/SumFree/formalization.yaml) |
 | [Cube](../../Palomar/Cube/README.md) | The square-free process on the hypercube | 1 | [Challenge](../../Palomar/Cube/Challenge.lean) · [Solution](../../Palomar/Cube/Solution.lean) · [JSON](../../Palomar/Cube/comparator.json) · [YAML](../../Palomar/Cube/formalization.yaml) |
 | [SpinGlass](../../Palomar/SpinGlass/README.md) | Long-range order, Gibbs limits, both corollaries and appendices | 10 | [Challenge](../../Palomar/SpinGlass/Challenge.lean) · [Solution](../../Palomar/SpinGlass/Solution.lean) · [JSON](../../Palomar/SpinGlass/comparator.json) · [YAML](../../Palomar/SpinGlass/formalization.yaml) |
+
+The QRS entry includes the finite compression result from its verification
+supplement. The triangle-removal entry uses the same uniform deletion
+law for three observation scales. The supporting directories
+`Moments`, `Gram`, `Compression`, `TriangleSampling` and `TriangleWhole`
+contain proofs and reading guides for these two papers.
 
 The proofs are developed in this repository. Each Challenge includes
 the definitions needed to read the statement and one explicit proof
@@ -47,7 +49,7 @@ lake build +Challenge +Solution
 lake comparator --config comparator.json --json
 ```
 
-For a family such as `Cube` use its two module names and JSON file.
+For a paper such as `Cube` use its two module names and JSON file.
 
 ```sh
 lake build +Palomar.Cube.Challenge +Palomar.Cube.Solution
@@ -65,7 +67,7 @@ The [local checker](../../scripts/palomar.py) uses Python 3.11+ with PyYAML.
 It reads both manifests, checks installed package revisions, validates the
 entry files and scans recursive Challenge imports with Lean's header parser.
 The permitted imports come from Lean, Mathlib and the dependencies locked
-by that Mathlib revision. By default it checks all families. It prints
+by that Mathlib revision. By default it checks all nine papers. It prints
 display warnings above 300 lines or 32 KiB and rejects Challenges over
 1,000 lines or 100 KiB. It can also check all source headers in the checkout,
 including unused files.
@@ -136,7 +138,7 @@ comparing the compact files. No generator runs during the Lake build.
 
 ## Official checks and publication
 
-Each configuration is a separate prospective entry. Use the full 40-character
+Each paper is a separate prospective entry. Use the full 40-character
 SHA from a clean public checkout of `ChanTinPing/QRS` and leave `project_path`
 empty. Use the repository-relative JSON and YAML links from the same row
 above. For example, the two paths for Cube are `Palomar/Cube/comparator.json`

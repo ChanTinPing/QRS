@@ -1,6 +1,6 @@
 # Lean 4.37.1 migration
 
-Use the [statement index](../docs/palomar/README.md) and [acceptance records](../docs/palomar/ACCEPTANCE.md) for this module edition. The root Lake project provides 14 comparison configurations. The two standalone projects retain their historical directory names.
+Use the [statement index](../docs/palomar/README.md) and [acceptance records](../docs/palomar/ACCEPTANCE.md) for this module edition. The root Lake project provides one comparison for each of the nine papers. The two standalone projects retain their historical directory names.
 
 ## What the source totals count
 
@@ -23,8 +23,8 @@ name each count as a file.
 | SAT-specific proofs and certificates | 2,118 | [Source roots](lean-4.34.1/proofs/sat3/SOURCE-ROOTS.tsv) select 1,493 proof files and 625 generated certificates, plus 652 files from the shared library |
 | SAT generator inputs and row checks | 11 | [Replay guide](lean-4.34.1/proofs/sat3/README.md) includes eight copies of generator inputs, one elaborator template and two row-check files |
 | SAT arithmetic attachments | 3 | [Orbit, face and tail checks](../papers/sat3/attachments/CHECKS.md) |
-| Palomar statements and solutions | 32 | [Fourteen Challenge/Solution pairs](../docs/palomar/README.md) and four statement modules used by their solutions |
-| **Total** | **13,650** | [Repository-wide scan](../scripts/check_lean_sources.py) |
+| Palomar statements and solutions | 27 | [Nine Challenge/Solution pairs](../docs/palomar/README.md), five supporting proof modules and four statement modules |
+| **Total** | **13,645** | [Repository-wide scan](../scripts/check_lean_sources.py) |
 
 The 3,618-module base proof and 7,485-module continuation share most of
 the base proof. Together they use 7,563 distinct triangle module names.

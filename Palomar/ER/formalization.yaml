@@ -8,6 +8,9 @@ project:
     is the unique zero of the score on the small-mean warning fixed-point branch.
     The formalization also gives the resulting chromatic-number location at
     every sufficiently large fixed density.
+    This is one of three graph-colouring papers in the QRS collection,
+    which also covers finite response laws, random 3-SAT, greedy
+    processes and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

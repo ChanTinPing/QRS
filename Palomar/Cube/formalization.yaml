@@ -9,6 +9,9 @@ project:
     2^d d^(2/3) (log d)^(1/3) with probability tending to one, as
     conjectured by Johnson and Pinto. Both sides concern the original
     process with successive uniform legal choices.
+    This is one of three random greedy processes studied in the QRS
+    collection, alongside finite response laws, random satisfiability,
+    graph colouring and long-range spin glasses.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
