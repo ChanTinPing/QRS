@@ -5,7 +5,8 @@ public import Lean.Util.CollectAxioms
 @[expose] public section
 
 /-! The names below include reductions. Read the displayed types as well
-as the axiom reports before attributing a theorem to a paper. -/
+as the axiom reports before attributing a theorem to a paper. Run `audit_all.py`
+to check the private and auxiliary declarations in every Response module. -/
 
 #check Response.QRS.merge_iff_unique_table
 #print axioms Response.QRS.unitMomentMatch_pattern
@@ -385,14 +386,31 @@ open Lean in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  let own := (`Response).isPrefixOf
+  let modules := env.header.moduleNames.filter own
+  let fullModules := env.header.importAllModules.filter (fun m => own m.module)
   let mut count : Nat := 0
+  let mut theorems : Nat := 0
+  let mut privateTheorems : Nat := 0
+  let mut namespaceTheorems : Nat := 0
   let mut seen : NameSet := {}
+  unless !modules.isEmpty do
+    throwError "No Response modules were imported"
+  -- Public imports can represent theorems as axioms. Inspect every
+  -- declaration from these modules, including names outside their namespace.
   for (name, info) in env.constants do
-    if (`Response).isPrefixOf name && info.isTheorem then
-      count := count + 1
-      for ax in ← collectAxioms name do
-        unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-          throwError "{name} depends on {ax}"
-        seen := seen.insert ax
-  if count == 0 then throwError "No Response theorems found"
-  logInfo m!"Checked axioms of {count} theorem declarations under Response. Found {seen.toArray}."
+    let some idx := env.getModuleIdxFor? name | continue
+    unless own env.header.moduleNames[idx]! do continue
+    count := count + 1
+    if info.isTheorem then
+      theorems := theorems + 1
+      if isPrivateName name then
+        privateTheorems := privateTheorems + 1
+      if own name then
+        namespaceTheorems := namespaceTheorems + 1
+    for ax in ← collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} (in {env.header.moduleNames[idx]!}) depends on {ax}"
+      seen := seen.insert ax
+  if count == 0 then throwError "No Response declarations found"
+  logInfo m!"Audited {count} visible declarations from {modules.size} Response modules ({fullModules.size} with private imports). They include {theorems} theorems ({privateTheorems} private, {namespaceTheorems} with Response names). Found {seen.toArray}."

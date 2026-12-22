@@ -4,6 +4,11 @@
 
 ## Coverage
 
+For this module edition, use the [Lean 4.37.1 statement index](docs/palomar/README.md)
+and the [checks by configuration](docs/palomar/ACCEPTANCE.md). Earlier build
+receipts linked below apply to their recorded source revisions. They predate
+the new module boundaries and compact 3-SAT certificates.
+
 The collection includes Lean checks for [selected QRS theorems](#theory) and the main results of all eight applications. [Random 3-SAT](#random-3-sat) and [long-range spin glasses](#long-range-spin-glasses) have recorded clean builds of the released sources. For the other applications, the table links to the research checks and instructions for rebuilding from this repository.
 
 | Paper | What Lean checks | Reproduce |
@@ -20,7 +25,7 @@ The collection includes Lean checks for [selected QRS theorems](#theory) and the
 
 ## Theory
 
-The [Lean 4.37.1 theory replay](lean/lean-4.34.1/proofs/qrs-4.37.1/README.md) compiled the 80-module theory closure from scratch and audited 1,019 theorem declarations.
+The [Lean 4.37.1 theory replay](lean/lean-4.34.1/proofs/qrs-4.37.1/README.md) compiled all 80 modules in an empty directory. An [audit using private imports](lean/lean-4.34.1/proofs/qrs-4.37.1/AuditTheory.lean) checked the 1,121 theorems defined in the 74 QRS modules. The [transcript](lean/lean-4.34.1/proofs/qrs-4.37.1/MODULE-REPLAY.txt) records only the three standard axioms. The earlier count of 1,019 used a namespace filter before the module migration.
 
 The [QRS library](lean/lean-4.34.1/Response/QRS.lean) passed strict compilation and a fresh import of 80 modules under Lean 4.34.1 at the [recorded revision](papers/qrs/attachments/VERIFICATION.md#build-record). The [verification index](papers/qrs/attachments/VERIFICATION.md#verification-index) gives each theorem’s hypotheses, Lean name and scope. Each application has its own verification record.
 
@@ -31,6 +36,22 @@ The [QRS library](lean/lean-4.34.1/Response/QRS.lean) passed strict compilation 
 [`strict_threshold_actual`](lean/lean-4.34.1/proofs/sat3/SATReverseThresholdActual.lean) proves that the probability of satisfiability tends to one below the threshold and zero above it. It covers signed clauses on three distinct variables sampled with or without replacement. The theorem leaves equality open.
 
 ### Clean release build
+
+For the module edition see the [current reproduction commands](lean/lean-4.34.1/proofs/sat3/README.md#lean-4371-module-edition).
+Regenerating all 625 certificates from the archived inputs and packing
+36,426,911 words reproduced the 271,498,611 checked-in bytes. The
+[separate comparison of row 79](lean/lean-4.34.1/proofs/sat3/README.md#checking-one-matrix-row)
+also passed for all 2,496 signed entries.
+
+The [three Lean arithmetic replays](papers/sat3/attachments/sign/README.md)
+ran against the standalone library on Windows. The orbit entered the
+specified box in all 72 coordinates at step 105 and the invariance check
+passed in all 72 coordinates. The two native executables returned the
+three expected face scores after 110 sweeps (`-1105148`, `-30954381`,
+`-1890981`) and both tail numerators (`1924557`, `3458659`). These
+diagnostics are independent of the two threshold declarations.
+
+#### Earlier releases
 
 The [Lean 4.37.1 replay](lean/lean-4.34.1/proofs/sat3/checks/lean-4.37.1/README.md) verified 2,770 modules from a hash-validated checkpoint, independently replayed both original-model entrypoints in LeanChecker, and passed nine axiom checks. The three paper attachments also passed on the pinned toolchain.
 
@@ -46,11 +67,18 @@ The [ER proof](papers/er/attachments/VERIFICATION.md) identifies the threshold f
 
 ## Reproduction
 
-Choose the build for the paper you want to check. The default Lake build covers the shared library. The [graph colouring](#graph-colouring-replays), [3-SAT](#clean-release-build), [triangle removal](#triangle-removal) and [spin-glass](#long-range-spin-glasses) results have separate replay commands.
+To check the selected QRS statements and applications, start at the
+repository root and follow the [Palomar project instructions](docs/palomar/README.md#reproduce-one-entry).
+For example, `lake build +Palomar.Cube.Challenge +Palomar.Cube.Solution`
+builds the two sides of the hypercube entry. The root default target
+is `Solution`. The per-paper commands below refer to the older nested
+projects and independent replay drivers.
+
+The default build in `lean/lean-4.34.1` covers the shared library. The [graph colouring](#graph-colouring-replays), [3-SAT](#clean-release-build), [triangle removal](#triangle-removal) and [spin-glass](#long-range-spin-glasses) results have separate replay commands.
 
 ### Toolchain policy
 
-Both projects pin Lean **4.37.1** and Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Keep their build directories separate. The historical receipts below identify the version used in those runs; they do not attest to builds on a different toolchain.
+The root project and both standalone projects pin Lean **4.37.1** and Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Keep their build directories separate. The historical receipts below identify the toolchains and sources used in those runs.
 
 ### Main project and QRS
 
@@ -58,13 +86,33 @@ With elan and Git installed, start at the repository root. [Lake](lean/lean-4.34
 
 ```sh
 cd lean/lean-4.34.1
-lake update
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true Audit.lean
+python3 -B audit_all.py
 ```
 
-[Audit.lean](lean/lean-4.34.1/Audit.lean) prints selected statements and axiom dependencies. It checks every imported theorem in the `Response` namespace and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
+The standalone build includes `Response.lean` and all modules below
+`Response/`. Its source versions can differ from the SAT-specific files
+used by the root project. Keep the two sets of build products separate.
+
+[Audit.lean](lean/lean-4.34.1/Audit.lean) displays selected statements and
+checks the declarations visible from the top-level import. It determines
+each declaration’s origin by its defining module. Public imports can hide
+proofs and private helpers. [audit_all.py](lean/lean-4.34.1/audit_all.py)
+therefore imports the full contents of every standalone module and repeats
+the check. Both commands reject dependencies outside `propext`,
+`Classical.choice` and `Quot.sound`.
+
+| Lean 4.37.1 audit | Modules | Visible declarations | Theorem declarations |
+| --- | ---: | ---: | ---: |
+| Public import of `Response` | 2,077 | 27,394 | 4,084 |
+| Full imports from the source inventory | 2,185 | 34,960 | 25,560 |
+
+The full count includes 7,149 theorems with private names. Both audits
+passed with only the three listed axioms. These are declaration counts,
+including auxiliary results. The [Palomar index](docs/palomar/README.md)
+lists the specific statements selected for comparison.
 
 ### Graph colouring replays
 
@@ -109,7 +157,6 @@ From the repository root with [Lean 4.37.1](lean/lean-4.34.1/lean-toolchain), bu
 
 ```sh
 cd lean/lean-4.34.1
-lake update
 lake exe cache get
 lake build Response.SumFree
 lake build Response.Cube.UniformStep
