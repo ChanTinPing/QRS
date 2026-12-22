@@ -76,11 +76,11 @@ jobs:
           PY
   palomar-preflight:
     needs: verify-inputs
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@4c7792e7e9c6f18ecca39492492cdfa99bc32215
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
     with:
       repository: ${{ github.repository }}
       commit: ${{ inputs.source_commit }}
-      pipeline_commit: 4c7792e7e9c6f18ecca39492492cdfa99bc32215
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1

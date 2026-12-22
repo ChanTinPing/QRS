@@ -102,7 +102,7 @@ are allowed. Shared QRS modules compile once per batch. The JSON and each
 checklist record whether this initial check ran.
 
 For the upstream metadata parser, check
-out [PalomarSubmission at the pinned commit](https://github.com/PalomarRegistry/PalomarSubmission/tree/4c7792e7e9c6f18ecca39492492cdfa99bc32215)
+out [PalomarSubmission at the pinned commit](https://github.com/PalomarRegistry/PalomarSubmission/tree/44e9b92236abf993fa0e97c7d01046bd661a8d61)
 separately and pass `--official /path/to/PalomarSubmission`. That option
 runs the metadata parser and, with `--headers` or `--snapshot`, the upstream
 source requirements check. The script reports local evidence only. Run
