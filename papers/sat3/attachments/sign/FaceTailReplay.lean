@@ -8,7 +8,7 @@ open Response.SATSign
 def main (xs : List String) : IO Unit := do
   let [path] := xs | throw <| IO.userError "provide the reference arm and upper moment fixture"
   let raw ← IO.FS.readFile path
-  let xs ← (raw.splitOn "\n").filter (fun s=>!s.isEmpty) |>.mapM fun x : String =>
+  let xs ← ((raw.replace "\r\n" "\n").splitOn "\n").filter (fun s=>!s.isEmpty) |>.mapM fun x : String =>
     match x.toInt? with
     | some a=>pure a
     | none=>throw <| IO.userError s!"invalid integer: {x}"

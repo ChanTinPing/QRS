@@ -1,10 +1,11 @@
 module
 
 /- Reproducibility tool, not a theorem relied on by the library.  Run
-  lake env lean papers/sat3/sign/OrbitReplay.lean
+  lake env lean papers/sat3/attachments/sign/OrbitReplay.lean
 and compare with verify_integer_orbit.py. The two output boxes are tested
 independently: reachability from δ₁/₂ and closure of the narrower box. -/
 public import Response.SATSign.OrbitUpdate
+public meta import Response.SATSign.OrbitUpdate
 @[expose] public section
 open Response.SATSign
 def orbitReplay : IO Unit := do
