@@ -1,0 +1,258 @@
+module
+
+public import SATDotRayEnclosure
+public import NorthKernelRows
+public import SATDotRayZTest0
+public import SATDotRayZTest1
+public import SATDotRayZTest2
+public import SATDotRayZTest3
+public import SATDotRayZTest4
+public import SATDotRayZTest5
+public import SATDotRayZTest6
+public import SATDotRayZTest7
+public import SATDotRayZTest8
+public import SATDotRayZTest9
+public import SATDotRayZTest10
+public import SATDotRayZTest11
+public import SATDotRayZTest12
+public import SATDotRayZTest13
+public import SATDotRayZTest14
+public import SATDotRayZTest15
+public import SATDotRayZTest16
+public import SATDotRayZTest17
+public import SATDotRayZTest18
+public import SATDotRayZTest19
+public import SATDotRayZTest20
+public import SATDotRayZTest21
+public import SATDotRayZTest22
+public import SATDotRayZTest23
+public import SATDotRayZTest24
+public import SATDotRayZTest25
+public import SATDotRayZTest26
+public import SATDotRayZTest27
+public import SATDotRayZTest28
+public import SATDotRayZTest29
+public import SATDotRayZTest30
+public import SATDotRayZTest31
+public import SATDotRayZTest32
+public import SATDotRayZTest33
+public import SATDotRayZTest34
+public import SATDotRayZTest35
+public import SATDotRayZTest36
+public import SATDotRayZTest37
+public import SATDotRayZTest38
+public import SATDotRayZTest39
+public import SATDotRayZTest40
+public import SATDotRayZTest41
+public import SATDotRayZTest42
+public import SATDotRayZTest43
+public import SATDotRayZTest44
+public import SATDotRayZTest45
+public import SATDotRayZTest46
+public import SATDotRayZTest47
+public import SATDotRayZTest48
+public import SATDotRayZTest49
+public import SATDotRayZTest50
+public import SATDotRayZTest51
+public import SATDotRayZTest52
+public import SATDotRayZTest53
+public import SATDotRayZTest54
+public import SATDotRayZTest55
+public import SATDotRayZTest56
+public import SATDotRayZTest57
+public import SATDotRayZTest58
+public import SATDotRayZTest59
+public import SATDotRayZTest60
+public import SATDotRayZTest61
+public import SATDotRayZTest62
+public import SATDotRayZTest63
+public import SATDotRayZTest64
+public import SATDotRayZTest65
+public import SATDotRayZTest66
+public import SATDotRayZTest67
+public import SATDotRayZTest68
+public import SATDotRayZTest69
+public import SATDotRayZTest70
+public import SATDotRayZTest71
+public import SATDotRayZTest72
+public import SATDotRayZTest73
+public import SATDotRayZTest74
+public import SATDotRayZTest75
+public import SATDotRayZTest76
+public import SATDotRayZTest77
+public import SATDotRayZTest78
+public import SATDotRayZTest79
+public import SATDotRayZTest80
+public import SATDotRayZTest81
+public import SATDotRayZTest82
+public import SATDotRayZTest83
+public import SATDotRayZTest84
+public import SATDotRayZTest85
+public import SATDotRayZTest86
+public import SATDotRayZTest87
+public import SATDotRayZTest88
+public import SATDotRayZTest89
+public import SATDotRayZTest90
+public import SATDotRayZTest91
+public import SATDotRayZTest92
+public import SATDotRayZTest93
+public import SATDotRayZTest94
+public import SATDotRayZTest95
+public import SATDotRayZTest96
+public import SATDotRayZTest97
+public import SATDotRayZTest98
+public import SATDotRayZTest99
+public import SATDotRayZTest100
+public import SATDotRayZTest101
+public import SATDotRayZTest102
+public import SATDotRayZTest103
+public import SATDotRayZTest104
+public import SATDotRayZTest105
+public import SATDotRayZTest106
+public import SATDotRayZTest107
+public import SATDotRayZTest108
+public import SATDotRayZTest109
+public import SATDotRayZTest110
+public import SATDotRayZTest111
+public import SATDotRayZTest112
+public import SATDotRayZTest113
+public import SATDotRayZTest114
+public import SATDotRayZTest115
+public import SATDotRayZTest116
+public import SATDotRayZTest117
+public import SATDotRayZTest118
+public import SATDotRayZTest119
+public import SATDotRayZTest120
+@[expose] public section
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+namespace Response.SATSign.Middle.NorthFinite.RayMoment.Generated
+theorem zspec : NorthCert.Kernel.ZSpec (Atom.moments Arms.w Arms.u Arms.v) RayMom.z := by
+  refine data_spec actual ?_
+  intro S hs
+  suffices h : ∀ i : Fin 121, rowTests V W RayMom.z i.val from h ⟨S,hs⟩
+  intro i
+  fin_cases i
+  · exact Row0.held
+  · exact Row1.held
+  · exact Row2.held
+  · exact Row3.held
+  · exact Row4.held
+  · exact Row5.held
+  · exact Row6.held
+  · exact Row7.held
+  · exact Row8.held
+  · exact Row9.held
+  · exact Row10.held
+  · exact Row11.held
+  · exact Row12.held
+  · exact Row13.held
+  · exact Row14.held
+  · exact Row15.held
+  · exact Row16.held
+  · exact Row17.held
+  · exact Row18.held
+  · exact Row19.held
+  · exact Row20.held
+  · exact Row21.held
+  · exact Row22.held
+  · exact Row23.held
+  · exact Row24.held
+  · exact Row25.held
+  · exact Row26.held
+  · exact Row27.held
+  · exact Row28.held
+  · exact Row29.held
+  · exact Row30.held
+  · exact Row31.held
+  · exact Row32.held
+  · exact Row33.held
+  · exact Row34.held
+  · exact Row35.held
+  · exact Row36.held
+  · exact Row37.held
+  · exact Row38.held
+  · exact Row39.held
+  · exact Row40.held
+  · exact Row41.held
+  · exact Row42.held
+  · exact Row43.held
+  · exact Row44.held
+  · exact Row45.held
+  · exact Row46.held
+  · exact Row47.held
+  · exact Row48.held
+  · exact Row49.held
+  · exact Row50.held
+  · exact Row51.held
+  · exact Row52.held
+  · exact Row53.held
+  · exact Row54.held
+  · exact Row55.held
+  · exact Row56.held
+  · exact Row57.held
+  · exact Row58.held
+  · exact Row59.held
+  · exact Row60.held
+  · exact Row61.held
+  · exact Row62.held
+  · exact Row63.held
+  · exact Row64.held
+  · exact Row65.held
+  · exact Row66.held
+  · exact Row67.held
+  · exact Row68.held
+  · exact Row69.held
+  · exact Row70.held
+  · exact Row71.held
+  · exact Row72.held
+  · exact Row73.held
+  · exact Row74.held
+  · exact Row75.held
+  · exact Row76.held
+  · exact Row77.held
+  · exact Row78.held
+  · exact Row79.held
+  · exact Row80.held
+  · exact Row81.held
+  · exact Row82.held
+  · exact Row83.held
+  · exact Row84.held
+  · exact Row85.held
+  · exact Row86.held
+  · exact Row87.held
+  · exact Row88.held
+  · exact Row89.held
+  · exact Row90.held
+  · exact Row91.held
+  · exact Row92.held
+  · exact Row93.held
+  · exact Row94.held
+  · exact Row95.held
+  · exact Row96.held
+  · exact Row97.held
+  · exact Row98.held
+  · exact Row99.held
+  · exact Row100.held
+  · exact Row101.held
+  · exact Row102.held
+  · exact Row103.held
+  · exact Row104.held
+  · exact Row105.held
+  · exact Row106.held
+  · exact Row107.held
+  · exact Row108.held
+  · exact Row109.held
+  · exact Row110.held
+  · exact Row111.held
+  · exact Row112.held
+  · exact Row113.held
+  · exact Row114.held
+  · exact Row115.held
+  · exact Row116.held
+  · exact Row117.held
+  · exact Row118.held
+  · exact Row119.held
+  · exact Row120.held
+#print axioms zspec
+end Response.SATSign.Middle.NorthFinite.RayMoment.Generated

@@ -3,6 +3,8 @@ lean/lean-4.19.0/**/*.lean -text
 lean/lean-4.19.0/**/*.tsv -text
 lean/lean-4.19.0/**/*.py text eol=lf
 lean/lean-4.34.1/** -text
+# Import-free modules have a required empty fourth TSV column.
+lean/lean-4.34.1/proofs/sat3/closure-*.tsv whitespace=-blank-at-eol
 papers/spin-glass/standalone/build.sh text eol=lf
 /*.lean text eol=lf
 /lean-toolchain text eol=lf

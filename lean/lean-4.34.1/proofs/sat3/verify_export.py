@@ -130,13 +130,14 @@ def source_roots(project, generated):
     if HERE != project / "proofs" / "sat3":
         die("run the verifier from the intact Lean project export")
     roots = {"shared": project, "checked-in": HERE}
-    if generated is not None:
-        if not generated.is_dir() or generated.is_symlink():
-            die("expected a real generated-source directory from prepare.py")
-        generated = generated.resolve()
-        if generated.is_relative_to(project):
-            die("generated sources must be outside the project")
-        roots["generated"] = generated
+    # The Lake build and this independent audit use the very same compact
+    # certificates. An external, separately reproduced copy is also allowed.
+    certificates = HERE / "certificates" if generated is None else generated
+    if not certificates.is_dir() or certificates.is_symlink():
+        die("expected the compact certificates or the output of pack_certificates.py")
+    if generated is not None and certificates.resolve().is_relative_to(project):
+        die("alternate compact certificate sources must be outside the project")
+    roots["generated"] = certificates.resolve()
     indices = {}
     for row in SOURCES.read_text(encoding="utf-8").splitlines():
         if not row or row.startswith("#"):
@@ -158,8 +159,6 @@ def check(src, root, audit=None, generated=None):
         if n not in indices:
             die("missing source-root row for " + n)
         k = indices[n]
-        if k not in roots:
-            die("missing prepared sources: run prepare.py and pass --generated DIRECTORY")
         used.add(n)
         return safe(roots[k]/p, roots[k])
     records, state, names = {}, {}, defaultdict(set)

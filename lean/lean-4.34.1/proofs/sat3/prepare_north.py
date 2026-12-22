@@ -9,7 +9,6 @@ import argparse
 from hashlib import sha1
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -43,6 +42,14 @@ def restore_lf(path):
         raw=path.read_bytes()
         if b"\r\n" in raw:
             path.write_bytes(raw.replace(b"\r\n",b"\n"))
+
+def stage_template(src, dst):
+    # The receipt pins the pre-module template. Reverse just the header in
+    # the temporary file and subject it to the same exact Git blob check.
+    header, body = src.read_bytes().split(b"@[expose] public section\n", 1)
+    if not header.startswith(b"module\n\npublic import "):
+        raise SystemExit("unexpected packed template header: " + src.name)
+    dst.write_bytes(header.removeprefix(b"module\n\n").replace(b"public import ", b"import ") + body)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -92,7 +99,7 @@ def main():
         for n,h in files.items():
             f=work/(n+".lean")
             if not f.exists():
-                shutil.copyfile(pak/f.name,f)
+                stage_template(pak/f.name,f)
             elif not fit(f,h):
                 restore_lf(f)
             if not fit(f,h):

@@ -1,6 +1,7 @@
 module
 
 public import Response.ER.Law
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 @[expose] public section
 
 /-! Reconcile the missing-colour recursion with (1.9) of

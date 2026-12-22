@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Palomar.Compression.Challenge",
+  "solution_module": "Palomar.Compression.Solution",
+  "theorem_names": [
+    "Response.QRS.PaidPath.Dyadic.tuned_compressor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

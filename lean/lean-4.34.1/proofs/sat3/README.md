@@ -2,31 +2,75 @@
 
 [Paper](../../../../papers/sat3/README.md) · [Main Lean endpoint](SATReverseThresholdActual.lean) · [Independent original-model statements](SATReleaseModelAudit.lean)
 
-With independent uniformly sampled signed clauses on three distinct variables, let the number of clauses satisfy $m(n)/n\to a$. At each fixed density strictly below the exact threshold, satisfiability has probability tending to one; above it the probability tends to zero. The companion model excludes repeated unordered signed clauses. No assertion is made at equality. The threshold lies in `(4.2667842939638, 4.2667842940245)`.
+With independent uniformly sampled signed clauses on three distinct variables, let the number of clauses satisfy $m(n)/n\to a$. At each fixed density strictly below the exact threshold, satisfiability has probability tending to one. Above it the probability tends to zero. The companion model excludes repeated unordered signed clauses. No assertion is made at equality. The threshold lies in `(4.2667842939638, 4.2667842940245)`.
 
 The two independent proof inputs are the planted-to-ordinary-model transfer on one common finite sampler and the certified stationary score estimate. The final module uses both inputs for the exact threshold. The acceptance file checks the probability ratios for both proper models, eventual positivity of their denominators, the density enclosure and the axiom reports. The [paper’s arithmetic replay](../../../../papers/sat3/attachments/CHECKS.md) is a separate reproducibility check.
 
-## Replay records
+## Lean 4.37.1, module edition
 
-The [Lean 4.37.1 receipt](checks/lean-4.37.1/README.md) verifies the complete 2,770-module closure with exact objects, both endpoints in LeanChecker, and the three paper attachments.
-
-The [Windows build record](checks/windows-2026-12-15/README.md) records the original Lean 4.34.1 clean replay of all 2,745 project modules and nine axiom checks. The instructions below use the new pinned toolchain; the historical receipt does not certify that replay.
-
-## Replay this directory from the export
-
-Use Linux, Python 3.10 or newer with NumPy, and the pinned Lean 4.37.1 and Mathlib checkout in [lakefile.toml](../../lakefile.toml). Prepare Mathlib and its dependency objects (for example, `lake update` and `lake exe cache get`). Run the commands from `lean/lean-4.34.1/` in the source export. Choose new output paths outside the project; allow several GiB for generated sources and at least 4 GiB free for fresh object files after preparation.
+The [threshold Challenge](../../../../Palomar/Sat3/Challenge.lean) and
+[statement map](../../../../Palomar/Sat3/README.md) specify the two finite
+sampling conventions and the limiting assertions. Use the
+[repository Lake project](../../../../lakefile.toml) and its committed
+manifest. From the **repository root** run
 
 ```sh
-python3 -B proofs/sat3/prepare.py /absolute/output/GENERATED
-python3 -B proofs/sat3/freeze_release.py . 9f728ea1cae9fdc2d1cafc219d8872957935ab35 /absolute/output/sat3.index.json --generated /absolute/output/GENERATED
-python3 -B proofs/sat3/cold_replay.py . /absolute/output/sat3.index.json .lake/packages/mathlib /absolute/output/NEW_OBJECTS --generated /absolute/output/GENERATED --lean /absolute/pinned/bin/lean
+lake exe cache get
+lake build +Palomar.Sat3.Challenge +Palomar.Sat3.Solution
+lake env python3 -B lean/lean-4.34.1/proofs/sat3/test_certificates.py
 ```
 
-1. The preparation step reads only the included inputs. It reconstructs the exact integer matrix payload before generating the numerical certificates. It checks the exact generated source hashes and writes 625 Lean proof inputs. The [4.37.1 port manifest](generated-port.tsv) pins the original bytes and exact count for each adapted identifier or proof line. The resulting file must also match the release source hash.
-2. The freeze step checks the reachable module names, import order, and exact bytes against the pinned independent closure. To repeat just that check using a previously frozen index, run `python3 -B proofs/sat3/verify_export.py . --index /absolute/output/sat3.index.json --generated /absolute/output/GENERATED`.
-3. Cold replay builds in `NEW_OBJECTS`, which must not exist yet. It defaults to one Lean process; add `--jobs N` to build independent modules concurrently if memory permits. Use a persistent terminal session and save the log. If interrupted, reuse the verified `GENERATED` directory and index, and restart with a fresh object directory.
-4. Success prints `COLD LEAN PASS: 2770 fresh modules; 9 axiom probes`. The endpoint is re-imported and its only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The proof is self-contained. Its 625 generated Lean modules are ordinary
+tracked sources in [certificates](certificates/). They need no preprocessing,
+external archive, network download or Python process during elaboration.
+[NorthBytes](NorthBytes.lean) decodes a URL-safe base-64 spelling of
+unsigned words or their complements to the same natural number literals
+as the original hexadecimal macros. The first word is the least significant.
+The kernel still checks the arithmetic proofs. The codec introduces no
+trusted numerical decision procedure.
 
-The frozen import closure has **2,770 modules**. `SOURCE-ROOTS.tsv` tells the verifier where to find each logical module: 652 in the shared project's `Response/` tree, 1,493 checked in here, and 625 generated. Some `Response/` files intentionally use the exact SAT-specific version included here. This keeps the other paper replays byte-for-byte unchanged. The topological order and byte hashes are in the ten `closure-*.tsv` files and are checked even on a plain source archive. The replay builds all project objects afresh.
+### Independent reproduction and strict replay
 
-The only large archive treated as an input is the split compressed integer matrix. Its concatenated SHA-256 is `a3d69e5f705df0567a74eef2c18def71fbbfeb8ff1ae3d605fafdfdbc19bcf42`; the independently compared raw matrix SHA-256 is `24840f18dc9e111caf162e90df5b17bcfd57dad9f2bbff28945d5df6e07a4bc9`. These checks identify the certificate input files. Lean checks the certificate statements independently. The 186 exact integer row checks for `SATDotNorthMinusMoments.lean` are split across 24 small Lean modules to bound compiler memory. To reproduce their data and source, run `python3 -B proofs/sat3/north_row_certificates.py --check`.
+Use Python 3.10 or newer with NumPy and a fresh scratch directory outside
+the repository. Run these commands from the repository root on Linux.
+The first two commands after the variable assignments are optional checks
+of the provenance of the compact sources.
+
+```sh
+export PYTHONUTF8=1
+src=lean/lean-4.34.1
+sat="$src/proofs/sat3"
+out="$(mktemp -d)"
+python3 -B "$sat/prepare.py" "$out/original"
+python3 -B "$sat/pack_certificates.py" "$out/original"
+python3 -B "$sat/north_row_certificates.py" --check
+python3 -B "$sat/freeze_release.py" "$src" 4f7379fd617961c0945337c7cda81437405fdae1 "$out/sat3.index.json"
+python3 -B "$sat/verify_export.py" "$src" --index "$out/sat3.index.json"
+python3 -B "$sat/cold_replay.py" "$src" "$out/sat3.index.json" .lake/packages/mathlib "$out/objects" --lean "$(lean --print-prefix)/bin/lean"
+```
+
+* The [port manifest](generated-port.tsv) and [uncompressed source pins](generated-sources.tsv)
+  identify the original generator output. Packing round-trips 36,426,911
+  words and compares the result byte for byte with the committed Lean
+  files. Their combined size falls from 591,833,995 to 271,498,611 bytes.
+  For a separate reproduction, add `--output "$out/compact"` to the pack
+  command. The audit, freeze and cold replay scripts accept this **compact**
+  directory via `--generated "$out/compact"`.
+* [SOURCE-ROOTS.tsv](SOURCE-ROOTS.tsv) selects 652 shared modules, 1,493
+  SAT-specific sources and 625 compact certificates. The SAT versions
+  of some `Response` modules take precedence in this closure. The ten
+  `closure-*.tsv` files pin the exact 2,770 modules, their Git blob IDs
+  and import order. Freezing and checking the index are static tests.
+* Cold replay builds fresh objects with warnings treated as errors.
+  It defaults to one worker. Increase `--jobs` only when memory permits.
+  Success requires all 2,770 modules and nine axiom probes. This is a
+  separate test from building the Palomar entry point and comparing its
+  named theorems.
+
+The [earlier Lean 4.37.1 receipt](checks/lean-4.37.1/README.md) predates
+the module headers and compact spelling. The [original Windows record](checks/windows-2026-12-15/README.md)
+used Lean 4.34.1 and 2,745 project modules. Both describe earlier source
+snapshots. See the [current configuration records](../../../../docs/palomar/ACCEPTANCE.md)
+for the checks on this edition.
+
+The only large archive treated as an input is the split compressed integer matrix. Its concatenated SHA-256 is `a3d69e5f705df0567a74eef2c18def71fbbfeb8ff1ae3d605fafdfdbc19bcf42`; the independently compared raw matrix SHA-256 is `24840f18dc9e111caf162e90df5b17bcfd57dad9f2bbff28945d5df6e07a4bc9`. These checks identify the certificate input files. Lean checks the certificate statements independently. The 186 exact integer row checks for `SATDotNorthMinusMoments.lean` are split across 24 small Lean modules to bound compiler memory. To reproduce their data and source, run `python3 -B lean/lean-4.34.1/proofs/sat3/north_row_certificates.py --check`.

@@ -127,15 +127,14 @@ def main():
             if k == "generated":
                 need[m]=None
     lanes={}
-    for index in sorted(HERE.glob("closure-*.tsv")):
-        for row in index.read_text(encoding="utf-8").splitlines():
-            if row and not row.startswith("#"):
-                m,h,l,_ = row.split("\t")
-                if m in need:
-                    if need[m] is not None:
-                        raise SystemExit("duplicate generated module: " + m)
-                    need[m] = l
-                    lanes.setdefault(l,[]).append((m,h))
+    # Pre-encoding sources and the final module closure have separate pins.
+    for row in (HERE/"generated-sources.tsv").read_text(encoding="utf-8").splitlines():
+        if row and not row.startswith("#"):
+            m,h,l = row.split("\t")
+            if m not in need or need[m] is not None:
+                raise SystemExit("duplicate or unexpected generated module: " + m)
+            need[m] = l
+            lanes.setdefault(l,[]).append((m,h))
     ports = generated_ports(HERE/"generated-port.tsv")
     if not ports.keys() <= need.keys():
         raise SystemExit("port contains a nongenerated source")

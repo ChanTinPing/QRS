@@ -87,7 +87,7 @@ theorem has_attachment (P : Pairing rev w) (v : J → A) :
       (Function.Embedding.nonempty_of_card_le (h s))⟩
 
 omit [Fintype S] [Fintype J] in
-private theorem assigned_iff (P : Pairing rev w) (a : Attachment P v) (s : A)
+theorem assigned_iff (P : Pairing rev w) (a : Attachment P v) (s : A)
     (x : P.Supply s) :
     x ∈ Set.range (P.split a s) ↔ ∃ j, a.old j = x.val := by
   constructor
