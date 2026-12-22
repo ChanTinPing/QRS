@@ -19,7 +19,7 @@ on:
         required: false
         type: string
       formalization_metadata_path:
-        description: Repository-relative formalization.yaml override (empty for project default)
+        description: Repository-relative formalization.yaml override (defaults to the file beside the comparator)
         required: false
         type: string
       authorization_relationship:
@@ -45,6 +45,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re
+          from pathlib import PurePosixPath
           def require(ok, message):
               if not ok:
                   raise SystemExit(message)
@@ -67,20 +68,19 @@ jobs:
               project = path(env["PROJECT"])
               require(cfg.startswith(project + "/"), "Comparator must be inside the project")
               opt["project_path"] = project
-          if env["METADATA"]:
-              metadata = path(env["METADATA"])
-              require(metadata.split("/")[-1] == "formalization.yaml", "Invalid metadata filename")
-              opt["formalization_metadata_path"] = metadata
+          metadata = path(env["METADATA"] or str(PurePosixPath(cfg).with_name("formalization.yaml")))
+          require(metadata.split("/")[-1] == "formalization.yaml", "Invalid metadata filename")
+          opt["formalization_metadata_path"] = metadata
           with open(env["GITHUB_OUTPUT"], "a") as file:
               print("options=" + json.dumps(opt, separators=(",", ":")), file=file)
           PY
   palomar-preflight:
     needs: verify-inputs
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
     with:
       repository: ${{ github.repository }}
       commit: ${{ inputs.source_commit }}
-      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      pipeline_commit: d066dabad07f4926a9cc6e51c0a69424d3305af0
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1

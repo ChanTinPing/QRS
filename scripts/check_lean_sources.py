@@ -5,26 +5,30 @@ import re
 import subprocess
 
 def measure(raw: bytes) -> tuple[int, bool]:
-    source = raw.decode("utf-8-sig")
+    source = raw.decode("utf-8")
     n = raw.count(b"\n") + int(bool(raw) and not raw.endswith(b"\n"))
     pos, depth = 0, 0
     while pos < len(source):
         if source.startswith("/-", pos):
-            if depth == 0 and source.startswith("/-!", pos):
+            if depth == 0 and source.startswith(("/-!", "/--"), pos):
                 return n, False
+            if not depth:
+                # Lean consumes the next character of an ordinary comment
+                # before looking for a nested opener or a closer.
+                pos += 1
             depth += 1
             pos += 2
         elif depth and source.startswith("-/", pos):
             depth -= 1
             pos += 2
-        elif depth or source[pos].isspace():
+        elif depth or source[pos] in " \r\n":
             pos += 1
         elif source.startswith("--", pos):
             end = source.find("\n", pos)
             pos = len(source) if end < 0 else end + 1
         else:
             break
-    return n, bool(re.match(r"module(?=[ \t]*(?:\r?\n|--|/-|\Z))", source[pos:]))
+    return n, bool(re.match(r"module(?= |\r?\n|--|/-|\Z)", source[pos:]))
 
 ARTIFACTS = {".olean", ".ilean", ".a", ".bc", ".dll", ".dylib", ".o", ".obj", ".so", ".trace"}
 

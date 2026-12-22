@@ -16,9 +16,16 @@ def groups():
                            ("ZigzagProof", "zigzag"), ("LongRangeSpin", "spin-glass")]:
         src = LEAN / "proofs" / directory
         yield lib, src, [p.stem for p in src.glob("*.lean")]
-    inventory = TRIANGLE / "checks/lean-4.37.1-first-root/SOURCES-AND-OBJECTS.tsv"
-    yield "TriangleRemoval", TRIANGLE / "Sources", [
-        row.split("\t", 1)[0] for row in inventory.read_text("utf-8").splitlines()[1:]
+    # The continuation manifest chooses one physical file for each shared
+    # name. Its eight overrides include the fork decoding compatibility fix.
+    inventory = TRIANGLE / "Continuation/MODULES.tsv"
+    overrides = {row.split("\t", 1)[0] for row in inventory.read_text("utf-8").splitlines()[1:]
+                 if row.split("\t")[1] == "continuation"}
+    base = TRIANGLE / "Sources"
+    yield "TriangleRemoval", base, [p.stem for p in base.glob("*.lean") if p.stem not in overrides]
+    yield "TriangleContinuation", TRIANGLE / "Continuation/Sources", list(overrides)
+    yield "TriangleModels", TRIANGLE / "Continuation", [
+        "UniformDeletionLaw", "JSP960EndpointNormalization"
     ]
     rows = [r.split("\t") for r in (SAT / "SOURCE-ROOTS.tsv").read_text("utf-8").splitlines()
             if r and not r.startswith("#")]

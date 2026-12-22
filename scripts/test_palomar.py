@@ -1,0 +1,185 @@
+"""Run with python3 -B scripts/test_palomar.py. No network, Lean or Git state needed."""
+import copy
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import mock_open, patch
+
+import yaml
+
+from check_lean_sources import measure
+import palomar as p
+
+
+class Sources(unittest.TestCase):
+    def test_physical_lines_and_header(self):
+        for data, n in [(b"module", 1), (b"module\n", 1), (b"module\r\n\r\n", 2),
+                        (b"-- preamble\n/- a /- b -/ c -/\nmodule\n\n", 4),
+                        (b"module\n" + b"\n" * 9999, 10000)]:
+            self.assertEqual(measure(data), (n, True))
+        for data in [b"", b"-- module", b"import Foo\nmodule", b"\xef\xbb\xbfmodule",
+                     b"moduleX", b"/-! Docs -/\nmodule", b"/-- Docs -/\nmodule",
+                     b"/- unclosed\nmodule", b"/-/-/\nimport Foo"]:
+            self.assertFalse(measure(data)[1], data)
+        with self.assertRaises(UnicodeDecodeError):
+            measure(b"module\n\xff")
+
+    def test_untrusted_import_is_rejected_transitively(self):
+        cfg = {"challenge_module": "Challenge", "solution_module": "Solution"}
+        def headers(_, paths):
+            for path in paths:
+                yield path, {"Cube.Challenge"} if path == p.ROOT / "Challenge.lean" else {"Solution"}
+
+        trusted = p.ROOT / "Palomar"
+        search = p.os.pathsep.join([str(p.ROOT), str(trusted)])
+        with patch.dict(p.os.environ, {"LEAN_SRC_PATH": search}), \
+             patch.object(p, "headers", headers):
+            # Simulate a trusted dependency which imports a local proof.
+            with self.assertRaisesRegex(ValueError, "unexpected source for Solution"):
+                p.challenge_closures(p.ROOT / "bin/lean", {trusted}, {"QRS": cfg})
+
+
+class Entries(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {name: (p.ROOT / name).read_text("utf-8") for name in
+                     ["comparator.json", "Challenge.lean", "Solution.lean", "formalization.yaml"]}
+        cls.cfg = json.loads(cls.files["comparator.json"])
+        cls.meta = yaml.safe_load(cls.files["formalization.yaml"])
+
+    def read(self, **replacements):
+        files = self.files | replacements
+        def read(path, limit=1024**2):
+            text = files[path.name]
+            p.require(len(text.encode()) <= limit, "file size")
+            return text
+        with patch.object(p, "read", read):
+            return p.config(Path("comparator.json"))
+
+    def test_current_entry(self):
+        cfg, (lines, size) = self.read()
+        self.assertEqual(cfg, self.cfg)
+        self.assertGreater(lines, 0)
+        self.assertGreater(size, lines)
+
+    def test_ambiguous_input(self):
+        with self.assertRaisesRegex(ValueError, "duplicate key"):
+            self.read(**{"comparator.json": '{"theorem_names": [],' + self.files["comparator.json"][1:]})
+        with self.assertRaisesRegex(ValueError, "duplicate key"):
+            self.read(**{"formalization.yaml": self.files["formalization.yaml"] + "\nversion: v0.4\n"})
+        with self.assertRaisesRegex(ValueError, "YAML merges"):
+            yaml.load("x: &a {k: v}\ny: {<<: *a}\n", Loader=p.MetadataLoader)
+
+    def test_wrong_target_or_axioms(self):
+        for key, value in [("challenge_module", "Solution"), ("solution_module", "solution"),
+                           ("theorem_names", ["Foo\n#check Nat"]), ("theorem_names", ["Foo", "Foo"]),
+                           ("permitted_axioms", ["propext", "Quot.sound", "sorryAx"]),
+                           ("definition_names", ["hole"]), ("definition_names", None),
+                           ("extra", "ignored")]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                self.read(**{"comparator.json": json.dumps(self.cfg | {key: value})})
+
+    def test_challenge_limits_and_solution_escape(self):
+        for name, text in [("Challenge.lean", "module\n" + "\n" * 1000),
+                           ("Challenge.lean", "module\n--" + "x" * 102400),
+                           ("Challenge.lean", self.files["Challenge.lean"].replace("sorry", "admit", 1)),
+                           ("Solution.lean", "module\naxiom hole : False\n"),
+                           ("Solution.lean", "module\ntheorem x : True := by native_decide\n")]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.read(**{name: text})
+
+    def test_claimed_scope(self):
+        for section, key, value in [("status", "sorry_count", False), ("status", "axioms", []),
+                                    ("alignment", "statements", []), ("project", "authors", [])]:
+            meta = copy.deepcopy(self.meta)
+            meta[section][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.read(**{"formalization.yaml": yaml.safe_dump(meta)})
+
+
+class Preflight(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = p.ROOT / ".github/workflows/palomar-full-preflight.yml"
+        cls.workflow = yaml.load(path.read_text("utf-8"), Loader=yaml.BaseLoader)
+        script = cls.workflow["jobs"]["verify-inputs"]["steps"][0]["run"]
+        start, *code, end = script.strip().splitlines()
+        if start != "python3 - <<'PY'" or end != "PY":
+            raise ValueError("unexpected validation step")
+        cls.code = compile("\n".join(code), str(path), "exec")
+
+    def options(self, **updates):
+        # Only exercise the local input checks with synthetic values. No workflow dispatch.
+        env = {"SHA": "d" * 40, "REQ": "x" * 12, "PROJECT": "", "METADATA": "",
+               "CFG": "comparator.json", "RELATION": "I am a responsible author or maintainer",
+               "GITHUB_OUTPUT": "fixture"}
+        sink = mock_open()
+        with patch.dict(p.os.environ, env | updates, clear=True), patch("builtins.open", sink):
+            exec(self.code, {})
+        sink.assert_called_once_with("fixture", "a")
+        output = "".join(call.args[0] for call in sink().write.call_args_list)
+        self.assertTrue(output.startswith("options="))
+        return json.loads(output.removeprefix("options="))
+
+    def test_manual_only_and_pinned(self):
+        self.assertEqual(set(self.workflow["on"]), {"workflow_dispatch"})
+        relation = self.workflow["on"]["workflow_dispatch"]["inputs"]["authorization_relationship"]
+        self.assertNotIn("default", relation)
+        self.assertEqual(relation["required"], "true")
+        self.assertEqual(self.workflow["permissions"], {"contents": "read"})
+        job = self.workflow["jobs"]["palomar-preflight"]
+        self.assertEqual(job["uses"], "PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@" +
+                         p.PIPELINE)
+        self.assertEqual(job["with"]["pipeline_commit"], p.PIPELINE)
+        self.assertEqual(job["with"]["mode"], "full")
+        self.assertEqual(job["with"]["execution_profile"], "palomar-standard-v1")
+
+    def test_adjacent_metadata_and_root_project(self):
+        for path in [p.ROOT / "comparator.json", *(p.ROOT / "Palomar").glob("*/comparator.json")]:
+            cfg = path.relative_to(p.ROOT)
+            options = self.options(CFG=cfg.as_posix())
+            self.assertEqual(options["comparator_config_path"], cfg.as_posix())
+            self.assertNotIn("project_path", options)
+            self.assertEqual(options["formalization_metadata_path"],
+                             cfg.with_name("formalization.yaml").as_posix())
+
+    def test_reject_malformed_or_missing_input(self):
+        for key, value in [("REQ", "bad"), ("SHA", "main"), ("RELATION", ""), ("RELATION", "yes"),
+                           ("CFG", "../config.json"), ("CFG", "/config.json"), ("CFG", "QRS\\c.json"),
+                           ("METADATA", "other.yaml"), ("PROJECT", "Nested")]:
+            with self.subTest(field=key), self.assertRaises(SystemExit):
+                self.options(**{key: value})
+
+
+class Reports(unittest.TestCase):
+    cfg = {"theorem_names": ["Proof.endpoint"], "solution_module": "Solution"}
+
+    def test_lean_axioms(self):
+        with patch.object(p, "run", return_value="'Proof.endpoint' depends on axioms: [propext,\n Quot.sound]"):
+            self.assertEqual(p.axioms("lean", self.cfg)["Proof.endpoint"], ["Quot.sound", "propext"])
+        for text in ["", "'Proof.endpoint' depends on axioms: [sorryAx]",
+                     "'Proof.endpoint' depends on axioms: [Lean.ofReduceBool]"]:
+            with self.subTest(text=text), patch.object(p, "run", return_value=text), self.assertRaises(ValueError):
+                p.axioms("lean", self.cfg)
+
+    def test_comparator_must_check_requested_targets_and_every_step(self):
+        report = {k: {"judgement": "success"} for k in p.STEPS}
+        report["config"] = self.cfg | {"definition_names": []}
+        report["kernel_reports"] = {"Lean default": {"judgement": "success"}}
+        data = {"version": "test", "report": report, "judgement": "accepted", "sandboxed": False}
+        self.assertEqual(p.verdict(data, self.cfg, True, "test")["Lean default"], "success")
+        with self.assertRaises(ValueError):
+            p.verdict(data, self.cfg, False, "test")
+        with self.assertRaises(ValueError):
+            p.verdict(data, {"theorem_names": ["Other"]}, True, "test")
+        for step in (*p.STEPS, "kernel"):
+            modified = copy.deepcopy(data)
+            status = (modified["report"]["kernel_reports"]["Lean default"] if step == "kernel"
+                      else modified["report"][step])
+            status["judgement"] = "failure"
+            with self.subTest(step=step), self.assertRaises(ValueError):
+                p.verdict(modified, self.cfg, True, "test")
+
+
+if __name__ == "__main__":
+    unittest.main()
