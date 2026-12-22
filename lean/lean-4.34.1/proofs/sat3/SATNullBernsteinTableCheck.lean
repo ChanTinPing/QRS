@@ -14,7 +14,7 @@ private theorem getD_ofFn {A : Type*} {n : ℕ} (f : Fin n→A) (d : A) {i : ℕ
     (List.ofFn f).getD i d=f ⟨i,hi⟩ := by
   rw [List.getD_eq_getElem _ _ (by simpa only [List.length_ofFn] using hi),List.getElem_ofFn]
 
-private def rectColumn (n : ℕ) (tab : List (List ℤ)) (j : ℕ) : List ℤ :=
+def rectColumn (n : ℕ) (tab : List (List ℤ)) (j : ℕ) : List ℤ :=
   List.ofFn fun i : Fin (n+1)=>nullRectCoeff tab i.val j
 
 def nullRectLeftTable (n m : ℕ) (tab : List (List ℤ)) : List (List ℤ) :=
