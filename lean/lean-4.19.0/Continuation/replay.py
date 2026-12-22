@@ -23,7 +23,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-SCHEMA = "jsp960-strict-replay-v2"
+SCHEMA = "jsp960-strict-replay-v3"
 MOD = re.compile(r"^[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*$")
 STRICT = ["--threads=1", "-DwarningAsError=true"]
 
@@ -52,13 +52,14 @@ IMPORT = re.compile(
 )
 
 
-def imports(text, path):
+def source_header(text, path):
     # Lean nested comments are allowed in the header. Once a normal command
     # is reached, stop, rather than accidentally scanning an example string.
     text = text.removeprefix("\ufeff")
     pos, depth = 0, 0
     line = []
     result = []
+    is_module = False
     while pos <= len(text):
         if pos < len(text) and text.startswith("/-", pos):
             if not depth:
@@ -80,7 +81,10 @@ def imports(text, path):
             command = "".join(line).strip()
             line.clear()
             pos += 1
-            if not command or command in {"prelude", "module"}:
+            if command == "module":
+                is_module = True
+                continue
+            if not command or command == "prelude":
                 continue
             matched = IMPORT.fullmatch(command)
             if matched is None:
@@ -95,7 +99,11 @@ def imports(text, path):
         else:
             line.append(text[pos])
             pos += 1
-    return result
+    return is_module, result
+
+
+def imports(text, path):
+    return source_header(text, path)[1]
 
 
 @contextlib.contextmanager
@@ -116,9 +124,12 @@ def lock_at(path):
 PARTS = (".olean", ".olean.server", ".olean.private", ".ir.sig", ".ir")
 
 
-def artifact_hashes(path):
+def artifact_hashes(path, is_module=None):
     available = {ext: sha_file(path.with_suffix(ext)) for ext in PARTS if path.with_suffix(ext).is_file()}
-    if ".olean" not in available or len(available) not in {1, len(PARTS)}:
+    if is_module is None:
+        is_module = len(available) > 1
+    expected = set(PARTS if is_module else (".olean",))
+    if set(available) != expected:
         raise ReplayError(f"incomplete compiler artifact set at {path}")
     return available
 
@@ -206,10 +217,16 @@ def reusable(plan, name, objects, fingerprint):
     if state.is_file() and dest.is_file():
         try:
             old = json.loads(state.read_text(encoding="utf-8"))
+            raw = source.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != source_digest:
+                return False
+            is_module, _ = source_header(raw.decode("utf-8"), source)
+            artifacts = artifact_hashes(dest, is_module)
             return (isinstance(old, dict) and valid_compiler(old) and old.get("schema") == SCHEMA
                     and old.get("fingerprint") == fingerprint and old.get("flags") == STRICT
                     and old.get("deps") == deps and old.get("source_sha256") == source_digest
-                    and sha_file(source) == source_digest and old.get("artifacts") == artifact_hashes(dest))
+                    and old.get("object_sha256") == artifacts[".olean"]
+                    and old.get("artifacts") == artifacts)
         except (OSError, ValueError, TypeError, ReplayError):
             pass
     return False
@@ -251,8 +268,10 @@ def cold_compile(cmd, root, env, started, timeout, memory, temp_log):
 def compile_one(p, name, lean, objects, env, timeout, memory, fingerprint, slot=None,
                 review=False):
     root, source, source_digest, mod_deps = p.local[name]
-    if sha_file(source) != source_digest:
+    raw = source.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != source_digest:
         raise ReplayError(f"source changed after planning: {name}: {source}")
+    is_module, _ = source_header(raw.decode("utf-8"), source)
     dest = objects / module_path(name, ".olean")
     state = objects / ".stamps" / module_path(name, ".json")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -265,7 +284,7 @@ def compile_one(p, name, lean, objects, env, timeout, memory, fingerprint, slot=
         warm = False
         if slot is not None:
             with temp_log.open("wb") as out:
-                status, peak_kib = slot.compile(name, source, staged, mod_deps, out,
+                status, peak_kib = slot.compile(name, root, source, staged, mod_deps, out,
                                                 timeout, memory, process_rss_kib)
             warm = status == "OK" and staged.is_file()
             if warm:
@@ -280,8 +299,8 @@ def compile_one(p, name, lean, objects, env, timeout, memory, fingerprint, slot=
                     if any(line.startswith(f"{source}:") and ": error:" in line
                            for line in diagnostic.splitlines()):
                         return "FAIL", diagnostic, f"{source} (worker error)"
-                # Retry transport errors, initializer mismatches, ambiguous
-                # failures and all ordinary replay failures in a new process.
+                # Retry transport errors, ambiguous failures and all ordinary
+                # replay failures using the command-line compiler.
                 return compile_one(p, name, lean, objects, env, timeout, memory, fingerprint)
         else:
             code, compiler_log, peak_kib, stopped = cold_compile(
@@ -290,8 +309,9 @@ def compile_one(p, name, lean, objects, env, timeout, memory, fingerprint, slot=
                 return "FAIL", compiler_log, f"{source} (exit {code})"
         if sha_file(source) != source_digest:
             raise ReplayError(f"source changed during compile: {name}: {source}")
-        receipt = {"schema": SCHEMA, "fingerprint": fingerprint, "object_sha256": sha_file(staged),
-                   "artifacts": artifact_hashes(staged),
+        artifacts = artifact_hashes(staged, is_module)
+        receipt = {"schema": SCHEMA, "fingerprint": fingerprint, "object_sha256": artifacts[".olean"],
+                   "artifacts": artifacts,
                    "source_sha256": source_digest, "source_path": str(source), "flags": STRICT,
                    "rss_limit_mib": memory, "observed_rss_kib": peak_kib, "deps": mod_deps}
         if warm:
@@ -417,6 +437,7 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
     env = os.environ.copy()
     env["LEAN_PATH"] = os.pathsep.join(map(str, [objects, *public]))
     env["LEAN_NUM_THREADS"] = "1"
+    env["LEAN_ABORT_ON_PANIC"] = "1"
     env["PATH"] = f"{lean.parent}{os.pathsep}{env.get('PATH', '')}"
     verified, failed, pending = {}, [], {}
     ready, parents, children, order = ready_imports(plan)
@@ -440,7 +461,7 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
     if warm:
         from warm import WarmPool
         cmd = [str(lean), *STRICT, "--run", str(HERE / "ReplayWorker.lean")]
-        workers = WarmPool(plan, cmd, HERE, env, worker_digest())
+        workers = WarmPool(cmd, HERE, env, worker_digest())
     cleanup = contextlib.closing(workers) if workers else contextlib.nullcontext()
     with cleanup, (objects / "replay.log").open("a", encoding="utf8") as log, \
             concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -460,8 +481,6 @@ def run_plan(plan, lean, public, objects, receipt, keep_going, jobs, reserve, re
                         print("REPAIR", name, plan.local[name][2], fresh.local[name][2], file=log, flush=True)
                         heapq.heappush(ready, (order[name], name))
                     plan = fresh
-                    if workers:
-                        workers.update(plan)
             while ready and not halt and len(pending) < jobs:
                 free = available_mib()
                 stagger = time.monotonic() - last_launch < 2
@@ -565,12 +584,21 @@ def public_environment(lean, mathlib, archives):
     if "4.37.1" not in version or "6be762c4573d467cf3159beda61a8e74cc269a36" not in version:
         raise ReplayError(f"unexpected compiler {version}")
     pin = mathlib / "lake-manifest.json"
-    if sha_file(pin) != MANIFEST:
+    # Windows may check out the text manifest with CRLF. Authenticate
+    # the LF bytes pinned by the upstream Mathlib commit.
+    raw = pin.read_bytes()
+    if hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() != MANIFEST:
         raise ReplayError(f"unexpected mathlib manifest {pin}")
-    manifest = json.loads(pin.read_bytes())
+    manifest = json.loads(raw)
     inputs = [("mathlib", mathlib, PIN)]
-    inputs.extend((pkg["name"], mathlib / manifest["packagesDir"] / pkg["name"], pkg["rev"])
-                  for pkg in manifest["packages"])
+    for pkg in manifest["packages"]:
+        # Lake hoists transitive packages next to Mathlib in the root project.
+        name = pkg["name"]
+        choices = [mathlib / manifest["packagesDir"] / name, mathlib.parent / name]
+        found = {p.resolve() for p in choices if p.is_dir()}
+        if len(found) != 1:
+            raise ReplayError(f"missing or ambiguous package {name}: {choices}")
+        inputs.append((name, found.pop(), pkg["rev"]))
     identities = {}
     for name, path, rev in inputs:
         archive = archives / (name + ".tar.gz") if archives else None
@@ -626,7 +654,8 @@ def audit(lean, public, objects):
     for name in TARGETS:
         src += "#check JSP960.TrueFourCycle." + name + "\n"
         src += "#print axioms JSP960.TrueFourCycle." + name + "\n"
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [objects, *public])))
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [objects, *public])),
+               LEAN_ABORT_ON_PANIC="1", LEAN_NUM_THREADS="1")
     result = subprocess.run([str(lean), *STRICT, "--stdin"], env=env, input=src.encode(),
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (objects / "axioms.txt").write_bytes(result.stdout)
@@ -647,7 +676,8 @@ def main():
     parser.add_argument("--archives", type=Path)
     parser.add_argument("--lean", type=Path)
     parser.add_argument("--objects", type=Path)
-    parser.add_argument("--warm", action="store_true", help="reuse mapped imports in isolated Lean environments")
+    parser.add_argument("--warm", action="store_true",
+                        help="use the compatibility frontend worker, one process per module")
     parser.add_argument("--keep-going", action="store_true")
     parser.add_argument("--review-repairs", action="store_true")
     parser.add_argument("--jobs", type=int, default=1)

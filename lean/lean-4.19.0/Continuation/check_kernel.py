@@ -24,15 +24,18 @@ def public_imports(plan, supplements):
     return sorted(imports)
 
 
-def object_entry(name, root, imports):
+def object_entry(name, root, source, imports):
     path = root / replay.module_path(name, ".olean")
-    return {"moduleName": name, "path": str(path), "imports": imports}
+    is_module, _ = replay.source_header(source.read_text(encoding="utf8"), source)
+    replay.artifact_hashes(path, is_module)
+    return {"moduleName": name, "path": str(path), "sourcePath": str(source), "imports": imports}
 
 
 def run_checker(lean, public, plan_path, checker, expected):
     # The checker loads only the public baseline through LEAN_PATH. Each private
     # object is read directly from the verified path in the plan.
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, public)))
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, public)),
+               LEAN_ABORT_ON_PANIC="1", LEAN_NUM_THREADS="1")
     command = [str(lean), *replay.STRICT, "--run", str(checker), str(plan_path)]
     totals = []
     panicked = False
@@ -83,17 +86,15 @@ def run_kernel_replay(lean, mathlib, archives, objects):
 
         with tempfile.TemporaryDirectory(prefix=".kernel-replay-", dir=objects) as directory:
             scratch = Path(directory)
-            entries = [object_entry(name, objects, plan.local[name][3]) for name in plan.order]
+            entries = [object_entry(name, objects, plan.local[name][1], plan.local[name][3])
+                       for name in plan.order]
             for module, (source, dependencies) in supplements.items():
                 path = scratch / replay.module_path(module, ".lean")
-                entry = object_entry(module, scratch, dependencies)
-                dest = Path(entry["path"])
+                dest = scratch / replay.module_path(module, ".olean")
                 path.write_bytes(source)
                 audit_endpoints.run_lean(
                     lean, [scratch, objects, *public], [f"--root={scratch}", "-o", str(dest), str(path)])
-                if not dest.is_file():
-                    raise replay.ReplayError(f"Lean did not produce {module}.olean")
-                entries.append(entry)
+                entries.append(object_entry(module, scratch, path, dependencies))
             plan_path = scratch / "kernel-plan.json"
             plan_path.write_text(json.dumps({"publicImports": imports, "localObjects": entries}), encoding="utf8")
             checker = scratch / CHECKER.name

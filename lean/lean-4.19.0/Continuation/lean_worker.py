@@ -25,11 +25,11 @@ class Worker:
             pass
         proc.stdout.close()
 
-    def run(self, name, source, staged, deps, out, timeout, memory, process_rss_kib):
-        """Return the worker result and observed peak KiB. Only OK permits reuse."""
+    def run(self, name, root, source, staged, deps, out, timeout, memory, process_rss_kib):
+        """Return the one-request worker result and observed peak KiB."""
         proc = self.process
         nonce = secrets.token_hex(16)
-        fields = [nonce, name, str(source), str(staged), *deps]
+        fields = [nonce, name, str(root), str(source), str(staged), *deps]
         if any(any(ch in field for ch in "\r\n\t") for field in fields):
             out.write(b"Invalid worker request field.\n")
             return "ERROR", 0
@@ -72,12 +72,18 @@ class Worker:
                 for line in proc.stdout:
                     if line.startswith(marker):
                         result = line[len(marker):].rstrip(b"\r\n")
-                        if result in (b"OK", b"FAIL", b"RESET") and line.endswith(b"\n"):
+                        if status == "ERROR" and result in (b"OK", b"FAIL") and line.endswith(b"\n"):
                             status = result.decode("ascii")
                         else:
                             reason = "malformed worker response"
-                        break
-                    out.write(line)
+                            status = "ERROR"
+                            break
+                    else:
+                        out.write(line)
+                exit_code = proc.wait()
+                if (status == "OK" and exit_code != 0) or (status == "FAIL" and exit_code != 1):
+                    reason = f"worker exit status {exit_code} disagrees with the response"
+                    status = "ERROR"
             except (OSError, ValueError) as exc:
                 reason = f"worker I/O failed: {exc}"
         except BaseException:

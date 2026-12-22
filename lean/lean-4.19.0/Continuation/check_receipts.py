@@ -16,7 +16,7 @@ def verify(objects):
         path = objects / ".stamps" / replay.module_path(name, ".json")
         if not path.is_file():
             continue
-        _, _, source, imports = plan.local[name]
+        _, source_path, source, imports = plan.local[name]
         missing = [d for d in imports if d in plan.local and d not in stamps]
         if missing:
             # A concurrent compiler can finish a dependency and then its child
@@ -25,8 +25,10 @@ def verify(objects):
         stamp = json.loads(path.read_text(encoding="utf8"))
         expected = replay.hash_json([env["external"], name, source,
             [(d, stamps[d]["fingerprint"] if d in plan.local else "public") for d in imports]])
-        actual = replay.sha_file(objects / replay.module_path(name, ".olean"))
-        required = {"schema": replay.SCHEMA, "fingerprint": expected, "object_sha256": actual,
+        is_module, _ = replay.source_header(source_path.read_text(encoding="utf8"), source_path)
+        artifacts = replay.artifact_hashes(objects / replay.module_path(name, ".olean"), is_module)
+        required = {"schema": replay.SCHEMA, "fingerprint": expected,
+                    "object_sha256": artifacts[".olean"], "artifacts": artifacts,
                     "source_sha256": source, "flags": replay.STRICT, "deps": imports}
         if not replay.valid_compiler(stamp) or any(stamp.get(k) != v for k, v in required.items()):
             raise replay.ReplayError(f"invalid receipt at {name}")

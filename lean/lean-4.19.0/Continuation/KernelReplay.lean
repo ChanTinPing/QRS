@@ -1,20 +1,20 @@
 module
 
 /-
-Independent kernel replay of the JSP960 project objects on Lean 4.19.
+Independent kernel replay of the JSP960 project objects on Lean 4.37.1.
 The duplicate theorem rule follows Lean.Environment.finalizeImport
 (Lean/Environment.lean, Apache-2.0, Microsoft Corporation).
 -/
 public import Lean
-@[expose] public section
 
-open Lean
+open Lean Elab
 
 namespace JSP960KernelReplay
 
 structure Object where
   moduleName : String
   path : String
+  sourcePath : String
   imports : Array String
   deriving FromJson
 
@@ -38,19 +38,30 @@ structure Counts where
   skipped : Nat := 0
   duplicates : Nat := 0
 
-def checkObject (modules : NameSet) (env : Environment) (entry : Object) :
-    IO (Environment × Counts) := do
+def checkObject (modules : NameSet) (env : Kernel.Environment) (entry : Object) :
+    IO (Kernel.Environment × Counts × Array CompactedRegion) := do
   let name := entry.moduleName.toName
   if modules.contains name then throw (IO.userError s!"Duplicate module {name}")
-  let (data, _) ← readModuleData entry.path
-  -- Serialized expressions in the checked environment refer into these compacted
-  -- regions. Keep them mapped until process exit.
-  let imports := data.imports.toList.map (·.module)
-  unless imports.head? == some `Init &&
-      (imports.drop 1).eraseDups == entry.imports.toList.map String.toName do
+  let ctx := Parser.mkInputContext (← IO.FS.readFile entry.sourcePath) entry.sourcePath
+  let (header, _, diagnostics) ← Parser.parseHeader ctx
+  unless diagnostics.toList.isEmpty do
+    throw (IO.userError s!"Invalid source header for {name}")
+  let explicit := HeaderSyntax.imports header (includeInit := false)
+  let expected := HeaderSyntax.toModuleHeader header
+  unless (explicit.toList.map (·.module)).eraseDups == entry.imports.toList.map String.toName do
+    throw (IO.userError s!"Source imports differ from the plan for {name}")
+  let path := System.FilePath.mk entry.path
+  let server := OLeanLevel.server.adjustFileName path
+  let priv := OLeanLevel.private.adjustFileName path
+  let paths := if expected.isModule then #[path, server, priv] else #[path]
+  let parts ← readModuleDataParts paths
+  let some (first, _) := parts[0]? | throw (IO.userError s!"No object data for {name}")
+  let some (data, _) := parts.back? | throw (IO.userError s!"No replay data for {name}")
+  unless first.isModule == expected.isModule && data.isModule == expected.isModule &&
+      first.imports == expected.imports && data.imports == expected.imports do
     throw (IO.userError s!"Object imports differ from the verified source for {name}")
   for imp in data.imports do
-    unless !imp.runtimeOnly && modules.contains imp.module do
+    unless modules.contains imp.module do
       throw (IO.userError s!"Missing kernel replay dependency {imp.module} of {name}")
   unless data.constNames == data.constants.map (·.name) do
     throw (IO.userError s!"Inconsistent constant table of {name}")
@@ -63,7 +74,7 @@ def checkObject (modules : NameSet) (env : Environment) (entry : Object) :
       throw (IO.userError s!"Duplicate declaration {ci.name} in {name}")
     names := names.insert ci.name
     -- Lean may materialize the same equation theorem in separate modules.
-    if let some previous := env.toKernelEnv.find? ci.name then
+    if let some previous := env.find? ci.name then
       let (.thmInfo a, .thmInfo b) := (previous, ci)
         | throw (IO.userError s!"Conflicting declaration {ci.name} in {name}")
       unless a.name == b.name && a.type == b.type && a.levelParams == b.levelParams && a.all == b.all do
@@ -74,38 +85,43 @@ def checkObject (modules : NameSet) (env : Environment) (entry : Object) :
       if ci.isUnsafe || ci.isPartial then skipped := skipped + 1
   let env ← try env.replay constants catch err =>
     throw (IO.userError s!"Kernel rejected {name}. {err}")
+  for (_, ci) in constants.toList do
+    unless ci.isUnsafe || ci.isPartial || (env.find? ci.name).isSome do
+      throw (IO.userError s!"Kernel omitted {ci.name} in {name}")
   -- Keep the first signature as the importer does. Check each later proof in
   -- its own throwaway extension of the newly checked environment.
   for proof in equivalentProofs do
     let temporaryName := Name.str name ("_kernelReplayDuplicate." ++ toString proof.name)
     let decl := Declaration.thmDecl { proof with name := temporaryName, all := [temporaryName] }
-    if let .error err := env.toKernelEnv.addDeclCore 0 decl (cancelTk? := none) then
+    if let .error err := env.addDeclCore 0 0 decl (cancelTk? := none) then
       let detail ← (err.toMessageData {}).toString
       throw (IO.userError s!"Kernel rejected duplicate proof {proof.name} in {name}. {detail}")
   return (env, {
     safe := constants.size - skipped + equivalentProofs.size
     skipped
     duplicates := equivalentProofs.size
-  })
+  }, parts.map (·.2))
 
 def run (plan : Plan) : IO Unit := do
   let started ← IO.monoMsNow
   let publicImports : Array Import := plan.publicImports.map fun name => { module := name.toName }
-  let mut env ← importModules publicImports {} (trustLevel := 0) (loadExts := false)
+  let baseline ← importModules publicImports {} (trustLevel := 0) (loadExts := false)
+  let mut env := baseline.toKernelEnv
   let mut modules : NameSet := ∅
-  for name in env.allImportedModuleNames do
+  for name in baseline.allImportedModuleNames do
     modules := modules.insert name
   writeLine s!"Loaded {modules.size} public baseline modules."
   let mut safe := 0
   let mut skipped := 0
   let mut duplicates := 0
   let mut processed := 0
+  -- Replayed expressions may refer to shared data in any of the mapped parts.
+  -- Hold the regions for the lifetime of this kernel environment.
+  let mut regions : Array CompactedRegion := #[]
   for entry in plan.localObjects do
-    let (next, counts) ← checkObject modules env entry
-    -- Keep the checked kernel environment across modules. The elaborator's
-    -- per-module name index cannot contain equal user names from different
-    -- modules' private declaration namespaces.
-    env := Environment.ofKernelEnv next.toKernelEnv
+    let (next, counts, parts) ← checkObject modules env entry
+    env := next
+    regions := regions ++ parts
     modules := modules.insert entry.moduleName.toName
     processed := processed + 1
     safe := safe + counts.safe
@@ -114,10 +130,12 @@ def run (plan : Plan) : IO Unit := do
     if processed % 250 == 0 then
       writeLine s!"Kernel replayed {processed}/{plan.localObjects.size} modules."
   writeLine s!"TOTAL\t{processed}\t{safe}\t{skipped}\t{duplicates}\t{(← IO.monoMsNow) - started}"
+  Runtime.forget regions
 
 end JSP960KernelReplay
 
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
+  initSearchPath (← Lean.getBuildDir)
   match args with
   | [plan] => JSP960KernelReplay.run (← JSP960KernelReplay.readPlan plan)
   | _ => throw (IO.userError "Provide one kernel replay plan path.")

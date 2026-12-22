@@ -13,6 +13,19 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Sources"
+CONTINUATION = HERE / "Continuation" / "Sources"
+# Follow the same provider as Lake for the overlapping host module and
+# use the continuation-only proof of degree_gate_arbitrary_fork_decode.
+COMPAT = {
+    "BookPrivateCavitySameMStaticTrueDegreeGateHostArbitraryEnds",
+    "BookPrivateCavitySameMStaticTrueDegreeGateHostArbitraryForkDecodeCompat",
+}
+
+
+def source_dir(mod):
+    return CONTINUATION if mod in COMPAT else SRC
+
+
 STRICT_REPLAY = runpy.run_path(str(HERE / "Continuation" / "replay.py"))
 parse_imports = STRICT_REPLAY["imports"]
 PIN = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
@@ -40,7 +53,7 @@ def order(roots):
         mod = todo.pop()
         if mod in deps:
             continue
-        path = SRC / (mod + ".lean")
+        path = source_dir(mod) / (mod + ".lean")
         src = path.read_text(encoding="utf-8-sig")
         deps[mod] = []
         for dep in parse_imports(src, path):
@@ -64,10 +77,10 @@ def checkpoint_plan(roots):
     names = frozenset(modules)
     local, public = {}, set()
     for name in modules:
-        source = SRC / (name + ".lean")
+        source = source_dir(name) / (name + ".lean")
         data = source.read_bytes()
         dependencies = parse_imports(data.decode("utf-8-sig"), source)
-        local[name] = SRC, source, hashlib.sha256(data).hexdigest(), dependencies
+        local[name] = source.parent, source, hashlib.sha256(data).hexdigest(), dependencies
         public.update(dep for dep in dependencies if dep not in names)
     plan = SimpleNamespace(local=local, order=modules, remote=public)
     digest = STRICT_REPLAY["hash_json"](
@@ -173,8 +186,9 @@ def main():
         env["LEAN_PATH"] = os.pathsep.join([tmp, env.get("LEAN_PATH", "")])
         for i, mod in enumerate(modules, 1):
             print(f"[{i}/{len(modules)}] {mod}", flush=True)
-            subprocess.run(["lean", "-DwarningAsError=true", "-R", str(SRC),
-                            "-o", str(Path(tmp) / (mod + ".olean")), str(SRC / (mod + ".lean"))],
+            src = source_dir(mod)
+            subprocess.run(["lean", "-DwarningAsError=true", "-R", str(src),
+                            "-o", str(Path(tmp) / (mod + ".olean")), str(src / (mod + ".lean"))],
                            env=env, check=True)
         names = [n for r in roots for n in ROOTS[r]]
         audit = Path(tmp) / "EndpointAudit.lean"

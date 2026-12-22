@@ -49,7 +49,8 @@ run_elab
 
 
 def run_lean(lean, search_path, args, source=None):
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, search_path)))
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, search_path)),
+               LEAN_ABORT_ON_PANIC="1", LEAN_NUM_THREADS="1")
     result = subprocess.run([str(lean), *replay.STRICT, *args], env=env, input=source,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     output = result.stdout.decode("utf8", errors="replace").strip()
@@ -64,11 +65,15 @@ def require_complete(plan, stamps, objects):
         raise replay.ReplayError(
             f"incomplete replay with {len(stamps)}/{len(plan.order)} valid receipts. "
             f"First missing module is {missing[0]}.")
-    expected = {replay.module_path(name, ".olean") for name in stamps}
-    for path in objects.rglob("*.olean"):
+    expected = {replay.module_path(name, ext)
+                for name, stamp in stamps.items() for ext in stamp["artifacts"]}
+    for path in objects.rglob("*"):
+        ext = next((ext for ext in replay.PARTS if path.name.endswith(ext)), None)
+        if ext is None:
+            continue
         relative = path.relative_to(objects)
         # Scratch directories such as .build-* cannot resolve as Lean modules.
-        module = ".".join(relative.with_suffix("").parts)
+        module = ".".join((*relative.parent.parts, relative.name[:-len(ext)]))
         if replay.MOD.fullmatch(module) and relative not in expected:
             raise replay.ReplayError(f"unreceipted object on replay search path {path}")
 
@@ -114,8 +119,8 @@ def run_audit(lean, mathlib, archives, objects):
                 dest = scratch / replay.module_path(module, ".olean")
                 path.write_bytes(source)
                 run_lean(lean, [objects, *public], [f"--root={scratch}", "-o", str(dest), str(path)])
-                if not dest.is_file():
-                    raise replay.ReplayError(f"Lean did not produce {module}.olean")
+                is_module, _ = replay.source_header(source.decode("utf8"), path)
+                replay.artifact_hashes(dest, is_module)
             source = audit_source(["Lean", replay.ROOT, *supplements], TARGETS)
             report = run_lean(lean, [scratch, objects, *public], ["--stdin"], source.encode("utf8"))
 
