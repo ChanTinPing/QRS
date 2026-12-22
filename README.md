@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md)
 
+[Lean 4.37.1 statement index](docs/palomar/README.md) · [Verification records](docs/palomar/ACCEPTANCE.md)
+
 Start with the complete graph on $n$ vertices. At each step, choose a triangle uniformly at random and delete its three edges. Stop when no triangles remain.
 
 **Can we predict what the final graph will look like?**
@@ -115,6 +117,12 @@ The first four problems concern random satisfiability and graph colouring. The n
 The [paper index](papers/README.md) links to the LaTeX sources and supplementary files for all nine papers. The guide to [shared proof techniques](papers/shared/README.md) shows how the same arguments recur across problems.
 
 The [Lean verification guide](VERIFICATION.md) covers [verification and replay status by paper](VERIFICATION.md#coverage) and [which versions of Lean and Mathlib to use](VERIFICATION.md#toolchain-policy).
+
+The [Palomar comparison project](docs/palomar/README.md) groups the selected
+QRS theory and eight applications by result. Each entry has a self-contained
+statement, a separate proof module, source metadata and a comparison file.
+Run the commands from the repository root. The [status by entry](docs/palomar/ACCEPTANCE.md)
+separates local checks from official verification and registration.
 
 ## Human–AI collaboration
 

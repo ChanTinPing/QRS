@@ -38,6 +38,9 @@ The [QRS library](lean/lean-4.34.1/Response/QRS.lean) passed strict compilation 
 ### Clean release build
 
 For the module edition see the [current reproduction commands](lean/lean-4.34.1/proofs/sat3/README.md#lean-4371-module-edition).
+The [module edition audit](lean/lean-4.34.1/proofs/sat3/checks/module-4.37.1/README.md)
+matched all 2,770 selected sources to the recorded Git revision. The nine
+threshold and model checks used only the three standard axioms.
 Regenerating all 625 certificates from the archived inputs and packing
 36,426,911 words reproduced the 271,498,611 checked-in bytes. The
 [separate comparison of row 79](lean/lean-4.34.1/proofs/sat3/README.md#checking-one-matrix-row)
@@ -126,6 +129,20 @@ python3 proofs/verify.py zigzag --plan-only
 
 After preparing Mathlib, replace `--plan-only` with `-j 1` to compile and audit the [ER](lean/lean-4.34.1/proofs/er/ERThreshold.lean), [regular](lean/lean-4.34.1/proofs/regular/DotRegularActualFinal.lean) or [Zigzag](lean/lean-4.34.1/proofs/zigzag/ZigzagConjecture10.lean) theorem. Add `--rev HEAD` to read committed sources in a Git checkout. The [replay guide](lean/lean-4.34.1/proofs/README.md) lists the expected counts and warning exceptions for 2,474 distinct source paths.
 
+The [module edition graph checks](lean/lean-4.34.1/proofs/checks/module-4.37.1/README.md)
+rebuilt all three source sets. The independent imports checked 8,461 theorem
+declarations for ER, 6,638 for regular graphs and 7,258 for Zigzag. The six
+named endpoints used only the three standard axioms. The counts overlap
+because the papers share modules.
+
+The ER replay and the root Lake project select different copies of
+`Response.SATGraph.Sew`. The [standalone copy](lean/lean-4.34.1/Response/SATGraph/Sew.lean)
+retains the section variable `[Fintype A]` for `same_inventory`. The
+[root project's copy](lean/lean-4.34.1/proofs/sat3/Response/SATGraph/Sew.lean)
+omits that unused parameter. The other 910 module paths in the ER lock
+agree with the root project's selection. Keep the two build directories
+separate when reproducing these checks.
+
 ### Long-range spin glasses
 
 The [theorem guide](papers/spin-glass/attachments/VERIFICATION.md) links the statements to their Lean proofs and checked types. The [formula index](papers/spin-glass/attachments/FORMALIZATION.md) covers the numbered displays and both appendices. For the general [finite-variance result](lean/lean-4.34.1/proofs/spin-glass/Disorder.lean) the two exterior signs use the same disorder. Under symmetry the [fixed-exterior oscillation](lean/lean-4.34.1/proofs/spin-glass/GibbsEquations.lean) holds almost surely at all sites of the selected exhaustion.
@@ -137,7 +154,9 @@ python3 proofs/verify.py spin-glass --plan-only
 python3 proofs/verify.py spin-glass -j 2
 ```
 
-The [Lean 4.37.1 cold replay](lean/lean-4.34.1/proofs/spin-glass/checks/lean-4.37.1/README.md) compiled all 211 modules, audited all 186 named endpoints, and matched 3,708 local declarations in the kernel.
+The [module edition cold replay](lean/lean-4.34.1/proofs/spin-glass/checks/module-4.37.1/README.md) rebuilt all 211 modules with warnings treated as errors. The two passes agreed on 3,710 declarations, including 2,994 theorems and all 186 requested endpoints. Their axiom dependencies lie within the three standard axioms.
+
+The [pre-module Lean 4.37.1 cold replay](lean/lean-4.34.1/proofs/spin-glass/checks/lean-4.37.1/README.md) compiled all 211 modules, audited all 186 named endpoints, and matched 3,708 local declarations in the kernel.
 
 The [historical Windows runs](lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) rebuilt 211 modules from committed files and from an unpacked source archive, with warnings treated as errors. The import audit and Lean kernel replay agreed on all 3,685 local declarations. The [replay instructions](lean/lean-4.34.1/proofs/spin-glass/REPLAY.md) describe the trusted external dependencies and the checks performed.
 

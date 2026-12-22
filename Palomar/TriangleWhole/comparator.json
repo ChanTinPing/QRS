@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.TriangleWhole.Challenge",
+  "solution_module": "Palomar.TriangleWhole.Solution",
+  "theorem_names": [
+    "Palomar.TriangleWhole.centered_four_cycle_limit",
+    "Palomar.TriangleWhole.matched_edge_count_tv_one",
+    "Palomar.TriangleWhole.arbitrary_mixture_tv_one",
+    "Palomar.TriangleWhole.conditional_tv_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

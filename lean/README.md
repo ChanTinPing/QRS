@@ -1,14 +1,22 @@
 # Lean projects
 
-[All papers](../papers/README.md) · [Verification guide](../VERIFICATION.md)
+[Paper index](../papers/README.md) · [Statement index](../docs/palomar/README.md) · [Verification records](../docs/palomar/ACCEPTANCE.md)
 
-| Project | What it checks | Where to start |
-|---|---|---|
-| [Triangle-removal project](lean-4.19.0/lean-toolchain) | JSP-960, the random triangle-removal process | [Base replay](lean-4.19.0/README.md) for codegrees and samples; [four-cycle continuation](lean-4.19.0/Continuation/README.md) for whole-graph separation |
-| [Shared project](lean-4.34.1/lean-toolchain) | The shared project for QRS and the other seven papers | [Lake configuration](lean-4.34.1/lakefile.toml) and [build commands](../VERIFICATION.md#reproduction) |
+All entries use **Lean 4.37.1** and Mathlib at
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Use the
+[root Lakefile](../lakefile.toml) for the Palomar entries. The version
+numbers below are historical directory names. The nested projects retain
+the source layouts and separate replay commands used by the papers.
 
-Both projects pin Lean **4.37.1** and Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. They use separate build directories because the triangle-removal replay has its own source layout and module names. The directory names in the links are retained for compatibility; the toolchain files determine the actual Lean version. The proof sources for [ER](lean-4.34.1/proofs/er/PORTABLE-REPLAY.md), [regular graphs](lean-4.34.1/proofs/regular/REPLAY.md) and [Zigzag](lean-4.34.1/proofs/zigzag/REPLAY.md) are included. For these three papers, follow the [separate replay commands](../VERIFICATION.md#graph-colouring-replays) after downloading the complete project. Their earlier research checks do not replace a fresh build of the export. See the [coverage table](../VERIFICATION.md#coverage) for details.
+| Sources | Coverage | Reproduction |
+| --- | --- | --- |
+| [QRS theory](lean-4.34.1/Response/QRS.lean) | Representation, transport, moments, Gram comparisons and compression | [Root comparison and three theory families](../docs/palomar/README.md) |
+| [3-SAT](lean-4.34.1/proofs/sat3/README.md) | Strict threshold in both proper-clause models | [Compact certificates and cold replay](lean-4.34.1/proofs/sat3/README.md#independent-reproduction-and-strict-replay) |
+| [ER](lean-4.34.1/proofs/er/PORTABLE-REPLAY.md), [regular](lean-4.34.1/proofs/regular/REPLAY.md) and [Zigzag](lean-4.34.1/proofs/zigzag/REPLAY.md) | Sparse and dense random graph colouring | [Replay drivers](../VERIFICATION.md#graph-colouring-replays) |
+| [Triangle removal](lean-4.19.0/README.md) | Whole graph, samples and maximum codegree | [Base](lean-4.19.0/README.md) and [continuation](lean-4.19.0/Continuation/README.md) |
+| [Sum-free sets](lean-4.34.1/Response/SumFree.lean) and [hypercube](lean-4.34.1/Response/Cube/UniformStep.lean) | Terminal sizes of the two greedy processes | [SumFree](../Palomar/SumFree/README.md) and [Cube](../Palomar/Cube/README.md) |
+| [Spin glasses](lean-4.34.1/proofs/spin-glass/SpinGlass.lean) | Five main results, a lemma, two corollaries and two appendices | [Statement map](../Palomar/SpinGlass/README.md) and [replay](lean-4.34.1/proofs/spin-glass/REPLAY.md) |
 
-[Both strict sides of the original 3-SAT threshold](../VERIFICATION.md#random-3-sat) have passed an end-to-end check. The [threshold proof, exact certificate inputs and replay instructions](lean-4.34.1/proofs/sat3/README.md) are included. The [coverage table](../VERIFICATION.md#coverage) distinguishes already checked theorem endpoints from fresh replay of the complete export.
-
-For [long-range spin glasses](../papers/spin-glass/README.md), [SpinGlass](lean-4.34.1/proofs/spin-glass/SpinGlass.lean) imports all results in one module. The [theorem guide](../papers/spin-glass/attachments/VERIFICATION.md) covers all five theorems, the lemma, both corollaries and both appendices. See the [replay commands](lean-4.34.1/proofs/spin-glass/REPLAY.md) and [records of the two clean builds and kernel checks](lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md).
+Earlier LeanChecker, kernel and axiom logs record their own source
+revisions. For this edition, compare the named declarations with the
+commands in the [root guide](../docs/palomar/README.md#reproduce-one-entry).

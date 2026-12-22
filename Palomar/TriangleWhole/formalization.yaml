@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: "Whole-graph separation after random triangle removal"
+  description: >-
+    Repeatedly delete a uniformly chosen triangle from the complete graph.
+    In the terminal graph the four-cycle sum centered at the observed density
+    converges in probability to 8/3 after normalization. The terminal graph law
+    separates in total variation from every mixture of uniform laws on triangle-free
+    graphs with prescribed edge count and inherited degree parity, including
+    the mixture using the true distribution of the terminal edge count.
+    Even conditional on that count, the distance to the corresponding
+    uniform law tends to one in probability.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+sources:
+  - title: "What survives random triangle removal?"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/2612.05250v1"
+    note: "Theorem 1 on whole-graph separation and Theorem 4 on centered four-cycles."
+  - title: "Some of Paul's Favorite Problems, Problem 3.61"
+    authors: ["Béla Bollobás", "Paul Erdős"]
+    type: "other"
+    relationship: "background"
+    location: "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf#page=6"
+    note: "The question of describing the terminal graph."
+  - title: "Random triangle removal"
+    authors: ["Tom Bohman", "Alan Frieze", "Eyal Lubetzky"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1203.4223v3"
+    note: "Terminal edge-count exponent and trajectory estimates for the same process."
+  - title: "The hypergraph removal process"
+    type: "paper"
+    relationship: "background"
+    authors: ["Felix Joos", "Marcus Kühn"]
+    location: "https://arxiv.org/abs/2412.15039v2"
+    note: "Theorems 1.2–1.3 and Conjecture 16.2 address the scale and predicted leading constant of the terminal edge count. The signed four-cycle correction and the comparison at matched edge count require further information about the terminal graph."
+  - title: "The terminal leave in random greedy hypergraph matching"
+    authors: ["Peter Keevash"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2610.20414v1"
+    note: "Sharp terminal edge count and extension to hypergraph matching."
+  - title: "The sharp terminal leave in random triangle removal"
+    authors: ["OpenAI"]
+    type: "paper"
+    relationship: "background"
+    location: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026"
+    note: "Sharp terminal edge count for the same process."
+  - title: "Fixed subgraphs, distances and cuts in the terminal graph of random triangle removal"
+    authors: ["X. An"]
+    type: "paper"
+    relationship: "background"
+    location: "https://github.com/dawncx0825/JSP000960-triangle-removal/blob/d2ec5e3174cdbe4335d0c22c27fd75aff7af312b/paper/terminal-structure-revised.tex"
+    note: "Leading fixed-pattern survival probabilities and subgraph counts."
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/188.md"
+    relationship: "independent"
+    note: "OpenAI #188 verifies L² convergence of the terminal edge count divided by n^(3/2) to 1/(2√2) under the same uniform deletion process. This entry concerns the centred four-cycle statistic and separation from static laws with prescribed edge counts. The development does not use the OpenAI Lean code."
+  - id: "https://github.com/ChanTinPing/QRS/blob/9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3/lean/lean-4.19.0/Continuation/README.md"
+    relationship: "builds-on"
+    note: "Three whole-graph endpoints and the finite uniform-deletion and normalization identifications from the audited Lean 4.19 continuation."
+status:
+  scope: >-
+    Entire labelled terminal graph under successive uniform live-triangle
+    deletion. Realized-density signed four-cycle coefficient, matched and
+    arbitrary static-fiber mixtures, and separation conditional on the true
+    edge count. The arbitrary law admits every nonempty parity-constrained
+    exact-edge-count fiber. Mixtures restricted to the inherited modulo-three
+    sizes extend by zero weights. The normalized score is zero when its
+    denominator vanishes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Contributed mathematical arguments, Lean proofs, manuscript writing and Palomar packaging."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked the four statements against the
+    repository manuscript. The review covered the eight orientations of a
+    four-cycle, the observed-density normalization, parity constraints, total
+    variation on the fibers and the conditional consequence of matched mixing.
+    The review concerned statements and conventions. Mechanical checks are
+    recorded separately.
+alignment:
+  statements:
+    - {source: "Hexagon v1 Theorem 4, centered four-cycle normalization", lean: "Palomar.TriangleWhole.centered_four_cycle_limit", module: "Palomar.TriangleWhole.Solution", status: "proved"}
+    - {source: "Hexagon v1 Theorem 1, mixture using the true edge-count law", lean: "Palomar.TriangleWhole.matched_edge_count_tv_one", module: "Palomar.TriangleWhole.Solution", status: "proved"}
+    - {source: "Hexagon v1 Theorem 1, every sequence of static-fiber probability weights", lean: "Palomar.TriangleWhole.arbitrary_mixture_tv_one", module: "Palomar.TriangleWhole.Solution", status: "proved"}
+    - {source: "Hexagon v1 Theorem 1, conditional separation in probability given the true edge count", lean: "Palomar.TriangleWhole.conditional_tv_one", module: "Palomar.TriangleWhole.Solution", status: "proved"}
