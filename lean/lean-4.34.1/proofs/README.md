@@ -13,9 +13,10 @@ The default mode uses the project files in place, including in an unpacked sourc
 
 Each paper has its own pinned manifest paths and hashes. An inherited file may emit warnings only in a proof that explicitly allows its exact blob. Missing files, changes to a list or a source, extra unreachable modules, unresolved local imports and duplicate module names fail the check. Paths in the manifests are relative to **this Lean project**, including `Response/` for shared modules and `proofs/<paper>/` for additional modules.
 
-The replay receipts under each paper's `checks/` directory document their
-original source snapshots. A current plan check establishes the exact source
-and import closure only. It supplies no new compile, axiom or kernel receipt.
+The [graph-colouring checks](checks/module-4.37.1/README.md) and
+[spin-glass checks](spin-glass/checks/module-4.37.1/README.md) record fresh
+Lean 4.37.1 builds of the module edition. Each transcript identifies its
+own source revision. A plan check verifies source bytes and imports only.
 
 ## Compile and check the theorem statements
 

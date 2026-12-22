@@ -1,0 +1,11 @@
+be6b6eb450110401ff15ed7ac93392443265ba41 ERThreshold: 911 exact source modules, 46 hash-scoped warning exceptions
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+be6b6eb450110401ff15ed7ac93392443265ba41
+
+Compiled 911 modules. Checking independent import.
+Checking AuditRelease
+Checked 8461 theorem declarations in 911 modules. Axioms [Quot.sound, Classical.choice, propext].
+Response.ERLower.WordKernel.er_threshold_location :
+  Response.ER.largeColourThreshold ∧
+    (∀ᶠ (k : ℕ) in Filter.atTop, Response.ER.fixedSides k) ∧ ∀ᶠ (d : ℝ) in Filter.atTop, ∃ k, Response.ER.location d k
+'Response.ERLower.WordKernel.er_threshold_location' depends on axioms: [propext, Classical.choice, Quot.sound]

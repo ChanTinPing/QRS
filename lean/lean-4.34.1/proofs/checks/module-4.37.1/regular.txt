@@ -1,0 +1,21 @@
+5dad794c4da95954a2ffc845e85748e90cd4a2d0 DotRegularActualFinal: 917 exact source modules, 29 hash-scoped warning exceptions
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+5dad794c4da95954a2ffc845e85748e90cd4a2d0
+
+Compiled 917 modules. Checking independent import.
+Checking AuditRelease
+Checked 6638 theorem declarations in 916 modules. Axioms [Quot.sound, Classical.choice, propext].
+Response.Regular.DotOuter.regular_sides_actual :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (d : ℕ),
+      3 ≤ d →
+        (d < Response.Regular.locator k ∨ d = Response.Regular.locator k ∧ Response.Regular.positiveAt k →
+            Filter.Tendsto (Response.Regular.cdf d k) (Response.Regular.admissible d) (nhds 1)) ∧
+          (Response.Regular.locator k < d ∨ d = Response.Regular.locator k ∧ ¬Response.Regular.positiveAt k →
+            Filter.Tendsto (Response.Regular.cdf d k) (Response.Regular.admissible d) (nhds 0))
+'Response.Regular.DotOuter.regular_sides_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Response.Regular.DotOuter.regular_chromatic_actual :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    Filter.Tendsto (Response.Regular.mass d (Response.Regular.DotOuter.exactAnswer d)) (Response.Regular.admissible d)
+      (nhds 1)
+'Response.Regular.DotOuter.regular_chromatic_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
