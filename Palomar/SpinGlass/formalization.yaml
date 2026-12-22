@@ -52,12 +52,42 @@ sources:
     authors: ["Alberto Gandolfi", "Charles M. Newman", "Daniel L. Stein"]
     location: "https://doi.org/10.1007/BF02099766"
     note: "Weak uniqueness and the long-range infinite-volume setting."
-  - title: "Complexity as information in spin-glass Gibbs states and metastates"
+  - title: "Complexity as information in spin-glass Gibbs states and metastates: upper bounds at nonzero temperature and long-range models"
     type: "paper"
     relationship: "background"
     authors: ["Nicholas Read"]
     location: "https://arxiv.org/abs/2108.11849v3"
     note: "Appendix A.4 treats positive-temperature Gibbs properties of metastate samples in long-range models."
+  - title: "Existence of a Phase Transition in the One-Dimensional Ising Spin Glass Model with Long-Range Interactions on the Nishimori Line"
+    type: "paper"
+    relationship: "background"
+    authors: ["Manaka Okuyama", "Masayuki Ohzeki"]
+    location: "https://arxiv.org/abs/2604.07130v2"
+    note: "Theorems 2 and 3 and Corollary 4 treat the Nishimori line for variance exponents between 1 and 3/2. The present model has centered Gaussian couplings and variance exponent 2σ between 1 and 2."
+  - title: "Dancing with frustration. Short-range Ising spin glasses: what is proved, what is believed, and where proofs break"
+    type: "paper"
+    relationship: "background"
+    authors: ["Yan Ru Pei"]
+    location: "https://peabrane.github.io/files/pei-2026-dancing-with-frustration.pdf"
+    note: "Problem 12.19(b) concerns weak uniqueness. Lemma 12.12 gives a telescoping estimate. The comparison for the hierarchical model addresses the unperturbed alternative in Problem 12.14. The general perturbed rate question remains outside the claim."
+  - title: "Towards the spin-glass transition in finite dimensions via blue percolation"
+    type: "paper"
+    relationship: "background"
+    authors: ["Yan Ru Pei"]
+    location: "https://arxiv.org/abs/2609.22301v2"
+    note: "The manuscript uses the parallel-edge case of Proposition 5.1, equation (31), for a stronger high-temperature comparison. The Lean proof uses a direct Gaussian Poincaré estimate."
+  - title: "Exponential decay of squared correlations in Gaussian Ising spin glasses"
+    type: "paper"
+    relationship: "background"
+    authors: ["Yan Ru Pei"]
+    location: "https://doi.org/10.5281/zenodo.25165041"
+    note: "The manuscript explains how the multigraph approximation applied to Theorem 1 gives a uniform sum of squared correlations when the maximum variance row sum is at most 0.617. This comparison extends beyond the formalized high-temperature range."
+  - title: "Joint concavity of Gaussian spin glass pressure in the interaction variances"
+    type: "paper"
+    relationship: "background"
+    authors: ["Yan Ru Pei"]
+    location: "https://doi.org/10.5281/zenodo.25120695"
+    note: "Theorem 7 uses a Gaussian field with equal site variances to control mean overlap. The QRS proof also treats site-dependent variances and the negative part of the overlap."
 automation:
   methods:
     - method: "agent"
@@ -76,6 +106,9 @@ review:
     fixed joint limit. The review concerned statements and model conventions.
     The Hexagon provenance makes no claim of human checking of the derivations.
 related_formalizations:
+  - id: "https://github.com/ChanTinPing/QRS/blob/b094e0aa2f20115b3b416acfb4daa7f3ff7c385d/papers/spin-glass/attachments/VERIFICATION.md"
+    relationship: "builds-on"
+    note: "The Hexagon v1 reference records the historical Lean 4.34.1 proof. Its index maps the 211-module replay and the appendix statements to that source edition."
   - id: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/proofs/spin-glass/GaussianOrder.lean"
     relationship: "builds-on"
     note: "This is the earlier QRS Lean development for the same paper. The Solution reuses its proofs and supplies an explicit test-function formulation of disintegration statistics."

@@ -19,7 +19,7 @@ sources:
     type: "paper"
     relationship: "formalizes"
     location: "https://hexagonmath.org/2612.04864v1"
-    note: "Version 1, December 20, 2026, Theorem 1(A) and 1(B), with the Lean proof correspondence in Section 5."
+    note: "Version 1, December 20, 2026, Theorem 1(A) and 1(B), with the Lean proof correspondence in Section 5. The QRS manuscript and Lean endpoint appeared on December 15, 2026. The repository PDF is that earlier manuscript, with a different title and organization."
   - title: "How does the chromatic number of a random graph vary?"
     authors: ["Annika Heckel", "Oliver Riordan"]
     contributors:
@@ -42,7 +42,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/proofs/zigzag/ZigzagConjecture10.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "This entry reuses the proof published in the QRS repository. Hexagon v1 cites the QRS snapshot 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3. The current Solution uses the Lean 4.37.1 port."
 status:
   scope: "Both full-sequence window bounds for the ordinary chromatic number at probability one half. Gaussian limits and other edge probabilities are outside the comparison."
   sorry_count: 0

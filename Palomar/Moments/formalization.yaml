@@ -41,7 +41,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/MomentClosure.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "The Solution reuses the original proofs in MomentClosure.lean, SeparatedRows.lean and RetentionOrder.lean. These cover single-slot closure, separated whole-table tests and the converse for repeated selection."
 status:
   scope: "Finite independent experiments, fixed-prior row and single-slot characterizations, finite witnesses, and positive weights preserving order across all finite experiments. The single-interior-summary converse, approximate bounds and multistage selection are outside the comparison."
   sorry_count: 0

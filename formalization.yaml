@@ -35,7 +35,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Coarse.lean"
     relationship: "builds-on"
-    note: "The same project's original proofs have been ported to Lean 4.37.1 and are directly imported by Solution."
+    note: "In this release, Foundation.lean supplies the finite representation and rejection construction and Coarse.lean treats universal tests. The Solution imports the migrated QRS proofs."
 status:
   scope: >-
     Representation, realization, the universal record test, independent

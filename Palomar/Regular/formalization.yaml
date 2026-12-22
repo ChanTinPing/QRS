@@ -33,10 +33,16 @@ sources:
     relationship: "background"
     location: "https://arxiv.org/abs/1812.09691v4"
     note: "Theorem 1.1 provides the noncolourability direction in the paper's comparison. The Lean endpoint uses a direct argument."
+  - title: "Threshold values, stability analysis and high-q asymptotics for the coloring problem on random graphs"
+    type: "paper"
+    relationship: "background"
+    authors: ["Florent Krzakala", "Andrea Pagnani", "Martin Weigt"]
+    location: "https://arxiv.org/abs/cond-mat/0403725v2"
+    note: "Equations (35) and (49) give the scalar warning recursion and complexity prediction relevant to the regular case. The QRS statement gives the strict-side conclusions for simple regular graphs."
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/proofs/regular/DotRegularActualFinal.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "The public QRS release on December 15, 2026 already contained the proof and paper. Hexagon v1 links the QRS snapshot 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3. This entry migrates the proof and identifies the simple-graph law."
 status:
   scope: "The fixed-point uniqueness and nonzero sign, the decision at and away from the locator, and one-point concentration for all sufficiently large fixed degrees. No numerical asymptotic cutoff, joint growth regime, or verified reference program is included."
   sorry_count: 0

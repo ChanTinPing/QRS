@@ -62,6 +62,18 @@ sources:
       Theorem 4 estimates the expected greedy independent set size via
       a tree comparison for large-girth hosts. The square hypergraph
       has short cycles even in large dimensions.
+  - title: "The sharp terminal leave in random triangle removal"
+    type: "paper"
+    relationship: "background"
+    authors: ["OpenAI"]
+    location: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026"
+    note: "Sections 3–5 develop joint searches in priority order for triangle removal. The cube analysis merges three lists with different stopping times and uses the last arrival of a triple."
+  - title: "The terminal leave in random greedy hypergraph matching"
+    type: "paper"
+    relationship: "background"
+    authors: ["Peter Keevash"]
+    location: "https://arxiv.org/abs/2610.20414v1"
+    note: "Sections 3–5 use related priority searches with fresh copies. The cube paper adapts this idea to squares in the hypercube."
   - title: "The final size of the C_4-free process"
     authors: ["Michael E. Picollelli"]
     type: "paper"
@@ -96,7 +108,7 @@ review:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/Cube/UniformStep.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "This entry reuses the proof published in the QRS repository. Hexagon v1 cites the QRS snapshot 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3. The current Solution uses the Lean 4.37.1 port."
 status:
   sorry_count: 0
   sorry_in_definitions: 0

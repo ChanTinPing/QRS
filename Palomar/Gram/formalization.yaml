@@ -31,7 +31,7 @@ sources:
     type: "paper"
     relationship: "background"
     location: "https://doi.org/10.1137/S003614450444614X"
-    note: "Classical quadratic implications and semidefinite multipliers provide context for the algebraic scale test."
+    note: "Scale.step_iff is the homogeneous S-lemma with a strictly feasible direction. A negative direction of the pullback rules out a zero multiplier. The raw and selected converses also recover the quadratic implication from energy comparisons."
   - title: "Metric Spaces and Positive Definite Functions"
     authors: ["I. J. Schoenberg"]
     type: "paper"
@@ -41,7 +41,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Gram/Anchor.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "The original QRS proofs in Gram/Anchor.lean, Insertion.lean, RawConverse.lean and CalibratedConverse.lean are ported to the Lean 4.37.1 module system."
 status:
   scope: "Finite alphabets and signed lists, forward tests for a common insertion, and converses under the stated terminal and nondegeneracy conditions. General prior laws, the rank-one exception, and reachable-output guard variants are outside the comparison."
   sorry_count: 0

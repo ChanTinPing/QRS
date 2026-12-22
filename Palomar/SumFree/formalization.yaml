@@ -87,7 +87,7 @@ review:
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/Response/SumFree/Final/Bennett.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "This entry reuses the proof published in the QRS repository. Hexagon v1 cites the QRS snapshot 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3. The current Solution uses the Lean 4.37.1 port."
 status:
   sorry_count: 0
   sorry_in_definitions: 0

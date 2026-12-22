@@ -27,10 +27,28 @@ sources:
     relationship: "background"
     location: "https://arxiv.org/abs/1812.09691v4"
     note: "Theorem 1.3 and (1.9)–(1.10) give the variational noncolourability criterion attained here for sufficiently large fixed palettes."
+  - title: "Existence of the q-Colorability Threshold for Sparse Random Graphs"
+    type: "paper"
+    relationship: "background"
+    authors: ["P. M. Aronow", "Patrick Lopatto"]
+    location: "https://hexagonmath.org/2610.00608v1"
+    note: "Establishes a limiting threshold for each fixed palette of at least three colours in both independent-edge and fixed-edge models."
+  - title: "A Proof of the Achlioptas-Friedgut Convergence Conjecture"
+    type: "paper"
+    relationship: "background"
+    authors: ["Gaia Carenini"]
+    location: "https://arxiv.org/abs/2611.21665v1"
+    note: "Proves convergence to a limiting colourability threshold for every fixed palette of at least three colours."
+  - title: "Sudden freezing and the cost of colouring sparse random graphs"
+    type: "paper"
+    relationship: "background"
+    authors: ["Mingchang Liu"]
+    location: "https://hexagonmath.org/2612.02289v1"
+    note: "Theorem 1.2 identifies the threshold with the end of the zero set of limiting conflict density. This QRS entry identifies a single fixed-point branch for sufficiently large fixed palettes and evaluates the variational criterion on it."
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/proofs/er/ERThreshold.lean"
     relationship: "builds-on"
-    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
+    note: "The original QRS paper and proof appeared together on December 15, 2026. Hexagon v1 links the later QRS snapshot 9c3b4b25c7747c0ae102302ed40efbe4feb8f6d3. The Solution reuses the proof after migration to Lean 4.37.1."
 status:
   scope: "Both strict probability limits, the fixed-edge transfer, the large-density chromatic-number location, the unique small-mean fixed law and convergence of iteration, and the unique score zero. The limiting equality probability and quantitative Poisson-truncation error are outside the comparison."
   sorry_count: 0
