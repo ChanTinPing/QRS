@@ -50,7 +50,7 @@ def macroColourPrior (l : Fin b → A) : Probe.Law (LiveMacroColour l) :=
   push (Probe.uniform (Fin b)) (liveMacroColour l)
 
 omit [Fintype A] in
-private theorem macroColourPrior_weight (l : Fin b → A) (a : LiveMacroColour l) :
+theorem macroColourPrior_weight (l : Fin b → A) (a : LiveMacroColour l) :
     (macroColourPrior l).w a = (pile (liveMacroColour l) a : ℝ) / b := by
   let f : LiveMacroColour l → ℝ := fun y => if y = a then 1 else 0
   have h (q : Probe.Law (LiveMacroColour l)) : q.w a = avg q f := by
@@ -58,7 +58,7 @@ private theorem macroColourPrior_weight (l : Fin b → A) (a : LiveMacroColour l
   rw [h,macroColourPrior,avg_push,uniform_indicator_mass,Fintype.card_fin,pile,Fintype.card_subtype]
 
 omit [Fintype A] in
-private theorem macroColourPrior_pos (l : Fin b → A) (a : LiveMacroColour l) :
+theorem macroColourPrior_pos (l : Fin b → A) (a : LiveMacroColour l) :
     0 < (macroColourPrior l).w a := by
   obtain ⟨x,hx⟩ := a.property
   have hxa : liveMacroColour l x = a := Subtype.ext hx

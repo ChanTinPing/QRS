@@ -13,7 +13,7 @@ open Finset
 
 def spec (i : Fin 11) : ℤ × ℤ := nullSpectralAtoms.getD i.val (0,0)
 
-private theorem spec_ok (i : Fin 11) :
+theorem spec_ok (i : Fin 11) :
     0 ≤ (spec i).1 ∧ (spec i).1 ≤ 1000 ∧ 0 ≤ (spec i).2 := by
   fin_cases i <;> decide +kernel
 
@@ -23,7 +23,7 @@ def site₂ (i : Fin 11) : Factor :=
 
 def weight₂ (i : Fin 11) := ((spec i).2:ℝ)/10^8
 
-private theorem w₂_nn (i : Fin 11) : 0 ≤ weight₂ i :=
+theorem w₂_nn (i : Fin 11) : 0 ≤ weight₂ i :=
   div_nonneg (by exact_mod_cast (spec_ok i).2.2) (by positivity)
 
 def plan₂ : Mix 11 where
@@ -47,7 +47,7 @@ def site₃ : Fin 3 → Factor :=
 
 def weight₃ : Fin 3 → ℝ := ![69/1000,109/1000/(94/100),62/1000/(52/100)]
 
-private theorem w₃_nn (i : Fin 3) : 0 ≤ weight₃ i := by
+theorem w₃_nn (i : Fin 3) : 0 ≤ weight₃ i := by
   fin_cases i <;> norm_num [weight₃]
 
 def plan₃ : Mix 3 where

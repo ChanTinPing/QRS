@@ -20,7 +20,7 @@ def degree (i : Index) := i.1+i.2
 
 namespace Mult
 
-private theorem pointwise (m : Mult) (z : Space) (i : Index) :
+theorem pointwise (m : Mult) (z : Space) (i : Index) :
     ‖m.weight (degree i) * z i‖ ≤ ‖(m.bound • z : Space) i‖ := by
   rw [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,norm_mul,norm_mul,Real.norm_eq_abs,
     Real.norm_of_nonneg m.nn]
