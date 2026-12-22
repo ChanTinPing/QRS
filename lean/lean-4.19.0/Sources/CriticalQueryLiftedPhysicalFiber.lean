@@ -91,7 +91,7 @@ theorem integer_root_fiber_physical (G : SimpleGraph V) [DecidableRel G.Adj] (W 
   funext z
   change (fiberUpdate Q none none).mass z=P.mass z
   have h0 : (mapLaw Q Prod.fst).mass (none : IntegerAction W)≠0 := by rw [hMass]; norm_num
-  rw [fiberUpdate,dif_neg h0]
+  rw [fiberUpdate,dite_eq_right h0]
   change Q.mass (none,z)/(mapLaw Q Prod.fst).mass none=P.mass z
   rw [hMass,div_one,he]
   simp [mapLaw,pushMass]

@@ -70,7 +70,7 @@ theorem forest_hypergeom_avoid_log (N b k : ℕ) (hk : k<N) (hb : 2*b≤N-k) :
     have h : (i:ℝ)≤k := by exact_mod_cast (Nat.le_of_lt (mem_range.mp hi))
     have hh : D≤(N:ℝ)-i := by dsimp [D]; linarith
     exact ⟨div_nonneg (Nat.cast_nonneg _) (hD.le.trans hh),div_le_div_of_nonneg_left (Nat.cast_nonneg _) hD hh⟩
-  rw [forest_hypergeom_avoid_product N b k (by omega),Real.log_prod (range k) (fun i=>1-x i) (fun i hi=>by
+  rw [forest_hypergeom_avoid_product N b k (by omega),Real.log_prod (s:=range k) (f:=fun i=>1-x i) (fun i hi=>by
     have hxx := (hx i hi).2.trans hu2
     linarith : ∀ i∈range k, (1-x i)≠0)]
   change |(∑ i∈range k,Real.log (1-x i))+(k:ℝ)*b/N|≤_

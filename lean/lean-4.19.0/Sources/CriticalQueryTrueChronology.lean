@@ -37,7 +37,7 @@ theorem known_union (hS : S⊆P) (i : ℕ) (hi : i≤K) :
   | zero => simp [C.initial,initialState,knownRetained,oldActive,active]
   | succ i ih =>
     have hh := (C.transitions i (by omega)).retained_birth_interface G S (C.invariant hS i (by omega))
-    rw [hh.1,ih (by omega),range_succ,biUnion_insert,union_comm]
+    rw [hh.1,ih (by omega),range_add_one,biUnion_insert,union_comm]
     rfl
 
 theorem birth_of_known (hS : S⊆P) (i : ℕ) (hi : i≤K) (x : V)
@@ -61,7 +61,7 @@ theorem birthList_spec (i : ℕ) (hi : i<K) :
     (C.birthList i).toFinset=C.births i ∧
       active (C.state (i+1)).queue=(active (C.state i).queue).tail++C.birthList i := by
   have h := Classical.choose_spec ((C.transitions i hi).birth_layout G S)
-  simpa only [birthList,dif_pos hi] using And.intro h.2.1 h.2.2.1
+  simpa only [birthList,dite_eq_left hi,births] using And.intro h.2.1 h.2.2.1
 
 /-- Restrict the FIFO age identity to the actual finite chronology, with
 no fake labels or facts required past its last processing step. -/

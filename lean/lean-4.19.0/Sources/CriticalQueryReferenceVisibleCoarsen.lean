@@ -81,7 +81,7 @@ theorem reference_visible_coarsen_exact {Ω A B C : Type*} [Fintype Ω] [Decidab
     by_cases hx : vis (fine x)=b <;> by_cases hE : E (f x) <;> simp [hx,hE]
   have h₂ : eventProb p (fun x => vis (fine x)=b)=∑ x∈U,p.mass x := by
     rw [eventProb,sum_filter]
-    exact sum_congr rfl (fun x _ => by by_cases hx : vis (fine x)=b <;> simp [hx,U])
+    exact sum_congr rfl (fun x _ => by by_cases hx : vis (fine x)=b <;> simp [hx])
   rw [h₁,h₂,←sum_fiberwise_of_maps_to hMaps,←sum_fiberwise_of_maps_to hMaps,sum_mul]
   apply sum_congr rfl
   intro a ha

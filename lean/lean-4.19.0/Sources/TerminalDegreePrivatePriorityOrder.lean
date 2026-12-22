@@ -48,7 +48,7 @@ theorem degree_cap_allowed_trace_congr
 
 variable {I : Type*} {g : Graph} {os : List Offer} {L : ℕ}
 
-def degreePriorityScout [LinearOrder V] (c : Call Unit g os L) (fuel : ℕ) (t : V) :
+def degreePriorityScout (c : Call Unit g os L) (fuel : ℕ) (t : V) :
     Program (Event (Address Unit g os L)) V Bool :=
   degreeInstrumentedScanner (fun o=>catalog (nextCall o)) fuel t (catalog c)
 

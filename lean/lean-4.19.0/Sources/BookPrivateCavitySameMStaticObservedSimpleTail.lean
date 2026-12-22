@@ -53,19 +53,19 @@ theorem actualRootSimplePath_mask_average {k : ℕ} (hk : k<2) (d L : ℕ) (hL :
     intro b hg hm
     have hCap' := staticCappedKey_cappedRows hk d G b (hCap b hg)
     obtain ⟨hF,c,hc⟩ := actualRowXorWalk_exact_pins A sy X b uv d parity hL hx hD hm hCap'
-    simp only [cover,hg,if_true,frozenSimplePathCover]
+    simp only [cover,hg,ite_true,frozenSimplePathCover]
     refine Finset.mem_image.mpr ⟨(w,c),Finset.mem_filter.mpr ⟨?_,hc⟩,rfl⟩
     exact Finset.mem_product.mpr ⟨(rowSimplePathRoster_mem _ _ _).mpr ⟨⟨x,hF⟩,hD⟩,Finset.mem_univ _⟩
   have h := retained_roster_card_expectation (G:=Unit) (fun _=>1) (fun _=>zero_le_one)
     (fun _=>Z) (fun _=>cover) (fun _=>good) q ε hq hq' (fun _=>hGood) (fun _=>walkFreezeEdges)
-    (fun _ w hw=> (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec w hw).1) hq) _).trans hSmall)
+    (fun _ w hw=> (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec w hw).1) hq) _).trans hSmall)
     (fun _ w hw b hg hm=>(hSpec w hw).2 b hg hm)
   simp only [Finset.univ_unique,Finset.sum_singleton,one_mul] at h
   refine h.trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun b _=>?_)) (by norm_num))
   apply mul_le_mul_of_nonneg_left _ (maskWeight_nonneg q hq hq' b)
   cases hb : good b
   · simp [cover,hb]
-  · simp only [cover,hb,if_true,staticObservedLongScore,staticCappedKey]
+  · simp only [cover,hb,ite_true,staticObservedLongScore,staticCappedKey]
     exact frozenSimplePathCover_card_le _ _ _ _ _ _
 
 theorem actualCommon_root_simple_paths {k : ℕ} (hk : k<2) (d L : ℕ) (hL : 0<L)
@@ -101,7 +101,7 @@ theorem actualCommon_root_simple_paths {k : ℕ} (hk : k<2) (d L : ℕ) (hL : 0<
         (staticCappedKey d (G,b)).2.2.2.2=true :=
       (Classical.choice (hReady G b hg hb)).cap
     have hR := actualRootSimplePath_mask_average hk d L hL G (goodMask G) q ε hq hq' hSmall (hGood G hg) hCap
-    simp only [hg,if_true,kept,Bool.true_and]
+    simp only [hg,ite_true,kept,Bool.true_and]
     rw [mul_comm (2:ℝ),mul_assoc]
     exact mul_le_mul_of_nonneg_left (hR.trans_eq (mul_comm _ _)) hW
 
@@ -192,7 +192,7 @@ theorem fullRootSimplePath_equal_root_empty {W : Type*} [Fintype W] [DecidableEq
     (rowSimplePathRoster (xorNeighborhood A u u) L).card=0 := by
   apply Finset.card_eq_zero.mpr
   ext p
-  simp only [Finset.not_mem_empty,iff_false]
+  simp only [Finset.notMem_empty,iff_false]
   intro hp
   obtain ⟨⟨x,hx⟩,_⟩ := (rowSimplePathRoster_mem _ _ _).mp hp
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hL)
@@ -231,7 +231,6 @@ theorem actualCommon_fullSimplePath_budget {k : ℕ} (hk : k<2) (d r L : ℕ) (h
     · refine (staticCommonGatedMoment_mono P hP keptGraph _
         (fun G=>((actualRootSimplePathRoster L (rootPairRelabel G u v)).card:ℝ)) ?_).trans ?_
       · intro G _
-        change ((rowSimplePathRoster (xorNeighborhood G.1 u v) L).card:ℝ)≤(actualRootSimplePathRoster L (rootPairRelabel G u v)).card
         exact_mod_cast fullRootSimplePath_le_row G huv L hL
       · exact actualCommon_relabelled_simple_paths hk d r L hL (staticRootPerm u v)
           P hP hMass keptGraph (fun G hg=>hHost G u v hg huv) hCrops hd hZ hdLo hdHi
@@ -268,7 +267,7 @@ theorem actualCommon_fullSimplePath_tail {k : ℕ} (hk : k<2) (d r L K : ℕ) (h
   intro j hj
   obtain ⟨hLj,hjK⟩ := Finset.mem_Ico.mp hj
   have hSmall' : (j:ℝ)*fixedMaskQ (Fintype.card V) + staticSharpMaskEnvelope (Fintype.card V)≤1/2 :=
-    (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast hjK.le)
+    (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hjK.le)
       (Real.rpow_nonneg (by positivity) _)) _).trans hSmall
   refine (actualCommon_fullSimplePath_budget hk d r j (hL.trans_le hLj)
     P hP hMass keptGraph hHost hCrops hd hZ hdLo hdHi hN hSharp hSmall').trans_eq ?_

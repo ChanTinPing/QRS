@@ -68,7 +68,7 @@ theorem t4_carrier_free_bad_requires_book_rough {V : Type*} [Fintype V] [Decidab
   have hC : Fintype.card (V⊕Bool)=n := by simp [n,Fintype.card_sum]
   intro hB
   by_contra h
-  push_neg at h
+  push Not at h
   have hh (r : ℕ) (hr : ¬ t4BookRough r n a=true) :
       |t4BookTotal G.1 r/(n:ℝ)^2-t4FreeB^(2*r)|≤1/2000 := by
     rw [t4_carrier_book_total r a]
@@ -119,15 +119,15 @@ theorem actual_static_free_gate {W : ℕ→Type*} [∀ i,Fintype (W i)] [∀ i,D
       (if t4BookRough 1 (n i) a then w else 0)+(if t4BookRough 2 (n i) a then w else 0)+
         (if t4BookRough 3 (n i) a then w else 0)
     by_cases h : t4ActualFreeBad (physicalStaticRankCarrier (W i) a)=true
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rcases hCase h with h1|h2|h3
-      · rw [if_pos h1]
+      · rw [ite_eq_left h1]
         split <;> split <;> linarith
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         split <;> split <;> linarith
-      · rw [if_pos h3]
+      · rw [ite_eq_left h3]
         split <;> split <;> linarith
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       split <;> split <;> split <;> linarith
 end
 end JSP960.BookPrivateCavity.SameM

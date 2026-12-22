@@ -42,7 +42,7 @@ theorem t4_rank_reward_relabel (n : ℕ) (σ : Equiv.Perm ℕ) (hσ : ∀ x,x<n 
   have he (w : Graph→ℝ) :
       JSP960.BookSingleSurvival.PrefixMixture.mean (actualRankLaw T) (fun r=>w (actualRankTerminal T g r)) =
         greedyMean T w g.length g := by
-    simpa only [Finset.toList_toFinset] using
+    simpa only [Finset.toList_toFinset] using!
       rankOutcome_mean_eq_greedy (Fintype.equivFin (JSP960.BookSingleSurvival.Catalog.OfferType T.toList)).symm
         (Finset.nodup_toList T) g hN w g.length le_rfl
   exact (he q).trans ((t4_greedy_relabel_physical n σ hσ q s h g.length g g

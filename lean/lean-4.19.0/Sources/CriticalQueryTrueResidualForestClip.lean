@@ -28,7 +28,7 @@ theorem forest_sqrt_difference_clip (a b : ℝ) (ha : 0≤a) (hb : 0≤b) :
     exact hSw b a hb ha (by simpa only [show √b-√a= -(√a-√b) by ring,neg_sq,add_comm b a] using hTriv)
       (le_of_not_ge hba)
   by_cases h : 0<a∧0<b
-  · rw [forestClippedLogError,if_pos h,mul_min_of_nonneg _ _ (add_nonneg ha hb),mul_one]
+  · rw [forestClippedLogError,ite_eq_left h,mul_min_of_nonneg _ _ (add_nonneg ha hb),mul_one]
     apply le_min hTriv
     let d := Real.log a-Real.log b
     have hd : 0≤d := sub_nonneg.mpr (Real.log_le_log h.2 hba)
@@ -52,7 +52,7 @@ theorem forest_sqrt_difference_clip (a b : ℝ) (ha : 0≤a) (hb : 0≤b) :
         rw [show (d/2)^2=d^2/4 by ring]
         exact div_le_self (sq_nonneg d) (by norm_num)) ha
       _ ≤ (a+b)*d^2 := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hb) (sq_nonneg d)
-  · simpa only [forestClippedLogError,if_neg h,mul_one] using hTriv
+  · simpa only [forestClippedLogError,ite_eq_right h,mul_one] using hTriv
 
 end
 end JSP960.CriticalQuery.Predictable

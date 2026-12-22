@@ -31,7 +31,6 @@ theorem exact_lifted_rate_deficit_factor
     (N k m p : ℝ) (hN : N≠0) :
     m*(k/N)-k*p=(k/N)*(m-p*N) := by
   field_simp
-  ring
 
 theorem finite_scaled_seven_square
     (x₁ x₂ x₃ x₄ x₅ x₆ x₇ : ℝ) :

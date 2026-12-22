@@ -14,7 +14,7 @@ theorem degree_gate_subtape_preserving {A B : Type*} [Fintype A] [Fintype B]
     MeasurePreserving (fun (x : B → ℝ) (i : A) => x (g i))
       (Measure.pi μ) (Measure.pi fun i=>μ (g i)) := by
   let F (x : B → ℝ) (i : A) := x (g i)
-  have hF : Measurable F := measurable_pi_lambda _ (fun i=>measurable_pi_apply (g i))
+  have hF : Measurable F := Measurable.of_eval (fun i=>measurable_pi_apply (g i))
   refine ⟨hF,?_⟩
   apply (Measure.pi_eq (fun s hs=>?_)).symm
   rw [Measure.map_apply hF (MeasurableSet.univ_pi hs)]

@@ -46,7 +46,7 @@ theorem conditional_obs_weight_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
       have hAdv : T' = ⟨actualPop G T.state x H.toList,T.quota-H.card,hR⟩ := by
         have hc : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
             T.quota-H.card≤(T.state.unseen\hostHits G x T.state.unseen).card := hCap
-        simp only [T',canonicalAdvance,hX,dif_pos hc]
+        simp only [T',canonicalAdvance,hX,dite_eq_left hc]
       have hU : T'.state.unseen=T.state.unseen\B := by rw [hAdv]; rfl
       have hK : T'.quota=T.quota-H.card := by rw [hAdv]
       have hTail := ih T' hTrace.2 (by rw [hU,hK]; exact hF')
@@ -80,12 +80,12 @@ theorem conditional_obs_weight_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
           rw [hQ,Nat.succ_sub_one]
           exact ⟨hx,Nat.succ_pos _,hK⟩
         have hU : T'.state.unseen=T.state.unseen.erase x := by
-          simp only [T',canonicalAdvance,hX,dif_pos hA,actualRestart]
+          simp only [T',canonicalAdvance,hX,dite_eq_left hA,actualRestart]
         have hK' : T'.quota=k := by
-          simp only [T',canonicalAdvance,hX,dif_pos hA]
+          simp only [T',canonicalAdvance,hX,dite_eq_left hA]
           omega
         have hTail := ih T' hTrace.2 (by rw [hU,hK']; exact hRest)
-        have hD : S∩T.state.unseen.erase x=U.erase x := by ext z; simp [U,and_left_comm,and_comm]
+        have hD : S∩T.state.unseen.erase x=U.erase x := by ext z; simp [U,and_left_comm]
         change (sampleCursorKernel G S T).mass (some (.inr x))*
           conditionalSampleObsWeight G S T' ys=_
         rw [hTail,hU,hD]
@@ -95,10 +95,10 @@ theorem conditional_obs_weight_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
         · have hN : U.Nonempty := ⟨x,hxS⟩
           have hh : (sampleCursorKernel G S T).mass (some (.inr x))=1/(U.card:ℝ) := by
             unfold sampleCursorKernel
-            simpa only [hX,dif_pos (show (S∩T.state.unseen).Nonempty from hN),arrivalLaw] using
+            simpa only [hX,dite_eq_left (show (S∩T.state.unseen).Nonempty from hN),arrivalLaw] using
               canonical_root_mass G x U hN hxS
-          rw [hh,if_pos hxS]
-        · rw [if_neg hxS]
+          rw [hh,ite_eq_left hxS]
+        · rw [ite_eq_right hxS]
           have hh : (sampleCursorKernel G S T).mass (some (.inr x))=0 := by
             cases U.eq_empty_or_nonempty with
             | inl hE =>
@@ -106,7 +106,7 @@ theorem conditional_obs_weight_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
               simp [sampleCursorKernel,hX,show S∩T.state.unseen=U from rfl,hn,mapLaw,pushMass]
             | inr hN =>
               unfold sampleCursorKernel
-              simp only [hX,show S∩T.state.unseen=U from rfl,dif_pos hN,mapLaw,pushMass,
+              simp only [hX,show S∩T.state.unseen=U from rfl,dite_eq_left hN,mapLaw,pushMass,
                 Option.some.injEq,Sum.inr.injEq]
               exact sum_eq_zero (fun y _=>by
                 by_cases h : y=x
@@ -157,9 +157,9 @@ private theorem joint_snd_path_atom {A Z : Type*} [Fintype A] [Fintype Z] [Decid
   intro a _
   simp only [join]
   rw [sum_eq_single z]
-  · simp only [if_true]
+  · simp only [ite_true]
   · intro z' _ h
-    exact if_neg h
+    exact ite_eq_right h
   · simp
 
 private theorem finite_law_eq_from_positive_atoms {X : Type*} [Fintype X] (p q : FiniteLaw X)
@@ -227,7 +227,7 @@ theorem joint_sample_positive_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
   have hS : S∈P.powersetCard r := by
     by_contra hn
     change 0<(if S∈P.powersetCard r then 1/((P.powersetCard r).card:ℝ) else 0) at hP
-    rw [if_neg hn] at hP
+    rw [ite_eq_right hn] at hP
     linarith
   have hRaw : 0<(canonicalPathLaw G T n []).mass tr := by
     rw [true_sample_canonical_path_marginal G P r hr n hn]
@@ -240,7 +240,7 @@ theorem joint_sample_positive_is_eager (G : SimpleGraph V) [DecidableRel G.Adj]
       · exact le_rfl
     have h := single_le_sum (f:=f) (fun z _=>hf z) (mem_univ (S,tr))
     change (if tr=tr then (jointSampleCanonical G P r hr n).mass (S,tr) else 0)≤_ at h
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     exact hJ.trans_le h
   obtain ⟨obs,hAlign,hTrace,hFeas,_⟩ := early_canonical_unconditional_initial_path_atom G P r hr n hn tr hRaw
   refine ⟨hS,obs,hAlign,hTrace,hFeas,?_⟩
@@ -273,7 +273,7 @@ theorem sample_gate_transfers_to_canonical_tape (G : SimpleGraph V) [DecidableRe
         exact sum_congr rfl fun x _=>by by_cases h : bad x <;> simp [h],
       pathMean_mapLaw]
     unfold probability pathMean
-    exact sum_congr rfl fun x _=>by by_cases h : bad x.2 <;> simp [Function.comp_def,h]
+    exact sum_congr rfl fun x _=>by by_cases h : bad x.2 <;> simp [h]
   rw [true_sample_canonical_path_marginal G P r hr n hn]
   change probability (mapLaw Q Prod.snd) bad≤_
   rw [hE]

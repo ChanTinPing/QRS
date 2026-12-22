@@ -241,9 +241,9 @@ theorem reference_trace_coarsen_constant {X T : Type*} [Fintype X] [DecidableEq 
     intro t _
     rw [sum_filter]
     by_cases h : G t
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact sum_congr rfl (fun x _=>by by_cases he : τ x=t <;> simp [he,h])
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact (sum_eq_zero (fun x _=>by by_cases he : τ x=t <;> simp [he,h]))
   have hMass : (eventProb p (fun x=>G (τ x)))=
       ∑ t∈U,if G t then eventProb p (fun x=>τ x=t) else 0 := by
@@ -254,7 +254,7 @@ theorem reference_trace_coarsen_constant {X T : Type*} [Fintype X] [DecidableEq 
   obtain ⟨x,_,hx⟩ := mem_image.mp ht
   subst t
   by_cases h : G (τ x)
-  · simp only [h,if_true,hFiber x h]
+  · simp only [h,ite_true,hFiber x h]
   · simp [h]
 
 /-- Joint independent exact marks after conditioning on any birth-tape

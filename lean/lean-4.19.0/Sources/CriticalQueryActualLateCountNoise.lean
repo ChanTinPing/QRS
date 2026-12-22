@@ -16,11 +16,11 @@ theorem literal_reference_noise_score (W C r : ℕ) (p : ℝ) (hp : 0<p) (hp1 : 
   induction n generalizing h j with
   | zero => simp [score,finalHistory]
   | succ n ih =>
-    simp only [score,if_true,finalHistory,ih]
+    simp only [score,ite_true,finalHistory,ih]
     have hw : ordinalCountNet (w.1::h)=ordinalCountNet h+ordinalIntegerIncrement w.1 := by
       cases ha : w.1 with
-      | none => simp [ordinalCountNet,ordinalIntegerIncrement,ha]
-      | some k => simp only [ha,ordinalCountNet,ordinalIntegerIncrement]; ring
+      | none => simp [ordinalCountNet,ordinalIntegerIncrement]
+      | some k => simp only [ordinalCountNet,ordinalIntegerIncrement]; ring
     simp only [literalReferenceCountInnovation,literalReferenceNoise,literalReferenceMeanSum,hw]
     ring
 
@@ -35,7 +35,7 @@ theorem literal_reference_noise_score_on_prefix (W C r : ℕ) (p : ℝ) (hp : 0<
     ←observed_score_is_interval d m 0 m (by simp) h (takeTape n m hm w)]
   have hAll (v : Path (IntegerAction W) m) : score d (intervalCheck 0 m) m 0 h v =
       score d (fun _=>true) m 0 h v := by
-    simp only [score_as_readOut_sum,Nat.zero_add,intervalCheck,zero_le,true_and,Fin.isLt,decide_true,if_true]
+    simp only [score_as_readOut_sum,Nat.zero_add,intervalCheck,zero_le,true_and,Fin.isLt,decide_true,ite_true]
   rw [hAll]
   exact literal_reference_noise_score W C r p hp hp1 sign m 0 h _
 

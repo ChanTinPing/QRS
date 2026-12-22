@@ -55,7 +55,7 @@ theorem reference_action_residual_tilt_projected
     rw [HL,HR,←hx]
     exact reference_action_residual_TF R g q hp hq x i
   · have hEmp : univ.filter (fun y => τ y=a)=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro y hy
       exact ha ⟨y,(mem_filter.mp hy).2⟩
     simp [hEmp]

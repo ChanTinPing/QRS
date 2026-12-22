@@ -92,7 +92,7 @@ theorem active_raw_overcount_near_center_form (G : SimpleGraph V) [DecidableRel 
     · have hm : w∈R ∨ w∈neighborUnion G P D := by
         by_contra! hn
         exact hf (mem_filter.mpr ⟨mem_sdiff.mpr ⟨hw.1,fun h => (mem_union.mp h).elim hn.1 hn.2⟩,hw.2⟩)
-      rw [if_pos hf]
+      rw [ite_eq_left hf]
       rcases hm with hr | hD'
       · simp [hr]
       · obtain ⟨y,hy,hY⟩ := mem_biUnion.mp hD'

@@ -26,7 +26,7 @@ theorem degree_gate_vector_center_energy_le {V : Type*} [Fintype V] (z : V→ℝ
       ring
     rw [H]
     exact sub_le_self _ (by positivity)
-  · letI : IsEmpty V := not_nonempty_iff.mp h
+  · let : IsEmpty V := not_nonempty_iff.mp h
     simp [degreeGateVectorSq]
 
 theorem degree_gate_vector_sq_le_l1_sq {V : Type*} [Fintype V] (z : V→ℝ) :

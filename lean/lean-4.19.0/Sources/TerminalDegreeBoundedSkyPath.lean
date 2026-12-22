@@ -24,11 +24,13 @@ theorem degree_bounded_conditional_atoms_product [Fintype E] [DecidableEq E] [Fi
     have h0 : degreeFitsHistory run h []=(fun _=>True) := by
       funext x
       simp [degreeFitsHistory,degreeTrials]
-    rw [h0,probability_const,if_true]
+    rw [h0,probability_const,ite_true]
     rfl
   | append_singleton rest w ih =>
     obtain ⟨a,b⟩:=w
-    have hh : rest.length<R := by simpa only [List.length_append,List.length_singleton] using hR
+    have hh : rest.length<R := by
+      simp only [List.length_append,List.length_singleton] at hR
+      omega
     rw [hOne _ _ _ hh,ih hh.le,degree_product_append]
 
 theorem degree_path_observe_length {X : Type*} (n : ℕ) (w : Path X n) :
@@ -66,7 +68,8 @@ theorem degree_actual_bounded_shared_path_law [Fintype E] [DecidableEq E] [Finty
         if degreeFitsHistory run [] (degreePathObserve n w) x then
           (pathLaw (fun _=>S) [] n).mass (degreePathSeeds n w) else 0 := by
     split
-    · simpa only [*,and_true] using reference_event_atom (pathLaw (fun _=>S) [] n) (degreePathSeeds n w)
+    · simp only [*,and_true]
+      exact reference_event_atom (pathLaw (fun _=>S) [] n) (degreePathSeeds n w)
     · simp [*,probability_const]
   simp_rw [hT]
   have hTran (x : E→V) :

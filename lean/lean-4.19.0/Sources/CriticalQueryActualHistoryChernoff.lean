@@ -59,11 +59,11 @@ theorem sliceMean_chernoff (U : Finset V) (k : ℕ) (f : Finset V → ℝ)
     apply sliceMean_mono
     intro S
     by_cases hs : s ≤ f S
-    · rw [if_pos hs,← Real.exp_add,← Real.exp_zero]
+    · rw [ite_eq_left hs,← Real.exp_add,← Real.exp_zero]
       have h0 : 0 ≤ θ*f S-θ*s := sub_nonneg.mpr (mul_le_mul_of_nonneg_left hs hθ)
       apply Real.exp_le_exp.mpr
       linarith
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       positivity
   rw [sliceMean_smul] at he
   exact he.trans ((mul_le_mul_of_nonneg_left hm (Real.exp_nonneg _)).trans_eq (by

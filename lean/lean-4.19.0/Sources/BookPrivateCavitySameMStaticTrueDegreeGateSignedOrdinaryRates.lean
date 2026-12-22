@@ -25,7 +25,7 @@ theorem degree_gate_first_ordinary_scalar_rate (h P S B G : ℝ)
   have hz : 2*S*((2*B/h)*U+B/h)=(2*B*S/h)*(2*U+1) := by ring
   rw [hz]
   have h1 : 2*B*S/h≤2*B*(1+S)/h := by gcongr; linarith
-  have h2 : 2*U+1≤2*H*P*(1+S)^2/h+1 := (add_le_add_right (mul_le_mul_of_nonneg_left hu (show (0:ℝ)≤2 by norm_num)) 1).trans_eq (by ring)
+  have h2 : 2*U+1≤2*H*P*(1+S)^2/h+1 := (add_le_add_left (mul_le_mul_of_nonneg_left hu (show (0:ℝ)≤2 by norm_num)) 1).trans_eq (by ring)
   exact mul_le_mul h1 h2 (by dsimp [U]; positivity) (by positivity)
 
 end

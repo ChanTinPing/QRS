@@ -16,9 +16,10 @@ def forestOrderedEdgeEquiv (e : V ≃o W) : ForestCanonicalEdge V ≃ ForestCano
 
 theorem forest_embedding_acyclic {A B : Type*} {G : SimpleGraph A} {H : SimpleGraph B}
     (f : G ↪g H) (hH : H.IsAcyclic) : G.IsAcyclic := by
-  rw [SimpleGraph.isAcyclic_iff_path_unique] at hH ⊢
-  intro v w p q
-  exact SimpleGraph.Path.mapEmbedding_injective f _ _ (hH (p.mapEmbedding f) (q.mapEmbedding f))
+  rw [SimpleGraph.isAcyclic_iff_subsingleton_path] at hH ⊢
+  intro v w
+  let := hH (f v) (f w)
+  exact (SimpleGraph.Path.mapEmbedding_injective f v w).subsingleton
 
 omit [LinearOrder V] [LinearOrder W] [Fintype V] [Fintype W] in
 theorem forest_relabel_isAcyclic (G : SimpleGraph V) (H : SimpleGraph W) (e : G ≃g H) :
@@ -32,7 +33,7 @@ def forestCanonicalGraphIso (e : V ≃o W) (S : Finset (ForestCanonicalEdge V)) 
   map_rel_iff' := by
     intro x y
     rw [forestGraphicGraph,forestGraphicGraph,SimpleGraph.fromEdgeSet_adj,SimpleGraph.fromEdgeSet_adj]
-    simp only [Set.mem_image,Set.mem_setOf_eq,Finset.mem_coe,Finset.mem_map]
+    simp only [Set.mem_image,Finset.mem_coe,Finset.mem_map]
     constructor
     · rintro ⟨⟨i,⟨j,hj,rfl⟩,hi⟩,hn⟩
       change s(e j.val.1,e j.val.2)=s(e x,e y) at hi

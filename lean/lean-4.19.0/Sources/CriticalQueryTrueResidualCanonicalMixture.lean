@@ -50,15 +50,15 @@ theorem canonical_component_tape_mean
     let q := T.quota
     cases hQ : T.state.queue.current with
     | nil =>
-      have hk : K h=arrivalPointLaw none := if_neg (not_not.mpr hQ)
+      have hk : K h=arrivalPointLaw none := ite_eq_right (not_not.mpr hQ)
       have hT : canonicalHistory G T₀ (none::h)=T := by
         change canonicalAdvance G T none=T
         simp [canonicalAdvance,hQ]
-      rw [pathLaw,pathMean_join_exact,show trueComponentKernel G T₀ h=arrivalPointLaw none from hk]
+      erw [pathLaw,pathMean_join_exact,show trueComponentKernel G T₀ h=arrivalPointLaw none from hk]
       change pathMean (arrivalPointLaw none) (fun o=>pathMean (pathLaw K (o::h) n)
         (fun w=>f (aliveCount (fun a : Arrival (V:=V)=>a≠none) (n+1) (o,w)))) = _
       rw [pathMean_arrivalPoint]
-      simp only [aliveCount,ne_eq,not_true_eq_false,if_false,zero_add]
+      simp only [aliveCount,ne_eq,not_true_eq_false,ite_false,zero_add]
       rw [ih (none::h) f,hT]
       change sliceMean U q (fun S=>f (fixedSampleComponentPops G S n T.state))=
         sliceMean U q (fun S=>f (fixedSampleComponentPops G S (n+1) T.state))
@@ -67,14 +67,14 @@ theorem canonical_component_tape_mean
       let B := hostHits G x U
       let A (H : Finset V) := canonicalAdvance G T (some (.inl H))
       let g (H S : Finset V) := f (1+fixedSampleComponentPops G S n (A H).state)
-      have hk : K h=arrivalLaw G (canonicalArrival T) := if_pos (show T.state.queue.current≠[] from by simp [hQ])
+      have hk : K h=arrivalLaw G (canonicalArrival T) := ite_eq_left (show T.state.queue.current≠[] from by simp [hQ])
       change pathMean (pathLaw K h (n+1)) _ =
         sliceMean U q (fun S=>f (fixedSampleComponentPops G S (n+1) T.state))
-      rw [pathLaw,pathMean_join_exact,hk]
+      erw [pathLaw,pathMean_join_exact,hk]
       change pathMean (arrivalLaw G (canonicalArrival T)) (fun o=>pathMean (pathLaw K (o::h) n)
         (fun w=>f (aliveCount (fun a : Arrival (V:=V)=>a≠none) (n+1) (o,w)))) = _
       rw [canonicalArrival,hQ,arrivalLaw,pathMean_mapLaw]
-      simp only [Function.comp_def,aliveCount,ne_eq,Option.some_ne_none,not_false_eq_true,if_true]
+      simp only [Function.comp_def,aliveCount,ne_eq,Option.some_ne_none,not_false_eq_true,ite_true]
       have hY (H : Finset V) :
           pathMean (pathLaw K (some (.inl H)::h) n)
             (fun w=>f (1+aliveCount (fun o : Arrival (V:=V)=>o≠none) n w)) =
@@ -97,7 +97,7 @@ theorem canonical_component_tape_mean
           rw [←intersection_quota_batch S U B (filter_subset _ _)]
           exact ⟨card_le_card (inter_subset_inter Subset.rfl (filter_subset _ _)),card_le_card inter_subset_right⟩
         change (A H).state=actualPop G T.state x H.toList ∧ (A H).quota=q-H.card
-        simp only [A,canonicalAdvance,hQ,dif_pos hV,q]
+        simp only [A,canonicalAdvance,hQ,dite_eq_left hV,q]
         exact ⟨trivial,trivial⟩
       have hTower := true_slice_batch_tower U B q T.valid (filter_subset _ _) g
       calc

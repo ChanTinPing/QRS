@@ -50,7 +50,7 @@ theorem degree_actual_chart_ordered_chronological_role_code
   let f (i : Fin labels.length) : Fin n := ⟨labels.get i,hU _ (List.get_mem labels i)⟩
   have hF := degree_label_roster_nodup U zs hFresh
   have hN : (roots++zs).Nodup := by
-    rw [List.nodup_append] at hF ⊢
+    rw [List.nodup_append'] at hF ⊢
     refine ⟨hRN,hF.2.1,?_⟩
     intro a ha hb
     exact hF.2.2 (by simpa [←hR] using ha) hb
@@ -75,7 +75,7 @@ theorem degree_actual_chart_ordered_chronological_role_code
     rw [hTake] at hFacts
     obtain ⟨a,ha,hA⟩:=degree_ordered_prefix_parent_role U roots zs hR hJ.le hFacts.1
     obtain ⟨b,hb,hB⟩:=degree_ordered_prefix_parent_role U roots zs hR hJ.le hFacts.2.1
-    exact ⟨a,b,hA,hB,by simpa [child] using ha,by simpa [child] using hb,fun hEq=>hFacts.2.2 (hA.symm.trans (hEq ▸ hB))⟩
+    exact ⟨a,b,hA,hB,by exact ha,by exact hb,fun hEq=>hFacts.2.2 (hA.symm.trans (hEq ▸ hB))⟩
   choose a b ha hb haLt hbLt hab using hChart
   let lift : Fin zs.length→Fin ts.length := Fin.cast hLen.symm
   let P : DegreeRolePlan labels.length zs.length := fun j=>(child (lift j),a (lift j),b (lift j))

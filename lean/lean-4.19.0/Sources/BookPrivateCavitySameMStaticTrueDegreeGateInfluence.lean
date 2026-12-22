@@ -53,9 +53,9 @@ theorem degree_gate_step_new_difference (l r : Offer→Bool) (leftG rightG : Fin
     unfold degreeGateSetStep
     by_cases hP : r t=true ∧ t.edges.toFinset⊆rightG
     · have hQ : l t=true ∧ t.edges.toFinset⊆leftG := ⟨hEq.trans hP.1,hs.mpr hP.2⟩
-      simp only [if_pos hP,if_pos hQ,Finset.mem_sdiff,hOld]
+      simp only [ite_eq_left hP,ite_eq_left hQ,Finset.mem_sdiff,hOld]
     · have hQ : ¬(l t=true ∧ t.edges.toFinset⊆leftG) := fun hQ=>hP ⟨hEq.symm.trans hQ.1,hs.mp hQ.2⟩
-      simp only [if_neg hP,if_neg hQ,hOld]
+      simp only [ite_eq_right hP,ite_eq_right hQ,hOld]
   · exact Or.inl hEq
 
 theorem degree_gate_scan_difference_has_chronological_witness

@@ -90,8 +90,8 @@ theorem masked_layer_same_base_has_hidden {R : Finset V} (M : Finset (Finset V))
   have hh : j.1≠i.1 := fun h₀=>hne (Prod.ext h₀ h)
   have hNS : ¬triangleMask i.2⊆M := by
     intro hs
-    have hI := ((mem_filter.mp hi).2).resolve_right (by push_neg; exact hs)
-    have hJ := ((mem_filter.mp hj).2).resolve_right (by rw [h]; push_neg; exact hs)
+    have hI := ((mem_filter.mp hi).2).resolve_right (by push Not; exact hs)
+    have hJ := ((mem_filter.mp hj).2).resolve_right (by rw [h]; push Not; exact hs)
     exact hh (hJ.trans hI.symm)
   exact not_subset.mp hNS
 
@@ -111,7 +111,7 @@ theorem masked_layer_union_same_base {R : Finset V} (M : Finset (Finset V))
     have hh : f=e := by simpa only [x,masked_layer_original_edge] using congrArg (maskedLayerOriginal M) hf
     subst f
     change maskedLayerEdge M i.1 e=maskedLayerEdge M j.1 e at hf
-    rw [maskedLayerEdge,dif_neg hM,maskedLayerEdge,dif_neg hM] at hf
+    rw [maskedLayerEdge,dite_eq_right hM,maskedLayerEdge,dite_eq_right hM] at hf
     exact hDiff (congrArg Prod.fst (Sum.inr.inj hf)).symm
   have hSub : insert x (maskedLayerTriangle M i)⊆maskedLayerTriangle M i∪maskedLayerTriangle M j := by
     intro u hu
@@ -119,7 +119,7 @@ theorem masked_layer_union_same_base {R : Finset V} (M : Finset (Finset V))
     · exact mem_union_right _ hxJ
     · exact mem_union_left _ hu
   have hc := card_le_card hSub
-  rw [card_insert_of_not_mem hxI,masked_layer_triangle_card M i
+  rw [card_insert_of_notMem hxI,masked_layer_triangle_card M i
     (mem_product.mp (mem_filter.mp hi).1).2] at hc
   exact hc
 

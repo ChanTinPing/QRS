@@ -8,6 +8,7 @@ open Finset Predictable SimpleGraph
 open scoped Classical
 noncomputable section
 
+open scoped Fin.NatCast in
 theorem native_pgw_fin_successor_closed (m : ℕ) [NeZero m]
     (P : Fin m→Prop) (a : Fin m) (ha : P a) (h : ∀ i,P i→P (i+1)) :
     ∀ i,P i := by
@@ -61,7 +62,7 @@ theorem native_pgw_seed_edges_do_not_cross_block (o : ℕ) (ls : List ℕ) (pre 
   subst ls
   induction pre generalizing o with
   | nil =>
-    simp only [List.nil_append,List.sum_nil,Nat.add_zero] at hx ⊢
+    simp only [List.sum_nil,Nat.add_zero] at hx ⊢
     change (x,y)∈nativePGWRingBlock o l∪nativeCyclicCanonicalSeedPairs (o+l) post at h
     rcases mem_union.mp h with h|h
     · exact (native_pgw_ring_endpoints o l x y h).2.2

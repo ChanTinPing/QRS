@@ -28,10 +28,10 @@ theorem refFIFOUpdate_inventory (R : Finset V) (roots : List V) (cap : ℕ)
     cases hQ : s.queue with
     | nil =>
       cases hR : roots.find? (fun v => decide (v∈R∧v∉s.found)) with
-      | none => simpa only [refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOInventory] using
+      | none => simpa only [refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOInventory] using
           And.intro hQueue (And.intro hScan hFound)
       | some v =>
-        simp only [refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOInventory]
+        simp only [refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOInventory]
         change (∀ u∈([v]:List V),u∈insert v s.found) ∧ (∀ u vs,none=some (u,vs)→u∈insert v s.found) ∧ _
         refine ⟨by simp,by simp,?_⟩
         intro u hu
@@ -41,7 +41,7 @@ theorem refFIFOUpdate_inventory (R : Finset V) (roots : List V) (cap : ℕ)
           simp [hS,hQ] at H
           exact Or.inl H
     | cons v Q =>
-      simp only [refFIFOUpdate,hCap,if_false,hS,hQ,RefFIFOInventory]
+      simp only [refFIFOUpdate,hCap,ite_false,hS,hQ,RefFIFOInventory]
       refine ⟨fun u hu => hQueue u (by rw [hQ]; exact List.mem_cons_of_mem _ hu),?_,?_⟩
       · intro u us he
         have hv : u=v := (congrArg Prod.fst (Option.some.inj he)).symm
@@ -59,7 +59,7 @@ theorem refFIFOUpdate_inventory (R : Finset V) (roots : List V) (cap : ℕ)
     obtain ⟨v,L⟩ := z
     cases L with
     | nil =>
-      simp only [refFIFOUpdate,hCap,if_false,hS,RefFIFOInventory]
+      simp only [refFIFOUpdate,hCap,ite_false,hS,RefFIFOInventory]
       refine ⟨hQueue,by simp,?_⟩
       intro u hu
       rcases hFound u hu with hP|hQ|⟨us,hs⟩
@@ -70,7 +70,7 @@ theorem refFIFOUpdate_inventory (R : Finset V) (roots : List V) (cap : ℕ)
         subst u
         exact Or.inl (mem_insert_self ..)
     | cons w L =>
-      simp only [refFIFOUpdate,hCap,if_false,hS]
+      simp only [refFIFOUpdate,hCap,ite_false,hS]
       split
       · refine ⟨?_,?_,?_⟩
         · intro u hu

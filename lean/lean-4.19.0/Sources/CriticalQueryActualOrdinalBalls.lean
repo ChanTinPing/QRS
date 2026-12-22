@@ -14,7 +14,7 @@ def ordinalClosedParentStep (B : AbstractOrdinalFIFO) (x : ℕ) : Finset ℕ :=
 theorem ordinal_closed_parent_step_card (B : AbstractOrdinalFIFO) (cap : ℕ)
     (hB : ordinalCapInvariant B cap) (x : ℕ) : (ordinalClosedParentStep B x).card≤cap+2 := by
   have hp : (B.parent x).toFinset.card≤1 := by
-    cases h : B.parent x <;> simp [h]
+    cases h : B.parent x <;> simp
   calc
     _≤((ordinalChildSet B x∪(B.parent x).toFinset).card)+1 := card_insert_le _ _
     _≤_ := by
@@ -25,7 +25,7 @@ theorem ordinal_closed_parent_step_card (B : AbstractOrdinalFIFO) (cap : ℕ)
 theorem ordinal_mem_closed_step_iff (B : AbstractOrdinalFIFO) (x y : ℕ) :
     y∈ordinalClosedParentStep B x ↔ y=x ∨ (y<B.known ∧ B.parent y=some x) ∨
       B.parent x=some y := by
-  simp [ordinalClosedParentStep,ordinalChildSet,eq_comm (a:=some y)]
+  simp [ordinalClosedParentStep,ordinalChildSet]
 
 theorem ordinal_closed_step_symm_known (B : AbstractOrdinalFIFO) {x y : ℕ}
     (hx : x<B.known) (hy : y<B.known) :

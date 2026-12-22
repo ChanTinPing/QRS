@@ -16,7 +16,7 @@ theorem replaceOn_insert (z w : E→ℂ) (P : Finset E) (v : E) :
   by_cases h : x=v
   · subst x
     simp [replaceOn]
-  · simp [replaceOn,h,Function.update_of_ne h]
+  · simp [replaceOn,h]
 
 theorem reservoir_replaceOn_contract (Δ : ℕ) (L : Finset E) (A : Finset K) (C : K→Finset E)
     (z w : E→ℂ) (a : ℝ) (ha : 0≤a) (hA : Admissible Δ L A C)
@@ -55,7 +55,7 @@ theorem reservoir_replaceOn_contract (Δ : ℕ) (L : Finset E) (A : Finset K) (C
         rw [replaceOn_insert]
         field_simp [hnz _ hz',hnz _ hz]
         rfl
-      rw [he,norm_mul,Finset.card_insert_of_not_mem hv,pow_succ,mul_comm]
+      rw [he,norm_mul,Finset.card_insert_of_notMem hv,pow_succ,mul_comm]
       exact mul_le_mul h2 h1 (norm_nonneg _) (pow_nonneg hPos _)
 
 omit [DecidableEq K] in
@@ -82,7 +82,7 @@ theorem partition_norm_le_real_activity (L : Finset E) (A : Finset K) (C : K→F
   unfold R
   refine Finset.sum_le_sum fun S hS => ?_
   by_cases hh : Compatible A C S
-  · rw [if_pos hh,if_pos hh,norm_prod]
+  · rw [ite_eq_left hh,ite_eq_left hh,norm_prod]
     exact le_of_eq (Finset.prod_congr rfl (fun x hx => hz x ((Finset.mem_powerset.mp hS) hx)))
   · simp [hh]
 

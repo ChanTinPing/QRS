@@ -43,7 +43,7 @@ theorem degree_aux_root_roster_card {L H : Type*} [Fintype L] [Fintype H]
     · have hh := (g ⟨i,hi⟩).2
       simp [extendF,hi,hj] at hEq
       exact False.elim (hh hEq)
-    · simp only [extendF,dif_neg hi,dif_neg hj] at hEq
+    · simp only [extendF,dite_eq_right hi,dite_eq_right hj] at hEq
       exact congrArg Subtype.val (g.injective (Subtype.ext hEq)))
   let equiv : {f // f∈A} ≃ (L'↪H') := {
     toFun := restrict
@@ -54,23 +54,23 @@ theorem degree_aux_root_roster_card {L H : Type*} [Fintype L] [Fintype H]
       funext i
       by_cases hi : i=root
       · subst i
-        exact (dif_pos rfl).trans ((mem_degreeAuxRootRoster _ _ _).mp f.2).1.symm
-      · exact dif_neg hi
+        exact (dite_eq_left rfl).trans ((mem_degreeAuxRootRoster _ _ _).mp f.2).1.symm
+      · exact dite_eq_right hi
     right_inv := by
       intro g
       apply Function.Embedding.ext
       intro i
       apply Subtype.ext
-      exact dif_neg i.2 }
+      exact dite_eq_right i.2 }
   have hl : Fintype.card L'=Fintype.card L-1 := by
     dsimp [L']
     rw [Fintype.card_subtype_compl]
-    letI : Unique {z : L // z=root} := ⟨⟨⟨root,rfl⟩⟩,fun z=>Subtype.ext z.2⟩
+    let : Unique {z : L // z=root} := ⟨⟨⟨root,rfl⟩⟩,fun z=>Subtype.ext z.2⟩
     rw [Fintype.card_unique (α:={z:L // z=root})]
   have hh : Fintype.card H'=Fintype.card H-1 := by
     dsimp [H']
     rw [Fintype.card_subtype_compl]
-    letI : Unique {z : H // z=x} := ⟨⟨⟨x,rfl⟩⟩,fun z=>Subtype.ext z.2⟩
+    let : Unique {z : H // z=x} := ⟨⟨⟨x,rfl⟩⟩,fun z=>Subtype.ext z.2⟩
     rw [Fintype.card_unique (α:={z:H // z=x})]
   change A.card=_
   rw [←Fintype.card_coe,Fintype.card_congr equiv,Fintype.card_embedding_eq,hl,hh]

@@ -69,7 +69,7 @@ theorem reservoir_constraint_width (Tri : Finset (Finset E)) (F R : Finset E)
       have hm := Finset.mem_sdiff.mpr ⟨he,hne⟩
       change e∈privateEdges F T at hm
       rw [hempty] at hm
-      exact Finset.not_mem_empty e hm
+      exact Finset.notMem_empty e hm
     · obtain ⟨x,hx⟩ := Finset.card_eq_one.mp h1
       have hL : x∈L := hsub (hx ▸ Finset.mem_singleton_self x)
       have hValid := (Finset.mem_filter.mp hL).2

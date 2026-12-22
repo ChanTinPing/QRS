@@ -49,7 +49,7 @@ theorem degree_gate_row_source_local (e : Edge) (t τ : Offer)
       tauto
     rw [hF,card_erase_of_mem (List.mem_toFinset.mpr he),degree_gate_offer_card]
     simp [degreeGateAttenuated]
-  · simp only [ht,if_false,add_zero]
+  · simp only [ht,ite_false,add_zero]
     by_cases h : degreeGateAttenuated e t τ
     · obtain ⟨_,g,hg,hne,hgτ⟩ := h
       have hEq : (τ.edges.toFinset.filter fun x=>x≠e ∧ x∈t.edges) = {g} := by
@@ -62,9 +62,9 @@ theorem degree_gate_row_source_local (e : Edge) (t τ : Offer)
           exact ⟨hgτ,hne,hg⟩
       rw [hEq]
       simp only [card_singleton,Nat.cast_one]
-      rw [if_pos ⟨ht,g,hg,hne,hgτ⟩]
+      rw [ite_eq_left ⟨ht,g,hg,hne,hgτ⟩]
     · have hEq : (τ.edges.toFinset.filter fun x=>x≠e ∧ x∈t.edges) = ∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro x hx
         obtain ⟨hxτ,hxe,hxt⟩ := mem_filter.mp hx
         exact h ⟨ht,x,hxt,hxe,List.mem_toFinset.mp hxτ⟩
@@ -82,9 +82,9 @@ theorem degree_gate_triangle_parent_source (A : Finset Offer) (e : Edge) (τ : O
     · subst g
       simp [degreeGateTriangleAdj]
     · have he' : g≠e := Ne.symm he
-      simp only [degreeGateTriangleAdj,he,he',ne_eq,not_false_eq_true,true_and,if_false]
+      simp only [degreeGateTriangleAdj,he,he',ne_eq,not_false_eq_true,true_and,ite_false]
       rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
-      simp [B,Finset.filter_filter,and_comm]
+      simp [B,Finset.filter_filter]
   have hSum : (∑ g∈τ.edges.toFinset,degreeGateTriangleAdj A e g) =
       (∑ t∈B,(if degreeGateAttenuated e t τ then (1:ℝ) else 0)) +
         (∑ t∈B,if t=τ then (2:ℝ) else 0) := by

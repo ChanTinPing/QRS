@@ -43,12 +43,12 @@ theorem actual_late_root_inventory_advance
     have hGood : x∈C.state.unseen ∧ 0<C.quota ∧ C.quota-1≤(C.state.unseen.erase x).card :=
       ⟨hx,hp',hQ⟩
     have hC' : C'=⟨actualRestart C.state x,C.quota-1,hQ⟩ := by
-      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dif_pos hGood]
+      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dite_eq_left hGood]
     have hxR : x∉C.state.roots := by
       intro hxR
       have huu : x∈actualUnseen G univ C.state.processed C.state.roots := hi.unseen ▸ hx
       exact (mem_sdiff.mp huu).2 (mem_union_left _ hxR)
-    simp [hC',actualRestart,card_insert_of_not_mem hxR]
+    simp [hC',actualRestart,card_insert_of_notMem hxR]
   · simp only [ordinalCountFeasible,hNow] at hF
   · simp only [ordinalCountFeasible,hNow] at hF
   · rename_i x xs k
@@ -103,7 +103,7 @@ theorem actual_late_root_inventory_along
     refine ih (w.1::h) w.2 hi' hTail ?_ hw2
     rw [show (w.1.1,w.1.2)=w.1 by rfl] at hS
     rw [hS,hEq,List.map_cons]
-    cases ha' : w.1.1 <;> simp [ha',ordinalCountRestarts]
+    cases ha' : w.1.1 <;> simp [ordinalCountRestarts]
 
 theorem actual_late_inventory_on_prefix
     (G : SimpleGraph V) [DecidableRel G.Adj] (Wh : FixedRawHostWindow G)

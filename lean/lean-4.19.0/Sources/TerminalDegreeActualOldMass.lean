@@ -99,7 +99,7 @@ theorem degree_actual_one_old_mark_budget
   have hShort (d : ℕ) (hd : d<ell) : (∑ x∈S,((W x d).card:ℝ))≤Z*D^d := by
     by_cases h0 : d=0
     · have hW (x) : W x d=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro p hp'
         obtain ⟨hr,z,born,hp',hb,hf,hl⟩:=(degree_old_word_roster_spec ..).mp hp'
         have hp0 : p=[] := List.length_eq_zero_iff.mp ((route_length _ _ _ hr).trans h0)

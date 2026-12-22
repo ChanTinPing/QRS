@@ -16,6 +16,7 @@ theorem forest_two_cross_tags_card (U : Finset V) (e f : V×V)
     (U.filter (fun i=>(forestTwoCrossTags e f i).isSome)).card=2 := by
   have hSet : U.filter (fun i=>(forestTwoCrossTags e f i).isSome)={e.2,f.2} := by
     ext i
+    simp only [mem_filter,mem_insert,mem_singleton]
     by_cases h : i=e.2
     · subst i; simp [forestTwoCrossTags,he]
     · by_cases h' : i=f.2

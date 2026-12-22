@@ -40,9 +40,9 @@ theorem degree_gate_physical_bit_singleton (G : DegreeGateCoverChart)
         else 1-(if G.physical j.1=τ then a else 0) := by
   let α (t : {t // t∈G.roster}) := if G.physical t.1=τ then a else 0
   have hB (j : {t // t∈G.roster}) : α j≤1 := by simp only [α]; split_ifs <;> simp_all
-  letI : ∀ j, Fact (α j≤1) := fun j=>⟨hB j⟩
-  letI : ∀ j, IsProbabilityMeasure (degreeGateBitLaw (α j)) := fun _=>inferInstance
-  letI : ∀ j, SigmaFinite (degreeGateBitLaw (α j)) := fun _=>inferInstance
+  let : ∀ j, Fact (α j≤1) := fun j=>⟨hB j⟩
+  let : ∀ j, IsProbabilityMeasure (degreeGateBitLaw (α j)) := fun _=>inferInstance
+  let : ∀ j, SigmaFinite (degreeGateBitLaw (α j)) := fun _=>inferInstance
   have hSet : ({b} : Set ({t // t∈G.roster}→Bool))=
       Set.univ.pi (fun j=>{b j}) := by
     ext q
@@ -52,14 +52,14 @@ theorem degree_gate_physical_bit_singleton (G : DegreeGateCoverChart)
   apply Finset.prod_congr rfl
   intro j _
   by_cases hType : G.physical j.1=τ <;> cases ht:b j <;>
-    simp [degreeGateBitLaw,Measure.add_apply,Measure.smul_apply,Measure.dirac_apply,ht,α,hType]
+    simp [degreeGateBitLaw,add_apply,smul_apply,α,hType]
 
 theorem degree_gate_invalid_pattern_null (G : DegreeGateCoverChart)
     (τ : Offer) (a : ℝ≥0∞) (ha : a≤1) (b : {t // t∈G.roster}→Bool)
     (h : ¬degreeGateSelection G b⊆degreeGateSameType G τ) :
     degreeGatePhysicalBits G τ a {b}=0 := by
   have hbad : ¬∀ t∈degreeGateSelection G b,t∈degreeGateSameType G τ := h
-  push_neg at hbad
+  push Not at hbad
   obtain ⟨t,ht,hT⟩ := hbad
   obtain ⟨ht',hB⟩ := (degree_gate_mem_selection G b t).mp ht
   have hne : G.physical t≠τ := fun h=>hT (mem_filter.mpr ⟨ht',h⟩)

@@ -33,9 +33,9 @@ theorem degree_gate_physical_deep_abs_tendsto (N q : ℕ) (G : Graph)
     exact squeeze_zero (fun _=>abs_nonneg _) (fun d=>by simpa only [he'] using hB d a s hs) hF
   have hSum (e : Edge) (he : e∈X) : Tendsto
       (fun d=>∑ t∈T,|degreeGateNativeCurvDeep N d q G e t s a.toReal|) atTop (𝓝 0) := by
-    have H := tendsto_finset_sum T (fun t _=>h0 e he t)
+    have H := tendsto_finsetSum T (fun t _=>h0 e he t)
     simpa using H
-  have H := tendsto_finset_sum X (fun e he=>hSum e he)
+  have H := tendsto_finsetSum X (fun e he=>hSum e he)
   simpa [degreeGatePhysicalDeepCurvAbs,X,T] using H
 
 theorem degree_gate_physical_curv_abs_partition (N d q J : ℕ) (G : Graph) (s a : ℝ)
@@ -57,8 +57,8 @@ theorem degree_gate_physical_curv_abs_partition (N d q J : ℕ) (G : Graph) (s a
     apply sum_le_sum
     intro t _
     rw [degree_gate_native_curv_three_sectors N d q J G e t s a hDepth]
-    exact (abs_add _ _).trans (add_le_add_right (abs_add _ _) _)
-  exact hStep.trans (add_le_add_right (add_le_add (degree_gate_physical_short_curv_window _ _ _ _ _ _)
+    exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
+  exact hStep.trans (add_le_add_left (add_le_add (degree_gate_physical_short_curv_window _ _ _ _ _ _)
     (degree_gate_physical_middle_curv_window _ _ _ _ _ _ _)) _)
 
 end

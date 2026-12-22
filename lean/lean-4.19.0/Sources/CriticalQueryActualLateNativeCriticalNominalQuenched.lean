@@ -38,7 +38,7 @@ theorem native_0795_quenched_nominal_critical_given_edge_precision (t ε : ℝ) 
       prob (nativeRankSampleLaw n) (b₀ n) +
         (prob (nativeRankSampleLaw n) (terminalHostDegreeBad n)+
           prob (nativeRankSampleLaw n) (nativeNominalEdgeBiasBad 1 n)) :=
-    (finite_prob_or_bound _ _ _).trans (add_le_add_left (finite_prob_or_bound _ _ _) _)
+    (finite_prob_or_bound _ _ _).trans (add_le_add_right (finite_prob_or_bound _ _ _) _)
   have hDebt0 := hb₀.add (terminal_host_degree_bad_tendsto.add (hM 1 one_pos))
   simp only [add_zero] at hDebt0
   refine ⟨b,tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hDebt0

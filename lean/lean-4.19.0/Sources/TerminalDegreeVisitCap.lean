@@ -26,7 +26,7 @@ theorem degree_count_markov {I A : Type*} [Fintype A]
   apply sum_le_sum
   intro x _
   by_cases hb : bad x
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     calc
       _≤(P.mass x)*(∑ i∈S,if site i x then (1:ℝ) else 0) := by
         have hh := h x hb
@@ -36,7 +36,7 @@ theorem degree_count_markov {I A : Type*} [Fintype A]
         apply sum_congr rfl
         intro i _
         by_cases hi : site i x <;> simp [hi]
-  · rw [if_neg hb,zero_mul]
+  · rw [ite_eq_right hb,zero_mul]
     exact sum_nonneg (fun _ _=>ite_nonneg (P.nonneg x) le_rfl)
 
 section Actual

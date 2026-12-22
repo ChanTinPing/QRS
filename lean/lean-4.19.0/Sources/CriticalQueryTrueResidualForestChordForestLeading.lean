@@ -296,7 +296,7 @@ theorem forest_multicomponent_hom_cleaning_alias_upper (H : Finset X) (G : Simpl
     have hh := congrArg Prod.snd he
     have hsr : s=r := by
       by_cases hcond : x=tag ∧ rev=true
-      · simp only [hcond,if_true] at hh
+      · simp only [hcond] at hh
         cases s <;> cases r <;> simp_all
       · simpa [hcond] using hh
     exact hn (congrArg (fun q : Bool=>(x,q)) hsr)
@@ -402,7 +402,7 @@ theorem forest_multicomponent_hom_leading_clean (H : Finset X) (G : SimpleGraph 
     hPos hav hdeg hBranch ω hω hω1 hω' hSmall hSpec hEdge
   have hne : H.Nonempty := card_pos.mp (by exact_mod_cast hH)
   have hAllow := forest_allowed_nonempty_from_degree H G hPos
-  have hAllow₀ : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hAllow₀ : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hHpos := forest_labelings_pos_of_allowed H G hAllow t none hAllow₀
   have hAtom (z : ForestPosition t) (y : X) (hy : y∈H) :
       forestMarkProb H G t none z y≤2/(H.card:ℝ) := by

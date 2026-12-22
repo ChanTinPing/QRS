@@ -50,8 +50,8 @@ theorem degree_ordered_chart_short_resize
           (Fin.cast hFC (degreeRoleNormalize a b).1,Fin.cast hFC (degreeRoleNormalize a b).2) := by
       intro a b
       rcases le_total a b with hab|hab
-      · simp [degreeRoleNormalize,min_eq_left hab,max_eq_right hab,hab]
-      · simp [degreeRoleNormalize,min_eq_right hab,max_eq_left hab,hab]
+      · simp [degreeRoleNormalize,hab]
+      · simp [degreeRoleNormalize,hab]
     have hCast (a : Fin (roots++zs).length) : Fin.cast hFC.symm (Fin.cast hFC a)=a := by apply Fin.ext; rfl
     rcases mem_insert.mp hJ with hEq|hEq
     · rw [hEq]

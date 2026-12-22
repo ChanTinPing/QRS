@@ -25,7 +25,7 @@ theorem forest_one_edit_clip (a b C i1 i2 q p N D E : ℝ) (e1 e2 : ℕ)
     forestClippedLogError a b≤(|Real.log ((D/N)/(1-p)/q)|+E)^2 := by
   have hapos : 0<a := ha.symm ▸ div_pos (mul_pos hC h1) (pow_pos hq _)
   have hbpos : 0<b := hb.symm ▸ div_pos (mul_pos hC h2) (pow_pos hq _)
-  rw [forestClippedLogError,if_pos ⟨hapos,hbpos⟩]
+  rw [forestClippedLogError,ite_eq_left ⟨hapos,hbpos⟩]
   refine (min_le_right _ _).trans ?_
   have hr : b/a=(i2/q^e2)/(i1/q^e1) := by
     rw [ha,hb,show C*i2/q^e2=C*(i2/q^e2) by rw [mul_div_assoc],

@@ -31,10 +31,10 @@ theorem uniformly_relabel_already_permuted {I : Type*} [Fintype I] [DecidableEq 
     refine ⟨κ,fun z=>?_⟩
     have hu : κ (e.symm a)=e.symm b := Equiv.swap_apply_left _ _
     calc
-      e (κ z)=b ↔ κ z=e.symm b := e.apply_eq_iff_eq_symm_apply
+      e (κ z)=b ↔ κ z=e.symm b := e.eq_symm_apply.symm
       _ ↔ κ z=κ (e.symm a) := by rw [hu]
       _ ↔ z=e.symm a := κ.injective.eq_iff
-      _ ↔ e z=a := e.apply_eq_iff_eq_symm_apply.symm
+      _ ↔ e z=a := e.eq_symm_apply
   let g := fun (σ : X)=>E.image (Prod.map σ σ)
   calc
     _=mapLaw (mapLaw (uniformFinite X) e) g := by
@@ -100,7 +100,7 @@ theorem critical_whole_graph_glue
     have hh := (halfMassL1_triangle A₀ A₁ B₀).trans
       (add_le_add hA ((halfMassL1_triangle A₁ B₁ B₀).trans (add_le_add hAB hB)))
     exact hh.trans_eq (by ring)
-  simpa only [A₀,B₀,map_comp_law,Function.comp_apply] using
+  simpa only [A₀,B₀,map_comp_law,Function.comp_apply] using!
     (halfMassL1_mapLaw_contraction A₀ B₀ assemble).trans hJoin
 
 #print axioms uniformly_relabel_already_permuted

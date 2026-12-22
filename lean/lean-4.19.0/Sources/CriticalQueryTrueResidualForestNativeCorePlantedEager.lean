@@ -56,7 +56,7 @@ theorem forest_planted_answer_unseen (G : SimpleGraph V) [DecidableRel G.Adj]
   | cons x old =>
     have hh (R : Finset V) : R∩hostHits G x T.state.unseen=(R∩T.state.unseen)∩hostHits G x T.state.unseen := by
       ext z; simp only [hostHits,mem_inter,mem_filter]; tauto
-    simp only [hQ,hh S,hh S',hS]
+    simp only [hh S,hh S',hS]
 
 omit [Fintype V] in
 theorem canonicalAdvance_unseen_subset (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V)
@@ -90,17 +90,17 @@ theorem forest_planted_eager_answer_law (G : SimpleGraph V) [DecidableRel G.Adj]
   classical
   cases hQ : T.state.queue.current with
   | nil =>
-    simp only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,if_false]
+    simp only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,ite_false]
     apply eqLaw_of_mass
     funext z
     change (∑ S : Finset V,if forestPlantedEagerAnswer G T S=z then
       (retainedSliceLaw T.state.unseen T.quota T.valid).mass S else 0) = _
     simp only [forestPlantedEagerAnswer,hQ,arrivalPointLaw]
     by_cases h : z=none
-    · simp only [h,if_true,(retainedSliceLaw T.state.unseen T.quota T.valid).total]
+    · simp only [h,ite_true,(retainedSliceLaw T.state.unseen T.quota T.valid).total]
     · simp [h,ne_comm]
   | cons x old =>
-    simp only [trueComponentKernel,canonicalHistory,hQ,List.cons_ne_nil,ne_eq,List.cons_ne_nil,not_false_eq_true,if_true,canonicalArrival,arrivalLaw,trueReadSubset,
+    simp only [trueComponentKernel,canonicalHistory,hQ,List.cons_ne_nil,ne_eq,List.cons_ne_nil,not_false_eq_true,ite_true,canonicalArrival,arrivalLaw,trueReadSubset,
       map_comp_law,Function.comp_def]
     congr 1
     funext S
@@ -116,9 +116,8 @@ theorem forest_planted_eager_full_law (G : SimpleGraph V) [DecidableRel G.Adj]
     apply eqLaw_of_mass
     funext w
     cases w
-    change (∑ S : Finset V,if forestPlantedEagerTape G T S 0=PUnit.unit then
-      (retainedSliceLaw T.state.unseen T.quota T.valid).mass S else 0)=1
-    simp [forestPlantedEagerTape,(retainedSliceLaw T.state.unseen T.quota T.valid).total]
+    simp [mapLaw,pushMass,pathLaw,nilLaw,forestPlantedEagerTape,(retainedSliceLaw T.state.unseen T.quota T.valid).total]
+    rfl
   | succ n ih =>
     apply eqLaw_of_mass
     funext w
@@ -143,34 +142,36 @@ theorem forest_planted_eager_full_law (G : SimpleGraph V) [DecidableRel G.Adj]
     have hInd (S : Finset V) :
         (if forestPlantedEagerTape G T S (n+1)=w then (1:ℝ) else 0) =
         if forestPlantedEagerAnswer G T S=a then f S else 0 := by
-      change (if (forestPlantedEagerAnswer G T S,forestPlantedEagerTape G
-        (canonicalAdvance G T (forestPlantedEagerAnswer G T S)) S n)=w then (1:ℝ) else 0)=_
+      rw [forestPlantedEagerTape]
       rcases w with ⟨c,d⟩
       by_cases h : forestPlantedEagerAnswer G T S=a
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         simp [h,f,a,b,T']
+        split
+        next he => exact (ite_eq_left (Prod.mk.inj he).2).symm
+        next he => exact (ite_eq_right (fun heq => he (congrArg (Prod.mk c) heq))).symm
       · have hc : forestPlantedEagerAnswer G T S≠c := h
-        simp [h,hc]
+        erw [ite_eq_right h,ite_eq_right (fun he => hc (Prod.mk.inj he).1)]
     simp_rw [hInd]
     by_cases hp : 0<(trueComponentKernel G T []).mass a
     · cases hQ : T.state.queue.current with
       | nil =>
         have hp' : 0<(arrivalPointLaw (V:=V) none).mass a := by
-          simpa only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,if_false] using hp
+          simpa only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,ite_false] using hp
         have ha : a=none := by
           change 0 < (if a=none then (1:ℝ) else 0) at hp'
           by_cases hc : a=none
           · exact hc
-          · rw [if_neg hc] at hp'
+          · rw [ite_eq_right hc] at hp'
             linarith
         have hT' : T'=T := by simp [T',canonicalAdvance,hQ,ha]
-        simp only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,if_false,arrivalPointLaw,
-          ha,if_true,one_mul,forestPlantedEagerAnswer,hT',f]
+        simp only [trueComponentKernel,canonicalHistory,hQ,ne_eq,not_true_eq_false,ite_false,arrivalPointLaw,
+          ha,ite_true,one_mul,forestPlantedEagerAnswer,hT',f]
         rfl
       | cons x old =>
         let B := hostHits G x U
         have hPop : trueComponentKernel G T []=arrivalLaw G (.pop x U k T.valid) := by
-          simp only [trueComponentKernel,canonicalHistory,hQ,List.cons_ne_nil,ne_eq,List.cons_ne_nil,not_false_eq_true,if_true,canonicalArrival,U,k]
+          simp only [trueComponentKernel,canonicalHistory,hQ,List.cons_ne_nil,ne_eq,List.cons_ne_nil,not_false_eq_true,ite_true,canonicalArrival,U,k]
         obtain ⟨S,hS,ha⟩ := pop_payload_positive G x U k T.valid a (hPop ▸ hp)
         let H := S∩B
         have hBU : B⊆U := filter_subset _ _
@@ -213,16 +214,15 @@ theorem forest_planted_eager_full_law (G : SimpleGraph V) [DecidableRel G.Adj]
         change (∑ X : Finset V,if forestPlantedEagerAnswer G T X=a then P.mass X else 0)=0 at hz
         have hpS : 0<P.mass S := by
           change 0 < (if S∈U.powersetCard k then 1/((U.powersetCard k).card:ℝ) else 0)
-          rw [if_pos hS]
+          rw [ite_eq_left hS]
           have H : 0<(U.powersetCard k).card := by rw [card_powersetCard]; exact Nat.choose_pos T.valid
           positivity
         have hOne := single_le_sum (f:=fun X=>if forestPlantedEagerAnswer G T X=a then P.mass X else 0)
-          (s:=univ) (fun X _=>by dsimp only; split <;> simp [P.nonneg]) (mem_univ S)
-        dsimp only at hOne
-        rw [if_pos h,hz] at hOne
+          (s:=univ) (fun X _=>by split <;> simp [P.nonneg]) (mem_univ S)
+        rw [ite_eq_left h,hz] at hOne
         linarith only [hOne,hpS]
       unfold sliceMean
-      rw [sum_eq_zero (fun S hS=>if_neg (hNone S hS)),zero_div]
+      rw [sum_eq_zero (fun S hS=>ite_eq_right (hNone S hS)),zero_div]
 
 #print axioms forest_planted_eager_full_law
 #print axioms forest_planted_eager_unseen

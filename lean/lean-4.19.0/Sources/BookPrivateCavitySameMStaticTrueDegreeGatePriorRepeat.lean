@@ -90,7 +90,7 @@ theorem degree_gate_min_paid_repeat (s : DegreeGateCoverChart) (X : Finset Offer
   have hRne : (degreeGatePaidRepeats s X).Nonempty := by
     have h := hNo
     rw [Set.InjOn] at h
-    push_neg at h
+    push Not at h
     obtain ⟨x,hx,y,hy,hEq,hne⟩ := h
     rcases lt_or_gt_of_ne hne with hLt|hGt
     · obtain ⟨q,hq,_⟩ := degree_gate_paid_repeat_of_ordered_label s X H x y hx hy hLt hEq hRoot

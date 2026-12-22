@@ -58,7 +58,7 @@ theorem badRootOverlap_card_le (p : Bool↪V) :
     have hh : ¬rootPairDisjoint p q := by
       simpa [badRootOverlap] using (Finset.mem_filter.mp hq).2
     unfold rootPairDisjoint at hh
-    push_neg at hh
+    push Not at hh
     obtain ⟨a,b,h⟩ := hh
     cases a <;> cases b <;> simp [S,h.symm]
   have h₁ := Finset.card_union_le (S false false) (S false true)

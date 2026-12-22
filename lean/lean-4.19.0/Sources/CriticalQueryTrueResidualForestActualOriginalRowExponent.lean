@@ -28,8 +28,8 @@ theorem forest_original_row_exp_choices (R k D B a : ℝ)
   have hb1 : 1≤B+1 := by linarith only [hB]
   have hb0 : 0<B+1 := zero_lt_one.trans_le hb1
   have hs : θs*(D+1)≤3*a/128 := (mul_le_mul_of_nonneg_left hD3 hθs).trans_eq
-    (by unfold θs; field_simp; ring)
-  have hr : θr*(B+1)=a/(8*(B+1)) := by unfold θr; field_simp; ring
+    (by unfold θs; field_simp)
+  have hr : θr*(B+1)=a/(8*(B+1)) := by unfold θr; field_simp
   have hr1 : θr*(B+1)≤1 := by
     rw [hr]
     apply (div_le_iff₀ (by positivity : 0<8*(B+1))).mpr
@@ -41,7 +41,7 @@ theorem forest_original_row_exp_choices (R k D B a : ℝ)
   · have h := mul_le_mul hkU (pow_le_pow_left₀ (by positivity : 0≤θs*(D+1)) hs 2)
       (sq_nonneg _) (by positivity : 0≤2*R)
     change k*(θs*(D+1))^2-θs*ts≤_
-    have he : θs*ts=a^2*R/128 := by unfold θs ts; field_simp; ring
+    have he : θs*ts=a^2*R/128 := by unfold θs ts; field_simp
     rw [he]
     nlinarith only [h,mul_le_mul_of_nonneg_left hR99 (show 0≤a^2/256 by positivity),
       mul_nonneg (sq_nonneg a) hR0.le]

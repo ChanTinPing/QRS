@@ -76,7 +76,7 @@ theorem degree_gate_perturbed_fork_time_tail (h : ℝ) (hh : 0<h) (A : Finset �
     rw [Real.exp_add]
     dsimp [S,degreeGateNormHorizon]
     rw [show 16*(Real.log (1+2*h)/2)=(8:ℕ)*Real.log (1+2*h) by push_cast; ring,
-      Real.exp_nat_mul,Real.exp_log (by positivity)]
+      Real.exp_natCast_mul,Real.exp_log (by positivity)]
   calc
     _ ≤ 2*∑ m∈A,(4*R)^m/(Nat.factorial m:ℝ) := by
       rw [mul_sum]

@@ -70,9 +70,9 @@ theorem forest_slice_long_path_tail
       obtain ⟨x,hx,w,hw,hn,hS⟩ := h
       have hmem : (⟨x,w⟩ : Σ _ : V,List V)∈W := mem_sigma.mpr ⟨hx,mem_filter.mpr ⟨hw,hn⟩⟩
       have hh := single_le_sum (s:=W) (f:=fun v : Σ _ : V,List V =>
-        if (v.1::v.2).toFinset⊆S then (1:ℝ) else 0) (fun _ _=>by dsimp only; split <;> norm_num) hmem
+        if (v.1::v.2).toFinset⊆S then (1:ℝ) else 0) (fun _ _=>by split <;> norm_num) hmem
       dsimp only at hh
-      rw [if_pos hS] at hh
+      rw [ite_eq_left hS] at hh
       exact hh
     · exact sum_nonneg (fun _ _=>by split <;> norm_num)
   have hp : 0≤((k:ℝ)/H.card) := by positivity

@@ -17,7 +17,7 @@ theorem actual_forest_to_alternating_pin
     (S : Finset V) (ps : List (List V))
     (X : RowState V) (hX : X∈cappedRowStates F uv d parity)
     (hTips : ∀ x∈forestTouched S ps,rowExclusive X x)
-    (hLoop : ∀ x,Sym2.mk (x,x)∉F) :
+    (hLoop : ∀ x,Sym2.mk.uncurry (x,x)∉F) :
     ∃ c∈forestColourRoster (frozenNeighborhood F) S ps,
       X∈cappedPinnedRows F uv d parity (forestPins S ps c) := by
   classical
@@ -32,7 +32,7 @@ theorem actual_forest_to_alternating_pin
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_univ _,?_,fun x hx=>by simp [c,hx,T]⟩
     intro x hx y hy hF hh
-    have hedge : Sym2.mk (x,y)∈F := (Finset.mem_filter.mp hF).2
+    have hedge : Sym2.mk.uncurry (x,y)∈F := (Finset.mem_filter.mp hF).2
     have hxy : x≠y := fun he=>hLoop x (he ▸ hedge)
     rcases hTips x hx with ⟨hL,hR⟩|⟨hL,hR⟩ <;>
       rcases hTips y hy with ⟨hL',hR'⟩|⟨hL',hR'⟩

@@ -36,7 +36,7 @@ theorem degree_gate_zero_strikes_exact (A : List Offer) (G : Finset Edge)
       exact mem_sdiff.mpr ⟨hL q (by simp [hq]) he,fun h=>disjoint_left.mp (hDA.1 q hq) h he⟩
     change degreeGateSetScan (fun _=>true) A (degreeGateSetStep (fun _=>true) G t) =
       G\(t.edges.toFinset∪degreeGateEdgeUnion A)
-    rw [degreeGateSetStep,if_pos ⟨rfl,hT⟩,ih _ hDA.2 hLA]
+    rw [degreeGateSetStep,ite_eq_left ⟨rfl,hT⟩,ih _ hDA.2 hLA]
     ext e
     simp [mem_sdiff,not_or,and_assoc]
 
@@ -57,6 +57,6 @@ theorem degree_gate_prune_is_zero_initial (G : Graph) (A : List Offer)
     degreeGateSetScan (fun _=>true) A G.toFinset=(degreeGateFiltered G A.toFinset).toFinset := by
   rw [degree_gate_zero_strikes_exact A G.toFinset hD (fun t ht=>(degree_gate_set_eligible G t).mpr (hL t ht))]
   ext e
-  simp [degreeGateFiltered,degree_gate_mem_edge_union,not_exists,not_and_or,or_iff_not_imp_left]
+  simp [degreeGateFiltered,degree_gate_mem_edge_union,not_exists]
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

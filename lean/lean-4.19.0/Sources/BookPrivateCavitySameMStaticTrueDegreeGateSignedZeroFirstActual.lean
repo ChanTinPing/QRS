@@ -27,7 +27,7 @@ theorem degree_gate_signed_zero_physical_first_kernel (g : Graph) (T : Finset Of
     let J := S*((B*(2*M+4*N)+D₀)/h)
     let R := 2*S*(W+4/h)
     let ε := 3*D/h+G*(D*(2*M+6*N)+6*N*δ+3*J)+R/h
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G ∧ |((C.offers e).card:ℝ)/h-1|≤W)→
     (∀ s∈Icc 0 S,∀ e,|(Z s e).d 0|≤M)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→|(Y s e q).d 0|≤N ∧ |(Y s e q).v 0|≤δ ∧ (Y s e q).v 0≤1/2)→
@@ -52,7 +52,7 @@ theorem degree_gate_signed_zero_physical_first_kernel (g : Graph) (T : Finset Of
   have hDerv (t : ℝ) (ht : t∈Ioo 0 S) : HasDerivAt X ((-A) (X t)+(A w+((2/h)*(t-1)) • w)+E t) t := by
     have he : (-A) (X t)+(A w+((2/h)*(t-1)) • w)+E t=F t := by
       dsimp only [E]
-      rw [ContinuousLinearMap.neg_apply]
+      rw [neg_apply]
       abel
     rw [he]
     exact degree_gate_clamped_log_vector_time C τ L hL h S 0 hh hS hCut 1 H hA t ht
@@ -65,7 +65,7 @@ theorem degree_gate_signed_zero_physical_first_kernel (g : Graph) (T : Finset Of
     refine HJ.trans ?_
     dsimp [J]
     exact (mul_le_mul_of_nonneg_right ht.2 (by positivity)).trans
-      (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (add_le_add_left ((mul_le_mul_of_nonneg_left (hk i q).2 hD₀).trans_eq (mul_one _)) _) hh.le) hS)
+      (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (add_le_add_right ((mul_le_mul_of_nonneg_left (hk i q).2 hD₀).trans_eq (mul_one _)) _) hh.le) hS)
   have hRw (t : ℝ) (ht : t∈Icc 0 S) (i : CutEdge g) :
       |(∑ q∈C.offers i,(t/h)*(k i q+k (C.left i q) q+k (C.right i q) q))-2*t*w i|≤R := by
     have hK (q : CutFace T) (_ : q∈C.offers i) := (hk i q).1

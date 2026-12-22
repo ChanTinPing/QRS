@@ -53,8 +53,7 @@ theorem forest_core_bridge_mass_power (A : V→V→ℝ) (q lam nu : ℝ) (φ C :
     have hl0 : lam^(j+1)≠0 := pow_ne_zero _ hl.ne'
     have hX : φ x≠0 := (hφ' x).ne'
     have hY : φ y≠0 := (hφ' y).ne'
-    field_simp only [hq.ne',hl0,hX,hY]
-    ring
+    field_simp [hq.ne',hl0,hX,hY]
   have hx (j : ℕ) (x : V) :
       (∑ y : V,C x*C y*q^j*forestKernelIterate univ A (forestPointAtom y) (j+1) x)
       ≤ (4*R^2/q)*nu^j := by

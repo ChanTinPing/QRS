@@ -56,7 +56,7 @@ theorem finiteWeightedMean_to_outside_fifth_scale
   have hR : Tendsto r atTop (𝓝 1) := outside_host_fifth_ratio_tends_one.comp hN
   have hE := ((hR.pow 2).const_mul (2:ℝ)).mul hX
   have hF := ((((hR.const_sub (1:ℝ)).neg).pow 2).const_mul (2:ℝ)).mul_const (m^2)
-  simp only [mul_zero,sub_self,neg_zero,zero_pow,OfNat.ofNat_ne_zero,not_false_eq_true,zero_mul] at hE hF
+  simp only [mul_zero,sub_self,neg_zero] at hE hF
   norm_num at hF
   have hU := hE.add hF
   simp only [add_zero] at hU

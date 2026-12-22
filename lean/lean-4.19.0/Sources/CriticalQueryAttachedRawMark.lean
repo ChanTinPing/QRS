@@ -51,11 +51,10 @@ theorem attached_raw_mark_marginal (P : FiniteLaw Z) (genuine : Z→A) (Q : Fini
   intro f
   have h := congrArg (fun R=>pathMean (mapLaw R Prod.snd) f)
     (attached_exact_mark_pair P genuine Q a0)
-  dsimp only at h
   rw [overlap_joint_second] at h
   rw [pathMean_mapLaw]
   rw [pathMean_mapLaw,pathMean_mapLaw] at h
-  simpa only [Function.comp_apply] using h
+  exact h
 
 theorem attached_raw_mark_mismatch (P : FiniteLaw Z) (genuine : Z→A) (Q : FiniteLaw A) (a0 : A) :
     probability (join P (attachRawMark P genuine Q a0)) (fun za=>genuine za.1≠za.2)=

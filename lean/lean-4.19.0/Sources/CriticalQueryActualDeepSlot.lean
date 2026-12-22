@@ -49,7 +49,7 @@ theorem actual_true_deep_slot_error
   let E := (s+1)*(L+(W:ℝ)*d+(M:ℝ)*b)+(W:ℝ)*(ω^(s+1)*(√N*b))
   let μ := (24*η*(D^2+3*δ*D^2+2*D)+(3*δ*D^2+2*D))/N
   have hE : 0≤E := by dsimp [E]; positivity
-  have hU : truePathCursor G T K tr i.val=U := by simp only [truePathCursor,dif_pos i.isLt,U]
+  have hU : truePathCursor G T K tr i.val=U := by simp only [truePathCursor,dite_eq_left i.isLt,U]
   have hSame := hAlign i
   rw [hU] at hSame
   have hCurW : (active U.state.queue).length≤W := hSame ▸ hW i.val i.isLt.le
@@ -95,7 +95,7 @@ theorem actual_true_deep_slot_error
       rw [time_read_of_takeTape K i.val i.isLt.le [] tr j]
       let v : Fin K := ⟨j.val,j.isLt.trans_le i.isLt.le⟩
       have hv := hDrift v
-      rwa [truePathCursor,dif_pos v.isLt] at hv
+      rwa [truePathCursor,dite_eq_left v.isLt] at hv
     have hS' (k : ℕ) (hk : k<s+1) (o l : ℕ) (hl : (l:ℝ)≤W) (hEnd : o+l≤ i.val) :
         |intervalScalar (innovationOnPath
           (predictableScore G ((hostStep G p)^[k] (codegreeResidual G φ x)) (canonicalSchedule G T) good)
@@ -115,9 +115,9 @@ theorem actual_true_deep_slot_error
       apply sum_congr rfl
       intro j _
       by_cases h : j.val*B<A.length
-      · simp only [if_pos h,rankBinPart,off,len]
+      · simp only [ite_eq_left h,rankBinPart,off,len]
       · have h0 : (rankBinPart B A j)=[] := rankBinPart_empty_if_unoccupied B A j (by simp [occupiedRankBins,h])
-        simp only [if_neg h,h0,weight,List.map_nil,List.sum_nil,List.length_nil,Nat.cast_zero,mul_zero,sub_zero,abs_zero]
+        simp only [ite_eq_right h,h0,weight,List.map_nil,List.sum_nil,List.length_nil,Nat.cast_zero,mul_zero,sub_zero,abs_zero]
     have hBins : (bins.card:ℝ)≤(((W+B-1)/B:ℕ):ℝ) := by
       apply Nat.cast_le.mpr
       exact (occupiedRankBins_count J B A.length hB).trans
@@ -127,7 +127,7 @@ theorem actual_true_deep_slot_error
     rw [show old++U.state.queue.next=A from rfl,hEq]
     apply hR.trans
     change 8*E*(bins.card:ℝ)+μ*W≤8*E*(((W+B-1)/B:ℕ):ℝ)+μ*W
-    exact add_le_add_right (mul_le_mul_of_nonneg_left hBins (by positivity)) _
+    exact add_le_add_left (mul_le_mul_of_nonneg_left hBins (by positivity)) _
 
 #print axioms actual_true_deep_slot_error
 end

@@ -44,10 +44,10 @@ theorem History.push_back_of_lt {T : Type u} {L : Nat}
     (h.push a).back = a :: h.back := by
   exact List.take_of_length_le (by simpa using hd)
 
-private def History.toArray {T : Type u} {L : Nat} (h : History T L) :
+def History.toArray {T : Type u} {L : Nat} (h : History T L) :
     Fin L → Option T := fun i => h.back[i.val]?
 
-private theorem History.toArray_injective {T : Type u} {L : Nat} :
+theorem History.toArray_injective {T : Type u} {L : Nat} :
     Function.Injective (History.toArray (T := T) (L := L)) := by
   intro a b hab
   suffices h : a.back = b.back by
@@ -95,7 +95,7 @@ def physicalCall {Root : Type u} {g : Graph} {os : List Offer} {L : Nat}
     (c : Call Root g os L) : FocusCall :=
   ⟨physicalFocus c.focus, c.parent.map Subtype.val⟩
 
-private theorem focusInHost {g : Graph} (s : Finset (HostEdge g))
+theorem focusInHost {g : Graph} (s : Finset (HostEdge g))
     (e : Edge) (he : e ∈ physicalFocus s) : e ∈ g := by
   obtain ⟨f, _, rfl⟩ := Finset.mem_map.mp he
   exact List.mem_toFinset.mp f.2

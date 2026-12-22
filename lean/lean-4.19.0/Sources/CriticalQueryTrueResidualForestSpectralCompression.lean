@@ -91,7 +91,7 @@ theorem forest_signed_compressed_recenter (H : Finset X) (A : X→X→ℝ)
     refine (mul_le_mul_of_nonneg_left hh hN.le).trans_eq ?_
     unfold forestUniformMean
     change n*(L^2/D^2*((∑ x ∈ H,f x^2)/n))=_
-    field_simp [show n ≠ 0 from hN.ne']; ring
+    field_simp [show n ≠ 0 from hN.ne']
   have hg : (∑ x ∈ H,(g x/D)^2)≤(L^2/D^2)*(∑ x ∈ H,f x^2) := by
     simp only [div_pow,←sum_div]
     rw [show (L^2/D^2)*(∑ x ∈ H,f x^2)=L^2*(∑ x ∈ H,f x^2)/D^2 by ring]

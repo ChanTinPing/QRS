@@ -51,7 +51,7 @@ theorem forest_chord_select_all_components (U : Finset V) (F : Finset (V×V))
           (rank i<rank j ∨ (rank i=rank j ∧ late' c i=false ∧ late' c j=true)))) := by
     intro c hc j i h
     unfold a' at h
-    rw [dif_pos hc] at h
+    rw [dite_eq_left hc] at h
     obtain ⟨hj,hi,hiW,hjW,hF,hL⟩:=hTest c hc j i h
     exact ⟨(mem_filter.mp hj).2,(mem_filter.mp hi).2,hiW,hjW,hF,
       by simpa [lev',late',hc] using hL⟩

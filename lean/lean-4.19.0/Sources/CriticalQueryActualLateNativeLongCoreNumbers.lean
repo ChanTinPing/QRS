@@ -36,7 +36,7 @@ theorem native_long_core_0795_numbers (c : ℝ) :
   have h1 : ν≤Real.exp (-(1-ν)) := by linarith only [Real.add_one_le_exp (-(1-ν))]
   have h2 : ν^(M+1)≤Real.exp (-(R^(1/200:ℝ)/131072)) := by
     refine (pow_le_pow_left₀ hν h1 _).trans ?_
-    rw [←Real.exp_nat_mul]
+    rw [←Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     have hp : 0≤R^(1/200:ℝ) := by positivity

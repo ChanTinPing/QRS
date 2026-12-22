@@ -34,7 +34,7 @@ theorem degree_gate_spectral_on_energy {V : Type*} [Fintype V] [DecidableEq V]
       cases hx : A z x <;> simp [forestAdjMatrix,G,staticBoolSimpleGraph,edgeWeight,hx,←hs z x]
     rw [he]
   change forestSq univ (forestKernelApply univ (fun x y=>forestAdjMatrix G x y-b) f)≤_ at H
-  simpa only [forestSq,hEq] using H
+  simpa only [forestSq,hEq] using! H
 
 theorem degree_gate_C4_window_of_natural_inputs {V : Type*} [Fintype V] [DecidableEq V]
     (A : V→V→Bool) (hz : ∀ v,A v v=false) (hs : ∀ u v,A u v=A v u) (hT : noTriple A)
@@ -63,11 +63,11 @@ theorem degree_gate_C4_window_of_natural_inputs {V : Type*} [Fintype V] [Decidab
   have hLo : (7/10:ℝ)*d≤D := by
     have H := sum_le_sum (s:=(univ : Finset V)) fun x _=>(hd x).1
     rw [hsum',sum_const,card_univ,nsmul_eq_mul] at H
-    exact (mul_le_mul_left hn0).mp H
+    exact (mul_le_mul_iff_right₀ hn0).mp H
   have hHi : D≤Δ := by
     have H := sum_le_sum (s:=(univ : Finset V)) fun x _=>(hd x).2
     rw [hsum',sum_const,card_univ,nsmul_eq_mul] at H
-    exact (mul_le_mul_left hn0).mp H
+    exact (mul_le_mul_iff_right₀ hn0).mp H
   have hRel : p=D/(n-1) := by
     apply (eq_div_iff (by linarith : n-1≠0)).mpr
     dsimp only [D]

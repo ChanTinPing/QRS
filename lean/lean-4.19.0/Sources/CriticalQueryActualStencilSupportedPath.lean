@@ -42,7 +42,7 @@ theorem literal_exposure_at_gives_macro_potential
     | none =>
       unfold orderedCursorUpdate
       rw [pathMean_mapLaw]
-      simpa only [LiteralExposureAt,hAct] using hPhi
+      simpa only [LiteralExposureAt,hAct] using! hPhi
     | some m => exact hIdle
   | pop x U k hk =>
     cases a with
@@ -50,14 +50,14 @@ theorem literal_exposure_at_gives_macro_potential
     | some m =>
       let B := hostHits G x U
       by_cases hm : m.val≤(hostHits G x U).card
-      · simp only [orderedCursorUpdate,dif_pos hm,physicalOrderedChildFiber,pathMean_mapLaw]
+      · simp only [orderedCursorUpdate,dite_eq_left hm,physicalOrderedChildFiber,pathMean_mapLaw]
         change pathMean (trueUniformOrderedDraw m.val B hm)
           (fun w=>Φ (chronologicalOrderedBirths h++drawnOrderList m.val w))≤_
         simp only [LiteralExposureAt,hAct] at hPhi
         have H := physical_literal_birth_micro_potential B m.val Φ (chronologicalOrderedBirths h)
           hPhi m.val B hm [] Subset.rfl (by simp) (by simp)
         simpa only [List.append_nil] using H
-      · simpa only [orderedCursorUpdate,dif_neg hm] using hIdle
+      · simpa only [orderedCursorUpdate,dite_eq_right hm] using hIdle
 
 theorem literal_exposure_along_good_script
     (G : SimpleGraph V) [DecidableRel G.Adj] (Wh : FixedRawHostWindow G)

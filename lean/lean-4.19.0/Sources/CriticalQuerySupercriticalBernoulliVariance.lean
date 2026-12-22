@@ -27,12 +27,9 @@ theorem native_independent_bool_variance_bound
     nativeFiniteLawVariance (iid p hp h1 n) f≤(n:ℝ)*p*(1-p)*B^2 := by
   induction n with
   | zero =>
-    have hU : (univ : Finset (Path Bool 0))={PUnit.unit} := by
-      ext w
-      change PUnit at w
-      cases w
-      simp
-    simp [nativeFiniteLawVariance,pathMean,iid,pathLaw,nilLaw,hU]
+    simp [nativeFiniteLawVariance,pathMean,iid,pathLaw,nilLaw]
+    let : Unique (Path Bool 0) := inferInstanceAs (Unique PUnit)
+    rw [Fintype.sum_unique,Fintype.sum_unique]
   | succ n ih =>
     obtain ⟨hFront,hL,hR⟩ := hf
     let P := iid p hp h1 n
@@ -43,8 +40,8 @@ theorem native_independent_bool_variance_bound
     have he (h : Path Bool (n+1)→ℝ) :
         pathMean (iid p hp h1 (n+1)) h =
           (1-p)*pathMean P (fun w=>h (false,w))+p*pathMean P (fun w=>h (true,w)) := by
-      rw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
-      simp only [bern,Bool.false_eq_true,if_false,if_true,P]
+      erw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
+      simp only [bern,Bool.false_eq_true,ite_false,ite_true,P]
       ring
     have hMean : |μ₁-μ₀|≤B := by
       have hM : μ₁-μ₀=∑ w,P.mass w*(f₁ w-f₀ w) := by

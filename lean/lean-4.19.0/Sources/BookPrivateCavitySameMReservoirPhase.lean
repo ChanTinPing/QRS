@@ -56,6 +56,8 @@ theorem imaginaryPhase_exact (Z : ℂ→ℂ) (hZ : Differentiable ℂ Z)
     have hDen := (Complex.hasDerivAt_exp (imaginaryPhase Z s)).comp s hP
     have h := hnum.div hDen (Complex.exp_ne_zero _)
     convert h using 1
+    · rfl
+    rw [Function.comp_apply]
     unfold logDerivative
     field_simp [hN s]
     ring
@@ -85,7 +87,7 @@ theorem imaginaryPhase_taylor (Z : ℂ→ℂ) (hZ : Differentiable ℂ Z)
     simpa [d1,d2,mul_assoc,Complex.I_mul_I] using hD
   have h3 (θ : ℝ) : HasDerivAt d2 (d3 θ) θ := by
     have hD := (derivAlongImaginary (deriv (logDerivative Z)) θ (logDerivative_along_diff Z hZ hN θ).2).neg
-    simpa [d2,d3] using hD
+    simpa [d2,d3] using! hD
   have hb (θ : ℝ) (hθ : θ∈Icc 0 s) : ‖d3 θ‖≤M := by
     simpa [d3,norm_mul,Complex.norm_I] using h θ hθ
   have ht := real_complex_taylor_two (imaginaryPhase Z) d1 d2 d3 s M hs hM

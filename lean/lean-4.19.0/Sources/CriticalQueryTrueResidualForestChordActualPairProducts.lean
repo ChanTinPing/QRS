@@ -31,7 +31,7 @@ theorem forest_actual_cut_full_disjoint_pairs (H : Finset X) (G : SimpleGraph X)
   classical
   let μ := fun i=>forestMarkProb H G t none i
   let B := C.cut Z μ
-  have hP : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hP : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hPos := forest_labelings_pos_of_allowed H G hH t none hP
   have hμ : ∀ i∈T,i∈Z → ∑ x∈H,μ i x=1 :=
     fun i _ _=>forest_mark_sum_one H G t none i hPos

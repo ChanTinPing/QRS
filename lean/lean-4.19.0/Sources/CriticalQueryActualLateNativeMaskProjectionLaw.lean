@@ -47,16 +47,16 @@ theorem native_masked_reference_projection_exact (R : Finset V) (M : Finset (Fin
     else 0) (by
       intro x
       by_cases hv : (splitM x).1=v
-      · simp only [hv,if_true,hm]
+      · simp only [hv,ite_true,hm]
         unfold vetoWeight
         by_cases htf : C x
         · have hb := (ht x).mp htf
           rw [hv] at hb
-          simp only [htf,hb,if_true,mul_one]
+          simp only [htf,hb,ite_true,mul_one]
         · have hNot : ¬ok (splitM x).1 (splitM x).2=true := fun h=>htf ((ht x).mpr h)
           rw [hv] at hNot
-          simp only [htf,hNot,if_false,mul_zero,Bool.false_eq_true]
-      · simp only [hv,if_false])
+          simp only [htf,hNot,ite_false,mul_zero,Bool.false_eq_true]
+      · simp only [hv,ite_false])
   rw [Fintype.sum_prod_type] at hs
   have hsum : (∑ x,if (splitM x).1=v then P.mass x*vetoWeight C x else 0)=A.mass v*completion B ok v := by
     rw [hs,sum_eq_single v]

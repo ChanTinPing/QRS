@@ -80,11 +80,10 @@ theorem forest_planted_eager_cost_tail (G : SimpleGraph V) [DecidableRel G.Adj]
   have hE : probability (mapLaw (retainedSliceLaw (univ\K) k hk)
       (fun X=>forestPlantedEagerTape G T X n)) E =
       sliceMean (univ\K) k (fun X=>if E (forestPlantedEagerTape G T X n) then (1:ℝ) else 0) := by
-    change probability _ E=_
     have hp (Q : FiniteLaw (Path (Arrival (V:=V)) n)) :
         probability Q E=pathMean Q (fun w=>if E w then 1 else 0) := by
       unfold probability pathMean
-      simp only [sum_filter,mul_ite,mul_one,mul_zero]
+      simp only [mul_ite,mul_one,mul_zero]
     rw [hp,pathMean_mapLaw,pathMean_sliceLaw]
     rfl
   rw [hE,pathMean_mapLaw,pathMean_sliceLaw]
@@ -103,7 +102,7 @@ theorem forest_planted_eager_cost_tail (G : SimpleGraph V) [DecidableRel G.Adj]
       constructor <;> tauto
     have hq : T.quota=(S∩T.state.unseen).card := by rw [hSX,hcard]; rfl
     have hI : liveInvariant G S T.state := forest_planted_fifo_start G univ S K.toList
-      (nodup_toList _) (by simp [S,subset_union_left]) (subset_univ _)
+      (nodup_toList _) (by simp [S]) (subset_univ _)
     have hTape : forestPlantedEagerTape G T X n=forestPlantedEagerTape G T S n :=
       forest_planted_eager_unseen G T X S (by rw [hSX,hU,inter_eq_left.mpr hsub]) n
     have hT0 : T.state.processed=∅ := rfl
@@ -119,12 +118,12 @@ theorem forest_planted_eager_cost_tail (G : SimpleGraph V) [DecidableRel G.Adj]
       change rawCostSum cost (finalHistory n [] (forestPlantedEagerTape G T S n)) ≤
         (n:ℝ)*C+L*score (forestPlantedEagerTape G T S n) at H
       rw [←hTape] at H
-      rw [show bad X=0 from if_pos hGood,zero_add]
+      rw [show bad X=0 from ite_eq_left hGood,zero_add]
       split
       · rename_i heX
         exact (le_div_iff₀ he).mpr (by simpa only [one_mul] using (le_of_lt heX).trans H)
       · exact ht
-    · rw [show bad X=1 from if_neg hGood]
+    · rw [show bad X=1 from ite_eq_right hGood]
       split <;> linarith only [ht]
   have hM : sliceMean (univ\K) k (fun X=>if E (forestPlantedEagerTape G T X n) then (1:ℝ) else 0) ≤
       sliceMean (univ\K) k (fun X=>bad X+t X) := by
@@ -144,7 +143,6 @@ theorem forest_planted_eager_cost_tail (G : SimpleGraph V) [DecidableRel G.Adj]
       = ((n:ℝ)*C+L*((∑ X∈B,score (forestPlantedEagerTape G T X n))/(B.card:ℝ)))/e
     rw [hProd]
     field_simp [hp,he.ne']
-    ring
   rw [sliceMean_add,hT]
   rfl
 

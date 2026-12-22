@@ -64,7 +64,7 @@ theorem t4_cut_spread_power_upper {a : ℝ} (ha : 0<a) (haEta : a≤2*sharedCutE
   have ha2 : 0<a/2 := by positivity
   have hL0 := ((isLittleO_log_rpow_rpow_atTop (5:ℝ) ha2).tendsto_div_nhds_zero).comp hCast
   have hL' : Tendsto (fun n : ℕ=>(Real.log (n:ℝ))^5/(n:ℝ)^(a/2)) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (5:ℝ)=((5:ℕ):ℝ) by norm_num,Real.rpow_natCast] using hL0
+    simpa only [Function.comp_apply,show (5:ℝ)=((5:ℕ):ℝ) by norm_num,Real.rpow_natCast] using! hL0
   have hW0 := (hL'.const_mul W).eventually (Iio_mem_nhds (show W*0<(1:ℝ) by norm_num))
   have hSmall := ((tendsto_rpow_neg_atTop ha2).comp hCast).eventually (Iio_mem_nhds (show (0:ℝ)<1/2 by norm_num))
   filter_upwards [hExp,hW0,hSmall,eventually_ge_atTop (1:ℕ)] with n he hl hs hn

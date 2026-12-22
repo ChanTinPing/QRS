@@ -79,7 +79,7 @@ theorem forest_polarized_lift_mass_exact (F : Finset E→Prop) (m : ℕ) (hm : F
     have hC : x.val.2.card=m-x.val.1.val.card := by have h := x.property; omega
     have hM : x.val.2∈(univ : Finset (Fin m)).powersetCard (m-x.val.1.val.card) :=
       mem_powersetCard.mpr ⟨subset_univ _,hC⟩
-    simp only [hx,if_true,join,forestLiftDummyLaw,FixedSample.retainedSliceLaw,if_pos hM,
+    simp only [hx,ite_true,join,forestLiftDummyLaw,FixedSample.retainedSliceLaw,ite_eq_left hM,
       card_powersetCard,card_univ,Fintype.card_fin,mul_one_div]
     rw [Nat.choose_symm (le_trans (card_le_univ x.val.1.val) hm)]
   · intro y _ hy
@@ -87,7 +87,7 @@ theorem forest_polarized_lift_mass_exact (F : Finset E→Prop) (m : ℕ) (hm : F
     · have hn : forestLiftNormalize F m hm y≠x := by
         intro he
         exact hy (by simpa [forestLiftNormalize,h] using congrArg Subtype.val he)
-      exact if_neg hn
+      exact ite_eq_right hn
     · have hh : y.2∉(univ : Finset (Fin m)).powersetCard (m-y.1.val.card) := by
         intro hr
         have hi := (mem_powersetCard.mp hr).2
@@ -96,7 +96,7 @@ theorem forest_polarized_lift_mass_exact (F : Finset E→Prop) (m : ℕ) (hm : F
       have hz : (join q (forestLiftDummyLaw F m)).mass y=0 := by
         change q.mass y.1*(if y.2∈(univ : Finset (Fin m)).powersetCard (m-y.1.val.card) then
           1/(((univ : Finset (Fin m)).powersetCard (m-y.1.val.card)).card:ℝ) else 0)=_
-        rw [if_neg hh,mul_zero]
+        rw [ite_eq_right hh,mul_zero]
       simp [hz]
   · simp
 end

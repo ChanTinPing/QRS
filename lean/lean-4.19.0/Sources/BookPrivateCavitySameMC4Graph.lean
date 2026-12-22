@@ -36,7 +36,8 @@ theorem sum_centeredAdjacency_sq (A : V → V → Bool) (hA : ∀ v,A v v=false)
     · subst w
       simp [hA,centeredAdjacency]
     · cases ha : A v w <;> simp [centeredAdjacency,hvw,ha]
-      all_goals ring
+      ring
+
   have hc : (∑ w : V, if v=w then (0:ℝ) else 1) = (Fintype.card V : ℝ)-1 := by
     have ht (w : V) : (if v=w then (0:ℝ) else 1)=1-(if v=w then 1 else 0) := by split <;> norm_num
     simp_rw [ht,Finset.sum_sub_distrib]

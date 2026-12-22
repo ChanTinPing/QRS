@@ -55,8 +55,8 @@ theorem rawPositiveChordEdge_injective {L : ℕ} (hL : 0<L) {both : Bool} :
   cases x <;> cases y
   · exact congrArg Sum.inl (rawPositivePathEdge_injective (Prod.ext (Sum.inl.inj (congrArg Prod.fst h))
       (Sum.inl.inj (congrArg Prod.snd h))))
-  · exact False.elim (Sum.noConfusion (congrArg Prod.snd h))
-  · exact False.elim (Sum.noConfusion (congrArg Prod.snd h))
+  · exact nomatch congrArg Prod.snd h
+  · exact nomatch congrArg Prod.snd h
   · exact congrArg Sum.inr (chordSlotEndpoint_injective hL (Sum.inl.inj (congrArg Prod.fst h)))
 
 theorem rawPositiveChordEdge_no_reverse {L : ℕ} {both : Bool} (x y : PositiveChordEdgeSlot L both) :
@@ -67,11 +67,11 @@ theorem rawPositiveChordEdge_no_reverse {L : ℕ} {both : Bool} (x y : PositiveC
     cases y with
     | inl y => exact rawPositivePathEdge_no_reverse x y (Prod.ext (Sum.inl.inj (congrArg Prod.fst h))
       (Sum.inl.inj (congrArg Prod.snd h)))
-    | inr y => exact Sum.noConfusion (congrArg Prod.fst h)
+    | inr y => exact nomatch congrArg Prod.fst h
   | inr x =>
     cases y with
-    | inl y => exact Sum.noConfusion (congrArg Prod.snd h)
-    | inr y => exact Sum.noConfusion (congrArg Prod.fst h)
+    | inl y => exact nomatch congrArg Prod.snd h
+    | inr y => exact nomatch congrArg Prod.fst h
 
 theorem rawPositiveChordEdge_adj {L : ℕ} {both : Bool} (i : PositiveChordEdgeSlot L both) :
     positiveChordTemplateAdj both (rawPositiveChordEdge i).1 (rawPositiveChordEdge i).2 := by

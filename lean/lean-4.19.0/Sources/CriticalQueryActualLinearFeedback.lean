@@ -17,7 +17,7 @@ def finiteMaxWidth (C : TrueChronology G P S K) : ℕ :=
   (range (K+1)).sup (fun i=>(active (C.state i).queue).length)
 
 theorem actual_queue_from_linear_feedback (C : TrueChronology G P S K) (hS : S⊆P)
-    (μ : ℕ→ℝ) (A E α : ℝ) (hA0 : 0≤A) (hα : 0≤α) (hα' : α≤1/4)
+    (μ : ℕ→ℝ) (A E α : ℝ) (_hA0 : 0≤A) (hα : 0≤α) (hα' : α≤1/4)
     (hNoise : ∀ n≤K,
       |∑ i∈range n,(C.netOffspring i-(if i∈C.popIndices then μ i-1 else 0))|≤E)
     (hDrift : (∑ i∈range K,if i∈C.popIndices then |μ i-1| else 0)

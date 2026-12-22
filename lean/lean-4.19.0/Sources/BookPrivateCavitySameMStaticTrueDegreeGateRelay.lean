@@ -47,7 +47,7 @@ theorem degree_gate_incomparable_path_sign (trunk left right : List ℝ) (w u v 
     (-1:ℝ)^(trunk.length+left.length+right.length)*
       (trunk.prod*left.prod*right.prod*w*u*v) := by
   rw [degree_gate_relay_mixed,degree_gate_fork_mixed,degree_gate_relay_single,degree_gate_relay_single]
-  simp only [degreeGateEndBit,if_true,Bool.false_eq_true,if_false,zero_sub,pow_add]
+  simp only [degreeGateEndBit,ite_true,Bool.false_eq_true,ite_false,zero_sub,pow_add]
   ring
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

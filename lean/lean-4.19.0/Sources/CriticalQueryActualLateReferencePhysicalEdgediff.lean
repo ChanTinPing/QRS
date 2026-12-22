@@ -14,9 +14,10 @@ omit [Fintype V] in
 def referenceRosterGraph (R : Finset V) (x : Finset V→Bool) : SimpleGraph V where
   Adj a b := a∈R ∧ b∈R ∧ a≠b ∧ x {a,b}=true
   symm := by
+    constructor
     intro a b hab
     exact ⟨hab.2.1,hab.1,hab.2.2.1.symm,(congrArg x (pair_comm b a)).trans hab.2.2.2⟩
-  loopless := fun _ h=>h.2.2.1 rfl
+  loopless := ⟨fun _ h=>h.2.2.1 rfl⟩
 
 instance instDecidableAdjReferenceRosterGraph (R : Finset V) (x : Finset V→Bool) :
     DecidableRel (referenceRosterGraph R x).Adj :=
@@ -67,7 +68,7 @@ theorem ref_macro_live_state_invariant (R : Finset V) (x : Finset V→Bool) (i :
     referenceFIFO_run_edgeInvariant R R.toList (R.card+1) (referenceActionTime R (fun _=>True) x i)
       x refFIFOStart refFIFO_start_inventory (refFIFO_start_edges R x)
   have hAct : active C.queue=s.queue := by simp [C,refMacroLiveState,active,s]
-  refine ⟨hAct.symm ▸ hC.nodup,?_,?_,?_,?_,?_,?_,by simp [C,refMacroLiveState]⟩
+  refine ⟨hAct.symm ▸ hC.nodup,?_,?_,?_,?_,?_,?_,by simp [refMacroLiveState]⟩
   · change (active C.queue).toFinset⊆R
     rw [hAct]; exact hQ.trans hR
   · change Disjoint (active C.queue).toFinset (R\s.found)
@@ -136,7 +137,8 @@ theorem ref_macro_pop_children_exact (R : Finset V) (x : Finset V→Bool) (i : �
   change b.toFinset=R∩((R\s.found).filter (fun u=>(referenceRosterGraph R x).Adj v u))
   rw [hE,hF]
   ext u
-  simp only [mem_filter,mem_inter,mem_sdiff,referenceRosterGraph]
+  simp only [mem_filter,mem_inter,mem_sdiff]
+  unfold referenceRosterGraph
   constructor
   · rintro ⟨⟨hu,hn⟩,hx⟩
     exact ⟨hu,⟨hu,hn⟩,hvR,hu,fun hh=>hn (hh.symm ▸ hvF),hx⟩

@@ -51,7 +51,7 @@ theorem forest_planted_eager_history_unfinished_count (G : SimpleGraph V) [Decid
       change F.state.processed.card=T.state.processed.card+h.length at hCard
       change H⊆hostHits G x F.state.unseen ∧ H.card≤F.quota ∧
         F.quota-H.card≤(F.state.unseen\hostHits G x F.state.unseen).card at hg
-      simp only [F',canonicalAdvance,hAct,ha,dif_pos hg,actualPop,card_insert_of_not_mem hX,hCard,List.length_cons]
+      simp only [F',canonicalAdvance,hAct,ha,dite_eq_left hg,actualPop,card_insert_of_notMem hX,hCard,List.length_cons]
       omega
 
 theorem forest_planted_small_reach_finishes (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -88,7 +88,7 @@ theorem forest_planted_small_reach_finishes (G : SimpleGraph V) [DecidableRel G.
       simpa only [toList_toFinset] using hR y hp
     have hC := card_le_card hB
     change F.state.processed.card=T.state.processed.card+h.length at hc
-    rw [card_insert_of_not_mem hnx,hc] at hC
+    rw [card_insert_of_notMem hnx,hc] at hC
     exact False.elim (by omega)
 
 #print axioms forest_planted_small_reach_finishes

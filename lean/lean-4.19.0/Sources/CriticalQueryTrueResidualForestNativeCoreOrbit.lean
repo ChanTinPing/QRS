@@ -29,12 +29,12 @@ theorem forest_chordless_oriented_fiber_card (G : SimpleGraph V) (m : ℕ) (hm :
     · refine ⟨fun i j he=>?_,fun u=>⟨u-a.1,?_⟩⟩
       · have H : a.1+i=a.1+j := by simpa [xmap,ha] using he
         exact add_left_cancel H
-      · simp [xmap,ha,sub_add_cancel,add_comm]
+      · simp [xmap,ha,add_comm]
   have hEdge (a : Fin (m+2)×Bool) (i : Fin (m+2)) : G.Adj (e (xmap a i)) (e (xmap a (i+1))) := by
     cases ha : a.2
     · have H := hA (a.1-(i+1))
       have he : a.1-(i+1)+1=a.1-i := by abel
-      simpa [xmap,ha,he] using G.symm H
+      simpa [xmap,ha,he] using G.symm.symm _ _ H
     · simpa [xmap,ha,add_assoc] using hA (a.1+i)
   let encode (a : Fin (m+2)×Bool) : forestOrientedCycleFiber G (m+2) (univ.image e) :=
     ⟨fun i=>e (xmap a i), e.injective.comp (hbij a).1, hEdge a,by
@@ -53,7 +53,7 @@ theorem forest_chordless_oriented_fiber_card (G : SimpleGraph V) (m : ℕ) (hm :
       have hx (v : Fin (m+2)×Bool) : xmap v 0=v.1 := by unfold xmap; split <;> simp
       have ha : a.1=b.1 := by simpa only [hx] using H 0
       apply Prod.ext ha
-      cases hA : a.2 <;> cases hB : b.2 <;> first | rfl | skip
+      cases hA : a.2 <;> cases hB : b.2 <;> try rfl
       · have h : a.1-1=a.1+1 := by simpa [xmap,hA,hB,ha] using H 1
         exact False.elim (forest_cycle_both_neighbors_distinct (m+2) hm a.1 h.symm)
       · have h : a.1+1=a.1-1 := by simpa [xmap,hA,hB,ha] using H 1
@@ -111,14 +111,14 @@ theorem forest_chordless_oriented_fiber_is_induced (G : SimpleGraph V) (m : ℕ)
   all_goals
     rw [hd i,hd j] at h
     cases hd' : d
-    · simp only [hd',Bool.false_eq_true,if_false] at h
+    · simp only [hd',Bool.false_eq_true,ite_false] at h
       first
       | apply hij2; have he := congrArg (fun x : Fin (m+2)=>f 0-x+1) h; simpa only [show f 0-(f 0+ -j)+1=j+1 by abel,show f 0-(f 0+ -i+1)+1=i by abel] using he
       | apply hnA; have he := congrArg (fun x : Fin (m+2)=>f 0-x) h; simpa only [show f 0-(f 0+ -j)=j by abel,show f 0-(f 0+ -i-1)=i+1 by abel] using he
-    · simp only [hd',if_true] at h
+    · simp only [hd',ite_true] at h
       first
       | apply hnA; rw [add_assoc] at h; exact add_left_cancel h
-      | apply hij2; have he := congrArg (fun x : Fin (m+2)=>x+1) h; dsimp only at he; rw [sub_add_cancel,add_assoc] at he; exact add_left_cancel he
+      | apply hij2; have he := congrArg (fun x : Fin (m+2)=>x+1) h; rw [sub_add_cancel,add_assoc] at he; exact add_left_cancel he
 
 #print axioms forest_chordless_oriented_fiber_is_induced
 #print axioms forest_chordless_oriented_fiber_card

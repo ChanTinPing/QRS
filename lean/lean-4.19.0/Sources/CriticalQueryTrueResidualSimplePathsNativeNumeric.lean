@@ -92,7 +92,6 @@ private theorem cancel_inv_pow {D : ℝ} (hD : D ≠ 0) (a b : ℕ) :
   rw [pow_add, mul_inv_rev]
   have h : D^a ≠ 0 := pow_ne_zero _ hD
   field_simp
-  ring
 
 
 def nativeP3AbortConstant : ℝ :=

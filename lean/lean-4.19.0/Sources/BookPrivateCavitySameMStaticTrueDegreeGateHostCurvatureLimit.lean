@@ -21,8 +21,8 @@ theorem degree_gate_guarded_mean_tendsto_pointwise (T : Finset Offer) (good : �
     · simp [guardedHostMean,hG]
   | succ n ih =>
     by_cases hG : good i G
-    · simp only [guardedHostMean,hG,if_true]
-      exact (tendsto_finset_sum _ (fun t _=>ih (i+1) (removeOffer G t))).div_const _
+    · simp only [guardedHostMean,hG,ite_true]
+      exact (tendsto_finsetSum _ (fun t _=>ih (i+1) (removeOffer G t))).div_const _
     · simp [guardedHostMean,hG]
 
 theorem degree_gate_native_root_curv_limit_exists (N : ℕ) (G : Graph) (e : Edge) (t base : Offer)
@@ -54,7 +54,7 @@ theorem degree_gate_native_root_curv_limit (N : ℕ) (G : Graph) (e : Edge) (t b
   have hL : degreeGateNativeRootCurvLimit N G e t base =
       (degree_gate_native_root_curv_limit_exists N G e t base hOrder).choose := by
     funext a
-    simp only [degreeGateNativeRootCurvLimit,dif_pos hOrder]
+    simp only [degreeGateNativeRootCurvLimit,dite_eq_left hOrder]
   rw [hL]
   exact (degree_gate_native_root_curv_limit_exists N G e t base hOrder).choose_spec
 
@@ -67,10 +67,10 @@ theorem degree_gate_physical_curv_limit_abs_tendsto (N : ℕ) (G : Graph) (base 
     (ha : a∈Set.Icc 0 1) :
     Tendsto (fun d=>degreeGatePhysicalNativeCurvAbs N d G 1 a) atTop
       (𝓝 (degreeGatePhysicalCurvLimitAbs N G base a)) := by
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum
   intro e he
   have hE := physicalCompleteGraph_labels N (List.mem_toFinset.mp (mem_filter.mp he).1)
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum
   intro t _
   exact ((degree_gate_native_root_curv_limit N G e t base hE.1.le).tendsto_at ha).abs
 

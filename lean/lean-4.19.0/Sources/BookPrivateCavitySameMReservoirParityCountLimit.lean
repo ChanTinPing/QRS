@@ -96,11 +96,11 @@ theorem exactParity_count_bounds_from_limit
   have h₂ := (div_le_iff₀ hT).mp hHi
   change (3/2:ℝ)/N*T≤P ∧ P≤2*((3/2:ℝ)/N)*T
   constructor
-  · apply (mul_le_mul_right hN).mp
-    rw [show (3/2:ℝ)/N*T*N=(3/2:ℝ)*T by field_simp; ring]
+  · apply (mul_le_mul_iff_left₀ hN).mp
+    rw [show (3/2:ℝ)/N*T*N=(3/2:ℝ)*T by field_simp]
     nlinarith only [h₁]
-  · apply (mul_le_mul_right hN).mp
-    rw [show 2*((3/2:ℝ)/N)*T*N=3*T by field_simp; ring]
+  · apply (mul_le_mul_iff_left₀ hN).mp
+    rw [show 2*((3/2:ℝ)/N)*T*N=3*T by field_simp]
     nlinarith
 
 end JSP960.BookPrivateCavity.SameM.Reservoir

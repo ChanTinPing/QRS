@@ -71,13 +71,13 @@ theorem forest_trace_control_fail_mass (O : Finset Ω) (w : Ω→ℝ) (G : Ω→
       have hNon : 0≤5*d^4*(m i-d)^2 := by positivity
       linarith only [hZ i,hg',hNon]
     have hV : (m i-d)^2≤a*d^2/5 := by
-      apply (mul_le_mul_left (show 0<5*d^4 by positivity)).mp
+      apply (mul_le_mul_iff_right₀ (show 0<5*d^4 by positivity)).mp
       have he : 5*d^4*(a*d^2/5)=a*d^6 := by ring
       rw [he]
       linarith only [hZ i,hg',hEx i]
     exact hi ⟨hMD,hV,hSmall⟩
   have hPos : 0<a*d^6 := mul_pos ha (pow_pos hd 6)
-  apply (mul_le_mul_right hPos).mp
+  apply (mul_le_mul_iff_left₀ hPos).mp
   calc
     _ = ∑ i ∈ O,(if ¬forestTraceControl H (G i) d a then w i else 0)*(a*d^6) :=
       sum_mul _ _ _
@@ -85,10 +85,10 @@ theorem forest_trace_control_fail_mass (O : Finset Ω) (w : Ω→ℝ) (G : Ω→
       apply sum_le_sum
       intro i hi
       by_cases h : ¬forestTraceControl H (G i) d a
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         exact mul_le_mul_of_nonneg_left (hDom i h) (hw i hi)
-      · rw [if_neg h,zero_mul]
+      · rw [ite_eq_right h,zero_mul]
         exact mul_nonneg (hw i hi) (by linarith only [hZ i,hEx i,show 0≤5*d^4*(m i-d)^2 by positivity])
-    _ ≤ _ := hEZ.trans_eq (by field_simp [ha.ne']; ring)
+    _ ≤ _ := hEZ.trans_eq (by field_simp [ha.ne'])
 end
 end JSP960.CriticalQuery.FixedSample

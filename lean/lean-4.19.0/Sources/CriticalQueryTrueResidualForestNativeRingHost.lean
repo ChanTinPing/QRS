@@ -14,7 +14,7 @@ theorem forest_adj_kernel_pow_three_eq (G : SimpleGraph V) [DecidableRel G.Adj] 
   let A := forestAdjMatrix G
   have h1 (z : V) : forestKernelIterate univ A (forestPointAtom y) 1 z=A z y := by
     change (∑ v,A z v*forestPointAtom y v)=A z y
-    simp only [forestPointAtom,mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,if_true]
+    simp only [forestPointAtom,mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,ite_true]
   have h2 (z : V) : forestKernelIterate univ A (forestPointAtom y) 2 z=residualRawTwoWalks G z y := by
     change (∑ v,A z v*forestKernelIterate univ A (forestPointAtom y) 1 v)=_
     simp_rw [h1]

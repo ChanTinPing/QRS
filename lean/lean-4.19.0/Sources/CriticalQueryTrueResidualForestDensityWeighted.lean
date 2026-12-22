@@ -82,7 +82,7 @@ theorem forest_centered_weighted_density_l2 (H : Finset V)
         intro x hx
         have hRow' : (∑ y∈H,(A x y+p))≤D+d := by
           rw [sum_add_distrib,sum_const,nsmul_eq_mul,hd,mul_comm p]
-          exact add_le_add_right (hD x hx) _
+          exact add_le_add_left (hD x hx) _
         have hPos : 0≤D+d := (sum_nonneg (fun y hy=>add_nonneg (hA x hx y hy) hp)).trans hRow'
         have hSq : g x^2≤ℓ^2*(e x)^2 := by
           simpa only [mul_pow,sq_abs] using

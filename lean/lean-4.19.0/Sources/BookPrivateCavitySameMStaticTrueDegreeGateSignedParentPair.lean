@@ -57,9 +57,9 @@ theorem degree_gate_exact_parent_count (A : Finset Offer) (t : Offer) (ht : t∈
       · simp [hEquiv,degreeGateIncWeight,hgτ,hjτ,hτ,degree_gate_parent_affected_total t τ hτ' g hg hgτ]
       · simp [hEquiv,degreeGateIncWeight,hgτ,hjτ,hτ,degree_gate_parent_affected_total t τ hτ' j hj hjτ]
       · simp [hEquiv,degreeGateIncWeight,hgτ,hjτ,hτ]
-  simp only [hLocal,←Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_ite_eq',ht,if_true]
+  simp only [hLocal,←Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_ite_eq',ht,ite_true]
   have hSum (q : Edge) : (∑ τ∈A,degreeGateIncWeight τ q)=degreeGateIncDegree A q := by
-    simp [degreeGateIncWeight,degreeGateIncDegree,←Finset.sum_filter]
+    simp [degreeGateIncWeight,degreeGateIncDegree]
   rw [hSum,hSum]
 
 end

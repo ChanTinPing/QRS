@@ -27,7 +27,7 @@ theorem forest_perron_retained_long_ring_intensity
       if Function.Injective g ∧ (univ.image g)⊆S then forestCyclicTapeWeight A g else 0) -
         z^n| ≤ (Real.sqrt (δ^(n-6))*E+(b*(1+E)+(1:ℝ)/k)*(n:ℝ)^2)*z^n := by
   dsimp only
-  haveI : Nonempty V := Fintype.card_pos_iff.mp (by omega)
+  have : Nonempty V := Fintype.card_pos_iff.mp (by omega)
   obtain ⟨hP,hRow,hDB,hStat,hw,hwt⟩ := forest_perron_transition_good A lam φ hA hs hLam hφ hev
   have h := forest_reversible_large_cycle_relative _ _ b δ E hδ hδ1 hb hE hP hB hRow hStat hw hwt hDB hL2 hSix m hm0
   have hZ : |forestInjectiveCycleWeight (n:=m+1) A-lam^(m+1)|≤

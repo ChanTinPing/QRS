@@ -14,7 +14,7 @@ theorem ordered_take_sample_tape_law (G : SimpleGraph V) [DecidableRel G.Adj] (W
     letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
     mapLaw (orderedSampleTape G W S n T) (takeTape n j hj)=orderedSampleTape G W S j T := by
   classical
-  letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
+  let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
   apply finite_law_eq_of_path_means
   intro f
   rw [pathMean_mapLaw]
@@ -32,12 +32,13 @@ theorem ordered_take_sample_tape_law (G : SimpleGraph V) [DecidableRel G.Adj] (W
         pathMean (nilLaw : FiniteLaw (Path (IntegerAction W×OrderedArrival W V) 0)) f
       rw [finite_path_mean_const]
       simp [pathMean,nilLaw]
+      erw [Finset.sum_singleton]
     | succ j =>
       let P := trueOrderedSampleRow G W T S
       let C := fun a : IntegerAction W×OrderedArrival W V=>orderedCanonicalAdvance G W T a.2
       change pathMean (join P (fun a=>orderedSampleTape G W S n (C a))) (fun w=>f (w.1,takeTape n j _ w.2))=
         pathMean (join P (fun a=>orderedSampleTape G W S j (C a))) f
-      rw [pathMean_join_exact,pathMean_join_exact]
+      erw [pathMean_join_exact,pathMean_join_exact]
       unfold pathMean
       apply sum_congr rfl
       intro a _
@@ -84,8 +85,8 @@ theorem ordered_sample_first_late_empty_residual
         pathMean (retainedSliceLaw F.state.unseen F.quota F.valid) (f a) else 0) := by
   classical
   let A := Path (IntegerAction W×OrderedArrival W V) j
-  letI : DecidableEq A := Classical.decEq _
-  letI : DecidableEq (A×Finset V) := Classical.decEq _
+  let : DecidableEq A := Classical.decEq _
+  let : DecidableEq (A×Finset V) := Classical.decEq _
   let F := orderedForwardCursor G W j T
   let h := fun a : A=>firstLateEmpty K j (mapPath Prod.fst j a)=some j
   let phi := fun aS : A×Finset V=>if h aS.1 then f aS.1 aS.2 else 0

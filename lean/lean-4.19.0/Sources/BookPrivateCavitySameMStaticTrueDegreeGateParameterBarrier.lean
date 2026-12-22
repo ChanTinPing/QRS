@@ -13,6 +13,7 @@ theorem degree_gate_jet_exponential_barrier (t c b : ℝ) (ht : 0≤t) (hc : 0�
   have hD (u : ℝ) : HasDerivAt F (b*F u) u := by
     unfold F
     convert (((hasDerivAt_id u).const_mul b).exp.const_mul c) using 1
+    · rfl
     simp only [id_eq]
     ring
   have hF : Continuous F := by unfold F; fun_prop
@@ -26,7 +27,7 @@ theorem degree_gate_jet_exponential_barrier (t c b : ℝ) (ht : 0≤t) (hc : 0�
 theorem degree_gate_jet_barrier_second (L u : ℝ) :
     L*(L*Real.exp (2*L*u))+L^2*(Real.exp (L*u))^2 =
     (2*L)*(L*Real.exp ((2*L)*u)) := by
-  rw [←Real.exp_nat_mul]
+  rw [←Real.exp_natCast_mul]
   norm_num
   ring
 
@@ -34,7 +35,7 @@ theorem degree_gate_jet_barrier_third (L u : ℝ) :
     L*((2*L^2)*Real.exp (3*L*u))+
     3*L^2*Real.exp (L*u)*(L*Real.exp (2*L*u))+L^3*(Real.exp (L*u))^3 =
     (3*L)*((2*L^2)*Real.exp ((3*L)*u)) := by
-  rw [←Real.exp_nat_mul]
+  rw [←Real.exp_natCast_mul]
   norm_num
   have h : Real.exp (L*u)*Real.exp (2*L*u)=Real.exp (3*L*u) := by
     rw [←Real.exp_add]

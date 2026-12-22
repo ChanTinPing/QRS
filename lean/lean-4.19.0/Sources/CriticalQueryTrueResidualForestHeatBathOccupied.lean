@@ -23,7 +23,7 @@ theorem forest_graphic_occupied_component_count
   let B := S.filter (fun e=>a e∈c.supp ∨ b e∈c.supp)
   have hF' : G.IsAcyclic := hF
   let φ : H →g G := ⟨Subtype.val,fun h=>h⟩
-  have hT : H.IsTree := ⟨c.connected_induce_supp,fun _ w cyc=>
+  have hT : H.IsTree := ⟨c.connected_toSimpleGraph,fun _ w cyc=>
     hF' (w.map φ) (cyc.map Subtype.val_injective)⟩
   have adj (e : ↥B) : G.Adj (a e.val) (b e.val) := by
     unfold G forestGraphicGraph

@@ -82,7 +82,7 @@ theorem degree_gate_prefix_limiting_absolute {a c : ℝ}
       2*degreeGateNativeLongMiddleAbs N d q J G 1 b.toReal)+E d G)
     i 0 G₀ (fun G _=>degree_gate_physical_curv_abs_partition N d q J G 1 b.toReal hd)
   rw [degree_gate_guarded_mean_add,degree_gate_guarded_mean_add] at hPart
-  exact hPart.trans (add_le_add_right (add_le_add (hMain d hd) (hMid d)) _)
+  exact hPart.trans (add_le_add_left (add_le_add (hMain d hd) (hMid d)) _)
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

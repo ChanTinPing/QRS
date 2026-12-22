@@ -30,7 +30,7 @@ theorem frozenMarkedCover_card_le_forest_sum
 theorem retained_forest_covered_marks
     (F : Finset (Sym2 V)) (s K : ℕ) (uv : Bool) (d parity : ℕ)
     (X : RowState V) (hX : X∈cappedRowStates F uv d parity)
-    (hLoop : ∀ x,Sym2.mk (x,x)∉F) (f : Fin s→V×V)
+    (hLoop : ∀ x,Sym2.mk.uncurry (x,x)∉F) (f : Fin s→V×V)
     (S : Finset V) (ks : List ℕ) (ps : List (List V))
     (hS : S.card≤s) (hL : ks.length=2*s) (hK : ks.sum≤K)
     (hP : ps∈forestAttachmentRoster (frozenNeighborhood F) ks S)
@@ -42,7 +42,7 @@ theorem retained_forest_covered_marks
   unfold frozenMarkedCover
   apply Finset.mem_biUnion.mpr
   refine ⟨(S,ks,ps,c),(mem_combinedForestRoster F s K S ks ps c).mpr ⟨hS,hL,hK,hP,hc⟩,?_⟩
-  simp only [if_pos hPin,pairedMarks,Finset.mem_filter,Finset.mem_univ,true_and]
+  simp only [ite_eq_left hPin,pairedMarks,Finset.mem_filter,Finset.mem_univ,true_and]
   exact hCover
 
 end JSP960.BookPrivateCavity.SameM

@@ -81,7 +81,8 @@ theorem degree_private_abort_seed_mass
   have hU (x) (hx : x∈A) : (μ (U x)).toReal≤
       (if x.val∈H then (1:ℝ) else 0)+(μ (Cap x)).toReal+(μ (Extra x)).toReal+
         ∑ w∈H,(μ (W x w)).toReal := by
-    have hae : ∀ᵐ z ∂μ,(z∈U x)=(z∈(U x∩B : Set D₀)) := by
+    have hae : U x =ᵐ[μ] U x ∩ B := by
+      change ∀ᵐ z ∂μ, z ∈ U x ↔ z ∈ U x ∩ B
       filter_upwards [hBox] with z hz
       simp [hz]
     have heq : μ (U x)=μ (U x∩B) := measure_congr hae

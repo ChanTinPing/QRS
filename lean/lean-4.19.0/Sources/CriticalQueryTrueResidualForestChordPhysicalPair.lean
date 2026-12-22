@@ -28,7 +28,7 @@ theorem forest_mark_root_joint_prob (H : Finset X) (G : SimpleGraph X)
       ((forestMarkCount H G c (some x) i y:ℝ) / _)
   rw [forest_mark_root_child_joint_count,forest_labelings_root_fiber_card]
   by_cases hx : x∈forestAllowed H G p
-  · rw [if_pos hx,if_pos hx,Nat.cast_mul,Nat.cast_mul]
+  · rw [ite_eq_left hx,ite_eq_left hx,Nat.cast_mul,Nat.cast_mul]
     let D := ((forestLabelings H G c (some x)).card:ℝ)
     let q := (forestMarkCount H G c (some x) i y:ℝ)
     let R := ((forestLabelings H G s p).card:ℝ)
@@ -43,7 +43,6 @@ theorem forest_mark_root_joint_prob (H : Finset X) (G : SimpleGraph X)
     · by_cases htot : tot=0
       · simp [htot]
       · field_simp [hd,htot]
-        ring
   · simp [hx]
 
 variable [Fintype X]
@@ -69,7 +68,7 @@ theorem forest_any_mark_pair_reroot (H : Finset X) (G : SimpleGraph X) (c : Fore
     intro x y
     have he := forest_hom_relabel_event H G _ _ E hE (fun f=>f i=x ∧ f j=y)
     dsimp only at he
-    rw [hi,h] at he
+    simp only [hi,h] at he
     have he' := forest_hom_reroot_count H G _ _ E hE i x
     rw [hi] at he'
     have hL : forestMarkPairProb H G (ForestTop c) none i j x y =
@@ -78,7 +77,9 @@ theorem forest_any_mark_pair_reroot (H : Finset X) (G : SimpleGraph X) (c : Fore
       rw [htot]
       apply congrArg (fun z : ℝ=>z / ((forestLabelings H G (ForestTop d) none).card:ℝ))
       have heR := congrArg (fun n : ℕ=>(n:ℝ)) he
-      convert heR using 3 <;> ext a <;> simp only [mem_filter]
+      convert heR using 3
+      ext a
+      simp only [mem_filter]
     have hM : forestMarkProb H G (ForestTop d) none (.inl ()) x =
         forestMarkProb H G (ForestTop c) none i x := by
       unfold forestMarkProb forestMarkCount
@@ -199,7 +200,9 @@ theorem forest_actual_pair_collision_bound (H : Finset X) (G : SimpleGraph X) (D
   classical
   have hH := forest_allowed_nonempty_from_degree H G (fun x hx=>ha.trans_le (hd x hx))
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   rw [forest_pair_collision_prob_exact]
   calc

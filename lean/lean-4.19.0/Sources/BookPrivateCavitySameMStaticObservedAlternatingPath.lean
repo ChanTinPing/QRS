@@ -33,7 +33,7 @@ theorem labelledAlternatingPath_xor {L : ℕ} (hL : 0<L) (A : V→V→Bool)
     (hTri : triangleFreeBool A)
     (e : staticLabelledAlternatingPath A L) (i : Fin (L+1)) :
     xorTip A (e.1 (.inl true)) (e.1 (.inl false)) (e.1 (.inr i)) := by
-  refine ⟨fun h=>Sum.noConfusion (e.1.injective h),fun h=>Sum.noConfusion (e.1.injective h),?_⟩
+  refine ⟨fun h=>(nomatch (e.1.injective h)),fun h=>(nomatch (e.1.injective h)),?_⟩
   intro h
   have hAll (b : Bool) : A (e.1 (.inl b)) (e.1 (.inr i))=true := by
     have ht := e.2.2 i
@@ -158,7 +158,7 @@ noncomputable def startTrueXorPath_labelled {L : ℕ} (hL : 0<L) (A : V→V→Bo
     | inl a =>
       cases t with
       | inl b =>
-        cases a <;> cases b <;> simp_all [e,hUV,hUV.symm]
+        cases a <;> cases b <;> simp_all [e,hUV.symm]
       | inr j =>
         cases a
         · exact False.elim ((hEx j).2.1 ht.symm)

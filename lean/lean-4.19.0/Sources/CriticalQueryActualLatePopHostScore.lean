@@ -79,7 +79,7 @@ theorem actual_late_pop_host_score_path_exact
     have hs := actual_late_row_PopHostScore_as_ordinal G Wh T W d f (n+1) h w w.1.1 0 _ hi hF
     have hh := ih (w.1::h) w.2 hi' hTail hw2
     dsimp only at hs hh ⊢
-    simp only [costSum,List.map_cons,Prod.fst] at hh
+    simp only [costSum,List.map_cons] at hh
     simp only [finalHistory] at hs ⊢
     linarith only [hs,hh]
 
@@ -129,7 +129,7 @@ theorem actual_late_total_pop_debt_le_host_score
   have hSize := hA.2.2.1.1
   change ordinalPopCount (h.map Prod.fst)≤(ordinalFromCounts (h.map Prod.fst)).known at hSize
   rw [ha] at hSize
-  rw [liftedGoodHostScore,if_pos hG,liftedActualHostScore]
+  rw [liftedGoodHostScore,ite_eq_left hG,liftedActualHostScore]
   change costSum (actualLatePopHostScore G T W f) h≤
     ∑ i : Fin ((ordinalFromCounts (finalHistory n [] a)).known), f (L.getD i.val d)
   rw [Fin.sum_univ_eq_sum_range (fun i : ℕ=>f (L.getD i d)),ht,ha]

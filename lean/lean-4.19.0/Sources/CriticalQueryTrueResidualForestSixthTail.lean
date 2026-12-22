@@ -61,7 +61,7 @@ theorem forest_sixth_excess_tail (O : Finset Ω) (w X tr : Ω→ℝ)
     nlinarith only [hM,hTrace]
   apply (le_div_iff₀ ha).2
   have hpos : 0<d^6 := pow_pos hd _
-  apply (mul_le_mul_right hpos).mp
+  apply (mul_le_mul_iff_left₀ hpos).mp
   calc
     _ = ∑ i ∈ O, (if a*d^6≤tr i-(X i)^6 then w i else 0)*(a*d^6) := by
       rw [←sum_mul]; ring
@@ -69,9 +69,9 @@ theorem forest_sixth_excess_tail (O : Finset Ω) (w X tr : Ω→ℝ)
       apply sum_le_sum
       intro i hi
       by_cases h : a*d^6≤tr i-(X i)^6
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         exact mul_le_mul_of_nonneg_left h (hw i hi)
-      · simp only [if_neg h,zero_mul]
+      · simp only [ite_eq_right h,zero_mul]
         exact mul_nonneg (hw i hi) (sub_nonneg.mpr (htr i hi))
     _ ≤ _ := hE
 

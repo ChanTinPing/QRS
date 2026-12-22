@@ -13,7 +13,7 @@ def Catalog.degreeGateParameterContinuousDepth (C : Catalog (E:=E) (T:=T)) (τ :
     (n : ℕ) : C(ClockWindow×ClockWindow,DegreeGateJetState E T) :=
   ⟨fun x=>C.degreeGateParameterVectorDepth τ n x.1 x.2,
     (degree_gate_parameter_vector_joint C τ n).comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd))⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd))⟩
 
 theorem degree_gate_parameter_factorial_depth (C : Catalog (E:=E) (T:=T)) (τ : T) :
     ∃ R≥(0:ℝ),∃ L>(0:ℝ),

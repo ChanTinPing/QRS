@@ -9,7 +9,7 @@ open JSP960.CodegreeMomentAssembly
 open scoped Classical ENNReal BigOperators
 noncomputable section
 
-instance degreeGateClockNoAtoms : NoAtoms clockMeasure := by
+instance degreeGateClockNoAtoms : NullSingletonClass clockMeasure := by
   unfold clockMeasure
   infer_instance
 
@@ -70,6 +70,6 @@ theorem degree_gate_fixed_gate_clock_mass (u v : ℕ) (s0 : Offer) (T : Finset O
   apply measure_congr
   filter_upwards [degree_gate_clock_cube_window {t // t∈G.roster},
     JSP960.PriorityClockLaw.ae_injective (I:={t // t∈G.roster}) clockMeasure] with z hWin hN
-  exact propext (degree_gate_clock_event_fixed_gate u v s0 T d τ S hS z hWin hN)
+  exact degree_gate_clock_event_fixed_gate u v s0 T d τ S hS z hWin hN
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

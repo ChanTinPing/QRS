@@ -35,7 +35,7 @@ theorem degree_gate_native_tape_jet_joint (C : Catalog (E:=E) (T:=T)) (τ : T)
     DegreeGateParameterJet.JointContinuous (C.degreeGateNativeTapeJet τ M e) := by
   apply DegreeGateParameterJet.mul_joint
   · apply DegreeGateParameterJet.const_joint
-    exact ⟨by fun_prop,continuous_const,continuous_const,continuous_const⟩
+    exact ⟨by unfold DegreeGateParameterJet.affine; dsimp only; fun_prop,continuous_const,continuous_const,continuous_const⟩
   · apply DegreeGateParameterJet.prod_joint
     intro q _
     exact DegreeGateParameterJet.oneSub_joint _ (degree_gate_parameter_limit_joint M e q)
@@ -77,7 +77,7 @@ theorem degree_gate_native_tape_jet_is_physical_curvature (N u v : ℕ) (g : Gra
   have hEqP : Set.EqOn P J.v (Icc (0:ℝ) 1) := by
     intro a ha
     have hb : ENNReal.ofReal a≤1 := by simpa using ENNReal.ofReal_le_ofReal ha.2
-    letI : Fact (ENNReal.ofReal a≤1) := ⟨hb⟩
+    let : Fact (ENNReal.ofReal a≤1) := ⟨hb⟩
     obtain ⟨L,hL⟩ := degree_gate_depth_map_limit C τ (.ofReal a) (B:=Fintype.card (CutFace T))
       (by positivity) (fun _=>by exact_mod_cast Finset.card_le_univ _)
     have hv := degree_gate_analytic_mass_limit C τ (.ofReal a) L hL e none ⟨1,by norm_num⟩

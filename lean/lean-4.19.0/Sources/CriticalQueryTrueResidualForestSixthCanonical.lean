@@ -38,31 +38,11 @@ theorem sixCanon_zero (f : Fin 6→X) : sixCanon f 0=0 := by
   have h := sixCanon_le f 0
   omega
 
-private theorem sixEraseDupsLoop_mem (a : Fin 6) (s t : List (Fin 6)) :
-    a∈List.eraseDups.loop s t ↔ a∈s ∨ a∈t := by
-  induction s generalizing t with
-  | nil => simp [List.eraseDups.loop]
-  | cons i s ih =>
-    simp only [List.eraseDups.loop]
-    split
-    · rename_i h
-      have hi := List.mem_of_elem_eq_true h
-      rw [ih,List.mem_cons]
-      constructor
-      · tauto
-      · rintro ((rfl|hS)|hT)
-        · exact Or.inr hi
-        · exact Or.inl hS
-        · exact Or.inr hT
-    · rw [ih,List.mem_cons,List.mem_cons]
-      tauto
-
 theorem sixCanon_in_candidates (f : Fin 6→X) (i : Fin 6) :
     sixCanon f i ∈ sixPatternCandidates
       (((List.finRange 6).filter (fun j=>decide (j < i))).map (sixCanon f)) i := by
   unfold sixPatternCandidates
-  rw [List.eraseDups,sixEraseDupsLoop_mem]
-  apply Or.inl
+  rw [List.mem_eraseDups]
   by_cases he : sixCanon f i=i
   · exact List.mem_cons.mpr (Or.inl he)
   · apply List.mem_cons.mpr ∘ Or.inr

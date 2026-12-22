@@ -13,15 +13,18 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 theorem degree_gate_signed_scalar_kernel_error (A : V→L[ℝ] V)
     (B h s : ℝ) (x v : V) (hB : 0≤B) (hh : 0<h) (hs : 0≤s)
     (hSym : ∀ u w : V, ⟪u,A w⟫=⟪A u,w⟫)
-    (hOp : ∀ u∈Icc 0 s, ‖exp ℝ ((-u) • A)‖≤B) :
+    (hOp : ∀ u∈Icc 0 s, ‖exp ((-u) • A)‖≤B) :
     |⟪x,degreeGateSignedFirstKernel A h s v⟫-
       (s*⟪x,A v⟫-s^2/2*⟪A x,A v⟫+(2/h)*(s^2/2-s)*⟪x,v⟫)| ≤
       s*(‖A x‖*(B*s^2*‖A (A v)‖)+((2/h)*(s+1))*(B*s*‖A x‖*‖v‖)) := by
-  let E : ℝ → V→L[ℝ] V := fun u=>exp ℝ ((-(s-u)) • A)
+  let E : ℝ → V→L[ℝ] V := fun u=>exp ((-(s-u)) • A)
   let f : ℝ→V := fun u=>E u (A v + ((2/h)*(u-1)) • v)
   let g : ℝ→ℝ := fun u=>⟪x,A v⟫-(s-u)*⟪A x,A v⟫+((2/h)*(u-1))*⟪x,v⟫
   let G : ℝ→ℝ := fun u=>u*⟪x,A v⟫-(s*u-u^2/2)*⟪A x,A v⟫+((2/h)*(u^2/2-u))*⟪x,v⟫
-  have hC : Continuous E := exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
   have hF : Continuous f := hC.clm_apply
     (continuous_const.add ((continuous_const.mul (continuous_id.sub continuous_const)).smul continuous_const))
   have hGc : Continuous g := by fun_prop
@@ -32,8 +35,10 @@ theorem degree_gate_signed_scalar_kernel_error (A : V→L[ℝ] V)
         ⟪A x,A v⟫)).add
       ((((((hasDerivAt_id u).pow 2).div_const 2).sub (hasDerivAt_id u)).const_mul (2/h)).mul_const
         ⟪x,v⟫) using 1
-    simp only [id_eq]
-    ring
+    · funext z
+
+      simp only [Pi.add_apply, Pi.sub_apply, Pi.pow_apply, id_eq]
+    · simp only [id_eq]; ring
   have hGInt := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hs
     (continuous_iff_continuousAt.mpr (fun u=>(hGD u).continuousAt)).continuousOn
     (fun u _=>hGD u) (hGc.intervalIntegrable 0 s)

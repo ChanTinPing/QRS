@@ -42,7 +42,7 @@ def bitsLaw (U : Finset V) (k : ℕ) (xs : List V) (hk : k ≤ U.card) :
 def bern (q : ℝ) (h0 : 0 ≤ q) (h1 : q ≤ 1) : FiniteLaw Bool where
   mass b := if b then q else 1-q
   nonneg b := by cases b <;> simp [h0,h1]
-  total := by simp [Fintype.sum_bool]
+  total := by simp
 
 /-- Residual population on a head observation; one positive bit, or zero. -/
 def yesOf (x : V) (b : Bool) : Finset V := if b then {x} else ∅
@@ -73,9 +73,9 @@ theorem batch_head_bits (U : Finset V) (k : ℕ) (x : V) (xs : List V)
     · intro hn hh
       have a : x ∈ S ∩ {x} := mem_inter.mpr ⟨hh,mem_singleton_self x⟩
       rw [hn] at a
-      exact not_mem_empty _ a
+      exact notMem_empty _ a
     · intro hn
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro y hy
       have hxy : y = x := mem_singleton.mp (mem_inter.mp hy).2
       subst y
@@ -88,9 +88,9 @@ theorem batch_head_bits (U : Finset V) (k : ℕ) (x : V) (xs : List V)
     intro he
     have hm := mem_singleton_self x
     rw [← he] at hm
-    exact not_mem_empty _ hm
+    exact notMem_empty _ hm
   simp only [hpair,hS]
-  cases b <;> by_cases hxS : x ∈ S <;> simp [yesOf,hHit,hMiss,hxS,hem]
+  cases b <;> by_cases hxS : x ∈ S <;> simp [yesOf,hxS,hem]
 
 /-- Reset-free existential comparison recognizes the actual vector kernel's
 two branch masses, even when one branch is impossible. A boundary branch has
@@ -106,19 +106,19 @@ theorem bits_head_weight (U : Finset V) (k : ℕ) (x : V) (hx : x ∈ U)
     · intro hn hh
       have a : x ∈ S ∩ {x} := mem_inter.mpr ⟨hh,mem_singleton_self x⟩
       rw [hn] at a
-      exact not_mem_empty _ a
+      exact notMem_empty _ a
     · intro hn
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro y hy
       have hxy : y = x := mem_singleton.mp (mem_inter.mp hy).2
       subst y
       exact hn (mem_inter.mp hy).1
   cases b with
   | true =>
-    simp only [yesOf,if_true,hHit]
+    simp only [yesOf,ite_true,hHit]
     exact one_label U k x hx hk
   | false =>
-    simp only [yesOf,Bool.false_eq_true,if_false,hMiss]
+    simp only [yesOf,Bool.false_eq_true,ite_false,hMiss]
     have he (S : Finset V) : (if x ∉ S then (1 : ℝ) else 0) = 1-indicator S x := by
       by_cases h : x ∈ S <;> simp [indicator,h]
     rw [show (fun S : Finset V => if x ∉ S then (1 : ℝ) else 0) = _ from funext he,
@@ -164,7 +164,7 @@ theorem bitsLaw_cons (U : Finset V) (k : ℕ) (x : V) (xs : List V)
     (if b then (k:ℝ)/U.card else 1-(k:ℝ)/U.card) * (tailBits U k x xs b).mass w
   by_cases hy : (yesOf x b).card ≤ k ∧ k-(yesOf x b).card ≤ (U.erase x).card
   · obtain ⟨hky,hrem⟩ := hy
-    rw [batch_head_bits U k x xs hx hk b hky hrem,tailBits,dif_pos hrem]
+    rw [batch_head_bits U k x xs hx hk b hky hrem,tailBits,dite_eq_left hrem]
     rw [← bits_head_weight U k x hx hk b]
     have hr := sliceMean_batch U {x} (yesOf x b) k (singleton_subset_iff.mpr hx) hsub hky hk
       (by simpa only [hU] using hrem) (fun _ => (1 : ℝ))
@@ -175,21 +175,22 @@ theorem bitsLaw_cons (U : Finset V) (k : ℕ) (x : V) (xs : List V)
         S ∩ {x} ≠ yesOf x b := fun he => hy (pres S hS he)
     have h1 : sliceMean U k (fun S => if S ∩ {x} = yesOf x b then 1 else 0) = 0 := by
       unfold sliceMean
-      rw [sum_eq_zero (fun S hS => if_neg (hzero S hS)),zero_div]
-    rw [← bits_head_weight U k x hx hk b,h1,zero_mul,bitsMass,sliceMean]
+      rw [sum_eq_zero (fun S hS => ite_eq_right (hzero S hS)),zero_div]
+    rw [← bits_head_weight U k x hx hk b,h1,zero_mul]
+    unfold bitsMass sliceMean
     rw [sum_eq_zero,zero_div]
     intro S hS
-    apply if_neg
+    apply ite_eq_right
     intro he
     apply hzero S hS
     have hm : decide (x ∈ S) = b := congrArg Prod.fst he
     have hb : yesOf x (decide (x ∈ S)) = S ∩ {x} := by
       by_cases hs : x ∈ S
-      · simp only [hs,decide_true,yesOf,if_true]
+      · simp only [hs,decide_true,yesOf,ite_true]
         exact (inter_eq_right.mpr (singleton_subset_iff.mpr hs)).symm
-      · simp only [hs,decide_false,yesOf,Bool.false_eq_true,if_false]
+      · simp only [hs,decide_false,yesOf,Bool.false_eq_true,ite_false]
         symm
-        exact eq_empty_iff_forall_not_mem.mpr fun y h =>
+        exact eq_empty_iff_forall_notMem.mpr fun y h =>
           hs (by simpa only [mem_singleton.mp (mem_inter.mp h).2] using (mem_inter.mp h).1)
     rwa [hm,eq_comm] at hb
 

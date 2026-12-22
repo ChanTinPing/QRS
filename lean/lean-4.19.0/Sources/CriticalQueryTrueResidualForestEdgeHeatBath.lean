@@ -45,7 +45,7 @@ omit [Fintype E] in
 theorem edge_birth_size {x y : Finset E} (h : edgeBirthNeighbor x y) :
     y.card=x.card+1 := by
   obtain ⟨e,he,rfl⟩ := h
-  exact card_insert_of_not_mem he
+  exact card_insert_of_notMem he
 
 omit [Fintype E] in
 theorem edge_heat_bath_rate_nonneg (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (x y : Finset E) :
@@ -80,10 +80,10 @@ theorem edge_heat_bath_detailed_balance (F : Finset E→Prop) (hF : F ∅) (p : 
       have a := edge_birth_size hxy
       have b := edge_birth_size h
       omega
-    simp only [edgeHeatBathRate,if_pos hxy,if_neg hyx]
+    simp only [edgeHeatBathRate,ite_eq_left hxy,ite_eq_right hyx]
     exact hB x y hxy
   · by_cases hyx : edgeBirthNeighbor y.val x.val
-    · simp only [edgeHeatBathRate,if_neg hxy,if_pos hyx]
+    · simp only [edgeHeatBathRate,ite_eq_right hxy,ite_eq_left hyx]
       exact (hB y x hyx).symm
     · simp [edgeHeatBathRate,hxy,hyx]
 

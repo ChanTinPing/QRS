@@ -30,14 +30,14 @@ theorem native_pi_drop_none {L X : Type*} [Fintype L] [DecidableEq L] [Fintype X
     change (@ite ℝ (T w) (Classical.propDecidable _) (∏ j,(P j).mass (w j)) 0)=_
     rw [Fintype.prod_option]
     by_cases hT : T w
-    · rw [if_pos hT,if_pos (show (e w).2=z from hT)]
+    · rw [ite_eq_left hT,ite_eq_left (show (e w).2=z from hT)]
       rfl
-    · rw [if_neg hT,if_neg (show (e w).2≠z from hT)]
+    · rw [ite_eq_right hT,ite_eq_right (show (e w).2≠z from hT)]
   have he := Fintype.sum_equiv e _ (fun a=>if a.2=z then
     (P none).mass a.1*(∏ i,(P (some i)).mass (a.2 i)) else 0) h
   change (∑ w,@ite ℝ (T w) (Classical.propDecidable _) ((piLaw P).mass w) 0)=_
   rw [he,Fintype.sum_prod_type]
-  simp only [sum_ite_eq',mem_univ,if_true,←sum_mul,(P none).total,one_mul]
+  simp only [sum_ite_eq',mem_univ,ite_true,←sum_mul,(P none).total,one_mul]
   rfl
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
@@ -49,10 +49,10 @@ theorem native_cyclic_packet_colour_some (L : ℕ) (l : Fin L) (C : Finset V) :
     nativeCyclicPacketColour L C=some l ↔ C.card=l.val+4 := by
   unfold nativeCyclicPacketColour
   by_cases h : 4≤C.card ∧ C.card<L+4
-  · rw [dif_pos h,Option.some.injEq,Fin.ext_iff]
+  · rw [dite_eq_left h,Option.some.injEq,Fin.ext_iff]
     change C.card-4=l.val ↔ C.card=l.val+4
     omega
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro hn; cases hn
     · intro hh

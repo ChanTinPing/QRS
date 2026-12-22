@@ -72,7 +72,7 @@ theorem prob_le_TV_add_overlap {X : Type*} [Fintype X] [DecidableEq X] (P Q : Ou
       rw [←sub_mul]
       have h0 : 0≤fullWeight P x-min (fullWeight P x) (fullWeight Q x) :=
         sub_nonneg.mpr (min_le_left _ _)
-      cases hx : E x <;> simp [bit,hx,h0])
+      cases E x <;> simp [bit,h0])
   unfold overlapProb
   simp only [bit,ite_true,mul_one] at *
   rw [Finset.sum_sub_distrib,Finset.sum_sub_distrib,fullWeight_total] at h

@@ -32,7 +32,7 @@ theorem scaled_entropy_of_powers (N : ℕ→ℕ) (b x y z : ℕ→ℝ)
       have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) hm 3
       norm_num at h
       exact h
-    have hmE : m*(1/m^4)=1/m^3 := by field_simp [hm₀.ne']; ring
+    have hmE : m*(1/m^4)=1/m^3 := by field_simp [hm₀.ne']
     have hSmallX : m*x n≤1/2 := by
       have h := mul_le_mul_of_nonneg_left hX hm₀.le
       rw [hmE] at h
@@ -58,8 +58,8 @@ theorem scaled_entropy_of_powers (N : ℕ→ℕ) (b x y z : ℕ→ℝ)
     apply (le_div_iff₀ hm₀).mpr
     have hx' := mul_le_mul_of_nonneg_left hX (show 0≤m^3 by positivity)
     have hz' := mul_le_mul_of_nonneg_left hZ (show 0≤m^2 by positivity)
-    have he3 : m^3*(1/m^4)=1/m := by field_simp [hm₀.ne']; ring
-    have he2 : m^2*(1/m^4)=1/m^2 := by field_simp [hm₀.ne']; ring
+    have he3 : m^3*(1/m^4)=1/m := by field_simp [hm₀.ne']
+    have he2 : m^2*(1/m^4)=1/m^2 := by field_simp [hm₀.ne']
     rw [he3] at hx'
     rw [he2] at hz'
     have hm1 : 1/m≤1/2 := (div_le_iff₀ hm₀).mpr (by linarith)

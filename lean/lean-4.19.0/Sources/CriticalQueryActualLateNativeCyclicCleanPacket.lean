@@ -13,7 +13,7 @@ def NativeCyclicCleanPacket (G : SimpleGraph V) (K : Finset ℕ) (L : ℝ)
     (w : ForestCorePacket V) : Prop :=
   (∀ C,w C≠none) ∧
   forestCorePacketNonzero w⊆forestCoreCatalogLengths G K ∧
-  (forestCorePacketNonzero w).toSet.PairwiseDisjoint id ∧
+  Set.PairwiseDisjoint (forestCorePacketNonzero w : Set (Finset V)) id ∧
   (∀ A∈forestCorePacketNonzero w,∀ B∈forestCorePacketNonzero w,A≠B→
     ∀ x∈A,∀ y∈B,¬G.Adj x y) ∧ (nativePacketSeed w).card≤L
 
@@ -61,7 +61,7 @@ theorem native_cyclic_clean_packet_probability
       rw [card_filter]
     refine hB'.trans ?_
     rw [hChart,Nat.cast_sum,mul_add,mul_one]
-    apply add_le_add_left
+    apply add_le_add_right
     refine (sum_le_sum (s:=(univ : Finset V)) (fun x _=>hD x)).trans_eq ?_
     simp
   have hBad : ∀ w,¬NativeCyclicCleanPacket G K L w→O w∨I w∨B w∨S w := by
@@ -99,7 +99,7 @@ theorem native_cyclic_clean_packet_probability
     intro w _
     by_cases hO : O w <;> by_cases hI : I w <;> by_cases hB : B w <;> by_cases hS : S w <;>
       simp [hO,hI,hB,hS,P.nonneg w,show P.mass w≤P.mass w+P.mass w by linarith [P.nonneg w]]
-    all_goals linarith [P.nonneg w]
+    linarith [P.nonneg w]
   have h := (eventProb_mono P _ _ hBad).trans hU
   change eventProb P O≤_ at hO
   change eventProb P I=0 at hI

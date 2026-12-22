@@ -34,7 +34,7 @@ theorem referenceAction_visible_event_conditional
     if hZ : ∃ x,T x=z then H (Classical.choose hZ) else []
   have hId (x : Finset V→Bool) : vis (T x)=H x := by
     have hEx : ∃ y,T y=T x := ⟨x,rfl⟩
-    simp only [vis,dif_pos hEx]
+    simp only [vis,dite_eq_left hEx]
     exact referenceActionReportHistory_observed R g W i bin x (Classical.choose hEx) (Classical.choose_spec hEx)
   have hFine (z : (ℕ×List (Finset V×Bool))×(Finset V→Option Bool)) (E : VisibleFIFOReport J W→Prop) :
       eventProb p (fun x => T x=z∧E (out i x))=

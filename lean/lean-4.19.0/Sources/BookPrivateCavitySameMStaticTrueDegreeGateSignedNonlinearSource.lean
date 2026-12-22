@@ -39,7 +39,7 @@ theorem degree_gate_signed_second_source {T : Type*} (A : Finset T)
     exact mul_le_mul (hv t ht) ((abs_sub _ _).trans (add_le_add hPart₁ hPart₂)) (abs_nonneg _) hL
   refine (sum_le_sum hPt).trans ?_
   rw [←mul_sum,sum_add_distrib,sum_const,nsmul_eq_mul,←mul_sum]
-  exact mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hs (by positivity)) _) hL
+  exact mul_le_mul_of_nonneg_left (add_le_add_right (mul_le_mul_of_nonneg_left hs (by positivity)) _) hL
 
 theorem degree_gate_signed_third_source {T : Type*} (A : Finset T)
     (v k x y : T→ℝ) (a L P Q K : ℝ)

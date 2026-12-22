@@ -46,7 +46,7 @@ theorem degree_gate_native_tape_target_type (u v : ℕ) (s0 : Offer) (T : Finset
   have ht : j.1∈c.roster := j.2
   change c.physical j.1=_
   rw [←degree_gate_catalog_address_tag,←hJ]
-  simp only [degreeGateCandidateCode,dif_pos ht,degreeGateOfferAddress]
+  simp only [degreeGateCandidateCode,dite_eq_left ht,degreeGateOfferAddress]
 
 /-- The product measure on actual chart occurrences is the genuine
 push-forward of the independent, child-indexed private tape measure. -/

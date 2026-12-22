@@ -25,13 +25,13 @@ theorem forest_hole_neighbor_forbidden_size (G : SimpleGraph V) [DecidableRel G.
   let D := R.filter (G.Adj y)
   have hyU : y∉U := fun h=>(mem_sdiff.mp h).2 (mem_filter.mpr
     ⟨(mem_erase.mp (mem_sdiff.mp h).1).2,hy⟩)
-  have hvB : v∉B := fun h=>G.loopless v (mem_filter.mp h).2.1
+  have hvB : v∉B := fun h=>G.loopless.irrefl v (mem_filter.mp h).2.1
   have hDis : Disjoint (U.filter (G.Adj y)) (insert v B) := by
     rw [disjoint_left]
     intro z hz h
     have hU := mem_sdiff.mp (mem_filter.mp hz).1
     rcases mem_insert.mp h with rfl|h
-    · exact not_mem_erase _ _ hU.1
+    · exact notMem_erase _ _ hU.1
     · exact hU.2 (mem_filter.mpr ⟨(mem_filter.mp h).1,(mem_filter.mp h).2.1⟩)
   have hUnion : U.filter (G.Adj y)∪insert v B=D := by
     ext z
@@ -51,11 +51,11 @@ theorem forest_hole_neighbor_forbidden_size (G : SimpleGraph V) [DecidableRel G.
         · exact mem_union_left _ (mem_filter.mpr
             ⟨mem_sdiff.mpr ⟨mem_erase.mpr ⟨hvz,hz⟩,fun hh=>hV (mem_filter.mp hh).2⟩,hA⟩)
   have hCount : (U.filter (G.Adj y)).card+1+B.card=D.card := by
-    rw [←hUnion,card_union_of_disjoint hDis,card_insert_of_not_mem hvB]
+    rw [←hUnion,card_union_of_disjoint hDis,card_insert_of_notMem hvB]
     omega
   refine ⟨hCount,?_⟩
   change (U.erase y \ U.filter (G.Adj y)).card=U.card-(D.card-1-B.card)
-  rw [erase_eq_of_not_mem hyU,card_sdiff (filter_subset _ _)]
+  rw [erase_eq_of_notMem hyU,card_sdiff_of_subset (filter_subset _ _)]
   omega
 
 lemma forest_hole_add_many_row (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -67,7 +67,7 @@ lemma forest_hole_add_many_row (G : SimpleGraph V) [DecidableRel G.Adj]
   | empty => simp
   | @insert z J hz ih =>
     obtain ⟨hSub,hSize⟩ := ih (fun x hx=>hB x (mem_insert_of_mem hx))
-    rw [union_insert,card_insert_of_not_mem hz]
+    rw [union_insert,card_insert_of_notMem hz]
     have hn := forest_hole_row_insert_subset G R (P∪J) v z
     have hl := forest_hole_row_insert_loss G R (P∪J) v z B (hB z (mem_insert_self _ _))
     have hcard := card_le_card hn

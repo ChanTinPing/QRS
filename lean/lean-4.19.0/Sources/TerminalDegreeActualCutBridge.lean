@@ -57,7 +57,7 @@ theorem native_degree_actual_prefix_bad
   apply (t4ClassicalBit_iff _).mpr
   change ¬t4ActualGood N a H (t4ActualPrefixHost N r) ∨ t4RootedBoundedSizeBad K σ N (t4ActualPrefixHost N r)
   by_contra hn
-  push_neg at hn
+  push Not at hn
   have ht : nativeDegreeCutGood N a σ K (t4ActualPrefixHost N r)=true :=
     (t4ClassicalBit_iff _).mpr hn
   change (!(nativeDegreeCutGood N a σ K (t4ActualPrefixHost N r)))=true at hr

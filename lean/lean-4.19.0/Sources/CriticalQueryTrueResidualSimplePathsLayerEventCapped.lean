@@ -57,7 +57,7 @@ theorem p3_exact_capped_layer_average_bound
     exact mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg (scale_pos hD0.le).le _) (coeff_nonneg hh a))
       (coeff_nonneg hh b)) (coeff_nonneg hh c)
   by_cases hJ : a+b≤J ∧ a+c≤J
-  · simp only [p3ExactCappedLayerEvent,if_pos hJ]
+  · simp only [p3ExactCappedLayerEvent,ite_eq_left hJ]
     have hC := p3_seed_average_word_bucket_capped focus fuel hFuel t r s S W a b c J hJ.1 hJ.2 D hD0
       (fun q hq X _ _ hA hB hf=>hSite q hq X hA hB hf) (by
         intro k hk
@@ -68,7 +68,7 @@ theorem p3_exact_capped_layer_average_bound
     refine hC.trans (mul_le_mul_of_nonneg_right ?_ hH)
     exact p3_early_word_seed_ratio hw M hM focus r s fuel t S z x σ D s₀ a b c
       hReg hRange hM2 hn hp hD hS₀ hDen
-  · simp only [p3ExactCappedLayerEvent,if_neg hJ,measure_empty,ENNReal.toReal_zero,sum_const_zero,zero_div]
+  · simp only [p3ExactCappedLayerEvent,ite_eq_right hJ,measure_empty,ENNReal.toReal_zero,sum_const_zero,zero_div]
     change 0≤_ * H
     unfold p3AbortConstant
     split <;> positivity

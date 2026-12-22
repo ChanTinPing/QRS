@@ -25,7 +25,7 @@ theorem degree_gate_scan_filter (p m : Offer→Bool) (A : List Offer) (G : Finse
         simp [degreeGateSetStep,h]
       change degreeGateSetScan (fun t=>p t && m t) A (degreeGateSetStep _ G t)=_
       rw [hS,ih]
-      simp only [List.filter_cons,h,if_true]
+      simp only [List.filter_cons,h,ite_true]
       rfl
 
 def degreeGateRankMass (T : Finset Offer) (G : Finset Edge) (e : Edge) (m : Offer→Bool) : ℝ :=
@@ -68,7 +68,7 @@ noncomputable def degreeGateFiniteRoot (s : DegreeGateCoverChart) (T : Finset Of
 /-- Cover limits now compare actual finite rank laws at different
 depths, not two idealized processes on the same fixed support. Any
 common mask, including a gate's forced-positive suppression, is legal. -/
-theorem degree_gate_finite_root_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_finite_root_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) {d j : ℕ} (hdj : d≤j) :
     |degreeGateFiniteRoot s T e m j-degreeGateFiniteRoot s T e m d| ≤

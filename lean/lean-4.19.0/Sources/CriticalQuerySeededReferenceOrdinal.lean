@@ -61,7 +61,7 @@ theorem seeded_reference_ordinal_parent_decode (R : Finset V) (roots : List V) (
       have hB : B.length≤W+2 := hBlen.trans_le ((card_le_card ((filter_subset _ _).trans sdiff_subset)).trans hW)
       have hZ : z=some ⟨B.length,hB.trans_lt (Nat.lt_succ_self _)⟩ := by
         change (if g s then physicalReferenceIntegerCount R W s x else none)=_
-        rw [if_pos hRun.1]
+        rw [ite_eq_left hRun.1]
         simp only [physicalReferenceIntegerCount,hQ,List.head?_cons,Option.map_some]
         apply congrArg some
         apply Fin.ext
@@ -74,14 +74,14 @@ theorem seeded_reference_ordinal_parent_decode (R : Finset V) (roots : List V) (
       have ht : t=⟨s.found∪B.toFinset,Q++B,none,insert v s.processed⟩ :=
         seeded_reference_pop_full R roots hRoots hND g x i v Q hRun.1 hQ
       have hNo : v∉s.processed := fun he=>disjoint_left.mp hs.disjoint he (by simp [s,hQ])
-      have hCard : t.processed.card=s.processed.card+1 := by rw [ht]; exact card_insert_of_not_mem hNo
+      have hCard : t.processed.card=s.processed.card+1 := by rw [ht]; exact card_insert_of_notMem hNo
       have hHead : L.drop D.processed=v::Q := by
         rw [hProc]
         exact hDisc.2.2.1.trans hQ
       obtain ⟨hLt,hV⟩ := forest_planted_label_at_queue_head L d v D.processed Q hHead
       rw [hZ] at hStep
       rw [hStep,hL]
-      dsimp only [Option.map_some',ForestPlantedOrdinalFrame.step]
+      dsimp only [Option.map_some,ForestPlantedOrdinalFrame.step]
       have hRow := forest_planted_ordinal_parent_row L B d v D.processed hLt hV
       refine ⟨by rw [List.length_append,hKnown],by rw [hProc,hCard],?_,?_⟩
       · intro e he
@@ -95,7 +95,7 @@ theorem seeded_reference_ordinal_parent_decode (R : Finset V) (roots : List V) (
           omega
       · have hEq (E F : Finset (ℕ×ℕ)) : forestPlantedMapPairs (L++B) d (E∪F)=
             forestPlantedMapPairs (L++B) d E∪forestPlantedMapPairs (L++B) d F := image_union _ _
-        rw [hEq,forest_planted_ordinal_extend_old L B d D.parentPairs hI,hKnown,hRow]
+        erw [hEq,forest_planted_ordinal_extend_old L B d D.parentPairs hI,hKnown,hRow]
         unfold seededUnorder
         rw [image_union]
         change seededUnorder (forestPlantedMapPairs L d D.parentPairs)∪
@@ -108,7 +108,7 @@ theorem seeded_reference_ordinal_parent_decode (R : Finset V) (roots : List V) (
         unfold t
         rw [seededReferenceState_next]
         exact congrArg (fun j=>(seededReferenceFIFO R).run x j s)
-          (if_neg hRun : seededReferenceAdvance R g s=0)
+          (ite_eq_right hRun : seededReferenceAdvance R g s=0)
       have hOff : (if g s then match s.queue with | []=>[] | v::_=>seededReferenceNewborn R x s v else [])=[] := by
         by_cases hg : g s
         · have he : s.queue=[] := not_not.mp (fun hn=>hRun ⟨hg,hn⟩)
@@ -123,14 +123,14 @@ theorem seeded_reference_ordinal_parent_decode (R : Finset V) (roots : List V) (
         · have he : s.queue=[] := not_not.mp (fun hn=>hRun ⟨hg,hn⟩)
           change (if g s then physicalReferenceIntegerCount R W s x else none)=_
           simp [hg,he,physicalReferenceIntegerCount]
-        · exact if_neg hg
+        · exact ite_eq_right hg
       have hE : seededReferenceParentSet R roots g x (i+1)=seededReferenceParentSet R roots g x i := by
         change seededReferenceParentSet R roots g x i∪(if g s then
           match s.queue with | []=>∅ | v::_=>(seededReferenceNewborn R x s v).toFinset.image (fun u=>{v,u}) else ∅)=_
         by_cases hg : g s
         · have he : s.queue=[] := not_not.mp (fun hn=>hRun ⟨hg,hn⟩)
           simp [hg,he]
-        · simp only [if_neg hg,union_empty]
+        · simp only [ite_eq_right hg,union_empty]
       rw [hZ] at hStep
       simpa only [hStep,Option.map_none,ForestPlantedOrdinalFrame.step,ht,hL,hE] using ⟨hKnown,hProc,hI,hPar⟩
 

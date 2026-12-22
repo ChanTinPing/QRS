@@ -116,7 +116,7 @@ theorem p3_driver_key_history_map {A : Type*} {R m : ℕ}
   | cons q qs ih =>
     have hI := ih ((q.1,q.2)::h)
     simp only [p3DriverHistoryKeys,List.mem_toFinset,degreeObservedRecordKeys,degreeDropLogBound] at hI
-    simp only [degreeReadTrialKeys,mem_union,ih,List.reverse_cons,p3DriverHistoryKeys,
+    simp only [degreeReadTrialKeys,mem_union,List.reverse_cons,p3DriverHistoryKeys,
       List.flatMap_append,List.flatMap_cons,List.flatMap_nil,List.append_nil,List.mem_toFinset,
       List.mem_append,degreeObservedRecordKeys,degreeDropLogBound]
     rw [hI]
@@ -154,8 +154,8 @@ theorem p3_driver_appends_valid {A : Type*} {R m : ℕ}
     intro o ho
     by_cases hL : live a
     · exact degree_adapted_read_tag _ _ _ _ _ _ _ _ _ o
-        (by simpa only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,if_pos hL] using ho)
-    · simp only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,if_neg hL,
+        (by simpa only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,ite_eq_left hL] using ho)
+    · simp only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,ite_eq_right hL,
         degreeLogEval,List.not_mem_nil] at ho
   have hCount : (p3DriverRecordWords r).length≤(J+3)*(2*M) := by
     by_cases hL : live a
@@ -167,11 +167,11 @@ theorem p3_driver_appends_valid {A : Type*} {R m : ℕ}
       have hB := p3_logged_real_reads_count hw j (c a) (hc a hL).1 fuel J M (hc a hL).2.1 (hc a hL).2.2.1
         (Fin.last (m+1)) id (fun o=>Fin.castSucc (z (p3DriverKey (j,o)))) (p3DriverHistoryKeys h) hM
       have he' := congrArg (fun q=>q.1.map Prod.fst) he
-      simp only [degreeStripTaggedRecord,List.map_map,Function.comp_def,List.map_nil,Prod.fst] at he'
+      simp only [degreeStripTaggedRecord,List.map_map,Function.comp_def,List.map_nil] at he'
       unfold p3DriverRecordWords
       rw [List.length_map]
       rw [show r.1.back.map (fun a=>a.1.2)=_ from (by
-        simpa only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,if_pos hL] using he')]
+        simpa only [r,p3DriverRun,degreePackedRecord,p3DriverProgram,ite_eq_left hL] using he')]
       exact hB.trans (Nat.mul_le_mul_right _ (Nat.add_le_add_left (hc a hL).2.2.2 _))
     · simp [r,p3DriverRun,degreePackedRecord,p3DriverProgram,hL,p3DriverRecordWords,degreeLogEval,words]
   constructor

@@ -36,7 +36,7 @@ theorem forest_kernel_centered_atom_iterate
       · intro y _; unfold f; ring
       · unfold f forestPointAtom
         simp only [mul_sub,sum_sub_distrib,←sum_mul,hw,one_mul,mul_ite,mul_one,mul_zero]
-        rw [sum_ite_eq',if_pos hx,sub_self]
+        rw [sum_ite_eq',ite_eq_left hx,sub_self]
   | succ l ih =>
       let g := forestKernelIterate H Q f l
       constructor
@@ -69,7 +69,7 @@ theorem forest_walk_trace_mixing
         w y*(if y=x then (1:ℝ)-2*w x else 0)+w y*(w x)^2 := by
       unfold f forestPointAtom
       split <;> ring
-    simp_rw [e,sum_add_distrib,←sum_mul,hwt,one_mul,mul_ite,mul_zero,sum_ite_eq',if_pos hx]
+    simp_rw [e,sum_add_distrib,←sum_mul,hwt,one_mul,mul_ite,mul_zero,sum_ite_eq',ite_eq_left hx]
     nlinarith only [sq_nonneg (w x)]
   have hPoint (x : V) (hx : x∈H) : |forestKernelIterate H Q (f x) l x|≤Real.sqrt (δ^l) := by
     have h := forest_kernel_l2_iterate H Q w (f x) δ hδ hL2 l

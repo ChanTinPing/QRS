@@ -38,9 +38,9 @@ theorem exact_signed_matches_walsh (L : Finset E) (A : Finset K) (C : K→Finset
   rw [Complex.ofReal_sum,Finset.sum_filter]
   refine Finset.sum_congr rfl fun I hI => ?_
   by_cases h : Compatible A C I ∧ I.card=t
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     push_cast
-    simp only [h,if_true]
+    simp only [h]
     refine Finset.prod_congr rfl fun e he => ?_
     have hL := (Finset.mem_powerset.mp hI) he
     rw [signActivity_cut_eq L u v S e hL (hUV e hL) a]

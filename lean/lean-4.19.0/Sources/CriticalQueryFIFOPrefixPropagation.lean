@@ -60,7 +60,7 @@ theorem child_prefix_pairs (P : List (V × List V)) (l L : ℕ)
         change x ∈ g.2 ++ childList gs
         exact List.mem_append_right _ (hm x hx)
       · change (g.2 ++ childList gs).take l = (g.2++childList done)++part
-        rw [List.take_append_eq_append_take,List.take_of_length_le hle,he,List.append_assoc]
+        rw [List.take_append,List.take_of_length_le hle,he,List.append_assoc]
 
 /-- New cohort prefix = preceding processing interval score up to centered
 batch error plus the known uniform cost of one incomplete child list. -/

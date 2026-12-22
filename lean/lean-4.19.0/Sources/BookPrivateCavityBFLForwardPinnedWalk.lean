@@ -48,15 +48,15 @@ noncomputable def joinPinnedWalk (l r : ℕ) (u x v : V)
     else g.1 ⟨i.val-l,by have := i.2; omega⟩
   have hLeft (i : Fin (l+1)) : m ⟨i.val,by have := i.2; omega⟩ = f.1 i := by
     simp only [m]
-    rw [dif_pos (by have := i.2; omega)]
+    rw [dite_eq_left (by have := i.2; omega)]
   have hRight (i : Fin (r+1)) : m ⟨l+i.val,by have := i.2; omega⟩ = g.1 i := by
     by_cases h : i.val=0
     · obtain rfl : i = 0 := Fin.ext h
       rw [show (⟨l+(0:Fin (r+1)).val,_⟩ : Fin (l+r+1)) =
-          ⟨(Fin.last l).val,_⟩ by apply Fin.ext; simp, hLeft]
+          ⟨(Fin.last l).val,by change l<l+r+1; omega⟩ by apply Fin.ext; simp, hLeft]
       exact f.2.2.2.trans g.2.1.symm
     · simp only [m]
-      rw [dif_neg (by omega)]
+      rw [dite_eq_right (by omega)]
       exact congrArg g.1 (Fin.ext (by simp))
   refine ⟨⟨m,hLeft (0 : Fin (l+1)) |>.trans f.2.1,?_,
     hRight (Fin.last r) |>.trans g.2.2.2⟩,hLeft (Fin.last l) |>.trans f.2.2.2⟩
@@ -83,14 +83,14 @@ theorem splitPinnedWalk_surjective (l r : ℕ) (u x v : V) :
   apply Prod.ext <;> apply Subtype.ext <;> funext i
   · change (if h : i.val ≤ l then fg.1.1 ⟨i.val,by omega⟩ else
       fg.2.1 ⟨i.val-l,by have := i.2; omega⟩) = fg.1.1 i
-    rw [dif_pos (by have := i.2; omega)]
+    rw [dite_eq_left (by have := i.2; omega)]
   · change (if h : l+i.val ≤ l then fg.1.1 ⟨l+i.val,by omega⟩ else
       fg.2.1 ⟨l+i.val-l,by have := i.2; omega⟩) = fg.2.1 i
     by_cases hi : i.val=0
     · obtain rfl : i = 0 := Fin.ext hi
-      rw [dif_pos (by simp)]
+      rw [dite_eq_left (by simp)]
       exact fg.1.2.2.2.trans fg.2.2.1.symm
-    · rw [dif_neg (by omega)]
+    · rw [dite_eq_right (by omega)]
       exact congrArg fg.2.1 (Fin.ext (by simp))
 
 theorem pinned_walk_card_exact (l r : ℕ) (u x v : V) :

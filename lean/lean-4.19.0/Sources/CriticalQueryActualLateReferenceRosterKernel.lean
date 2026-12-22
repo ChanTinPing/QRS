@@ -66,8 +66,8 @@ theorem reference_pullback_roster_pairs
   have hMem (i : I) : f i∈R.map f↔i∈R := by simp
   have hPair : ({a,b} : Finset I).map f={f a,f b} := by simp
   have hne : f a≠f b↔a≠b := not_congr f.injective.eq_iff
-  simp only [readEnumerationPairs,literalInducedPairs,mem_filter,mem_univ,true_and,
-    Finset.mem_product,referenceRosterGraph,Prod.fst,Prod.snd,hMem,hne,referencePullbackBits,
+  simp only [readEnumerationPairs,literalInducedPairs,mem_filter,mem_univ,true_and,Finset.mem_product]
+  simp only [referenceRosterGraph,hMem,hne,referencePullbackBits,
     Function.comp_apply,mapEmbedding_apply,RelEmbedding.coe_toEmbedding,hPair]
 
 theorem reference_roster_labelled_tf_common_events

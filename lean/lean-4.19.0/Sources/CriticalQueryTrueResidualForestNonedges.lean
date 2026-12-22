@@ -38,7 +38,7 @@ theorem forest_new_root_one_old_obstruction (G : SimpleGraph V) [DecidableRel G.
   apply mul_le_mul_of_nonneg_right _ hr
   have hC : (S.card:ℝ)≤(neighbors G z).card+1 := by
     exact_mod_cast card_insert_le z (neighbors G z)
-  exact hC.trans (add_le_add_right hΔ 1)
+  exact hC.trans (add_le_add_left hΔ 1)
 
 /-- Given a revealed parent x and a distinct old label z, an undesired
 edge to z uses at most B sites of the parent's roster; a collision
@@ -76,7 +76,7 @@ theorem forest_child_one_old_obstruction (G : SimpleGraph V) [DecidableRel G.Adj
   refine hPr.trans ((finite_forbidden_mass_le p S r (fun y _=>hm y)).trans ?_)
   apply mul_le_mul_of_nonneg_right _ hr
   have hCard : (S.card:ℝ)≤(C.card:ℝ)+1 := by exact_mod_cast card_insert_le z C
-  exact hCard.trans (add_le_add_right hC 1)
+  exact hCard.trans (add_le_add_left hC 1)
 
 end
 end JSP960.CriticalQuery.FixedSample

@@ -46,19 +46,15 @@ theorem native_short_full_ring_calibration (G : SimpleGraph V) [DecidableRel G.A
   have h4a : L*(N*(d*(1-e)))=d^4*((1-e)^2) := by
     unfold L N
     field_simp [hV.ne']
-    ring
   have h4b : U*(N*(d*(1+e)))=d^4*((1+e)^2) := by
     unfold U N
     field_simp [hV.ne']
-    ring
   have h5a : L*(N*(d*(1-e)*(d*(1-2*e))))=d^5*((1-e)^2*(1-2*e)) := by
     unfold L N
     field_simp [hV.ne']
-    ring
   have h5b : U*(N*(d*(1+e)*(d*(1+e))))=d^5*((1+e)^3) := by
     unfold U N
     field_simp [hV.ne']
-    ring
   rw [h4a] at h₄L
   rw [h4b] at h₄U
   rw [h5a] at h₅L

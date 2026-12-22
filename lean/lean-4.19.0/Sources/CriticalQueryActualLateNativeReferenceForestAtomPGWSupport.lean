@@ -18,9 +18,9 @@ theorem native_pgw_pos_map_fibre {X Y : Type*} [Fintype X] [Fintype Y] [Decidabl
     intro x _
     by_cases he : f x=y
     · have hn : ¬0<P.mass x := fun hp=>h' ⟨x,he,hp⟩
-      rw [if_pos he]
+      rw [ite_eq_left he]
       exact le_antisymm (le_of_not_gt hn) (P.nonneg _)
-    · exact if_neg he
+    · exact ite_eq_right he
   rw [hz] at h
   exact (lt_irrefl _) h
 
@@ -41,10 +41,10 @@ theorem native_cyclic_canonical_pgw_support (r W T L : ℕ) (μ : ℝ) (hμ : 0�
   unfold nativeCyclicCanonicalPgwWithFailure at h
   obtain ⟨u,hu⟩ := native_pgw_pos_kernel_fibre _ _ _ h
   by_cases hL : nativeCyclicCanonicalSeedLegal u T
-  · rw [if_pos hL] at hu
+  · rw [ite_eq_left hL] at hu
     obtain ⟨w,hw⟩ := native_pgw_pos_kernel_fibre _ _ _ hu
     by_cases hF : nativeCyclicCanonicalForestLegal r W T (nativeCyclicCanonicalSeedList u).sum w
-    · rw [if_pos hF] at hw
+    · rw [ite_eq_left hF] at hw
       obtain ⟨canvas,hc,hp⟩ := native_pgw_pos_map_fibre _ _ _ hw
       unfold forestPlantedCoreCanvasRelabel at hp
       obtain ⟨σ,hσ,_⟩ := native_pgw_pos_map_fibre _ _ _ hp
@@ -52,9 +52,9 @@ theorem native_cyclic_canonical_pgw_support (r W T L : ℕ) (μ : ℝ) (hμ : 0�
       rw [hσ,hc] at hC'
       obtain rfl := Option.some.inj hC'
       exact ⟨hG,hT⟩
-    · rw [if_neg hF] at hw
+    · rw [ite_eq_right hF] at hw
       simp [dummy] at hw
-  · rw [if_neg hL] at hu
+  · rw [ite_eq_right hL] at hu
     simp [dummy] at hu
 
 theorem native_cyclic_canonical_pgw_good_failure (r W T L : ℕ) (μ : ℝ) (hμ : 0≤μ) :

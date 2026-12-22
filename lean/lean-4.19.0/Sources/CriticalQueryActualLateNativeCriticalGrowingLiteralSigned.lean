@@ -36,9 +36,9 @@ theorem native_0795_annealed_explicit_growing_padded_tv (ε : ℝ) (hε : 0<ε) 
     have hk' : k n z≤n := by simpa only [Finset.card_univ,Fintype.card_fin] using hk
     have hX := eventTVBound_pushMass hLoc (nativeCanvasLift hk')
     unfold A B
-    rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dif_pos ⟨hn,hk'⟩,dif_pos ⟨hk',hq,h1⟩]
+    rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dite_eq_left ⟨hn,hk'⟩,dite_eq_left ⟨hk',hq,h1⟩]
     rw [←native_er_uniform_relabel_is_same_TF_law]
-    simpa only [zero_add] using hX
+    simpa only [zero_add] using! hX
   have hMix := native_common_outer_risk P A B (b n) (fun _=>0) (ε/2)
     (fun _=>le_rfl) (by positivity) hLoc
   have hMean : pathMean (nativeFiniteOutcomeLaw P) (fun _=>0)=0 := by simp [pathMean]

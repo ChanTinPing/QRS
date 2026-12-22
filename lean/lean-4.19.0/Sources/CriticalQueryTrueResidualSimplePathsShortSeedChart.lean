@@ -75,6 +75,7 @@ noncomputable section
       have he : degreeEdgeLabels f a⊆({z.val,x.val,u,v}:Finset ℕ) := by
         intro y hy
         have hp : (a.1.val<4)∧(a.2.val<4) := by
+          have hmod := Nat.mod_le 1 (m+4)
           rcases h with he|he|he <;> rw [he] <;> dsimp <;> omega
         simp only [degreeEdgeLabels,mem_insert,mem_singleton] at hy
         exact hy.elim (fun he=>he.symm ▸ hInit _ hp.1) (fun he=>he.symm ▸ hInit _ hp.2)
@@ -84,7 +85,7 @@ noncomputable section
       have hc' : (f (pathRoleChild m i)).val=(ts.get i).1 := hT'.1
       have he : degreeEdgeLabels f a⊆{(ts.get i).1,(ts.get i).2.1,(ts.get i).2.2} := by
         simp only [pathRoleBirthPair,mem_insert,mem_singleton] at hi
-        rcases hi with he|he <;> rw [he,degreeEdgeLabels] <;> simp only [Prod.fst,Prod.snd,hc',hT'.2.1,hT'.2.2] <;>
+        rcases hi with he|he <;> rw [he,degreeEdgeLabels] <;> simp only [hc',hT'.2.1,hT'.2.2] <;>
           intro w hw <;> simp only [mem_insert,mem_singleton] at hw ⊢ <;> tauto
       exact hNo _ (List.get_mem ts i) ⟨he (by rw [hExtraLabels]; simp),he (by rw [hExtraLabels]; simp)⟩
   have hPins (i : Fin (m+4)) (hi : i∈pathRoleRootSet m) : f i=pathRootPins z x i := by

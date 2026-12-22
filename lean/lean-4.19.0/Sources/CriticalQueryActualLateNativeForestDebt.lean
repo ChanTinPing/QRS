@@ -35,11 +35,11 @@ theorem native_stopped_weighted_cost_mono_on_pos
   intro w _
   dsimp only
   by_cases hS : firstLateEmpty K j (mapPath Prod.fst j w)=some j
-  · rw [if_pos hS,if_pos hS]
+  · rw [ite_eq_left hS,ite_eq_left hS]
     by_cases hM : 0<(orderedTrueTape G W j T).mass w
     · exact mul_le_mul_of_nonneg_left (h j (Nat.le_of_lt_succ (mem_range.mp hj)) w hM hS) hM.le
     · rw [le_antisymm (le_of_not_gt hM) ((orderedTrueTape G W j T).nonneg w),zero_mul,zero_mul]
-  · rw [if_neg hS,if_neg hS]
+  · rw [ite_eq_right hS,ite_eq_right hS]
 
 set_option maxHeartbeats 2700000 in
 theorem native_stopped_hole_debt_from_labelled_forest_splice

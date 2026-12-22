@@ -33,7 +33,8 @@ theorem degree_gate_sharp_inventory_identity (n p L : ℝ)
     dsimp only [ζ]
     rw [hH]
     dsimp [h]
-    field_simp [hp0,hS.ne']
+    rw [div_mul_eq_mul_div₀,div_mul_eq_mul_div₀]
+    apply (div_eq_iff (mul_ne_zero hS.ne' hp0)).mpr
     calc
       _ = L*p^5*n^2 := by ring
       _ = L*p^5*Real.sqrt n^4 := by rw [show Real.sqrt n^4=n^2 by rw [show Real.sqrt n^4=(Real.sqrt n^2)^2 by ring,hs]]
@@ -46,7 +47,9 @@ theorem degree_gate_sharp_inventory_identity (n p L : ℝ)
     ring
   rw [hInside,hSqrt]
   dsimp [h,d]
-  field_simp [hn0,hp0,hU.ne']
+  apply (div_eq_div_iff
+    (mul_ne_zero (mul_ne_zero hn0 (mul_ne_zero hn0 hp0)) (mul_ne_zero hn0 (pow_ne_zero _ hp0)))
+    (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hn0) hU.ne') hp0)).mpr
   calc
     _ = Real.sqrt L*n^2*p^3*(Real.sqrt n*(Real.sqrt (Real.sqrt n))^2) := by ring
     _ = _ := by rw [hu,←pow_two,hs]; ring
@@ -65,7 +68,7 @@ theorem degree_gate_sharp_inventory_harmonic (N m₀ C L : ℝ) (R : ℕ)
     have hM : 0<m₀-3*(i:ℝ) := by linarith
     dsimp [p,w]
     field_simp [hN.ne',hU.ne',hM.ne']
-    ring
+
   rw [Finset.sum_congr rfl hEq,←Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (bflNoise_harmonic_mass m₀ R hMass) (by dsimp [w]; positivity)
 

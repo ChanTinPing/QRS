@@ -48,7 +48,7 @@ theorem forest_host_spectral_transfer_variance (H : Finset X) (A : X→X→ℝ) 
       intro x hx
       dsimp only [U,w,a]
       rw [forestHostStationary,hav]
-      field_simp [hD.ne',hN.ne',(hd x hx).ne']; ring
+      field_simp [hD.ne',hN.ne',(hd x hx).ne']
     have hg : forestUniformMean H (fun x=>g x^2)≤ℓ^2*forestUniformMean H (fun x=>f x^2) := by
       unfold forestUniformMean
       rw [←mul_div_assoc]
@@ -75,7 +75,7 @@ theorem forest_host_spectral_transfer_variance (H : Finset X) (A : X→X→ℝ) 
       intro x hx
       dsimp only [V,w,a,M]
       rw [forestHostStationary,hav]
-      field_simp [hD.ne',hN.ne',(hd x hx).ne']; ring
+      field_simp [hD.ne',hN.ne',(hd x hx).ne']
     change (∑ x∈H,w x*V x^2)≤_
     rw [sum_congr rfl he,←sum_mul]
     calc

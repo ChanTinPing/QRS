@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
@@ -17,7 +17,7 @@ theorem native_filter_short_exp_interval :
     refine hU.trans ?_
     norm_num [sum_range_succ,Nat.factorial]
   have hp := pow_le_pow_left₀ (Real.exp_nonneg _) hU' 4
-  rw [←Real.exp_nat_mul,Nat.cast_ofNat,show (4:ℝ)*(1851/2000:ℝ)=3702/1000 by norm_num] at hp
+  rw [←Real.exp_natCast_mul,Nat.cast_ofNat,show (4:ℝ)*(1851/2000:ℝ)=3702/1000 by norm_num] at hp
   have hL := (abs_sub_le_iff.mp (Real.exp_bound (n:=8)
     (show |(1849/2000:ℝ)|≤1 by rw [abs_of_nonneg (by norm_num)]; norm_num) (by norm_num))).2
   have hL' : (2520/1000:ℝ)≤Real.exp (1849/2000:ℝ) := by
@@ -28,7 +28,7 @@ theorem native_filter_short_exp_interval :
       norm_num [sum_range_succ,Nat.factorial]
     linarith only [hL,hh]
   have hLp := pow_le_pow_left₀ (show (0:ℝ)≤2520/1000 by norm_num) hL' 4
-  rw [←Real.exp_nat_mul,Nat.cast_ofNat,show (4:ℝ)*(1849/2000:ℝ)=3698/1000 by norm_num] at hLp
+  rw [←Real.exp_natCast_mul,Nat.cast_ofNat,show (4:ℝ)*(1849/2000:ℝ)=3698/1000 by norm_num] at hLp
   constructor
   · rw [Real.exp_neg,inv_eq_one_div]
     apply (le_div_iff₀ (Real.exp_pos _)).mpr

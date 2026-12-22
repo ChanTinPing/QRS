@@ -45,7 +45,7 @@ theorem fixed_mask_power_identities (n : ℝ) (hn : 0<n) :
     norm_num
 
 theorem fixed_mask_exp2 (k : ℕ) : (2:ℝ)^k = Real.exp (Real.log 2*(k:ℝ)) := by
-  rw [mul_comm,Real.exp_nat_mul,Real.exp_log (by norm_num)]
+  rw [mul_comm,Real.exp_natCast_mul,Real.exp_log (by norm_num)]
 
 theorem fixed_mask_envelope_dominates (n d m H : ℝ) (N : ℕ) (hN : n=N) (hn : 1≤n)
     (hd : 0<d) (hdn : d≤n^(1/2:ℝ)) (hm : n^(3/2:ℝ)/8≤m) (hH : n^2/8≤H) :
@@ -88,9 +88,9 @@ theorem fixed_mask_envelope_dominates (n d m H : ℝ) (N : ℕ) (hN : n=N) (hn :
   refine add_le_add (add_le_add (add_le_add (add_le_add le_rfl (add_le_add ?_ ?_)) ?_) ?_) ?_
   · apply Real.exp_le_exp.mpr
     rw [neg_div]
-    exact add_le_add_left (neg_le_neg hnRatio) _
+    exact add_le_add_right (neg_le_neg hnRatio) _
   · apply Real.exp_le_exp.mpr
-    change Real.log 2*n + -(q^2*n^2)/640 ≤ _
+
     rw [h3,sub_eq_add_neg,neg_div]
   · apply mul_le_mul_of_nonneg_left _ (sq_nonneg n)
     rw [fixed_mask_exp2 k,add_div,←Real.exp_sub,←Real.exp_sub,hshift2]
@@ -105,7 +105,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] [Fintype (Sym2 V)]
 theorem allOffDiagonal_real_lower (hN : 2≤Fintype.card V) :
     ((Fintype.card V:ℝ)^2)/8≤((allOffDiagonal:Finset (Sym2 V)).card:ℝ) := by
   have hEq : (allOffDiagonal:Finset (Sym2 V)) =
-      (Finset.univ : Finset V).offDiag.image Sym2.mk := by
+      (Finset.univ : Finset V).offDiag.image (Function.uncurry Sym2.mk) := by
     ext e
     refine Sym2.inductionOn e fun x y => ?_
     constructor
@@ -116,8 +116,9 @@ theorem allOffDiagonal_real_lower (hN : 2≤Fintype.card V) :
       obtain ⟨p,hp,hE⟩ := Finset.mem_image.mp h
       have hxy : p.1≠p.2 := by simpa using hp
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
-      rw [←hE,Sym2.isDiag_iff_proj_eq]
-      exact hxy
+      rw [←hE]
+      change ¬(Sym2.mk p.1 p.2).IsDiag
+      exact fun hd => hxy (Sym2.mk_isDiag_iff.mp hd)
   rw [hEq,Sym2.card_image_offDiag,Finset.card_univ]
   have hh := Nat.pow_le_choose (α:=ℝ) 2 (Fintype.card V)
   have he : Fintype.card V+1-2=Fintype.card V-1 := by omega

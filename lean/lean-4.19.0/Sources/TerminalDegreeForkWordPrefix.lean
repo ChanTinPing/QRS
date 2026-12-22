@@ -26,7 +26,7 @@ theorem degree_mem_fork_prefixes (c : Call R g os L) (a b e : ℕ)
     (p,q,s)∈degreeForkPrefixes c a b e ↔
       p∈routes c a ∧ q∈routes (follow c p) b ∧ s∈routes (follow c p) e := by
   classical
-  simp [degreeForkPrefixes, eq_comm, and_assoc, and_left_comm]
+  simp [degreeForkPrefixes, eq_comm, and_left_comm]
 
 theorem degree_regular_on_route
     (hi : ∀ T∈os,Eligible g T) (c : Call R g os L)
@@ -111,13 +111,15 @@ theorem degree_fork_clipped_prefix
     · rw [List.take_of_length_le h]
       exact degree_route_take _ _ _ hs
     · simp [show k-p.length-q.length=0 by omega,routes]
-  · exact List.take_append_eq_append_take
+  · exact List.take_append
   · by_cases hk : k≤p.length
     · have h0 : k-p.length-q.length=0 := by omega
       rw [min_eq_left hk,h0,Nat.add_zero,List.take_append_of_le_length hk,List.take_zero,List.append_nil]
     · have hk' : p.length≤k := by omega
-      rw [min_eq_right hk',List.take_append,List.take_of_length_le hk']
-  · rw [List.take_append_eq_append_take,List.take_append_eq_append_take,List.length_append,Nat.sub_sub]
+      have hLen : p.length ≤ p.length+(k-p.length-q.length) := by omega
+      rw [min_eq_right hk',List.take_append,List.take_of_length_le hk',
+        List.take_of_length_le hLen,show p.length+(k-p.length-q.length)-p.length=k-p.length-q.length by omega]
+  · rw [List.take_append,List.take_append,List.length_append,Nat.sub_sub]
   · omega
 
 #print axioms degree_fork_prefixes_card

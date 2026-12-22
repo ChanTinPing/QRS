@@ -22,7 +22,7 @@ omit [Fintype V] [DecidableEq V] in
 theorem pair_reveal_uses_one_step (C : PairArms V) (s : Bool) (x : V)
     (h : 0<PairArms.pending C s) : ((C.reveal (some s) x).remaining:ℝ)=(C.remaining:ℝ)-1 := by
   cases s <;> simp only [PairArms.pending,PairArms.reveal,PairArms.remaining,
-    Bool.false_eq_true,if_false,if_true] at h ⊢ <;>
+    Bool.false_eq_true,ite_false,ite_true] at h ⊢ <;>
     rw [Nat.cast_add,Nat.cast_add,Nat.cast_sub (Nat.succ_le_of_lt h),Nat.cast_one] <;> ring
 
 def pairPhysicalSlot
@@ -72,8 +72,8 @@ theorem pair_protected_row_potential
         ((neighbors G x).card:ℝ)-((hostHits G x U).card:ℝ)≤loss
       · obtain ⟨hm,hi,hPend,hX,hRoom,hLose⟩:=h
         have h' := And.intro hm (And.intro hi (And.intro hPend (And.intro hX (And.intro hRoom hLose))))
-        simp only [pairPhysicalSlot,if_pos h',orderedCursorUpdate,dif_pos hm,physicalOrderedChildFiber,
-          pathMean_mapLaw,Function.comp_apply,orderedChildPayload,pairRankArrival,dif_pos hi]
+        simp only [pairPhysicalSlot,ite_eq_left h',orderedCursorUpdate,dite_eq_left hm,physicalOrderedChildFiber,
+          pathMean_mapLaw,pairRankArrival]
         let w := trueUniformOrderedDraw m.val (hostHits G x U) hm
         let z := fun row : Path (Option V) m.val => ((pathEquiv (Option V) m.val row ⟨i,hi⟩).getD d)
         have hK : hostHits G x U⊆neighbors G x := by
@@ -98,7 +98,7 @@ theorem pair_protected_row_potential
         have he : ((fun (q : OrderedArrival W V)=>pay (pairRankArrival C (some (s,i)) d q)) ∘
             orderedChildPayload m)=(fun row=>pay (C.reveal (some s) (z row))) := by
           funext row
-          simp only [Function.comp_apply,orderedChildPayload,pairRankArrival,dif_pos hi]
+          simp only [Function.comp_apply,orderedChildPayload,pairRankArrival,dite_eq_left hi]
           rfl
         rw [he]
         rw [←sub_nonpos]
@@ -107,11 +107,11 @@ theorem pair_protected_row_potential
               c*((C.remaining:ℝ)-1)-pay C by
           unfold pay
           simp only [pathMean,pair_reveal_uses_one_step C s _ hPend,mul_add,sum_add_distrib,
-            ←mul_sum,←sum_mul,w.total,one_mul]
+            ←sum_mul,w.total,one_mul]
           simp only [mul_left_comm _ sigma,←mul_sum]]
         dsimp only [pay]
         linarith only [hMul]
-      · simpa only [pairPhysicalSlot,if_neg h,pairRankArrival] using (hconst _).le
+      · simpa only [pairPhysicalSlot,ite_eq_right h,pairRankArrival] using (hconst _).le
 
 #print axioms pair_protected_row_potential
 end

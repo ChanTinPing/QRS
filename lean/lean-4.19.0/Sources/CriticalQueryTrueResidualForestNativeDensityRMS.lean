@@ -51,7 +51,7 @@ theorem forest_signed_density_compression_rms
     have h := hJOp (fun _=>1)
     change forestSq J f≤_ at h
     unfold forestSq at h
-    simpa only [one_pow,sum_const,nsmul_eq_mul,mul_one] using h
+    simpa only [one_pow,sum_const,nsmul_eq_mul,mul_one] using! h
   have hC : (∑ x∈J,f x)=forestAdjacencyDiscrepancy J A p := by
     unfold f C forestKernelApply forestAdjacencyDiscrepancy
     simp only [mul_one,sum_sub_distrib,sum_const,nsmul_eq_mul]
@@ -78,7 +78,7 @@ theorem forest_signed_density_compression_rms
   have hc : (∑ x∈K,∑ y∈K,A x y)/(K.card:ℝ)^2-p =
       forestAdjacencyDiscrepancy K A p/(K.card:ℝ)^2 := by
     unfold forestAdjacencyDiscrepancy
-    field_simp [hK.ne']; ring
+    field_simp [hK.ne']
   rw [show D/(H.card:ℝ)=p from rfl,hc,abs_div,abs_of_nonneg (sq_nonneg (K.card:ℝ))]
   exact div_le_div_of_nonneg_right hAK (sq_nonneg _)
 

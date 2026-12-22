@@ -52,7 +52,10 @@ theorem degree_private_abort_has_actual_witness
   have hJ := Nat.le_of_not_gt hCap
   have hRoot : (physicalCall c).parent=none := by subst c; rfl
   have hReg : Regular (physicalCall c) := Or.inl ⟨hRoot,by simp [hFocus]⟩
-  have hFuel : fuel+c.history.back.length≤L+1 := by simpa [hc,rootCall] using hF
+  have hFuel : fuel+c.history.back.length≤L+1 := by
+    rw [hc]
+    change fuel ≤ L + 1
+    exact hF
   have hN : tr.Nodup := canonicalVisits_nodup c fuel 1 get hFuel
   have hRun : ((degreePrivateScout c fuel 1).run z).1=tr := by
     unfold degreePrivateScout
@@ -62,10 +65,13 @@ theorem degree_private_abort_has_actual_witness
   · obtain ⟨Q,hO⟩:=hClean
     apply Or.inr
     have hFreshKeys : (tr.map (degreePhysicalToken i)).Nodup := by
-      let leg := event_catalog_regular hi c hReg fuel 1 get
-      have hv : ((lift tr leg).map erase).Nodup := by simpa only [erase_lift] using hN
+      have leg : ∀ e ∈ tr, Legal e.address := event_catalog_regular hi c hReg fuel 1 get
+      have hv : ((lift tr leg).map erase).Nodup := by
+        rw [erase_lift]
+        exact hN
       have h := degree_clean_raw_tokens_nodup i hi c (lift tr leg) hv Q
-      simpa only [erase_lift] using h
+      rw [erase_lift] at h
+      exact h
     have hOld : ∃ o∈tr,degreePhysicalToken i o∈S := by
       have hAll := degree_censored_cap_abort_cover (degreePhysicalToken i) id z S J
         (degreePrivateScout c fuel 1) hAbort

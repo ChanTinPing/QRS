@@ -46,7 +46,7 @@ theorem degree_gate_physical_mark_coeff_exact
   unfold degreeGateNativeMarkedCoefficient
   dsimp only
   change _ = (if h : (z.1.1.1,t)∈degreeGateDirectRoster T d e none then _ else _)
-  rw [hMv,dif_pos z.1.2,hNv,dif_pos z.2.1.2]
+  rw [hMv,dite_eq_left z.1.2,hNv,dite_eq_left z.2.1.2]
   rw [degree_gate_mean_perm _ hR]
   simp [L,T,degreeGatePhysicalTauRoster]
 

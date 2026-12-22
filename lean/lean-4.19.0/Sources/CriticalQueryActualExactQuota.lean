@@ -30,7 +30,7 @@ theorem actual_physical_exact_quota_step
   cases hS : C.state.queue.current <;> cases a
   · have hp : 0<C.quota := by simpa only [ordinalCountFeasible,hS] using hF
     have hFit : C.state.unseen.Nonempty ∧ 0<C.quota := ⟨card_pos.mp (hp.trans_le C.valid),hp⟩
-    simp only [canonicalArrival,hS,dif_pos hFit,orderedCursorUpdate] at hz
+    simp only [canonicalArrival,hS,dite_eq_left hFit,orderedCursorUpdate] at hz
     obtain ⟨x,he,hX⟩:=positive_mapLaw_has_source _ _ _ hz
     have hx : x∈C.state.unseen := by
       by_contra hn
@@ -43,7 +43,7 @@ theorem actual_physical_exact_quota_step
       omega
     have hFull : x∈C.state.unseen ∧ 0<C.quota ∧ C.quota-1≤(C.state.unseen.erase x).card :=
       ⟨hx,hp,hQuota⟩
-    simp only [orderedCanonicalAdvance,hS,eraseOrderArrival,canonicalAdvance,dif_pos hFull,ordinalStep]
+    simp only [orderedCanonicalAdvance,hS,eraseOrderArrival,canonicalAdvance,dite_eq_left hFull,ordinalStep]
     omega
   · simp only [ordinalCountFeasible,hS] at hF
   · simp only [ordinalCountFeasible,hS] at hF
@@ -62,7 +62,7 @@ theorem actual_physical_exact_quota_step
     have hf' : drawnOrderFinset k.val w⊆hostHits G x C.state.unseen ∧
         k.val≤C.quota ∧ C.quota-k.val≤(C.state.unseen\hostHits G x C.state.unseen).card :=
       ⟨hSub,hQuota,hPool⟩
-    simp only [orderedCanonicalAdvance,hS,orderedChildPayload,dif_pos hf,hm,dif_pos hf',ordinalStep]
+    simp only [orderedCanonicalAdvance,hS,orderedChildPayload,hm,dite_eq_left hf',ordinalStep]
     omega
 
 theorem actual_physical_exact_quota_matches_reference

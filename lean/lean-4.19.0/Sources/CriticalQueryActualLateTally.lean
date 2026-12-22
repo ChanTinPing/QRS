@@ -60,7 +60,7 @@ theorem actual_literal_late_tally_step
   change ordinalCountFeasible G C a 0 _ at hF
   change 0<(orderedCursorUpdate G W (canonicalArrival C) a).mass z at hz
   dsimp only
-  rw [orderedGuardedPhysicalScore,if_pos hGuard]
+  rw [orderedGuardedPhysicalScore,ite_eq_left hGuard]
   change literalLateTally f g C'-literalLateTally f g C=
     liftedCenteredPhysicalScore G W g (canonicalArrival C) (L (h.map Prod.fst)) (eraseOrderArrival z)+
       literalLateDeterministicError G T W b f s L h (a,z)
@@ -83,7 +83,7 @@ theorem actual_literal_late_tally_step
     have hGood : x∈C.state.unseen ∧ 0<C.quota ∧ C.quota-1≤(C.state.unseen.erase x).card :=
       ⟨hx,hp',hQ⟩
     have hC' : C'=⟨actualRestart C.state x,C.quota-1,hQ⟩ := by
-      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dif_pos hGood]
+      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dite_eq_left hGood]
     have hEmpty : C.state.queue.next=[] := hi.1.live.2.2.2.2.2.2.2 hNow
     have hWeight : queueWeight g C.state=0 := by simp [queueWeight,active,hNow,hEmpty,FIFO.weight]
     have hNow' : (orderedFineCursor G T W h).state.queue.current=[] := hNow

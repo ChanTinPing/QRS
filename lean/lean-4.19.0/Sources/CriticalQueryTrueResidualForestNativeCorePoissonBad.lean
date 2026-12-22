@@ -26,7 +26,7 @@ theorem forest_packet_two_coordinate_event (P : I→FiniteLaw X) (i j : I) (hij 
       (if A (w i)∧B (w j) then (piLaw P).mass w else 0)=∏ l,g l (w l) := by
     by_cases hA : A (w i)
     · by_cases hB : B (w j)
-      · rw [if_pos ⟨hA,hB⟩]
+      · rw [ite_eq_left ⟨hA,hB⟩]
         change (∏ l,(P l).mass (w l))=_
         apply prod_congr rfl
         intro l _
@@ -35,17 +35,17 @@ theorem forest_packet_two_coordinate_event (P : I→FiniteLaw X) (i j : I) (hij 
         · by_cases hj : l=j
           · subst l; simp [g,hB,hij.symm]
           · simp [g,hi,hj]
-      · rw [if_neg (fun h=>hB h.2)]
+      · rw [ite_eq_right (fun h=>hB h.2)]
         exact (prod_eq_zero (mem_univ j) (by simp [g,hij.symm,hB])).symm
-    · rw [if_neg (fun h=>hA h.1)]
+    · rw [ite_eq_right (fun h=>hA h.1)]
       exact (prod_eq_zero (mem_univ i) (by simp [g,hA])).symm
   have he : eventProb (piLaw P) (fun w=>A (w i)∧B (w j))=∑ w : I→X,∏ l,g l (w l) := by
     unfold eventProb
     apply sum_congr rfl
     intro w _
     by_cases h : A (w i)∧B (w j)
-    · simpa only [if_pos h] using hg w
-    · simpa only [if_neg h] using hg w
+    · simpa only [ite_eq_left h] using hg w
+    · simpa only [ite_eq_right h] using hg w
   rw [he,←Fintype.piFinset_univ,sum_prod_piFinset]
   unfold eventProb
   rw [←mul_prod_erase (s:=(univ : Finset I)) (f:=fun l=>∑ x,g l x) (mem_univ i)]
@@ -56,7 +56,7 @@ theorem forest_packet_two_coordinate_event (P : I→FiniteLaw X) (i j : I) (hij 
       have hj := (mem_erase.mp hl).1
       simp [g,hi,hj,(P l).total])
   rw [hOne,mul_one]
-  simp only [g,if_pos rfl,if_neg hij.symm,if_true]
+  simp only [g,ite_eq_left rfl,ite_eq_right hij.symm,ite_true]
 
 omit [Fintype V] in
 theorem forest_packet_two_root_hit

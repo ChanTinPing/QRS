@@ -46,7 +46,7 @@ theorem degree_gate_complete_initial_strong {a : ℝ} (ha : 0<a) (haγ : a<canon
       _=∑ z∈P.outcomes,P.weight z := by
         apply sum_congr rfl
         intro z _
-        cases hz : A z <;> simp [bit,hz]
+        cases hz : A z <;> simp [bit]
       _=1 := P.total
   simp only [hD,Bool.not_false,Bool.and_true] at hL
   have hN' : (12:ℝ)≤N := by exact_mod_cast hN
@@ -94,7 +94,7 @@ theorem degree_gate_initial_model_mass_close (N : ℕ) (hn : 1≤N) :
   rw [hQu,Nat.cast_choose_two]
   change |n*(n-1)/2*d⁻¹-n*b/2|≤n
   have hFrac : n*(n-1)/2*d⁻¹-n*b/2=n/2*((n-1-b*d)/d) := by
-    field_simp [hd0.ne']; ring
+    field_simp [hd0.ne']
   rw [hFrac,abs_mul,abs_div (n-1-b*d) d,abs_of_pos hd0,abs_of_nonneg (by positivity : 0≤n/2),
     abs_of_nonpos (by linarith only [hBounds.1] : n-1-b*d≤0)]
   have hR : -(n-1-b*d)/d≤2 := (div_le_iff₀ hd0).mpr (by linarith only [hd1,hBounds.2])

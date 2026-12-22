@@ -25,7 +25,7 @@ theorem degree_gate_ancestral_births_geom (s : DegreeGateCoverChart) (hs : Degre
     L.toFinset⊆s.roster ∧ DegreeGateAncestral L.toFinset ∧ e∈degreeGatePositiveSupport L.toFinset := by
   generalize hK : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
       simp [degreeGateAncestralBirths,DegreeGateAncestral,degreeGatePositiveSupport]
@@ -36,11 +36,11 @@ theorem degree_gate_ancestral_births_geom (s : DegreeGateCoverChart) (hs : Degre
       have hpk : p.2<k := hp.2.trans_le hK.le
       obtain ⟨hSub,hA,hS⟩ := ih p.2 hpk p hp.1 rfl
       let Z := (degreeGateAncestralBirths s hs p hp.1).toFinset
-      rw [degreeGateAncestralBirths,dif_neg h]
+      rw [degreeGateAncestralBirths,dite_eq_right h]
       change (degreeGateAncestralBirths s hs p hp.1 ++ [t]).toFinset⊆s.roster ∧ _
       have hZ : (degreeGateAncestralBirths s hs p hp.1 ++ [t]).toFinset=insert t Z := by
         ext q
-        simp [Z,List.toFinset_append,or_comm]
+        simp [Z,List.toFinset_append]
       rw [hZ]
       have hMon : degreeGatePositiveSupport Z⊆degreeGatePositiveSupport (insert t Z) := fun q hq=>by
         rcases mem_insert.mp hq with rfl|hq

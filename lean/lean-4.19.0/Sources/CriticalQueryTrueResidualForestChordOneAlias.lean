@@ -47,7 +47,7 @@ theorem forest_actual_cut_one_alias_product (H : Finset X) (G : SimpleGraph X)
   rw [←List.prod_toFinset _ hJ]
   have hmem : tag∈J.toFinset := List.mem_toFinset.mpr hTag
   rw [←prod_erase_mul _ _ hmem]
-  have hP : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hP : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hPos := forest_labelings_pos_of_allowed H G hH t none hP
   have hNorm := forest_mark_sum_one H G t none (i tag) hPos
   have hQ (x : I) : 0≤q x := by
@@ -66,10 +66,10 @@ theorem forest_actual_cut_one_alias_product (H : Finset X) (G : SimpleGraph X)
   have hAlias : q tag≤atom := by
     have hT : q tag=∑ y∈H,μ (i tag) y*μ (j tag) y := by
       unfold q K
-      simp only [if_true]
+      simp only [ite_true]
       apply sum_congr rfl
       intro y hy
-      simp only [ite_mul,one_mul,zero_mul,sum_ite_eq,hy,if_true]
+      simp only [ite_mul,one_mul,zero_mul,sum_ite_eq,hy,ite_true]
     rw [hT]
     calc
       _ ≤ ∑ y∈H,μ (i tag) y*atom := sum_le_sum (fun y hy=>
@@ -81,7 +81,7 @@ theorem forest_actual_cut_one_alias_product (H : Finset X) (G : SimpleGraph X)
     refine le_trans ?_ hh
     apply le_of_eq
     unfold q K
-    simp only [hNe,if_false]
+    simp only [hNe,ite_false]
     apply sum_congr rfl
     intro y hy
     apply sum_congr rfl
@@ -89,7 +89,7 @@ theorem forest_actual_cut_one_alias_product (H : Finset X) (G : SimpleGraph X)
     ring
   have hProd : ∏ x∈J.toFinset.erase tag,q x≤p^(J.length-1) := by
     rw [←List.toFinset_card_of_nodup hJ,←card_erase_of_mem hmem,←Finset.prod_const]
-    exact prod_le_prod (fun x _=>hQ x) hOthers
+    exact prod_le_prod₀ (fun x _=>hQ x) hOthers
   rw [mul_comm atom]
   exact mul_le_mul hProd hAlias (hQ tag) (pow_nonneg hp _)
 end

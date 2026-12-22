@@ -19,12 +19,12 @@ theorem original_density_clip_and_failure (δ L E : ℝ) (bad : Prop)
   refine ⟨le_min hδ (by norm_num),min_le_right _ _,?_,?_⟩
   · exact pow_le_pow_left₀ (le_min hδ (by norm_num)) (min_le_left _ _) 2
   by_cases hb : bad
-  · simp only [hb,true_or,if_true]
+  · simp only [hb,true_or,ite_true]
     refine hLE.trans ?_
     calc
       L=L*1 := by ring
       _≤L*(1+4*δ^2) := mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg δ]) hL
-  · simp only [hb,false_or,if_false,zero_add]
+  · simp only [hb,false_or,ite_false,zero_add]
     split_ifs with h
     · refine hLE.trans ?_
       calc

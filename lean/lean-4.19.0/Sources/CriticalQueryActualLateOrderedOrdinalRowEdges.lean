@@ -45,11 +45,11 @@ theorem decoded_forward_exact_marks (G : SimpleGraph V) [DecidableRel G.Adj] (C 
       B.image (fun z => (z,x))∪(B.product (active C.queue).tail.toFinset).filter (fun z=>G.Adj z.1 z.2) := by
   ext ab
   rcases ab with ⟨z,y⟩
-  simp only [decoded_forward_membership,mem_union,mem_filter,mem_insert,Prod.fst,Prod.snd]
+  simp only [decoded_forward_membership,mem_union,mem_filter,mem_insert]
   constructor
   · rintro ⟨hz,hy|hy⟩
     · exact Or.inl (mem_image.mpr ⟨z,hz,Prod.ext rfl hy.symm⟩)
-    · rw [exactRecordedMarks,if_pos hz,hostHits,mem_filter] at hy
+    · rw [exactRecordedMarks,ite_eq_left hz,hostHits,mem_filter] at hy
       exact Or.inr ⟨mem_product.mpr ⟨hz,hy.1⟩,hy.2⟩
   · rintro (hy|h)
     · obtain ⟨u,hu,hEq⟩:=mem_image.mp hy
@@ -57,7 +57,7 @@ theorem decoded_forward_exact_marks (G : SimpleGraph V) [DecidableRel G.Adj] (C 
       exact ⟨hu,Or.inl rfl⟩
     · obtain ⟨hz,hy⟩:=mem_product.mp h.1
       refine ⟨hz,Or.inr ?_⟩
-      rw [exactRecordedMarks,if_pos hz,hostHits,mem_filter]
+      rw [exactRecordedMarks,ite_eq_left hz,hostHits,mem_filter]
       exact ⟨hy,h.2⟩
 
 set_option maxHeartbeats 950000 in
@@ -142,7 +142,6 @@ theorem true_exact_ordinal_row_edges (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [image_pair_labels_symmetrize,image_union,hTree,hMarks,←decoded_forward_exact_marks G C.state x B.toFinset]
     simp only [orderedExactPhysicalEvent,orderedChildPayload,hc,List.head?_cons,Option.map_some,
       ExactBirthEvent.edges,drawnOrderFinset_eq_list,decodedBirthPairs,symmetrizeOrderedPairs,B,C]
-    rfl
 
 #print axioms true_exact_ordinal_row_edges
 end

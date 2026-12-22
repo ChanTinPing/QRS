@@ -72,7 +72,7 @@ theorem ordinaryVariance_approx
   have hD : DifferentiableAt ℂ G 0 :=
     (logDerivative_open_diff Z hZ 0 hN).differentiableAt (hO.mem_nhds hN)
   have h' := (logActivityError_cauchy Δ L A C (a:ℂ) 0 aR r haR hr hA hsmall hF hdisc).1
-  rw [hErr,(hD.hasDerivAt.sub hf).deriv] at h'
+  rw [hErr,(hD.hasDerivAt.fun_sub hf).deriv] at h'
   change ‖deriv (logDerivative Z) 0-((L.card:ℂ)*(a:ℂ)/(1+(a:ℂ))^2)‖≤_ at h'
   rw [(reservoir_cumulants_mean_variance L A C Δ hA a ha).2] at h'
   have he : (↑(ordinaryVariance L A C a):ℂ)-(L.card:ℂ)*(a:ℂ)/(1+(a:ℂ))^2 =

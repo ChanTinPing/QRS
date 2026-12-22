@@ -35,11 +35,11 @@ theorem forest_cyclic_tape_root_split
       intro g
       rw [hE]
       dsimp [L]
-      rw [h0]
+      simp only [h0]
       by_cases h : g 0=g (Fin.natAdd a (0 : Fin c))
-      · rw [if_pos h,if_pos h]
+      · simp only [h, ite_true]
         exact forest_cyclic_tape_two_arc_factor _ _ h
-      · rw [if_neg h,if_neg h]
+      · simp only [h, ite_false]
     _ = ∑ x : V,∑ f : ((Fin a→V)×(Fin c→V)),
           (if f.1 0=x then forestCyclicTapeWeight P f.1 else 0)*
           (if f.2 0=x then forestCyclicTapeWeight P f.2 else 0) := by
@@ -48,23 +48,23 @@ theorem forest_cyclic_tape_root_split
       intro f _
       unfold L
       by_cases he : f.1 0=f.2 0
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         have hM (x : V) :
             (if f.1 0=x then forestCyclicTapeWeight P f.1 else 0)*
             (if f.2 0=x then forestCyclicTapeWeight P f.2 else 0) =
               if x=f.1 0 then forestCyclicTapeWeight P f.1*forestCyclicTapeWeight P f.2 else 0 := by
           by_cases h : x=f.1 0
-          · rw [if_pos h, if_pos h.symm,if_pos (he.symm.trans h.symm)]
-          · rw [if_neg h,if_neg (fun e=>h e.symm),zero_mul]
-        simp_rw [hM,sum_ite_eq',mem_univ,if_true]
-      · rw [if_neg he]
+          · rw [ite_eq_left h, ite_eq_left h.symm,ite_eq_left (he.symm.trans h.symm)]
+          · rw [ite_eq_right h,ite_eq_right (fun e=>h e.symm),zero_mul]
+        simp_rw [hM,sum_ite_eq',mem_univ,ite_true]
+      · rw [ite_eq_right he]
         apply Eq.symm
         apply sum_eq_zero
         intro x _
         by_cases hx : f.1 0=x
         · have hno : ¬f.2 0=x := fun hy=>he (hx.trans hy.symm)
-          rw [if_neg hno,mul_zero]
-        · rw [if_neg hx,zero_mul]
+          rw [ite_eq_right hno,mul_zero]
+        · rw [ite_eq_right hx,zero_mul]
     _ = _ := by
       apply sum_congr rfl
       intro x _

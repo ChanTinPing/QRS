@@ -24,7 +24,7 @@ theorem degree_gate_parameter_normal_strict_hit (C : Catalog (E:=E) (T:=T)) (τ 
     (a : ℝ) (ha : a∈Icc (0:ℝ) 1) :
     (degreeGateParameterLimitAt M e q (degreeGateTime h s)).v a<1 := by
   have hA : ENNReal.ofReal a≤1 := by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
-  letI : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
+  let : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
   obtain ⟨K,hK⟩ := degree_gate_depth_map_limit C τ (.ofReal a) (B:=Fintype.card T)
     (by positivity) (fun _=>by exact_mod_cast Finset.card_le_univ _)
   have hW : degreeGateTime h s∈Icc (0:ℝ) 1 := ⟨ht.1,ht.2.le⟩

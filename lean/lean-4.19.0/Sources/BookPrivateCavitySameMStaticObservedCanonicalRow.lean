@@ -330,7 +330,7 @@ theorem staticCommon_canonical_colour_second {k : ℕ} (hk : k<2)
   classical
   let O := canonicalColourKey (V:=V) (k:=k)
   let Key := Set.range O
-  letI : Fintype Key := Fintype.ofFinite _
+  let : Fintype Key := Fintype.ofFinite _
   let observe (G : StaticParityGraphType V k) : Key := ⟨O G,G,rfl⟩
   let Q := fun key : Key=>uniformMatchingSection staticGraphEdgeCount P key.1.2.2.2
   let visible := fun key=>decide (∃ G : StaticParityGraphType V k, observe G=key ∧ CanonicalColourVarianceGate B χ G)
@@ -344,7 +344,7 @@ theorem staticCommon_canonical_colour_second {k : ℕ} (hk : k<2)
     refine le_trans (le_of_eq ?_) hb
     apply Finset.sum_congr rfl
     intro G _
-    cases hG : kept G <;> simp [hG,Q,observe,O,canonicalColourKey,staticCommonMass]
+    cases hG : kept G <;> simp [Q,observe,O,canonicalColourKey,staticCommonMass]
   · intro key hk'
     obtain ⟨G,hKey,hG⟩ := of_decide_eq_true hk'
     subst key

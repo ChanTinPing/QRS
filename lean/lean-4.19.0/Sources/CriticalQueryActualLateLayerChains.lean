@@ -25,7 +25,7 @@ theorem ordinal_ancestral_chain_at_depth
       omega
     · intro i
       have h0 : i.val=0 := by omega
-      simp [hx,h0]
+      simp [hx]
   | succ m ih =>
     have hu := hl x hx
     cases hParent : F.parent x with
@@ -113,11 +113,11 @@ theorem raw_endpoint_plan_from_disjoint_layer_chains
     Nonempty (RawEndpointPlan F known S ω ε N) := by
   have hl0 : ordinalChainProgress L known=0 := card_eq_zero.mpr (by
     ext i
-    simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+    simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
     exact not_lt_of_ge (hlNew i))
   have hr0 : ordinalChainProgress R known=0 := card_eq_zero.mpr (by
     ext i
-    simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+    simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
     exact not_lt_of_ge (hrNew i))
   exact ⟨⟨l,r,L,R,ordinal_two_chains_disjoint_from_distinct_equal_layer_starts F level base l r
     L R hL hR hSep,hl,hr,hlf,hrf,by simpa only [hl0,hr0,Nat.sub_zero] using hSum,

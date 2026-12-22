@@ -51,6 +51,6 @@ theorem lengthCompositions_card_le (m L : ℕ) :
         intro k _
         exact Finset.card_image_le.trans ((ih (L-k)).trans
           (Nat.pow_le_pow_left (Nat.add_le_add_right (Nat.sub_le _ _) 1) _))
-      _ = _ := by simp [nsmul_eq_mul,pow_succ,Nat.mul_comm]
+      _ = _ := by simp [pow_succ,Nat.mul_comm]
 
 end JSP960.BookPrivateCavity.SameM

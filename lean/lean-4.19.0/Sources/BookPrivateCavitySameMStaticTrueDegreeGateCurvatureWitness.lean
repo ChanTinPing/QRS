@@ -11,7 +11,7 @@ noncomputable section
 /-- The witness in the physical one-step generator is the uniform
 limit of the **actual second variation**, not an unspecified kernel
 having the same integral. -/
-theorem degree_gate_physical_root_curvature_witness (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_physical_root_curvature_witness (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (u v : ℕ) (s0 : Offer) (A : Finset Offer) (G : Graph) (hG : G.Nodup)
     (he : canonicalEdge u v∈G) :
     let s := degreeGateCoverStart u v s0
@@ -37,7 +37,7 @@ theorem degree_gate_physical_root_curvature_witness (μ : Measure ℝ) [IsProbab
   apply sum_congr rfl
   intro t ht
   have hBefore : P t 0=degreeGatePhysicalRootPay μ u v s0 A G := by
-    rw [degreeGatePhysicalRootPay,if_pos he]
+    rw [degreeGatePhysicalRootPay,ite_eq_left he]
     have hL := (hP t).1.tendsto_at (show (0:ℝ)∈Set.Icc 0 1 by norm_num)
     have hR := (degree_gate_cover_limit_spec μ u v s0 T).congr
       (fun j=>(degree_gate_sync_zero_plain s T (0,1) (fun _=>true) t j).symm)
@@ -47,14 +47,14 @@ theorem degree_gate_physical_root_curvature_witness (μ : Measure ℝ) [IsProbab
   have hL := (hP t).1.tendsto_at (show (1:ℝ)∈Set.Icc 0 1 by norm_num)
   have hm := degree_gate_live_edge_after_remove G hG t (canonicalEdge u v) he
   by_cases hHit : canonicalEdge u v∈t.edges
-  · rw [degreeGatePhysicalRootPay,if_neg (fun h=>hm.mp h hHit)]
+  · rw [degreeGatePhysicalRootPay,ite_eq_right (fun h=>hm.mp h hHit)]
     have hR : Tendsto (fun k=>degreeGateSyncPay s T (0,1) (fun _=>true) t k 1)
         atTop (𝓝 0) := by
       apply tendsto_const_nhds.congr'
       exact (eventually_ge_atTop 1).mono fun j hj=>
         (degree_gate_sync_one_removed_root u v s0 T t ht hHit j hj).symm
     exact (tendsto_nhds_unique hL hR).symm
-  · rw [degreeGatePhysicalRootPay,if_pos (hm.mpr hHit),←degree_gate_reduced_types_live A G hG]
+  · rw [degreeGatePhysicalRootPay,ite_eq_left (hm.mpr hHit),←degree_gate_reduced_types_live A G hG]
     exact (degree_gate_sync_one_rebuilt_limit μ u v s0 T t ht hHit _ _ hL
       (degree_gate_cover_limit_spec μ u v s0 (degreeGateReducedTypes T t))).symm
 end

@@ -55,9 +55,9 @@ theorem addWindow_some_iff (n : ℕ) (i j k : Fin n) :
   change (if h : i.val+j.val<n then some (⟨i.val+j.val,h⟩ : Fin n) else none) =
       some k ↔ i.val+j.val=k.val
   by_cases h : i.val+j.val<n
-  · rw [dif_pos h,Option.some.injEq]
+  · rw [dite_eq_left h,Option.some.injEq]
     exact Fin.ext_iff
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro h'
       cases h'
@@ -70,7 +70,7 @@ theorem window_sum_small (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (k 
   classical
   have hn : (none : Option (Fin n)) ≠ some k := by intro hh; cases hh
   simp only [mapLaw,pushMass,join,window,Fintype.sum_prod_type,Fintype.sum_option,addWindow,
-    hn,if_false,sum_const_zero,zero_add]
+    hn,ite_false,sum_const_zero,zero_add]
   have hI : (∑ i : Fin n, ∑ j : Fin n,
     if (if h : i.val+j.val<n then some (⟨i.val+j.val,h⟩ : Fin n) else none) = some k
       then Poisson.mass a i.val * Poisson.mass b j.val else 0) =
@@ -85,7 +85,8 @@ theorem window_sum_small (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (k 
     simp only [h]
   have hp := Fintype.sum_prod_type (fun z : Fin n × Fin n =>
     if z.1.val+z.2.val=k.val then Poisson.mass a z.1.val*Poisson.mass b z.2.val else 0)
-  rw [hI, ← hp, ← sum_filter, ← Poisson.mass_convolution]
+  refine hI.trans ?_
+  rw [← hp, ← sum_filter, ← Poisson.mass_convolution]
   refine sum_bij (fun (z : Fin n × Fin n) _ => z.1.val) ?_ ?_ ?_ ?_
   · intro z hz
     have h := (mem_filter.mp hz).2
@@ -94,7 +95,7 @@ theorem window_sum_small (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (k 
   · intro z hz w hw he
     have hz' := (mem_filter.mp hz).2
     have hw' := (mem_filter.mp hw).2
-    dsimp at hz' hw' he
+
     exact Prod.ext (Fin.ext he) (Fin.ext (by omega))
   · intro i hi
     have hir := mem_range.mp hi

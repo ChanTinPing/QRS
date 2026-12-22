@@ -1,6 +1,7 @@
 module
 
 public import BookPrivateCavitySameMStaticTrueDegreeGateClamped
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity
@@ -65,7 +66,7 @@ theorem degree_gate_clamped_ode (C : Catalog (E := E) (T := T))
     convert hZ.congr_of_eventuallyEq hZE.symm using 1
     congr 2
     rw [degree_gate_incidence_sum C H]
-    simp [R,Catalog.degreeGateIncidence,Catalog.degreeGateIncidenceWeight,cavityFaceWeight,Z,U,
+    simp [Catalog.degreeGateIncidence,Catalog.degreeGateIncidenceWeight,cavityFaceWeight,Z,U,
       Catalog.degreeGateCavityZ,Catalog.degreeGateCavityU,hClamp]
     exact Finset.sum_attach (C.offers e) (fun q=>
       C.degreeGateChildWeight τ a e q *

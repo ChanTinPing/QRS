@@ -55,7 +55,7 @@ theorem degree_gate_physical_second_main (g : Graph) (T : Finset Offer)
         ((Y τ l q).d 0+(s/h)*a l τ)+((Y τ r q).d 0+(s/h)*a r τ)+((Y τ e q).d 0+(s/h)*a e τ) := by
       dsimp [z,j]; ring
     rw [heq]
-    exact ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add
+    exact ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add
       (hB l (by simp) τ).2.2.2 (hB r (by simp) τ).2.2.2)) (hB e (by simp) τ).2.2.2)).trans_eq (by ring)
   have hHit := degree_gate_signed_restricted_hit_profile univ k j z h s W (3*(P*η)) (2*R)
     ((C.offers l).card:ℝ) ((C.offers r).card:ℝ) hh hs (by positivity)

@@ -1,6 +1,7 @@
 module
 
 public import BookPrivateCavitySameMMaxCoupling
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.Reservoir
@@ -67,7 +68,7 @@ theorem partition_delete (L : Finset E) (A : Finset K) (C : K→Finset E) (z : E
       partition (L.erase v) (zeroConstraints A C v) C z+
         z v*partition (L.erase v) A (oneConstraints C v) z := by
   conv_lhs => rw [←Finset.insert_erase hv]
-  exact partition_insert _ A C z v (Finset.not_mem_erase _ _)
+  exact partition_insert _ A C z v (Finset.notMem_erase _ _)
 
 def incidence (A : Finset K) (C : K→Finset E) (w : E) : ℕ :=
   (A.filter (fun k => w∈C k)).card

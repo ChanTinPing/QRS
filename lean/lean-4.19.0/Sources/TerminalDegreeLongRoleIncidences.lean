@@ -24,7 +24,7 @@ theorem degree_long_parent_free_of_not_boundary {B L : ℕ}
     apply Fin.ext
     simp only [degreeLongInterior,degreeLongBirthRole]
     omega
-  refine ⟨if_neg hB,?_,?_⟩
+  refine ⟨ite_eq_right hB,?_,?_⟩
   · simp [degreeLongRootRoles,hB]
     omega
   · rw [degree_long_selected_iff B L F hi,hE]

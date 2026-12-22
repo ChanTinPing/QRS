@@ -75,8 +75,8 @@ theorem path_role_root_mem (ell : ℕ) (v : Fin (ell+4)) :
 
 theorem path_role_root_complement_card (ell : ℕ) :
     (univ \ pathRoleRootSet ell).card=ell+2 := by
-  rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
-  have hR : (pathRoleRootSet ell).card=2 := by simp [pathRoleRootSet,Fin.ext_iff]
+  rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
+  have hR : (pathRoleRootSet ell).card=2 := by simp [pathRoleRootSet]
   omega
 
 theorem path_role_no_root_child (ell : ℕ) (A B : Fin ell→Fin (ell+4)) :
@@ -121,7 +121,7 @@ theorem path_role_rows (ell : ℕ) (A B : Fin ell→Fin (ell+4))
       rw [hBase,hBaseR]
       have hcases : v.val=0 ∨ v.val=1 ∨ v.val=2 ∨ v.val=3 := by omega
       rcases hcases with h|h|h|h <;>
-        simp only [pathRoleSeed,R,filter_insert,path_role_root_mem,Prod.fst,Prod.snd,Fin.ext_iff,filter_singleton] <;>
+        simp only [pathRoleSeed,R,filter_insert,path_role_root_mem,Fin.ext_iff,filter_singleton] <;>
         norm_num [h] <;> simp [filter_insert,filter_singleton]
     · let i : Fin ell := ⟨v.val-4,by omega⟩
       have hi : pathRoleChild ell i=v := Fin.ext (by simp [pathRoleChild,i]; omega)

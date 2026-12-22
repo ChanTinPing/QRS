@@ -32,9 +32,9 @@ theorem forest_adj_matrix_symm (G : SimpleGraph X) (x y : X) :
     forestAdjMatrix G x y=forestAdjMatrix G y x := by
   classical
   by_cases h : G.Adj x y
-  · simp only [forestAdjMatrix,if_pos h,if_pos h.symm]
+  · simp only [forestAdjMatrix,ite_eq_left h,ite_eq_left h.symm]
   · have hn : ¬G.Adj y x := fun hh=>h hh.symm
-    simp only [forestAdjMatrix,if_neg h,if_neg hn]
+    simp only [forestAdjMatrix,ite_eq_right h,ite_eq_right hn]
 
 def forestSpectralOpOK (H : Finset X) (G : SimpleGraph X) (A : ℝ) : Prop :=
   ∀ f : X→ℝ,
@@ -128,14 +128,14 @@ theorem forest_spectral_fail_mass (O : Finset Ω) (w : Ω→ℝ) (G : Ω→Simpl
       intro i hi
       by_cases hDeg : forestDegreeAtMeanOK H (G i) d a
       · by_cases hE : a*d^6≤tr i-(X i)^6
-        · simp only [hDeg,not_true_eq_false,if_false,if_pos hE,zero_add]; split_ifs <;> linarith [hw i hi]
+        · simp only [hDeg,not_true_eq_false,ite_false,ite_eq_left hE,zero_add]; split_ifs <;> linarith [hw i hi]
         · have hEx : tr i-(X i)^6≤a*d^6 := (lt_of_not_ge hE).le
           have hs := forest_spectral_of_excess_on_degree_good H (G i) d a hd ha ha1 hN hDeg hEx
-          rw [if_neg (not_not_intro hs),if_neg (not_not_intro hDeg),if_neg hE]
+          rw [ite_eq_right (not_not_intro hs),ite_eq_right (not_not_intro hDeg),ite_eq_right hE]
           norm_num
-      · rw [if_pos hDeg]
+      · rw [ite_eq_left hDeg]
         split_ifs <;> linarith [hw i hi]
-    _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add_left ht _
+    _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add_right ht _
 
 end
 end JSP960.CriticalQuery.FixedSample

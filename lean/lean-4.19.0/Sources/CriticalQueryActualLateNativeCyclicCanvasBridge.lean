@@ -27,7 +27,7 @@ theorem native_cyclic_tape_placement_equals_physical_canvas
     let K := (forestCorePacketNonzero w).biUnion id
     let k := r-K.card
     let hk : k≤((univ : Finset V)\K).card := by
-      rw [card_sdiff (subset_univ K),card_univ]
+      rw [card_sdiff_of_subset (subset_univ K),card_univ]
       exact Nat.sub_le_sub_right hr _
     let T := forestCorePacketCursor r hr w
     nativeCyclicTapeKeyPlacement G r hr d n (w,forestPlantedEagerTape G T (K∪X) n)=
@@ -67,18 +67,18 @@ theorem native_cyclic_tape_placement_equals_physical_canvas
   have hSize : F.card≤r := (card_le_card hF).trans_eq hS
   unfold nativeCyclicTapeKeyPlacement
   dsimp only
-  rw [dif_pos hSize]
+  rw [dite_eq_left hSize]
   unfold forestPlantedPhysicalCanvasKernel
   dsimp only
-  rw [dif_pos hS]
+  rw [dite_eq_left hS]
   have hPhys : (canonicalHistory G (forestPlantedCursor K k hk)
       (finalHistory n [] (forestPlantedEagerTape G (forestPlantedCursor K k hk) S n))).state.processed=F := by
     rw [←hT]
     rfl
-  rw [dif_pos (show _≤r from hPhys.symm ▸ hSize),map_comp_law]
+  rw [dite_eq_left (show _≤r from hPhys.symm ▸ hSize),map_comp_law]
   have hPlace := native_labelled_closed_block_same_placement G S F r d hS hF
   have hLaw := congrArg (fun A=>mapLaw A (nativeCycleKeyFromPairs r)) hPlace.symm
-  convert hLaw using 2
+  convert hLaw using 2 <;> rfl
 
 #print axioms native_cyclic_tape_placement_equals_physical_canvas
 end

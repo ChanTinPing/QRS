@@ -20,7 +20,7 @@ theorem conflictAround_card (L : Finset E) (A : Finset K) (C : K→Finset E)
       Finset.sum_le_sum fun k hk => (h.1 k (Finset.mem_filter.mp hk).1).2.2
     _ ≤ _ := by
       simp only [Finset.sum_const,nsmul_eq_mul]
-      simpa [Nat.mul_comm] using Nat.mul_le_mul_right 3 (h.2 x hx)
+      simpa [Nat.mul_comm, incidence] using Nat.mul_le_mul_right 3 (h.2 x hx)
 
 def rejectedAugments (L : Finset E) (A : Finset K) (C : K→Finset E) (I : Finset E) : Finset E :=
   (L\I).filter (fun e => ¬Compatible A C (insert e I))
@@ -62,7 +62,7 @@ theorem addableSites_lower (L : Finset E) (A : Finset K) (C : K→Finset E)
     (Δ : ℕ) (h : Admissible Δ L A C)
     (I : Finset E) (hsub : I⊆L) (hI : Compatible A C I) (hBare : ∀ k∈A,2≤(C k).card) :
     L.card≤(addableSites L A C I).card+I.card*(1+3*Δ) := by
-  have hcount := Finset.filter_card_add_filter_neg_card_eq_card
+  have hcount := Finset.card_filter_add_card_filter_not
     (s:=L\I) (fun e => Compatible A C (insert e I))
   have hI' := Finset.card_sdiff_add_card_eq_card hsub
   have hbad := rejectedAugments_card L A C Δ h I hsub hI hBare

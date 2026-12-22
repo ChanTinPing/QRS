@@ -45,7 +45,6 @@ theorem degree_gate_parameter_iterative_factorial (X : ℕ→ℝ→ℝ→V)
       have hn : (n:ℝ)+1≠0 := by positivity
       have hf : (n.factorial:ℝ)≠0 := by exact_mod_cast (Nat.factorial_pos n).ne'
       field_simp [hn,hf]
-      simp [mul_comm]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

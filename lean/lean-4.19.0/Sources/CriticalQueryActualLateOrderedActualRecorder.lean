@@ -51,14 +51,14 @@ theorem ordered_sample_supported_true_physical_step
     · have hLaw : trueOrderedSampleRow G W T S=
           mapLaw (uniformRootLaw (S∩U) hnon) (fun x=>(none,some (Sum.inr x))) := by
         have hn : (S∩T.state.unseen).Nonempty:=hnon
-        simp only [trueOrderedSampleRow,hq,dif_pos hn,U]
+        simp only [trueOrderedSampleRow,hq,dite_eq_left hn,U]
       rw [hLaw] at hp
       obtain ⟨x,hx,hP⟩:=positive_mapLaw_has_source _ _ a hp
       have hRet : x∈S∩U := by
         by_cases ho : x∈S∩U
         · exact ho
         · have hZ : (uniformRootLaw (S∩U) hnon).mass x=0 :=
-            if_neg ho
+            ite_eq_right ho
           exact False.elim (hP.ne' hZ)
       have he : active T.state.queue=[] := by simp [active,hq,hI.2.2.2.2.2.2.2 hq]
       have hNot : x∉T.state.processed := fun h=>disjoint_left.mp hI.2.2.2.2.1 h (mem_inter.mp hRet).2
@@ -75,13 +75,13 @@ theorem ordered_sample_supported_true_physical_step
         have hSame : orderedCanonicalAdvance G W T (some (.inr x))=canonicalAdvance G T (some (.inr x)) := by
           simp only [orderedCanonicalAdvance,hq,eraseOrderArrival]
         rw [hSame]
-        exact ⟨by simp only [canonicalAdvance,hq,dif_pos hF],hQ⟩
+        exact ⟨by simp only [canonicalAdvance,hq,dite_eq_left hF],hQ⟩
       refine ⟨?_,hEq.1 ▸ restart_invariant G S T.state hI he x hRet hNot,hEq.2⟩
       rw [hEq.1,←hx]
       exact .restart _ _ x he hRet hNot [] (.nil _)
     · have hLaw : trueOrderedSampleRow G W T S=dummy (none,none) := by
         have hn : ¬(S∩T.state.unseen).Nonempty:=hnon
-        simp only [trueOrderedSampleRow,hq,dif_neg hn]
+        simp only [trueOrderedSampleRow,hq,dite_eq_right hn]
       have hh : a=(none,none) := by
         rw [hLaw] at hp
         by_cases h : a=(none,none)
@@ -101,7 +101,7 @@ theorem ordered_sample_supported_true_physical_step
     let P := trueUniformOrderedDraw m.val H (by rfl)
     have hLaw : trueOrderedSampleRow G W T S=mapLaw P (fun w=>(some m,orderedChildPayload m w)) := by
       have hH' : (S∩hostHits G x T.state.unseen).card≤W+2 := hH
-      simp only [trueOrderedSampleRow,hq,dif_pos hH',H,U,P,m,physicalOrderedChildFiber,map_comp_law]
+      simp only [trueOrderedSampleRow,hq,dite_eq_left hH',H,U,P,m,physicalOrderedChildFiber,map_comp_law]
       rfl
     rw [hLaw] at hp
     obtain ⟨w,hw,hPos⟩:=positive_mapLaw_has_source P _ a hp

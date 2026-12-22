@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryExposureOverlap
-public import Mathlib.Algebra.GeomSum
+public import Mathlib.Algebra.Order.Field.GeomSum
 @[expose] public section
 
 /-!

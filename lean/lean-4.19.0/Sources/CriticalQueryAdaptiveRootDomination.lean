@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryPredictableRareStop
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 /-!
@@ -57,7 +57,7 @@ theorem uniform_unseen_ratio [DecidableEq X] (S : Finset X) (hS : S.Nonempty) (x
     exact_mod_cast hs.trans_le hh
   have he : ((Fintype.card X : ℝ)/S.card)*(1/(Fintype.card X : ℝ)) = 1/S.card := by
     field_simp [hN.ne']
-    ring
+
   rw [he]
   by_cases hx : x∈S <;> simp [hx]
 
@@ -69,6 +69,7 @@ theorem aggregate_root_density_bound (N Q : ℝ) (J : ℕ)
   have hD : 0 < N-Q := by linarith
   have he : N/(N-Q) = 1+Q/(N-Q) := by
     field_simp [hD.ne']
+    ring
   have h1 : Q/(N-Q) ≤ 2*Q/N := by
     apply (div_le_iff₀ hD).mpr
     have hX : 0 ≤ 2*Q/N := by positivity
@@ -80,7 +81,7 @@ theorem aggregate_root_density_bound (N Q : ℝ) (J : ℕ)
     exact (by linarith : 1+Q/(N-Q) ≤ 1+2*Q/N).trans
       (by simpa only [add_comm] using Real.add_one_le_exp (2*Q/N))
   apply (pow_le_pow_left₀ (div_nonneg hN.le hD.le) h2 J).trans
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply le_of_eq
   congr 1
   ring

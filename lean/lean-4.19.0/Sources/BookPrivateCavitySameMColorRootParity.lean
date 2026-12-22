@@ -31,9 +31,9 @@ theorem rootDegreeAfterFlip_sign (l r : I→ℕ) (s : I→Bool) :
   have hp (i : I) : (-1:ℝ)^(if s i then l i else r i) =
       (-1:ℝ)^(l i)*(if (l i+r i)%2=1 then boolSign (s i) else 1) := by
     cases h : s i
-    · rw [if_neg (by simp),opposite_powers (l i) (r i),neg_one_pow_mod_two (l i+r i)]
-      split <;> simp [boolSign, h, *]
-    · simp [boolSign,h]
+    · rw [_root_.ite_eq_right (by simp),opposite_powers (l i) (r i),neg_one_pow_mod_two (l i+r i)]
+      split <;> simp [boolSign, *]
+    · simp [boolSign]
   unfold rootDegreeAfterFlip oddComponents colorChar
   rw [Finset.prod_filter]
   simp_rw [←Finset.prod_pow_eq_pow_sum,hp,Finset.prod_mul_distrib]

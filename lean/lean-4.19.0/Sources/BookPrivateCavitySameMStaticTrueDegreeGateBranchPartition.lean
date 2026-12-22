@@ -61,14 +61,14 @@ theorem degree_gate_wordscan_child_component (base : Edge) (head : DegreeGateWor
           u∈degreeGateWordStep base G t ↔ u∈degreeGateWordStep base H t := by
         change (u∈if F⊆G then G\F else G) ↔ (u∈if F⊆H then H\F else H)
         by_cases hg : F⊆G
-        · rw [if_pos hg,if_pos (hh.mp hg)]
+        · rw [ite_eq_left hg,ite_eq_left (hh.mp hg)]
           simp [mem_sdiff,hG u hu]
-        · rw [if_neg hg,if_neg (fun h=>hg (hh.mpr h))]
+        · rw [ite_eq_right hg,ite_eq_right (fun h=>hg (hh.mpr h))]
           exact hG u hu
       have hp' : List.IsPrefix (head++[(parentType,child)]) t.1 := hp
       have hFilter : (t::A).filter (fun p=>decide (List.IsPrefix (head++[(parentType,child)]) p.1)) =
           t::A.filter (fun p=>decide (List.IsPrefix (head++[(parentType,child)]) p.1)) := by
-        simp [List.filter_cons,hp']
+        simp [hp']
       rw [hFilter]
       exact ih _ _ ha hr
     · have hDis (u : DegreeGateWord) (hu : List.IsPrefix W u) : u∉F := fun h =>
@@ -80,7 +80,7 @@ theorem degree_gate_wordscan_child_component (base : Edge) (head : DegreeGateWor
       have hp' : ¬List.IsPrefix (head++[(parentType,child)]) t.1 := hp
       have hFilter : (t::A).filter (fun p=>decide (List.IsPrefix (head++[(parentType,child)]) p.1)) =
           A.filter (fun p=>decide (List.IsPrefix (head++[(parentType,child)]) p.1)) := by
-        simp [List.filter_cons,hp']
+        simp [hp']
       rw [hFilter]
       exact ih _ _ ha hr
 end

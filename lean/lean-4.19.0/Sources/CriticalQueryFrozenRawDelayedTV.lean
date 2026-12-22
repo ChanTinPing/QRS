@@ -71,7 +71,7 @@ theorem frozen_numeric_rate_to_recent_raw_step_tv [DecidableEq X] [DecidableEq A
         rw [map_comp_law,probability_push_iff (U h) _ (fun z : Path (Option A) n=>z≠constantTrace none n)]
         exact frozen_raw_recent_union M gen raw none β hRawCap n (old h) (counts h)
       _=_ := by rw [←sum_mul,J.total,one_mul]
-  exact (add_le_add_left (mul_le_mul_of_nonneg_left hr (by positivity : 0≤4*β)) _).trans_eq (by ring)
+  exact (add_le_add_right (mul_le_mul_of_nonneg_left hr (by positivity : 0≤4*β)) _).trans_eq (by ring)
 
 #print axioms frozen_numeric_rate_to_recent_raw_step_tv
 end

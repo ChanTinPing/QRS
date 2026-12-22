@@ -55,7 +55,7 @@ theorem t4_six_upper_power :
   have hK : 0≤K := by unfold K t4CutErrorConstant; positivity
   have ht0 : 0≤t := by unfold t; positivity
   have ht1 : t≤1 := by unfold t; exact Real.rpow_le_one_of_one_le_of_nonpos hn1 (by linarith)
-  have hs : S≤1+2*t := hSp.trans (add_le_add_left (mul_le_mul_of_nonneg_left
+  have hs : S≤1+2*t := hSp.trans (add_le_add_right (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_exponent_le hn1 (show -a/2≤ -a/4 by linarith)) (by norm_num)) 1)
   have hs3 : S≤3 := by linarith only [hs,ht1]
   have htR : (n:ℝ)^(-7+sharedCutEta*(6:ℝ))≤t :=

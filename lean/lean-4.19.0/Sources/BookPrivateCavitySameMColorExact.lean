@@ -98,8 +98,8 @@ theorem orderedColorSame_exterior (A : V → V → ℝ) :
       (if distinctCycle u x y z ∧ v≠u ∧ v≠x ∧ v≠y ∧ v≠z then
         A u x*A u y*(A x z*A y z) else 0) := by
     by_cases h : distinctCycle u v x y ∧ (z≠u ∧ z≠v ∧ z≠x ∧ z≠y)
-    · rw [if_pos h,if_pos ((distinctCycle_insert_roots ..).mp h)]
-    · rw [if_neg h,if_neg (fun hr => h ((distinctCycle_insert_roots ..).mpr hr))]
+    · rw [ite_eq_left h,ite_eq_left ((distinctCycle_insert_roots ..).mp h)]
+    · rw [ite_eq_right h,ite_eq_right (fun hr => h ((distinctCycle_insert_roots ..).mpr hr))]
   let f (u v x y z : V) := if distinctCycle u x y z ∧ v≠u ∧ v≠x ∧ v≠y ∧ v≠z then
     A u x*A u y*(A x z*A y z) else 0
   calc
@@ -172,11 +172,11 @@ theorem orderedColorSame_exterior_eq_C4 (A : V → V → ℝ) (hS : ∀ u v,A u 
     refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun y _ => ?_
     have hp := distinctCycle_swap_last u x y z
     by_cases hz : distinctCycle u x z y
-    · rw [if_pos hz,if_pos (hp.mpr hz)]
+    · rw [ite_eq_left hz,ite_eq_left (hp.mpr hz)]
       unfold cycleWeight
       rw [hS z y,hS y u]
       ring
-    · rw [if_neg hz,if_neg (fun hy => hz (hp.mp hy))]
+    · rw [ite_eq_right hz,ite_eq_right (fun hy => hz (hp.mp hy))]
   rw [h]
   ring
 

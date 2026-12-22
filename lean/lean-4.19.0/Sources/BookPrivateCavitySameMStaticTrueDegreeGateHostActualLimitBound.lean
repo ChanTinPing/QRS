@@ -58,7 +58,7 @@ theorem degree_gate_actual_prefix_curvature_abs {a c : ℝ}
     nlinarith only [hCeil,hLog,sq_nonneg (Real.log (N:ℝ)-1)]
   have hp : (N:ℝ)*p^2 ≤ L := (degree_gate_density_physical_prefix N i).symm ▸ hLH
   let w := ENNReal.ofReal b
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
   have hw : w.toReal=b := ENNReal.toReal_ofReal hb.1
   have hRow (G : Graph) (hg : t4ActualGood N a i G) : ∃ q,DegreeGatePhysicalRowCal N q G w D H :=
     hCal i hi G hg w

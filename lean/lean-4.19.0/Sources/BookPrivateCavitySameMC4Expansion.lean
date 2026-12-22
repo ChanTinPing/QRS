@@ -61,8 +61,8 @@ theorem cycleFold_rotate (f : V→V→V→V→ℝ) :
         Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun a _ => ?_
       unfold g
       by_cases h : distinctCycle a b c d
-      · rw [if_pos h, if_pos ((distinctCycle_rotate a b c d).mp h)]
-      · rw [if_neg h, if_neg (fun hn => h ((distinctCycle_rotate a b c d).mpr hn))]
+      · rw [ite_eq_left h, ite_eq_left ((distinctCycle_rotate a b c d).mp h)]
+      · rw [ite_eq_right h, ite_eq_right (fun hn => h ((distinctCycle_rotate a b c d).mpr hn))]
 
 def rotateF (f : V→V→V→V→ℝ) : V→V→V→V→ℝ := fun a b c d => f b c d a
 
@@ -104,12 +104,12 @@ theorem centeredC4_mark_expansion (A : V→V→Bool) (p : ℝ) :
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
       Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => ?_
     by_cases h : distinctCycle a b c d
-    · rw [if_pos h,if_pos h]
+    · rw [ite_eq_left h,ite_eq_left h]
       obtain ⟨hab,_,had,hbc,_,hcd⟩ := h
       unfold f cycleWeight W markFull markPath markWedge markOpp markEdge rots4 rotateF
       simp only [centeredAdjacency,hab,hbc,hcd,Ne.symm had,ite_false,edgeWeight]
       ring
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_right h,ite_eq_right h]
   rw [hs]
   unfold f
   simp only [cycleFold_add,cycleFold_sub,cycleFold_mul,cycleFold_rots4_def,cycleFold_rotateF]

@@ -36,7 +36,7 @@ theorem forest_shape_extend_physical (G : SimpleGraph V) (v : V)
     obtain ⟨j,rfl⟩:=a.surjective j
     simp only [Equiv.trans_apply,Equiv.symm_apply_apply]
     rcases i with ⟨⟩|i <;> rcases j with ⟨⟩|j
-    · exact iff_of_false (forest_pos_loopless u _) (G.loopless _)
+    · exact iff_of_false (forest_pos_loopless u _) (G.loopless.irrefl _)
     · exact hNew _
     · exact (forest_position_adj_symm u _ _).trans ((hNew _).trans ⟨fun h=>h.symm,fun h=>h.symm⟩)
     · exact (hOld _ _).trans (ht _ _)
@@ -67,16 +67,16 @@ theorem forest_acyclic_exists_shape [Fintype V] (G : SimpleGraph V) (hG : G.IsAc
       (A : SimpleGraph U) (hA : A.IsAcyclic) :
       ∃ (t : ForestShape) (e : ForestPosition t ≃ U),∀ i j,forestPosAdj t i j↔A.Adj (e i) (e j) := by
     induction n using Nat.strong_induction_on generalizing U with
-    | h n ih =>
+    | ind n ih =>
       by_cases h0 : n=0
       · rw [h0] at hN
-        letI : IsEmpty U := Fintype.card_eq_zero_iff.mp hN
-        letI : IsEmpty (ForestPosition .nil) := ⟨fun i=>nomatch i⟩
+        let : IsEmpty U := Fintype.card_eq_zero_iff.mp hN
+        let : IsEmpty (ForestPosition .nil) := ⟨fun i=>nomatch i⟩
         exact ⟨.nil,Equiv.equivOfIsEmpty _ _,fun i=>nomatch i⟩
-      · haveI : Nonempty U := Fintype.card_pos_iff.mp (hN.symm ▸ Nat.pos_of_ne_zero h0)
+      · have : Nonempty U := Fintype.card_pos_iff.mp (hN.symm ▸ Nat.pos_of_ne_zero h0)
         obtain ⟨v,hv⟩:=forest_finite_has_leaf A hA
         let Y := {x : U // x≠v}
-        let B := A.induce (fun x=>x≠v)
+        let B := A.induce {x | x≠v}
         have hlt : Fintype.card Y<n := by
           have he := Fintype.card_subtype_compl (fun x : U=>x=v)
           have hOne : Fintype.card {x : U // x=v}=1 :=

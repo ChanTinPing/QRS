@@ -23,7 +23,7 @@ theorem degree_gate_parameter_clamped_value_flow (C : Catalog (E:=E) (T:=T)) (τ
       HasDerivAt (fun u=>(Y u e q).v a) (C.degreeGateParameterBody τ (Z s) (Y s) h e q |>.v a) s) := by
   intro Z Y
   have hA : ENNReal.ofReal a≤1 := by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
-  letI : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
+  let : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
   let B : ℝ := Fintype.card T
   have hB₀ : 0≤B := by dsimp [B]; positivity
   have hB (e : E) : ((C.offers e).card:ℝ)≤B := by

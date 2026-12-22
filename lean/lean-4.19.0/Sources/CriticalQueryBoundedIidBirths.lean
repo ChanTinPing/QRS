@@ -30,7 +30,7 @@ theorem bounded_iid_births_support (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (R W C :
       (if some (clippedPhysicalBitCount W R w)=a then
         (conditionalEventLaw (iid p hp hp1 R) (fun w=>rawIidCount R w≤C) hpos).mass w else 0)=0 := by
     by_cases hQ : rawIidCount R w≤C
-    · refine if_neg ?_
+    · refine ite_eq_right ?_
       intro hEq
       apply h
       refine ⟨clippedPhysicalBitCount W R w,hEq.symm,?_⟩

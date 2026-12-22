@@ -70,7 +70,6 @@ theorem degree_gate_native_fork_difference (T : Finset Offer) (d : ℕ) (e : Edg
     have hNext := Finset.prod_erase_mul (R.erase t)
       (fun q=>degreeGateTruth (degreeGateCandidateFailure T d e (K a b) s q)) hUU
     rw [←hMain,←hNext]
-    dsimp only
     rw [hT,hU]
     rw [Finset.prod_congr rfl (hOther a b)]
     unfold A

@@ -36,7 +36,7 @@ theorem forest_host_stationary_exact (H : Finset X) (A : X → X → ℝ)
       change (forestHostDegree H A x / Z) * (A x y / forestHostDegree H A x) = _
       by_cases hZ : Z = 0
       · simp [hZ]
-      · field_simp [hZ, hd x hx]; ring
+      · field_simp [hZ, hd x hx]
     _ = _ := by rw [← sum_div]; rfl
 
 end

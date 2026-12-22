@@ -7,6 +7,11 @@ namespace JSP960.CriticalQuery.FixedSample
 open Finset
 open scoped Classical
 noncomputable section
+theorem forest_allowed_root_nonempty {X : Type*} {H : Finset X}
+    (G : SimpleGraph X) (h : H.Nonempty) : (forestAllowed H G none).Nonempty := by
+  obtain ⟨x,hx⟩ := h
+  exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
+
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
 theorem forest_actual_cut_integral_relative (H : Finset X) (G : SimpleGraph X) (D : ℝ)
@@ -50,7 +55,7 @@ theorem forest_actual_cut_integral_relative (H : Finset X) (G : SimpleGraph X) (
     have h := (forest_chart_completions_mem H Z f g).mp hg i
     by_cases hi : i∈Z
     · simpa [hi] using h
-    · simp only [hi,if_false] at h
+    · simp only [hi,ite_false] at h
       rw [h]
       exact hf i
   simp only [forest_chart_integrate_eq_sum H Z hZ]

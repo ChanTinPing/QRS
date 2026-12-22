@@ -105,7 +105,7 @@ theorem referencePhysicalBirthMean_upper (R : Finset V) (x : Finset V→Bool) (q
   have hsub := card_le_card hC.procSub
   rw [hP] at hsub
   have hsz : (R\(referenceReadyState R x i).found).card≤R.card-i := by
-    rw [card_sdiff hC.found]
+    rw [card_sdiff_of_subset hC.found]
     omega
   have hsz' : ((R\(referenceReadyState R x i).found).card:ℝ)≤(R.card:ℝ)-i := by
     rw [←Nat.cast_sub hi.le]

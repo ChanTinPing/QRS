@@ -23,7 +23,7 @@ theorem degree_gate_physical_zero_first_profile (g : Graph) (T : Finset Offer)
     let Y := fun τ=>degreeGateParameterClampedHit (M τ) h S
     let k : CutEdge g→CutFace T→CutFace T→ℝ := fun e q τ=>if degreeGateAttenuated e.1 q.1 τ.1 then 1 else 0
     let D := 2200*X^3*ζ
-    (∀ s∈Set.Icc 0 S,‖exp ℝ ((-s) • A)‖≤X) →
+    (∀ s∈Set.Icc 0 S,‖exp ((-s) • A)‖≤X) →
     (∀ e,((C.offers e).card:ℝ)/h≤2 ∧ |((C.offers e).card:ℝ)/h-1|≤ζ) →
     (∀ s∈Set.Icc 0 S,∀ τ e,|(Z τ s e).d 0|≤P/h) →
     (∀ s∈Set.Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -60,7 +60,7 @@ theorem degree_gate_physical_zero_first_profile (g : Graph) (T : Finset Offer)
     refine H'.trans ?_
     refine le_trans ?_ H.2
     have hz : D*k e q τ≤D := (mul_le_mul_of_nonneg_left hk1 hD0).trans_eq (mul_one _)
-    exact mul_le_mul hs.2 (div_le_div_of_nonneg_right (add_le_add_left hz _) hh0.le)
+    exact mul_le_mul hs.2 (div_le_div_of_nonneg_right (add_le_add_right hz _) hh0.le)
       (by positivity) hS
 
 end

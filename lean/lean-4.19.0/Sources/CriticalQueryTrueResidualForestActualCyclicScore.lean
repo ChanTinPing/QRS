@@ -53,13 +53,13 @@ theorem native_cyclic_forest_local_score_bound
     positivity
   · apply mul_le_mul_of_nonneg_left _ (by positivity)
     by_cases hBad : bad (P∪S)
-    · rw [if_pos hBad,if_pos (Or.inl hBad)]
+    · rw [ite_eq_left hBad,ite_eq_left (Or.inl hBad)]
       split <;> split <;> norm_num
     · by_cases hD : ∃ x∈S,d≤(hostHits G x S).card
-      · rw [if_neg hBad,if_pos hD]
+      · rw [ite_eq_right hBad,ite_eq_left hD]
         split <;> split <;> norm_num
       · by_cases hC : ∃ x∈S,m≤(rootedSampleComponent G S x).card
-        · rw [if_neg hBad,if_neg hD,if_pos hC]
+        · rw [ite_eq_right hBad,ite_eq_right hD,ite_eq_left hC]
           split <;> norm_num
         · have hd : ∀ x∈S,(hostHits G x S).card≤d := by
             intro x hx

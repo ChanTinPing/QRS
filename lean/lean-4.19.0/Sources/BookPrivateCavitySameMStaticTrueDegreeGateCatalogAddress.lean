@@ -21,7 +21,7 @@ theorem degree_gate_edge_catalog_first (T : Finset Offer) (e : Edge) (p : Option
     simp [degreeGateEdgeCatalog,cutCatalog,Catalog.privateOffers,degreeGateFirstOffers]
   | some p =>
     ext t
-    simp [degreeGateEdgeCatalog,cutCatalog,Catalog.privateOffers,degreeGateFirstOffers,and_comm,and_assoc,
+    simp [degreeGateEdgeCatalog,cutCatalog,Catalog.privateOffers,degreeGateFirstOffers,
       and_left_comm]
 
 theorem degree_gate_edge_catalog_children (T : Finset Offer) (e : Edge) (t : Offer)

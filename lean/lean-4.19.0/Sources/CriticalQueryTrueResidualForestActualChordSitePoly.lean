@@ -77,11 +77,11 @@ theorem forest_chord_total_site_small_of_power_inputs
       forestChordRatePerVertex N k p u ε δ b L j≤(1+c j)*(w^W*R₀) := by
     by_cases hj0 : j=0
     · subst j
-      rw [forestChordRatePerVertex,if_pos rfl]
+      rw [forestChordRatePerVertex,ite_eq_left rfl]
       exact (hU.trans hDup).trans (by
         have hcj : 0≤c 0 := by unfold c; positivity
         nlinarith only [mul_nonneg hcj (show 0≤w^W*R₀ by positivity)])
-    · rw [forestChordRatePerVertex,if_neg hj0]
+    · rw [forestChordRatePerVertex,ite_eq_right hj0]
       dsimp only
       let B := ((b+2:ℕ):ℝ)^(1+16*j*L)
       let F := (1+ε)^(4*j)

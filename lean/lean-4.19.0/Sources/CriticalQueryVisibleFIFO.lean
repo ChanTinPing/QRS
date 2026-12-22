@@ -52,7 +52,7 @@ theorem visible_FIFO_budget (K : List (A×Z)→FiniteLaw (A×Z)) (L : List A→F
   have hw : visiblePathFail K L n e ≤
       failMass (pathLaw K [] n) (fun w => costSum cost (finalHistory n [] w) ≤ e) :=
     failMass_le_of_good_subset _ _ _ (fun w hw => (observableBill_le_cost K L cost hlocal _).trans hw)
-  exact fun S => (h S).trans (add_le_add_right hw _)
+  exact fun S => (h S).trans (add_le_add_left hw _)
 
 end
 end JSP960.CriticalQuery.Predictable

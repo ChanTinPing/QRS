@@ -22,7 +22,10 @@ theorem forest_local_exact_row_obstruction (H : Finset X) (G : SimpleGraph X) [D
   classical
   cases p with
   | none =>
-    have hAllowed : forestAllowed H G none = H := by simp [forestAllowed]
+    have hAllowed : forestAllowed H G none = H := by
+      apply Finset.filter_eq_self.mpr
+      intro x _
+      trivial
     rw [hAllowed] at hLaw hSup
     have hDom : ∀ x,law.mass x≤3/(H.card:ℝ) := by
       intro x

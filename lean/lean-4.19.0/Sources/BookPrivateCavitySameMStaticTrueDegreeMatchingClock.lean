@@ -40,7 +40,7 @@ theorem surviving_link_pair_not_rung {V : Type*} [DecidableEq V]
       have h2' := linkMatch_subset (linkMatchStep S e) r h2
       have hPair := And.intro (linkMatchStep_subset S e h1') (linkMatchStep_subset S e h2')
       unfold linkMatchStep at h1'
-      rw [if_pos hPair] at h1'
+      rw [ite_eq_left hPair] at h1'
       exact (mem_erase.mp (mem_of_mem_erase h1')).1 rfl
     · exact ih (linkMatchStep S t) h1 h2 h
 
@@ -59,10 +59,10 @@ theorem finite_clock_rectangle_mass {I X : Type*} [Fintype I] [DecidableEq I] [F
   have hE (x : I→X) :
       (if ∀ i,S i (x i) then (piLaw P).mass x else 0)=∏ i,r i (x i) := by
     by_cases h : ∀ i,S i (x i)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact prod_congr rfl (fun _ _=>by simp [r,h])
-    · rw [if_neg h]
-      push_neg at h
+    · rw [ite_eq_right h]
+      push Not at h
       obtain ⟨i,hi⟩ := h
       exact (prod_eq_zero (mem_univ i) (by simp [r,hi])).symm
   unfold probability
@@ -70,12 +70,12 @@ theorem finite_clock_rectangle_mass {I X : Type*} [Fintype I] [DecidableEq I] [F
   · apply sum_congr rfl
     intro x _
     by_cases h : ∀ i,S i (x i)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hx := hE x
-      rwa [if_pos h] at hx
-    · rw [if_neg h]
+      rwa [ite_eq_left h] at hx
+    · rw [ite_eq_right h]
       have hx := hE x
-      rwa [if_neg h] at hx
+      rwa [ite_eq_right h] at hx
   · rw [←Fintype.piFinset_univ,sum_prod_piFinset]
 
 theorem finite_clock_history_refines_one_coordinate

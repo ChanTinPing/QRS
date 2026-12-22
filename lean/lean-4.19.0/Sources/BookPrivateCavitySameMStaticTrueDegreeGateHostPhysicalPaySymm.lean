@@ -10,7 +10,7 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Topology BigOperators Classical ENNReal
 noncomputable section
 
-theorem degree_gate_actual_root_pay_swap (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_actual_root_pay_swap (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (A : Finset Offer) (g : Graph) (base : Offer) (u v : ℕ)
     (hLive : (liveProposals A g).Nonempty) :
     degreeGatePhysicalRootPay μ u v base A g=degreeGatePhysicalRootPay μ v u base A g := by
@@ -22,7 +22,7 @@ theorem degree_gate_actual_root_pay_swap (μ : Measure ℝ) [IsProbabilityMeasur
     let C := physicalCatalog g T hw
     obtain ⟨t,ht⟩ := hLive
     let τ : CutFace T := ⟨t,ht⟩
-    letI : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
+    let : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
     let e : CutEdge g:=⟨canonicalEdge u v,List.mem_toFinset.mpr hu⟩
     let f : CutEdge g:=⟨canonicalEdge v u,List.mem_toFinset.mpr hv⟩
     have hef : e=f := Subtype.ext he
@@ -38,11 +38,11 @@ theorem degree_gate_actual_root_pay_swap (μ : Measure ℝ) [IsProbabilityMeasur
       change (C.gatedMass (degreeGateFixedTypeClock τ 0) n e none 1).toReal=
         (C.gatedMass (degreeGateFixedTypeClock τ 0) n f none 1).toReal
       rw [hef]
-    rw [degreeGatePhysicalRootPay,if_pos hu,degreeGatePhysicalRootPay,if_pos hv]
+    rw [degreeGatePhysicalRootPay,ite_eq_left hu,degreeGatePhysicalRootPay,ite_eq_left hv]
     exact tendsto_nhds_unique (degree_gate_cover_limit_spec μ u v base T)
       ((degree_gate_cover_limit_spec μ v u base T).congr (fun n=>(hEqual n).symm))
   · have hv : canonicalEdge v u∉g := he ▸ hu
-    rw [degreeGatePhysicalRootPay,if_neg hu,degreeGatePhysicalRootPay,if_neg hv]
+    rw [degreeGatePhysicalRootPay,ite_eq_right hu,degreeGatePhysicalRootPay,ite_eq_right hv]
 
 end
 end JSP960.BookPrivateCavity

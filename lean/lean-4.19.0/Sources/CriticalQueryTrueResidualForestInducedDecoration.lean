@@ -37,14 +37,14 @@ theorem forest_forbidden_decoration_mass_corridor
       · unfold forestForbiddenDecorationMass
         exact sum_nonneg (fun x _=>by
           by_cases hx : bad seen x
-          · rw [if_pos hx]
-          · rw [if_neg hx]; exact mul_nonneg (hp x) (ih _).1)
+          · rw [ite_eq_left hx]
+          · rw [ite_eq_right hx]; exact mul_nonneg (hp x) (ih _).1)
       constructor
       · rw [forestForbiddenDecorationMass,←hRow (par seen)]
         exact sum_le_sum (fun x _=>by
           by_cases hx : bad seen x
-          · rw [if_pos hx]; exact hp x
-          · rw [if_neg hx]; simpa only [mul_one] using
+          · rw [ite_eq_left hx]; exact hp x
+          · rw [ite_eq_right hx]; simpa only [mul_one] using
               (mul_le_mul_of_nonneg_left (ih (seen++[x])).2.1 (hp x)))
       · let c := b*(k:ℝ)*((seen.length:ℝ)+1+k)
         have hc : 0≤c := by unfold c; positivity
@@ -53,8 +53,8 @@ theorem forest_forbidden_decoration_mass_corridor
           rw [forestForbiddenDecorationMass,←hRow (par seen),←sum_sub_distrib]
           exact sum_congr rfl (fun x _=>by
             by_cases hx : bad seen x
-            · rw [if_pos hx,if_pos hx,sub_zero]
-            · rw [if_neg hx,if_neg hx,hRow]; unfold p W; ring)
+            · rw [ite_eq_left hx,ite_eq_left hx,sub_zero]
+            · rw [ite_eq_right hx,ite_eq_right hx,hRow]; unfold p W; ring)
         have hOne (x : V) : 1-W x≤c := by
           have h := (ih (seen++[x])).2.2
           simp only [List.length_append,List.length_singleton,Nat.cast_add,Nat.cast_one] at h
@@ -67,13 +67,13 @@ theorem forest_forbidden_decoration_mass_corridor
               apply sum_le_sum
               intro x _
               by_cases hx : bad seen x
-              · rw [if_pos hx,if_pos hx]
+              · rw [ite_eq_left hx,ite_eq_left hx]
                 exact le_add_of_nonneg_right (mul_nonneg (hp _) hc)
-              · rw [if_neg hx,if_neg hx,zero_add]
+              · rw [ite_eq_right hx,ite_eq_right hx,zero_add]
                 exact mul_le_mul_of_nonneg_left (hOne x) (hp x)
             _ ≤ _ := by
               rw [sum_add_distrib,←sum_mul,show (∑ x,p x)=1 from hRow _,one_mul]
-              apply add_le_add_right
+              apply add_le_add_left
               exact hBad seen
         have hBudget : (seen.length:ℝ)*b+c≤b*((k+1:ℕ):ℝ)*((seen.length:ℝ)+((k+1:ℕ):ℝ)) := by
           unfold c
@@ -104,18 +104,17 @@ theorem forest_decorated_chord_row_cost (G : SimpleGraph V) (P : V→V→ℝ)
       sum_nonneg (fun y _=>by by_cases h : G.Adj y z <;> simp [h,hp z])
     by_cases hz : z∈seen
     · have hB : forestDecoratedChordBad G par seen z := Or.inl hz
-      rw [if_pos hB,if_pos hz]
+      rw [ite_eq_left hB,ite_eq_left hz]
       exact le_add_of_nonneg_right hNon
     by_cases hB : forestDecoratedChordBad G par seen z
-    · rw [if_pos hB,if_neg hz,zero_add]
+    · rw [ite_eq_left hB,ite_eq_right hz,zero_add]
       rcases hB with ht|⟨y,hy,hy',hyz⟩
       · exact (hz ht).elim
       · have hyU : y∈U := mem_erase.mpr ⟨hy',by simpa using hy⟩
         have h := single_le_sum (s:=U) (f:=fun y=>if G.Adj y z then p z else 0)
           (fun y _=>by by_cases h : G.Adj y z <;> simp [h,hp z]) hyU
-        dsimp only at h
-        rwa [if_pos hyz] at h
-    · rw [if_neg hB,if_neg hz,zero_add]
+        rwa [ite_eq_left hyz] at h
+    · rw [ite_eq_right hB,ite_eq_right hz,zero_add]
       exact hNon
   have hLen : (seen.toFinset.card:ℝ)≤seen.length := by exact_mod_cast List.toFinset_card_le seen
   calc
@@ -162,15 +161,15 @@ theorem forest_forbidden_decoration_degree_sandwich (A P : V→V→ℝ) (d : V�
     simp only [forestForbiddenDecorationMass]
     refine ⟨sum_nonneg (fun x _=>by
       by_cases hx : bad seen x
-      · rw [if_pos hx]
-      · rw [if_neg hx]; exact mul_nonneg (hP _ _) (ih _).1),?_⟩
+      · rw [ite_eq_left hx]
+      · rw [ite_eq_right hx]; exact mul_nonneg (hP _ _) (ih _).1),?_⟩
     constructor
     · rw [mul_sum]
       apply sum_le_sum
       intro x _
       by_cases hx : bad seen x
-      · rw [if_pos hx,if_pos hx,mul_zero]
-      · rw [if_neg hx,if_neg hx,hA,pow_succ']
+      · rw [ite_eq_left hx,ite_eq_left hx,mul_zero]
+      · rw [ite_eq_right hx,ite_eq_right hx,hA,pow_succ']
         have hP0 := hP (par seen) x
         have hA0 := mul_nonneg (hlo.trans (hd (par seen)).1) hP0
         have hT0 := mul_nonneg (pow_nonneg hlo k) (ih (seen++[x])).1
@@ -183,8 +182,8 @@ theorem forest_forbidden_decoration_degree_sandwich (A P : V→V→ℝ) (d : V�
       apply sum_le_sum
       intro x _
       by_cases hx : bad seen x
-      · rw [if_pos hx,if_pos hx,mul_zero]
-      · rw [if_neg hx,if_neg hx,hA,pow_succ']
+      · rw [ite_eq_left hx,ite_eq_left hx,mul_zero]
+      · rw [ite_eq_right hx,ite_eq_right hx,hA,pow_succ']
         have hP0 := hP (par seen) x
         have hA0 := mul_nonneg (hlo.trans (hd (par seen)).1) hP0
         have hT0 := mul_nonneg (pow_nonneg hhi k) (ih (seen++[x])).1

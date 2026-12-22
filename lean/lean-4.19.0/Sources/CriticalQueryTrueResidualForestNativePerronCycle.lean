@@ -39,7 +39,7 @@ theorem forest_perron_transition_good (A : V→V→ℝ) (lam : ℝ) (φ : V→�
     unfold w P forestPerronMass forestPerronTransition
     rw [hSym y x]
     field_simp [hLam.ne',(hφ x).ne',(hφ y).ne',hS.ne']
-    ring
+
   refine ⟨fun x y=>div_nonneg (mul_nonneg (hA x y) (hφ y).le)
     (mul_nonneg hLam.le (hφ x).le), hRow,hRev,?_,?_,?_⟩
   · intro y
@@ -78,7 +78,7 @@ theorem forest_perron_cycle_weight {n : ℕ} [NeZero n] (A : V→V→ℝ) (lam :
   unfold forestCyclicTapeWeight forestPerronTransition
   rw [prod_div_distrib,prod_mul_distrib,prod_mul_distrib,hSucc,prod_const,card_univ,Fintype.card_fin]
   field_simp [hLam,prod_ne_zero_iff.mpr (fun i _=>hφ (g i))]
-  ring
+
 
 theorem forest_perron_injective_cycle_weight {n : ℕ} [NeZero n] (A : V→V→ℝ) (lam : ℝ) (φ : V→ℝ)
     (hLam : lam≠0) (hφ : ∀ x,φ x≠0) :
@@ -89,7 +89,7 @@ theorem forest_perron_injective_cycle_weight {n : ℕ} [NeZero n] (A : V→V→�
   apply sum_congr rfl
   intro g _
   by_cases hg : Function.Injective g
-  · simp only [if_pos hg]
+  · simp only [ite_eq_left hg]
     exact forest_perron_cycle_weight A lam φ hLam hφ g
   · simp [hg]
 

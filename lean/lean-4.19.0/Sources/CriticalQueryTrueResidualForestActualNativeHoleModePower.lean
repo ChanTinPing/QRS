@@ -71,7 +71,7 @@ theorem native_original_hole_mode_from_source_pow (β : ℝ) (hβ : 0<β) (hβ' 
         conv_rhs => rw [show -β=(1-β)-1 by ring,Real.rpow_sub hr0,Real.rpow_one]]
     rw [he]
     have hs' := Real.rpow_le_rpow_of_exponent_le hr (show (-47/100:ℝ)≤ -β by linarith only [hβ'])
-    exact ((add_le_add_right (mul_le_mul_of_nonneg_left hs' (by norm_num))
+    exact ((add_le_add_left (mul_le_mul_of_nonneg_left hs' (by norm_num))
       (576*r^(-β))).trans_eq (by ring)).trans hS
   have hO := native_fifo_spectral_gate_extract z hz
   unfold forestSpectralOpOK at hO
@@ -97,7 +97,7 @@ theorem native_original_hole_mode_from_source_pow (β : ℝ) (hβ : 0<β) (hβ' 
     rw [ht,←Real.rpow_mul_natCast hr0.le,show -α*(2:ℕ)= -2*α by push_cast; ring]
     have hh := mul_le_mul_of_nonneg_left (hS2.trans (mul_le_mul_of_nonneg_left he (by norm_num)))
       (show (0:ℝ)≤12 by norm_num)
-    exact ((add_le_add_right hh (30*r^(-4*α))).trans_eq (by ring)).trans hQ
+    exact ((add_le_add_left hh (30*r^(-4*α))).trans_eq (by ring)).trans hQ
   have hDef := forest_original_hole_spectral H univ G (subset_univ _) _ L σ hH hD0
     ((hs.trans hs32).trans (by norm_num)) hRow (by
       intro f

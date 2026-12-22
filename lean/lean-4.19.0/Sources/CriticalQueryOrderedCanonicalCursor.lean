@@ -63,7 +63,7 @@ theorem ordered_canonical_update_pop (G : SimpleGraph V) [DecidableRel G.Adj]
     (orderedCanonicalAdvance G W T (orderedChildPayload stm w)).state =
       actualPop G T.state x (drawnOrderList stm.val w) := by
   dsimp only at hFeas
-  simp only [orderedCanonicalAdvance,hOld,orderedChildPayload,dif_pos hFeas]
+  simp only [orderedCanonicalAdvance,hOld,orderedChildPayload,dite_eq_left hFeas]
 
 omit [Fintype V] in
 theorem ordered_canonical_parent_birth_step (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -92,7 +92,7 @@ theorem ordered_canonical_parent_birth_step (G : SimpleGraph V) [DecidableRel G.
   have hF' : drawnOrderFinset m.val w⊆hostHits G x T.state.unseen ∧
       (drawnOrderFinset m.val w).card≤T.quota ∧
       T.quota-(drawnOrderFinset m.val w).card≤(T.state.unseen\hostHits G x T.state.unseen).card := hF
-  simp only [orderedCanonicalAdvance,hOld,orderedChildPayload,dif_pos hF']
+  simp only [orderedCanonicalAdvance,hOld,orderedChildPayload,dite_eq_left hF']
   have hChosen : (drawnOrderList m.val w).toFinset=children G x T.state.unseen S :=
     (drawnOrderFinset_eq_list _ _).symm.trans hChild
   refine ⟨?_,hQuota⟩

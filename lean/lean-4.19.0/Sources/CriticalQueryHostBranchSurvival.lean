@@ -29,7 +29,7 @@ theorem branchSurvival_unit (G : SimpleGraph V) [DecidableRel G.Adj]
     have h (y : V) : 0≤p*branchSurvival G p k y ∧ p*branchSurvival G p k y≤1 :=
       ⟨mul_nonneg h0 (ih y).1, (mul_le_mul h1 (ih y).2 (ih y).1 zero_le_one).trans_eq (mul_one _)⟩
     simp only [branchSurvival,aliveParent]
-    refine ⟨sub_nonneg.mpr (prod_le_one (fun z _ => sub_nonneg.mpr (h z).2) (fun z _ => by
+    refine ⟨sub_nonneg.mpr (prod_le_one₀ (fun z _ => sub_nonneg.mpr (h z).2) (fun z _ => by
       linarith [(h z).1])), ?_⟩
     exact sub_le_self _ (prod_nonneg fun z _ => sub_nonneg.mpr (h z).2)
 
@@ -55,7 +55,7 @@ theorem aliveParent_mono (F : Finset V) (r s : V→ℝ)
     aliveParent F r ≤ aliveParent F s := by
   unfold aliveParent
   apply sub_le_sub_left
-  exact prod_le_prod (fun z hz => sub_nonneg.mpr (hs z hz))
+  exact prod_le_prod₀ (fun z hz => sub_nonneg.mpr (hs z hz))
     (fun z hz => sub_le_sub_left (hr z hz) _)
 
 /-- Explicit O(1/R): the initial tree lives at a single true host label.

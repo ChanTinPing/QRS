@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryFixedSampleOrderedKL
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 /-!
@@ -212,14 +212,14 @@ theorem signed_batch_mgf_cap (h : V → ℝ) (xs : List V) (U : Finset V) (k : �
           fun he => hk' (head_four_budget U S k x a hS ((head_contains_iff S x a).mp he)).2
         have hz : sliceMean U k (fun S => if S ∩ {x} = yesOf x a then (1:ℝ) else 0) = 0 := by
           unfold sliceMean
-          rw [sum_eq_zero (fun S hS => if_neg (hf S hS)),zero_div]
+          rw [sum_eq_zero (fun S hS => ite_eq_right (hf S hS)),zero_div]
         have hu : (if a then q else 1-q) = 0 :=
           (bits_head_weight U k x hx hk a).symm.trans hz
         rw [hu,zero_mul,zero_mul,zero_mul]
     rw [hF,sliceMean_head U k x hx hk F]
     have hsum := sum_le_sum (s := (univ : Finset Bool)) (fun a _ => hBin a)
     apply hsum.trans
-    simp only [← sum_mul,Fintype.sum_bool,bitValue,Bool.false_eq_true,if_false,if_true]
+    simp only [← sum_mul,Fintype.sum_bool,bitValue,Bool.false_eq_true,ite_false,ite_true]
     have hf := mul_le_mul_of_nonneg_right hd (Real.exp_nonneg (c*xs.length))
     apply (by simpa only [add_comm] using hf :
       (q*Real.exp (θ*g*(1-q)) + (1-q)*Real.exp (θ*g*(0-q))) * Real.exp (c*xs.length)

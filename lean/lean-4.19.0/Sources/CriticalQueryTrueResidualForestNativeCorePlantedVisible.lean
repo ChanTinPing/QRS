@@ -28,7 +28,7 @@ theorem forest_planted_actual_width_pop (G : SimpleGraph V) [DecidableRel G.Adj]
       T.quota-H.card≤(T.state.unseen\hostHits G x T.state.unseen).card) :
     (active (canonicalAdvance G T (some (.inl H))).state.queue).length =
       (active T.state.queue).length-1+H.card := by
-  simp only [canonicalAdvance,hPop,dif_pos hH]
+  simp only [canonicalAdvance,hPop,dite_eq_left hH]
   change (active (afterPop T.state.queue H.toList)).length=_
   rw [fifo_exact_pop _ _ (by simp [hPop]),List.length_append,List.length_tail,length_toList]
 
@@ -109,7 +109,7 @@ theorem forest_planted_count_tape_tv (G : SimpleGraph V) [DecidableRel G.Adj]
   · rcases hC with ⟨hEmpty,hZero,hCost⟩|⟨x,old,k,hPop,hw,hk,hPos,hM,hW,hMean,hCost⟩
     · unfold K trueComponentKernel L forestPlantedVisibleKernel
       dsimp only
-      rw [if_neg (by simp [hEmpty]),if_pos hZero]
+      rw [ite_eq_right (by simp [hEmpty]),ite_eq_left hZero]
       have H : mapLaw (arrivalPointLaw (V:=V) none) (forestPlantedArrivalCount (V:=V) W)=dummy none := by
         apply eqLaw_of_mass
         funext z
@@ -118,12 +118,12 @@ theorem forest_planted_count_tape_tv (G : SimpleGraph V) [DecidableRel G.Adj]
             (if forestPlantedArrivalCount (V:=V) W a=z then (if a=none then (1:ℝ) else 0) else 0)=
               if a=none then (if z=none then (1:ℝ) else 0) else 0 := by
           by_cases h : a=none <;> simp [h,forestPlantedArrivalCount,eq_comm]
-        simp only [he,sum_ite_eq',mem_univ,if_true,dummy]
+        simp only [he,sum_ite_eq',mem_univ,ite_true,dummy]
         by_cases hz : z=none <;> simp [hz]
       rw [H,hsq_self]
       exact hCost
     · unfold L forestPlantedVisibleKernel
-      rw [if_neg (ne_of_gt hw)]
+      rw [ite_eq_right (ne_of_gt hw)]
       exact (forest_planted_fifo_forward_hsq G T₀ b x old hPop k W hk hPos hM hW μ h hμ hh hMean hμh).trans hCost
 
 #print axioms forest_planted_count_tape_tv

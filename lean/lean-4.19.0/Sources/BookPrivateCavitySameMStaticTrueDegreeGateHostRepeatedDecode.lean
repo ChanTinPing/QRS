@@ -11,9 +11,9 @@ noncomputable section
 theorem degree_gate_fork_trace_map_labels (e : ℕ×ℕ) (V W : DegreeGateWord) (k : ℕ) :
     (degreeGatePhysicalForkMergedTrace e V W k).map Prod.snd =
       (degreeGatePhysicalForkMergedLabels e V W k).map Prod.fst := by
-  simp [degreeGatePhysicalForkMergedTrace,degreeGateRealWordTrace,
-    degreeGatePhysicalForkMergedLabels,degreeGateOrientedSuffix,List.map_drop,
-    degree_gate_oriented_trace_labels,degree_gate_oriented_suffix_eq_drop]
+  simp [degreeGatePhysicalForkMergedTrace,
+    degreeGatePhysicalForkMergedLabels,List.map_drop,
+    degree_gate_oriented_trace_labels]
 
 theorem degree_gate_repeat_fork_decode (T : Finset Offer) (e : ℕ×ℕ) (p : Option Offer)
     (V W V' W' : DegreeGateWord) (k : ℕ)
@@ -37,7 +37,7 @@ theorem degree_gate_repeat_fork_decode (T : Finset Offer) (e : ℕ×ℕ) (p : Op
       V=V' ∧ W=W' := by
   intro F F' D D' q R hq hR Z hCode hBit hZ
   have hLen : F.length=F'.length := by
-    simp [F,F',degreeGatePhysicalForkMergedTrace,degreeGateRealWordTrace,
+    simp [F,F',degreeGatePhysicalForkMergedTrace,
       degree_gate_oriented_trace_length,hLL,hLR]
   have hLabels := degree_gate_reindex_trace_preserves_labels_injection F F' q R hLen hq hR hZ
   rw [degree_gate_fork_trace_map_labels,degree_gate_fork_trace_map_labels] at hLabels

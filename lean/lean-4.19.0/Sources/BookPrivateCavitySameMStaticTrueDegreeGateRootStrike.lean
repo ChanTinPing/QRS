@@ -39,10 +39,10 @@ theorem degree_gate_root_survival_iff_strike_free (mask : Offer→Bool) (e : Edg
       ¬(mask t=true ∧ t.edges.toFinset⊆G ∧ e∈t.edges) ∧
         degreeGateAvoidRoot mask e (degreeGateSetStep (degreeGateDisableRoot mask e) G t) A
     by_cases H : mask t=true ∧ t.edges.toFinset⊆G ∧ e∈t.edges
-    · simp only [H,true_and,and_true,not_true_eq_false,false_and,iff_false]
+    · simp only [H,and_true,not_true_eq_false,false_and,iff_false]
       intro h
       have hAt := degree_gate_setscan_subset _ _ _ h
-      rw [degreeGateSetStep,if_pos ⟨H.1,H.2.1⟩] at hAt
+      rw [degreeGateSetStep,ite_eq_left ⟨H.1,H.2.1⟩] at hAt
       exact (mem_sdiff.mp hAt).2 (List.mem_toFinset.mpr H.2.2)
     · rw [degree_gate_disabled_root_step_eq mask G e t H]
       have hStay : e∈degreeGateSetStep mask G t := by

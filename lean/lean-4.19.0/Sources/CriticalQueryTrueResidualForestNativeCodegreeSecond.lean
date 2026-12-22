@@ -35,7 +35,7 @@ theorem forest_c4_codegree_factorial (G : SimpleGraph V) [DecidableRel G.Adj] :
       intro c _
       by_cases hac : a=c
       · subst c
-        simp only [codegreeOff,if_true]
+        simp only [codegreeOff,ite_true]
         apply (sum_eq_zero fun b _=>sum_eq_zero fun d _=>by
           simp [W,forest_four_tape_injective]).trans
         simp
@@ -52,21 +52,20 @@ theorem forest_c4_codegree_factorial (G : SimpleGraph V) [DecidableRel G.Adj] :
         by_cases hab : G.Adj a b <;> by_cases hcb : G.Adj c b <;>
           by_cases hcd : G.Adj c d <;> by_cases had : G.Adj a d
         all_goals
-          simp only [hab,hcb,hcd,had,if_true,if_false,mul_zero,zero_mul,one_mul,mul_one,
-            true_and,false_and,and_false,hac]
+          simp only [hab,hcb,hcd,had,ite_true,ite_false,mul_zero,mul_one,
+            true_and,false_and,and_false]
         all_goals
-          try simp [hab,hcb,hcd,had]
-          try exact Iff.rfl
-          try have H₁ := G.ne_of_adj hab
-          try have H₂ := (G.ne_of_adj hcb).symm
-          try have H₃ := G.ne_of_adj hcd
-          try have H₄ := G.ne_of_adj had
-          try simp [H₁,H₂,H₃,H₄,hac]
+          simp
+        have H₁ := G.ne_of_adj hab
+        have H₂ := (G.ne_of_adj hcb).symm
+        have H₃ := G.ne_of_adj hcd
+        have H₄ := G.ne_of_adj had
+        simp [H₁,H₂,H₃,H₄,hac]
       simp_rw [hW]
       have h (b : V) : (∑ d,if b∈H ∧ d∈H ∧ b≠d then (1:ℝ) else 0) =
           if b∈H then (H.card:ℝ)-1 else 0 := by
         by_cases hb : b∈H
-        · simp only [hb,true_and,if_true]
+        · simp only [hb,true_and,ite_true]
           rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
           have he : (univ.filter fun d=>d∈H ∧ b≠d) = H.erase b := by
             ext d; simp [eq_comm,and_comm]

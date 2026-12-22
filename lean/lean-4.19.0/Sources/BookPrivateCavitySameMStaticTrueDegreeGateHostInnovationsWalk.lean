@@ -46,7 +46,7 @@ theorem degree_gate_innovation_energy_exact {V : Type*} [Fintype V] (T : Finset 
   | zero=>simp [degreeGateInnovationEnergy,degreeGateBracketTotal]
   | succ n ih=>
     by_cases h : active i G ∧ (liveProposals T G).Nonempty
-    · simp only [degreeGateInnovationEnergy,degreeGateBracketTotal,degreeGateInnovationBracket,if_pos h,ih,sum_add_distrib,add_div]
+    · simp only [degreeGateInnovationEnergy,degreeGateBracketTotal,degreeGateInnovationBracket,ite_eq_left h,ih,sum_add_distrib,add_div]
       rw [degree_gate_step_vector_innovation _ h.2]
       ring
     · simp [degreeGateInnovationEnergy,degreeGateBracketTotal,h]
@@ -58,7 +58,7 @@ theorem degree_gate_innovation_energy_deterministic_budget {V : Type*} [Fintype 
     (n i : ℕ) (G : Graph) (z : V→ℝ) :
     degreeGateInnovationEnergy T active step n i G z≤degreeGateVectorSq z+(∑ j∈range n,b (i+j)) := by
   rw [degree_gate_innovation_energy_exact]
-  apply add_le_add_left
+  apply add_le_add_right
   induction n generalizing i G with
   | zero=>simp [degreeGateBracketTotal]
   | succ n ih =>
@@ -72,14 +72,14 @@ theorem degree_gate_innovation_energy_deterministic_budget {V : Type*} [Fintype 
           ((liveProposals T G).card:ℝ)≤∑ j∈range n,b ((i+1)+j) := by
         apply (div_le_iff₀ hA).mpr
         exact (sum_le_sum (fun q _=>ih (i+1) (removeOffer G q))).trans_eq (by simp [mul_comm])
-      simp only [degreeGateBracketTotal,degreeGateInnovationBracket,if_pos h]
+      simp only [degreeGateBracketTotal,degreeGateInnovationBracket,ite_eq_left h]
       rw [sum_range_succ']
       have hshift : (∑ j∈range n,b (i+(j+1)))=(∑ j∈range n,b ((i+1)+j)) := by
         congr 1; funext j; congr 1; omega
       rw [hshift]
       simp only [Nat.add_zero]
       linarith only [hHere,hTail,degree_gate_vector_sq_nonnegative (degreeGateMeanStep (liveProposals T G) (step i G))]
-    · simp only [degreeGateBracketTotal,if_neg h]
+    · simp only [degreeGateBracketTotal,ite_eq_right h]
       exact sum_nonneg fun j _=>hb (i+j)
 
 end

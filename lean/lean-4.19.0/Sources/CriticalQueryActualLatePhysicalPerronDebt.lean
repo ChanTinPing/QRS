@@ -49,12 +49,12 @@ theorem native_late_perron_coeff_debt_from_degree_energy
   have hRate1 : euclid (fun x=>φ x-1)≤4*E/D := by
     apply hRate.1.trans
     have hh := div_le_div_of_nonneg_left (show 0≤2*E by positivity) (half_pos hD) hH
-    convert hh using 1 <;> ring
+    convert hh using 1; ring
   have hRate2 : Λ-D≤2*U/(N*D) := by
     apply hRate.2.trans
     have hh := div_le_div_of_nonneg_left hU (mul_pos hN (half_pos hD))
       (mul_le_mul_of_nonneg_left hH hN.le)
-    convert hh using 1 <;> field_simp [hN.ne',hD.ne'] <;> ring
+    convert hh using 1; field_simp [hN.ne',hD.ne']
   have hEnergy : U≤N*D^2 := by
     have h := native_host_error_operator_norm G hL hSpec (fun _=>1)
     rw [host_euclid_ones,funext (host_error_operator_constant_profile G)] at h
@@ -78,7 +78,7 @@ theorem native_late_perron_coeff_debt_from_degree_energy
       exact h'.trans (by convert h'' using 1; ring)
     have ht := (sq_le_sq₀ (by positivity) (by positivity)).mpr hh
     have hv := mul_le_mul ht hPhi (by positivity) (by positivity)
-    convert hv using 1 <;> ring
+    convert hv using 1; ring
   have h2 : N*((Λ^2-D^2)/N)^2≤36*B^2*(U/D^2) := by
     have hS : 0≤Λ-D := sub_nonneg.mpr hΛ
     have hUpper : Λ^2-D^2≤6*U/N := by
@@ -93,7 +93,7 @@ theorem native_late_perron_coeff_debt_from_degree_energy
       exact (div_le_div_of_nonneg_right hUpper hN.le).trans_eq (by rw [div_div,pow_two])
     have hu : U/N^2≤B := by
       have hh := div_le_div_of_nonneg_right hEnergy (sq_nonneg N)
-      have he : N*D^2/N^2=D^2/N  := by field_simp [hN.ne']; ring
+      have he : N*D^2/N^2=D^2/N  := by field_simp [hN.ne']
       rw [he] at hh
       exact hh.trans hB
     have hd : U/N^3≤B/N := by
@@ -115,7 +115,7 @@ theorem native_late_perron_coeff_debt_from_degree_energy
   have h3 : N*(Δ/N)^2≤4*B := by
     have hd := (sq_le_sq₀ hΔ0 (show 0≤2*D by positivity)).mpr hΔD
     calc
-      _=Δ^2/N := by field_simp [hN.ne',hD.ne']; ring
+      _=Δ^2/N := by field_simp [hN.ne',hD.ne']
       _≤(2*D)^2/N := div_le_div_of_nonneg_right hd hN.le
       _=4*(D^2/N) := by ring
       _≤_ := mul_le_mul_of_nonneg_left hB (by norm_num)

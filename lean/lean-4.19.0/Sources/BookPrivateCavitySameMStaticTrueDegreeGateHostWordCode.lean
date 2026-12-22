@@ -28,7 +28,7 @@ theorem degree_gate_third_desc (e : Edge) (t : Offer) (he : e∈t.edges) :
       min_eq_right hab.le,min_eq_right hbc.le,min_eq_right hac.le,
       max_eq_left hab.le,max_eq_left hbc.le,max_eq_left hac.le,
       max_eq_right hab.le,max_eq_right hbc.le,max_eq_right hac.le,
-      Finset.erase_insert, Finset.erase_insert_of_ne, Finset.pair_comm] 
+      Finset.erase_insert_of_ne, Finset.pair_comm]
 
 theorem degree_gate_offer_third_injective (e : Edge) (t u : Offer)
     (ht : e∈t.edges) (hu : e∈u.edges) (h : degreeGateThird e t=degreeGateThird e u) : t=u := by

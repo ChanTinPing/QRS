@@ -41,7 +41,7 @@ theorem p3_early_word_seed_ratio
   change (W.card:ℝ)/(S.card:ℝ)≤J*(n:ℝ)^σ*((d:ℝ)+6)^2*
       (if d<s₀ then 2*D^d*t4CutP n else (4*D)^(d-s₀))
   by_cases hCut : d<s₀
-  · rw [if_pos hCut]
+  · rw [ite_eq_left hCut]
     have hh := p3_joint_short_bucket_count a b c σ D z x hD0.le hp.le W (g:=g) (by
       intro k hk
       have hr := ((I k).mp hk).2.1
@@ -50,7 +50,7 @@ theorem p3_early_word_seed_ratio
       have he := ((I k).mp hk).2.2.2
       unfold p3LayerChart at he
       dsimp only at he
-      rw [if_pos hCut] at he
+      rw [ite_eq_left hCut] at he
       exact he)
     have hRatio : ((n:ℝ)^2*(t4CutP n)^3)/(S.card:ℝ)≤2 := (div_le_iff₀ hDen0).mpr (by linarith)
     have hKn : ((d+4:ℕ):ℝ)^(2*d+2)≤J := by
@@ -76,7 +76,7 @@ theorem p3_early_word_seed_ratio
       _≤_ := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         exact le_mul_of_one_le_right (by positivity) hSq
-  · rw [if_neg hCut]
+  · rw [ite_eq_right hCut]
     by_cases hW : W.Nonempty
     · obtain ⟨k,hk⟩:=hW
       obtain ⟨X,hR,hS,hX,_⟩:=((I k).mp hk).2.2.1
@@ -106,7 +106,7 @@ theorem p3_early_word_seed_ratio
           have h := ((I k).mp hk).2.2.2
           unfold p3LayerChart at h
           dsimp only at h
-          rw [if_neg hCut] at h
+          rw [ite_eq_right hCut] at h
           exact h)
       have hM' : (2*(M:ℝ))^(d-s₀)≤(4*D)^(d-s₀) :=
         pow_le_pow_left₀ (by positivity) (by linarith) _
@@ -131,7 +131,6 @@ theorem p3_early_word_seed_ratio
         _=(2*(M:ℝ))^(d-s₀)*(P*(3*((d-s₀:ℕ):ℝ)+5)^2) := by
           dsimp only [d,P]
           field_simp
-          ring
         _≤(4*D)^(d-s₀)*(J*(n:ℝ)^σ*((d:ℝ)+6)^2) :=
           mul_le_mul hM' hB (by positivity) (by positivity)
         _=_ := by ring

@@ -87,7 +87,7 @@ theorem native_old_square_power_tail
     have he : (4:ℝ)^(10*(m+1))/(n:ℝ)*(2*R*R^γ)=K₁*R^(γ-1) := by
       rw [←hRS,Real.rpow_sub hR0,Real.rpow_one]
       unfold K₁
-      field_simp [hR0.ne']; ring
+      field_simp [hR0.ne']
     rw [he]
     have ht := mul_le_mul_of_nonneg_right hK₁ (Real.rpow_nonneg hR0.le (γ-1))
     exact ht.trans_eq (by rw [←Real.rpow_add hR0]; congr 1; ring)
@@ -118,7 +118,7 @@ theorem native_old_square_power_tail
   have he := actual_physical_old_square_reference_tail G W W' d hr P W.K le_rfl hHalf' hChild m hMix'
     R 1 (a+γ) (2*γ) (γ+C') (2*δ) (R^(-δ)) hR1 (by norm_num)
     (Real.rpow_pos_of_pos hR0 _) hK hB hE (hPattern 2 (Or.inl rfl)) (hPattern 3 (Or.inr rfl)) hM₁ hM₂ hM₃
-  have hThr : R^2*R^(-δ)=R^(2-δ) := by rw [←Real.rpow_two,←Real.rpow_add hR0] <;> congr 1
+  have hThr : R^2*R^(-δ)=R^(2-δ) := by rw [←Real.rpow_two,←Real.rpow_add hR0]; congr 1
   dsimp only at he
   rw [hThr] at he
   refine he.trans_eq ?_

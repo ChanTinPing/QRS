@@ -59,7 +59,7 @@ theorem rootedNeighborDepth_step (G : SimpleGraph V) [DecidableRel G.Adj] (S : F
         · intro r hr y hy ha
           change r∈T.roots at hr
           change y∈(afterPop T.queue born).current at hy
-          simp only [afterPop,hX,List.isEmpty_nil,if_true,List.mem_append] at hy
+          simp only [afterPop,hX,List.isEmpty_nil,ite_true,List.mem_append] at hy
           have hgen := hy.elim (fun hz=>hR.2.2 r hr y hz ha) (fun hz=>hBorn r hr y hz ha)
           change (afterPop T.queue born).generation≤1
           simp [afterPop,hX,hgen]
@@ -71,17 +71,17 @@ theorem rootedNeighborDepth_step (G : SimpleGraph V) [DecidableRel G.Adj] (S : F
         · intro r hr y hy ha
           change r∈T.roots at hr
           change y∈(afterPop T.queue born).current at hy
-          simp only [afterPop,hX,List.isEmpty_cons,if_false] at hy
+          simp only [afterPop,hX,List.isEmpty_cons] at hy
           have hd : y∈T.queue.current := by rw [hX]; exact List.mem_cons_of_mem _ hy
           change (afterPop T.queue born).generation≤1
-          simpa only [afterPop,hX,List.isEmpty_cons,if_false] using hR.2.1 r hr y hd ha
+          simpa [afterPop,hX] using hR.2.1 r hr y hd ha
         · intro r hr y hy ha
           change r∈T.roots at hr
           change y∈(afterPop T.queue born).next at hy
           simp [afterPop,hX,List.mem_append] at hy
           have he := hy.elim (fun hz=>hR.2.2 r hr y hz ha) (fun hz=>hBorn r hr y hz ha)
           change (afterPop T.queue born).generation=0
-          simpa only [afterPop,hX,List.isEmpty_cons,if_false] using he
+          simpa [afterPop,hX] using he
 
 theorem actual_root_neighbor_depth (G : SimpleGraph V) [DecidableRel G.Adj]
     {P S : Finset V} {K : ℕ} (C : TrueChronology G P S K) (hS : S⊆P) (i : ℕ) (hi : i≤K) :

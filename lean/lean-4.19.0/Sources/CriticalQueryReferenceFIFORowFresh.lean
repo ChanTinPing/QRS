@@ -22,7 +22,7 @@ theorem refFIFOUpdate_rowReached (R : Finset V) (roots : List V) (cap : ℕ)
     cases hQ : s.queue with
     | nil =>
       cases hR : roots.find? (fun v => decide (v∈R∧v∉s.found)) <;>
-        simp only [RefFIFORowReached,refFIFOUpdate,hCap,if_false,hT,hQ,hR] <;> simp
+        simp only [RefFIFORowReached,refFIFOUpdate,hCap,ite_false,hT,hQ,hR] <;> simp
     | cons w W =>
       simp [RefFIFORowReached,refFIFOUpdate,hCap,hT,hQ]
       exact Or.inl
@@ -33,7 +33,7 @@ theorem refFIFOUpdate_rowReached (R : Finset V) (roots : List V) (cap : ℕ)
       simp [RefFIFORowReached,refFIFOUpdate,hCap,hT,List.nil_eq]
       tauto
     | cons u U =>
-      simp only [RefFIFORowReached,refFIFOUpdate,hCap,if_false,hT]
+      simp only [RefFIFORowReached,refFIFOUpdate,hCap,ite_false,hT]
       split <;> simp
 
 theorem refFIFOQuery_is_reached (R : Finset V) (roots : List V) (cap : ℕ)

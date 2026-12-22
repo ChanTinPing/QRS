@@ -23,7 +23,6 @@ theorem native_degree_nominal_exact {n : ℕ} (hn : 0<n) :
   apply (sq_eq_sq₀ (by positivity) (Real.sqrt_nonneg _)).mp
   rw [div_pow,Real.sq_sqrt (by positivity),Real.sq_sqrt (by positivity)]
   field_simp
-  ring
 
 theorem native_degree_fixed_windows :
     ∀ᶠ n : ℕ in atTop,

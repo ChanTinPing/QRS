@@ -30,7 +30,7 @@ theorem probability_finite_witness_union {I X : Type*} [Fintype X] [DecidableEq 
         · exact ⟨i,Or.inl rfl,h⟩
         · exact ⟨j,Or.inr hj,h⟩
     rw [he]
-    exact (probability_union_le P _ _).trans (add_le_add_left ih _)
+    exact (probability_union_le P _ _).trans (add_le_add_right ih _)
 
 theorem literal_full_birth_marker_probability_bound
     (G : SimpleGraph V) [DecidableRel G.Adj] (Wh : FixedRawHostWindow G)
@@ -50,12 +50,12 @@ theorem literal_full_birth_marker_probability_bound
   let y := (chronologicalOrderedBirths h).getD e.2.val d
   let i : Fin m.val := ⟨e.1.val,(literal_surplus_mask_positional Wh.r 0 0 (h.map Prod.fst) m e he).1⟩
   let P := trueUniformOrderedDraw m.val B hm
-  letI : Fintype (Fin m.val↪↥B) := Fintype.ofFinite _
+  let : Fintype (Fin m.val↪↥B) := Fintype.ofFinite _
   have hArrival : canonicalArrival S=.pop x S.state.unseen S.quota S.valid := by unfold canonicalArrival; rw [hNow]
   change probability (orderedCursorUpdate G W (canonicalArrival S) (some m)) _≤_
   rw [hArrival]
   change probability (if hy : m.val≤B.card then physicalOrderedChildFiber B m hy else dummy none) _≤_
-  rw [dif_pos hm]
+  rw [dite_eq_left hm]
   change probability (mapLaw P (orderedChildPayload m)) _≤_
   rw [probability_push_iff]
   have hEv : (fun w=>e∈actualLateMaskMarkSet G W Wh.r 0 0 d h (some m) (orderedChildPayload m w))=
@@ -77,7 +77,7 @@ theorem literal_full_birth_marker_probability_bound
       exact ⟨hv.2,hv.1.2⟩
     have hCode := Wh.codegrees x y hDiff
     unfold codegreeOff at hCode
-    rw [if_neg hDiff] at hCode
+    rw [ite_eq_right hDiff] at hCode
     exact (Nat.cast_le.mpr (card_le_card hSub)).trans hCode
   have hmP : 0<(B.card:ℝ) := by linarith
   apply (div_le_div_of_nonneg_right hB hmP.le).trans

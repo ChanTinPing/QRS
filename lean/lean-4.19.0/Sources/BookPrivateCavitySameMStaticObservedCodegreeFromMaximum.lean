@@ -25,7 +25,7 @@ theorem staticFormalCodegreeCap_of_max {k : ℕ} (L : ℕ) (G : StaticParityGrap
   have h := Finset.le_sup (f:=fun z : (V⊕Bool)×(V⊕Bool)=>if z.1=z.2 then 0 else
     (Finset.univ.filter (fun w=>G.1 z.1 w=true ∧ G.1 z.2 w=true)).card)
     (Finset.mem_univ (u,v))
-  exact (by simpa only [hUV,if_false] using h : _≤staticMaximumCodegree G).trans hMax
+  exact (by simpa only [hUV,ite_false] using! h : _≤staticMaximumCodegree G).trans hMax
 
 theorem codegreeScale_add_two_le_rpow_eventually (a : ℝ) (ha : 0<a) :
     ∀ᶠ n : ℕ in atTop,0<codegreeScale (n+2) ∧
@@ -104,7 +104,7 @@ theorem staticMaximumCodegree_le_physical_of_embedding {k N : ℕ}
   rintro ⟨u,v⟩ _
   by_cases huv : u=v
   · simp [huv]
-  · simp only [huv,if_false]
+  · simp only [huv,ite_false]
     let A : Finset ℕ := {(e u).val,(e v).val}
     have hUV : (e u).val≠(e v).val := fun h=>huv (e.injective (Fin.ext h))
     have hA : A∈(Finset.range N).powersetCard 2 := by
@@ -157,7 +157,7 @@ theorem weightedTest_pushforward_finite {X Y : Type*} [Fintype X] [Fintype Y]
       ∑ y,∑ x,if p y then if f x=y then w x else 0 else 0 := by
     apply Finset.sum_congr rfl
     intro y _
-    cases h : p y <;> simp [h]
+    cases h : p y <;> simp
   rw [he,Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro x _
@@ -199,7 +199,7 @@ theorem staticMaximumCodegree_pushforward_prob {k N : ℕ}
         (physicalCompleteGraph N) r):ℝ)/codegreeScale N-2 := by linarith
       exact hC.trans (le_abs_self _)
     simp [hr,hh,bit]
-  · simp only [hr,decide_false,Bool.false_eq_true,if_false]
+  · simp only [hr,decide_false,Bool.false_eq_true,ite_false]
     apply mul_nonneg (fullWeight_nonneg _ _)
     unfold bit
     split <;> norm_num

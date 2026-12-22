@@ -10,7 +10,7 @@ noncomputable section
 
 theorem forest_single_bucket (m : ℕ) :
     bucketSize (fun _ : Fin m => (none : Option Empty)) none=m := by
-  simpa [Fintype.sum_option] using bucketSize_sum (fun _ : Fin m => (none : Option Empty))
+  simpa [Fintype.sum_option] using! bucketSize_sum (fun _ : Fin m => (none : Option Empty))
 
 theorem forest_planted_count_hellinger {V : Type*} [DecidableEq V] (U : Finset V) (k : ℕ)
     (xs : List V) (hn : xs.Nodup) (hu : ∀ x∈xs,x∈U) (hm : xs.length<U.card) (hk : k+1<U.card)

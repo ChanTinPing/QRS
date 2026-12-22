@@ -93,7 +93,7 @@ theorem degree_gate_ensure_extends (s : DegreeGateCoverChart) (e : Edge) (T : Of
 theorem degree_gate_ensure_full (s : DegreeGateCoverChart) (e : Edge) (he : e∈s.graph) (T : Offer) :
     degreeGateFullAt (degreeGateEnsure s e T) T e := by
   unfold degreeGateEnsure
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   split
   · split
     · exact degree_gate_birth_full _ _ _ _ _ _ _

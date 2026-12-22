@@ -26,7 +26,7 @@ theorem degree_gate_physical_second_profiles (g : Graph) (T : Finset Offer)
     let Y := fun τ=>degreeGateParameterClampedHit (M τ) h S
     let B := 100000*P^6
     let K := 200000*P^3*B
-    (∀ s∈Set.Icc 0 S,‖exp ℝ ((-s) • A)‖≤X)→
+    (∀ s∈Set.Icc 0 S,‖exp ((-s) • A)‖≤X)→
     (∀ e,((C.offers e).card:ℝ)/h≤2)→
     (∀ s∈Set.Icc 0 S,∀ τ e q,q∈C.offers e→(Y τ s e q).v a≤1/2)→
     (∀ s∈Set.Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -59,7 +59,7 @@ theorem degree_gate_physical_second_profiles (g : Graph) (T : Finset Offer)
   have h4 (s : ℝ) (hs : s∈Set.Icc 0 S) (e : CutEdge g) (q : CutFace T) (hq : q∈C.offers e) :
       (∑ τ,|(Y τ s e q).d a|)≤P := (hF.2.2.2 s hs e q hq).trans hP
   have hYsm : S*(4*(2:ℝ)/h)≤1/2 := by
-    have hX3 : X≤X^3 := pow_le_pow_right₀ hX (show (1:ℕ)≤3 by decide) |>.trans_eq' (pow_one X).symm
+    have hX3 : X≤X^3 := pow_le_pow_right₀ hX (show (1:ℕ)≤3 by decide) |>.trans_eq' (pow_one X)
     rw [←mul_div_assoc]
     exact (div_le_iff₀ hh0).mpr (by linarith only [hMh,hSX,hX3,hS])
   have hSm1 : X*S*(2*(2*D+3/h)+2*(6*2*2)*S*(2*2/h))≤1/2 := by convert hSmall using 1; ring

@@ -74,7 +74,7 @@ theorem degree_gate_omit_jet_val (C : Catalog (E:=E) (T:=T))
     (C.degreeGateParameterOmit J e q).v a =
       C.omit (fun e q _=> (J e q).v a) e q t := by
   rw [Catalog.degreeGateParameterOmit,DegreeGateParameterJet.prod_value]
-  simp [Catalog.omit,DegreeGateParameterJet.oneSub,Finset.prod_toList]
+  simp [Catalog.omit,DegreeGateParameterJet.oneSub]
 
 theorem degree_gate_weighted_jet_value (C : Catalog (E:=E) (T:=T))
     (τ : T) (J : E→T→DegreeGateParameterJet) (e : E) (q : T) (a t : ℝ)
@@ -85,7 +85,7 @@ theorem degree_gate_weighted_jet_value (C : Catalog (E:=E) (T:=T))
     simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
   have hR : (1-ENNReal.ofReal a).toReal=1-a := by
     rw [ENNReal.toReal_sub_of_le hA ENNReal.one_ne_top,ENNReal.toReal_one,ENNReal.toReal_ofReal ha.1]
-  simp only [Catalog.degreeGateParameterWeighted,DegreeGateParameterJet.mul,degree_gate_omit_jet_val,
+  simp only [Catalog.degreeGateParameterWeighted,DegreeGateParameterJet.mul,
     Catalog.degreeGateWeighted,Catalog.degreeGateParameterWeight,Catalog.degreeGateChildWeight,
     DegreeGateParameterJet.affine]
   rw [hR, degree_gate_omit_jet_val C J (C.left e q) q a t,

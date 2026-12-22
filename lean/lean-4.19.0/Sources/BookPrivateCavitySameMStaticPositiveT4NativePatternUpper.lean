@@ -28,7 +28,7 @@ theorem t4_fixed_bound_host_all_upper (K : ℕ) (hK : ((K:ℝ)+55)*sharedCutEta<
       have hE (w : ActualRank (physicalCompleteOffers n)) :
           t4SeedHit ∅ (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) w)=true :=
         (t4SeedHit_spec _ _).mpr (empty_subset _)
-      simp only [hE,bit,if_true,mul_one]
+      simp only [hE,bit,ite_true,mul_one]
       rw [(actualRankLaw (physicalCompleteOffers n)).total]
       linarith
     · obtain ⟨e,he⟩ := card_eq_one.mp h1

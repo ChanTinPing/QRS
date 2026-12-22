@@ -22,6 +22,7 @@ theorem degree_gate_taylor (q : Finset ι→ℝ) (A : List ι) (S : Finset ι) :
     have h := (degree_gate_mean_hasDerivAt q A S a).add
       (((hasDerivAt_id a).const_sub (1:ℝ)).mul (degree_gate_slope_hasDerivAt q A S a))
     convert h using 1
+    · rfl
     simp only [id_eq]
     ring
   have hC : Continuous (fun a:ℝ=>(1-a)*degreeGateCurv q A S a) :=
@@ -37,7 +38,7 @@ theorem degree_gate_taylor_grouped {T : Type*} (L : Finset T) (A : T→List ι)
   have hEq (t : T) :
       (∫ a in (0:ℝ)..1,(1-a)*degreeGateCurv q (A t) ∅ a)=
         (q (A t).toFinset-q ∅)-((A t).map fun x=>q {x}-q ∅).sum := by
-    simpa only [empty_union] using degree_gate_taylor q (A t) ∅
+    simpa only [empty_union] using! degree_gate_taylor q (A t) ∅
   rw [sum_congr rfl (fun t _=>hEq t)]
   simp only [sum_sub_distrib,hCancel,sub_zero]
 end

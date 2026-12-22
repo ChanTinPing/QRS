@@ -68,7 +68,7 @@ theorem forest_terminal_all_large_holes_power :
   have hh : forestSixTraceRateConstant*(n:ℝ)^(-forestT4RateExponent)≤u := by
     exact (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)).trans
       (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn' (by linarith)) hC)
-  have ht' := ht.trans (mul_le_mul_of_nonneg_left (add_le_add_left hh 1) (pow_nonneg hd.le _))
+  have ht' := ht.trans (mul_le_mul_of_nonneg_left (add_le_add_right hh 1) (pow_nonneg hd.le _))
   have hμ : d*(1-u)≤forestTerminalDegreeMean n := by
     apply le_trans _ hm
     have hL := mul_le_mul_of_nonneg_right (le_max_left (t4SingleRateC+1) forestSixTraceRateConstant)
@@ -98,8 +98,8 @@ theorem forest_terminal_all_large_holes_power :
       dsimp only at hHole
       rw [hs] at hHole
       simpa only [card_univ,Fintype.card_fin,Q] using hHole
-    rw [if_neg (not_not_intro hShape),if_neg (not_not_intro hg)]
-  · rw [if_pos hg]
+    rw [ite_eq_right (not_not_intro hShape),ite_eq_right (not_not_intro hg)]
+  · rw [ite_eq_left hg]
     split_ifs
     · exact D.weight_nonneg i hi
     · exact le_rfl

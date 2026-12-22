@@ -1,6 +1,7 @@
 module
 
 public import BookPrivateCavitySameMStaticPositiveT4HostRank
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open MeasureTheory Set
@@ -38,7 +39,7 @@ theorem degree_late_host_rank_coupling (tags : List Root) (e : Fin m ≃ OfferTy
     ((Measure.pi (fun _ : Address Root g os L=>clockMeasure))
       {get | ¬NoConflict (fun o=>o.2) (W.run get).1}).toReal := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have h := t4_book_sharedAbs clockMeasure (fun o : Address Root g os L=>o.2)
     (fun o=>Catalog.catalog (nextCall o)) fuel (rootInput tags focus (1:ℝ))
   dsimp only at h ⊢

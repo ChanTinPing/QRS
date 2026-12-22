@@ -20,7 +20,7 @@ theorem degree_gate_physical_one_typed_children (g : Graph) (T : Finset Offer)
       (∑ i,∑ q∈C.offers i,k i q*S i q)≤9*(∑ i,b i)+9*R*B := by
   intro C S k
   let d (i : Edge) := if h : i∈g.toFinset then b ⟨i,h⟩ else 0
-  have hdi (i : CutEdge g) : d i.1=b i := by unfold d; rw [dif_pos i.2]
+  have hdi (i : CutEdge g) : d i.1=b i := by unfold d; rw [dite_eq_left i.2]
   have hd (i : Edge) : 0≤d i := by unfold d; split_ifs <;> simp [hb]
   let w (q : Offer) : ℝ := if ∃ j∈τ.1.edges,j∈q.edges then 1 else 0
   have hw0 (q : Offer) : 0≤w q := by dsimp [w]; split_ifs <;> norm_num
@@ -41,14 +41,14 @@ theorem degree_gate_physical_one_typed_children (g : Graph) (T : Finset Offer)
       rwa [degree_gate_physical_offer_support_card g T hw j] at h
     · have hE : (T.filter (fun q=>i∈q.edges))=∅ := by
         ext q
-        simp only [mem_filter,not_mem_empty,iff_false]
+        simp only [mem_filter,notMem_empty,iff_false]
         intro hq
         exact hi (hSub q hq.1 (List.mem_toFinset.mpr hq.2))
       simp [degreeGateIncDegree,hE,hR]
   have hBd (i : Edge) (hi : i∈τ.1.edges) : d i≤B := by
     have hg := hSub τ.1 τ.2 (List.mem_toFinset.mpr hi)
     unfold d
-    rw [dif_pos hg]
+    rw [dite_eq_left hg]
     exact hB ⟨i,hg⟩ hi
   have hSum : (∑ i∈g.toFinset,d i)=∑ i,b i := by
     rw [univ_eq_attach]

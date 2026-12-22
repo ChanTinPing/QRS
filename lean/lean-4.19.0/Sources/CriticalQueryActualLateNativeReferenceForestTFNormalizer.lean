@@ -62,7 +62,7 @@ theorem reference_TF_normalizer_exp_upper
     linarith only [he]
   have hp : p≤Real.exp (-(r.choose 3:ℝ)*q^3) := by
     unfold p
-    rw [show -(r.choose 3:ℝ)*q^3=(r.choose 3:ℝ)*(-q^3) by ring,Real.exp_nat_mul]
+    rw [show -(r.choose 3:ℝ)*q^3=(r.choose 3:ℝ)*(-q^3) by ring,Real.exp_natCast_mul]
     have h : 1-q^3≤Real.exp (-q^3) := by linarith only [Real.add_one_le_exp (-q^3)]
     exact pow_le_pow_left₀ (by linarith) h _
   have hCal := reference_triangle_intensity_calibration r hr q hq hc

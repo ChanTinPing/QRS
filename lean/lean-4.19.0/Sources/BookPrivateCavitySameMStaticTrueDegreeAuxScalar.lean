@@ -69,7 +69,7 @@ theorem aux_nohit_upper_power {h α hMax : ℝ} (hh : 0≤h) (hm : h≤hMax) (hm
   apply Real.exp_le_exp.mpr
   have hx := mul_le_mul_of_nonneg_right (t4_log_one_sub_lower hh hh1)
     (mul_nonneg hα (by linarith : 0≤1-h))
-  have he : -h/(1-h)*(α*(1-h))= -α*h := by field_simp; ring
+  have he : -h/(1-h)*(α*(1-h))= -α*h := by field_simp
   rw [he] at hx
   have hL : Real.log (1-h)≤0 := Real.log_nonpos hPos.le (by linarith)
   exact hx.trans (mul_le_mul_of_nonpos_left hF hL)

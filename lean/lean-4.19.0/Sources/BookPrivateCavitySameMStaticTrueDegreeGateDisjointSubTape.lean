@@ -33,10 +33,10 @@ theorem degree_gate_independent_subtape {I P J : Type*} {B : J → Type*}
   let F (x : (Σ j,B j)→ℝ) (j : J) (i : B j) : ℝ := x ⟨j,i⟩
   have h3 : MeasurePreserving F (Measure.pi fun i : (Σ j,B j)=>μ (b i.1 i.2))
       (Measure.pi fun j=>Measure.pi fun i=>μ (b j i)) := by
-    have hF : Measurable F := measurable_pi_lambda _ (fun j=>
-      measurable_pi_lambda _ (fun i=>measurable_pi_apply (⟨j,i⟩ : Σ j,B j)))
+    have hF : Measurable F := Measurable.of_eval (fun j=>
+      Measurable.of_eval (fun i=>measurable_pi_apply (⟨j,i⟩ : Σ j,B j)))
     let D (y : (j : J)→B j→ℝ) (i : Σ j,B j) := y i.1 i.2
-    have hD : Measurable D := measurable_pi_lambda _ (fun i=>
+    have hD : Measurable D := Measurable.of_eval (fun i=>
       (measurable_pi_apply i.2).comp (measurable_pi_apply i.1))
     let E : ((Σ j,B j)→ℝ) ≃ᵐ ((j : J)→B j→ℝ) :=
       ⟨⟨F,D,by intro x; rfl,by intro y; rfl⟩,hF,hD⟩

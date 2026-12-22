@@ -109,8 +109,8 @@ theorem forest_planted_eager_canvas_is_labelled_clean_core
     have hi : i.val<B.length := hD ▸ i.isLt
     simp only [f,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi,Option.getD_some]
     exact List.getElem_mem hi
-  letI : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
-  letI : Nonempty (Fin D.known↪Fin r) := ⟨Fin.castLEEmb hSizeD⟩
+  let : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
+  let : Nonempty (Fin D.known↪Fin r) := ⟨Fin.castLEEmb hSizeD⟩
   have he := forest_clean_labelled_kernel_of_enumerated_core G S F.state.processed r D.known d
     hR hSub f hf hF Pairs hEdges
   have hTape : forestPlantedEagerTape G T X n=forestPlantedEagerTape G T S n :=
@@ -122,7 +122,7 @@ theorem forest_planted_eager_canvas_is_labelled_clean_core
   have hKD : K.card=K.toList.length := (length_toList K).symm
   rw [hKD]
   change forestPlantedCoreCanvasRelabel (if hk : D.known≤r then nativeCanvasLift hk Pairs else none)=_
-  rw [dif_pos hSizeD,forest_planted_canvas_lift_relabel hSizeD,
+  rw [dite_eq_left hSizeD,forest_planted_canvas_lift_relabel hSizeD,
     forest_uniform_label_decoration_placement Pairs (Fin.castLEEmb hSizeD),←he]
   congr 1
   funext E

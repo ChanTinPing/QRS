@@ -63,19 +63,19 @@ theorem forest_actual_clean_chord_relative_count (H : Finset X) (G : SimpleGraph
   let err := fun j => forestActualChordMomentError H c b L j p δ d B₁ B₂ ω
   have hAllow := forest_allowed_nonempty_from_degree H G (fun x hx=>hd.trans_le (hMin x hx))
   have hNone : (forestAllowed H G none).Nonempty :=
-    by simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    by exact forest_allowed_root_nonempty _ (card_pos.mp (by exact_mod_cast hN : 0<H.card))
   have hL := forest_labelings_pos_of_allowed H G hAllow t none hNone
   have hBound := forest_clean_chord_relative_count H G t m p err hL hp.le hp1 hsmall (by
     intro j _
     exact forest_actual_clean_binomial_moment_bound H G c b L j hc p δ D d B₁ B₂ hp hδ hD hd hN
       hMin hav hdeg (fun s hs=>hBranch s (by omega)) hB₁ hB₂ ω hω hω1 hω' hSmall hSpec hRel hWin)
   have hWidth : t.maxWidth≤b+1 := by
-    simp only [t,ForestTop,ForestShape.maxWidth,ForestShape.width,max_le_iff]
+    simp only [t,ForestShape.maxWidth,ForestShape.width,max_le_iff]
     omega
   have hCollision := forest_actual_forest_collision H G D d t (b+1) L hWidth hD hd hN hMin
     hav hdeg hBranch ω hω hω1 hω' hSmall hSpec
   refine hBound.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
-  simpa only [Nat.cast_pow] using (add_le_add_right (add_le_add_right hCollision
+  simpa only [Nat.cast_pow] using (add_le_add_left (add_le_add_left hCollision
     (∑ j ∈ range (m+2),err j)) (3*(((forestChordPairs t).card:ℝ)*p)^(m+1)))
 end
 end JSP960.CriticalQuery.FixedSample

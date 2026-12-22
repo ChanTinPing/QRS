@@ -13,7 +13,7 @@ noncomputable section
 theorem degree_gate_physical_first_kernel_rows (g : Graph) (T : Finset Offer) (hw : ∀ t∈T,Eligible g t)
     (h s P : ℝ) (hh : 1≤h) (hs : 0≤s) (hP : 1≤P) (hsP : s≤P) :
     let C := degreeGatePhysicalC g T hw h
-    (∀ t∈Set.Icc 0 s,‖exp ℝ ((-t) • C)‖≤P) →
+    (∀ t∈Set.Icc 0 s,‖exp ((-t) • C)‖≤P) →
     (∀ e : CutEdge g, degreeGateIncDegree T e.1≤2*h) →
     (∀ e : CutEdge g, ((physicalCatalog g T hw).offers e).card≤(2*h:ℝ)) →
     ∀ e : CutEdge g,∑ τ : CutFace T,
@@ -28,7 +28,7 @@ theorem degree_gate_physical_first_kernel_rows (g : Graph) (T : Finset Offer) (h
       rw [univ_eq_attach,sum_attach T (fun τ=>|degreeGateIncWeight τ e.1|)]
       unfold degreeGateIncWeight degreeGateIncDegree
       simp_rw [apply_ite,abs_one,abs_zero]
-      simp [←sum_filter]
+      simp
     rw [hEq]
     exact hDegree e
   have hC : ‖C‖≤4 := (degree_gate_physicalC_roster_norms g T hw h hh0 hRows).1

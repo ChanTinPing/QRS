@@ -74,7 +74,7 @@ theorem native_reference_atom_critical_corridor (k : ℕ) (q : ℝ) (hq : 0<q) (
   have hf : (1-q)^k.choose 2≤Real.exp (-((k:ℝ)-1)/4) := by
     have hqL : 1-q≤Real.exp (-q) := by simpa only [sub_eq_add_neg,add_comm] using Real.add_one_le_exp (-q)
     refine (pow_le_pow_left₀ (sub_nonneg.mpr h1.le) hqL _).trans ?_
-    rw [←Real.exp_nat_mul]
+    rw [←Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have hk1 : 1≤k := by
       by_contra h

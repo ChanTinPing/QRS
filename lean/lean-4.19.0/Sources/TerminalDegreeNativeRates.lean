@@ -48,7 +48,7 @@ theorem degree_driver_private_test_eq {R m : ℕ}
     change (degreeLogEval degreeDriverKey id (degreeTaggedCap J) z S []
       (degreeDriverProgram live c fuel h' a)).2=_
     unfold degreeDriverProgram
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     have he := degree_adapted_logged_record i Fin.castSucc degreeDriverKey id z (degreeTaggedCap J)
       (degreePhysicalCapReject J) (degree_tagged_cap_natural J _ i) S []
       (degreePriorityScout (c a) fuel (Fin.last (m+1)))
@@ -82,8 +82,7 @@ theorem degree_seed_law_average {A B : Type*} [Fintype A] [DecidableEq A] [Finty
   rw [←sum_filter]
   refine sum_congr (by simp) ?_
   intro x hx
-  simp only [mem_filter,mem_univ,true_and] at hx
-  simp only [if_pos hx,one_div,div_eq_mul_inv]
+  simp only [div_eq_mul_inv]
   ring
 
 theorem degree_driver_rates_from_averaged_abort {R m : ℕ} [Fintype A] [DecidableEq A]

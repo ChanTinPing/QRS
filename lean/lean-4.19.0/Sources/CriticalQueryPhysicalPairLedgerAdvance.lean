@@ -33,12 +33,12 @@ theorem positive_fixed_count_advances_replay_ledger
   · have hp : 0<C.quota := by simpa only [ordinalCountFeasible,hQ] using hF
     have hU : C.state.unseen.Nonempty := card_pos.mp (hp.trans_le C.valid)
     have hA : C.state.unseen.Nonempty ∧ 0<C.quota := ⟨hU,hp⟩
-    simp only [canonicalArrival,hQ,dif_pos hA,orderedCursorUpdate] at hz
+    simp only [canonicalArrival,hQ,dite_eq_left hA,orderedCursorUpdate] at hz
     obtain ⟨x,he,hX⟩:=positive_mapLaw_has_source _ _ _ hz
     have hx : x∈C.state.unseen := by
       by_contra hm
       change 0<(if x∈C.state.unseen then 1/(C.state.unseen.card:ℝ) else 0) at hX
-      rw [if_neg hm] at hX
+      rw [ite_eq_right hm] at hX
       exact (lt_irrefl _) hX
     subst z
     have hFit : C.quota-1≤(C.state.unseen.erase x).card := by
@@ -49,7 +49,7 @@ theorem positive_fixed_count_advances_replay_ledger
     have hNext : orderedFineCursor G T W ((none,some (.inr x))::h)=
         ⟨actualRestart C.state x,C.quota-1,hFit⟩ := by
       rw [hState]
-      simp only [orderedCanonicalAdvance,hQ,eraseOrderArrival,canonicalAdvance,dif_pos hB]
+      simp only [orderedCanonicalAdvance,hQ,eraseOrderArrival,canonicalAdvance,dite_eq_left hB]
     have hLive := physical_live_invariant_after_supported_root G C.state univ x hx hQ hL.unseen hL.live
     refine ⟨hAl.2,?_,?_,?_,?_,?_,?_⟩
     · dsimp only; rw [hNext]; exact hLive
@@ -91,7 +91,7 @@ theorem positive_fixed_count_advances_replay_ledger
         ⟨actualPop G C.state x (drawnOrderList m.val w),C.quota-m.val,hPool⟩ := by
       rw [hState]
       dsimp only at hf
-      simp only [orderedCanonicalAdvance,hQ,orderedChildPayload,dif_pos hf]
+      simp only [orderedCanonicalAdvance,hQ,orderedChildPayload,dite_eq_left hf]
       congr 1
       rw [hm']
     have hLive := physical_live_invariant_after_supported_pop G C.state univ x xs (drawnOrderList m.val w)

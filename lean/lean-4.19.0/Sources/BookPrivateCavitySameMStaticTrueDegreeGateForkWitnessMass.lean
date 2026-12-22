@@ -128,8 +128,8 @@ theorem degree_gate_actual_fork_integral (T : Finset Offer) (d : ℕ) (e : Edge)
     (by rw [hInt]; exact ENNReal.ofReal_ne_top) B hB _ hDom
   have hCard : ((degreeGateForkSchedules k l r).card:ℝ≥0∞)≤((l+r).choose l:ℝ≥0∞) := by
     exact_mod_cast degree_gate_fork_schedule_card k l r
-  have hUpper := (mul_le_mul_left' (hOrder.trans (mul_le_mul_left'
-    (mul_le_mul_right' hCard _) _)) β)
+  have hUpper := (mul_le_mul_right (hOrder.trans (mul_le_mul_right
+    (mul_le_mul_left hCard _) _)) β)
   change β*(∫⁻ a in B,∏ i : I,W (a i) ∂(Measure.pi fun _ : I=>clockMeasure)) ≤ _
   refine hUpper.trans_eq ?_
   rw [hInt,degree_gate_shared_trunk_fork_mass h hh l r k 1 (by norm_num),

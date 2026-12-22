@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryActualLateNativeReferenceForestAtomPGWRatio
-public import Mathlib.Algebra.GeomSum
+public import Mathlib.Algebra.Order.Field.GeomSum
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset

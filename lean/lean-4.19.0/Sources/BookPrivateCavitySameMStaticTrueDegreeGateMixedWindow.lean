@@ -72,7 +72,7 @@ theorem degree_gate_off_path_physical_omit (T : Finset Offer) (e : Edge) (p : Op
     cases hL : degreeGateWordLast p W with
     | none => simp [Catalog.privateOffers]
     | some a =>
-      simp only [Catalog.privateOffers,mem_sdiff,mem_erase,Finset.mem_union,Option.toList,
+      simp only [Catalog.privateOffers,Finset.mem_sdiff,Finset.mem_erase,Finset.mem_union,Option.toList,
         List.toFinset_cons,List.toFinset_nil,insert_empty_eq,Finset.mem_singleton,not_or]
       tauto
 

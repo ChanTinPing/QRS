@@ -28,7 +28,7 @@ theorem native_labelled_push_kernel_mass_on_good
     have atom (L : FiniteLaw (Z×A)) :
         pathMean L (fun p=>if p=(z,a) then (1:ℝ) else 0)=L.mass (z,a) := by
       unfold pathMean
-      simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',mem_univ,if_true]
+      simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',mem_univ,ite_true]
     simp only [atom] at hh
     exact hh
   rw [hMass]
@@ -46,11 +46,11 @@ theorem native_labelled_push_kernel_mass_on_good
     (if f x=z then P.mass x else 0)*(J z).mass a
   rw [hp]
   by_cases hx : f x=z
-  · rw [if_pos hx,if_pos hx]
+  · rw [ite_eq_left hx,ite_eq_left hx]
     by_cases hM : 0<P.mass x
     · rw [h x hx hM]
     · rw [le_antisymm (le_of_not_gt hM) (P.nonneg x),zero_mul,zero_mul]
-  · rw [if_neg hx,if_neg hx,mul_zero,zero_mul]
+  · rw [ite_eq_right hx,ite_eq_right hx,mul_zero,zero_mul]
 
 theorem native_kernel_first_record_second
     (P : FiniteLaw S) (f : S→Z) (K : S→FiniteLaw A) :
@@ -78,8 +78,8 @@ theorem native_key_product_fail_mass {S A : Type*} [Fintype S] [Fintype A]
   apply sum_congr rfl
   intro s _
   by_cases hs : good s
-  · simp only [hs,not_true_eq_false,if_false,sum_const_zero]
-  · simp only [hs,not_false_eq_true,if_true,join,←mul_sum,(K s).total,mul_one]
+  · simp only [hs,not_true_eq_false,ite_false,sum_const_zero]
+  · simp only [hs,not_false_eq_true,ite_true,join,←mul_sum,(K s).total,mul_one]
 
 theorem native_good_atom_kernel_marginal
     (P : FiniteLaw S) (f : S→Z) (U : S→FiniteLaw A) (Q : FiniteLaw Z) (J : Z→FiniteLaw A)
@@ -135,7 +135,7 @@ theorem native_labelled_cyclic_janossy_marginal_tv
       (hz : good z) (he : f X=z) (hx : 0<P.mass X) : u X=J z := by
     have hMem : X∈(univ : Finset V).powersetCard r := by
       by_contra h
-      exact hx.ne' (if_neg h)
+      exact hx.ne' (ite_eq_right h)
     have hCard := (mem_powersetCard.mp hMem).2
     obtain ⟨B,S,h1,h2,hBS,hDis,hS,hSS,hClose,_⟩ := hz
     have hh : active (forestPlantedTapeEnd G

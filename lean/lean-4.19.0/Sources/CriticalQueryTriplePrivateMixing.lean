@@ -26,7 +26,7 @@ theorem thirdCodegree_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] (x y z : V
 
 theorem intersection_is_codegree (G : SimpleGraph V) [DecidableRel G.Adj] (x y : V) (hxy : x ≠ y) :
     ((neighbors G x ∩ neighbors G y).card : ℝ) = codegreeOff G x y := by
-  rw [codegreeOff,if_neg hxy]
+  rw [codegreeOff,ite_eq_right hxy]
   congr 2
   ext z
   simp [neighbors,hostHits,and_comm]

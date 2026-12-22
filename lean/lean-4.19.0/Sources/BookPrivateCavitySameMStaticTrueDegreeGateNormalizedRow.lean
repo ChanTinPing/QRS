@@ -32,6 +32,7 @@ theorem degree_gate_normalized_log_hasDerivAt (C : Catalog (E := E) (T := T))
     exact H.2.trans_lt hs.2
   have hD := degree_gate_regular_log_deriv (C.offers e) (J e) s D hDeriv (fun q _=>hi e q)
   convert hD using 1
+  · rfl
   rw [mul_sum]
   congr 1
   apply sum_congr rfl
@@ -41,6 +42,5 @@ theorem degree_gate_normalized_log_hasDerivAt (C : Catalog (E := E) (T := T))
   have hl : 1-J (C.left e q) q s≠0 := (sub_pos.mpr (hi _ q)).ne'
   have hr : 1-J (C.right e q) q s≠0 := (sub_pos.mpr (hi _ q)).ne'
   field_simp [hh.ne',he,hl,hr]
-  exact Or.inl (by ring)
 end
 end JSP960.BookPrivateCavity

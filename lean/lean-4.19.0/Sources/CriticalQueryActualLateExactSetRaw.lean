@@ -48,10 +48,10 @@ theorem physical_multimark_probability_le_weight (P : FiniteLaw (Finset A)) :
   apply sum_le_sum
   intro H _
   by_cases h : 2≤H.card
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     have hc : (1:ℝ)≤H.card := by exact_mod_cast (show (1:ℕ)≤H.card from by omega)
     exact le_mul_of_one_le_right (P.nonneg H) hc
-  · simp only [if_neg h,le_refl]
+  · simp only [ite_eq_right h,le_refl]
 
 omit [DecidableEq X] in
 theorem fixed_count_deterministic_stamps_disagreement
@@ -65,7 +65,14 @@ theorem fixed_count_deterministic_stamps_disagreement
       fixedCountExpectedMarkDebt M B n h c := by
   classical
   induction n generalizing h with
-  | zero => simp [fixedCountStampedTruth,probability,fixedCountExpectedMarkDebt]
+  | zero =>
+    unfold probability
+    rw [show fixedCountExpectedMarkDebt M B 0 h c = 0 from rfl]
+    apply le_of_eq
+    apply sum_eq_zero
+    intro w _
+    exact ite_eq_right (fun he => he rfl)
+
   | succ n ih =>
     let P := M h c.1
     let Q := fun x=>fixedCountExplicitUpdates M n ((c.1,x)::h) c.2
@@ -81,6 +88,7 @@ theorem fixed_count_deterministic_stamps_disagreement
         of_not_not (fun h=>hNo (Or.inr h))
       apply hZ
       simp only [fixedCountStampedTruth,h₁,h₂]
+      rfl
     change probability (join P Q) _≤B h c.1+pathMean P (fun x=>fixedCountExpectedMarkDebt M B n ((c.1,x)::h) c.2)
     apply ((probability_mono (join P Q) _ _ hInc).trans (probability_union_le _ _ _)).trans
     apply add_le_add

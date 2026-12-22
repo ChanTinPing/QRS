@@ -65,16 +65,16 @@ theorem forest_planted_packet_count_tape_tv
     apply sum_le_sum
     intro X hX
     by_cases hX' : L<((forestPlantedReachSet G (K ω∪X) (K ω)).card:ℝ)
-    · rw [if_pos hX']
+    · rw [ite_eq_left hX']
       split <;> norm_num
-    · rw [if_neg hX',if_pos (hGood ω X hX (le_of_not_gt hX'))]
+    · rw [ite_eq_right hX',ite_eq_left (hGood ω X hX (le_of_not_gt hX'))]
   have hMean : mean P (fun ω=>δ ω+√e)=pathMean P δ+√e := by
     unfold mean pathMean
     simp only [mul_add,sum_add_distrib,←sum_mul,P.total,one_mul]
   rw [zero_add,hMean] at hJ
   change EventTVBound (referenceJointMass P Q) (referenceJointMass P Z) _
   intro S
-  exact (hJ S).trans (add_le_add_right (hCost.trans (add_le_add_right hBad _)) _)
+  exact (hJ S).trans (add_le_add_left (hCost.trans (add_le_add_left hBad _)) _)
 
 #print axioms forest_planted_packet_count_tape_tv
 end

@@ -17,7 +17,7 @@ variable {V J : Type*} [DecidableEq V] [Fintype J] [DecidableEq J]
 def physicalTriple (s : Finset V) : Finset (V×V×V) :=
   (s ×ˢ (s ×ˢ s)).filter (fun u => u.1 ≠ u.2.1 ∧ u.1 ≠ u.2.2 ∧ u.2.1 ≠ u.2.2)
 
-def tripleSet [DecidableEq V] (u : V×V×V) : Finset V := {u.1,u.2.1,u.2.2}
+def tripleSet (u : V×V×V) : Finset V := {u.1,u.2.1,u.2.2}
 
 def tripleHist (u : J×J×J) (j : J) : ℕ :=
   (if j=u.1 then 1 else 0)+(if j=u.2.1 then 1 else 0)+(if j=u.2.2 then 1 else 0)
@@ -38,7 +38,7 @@ theorem tripleSet_subset {s : Finset V} {v : V×V×V} (hv : v∈physicalTriple s
 theorem tripleSet_card {s : Finset V} {v : V×V×V} (hv : v∈physicalTriple s) :
     (tripleSet v).card=3 := by
   obtain ⟨hxy,hxz,hyz⟩ := (mem_filter.mp hv).2
-  simp [tripleSet,card_insert_of_not_mem,hxy,hxz,hyz]
+  simp [tripleSet,card_insert_of_notMem,hxy,hxz,hyz]
 
 theorem ordered_to_histogram (s : Finset V) (color : V→J) (u : J×J×J) (v : V×V×V)
     (hv : v∈orderedAtTimes s color u) :
@@ -53,7 +53,7 @@ theorem ordered_to_histogram (s : Finset V) (color : V→J) (u : J×J×J) (v : V
   have ey' : u.2.1=j ↔ j=u.2.1 := eq_comm
   have ez' : u.2.2=j ↔ j=u.2.2 := eq_comm
   simp only [ex',ey',ez']
-  split_ifs <;> simp [card_insert_of_not_mem,hxy,hxz,hyz]
+  split_ifs <;> simp [card_insert_of_notMem,hxy,hxz,hyz]
 
 theorem ordered_fixed_histogram_bound (s : Finset V) (color : V→J) (u : J×J×J) :
     (orderedAtTimes s color u).card≤

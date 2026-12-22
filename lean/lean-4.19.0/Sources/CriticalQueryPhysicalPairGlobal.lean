@@ -96,7 +96,7 @@ theorem actual_fifo_raw_rate_from_numerical_fixed_count
     L R hDisj hF hVL hVR hEL hER _ he
   · intro x y
     by_cases hxy : x=y
-    · simp only [codegreeOff,if_pos hxy]
+    · simp only [codegreeOff,ite_eq_left hxy]
       positivity
     · exact hB x y hxy
   · intro z hz

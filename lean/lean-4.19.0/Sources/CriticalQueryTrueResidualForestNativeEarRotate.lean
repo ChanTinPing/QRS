@@ -30,7 +30,7 @@ theorem forest_cycle_linearize_outside (G : SimpleGraph V) (P : V→Prop)
     (hAdj : ∀ i,G.Adj (g i) (g (i+1)))
     (hIn : ∃ i,P (g i)) (hOut : ∃ i,¬P (g i)) :
     ∃ a l, ¬P a ∧ P ((a::l).getLast (by simp)) ∧
-      (a::l).Nodup ∧ List.Chain' G.Adj (a::l) ∧
+      (a::l).Nodup ∧ List.IsChain G.Adj (a::l) ∧
       G.Adj ((a::l).getLast (by simp)) a ∧
       (∀ x,x∈a::l ↔ ∃ i,g i=x) := by
   obtain ⟨i,hi,hout⟩ := forest_cyclic_transition_exists (m+1) (fun z=>P (g z)) hIn hOut
@@ -61,9 +61,9 @@ theorem forest_cycle_linearize_outside (G : SimpleGraph V) (P : V→Prop)
   · simpa [a,h0] using hout
   · simpa only [ht] using hi
   · rw [he,List.nodup_ofFn]; exact hf
-  · rw [he,List.chain'_iff_get]
+  · rw [he,List.isChain_iff_getElem]
     intro j hj
-    simp only [List.get_ofFn]
+    simp only [List.getElem_ofFn]
     have hj' : j<m := by simpa using hj
     convert hh (⟨j, by omega⟩ : Fin (m+1)) using 1
     congr 1

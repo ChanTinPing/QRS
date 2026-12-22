@@ -66,7 +66,7 @@ theorem ordinal_pair_view_step_unique {F : AbstractOrdinalFIFO} {l r : ℕ}
     have hPosA : ordinalChainPosition L a=i.castSucc := Fin.ext hLa
     have hPosB : ordinalChainPosition L b=i.succ := Fin.ext hLb
     simp only [ordinalPairView,PairArms.focus,PairArms.pending,PairArms.reveal,chainPairOrientation,
-      chainPairHead,chainPairTail,hPosA,hPosB,hLa,hLb,Bool.false_eq_true,if_false]
+      chainPairHead,chainPairTail,hPosA,hPosB,hLa,hLb,Bool.false_eq_true,ite_false]
     refine ⟨trivial, by omega,?_⟩
     rw [ordinal_chain_position_sticky R old born d a b ha hRight hRa,hRa]
     congr 1
@@ -78,7 +78,7 @@ theorem ordinal_pair_view_step_unique {F : AbstractOrdinalFIFO} {l r : ℕ}
     have hPosA : ordinalChainPosition R a=i.castSucc := Fin.ext hRa
     have hPosB : ordinalChainPosition R b=i.succ := Fin.ext hRb
     simp only [ordinalPairView,PairArms.focus,PairArms.pending,PairArms.reveal,chainPairOrientation,
-      chainPairHead,chainPairTail,hPosA,hPosB,hRa,hRb,if_true]
+      chainPairHead,chainPairTail,hPosA,hPosB,hRa,hRb,ite_true]
     refine ⟨trivial, by omega,?_⟩
     rw [ordinal_chain_position_sticky L old born d a b ha hLeft hLa,hLa]
     congr 1
@@ -133,7 +133,7 @@ theorem ordinal_pair_pop_step_exact
     exact HH.2.trans H1.2.2.symm
   · have hj : ordinalPairSchedule L R (h.map Prod.fst) a=none := by
       unfold ordinalPairSchedule
-      exact dif_neg hs
+      exact dite_eq_right hs
     have hAct : canonicalArrival T=.pop x T.state.unseen T.quota T.valid := by
       unfold canonicalArrival
       rw [hOld]

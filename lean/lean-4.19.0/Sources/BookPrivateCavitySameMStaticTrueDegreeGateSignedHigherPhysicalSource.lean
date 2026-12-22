@@ -85,8 +85,8 @@ theorem degree_gate_physical_second_source_hit (g : Graph) (T : Finset Offer)
   refine hBound.trans ?_
   have hm : (2*(2*P+4*Q))*(k q)≤(2*(2*P+4*Q)) := mul_le_of_le_one_right (by positivity) hk.2.2
   have hs : B*((8*Q^2+(2*P+4*Q)^2)+(2*(2*P+4*Q))*(k q))≤B*((8*Q^2+(2*P+4*Q)^2)+(2*(2*P+4*Q))) :=
-    mul_le_mul_of_nonneg_left (add_le_add_left hm _) hB
-  have hd := div_le_div_of_nonneg_right (add_le_add_left hs (B*(2*X+4*W))) hh.le
+    mul_le_mul_of_nonneg_left (add_le_add_right hm _) hB
+  have hd := div_le_div_of_nonneg_right (add_le_add_right hs (B*(2*X+4*W))) hh.le
   convert hd using 1; ring
 theorem degree_gate_physical_third_source_resource (g : Graph) (T : Finset Offer)
     (hw : ∀ q∈T,Eligible g q) (τ : CutFace T)
@@ -161,8 +161,8 @@ theorem degree_gate_physical_third_source_hit (g : Graph) (T : Finset Offer)
   refine hBound.trans ?_
   have hm : (3*((2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^2))*(k q)≤(3*((2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^2)) := mul_le_of_le_one_right (by positivity) hk.2.2
   have hs : B*((24*Q*Q₂+32*Q^3+3*(2*P+4*Q)*(2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^3)+(3*((2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^2))*(k q))≤B*((24*Q*Q₂+32*Q^3+3*(2*P+4*Q)*(2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^3)+(3*((2*P₂+4*Q₂+8*Q^2)+(2*P+4*Q)^2))) :=
-    mul_le_mul_of_nonneg_left (add_le_add_left hm _) hB
-  have hd := div_le_div_of_nonneg_right (add_le_add_left hs (B*(2*X+4*W))) hh.le
+    mul_le_mul_of_nonneg_left (add_le_add_right hm _) hB
+  have hd := div_le_div_of_nonneg_right (add_le_add_right hs (B*(2*X+4*W))) hh.le
   convert hd using 1; ring
 
 end

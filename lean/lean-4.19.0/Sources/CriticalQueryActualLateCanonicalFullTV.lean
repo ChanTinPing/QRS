@@ -61,7 +61,7 @@ theorem actual_canonical_full_surplus_tape_tv
   have hKeep := actual_canonical_retained_surplus_tape_tv G Wh W d hr k B s depth radius hk hDepth0 hDepth hRadius
     c p hp hp1 hSupport hWidth hHalfRoot hHalfChild hD_ineq hFresh q hq hq1 hCal hQFit ε β hε hβ hβ1 hB hω hMix hMix1
   have hRef := iid_mark_product_discard_tv S F k (fun j hj=>by
-    simpa only [S,if_pos hj,F] using late_ordinal_surplus_mask_nested Wh.r depth radius (H j) (c j)) q hq hq1
+    simpa only [S,ite_eq_left hj,F] using late_ordinal_surplus_mask_nested Wh.r depth radius (H j) (c j)) q hq hq1
   let P := fixedIndependentMarkProduct (fun j=>iidMarkOnMask (F j) q hq hq1) k
   let Q := fixedIndependentMarkProduct (fun j=>iidMarkOnMask (S j) q hq hq1) k
   have hSym : halfMassL1 Q P=halfMassL1 P Q := by
@@ -78,7 +78,7 @@ theorem actual_canonical_full_surplus_tape_tv
       convert ht using 1
       apply sum_congr rfl
       intro j hj
-      simp only [F,S,if_pos (mem_range.mp hj),lateDiscardedOrdinalPositions]
+      simp only [F,S,ite_eq_left (mem_range.mp hj),lateDiscardedOrdinalPositions]
     rw [←sum_mul]
     exact mul_le_mul_of_nonneg_right hm hq
   let T := initCanonical (univ : Finset V) Wh.r hr
@@ -103,7 +103,7 @@ theorem actual_canonical_full_surplus_tape_tv
   calc
     _≤halfMassL1 X Y+(halfMassL1 Y Q+halfMassL1 Q P) :=
       (halfMassL1_triangle X Y P).trans
-        (add_le_add_left (halfMassL1_triangle Y Q P) (halfMassL1 X Y))
+        (add_le_add_right (halfMassL1_triangle Y Q P) (halfMassL1 X Y))
     _≤(4*(Wh.B:ℝ)/D)*(R:ℝ)+(E+(R:ℝ)*q) := add_le_add hXY (add_le_add hYQ hQP)
     _=_ := by ring
 

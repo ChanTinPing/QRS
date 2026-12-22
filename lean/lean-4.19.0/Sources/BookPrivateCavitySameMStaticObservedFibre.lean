@@ -27,7 +27,7 @@ theorem pinnedTwoRow_code_injective (uv : Bool) :
   · ext e
     refine Sym2.inductionOn e (fun x y=> ?_)
     have he := congrFun (congrFun h (Sum.inl x)) (Sum.inl y)
-    simpa [pinnedTwoRowGraph,decide_eq_decide] using he
+    exact decide_eq_decide.mp he
 
 /-- Refine the observation by a fixed row. Use the *exact* total budget rather than
 allowing a truncated subtraction when the two row sizes exceed the budget. -/

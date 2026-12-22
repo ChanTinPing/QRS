@@ -22,7 +22,7 @@ theorem degree_gate_physical_kernel_covariance_error (g : Graph) (T : Finset Off
     let G := degreeGateSignedGram univ (degreeGatePhysicalWeight g T)
     let X := fun τ i=>degreeGateSignedFirstKernel C h s (fun x=>degreeGateIncWeight τ.1 x.1) i
     let J := s*(B*s*n+B*((2/h)*(s+1)))
-    (∀ t∈Icc 0 s,‖exp ℝ ((-t) • C)‖≤B)→
+    (∀ t∈Icc 0 s,‖exp ((-t) • C)‖≤B)→
     (∀ i,‖A (b i)‖≤m ∧ ‖A (A (b i))‖≤n)→
     (∀ i : CutEdge g, |degreeGateIncDegree T i.1/h-1|≤ζ)→
     ∀ i j : CutEdge g,

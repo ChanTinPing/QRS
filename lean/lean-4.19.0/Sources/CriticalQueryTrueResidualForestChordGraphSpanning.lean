@@ -12,11 +12,12 @@ def forestChordPieceGraph (F : Finset (V×V)) (key : V→V) : SimpleGraph V wher
   Adj a b := a≠b ∧ ∃ e∈F,
     (key e.1=a ∧ key e.2=b) ∨ (key e.2=a ∧ key e.1=b)
   symm := by
+    constructor
     intro a b h
     obtain ⟨hN,e,he,h|h⟩:=h
     · exact ⟨hN.symm,e,he,Or.inr ⟨h.2,h.1⟩⟩
     · exact ⟨hN.symm,e,he,Or.inl ⟨h.2,h.1⟩⟩
-  loopless := by intro a h; exact h.1 rfl
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 omit [DecidableEq V] in
 theorem forest_chord_piece_edge_witness (P U : Finset V) (F : Finset (V×V)) (key : V→V)

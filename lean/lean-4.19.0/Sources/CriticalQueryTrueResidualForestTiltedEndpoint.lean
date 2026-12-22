@@ -50,7 +50,7 @@ theorem forest_centered_point_l2 (H : Finset X) (w : X→ℝ) (a : X)
       have he := forest_centered_point_expect H w (fun _=>1) a ha
       simp only [mul_one,forestExpect,hw1,sub_self] at he
       change forestExpect H w (fun x=>forestPoint a x-w a)=0 at he
-      rw [he,mul_zero,sub_zero,forestPoint,if_pos rfl]
+      rw [he,mul_zero,sub_zero,forestPoint,ite_eq_left rfl]
       nlinarith only [sq_nonneg (w a)]
 
 /-- Entrywise relative endpoint error along an actual tilted Markov path.
@@ -99,17 +99,17 @@ theorem forest_path_endpoint_relative (H : Finset X) (μ : ℕ→X→ℝ) (K : �
   rw [hfAdd] at hStep
   change |forestPathEval H K (forestPoint y) k x/q-1|≤_
   rw [hStep]
-  have hR : ((g x+q)/q-1)=g x/q := by field_simp [hq.ne']
+  have hR : ((g x+q)/q-1)=g x/q := by field_simp [hq.ne']; ring
   rw [hR,abs_div,abs_of_pos hq]
   apply (le_div_iff₀ hm).2
-  apply (mul_le_mul_right hb).mp
+  apply (mul_le_mul_iff_left₀ hb).mp
   calc
     _ = |g x| *(m*b)/q := by ring
     _ ≤ |g x| *(b*b)/q := div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hmB hb.le) (abs_nonneg _)) hq.le
     _ = |p*g x| := by
       rw [←pow_two,hb2,abs_mul,abs_of_pos hp]
-      field_simp [hq.ne']; ring
+      field_simp [hq.ne']
     _ ≤ _ := hAbs
 
 end

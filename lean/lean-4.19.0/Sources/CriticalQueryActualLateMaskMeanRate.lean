@@ -78,7 +78,7 @@ theorem actual_late_mask_mean_after_clean_cut
   have hv (i : ↥M) :
       frozenBirthOrdinalDepth C (y i)=(layerOrdinalFromCounts old).queue.generation+v i := by
     by_cases hc : y i∈L.queue.current
-    · simpa only [v,if_pos hc] using (hDV.1 _ hc).trans hGen
+    · simpa only [v,ite_eq_left hc] using (hDV.1 _ hc).trans hGen
     · have hn : y i∈L.queue.next := by
         have hy' : y i∈active L.queue := hFlat.symm ▸ hy i
         exact (List.mem_append.mp hy').resolve_left hc

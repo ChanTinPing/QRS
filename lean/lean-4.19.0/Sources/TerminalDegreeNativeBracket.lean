@@ -39,7 +39,8 @@ theorem degree_driver_completed_sound {R m : ℕ}
     (degree_scout_checked_values_only_reads i (c a) fuel J (Fin.last (m+1)) S x))
   have hC : degreeScoutChecked i (c a) fuel J (Fin.last (m+1)) S (fun o=>x (Event.read o))=some b := by
     rw [←hB]
-    simpa only [degreeDriverRun,degreePackedRecord,degreeDriverProgram,if_pos ha,S,i] using hb
+    simpa only [degreeDriverRun, degreePackedRecord, degreeDriverProgram, degreeStripTaggedRecord,
+      ite_eq_left ha, S, i] using hb
   exact degree_scout_checked_sound i (c a) fuel J (Fin.last (m+1)) S _ b hC
 
 theorem degree_driver_pointwise_certificates {R m : ℕ}

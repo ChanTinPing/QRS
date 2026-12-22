@@ -61,7 +61,7 @@ theorem placebo_two_count (S T : Finset V) (a b : ℕ)
         by_cases h : x∈T
         · rw [Finset.card_erase_of_mem h]
           omega
-        · rw [Finset.erase_eq_of_not_mem h]
+        · rw [Finset.erase_eq_of_notMem h]
           omega
   · intro x _ y _ hxy
     refine Finset.disjoint_left.mpr fun xy hx hy => hxy ?_

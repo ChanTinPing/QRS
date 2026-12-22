@@ -24,7 +24,7 @@ theorem degree_gate_signed_incidence_square_replace_sharp {T : Type*}
     have h2 : |2*u t|≤2*P := by
       rw [abs_mul,abs_of_nonneg (show (0:ℝ)≤2 by norm_num)]
       exact mul_le_mul_of_nonneg_left (hu t ht) (by norm_num)
-    exact (abs_add _ _).trans (add_le_add h2 (hd t ht))
+    exact (abs_add_le _ _).trans (add_le_add h2 (hd t ht))
   exact (sum_le_sum hPt).trans (by rw [←mul_sum]; exact mul_le_mul_of_nonneg_left hQ (by positivity))
 
 theorem degree_gate_signed_second_main_from_gram_and_hit_sharp {T : Type*}
@@ -59,11 +59,11 @@ theorem degree_gate_signed_second_main_from_gram_and_hit_sharp {T : Type*}
       simp only [W,mul_add,sum_add_distrib]
       ring
     rw [hEq]
-    exact (abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add hlog hhit)) hRep)
+    exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add hlog hhit)) hRep)
   have hSQ : |(∑ t∈A,(W t)^2)-4*s^2|≤(Ex+Ey+2*Exy)+(2*P+J)*Q := by
     rw [show (∑ t∈A,(W t)^2)-4*s^2=
       ((∑ t∈A,(u t)^2)-4*s^2)+((∑ t∈A,(W t)^2)-(∑ t∈A,(u t)^2)) by ring]
-    exact (abs_add _ _).trans (add_le_add hSQ₀ hSQ₁)
+    exact (abs_add_le _ _).trans (add_le_add hSQ₀ hSQ₁)
   change |(∑ t∈A,(2*k t*W t-(W t)^2))+4*s+4*s^2|≤_
   rw [show (∑ t∈A,(2*k t*W t-(W t)^2))+4*s+4*s^2=
     2*((∑ t∈A,k t*W t)+2*s)-((∑ t∈A,(W t)^2)-4*s^2) by
@@ -124,7 +124,7 @@ theorem degree_gate_physical_second_main_sharp (g : Graph) (T : Finset Offer)
         ((Y τ l q).d 0+(s/h)*a l τ)+((Y τ r q).d 0+(s/h)*a r τ)+((Y τ e q).d 0+(s/h)*a e τ) := by
       dsimp [z,j]; ring
     rw [heq]
-    exact ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add
+    exact ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add
       (hB l (by simp) τ).2.2.2 (hB r (by simp) τ).2.2.2)) (hB e (by simp) τ).2.2.2)).trans_eq (by ring)
   have hHit := degree_gate_signed_restricted_hit_profile univ k j z h s W (3*(P*η)) (2*R)
     ((C.offers l).card:ℝ) ((C.offers r).card:ℝ) hh hs (by positivity)
@@ -138,7 +138,7 @@ theorem degree_gate_physical_second_main_sharp (g : Graph) (T : Finset Offer)
     (fun τ _=>⟨(hB l (by simp) τ).2.2.1,(hB r (by simp) τ).2.2.1,(hB e (by simp) τ).2.2.1⟩)
     (hY l (by simp)) (hY r (by simp)) (hY e (by simp))
   have hFM' (τ : CutFace T) (_ : τ∈(univ:Finset (CutFace T))) : |f τ l+f τ r|≤2*P :=
-    ((abs_add _ _).trans (add_le_add (hF l (by simp) τ) (hF r (by simp) τ))).trans_eq (by ring)
+    ((abs_add_le _ _).trans (add_le_add (hF l (by simp) τ) (hF r (by simp) τ))).trans_eq (by ring)
   have h := degree_gate_signed_second_main_from_gram_and_hit_sharp univ k (fun τ=>f τ l)
     (fun τ=>f τ r) z d s E E E (4*Elog+4*P) (2*R*(3*(P*η))+4*s*(W+1/h))
     (6*P) (6*P*η) (2*R) (2*P) (6*N) (by positivity) (by positivity) (by positivity) (fun τ _=>hk τ) hCap

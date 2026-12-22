@@ -81,7 +81,7 @@ theorem actual_deep_cohorts_prefix (Q : Queue V) (C : CohortBook Q)
     simp only [zero_add] at ha
     have hh := abs_sub_le (weight (test 0) ((cohortFull C.seed C.history).take k))
       (weight (test (s+1)) ((cohortFull C.seed (C.history.drop (s+1))).take a)) 0
-    simp only [sub_zero,zero_sub,abs_neg] at hh
+    simp only [sub_zero] at hh
     exact hh.trans (add_le_add (by simpa only [Nat.cast_add,Nat.cast_one] using ha)
       (absorb (s+1) a hs))
   · intro k
@@ -100,7 +100,7 @@ theorem actual_deep_cohorts_prefix (Q : Queue V) (C : CohortBook Q)
       (weight (test (s+1)) ((cohortFull C.seed (C.history.drop s)).take a'))
     have h0 := abs_sub_le (weight (test 0) ((childList C.scanned).take k))
       (weight (test (s+1)) ((cohortFull C.seed (C.history.drop s)).take a')) 0
-    simp only [sub_zero,zero_sub,abs_neg] at h0
+    simp only [sub_zero] at h0
     exact h0.trans ((add_le_add (hT.trans (add_le_add ha ha')) (absorb s a' (by omega))).trans_eq
       (by ring))
 

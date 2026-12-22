@@ -39,7 +39,7 @@ theorem actual_scalar_reflection_step (hS : S⊆P) (i : ℕ) (hi : i<K) :
         fifo_exact_pop T.queue born (by simp [hQ])
       rw [hEQ,he]
       simp only [List.tail_cons,List.length_append,List.length_cons,actualPop,observationBirth,
-        List.toFinset_card_of_nodup hn,Nat.cast_add,Nat.cast_one,if_pos (List.cons_ne_nil _ _)]
+        List.toFinset_card_of_nodup hn,Nat.cast_add,Nat.cast_one,ite_eq_left (List.cons_ne_nil _ _)]
       exact ⟨by ring,Or.inl True.intro⟩
     | restart x hQ hx hD =>
       have hno : x∉T.roots := by
@@ -51,7 +51,7 @@ theorem actual_scalar_reflection_step (hS : S⊆P) (i : ℕ) (hi : i<K) :
       have hNew := fifo_exact_restart 0 x
       change ((active (afterRestart 0 x)).length:ℝ)-((insert x T.roots).card:ℝ)=_ ∧ _
       simp only [hNew,hQ,List.length_nil,List.length_cons,Nat.cast_one,Nat.cast_zero,ne_eq,not_true_eq_false,
-        if_false,card_insert_of_not_mem hno,Nat.cast_add,actualRestart,add_zero]
+        ite_false,card_insert_of_notMem hno,Nat.cast_add,actualRestart,add_zero]
       exact ⟨by ring,Or.inr ⟨True.intro,True.intro⟩⟩
   have hh := hStep (C.transitions i hi) (C.invariant hS i hi.le) (C.root_pending i hi.le)
   simpa [queueLen,rootCount,netOffspring,popIndices,hi,births] using hh

@@ -40,7 +40,7 @@ theorem native_predictable_error_count_scale
     have hh := mul_le_mul hr hD hd (show 0≤2*R by positivity)
     have hm : (r:ℝ)*D≤2*N := by unfold N; nlinarith only [hh]
     have h := div_le_div_of_nonneg_right hm (mul_nonneg hn.le hn'.le)
-    have he : 2*N/(N*(N-1))=2/(N-1) := by field_simp [hn.ne',hn'.ne']; ring
+    have he : 2*N/(N*(N-1))=2/(N-1) := by field_simp [hn.ne',hn'.ne']
     rw [he] at h
     have hj := div_le_div_of_nonneg_left (show (0:ℝ)≤2 by norm_num) (half_pos hn) hn2
     have hk : 2/(N/2)≤4*R^q := by
@@ -119,7 +119,7 @@ theorem native_late_signed_lump_power
     (latePhysicalPowerMul R e K (-2) a hR0 he0 hK0.le he hK).trans (mono (by unfold w; linarith))
   have hRoot : b*(r/R^2)*√(K*F)≤2*R^w := by
     have hc := div_le_div_of_nonneg_right hr (sq_nonneg R)
-    have hq : r/R^2≤2*R^(-1:ℝ) := hc.trans_eq (by rw [Real.rpow_neg hR0.le,Real.rpow_one]; field_simp [hR0.ne']; ring)
+    have hq : r/R^2≤2*R^(-1:ℝ) := hc.trans_eq (by rw [Real.rpow_neg hR0.le,Real.rpow_one]; field_simp [hR0.ne'])
     have hB := hSub b (r/R^2) 2 hb0 (by positivity) (by norm_num) hb hq
     have hs := native_sqrt_power_upper hR0 (by positivity : 0≤K*F)
       (latePhysicalPowerMul R K F a (a+1+η) hR0 hK0.le hF0 hK hF)

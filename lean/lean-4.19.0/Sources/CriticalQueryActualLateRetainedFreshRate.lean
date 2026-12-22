@@ -77,7 +77,7 @@ theorem actual_late_retained_fresh_rate_debt
     have he : hostHits G x (neighbors G y)=neighbors G x∩neighbors G y := by
       ext v
       simp [hostHits,neighbors,and_comm]
-    rw [codegreeOff,if_neg hxy,he]
+    rw [codegreeOff,ite_eq_right hxy,he]
   have hcB : c≤(Wh.B:ℝ) := hNC ▸ Wh.codegrees x y hxy
   have hroot := literal_root_exclusion_of_deep_parent G S.state x y xs hNow hGen hRoot
   have hLoss := exact_fresh_codegree_loss G S.state.processed S.state.roots x y hroot
@@ -108,7 +108,7 @@ theorem actual_late_retained_fresh_rate_debt
   have hAbs : |D-m|≤|degreeReal G x-D|+L := by
     have hT := abs_sub_le D (degreeReal G x) m
     rw [abs_sub_comm D (degreeReal G x),abs_of_nonneg (sub_nonneg.mpr hdeg)] at hT
-    exact hT.trans (add_le_add_left (by linarith only [hBudget]) _)
+    exact hT.trans (add_le_add_right (by linarith only [hBudget]) _)
   have hRate := exact_fresh_to_raw_rate c f D m hf hfc hD hm
   have hFrac : 1/m≤4/D := by
     rw [div_le_div_iff₀ hm hD]

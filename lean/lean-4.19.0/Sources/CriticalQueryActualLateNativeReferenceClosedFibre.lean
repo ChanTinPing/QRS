@@ -69,7 +69,7 @@ theorem native_reference_closed_readout_at_stop
   unfold nativeEncodeExactStop stoppedVisibleKnown stoppedPrefixOrdinalPairs
   dsimp only
   have hk' : (ordinalFromCounts (finalHistory j [] (refMacroCountPath R W j x))).known≤R.card := hKnown.symm ▸ hLen
-  rw [dif_pos hk',dif_pos hk']
+  rw [dite_eq_left hk',dite_eq_left hk']
   have hCast (k : ℕ) (e : k=L.length) (hk : k≤R.card) :
       (some (⟨k,Nat.lt_succ_of_le hk⟩,putFirstOrdinalPairs hk (finiteOrdinalPairs k U)) :
         NativeVisibleClosedGraph R.card)=
@@ -99,15 +99,16 @@ theorem native_reference_closed_graph_constant_on_first_empty_fibre
       literalInducedPairs (referenceRosterGraph R y) U := by
     ext B
     rcases B with ⟨v,u⟩
+    simp only [literalInducedPairs,mem_filter,Finset.mem_product]
     by_cases hv : v∈U <;> by_cases hu : u∈U
     · by_cases he : u=v
       · subst u
-        simp [literalInducedPairs,referenceRosterGraph]
+        simp [referenceRosterGraph]
       · have hVal := hEd v hv u (hsub hu) he
-        simp [literalInducedPairs,referenceRosterGraph,hVal]
-    · simp [literalInducedPairs,hu]
-    · simp [literalInducedPairs,hv]
-    · simp [literalInducedPairs,hv]
+        simp [referenceRosterGraph,hVal]
+    · simp [hu]
+    · simp [hv]
+    · simp [hv]
   obtain ⟨hLx,hRx⟩ := native_reference_closed_readout_at_stop R W K T j hW hj hT d x hx hsx
   obtain ⟨hLy,hRy⟩ := native_reference_closed_readout_at_stop R W K T j hW hj hT d y hy hsy
   rw [hRx,hRy]

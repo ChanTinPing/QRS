@@ -47,7 +47,7 @@ theorem actual_piece_multipliers_le :
       (by simpa only [Fintype.card_coe] using (actual_kept_hull_card (hA:=hA) (S:=S) m))
   have hPi :
       (∏ q : J,(actualPieceSource q.1 q.2).multiplier)≤((2:ℝ)^m*4)^(Fintype.card J) :=
-    (Finset.prod_le_prod (s:=univ) (fun q _=>reduced_source_multiplier_nonneg (actualPieceSource q.1 q.2))
+    (Finset.prod_le_prod₀ (s:=(univ : Finset J)) (fun q _=>reduced_source_multiplier_nonneg (actualPieceSource q.1 q.2))
       (fun q _=>hW q.1 q.2)).trans_eq (by rw [prod_const,card_univ])
   simp only [J,Fintype.prod_sigma] at hPi
   exact hPi.trans (pow_le_pow_right₀ hbase hcard)

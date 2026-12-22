@@ -19,10 +19,9 @@ noncomputable section
 
 def degreeTieProxy {V : Type*} (G : SimpleGraph V) (answer : Sym2 V→Bool) : SimpleGraph V where
   Adj u v := G.Adj u v ∧ answer s(u,v)=true
-  symm := by
-    intro u v h
-    exact ⟨G.symm h.1,by simpa only [Sym2.eq_swap] using h.2⟩
-  loopless := fun _ h=>G.loopless _ h.1
+  symm := ⟨fun _ _ h =>
+    ⟨G.adj_symm h.1, by simpa only [Sym2.eq_swap] using h.2⟩⟩
+  loopless := ⟨fun u h => G.loopless.irrefl u h.1⟩
 
 theorem degree_tie_proxy_below {V : Type*} (G : SimpleGraph V) (answer : Sym2 V→Bool) :
     degreeTieProxy G answer≤G :=

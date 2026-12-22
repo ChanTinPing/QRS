@@ -50,7 +50,7 @@ theorem native_nominal_exact_density_tuned_offset (n : ℕ) (hn : 4≤n)
       field_simp [hD0.ne',hS'.ne']; ring
     have h1 : (x-1)/S-2*S= -1/S := by
       calc
-        _ = (x-1-2*S^2)/S := by field_simp [hS'.ne']; ring
+        _ = (x-1-2*S^2)/S := by field_simp [hS'.ne']
         _ = _ := by rw [hS2]; ring
     rw [h0]
     calc
@@ -101,7 +101,7 @@ theorem native_0795_nominal_growing_critical_labelled_tv (ε : ℝ) (hε : 0<ε)
       prob (nativeRankSampleLaw n) (b₀ n) +
         (prob (nativeRankSampleLaw n) (terminalHostDegreeBad n)+
           prob (nativeRankSampleLaw n) (nativeNominalEdgeBiasBad 1 n)) :=
-    (finite_prob_or_bound _ _ _).trans (add_le_add_left (finite_prob_or_bound _ _ _) _)
+    (finite_prob_or_bound _ _ _).trans (add_le_add_right (finite_prob_or_bound _ _ _) _)
   have hE := degree_gate_true_terminal_edge_precision 1 one_pos
   have hDebt0 := hb₀.add (terminal_host_degree_bad_tendsto.add hE)
   simp only [add_zero] at hDebt0

@@ -73,6 +73,6 @@ theorem degree_gate_forward_word (s : DegreeGateCoverChart) (hs : DegreeGateTree
   congr 1
   have hEq := congrArg (fun z=>if hz : z∈s.graph then degreeGateResourceAddress s hs z hz else []) hParent
   have hParMem := (degree_gate_tree_parent_decreases s q u hu hChild).1
-  simpa only [dif_pos hParMem,dif_pos he] using hEq
+  simpa only [dite_eq_left hParMem,dite_eq_left he] using hEq
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

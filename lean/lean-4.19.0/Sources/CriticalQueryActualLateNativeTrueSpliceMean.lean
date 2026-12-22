@@ -56,7 +56,7 @@ theorem native_true_first_empty_physical_splice_mean
     have hS0 := pos_of_mul_pos_left hSample ((orderedSampleTape G W S n T).nonneg w)
     have hS : S∈(univ : Finset V).powersetCard r := by
       by_contra he
-      have h0 : (retainedSliceLaw univ r hr).mass S=0 := by unfold retainedSliceLaw; exact if_neg he
+      have h0 : (retainedSliceLaw univ r hr).mass S=0 := by unfold retainedSliceLaw; exact ite_eq_right he
       linarith
     have hw : 0<(orderedSampleTape G W S n T).mass w :=
       pos_of_mul_pos_right hSample ((retainedSliceLaw univ r hr).nonneg S)
@@ -66,14 +66,14 @@ theorem native_true_first_empty_physical_splice_mean
       rw [←hh]
       unfold mapLaw pushMass
       refine hw.trans_le ?_
-      letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
+      let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
       have hNon (v : Path (IntegerAction W×OrderedArrival W V) n) (_ : v∈univ) :
           0≤(if takeTape n j hj v=z then (orderedSampleTape G W S n T).mass v else 0) := by
         split
         · exact (orderedSampleTape G W S n T).nonneg _
         · rfl
       have hsum := single_le_sum hNon (mem_univ w)
-      rw [if_pos (show takeTape n j hj w=z from rfl)] at hsum
+      rw [ite_eq_left (show takeTape n j hj w=z from rfl)] at hsum
       exact hsum
     by_cases h : firstLateEmpty K n (mapPath Prod.fst n w)=some j
     · have hStop := (ordinal_first_late_empty_on_fine_prefix K n j hj w).mp h
@@ -81,10 +81,10 @@ theorem native_true_first_empty_physical_splice_mean
       change P.mass (S,w)*(if firstLateEmpty K n (mapPath Prod.fst n w)=some j then
         pathMean (uniformlyRelabelPairs (nativeOrdinalSamplePairs G r d S)) f else 0)=
         P.mass (S,w)*(if firstLateEmpty K n (mapPath Prod.fst n w)=some j then g z (S∩(F z).state.unseen) else 0)
-      simp only [h,if_true]
+      simp only [h,ite_true]
       unfold g nativeActualClosedHoleGraphRead
-      rw [dif_pos hK,←hGraph]
-    · simp only [h,if_false,mul_zero]
+      rw [dite_eq_left hK,←hGraph]
+    · simp only [h,ite_false,mul_zero]
   · have he : P.mass (S,w)=0 := le_antisymm (not_lt.mp hP) (P.nonneg _)
     change P.mass (S,w)*_=P.mass (S,w)*_
     rw [he,zero_mul,zero_mul]

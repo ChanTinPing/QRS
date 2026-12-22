@@ -44,7 +44,7 @@ theorem fullKeep_loss_eventually
     (fun j hj=>by have := (Finset.mem_Icc.mp hj).1; omega) (n^(1/16:ℝ)) (staticGlobalDegreeCap n) C
     (by positivity) hd' hC hCycle
   exact (actualStaticFullKeep_mass_loss L (P i) (hP i)).trans
-    (add_le_add (add_le_add_right (add_le_add hGeom hBig) _) hShort)
+    (add_le_add (add_le_add_left (add_le_add hGeom hBig) _) hShort)
 
 end JSP960.BookPrivateCavity.SameM
 

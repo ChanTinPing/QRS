@@ -44,10 +44,10 @@ theorem native_0795_growing_joint_actual_host_tv (ε : ℝ) (hε : 0<ε) :
     have hX := eventTVBound_pushMass hLoc (nativeCanvasLift hk')
     have hLocal : EventTVBound (KA z).mass (KB z).mass (ε/2) := by
       unfold KA KB
-      rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dif_pos ⟨hn,hk'⟩,dif_pos ⟨hk',hq,h1⟩]
+      rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dite_eq_left ⟨hn,hk'⟩,dite_eq_left ⟨hk',hq,h1⟩]
       rw [←native_er_uniform_relabel_is_same_TF_law]
       exact hX
-    simpa only [zero_add] using eventTVBound_pushMass hLocal (addHost z)
+    simpa only [zero_add] using! eventTVBound_pushMass hLocal (addHost z)
   have hMix := native_common_outer_risk P A B (b n) (fun _=>0) (ε/2)
     (fun _=>le_rfl) (by positivity) hLoc
   have hMean : pathMean (nativeFiniteOutcomeLaw P) (fun _=>0)=0 := by simp [pathMean]

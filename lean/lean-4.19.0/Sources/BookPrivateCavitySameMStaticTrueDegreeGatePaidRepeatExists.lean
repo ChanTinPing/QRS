@@ -20,7 +20,7 @@ theorem degree_gate_first_repeat_in_order {X Y : Type*} (φ : X→Y) (A : List X
         by_contra hm
         apply hA
         rw [List.map_append,List.map_singleton,List.nodup_append]
-        exact ⟨hU,by simp,fun a ha ht=>hm ((List.mem_singleton.mp ht) ▸ ha)⟩
+        exact ⟨hU,by simp,fun a ha b ht hab=>hm ((hab.trans (List.mem_singleton.mp ht)) ▸ ha)⟩
       exact ⟨U,t,[],rfl,hU,hM⟩
     · obtain ⟨B,x,C,hBC,hB,hx⟩ := ih hU
       exact ⟨B,x,C++[t],by simp [hBC,List.append_assoc],hB,hx⟩
@@ -69,7 +69,7 @@ theorem degree_gate_first_repeat_after_prefix {X Y : Type*} (φ : X→Y)
         by_contra hm
         apply hA
         rw [List.map_append,List.map_singleton,←List.append_assoc,List.nodup_append]
-        exact ⟨hU,by simp,fun a ha ht=>hm ((List.mem_singleton.mp ht) ▸ ha)⟩
+        exact ⟨hU,by simp,fun a ha b ht hab=>hm ((hab.trans (List.mem_singleton.mp ht)) ▸ ha)⟩
       exact ⟨U,t,[],rfl,hU,hM⟩
     · obtain ⟨B,x,C,hBC,hB,hx⟩ := ih hU
       exact ⟨B,x,C++[t],by simp [hBC,List.append_assoc],hB,hx⟩

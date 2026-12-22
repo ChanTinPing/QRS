@@ -21,7 +21,7 @@ theorem exactPositiveOverlap_normalized_second_term
     (∑ p : (U↪V)×(W↪V), (if (exactPositiveOverlapChart p.1 p.2).1.Nonempty then w p else 0))/n^5 ≤
       (Fintype.card (@ExactPositiveOverlapChart U W):ℝ)*C*n^(-1/2:ℝ) := by
   classical
-  letI : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
   let n : ℝ := Fintype.card V
   let Q (c : @ExactPositiveOverlapChart U W) := C*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ)
   let hq (c : @ExactPositiveOverlapChart U W) : ℝ :=
@@ -40,13 +40,13 @@ theorem exactPositiveOverlap_normalized_second_term
         have h₃ : 2*(c.1.card-1)+δ≤e := by omega
         have h := positiveOverlap_scale n hn' (Fintype.card U+Fintype.card W) e c.1.card δ
           (by push_cast; exact hE) h₁ hδ (by omega) h₃
-        simp only [hq,hc,if_true,Nat.cast_pow]
+        simp only [hq,hc,ite_true,Nat.cast_pow]
         change n^(Fintype.card U+Fintype.card W-c.1.card)*Q c/n^5≤_
         unfold Q
         rw [show n^(Fintype.card U+Fintype.card W-c.1.card)*(C*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ))/n^5=
           C*(n^(Fintype.card U+Fintype.card W-c.1.card)*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ)/n^5) by ring]
         exact mul_le_mul_of_nonneg_left h hC
-      · simp only [hq,hc,if_false,zero_div]
+      · simp only [hq,hc,ite_false,zero_div]
         positivity
     _ = _ := by simp [n,nsmul_eq_mul,mul_assoc]
 

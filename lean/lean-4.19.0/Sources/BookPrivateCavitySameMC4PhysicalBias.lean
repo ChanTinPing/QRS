@@ -49,7 +49,7 @@ theorem physical_color_scaled_error (A : V→V→Bool) (hZ : ∀ v,A v v=false)
     calc
       _ ≤ (((e*d)^2+L*d)*(L*d^3))/2 := hR.trans (div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_left hU (by positivity)) (by norm_num))
-      _ = ((L*e^2+L^2/d)/2)*d^5 := by field_simp [hd₀.ne']; ring
+      _ = ((L*e^2+L^2/d)/2)*d^5 := by field_simp [hd₀.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_right hη₂ (by positivity)
   have hb := physical_color_C4_exact_cancellation A hZ hS hT hn
   change physicalFullColor A-4*((Fintype.card V:ℝ)-3)*signedC4 (centeredAdjacency A p)=

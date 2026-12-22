@@ -43,7 +43,7 @@ theorem degree_aux_true_rooted_logtemplate_L2 {a c : ℝ}
     have h := mul_le_mul_of_nonneg_left hAv
       (show 0≤(A.card:ℝ)*(p^(s:ℝ)*p^(s:ℝ))*(2*b) by positivity)
     nlinarith only [h]
-  have hL := hL2 h hh A F s B hF hs (hOverlap.trans (add_le_add_left hBB _))
+  have hL := hL2 h hh A F s B hF hs (hOverlap.trans (add_le_add_right hBB _))
   refine hL.trans_eq ?_
   dsimp [B,ν]
   ring

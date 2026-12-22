@@ -71,7 +71,7 @@ theorem forest_chart_cut_expand_all (A C : ForestMarkedChart V X) (H : Finset X)
           ForestMarkedChart.factor]
       | some a =>
         simp only [L,W,forestCutExpansionSlots,forestCutExpansionFactor,hj,hp,Option.some_ne_none,
-          or_self,if_false]
+          or_self,ite_false]
         rw [forest_chart_cut_factor_out C J μ none f i hj,ForestMarkedChart.factor,hp]
         obtain ⟨hE,hN,hOff⟩:=forest_chart_trace_drop_last A C H T w hTrace i (hT i hi)
         have ha := (hC.1 i (hT i hi) a hp).1
@@ -101,7 +101,7 @@ theorem forest_chart_cut_expand_all (A C : ForestMarkedChart V X) (H : Finset X)
       | some k =>
         have hk := (hC.1 i (hT i hi) k hp).1
         have hkv : k≠v := fun h=>hOff (h ▸ hk)
-        simp only [W,forestCutExpansionFactor,hj',if_false,hp,Function.update_of_ne hkv]
+        simp only [W,forestCutExpansionFactor,hj',ite_false,hp,Function.update_of_ne hkv]
         apply forest_trace_weight_congr_labels
         intro y hy
         have hne : y≠v := fun h=>hTrace.2 i (hT i hi) j (hT j hj) hij hy (h ▸ hw)

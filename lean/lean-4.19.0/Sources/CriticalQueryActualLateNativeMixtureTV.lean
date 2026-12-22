@@ -51,10 +51,10 @@ theorem native_common_outer_risk {X A : Type*}
   let Q := nativeFiniteOutcomeLaw P
   have hh (x : X) : halfMassL1 (A₀ x) (B₀ x)≤bit (bad x)+e x+δ := by
     cases hx : bad x with
-    | false => simpa only [hx,bit,Bool.false_eq_true,if_false,zero_add] using
+    | false => simpa only [hx,bit,Bool.false_eq_true,ite_false,zero_add] using
         (halfMassL1_le_of_EventTV (A₀ x) (B₀ x) (e x+δ) (h x hx))
     | true =>
-      exact (native_halfMassL1_unit _ _).trans (by simp only [hx,bit,if_true]; linarith only [he x,hδ])
+      exact (native_halfMassL1_unit _ _).trans (by simp only [bit,ite_true]; linarith only [he x,hδ])
   have hM : pathMean Q (fun x=>halfMassL1 (A₀ x) (B₀ x))≤
       prob P bad + pathMean Q e + δ := by
     have hN : pathMean Q (fun x=>halfMassL1 (A₀ x) (B₀ x))≤
@@ -63,7 +63,6 @@ theorem native_common_outer_risk {X A : Type*}
       exact sum_le_sum (fun x _=>mul_le_mul_of_nonneg_left (hh x) (Q.nonneg x))
     convert hN using 1
     symm
-    change pathMean Q (fun x=>bit (bad x)+e x+δ)=_
     unfold pathMean
     simp only [mul_add,sum_add_distrib,←sum_mul,Q.total,one_mul]
     rw [←pathMean,native_finite_outcome_probability P bad]

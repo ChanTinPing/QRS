@@ -37,7 +37,6 @@ theorem forest_tilt_pair_conditional_exact (H : Finset X) (w : X→ℝ) (P : X�
   let b := forestKernelApply H P (fun y=>C y*v y) x
   change w x*(A x*u x*b)=Z*(w x*A x*a/Z*(u x*(b/a)))
   field_simp [show a≠0 from hPC x hx,show Z≠0 from hZ]
-  ring
 
 /-- The conditional step in the true tilted two-point law contracts
 centered scores from the recipient marginal to the source marginal. -/
@@ -92,7 +91,7 @@ theorem forest_tilted_conditional_contract (H : Finset X) (w : X→ℝ) (P : X�
   change forestL2 H μ u≤4352*ω*forestL2 H ν v
   by_cases h : forestL2 H μ u=0
   · rw [h]; positivity
-  · apply (mul_le_mul_right (lt_of_le_of_ne hL0 (Ne.symm h))).mp
+  · apply (mul_le_mul_iff_left₀ (lt_of_le_of_ne hL0 (Ne.symm h))).mp
     nlinarith only [hCov]
 
 end

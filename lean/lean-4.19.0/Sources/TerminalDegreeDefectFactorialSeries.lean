@@ -25,7 +25,7 @@ theorem degree_three_path_factorial_sum
       _=_ := by unfold timeBudget scale; field_simp; ring
   have hExp : Real.exp (3*x)≤(scale D)^12 := by
     refine (Real.exp_le_exp.mpr (by linarith : 3*x≤12*Real.log (scale D))).trans_eq ?_
-    rw [show (12:ℝ)=((12:ℕ):ℝ) by norm_num,Real.exp_nat_mul,Real.exp_log (scale_pos hD.le)]
+    rw [show (12:ℝ)=((12:ℕ):ℝ) by norm_num,Real.exp_natCast_mul,Real.exp_log (scale_pos hD.le)]
   have hSum := three_chain_sum_le_exp S T U hx 0
   simp only [pow_zero,one_mul] at hSum
   have hFac : 0≤A*(scale D)^3 := mul_nonneg hA (pow_nonneg (scale_pos hD.le).le _)

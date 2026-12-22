@@ -51,8 +51,8 @@ theorem normalized_tilt_total_variation (p : FiniteLaw α) (w : α → ℝ) (c �
   have hrep (x : α) : |d x| = p.mass x * |w x-μ| / μ := by
     have hh : d x = p.mass x*(w x-μ) / μ := by
       dsimp [d,tiltedMass,μ]
-      field_simp [hμ0.ne']
-      ring
+      field_simp [show mean p w ≠ 0 from hμ0.ne']
+
     rw [hh, abs_div,abs_mul,abs_of_nonneg (p.nonneg x),abs_of_pos hμ0]
   have habs : ∑ x, p.mass x * |w x-μ| ≤ 2*ε := by
     have hpoint (x : α) : p.mass x*|w x-μ| ≤ p.mass x*(|w x-c|+|μ-c|) := by
@@ -119,8 +119,8 @@ theorem nearby_conditioning_tv (p : FiniteLaw α) (u v : α → ℝ) (ε : ℝ)
         rw [sum_add_distrib,← sum_div,← sum_div,← sum_mul]
         change _ / μ + ν*|ν-μ|/(μ*ν) = _
         unfold mean
-        field_simp [hu.ne',hv.ne']
-        ring
+        field_simp [show μ ≠ 0 from hu.ne',show ν ≠ 0 from hv.ne']
+
       _ ≤ 2*ε/μ := by
         rw [← add_div, two_mul]
         exact div_le_div_of_nonneg_right (add_le_add he hm) hu.le

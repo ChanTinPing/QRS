@@ -10,7 +10,7 @@ variable {V : Type*} [DecidableEq V]
 
 theorem referenceBatchTime_mono (R : Finset V) (x : Finset V→Bool) :
     Monotone (referenceBatchTime R x) :=
-  monotone_nat_of_le_succ (fun i => by rw [referenceBatchTime]; omega)
+  monotone_nat_of_le_succ (fun i => by change referenceBatchTime R x i ≤ referenceBatchTime R x i + _ + _; omega)
 
 theorem referenceReadyTime_batch (R : Finset V) (x : Finset V→Bool) (i : ℕ) :
     referenceBatchTime R x i≤referenceReadyTime R x i := by
@@ -36,7 +36,7 @@ theorem referenceBatchTime_trace_eq (R : Finset V) (x y : Finset V→Bool) (H : 
     have he := ih hLe
     have hrun := (referenceFullFIFO R).trace_agreement_prefix x y H refFIFOStart h
       (referenceBatchTime R x i) hLe
-    rw [referenceBatchTime,referenceBatchTime,←he,hrun]
+    simp only [referenceBatchTime, ← he, hrun]
 
 theorem referenceReadyTime_trace_eq (R : Finset V) (x y : Finset V→Bool) (H : ℕ)
     (h : (referenceFullFIFO R).readTrace x H refFIFOStart=(referenceFullFIFO R).readTrace y H refFIFOStart)

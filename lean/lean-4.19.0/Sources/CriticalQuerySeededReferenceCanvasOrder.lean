@@ -31,7 +31,7 @@ theorem seeded_reference_physical_canvas_root_order {r : ℕ} (roots roots' : Li
   by_cases hSize : (seededReferenceReachSet univ roots.toFinset x).card≤H
   · have hL := h.mpr hSize
     have hR := h'.mpr (hRoots ▸ hSize)
-    rw [if_pos hL,if_pos hR]
+    rw [ite_eq_left hL,ite_eq_left hR]
     have hQ := (seeded_reference_legal_is_closed roots hND T W H hW x d hL).1
     have hQ' := (seeded_reference_legal_is_closed roots' hND' T W H hW x d hR).1
     have he := seeded_reference_completed_footprint_orderless univ roots roots' hRoots (subset_univ _) hND hND'
@@ -40,7 +40,7 @@ theorem seeded_reference_physical_canvas_root_order {r : ℕ} (roots roots' : Li
 
   · have hN := fun hh=>hSize (h.mp hh)
     have hN' := fun hh=>hSize (hRoots.symm ▸ h'.mp hh)
-    rw [if_neg hN,if_neg hN']
+    rw [ite_eq_right hN,ite_eq_right hN']
 
 #print axioms seeded_reference_physical_canvas_root_order
 end

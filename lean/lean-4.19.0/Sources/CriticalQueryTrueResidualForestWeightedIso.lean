@@ -36,7 +36,7 @@ theorem forest_link_negative_of_centered (p : V→ℝ) (P : V→V→ℝ)
     simp only [←sum_mul,hSt,c,forestLinkMean]
   have h4 : (∑ x,∑ y,p x*P x y)=1 := by
     simp only [←mul_sum,hRow,mul_one,hp]
-  simp only [he,sum_add_distrib,sum_sub_distrib,←mul_sum,h1,h2,h3,h4,hRow,mul_one,hp] at h0
+  simp only [he,sum_add_distrib,sum_sub_distrib,←mul_sum,h3,hRow,mul_one,hp] at h0
   change (∑ x,p x*g x*forestLinkApply P g x)-c*c-c*c+c^2≤0 at h0
   change _≤c^2
   nlinarith only [h0]

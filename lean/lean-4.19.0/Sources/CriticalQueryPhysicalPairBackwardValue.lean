@@ -137,7 +137,7 @@ theorem pairBackwardValue_physical_reveal
   let P := ordinaryNeighborLaw G hNeighbors
   cases side
   all_goals
-    simp only [Bool.false_eq_true,if_false,if_true] at hS hSub hRoom hLoss
+    simp only [Bool.false_eq_true,ite_false,ite_true] at hS hSub hRoom hLoss
     dsimp only
   · rw [←pairBackwardValue_reveal_left_exact P f C hS]
     apply bounded_expectation_of_halfMassL1 _ _ _ _ _ hB (fun x=>pairBackwardValue_abs P f _ B hF)

@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryTrueResidualForestActualOriginalRowPhysical
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
@@ -14,7 +14,7 @@ private theorem forest_exp_neg_three_halves : (1/5:ℝ)≤Real.exp (-(3/2:ℝ)) 
   have he1 : Real.exp 1≤11/4 := Real.exp_one_lt_d9.le.trans (by norm_num)
   have hCube := pow_le_pow_left₀ (Real.exp_nonneg 1) he1 3
   have hId : Real.exp (3/2:ℝ)^2=(Real.exp 1)^3 := by
-    rw [pow_two,←Real.exp_add,←Real.exp_nat_mul]
+    rw [pow_two,←Real.exp_add,←Real.exp_natCast_mul]
     norm_num
   rw [hId.symm] at hCube
   have hh : Real.exp (3/2:ℝ)≤5 := by
@@ -44,7 +44,7 @@ theorem forest_original_base_size_good
   have hρU : ρ≤2/R := by
     unfold ρ
     rw [hN]
-    exact (div_le_div_of_nonneg_right hkU (sq_nonneg R)).trans_eq (by field_simp; ring)
+    exact (div_le_div_of_nonneg_right hkU (sq_nonneg R)).trans_eq (by field_simp)
   have hRd : ρ*d≤3/2 := (mul_le_mul hρU hdU hd (by positivity)).trans_eq (by field_simp; ring)
   have hC : 1/5≤Real.exp (-ρ*d) := forest_exp_neg_three_halves.trans (Real.exp_le_exp.mpr (by linarith only [hRd]))
   have hMean := forest_hole_size_mean_center G H k D hk hRoom hDeg d σ hd hCorr
@@ -55,7 +55,7 @@ theorem forest_original_base_size_good
     linarith only [(abs_le.mp hMean).1,hB,hM]
   have hθD : θ*((D:ℝ)+1)≤3/2048 := by
     have hD3 : (D:ℝ)+1≤3*R := by linarith only [hDU,hR]
-    exact (mul_le_mul_of_nonneg_left hD3 hθ).trans_eq (by unfold θ; field_simp; ring)
+    exact (mul_le_mul_of_nonneg_left hD3 hθ).trans_eq (by unfold θ; field_simp)
   have hc : θ*((D:ℝ)+1)≤1 := hθD.trans (by norm_num)
   have hTail := forest_hole_size_tail G H k D hk.le hDeg θ t hθ hc
   refine (sliceMean_mono _ _ _ _ ?_).trans (hTail.trans ?_)
@@ -66,10 +66,9 @@ theorem forest_original_base_size_good
         change f S<(H.card:ℝ)/8 at hb
         have ht : t≤-(f S-μ) := by unfold t; rw [←hN]; linarith only [hMu,hb,hNc]
         exact ht.trans (neg_le_abs _)
-      rw [if_pos hdv]
+      rw [ite_eq_left hdv]
     · split <;> norm_num
-  · dsimp only
-    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  · apply mul_le_mul_of_nonneg_left _ (by norm_num)
     apply Real.exp_le_exp.mpr
     have h := mul_le_mul hkU (pow_le_pow_left₀ (by positivity : 0≤θ*((D:ℝ)+1)) hθD 2)
       (sq_nonneg _) (by positivity : 0≤2*R)

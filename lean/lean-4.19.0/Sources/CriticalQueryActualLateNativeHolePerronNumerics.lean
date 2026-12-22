@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryActualLateNativeHoleDensityScales
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
@@ -15,7 +15,7 @@ theorem native_late_perron_power_budgets (j : ℕ) :
     0<ρ ∧ ρ≤1 ∧ 3/4≤((1-ρ)/(1+2*v))^j ∧ (1+ρ)^j≤7/4 := by
   intro ρ v hv hvU
   have hρ : 0<ρ := by dsimp [ρ]; positivity
-  have he : ρ*((j:ℝ)+1)=1/100 := by dsimp [ρ]; field_simp; ring
+  have he : ρ*((j:ℝ)+1)=1/100 := by dsimp [ρ]; field_simp
   have hρr : (j:ℝ)*ρ≤1/100 := by linarith only [he,hρ]
   have hρU : ρ≤1/100 := by linarith only [he,mul_nonneg (Nat.cast_nonneg j) hρ.le]
   have hρ1 : ρ≤1 := hρU.trans (by norm_num)
@@ -32,7 +32,7 @@ theorem native_late_perron_power_budgets (j : ℕ) :
     simp only [sub_eq_add_neg]
     nlinarith only [hLow,hVm,hρr]
   have hExp : (1+ρ)^j≤Real.exp ((j:ℝ)*ρ) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     have he : 1+ρ≤Real.exp ρ := by simpa only [add_comm] using Real.add_one_le_exp ρ
     exact pow_le_pow_left₀ (by positivity) he j
   have hEx : Real.exp (1/100:ℝ)≤7/4 := by
@@ -92,7 +92,7 @@ theorem native_hole_perron_spectral_cut :
       rw [mul_pow,←Real.rpow_mul_natCast hn0.le,mul_assoc,←Real.rpow_add_one hn0.ne']
       have he : -β*(j:ℝ)+1= -((j:ℝ)*β-1) := by ring
       rw [he]
-      exact (mul_le_mul_of_nonneg_left hnP (by positivity : (0:ℝ)≤2496^j)).trans_eq (by field_simp; ring)
+      exact (mul_le_mul_of_nonneg_left hnP (by positivity : (0:ℝ)≤2496^j)).trans_eq (by field_simp)
     exact (mul_le_mul (pow_le_pow_left₀ (by positivity) hLow j) hh' (Nat.cast_nonneg _)
       (by positivity)).trans hN
 

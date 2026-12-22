@@ -39,7 +39,7 @@ theorem reference_mark_rate_depletion_bill
   have hB := reference_one_sub_bern_power q (L-1) hq hq₁
   have hL : ((L-1:ℕ):ℝ)≤(L:ℝ) := by exact_mod_cast Nat.sub_le L 1
   have hBB := hB.trans (mul_le_mul_of_nonneg_right hL hq)
-  have hD' : D≤r-m+m*((L:ℝ)*q) := add_le_add_left (mul_le_mul_of_nonneg_left hBB hm) _
+  have hD' : D≤r-m+m*((L:ℝ)*q) := add_le_add_right (mul_le_mul_of_nonneg_left hBB hm) _
   have hNon : 0≤(r-m)+m*((L:ℝ)*q) := add_nonneg (sub_nonneg.mpr hmr) (mul_nonneg hm (mul_nonneg (Nat.cast_nonneg _) hq))
   have hProd := mul_le_mul (mul_le_mul_of_nonneg_left hD' (sq_nonneg q)) hSlot
     (sum_nonneg (fun j _ => hslot j)) (mul_nonneg (sq_nonneg q) hNon)

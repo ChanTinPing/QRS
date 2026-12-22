@@ -22,7 +22,7 @@ def degreeGateJointCollapsed (G : DegreeGateCoverChart)
 
 theorem degree_gate_collapse_joint_measurable (G : DegreeGateCoverChart) :
     Measurable (degreeGateJointCollapsed G) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro t
   change Measurable (fun x : ({t // t∈G.roster}→Bool)×({t // t∈G.roster}→ℝ)=>degreeGateCollapseBit (x.1 t,x.2 t))
   exact measurable_degree_gate_collapse.comp
@@ -35,10 +35,10 @@ theorem degree_gate_joint_collapse_measure (G : DegreeGateCoverChart) (τ : Offe
   let I := {t // t∈G.roster}
   let w (j : I) := if G.physical j.1=τ then a else 0
   have hw (j : I) : w j≤1 := by simp only [w]; split_ifs <;> simp_all
-  letI : ∀ i,Fact (w i≤1) := fun i=>⟨hw i⟩
-  letI : ∀ i,IsProbabilityMeasure (degreeGateBitLaw (w i)) := fun i=>inferInstance
-  letI : ∀ i,SigmaFinite (degreeGateBitLaw (w i)) := fun i=>inferInstance
-  letI : ∀ _ : I,SigmaFinite clockMeasure := fun _=>inferInstance
+  let : ∀ i,Fact (w i≤1) := fun i=>⟨hw i⟩
+  let : ∀ i,IsProbabilityMeasure (degreeGateBitLaw (w i)) := fun i=>inferInstance
+  let : ∀ i,SigmaFinite (degreeGateBitLaw (w i)) := fun i=>inferInstance
+  let : ∀ _ : I,SigmaFinite clockMeasure := fun _=>inferInstance
   have hm := measurePreserving_arrowProdEquivProdArrow Bool ℝ I (fun i=>degreeGateBitLaw (w i))
     (fun _=>clockMeasure)
   change Measure.map (degreeGateJointCollapsed G) ((Measure.pi fun i=>degreeGateBitLaw (w i)).prod

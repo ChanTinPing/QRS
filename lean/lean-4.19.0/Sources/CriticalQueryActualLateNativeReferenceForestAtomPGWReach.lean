@@ -67,7 +67,7 @@ theorem native_pgw_labelled_reach (r : ℕ) (K : Finset ℕ) (ls : List ℕ) (D 
       exact mem_filter.mpr ⟨mem_univ _,C,hCC,x,hX,Reachable.rfl⟩
   have hAll (v : ℕ) : ∀ x : Fin r,x.val=v→x.val<D.known→x∈nativeReachFromCatalog r K E := by
     induction v using Nat.strong_induction_on with
-    | h v ih =>
+    | ind v ih =>
       intro x hv hx
       by_cases hl : x.val<ls.sum
       · exact hRoots x hl

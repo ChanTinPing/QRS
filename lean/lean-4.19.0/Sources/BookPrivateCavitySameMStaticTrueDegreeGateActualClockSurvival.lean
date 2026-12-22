@@ -24,7 +24,7 @@ theorem degree_gate_extend_actual (u v : ℕ) (s0 : Offer) (T : Finset Offer) (d
   let φ := degreeGateNativeAtlas u v s0 T d
   have hT : degreeGateCandidateCode c hc t.1∈degreeGateDirectRoster T d (canonicalEdge u v) none := (φ t).2
   unfold degreeGateActualClockExtend
-  rw [dif_pos hT]
+  rw [dite_eq_left hT]
   change C (φ.symm (φ t))=C t
   rw [Equiv.symm_apply_apply]
 
@@ -41,7 +41,7 @@ theorem degree_gate_extend_tape (u v : ℕ) (s0 : Offer) (T : Finset Offer) (d :
   let g := degreeGateNativeTapeIndex u v s0 T d
   have hi : degreeGateCatalogAddress T d e none i∈degreeGateDirectRoster T d e none := (ψ i).2
   unfold degreeGateActualClockExtend
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   change K.flattenGatedTape d e none x (g.symm (φ.symm (ψ i)))=_
   change K.flattenGatedTape d e none x (g.symm (g i))=_
   rw [Equiv.symm_apply_apply]
@@ -62,16 +62,17 @@ theorem degree_gate_measurable_direct_survives (T : Finset Offer) (d : ℕ) :
   | zero => intro e p X iX C s hs hC; simp [degreeGateDirectSurvives]
   | succ d ih =>
     intro e p X iX C s hs hC
-    simp only [degreeGateDirectSurvives,Set.setOf_forall]
+    simp only [degreeGateDirectSurvives,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro t
     apply MeasurableSet.iInter
     intro ht
+    rw [← Set.compl_ofPred, Set.ofPred_or, Set.ofPred_and, Set.ofPred_and]
     apply MeasurableSet.compl
     apply (measurableSet_eq_fun (hC ([],t)) measurable_const).union
     refine (measurableSet_lt measurable_const (hC ([],t))).inter
       ((measurableSet_le (hC ([],t)) hs).inter ?_)
-    simpa only [←Set.setOf_forall] using (MeasurableSet.iInter fun (r : Edge)=>MeasurableSet.iInter fun (_ : r∈degreeGateFirstChildren e t)=>
+    simpa only [←Set.ofPred_forall] using (MeasurableSet.iInter fun (r : Edge)=>MeasurableSet.iInter fun (_ : r∈degreeGateFirstChildren e t)=>
       ih r (some t) (fun x=>C x∘degreeGatePrependCandidate [(t,r)]) (fun x=>C x ([],t))
         (hC ([],t)) (fun q=>hC _))
 

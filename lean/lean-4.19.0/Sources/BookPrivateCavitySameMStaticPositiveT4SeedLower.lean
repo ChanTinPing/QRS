@@ -58,7 +58,7 @@ theorem t4_survival_lower_with_failed_gate
   | zero =>
     by_cases hg : good i g
     · rw [t4PrefixFloor,guardedSeedSurvival,guardedSeedSurvival,
-        if_pos ⟨hg,hF⟩,if_pos ⟨hg,by simp⟩]
+        ite_eq_left ⟨hg,hF⟩,ite_eq_left ⟨hg,by simp⟩]
       norm_num
     · rw [t4PrefixFloor,guardedSeedSurvival_failed T F good _ _ _ (fun h=>hg h.1),
         guardedSeedSurvival_failed T ∅ good _ _ _ (fun h=>hg h.1)]
@@ -66,7 +66,7 @@ theorem t4_survival_lower_with_failed_gate
   | succ n ih =>
     by_cases hg : good i g
     · rw [t4PrefixFloor,guardedSeedSurvival,guardedSeedSurvival,
-        if_pos ⟨hg,hF⟩,if_pos ⟨hg,by simp⟩]
+        ite_eq_left ⟨hg,hF⟩,ite_eq_left ⟨hg,by simp⟩]
       let A := liveProposals T g
       let A' := A.filter (fun t=>∀ e∈F,e∈removeOffer g t)
       by_cases hA : A.Nonempty
@@ -110,7 +110,7 @@ theorem t4_seedHit_card_upper (T : Finset Offer) (F : Finset Edge) (g : Graph) :
   classical
   have h : seedHitChoices T F g = F.biUnion (trackingWedges T g) := by
     ext t
-    simp only [seedHitChoices,Finset.mem_filter,touches_iff,List.mem_toFinset,Finset.mem_biUnion]
+    simp only [seedHitChoices,Finset.mem_filter,touches_iff,Finset.mem_biUnion]
     constructor
     · rintro ⟨hl,e,he,hE⟩
       have hL := Finset.mem_filter.mp hl
@@ -152,7 +152,7 @@ theorem t4_step_seed_hit_upper (T : Finset Offer) (F : Finset Edge) (g : Graph)
   apply (div_le_iff₀ ha).mpr
   refine hUpper.trans ?_
   calc
-    _ = (k*((1+δ)/(1-δ))/m)*(m*((1-δ)*Y)) := by field_simp [hm0.ne',h1.ne']; ring
+    _ = (k*((1+δ)/(1-δ))/m)*(m*((1-δ)*Y)) := by field_simp [hm0.ne',h1.ne']
     _ ≤ (k*((1+δ)/(1-δ))/m)*(3*A) := hMul
     _ = _ := by ring
 
@@ -178,7 +178,7 @@ theorem t4_step_seed_stay_lower (T : Finset Offer) (F : Finset Edge) (g : Graph)
     exact Finset.mem_filter.mpr ⟨hT,touches_iff.mpr ⟨e,h,Finset.mem_toList.mpr he⟩⟩
   have hX : (A.card:ℝ) - (B.card:ℝ) ≤ (X.card:ℝ) := by
     have h := Finset.card_le_card hsub
-    rw [Finset.card_sdiff hBA] at h
+    rw [Finset.card_sdiff_of_subset hBA] at h
     rw [←Nat.cast_sub (Finset.card_le_card hBA)]
     exact_mod_cast h
   have ha : (0:ℝ)<A.card := by exact_mod_cast Finset.card_pos.mpr hA
@@ -197,7 +197,7 @@ theorem t4_log_one_sub_lower {h : ℝ} (_h0 : 0≤h) (h1 : h<1) :
   have hPos : 0<1-h := by linarith
   have hL := Real.log_le_sub_one_of_pos (inv_pos.mpr hPos)
   rw [Real.log_inv] at hL
-  have he : (1-h)⁻¹-1=h/(1-h) := by field_simp [hPos.ne']
+  have he : (1-h)⁻¹-1=h/(1-h) := by field_simp [hPos.ne']; ring
   rw [he] at hL
   rw [neg_div]
   linarith only [hL]
@@ -263,7 +263,7 @@ theorem t4PrefixFloor_mass_ratio (m₀ β H α : ℝ) (n i : ℕ)
     have hOuter : 0≤1-3*β/m := (Real.rpow_nonneg (by positivity) _).trans hStep'
     rw [t4PrefixFloor]
     change (M/m)^α ≤ (1-3*β/m)*_
-    rw [show M/m=(m'/m)*(M/m') by field_simp [hm.ne',hm'.ne']; ring,
+    rw [show M/m=(m'/m)*(M/m') by field_simp [hm.ne',hm'.ne'],
       Real.mul_rpow (by positivity) (by positivity)]
     exact mul_le_mul hStep' hInd hInner hOuter
 

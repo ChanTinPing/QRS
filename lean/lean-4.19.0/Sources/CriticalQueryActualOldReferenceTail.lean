@@ -19,9 +19,9 @@ theorem nonnegative_path_mean_tail (Q : FiniteLaw Ω) (f : Ω→ℝ)
   apply sum_le_sum
   intro w _
   by_cases hw : b<f w
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     exact mul_le_mul_of_nonneg_left hw.le (Q.nonneg w)
-  · rw [if_neg hw,zero_mul]
+  · rw [ite_eq_right hw,zero_mul]
     exact mul_nonneg (Q.nonneg w) (hf w)
 
 #print axioms nonnegative_path_mean_tail
@@ -78,7 +78,7 @@ theorem actual_physical_old_square_reference_tail
   have hEvent : ∀ w,ordinalCountScriptGood Wh.cap n [] ((countLabelEquiv n).symm w).1 ∧
       R^2*η<costSum (physicalOldLocalSquare G T W) (finalHistory n [] w)→R^2*η<f w := by
     rintro w ⟨hG,hX⟩
-    simpa only [f,liftedPhysicalOldGoodCost,if_pos hG] using hX
+    simpa only [f,liftedPhysicalOldGoodCost,ite_eq_left hG] using hX
   apply (probability_mono Q _ _ hEvent).trans
   apply (nonnegative_path_mean_tail Q f hf _ hRη).trans
   have H := actual_physical_old_square_lifted_mean G Wh W d hr L n hLen hHalfRoot hHalfChild m hMix

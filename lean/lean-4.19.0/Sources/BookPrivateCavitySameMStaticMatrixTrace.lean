@@ -67,8 +67,8 @@ theorem hostWalkEnd_card_pow (N : V→Finset V) (k : ℕ) (x y : V) :
   | zero =>
       by_cases h : x=y
       · subst y
-        simp [hostWalkEnd,fixedStartHostWalk,Finset.filter_singleton,Matrix.one_apply]
-      · simp [hostWalkEnd,fixedStartHostWalk,Finset.filter_singleton,h,Matrix.one_apply]
+        simp [hostWalkEnd,fixedStartHostWalk,Finset.filter_singleton]
+      · simp [hostWalkEnd,fixedStartHostWalk,Finset.filter_singleton,h]
   | succ k ih =>
       rw [pow_succ',Matrix.mul_apply,hostWalkEnd_card_succ]
       simp_rw [ih,frozenAdjMatrix]

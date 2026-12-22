@@ -33,7 +33,7 @@ theorem edge_product_conditioned_bernoulli_event
         rw [←prod_const]
         exact prod_congr rfl (fun i hi=>by simp [hi,bernWeight])
       have hb : (∏ i∈univ\s,bernWeight p (decide (i∈s)))=(1-p)^(Fintype.card E-s.card) := by
-        rw [←card_univ,←card_sdiff (subset_univ s),←prod_const]
+        rw [←card_univ,←card_sdiff_of_subset (subset_univ s),←prod_const]
         exact prod_congr rfl (fun i hi=>by simp [(mem_sdiff.mp hi).2,bernWeight])
       rw [ha,hb,mul_comm]
     rw [he]
@@ -43,7 +43,6 @@ theorem edge_product_conditioned_bernoulli_event
       rw [←pow_add,Nat.sub_add_cancel (card_le_univ s)]
     rw [he]
     field_simp [ne_of_gt (sub_pos.mpr hp1)]
-    ring
   let P := bitField (E:=E) p hp.le hp1.le
   have hNum : (∑ b : E→Bool,if ∃ s : FeasibleEdgeState E A, (∀ i,b i=decide (i∈s.val)) ∧ B s then
       P.mass b else 0)=c*∑ s : FeasibleEdgeState E A, if B s then activity^s.val.card else 0 := by
@@ -93,16 +92,16 @@ theorem edge_product_conditioned_bernoulli_event
     apply sum_congr rfl
     intro x _
     by_cases hx : ∃ s : FeasibleEdgeState E A, (∀ i,x i=decide (i∈s.val)) ∧ B s
-    · simp only [if_pos hx]; rfl
-    · simp only [if_neg hx]
+    · simp only [ite_eq_left hx]; rfl
+    · simp only [ite_eq_right hx]
   have hD : (∑ x, @ite ℝ ((fun b : E→Bool=>A (univ.filter (fun i=>b i=true))) x)
       (Classical.propDecidable _) ((bitField p hp.le hp1.le).mass x) 0)=c*edgeLawNorm A activity := by
     refine Eq.trans ?_ hDen
     apply sum_congr rfl
     intro x _
     by_cases hx : A (univ.filter (fun i=>x i=true))
-    · simp only [if_pos hx]; rfl
-    · simp only [if_neg hx]
+    · simp only [ite_eq_left hx]; rfl
+    · simp only [ite_eq_right hx]
   rw [hN,hD,mul_div_mul_left _ _ (by unfold c; exact pow_ne_zero _ (sub_pos.mpr hp1).ne' : c≠0)]
 
   rw [div_eq_mul_inv,Finset.sum_mul]

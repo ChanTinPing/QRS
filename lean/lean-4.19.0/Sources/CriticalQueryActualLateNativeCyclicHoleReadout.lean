@@ -22,8 +22,8 @@ theorem native_cyclic_labelled_hole_comap_univ
   let U := (univ : Finset ↥H)
   let e : ↥H≃↥U := ⟨fun x=>⟨x,mem_univ _⟩,Subtype.val,fun _=>rfl,fun _=>Subtype.ext rfl⟩
   let m := (Equiv.refl (Fin r)).embeddingCongr e
-  letI : Fintype (Fin r↪↥U) := Fintype.ofFinite _
-  letI : Nonempty (Fin r↪↥U) := ⟨m (Classical.choice inferInstance)⟩
+  let : Fintype (Fin r↪↥U) := Fintype.ofFinite _
+  let : Nonempty (Fin r↪↥U) := ⟨m (Classical.choice inferInstance)⟩
   have h1 := native_labelled_hole_is_uniform_injection G H r hr d.val
   have hK : r≤U.card := by simpa only [U,card_univ,Fintype.card_coe] using hr
   have h2 := native_labelled_hole_is_uniform_injection G₀ U r hK d

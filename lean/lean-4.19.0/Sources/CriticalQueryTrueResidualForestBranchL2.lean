@@ -16,12 +16,14 @@ theorem forest_degree_product_l2 (H : Finset X) (w : X→ℝ) (s : Finset I) (u 
   classical
   let emb : I ↪ Option I := ⟨some,fun _ _ h=>Option.some.inj h⟩
   let v : Option I→X→ℝ := fun o=>o.elim d u
+  have hv0 : v none = d := rfl
+  have hvs (i : I) : v (emb i) = u i := rfl
   have hn : (none : Option I) ∉ s.map emb := by simp [emb]
   have hs : ∀ x ∈ H,∑ i ∈ insert none (s.map emb),|v i x|≤T := by
     intro x hx
-    simpa only [sum_insert hn,sum_map] using hsize x hx
+    simpa only [sum_insert hn,sum_map,hv0,hvs] using hsize x hx
   have H := forest_product_l2 H w (insert none (s.map emb)) v T hT hw hs
-  simpa only [prod_insert hn,prod_map,sum_insert hn,sum_map] using H
+  simpa only [prod_insert hn,prod_map,sum_insert hn,sum_map,hv0,hvs] using H
 
 theorem forest_degree_product_mean_floor (H : Finset X) (w : X→ℝ) (s : Finset I)
     (u : I→X→ℝ) (d : X→ℝ) (T : ℝ)
@@ -41,7 +43,7 @@ theorem forest_degree_product_mean_floor (H : Finset X) (w : X→ℝ) (s : Finse
       exact mul_le_mul (Real.exp_le_exp.mpr (hsize x hx)) (pow_le_pow_left₀ hC (hsize x hx) _)
         (sq_nonneg _) (Real.exp_nonneg _)
     have hl : |d x+(∑ i ∈ s,u i x)|≤T :=
-      (abs_add_le _ _).trans ((add_le_add_left (abs_sum_le_sum_abs _ _) _).trans (hsize x hx))
+      (abs_add_le _ _).trans ((add_le_add (le_refl _) (abs_sum_le_sum_abs _ _)).trans (hsize x hx))
     linarith only [(abs_le.mp hr).1,(abs_le.mp hl).1,hsmall]
   change (1/2:ℝ) ≤ ∑ x ∈ H,w x*p x
   calc
@@ -70,7 +72,7 @@ theorem forest_stationary_branch_l2 (H : Finset X) (w : X→ℝ) (P : X→X→�
   suffices Hg : ∀ n : ℕ,∀ v, height v=n → forestL2 H w (m v)≤M by exact fun v=>Hg (height v) v rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro v hv
     let p := fun x=>(1+d v x)*(∏ i ∈ child v,(1+m i x))
     by_cases hH : H.Nonempty
@@ -83,7 +85,7 @@ theorem forest_stationary_branch_l2 (H : Finset X) (w : X→ℝ) (P : X→X→�
             _ ≤ ∑ i ∈ child v,U := sum_le_sum (fun i hi=>hUbound i y hy)
             _ = ((child v).card:ℝ)*U := by simp
             _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hb v) hU
-        exact (add_le_add_left hsum _).trans (hSup v y hy)
+        exact (add_le_add (le_refl _) hsum).trans (hSup v y hy)
       have hz := forest_degree_product_mean_floor H w (child v) m (d v) T hw hw1 ht hsmall
       have hl := forest_degree_product_l2 H w (child v) m (d v) T hT hw ht
       have hs : (∑ i ∈ child v,forestL2 H w (m i))≤(b:ℝ)*M := by

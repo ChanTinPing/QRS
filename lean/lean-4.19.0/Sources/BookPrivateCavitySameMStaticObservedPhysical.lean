@@ -33,15 +33,20 @@ theorem pinnedRows_decode_full_graph (G : V⊕Bool → V⊕Bool → Bool) (hSym 
   | inl x =>
     cases y with
     | inl y =>
-      change decide (Sym2.mk (x,y)∈decodedExterior G hSym)=G (Sum.inl x) (Sum.inl y)
+      change decide (Sym2.mk x y∈decodedExterior G hSym)=G (Sum.inl x) (Sum.inl y)
       by_cases hxy : x=y
       · subst y
         rw [hLoop]
         apply decide_eq_false
         exact fun h=>decodedExterior_loopless G hSym _ h (Sym2.mk_isDiag_iff.mpr rfl)
-      · have he : Sym2.mk (x,y)∈decodedExterior G hSym ↔ G (Sum.inl x) (Sum.inl y)=true := by
+      · have he : Sym2.mk x y∈decodedExterior G hSym ↔ G (Sum.inl x) (Sum.inl y)=true := by
           unfold decodedExterior allFullHost allOffDiagonal
-          simp [fullHostSite,Sym2.mk_isDiag_iff,hxy]
+          constructor
+          · intro h
+            exact (Finset.mem_filter.mp h).2
+          · intro h
+            exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
+              ⟨Finset.mem_univ _,fun hd => hxy (Sym2.mk_isDiag_iff.mp hd)⟩,h⟩
         cases h : G (Sum.inl x) (Sum.inl y) <;> simp [he,h]
     | inr b =>
       cases b <;> simp [pinnedTwoRowGraph,decodedRootRows,rowChoice]
@@ -118,7 +123,7 @@ theorem cappedObservation_from_code (F : Finset (Sym2 V)) (b : Sym2 V→Bool) (p
   · obtain ⟨_,hI,hJ,hIp,hJp⟩ := (Finset.mem_filter.mp hX).2
     intro c
     rw [pinnedRows_degree_root]
-    cases c <;> simp only [rowChoice,if_true,Bool.false_eq_true,if_false]
+    cases c <;> simp only [rowChoice,ite_true,Bool.false_eq_true,ite_false]
     · exact ⟨by omega,by omega⟩
     · exact ⟨by omega,by omega⟩
 

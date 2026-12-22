@@ -80,7 +80,7 @@ theorem actualStaticSpectralKeep_loss_tends_zero
     · exact le_min (hP i G) (uniformMatchingSection_nonneg staticGraphEdgeCount _ (hP i) _)
     · exact le_rfl
   · filter_upwards [fullKeep_loss_eventually hInf P hP hMass L C hC hCycle] with i hi
-    simpa only [neg_div] using (actualStaticSpectralKeep_loss L (Bsq i) (P i) (hP i)).trans (add_le_add_right hi _)
+    simpa only [neg_div] using! (actualStaticSpectralKeep_loss L (Bsq i) (P i) (hP i)).trans (add_le_add_left hi _)
 
 set_option maxHeartbeats 1400000 in
 theorem actualStatic_color_window_under_true_terminal_inputs

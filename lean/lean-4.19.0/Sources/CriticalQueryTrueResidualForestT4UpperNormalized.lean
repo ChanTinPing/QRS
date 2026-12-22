@@ -56,7 +56,6 @@ theorem t4_fixed_template_upper_normalized {a q : ℝ} (ha : 0<a) (haΓ : a<cano
     exact hLoss
   have hTrue' := hTrue F (hF.symm ▸ hk) hStart hFree v labels hKnown hGL
     (show 3*((F.card:ℝ)*((1+(n:ℝ)^(-a))/(1-(n:ℝ)^(-a))))/t4CutM n<1 by rw [hF]; exact hbd)
-  try dsimp only at hTrue'
   rw [hF] at hTrue'
   let Q0 := (k:ℝ)^2*((n:ℝ)^(-q)*S*p^k+S*p^(k+1)*
     ((U.card:ℝ)^2+16*((v:ℝ)+4)/((3:ℝ)/4)^2*(scale (lowerCommonD n))^27))
@@ -76,7 +75,6 @@ theorem t4_fixed_template_upper_normalized {a q : ℝ} (ha : 0<a) (haΓ : a<cano
       (1+ε)^k*Q^k*(S*p^k)+R+ρ
     rw [mul_pow]
     field_simp [hp.ne',hQ.ne']
-    ring
   have hcEq := t4_benchmark_cut_correction hn0 hp (rfl : lowerCommonD n=(n:ℝ)*p^2)
   have hbase : b≤Nom := by
     change p*Q≤Nom

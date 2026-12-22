@@ -35,7 +35,7 @@ theorem referencePhysicalCentered_observed (R : Finset V) (q : ℝ) (i : ℕ)
     have hy := referenceQueueCount_step R y i hi
     unfold referenceQueueCount at hx hy
     rw [hB₀,hB₁] at hx
-    simp only [referencePhysicalCentered,hi,if_true,referencePhysicalBirthMean,hR]
+    simp only [referencePhysicalCentered,hi,ite_true,referencePhysicalBirthMean,hR]
     linarith
   · simp [referencePhysicalCentered,hi]
 
@@ -106,7 +106,7 @@ theorem reference_fifo_physical_row_mgf (R : Finset V) (i : ℕ) (hi : i<R.card)
     apply mul_le_mul_of_nonneg_left _ (by positivity : 0≤θ^2*q)
     exact_mod_cast card_le_card (show S⊆R from sdiff_subset)
   · have hEmpty : (univ : Finset (Finset V→Bool)).filter (fun x => referenceReadyTape R i x=z)=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       exact fun x hx => hz ⟨x,(mem_filter.mp hx).2⟩
     rw [hEmpty,sum_empty,sum_empty,mul_zero]
 

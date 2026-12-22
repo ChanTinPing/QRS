@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic
 @[expose] public section
 
@@ -187,7 +187,7 @@ theorem oneReplica_eq_joint
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro b _
-  cases hb : ok a b <;> simp [hb]
+  cases hb : ok a b <;> simp
 
 /-- The probability that both hidden copies pass on the same visible draw. -/
 def twoReplicas (p : FiniteLaw α) (q : FiniteLaw β) (ok : α → β → Bool) : ℝ :=
@@ -206,7 +206,7 @@ theorem twoReplicas_eq_secondMoment
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro c _
-  cases hb : ok a b <;> cases hc : ok a c <;> simp [hb, hc]
+  cases hb : ok a b <;> cases hc : ok a c <;> simp
 
 /-- The exact quantitative criterion for erasing hidden constraints:
 if using the **same visible outcome** and independent hidden copies costs
@@ -245,7 +245,7 @@ theorem visibleConditionalMass_eq_tiltedMass
   rw [completion, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro b _
-  cases hb : ok a b <;> simp [hb]
+  cases hb : ok a b <;> simp
 
 /-- End-to-end comparison of the actual visible marginal of the conditioned
 product law with its original visible law. -/
@@ -268,7 +268,7 @@ theorem conditionedJointMass_visible
   funext a
   unfold pushMass
   rw [Fintype.sum_prod_type, Finset.sum_comm]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   simp only [conditionedJointMass, visibleConditionalMass, div_eq_mul_inv, Finset.sum_mul]
 
 /-- Glue the whole-block comparison and the hidden-erasure estimate. The

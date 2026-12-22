@@ -58,7 +58,7 @@ theorem literal_actual_mask_one_row_multimark_bill
   change markMultiWeight (mapLaw (orderedCursorUpdate G W (canonicalArrival S) (some m)) R)≤_
   rw [hArrival]
   change markMultiWeight (mapLaw (if hy : m.val≤B.card then physicalOrderedChildFiber B m hy else dummy none) R)≤_
-  rw [dif_pos hm]
+  rw [dite_eq_left hm]
   change markMultiWeight (mapLaw (mapLaw P (orderedChildPayload m)) R)≤_
   rw [map_comp_law]
   have he : R ∘ orderedChildPayload m=(fun s : Finset ↥E=>s.map code) ∘ F := by

@@ -51,7 +51,7 @@ theorem degree_gate_true_terminal_edge_precision : nativeNominalEdgePrecision :=
     refine (hInit base).trans ?_
     have h := mul_le_mul_of_nonneg_left hA (div_nonneg hε.le (by norm_num : (0:ℝ)≤2))
     convert h using 1
-    field_simp [hε.ne']; ring
+    field_simp [hε.ne']
   have hSquare : 4*A≤((ε/2)*N^(4/3:ℝ))^2 := by
     have h := mul_le_mul_of_nonneg_left hBs (div_nonneg (sq_nonneg ε) (by norm_num : (0:ℝ)≤4))
     have e : (N^(4/3:ℝ))^2=N^(8/3:ℝ) := by
@@ -79,10 +79,10 @@ theorem degree_gate_true_terminal_edge_precision : nativeNominalEdgePrecision :=
         linarith only [hW,H,hIS]
       have ht' := hSquare.trans_lt (pow_lt_pow_left₀ ht (by positivity) (by decide : 2≠0))
       rw [sq_abs] at ht'
-      simpa only [N, hW,ht',decide_true,bit] using (le_refl (1:ℝ))
+      simpa only [N, hW,ht',decide_true,bit] using! (le_refl (1:ℝ))
     · change bit (decide (ε*N^(4/3:ℝ)< |nativeActualTerminalEdges n w-N*nativeDegreeScale n/2|))≤_
       rw [decide_eq_false hW]
-      simp only [bit,Bool.false_eq_true,if_false]
+      simp only [bit,Bool.false_eq_true,ite_false]
       split <;> norm_num
   refine hCmp.trans ((hSuffix (4*A) (by positivity)).trans_eq ?_)
   have h4 : 4*A/4=A := by ring
@@ -95,7 +95,7 @@ theorem degree_gate_true_terminal_edge_precision : nativeNominalEdgePrecision :=
   have hRatio : N/(4*A)=(1/4)/N^(3/2+1/40960:ℝ) := by
     change N/(4*N^(5/2+1/40960:ℝ))=_
     rw [show (5/2+1/40960:ℝ)=1+(3/2+1/40960) by ring,Real.rpow_add hn0,Real.rpow_one]
-    field_simp [hn0.ne']; ring
+    field_simp [hn0.ne']
   have hTerm : N^(3/2+sharedCutEta)/N^(3/2+1/40960:ℝ)=N^(-(1/40960-sharedCutEta)) := by
     rw [←Real.rpow_sub hn0]
     congr 1

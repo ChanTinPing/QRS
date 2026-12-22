@@ -46,12 +46,12 @@ theorem forest_slice_tail_swap_mean (U : Finset V) (k : ℕ) (x y : V) (hx : x�
   apply sum_bij (fun T _=>forestTailSwap T x y)
   · exact fun T hT=>forest_tail_swap_mem U T x y k hx hxy hT
   · intro S hS T hT h
-    have hs : x∉S := fun hh=>not_mem_erase x U ((mem_powersetCard.mp hS).1 hh)
-    have ht : x∉T := fun hh=>not_mem_erase x U ((mem_powersetCard.mp hT).1 hh)
+    have hs : x∉S := fun hh=>notMem_erase x U ((mem_powersetCard.mp hS).1 hh)
+    have ht : x∉T := fun hh=>notMem_erase x U ((mem_powersetCard.mp hT).1 hh)
     simpa only [forest_tail_swap_involutive S x y hs,forest_tail_swap_involutive T x y ht]
       using congrArg (fun a=>forestTailSwap a y x) h
   · intro T hT
-    have ht : y∉T := fun hh=>not_mem_erase y U ((mem_powersetCard.mp hT).1 hh)
+    have ht : y∉T := fun hh=>notMem_erase y U ((mem_powersetCard.mp hT).1 hh)
     exact ⟨forestTailSwap T y x,forest_tail_swap_mem U T y x k hy hxy.symm hT,
       forest_tail_swap_involutive T y x ht⟩
   · intro T _
@@ -92,14 +92,13 @@ theorem forest_slice_child_second_exception (U : Finset V) (k : ℕ) (hk : k+1�
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply sum_le_sum
   intro T hT
-  dsimp only
   obtain ⟨htu,hK⟩ := mem_powersetCard.mp hT
-  have hTx : x∉T := fun h=>not_mem_erase x U (htu h)
+  have hTx : x∉T := fun h=>notMem_erase x U (htu h)
   by_cases hTy : y∈T
-  · rw [forestTailSwap,if_pos hTy,insert_comm y x,insert_erase hTy,sub_self]
+  · rw [forestTailSwap,ite_eq_left hTy,insert_comm y x,insert_erase hTy,sub_self]
     exact (by simpa only [zero_pow (show 2≠0 by decide)] using
       (add_nonneg hL (mul_nonneg hB (add_nonneg (hbad _) (hbad _)))))
-  · rw [forestTailSwap,if_neg hTy]
+  · rw [forestTailSwap,ite_eq_right hTy]
     exact hLocal T x y (htu.trans (erase_subset _ _)) hK hx hy hTx hTy
 
 omit [DecidableEq V] in
@@ -132,8 +131,9 @@ theorem forest_uniform_between_variance (U : Finset V) (hU : 0<(U.card:ℝ))
     ring
   rw [hSum,hR] at hDouble
   change Q/N-(M/N)^2≤L/2+B*(P/N)
-  have hM : (Q/N-(M/N)^2)*(2*N^2)=2*N*Q-2*M^2 := by field_simp [hU.ne']; ring
-  have hP : (L/2+B*(P/N))*(2*N^2)=N^2*L+2*B*N*P := by field_simp [hU.ne']; ring
+  have hN : 0 < N := hU
+  have hM : (Q/N-(M/N)^2)*(2*N^2)=2*N*Q-2*M^2 := by field_simp [hN.ne']
+  have hP : (L/2+B*(P/N))*(2*N^2)=N^2*L+2*B*N*P := by field_simp [hN.ne']
   rw [←hM,←hP] at hDouble
   exact le_of_mul_le_mul_right hDouble (mul_pos (by norm_num) (pow_pos hU _))
 
@@ -180,11 +180,11 @@ theorem forest_fixed_slice_variance_exception (k : ℕ) (U : Finset V) (hk : k�
       have hk' : k≤(U.erase v).card := by rw [card_erase_of_mem hv]; omega
       exact ih (U.erase v) hk' (g v) (fun T=>bad (insert v T)) (fun T=>hbad _) (by
         intro T x y hT hc hx hy hnx hny
-        have hTv : v∉T := fun h=>not_mem_erase _ _ (hT h)
+        have hTv : v∉T := fun h=>notMem_erase _ _ (hT h)
         dsimp [g]
         rw [insert_comm v x,insert_comm v y]
         exact hLocal (insert v T) x y (insert_subset hv (hT.trans (erase_subset _ _)))
-          (by rw [card_insert_of_not_mem hTv,hc]) (mem_of_mem_erase hx) (mem_of_mem_erase hy)
+          (by rw [card_insert_of_notMem hTv,hc]) (mem_of_mem_erase hx) (mem_of_mem_erase hy)
           (fun h=>(mem_insert.mp h).elim (mem_erase.mp hx).1 hnx)
           (fun h=>(mem_insert.mp h).elim (mem_erase.mp hy).1 hny))
     have hPair (x : V) (hx : x∈U) (y : V) (hy : y∈U) :
@@ -202,7 +202,6 @@ theorem forest_fixed_slice_variance_exception (k : ℕ) (U : Finset V) (hk : k�
           congr 1
           rw [sum_add_distrib,sum_const,nsmul_eq_mul,←mul_sum,add_div,mul_div_assoc]
           field_simp [hN.ne']
-          ring
     rw [forest_slice_total_variance U k hk f]
     have hP : (∑ v∈U,p v)/(U.card:ℝ)=sliceMean U (k+1) bad :=
       (forest_slice_mean_reveal U k hk bad).symm

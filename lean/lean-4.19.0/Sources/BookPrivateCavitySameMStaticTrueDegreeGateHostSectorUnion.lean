@@ -65,7 +65,7 @@ theorem degree_gate_actual_marked_sector_mem (N : ℕ) (A : Finset Offer) (G : G
     let D := degreeGatePhysicalForkCode root V W k hj
     let Z := List.range (V.length+(W.length-k))
     have hF : F.length=V.length+(W.length-k) := by
-      simp [F,degreeGatePhysicalForkMergedTrace,degree_gate_oriented_trace_length,degreeGateRealWordTrace]
+      simp [F,degreeGatePhysicalForkMergedTrace,degree_gate_oriented_trace_length]
     have hId : degreeGateReindexTrace F Z=F := by unfold Z; rw [←hF,degree_gate_reindex_trace_range]
     have hMatch := degree_gate_actual_fork_matches A root V W k hj hV hW (fun i hi=>(hCut i).mpr hi) Z
     change degreeGateForkMatches A root V.length W.length k (degreeGateForkBit D) D.2 Z

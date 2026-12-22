@@ -29,7 +29,7 @@ theorem forest_slice_mean_unselected_first (U : Finset X) (k : ℕ) (hk : k+1≤
       simp only [A,mem_powersetCard,mem_filter]
       constructor
       · rintro ⟨hs,hc⟩
-        exact ⟨⟨hs.trans (erase_subset _ _),hc⟩,fun h=>not_mem_erase v U (hs h)⟩
+        exact ⟨⟨hs.trans (erase_subset _ _),hc⟩,fun h=>notMem_erase v U (hs h)⟩
       · rintro ⟨⟨hs,hc⟩,hn⟩
         exact ⟨fun t ht=>mem_erase.mpr ⟨fun h=>hn (h▸ht),hs ht⟩,hc⟩
     simp_rw [hset,sum_filter]
@@ -37,7 +37,7 @@ theorem forest_slice_mean_unselected_first (U : Finset X) (k : ℕ) (hk : k+1≤
     apply sum_congr rfl
     intro T hT
     have he : U.filter (fun x=>x∉T)=U\T := by ext x; simp
-    rw [←sum_filter,he,sum_const,nsmul_eq_mul,card_sdiff (mem_powersetCard.mp hT).1,
+    rw [←sum_filter,he,sum_const,nsmul_eq_mul,card_sdiff_of_subset (mem_powersetCard.mp hT).1,
       (mem_powersetCard.mp hT).2]
   have hDen : N*K=L*(A.card:ℝ) := by
     have HH := hR (fun _=>1)
@@ -54,7 +54,6 @@ theorem forest_slice_mean_unselected_first (U : Finset X) (k : ℕ) (hk : k+1≤
       (∑ v∈U,(∑ T∈(U.erase v).powersetCard k,f T)/K) := sum_congr rfl (fun v hv=>by rw [he v hv])
   rw [he',←sum_div,hR,div_div,mul_comm K N,hDen]
   field_simp [hA.ne',hL.ne']
-  ring
 
 theorem forest_slice_antitone_cardinality (U : Finset X) (f : Finset X→ℝ)
     (hf : ∀ A B,A⊆B→f B≤f A) (k m : ℕ) (hkm : k≤m) (hm : m≤U.card) :

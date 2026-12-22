@@ -56,7 +56,7 @@ theorem native_cyclic_trace_gate_small :
       forestClosedSixMass (univ:Finset (Fin n)) (forestAdjMatrix (terminalSampleHost n z)))≤d^6*(1+u) := by
     have h : forestSixTraceRateConstant*(n:ℝ)^(-forestT4RateExponent)≤u :=
       mul_le_mul hCs (Real.rpow_le_rpow_of_exponent_le hn1 (neg_le_neg hβs)) (by positivity) hC
-    exact hs.trans (mul_le_mul_of_nonneg_left (add_le_add_left h 1) (by positivity))
+    exact hs.trans (mul_le_mul_of_nonneg_left (add_le_add_right h 1) (by positivity))
   have h := forest_trace_control_fail_mass D.outcomes D.weight (terminalSampleHost n) univ d
     u a hd ha he hN D.weight_nonneg D.total hm' hs'
   have heq : 7*u/a=7*C*(n:ℝ)^(-η) := by
@@ -78,10 +78,10 @@ theorem native_cyclic_trace_gate_small :
   change D.weight r*bit (t4ClassicalBit (¬good))≤(if ¬good then D.weight r else 0)
   by_cases hg : good
   · have hb : t4ClassicalBit (¬good)=false := by unfold t4ClassicalBit; simp [hg]
-    rw [if_neg (not_not_intro hg),hb]
+    rw [ite_eq_right (not_not_intro hg),hb]
     simp [bit]
   · have hb : t4ClassicalBit (¬good)=true := (t4ClassicalBit_iff _).mpr hg
-    rw [if_pos hg,hb]
+    rw [ite_eq_left hg,hb]
     simp [bit]
 
 theorem native_cyclic_trace_gate_extract {n : ℕ} (z : OriginalRank n)

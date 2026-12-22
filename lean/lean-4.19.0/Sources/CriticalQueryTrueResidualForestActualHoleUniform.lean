@@ -23,7 +23,7 @@ theorem forest_slice_batch_mixture_bound (R B : Finset V) (hBR : B⊆R) (k : ℕ
     rw [sum_eq_single (S∩B)]
     · simp
     · intro H _ h
-      rw [if_neg (Ne.symm h)]
+      rw [ite_eq_right (Ne.symm h)]
     · intro h
       exact (h (mem_powerset.mpr inter_subset_right)).elim
   have hNorm (S : Finset V) :
@@ -46,7 +46,7 @@ theorem forest_slice_batch_mixture_bound (R B : Finset V) (hBR : B⊆R) (k : ℕ
         rw [he,hkS] at hAdd hh
         exact hGate ⟨hh,by omega⟩
       unfold sliceMean
-      simp only [sum_congr rfl (fun S hS=>if_neg (hEmpty S hS)),sum_const_zero,zero_div,mul_zero,le_refl]
+      simp only [sum_congr rfl (fun S hS=>ite_eq_right (hEmpty S hS)),sum_const_zero,zero_div,mul_zero,le_refl]
   simp_rw [hPoint f,sliceMean_sum]
   calc
     _ ≤ ∑ H∈B.powerset,ε*sliceMean R k (fun S=>if S∩B=H then 1 else 0) := sum_le_sum hEach
@@ -117,12 +117,12 @@ theorem forest_true_hole_all_omissions_row_tail (G : SimpleGraph V) [DecidableRe
         let x := ((forestHoleRow G R (S\J) v).card:ℝ)
         let y := ((forestHoleRow G R (S∩U) v).card:ℝ)
         rw [show x-μ (S∩U).card=x-y+(y-μ (S∩U).card) by ring]
-        exact (abs_add_le _ _).trans (add_le_add_right (by
+        exact (abs_add_le _ _).trans (add_le_add_left (by
           rw [abs_of_nonneg (sub_nonneg.mpr hMono')]
           linarith only [hDist']) _)
       change t+(K:ℝ)*((B:ℝ)+1)≤
         |((forestHoleRow G R (S\J) v).card:ℝ)-μ (S∩U).card| at herr
-      rw [if_pos (by linarith only [herr,hr])]
+      rw [ite_eq_left (by linarith only [herr,hr])]
     · split <;> norm_num
   · intro H hH hHK hOK
     rw [hD] at hOK ⊢
@@ -167,8 +167,8 @@ theorem forest_true_hole_all_rows_omissions_tail (G : SimpleGraph V) [DecidableR
         obtain ⟨v,hv,hEv⟩ := h
         have hv' : (if E v S then (1:ℝ) else 0)≤∑ u∈R,if E u S then 1 else 0 :=
           single_le_sum (f:=fun u=>if E u S then (1:ℝ) else 0)
-            (fun u (_ : u∈R)=>by dsimp only; split <;> norm_num) hv
-        simpa only [if_pos hEv] using hv'
+            (fun u (_ : u∈R)=>by split <;> norm_num) hv
+        simpa only [ite_eq_left hEv] using hv'
       · exact sum_nonneg (fun _ _=>by split <;> norm_num)
     _ ≤ _ := by
       rw [sliceMean_sum]

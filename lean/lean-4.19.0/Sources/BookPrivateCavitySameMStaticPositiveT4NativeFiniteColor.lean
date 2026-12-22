@@ -1,7 +1,7 @@
 module
 
 public import BookPrivateCavitySameMStaticPositiveT4NativeFiniteWindow
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 namespace JSP960.BookPrivateCavity.SameM
 open Filter Reservoir JSP960.BookJointSurvival.Timeline
@@ -13,7 +13,7 @@ theorem t4_finite_color_far_small :
       t4FreeB^5/2097152 := by
   have h1 : Real.exp 1≤3 := Real.exp_one_lt_d9.le.trans (by norm_num)
   have h4 : Real.exp 4≤81 := by
-    rw [show (4:ℝ)=(4:ℕ)*(1:ℝ) by norm_num,Real.exp_nat_mul]
+    rw [show (4:ℝ)=(4:ℕ)*(1:ℝ) by norm_num,Real.exp_natCast_mul]
     simpa only [show (3:ℝ)^4=81 by norm_num] using pow_le_pow_left₀ (Real.exp_nonneg _) h1 4
   have hBase : (117/125:ℝ)^64≤1/40 := by norm_num
   have hExp : (117/125:ℝ)^(1024+1:ℕ) ≤ (1/40:ℝ)^16 := by
@@ -25,8 +25,13 @@ theorem t4_finite_color_far_small :
     (by rw [t4_freeB_square]; norm_num)
   have h5 := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤1/2) hB 5
   have hs := mul_le_mul h4 hExp (by positivity) (by norm_num : (0:ℝ)≤81)
-  norm_num at hs h5 ⊢
-  linarith only [hs,h5]
+  calc
+    _ = 195000 * (Real.exp 4 * (117 / 125 : ℝ) ^ (1024 + 1 : ℕ)) := by
+      generalize (117 / 125 : ℝ) ^ (1024 + 1 : ℕ) = t
+      ring
+    _ ≤ 195000 * (81 * (1 / 40 : ℝ)^16) := mul_le_mul_of_nonneg_left hs (by norm_num)
+    _ ≤ (1 / 2 : ℝ)^5 / 2097152 := by norm_num
+    _ ≤ _ := div_le_div_of_nonneg_right h5 (by norm_num)
 
 set_option maxHeartbeats 1200000 in
 theorem actual_static_finite_color_budget

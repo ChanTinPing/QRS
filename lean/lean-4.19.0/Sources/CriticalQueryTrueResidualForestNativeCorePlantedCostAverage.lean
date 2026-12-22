@@ -46,8 +46,8 @@ theorem forest_planted_averaged_cost_tail
       exact sum_le_sum fun ω _=>mul_le_mul_of_nonneg_left
         (forest_planted_eager_cost_tail G (K ω) (k ω) (hk ω) (cost ω) f hf C L e hC hL he n) (P.nonneg ω)
     _ = _ := hlin
-    _ ≤ _ := add_le_add_left (div_le_div_of_nonneg_right
-      (add_le_add_left (mul_le_mul_of_nonneg_left hd hL) _) he.le) _
+    _ ≤ _ := add_le_add_right (div_le_div_of_nonneg_right
+      (add_le_add_right (mul_le_mul_of_nonneg_left hd hL) _) he.le) _
 
 #print axioms forest_planted_averaged_cost_tail
 end

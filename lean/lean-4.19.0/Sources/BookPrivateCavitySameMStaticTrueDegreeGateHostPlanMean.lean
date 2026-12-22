@@ -31,7 +31,7 @@ theorem degree_gate_paid_prefix_count_le {N s : ℕ} (P : ℕ→Option (ℕ×Boo
   have hSub : R ⊆ A := fun f hf => mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hf).2.1⟩
   have hPay (f : Fin (s+2)→Fin N) (hf : f∈R) : degreeAuxSeedPay (F f) G = 1 := by
     obtain ⟨_,_,hRoot,hX,hL⟩ := mem_filter.mp hf
-    exact if_pos (degree_gate_symbolic_paid_embed P f x G hRoot hX hL)
+    exact ite_eq_left (degree_gate_symbolic_paid_embed P f x G hRoot hX hL)
   change (R.card:ℝ) ≤ ∑ f∈A,degreeAuxSeedPay (F f) G
   rw [←show (∑ _f∈R,(1:ℝ))=(R.card:ℝ) by simp]
   calc

@@ -3,6 +3,7 @@ module
 public import TerminalDegreePrivatePriorityOrder
 public import BookSingleSurvivalPreparedCalibration
 public import CriticalQueryIndependentFields
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! The finite grid probe is never conditioned on no ties. Strict
@@ -73,7 +74,7 @@ theorem degree_private_scout_grid_probability
         {z | test (degreeScoutChecked i c fuel J (1:ℝ) S z)}).toReal| ≤
       (Fintype.card (Address Unit g os L):ℝ)^2/(m+1:ℝ) := by
   classical
-  letI : NoAtoms BookPrivateCavity.clockMeasure := by
+  let : NullSingletonClass BookPrivateCavity.clockMeasure := by
     unfold BookPrivateCavity.clockMeasure
     infer_instance
   let A := Address Unit g os L

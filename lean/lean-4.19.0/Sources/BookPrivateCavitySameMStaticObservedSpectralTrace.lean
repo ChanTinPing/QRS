@@ -1,7 +1,7 @@
 module
 
 public import BookPrivateCavitySameMStaticObservedFarWeight
-public import Mathlib.LinearAlgebra.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.Spectrum
 public import CriticalQueryTrueResidualForestSpectralProbability
 @[expose] public section
 
@@ -120,7 +120,7 @@ theorem trace_power_eq_spectral_sum (A : Matrix W W ℝ) (hA : A.IsHermitian) (L
     Matrix.trace (A^L)=∑ i,hA.eigenvalues i^L := by
   let U := (hA.eigenvectorUnitary : Matrix W W ℝ)
   let D := Matrix.diagonal hA.eigenvalues
-  have hD : A=U*D*star U := by simpa only [U,D,Function.comp_def,RCLike.ofReal_real_eq_id] using hA.spectral_theorem
+  have hD : A=U*D*star U := by simpa only [U,D,Function.comp_def,RCLike.ofReal_real_eq_id] using! hA.spectral_theorem
   have hU : star U*U=1 := (Matrix.mem_unitaryGroup_iff').mp hA.eigenvectorUnitary.2
   have hU' : U*star U=1 := (Matrix.mem_unitaryGroup_iff).mp hA.eigenvectorUnitary.2
   have hPow (j : ℕ) : A^j=U*D^j*star U := by
@@ -163,8 +163,8 @@ open JSP960.CriticalQuery.FixedSample
 def staticBoolSimpleGraph (A : W→W→Bool) (hs : ∀ x y,A x y=A y x) (hl : ∀ x,A x x=false) :
     SimpleGraph W where
   Adj x y := A x y=true
-  symm x y h := (hs y x).trans h
-  loopless x h := Bool.false_ne_true ((hl x).symm.trans h)
+  symm := ⟨fun x y h => (hs y x).trans h⟩
+  loopless := ⟨fun x h => Bool.false_ne_true ((hl x).symm.trans h)⟩
 
 theorem real_frozenAdjMatrix_entry (A : W→W→Bool) (hs : ∀ x y,A x y=A y x)
     (hl : ∀ x,A x x=false) (x y : W) :

@@ -35,7 +35,7 @@ theorem degree_gate_actual_raw_from_native_signed (N : ℕ) (g : Graph) (base : 
   intro a ha
   let F := fun s=>∑ τ,(C.degreeGateNativeTapeJet τ (M τ) f (degreeGateTime h s)).dd a
   have hF : Continuous F := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro τ _
     exact (degree_gate_native_tape_jet_joint C τ (M τ) f).2.2.1.comp
       (continuous_const.prodMk (by fun_prop))

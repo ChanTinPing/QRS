@@ -49,7 +49,7 @@ theorem degree_ancestry_depth_le_visit_count (r : R) (f : Finset (HostEdge g))
     unfold degreeTraceEntries
     congr 2
     exact Subsingleton.elim _ _
-  have h := card_le_card hSub
+  have h := Finset.card_le_card hSub
   rw [List.toFinset_card_of_nodup hP,List.length_map,ancestry_length] at h
   exact h
 

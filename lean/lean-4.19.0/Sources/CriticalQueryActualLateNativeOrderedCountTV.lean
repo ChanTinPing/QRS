@@ -155,7 +155,7 @@ theorem native_ordered_count_tv_power (a : ℝ) (ha : (3/4:ℝ)≤a) (ha' : a<4/
   dsimp only at hTV
   rw [hRefEq,Fintype.card_fin] at hTV
   intro T
-  exact (hTV T).trans (add_le_add_left hMark _)
+  exact (hTV T).trans (add_le_add_right hMark _)
 
 #print axioms native_ordered_count_tv_power
 end

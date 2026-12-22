@@ -37,7 +37,7 @@ theorem eventProb_bit_split (S : Finset E) (q : ℝ) (hp : 0≤q) (hq : q≤1)
         (fun z => bernWeight q (w z)) (fun _ => rfl)
       rw [Fintype.prod_sum_type] at H'
       simp only [e,Equiv.sumCompl_apply_inl,Equiv.sumCompl_apply_inr] at H'
-      simpa only [p,p₀,p₁,bitField,F,split] using H'.symm
+      exact H'.symm
     unfold W
     rw [he]
     by_cases ha : A (F w).1 <;> by_cases hb : B (F w).2 <;> simp [ha,hb]
@@ -78,10 +78,10 @@ theorem eventProb_all_present (S : Finset E) (q : ℝ) (hp : 0≤q) (hq : q≤1)
   rw [E1, eventProb_bit_restrict S q hp hq (fun v => v=t)]
   unfold eventProb
   rw [Finset.sum_eq_single t]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     simp [bitField,t,bernWeight]
   · intro v _ hv
-    exact if_neg hv
+    exact ite_eq_right hv
   · simp
 
 omit [Fintype E] in

@@ -18,7 +18,7 @@ theorem degree_gate_physical_kernel_intermediate_estimates (g : Graph) (T : Fins
     let A := degreeGateConjugate degreeGateToEuclidean C
     let b := fun i : CutEdge g=>EuclideanSpace.single i (1:ℝ)
     let K := degreeGateSignedKernelOperator A h s
-    (∀ t∈Icc 0 s,‖exp ℝ ((-t) • C)‖≤B)→
+    (∀ t∈Icc 0 s,‖exp ((-t) • C)‖≤B)→
     (∀ i,‖A (b i)‖≤m ∧ ‖A (A (b i))‖≤n)→
       (∀ i,
         ‖K (b i)-s • A (b i)‖≤s*(B*s*n+B*((2/h)*(s+1))) ∧
@@ -32,13 +32,13 @@ theorem degree_gate_physical_kernel_intermediate_estimates (g : Graph) (T : Fins
   intro C A b K hOp hNorm
   have hSym := degree_gate_euclidean_operator_symm C (degree_gate_physicalC_symmetric_entries g T hw h)
   have hb (i : CutEdge g) : ‖b i‖=1 := by simp [b]
-  have hOp' (t : ℝ) (ht : t∈Icc 0 s) : ‖exp ℝ ((-t) • A)‖≤B :=
+  have hOp' (t : ℝ) (ht : t∈Icc 0 s) : ‖exp ((-t) • A)‖≤B :=
     (degree_gate_physicalC_euclidean_semigroup g T hw h t).trans (hOp t ht)
   have hJ (i : CutEdge g) : ‖K (b i)-s • A (b i)‖≤s*(B*s*n+B*((2/h)*(s+1))) := by
     rw [show K (b i)=degreeGateSignedFirstKernel A h s (b i) from degree_gate_signed_kernel_operator_apply A h s _]
     have H := degree_gate_signed_kernel_column_error A h s B (b i) hh hs hB hOp'
     rw [hb,mul_one] at H
-    exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_right
+    exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_left
       (mul_le_mul_of_nonneg_left (hNorm i).2 (mul_nonneg hB hs)) _) hs)
   refine ⟨?_,?_⟩
   · intro i

@@ -34,7 +34,7 @@ decreasing_by exact hParent.2
 
 theorem degree_gate_resource_address_root (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s) :
     degreeGateResourceAddress s hs (0,1) hs.root_mem=[] := by
-  rw [degreeGateResourceAddress,dif_pos rfl]
+  rw [degreeGateResourceAddress,dite_eq_left rfl]
 
 theorem degree_gate_resource_address_step (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s)
     (e : Edge) (he : e∈s.graph) (hne : e≠(0,1)) :
@@ -44,14 +44,14 @@ theorem degree_gate_resource_address_step (s : DegreeGateCoverChart) (hs : Degre
     degreeGateResourceAddress s hs e he =
       degreeGateResourceAddress s hs (degreeGateBirthParent t) hParent.1 ++
         [(s.physical t,degreeGatePaintEdge s.φ e)] := by
-  rw [degreeGateResourceAddress,dif_neg hne]
+  rw [degreeGateResourceAddress,dite_eq_right hne]
 
 theorem degree_gate_resource_address_injective (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s)
     (e f : Edge) (he : e∈s.graph) (hf : f∈s.graph)
     (hEq : degreeGateResourceAddress s hs e he=degreeGateResourceAddress s hs f hf) : e=f := by
   generalize hx : e.2=k
   induction k using Nat.strong_induction_on generalizing e f with
-  | h k ih =>
+  | ind k ih =>
     by_cases hE : e=(0,1)
     · subst e
       by_cases hF : f=(0,1)

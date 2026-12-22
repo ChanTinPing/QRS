@@ -37,7 +37,7 @@ theorem chord_absence_truncated_pointwise (z m : ℕ) :
   cases z with
   | zero => simp [chordAlternating_zero]
   | succ z =>
-    simp only [Nat.succ_ne_zero,if_false,zero_sub,abs_neg,chordAlternating_succ,abs_mul,abs_pow,
+    simp only [Nat.succ_ne_zero,ite_false,zero_sub,abs_neg,chordAlternating_succ,abs_mul,abs_pow,
       abs_neg,abs_one,one_pow,one_mul,abs_of_nonneg (show (0:ℝ) ≤ (z.choose m:ℝ) from Nat.cast_nonneg _)]
     rw [Nat.choose_succ_succ,Nat.cast_add]
     exact le_add_of_nonneg_right (by positivity)

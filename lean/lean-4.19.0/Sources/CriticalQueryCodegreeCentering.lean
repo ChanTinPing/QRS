@@ -38,7 +38,7 @@ theorem real_codegree_column (G : SimpleGraph V) [DecidableRel G.Adj] (y : V) :
       simp [codegreeOff,he,degreeReal]
     · simp [codegreeOff,h]
   have hs := sum_congr (rfl : (univ : Finset V) = univ) (fun x _ => hid x)
-  simp only [sum_add_distrib,sum_ite_eq',mem_univ,if_true] at hs
+  simp only [sum_add_distrib,sum_ite_eq',mem_univ,ite_true] at hs
   rw [hs]
   simp only [degreeReal,neighbors,← Nat.cast_sum]
   exact_mod_cast (twoStep_incidence G (univ : Finset V) (neighbors G y))
@@ -138,7 +138,7 @@ theorem coeff_perron_distortion [Nonempty V] (c φ : V → ℝ) (η : ℝ)
     have h1 := mul_le_mul_of_nonneg_right hS hn.le
     have h2 := mul_le_mul_of_nonneg_left hN hA
     have h3 := mul_le_mul_of_nonneg_left hQ (show 0 ≤ 14*η*A by positivity)
-    rw [show 14*η*(A/n)*(Q*n) = 14*η*A*Q by field_simp [hn.ne']; ring]
+    rw [show 14*η*(A/n)*(Q*n) = 14*η*A*Q by field_simp [hn.ne']]
     linarith
   have hCoeffEq : S/Q*φ x-A/n = (S/Q-A/n)*φ x + (A/n)*(φ x-1) := by ring
   change |S/Q*φ x-A/n| ≤ _

@@ -15,7 +15,7 @@ theorem residual_mean_centered_gram_diag (G : SimpleGraph V) [DecidableRel G.Adj
   classical
   intro x
   have hN : (Fintype.card V:ℝ)≠0 := by
-    haveI : Nonempty V := ⟨x⟩
+    have : Nonempty V := ⟨x⟩
     exact Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   have hΔ0 : 0≤Δ := (Nat.cast_nonneg _).trans (hΔ x)
   rw [residual_mean_centered_gram_identity G x x hN]
@@ -26,11 +26,11 @@ theorem residual_mean_centered_gram_diag (G : SimpleGraph V) [DecidableRel G.Adj
       have hxx : residualRawTwoWalks G x x=degreeReal G x := by
         unfold residualRawTwoWalks degreeReal hostHits neighbors
         simp only [hostHits,filter_filter,and_self]
-      rw [hxx,if_pos rfl]
+      rw [hxx,ite_eq_left rfl]
       rw [←pow_two]
       exact (pow_le_pow_left₀ (Nat.cast_nonneg _) (hΔ x) 2).trans
         (le_add_of_nonneg_right (mul_nonneg hB0 (Nat.cast_nonneg _)))
-    · rw [if_neg he,zero_add]
+    · rw [ite_eq_right he,zero_add]
       exact mul_le_mul_of_nonneg_right (hB u x he) (Nat.cast_nonneg _)
   have hSum : (∑ u,residualRawTwoWalks G u x)≤Δ^2 := by
     rw [residualRawTwoWalks_column_sum]
@@ -44,8 +44,8 @@ theorem residual_mean_centered_gram_diag (G : SimpleGraph V) [DecidableRel G.Adj
   apply (sub_le_self _ hm).trans
   refine (sum_le_sum (fun u _=>hOff u)).trans ?_
   rw [sum_add_distrib,←mul_sum]
-  simp only [sum_ite_eq',mem_univ,if_true]
-  exact (add_le_add_left (mul_le_mul_of_nonneg_left hSum hB0) _).trans_eq (by ring)
+  simp only [sum_ite_eq',mem_univ,ite_true]
+  exact (add_le_add_right (mul_le_mul_of_nonneg_left hSum hB0) _).trans_eq (by ring)
 
 theorem true_residual_degree_variance_local_center
     (G : SimpleGraph V) [DecidableRel G.Adj] (P : Finset V) (D A Off : ℝ)
@@ -71,7 +71,7 @@ theorem true_residual_degree_variance_local_center
     have he := residual_degree_real_decomposition G P D 0 x hx
     have hN : neighbors G x∩P=∅ := by
       ext y
-      simp only [not_mem_empty,iff_false]
+      simp only [notMem_empty,iff_false]
       intro hy
       have hY := mem_inter.mp hy
       obtain ⟨_,_,h⟩ := (mem_residualClosedHole_iff G univ P x).mp hx

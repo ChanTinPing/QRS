@@ -25,20 +25,20 @@ theorem ordered_draw_chosen_set_atom (B S : Finset V) (m : ℕ) (hB : m≤B.card
   rw [ordered_draw_atom B,ordered_draw_atom S]
   by_cases hw : orderedDrawAdmissible B m w
   · have hws := hGeom.mp hw
-    rw [if_pos hw,if_pos hws]
+    rw [ite_eq_left hw,ite_eq_left hws]
     change 1/(B.card.descFactorial m:ℝ)=
       (if S∈B.powersetCard m then 1/((B.powersetCard m).card:ℝ) else 0)*
       (1/(S.card.descFactorial m:ℝ))
-    rw [if_pos hS,card_powersetCard,(mem_powersetCard.mp hS).2,Nat.descFactorial_self,
+    rw [ite_eq_left hS,card_powersetCard,(mem_powersetCard.mp hS).2,Nat.descFactorial_self,
       Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul]
     ring
-  · rw [if_neg hw,if_neg (mt hGeom.mpr hw),mul_zero]
+  · rw [ite_eq_right hw,ite_eq_right (mt hGeom.mpr hw),mul_zero]
 
 theorem ordered_draw_invalid_image_zero (B : Finset V) (m : ℕ) (hB : m≤B.card)
     (w : Path (Option V) m) (h : ¬drawnOrderFinset m w∈B.powersetCard m) :
     (trueUniformOrderedDraw m B hB).mass w=0 := by
   classical
-  rw [ordered_draw_atom,if_neg]
+  rw [ordered_draw_atom,ite_eq_right]
   intro hw
   apply h
   obtain ⟨hN,hL,hS⟩:=ordered_draw_admissible_geometry B m w hw
@@ -64,7 +64,7 @@ theorem ordered_draw_sampling_then_shuffling_mass (B : Finset V) (m : ℕ)
     split
     next hS =>
       have h0 : (trueUniformOrderedDraw m S (mem_powersetCard.mp hS).2.ge).mass w=0 := by
-        rw [ordered_draw_atom,if_neg]
+        rw [ordered_draw_atom,ite_eq_right]
         intro h
         obtain ⟨hN,hL,hF⟩:=ordered_draw_admissible_geometry S m w h
         have hc : (drawnOrderFinset m w).card=S.card := by

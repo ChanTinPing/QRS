@@ -60,7 +60,7 @@ theorem actual_cursor_bills_are_chronology (G : SimpleGraph V) [DecidableRel G.A
         exact hInv.2.2.2.2.2.2.2 hX
       simp only [actualCursorOldSquare,actualCursorActiveClip,show
         (truePathCursor G T K tr i).state.queue.current=[] from hX,hUC,active,hX,hNext,List.nil_append,
-        ne_eq,not_true_eq_false,if_false,and_self]
+        ne_eq,not_true_eq_false,ite_false,and_self]
     | cons x old =>
       have hActive : active (C.state i).queue=x::(old++U.state.queue.next) := by
         rw [hUC]; simp [active,hX]
@@ -68,7 +68,7 @@ theorem actual_cursor_bills_are_chronology (G : SimpleGraph V) [DecidableRel G.A
       have hLive : C.liveTail i=(old++U.state.queue.next).toFinset := by
         simp [TrueChronology.liveTail,hActive]
       simp only [actualCursorOldSquare,actualCursorActiveClip,show
-        (truePathCursor G T K tr i).state.queue.current=x::old from hX,hActive,List.cons_ne_nil,if_true]
+        (truePathCursor G T K tr i).state.queue.current=x::old from hX,hActive]
       constructor
       · simp [oldCount,hUC,hx,U]
       · simp [clippedOvercount,hx,hLive,hUC,allMarked,U]
@@ -140,7 +140,7 @@ theorem actual_canonical_joint_clipping_tail (G : SimpleGraph V) [DecidableRel G
           apply probability_mono
           intro tr htr
           simpa only [widthOK,not_forall,not_le,exists_prop] using htr
-    exact hTail.trans (add_le_add_right (add_le_add_right
+    exact hTail.trans (add_le_add_left (add_le_add_left
       (mul_le_mul_of_nonneg_left hBad (by norm_num : (0:ℝ)≤2)) _) _)
   · intro tr hOK
     obtain ⟨hWidth,S,hPos,hM⟩ := hOK
@@ -148,10 +148,10 @@ theorem actual_canonical_joint_clipping_tail (G : SimpleGraph V) [DecidableRel G
     have hSub := (mem_powersetCard.mp hS).1
     have hState (i : ℕ) (hi : i≤K) : C.state i=(truePathCursor G T K tr i).state := by
       by_cases h : i<K
-      · rw [truePathCursor,dif_pos h]
+      · rw [truePathCursor,dite_eq_left h]
         exact (hSame ⟨i,h⟩).1
       · have hEq : i=K := by omega
-        rw [hEq,truePathCursor,dif_neg (Nat.lt_irrefl K)]
+        rw [hEq,truePathCursor,dite_eq_right (Nat.lt_irrefl K)]
         exact hLast
     have hWC (i : ℕ) (hi : i≤K) : (active (C.state i).queue).length≤W := by
       rw [hState i hi]
@@ -159,7 +159,7 @@ theorem actual_canonical_joint_clipping_tail (G : SimpleGraph V) [DecidableRel G
     have hQ (i : Fin K) : cursorQ (truePathCursor G T K tr i.val)≤Q := by
       let U := truePathCursor G T K tr i.val
       have hQt : U.quota=(S∩U.state.unseen).card := by
-        simp only [U,truePathCursor,dif_pos i.isLt]
+        simp only [U,truePathCursor,dite_eq_left i.isLt]
         exact (hSame i).2.1
       have hq := real_cursor_rate_caps G S C U i (hState _ i.isLt.le) hQt W D
         (hState _ i.isLt.le ▸ hWC _ i.isLt.le) hD hGap 0
@@ -184,7 +184,7 @@ theorem actual_canonical_joint_clipping_tail (G : SimpleGraph V) [DecidableRel G
       change ActionBudget G w B a (canonicalSchedule G T (pathReadAt K [] tr i).1)
       let U := truePathCursor G T K tr i.val
       have hm : canonicalSchedule G T (pathReadAt K [] tr i).1=canonicalArrival U := by
-        simp only [U,truePathCursor,dif_pos i.isLt,canonicalSchedule]
+        simp only [U,truePathCursor,dite_eq_left i.isLt,canonicalSchedule]
       rw [hm]
       cases hX : U.state.queue.current with
       | nil =>

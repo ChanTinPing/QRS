@@ -79,7 +79,7 @@ theorem critical_reference_calendar_miss_subset
   let c := finiteCountCalendar T a
   have hEq (k : ℕ) (hk : k<T) : c k=O k x := by
     unfold c a finiteCountCalendar refMacroCountPath
-    rw [dif_pos hk,reference_graph_path_pointwise,zero_add]
+    rw [dite_eq_left hk,reference_graph_path_pointwise,zero_add]
   have hHist (k : ℕ) (hk : k≤T) : finalHistory k [] (chronologicalFixedCounts c k)=referenceGraphHistory O k x := by
     rw [chronological_script_as_reference_history]
     induction k with

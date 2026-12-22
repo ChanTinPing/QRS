@@ -21,7 +21,7 @@ theorem DegreeGateParameterJet.prod_bounds {T : Type*} (F : T→DegreeGateParame
     simp only [prod,mul,List.length_cons,Nat.cast_succ]
     refine ⟨?_,?_,?_,?_⟩
     · rw [abs_mul]
-      exact mul_le_one₀ hp₀ (abs_nonneg _) ht₀
+      exact (mul_le_of_le_one_left (abs_nonneg _) hp₀).trans ht₀
     · refine (abs_add_le _ _).trans ?_
       simp only [abs_mul]
       refine (add_le_add (mul_le_mul hp₁ ht₀ (abs_nonneg _) hP)

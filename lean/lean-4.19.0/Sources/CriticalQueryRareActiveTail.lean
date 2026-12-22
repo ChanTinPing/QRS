@@ -27,9 +27,9 @@ theorem finite_predictable_markov {Z : Type*} [Fintype Z] (p : FiniteLaw Z)
   apply sum_le_sum
   intro z hz
   by_cases he : A z
-  · simp only [if_pos he]
+  · simp only [ite_eq_left he]
     exact mul_le_mul_of_nonneg_left (h z he) (p.nonneg z)
-  · simp only [if_neg he,zero_mul]
+  · simp only [ite_eq_right he,zero_mul]
     exact mul_nonneg (p.nonneg z) (hf z)
 
 theorem rare_active_tail_from_good (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -76,7 +76,7 @@ theorem rare_active_tail_from_good (G : SimpleGraph V) [DecidableRel G.Adj]
   change probability p (fun tr=>b<err tr)≤_
   apply (probability_mono p _ (fun tr=> (¬ok tr) ∨ (ok tr∧b<err tr)) _).trans
   · apply (probability_union_le p _ _).trans
-    apply add_le_add_left
+    apply add_le_add_right
     apply (finite_predictable_markov p _ f b hb (fun tr=>add_nonneg (by positivity)
       (mul_nonneg (by positivity) (hnF tr))) _).trans
     · exact div_le_div_of_nonneg_right hEf hb.le

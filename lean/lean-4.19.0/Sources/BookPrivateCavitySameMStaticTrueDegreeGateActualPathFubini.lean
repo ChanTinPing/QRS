@@ -65,7 +65,7 @@ theorem degree_gate_actual_off_path_witness_mass (T : Finset Offer) (d : ℕ)
   have hE : MeasurableSet E := by
     change MeasurableSet ((Prod.fst ⁻¹' A) ∩ {z : (↥P→ℝ) × ((o : ↥O)→B o→ℝ) | ∀ o,(z.1,z.2 o)∈C o})
     apply (hA.preimage measurable_fst).inter
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun o=>(hC o).preimage
       (measurable_fst.prodMk ((measurable_pi_apply o).comp measurable_snd)))
   have hRe : degreeGateIndependentSubTape g b ⁻¹' E =

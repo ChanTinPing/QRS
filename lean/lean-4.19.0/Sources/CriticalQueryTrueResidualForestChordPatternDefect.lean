@@ -16,12 +16,12 @@ theorem forest_chord_component_defect (h : ℕ) (multiple : Bool) (hh : 0<h) :
       ((h≠2 ∨ multiple=true) → h+1≤2*forestChordMinimalTests h multiple) := by
   unfold forestChordMinimalTests
   by_cases h₁ : h≤1
-  · simp only [h₁,if_true]
+  · simp only [h₁,ite_true]
     omega
   · by_cases h₂ : h=2
     · subst h
-      cases multiple <;> simp [forestChordMinimalTests,h₁]
-    · simp only [h₁,h₂,if_false]
+      cases multiple <;> simp [h₁]
+    · simp only [h₁,h₂,ite_false]
       omega
 
 theorem forest_chord_total_pattern_defect {I : Type*} (S : Finset I)

@@ -28,11 +28,11 @@ theorem seeded_reference_uniform_row_hsq (r s T W : ℕ) (hr : 0<r) (hT : 2*T≤
   unfold seededReferenceVisibleKernel seededReferenceGatedPgw
   change hsq (if m≤T ∧ w≠0 then _ else _) (if m≤T then _ else _)≤_
   by_cases hm : m≤T
-  · rw [if_pos hm,forestPlantedVisibleKernel]
+  · rw [ite_eq_left hm,forestPlantedVisibleKernel]
     by_cases hw : w=0
-    · rw [if_pos hw,if_neg (fun h=>h.2 hw),hsq_self]
+    · rw [ite_eq_left hw,ite_eq_right (fun h=>h.2 hw),hsq_self]
       exact hDebt
-    · rw [if_neg hw,if_pos ⟨hm,hw⟩]
+    · rw [ite_eq_right hw,ite_eq_left ⟨hm,hw⟩]
       refine (hsq_mapLaw _ _ some).trans ?_
       have hmr : m≤r := hm.trans (by omega)
       have hmR : (m:ℝ)≤T := by exact_mod_cast hm
@@ -51,7 +51,7 @@ theorem seeded_reference_uniform_row_hsq (r s T W : ℕ) (hr : 0<r) (hT : 2*T≤
       exact add_le_add (by nlinarith only [show 0≤(m:ℝ)*q^2 by positivity])
         (div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity)
           (mul_le_mul_of_nonneg_right hmR hq.le) 2) hμ.le)
-  · rw [if_neg hm,if_neg (fun h=>hm h.1),hsq_self]
+  · rw [ite_eq_right hm,ite_eq_right (fun h=>hm h.1),hsq_self]
     exact hDebt
 
 theorem seeded_reference_gated_pgw_path_TV (r s T W H : ℕ) (hr : 0<r) (hT : 2*T≤r)

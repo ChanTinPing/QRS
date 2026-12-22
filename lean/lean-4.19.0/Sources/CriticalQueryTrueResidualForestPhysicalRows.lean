@@ -37,7 +37,7 @@ theorem forest_branch_psi_near_one (H : Finset X) (w : X→ℝ) (P : X→X→ℝ
   rw [hpsi]
   let L := d+∑ j ∈ C,u j
   let p := (1+d)*(∏ j ∈ C,(1+u j))
-  have hl : |L|≤z := (abs_add_le _ _).trans (add_le_add_left (abs_sum_le_sum_abs _ _) _)
+  have hl : |L|≤z := (abs_add_le _ _).trans (add_le_add_right (abs_sum_le_sum_abs _ _) _)
   have he : |p-1-L|≤Real.exp T*T^2 := by
     have h0 := forest_degree_product_remainder C u d
     have he : p-1-L=p-1-d-∑ j ∈ C,u j := by unfold L;ring
@@ -90,12 +90,12 @@ theorem forest_normalized_row_scale (U : Finset X) (f g : X→ℝ) (c : ℝ)
     (normalizedForestRow U f hf hfZ).mass x=(normalizedForestRow U g hg hgZ).mass x := by
   unfold normalizedForestRow
   by_cases hx : x ∈ U
-  · simp only [if_pos hx,hfg x hx]
+  · simp only [ite_eq_left hx,hfg x hx]
     have he : (∑ x ∈ U,f x)=c*(∑ x ∈ U,g x) := by
       rw [mul_sum]
       exact sum_congr rfl hfg
     rw [he]
-    field_simp [hc.ne',hgZ.ne']; ring
+    field_simp [hc.ne',hgZ.ne']
   · simp [hx]
 
 end

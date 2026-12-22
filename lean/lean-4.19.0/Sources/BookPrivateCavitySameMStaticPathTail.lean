@@ -2,7 +2,7 @@ module
 
 public import BookPrivateCavitySameMStaticChordPins
 public import BookPrivateCavitySameMStaticPhysicalSeparation
-public import Mathlib.Algebra.GeomSum
+public import Mathlib.Algebra.Order.Field.GeomSum
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM

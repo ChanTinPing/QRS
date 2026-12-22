@@ -28,7 +28,7 @@ theorem forest_actual_hole_signed_omit_many
   | empty => simp
   | @insert z J hz ih =>
     have hT := ih (fun I hI=>hRows I (hI.trans (subset_insert _ _)))
-    rw [card_insert_of_not_mem hz,Nat.cast_add,Nat.cast_one]
+    rw [card_insert_of_notMem hz,Nat.cast_add,Nat.cast_one]
     by_cases hzS : z∈S
     · have hSet : insert z (S\insert z J)=S\J := by
         ext x
@@ -64,7 +64,7 @@ theorem forest_hole_normalized_density_transfer (G : SimpleGraph V)
   rw [show (∑ x∈H,∑ y∈H,forestAdjMatrix G x y)/(H.card:ℝ)^2-p=
     forestAdjacencyDiscrepancy H (forestAdjMatrix G) p/(H.card:ℝ)^2 by
       unfold forestAdjacencyDiscrepancy
-      field_simp [hn.ne']; ring]
+      field_simp [hn.ne']]
   rw [abs_div,abs_of_nonneg (sq_nonneg (H.card:ℝ))]
   exact div_le_div₀ hE hSigned (pow_pos hh _) (pow_le_pow_left₀ hh.le hH 2)
 

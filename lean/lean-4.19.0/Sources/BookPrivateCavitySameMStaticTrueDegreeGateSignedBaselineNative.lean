@@ -24,7 +24,7 @@ theorem degree_gate_signed_physical_baseline (g : Graph) (T : Finset Offer)
     let R := degreeGateNormHorizon h
     let η := degreeGateCavityError h R r δ B P
     let ρ := 8*R/h
-    (∀ s∈Icc 0 R,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 R,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤B)→(∀ e,|1-((C.offers e).card:ℝ)/h|≤δ)→
     η<r→0≤η→2*η+6*ρ≤1/2→
     (∀ s∈Icc 0 S,∀ e,|(Z s e).v a|≤η) ∧
@@ -36,7 +36,7 @@ theorem degree_gate_signed_physical_baseline (g : Graph) (T : Finset Offer)
       |Real.exp ((C.degreeGateParameterBranchExponent (Z s) (Y s) e q).v a)-1|≤4*η+8*ρ) := by
   intro C H A Z Y R η ρ hOp hCount hRow hSmall hη hMarg
   have hReal : ENNReal.ofReal a≤1 := by simpa using ENNReal.ofReal_le_ofReal ha.2
-  letI : Fact (ENNReal.ofReal a≤1) := ⟨hReal⟩
+  let : Fact (ENNReal.ofReal a≤1) := ⟨hReal⟩
   have hCard (e : CutEdge g) : ((C.offers e).card:ℝ)≤Fintype.card (CutFace T) := by
     exact_mod_cast Finset.card_le_univ _
   obtain ⟨K,hK⟩ := degree_gate_depth_map_limit C τ (.ofReal a) (B:=Fintype.card (CutFace T)) (by positivity) hCard

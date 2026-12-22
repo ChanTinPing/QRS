@@ -124,7 +124,7 @@ theorem true_cost_tail_from_smooth_inputs
   have hUnion := (probability_mono Law _ _ hIn).trans
     (probability_union_le Law (fun tr=>¬smooth tr) (fun tr=>bs+bl<old tr+live tr))
   have hTail := actual_canonical_joint_clipping_tail G r hr K W D M hK hKr hGap' x0 C bs bl hC hbs hbl hCode hDeg
-  exact hUnion.trans ((add_le_add_left hTail _).trans_eq (by ring))
+  exact hUnion.trans ((add_le_add_right hTail _).trans_eq (by ring))
 
 #print axioms true_cost_tail_from_smooth_inputs
 end

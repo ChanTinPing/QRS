@@ -19,7 +19,7 @@ theorem ordered_guarded_score_negate
       -orderedGuardedPhysicalScore G T W f L good h o := by
   unfold orderedGuardedPhysicalScore
   by_cases hG : good h
-  · simp only [if_pos hG]
+  · simp only [ite_eq_left hG]
     cases he : canonicalArrival (orderedFineCursor G T W h) with
     | inactive => simp [liftedCenteredPhysicalScore]
     | root => simp [liftedCenteredPhysicalScore]
@@ -41,7 +41,7 @@ theorem ordered_guarded_path_score_negate
   | zero => simp [score]
   | succ n ih =>
     rw [score,score,ih,ordered_guarded_score_negate]
-    cases ht : check j <;> simp [ht,add_comm]
+    cases ht : check j <;> simp [add_comm]
 
 theorem actual_late_score_restrict_prefix {X : Type*} [Fintype X]
     (d : List X→X→ℝ) (n m : ℕ) (hm : m≤n) (h : List X) (w : Path X n) :
@@ -50,7 +50,7 @@ theorem actual_late_score_restrict_prefix {X : Type*} [Fintype X]
   rw [observed_score_is_interval d n 0 m (by simpa using hm) h w,
     ←interval_scalar_of_takeTape d n m hm h w 0 m (by simp),
     ←observed_score_is_interval d m 0 m (by simp) h (takeTape n m hm w)]
-  simp only [score_as_readOut_sum,Nat.zero_add,intervalCheck,zero_le,true_and,Fin.isLt,decide_true,if_true]
+  simp only [score_as_readOut_sum,Nat.zero_add,intervalCheck,zero_le,true_and,Fin.isLt,decide_true,ite_true]
 
 theorem actual_literal_lift_all_signed_prefix_noise {I : Type*} [Fintype I]
     (G : SimpleGraph V) [DecidableRel G.Adj] (Wh : FixedRawHostWindow G)

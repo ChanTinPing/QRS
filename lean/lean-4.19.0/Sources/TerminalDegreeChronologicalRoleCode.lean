@@ -67,7 +67,7 @@ theorem degree_actual_chart_chronological_role_code
     rw [hTake] at hFacts
     obtain ⟨a,ha,hA⟩:=degree_prefix_parent_role U zs hJ.le hFacts.1
     obtain ⟨b,hb,hB⟩:=degree_prefix_parent_role U zs hJ.le hFacts.2.1
-    exact ⟨a,b,hA,hB,by simpa [child] using ha,by simpa [child] using hb,fun hEq=>hFacts.2.2 (hA.symm.trans (hEq ▸ hB))⟩
+    exact ⟨a,b,hA,hB,by change a.val < U.toList.length+j.val; simpa only [Finset.length_toList] using ha,by change b.val < U.toList.length+j.val; simpa only [Finset.length_toList] using hb,fun hEq=>hFacts.2.2 (hA.symm.trans (hEq ▸ hB))⟩
   choose a b ha hb haLt hbLt hab using hChart
   let lift : Fin zs.length→Fin ts.length := Fin.cast hLen.symm
   let P : DegreeRolePlan labels.length zs.length := fun j=>(child (lift j),a (lift j),b (lift j))

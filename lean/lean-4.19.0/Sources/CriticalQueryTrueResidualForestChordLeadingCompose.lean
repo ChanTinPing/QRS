@@ -42,7 +42,7 @@ theorem forest_leading_error_compose (old cut p ε E : ℝ) (k K m : ℕ)
     _ ≤ |old-cut|+|cut-p^m| := abs_add_le _ _
     _ ≤ ((1+ε)^k-1)*cut+p^m*E := add_le_add hOldDiff hCut
     _ ≤ ((1+ε)^K-1)*(p^m*(1+E))+p^m*E := by
-      apply add_le_add_right
+      apply add_le_add_left
       exact (mul_le_mul_of_nonneg_right (sub_le_sub_right hPow _) hcut).trans
         (mul_le_mul_of_nonneg_left hCutUpper (sub_nonneg.mpr hPowOne))
     _ = _ := by ring

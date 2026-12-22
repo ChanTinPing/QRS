@@ -60,12 +60,12 @@ theorem summed_third_own_budget {V : Type*} [DecidableEq V] (P D : Finset V)
   have hL (w : V) (hw : w∈P) : ((cnt w).choose 3:ℝ)≤
       24*((before w).choose 3:ℝ)+if w∈D then 24*((own w).choose 3:ℝ)+24 else 0 := by
     by_cases h : w∈D
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hh := split_own_third_coefficient (before w) (own w)
       have hM : ((cnt w).choose 3:ℝ)≤((before w+own w).choose 3:ℝ) := by
         exact_mod_cast Nat.choose_le_choose 3 (h1 w h)
       linarith
-    · rw [if_neg h,add_zero]
+    · rw [ite_eq_right h,add_zero]
       have hM : ((cnt w).choose 3:ℝ)≤((before w).choose 3:ℝ) := by
         exact_mod_cast Nat.choose_le_choose 3 (h0 w (mem_sdiff.mpr ⟨hw,h⟩))
       linarith [show 0≤((before w).choose 3:ℝ) by positivity]
@@ -83,7 +83,7 @@ theorem scaled_old_triple_square (R B A C D E H : ℝ) (hR : 0<R)
     (A/R^3)^2*(C*R^2*B)*H≤A^2*C*D*(B^4/R)+A^2*C*E*(B/R^2) := by
   apply (mul_le_mul_of_nonneg_left hH (by positivity)).trans_eq
   field_simp [hR.ne']
-  ring
+
 
 #print axioms third_plain_moment_bound
 #print axioms summed_third_own_budget

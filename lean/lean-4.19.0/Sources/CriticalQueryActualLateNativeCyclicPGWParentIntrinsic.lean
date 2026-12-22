@@ -16,7 +16,7 @@ theorem native_pgw_height_le_of_common_roots {V : Type*} (G : SimpleGraph V)
     (hLip : ∀ x y,G.Adj x y→h₂ x≤h₂ y+1) (x : V) :
     h₂ x≤h₁ x := by
   induction hx : h₁ x using Nat.strong_induction_on generalizing x with
-  | h a ih =>
+  | ind a ih =>
     by_cases h0 : a=0
     · rw [←hx] at h0
       exact Nat.le_of_eq ((hRoots x h0).trans (h0.symm.trans hx))

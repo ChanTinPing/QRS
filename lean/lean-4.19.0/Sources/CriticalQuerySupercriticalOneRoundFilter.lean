@@ -76,10 +76,10 @@ theorem native_degree_filter_one_round_influence (F : Finset (Finset V)) (e : Fi
   calc
     _ ≤ (insert e (D.biUnion (nativeDegreeFilterIncident F))).card := card_le_card hS
     _ ≤ (D.biUnion (nativeDegreeFilterIncident F)).card+1 := card_insert_le _ _
-    _ ≤ (∑ u∈D,(nativeDegreeFilterIncident F u).card)+1 := add_le_add_right card_biUnion_le _
+    _ ≤ (∑ u∈D,(nativeDegreeFilterIncident F u).card)+1 := add_le_add_left card_biUnion_le _
     _ ≤ (D.card*(d-1))+1 := by
-      apply add_le_add_right _ _
-      simpa only [sum_const,nsmul_eq_mul] using (sum_le_sum (fun u hu=>hI u hu))
+      apply add_le_add_left _ _
+      simpa only [sum_const,nsmul_eq_mul] using! (sum_le_sum (fun u hu=>hI u hu))
     _ ≤ _ := by
       rw [Nat.add_comm]
       exact Nat.add_le_add_left (Nat.mul_le_mul_right _ hD) _

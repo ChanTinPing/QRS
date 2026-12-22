@@ -26,7 +26,7 @@ theorem t4_free_bonferroni_point (j : ℕ) :
   cases j with
   | zero => norm_num [bit]
   | succ j =>
-    simp only [Nat.succ_ne_zero,decide_false,bit,Bool.false_eq_true,if_false]
+    simp only [Nat.succ_ne_zero,decide_false,bit,Bool.false_eq_true,ite_false]
     rw [Nat.cast_choose_two,Nat.cast_choose_eq_descPochhammer_div ℝ _ 3]
     norm_num [descPochhammer_succ_eval,Nat.cast_succ]
     have hh : (j:ℝ)*((j:ℝ)-1)*((j:ℝ)-2)≥0 := by
@@ -63,7 +63,7 @@ theorem t4_free_ordered_pairs_eq (A : V→V→Bool) :
     ext y
     simp
   have hCard : S.card=2*(freeFullSites A).card := by
-    let f := fun p : V×V=>Sym2.mk p
+    let f := fun p : V×V=>Sym2.mk.uncurry p
     have hf : ∀ p∈S,f p∈freeFullSites A := by
       intro p hp
       have hh := (mem_filter.mp hp).2
@@ -72,7 +72,7 @@ theorem t4_free_ordered_pairs_eq (A : V→V→Bool) :
         (S.filter fun p=>f p=q).card=2 := by
       let x := physicalU q
       let y := physicalV q
-      have hxy : Sym2.mk (x,y)=q := physicalEndpoints_spec q
+      have hxy : Sym2.mk x y=q := physicalEndpoints_spec q
       have hF := (freeFullSites_mk_iff A x y).mp (hxy ▸ hq)
       have hF' : (x,y)∈S := by
         simp [S,hF.1,(hC _ _).mpr hF.2]
@@ -84,7 +84,7 @@ theorem t4_free_ordered_pairs_eq (A : V→V→Bool) :
         simp only [mem_filter,mem_insert,mem_singleton]
         constructor
         · rintro ⟨_,hp⟩
-          have h : Sym2.mk p=Sym2.mk (x,y) := hp.trans hxy.symm
+          have h : Sym2.mk.uncurry p=Sym2.mk.uncurry (x,y) := hp.trans hxy.symm
           rcases Sym2.eq_iff.mp h with ⟨ha,hb⟩|⟨ha,hb⟩
           · exact Or.inl (Prod.ext ha hb)
           · exact Or.inr (Prod.ext ha hb)

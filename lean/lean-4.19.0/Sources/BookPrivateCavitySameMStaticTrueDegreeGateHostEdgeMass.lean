@@ -28,7 +28,7 @@ theorem degree_gate_edge_mass_difference (N : ℕ) (base : Offer) (G : Graph) (q
   · intro e he hn
     have hN : e∉removeOffer G q := fun hev=>hn (List.mem_toFinset.mpr hev)
     unfold degreeGatePhysicalRootPay
-    rw [hCanon e (List.mem_toFinset.mp he),if_neg hN]
+    rw [hCanon e (List.mem_toFinset.mp he),ite_eq_right hN]
 
 def degreeGateEdgeMassCentered (N : ℕ) (base : Offer) (G : Graph) (_ : Unit) : ℝ :=
   degreeGateEdgeMassScore N base G-degreeGateEdgeMassScore N base (physicalCompleteGraph N)

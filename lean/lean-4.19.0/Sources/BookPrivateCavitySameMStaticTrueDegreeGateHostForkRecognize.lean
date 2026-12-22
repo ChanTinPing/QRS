@@ -77,14 +77,14 @@ theorem degree_gate_physical_fork_replay_exact (e : ℕ×ℕ) (V W : DegreeGateW
   have hP : P j = degreeGateForkPlan k (V.length-k) (W.length-k) (degreeGatePhysicalForkCode e V W k hk) j := rfl
   rw [hP]
   unfold degreeGateForkPlan
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   by_cases hF : j=V.length
-  · rw [if_pos (hF.trans hLk.symm)]
+  · rw [ite_eq_left (hF.trans hLk.symm)]
     rw [hZR _ hF.ge,hF,Nat.sub_self,add_zero] at hz
     by_cases h0 : k=0
-    · rw [if_pos h0]
+    · rw [ite_eq_left h0]
       exact degree_gate_trace_pair_root e R z (h0 ▸ hz)
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       have hlt : k-1<j := by omega
       dsimp only
       rw [List.getElem?_take_of_lt hlt,hZL _ (by omega)]
@@ -101,13 +101,13 @@ theorem degree_gate_physical_fork_replay_exact (e : ℕ×ℕ) (V W : DegreeGateW
       have hBit : (degreeGatePhysicalForkCode e V W k hk).2 = R[k-1].2 := by
         simp [degreeGatePhysicalForkCode,degreeGateOrientedLastBit,←show R=degreeGateOrientedWords e W by rfl,hb']
       simpa only [hBit] using H
-  · rw [if_neg (fun h=>hF (h.trans hLk))]
+  · rw [ite_eq_right (fun h=>hF (h.trans hLk))]
     by_cases h0 : j=0
-    · rw [if_pos h0]
+    · rw [ite_eq_left h0]
       have hV : 0<V.length := by omega
       rw [hZL _ (by omega),h0] at hz
       exact degree_gate_trace_pair_root e L z hz
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       have hlt : j-1<j := by omega
       dsimp only
       rw [List.getElem?_take_of_lt hlt]

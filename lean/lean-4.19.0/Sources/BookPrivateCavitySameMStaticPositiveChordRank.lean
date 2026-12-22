@@ -119,7 +119,7 @@ theorem positiveChordRank_earlier_card {L : ℕ} (a v : PositiveChordVertex L) :
     cases v with
     | inr v =>
       have he : chordEarlierRoster (.inr a : PositiveChordVertex L) (.inr v)=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro z hz
         have hR := ((chordEarlierRoster_mem _ _ _).mp hz).2
         change positiveChordRank (.inr a) z<0 at hR

@@ -74,7 +74,7 @@ theorem singleMarked_sum (G : SimpleGraph V) [DecidableRel G.Adj]
       (∑ j : J, if markedColor G x old bin z = some (some j) then (1 : ℕ) else 0) = 1 := by
     have hh := (mem_filter.mp hz).2
     have ha := (mem_filter.mp (mem_filter.mp hz).1).2
-    simp only [markedColor, ha, if_true, hh,dif_pos,Option.some.injEq]
+    simp only [markedColor, ha, ite_true, hh,_root_.dite_eq_left,Option.some.injEq]
     simp
   rw [sum_congr rfl he,sum_const,nsmul_eq_mul,mul_one]
   exact card_filter (fun z => (hostHits G z old).card = 1) (hostHits G x U)
@@ -85,7 +85,7 @@ theorem clip_budget_all_bins (G : SimpleGraph V) [DecidableRel G.Adj]
       2*((∑ z ∈ C, (hostHits G z old).card) -
         ((hostHits G x U).filter (fun z => 1 ≤ (hostHits G z old).card)).card) := by
   have hsingle := clip_budget C (hostHits G x U) (fun z => (hostHits G z old).card) hC
-  dsimp only at hsingle
+
   have hsum (j : J) : (rawBin G C old bin j - (singleMarked G x U old bin j).card) +
         (singleMarked G x U old bin j).card = rawBin G C old bin j :=
     Nat.sub_add_cancel (singleMarked_card_le_rawBin G x U C old bin j hC)

@@ -46,7 +46,7 @@ theorem compatible_cost_sum (out : List Z→Z→A) (cost : List Z→ℝ) (hs : L
   | nil => rfl
   | cons x hs ih =>
     obtain ⟨hC',_⟩ := hC
-    simp only [costSum,rawCostSum,List.map_cons,compatibleCost,if_pos hC',ih hC']
+    simp only [costSum,rawCostSum,List.map_cons,compatibleCost,ite_eq_left hC',ih hC']
 
 theorem true_raw_cost_visible_TV_on_compatible_histories
     (K : List Z→FiniteLaw Z) (out : List Z→Z→A) (L : List A→FiniteLaw A)

@@ -75,7 +75,7 @@ theorem reference_const_tape_hsq (P Q : FiniteLaw X) (m : ℕ) :
   have hEq (R : FiniteLaw X) (m : ℕ) : constantTape R m=productLaw m (fun _ => R) := by
     induction m with
     | zero => rfl
-    | succ m ih => simp [constantTape,productLaw,ih]
+    | succ m ih => rw [constantTape, productLaw, ih]
   rw [hEq P,hEq Q]
   exact (hsq_productLaw_le m (fun _ => P) (fun _ => Q)).trans_eq (by simp [nsmul_eq_mul])
 

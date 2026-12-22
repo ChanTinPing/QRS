@@ -37,11 +37,11 @@ theorem hostStep_selfAdjoint (G : SimpleGraph V) [DecidableRel G.Adj]
       ∑ z : V, ∑ x : V, if G.Adj x z then p*f z*g x else 0 := by
     apply sum_congr rfl
     intro z _
-    simp only [sum_filter,mul_sum,sum_mul]
+    simp only [sum_filter,mul_sum]
     apply sum_congr rfl
     intro x _
     by_cases ha : G.Adj z x
-    · simp only [ha,ha.symm,if_true]
+    · simp only [ha,ha.symm,ite_true]
       ring
     · have hb : ¬G.Adj x z := fun h => ha h.symm
       simp [ha,hb]

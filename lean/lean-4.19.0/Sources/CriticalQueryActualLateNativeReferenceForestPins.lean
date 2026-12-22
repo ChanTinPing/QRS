@@ -36,10 +36,10 @@ theorem eventProb_bitfield_prescribed_product (S : Finset E) (q : ℝ)
   rw [hB,mul_one]
   unfold A eventProb
   rw [Finset.sum_eq_single z]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     rfl
   · intro y _ hy
-    exact if_neg hy
+    exact ite_eq_right hy
   · intro hz
     exact (hz (mem_univ _)).elim
 
@@ -93,7 +93,7 @@ theorem native_reference_exterior_pins_card (R D : Finset V) :
     ext e
     simp only [P,nativeReferenceExteriorPins,mem_image,mem_filter,mem_univ,true_and,mem_sdiff]
     exact ⟨fun ⟨v,hv,he⟩=>⟨he ▸ hv,he ▸ v.property⟩,fun ⟨h₁,h₂⟩=>⟨⟨e,h₂⟩,h₁,rfl⟩⟩
-  rw [←card_image_of_injective P Subtype.val_injective,hImage,card_sdiff hS,card_powersetCard,card_powersetCard]
+  rw [←card_image_of_injective P Subtype.val_injective,hImage,card_sdiff_of_subset hS,card_powersetCard,card_powersetCard]
 
 #print axioms native_reference_closed_pins_mass_counts
 #print axioms native_reference_exterior_pins_card

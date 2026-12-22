@@ -67,7 +67,7 @@ theorem actual_XOR_path_visible_witness (A : V→V→Bool) (sym : ∀ x y,A x y=
       exact h'.2.1
   obtain ⟨c,hp⟩ := actual_XOR_event_in_two_pin_fibres F uv d parity P X hCap hSteps hEx
   refine ⟨(w,c),(rootedColoredPath_spec _ k w c).mpr ⟨⟨x,hF⟩,hD⟩,?_⟩
-  simpa only [listAlternatingPins,dif_pos (And.intro hL hD),P] using hp
+  simpa only [listAlternatingPins,dite_eq_left (And.intro hL hD),P] using hp
 
 
 noncomputable def frozenLongRowScore (F : Finset (Sym2 V)) (uv : Bool) (d parity k : ℕ)
@@ -257,7 +257,7 @@ theorem actualRootLongPath_mask_at_least_half {k : ℕ} (hk : k<2) (d L : ℕ) (
   intro b _
   by_cases hgb : good b=true
   · by_cases hBad : ∃ e∈E,b e=true
-    · simp only [hgb,decide_true,Bool.not_true,Bool.true_and,Bool.false_eq_true,if_false,if_true]
+    · simp only [hgb,Bool.true_and,ite_true]
       simp [hBad]
       exact mul_nonneg (maskWeight_nonneg q hq hq' b) (Nat.cast_nonneg _)
     · have hE (e) (he : e∈E) : b e=false := by
@@ -323,15 +323,15 @@ theorem actualStaticHost_bad_long_path {k : ℕ} (hk : k<2) (d r L : ℕ)
         (actualStaticGoodMask G) q ε hq hq' hSmall
         (actualStaticGoodMask_bad d r G (hHost G hKeep) hd hdHi hN hSharp)
         (fun b hg=>(Classical.choice (hReady (G,b) (Bool.and_eq_true_iff.mpr ⟨hKeep,hg⟩))).cap)
-      simp only [hKeep,hPath,Bool.and_self,if_true]
+      simp only [hKeep,hPath,Bool.and_self,ite_true]
       have hb' := mul_le_mul_of_nonneg_left hb hW
       simp only [kept,hKeep,Bool.true_and]
       linarith only [hb']
     · have h : actualRootLongPath L G=false := Bool.eq_false_of_not_eq_true hPath
-      simp only [h,hKeep,Bool.true_and,Bool.false_eq_true,if_false]
+      simp only [h,hKeep,Bool.true_and,Bool.false_eq_true,ite_false]
       exact mul_nonneg (by norm_num) (mul_nonneg hW hSum0)
   · have h : keptGraph G=false := Bool.eq_false_of_not_eq_true hKeep
-    simp only [h,Bool.false_and,Bool.false_eq_true,if_false]
+    simp only [h,Bool.false_and,Bool.false_eq_true,ite_false]
     exact mul_nonneg (by norm_num) (mul_nonneg hW hSum0)
 
 end JSP960.BookPrivateCavity.SameM

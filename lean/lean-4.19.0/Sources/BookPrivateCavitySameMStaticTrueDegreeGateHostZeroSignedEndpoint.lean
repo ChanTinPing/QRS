@@ -23,7 +23,7 @@ theorem degree_gate_physical_zero_signed_endpoint (g : Graph) (T : Finset Offer)
     let Z := fun τ=>C.degreeGateParameterClampedLog (M τ) h S
     let Y := fun τ=>degreeGateParameterClampedHit (M τ) h S
     let a := fun (e : CutEdge g) (q τ : CutFace T)=>if degreeGateAttenuated e.1 q.1 τ.1 then (1:ℝ) else 0
-    (∀ s∈Set.Icc 0 S,‖exp ℝ ((-s) • A)‖≤K) →
+    (∀ s∈Set.Icc 0 S,‖exp ((-s) • A)‖≤K) →
     (∀ i,|((C.offers i).card:ℝ)/h-1|≤ζ ∧ ((C.offers i).card:ℝ)≤2*h) →
     (∀ s∈Set.Icc 0 S,∀ e q,q∈C.offers e →
       |(∑ τ,C.degreeGateZeroSecondCandidate (Z τ s) (Y τ s) e q (a e q τ))+4*s+4*s^2|≤1400*K^9*ζ) →
@@ -44,8 +44,8 @@ theorem degree_gate_physical_root_incidence_weight (g : Graph) (T : Finset Offer
     (mem_physicalCatalog g T hw τ e).trans mem_faceEdges
   unfold degreeGateIncWeight
   by_cases H : e.1∈τ.1.edges
-  · rw [if_pos (h.mpr H),if_pos H]
-  · rw [if_neg (fun J=>H (h.mp J)),if_neg H]
+  · rw [ite_eq_left (h.mpr H),ite_eq_left H]
+  · rw [ite_eq_right (fun J=>H (h.mp J)),ite_eq_right H]
 
 end
 end JSP960.BookPrivateCavity

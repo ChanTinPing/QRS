@@ -21,14 +21,14 @@ theorem forest_chord_relative_kernel_transfer (s : Finset X) (J : Finset I)
   have hLo : ∀ x∈s, (1-ε)^J.card≤∏ j∈J,L j x := by
     intro x hx
     rw [←Finset.prod_const]
-    apply prod_le_prod (fun _ _=>sub_nonneg.mpr hε1)
+    apply prod_le_prod₀ (fun _ _=>sub_nonneg.mpr hε1)
     intro j hj
     have H := (abs_le.mp (hL j hj x hx)).1
     linarith
   have hHi : ∀ x∈s, (∏ j∈J,L j x)≤(1+ε)^J.card := by
     intro x hx
     rw [←Finset.prod_const]
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro j hj
       have H := (abs_le.mp (hL j hj x hx)).1
       linarith

@@ -46,7 +46,7 @@ theorem true_path_clipping_bill (C : TrueChronology G P S K) (hS : S⊆P) (hK : 
   have hSum := sum_le_sum hB
   rw [←mul_sum] at hSum
   push_cast
-  exact hA.trans (add_le_add_left (hSum.trans (mul_le_mul_of_nonneg_left hSub (by norm_num))) _)
+  exact hA.trans (add_le_add_right (hSum.trans (mul_le_mul_of_nonneg_left hSub (by norm_num))) _)
 
 end
 end JSP960.CriticalQuery.FixedSample.TrueChronology

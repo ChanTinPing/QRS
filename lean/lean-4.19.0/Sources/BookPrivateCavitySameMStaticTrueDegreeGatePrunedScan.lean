@@ -18,11 +18,11 @@ theorem degree_gate_scan_skip_ineligible (A : List Offer) (G : Finset Edge) (S :
   | cons t A ih =>
     by_cases hs : t∈S
     · have he : degreeGateSetStep (fun _=>true) G t=G := by simp [degreeGateSetStep,hNo t hs]
-      simp only [List.filter_cons,hs,not_true_eq_false,decide_false,if_false]
+      simp only [List.filter_cons,hs,not_true_eq_false,decide_false]
       change degreeGateSetScan (fun _=>true) A (degreeGateSetStep (fun _=>true) G t)=_
       rw [he,ih G hNo]
       rfl
-    · simp only [List.filter_cons,hs,not_false_eq_true,decide_true,if_true]
+    · simp only [List.filter_cons,hs,not_false_eq_true,decide_true,ite_true]
       change degreeGateSetScan (fun _=>true) A (degreeGateSetStep (fun _=>true) G t)=
         degreeGateSetScan (fun _=>true) (A.filter fun t=>decide (t∉S)) (degreeGateSetStep (fun _=>true) G t)
       apply ih

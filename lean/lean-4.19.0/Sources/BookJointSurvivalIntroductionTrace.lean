@@ -85,7 +85,7 @@ theorem IntroductionTrace.nodup_labels {host : Finset Edge} {seen : Finset ℕ}
   | @cons seen V vs _ _ _ htail ih =>
     exact List.nodup_cons.mpr ⟨htail.excluded _ (Finset.mem_insert_self _ _),ih⟩
 
-private theorem IntroductionTrace.face_in_host {host : Finset Edge} {seen : Finset ℕ}
+theorem IntroductionTrace.face_in_host {host : Finset Edge} {seen : Finset ℕ}
     {vs : List PivotVisit} (h : IntroductionTrace host seen vs) :
     ∀ V ∈ vs, faceEdges V.face ⊆ host := by
   induction h with

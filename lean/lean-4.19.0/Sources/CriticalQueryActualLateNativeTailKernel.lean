@@ -62,7 +62,7 @@ theorem native_tail_kernel_transport_half_l1 (G : SimpleGraph V) [DecidableRel G
       (hQuota.symm ▸ F.valid) d)
       (nativeERResidualLabelledLaw (r-stoppedVisibleKnown W n r a) q hq hq') := by
   unfold nativeLatePhysicalHoleRow nativeLateReferenceTailKernel
-  simp only [dif_pos hK,dif_pos hQuota]
+  simp only [dite_eq_left hK,dite_eq_left hQuota]
   exact halfMassL1_mapLaw_contraction _ _ _
 
 /-- A directly usable probability budget for the single remaining

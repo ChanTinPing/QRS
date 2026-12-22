@@ -43,7 +43,7 @@ theorem degree_gate_fork_host_lastbit_eq (e : Edge) (i : ℕ) (V : DegreeGateWor
   conv_lhs => rw [←List.take_append_drop i V,degree_gate_physical_word_labels_append,
     List.drop_eq_getElem_cons hV, degreeGatePhysicalWordLabels]
   have hL : (degreeGatePhysicalWordLabels e (V.take i)).length = i := by simp [Nat.min_eq_left hV.le]
-  simp [List.getElem?_append_right, hL]
+  simp [hL]
 
 theorem degree_gate_fork_host_right_injective (T : Finset Offer) (e : Edge)
     (p : Option Offer) (A V W : DegreeGateWord) (k : ℕ)

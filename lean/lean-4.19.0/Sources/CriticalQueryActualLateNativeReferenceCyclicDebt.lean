@@ -55,7 +55,7 @@ theorem native_reference_cyclic_forest_fibre_debt
   by_cases hB : 0<eventProb P B
   · have hP : P=nativeConditionalFiniteLaw Q A hA := by
       unfold P nativeFiniteKeyFibre
-      rw [dif_pos hA]
+      rw [dite_eq_left hA]
     have hB' : 0<eventProb (nativeConditionalFiniteLaw Q A hA) B := hP ▸ hB
     have hAB : 0<eventProb Q (fun E=>A E∧B E) := by
       rw [native_conditioned_eventProb_ratio] at hB'

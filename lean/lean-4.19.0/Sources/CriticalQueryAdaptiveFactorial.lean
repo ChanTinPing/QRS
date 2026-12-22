@@ -114,7 +114,7 @@ theorem adaptive_factorial_arrivals (K : List X→FiniteLaw X)
       exact mul_le_mul_of_nonneg_left hx ((K h).nonneg x)
     apply hA.trans
     unfold pay
-    simp only [mul_sum,mul_assoc,← sum_mul]
+    simp only [mul_sum]
     rw [sum_comm]
     have hsum :
         (∑ ij∈antidiagonal k, ∑ x, (K h).mass x*((inc h x).choose ij.1:ℝ)*expCoeff R ij.2) ≤

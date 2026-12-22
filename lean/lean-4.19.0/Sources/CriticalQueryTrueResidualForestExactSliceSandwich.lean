@@ -50,20 +50,20 @@ theorem forest_bitfield_exact_slice_sandwich (q : ℝ) (hp : 0≤q) (hq : q≤1)
     apply sum_le_sum
     intro i hi
     by_cases h : i < k
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have H := mul_le_mul_of_nonneg_left ((h1 i (hI i hi)).trans (le_add_of_nonneg_left (h0 k))) (hPos i)
       simpa only [mul_add,mul_one,add_comm] using H
-    · rw [if_neg h,add_zero]
+    · rw [ite_eq_right h,add_zero]
       exact mul_le_mul_of_nonneg_left
         (forest_slice_antitone_cardinality U f hAnti k i (le_of_not_gt h) (hI i hi)) (hPos i)
   · rw [he,sum_filter,←sum_add_distrib]
     apply sum_le_sum
     intro i hi
     by_cases h : k < i
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have H := mul_le_mul_of_nonneg_left ((h1 k hK).trans (le_add_of_nonneg_left (h0 i))) (hPos i)
       simpa only [mul_add,mul_one,add_comm] using H
-    · rw [if_neg h,add_zero]
+    · rw [ite_eq_right h,add_zero]
       exact mul_le_mul_of_nonneg_left
         (forest_slice_antitone_cardinality U f hAnti i k (le_of_not_gt h) hK) (hPos i)
 

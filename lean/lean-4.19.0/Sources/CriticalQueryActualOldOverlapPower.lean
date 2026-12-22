@@ -27,14 +27,14 @@ theorem late_old_overlap_scaled_power
     rw [mul_pow,hPow a 5,hPow (b-1) 2]
     push_cast
     conv_rhs => rw [show 5*a+2*b-4=a*5+(b-1)*2-2 by ring,Real.rpow_sub hr,Real.rpow_add hr]
-    try rw [Real.rpow_two]
+    rw [Real.rpow_two]
     ring
   have h2' : (R^a)^3*R^c*R^b*(D*R^(b-1))/R^2=D*R^(3*a+2*b+c-3) := by
     rw [hPow a 3]
     push_cast
     conv_rhs => rw [show 3*a+2*b+c-3=a*3+c+b+(b-1)-2 by ring,
       Real.rpow_sub hr,Real.rpow_add hr,Real.rpow_add hr,Real.rpow_add hr]
-    try rw [Real.rpow_two]
+    rw [Real.rpow_two]
     ring
   have h3' : (R^a)^2*R^c*(R^b)^2/R^2=R^(2*a+2*b+c-2) := by
     rw [hPow a 2,hPow b 2,←Real.rpow_natCast]

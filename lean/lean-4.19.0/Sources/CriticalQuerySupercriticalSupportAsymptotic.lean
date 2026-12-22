@@ -33,7 +33,7 @@ theorem native_queried_supercritical_uniform_support_separation
     linarith only [h]
   have hl₁ : l*(1+t)<a/2 := by
     have hl0 : l≠0 := ne_of_gt (by linarith only [hl])
-    have htt : (2*l)*t=(a-2*l)/2 := by unfold t; field_simp [hl0]; ring
+    have htt : (2*l)*t=(a-2*l)/2 := by unfold t; field_simp [hl0]
     nlinarith only [hal,htt]
   have hl₂ : l<a/(2*(1+t)) := by
     apply (lt_div_iff₀ (show 0<2*(1+t) by linarith only [ht])).mpr
@@ -77,6 +77,7 @@ theorem native_queried_supercritical_uniform_support_separation
     have hEq : (1+t)⁻¹-1=(-t)/(1+t) := by
       rw [inv_eq_one_div]
       field_simp [h1t.ne']
+      ring
     exact (sub_le_sub_right H 1).trans_eq hEq
   have hMu : a*((k:ℝ)-1)/2≤(k.choose 2:ℝ)*q := by
     rw [Nat.cast_choose_two]
@@ -111,7 +112,7 @@ theorem native_queried_supercritical_uniform_support_separation
         mul_le_mul (pow_le_pow_left₀ (by positivity) hqb _) (pow_le_pow_left₀ hq.le hqV _) (by positivity) (by positivity)
       _ = Real.exp ((2*(k:ℝ))*Real.log b+((L-2*k:ℕ):ℝ)*(-D)) := by
         conv_lhs => arg 1; rw [←Real.exp_log hb0]
-        rw [←Real.exp_nat_mul,←Real.exp_nat_mul,←Real.exp_add,Nat.cast_mul,Nat.cast_ofNat]
+        rw [←Real.exp_natCast_mul,←Real.exp_natCast_mul,←Real.exp_add,Nat.cast_mul,Nat.cast_ofNat]
       _ ≤ Real.exp (-(k:ℝ)) := by
         apply Real.exp_le_exp.mpr
         have hh := mul_le_mul_of_nonneg_left hSL hD.le

@@ -34,10 +34,10 @@ theorem native_tf_one_round_bad_budget (k d m L : ℕ) (q A B : ℝ)
   let E (w : ↥S→Bool) := (nativeDegreeFilterEdges (nativeDegreeFilterSampleEdges S w) d).card
   have hK : pathMean P (fun w=>(K w:ℝ))=nativeOneRoundVertexMean k d q := by
     have h := (native_full_one_round_reference_means (V:=Fin k) d q hq.le h1.le).1
-    simpa only [Fintype.card_fin] using h
+    simpa only [Fintype.card_fin] using! h
   have hE : pathMean P (fun w=>(E w:ℝ))=nativeOneRoundEdgeMean k d q := by
     have h := (native_full_one_round_reference_means (V:=Fin k) d q hq.le h1.le).2
-    simpa only [Fintype.card_fin] using h
+    simpa only [Fintype.card_fin] using! h
   have hV := native_degree_filter_one_round_variance S (fun e he=>(mem_powersetCard.mp he).2) d q hq.le h1.le
   have hV₁ := (native_finite_event_chebyshev P (fun w=>(K w:ℝ)) (fun w=>m<K w) A hA (by
     intro w hw

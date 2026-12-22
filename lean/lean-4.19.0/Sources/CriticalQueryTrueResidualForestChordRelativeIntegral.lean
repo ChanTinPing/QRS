@@ -31,7 +31,7 @@ theorem forest_chart_cut_integral_relative (C : ForestMarkedChart V X)
     have h := (forest_chart_completions_mem H L f g).mp hg i
     by_cases hi : i∈L
     · simpa [hi] using h
-    · simp only [hi,if_false] at h
+    · simp only [hi,ite_false] at h
       rw [h]
       exact hf i
   exact forest_chart_cut_relative C T J μ p Q U ε hε0 hε

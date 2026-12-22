@@ -73,7 +73,7 @@ theorem native_signed_fifo_data_eventually (M : ℝ) (hM : 0≤M) :
   have hN1 : 1≤N := by
     change (1:ℝ)≤(n:ℝ)
     exact_mod_cast (show 1≤n by omega)
-  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   have hD : 0<D := W.mean_pos
   have hL : 0≤L := Real.sqrt_nonneg _
   have hp : 0≤p := by dsimp only [p]; positivity
@@ -91,7 +91,7 @@ theorem native_signed_fifo_data_eventually (M : ℝ) (hM : 0≤M) :
   have hB (x y : Fin n) : codegreeOff G x y≤B := by
     by_cases he : x=y
     · unfold codegreeOff
-      rw [if_pos he]
+      rw [ite_eq_left he]
       positivity
     · exact W.codegrees x y he
   obtain ⟨hThin,hMix,hDamp⟩ := hS z hG W hSp
@@ -120,7 +120,7 @@ theorem native_signed_fifo_data_eventually (M : ℝ) (hM : 0≤M) :
       apply hCorr.trans
       rw [Fintype.card_fin]
       have h := div_le_div_of_nonneg_right h (show 0≤N*(Λ-L) by positivity)
-      exact h.trans_eq (by field_simp [hN.ne',hDΛ.ne']; ring)
+      exact h.trans_eq (by field_simp [hN.ne',hDΛ.ne'])
     have hs' : L^2/(Λ-L)≤L := (div_le_iff₀ hDΛ).mpr (by
       have H : L≤Λ-L := by linarith
       nlinarith only [mul_le_mul_of_nonneg_left H hL])
@@ -190,7 +190,7 @@ theorem native_signed_fifo_data_eventually (M : ℝ) (hM : 0≤M) :
     have hh := div_le_div_of_nonneg_left (show 0≤U by positivity) (mul_pos hN (half_pos hD))
       (mul_le_mul_of_nonneg_left hDL hN.le)
     exact (hCorr.trans hh).trans_eq (by ring)
-  · simpa only [Fintype.card_fin,one_pow,mul_one] using hDebt
+  · simpa only [Fintype.card_fin,one_pow,mul_one] using! hDebt
 
 #print axioms native_signed_fifo_data_eventually
 end

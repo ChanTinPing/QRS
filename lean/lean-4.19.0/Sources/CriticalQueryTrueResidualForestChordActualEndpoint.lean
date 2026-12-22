@@ -44,7 +44,7 @@ theorem forest_path_endpoint_relative_prefix (H : Finset X) (μ : ℕ→X→ℝ)
       have hzero : forestKernelApply H (L j) g=0 := by
         funext a
         unfold forestKernelApply L
-        simp only [if_neg hj]
+        simp only [ite_eq_right hj]
         exact hg
       simp [hzero,forestExpect,forestL2,mul_nonneg hω (Real.sqrt_nonneg _)]
   have hh := forest_path_endpoint_relative H U L ω m hω hm
@@ -91,7 +91,9 @@ theorem forest_actual_ancestor_endpoint_relative (H : Finset X) (G : SimpleGraph
   let K := fun j=>forestPhysicalAncestorKernel H G D (ForestTop c) i (s+(k-(j+1)))
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   have hPos : ∀ j (z : X),z∈H → 1/(2*(H.card:ℝ))≤μ j z := by
     intro j z hz
@@ -104,8 +106,6 @@ theorem forest_actual_ancestor_endpoint_relative (H : Finset X) (G : SimpleGraph
     have he : (3/4:ℝ)*(forestHostDegree H A z/((H.card:ℝ)*D))=
         ((3/4:ℝ)*(forestHostDegree H A z/D))/(H.card:ℝ) := by
       field_simp [hN.ne',hD.ne']
-      left
-      ring
     rw [he]
     have hN0 := hN.ne'
     have hf : (1:ℝ)/(2*(H.card:ℝ))=(1/2)/(H.card:ℝ) := by field_simp

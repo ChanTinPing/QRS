@@ -69,7 +69,7 @@ theorem PivotVisit.covers_child (v : PivotVisit) (seen : Finset ℕ)
     · exact Finset.mem_insert_of_mem (hSeen true)
   exact ⟨hsub hV.1,hsub hV.2⟩
 
-private def offerVisitAB (T : Offer) : PivotVisit := {
+def offerVisitAB (T : Offer) : PivotVisit := {
   face := T
   pivot := fun b => if b then T.b else T.a
   third := T.c

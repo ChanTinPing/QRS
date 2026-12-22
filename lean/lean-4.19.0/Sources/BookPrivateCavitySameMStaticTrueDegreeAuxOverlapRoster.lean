@@ -46,7 +46,7 @@ theorem degree_aux_overlap_roster_count {L H : Type*} [Fintype L] [Fintype H]
         change degreeAuxMatchedLabels root W f=S at H
         rw [←H] at hi
         exact (mem_filter.mp hi).2)
-    rw [card_sdiff (subset_univ _),card_univ,hv,hUS,hCard] at hbound
+    rw [card_sdiff_of_subset (subset_univ _),card_univ,hv,hUS,hCard] at hbound
     have hExp : v+1-(1+j)=v-j := by omega
     rw [hExp] at hbound
     exact hbound.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hW _))

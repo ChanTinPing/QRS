@@ -30,7 +30,7 @@ theorem one_literal_connector_per_birth {F : AbstractOrdinalFIFO}
   · have hNot i : ¬(c i).touches ls.length := fun hi=>H ⟨i,hi⟩
     unfold pathMean
     apply (sum_le_sum (g:=fun x=>Q.mass x*(∏ i,(c i).value P d ls))
-      (fun x _=>mul_le_mul_of_nonneg_left (prod_le_prod (fun i _=>hn (ls++[x]) i)
+      (fun x _=>mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun i _=>hn (ls++[x]) i)
         (fun i _=>literal_connector_value_notouched P (c i) (ok i) d ls x (hNot i))) (Q.nonneg x))).trans_eq
     rw [←sum_mul,Q.total,one_mul]
 
@@ -170,7 +170,7 @@ theorem literal_stencil_test_supported_count_script
     change (∏ i,(c i).cost)*(∏ i,(c i).value P d (labs y))=1
     rw [←prod_mul_distrib]
     have hh (i : I) : (c i).cost*(c i).value P d (labs y)=1 := by
-      simp only [LiteralConnectorSpec.value,hy i,connectorStateValue,connector_terminal,if_pos rfl]
+      simp only [LiteralConnectorSpec.value,hy i,connectorStateValue,connector_terminal,ite_eq_left True.intro]
       field_simp [(ok i).positive.ne']
     simp [hh]
   calc
@@ -184,11 +184,11 @@ theorem literal_stencil_test_supported_count_script
       by_cases hI : ∀ i,(c i).register d (labs y)=.active 0 (c i).target
       · have hf : ∀ i,(c i).register d (chronologicalOrderedBirths
           (finalHistory n h (zipCountLabels n a y)))=.active 0 (c i).target := hI
-        simp only [if_pos hf,hEvent y hI]
+        simp only [ite_eq_left hf,hEvent y hI]
         exact le_rfl
       · have hf : ¬∀ i,(c i).register d (chronologicalOrderedBirths
           (finalHistory n h (zipCountLabels n a y)))=.active 0 (c i).target := hI
-        simp only [if_neg hf,mul_zero]
+        simp only [ite_eq_right hf,mul_zero]
         exact mul_nonneg (Q.nonneg y) (mul_nonneg hb (hPhi y))
     _≤_ := (mul_le_mul_of_nonneg_left hBudget hb).trans_eq (mul_one _)
 

@@ -75,11 +75,11 @@ theorem actual_true_visible_path_bill_sum
     dsimp only
     let U := truePathCursor G T K tr i.val
     have hU : canonicalHistory G T (pathReadAt K [] tr i).1=U := by
-      simp only [U,truePathCursor,dif_pos i.isLt]
+      simp only [U,truePathCursor,dite_eq_left i.isLt]
     unfold cost extraLatchedRawCost
-    rw [if_pos (show ok (readHistory out (pathReadAt K [] tr i).1) from hOk i)]
+    rw [ite_eq_left (show ok (readHistory out (pathReadAt K [] tr i).1) from hOk i)]
     unfold trueRankPoissonCost
-    rw [if_pos (hGate i)]
+    rw [ite_eq_left (hGate i)]
     have hNG := (hGate i).2
     change (match (canonicalHistory G T (pathReadAt K [] tr i).1).state.queue.current with
       | [] => _

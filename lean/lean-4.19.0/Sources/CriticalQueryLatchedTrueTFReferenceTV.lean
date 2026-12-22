@@ -44,7 +44,7 @@ theorem actual_true_vs_TF_ER_visible_rank_trace
   have hQ (hist) (hOk : ok hist) :
       Q hist=visibleFIFOPoisson R.card W p (rankBinSize (J:=J) B) hist := by
     unfold Q referenceLatchedIdeal
-    exact if_pos hOk
+    exact ite_eq_left hOk
   have hTrue := true_visible_rank_trace_to_guarded_oracle G T R.card J B W n p u c C h e
     hc hh hCal hB hCode he Q ok hQ
   have hER := referenceAction_tf_latched_path_tv R g J B W K hB hBW hg p hp hp1 hBudget n hTF

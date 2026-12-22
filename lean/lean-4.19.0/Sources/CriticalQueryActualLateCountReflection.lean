@@ -23,7 +23,7 @@ theorem literal_reference_good_list_invariants {W : ℕ} (C : ℕ)
     (∀ k,some k∈h→k.val≤C) ∧
       ordinalQueueSuffix (ordinalFromCounts h) (ordinalPopCount h) := by
   induction h with
-  | nil => simp [ordinalCountListGood,ordinalQueueSuffix,ordinalFromCounts,ordinalPopCount]
+  | nil => simp [ordinalQueueSuffix,ordinalFromCounts,ordinalPopCount]
   | cons a h ih =>
     have H := ih hh.1
     cases a with

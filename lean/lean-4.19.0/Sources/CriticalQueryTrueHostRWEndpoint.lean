@@ -38,9 +38,9 @@ theorem real_uniform_neighbor_transition_matches_host (G : SimpleGraph V) [Decid
   change (if y∈neighbors G x then 1/(degreeReal G x) else 0)=_
   by_cases he : G.Adj x y
   · have hy : y∈neighbors G x := mem_filter.mpr ⟨mem_univ _,he⟩
-    simp only [hy,if_true,forestAdjMatrix,if_pos he]
+    simp only [hy,ite_true,forestAdjMatrix,ite_eq_left he]
   · have hy : y∉neighbors G x := fun hy=>he ((mem_filter.mp hy).2)
-    simp only [hy,if_false,forestAdjMatrix,if_neg he,zero_div]
+    simp only [hy,ite_false,forestAdjMatrix,ite_eq_right he,zero_div]
 
 theorem true_walk_reach_matches_host_eval (G : SimpleGraph V) [DecidableRel G.Adj]
     (hN : ∀ x,(neighbors G x).Nonempty) (y : V) (s : ℕ) (x : V) :
@@ -70,13 +70,14 @@ theorem forestSpectralOpOK_div_scale (G : SimpleGraph V) (δ : ℝ)
     rw [sum_div]
     apply sum_congr rfl
     intro y _
-    field_simp [hD.ne']
+    have hd : 0 < D := hD
+    field_simp [hd.ne']
   rw [div_pow,Real.sq_sqrt hδ]
   change (∑ x,(forestKernelApply univ (fun x y=>forestAdjMatrix G x y/D-1/(Fintype.card V:ℝ)) f x)^2)≤_
   simp only [hScale,div_pow,←sum_div]
   have hh := div_le_div_of_nonneg_right (hs f) (sq_nonneg D)
   unfold forestSq at hh
-  convert hh using 1; ring
+  simpa only [D,div_mul_eq_mul_div] using! hh
 
 theorem actual_host_rw_endpoint_mix (G : SimpleGraph V) [DecidableRel G.Adj]
     (hN : ∀ x,(neighbors G x).Nonempty) (δ : ℝ) (hδ : 0≤δ)
@@ -90,7 +91,7 @@ theorem actual_host_rw_endpoint_mix (G : SimpleGraph V) [DecidableRel G.Adj]
     let ω := Real.sqrt (12*(Real.sqrt δ/D)^2+18*v)
     |targetReach (ordinaryNeighborLaw G hN) y s x/(forestHostStationary univ A y)-1|≤
       ω^s*(2*(Fintype.card V:ℝ)) := by
-  letI : Nonempty V := ⟨x⟩
+  let : Nonempty V := ⟨x⟩
   rw [true_walk_reach_matches_host_eval]
   have hn : (0:ℝ)<((univ : Finset V).card:ℝ) := by
     rw [card_univ]

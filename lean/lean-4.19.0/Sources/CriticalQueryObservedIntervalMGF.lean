@@ -51,7 +51,7 @@ theorem observed_score_is_interval (d : List Z→Z→ℝ) (n off len : ℕ)
     change d (pathReadAt n hs tr i).1 (pathReadAt n hs tr i).2 =
       innovationOnPath d n hs tr (off+(i.val-off))
     rw [hEq]
-    simp only [innovationOnPath,dif_pos i.isLt]
+    simp only [innovationOnPath,dite_eq_left i.isLt]
  
 end
 end JSP960.CriticalQuery.Predictable

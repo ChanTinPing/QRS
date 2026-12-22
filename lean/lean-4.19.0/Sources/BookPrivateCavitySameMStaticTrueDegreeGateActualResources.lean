@@ -54,7 +54,7 @@ theorem degree_gate_actual_full_resources (u v : ℕ) (s0 : Offer) (T : Finset O
     exact ⟨e,he',by simpa [degreeGateResourceCode,he'] using hw⟩
   · rintro ⟨e,he,h⟩
     refine mem_image.mpr ⟨e,List.mem_toFinset.mpr he,?_⟩
-    rw [degreeGateResourceCode,dif_pos (show e∈c.graph from he)]
+    rw [degreeGateResourceCode,dite_eq_left (show e∈c.graph from he)]
     exact h
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

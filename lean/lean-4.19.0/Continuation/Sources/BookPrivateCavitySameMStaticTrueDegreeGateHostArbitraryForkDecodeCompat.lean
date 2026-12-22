@@ -30,7 +30,7 @@ theorem degree_gate_arbitrary_fork_decode (T : Finset Offer) (e : ℕ×ℕ) (p :
       V=V' ∧ W=W' := by
   intro F F' D D' Z hCover hCode hBit hZ
   have hLen : F.length=F'.length := by
-    simp [F,F',degreeGatePhysicalForkMergedTrace,degreeGateRealWordTrace,
+    simp [F,F',degreeGatePhysicalForkMergedTrace,
       degree_gate_oriented_trace_length,hLL,hLR]
   have hLabels : F.map Prod.snd=F'.map Prod.snd := by
     apply degree_gate_reindex_map_injective F F' Z Prod.snd ((0,0),0) hLen hCover

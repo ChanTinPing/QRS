@@ -32,7 +32,7 @@ theorem decreasing_forest_root_has_no_parent {I : Type*}
   have H : ∀ m i,idx i=m→pa (decreasingForestRoot pa idx hD i)=none := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro i hI
       cases hp : pa i with
       | none =>

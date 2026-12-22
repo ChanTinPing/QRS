@@ -53,7 +53,7 @@ theorem native_nominal_centre_inside_shifted_window (n : ℕ) (hn : 4≤n)
       field_simp [hD0.ne',hS'.ne']; ring
     have h1 : (x-1)/S-2*S= -1/S := by
       calc
-        _ = (x-1-2*S^2)/S := by field_simp [hS'.ne']; ring
+        _ = (x-1-2*S^2)/S := by field_simp [hS'.ne']
         _ = _ := by rw [hS2]; ring
     rw [h0]
     calc

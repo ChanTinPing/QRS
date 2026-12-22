@@ -69,17 +69,17 @@ theorem native_literal_actual_kernel_exact (n : ℕ) (z : OriginalRank n) (t : �
     nativeLiteralTunedActual n (literalDeletionTerminal n z) t=nativeTunedActualKernel n z t := by
   unfold nativeLiteralTunedActual nativeTunedActualKernel
   by_cases h : NativeTunedValidity n z t
-  · rw [dif_pos h,dif_pos ((literal_valid_iff n z t).mpr h)]
+  · rw [dite_eq_left h,dite_eq_left ((literal_valid_iff n z t).mpr h)]
     rfl
-  · rw [dif_neg h,dif_neg (fun h'=>h ((literal_valid_iff n z t).mp h'))]
+  · rw [dite_eq_right h,dite_eq_right (fun h'=>h ((literal_valid_iff n z t).mp h'))]
 
 theorem native_literal_reference_kernel_exact (n : ℕ) (z : OriginalRank n) (t : ℝ) :
     nativeLiteralTunedReference n (literalDeletionTerminal n z) t=nativeTunedReferenceKernel n z t := by
   unfold nativeLiteralTunedReference nativeTunedReferenceKernel
   by_cases h : NativeTunedValidity n z t
-  · rw [dif_pos h,dif_pos ((literal_valid_iff n z t).mpr h)]
+  · rw [dite_eq_left h,dite_eq_left ((literal_valid_iff n z t).mpr h)]
     rfl
-  · rw [dif_neg h,dif_neg (fun h'=>h ((literal_valid_iff n z t).mp h'))]
+  · rw [dite_eq_right h,dite_eq_right (fun h'=>h ((literal_valid_iff n z t).mp h'))]
 
 set_option maxHeartbeats 2500000 in
 theorem native_literal_terminal_canvas_event_exact (n : ℕ)

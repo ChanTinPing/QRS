@@ -22,10 +22,10 @@ theorem positive_arrival_in_uniform_slice (B : Finset V) (m : ℕ) (hm : m≤B.c
       (if some (Sum.inl C : Finset V⊕V)=z then (retainedSliceLaw B m hm).mass C else 0)=0 := by
     by_cases hC : C∈B.powersetCard m
     · have he : ¬some (Sum.inl C : Finset V⊕V)=z := fun hEq=>h ⟨C,hC,hEq.symm⟩
-      rw [if_neg he]
+      rw [ite_eq_right he]
     · have hAny : (retainedSliceLaw B m hm).mass C=0 := by
         change (if C∈B.powersetCard m then 1/((B.powersetCard m).card:ℝ) else 0)=0
-        rw [if_neg hC]
+        rw [ite_eq_right hC]
       rw [hAny]
       split <;> rfl
   change 0<(∑ C : Finset V,if some (Sum.inl C : Finset V⊕V)=z

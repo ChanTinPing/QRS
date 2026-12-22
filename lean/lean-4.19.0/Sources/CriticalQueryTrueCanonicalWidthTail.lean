@@ -79,12 +79,12 @@ theorem actual_width_tail_from_host_second_moment
       apply sum_congr rfl
       intro z _
       by_cases hz : bad z
-      · rw [if_pos hz]
-        rw [if_pos (show ∃ (i : Unit) (off len : ℕ), len≤K ∧ off+len≤K ∧ E≤
+      · rw [ite_eq_left hz]
+        rw [ite_eq_left (show ∃ (i : Unit) (off len : ℕ), len≤K ∧ off+len≤K ∧ E≤
           |intervalScalar (innovationOnPath
           (predictableScore G (fun _=>1) (canonicalSchedule G T) good) K [] z) off len| from hz)]
-      · rw [if_neg hz]
-        rw [if_neg (show ¬∃ (i : Unit) (off len : ℕ), len≤K ∧ off+len≤K ∧ E≤
+      · rw [ite_eq_right hz]
+        rw [ite_eq_right (show ¬∃ (i : Unit) (off len : ℕ), len≤K ∧ off+len≤K ∧ E≤
           |intervalScalar (innovationOnPath
           (predictableScore G (fun _=>1) (canonicalSchedule G T) good) K [] z) off len| from hz)]
     calc
@@ -118,13 +118,13 @@ theorem actual_width_tail_from_host_second_moment
       by_cases hE' : energy S≤A
       · have hh' : ¬¬((∀ x∈P0,(S∩hostHits G x P0).card<M) ∧ energy S≤A) :=
           fun z=>z ⟨hg,hE'⟩
-        rw [if_neg hh',if_neg hn,if_neg (show ¬ A < (∑ x∈S,(degreeReal G x-D)^2) from not_lt.mpr hE')]
+        rw [ite_eq_right hh',ite_eq_right hn,ite_eq_right (show ¬ A < (∑ x∈S,(degreeReal G x-D)^2) from not_lt.mpr hE')]
         exact le_of_eq (by simp)
-      · simp [hg,hE',hn,lt_of_not_ge hE',energy]
+      · simp [hE',hn,lt_of_not_ge hE',energy]
     · have hn : ∃ w∈P0,M≤(S∩hostHits G w P0).card := hh.mp hg
       by_cases hE' : energy S≤A
-      · simp [if_pos hn,hg,hE',not_lt.mpr hE',energy]
-      · norm_num [if_pos hn,hg,hE',lt_of_not_ge hE',energy]
+      · simp [ite_eq_left hn,hg,hE',not_lt.mpr hE',energy]
+      · norm_num [ite_eq_left hn,hg,hE',lt_of_not_ge hE',energy]
   have hIn (tr : Path (Arrival (V:=V)) K) (htr : tooWide tr) : ¬noiseOK tr ∨ ¬sampleOK tr := by
     by_cases hNoise : noiseOK tr
     case neg => exact Or.inl hNoise
@@ -136,17 +136,17 @@ theorem actual_width_tail_from_host_second_moment
     have hSr := (mem_powersetCard.mp hS).2
     have hState (i : ℕ) (hi : i≤K) : C.state i=(truePathCursor G T K tr i).state := by
       by_cases h : i<K
-      · rw [truePathCursor,dif_pos h]
+      · rw [truePathCursor,dite_eq_left h]
         exact (hSame ⟨i,h⟩).1
       · have he : i=K := by omega
-        rw [he,truePathCursor,dif_neg (Nat.lt_irrefl K)]
+        rw [he,truePathCursor,dite_eq_right (Nat.lt_irrefl K)]
         exact hLast
     have hQuan (i : Fin K) : (truePathCursor G T K tr i.val).quota=
         (S∩(truePathCursor G T K tr i.val).state.unseen).card := by
-      simpa only [truePathCursor,dif_pos i.isLt] using (hSame i).2.1
+      simpa only [truePathCursor,dite_eq_left i.isLt] using (hSame i).2.1
     have hG (i : Fin K) : good (pathReadAt K [] tr i).1 := by
       let U := truePathCursor G T K tr i.val
-      have hU : U=canonicalHistory G T (pathReadAt K [] tr i).1 := by simp only [U,truePathCursor,dif_pos i.isLt]
+      have hU : U=canonicalHistory G T (pathReadAt K [] tr i).1 := by simp only [U,truePathCursor,dite_eq_left i.isLt]
       change BatchScoreCap G v (canonicalArrival (canonicalHistory G T (pathReadAt K [] tr i).1))
       rw [←hU]
       have hPop : H≤(U.state.unseen.card:ℝ) := by
@@ -192,7 +192,6 @@ theorem actual_width_tail_from_host_second_moment
     · have hx := le_sup (f:=fun j=>(active (C.state j).queue).length)
         (mem_range.mpr (Nat.lt_succ_of_le hi))
       have hl := (Nat.cast_le (α:=ℝ)).mpr hx
-      dsimp only at hl
       rw [hState _ hi] at hl
       exact ((not_le_of_gt hu) (hl.trans hh.1)).elim
     · have hl := hh.2 i hi

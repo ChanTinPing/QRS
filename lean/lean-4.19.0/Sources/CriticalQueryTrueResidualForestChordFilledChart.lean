@@ -70,7 +70,7 @@ theorem forest_expanded_filled_factor (A C : ForestMarkedChart V X) (H : Finset 
     rw [hp]
     change μ i (f i)=B.row i none (f i)
     -- The definally guarded input is rewritten through the declared root.
-    simp only [B,forestExpandedCutChart,hh,if_true,ForestMarkedChart.cut]
+    simp only [B,forestExpandedCutChart,hh,ForestMarkedChart.cut]
     by_cases hJ : i∈J
     · simp [hJ]
     · have hC : C.parent i=none := hh.2.resolve_left hJ

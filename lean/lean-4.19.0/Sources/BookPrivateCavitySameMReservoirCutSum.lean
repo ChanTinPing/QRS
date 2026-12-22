@@ -9,7 +9,7 @@ variable {E V : Type*} [DecidableEq E] [DecidableEq V] [Fintype V]
 
 private theorem pow_decay (a : ℝ) (ha : a≤8) (k : ℕ) :
     (1-a/8)^k≤Real.exp (-(a/8)*(k:ℝ)) := by
-  rw [mul_comm,Real.exp_nat_mul]
+  rw [mul_comm,Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by linarith) (by simpa [sub_eq_add_neg,add_comm] using Real.add_one_le_exp (-(a/8))) _
 
 theorem reservoir_cut_entropy_bound (L : Finset E) (u v : E→V) (S₀ : Finset V)
@@ -34,13 +34,13 @@ theorem reservoir_cut_entropy_bound (L : Finset E) (u v : E→V) (S₀ : Finset 
   have h₁ (S : Finset V) : (1-a/8)^(cross S)≤r^(min S.card (Fintype.card V-S.card)) := by
     apply (pow_decay a ha' (cross S)).trans
     unfold r
-    rw [←Real.exp_nat_mul,Real.exp_le_exp]
+    rw [←Real.exp_natCast_mul,Real.exp_le_exp]
     have h := mul_le_mul_of_nonneg_left (hCross S) (show 0≤a/8 by linarith)
     nlinarith only [h]
   have h₂ (S : Finset V) : (1-a/8)^(noncross S)≤base*(r')^(hammingSide S S₀) := by
     apply (pow_decay a ha' (noncross S)).trans
     unfold base r'
-    rw [←Real.exp_nat_mul,←Real.exp_add,Real.exp_le_exp]
+    rw [←Real.exp_natCast_mul,←Real.exp_add,Real.exp_le_exp]
     have h1 : B*(hammingSide S S₀:ℝ)≤((crossingSet L u v (symmDiff S S₀)).card:ℝ) :=
       hCross (symmDiff S S₀)
     have h := noncrossing_maxcut_distance L u v S S₀ B (hMax S) h1

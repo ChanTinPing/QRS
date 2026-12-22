@@ -29,8 +29,8 @@ theorem degree_trial_exp_exact (P : FiniteLaw A) (mark : A→Bool) (θ : ℝ) :
   have h (x : A) : P.mass x*Real.exp (θ*degreeTrialBit (mark x))=
       P.mass x+(if mark x=true then P.mass x else 0)*(Real.exp θ-1) := by
     cases ht : mark x
-    · simp [ht,degreeTrialBit]
-    · simp [ht,degreeTrialBit]
+    · simp [degreeTrialBit]
+    · simp [degreeTrialBit]
       ring
   unfold pathMean probability
   simp_rw [h]
@@ -38,7 +38,7 @@ theorem degree_trial_exp_exact (P : FiniteLaw A) (mark : A→Bool) (θ : ℝ) :
   congr 1
   apply sum_congr rfl
   intro x _
-  by_cases hx : mark x=true <;> simp only [hx,if_pos,if_neg]
+  by_cases hx : mark x=true <;> simp only [hx,ite_eq_left]
 
 theorem degree_trial_exp_upper (P : FiniteLaw A) (mark : A→Bool) (θ p : ℝ) (hθ : 0≤θ)
     (h : probability P (fun x=>mark x=true)≤p) :
@@ -46,7 +46,7 @@ theorem degree_trial_exp_upper (P : FiniteLaw A) (mark : A→Bool) (θ p : ℝ) 
   rw [degree_trial_exp_exact]
   have hp : 0≤Real.exp θ-1 := sub_nonneg.mpr (by simpa only [Real.exp_zero] using
     (Real.exp_le_exp.mpr hθ : Real.exp 0≤Real.exp θ))
-  exact (add_le_add_left (mul_le_mul_of_nonneg_right h hp) _).trans (by rw [add_comm 1]; exact Real.add_one_le_exp _ )
+  exact (add_le_add_right (mul_le_mul_of_nonneg_right h hp) _).trans (by rw [add_comm 1]; exact Real.add_one_le_exp _ )
 
 theorem degree_trial_exp_lower (P : FiniteLaw A) (mark : A→Bool) (θ p : ℝ) (hθ : 0≤θ)
     (h : p≤probability P (fun x=>mark x=true)) :
@@ -56,14 +56,14 @@ theorem degree_trial_exp_lower (P : FiniteLaw A) (mark : A→Bool) (θ p : ℝ) 
   rw [hM,degree_trial_exp_exact]
   have hp : Real.exp (-θ)-1≤0 := sub_nonpos.mpr (by simpa only [Real.exp_zero] using
     (Real.exp_le_exp.mpr (neg_nonpos.mpr hθ) : Real.exp (-θ)≤Real.exp 0))
-  exact (add_le_add_left (mul_le_mul_of_nonpos_right h hp) _).trans (by rw [add_comm 1]; exact Real.add_one_le_exp _ )
+  exact (add_le_add_right (mul_le_mul_of_nonpos_right h hp) _).trans (by rw [add_comm 1]; exact Real.add_one_le_exp _ )
 
 theorem degree_selected_count_all (n j : ℕ) :
     selectedCount (fun _=>true) n j=n := by
   induction n generalizing j with
   | zero => rfl
   | succ n ih =>
-    simp only [selectedCount,if_true,ih]
+    simp only [selectedCount,ite_true,ih]
     omega
 
 omit [Fintype A] in
@@ -72,7 +72,7 @@ theorem degree_trial_count_negate (mark : List A→A→Bool) (n j : ℕ) (h : Li
       -score (fun k x=>degreeTrialBit (mark k x)) (fun _=>true) n j h w := by
   induction n generalizing j h with
   | zero => simp [score]
-  | succ n ih => simp [score,ih,neg_add,add_comm]
+  | succ n ih => simp [score,ih,add_comm]
 
 theorem degree_trial_probability_equiv_eventMass (P : FiniteLaw A) (e : A→Prop) [DecidablePred e] :
     probability P e=eventMass P e := by
@@ -95,7 +95,8 @@ theorem degree_adaptive_trial_upper_raw
     (p*(Real.exp θ-1)) s hθ
     (fun h0=>degree_trial_exp_upper (K h0) (mark h0) θ p hθ (h h0)) n 0 hist
   rw [degree_selected_count_all] at hB
-  simpa only [degreeTrialCount,mul_comm (n:ℝ),mul_assoc] using hB
+  simp only [degreeTrialCount,mul_comm (n:ℝ),mul_assoc] at hB ⊢
+  convert hB using 1; congr 1
 
 theorem degree_adaptive_trial_lower_raw
     (K : List A→FiniteLaw A) (mark : List A→A→Bool) (p θ s : ℝ) (hθ : 0≤θ)
@@ -109,8 +110,9 @@ theorem degree_adaptive_trial_lower_raw
     (p*(Real.exp (-θ)-1)) (-s) hθ
     (fun h0=>degree_trial_exp_lower (K h0) (mark h0) θ p hθ (h h0)) n 0 hist
   simp_rw [degree_trial_count_negate] at hB
-  simpa only [degree_selected_count_all,neg_le_neg_iff,degreeTrialCount,
-    mul_neg,sub_neg_eq_add,mul_comm (n:ℝ),mul_assoc] using hB
+  simp only [degree_selected_count_all,neg_le_neg_iff,degreeTrialCount,
+    mul_neg,sub_neg_eq_add,mul_comm (n:ℝ),mul_assoc] at hB ⊢
+  convert hB using 1; congr 1
 
 theorem degree_trial_exp_quadratic (t : ℝ) (ht : |t|≤1) :
     Real.exp t-1≤t+t^2 := by

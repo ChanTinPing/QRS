@@ -88,10 +88,10 @@ theorem forest_planted_surplus_slice_on_small_reach
   intro X hX
   by_cases hE : (forestPlantedReachSet G (K∪X) K).card≤L ∧
       anyError bad n [] (forestPlantedEagerTape G T X n)
-  · rw [if_pos hE]
+  · rw [ite_eq_left hE]
     apply le_of_eq
     symm
-    apply if_pos
+    apply ite_eq_left
     refine ⟨hE.2,?_⟩
     let S := K∪X
     have hXS := (mem_powersetCard.mp hX).1
@@ -108,7 +108,7 @@ theorem forest_planted_surplus_slice_on_small_reach
     rw [hTape]
     exact forest_planted_surplus_eager_total_cost G K S subset_union_left k Δ B L n hk hQ
       hΔ hB hE.1 N hN hPop n [] .nil (by simp)
-  · rw [if_neg hE]
+  · rw [ite_eq_right hE]
     split_ifs <;> norm_num
 
 #print axioms forest_planted_surplus_slice_on_small_reach

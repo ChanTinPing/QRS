@@ -15,7 +15,7 @@ theorem native_eventProb_atom_mass {X : Type*} [Fintype X] (P : FiniteLaw X) (a 
   classical
   let f := (fun b : X=>if b=a then P.mass b else 0)
   have h := Finset.sum_eq_single (s:=(univ : Finset X)) (f:=f) a
-    (fun b _ hb=>if_neg hb) (fun hh=>(hh (mem_univ a)).elim)
+    (fun b _ hb=>ite_eq_right hb) (fun hh=>(hh (mem_univ a)).elim)
   change (∑ i,f i)=P.mass a
   rw [h]
   simp [f]

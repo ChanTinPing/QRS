@@ -53,14 +53,14 @@ theorem degree_gate_symbolic_trace_legal (P : ℕ→Option (ℕ×Bool)) (s : ℕ
           change a.1<n at h₁
           change a.2<n at h₂
           change n<s+2 at h₃
-          cases b <;> simp only [Bool.false_eq_true,if_false,if_true] <;> omega
+          cases b <;> simp only [Bool.false_eq_true,ite_false,ite_true] <;> omega
 
 theorem degree_gate_symbolic_birth_label (P : ℕ→Option (ℕ×Bool)) (s : ℕ) (i : Fin s) :
     ((degreeGateSymbolicTrace P s)[i.val]'(by simp [degreeGateSymbolicTrace])).2 = i.val+2 := by
   have H := degree_gate_host_plan_replay_labels (0,1) P (List.range' 2 s)
   have H' := congrArg (fun F : List ℕ => F[i.val]?) H
-  simp only [List.getElem?_map,List.getElem?_range',i.isLt,if_true,one_mul] at H'
-  rw [List.getElem?_eq_getElem (by simp [degreeGateSymbolicTrace])] at H'
+  simp only [List.getElem?_map,List.getElem?_range',i.isLt,one_mul] at H'
+  rw [List.getElem?_eq_getElem (by simp)] at H'
   exact (Option.some.inj H').trans (Nat.add_comm _ _)
 
 def degreeGateSymbolicParents (P : ℕ→Option (ℕ×Bool)) (s : ℕ) (i : Fin s) : ℕ×ℕ :=

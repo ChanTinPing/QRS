@@ -23,12 +23,12 @@ theorem labelledStaticPositiveTest_relabel {k : ℕ} (H : Finset (U×U)) (f : U�
     obtain ⟨q,hq,rfl⟩ := Finset.mem_map.mp hE
     have ht := h (positiveEdgeEmbedding (permImageEmbedding e f) q) (Finset.mem_map.mpr ⟨q,hq,rfl⟩)
     change G.1 (e.symm (e (f q.1))) (e.symm (e (f q.2)))=true at ht
-    simpa only [Equiv.symm_apply_apply] using ht
+    simpa only [Equiv.symm_apply_apply] using! ht
   · intro h edge hE
     obtain ⟨q,hq,rfl⟩ := Finset.mem_map.mp hE
     have ht := h (positiveEdgeEmbedding f q) (Finset.mem_map.mpr ⟨q,hq,rfl⟩)
     change G.1 (e.symm (e (f q.1))) (e.symm (e (f q.2)))=true
-    simpa only [Equiv.symm_apply_apply] using ht
+    simpa only [Equiv.symm_apply_apply] using! ht
 
 theorem weighted_labelledPositiveTest_constant {k : ℕ} (P : StaticParityGraphType V k→ℝ)
     (hEx : ∀ e : Equiv.Perm (V⊕Bool), ∀ G,P (relabelStaticGraph e G)=P G)
@@ -52,7 +52,7 @@ theorem labelledPositiveTest_exact_average {k : ℕ} (P : StaticParityGraphType 
   rw [literalPositiveCount_expectation]
   simp_rw [←weighted_labelledPositiveTest_constant P hEx H f]
   have hn : 0<(Fintype.card (U↪(V⊕Bool)):ℝ) := by
-    letI : Nonempty (U↪(V⊕Bool)) := ⟨f⟩
+    let : Nonempty (U↪(V⊕Bool)) := ⟨f⟩
     exact_mod_cast Fintype.card_pos
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_comm, mul_div_cancel_right₀ _ hn.ne']
 

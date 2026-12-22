@@ -48,8 +48,8 @@ theorem native_third_ordinary_envelope (P h X S : ℝ) (hP : 1≤P) (hh : 1≤h)
     have he : z=(264*P*Q+784*P^3)/h^4+(36*Q+264*P^2)/h^3 :=
       (native_third_ordinary_sources P h).2
     rw [he]
-    refine (add_le_add_right (native_third_power_div_drop hh (show 0≤264*P*Q+784*P^3 by positivity)
-      (show 3≤4 by norm_num)) _).trans ?_
+    refine (add_le_add (native_third_power_div_drop hh (show 0≤264*P*Q+784*P^3 by positivity)
+      (show 3≤4 by norm_num)) le_rfl).trans ?_
     rw [←add_div]
     exact div_le_div_of_nonneg_right (by linarith only [hpq,hp2,hp3,mul_nonneg hP0 hQ0]) (by positivity)
   have hz0 : 0≤z := by unfold z nativeThirdOrdinaryZ nativeThirdJetQ; positivity
@@ -65,7 +65,7 @@ theorem native_third_ordinary_envelope (P h X S : ℝ) (hP : 1≤P) (hh : 1≤h)
     calc
       _ ≤ 6000*(P*Q)/h^3+(48*P)*(1400*(P*Q)/h^3) := add_le_add hf hMult
       _ ≤ 6000*(P^2*Q)/h^3+(48*P)*(1400*(P*Q)/h^3) :=
-        add_le_add_right (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hPQ (show 0≤(6000:ℝ) by norm_num)) (pow_nonneg hh0.le 3)) _
+        add_le_add (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hPQ (show 0≤(6000:ℝ) by norm_num)) (pow_nonneg hh0.le 3)) le_rfl
       _ = _ := by ring
   have hU : U≤146400*(P^4*Q)/h^3 := by
     unfold U
@@ -126,7 +126,7 @@ theorem native_third_mixed_envelope (P h a X S : ℝ) (hP : 1≤P) (hh : 1≤h)
     have he : f=A/h^2+B/h := (native_third_mixed_sources P h a hh0.ne').1
     have hA : 0≤A := by unfold A; positivity
     rw [he]
-    refine (add_le_add_right (native_third_power_div_drop hh hA (show 1≤2 by norm_num)) _).trans ?_
+    refine (add_le_add (native_third_power_div_drop hh hA (show 1≤2 by norm_num)) le_rfl).trans ?_
     rw [pow_one,←add_div]
     apply div_le_div_of_nonneg_right _ hh0.le
     unfold A B
@@ -137,7 +137,7 @@ theorem native_third_mixed_envelope (P h a X S : ℝ) (hP : 1≤P) (hh : 1≤h)
     have he : z=A/h^3+B/h^2 := (native_third_mixed_sources P h a hh0.ne').2
     have hA : 0≤A := by unfold A; positivity
     rw [he]
-    refine (add_le_add_right (native_third_power_div_drop hh hA (show 2≤3 by norm_num)) _).trans ?_
+    refine (add_le_add (native_third_power_div_drop hh hA (show 2≤3 by norm_num)) le_rfl).trans ?_
     rw [←add_div]
     apply div_le_div_of_nonneg_right _ (by positivity)
     unfold A B
@@ -154,7 +154,7 @@ theorem native_third_mixed_envelope (P h a X S : ℝ) (hP : 1≤P) (hh : 1≤h)
     calc
       _ ≤ 8400*F/h+(48*P)*(2300*F/h) := add_le_add hf hMult
       _ ≤ 8400*(P*F)/h+(48*P)*(2300*F/h) :=
-        add_le_add_right (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hPF' (show 0≤(8400:ℝ) by norm_num)) hh0.le) _
+        add_le_add (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hPF' (show 0≤(8400:ℝ) by norm_num)) hh0.le) le_rfl
       _ = _ := by ring
   have hFront : 2*X*S≤2*P^2 := by
     rw [pow_two,mul_assoc]

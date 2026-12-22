@@ -39,7 +39,7 @@ theorem degree_private_record_on_physical_fibre
     funext z
     simp [degreeReadFibre]
   rw [hEmpty] at hp
-  simp only [true_and,probability_const,if_true,one_mul,Function.comp_id] at hp
+  simp only [true_and,probability_const,ite_true,one_mul,Function.comp_id] at hp
   rw [hp]
 
 variable [Fintype A]

@@ -51,15 +51,15 @@ theorem forest_mark_push_adj_bad_alias [DecidableEq X] (H : Finset X) (G : Simpl
   have hPe : ∀ x∈H, (∑ y∈H.filter (G.Adj a),K x y) ≤ (C:ℝ)*α + if x=a then 1 else 0 := by
     intro x hx
     by_cases hh : x=a
-    · rw [hh,if_pos rfl]
+    · rw [hh,ite_eq_left rfl]
       exact hE.trans (le_add_of_nonneg_left (by positivity))
-    · simpa only [if_neg hh,add_zero] using hNon x hx hh
+    · simpa only [ite_eq_right hh,add_zero] using hNon x hx hh
   calc
     _ ≤ ∑ x∈H,w x*((C:ℝ)*α+if x=a then 1 else 0) :=
       sum_le_sum (fun x hx=>mul_le_mul_of_nonneg_left (hPe x hx) (hw0 x hx))
     _ = _ := by
       simp only [mul_add,sum_add_distrib,←sum_mul,hw1,one_mul,mul_ite,mul_one,mul_zero,
-        Finset.sum_ite_eq',if_pos ha]
+        Finset.sum_ite_eq',ite_eq_left ha]
 
 /-- Actual graph-walk row after the true branch tilt. The constant depends
 on the uniform little branch correction, not on component size. -/

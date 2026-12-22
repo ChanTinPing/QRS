@@ -16,8 +16,8 @@ private theorem positive_map_mass {X Y : Type*} [Fintype X] [Fintype Y] [Decidab
   change 0<∑ y,if f y=f x then p.mass y else 0
   apply hx.trans_le
   have h := single_le_sum (f:=fun y=>if f y=f x then p.mass y else 0)
-    (fun y _=>by dsimp only; split <;> simp [p.nonneg]) (mem_univ x)
-  simpa only [if_pos rfl] using h
+    (fun y _=>by split <;> simp [p.nonneg]) (mem_univ x)
+  simpa only [ite_eq_left rfl] using! h
 
 set_option maxHeartbeats 3500000 in
 theorem native_stop_original_uniform_guard_once
@@ -58,7 +58,7 @@ theorem native_stop_original_uniform_guard_once
       cost j (takeTape N j h z.2) (z.1∩(F j (takeTape N j h z.2)).state.unseen) else 0)=_ at ht
     rw [show g j=(fun z=>if firstLateEmpty K N (mapPath Prod.fst N z.2)=some j then
       cost j (takeTape N j h z.2) (z.1∩(F j (takeTape N j h z.2)).state.unseen) else 0) by
-        funext z; simp only [g,dif_pos h], ht]
+        funext z; simp only [g,dite_eq_left h], ht]
     apply congrArg (pathMean (orderedTrueTape G W j T))
     funext w
     by_cases hE : firstLateEmpty K j (mapPath Prod.fst j w)=some j <;>
@@ -90,7 +90,7 @@ theorem native_stop_original_uniform_guard_once
       by_cases hs : S∈(univ : Finset V).powersetCard r
       · exact hs
       · exfalso
-        have hz : (retainedSliceLaw univ r hr).mass S=0 := by unfold retainedSliceLaw; exact if_neg hs
+        have hz : (retainedSliceLaw univ r hr).mass S=0 := by unfold retainedSliceLaw; exact ite_eq_right hs
         rw [hz,zero_mul] at hProd
         exact (lt_irrefl 0 hProd)
     have hw := pos_of_mul_pos_right hProd ((retainedSliceLaw univ r hr).nonneg S)
@@ -103,7 +103,7 @@ theorem native_stop_original_uniform_guard_once
       have hj := (((first_late_empty_exact K N (mapPath Prod.fst N w)).2 j hE).1)
       have hjN : j≤N := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hj).1)
       let a := takeTape N j hjN w
-      letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
+      let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) j) := Classical.decEq _
       have hwS : 0<(orderedSampleTape G W S j T).mass a := by
         rw [←ordered_take_sample_tape_law G W S T N j hjN]
         exact positive_map_mass _ _ w hw
@@ -124,13 +124,13 @@ theorem native_stop_original_uniform_guard_once
             (orderedSampleJoint G T W j).mass z*ff z.2)
           (fun z _=>mul_nonneg ((orderedSampleJoint G T W j).nonneg z) (by unfold ff; split <;> norm_num))
           (mem_univ (S,a))
-        simpa only [ff,if_pos rfl,mul_one] using h0
+        simpa only [ff,ite_eq_left rfl,mul_one] using! h0
       have hStop := (ordinal_first_late_empty_on_fine_prefix K N j hjN w).mp hE
       have hEmpty := (native_actual_late_stop_is_closed_physical_hole G W r K j hr (hjN.trans hN) d hCap a hwT hStop).1
       have hUnion := ordered_sample_union_at_empty G univ S r W j hr hS hCap a hwS hEmpty
       change (∑ b∈range (N+1),g b (S,w))≤f S
       rw [sum_eq_single j]
-      · simp only [g,dif_pos hjN,hE,if_pos rfl]
+      · simp only [g,dite_eq_left hjN,hE]
         change cost j a (S∩(F j a).state.unseen)≤f S
         unfold cost
         rw [hUnion]

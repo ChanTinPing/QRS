@@ -71,7 +71,7 @@ theorem reference_fifo_ready_visible_bound
   have hSub := (referenceReadyState_clean R x i hi).1.found
   have hD : (R.card:ℝ)-A.card=(s.found.card:ℝ) := by
     unfold A
-    rw [card_sdiff hSub,Nat.cast_sub (card_le_card hSub)]
+    rw [card_sdiff_of_subset hSub,Nat.cast_sub (card_le_card hSub)]
     ring
   have hD' : (s.found.card:ℝ)≤(N:ℝ)+W+1 := by exact_mod_cast hKnown
   have hL₂ : (L.card:ℝ)^2≤(W:ℝ)^2 :=

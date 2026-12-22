@@ -15,7 +15,7 @@ theorem native_pgw_literal_count_row (s W : ℕ) (μ : ℝ) (hμ : 0≤μ)
     (forestPlantedVisibleKernel s W μ hμ h).mass (some a) =
       Real.exp (-μ)*μ^a.val/(a.val.factorial:ℝ) := by
   unfold forestPlantedVisibleKernel
-  rw [if_neg hl.ne']
+  rw [ite_eq_right hl.ne']
   rw [forest_planted_map_mass_event]
   simp only [Option.some.injEq,native_eventProb_atom_mass]
   rw [forest_planted_exact_poisson_count_reference,forest_planted_map_mass_event]
@@ -79,7 +79,7 @@ theorem native_pgw_literal_tape_mass (s W n : ℕ) (μ : ℝ) (hμ : 0≤μ)
       have h0 : forestPlantedVisibleWidth s W h=0 := hw.1
       have hOne : (forestPlantedVisibleKernel s W μ hμ h).mass none=1 := by
         unfold forestPlantedVisibleKernel
-        rw [if_pos h0]
+        rw [ite_eq_left h0]
         simp [dummy]
       rw [hOne,one_mul]
       rfl

@@ -11,18 +11,21 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
 
 def degreeGateSignedFirstKernel (A : V→L[ℝ] V) (h s : ℝ) (v : V) : V :=
-  ∫ u in (0:ℝ)..s, (exp ℝ ((-(s-u)) • A)) (A v + ((2/h)*(u-1)) • v)
+  ∫ u in (0:ℝ)..s, (exp ((-(s-u)) • A)) (A v + ((2/h)*(u-1)) • v)
 
 theorem degree_gate_signed_exp_increment (A : V→L[ℝ] V) (t B : ℝ) (v : V)
     (ht : 0≤t) (_hB : 0≤B)
-    (hOp : ∀ x∈Icc 0 t, ‖exp ℝ ((-x) • A)‖≤B) :
-    ‖(exp ℝ ((-t) • A)) v-v‖ ≤ B*t*‖A v‖ := by
-  let E : ℝ→V→L[ℝ] V := fun s=>exp ℝ ((-s) • A)
-  have hC : Continuous E := exp_continuous.comp (continuous_id.neg.smul continuous_const)
+    (hOp : ∀ x∈Icc 0 t, ‖exp ((-x) • A)‖≤B) :
+    ‖(exp ((-t) • A)) v-v‖ ≤ B*t*‖A v‖ := by
+  let E : ℝ→V→L[ℝ] V := fun s=>exp ((-s) • A)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp (continuous_id.neg.smul continuous_const)
   have hDiff (s : ℝ) : HasDerivAt (fun x=>E x v) (-(E s (A v))) s := by
     have h1 := (hasDerivAt_exp_smul_const A (-s)).scomp s (hasDerivAt_id s).neg
     have h2 := h1.clm_apply (hasDerivAt_const s v)
-    simpa [E,ContinuousLinearMap.mul_apply] using h2
+    simpa [E,ContinuousLinearMap.comp_apply] using h2
   have hInt := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht
     (hC.clm_apply continuous_const).continuousOn (fun s _=>hDiff s)
     ((hC.clm_apply continuous_const).neg.intervalIntegrable 0 t)
@@ -41,12 +44,15 @@ theorem degree_gate_signed_exp_increment (A : V→L[ℝ] V) (t B : ℝ) (v : V)
 
 theorem degree_gate_signed_kernel_column_error (A : V→L[ℝ] V) (h s B : ℝ) (v : V)
     (hh : 0<h) (hs : 0≤s) (hB : 0≤B)
-    (hOp : ∀ x∈Icc 0 s, ‖exp ℝ ((-x) • A)‖≤B) :
+    (hOp : ∀ x∈Icc 0 s, ‖exp ((-x) • A)‖≤B) :
     ‖degreeGateSignedFirstKernel A h s v-s • (A v)‖ ≤
       s*(B*s*‖A (A v)‖+B*((2/h)*(s+1))*‖v‖) := by
-  let E : ℝ → V→L[ℝ] V := fun u=>exp ℝ ((-(s-u)) • A)
+  let E : ℝ → V→L[ℝ] V := fun u=>exp ((-(s-u)) • A)
   let f := fun u=>E u (A v + ((2/h)*(u-1)) • v)
-  have hC : Continuous E := exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
   have hF : Continuous f := hC.clm_apply
     (continuous_const.add (((continuous_const.mul (continuous_id.sub continuous_const))).smul continuous_const))
   change ‖(∫ u in (0:ℝ)..s,f u)-s • (A v)‖≤_

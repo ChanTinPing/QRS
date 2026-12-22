@@ -17,7 +17,7 @@ theorem native_reference_directed_inside_card (r : ℕ)
   let E := (nativeReferenceCycleBitsRead r x).filter (fun e=>e.1∈D∧e.2∈D)
   let U := (D.powersetCard 2).filter (fun e=>x e=true)
   let f : Fin r×Fin r→Finset (Fin r) := fun u=>{u.1,u.2}
-  have hf : E.toSet.MapsTo f U := by
+  have hf : Set.MapsTo f ↑E ↑U := by
     rintro ⟨a,b⟩ h
     change (a,b)∈E at h
     obtain ⟨he,ha,hb⟩ := mem_filter.mp h

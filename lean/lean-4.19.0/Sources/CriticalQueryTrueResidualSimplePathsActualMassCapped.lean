@@ -67,7 +67,7 @@ theorem p3_true_anchored_capped_first_extra_mass
   have hNo := trials_trace_nodup (plan q) fuel get (by
     intro v hv
     rw [(hPlan q hq v hv).1]
-    simpa [rootCall] using hFuel) (hPlanRoot q hq)
+    simpa [rootCall] using! hFuel) (hPlanRoot q hq)
   have hR (v : Call Root g os L×ℝ) (hv : v∈plan q) :
       Regular (physicalCall v.1) := (hPlan q hq v hv).1.symm ▸ hReg q hq v.1.root
   have hNe : ∃ row,row∈plan q := by
@@ -89,7 +89,7 @@ theorem p3_true_anchored_capped_first_extra_mass
   have hC : p3LayerChart (L:=L) (os:=os) focus X.r X.s z x σ D s₀ X.stem.length X.left.length X.right.length
       (q,p3LayoutWords X) := hChart
   have hIn := p3_actual_layout_mem_closed_layer focus fuel t S q hq z x σ D s₀ X get hL hR' hC
-  rw [p3ExactCappedLayerEvent,if_pos ⟨by simpa only [j,List.length_append] using hLD,
+  rw [p3ExactCappedLayerEvent,ite_eq_left ⟨by simpa only [j,List.length_append] using hLD,
     by simpa only [j,List.length_append] using hRD⟩]
   exact mem_iUnion.mpr ⟨⟨(q,p3LayoutWords X),mem_filter.mpr ⟨hIn,rfl⟩⟩,hCube,hL,hR'⟩
 

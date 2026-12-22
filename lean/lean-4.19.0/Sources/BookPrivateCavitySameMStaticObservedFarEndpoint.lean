@@ -34,7 +34,7 @@ theorem logForestCut_chord_mask_small :
     change 1000*Real.log n≤(logForestCut n:ℝ) at hh
     rw [he,Nat.cast_zero] at hh
     linarith [Real.log_pos (show 1<n by linarith)]
-  refine (add_le_add_right (mul_le_mul_of_nonneg_right ?_ hQ) _).trans hn
+  refine (add_le_add_left (mul_le_mul_of_nonneg_right ?_ hQ) _).trans hn
   push_cast
   have hc : (1:ℝ)≤(logForestCut n:ℝ) := by exact_mod_cast hCut
   linarith
@@ -88,7 +88,7 @@ theorem physicalColorCenter_le_one_of_global {k : ℕ} (G : StaticParityGraphTyp
         _ = _ := by simp [N,nsmul_eq_mul]
     calc
       _ ≤ (N*Real.sqrt n)/(N*(N-1)) := div_le_div_of_nonneg_right hSum (mul_nonneg hNP.le (by linarith) : 0≤N*(N-1))
-      _ = _ := by rw [show N-1=n+1 by linarith]; field_simp; ring
+      _ = _ := by rw [show N-1=n+1 by linarith]; field_simp
   have hq0 : 0≤observedDensity G.1 := by
     unfold observedDensity
     change 0≤(∑ x,observedDegree G.1 x)/(N*(N-1))

@@ -71,14 +71,14 @@ theorem pair_overcount_le_triples (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [hX,card_filter]
   have hle (z : V) : A z ≤ (hostHits G z D).card := by
     by_cases h : 0 < (hostHits G z D).card
-    · simp only [A,if_pos h]; exact h
-    · simp only [A,if_neg h]; exact Nat.zero_le _
+    · simp only [A,ite_eq_left h]; exact h
+    · simp only [A,ite_eq_right h]; exact Nat.zero_le _
   have htri (z : V) : (hostHits G z D).card ≤
       A z + ((hostHits G z D).card.choose 2) := by
     let k := (hostHits G z D).card
     change k ≤ (if 0<k then 1 else 0) + k.choose 2
     by_cases h : 0 < k
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       have hh := first_collision_choose k
       omega
     · have : k = 0 := by omega

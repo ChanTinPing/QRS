@@ -95,7 +95,7 @@ theorem degree_first_extra_seed_average
       F a b c≤K₀*(N:ℝ)^σ*D^(a+b+c+1)/d*q a b c := by
     by_cases h0 : a+b+c=0
     · have hh (x) (hx : x∈S) : W x a b c=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro v hv
         exact (Nat.ne_of_gt (hPos x hx a b c v hv)) h0
       have hn0 : (∑ x∈S,((W x a b c).card:ℝ))=0 := by

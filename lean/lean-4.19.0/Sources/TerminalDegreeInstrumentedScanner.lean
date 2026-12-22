@@ -49,8 +49,8 @@ theorem degree_instrumented_ordered_run (call : O→V→Program (Event O) V Bool
   | cons z zs ih =>
     obtain ⟨o,v⟩:=z
     by_cases hv : v<t
-    · simp only [degreeInstrumentedOrdered,orderedVisits,if_pos hv,Program.run,run_bind,h]
-      cases hb : (view o v).2 <;> simp [hb,Program.run,ih]
+    · simp only [degreeInstrumentedOrdered,orderedVisits,ite_eq_left hv,Program.run,run_bind,h]
+      cases hb : (view o v).2 <;> simp [Program.run,ih]
     · simp [degreeInstrumentedOrdered,orderedVisits,hv,ih]
 
 def degreeInstrumentedScanner (children : O→List O) :

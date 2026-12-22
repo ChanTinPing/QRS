@@ -18,7 +18,7 @@ theorem rootedWalksUpTo_count (N : V→Finset V) (D : ℕ) (hD : ∀ x,(N x).car
   have hb (j : ℕ) (hj : j∈Finset.range (r+1)) : (fixedStartHostWalk N j x).card≤(max D 1)^r := by
     have h := fixedStartHostWalk_count N (max D 1) (fun y=>(hD y).trans (le_max_left _ _)) j x
     exact h.trans (Nat.pow_le_pow_right (by omega) (Nat.le_of_lt_succ (Finset.mem_range.mp hj)))
-  exact (Finset.sum_le_sum hb).trans_eq (by simp [nsmul_eq_mul])
+  exact (Finset.sum_le_sum hb).trans_eq (by simp)
 
 noncomputable def hostBallFrom (N : V→Finset V) (r : ℕ) (x : V) : Finset V :=
   (rootedWalksUpTo N r x).image (fun t=>t.2.getLastD x)
@@ -158,7 +158,7 @@ theorem rootedDuplicatePairs_cycle_count_bound (G : SimpleGraph V) (N : V→Fins
       have := (Finset.mem_Icc.mp hk).2
       omega
     exact (cycleNearPairCover_card N D hD r c).trans (Nat.mul_le_mul_right _ hu)
-  exact (Finset.sum_le_sum hb).trans_eq (by simp [nsmul_eq_mul,mul_comm])
+  exact (Finset.sum_le_sum hb).trans_eq (by simp [mul_comm])
 
 
 abbrev RootedWalkMark (V : Type*) := Σ _ : V, Σ _ : List V,V
@@ -183,7 +183,7 @@ theorem cycleNearMarkCover_card (N : V→Finset V) (D : ℕ) (hD : ∀ x,(N x).c
       _ ≤ ∑ _w∈fixedStartHostWalk N L x,(L+1) := by
         refine Finset.sum_le_sum (fun w hw=>?_ )
         exact (List.toFinset_card_le w).trans_eq (fixedStartHostWalk_length N L x hw)
-      _ = (fixedStartHostWalk N L x).card*(L+1) := by simp [nsmul_eq_mul]
+      _ = (fixedStartHostWalk N L x).card*(L+1) := by simp
       _ ≤ B := by
         exact (Nat.mul_le_mul_right _ (fixedStartHostWalk_count N (max D 1)
           (fun y=>(hD y).trans (le_max_left _ _)) L x)).trans_eq (mul_comm _ _)
@@ -248,7 +248,7 @@ theorem staleChordMarkRoster_cycle_count_bound (A : V→V→Bool) (hA : ∀ x y,
       have := (Finset.mem_Icc.mp hk).2
       omega
     exact (cycleNearMarkCover_card N D hD L c).trans (Nat.mul_le_mul_right _ hu)
-  exact (Finset.sum_le_sum hb).trans_eq (by simp [nsmul_eq_mul,mul_comm,N])
+  exact (Finset.sum_le_sum hb).trans_eq (by simp [mul_comm,N])
 
 
 theorem staleChordMarkRoster_card_exact (A : V→V→Bool) (u v : V) (L : ℕ) :
@@ -258,7 +258,7 @@ theorem staleChordMarkRoster_card_exact (A : V→V→Bool) (u v : V) (L : ℕ) :
   let P (x : V) := (fixedStartHostWalk N L x).filter List.Nodup
   have hU : allSimpleXorPaths A u v L=Finset.univ.biUnion P := by
     ext w
-    simp [P,N,allSimpleXorPaths,allHostWalk,Finset.mem_biUnion,and_left_comm,and_comm]
+    simp [P,N,allSimpleXorPaths,allHostWalk,Finset.mem_biUnion,and_comm]
   have dis (x y : V) (_ : x∈Finset.univ) (_ : y∈Finset.univ) (hxy : x≠y) :
       Disjoint (P x) (P y) := by
     apply Finset.disjoint_left.mpr

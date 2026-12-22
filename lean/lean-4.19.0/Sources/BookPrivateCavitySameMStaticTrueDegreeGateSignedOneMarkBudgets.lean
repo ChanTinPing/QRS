@@ -55,7 +55,7 @@ theorem degree_gate_physical_one_mark_budgets (g : Graph) (T : Finset Offer)
       exact (add_le_add hl hr).trans_eq (by ring)
     refine ⟨hTwo,?_⟩
     rw [sum_add_distrib]
-    exact (add_le_add_right hTwo _).trans_eq (by ring)
+    exact (add_le_add_left hTwo _).trans_eq (by ring)
 
 end
 end JSP960.BookPrivateCavity

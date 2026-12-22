@@ -46,9 +46,18 @@ theorem DegreeGateParameterJet.mul_wellFormed (F G : DegreeGateParameterJet) (U 
   obtain ⟨hG₀,hG₁,hG₂⟩ := hG a ha
   refine ⟨?_,?_,?_⟩
   · exact hF₀.mul hG₀
-  · convert (hF₁.mul hG₀).add (hF₀.mul hG₁) using 1; simp only [mul]; ring
+  · convert (hF₁.mul hG₀).add (hF₀.mul hG₁) using 1
+    · rfl
+    · dsimp only [mul]
+      ring
   · convert ((hF₂.mul hG₀).add (((hF₁.const_mul 2).mul hG₁))).add (hF₀.mul hG₂)
-      using 1; simp only [mul]; ring
+      using 1
+    · funext x
+      change F.dd x * G.v x + 2 * F.d x * G.d x + F.v x * G.dd x =
+        F.dd x * G.v x + (2 * F.d x) * G.d x + F.v x * G.dd x
+      rfl
+    · dsimp only [mul]
+      ring
 
 theorem DegreeGateParameterJet.oneSub_wellFormed (F : DegreeGateParameterJet) (U : Set ℝ)
     (hF : F.WellFormed U) : F.oneSub.WellFormed U := by

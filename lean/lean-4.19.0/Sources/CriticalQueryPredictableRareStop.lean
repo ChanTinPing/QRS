@@ -78,7 +78,7 @@ theorem rare_hit_under_budget (K : List X → FiniteLaw X)
   classical
   induction n generalizing h b with
   | zero =>
-    simpa only [anyError,false_and,probability_const,if_false] using hb
+    simpa only [anyError,false_and,probability_const,ite_false] using hb
   | succ n ih =>
     let p := K h
     by_cases hh : cost h ≤ b
@@ -118,7 +118,7 @@ theorem rare_hit_under_budget (K : List X → FiniteLaw X)
         change cost h + cumulativeCost cost n (w.1::h) w.2 ≤ b at hc
         exact hh (by linarith)
       unfold probability
-      simp only [hFalse,if_false,sum_const_zero]
+      simp only [hFalse,ite_false,sum_const_zero]
       exact hb
 
 theorem rare_hit_le_budget_plus_tail (K : List X → FiniteLaw X)
@@ -131,7 +131,7 @@ theorem rare_hit_le_budget_plus_tail (K : List X → FiniteLaw X)
     (fun w => (anyError bad n h w ∧ cumulativeCost cost n h w≤b) ∨
       b<cumulativeCost cost n h w) _).trans
   · apply (probability_union_le _ _ _).trans
-    exact add_le_add_right (rare_hit_under_budget K bad cost h0 hHaz n h b hb) _
+    exact add_le_add_left (rare_hit_under_budget K bad cost h0 hHaz n h b hb) _
   · intro w hw
     by_cases hx : cumulativeCost cost n h w≤b
     · exact Or.inl ⟨hw,hx⟩

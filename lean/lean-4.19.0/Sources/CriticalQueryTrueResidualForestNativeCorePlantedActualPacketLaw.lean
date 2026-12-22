@@ -75,7 +75,7 @@ theorem forest_planted_actual_packet_labelled_comparison
     have hQuo := div_le_div_of_nonneg_right hkr hN.le
     have h := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hQuo
       (by positivity : 0≤(n:ℝ)*B)) (Nat.cast_nonneg n)
-    exact hp.trans (add_le_add_left h _)
+    exact hp.trans (add_le_add_right h _)
   have hAvg : pathMean P (fun ω=>E ω+c)=pathMean P E+c := by
     unfold pathMean
     simp only [mul_add,sum_add_distrib,←sum_mul,P.total,one_mul]

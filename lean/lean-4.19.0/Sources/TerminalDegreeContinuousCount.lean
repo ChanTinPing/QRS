@@ -36,11 +36,11 @@ theorem degree_continuous_count_markov
     rw [hRelation]
     exact_mod_cast h z hz
   have hInt : (∫⁻ z,∑ i∈S,f i z ∂μ)=∑ i∈S,μ (event i) := by
-    rw [lintegral_finset_sum S hMeas]
+    rw [lintegral_finsetSum S hMeas]
     apply sum_congr rfl
     intro i hi
     simp [f,lintegral_indicator (hM i hi)]
-  have hh := (mul_le_mul_left' (measure_mono (μ:=μ) hSub) (C:ℝ≥0∞)).trans
+  have hh := (mul_le_mul_right (measure_mono (μ:=μ) hSub) (C:ℝ≥0∞)).trans
     (mul_meas_ge_le_lintegral (μ:=μ) hSumM (C:ℝ≥0∞))
   rw [hInt] at hh
   have ht : (∑ i∈S,μ (event i))≠⊤ := ENNReal.sum_ne_top.mpr (fun i _=>measure_ne_top _ _)

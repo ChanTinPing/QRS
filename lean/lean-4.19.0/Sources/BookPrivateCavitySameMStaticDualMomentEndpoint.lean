@@ -51,7 +51,7 @@ theorem positiveFixedTemplate_L2_from_relative_queries
       (b^e)^2*(3*η+2*(Fintype.card U:ℝ)^2/n)+
         (Fintype.card (@ExactPositiveOverlapChart U U):ℝ)*C*n^(-1/2:ℝ) := by
   classical
-  letI : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
   let n : ℝ := Fintype.card V
   let N := n^(5/2:ℝ)
   let m := b^e
@@ -114,11 +114,10 @@ theorem positiveFixedTemplate_L2_from_relative_queries
       _ = (1+η)*m^2*(n^(Fintype.card U)*n^(-(e:ℝ)/2))^2 := by ring
       _ = _ := by rw [hBase]
   refine hMain.trans ?_
-  have hx := div_le_div_of_nonneg_right (add_le_add_right hM2 (N^2*B)) (sq_nonneg N)
+  have hx := div_le_div_of_nonneg_right (add_le_add_left hM2 (N^2*B)) (sq_nonneg N)
   have hEq : ((1+η)*m^2*N^2+N^2*B)/N^2=(1+η)*m^2+B := by
     have hn' : N≠0 := hN.ne'
     field_simp
-    ring
   rw [hEq] at hx
   change _≤m^2*(3*η+2*(Fintype.card U:ℝ)^2/n)+B
   calc

@@ -39,7 +39,7 @@ theorem rootedColoredPath_pins_card (N : V→Finset V) (k : ℕ) (s : List V×Bo
   obtain ⟨hW,hN⟩ := Finset.mem_filter.mp hw
   obtain ⟨x,_,hW⟩ := Finset.mem_biUnion.mp hW
   have hL := fixedStartHostWalk_length N k x hW
-  simpa only [listAlternatingPins,dif_pos (And.intro hL hN)] using
+  simpa only [listAlternatingPins,dite_eq_left (And.intro hL hN)] using
     numberedPathPins_card (numberedFromList s.1 hL hN) (fun i=>if i.val%2=0 then s.2 else !s.2)
 
 theorem actual_alternating_path_mass_sum (A : V→V→Bool) (sym : ∀x y,A x y=A y x)

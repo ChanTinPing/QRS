@@ -54,7 +54,7 @@ theorem lifted_old_good_debt_mean (G : SimpleGraph V) [DecidableRel G.Adj] (Wh :
     unfold liftedOldGoodDebt
     simp only [hZip]
     by_cases ha : ordinalCountScriptGood Wh.cap n [] a
-    · simp only [if_pos ha]
+    · simp only [ite_eq_left ha]
       have hDebt (z : Path (OrderedArrival W V) n) :
           liftedActualOldDebt G W n d (zipCountLabels n a z)=
             ∑ i : Fin (ordinalFromCounts (finalHistory n [] a)).known,
@@ -71,7 +71,7 @@ theorem lifted_old_good_debt_mean (G : SimpleGraph V) [DecidableRel G.Adj] (Wh :
       have H := actual_empty_replay_old_host_square_bound G Wh W d hr n a hLen ha hHalfRoot hHalfChild m hMix
       dsimp only at H
       simpa only [B,C,E,K0] using H
-    · simp only [if_neg ha,pathMean,mul_zero,sum_const_zero]
+    · simp only [ite_eq_right ha,pathMean,mul_zero,sum_const_zero]
       have he : 0≤E := by dsimp only [E,actualIsolatedTripleRate]; positivity
       have hc : 0≤C := by dsimp only [C]; positivity
       have hk : 0≤K0 := by dsimp only [K0]; positivity

@@ -133,7 +133,7 @@ theorem native_stopped_forest_physical_costs_raw_roster (pow β ε : ℝ)
   have hBnd := hB z (hβGate z hGD) hML hMU hUE r Δ B K E b₀ hRU hΔ hB' hKK hDeg
     (fun x y h=>hCode x y h.symm) hRows
   have hBC := native_stop_original_uniform_guard_once G r n J T hrN'.le hTR ⟨0,hn0⟩ hHC
-    (fun _ _=>True) (fun S=>R*(if B₀ S then 1 else 0)) (by intro S; dsimp only; split <;> positivity)
+    (fun _ _=>True) (fun S=>R*(if B₀ S then 1 else 0)) (by intro S; split <;> positivity)
   rw [sliceMean_smul] at hBC
   have hBC' : originalStoppedCost G r n J T hrN'.le (fun _ _=>True)
       (fun S=>R*(if B₀ S then 1 else 0))≤ε :=
@@ -149,7 +149,7 @@ theorem native_stopped_forest_physical_costs_raw_roster (pow β ε : ℝ)
       rw [←hR2]
       have he : 2*R*(1/R^2)^2=2*R^(-3:ℝ) := by
         rw [Real.rpow_neg hR0.le,show R^(3:ℝ)=R^3 by norm_cast]
-        field_simp; ring
+        field_simp
       rw [he,←hInv]
       exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hR1 (by norm_num))
         (by norm_num)

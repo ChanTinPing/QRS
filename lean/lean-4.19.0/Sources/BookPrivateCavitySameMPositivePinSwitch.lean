@@ -51,7 +51,7 @@ theorem positive_pin_weighted_switching (bad : Finset X) (all : Finset Y)
   have hwp := mul_le_mul_of_nonneg_right hw (pow_nonneg hz.le added)
   have hf : 0<d^added := pow_pos hD _
   have h' : cOut*(d*z)^added*(∑ x∈bad,a x)≤K*cIn*z^j*(∑ y∈all,b y) := by
-    apply (mul_le_mul_right hf).mp
+    apply (mul_le_mul_iff_right₀ hf).mp
     rw [mul_pow,pow_mul] at *
     rw [show j=(j-added)+added by omega,pow_add]
     convert hwp using 1 <;> ring

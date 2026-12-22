@@ -60,7 +60,7 @@ theorem native_p3_actual_prefix_exception {a : ℝ} (ha : 0<a) (haΓ : a<canonic
           have hT := (t4ClassicalBit_iff _).mpr hh
           change W n r=true at hT
           simp [hB.1] at hT
-        push_neg at hh
+        push Not at hh
         exact hh
       have hTrace : traceGood (canonicalAggregateGuard n a) 0 (g n)
           (acceptedTrace (H n) (scan (g n) (rankList r)).2) := by
@@ -74,7 +74,7 @@ theorem native_p3_actual_prefix_exception {a : ℝ} (ha : 0<a) (haΓ : a<canonic
         (t4ClassicalBit_iff _).mpr ⟨hC.1,hC.2,hG⟩
       change (!(p3PrefixGood n a (t4ActualPrefixHost n r)))=true at hr
       simp [hh] at hr
-    · exact (finite_prob_or_bound _ _ _).trans (add_le_add_right hW _)
+    · exact (finite_prob_or_bound _ _ _).trans (add_le_add_left hW _)
 
 theorem native_p3_common_rows :
     Tendsto (fun n => trackingHit (physicalCompleteOffers n) ∅

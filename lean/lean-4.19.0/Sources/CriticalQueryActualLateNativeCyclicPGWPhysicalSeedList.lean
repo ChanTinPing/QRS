@@ -45,7 +45,7 @@ theorem native_physical_ring_seed_list
       ((card_filter_le _ _).trans hS).trans_lt hr⟩ := by
     change nativePoissonSaturate r _=_
     unfold nativePoissonSaturate
-    rw [dif_pos (((card_filter_le _ _).trans hS).trans_lt hr)]
+    rw [dite_eq_left (((card_filter_le _ _).trans hS).trans_lt hr)]
   have hPerm : (S.toList.map Finset.card).Perm (nativeCyclicCanonicalSeedList u) := by
     apply List.perm_iff_count.mpr
     intro k

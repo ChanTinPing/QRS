@@ -64,27 +64,27 @@ theorem degree_gate_physical_late_second_packet (g : Graph) (T : Finset Offer)
 
   have hLL : |∑ τ,degreeGateIncWeight τ.1 l.1*(Z τ l).d 0|≤42*K^5*ζ := by
     have H := hRestricted l l (Or.inl rfl)
-    rw [if_pos rfl,sub_zero] at H
+    rw [ite_eq_left rfl,sub_zero] at H
     simpa only [f,mul_comm] using H
   have hRR : |∑ τ,degreeGateIncWeight τ.1 r.1*(Z τ r).d 0|≤42*K^5*ζ := by
     have H := hRestricted r r (Or.inl rfl)
-    rw [if_pos rfl,sub_zero] at H
+    rw [ite_eq_left rfl,sub_zero] at H
     simpa only [f,mul_comm] using H
   have hLR : |(∑ τ,degreeGateIncWeight τ.1 l.1*(Z τ r).d 0)-s|≤42*K^5*ζ := by
     have H := hRestricted r l (Or.inr ⟨hlr.symm,q,hr,hl⟩)
-    rw [if_neg hlr.symm] at H
+    rw [ite_eq_right hlr.symm] at H
     simpa only [f,mul_comm] using H
   have hRL : |(∑ τ,degreeGateIncWeight τ.1 r.1*(Z τ l).d 0)-s|≤42*K^5*ζ := by
     have H := hRestricted l r (Or.inr ⟨hlr,q,hl,hr⟩)
-    rw [if_neg hlr] at H
+    rw [ite_eq_right hlr] at H
     simpa only [f,mul_comm] using H
   have hMain := degree_gate_physical_second_main_sharp g T hw Z Y e q hq h s ζ (2*h) (K*ζ)
     (K/h) K (100*K^9*ζ) (42*K^5*ζ) hh0 hs (by positivity) hk hKL hRows
     (fun i _ τ=>hF τ i) (fun i hi=>(hY i q (hQ i hi)).1)
     (fun i hi τ=>⟨(hAbs i hi τ).1,(hAbs i hi τ).2.1,(hAbs i hi τ).2.2.1,(hAbs i hi τ).2.2.2.2⟩)
-    (by simpa only [if_pos rfl,pow_two] using hCov l l)
-    (by simpa only [if_pos rfl,pow_two] using hCov r r)
-    (by simpa only [if_neg hlr,sub_zero] using hCov l r)
+    (by simpa only [ite_eq_left rfl,pow_two] using! hCov l l)
+    (by simpa only [ite_eq_left rfl,pow_two] using! hCov r r)
+    (by simpa only [ite_eq_right hlr,sub_zero] using hCov l r)
     hLL hRR hLR hRL
   have hMain' := hMain.trans hNum.1
   let d := fun τ=>degreeGateLogDenomD (Y τ l q).v (Y τ l q).d 0+
@@ -103,7 +103,7 @@ theorem degree_gate_physical_late_second_packet (g : Graph) (T : Finset Offer)
   have hSup (τ : CutFace T) : |(b τ).d 0|≤8*(K/h) := by
     rw [hEq]
     have hD : |d τ|≤6*(K/h) := (hDen.1 τ (mem_univ _)).1
-    exact ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add (hF τ l) (hF τ r))) hD)).trans_eq (by ring)
+    exact ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add (hF τ l) (hF τ r))) hD)).trans_eq (by ring)
   have hMix : (∑ τ,|(b τ).d 0|)≤8*K*h := by
     simp_rw [hEq]
     have hD : (∑ τ,|d τ|)≤6*K := hDen.2

@@ -47,7 +47,7 @@ theorem t4_true_sixth_high_probability (ε : ℝ) (hε : 0<ε) :
   have hd : 0<d := mul_pos hN (forest_t4_nominal_pos n (by omega))
   have hH : 0<((univ : Finset (Fin n)).card:ℝ) := by rwa [card_univ,Fintype.card_fin]
   have hTr' := hTr.trans (mul_le_mul_of_nonneg_left
-    (add_le_add_left hRate.le 1) (pow_nonneg hd.le 6))
+    (add_le_add_right hRate.le 1) (pow_nonneg hd.le 6))
   have hh := forest_trace_control_fail_mass (X:=Fin n) D.outcomes D.weight (terminalSampleHost n)
     univ d u (1/256) hd (by norm_num) (by norm_num) hH D.weight_nonneg D.total hMean hTr'
   dsimp only
@@ -57,8 +57,8 @@ theorem t4_true_sixth_high_probability (ε : ℝ) (hε : 0<ε) :
   by_cases h : (7/5:ℝ)*d^6<forestClosedSixMass univ (forestAdjMatrix (terminalSampleHost n r))
   · have hh' : ¬forestTraceControl univ (terminalSampleHost n r) d (1/256) :=
       fun hC=>not_lt_of_ge (t4_sixth_cap_of_trace_control _ _ _ hd hC) h
-    rw [if_pos h,if_pos hh']
-  · simp only [if_neg h]
+    rw [ite_eq_left h,ite_eq_left hh']
+  · simp only [ite_eq_right h]
     split
     · exact D.weight_nonneg r hr
     · exact le_rfl

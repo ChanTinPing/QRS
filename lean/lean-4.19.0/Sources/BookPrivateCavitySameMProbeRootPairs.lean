@@ -54,7 +54,7 @@ theorem disjointRootPairs_card (i : RootPair V) :
 theorem blockedRootPairs_card (i : RootPair V) :
     (blockedPairs pairBlocked i).card =
       (Fintype.card V).choose 2 - (Fintype.card V-2).choose 2 := by
-  have h := Finset.filter_card_add_filter_neg_card_eq_card
+  have h := Finset.card_filter_add_card_filter_not
     (s:=(Finset.univ : Finset (RootPair V))) (fun j => Disjoint i.1 j.1)
   rw [disjointRootPairs_card,Finset.card_univ,rootPair_card] at h
   have h' : blockedPairs pairBlocked i=(Finset.univ : Finset (RootPair V)).filter (fun j => ¬Disjoint i.1 j.1) := by

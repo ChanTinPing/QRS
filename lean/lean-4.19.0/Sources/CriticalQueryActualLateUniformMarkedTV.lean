@@ -87,7 +87,7 @@ theorem actual_canonical_uniform_full_marker_tv
   have hδ : 0≤δ := by unfold δ oneOrdinalScoreFactor; positivity
   have hP (j : ℕ) (hj : j<K) : (S j).card≤M := by
     unfold S
-    simp only [if_pos hj]
+    simp only [ite_eq_left hj]
     exact bounded_calendar_mask_cap Wh.r K Wh.cap U J depth radius a hGood p hp hp1 hSupport j hj
   have hA1 : (∑ j∈range K,literalMaskNumericalBill j (S j).card D Wh.B ((Wh.K*Wh.B+Wh.K:ℕ):ℝ) Λ δ)≤(K:ℝ)*A1 := by
     calc
@@ -97,7 +97,7 @@ theorem actual_canonical_uniform_full_marker_tv
       _=_ := by simp
   have hA2 : (∑ j∈range K,(((S j).card:ℝ)*FixedRawHostWindow.rateBill G Wh (2*s+1) ε+4*((U*(s+1):ℕ):ℝ)*β^2))≤(K:ℝ)*A2 := by
     calc
-      _≤∑ _j∈range K,A2 := sum_le_sum (fun j hj=>add_le_add_right (mul_le_mul_of_nonneg_right
+      _≤∑ _j∈range K,A2 := sum_le_sum (fun j hj=>add_le_add_left (mul_le_mul_of_nonneg_right
         (Nat.cast_le.mpr (hP j (mem_range.mp hj))) (fixed_raw_host_rate_bill_nonneg G Wh (2*s+1) ε hε)) _)
       _=_ := by simp
   have hA3 : (∑ j∈range K,(3/2)*(((S j).card:ℝ)*q)^2)≤(K:ℝ)*A3 := by

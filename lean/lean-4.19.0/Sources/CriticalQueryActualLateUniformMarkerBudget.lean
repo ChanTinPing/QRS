@@ -22,7 +22,7 @@ theorem literal_mask_numerical_bill_monotone (j k m M : ℕ) (hj : j≤k) (hm : 
   unfold literalMaskNumericalBill
   apply add_le_add
   · apply mul_le_mul hm' _ (by positivity) (by positivity)
-    exact add_le_add_right h1 _
+    exact add_le_add_left h1 _
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h3 (by norm_num)) (by positivity)
 
 theorem fixed_raw_host_rate_bill_nonneg (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -30,7 +30,7 @@ theorem fixed_raw_host_rate_bill_nonneg (G : SimpleGraph V) [DecidableRel G.Adj]
     0≤FixedRawHostWindow.rateBill G Wh N ε := by
   unfold FixedRawHostWindow.rateBill
   dsimp only
-  have hm := Wh.mean_pos.le
+  have hm : 0 ≤ FixedRawHostWindow.mean G := Wh.mean_pos.le
   have hn : 0≤(Fintype.card V:ℝ)-1 := sub_nonneg.mpr Wh.card_gt_one.le
   have hv : 0≤terminalRelativeDegreeVariance G := by
     unfold terminalRelativeDegreeVariance forestUniformMean
@@ -87,7 +87,7 @@ theorem canonical_full_marker_budget_nonneg (G : SimpleGraph V) [DecidableRel G.
     0≤canonicalFullMarkerBudget G Wh K U J s depth radius q ε β := by
   unfold canonicalFullMarkerBudget literalMaskNumericalBill frozenLiteralTripleBudget oneOrdinalScoreFactor
   dsimp only
-  have hm := Wh.mean_pos.le
+  have hm : 0 ≤ FixedRawHostWindow.mean G := Wh.mean_pos.le
   have hr := fixed_raw_host_rate_bill_nonneg G Wh (2*s+1) ε he
   positivity
 

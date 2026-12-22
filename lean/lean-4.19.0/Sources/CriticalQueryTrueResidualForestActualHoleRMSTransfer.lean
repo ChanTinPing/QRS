@@ -43,7 +43,7 @@ theorem forest_hole_degree_rms_transfer [DecidableEq X] (H R : Finset X) (hHR : 
     have hSub : (∑ x∈H,(old x-M)^2)≤∑ x∈R,(old x-M)^2 :=
       sum_le_sum_of_subset_of_nonneg hHR (fun x _ _=>sq_nonneg _)
     have hCoef : 0≤2*c^2 := by positivity
-    exact (add_le_add_right (mul_le_mul_of_nonneg_left (hSub.trans hU) hCoef) _).trans_eq (by ring)
+    exact (add_le_add_left (mul_le_mul_of_nonneg_left (hSub.trans hU) hCoef) _).trans_eq (by ring)
   have hs := degree_sum_centered_minimal H new D (c*M) hm
   have hEq : (∑ x∈H,1/(H.card:ℝ)*(new x/D-1)^2)=
       (∑ x∈H,(new x-D)^2)/((H.card:ℝ)*D^2) := by
@@ -69,7 +69,7 @@ theorem forest_hole_degree_sup_transfer [DecidableEq X] (H : Finset X)
     rw [he,abs_mul,abs_of_pos hN] at h
     have hh : (∑ x∈H,|new x-c*M|)≤(H.card:ℝ)*(e+|c| * σ) := by
       simpa only [sum_const,nsmul_eq_mul] using sum_le_sum hQ
-    exact (mul_le_mul_left hN).mp (h.trans hh)
+    exact (mul_le_mul_iff_right₀ hN).mp (h.trans hh)
   intro x hx
   rw [show new x-D=(new x-c*M)-(D-c*M) by ring]
   exact (abs_sub _ _).trans ((add_le_add (hQ x hx) hm').trans_eq (by ring))

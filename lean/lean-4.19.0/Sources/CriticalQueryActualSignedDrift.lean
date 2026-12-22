@@ -50,7 +50,7 @@ theorem actual_neighbor_loss_le (G : SimpleGraph V) [DecidableRel G.Adj]
   change (C \ hostHits G x (actualUnseen G P D R)).card ≤ _
   rw [hseen]
   exact (card_union_le _ _).trans
-    (add_le_add (hp.trans (hs.trans_eq (by simp [nsmul_eq_mul]))) (card_le_card inter_subset_right))
+    (add_le_add (hp.trans (hs.trans_eq (by simp))) (card_le_card inter_subset_right))
 
 omit [DecidableEq V] in
 private theorem sum_abs_le_card_score (h : V → ℝ) (S : Finset V) (b : ℝ)

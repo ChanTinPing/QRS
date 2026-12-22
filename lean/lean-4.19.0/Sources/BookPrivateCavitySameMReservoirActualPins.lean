@@ -92,7 +92,8 @@ theorem actual_weight_from_parity_windows (A : V→V→Bool) (sym : ∀x y,A x y
     exact hNew.1
   · rw [←he]
     exact hNew.2
-  · simpa only [actualCropParityBounds,actualCrop,Finset.inter_self,actualCropRules,actualCropT] using hP₀
+  · simp only [actualCrop,Finset.inter_self,actualCropRules,actualCropT] at hP₀
+    exact hP₀
   · rw [←he]
     exact hP₁
 

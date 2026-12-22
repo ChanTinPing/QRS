@@ -60,8 +60,7 @@ theorem native_forest_edit_budget_from_one_source (β : ℝ) (hβ : 0<β) (hβ' 
   filter_upwards [hMix,hLocal,eventually_ge_atTop (4:ℕ)] with n hMix hLocal hn
   dsimp only
   refine ⟨hLocal.1,?_⟩
-  intro V E _ _ z a b S T frozen f Δ B K M E₀
-  intro hSpec hInj hRoster hNear hNoLoop hWidth hRegion hK hΔ hB hDeg hCode hStar hM hE hQ hRows hSize hOm
+  intro V E _ _ z a b S T frozen f Δ B K M E₀ hSpec hInj hRoster hNear hNoLoop hWidth hRegion hK hΔ hB hDeg hCode hStar hM hE hQ hRows hSize hOm
   let r := √(n:ℝ)
   let R := (univ : Finset (Fin n))
   let G := terminalSampleHost n z

@@ -28,7 +28,9 @@ theorem forest_pos_parent_none_iff (t : ForestShape) (i : ForestPosition t) :
     rcases i with u|(i|i)
     · simp [forestPosParent,forestPosRoot]
     · simp [forestPosParent,forestPosRoot]
-    · simpa only [forestPosParent,forestPosRoot,Option.map_eq_none_iff] using hs i
+    · simp only [forestPosParent,forestPosRoot]
+      erw [Option.map_eq_none_iff]
+      exact hs i
 
 theorem forest_pos_parent_is_edge (t : ForestShape) (i j : ForestPosition t)
     (h : forestPosParent t i=some j) :
@@ -40,7 +42,7 @@ theorem forest_pos_parent_is_edge (t : ForestShape) (i j : ForestPosition t)
     · simp [forestPosParent] at h
     · cases he : forestPosParent c i with
       | none =>
-        simp only [forestPosParent,he,Option.elim_none,Option.some.injEq] at h
+        simp only [forestPosParent,he,Option.some.injEq] at h
         subst j
         have rr := (forest_pos_parent_none_iff c i).mp he
         refine ⟨rr,?_⟩
@@ -55,12 +57,12 @@ theorem forest_pos_parent_is_edge (t : ForestShape) (i j : ForestPosition t)
             · exact hs v
         exact congrArg (·+1) (depthzero c i rr)
       | some j' =>
-        simp only [forestPosParent,he,Option.elim_some,Option.some.injEq] at h
+        simp only [forestPosParent,he,Option.some.injEq] at h
         subst j
         obtain ⟨he,hd⟩ := hc i j' he
         exact ⟨he,congrArg (·+1) hd⟩
     · cases he : forestPosParent s i with
-      | none => simp [forestPosParent,he] at h
+      | none => simp only [forestPosParent,he] at h; contradiction
       | some j' =>
         change (forestPosParent s i).map (fun j=>Sum.inr (Sum.inr j))=some j at h
         rw [he] at h
@@ -136,7 +138,7 @@ theorem forest_hom_factor_positions (H : Finset X) (G : SimpleGraph X)
   classical
   induction t generalizing p with
   | nil =>
-    haveI : IsEmpty (ForestPosition .nil) := ⟨fun i=>nomatch i⟩
+    have : IsEmpty (ForestPosition .nil) := ⟨fun i=>nomatch i⟩
     rw [forestHomFactorWeight,Fintype.prod_empty]
   | cons c s hc hs =>
     rcases a with ⟨x,a,b⟩
@@ -198,7 +200,7 @@ theorem forest_raw_mark_row_sum (H : Finset X) (G : SimpleGraph X)
   unfold forestRawMarkRow
   let f := fun z=>((forestLabelings H G c (some z)).card:ℝ)
   have hh : (∑ z∈A,if z∈A then f z/(∑ x∈A,f x) else 0) = ∑ z∈A,f z/(∑ x∈A,f x) :=
-    sum_congr rfl (fun z hz=>if_pos hz)
+    sum_congr rfl (fun z hz=>ite_eq_left hz)
   rw [hh,←sum_div]
   obtain ⟨z,hz⟩ := hp
   have hpos := forest_labelings_pos_of_allowed H G hH c (some z) (hH z (hsub hz))

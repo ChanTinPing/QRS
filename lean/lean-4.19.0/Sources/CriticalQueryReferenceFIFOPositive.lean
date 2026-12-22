@@ -17,7 +17,7 @@ theorem eventProb_of_positive_atom {Ω : Type*} [Fintype Ω] (p : FiniteLaw Ω)
   calc
     p.mass x = (if A x then p.mass x else 0) := by simp [hA]
     _ ≤ _ := single_le_sum (f := fun y => if A y then p.mass y else 0)
-      (fun y _ => by dsimp only; split <;> simp [p.nonneg]) (mem_univ x)
+      (fun y _ => by split <;> simp [p.nonneg]) (mem_univ x)
 
 theorem er_bit_atom_positive {q : ℝ} (hp : 0<q) (hq : q<1) (x : E→Bool) :
     0<(bitField q hp.le hq.le).mass x := by

@@ -26,7 +26,7 @@ theorem degree_gate_signed_root_cancel (A : Finset ι) (s q E₁ E₂ E₃ Z : �
   rw [H]
   refine (abs_sub _ _).trans ?_
   rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
-  linarith only [abs_add (Z+2*s^2) ((∑ t∈A,(u t)^2)-2*s^2),hZ,hu,hg]
+  linarith only [abs_add_le (Z+2*s^2) ((∑ t∈A,(u t)^2)-2*s^2),hZ,hu,hg]
 
 /-- The forcing from one candidate combines the parent contribution
     -4s in gate×incidence with +2s from its child log fields. -/
@@ -49,7 +49,7 @@ theorem degree_gate_signed_candidate_force (A : Finset ι) (s E₁ E₂ E₃ : �
   rw [hEq]
   refine (abs_sub _ _).trans ?_
   rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
-  linarith only [abs_add ((∑ t∈A,k t*x t)-2*s) ((∑ t∈A,k t*y t)+4*s),hxy,hx,hy]
+  linarith only [abs_add_le ((∑ t∈A,k t*x t)-2*s) ((∑ t∈A,k t*y t)+4*s),hxy,hx,hy]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

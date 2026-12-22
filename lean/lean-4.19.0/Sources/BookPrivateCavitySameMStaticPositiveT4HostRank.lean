@@ -47,7 +47,7 @@ theorem t4_fixed_host_rank_coupling (e : Fin m ≃ OfferType os)
     ((Measure.pi (fun _ : Address Root g os L=>clockMeasure))
       {get | ¬NoConflict (fun o=>o.2) (W.run get).1}).toReal := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let tags : List Root := Finset.univ.toList
   have h := t4_book_sharedAbs clockMeasure (fun o : Address Root g os L=>o.2)
     (fun o=>Catalog.catalog (nextCall o)) fuel (rootInput tags focus (1:ℝ))
@@ -69,10 +69,10 @@ theorem t4_root_product_sandwich
       (∏ r,A r) ≤ (1+ε)^(Fintype.card Root)*q^(Fintype.card Root) := by
   classical
   have h0 (r : Root) : 0≤A r := (mul_nonneg (sub_nonneg.mpr hε₁) hq).trans (hA r).1
-  have hlo := Finset.prod_le_prod (s:=(Finset.univ : Finset Root))
+  have hlo := Finset.prod_le_prod₀ (s:=(Finset.univ : Finset Root))
     (f:=fun _=>(1-ε)*q) (g:=A) (fun _ _=>mul_nonneg (sub_nonneg.mpr hε₁) hq)
     (fun r _=>(hA r).1)
-  have hhi := Finset.prod_le_prod (s:=(Finset.univ : Finset Root))
+  have hhi := Finset.prod_le_prod₀ (s:=(Finset.univ : Finset Root))
     (f:=A) (g:=fun _=>(1+ε)*q) (fun r _=>h0 r) (fun r _=>(hA r).2)
   simpa only [Finset.prod_const,Finset.card_univ,mul_pow] using And.intro hlo hhi
 

@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryTrueResidualForestRatio
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 namespace JSP960.CriticalQuery.FixedSample
@@ -39,7 +39,7 @@ theorem forest_product_taylor_abs (s : Finset I) (u : I→ℝ) :
             IH' (abs_nonneg _) (by positivity)
         · exact mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs _ _) ht
       _ ≤ Real.exp (t+z)*z^2+t*z := by
-        apply add_le_add_right
+        refine add_le_add ?_ le_rfl
         have H := mul_le_mul_of_nonneg_right (Real.add_one_le_exp t) (Real.exp_nonneg z)
         rw [←Real.exp_add,add_comm t 1] at H
         simpa only [mul_assoc] using mul_le_mul_of_nonneg_right H (sq_nonneg z)
@@ -49,7 +49,7 @@ theorem forest_product_taylor_abs (s : Finset I) (u : I→ℝ) :
         have hSq : z^2+t*z≤(t+z)^2 := by nlinarith only [sq_nonneg t,mul_nonneg ht hz]
         calc
           _ ≤ Real.exp (t+z)*z^2+Real.exp (t+z)*(t*z) := by
-            simpa only [one_mul] using add_le_add_left hT _
+            simpa only [one_mul] using add_le_add le_rfl hT
           _ ≤ _ := by rw [←mul_add]; exact mul_le_mul_of_nonneg_left hSq (Real.exp_nonneg _)
 
 end

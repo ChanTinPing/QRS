@@ -26,7 +26,7 @@ theorem mask_exp_neg_card (T : Finset K) (b : K→Bool) :
       ∏ x : K, if x∈T ∧ b x=true then Real.exp (-1) else 1 := by
   rw [← Finset.prod_filter]
   have he : (Finset.univ.filter (fun x : K => x∈T ∧ b x=true)) = T.filter (fun x => b x=true) := by ext x; simp
-  rw [he,Finset.prod_const,← Real.exp_nat_mul]
+  rw [he,Finset.prod_const,← Real.exp_natCast_mul]
   congr 1
   simp [maskCard]
 
@@ -61,14 +61,14 @@ theorem mask_lower_tail (q : ℝ) (hq : 0≤q) (hq₁ : q≤1) (T : Finset K) :
       refine Finset.sum_le_sum fun b _ => ?_
       have hw := maskWeight_nonneg q hq hq₁ b
       by_cases hb : (maskCard T b:ℝ)<q*T.card/2
-      · rw [if_pos hb]
+      · rw [ite_eq_left hb]
         have hpos : 1 ≤ Real.exp (q*T.card/2-(maskCard T b:ℝ)) :=
           Real.one_le_exp (by linarith)
         rw [sub_eq_add_neg,Real.exp_add] at hpos
         have hh := mul_le_mul_of_nonneg_left hpos hw
         linarith only [show Real.exp (q*↑T.card/2)*(maskWeight q b*Real.exp (-↑(maskCard T b))) =
           maskWeight q b*(Real.exp (q*↑T.card/2)*Real.exp (-↑(maskCard T b))) by ring, hh]
-      · rw [if_neg hb]
+      · rw [ite_eq_right hb]
         positivity
     _ = Real.exp (q*T.card/2)*(1-q*(1-Real.exp (-1)))^T.card := by
       rw [← Finset.mul_sum,mask_mgf_lower]
@@ -79,7 +79,7 @@ theorem mask_lower_tail (q : ℝ) (hq : 0≤q) (hq₁ : q≤1) (T : Finset K) :
       have ha : 0≤1-q*(1-Real.exp (-1)) := by
         nlinarith [mul_nonneg hq (Real.exp_pos (-1)).le]
       refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ha hqexp _) (Real.exp_pos _).le).trans ?_
-      rw [← Real.exp_nat_mul,← Real.exp_add]
+      rw [← Real.exp_natCast_mul,← Real.exp_add]
       apply le_of_eq
       congr 1
       ring
@@ -90,8 +90,8 @@ theorem mask_lower_tail_of_roster (q : ℝ) (hq : 0≤q) (hq₁ : q≤1) (T : Fi
       Real.exp (-a/4) := by
   refine (le_trans (Finset.sum_le_sum fun b _ => ?_) (mask_lower_tail q hq hq₁ T)).trans ?_
   · by_cases hb : (maskCard T b:ℝ)<a
-    · rw [if_pos hb,if_pos (hb.trans_le ha)]
-    · rw [if_neg hb]
+    · rw [ite_eq_left hb,ite_eq_left (hb.trans_le ha)]
+    · rw [ite_eq_right hb]
       split
       · exact maskWeight_nonneg q hq hq₁ _
       · rfl
@@ -100,7 +100,7 @@ theorem mask_lower_tail_of_roster (q : ℝ) (hq : 0≤q) (hq₁ : q≤1) (T : Fi
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def cutMaskSites (A : V→V→Bool) (S : Finset V) : Finset (Sym2 V) :=
-  (availableExposedCut A S).image Sym2.mk
+  (availableExposedCut A S).image Sym2.mk.uncurry
 
 theorem cutMaskSites_card (A : V→V→Bool) (S : Finset V) :
     (cutMaskSites A S).card=(availableExposedCut A S).card := by

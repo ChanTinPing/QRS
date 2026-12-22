@@ -85,7 +85,7 @@ def p3_physical_seed_geometry (hCanon : ∀ e∈g.toFinset,e.1<e.2)
     · simpa only [edge_comm b d,edge_of_le h] using And.intro hd hb
   · intro b hb
     have he (i : Fin 3) := hR i
-    simp only [K,mem_insert,mem_singleton] at hb
+    simp only [mem_insert,mem_singleton] at hb
     rcases hb with rfl|rfl|rfl|rfl
     · exact ⟨root 0,he 0,by
         rcases le_total z.val a.1.val with h|h
@@ -130,7 +130,7 @@ def p3_physical_seed_geometry (hCanon : ∀ e∈g.toFinset,e.1<e.2)
     · exact hOut _ a.2.val h₁
     · exact hOut _ x.val h₂
   · exact ⟨hp 0,hp 1,by simpa only [show root 2=edge a.2.val x.val from rfl,edge_comm] using hp 2⟩
-  · simp [List.nodup_cons,N₁,N₂,N₃,N₄,N₅,N₆,Ne.symm N₁,Ne.symm N₆]
+  · simp [List.nodup_cons,N₁,N₂,N₃,N₄,N₅,Ne.symm N₆]
 
 theorem p3_physical_focus_eq (x z : Fin N) (a : Fin N×Fin N)
     (ha : a∈p3PhysicalSeedPool N g x z) (i : Fin 3) :
@@ -178,7 +178,7 @@ theorem p3_physical_plan_regular (hCanon : ∀ e∈g.toFinset,e.1<e.2)
     exact (p3_physical_seed_geometry (os:=os) (L:=L) hCanon x z hxz a ha).regular i
   · intro r hr
     obtain ⟨i,rfl⟩:=List.mem_ofFn.mp hr
-    simpa [rootCall] using hF
+    simpa [rootCall] using! hF
   · apply List.pairwise_ofFn.mpr
     intro i j hij
     exact ne_of_lt hij

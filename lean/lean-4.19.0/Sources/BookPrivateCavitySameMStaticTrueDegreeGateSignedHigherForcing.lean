@@ -15,14 +15,14 @@ theorem degree_gate_signed_add_correction {T : Type*} (A : Finset T)
     ∑ t∈A,|v t*(1-a*k t)*c t+f t|≤B*(A.card:ℝ)*C+D := by
   have h (t : T) (ht : t∈A) : |v t*(1-a*k t)*c t+f t|≤B*C+|f t| := by
     have hK := hk t ht
-    refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
+    refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
     rw [abs_mul,abs_mul,abs_of_nonneg (sub_nonneg.mpr hK.2)]
     have h1 : |v t| *(1-a*k t)≤B :=
       (mul_le_of_le_one_right (abs_nonneg _) (sub_le_self _ (mul_nonneg ha hK.1))).trans (hv t ht)
     exact mul_le_mul h1 (hc t ht) (abs_nonneg _) hB
   refine (sum_le_sum h).trans ?_
   rw [sum_add_distrib,sum_const,nsmul_eq_mul]
-  exact (add_le_add_left hf _).trans_eq (by ring)
+  exact (add_le_add_right hf _).trans_eq (by ring)
 
 theorem degree_gate_signed_second_nonlinear_with_denom {T : Type*} (A : Finset T)
     (v k x c : T→ℝ) (a B P K C : ℝ) (hB : 0≤B) (hP : 0≤P) (ha : 0≤a)

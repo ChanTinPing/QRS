@@ -22,7 +22,7 @@ theorem degree_gate_oriented_suffix_eq_drop (e : ℕ×ℕ) (k : ℕ) (W : Degree
     exact H.symm
   · have hW : W.length≤k := le_of_not_ge hk
     rw [List.drop_of_length_le hW]
-    simp [List.drop_of_length_le, Nat.min_eq_right hW,hW,degreeGateOrientedWords]
+    simp [List.drop_of_length_le, hW,degreeGateOrientedWords]
 
 theorem degree_gate_fork_word_pair_injective (T : Finset Offer) (e : ℕ×ℕ) (p : Option Offer)
     (V W V' W' : DegreeGateWord) (k : ℕ)

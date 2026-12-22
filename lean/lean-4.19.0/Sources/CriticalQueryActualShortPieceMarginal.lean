@@ -23,14 +23,14 @@ theorem actual_host_ordinary_column_bound
       unfold neighbors hostHits
       simp only [mem_filter,mem_univ,true_and,G.adj_comm y x]
     by_cases hx : x∈neighbors G y
-    · simp only [if_pos hx,if_pos (hEq.mpr hx)]
+    · simp only [ite_eq_left hx,ite_eq_left (hEq.mpr hx)]
       have hp : 0<((neighbors G x).card:ℝ) :=
         Nat.cast_pos.mpr (card_pos.mpr (Wh.nonemptyRow x))
       apply (div_le_div_iff₀ hp hD).mpr
       have hh := Wh.mean_min x
       change D/2≤((neighbors G x).card:ℝ) at hh
       linarith only [hh]
-    · simp only [if_neg hx,if_neg (fun hv=>hx (hEq.mp hv)),le_refl]
+    · simp only [ite_eq_right hx,ite_eq_right (fun hv=>hx (hEq.mp hv)),le_refl]
   apply (sum_le_sum (fun x _=>hL x)).trans
   rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,nsmul_eq_mul]
   have hh := Wh.mean_max y
@@ -45,7 +45,7 @@ theorem actual_short_piece_role_rare
     letI : Nonempty V := ⟨d⟩
     (mapLaw (shortPieceLaw d (uniformFinite V) (ordinaryNeighborLaw G Wh.nonemptyRow) pa hP)
       (fun v=>v i)).mass z≤4^n/(Fintype.card V:ℝ) := by
-  letI : Nonempty V := ⟨d⟩
+  let : Nonempty V := ⟨d⟩
   have h := short_piece_every_marginal_bound d (uniformFinite V) (ordinaryNeighborLaw G Wh.nonemptyRow)
     (1/(Fintype.card V:ℝ)) 4 (by positivity) (by norm_num)
     (fun _=>le_rfl) (actual_host_ordinary_column_bound G Wh) n pa hP i z

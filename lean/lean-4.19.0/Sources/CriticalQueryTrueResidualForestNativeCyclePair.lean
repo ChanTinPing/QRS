@@ -35,7 +35,7 @@ theorem forest_intersecting_raw_cycle_overlap_budget (G : SimpleGraph V)
     have hStart : ∃ i j,e j=g i := by
       have H := hIn D hD
       rw [Finset.disjoint_left] at H
-      push_neg at H
+      push Not at H
       obtain ⟨x,hx,hy⟩ := H
       rw [←hU] at hx
       obtain ⟨i,hi,he⟩ := mem_image.mp hx

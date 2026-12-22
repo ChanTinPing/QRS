@@ -57,7 +57,7 @@ theorem degree_short_marked_quotient_bound
           _=_ := by rw [hH]
       rw [div_div,div_div,he]
       field_simp
-      ring
+
 
 theorem degree_long_marked_quotient_bound
     {n p D S : ℝ} (hn : 0<n) (hp : 0<p)

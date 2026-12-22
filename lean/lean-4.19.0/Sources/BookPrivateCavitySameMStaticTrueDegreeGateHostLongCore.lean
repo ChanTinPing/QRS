@@ -22,7 +22,7 @@ theorem degree_gate_fixed_root_decode_exact (A : Finset Offer) (e : ℕ×ℕ)
   unfold degreeGateFixedRootDecode
   dsimp only
   let H : ∃ pair, degreeGateForkMatches A e l r k D b (List.range (l+(r-k))) O pair := ⟨(V,W),h⟩
-  rw [dif_pos H]
+  rw [dite_eq_left H]
   have hEq := degree_gate_fork_generic_match_unique A e l r k hk D b _ (fun i hi=>List.mem_range.mpr hi) O
     H.choose.1 H.choose.2 V W (by simpa only [Prod.eta] using H.choose_spec) h
   exact Prod.ext hEq.1 hEq.2
@@ -70,7 +70,7 @@ theorem degree_gate_long_core_inventory_mem (A T : Finset Offer) (hSub : T⊆A)
   let Z := List.range (V.length+(W.length-k))
   let P := degreeGateForkPlan k (V.length-k) (W.length-k) D
   have hFL : F.length=V.length+(W.length-k) := by
-    simp [F,degreeGatePhysicalForkMergedTrace,degree_gate_oriented_trace_length,degreeGateRealWordTrace]
+    simp [F,degreeGatePhysicalForkMergedTrace,degree_gate_oriented_trace_length]
   have hZ : degreeGateReindexTrace F Z=F := by
     unfold Z
     rw [←hFL,degree_gate_reindex_trace_range]

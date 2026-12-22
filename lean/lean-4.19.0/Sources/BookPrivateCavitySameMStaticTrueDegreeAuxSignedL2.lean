@@ -31,8 +31,6 @@ theorem aux_signed_weighted_sq {ι : Type*} (A : Finset ι) (a f ν : ι→ℝ)
       rw [div_pow,hU i hi,mul_pow,←sq_abs]
       have hApos := abs_pos.mpr ha
       field_simp [(hν i hi).ne',hApos.ne']
-      rw [←sq_abs (a i)]
-      ring
   have hC := sum_mul_sq_le_sq_mul_sq A u v
   have h0 : (∑ i∈A,u i*v i)=(∑ i∈A,a i*f i) := sum_congr rfl hUV
   have h1 : (∑ i∈A,(u i)^2)=(∑ i∈A,|a i| *ν i) := sum_congr rfl hU
@@ -61,7 +59,6 @@ theorem degree_aux_signed_nominal_mass_L2 {ι : Type*} (A : Finset ι)
     have hh := mul_le_mul_of_nonneg_left (hF j hj) (div_nonneg (abs_nonneg (a j)) (hν j hj).le)
     convert hh using 1
     field_simp [(hν j hj).ne']
-    ring
   exact hM.trans ((mul_le_mul_of_nonneg_left hL hS).trans_eq (by ring))
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

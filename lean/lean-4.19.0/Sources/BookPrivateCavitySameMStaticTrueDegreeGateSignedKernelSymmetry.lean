@@ -12,8 +12,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 
 theorem degree_gate_signed_selfadjoint_exp (A : V→L[ℝ] V) (s : ℝ)
     (hA : IsSelfAdjoint A) :
-    IsSelfAdjoint (exp ℝ ((-s) • A)) := by
-  apply IsSelfAdjoint.exp ℝ
+    IsSelfAdjoint (exp ((-s) • A)) := by
+  apply IsSelfAdjoint.exp
   change star ((-s) • A)=(-s) • A
   rw [star_smul, hA.star_eq]
   simp
@@ -21,16 +21,19 @@ theorem degree_gate_signed_selfadjoint_exp (A : V→L[ℝ] V) (s : ℝ)
 theorem degree_gate_signed_kernel_symmetric (A : V→L[ℝ] V) (h s : ℝ)
     (hA : IsSelfAdjoint A) (x v : V) :
     ⟪x,degreeGateSignedFirstKernel A h s v⟫=⟪degreeGateSignedFirstKernel A h s x,v⟫ := by
-  let E : ℝ→V→L[ℝ] V := fun u=>exp ℝ ((-(s-u)) • A)
+  let E : ℝ→V→L[ℝ] V := fun u=>exp ((-(s-u)) • A)
   let F (z : V) (u : ℝ) := E u (A z + ((2/h)*(u-1)) • z)
-  have hC : Continuous E := exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
   have hF (z : V) : Continuous (F z) := hC.clm_apply
     (continuous_const.add ((continuous_const.mul (continuous_id.sub continuous_const)).smul continuous_const))
   have hAs : (A : V→ₗ[ℝ] V).IsSymmetric := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hA
   have hEs (u : ℝ) : ((E u : V→L[ℝ] V) : V→ₗ[ℝ] V).IsSymmetric :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (degree_gate_signed_selfadjoint_exp A _ hA)
   have hB (u : ℝ) : ⟪x,F v u⟫=⟪F x u,v⟫ := by
-    have hc : Commute A (E u) := ((Commute.refl A).smul_right (-(s-u))).exp_right ℝ
+    have hc : Commute A (E u) := ((Commute.refl A).smul_right (-(s-u))).exp_right
     have hp : E u (A x)=A (E u x) := DFunLike.congr_fun hc.eq.symm x
     have h1 : ⟪x,E u (A v)⟫=⟪E u (A x),v⟫ := by
       rw [hp]

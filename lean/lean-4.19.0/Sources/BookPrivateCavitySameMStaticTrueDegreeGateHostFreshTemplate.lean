@@ -37,7 +37,7 @@ theorem degree_gate_slot_template_card {s : ℕ} (P : Fin s → ℕ×ℕ)
     have hs := congrArg Prod.snd hx
     change x.1.val+2=1 at hs
     omega
-  rw [degreeGateSlotTemplate,card_insert_of_not_mem hroot,
+  rw [degreeGateSlotTemplate,card_insert_of_notMem hroot,
     card_image_of_injective _ (degree_gate_slot_arc_injective P hP)]
   simp [Nat.mul_comm,Nat.add_comm]
 
@@ -55,7 +55,7 @@ theorem degree_gate_slot_template_legal {s : ℕ} (P : Fin s → ℕ×ℕ)
 theorem degree_gate_slot_template_with_chord {s : ℕ} (P : Fin s → ℕ×ℕ)
     (hP : ∀ i, (P i).1 ≠ (P i).2) (x : Edge) (hx : x∉degreeGateSlotTemplate P) :
     (insert x (degreeGateSlotTemplate P)).card = 2+2*s := by
-  rw [card_insert_of_not_mem hx,degree_gate_slot_template_card P hP]
+  rw [card_insert_of_notMem hx,degree_gate_slot_template_card P hP]
   omega
 
 theorem degree_gate_slot_template_all_vertices {s : ℕ} (P : Fin s → ℕ×ℕ)

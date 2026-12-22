@@ -44,7 +44,7 @@ theorem degree_gate_physicalC_roster_norms (g : Graph) (T : Finset Offer)
     simp only [hU,sum_const,nsmul_eq_mul,mul_one] at h1
     rw [h2] at h1
     norm_num at h1
-    have hE := (div_left_inj' hh.ne').mp h1
+    have hE := (div_left_inj₀ hh.ne').mp h1
     rw [←hE]
     linarith only [hRows i]
   constructor
@@ -62,7 +62,7 @@ theorem degree_gate_physicalC_roster_norms (g : Graph) (T : Finset Offer)
           simpa only [Real.norm_eq_abs] using norm_le_pi_norm f ((physicalCatalog g T hw).left i q)
         have h2 : |f ((physicalCatalog g T hw).right i q)|≤‖f‖ := by
           simpa only [Real.norm_eq_abs] using norm_le_pi_norm f ((physicalCatalog g T hw).right i q)
-        exact ((abs_add _ _).trans (add_le_add h1 h2)).trans_eq (by ring)
+        exact ((abs_add_le _ _).trans (add_le_add h1 h2)).trans_eq (by ring)
       _≤_ := by
         rw [sum_const,nsmul_eq_mul]
         have H := mul_le_mul_of_nonneg_right (hRows i) (show 0≤2*‖f‖ by positivity)
@@ -85,7 +85,7 @@ theorem degree_gate_physical_gram_norm_le (g : Graph) (T : Finset Offer)
     apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
     intro x
     simp [I]
-  have hNorm := (norm_add_le (E+h • I) (h • A)).trans (add_le_add_right (norm_add_le E (h • I)) _)
+  have hNorm := (norm_add_le (E+h • I) (h • A)).trans (add_le_add_left (norm_add_le E (h • I)) _)
   have hC : E+h • I+h • A=G := by dsimp [E]; abel
   rw [hC] at hNorm
   refine hNorm.trans ?_

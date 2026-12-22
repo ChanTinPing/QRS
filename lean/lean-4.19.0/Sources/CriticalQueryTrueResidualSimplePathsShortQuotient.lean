@@ -58,7 +58,7 @@ theorem path_short_internal_extra_quotient {k : ℕ} (R : Finset (Fin k))
     omega
   · have hE0 : F=∅ := not_nonempty_iff_eq_empty.mp hFn
     have hNo : exposedTestEdges (insert a E) R F=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hB,h1,h2⟩:=mem_filter.mp he
       have hU1 : e.1∈R := by simpa [hE0] using h1
@@ -94,7 +94,7 @@ theorem path_short_internal_cut_count {K k n ell : ℕ} {σ D : ℝ} {g : Graph}
     simp only [pow_zero,one_mul] at hh
     exact (one_le_pow₀ hD1).trans hh
   have h := t4_template_count_of_quotient_bound hCut hk one_pos hp.le R _ hOri ρ hScale
-  have hExp : (insert a E).card=2*ell+4 := by rw [card_insert_of_not_mem haE,hE]
+  have hExp : (insert a E).card=2*ell+4 := by rw [card_insert_of_notMem haE,hE]
   rw [hR,hExp,div_one] at h
   refine h.trans_eq ?_
   rw [hD,mul_pow,←pow_mul,pow_add (n:ℝ) ell 2,pow_add (t4CutP n) (2*ell) 4]

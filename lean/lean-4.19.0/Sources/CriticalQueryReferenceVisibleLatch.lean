@@ -31,9 +31,9 @@ theorem referenceLatchedCoordinates_active {W : ℕ} (g : ℕ×ℕ→Prop)
   | cons a h ih =>
     by_cases hp : g (referenceLatchedCoordinates g h)
     · have he := ih hp
-      cases a <;> simp only [referenceLatchedCoordinates,if_pos hp,he,visibleFIFOState]
+      cases a <;> simp only [referenceLatchedCoordinates,ite_eq_left hp,he,visibleFIFOState]
     · have hz : ¬g (referenceLatchedCoordinates g (a::h)) := by
-        simpa only [referenceLatchedCoordinates,if_neg hp] using hp
+        simpa only [referenceLatchedCoordinates,ite_eq_right hp] using hp
       exact (hz ha).elim
 
 /-- The auxiliary decoder only needs genuine exact reports strictly
@@ -47,6 +47,7 @@ theorem referenceLatchedCoordinates_inactive_of_width {W : ℕ}
   intro hh
   have hz := hh
   rw [referenceLatchedCoordinates] at hz
+  dsimp only at hz
   split at hz
   next _ => exact (not_le_of_gt hExit) (hg _ hz)
   next hn => exact hn hz

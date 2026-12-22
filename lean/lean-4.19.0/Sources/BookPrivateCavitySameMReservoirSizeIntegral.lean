@@ -26,7 +26,7 @@ theorem size_character_circle_integral (k t : ℕ) :
   · subst t
     simp [intervalIntegral.integral_const]
     ring
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     let c := ((k:ℂ)-(t:ℂ))*Complex.I
     have hc : c≠0 := mul_ne_zero (sub_ne_zero.mpr (by exact_mod_cast h)) Complex.I_ne_zero
     change (∫ θ : ℝ in (-Real.pi)..Real.pi, Complex.exp (c*θ))=0
@@ -53,7 +53,7 @@ theorem ordinary_size_circle_inversion (L : Finset E) (A : Finset K) (C : K→Fi
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun I hI => ?_
     split
-    · rw [mul_pow,←Complex.exp_nat_mul]
+    · rw [mul_pow,←Complex.exp_natCast_mul]
       rw [mul_comm, mul_assoc, ←Complex.exp_add]
       congr 2
       ring
@@ -63,14 +63,14 @@ theorem ordinary_size_circle_inversion (L : Finset E) (A : Finset K) (C : K→Fi
         (a:ℂ)^I.card*Complex.exp (((I.card:ℂ)-(t:ℂ))*Complex.I*θ) else 0)
        MeasureTheory.volume (-Real.pi) Real.pi := by
     by_cases hC : Compatible A C I
-    · simp only [if_pos hC]
+    · simp only [ite_eq_left hC]
       have h : Continuous (fun θ : ℝ => (a:ℂ)^I.card*Complex.exp (((I.card:ℂ)-(t:ℂ))*Complex.I*θ)) := by fun_prop
       exact h.intervalIntegrable _ _
     · simp [hC]
-  rw [intervalIntegral.integral_finset_sum (fun I _ => hInt I),Finset.mul_sum]
+  rw [intervalIntegral.integral_finsetSum (fun I _ => hInt I),Finset.mul_sum]
   refine Finset.sum_congr rfl fun I hI => ?_
   by_cases hC : Compatible A C I
-  · simp only [hC,if_true,true_and]
+  · simp only [hC,ite_true,true_and]
     rw [intervalIntegral.integral_const_mul,size_character_circle_integral]
     by_cases h : I.card=t
     · simp [h,signedActivitySet,Finset.prod_const,mul_comm]

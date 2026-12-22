@@ -2,7 +2,7 @@ module
 
 public import CriticalQueryTrueResidualForestNativeRingRetainedLong
 public import CriticalQueryTrueResidualSimplePathsSeedRoster
-public import Mathlib.Data.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Notation
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
@@ -77,11 +77,11 @@ theorem forest_native_C4_as_three_paths (G : SimpleGraph V) [DecidableRel G.Adj]
       apply sum_congr rfl
       intro d hd
       by_cases had : G.Adj a d
-      · have hda := G.symm had
+      · have hda := had.symm
         have hne : a≠d := G.ne_of_adj had
-        rw [if_pos had]
+        rw [ite_eq_left had]
         unfold residualSimpleThreePaths
-        rw [if_neg hne]
+        rw [ite_eq_right hne]
         rw [show (neighbors G d).erase a=univ.filter (fun c=>c≠a ∧ G.Adj d c) by
           ext c; simp [neighbors,hostHits],sum_filter]
         apply sum_congr rfl
@@ -99,17 +99,16 @@ theorem forest_native_C4_as_three_paths (G : SimpleGraph V) [DecidableRel G.Adj]
         all_goals
           have hcb : G.Adj c b↔G.Adj b c := G.adj_comm c b
           have hdc : G.Adj d c↔G.Adj c d := G.adj_comm d c
-          simp only [hcb,hdc,forestAdjMatrix,hab,hbc,hcd,hda,if_true,if_false]
-          try simp [hab,hbc,hcd]
-          try have h01 := G.ne_of_adj hab
-          try have h12 := G.ne_of_adj hbc
-          try have h23 := G.ne_of_adj hcd
-        all_goals
-          by_cases hac : a=c <;> by_cases hbd : b=d <;>
-            simp [hac,hbd,h01,h12,h23,hne,eq_comm (a:=c) (b:=a)]
+          simp only [hcb,hdc,forestAdjMatrix,hab,hbc,hcd,hda,ite_true,ite_false]
+          simp
+        have h01 := G.ne_of_adj hab
+        have h12 := G.ne_of_adj hbc
+        have h23 := G.ne_of_adj hcd
+        by_cases hac : a=c <;> by_cases hbd : b=d <;>
+          simp [hac,hbd,h01,h12,h23,hne,eq_comm (a:=c) (b:=a)]
       · have hm : d∉neighbors G a := by simpa [neighbors,hostHits] using had
-        have hda : ¬G.Adj d a := fun h=>had (G.symm h)
-        rw [if_neg had]
+        have hda : ¬G.Adj d a := fun h=>had h.symm
+        rw [ite_eq_right had]
         apply sum_eq_zero
         intro c hc
         apply sum_eq_zero

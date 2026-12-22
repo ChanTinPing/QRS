@@ -19,9 +19,9 @@ theorem uniformRootLaw_nested_halfMassL1 (F U : Finset V)
       if x∈F then 1/(U.card:ℝ) else 0 := by
     unfold overlapAtom
     by_cases h : x∈F
-    · simp only [uniformRootLaw,if_pos h,if_pos (hFU h)]
+    · simp only [uniformRootLaw,ite_eq_left h,ite_eq_left (hFU h)]
       exact min_eq_right (one_div_le_one_div_of_le (Nat.cast_pos.mpr (card_pos.mpr hF)) (Nat.cast_le.mpr (card_le_card hFU)))
-    · simp only [uniformRootLaw,if_neg h]
+    · simp only [uniformRootLaw,ite_eq_right h]
       exact min_eq_left ((uniformRootLaw U hU).nonneg x)
   simp_rw [he]
   rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,nsmul_eq_mul]
@@ -36,7 +36,7 @@ theorem protected_child_step_after_earlier_siblings (F U H : Finset V) (hFU : F�
   have hU' : 0<(U.card:ℝ) := hD.trans_le hU0
   have he : (F.card:ℝ)-((F\H).card:ℝ) ≤ (H.card:ℝ) := by
     have hNat : (F\H).card=F.card-(F∩H).card := by
-      rw [←card_sdiff (show F∩H⊆F from inter_subset_left)]
+      rw [←card_sdiff_of_subset (show F∩H⊆F from inter_subset_left)]
       congr 1
       ext x
       simp [mem_sdiff]

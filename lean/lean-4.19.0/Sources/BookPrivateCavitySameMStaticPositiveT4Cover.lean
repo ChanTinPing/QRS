@@ -60,12 +60,12 @@ theorem t4_general_seed_pair_cover
     intro e he
     rw [hRF,Finset.mem_singleton] at he
     subst e
-    exact ⟨hInR,if_pos rfl⟩
+    exact ⟨hInR,ite_eq_left rfl⟩
   have hOwnS : ∀ e∈(physicalCall S).focus,e∈seed ∧ owner e=S := by
     intro e he
     rw [hSF,Finset.mem_singleton] at he
     subst e
-    exact ⟨hInS, if_neg (fun he=>hrs (hf he.symm))⟩
+    exact ⟨hInS, ite_eq_right (fun he=>hrs (hf he.symm))⟩
   have h := actual_pair_cover hinit rs focus (fun i=>{f (rs i)}) (fun i=>hF (rs i))
     0 1 R S hR hS hRegR hRegS hrs fuel hCap t get hUnit seed U hSeed hCan hKnown hFree owner
     hOwnR hOwnS d uLabels hU hVert hFail

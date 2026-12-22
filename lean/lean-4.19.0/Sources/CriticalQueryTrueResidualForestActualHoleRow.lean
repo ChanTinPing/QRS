@@ -51,7 +51,7 @@ theorem forest_hole_row_insert_loss (G : SimpleGraph V) [DecidableRel G.Adj]
     (hB : (R.filter (fun y=>G.Adj v y ∧ G.Adj z y)).card≤B) :
     (forestHoleRow G R S v).card-(forestHoleRow G R (insert z S) v).card≤B+1 := by
   have h := card_le_card (forest_hole_row_insert_removed G R S v z)
-  rw [card_sdiff (forest_hole_row_insert_subset G R S v z)] at h
+  rw [card_sdiff_of_subset (forest_hole_row_insert_subset G R S v z)] at h
   exact h.trans ((card_insert_le _ _).trans (Nat.add_le_add_right hB 1))
 
 /-- Bounded difference under one exchange of two distinct exterior

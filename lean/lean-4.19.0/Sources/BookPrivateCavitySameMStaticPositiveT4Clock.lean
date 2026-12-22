@@ -34,7 +34,7 @@ theorem t4_afterAll_nil (focus : Root→Finset (HostEdge g)) (fuel : ℕ) (t : �
   rw [afterAll_apply _ _ _ hZ]
   have he : allKeep (blockKeep (L:=L) (os:=os) [] focus fuel t) = univ := by
     ext x
-    simp [allKeep,Set.mem_univ_pi,t4_blockKeep_nil]
+    simp [allKeep,t4_blockKeep_nil]
   simp [he]
 
 set_option maxHeartbeats 700000 in
@@ -153,7 +153,7 @@ theorem t4_pointwise_witness_score [Nontrivial Root] {v₀ : ℕ}
     · exact Or.inl (Or.inl (Or.inl h))
     · exact Or.inl (Or.inl (Or.inr h))
     · have hh : seedExtra g seed U := h
-      exact Or.inl (Or.inr (by simp only [Ex,if_pos hh,Set.mem_univ]))
+      exact Or.inl (Or.inr (by simp only [Ex,ite_eq_left hh,Set.mem_univ]))
     · exact Or.inr (Set.mem_iUnion.mpr ⟨a,Set.mem_iUnion.mpr ⟨b,
         Set.mem_iUnion.mpr ⟨c,Set.mem_iUnion.mpr ⟨code,hh⟩⟩⟩⟩)
   have hM (r s : Root) : (ν (Codes r s)).toReal ≤ t4ShortScore f seed labels r s d n D g := by
@@ -188,13 +188,13 @@ theorem t4_pointwise_witness_score [Nontrivial Root] {v₀ : ℕ}
   have hBin : (ν (Bins r s)).toReal ≤ ((ν (De r)).toReal + (ν (De s)).toReal +
       (ν Ex).toReal) + (ν (Codes r s)).toReal :=
     (real_measure_union_le ν ((De r ∪ De s) ∪ Ex) (Codes r s)).trans
-      (add_le_add_right ((real_measure_union_le ν (De r ∪ De s) Ex).trans
-        (add_le_add_right (real_measure_union_le ν (De r) (De s)) _)) _)
+      (add_le_add ((real_measure_union_le ν (De r ∪ De s) Ex).trans
+        (add_le_add (real_measure_union_le ν (De r) (De s)) le_rfl)) le_rfl)
   refine hBin.trans ?_
   rw [hEx,two_mul]
-  exact add_le_add (add_le_add_right (add_le_add
+  exact add_le_add (add_le_add (add_le_add
     (t4_pointwise_deep_clock r focus fuel d hCap hd t hD hw (hR r) B hB hCal)
-    (t4_pointwise_deep_clock s focus fuel d hCap hd t hD hw (hR s) B hB hCal)) _) (hM r s)
+    (t4_pointwise_deep_clock s focus fuel d hCap hd t hD hw (hR s) B hB hCal)) le_rfl) (hM r s)
 
 end
 end JSP960.BookPrivateCavity.SameM

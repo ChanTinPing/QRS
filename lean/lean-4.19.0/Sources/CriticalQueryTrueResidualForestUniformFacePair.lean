@@ -50,12 +50,11 @@ theorem uniform_face_pair_joint_exact (q : FiniteLaw (Finset V)) (m : ℕ) (S : 
       ((((m-S.card:ℕ):ℝ)*((m-(S.card+1):ℕ):ℝ))*uniformFaceMass q S) := by
   by_cases h : x=y
   · simp [h,uniformFacePairStep]
-  · simp only [uniformFaceStepMass,uniformFacePairStep,if_neg h]
+  · simp only [uniformFaceStepMass,uniformFacePairStep,ite_eq_right h]
     have hV := ((uniform_face_link_support_mem q S _).mp x.property).2
     have hD1 : ((m-S.card:ℕ):ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt (Nat.sub_pos_of_lt (by omega : S.card<m))
     have hD2 : ((m-(S.card+1):ℕ):ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt (Nat.sub_pos_of_lt hm)
     field_simp [hV.ne',hS.ne',hD1,hD2]
-    ring
 
 theorem uniform_face_pair_reversible (q : FiniteLaw (Finset V)) (m : ℕ) (S : Finset V)
     (hm : S.card+1<m) (hS : 0<uniformFaceMass q S) (x y : UniformFaceSites q S) :
@@ -81,7 +80,7 @@ theorem uniform_face_pair_rows (q : FiniteLaw (Finset V)) (m : ℕ)
     ∑ y : UniformFaceSites q S,uniformFacePairStep q m S x y=1 := by
   classical
   have hX := (uniform_face_link_support_mem q S _).mp x.property
-  have hCard : (insert x.val S).card=S.card+1 := card_insert_of_not_mem hX.1
+  have hCard : (insert x.val S).card=S.card+1 := card_insert_of_notMem hX.1
   unfold uniformFacePairStep
   have hEq : (∑ y : UniformFaceSites q S,if x=y then 0 else
     uniformFaceMass q (insert y.val (insert x.val S))/

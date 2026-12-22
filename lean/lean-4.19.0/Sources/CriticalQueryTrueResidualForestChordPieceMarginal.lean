@@ -66,7 +66,11 @@ theorem forest_actual_traced_root_marginal (H : Finset X) (G : SimpleGraph X) (t
   have hList := (forest_chart_chain_unique_from_end _ _ _ he _ _ _ hPath (forest_full_mark_path_chain H G t i)).2
   rw [hRow,hList,forest_actual_trace_raw_eval,forest_full_mark_path_shape]
   symm
-  exact forest_mark_actual_path H G hH t none i y (by simpa [forestAllowed] using hne)
+  exact forest_mark_actual_path H G hH t none i y (by
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := hne
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩)
 
 /-- Receiver marginals of every traced nonroot compressed row are the
 two original actual mark marginals, so cutting internal edges and
@@ -96,7 +100,11 @@ theorem forest_actual_traced_row_push_marginal (H : Finset X) (G : SimpleGraph X
   have hE (a : ForestPosition t) (y : X) :
       forestMarkProb H G t none a y=forestChartPathRow A H (forestFullMarkPath t a) none y := by
     rw [forest_actual_trace_raw_eval,forest_full_mark_path_shape]
-    exact forest_mark_actual_path H G hH t none a y (by simpa [forestAllowed] using hne)
+    exact forest_mark_actual_path H G hH t none a y (by
+      classical
+      unfold forestAllowed
+      obtain ⟨x,hx⟩ := hne
+      exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩)
   rw [hE,show forestFullMarkPath t i=W from rfl,←hW]
   rw [forest_chart_path_row_append A H U (w i) (by simp [U,forestFullMarkPath]) hn]
   exact sum_congr rfl (fun x hx=>by rw [hE,hRow])
@@ -140,7 +148,7 @@ theorem forest_chart_cut_preserves_marginals (C : ForestMarkedChart V X) (H : Fi
   intro i hi y hy
   by_cases hJ : i∈J
   · simp [ForestMarkedChart.cut,hJ]
-  · simpa only [ForestMarkedChart.cut,if_neg hJ] using h i hi y hy
+  · simpa only [ForestMarkedChart.cut,ite_eq_right hJ] using h i hi y hy
 
 omit [DecidableEq X] in
 theorem forest_chart_piece_inherits_marginals (C : ForestMarkedChart V X) (H : Finset X)

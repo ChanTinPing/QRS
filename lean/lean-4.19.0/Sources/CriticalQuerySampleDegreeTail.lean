@@ -43,7 +43,7 @@ theorem sample_degree_union_tail (G : SimpleGraph V) [DecidableRel G.Adj]
           (fun w _=>by
             change 0 ≤ (if m≤(S∩hostHits G w P).card then (1:ℝ) else 0)
             split <;> positivity) hw
-        simpa only [if_pos hv] using hs
+        simpa only [ite_eq_left hv] using hs
       · exact sum_nonneg fun w hw => by split <;> positivity
     _ = ∑ w∈P,sliceMean P k (fun S => if m≤(S∩hostHits G w P).card then 1 else 0) :=
       sliceMean_sum _ _ _ _

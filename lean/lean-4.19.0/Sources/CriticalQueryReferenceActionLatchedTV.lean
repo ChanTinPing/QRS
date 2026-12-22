@@ -54,7 +54,7 @@ theorem referenceAction_latched_path_tv [Fintype V]
   have hReach (i : ℕ) (x : Finset V→Bool) :
       P (referenceGraphHistory out i x)=
         referenceActionChosenKernel R g J B W q hp.le hq.le (referenceGraphHistory out i x) :=
-    if_pos ⟨(i,x),rfl⟩
+    ite_eq_left ⟨(i,x),rfl⟩
   have hP := referenceAction_visible_path_law R G W q hp hq b P
     (fun i x=>(referenceAction_chosen_kernel_on_history R g J B W hB hBW hg' q hp.le hq.le i x).trans
       (hReach i x).symm) n
@@ -66,7 +66,7 @@ theorem referenceAction_latched_path_tv [Fintype V]
     · obtain ⟨⟨i,x⟩,rfl⟩ := H
       rw [hReach]
       exact referenceAction_uniform_latched_hsq R g J B W K hB hBW hg q hp.le hq.le hBudget i x
-    · have hEq : P h=Q h := if_neg H
+    · have hEq : P h=Q h := ite_eq_right H
       rwa [hEq,hsq_self]
   simpa only [List.length_nil,Nat.sub_zero] using
     pathLaw_eventTV_of_budget P Q _ [] n (constant_step_budget P Q e he hStep n)

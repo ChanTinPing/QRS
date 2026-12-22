@@ -25,7 +25,7 @@ theorem uniform_face_sum_over_lower (q : FiniteLaw (Finset V)) (S : Finset V)
     if hy : y.val∈uniformFaceLinkSupport q (insert x.val S) then f ⟨y.val,hy⟩ else 0
   have hu (z : UniformFaceSites q (insert x.val S)) : u (e z)=f z := by
     unfold u e uniformFaceUpperSite
-    rw [dif_pos z.property]
+    rw [dite_eq_left z.property]
   change (∑ y,u y)=∑ z,f z
   calc
     _ = ∑ y∈univ.image e,u y := by
@@ -34,7 +34,7 @@ theorem uniform_face_sum_over_lower (q : FiniteLaw (Finset V)) (S : Finset V)
       intro y _ hy'
       by_cases hz : y.val∈uniformFaceLinkSupport q (insert x.val S)
       · exact False.elim (hy' (mem_image.mpr ⟨⟨y.val,hz⟩,mem_univ _,rfl⟩))
-      · exact dif_neg hz
+      · exact dite_eq_right hz
     _ = _ := by rw [sum_image hE.injOn]; exact sum_congr rfl (fun _ _=>hu _)
 
 theorem uniform_face_pair_lower_eq (q : FiniteLaw (Finset V)) (m : ℕ) (S : Finset V)
@@ -44,7 +44,7 @@ theorem uniform_face_pair_lower_eq (q : FiniteLaw (Finset V)) (m : ℕ) (S : Fin
         uniformFaceStepMass q m (insert x.val S) ⟨y.val,hy⟩ else 0 := by
   classical
   have hX := (uniform_face_link_support_mem q S _).mp x.property
-  have hCard : (insert x.val S).card=S.card+1 := card_insert_of_not_mem hX.1
+  have hCard : (insert x.val S).card=S.card+1 := card_insert_of_notMem hX.1
   by_cases he : x=y
   · subst y
     simp [uniform_face_link_support_mem,uniformFacePairStep]

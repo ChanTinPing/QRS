@@ -52,7 +52,7 @@ theorem degree_gate_canonical_callMass_approximates_rootPay
   obtain ⟨M,hM,hV,_,_⟩ := exists_continuous_pairedOnUnit C hB hRows
   have hR := degree_gate_cover_limit_is_paired_root u v base g os.toFinset hw hr τ M hM
   have hP : degreeGatePhysicalRootPay clockMeasure u v base A g=C.survive (extendMap M) e 1 := by
-    rw [degreeGatePhysicalRootPay,if_pos hr,←hos]
+    rw [degreeGatePhysicalRootPay,ite_eq_left hr,←hos]
     exact hR
   rw [hP,degree_gate_canonical_callMass_eq_plain_finite u v base hw hr τ tag n hn,
     degree_gate_plain_finite_is_native_private u v base g os.toFinset hw hr τ n,abs_sub_comm]

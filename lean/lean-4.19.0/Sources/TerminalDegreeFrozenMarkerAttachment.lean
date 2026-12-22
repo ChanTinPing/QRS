@@ -44,10 +44,10 @@ theorem degree_actual_long_marker_attachment
   intro i hi
   have hR := (mem_filter.mp hi).2
   rcases hR with hA|hA
-  · rw [degreeFrozenMarkerMap,dif_pos hA]
+  · rw [degreeFrozenMarkerMap,dite_eq_left hA]
     exact List.getElem_append_left (by simpa using hA)
   · have hi' : ¬i.val<U.card := by omega
-    rw [degreeFrozenMarkerMap,dif_neg hi']
+    rw [degreeFrozenMarkerMap,dite_eq_right hi']
     have hL : U.toList.length+L=i.val := by simp [hA]
     have hZL : L<zs.length := by omega
     have hA' : (U.toList++zs)[i.val]'(by simp; omega)=zs[L] := by

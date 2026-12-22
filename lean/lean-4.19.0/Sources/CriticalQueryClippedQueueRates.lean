@@ -83,7 +83,7 @@ theorem actual_clipped_queue_rates (G : SimpleGraph V) [DecidableRel G.Adj]
     exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hz).2⟩
   apply (actual_clipped_rate_compare G x U C old bin k hk hC target).trans
   change (∑ j, |q*rawBin G C old bin j-target j|) + _ ≤ _
-  apply add_le_add_right
+  apply add_le_add_left
   simp_rw [show ∀ j, ((rawBin G C old bin j : ℕ):ℝ) =
       weight (fun y => codegreeOff G y x) (slots j) from
     rawBin_as_queue_slots G x old hx bin slots hslot hn]

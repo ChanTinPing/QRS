@@ -42,7 +42,7 @@ theorem finite_stencil_size_by_piece_balls
     apply hC.trans
     rw [Fintype.card_pi]
     have hAll : (∏ i:I,Fintype.card ↥(ball (x (color i)))) ≤ ∏ _i:I,M := by
-      exact prod_le_prod' (fun i _=>by simpa only [Fintype.card_coe] using hb (x (color i)))
+      exact prod_le_prod (fun i _=>by simpa only [Fintype.card_coe] using hb (x (color i)))
     simpa using hAll
   rw [hF]
   apply (sum_le_sum (fun x _=>hCell x)).trans_eq

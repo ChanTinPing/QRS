@@ -11,7 +11,7 @@ omit [Fintype V] [DecidableEq V] in
 theorem hostWalk_last_mem (N : V→Finset V) (k : ℕ) (x : V) (w : List V)
     (h : IsHostWalkFrom N k x w) (a : V) : w.getLastD a∈w := by
   induction h generalizing a with
-  | zero => simp [List.getLastD_cons]
+  | zero => simp
   | next _ _ ih =>
     rw [List.getLastD_cons]
     exact List.mem_cons_of_mem _ (ih _)

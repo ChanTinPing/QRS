@@ -17,7 +17,7 @@ private theorem native_packet_kernel_avg_tv {X Y : Type*} [Fintype X] [Fintype Y
   have h0 : EventTVBound P.mass P.mass 0 := fun S=>by simp
   have H := reference_joint_kernel_tv P P Q R 0 c h0 h
   have H1 := eventTVBound_pushMass H (Prod.snd : X×Y→Y)
-  simpa only [applyFiniteRandomKernel,referenceJointMass,join,zero_add,mean,pathMean] using H1
+  simpa only [applyFiniteRandomKernel,referenceJointMass,join,zero_add,mean,pathMean] using! H1
 
 private theorem native_packet_kernel_apply_tv {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y]
     (P Q : FiniteLaw X) (K : X→FiniteLaw Y) (ε : ℝ)
@@ -84,7 +84,7 @@ theorem native_clean_physical_pgw_packets_to_canonical
         simp only [mul_add,sum_add_distrib,←sum_mul,P.total,one_mul,←mul_div_assoc,←sum_div]
   have hSum : pathMean P cost≤3*(c+M/((1-μ)*(H:ℝ))) := by
     rw [hA]
-    exact mul_le_mul_of_nonneg_left (add_le_add_left (div_le_div_of_nonneg_right hM hT.le) c) (by norm_num)
+    exact mul_le_mul_of_nonneg_left (add_le_add_right (div_le_div_of_nonneg_right hM hT.le) c) (by norm_num)
   intro B
   exact (eventTVBound_triangle hK hf B).trans (by linarith only [hSum])
 

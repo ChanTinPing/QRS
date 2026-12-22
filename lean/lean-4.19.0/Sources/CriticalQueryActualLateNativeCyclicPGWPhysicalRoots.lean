@@ -75,7 +75,7 @@ theorem native_physical_root_word (G : SimpleGraph V) (C : Finset V)
     · rw [h]
       exact hAdj i
     · rw [h]
-      exact G.symm (hAdj j)
+      exact G.symm.symm _ _ (hAdj j)
 
 #print axioms native_list_reorder_from_colour
 #print axioms native_physical_root_word

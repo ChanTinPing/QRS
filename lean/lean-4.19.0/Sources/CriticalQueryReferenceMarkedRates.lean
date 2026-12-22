@@ -28,7 +28,7 @@ theorem reference_exact_mask_probability (S : Finset A) (q : ℝ) (hp : 0≤q) (
       simp [w]
   rw [hW,eventProb]
   rw [Finset.sum_eq_single w]
-  · simp only [if_true,bitField]
+  · simp only [ite_true,bitField]
     rw [←prod_mul_prod_compl S (fun a => bernWeight q (w a))]
     have h₁ : ∏ a∈S, bernWeight q (w a)=q^S.card := by
       rw [←prod_const]
@@ -52,7 +52,7 @@ theorem reference_mark_exactly_one (a : A) (q : ℝ) (hp : 0≤q) (hq : q≤1) :
     eventProb (bitField (E:=Option A) q hp hq)
       (exactBoolMask ({none,some a} : Finset (Option A))) =
         q^2*(1-q)^(Fintype.card A-1) := by
-  rw [reference_exact_mask_probability,card_insert_of_not_mem (by simp),card_singleton,
+  rw [reference_exact_mask_probability,card_insert_of_notMem (by simp),card_singleton,
     Fintype.card_option,show Fintype.card A+1-(1+1)=Fintype.card A-1 by omega]
 
 omit [Fintype B] [DecidableEq B] in
@@ -73,7 +73,7 @@ theorem reference_multitag_probability (q : ℝ) (hp : 0≤q) (hq : q≤1) :
     rw [eventProb_all_present]
     have hCard : (M T).card=3 := by
       unfold M
-      rw [card_insert_of_not_mem (by simp),card_image_of_injective T (Option.some_injective A),
+      rw [card_insert_of_notMem (by simp),card_image_of_injective T (Option.some_injective A),
         (mem_powersetCard.mp hT).2]
     rw [hCard]
   calc

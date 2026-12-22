@@ -29,7 +29,6 @@ theorem forest_independent_chord_probability (H : Finset X) (A : X→X→ℝ) (D
   apply sum_congr rfl
   intro y hy
   field_simp [hD,hN,hd x hx]
-  ring
 
 /-- Exact density/mean/covariance decomposition of the independent endpoint rate.
 The correction from the uniform means is only their covariance with the

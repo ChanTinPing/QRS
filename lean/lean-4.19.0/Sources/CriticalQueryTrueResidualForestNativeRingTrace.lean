@@ -89,7 +89,7 @@ theorem forest_reversible_trace_six_budget
         w x*(forestKernelIterate H P (forestPointAtom x) j x-w x) := by
       rw [(hCenter j).1 x hx,add_sub_cancel_left]
       unfold forestWInner f forestPointAtom
-      simp only [mul_sub,sub_mul,sum_sub_distrib,mul_ite,ite_mul,mul_one,zero_mul,mul_zero,sum_ite_eq',if_pos hx]
+      simp only [mul_sub,sub_mul,sum_sub_distrib,mul_ite,ite_mul,mul_one,zero_mul,mul_zero,sum_ite_eq',ite_eq_left hx]
       have he : (∑ y∈H,w y*w x*forestKernelIterate H Q f j y)=0 := by
         simp_rw [mul_comm (w _) (w x),mul_assoc,←mul_sum,(hCenter j).2,mul_zero]
       change w x*forestKernelIterate H Q f j x-(∑ y∈H,w y*w x*forestKernelIterate H Q f j y)=_

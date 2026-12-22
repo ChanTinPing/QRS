@@ -42,7 +42,7 @@ theorem degree_gate_native_tape_root_jump_budget {E T : Type} [DecidableEq T] [F
       have hX : |(1-a*k e)*(Z e).d a-k e|≤|(Z e).d a|+k e := by
         refine (abs_sub _ _).trans ?_
         rw [abs_mul,abs_of_nonneg hk]
-        exact add_le_add_right (mul_le_of_le_one_left (abs_nonneg _) hK) _
+        exact add_le_add_left (mul_le_of_le_one_left (abs_nonneg _) hK) _
       rw [abs_of_nonneg (by positivity : 0≤Real.exp (-s)*Real.exp ((Z e).v a))]
       exact mul_le_mul (mul_le_mul_of_nonneg_left (hBase s hs a ha e) (Real.exp_nonneg _)) hX (abs_nonneg _) (by positivity)
     refine (sum_le_sum (fun e _=>hOne e)).trans ?_
@@ -50,7 +50,7 @@ theorem degree_gate_native_tape_root_jump_budget {E T : Type} [DecidableEq T] [F
     exact mul_le_mul_of_nonneg_left (add_le_add (hLog s hs a ha) hR) (mul_nonneg (Real.exp_nonneg _) hΞ)
   have hDF (a : ℝ) (ha : a∈Set.Icc (0:ℝ) 1) : (∑ e,|(J e H).d a|)≤Real.exp (-H)*(Ξ*(L+R)) := by
     have hCont : Continuous (fun s=>∑ e,|(J e s).d a|) := by
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro e _
       exact ((degree_gate_native_tape_jet_joint C τ M e).2.1.comp (continuous_const.prodMk (by fun_prop))).abs
     have hClosed : IsClosed {s | (∑ e,|(J e s).d a|)≤Real.exp (-s)*(Ξ*(L+R))} :=
@@ -72,9 +72,9 @@ theorem degree_gate_native_tape_root_jump_budget {E T : Type} [DecidableEq T] [F
     · exact (hDc e).intervalIntegrable 0 1
   simp_rw [hFTC]
   refine (sum_le_sum (fun e _=>intervalIntegral.abs_integral_le_integral_abs zero_le_one)).trans ?_
-  rw [←intervalIntegral.integral_finset_sum (fun e _=>(hDc e).abs.intervalIntegrable 0 1)]
+  rw [←intervalIntegral.integral_finsetSum (fun e _=>(hDc e).abs.intervalIntegrable 0 1)]
   refine (intervalIntegral.integral_mono_on zero_le_one
-    ((continuous_finset_sum _ (fun e _=>(hDc e).abs)).intervalIntegrable 0 1)
+    ((continuous_finsetSum _ (fun e _=>(hDc e).abs)).intervalIntegrable 0 1)
     intervalIntegrable_const hDF).trans_eq ?_
   simp
 

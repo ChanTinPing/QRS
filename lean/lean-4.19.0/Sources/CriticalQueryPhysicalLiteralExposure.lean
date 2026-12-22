@@ -28,7 +28,7 @@ theorem physical_literal_birth_micro_potential (F : Finset V) (cap : ℕ)
   | succ m ih =>
     let R := uniformRootLaw B (card_pos.mp ((Nat.succ_pos m).trans_le hB))
     let Q := mapLaw R some
-    rw [trueUniformOrderedDraw,pathMean_join_exact,Fintype.sum_option]
+    erw [trueUniformOrderedDraw,pathMean_join_exact,Fintype.sum_option]
     change Q.mass none*_+(∑ x : V,Q.mass (some x)*_)≤_
     have h0 : Q.mass none=0 := uniformRootLaw_some_support B _ none
     rw [h0,zero_mul,zero_add]
@@ -46,7 +46,7 @@ theorem physical_literal_birth_micro_potential (F : Finset V) (cap : ℕ)
       rw [uniformRootLaw_some_support]
       change R.mass x*_≤R.mass x*_
       by_cases hx : x∈B
-      · rw [dif_pos hx]
+      · rw [dite_eq_left hx]
         apply mul_le_mul_of_nonneg_left _ (R.nonneg x)
         have hNew : F.card≤(B.erase x).card+(used++[x]).length := by
           have he := card_erase_add_one hx
@@ -56,7 +56,7 @@ theorem physical_literal_birth_micro_potential (F : Finset V) (cap : ℕ)
           ((erase_subset _ _).trans hSub) hNew (by simp only [List.length_append,List.length_singleton]; omega)
       · have hR : R.mass x=0 := by
           change (if x∈B then 1/(B.card:ℝ) else 0)=0
-          rw [if_neg hx]
+          rw [ite_eq_right hx]
         rw [hR,zero_mul,zero_mul]
     exact (sum_le_sum (fun x _=>hE x)).trans (hStep B _ used hSub hLost (by omega))
 
@@ -95,13 +95,13 @@ theorem physical_literal_birth_count_step_potential
     | some m =>
       let B := hostHits G x U
       by_cases hm : m.val≤(hostHits G x U).card
-      · simp only [orderedCursorUpdate,dif_pos hm,physicalOrderedChildFiber,pathMean_mapLaw]
+      · simp only [orderedCursorUpdate,dite_eq_left hm,physicalOrderedChildFiber,pathMean_mapLaw]
         change pathMean (trueUniformOrderedDraw m.val B hm)
           (fun w=>Φ (chronologicalOrderedBirths h++drawnOrderList m.val w))≤_
         have H := physical_literal_birth_micro_potential B cap Φ (chronologicalOrderedBirths h)
           (hChild h x U k hk hAct) m.val B hm [] Subset.rfl (by simp) (by simpa using hCap m rfl)
         simpa only [List.append_nil] using H
-      · simpa only [orderedCursorUpdate,dif_neg hm] using hIdle
+      · simpa only [orderedCursorUpdate,dite_eq_right hm] using hIdle
 
 #print axioms physical_literal_birth_count_step_potential
 end

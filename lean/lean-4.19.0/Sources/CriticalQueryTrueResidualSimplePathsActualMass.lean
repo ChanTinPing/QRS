@@ -76,7 +76,7 @@ theorem p3_true_anchored_first_extra_mass
   have hNo := trials_trace_nodup (plan q) fuel get (by
     intro v hv
     rw [(hPlan q hq v hv).1]
-    simpa [rootCall] using hFuel) (hPlanRoot q hq)
+    simpa [rootCall] using! hFuel) (hPlanRoot q hq)
   have hR (v : Call Root g os L×ℝ) (hv : v∈plan q) :
       Regular (physicalCall v.1) := (hPlan q hq v hv).1.symm ▸ hReg q hq v.1.root
   have hNe : ∃ row,row∈plan q := by

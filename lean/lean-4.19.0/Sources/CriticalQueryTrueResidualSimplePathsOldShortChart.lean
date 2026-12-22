@@ -28,9 +28,9 @@ theorem p3_old_marker_chart_bound
     rw [path_role_root_mem]
     simp
   have hC : (univ \ S).card=s+1 := by
-    rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
-    have hr : R.card=2 := by simp [R,pathRoleRootSet,Fin.ext_iff]
-    have hS : S.card=3 := by unfold S p3MarkerRoots; rw [card_insert_of_not_mem hNo,hr]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
+    have hr : R.card=2 := by simp [R,pathRoleRootSet]
+    have hS : S.card=3 := by unfold S p3MarkerRoots; rw [card_insert_of_notMem hNo,hr]
     omega
   obtain ⟨hRow,hAnch⟩:=path_role_rows s A B hBoth
   have hQ (F : Finset (Fin (s+4))) (_ : F⊆univ \ S) :
@@ -84,7 +84,7 @@ theorem p3_old_short_dag_chart
     by_cases hm : i=Fin.last (s+3)
     · subst i
       unfold p3MarkerPins
-      rw [if_pos rfl,hLabel]
+      rw [ite_eq_left rfl,hLabel]
       have hFull : ([z.val,x.val,u.val,v.val]++ts.map Prod.fst).getLast?=some w.val := by
         rw [List.getLast?_append,hLast]
         rfl
@@ -93,7 +93,7 @@ theorem p3_old_short_dag_chart
       have hei : ([z.val,x.val,u.val,v.val]++ts.map Prod.fst).length-1=s+3 := by simp [s]
       rw [hei,List.getElem?_eq_getElem (by simp [s])] at hFull
       exact Option.some.inj hFull
-    · rw [p3MarkerPins,if_neg hm,hLabel]
+    · rw [p3MarkerPins,ite_eq_right hm,hLabel]
       have hv : i.val<2 := (path_role_root_mem s i).mp ((mem_insert.mp hi).resolve_left hm)
       by_cases h0 : i.val=0
       · simp [List.get_eq_getElem,pathRootPins,h0]

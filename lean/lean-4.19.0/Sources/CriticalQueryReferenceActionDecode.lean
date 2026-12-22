@@ -42,7 +42,7 @@ theorem referenceAction_root_coordinates (R : Finset V) (g : RefFIFOState V→Pr
   have hQl : t.queue.length=1 := by
     have H := hF.2.2.1
     change s.queue=[] at hQ
-    simp only [hQ,List.length_nil,Nat.cast_zero,if_true,zero_add] at H
+    simp only [hQ,List.length_nil,Nat.cast_zero,ite_true,zero_add] at H
     exact_mod_cast H
   have hS : s.found.card=s.processed.card := by
     have H := hC.card_known

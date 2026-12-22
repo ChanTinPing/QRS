@@ -21,9 +21,9 @@ theorem forest_core_removed_intensity (S : Finset (Finset V)) (Z : Finset V) (q 
       apply sum_le_sum
       intro F _
       by_cases hF : Disjoint F Z
-      · rw [if_neg (not_not.mpr hF)]
+      · rw [ite_eq_right (not_not.mpr hF)]
         exact sum_nonneg fun x _=>mul_nonneg (pow_nonneg hq _) (by split <;> positivity)
-      · rw [if_pos hF]
+      · rw [ite_eq_left hF]
         obtain ⟨x,hx,hz⟩ := not_disjoint_iff.mp hF
         have H := single_le_sum (f:=fun y=>q^F.card*(if y∈F then (1:ℝ) else 0))
           (fun y _=>mul_nonneg (pow_nonneg hq _) (by split <;> positivity)) hz
@@ -58,9 +58,8 @@ theorem forest_core_density_shift (S : Finset (Finset V)) (a b z T : ℝ)
     have he : ((F.card-1:ℕ):ℝ)+1 = F.card := by exact_mod_cast e
     rw [he] at H
     refine H.trans_eq ?_
-    rw [←e,pow_succ z] 
+    rw [show z^F.card=z^(F.card-1)*z from (congrArg (z^·) e).symm.trans (pow_succ z _)]
     field_simp
-    ring
   rw [←sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun F _=>h F).trans ?_)
   rw [←mul_sum]

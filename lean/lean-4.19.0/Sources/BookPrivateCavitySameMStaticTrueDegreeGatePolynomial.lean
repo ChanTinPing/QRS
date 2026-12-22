@@ -33,6 +33,7 @@ theorem degree_gate_mean_hasDerivAt (q : Finset ι→ℝ) (A : List ι) (S : Fin
     have h := (((hasDerivAt_id a).const_sub (1:ℝ)).mul (ih S)).add
       ((hasDerivAt_id a).mul (ih (insert x S)))
     convert h using 1
+    · rfl
     simp only [degreeGateSlope,id_eq]
     ring
 
@@ -46,6 +47,7 @@ theorem degree_gate_slope_hasDerivAt (q : Finset ι→ℝ) (A : List ι) (S : Fi
       (((hasDerivAt_id a).const_sub (1:ℝ)).mul (ih S))).add
       ((hasDerivAt_id a).mul (ih (insert x S)))
     convert h using 1
+    · rfl
     simp only [degreeGateCurv,id_eq]
     ring
 

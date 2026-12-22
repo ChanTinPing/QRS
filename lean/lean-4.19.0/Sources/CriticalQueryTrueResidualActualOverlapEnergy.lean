@@ -59,14 +59,14 @@ theorem residual_nonnegative_adj_energy
       by_cases he : a=b
       · subst b
         exact (hCd a).trans (by simp)
-      · rw [if_neg he,zero_add]
+      · rw [ite_eq_right he,zero_add]
         unfold C
         exact_mod_cast hB a b he
     _ = _ := by
       simp only [add_mul,sum_add_distrib]
       have hd (a : V) :
           (∑ b,(if a=b then (Δ:ℝ) else 0)*w a*w b)= (Δ:ℝ)*(w a)^2 := by
-        simp only [ite_mul,zero_mul,sum_ite_eq,mem_univ,if_true]
+        simp only [ite_mul,zero_mul,sum_ite_eq,mem_univ,ite_true]
         ring
       simp_rw [hd,←mul_sum,pow_two]
       have hh : (∑ x,(B:ℝ)*w x*∑ i,w i)= (∑ x,(B:ℝ)*w x)*(∑ i,w i) := by rw [sum_mul]

@@ -24,7 +24,7 @@ theorem sixPatternMass_zero_of_ineligible (H : Finset X) (G : SimpleGraph X) (c 
   have hF := (mem_filter.mp ha).2
   rw [sixWalkWeight_adj]
   by_contra hN
-  have h : sixWalkOK G a := by by_contra hn; exact hN (if_neg hn)
+  have h : sixWalkOK G a := by by_contra hn; exact hN (ite_eq_right hn)
   apply hc
   rw [←hF]
   refine ⟨sixCanon_le _,sixCanon_idem _,?_⟩
@@ -32,7 +32,7 @@ theorem sixPatternMass_zero_of_ineligible (H : Finset X) (G : SimpleGraph X) (c 
   have he := (sixCanon_eq_iff (sixWalkRoles a) _ _).mp hi
   have hg := h i
   rw [he] at hg
-  exact G.loopless _ hg
+  exact G.loopless.irrefl _ hg
 
 theorem sixPatternMass_zero_of_rank (H : Finset X) (G : SimpleGraph X) (c : Fin 6→Fin 6)
     (hc : c≠id) (hRank : ¬(2*(sixPatternVertices c).card≤(sixPatternEdges c).card+5)) :
@@ -56,9 +56,9 @@ theorem forest_sixth_exact_template_sum (H : Finset X) (G : SimpleGraph X) :
   apply sum_congr rfl
   intro c hc
   by_cases h : sixPatternEligible c
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact six_pattern_mass_eq_template_count H G c h.1 h.2.1
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact sixPatternMass_zero_of_ineligible H G c h
 
 theorem sixPattern_id_eligible : id ∈ sixPatternPool := by

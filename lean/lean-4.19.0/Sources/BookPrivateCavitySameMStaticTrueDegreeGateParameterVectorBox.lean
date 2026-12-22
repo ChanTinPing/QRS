@@ -34,7 +34,7 @@ theorem degree_gate_parameter_vector_box (C : Catalog (E:=E) (T:=T)) (τ : T) :
   let J := C.degreeGateParameterDepth τ n j.1 j.2 t
   change ‖J.vec a k‖≤R
   have h1 : ENNReal.ofReal a≤1 := by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
-  letI : Fact (ENNReal.ofReal a≤1) := ⟨h1⟩
+  let : Fact (ENNReal.ofReal a≤1) := ⟨h1⟩
   have hX := degree_gate_parameter_depth_value C τ n a ha j.1 j.2 t ht
   have hV := degree_gate_depth_bounds C τ (ENNReal.ofReal a) n j.1 j.2 t ht
   obtain ⟨hd,hdd,hddd⟩ := degree_gate_parameter_depth_bounds C τ B hB₀ hB a ha n j.1 j.2 t ht

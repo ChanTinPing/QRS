@@ -49,7 +49,7 @@ theorem degree_actual_ordered_raw_answer
     have hh := congrArg Prod.snd
       (canonicalVisits_replays (rootCall (L:=L) r (focus r)) fuel (1:ℝ) (fun o=>y o.2))
     rw [hh]
-    simp [book,rootInput,callScan,run_bind,Program.run]
+    simp [book,rootInput,callScan,run_bind]
     split <;> simp_all [Program.run]
   rw [←hSingleton]
   simpa using h

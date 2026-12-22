@@ -32,10 +32,10 @@ theorem forest_labeling_sum_rec (H : Finset X) (G : SimpleGraph X) (c s : Forest
     exact hab (congrArg (fun z : ForestLabeling X (.cons c s)=>z.1) (hea.trans heb.symm))
 
 theorem forest_labeling_bad_count_rec (H : Finset X) (G : SimpleGraph X) (c s : ForestShape)
-    (p : Option X) (Bad : ForestLabeling X (.cons c s)→Prop) [DecidablePred Bad] :
+    (p : Option X) (Bad : ForestLabeling X (.cons c s)→Prop) [dec : DecidablePred Bad] :
     (((forestLabelings H G (.cons c s) p).filter Bad).card:ℝ) =
       ∑ x ∈ forestAllowed H G p,∑ a ∈ forestLabelings H G c (some x),
-        ∑ b ∈ forestLabelings H G s p,if Bad (x,a,b) then (1:ℝ) else 0 := by
+        ∑ b ∈ forestLabelings H G s p,@ite ℝ (Bad (x,a,b)) (dec (x,a,b)) 1 0 := by
   classical
   rw [←forest_labeling_sum_rec H G c s p (fun a=>if Bad a then (1:ℝ) else 0)]
   rw [←sum_filter]

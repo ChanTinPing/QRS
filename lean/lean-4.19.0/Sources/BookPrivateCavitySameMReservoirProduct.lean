@@ -32,7 +32,7 @@ theorem small_product_norm_bound (S : Finset K) (u : K→ℂ) (b : ℝ)
   induction S using Finset.induction_on with
   | empty => simp
   | insert x S hx ih =>
-      rw [Finset.prod_insert hx,Finset.card_insert_of_not_mem hx,pow_succ]
+      rw [Finset.prod_insert hx,Finset.card_insert_of_notMem hx,pow_succ]
       let P : ℂ := ∏ y∈S,(1-u y)
       change ‖(1-u x)*P-1‖≤(1+b)^S.card*(1+b)-1
       have hP : ‖P-1‖≤(1+b)^S.card-1 := ih (fun y hy => h y (Finset.mem_insert_of_mem hy))

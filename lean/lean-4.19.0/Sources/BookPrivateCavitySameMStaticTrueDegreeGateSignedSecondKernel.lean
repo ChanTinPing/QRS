@@ -12,16 +12,20 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V
 
 theorem degree_gate_signed_exp_second_increment (A : V→L[ℝ] V) (t B : ℝ) (v : V)
     (ht : 0≤t) (hB : 0≤B)
-    (hOp : ∀ x∈Icc 0 t, ‖exp ℝ ((-x) • A)‖≤B) :
-    ‖(exp ℝ ((-t) • A)) v-v+t • (A v)‖ ≤ B*t^2*‖A (A v)‖ := by
-  let E : ℝ→V→L[ℝ] V := fun s=>exp ℝ ((-s) • A)
-  have hC : Continuous E := exp_continuous.comp (continuous_id.neg.smul continuous_const)
+    (hOp : ∀ x∈Icc 0 t, ‖exp ((-x) • A)‖≤B) :
+    ‖(exp ((-t) • A)) v-v+t • (A v)‖ ≤ B*t^2*‖A (A v)‖ := by
+  let E : ℝ→V→L[ℝ] V := fun s=>exp ((-s) • A)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp (continuous_id.neg.smul continuous_const)
   let F := fun x : ℝ=>E x v+(x • A v)
   have hDiff (s : ℝ) : HasDerivAt F (A v-E s (A v)) s := by
     have h1 := (hasDerivAt_exp_smul_const A (-s)).scomp s (hasDerivAt_id s).neg
     have h2 := h1.clm_apply (hasDerivAt_const s v)
     have h3 := h2.add ((hasDerivAt_id s).smul_const (A v))
-    simpa [F,E,ContinuousLinearMap.mul_apply, sub_eq_add_neg, add_comm] using h3
+    -- Normalize the derivative after composing with negation, not by definitional reduction.
+    simpa [F,E,Pi.add_def,ContinuousLinearMap.comp_apply, sub_eq_add_neg, add_comm] using h3
   have hInt := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht
     ((hC.clm_apply continuous_const).add (continuous_id.smul continuous_const)).continuousOn
     (fun s _=>hDiff s)

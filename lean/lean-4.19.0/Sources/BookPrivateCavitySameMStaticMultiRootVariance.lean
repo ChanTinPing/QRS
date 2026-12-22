@@ -48,6 +48,6 @@ theorem jointColour_variance_mean_le (A : V→V→Bool) (r₀ : I→Bool→V→B
   apply (div_le_iff₀ (sq_pos_of_pos hN)).mpr
   calc
     _ ≤ ∑ _ : I,B := Finset.sum_le_sum fun i _=>hB i
-    _ = _ := by simp [n]; field_simp [hN.ne']; ring
+    _ = _ := by simp; field_simp [hN.ne']
 
 end JSP960.BookPrivateCavity.SameM

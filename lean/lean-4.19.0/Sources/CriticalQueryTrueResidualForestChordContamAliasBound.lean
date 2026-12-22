@@ -73,7 +73,7 @@ theorem forest_actual_hom_cleaning_alias_upper (H : Finset X) (G : SimpleGraph X
     have hh := congrArg Prod.snd he
     have hsr : s=r := by
       by_cases hcond : x=tag ∧ rev=true
-      · simp only [hcond,if_true] at hh
+      · simp only [hcond] at hh
         cases s <;> cases r <;> simp_all
       · simpa [hcond] using hh
     exact hn (congrArg (fun q : Bool=>(x,q)) hsr)

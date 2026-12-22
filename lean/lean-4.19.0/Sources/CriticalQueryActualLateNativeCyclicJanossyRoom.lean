@@ -29,15 +29,15 @@ theorem native_cyclic_closed_planted_room
       (Fintype.card V:ℝ)-(K.card:ℝ)-(n:ℝ)*D≤(F.state.unseen.card:ℝ) := by
   classical
   intro K T F s
-  have hT : T=forestPlantedCursor K (r-K.card) (by rw [card_sdiff (subset_univ K),card_univ]; omega) := rfl
+  have hT : T=forestPlantedCursor K (r-K.card) (by rw [card_sdiff_of_subset (subset_univ K),card_univ]; omega) := rfl
   have hKS : K⊆S := hK
   have hU : T.state.unseen=(univ : Finset V)\K := by
     rw [hT]
     change univ\K.toList.toFinset=univ\K
     simp
   have hQ : T.quota=(S∩T.state.unseen).card := by
-    have hSX : S∩T.state.unseen=S\K := by rw [hU]; ext x; simp [and_assoc]
-    rw [hSX,card_sdiff hKS,hS]
+    have hSX : S∩T.state.unseen=S\K := by rw [hU]; ext x; simp
+    rw [hSX,card_sdiff_of_subset hKS,hS]
     rfl
   have hInit : liveInvariant G S T.state := by
     rw [hT]
@@ -67,7 +67,7 @@ theorem native_cyclic_closed_planted_room
     (forest_planted_eager_tape_history G T S n [] (.nil))
   have hFQ : F.quota=s := by
     have hh : F.quota=(S∩F.state.unseen).card := hHist.1
-    rw [hh,hRest,card_sdiff hS',hS]
+    rw [hh,hRest,card_sdiff_of_subset hS',hS]
   have hR : F.state.roots=K := by
     rw [hRun.roots_eq_no_restart G S hNr,hT]
     change K.toList.toFinset=K

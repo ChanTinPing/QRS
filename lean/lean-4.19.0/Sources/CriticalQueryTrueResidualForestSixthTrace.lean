@@ -49,11 +49,10 @@ theorem forest_centered_cube_frob_from_walks (H : Finset X) (A : X→X→ℝ)
     simp only [hpoint,sum_add_distrib,sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul]
     unfold n
     ring
-  have hconst : n^2*u^2=D^6 := by unfold u; field_simp [show n ≠ 0 from hN.ne']; ring
+  have hconst : n^2*u^2=D^6 := by unfold u; field_simp [show n ≠ 0 from hN.ne']
   have hcross : 2*u*(n*(D*(1-η))^3)=2*D^6*(1-η)^3 := by
     unfold u
     field_simp [show n ≠ 0 from hN.ne']
-    ring
   have ht : 0≤2*u := by unfold u n; positivity
   change forestFrobSq H (fun x y=>C x y-u) ≤ forestFrobSq H C-D^6+6*η*D^6
   rw [he,hconst]

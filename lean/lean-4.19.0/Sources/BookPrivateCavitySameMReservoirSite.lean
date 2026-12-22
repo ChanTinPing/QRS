@@ -39,13 +39,13 @@ theorem siteReady_pinned_power {Δ n : ℕ} {z : E→ℂ} {b : ℝ}
       have hV := (h L A C hn hA).2 v hvL
       rw [pinnedPartition_single L A C z v hvL] at hV
       rw [pinnedPartition_pin L A C (insert v J) z v hvL (Finset.mem_insert_self _ _),
-        Finset.erase_insert hv,Finset.card_insert_of_not_mem hv,pow_succ]
+        Finset.erase_insert hv,Finset.card_insert_of_notMem hv,pow_succ]
       change ‖z v*pinnedPartition L' A C' J z / partition L A C z‖≤b^J.card*b
       have he : z v*pinnedPartition L' A C' J z / partition L A C z=
           (pinnedPartition L' A C' J z / partition L' A C' z)*
             (z v*partition L' A C' z / partition L A C z) := by
         field_simp [hZ,hZ']
-        ring
+
       rw [he,norm_mul]
       exact mul_le_mul hOld hV (norm_nonneg _) (pow_nonneg hb _)
 
@@ -60,7 +60,7 @@ theorem siteReady_pinned_bound {Δ n : ℕ} {z : E→ℂ} {b : ℝ}
     rcases Nat.exists_eq_succ_of_ne_zero hcard.ne' with ⟨k,hk⟩
     rw [hk,pow_succ]
     nlinarith only [mul_le_mul_of_nonneg_right (pow_le_one₀ (n:=k) hb hb₁) hb]
-  · push_neg at he
+  · push Not at he
     have he' : ¬J⊆L ∨ ¬ Compatible A C J := by tauto
     simp [pinnedPartition_impossible L A C J z he',hb]
 

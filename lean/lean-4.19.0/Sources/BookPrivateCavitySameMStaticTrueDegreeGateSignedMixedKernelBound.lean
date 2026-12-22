@@ -27,14 +27,16 @@ theorem degree_gate_operator_mixed_apply_bound (A : (E→ℝ)→L[ℝ] (E→ℝ)
   exact (degree_gate_mix_norm_le _ _ (by positivity)).mp h
 
 def degreeGateKernelAsMap (A : (E→ℝ)→L[ℝ] (E→ℝ)) (h s : ℝ) : (E→ℝ)→L[ℝ] (E→ℝ) :=
-  ∫ u in (0:ℝ)..s,(exp ℝ ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
+  ∫ u in (0:ℝ)..s,(exp ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
 
 omit [DecidableEq E] in
 theorem degree_gate_kernel_as_map_apply (A : (E→ℝ)→L[ℝ] (E→ℝ)) (h s : ℝ) (v : E→ℝ) :
     degreeGateKernelAsMap A h s v=degreeGateSignedFirstKernel A h s v := by
-  let F (u : ℝ) := (exp ℝ ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
-  have hC : Continuous F :=
-    (exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)).mul
+  let F (u : ℝ) := (exp ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
+  have hC : Continuous F := by
+    have hCont : Continuous (exp : ((E → ℝ) →L[ℝ] (E → ℝ)) → ((E → ℝ) →L[ℝ] (E → ℝ))) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact (hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)).mul
       (continuous_const.add (((continuous_const.mul (continuous_id.sub continuous_const))).smul continuous_const))
   have hI : IntervalIntegrable F volume 0 s := hC.intervalIntegrable 0 s
   let L := ContinuousLinearMap.apply ℝ (E→ℝ) v
@@ -43,14 +45,15 @@ theorem degree_gate_kernel_as_map_apply (A : (E→ℝ)→L[ℝ] (E→ℝ)) (h s 
   apply intervalIntegral.integral_congr
   intro u _
   change F u v=_
-  simp [F,ContinuousLinearMap.mul_apply]
+  rfl
 
+set_option maxHeartbeats 1000000 in
 omit [DecidableEq E] in
 theorem degree_gate_kernel_as_map_norm (A : (E→ℝ)→L[ℝ] (E→ℝ)) (P h s : ℝ)
     (hP : 0≤P) (hh : 0<h) (hs : 0≤s)
-    (hExp : ∀ u∈Icc 0 s,‖exp ℝ ((-u) • A)‖≤P) :
+    (hExp : ∀ u∈Icc 0 s,‖exp ((-u) • A)‖≤P) :
     ‖degreeGateKernelAsMap A h s‖≤s*P*(‖A‖+(2/h)*(s+1)) := by
-  let F (u : ℝ) := (exp ℝ ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
+  let F (u : ℝ) := (exp ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:(E→ℝ)→L[ℝ] (E→ℝ)))
   have hBound (u : ℝ) (hu : u∈Ι (0:ℝ) s) : ‖F u‖ ≤ P*(‖A‖+(2/h)*(s+1)) := by
     have hu' : u∈Icc (0:ℝ) s := by simpa only [uIcc_of_le hs] using uIoc_subset_uIcc hu
     have ht : s-u∈Icc (0:ℝ) s := ⟨by linarith [hu'.2],by linarith [hu'.1]⟩
@@ -65,14 +68,14 @@ theorem degree_gate_kernel_as_map_norm (A : (E→ℝ)→L[ℝ] (E→ℝ)) (P h s
       exact (mul_le_of_le_one_right (by positivity) hOne).trans
         (mul_le_mul_of_nonneg_left hu'' (by positivity))
     exact (norm_mul_le _ _).trans (mul_le_mul (hExp _ ht)
-      ((norm_add_le _ _).trans (add_le_add_left hScal _)) (norm_nonneg _) hP)
+      ((norm_add_le _ _).trans (add_le_add_right hScal _)) (norm_nonneg _) hP)
   have hM := intervalIntegral.norm_integral_le_of_norm_le_const hBound
   rw [sub_zero,abs_of_nonneg hs] at hM
   exact hM.trans_eq (by ring)
 
 theorem degree_gate_first_kernel_uniform_mixed (A : (E→ℝ)→L[ℝ] (E→ℝ)) (w : E→T→ℝ)
     (M P h s : ℝ) (hM : 0≤M) (hP : 0≤P) (hh : 0<h) (hs : 0≤s)
-    (hW : ∀ i,∑ τ,|w i τ|≤M) (hExp : ∀ u∈Icc 0 s,‖exp ℝ ((-u) • A)‖≤P) :
+    (hW : ∀ i,∑ τ,|w i τ|≤M) (hExp : ∀ u∈Icc 0 s,‖exp ((-u) • A)‖≤P) :
     ∀ i,∑ τ,|degreeGateSignedFirstKernel A h s (fun j=>w j τ) i|≤s*P*(‖A‖+(2/h)*(s+1))*M := by
   intro i
   simp_rw [←degree_gate_kernel_as_map_apply]

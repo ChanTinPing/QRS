@@ -51,7 +51,7 @@ theorem physical_past_ordinals_map (L : List V) (hn : L.Nodup) (d : V)
     rw [List.getElem_take] at hv
     simpa [labelsOrdinalEmbedding,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hj] using hv
 
-omit [Fintype V] in
+omit [Fintype V] [DecidableEq V] in
 theorem offdiag_embedding_map_exact {J : Type*} [DecidableEq J] (E : J↪V) (F : Finset J) :
     (F.map E).offDiag=F.offDiag.map (E.prodMap E) := by
   ext q
@@ -76,7 +76,7 @@ theorem host_old_loss_le_distinct_ordinal_triples
   have HU := true_rare_near_far G U U ∅ D Subset.rfl (by simp)
   have hLoss : TrueChronology.oldHistoryLoss G univ D x≤∑ z∈U,(hitsNat G D z).choose 2 := by
     simpa only [empty_union,hitsNat,hostHits,filter_empty,card_empty,sum_const_zero,
-      zero_add,sdiff_self,bot_eq_empty,sum_empty,TrueChronology.oldHistoryLoss,U,D] using HU
+      zero_add,sdiff_self,bot_eq_empty,sum_empty,TrueChronology.oldHistoryLoss,U,D] using! HU
   have hBudget := ordered_triple_witness_count G U D
   have hRe (q : V×V) : (hostHits G q.1 U∩hostHits G q.2 U).card=tripleCodegree G q.1 q.2 x := by
     unfold tripleCodegree
@@ -92,7 +92,7 @@ theorem host_old_loss_le_distinct_ordinal_triples
     obtain ⟨h1,h2,h3⟩:=mem_offDiag.mp hq
     have hh1 : q.1 < i := (mem_filter.mp h1).2
     have hh2 : q.2 < i := (mem_filter.mp h2).2
-    exact if_pos ⟨fun he=>h3 (E.injective he),fun he=>hh1.ne (E.injective he),
+    exact ite_eq_left ⟨fun he=>h3 (E.injective he),fun he=>hh1.ne (E.injective he),
       fun he=>hh2.ne (E.injective he)⟩
   have hB : oldOrdinalTripleCharge G L d id (ordinalPast A) i=
       ((∑ q∈F.offDiag,tripleCodegree G (E q.1) (E q.2) x : ℕ):ℝ) := by

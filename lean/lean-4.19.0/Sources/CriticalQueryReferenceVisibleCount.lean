@@ -30,7 +30,7 @@ theorem referenceVisibleReport_bucket_exact (bin : A→J) (W m : ℕ)
   apply sum_congr rfl
   intro i _
   by_cases hi : referenceMarkOutcome bin (w i)=some j
-  · simp [referenceOneSite,decodeWindow,hi,Fin.val_one]
+  · simp [referenceOneSite,decodeWindow,hi]
   · simp [referenceOneSite,decodeWindow,hi]
 
 theorem referenceVisibleReport_birth_count (bin : A→J) (W m : ℕ)
@@ -47,7 +47,7 @@ theorem referenceVisibleReport_birth_count (bin : A→J) (W m : ℕ)
     | some j =>
       have hN : w i none=true := by
         by_contra hn
-        exact Option.noConfusion (hZ.symm.trans ((referenceMarkOutcome_none bin (w i)).mpr hn))
+        exact Option.some_ne_none _ (hZ.symm.trans ((referenceMarkOutcome_none bin (w i)).mpr hn))
       simp [f,hZ,hN,eq_comm]
   have hM : (∑ j,∑ i,f i j)=∑ i,if w i none then (1:ℕ) else 0 := by rw [sum_comm]; exact sum_congr rfl (fun i _ => hSum i)
   unfold visibleBirthCount

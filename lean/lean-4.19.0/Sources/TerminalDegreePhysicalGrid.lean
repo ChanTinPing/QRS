@@ -21,10 +21,9 @@ local instance (r m : ℕ) : DecidableEq (DegreeDriverRecord g os L r m) := Clas
 
 def degreePhysicalGraph (N : ℕ) (g : Graph) : SimpleGraph (Fin N) where
   Adj u v := u≠v ∧ edge u.val v.val∈g.toFinset
-  symm := by
-    intro u v h
-    exact ⟨h.1.symm,by simpa only [edge_comm v.val u.val] using h.2⟩
-  loopless := fun _ h=>h.1 rfl
+  symm := ⟨fun u v h =>
+    ⟨h.1.symm, by simpa only [edge_comm v.val u.val] using h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 instance (N : ℕ) (g : Graph) : DecidableRel (degreePhysicalGraph N g).Adj :=
   fun u v=>inferInstanceAs (Decidable (u≠v ∧ edge u.val v.val∈g.toFinset))
@@ -38,7 +37,7 @@ def degreeGridFocus (g : Graph) (e : Edge) : Finset (HostEdge g) :=
 
 theorem degree_grid_focus_physical {e : Edge} (he : e∈g.toFinset) :
     physicalFocus (degreeGridFocus g e)={e} := by
-  rw [degreeGridFocus,dif_pos he]
+  rw [degreeGridFocus,dite_eq_left he]
   simp [physicalFocus]
 
 def degreeGridCall (g : Graph) (os : List Offer) (L : ℕ) {N : ℕ} (u v : Fin N) :
@@ -53,10 +52,10 @@ def degreeGridBit (g : Graph) (os : List Offer) (L m fuel : ℕ)
 def degreePhysicalProxy (N : ℕ) (g : Graph) (os : List Offer) (L m fuel : ℕ)
     (z : OfferType os→Fin (m+1)) : SimpleGraph (Fin N) where
   Adj u v := (degreePhysicalGraph N g).Adj u v ∧ degreeGridBit g os L m fuel z (edge u.val v.val)=true
-  symm := by
-    intro u v h
-    exact ⟨(degreePhysicalGraph N g).symm h.1,by simpa only [edge_comm v.val u.val] using h.2⟩
-  loopless := fun u h=>(degreePhysicalGraph N g).loopless u h.1
+  symm := ⟨fun u v h =>
+    ⟨(degreePhysicalGraph N g).adj_symm h.1,
+      by simpa only [edge_comm v.val u.val] using h.2⟩⟩
+  loopless := ⟨fun u h => (degreePhysicalGraph N g).loopless.irrefl u h.1⟩
 
 instance (N : ℕ) (g : Graph) (os : List Offer) (L m fuel : ℕ) (z : OfferType os→Fin (m+1)) :
     DecidableRel (degreePhysicalProxy N g os L m fuel z).Adj :=

@@ -44,7 +44,7 @@ theorem ordered_physical_erase_update_pop
     mapLaw (orderedCursorUpdate G W (.pop x U k hk) (some m)) eraseOrderArrival =
       fiberUpdate (integerTaggedArrivalLaw G W (.pop x U k hk)) none (some m) := by
   rw [integer_child_fiber_physical G W x U k hk m hCap hmB hmk hR]
-  simp only [orderedCursorUpdate,dif_pos hmB]
+  simp only [orderedCursorUpdate,dite_eq_left hmB]
   exact erase_physical_ordered_child_fiber _ _ _
 
 theorem ordered_fine_hsq_equals_count_hsq

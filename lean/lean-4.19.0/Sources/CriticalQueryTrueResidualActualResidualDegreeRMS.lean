@@ -34,7 +34,7 @@ theorem true_residual_degree_variance_codegree_budget
     rw [residual_degree_real_decomposition G P D θ x hx]
     have hN : neighbors G x∩P=∅ := by
       ext y
-      simp only [not_mem_empty,iff_false]
+      simp only [notMem_empty,iff_false]
       intro hy
       have hY := mem_inter.mp hy
       obtain ⟨_,_,h⟩ := (mem_residualClosedHole_iff G univ P x).mp hx

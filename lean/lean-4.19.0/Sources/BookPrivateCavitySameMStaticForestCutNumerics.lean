@@ -44,7 +44,7 @@ theorem logForestCut_mask_growth (m : ℝ) (hm : 0≤m) :
       (Nat.ceil_lt_add_one (mul_nonneg (by norm_num) (Real.log_nonneg hN))).le
     have hQ : 0≤fixedMaskQ n := Real.rpow_nonneg hn _
     have hBound := mul_le_mul_of_nonneg_right
-      (add_le_add_right (mul_le_mul_of_nonneg_left hCut hm) 2) hQ
+      (add_le_add_left (mul_le_mul_of_nonneg_left hCut hm) 2) hQ
     refine hBound.trans_eq ?_
     unfold fixedMaskQ
     rw [show (-7/16:ℝ)=-(7/16) by ring,Real.rpow_neg hn]

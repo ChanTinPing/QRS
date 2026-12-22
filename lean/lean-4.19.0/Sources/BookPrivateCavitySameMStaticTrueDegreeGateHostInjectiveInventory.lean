@@ -58,7 +58,6 @@ theorem degree_gate_host_actual_injective_inventory_mean {a c : ℝ}
     (fun G => ((degreeGateHostInjectiveInventory N s (physicalCompleteOffers N) P x ends G).card:ℝ))
     (fun G => ((degreeGatePaidPrefixRoster (N:=N) (s:=s) P x G).card:ℝ))
     h 0 (physicalCompleteGraph N) (fun G _ => ?_)).trans (hM h hh s P x hx hX hAbsent hSize)
-  dsimp only
   exact_mod_cast degree_gate_host_injective_inventory_le N s (physicalCompleteOffers N) P x ends G
 
 end

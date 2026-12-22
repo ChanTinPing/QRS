@@ -42,7 +42,7 @@ theorem native_reference_nested_veto_tv (S R : Finset V) (hs : S⊆R)
     rw [native_conditional_mass_at,native_conditional_mass_at]
     by_cases hx : B x
     · simp [hx,hBA x hx,hAB]
-    · simp [hx,hAB]
+    · simp [hx]
   have hUS : U=criticalReferenceTFLaw S q hq h1 := rfl
   have hUR : nativeConditionalFiniteLaw P B hB=criticalReferenceTFLaw R q hq h1 := rfl
   rw [←hUS,←hUR,←hEq,native_conditioning_half_l1_exact,native_conditioned_eventProb_ratio]
@@ -52,7 +52,7 @@ theorem native_reference_nested_veto_tv (S R : Finset V) (hs : S⊆R)
   · intro x hx
     obtain ⟨hS,hR⟩:=hx
     change ¬ (∀ i∈triangleRoster R,¬allPresent (triangleMask i) x) at hR
-    push_neg at hR
+    push Not at hR
     obtain ⟨t,ht,hT⟩ := hR
     refine ⟨t,mem_filter.mpr ⟨ht,?_⟩,hT⟩
     intro hd

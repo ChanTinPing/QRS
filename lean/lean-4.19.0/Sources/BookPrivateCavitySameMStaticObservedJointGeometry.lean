@@ -18,7 +18,7 @@ theorem allOrderedRootPairs_card_le (h : 2≤Fintype.card V) :
     rw [show ((Fintype.card V:ℝ)+2)*((Fintype.card V:ℝ)+2) =
       (Fintype.card ((V⊕Bool)×(V⊕Bool)):ℝ) by rw [Fintype.card_prod,Fintype.card_sum,Fintype.card_bool]; push_cast; rfl]
     exact_mod_cast (show (allOrderedRootPairs V).card≤Fintype.card ((V⊕Bool)×(V⊕Bool)) from by
-      simpa only [Finset.card_univ] using h0)
+      simpa only [Finset.card_univ] using! h0)
   have hN : (2:ℝ)≤(Fintype.card V:ℝ) := by exact_mod_cast h
   have ha := mul_self_le_mul_self (show 0≤(Fintype.card V:ℝ)+2 by positivity)
     (show (Fintype.card V:ℝ)+2≤2*(Fintype.card V:ℝ) by linarith)
@@ -209,9 +209,9 @@ theorem actualStaticHost_combined_bad_geometry {k : ℕ} (hk : k<2) (d r : ℕ)
             trueRowSusceptibility (rootPairRelabel G (physicalU e) (physicalV e))))=true) =
           actualAnyRootLargeSus G := by
         simp [hs,actualAnyRootLargeSus]
-      simp only [hg,hp,hEq,Bool.false_or,Bool.and_false,Bool.false_eq_true,if_false,Bool.true_and,zero_add]
+      simp only [hEq,Bool.false_or,Bool.and_false,Bool.false_eq_true,ite_false,Bool.true_and,zero_add]
       exact le_rfl
-    · simp only [hg,hp,Bool.true_or,Bool.true_and,if_true]
+    · simp only [Bool.true_or,Bool.true_and,ite_true]
       rw [le_add_iff_nonneg_right]
       split
       · exact hW G

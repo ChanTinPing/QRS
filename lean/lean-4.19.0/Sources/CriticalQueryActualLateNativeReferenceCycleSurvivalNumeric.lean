@@ -54,7 +54,6 @@ theorem reference_forest_raw_exp_lower (r : ℕ) (hr : 2≤r) (q : ℝ)
   have hJ := reference_cycle_second_log_cost r hr q hq hc.le
   apply le_trans ?_ (reference_all_cycle_absence_exponential r q hq h1)
   apply Real.exp_le_exp.mpr
-  dsimp only
   linarith only [hI,hJ]
 
 #print axioms reference_forest_raw_exp_lower

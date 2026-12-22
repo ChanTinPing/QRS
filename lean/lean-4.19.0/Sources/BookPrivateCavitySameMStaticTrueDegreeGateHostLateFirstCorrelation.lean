@@ -21,7 +21,7 @@ theorem degree_gate_physical_late_first_correlation (N r : ℕ) (g : Graph) (T :
     let h := x^2
     let C := degreeGatePhysicalC g T hw h
     let J := fun τ i=>degreeGateSignedFirstKernel C h s (fun e=>degreeGateIncWeight τ.1 e.1) i
-    (∀ u∈Set.Icc 0 s,‖exp ℝ ((-u) • C)‖≤P) →
+    (∀ u∈Set.Icc 0 s,‖exp ((-u) • C)‖≤P) →
     (∀ i : CutEdge g, |degreeGateIncDegree T i.1/h-1|≤ζ ∧ ((physicalCatalog g T hw).offers i).card≤2*h) →
     (∀ τ i,|f τ i-J τ i|≤60000*P^6*ζ/h) →
     (∀ i,∑ τ,|f τ i|≤P*h) →

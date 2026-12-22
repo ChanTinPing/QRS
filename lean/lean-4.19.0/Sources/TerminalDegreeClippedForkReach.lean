@@ -17,7 +17,7 @@ theorem degree_triple_parent_restrict
     (h : degreeTripleParent (pre++late) x y) : degreeTripleParent late x y := by
   obtain ⟨v,hv,hX,hY⟩:=h
   refine ⟨v,?_,hX,hY⟩
-  rw [List.map_append,List.nodup_append] at hN
+  rw [List.map_append,List.nodup_append'] at hN
   rcases List.mem_append.mp hv with hw|hw
   · exact (hN.2.2 (List.mem_map.mpr ⟨v,hw,hX⟩) hx).elim
   · exact hw
@@ -65,8 +65,8 @@ theorem degree_clipped_fork_parent_reach
   have hN' : ((P++T).map Prod.fst).Nodup := by simpa [P,T,F] using hN
   have hT : T=A++b.drop (n-h.length-a.length) := by
     change ((h++a)++b).drop n = _
-    rw [List.drop_append_eq_append_drop,List.length_append,Nat.sub_sub]
-  have hA' : A=h.drop n++a.drop (n-h.length) := List.drop_append_eq_append_drop
+    rw [List.drop_append,List.length_append,Nat.sub_sub]
+  have hA' : A=h.drop n++a.drop (n-h.length) := List.drop_append
   have hB' : B=h.drop n++b.drop (n-h.length-a.length) := degree_fork_drop_right h a b n
   have hIncA (x) (hx : x∈A.map Prod.fst) : x∈T.map Prod.fst := by
     rw [hT,List.map_append]; exact List.mem_append_left _ hx

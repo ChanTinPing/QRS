@@ -54,9 +54,11 @@ def forestLeafChildEquiv (c s c' : ForestShape)
       | inl y =>
         rw [hz] at he
         simp only [hz,he]
+        rfl
       | inr y =>
         rw [hz] at he
         simp only [hz,he]
+        rfl
     · rfl
 
 def forestLeafSiblingEquiv (c s s' : ForestShape)
@@ -86,7 +88,7 @@ def forestLeafSiblingEquiv (c s s' : ForestShape)
     · rfl
     · rfl
     · have he := e.apply_symm_apply x
-      cases hz : e.symm x <;> rw [hz] at he <;> simp only [hz,he]
+      cases hz : e.symm x <;> rw [hz] at he <;> simp only [hz,he] <;> rfl
 
 end
 end JSP960.CriticalQuery.Predictable

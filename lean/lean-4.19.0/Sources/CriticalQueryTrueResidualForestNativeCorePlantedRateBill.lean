@@ -73,7 +73,6 @@ theorem forest_planted_fifo_hsq_uniform_plus_degree (G : SimpleGraph V) [Decidab
   have hm : 0≤m := by positivity
   have he : (q0*(degreeReal G x-D))^2=(q0*D)^2*(degreeReal G x/D-1)^2 := by
     field_simp
-    ring
   have hB := forest_planted_mean_four_term_square m (degreeReal G x) D q q0 μ B u j
     hm hd₀ hLoss hq0 hRate.1 hj
   rw [he] at hB

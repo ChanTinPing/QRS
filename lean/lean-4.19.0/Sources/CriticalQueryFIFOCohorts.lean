@@ -48,7 +48,7 @@ theorem segment_split (curr next : List V) (off len : ℕ) :
     segment (curr++next) off len =
       segment curr off len ++ segment next (off-curr.length) (len-(curr.drop off).length) := by
   unfold segment
-  rw [List.drop_append_eq_append_drop,List.take_append_eq_append_take]
+  rw [List.drop_append,List.take_append]
 
 theorem old_queue_split (Q : Queue V) (x : V) (rest : List V) (h : Q.current=x::rest)
     (off len : ℕ) :
@@ -77,7 +77,7 @@ theorem take_flatten_batches (batches : List (List V)) (len : ℕ) :
     · have h' : B.length ≤ len := by omega
       have htake : (B ++ bs.flatten).take len =
           B ++ bs.flatten.take (len-B.length) := by
-        rw [List.take_append_eq_append_take,List.take_of_length_le h']
+        rw [List.take_append,List.take_of_length_le h']
       rcases ih (len-B.length) with hx | ⟨done,mid,more,t,hs,hmid,ht⟩
       · left
         simp only [List.flatten_cons,htake,hx]

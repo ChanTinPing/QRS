@@ -93,7 +93,9 @@ theorem forest_actual_ancestor_contract (H : Finset X) (G : SimpleGraph X) (D : 
   let μ := forestAncestorMarginal H G (ForestTop c) none i k
   let ν := forestAncestorMarginal H G (ForestTop c) none i (k+1)
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G (forest_allowed_nonempty_from_degree H G hd) (ForestTop c) none hp
   have hZ : 0<∑ x∈H,forestHostDegree H A x := by rw [hav]; positivity
   have hP : ∀ x∈H,∀ y∈H,0≤P x y := by

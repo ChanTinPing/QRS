@@ -24,7 +24,7 @@ theorem forest_physical_hole_components_perron
       (s:ℝ)*(16384/δ^3+(s:ℝ)^2*((1+δ/8)*Real.exp (-(δ^2/256*(m:ℝ))))) := by
   let e : (↥H)↪X := ⟨Subtype.val,Subtype.val_injective⟩
   let J := G.comap e
-  letI : DecidableRel J.Adj := fun x y=>inferInstanceAs (Decidable (G.Adj (e x) (e y)))
+  let : DecidableRel (G.comap e).Adj := fun x y=>inferInstanceAs (Decidable (G.Adj (e x) (e y)))
   let U := (univ : Finset ↥H)
   have hU : U.map e=H := by
     ext x
@@ -49,7 +49,7 @@ theorem forest_physical_hole_components_perron
   have hPsi (x : H) : (∑ y∈neighbors J x,ψ y)=lam*ψ x := by
     unfold neighbors hostHits
     rw [sum_filter]
-    simpa only [forestAdjMatrix,J,SimpleGraph.comap_adj,mul_ite,ite_mul,one_mul,zero_mul] using hev x
+    simpa only [forestAdjMatrix,J,SimpleGraph.comap_adj,mul_ite,ite_mul,one_mul,zero_mul] using! hev x
   have hRow (x : H) : (((k:ℝ)+1)/U.card)*(∑ y∈neighbors J x,ψ y)≤(1-δ)*ψ x := by
     rw [hPsi,hN',←mul_assoc]
     push_cast at hm

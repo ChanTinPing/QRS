@@ -70,7 +70,7 @@ theorem t4_cut_beta_log_pointwise {a : ℝ} (ha : 0<a) (k : ℕ) :
       linarith only [hh]
     have he : t4CutAlpha a k n-(k:ℝ)=(k:ℝ)*(2*δ n+b-δ n*b)/((1-δ n)*(1-b)) := by
       change (k:ℝ)*((1+δ n)/(1-δ n))/(1-b)-(k:ℝ)=_
-      field_simp [hD1.ne',hB.ne']
+      field_simp [hD1.ne',show 1-b≠0 from hB.ne']
       ring
     rw [he]
     refine ⟨div_nonneg (by positivity) (by positivity),?_⟩
@@ -81,7 +81,7 @@ theorem t4_cut_beta_log_pointwise {a : ℝ} (ha : 0<a) (k : ℕ) :
         have hh : 2*δ n+b-δ n*b≤2*(δ n+b) := by nlinarith only [hB0,mul_nonneg hn.1 hB0]
         have hh' := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℝ) k)
         linarith only [hh']
-      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left hn.2.2.2 _) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_right hn.2.2.2 _) (by positivity)
   have hSigned : ∀ᶠ n : ℕ in atTop,
       -(8*(k:ℝ)*(Real.log (n:ℝ)*(n:ℝ)^(-a)+9*(k:ℝ)*(Real.log (n:ℝ)*(n:ℝ)^(-(1/2:ℝ))))) ≤
       Real.log (t4CutP n)*(t4CutAlpha a k n-(k:ℝ)) ∧
@@ -142,7 +142,7 @@ theorem t4_cut_beta_loss_rate {a b : ℝ} (hb : 0<b) (hba : b<a) (hb2 : b<1/2) (
   calc
     _ ≤ _ := hh.2
     _ ≤ (n:ℝ)^(-b) := by
-      apply (mul_le_mul_right ht).mp
+      apply (mul_le_mul_iff_left₀ ht).mp
       have e1 : (n:ℝ)^(-a)*(n:ℝ)^b=(n:ℝ)^(-(a-b)) := by rw [←Real.rpow_add hn0]; congr 1; ring
       have e2 : (n:ℝ)^(-(1/2:ℝ))*(n:ℝ)^b=(n:ℝ)^(-(1/2-b)) := by rw [←Real.rpow_add hn0]; congr 1; ring
       have e3 : (n:ℝ)^(-b)*(n:ℝ)^b=1 := by rw [←Real.rpow_add hn0,neg_add_cancel,Real.rpow_zero]

@@ -50,13 +50,13 @@ theorem finite_weighted_sample_split (w f g : X → ℝ) (hW : ∀ x,0≤w x) (h
     apply Finset.sum_le_sum
     intro x _
     cases h : bad x
-    · simp only [wg,wb,h,Bool.false_eq_true,if_false,zero_mul,add_zero,←mul_add]
+    · simp only [wg,wb,h,Bool.false_eq_true,ite_false,zero_mul,add_zero,←mul_add]
       apply mul_le_mul_of_nonneg_left _ (hW x)
       have hs : f x=g x+(f x-g x) := by ring
       calc
         _ = |g x+(f x-g x)| := congrArg abs hs
         _ ≤ |g x|+|f x-g x| := abs_add_le ..
-        _ ≤ _ := add_le_add_left (hDrop x h) _
+        _ ≤ _ := add_le_add_right (hDrop x h) _
     · simp [wg,wb,h]
   exact hAll.trans (add_le_add (add_le_add h1 h3) h2)
 
@@ -99,7 +99,7 @@ theorem root_sample_mean_square_pointwise (w : (I×Bool)↪V) (e : Equiv.Perm V)
   have hD : 0<n^2 := sq_pos_of_pos hI
   apply (div_le_iff₀ hD).mpr
   change _≤((∑ i,(y (sampledRootPair w e i))^2)/n)*n^2
-  rw [show ∀ x : ℝ,x/n*n^2=x*n by intro x; field_simp [show n≠0 from hI.ne']; ring]
+  rw [show ∀ x : ℝ,x/n*n^2=x*n by intro x; field_simp [show n≠0 from hI.ne']]
   exact h
 
 omit [DecidableEq I] in

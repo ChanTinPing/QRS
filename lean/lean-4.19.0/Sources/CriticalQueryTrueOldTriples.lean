@@ -37,8 +37,8 @@ theorem processed_triples_growth (G : SimpleGraph V) [DecidableRel G.Adj]
         · exact ⟨Or.inl rfl,h.symm⟩
         · exact ⟨Or.inr hz,hh⟩
     have hxF : x∉hostHits G w D := fun h => hx (mem_filter.mp h).1
-    rw [he,card_insert_of_not_mem hxF,
-      if_pos h,Nat.choose_succ_succ,Nat.cast_add]
+    rw [he,card_insert_of_notMem hxF,
+      ite_eq_left h,Nat.choose_succ_succ,Nat.cast_add]
     ring
   · have he : hostHits G w (insert x D)=hostHits G w D := by
       ext z
@@ -49,7 +49,7 @@ theorem processed_triples_growth (G : SimpleGraph V) [DecidableRel G.Adj]
         · exact ⟨hz,hh⟩
       · rintro ⟨hz,hh⟩
         exact ⟨Or.inr hz,hh⟩
-    rw [he,if_neg h,add_zero]
+    rw [he,ite_eq_right h,add_zero]
 
 /-- Every unordered triple of already processed vertices is charged
 exactly once, when its last parent is processed. -/
@@ -93,7 +93,7 @@ theorem true_neighbor_arrival_factorial_cap [Fintype V] (G : SimpleGraph V)
     intro z hz
     exact mem_filter.mpr ⟨(mem_inter.mp hz).2,(mem_filter.mp (mem_inter.mp hz).1).2⟩
   have hF : (F.card:ℝ)≤B := by
-    rw [codegreeOff,if_neg hxw] at hcode
+    rw [codegreeOff,ite_eq_right hxw] at hcode
     exact (by exact_mod_cast card_le_card he : (F.card:ℝ)≤_).trans hcode
   have hq : 0≤(k:ℝ)/U.card := by positivity
   apply (true_hypergeom_factorial_cap U F k j hFU hk).trans

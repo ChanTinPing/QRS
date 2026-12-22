@@ -36,7 +36,7 @@ theorem degree_gate_guarded_host_mean_le_stopped (T : Finset Offer) (active : �
     · simp [guardedHostMean,degreeGateStoppedHostMean,h,ha]
   | succ n ih =>
     by_cases h : active i G ∧ (liveProposals T G).Nonempty
-    · simp only [guardedHostMean,degreeGateStoppedHostMean,if_pos h]
+    · simp only [guardedHostMean,degreeGateStoppedHostMean,ite_eq_left h]
       exact div_le_div_of_nonneg_right (sum_le_sum fun q _=>ih (i+1) (removeOffer G q)) (Nat.cast_nonneg _)
     · simp [guardedHostMean,degreeGateStoppedHostMean,h,ha]
 
@@ -57,7 +57,7 @@ theorem degree_gate_stopped_predictor_energy_budget {V : Type*} [Fintype V]
     have hE : F G=(fun v=>F₀ v+z v+u v) := funext hDec
     rw [←hE] at H
     have hSW : S≤W := by simpa using hW
-    exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_left (hu.trans (mul_le_mul_of_nonneg_right hSW hc)) _) (by norm_num))
+    exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_right (hu.trans (mul_le_mul_of_nonneg_right hSW hc)) _) (by norm_num))
   | succ n ih =>
     let R := liveProposals T G
     by_cases h : active i G ∧ R.Nonempty
@@ -89,7 +89,7 @@ theorem degree_gate_stopped_predictor_energy_budget {V : Type*} [Fintype V]
       have hR : ((R.card):ℝ)≠0 := Nat.cast_ne_zero.mpr h.2.card_ne_zero
       unfold degreeGateStoppedHostMean degreeGateInnovationEnergy degreeGateBracketTotal
       change (if active i G ∧ R.Nonempty then _ else _)≤_
-      simp only [if_pos h,if_pos h']
+      simp only [ite_eq_left h,ite_eq_left h']
       refine (div_le_div_of_nonneg_right (sum_le_sum fun q _=>hEach q) (Nat.cast_nonneg _)).trans_eq ?_
       change (∑ q∈R,3*(degreeGateVectorSq F₀+
         degreeGateInnovationEnergy T active step n (i+1) (removeOffer G q) (Z q)+W*(c'+
@@ -104,8 +104,8 @@ theorem degree_gate_stopped_predictor_energy_budget {V : Type*} [Fintype V]
       rw [←hE] at H
       have hSW : S≤W := (le_add_of_nonneg_right
         (sum_nonneg fun j _=>(hb (i+j)).le)).trans hW
-      simp only [degreeGateStoppedHostMean,degreeGateInnovationEnergy,degreeGateBracketTotal,if_neg h',add_zero]
-      exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_left (hu.trans (mul_le_mul_of_nonneg_right hSW hc)) _) (by norm_num))
+      simp only [degreeGateStoppedHostMean,degreeGateInnovationEnergy,degreeGateBracketTotal,ite_eq_right h',add_zero]
+      exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_right (hu.trans (mul_le_mul_of_nonneg_right hSW hc)) _) (by norm_num))
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

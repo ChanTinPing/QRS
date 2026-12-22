@@ -22,7 +22,7 @@ theorem native_conditional_mean_scaled {X : Type*} [Fintype X] (P : FiniteLaw X)
   rw [mean_vetoWeight]
   by_cases h : A x
   · unfold vetoWeight
-    simp only [h,if_true,mul_one]
+    simp only [h,ite_true,mul_one]
     field_simp [hA.ne']
   · unfold vetoWeight
     simp [h]
@@ -44,7 +44,7 @@ theorem native_finite_key_conditional_zero {X Y : Type*} [Fintype X] [DecidableE
     apply congrArg (fun z=>P.mass x*z)
     by_cases hA : A x
     · have hD : key x∈D := mem_image.mpr ⟨x,mem_univ _,rfl⟩
-      simp [hA,hD,Finset.sum_ite_eq']
+      simp [hA,hD]
     · simp [hA]
   rw [hEq]
   apply sum_eq_zero

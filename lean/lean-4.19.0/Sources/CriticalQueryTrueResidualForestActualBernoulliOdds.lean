@@ -35,7 +35,7 @@ theorem edge_product_conditioned_bernoulli
         rw [←prod_const]
         exact prod_congr rfl (fun i hi=>by simp [hi,bernWeight])
       have hb : (∏ i∈univ\s,bernWeight p (decide (i∈s)))=(1-p)^(Fintype.card E-s.card) := by
-        rw [←card_univ,←card_sdiff (subset_univ s),←prod_const]
+        rw [←card_univ,←card_sdiff_of_subset (subset_univ s),←prod_const]
         exact prod_congr rfl (fun i hi=>by simp [(mem_sdiff.mp hi).2,bernWeight])
       rw [ha,hb,mul_comm]
     rw [he]
@@ -45,7 +45,6 @@ theorem edge_product_conditioned_bernoulli
       rw [←pow_add,Nat.sub_add_cancel (card_le_univ s)]
     rw [he]
     field_simp [ne_of_gt (sub_pos.mpr hp1)]
-    ring
   let P := bitField (E:=E) p hp.le hp1.le
   have hNum : (∑ b : E→Bool,if ∃ s : FeasibleEdgeState E A, (∀ i,b i=decide (i∈s.val)) ∧ B s then
       P.mass b else 0)=c*∑ s : FeasibleEdgeState E A, if B s then activity^s.val.card else 0 := by

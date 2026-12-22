@@ -18,7 +18,8 @@ theorem chronological_births_nodup_append_unseen
     (chronologicalOrderedBirths h++z).Nodup := by
   rw [List.nodup_append]
   refine ⟨hP.1,hZ,?_⟩
-  intro a ha hb
+  intro a ha b hb he
+  subst b
   have hU := hz (List.mem_toFinset.mpr hb)
   have hD := List.mem_toFinset.mpr ha
   rw [physical_processed_roster_is_full_known_minus_active G T W d h hP hL.aligned hQ,
@@ -54,7 +55,7 @@ theorem physical_processed_ordinals_after_restart
   have hNext : orderedFineCursor G T W ((none,some (.inr x))::h)=
       ⟨actualRestart C.state x,C.quota-1,hF⟩ := by
     change orderedCanonicalAdvance G W C (some (.inr x))=_
-    simp only [orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dif_pos hB]
+    simp only [orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dite_eq_left hB]
   refine ⟨chronological_births_nodup_append_unseen G T W d h r cap hL hQ hP [x]
     (by simp) (by simpa using hX),?_⟩
   rw [hNext]

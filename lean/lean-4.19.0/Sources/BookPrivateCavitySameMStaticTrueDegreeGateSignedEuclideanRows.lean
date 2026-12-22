@@ -53,10 +53,10 @@ theorem degree_gate_euclidean_from_two_abs_rows (A : (E→ℝ)→L[ℝ] (E→ℝ
   intro u
   have hRow (i : E) : ((L u) i)^2≤P*(∑ j,|degreeGateOperatorEntry A i j| *(u j)^2) := by
     rw [degree_gate_euclidean_apply A]
-    exact (sum_sq_le_sum_mul_sum_of_sq_eq_mul univ (r:=fun j=>degreeGateOperatorEntry A i j*u j)
+    exact (Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul univ (r:=fun j=>degreeGateOperatorEntry A i j*u j)
       (f:=fun j=>|degreeGateOperatorEntry A i j|) (g:=fun j=>|degreeGateOperatorEntry A i j| *(u j)^2)
       (fun _ _=>abs_nonneg _) (fun _ _=>by positivity)
-      (fun j _=>by rw [mul_pow,←sq_abs (degreeGateOperatorEntry A i j)]; ring)).trans
+      (fun j _=>by apply le_of_eq; rw [mul_pow,←sq_abs (degreeGateOperatorEntry A i j)]; ring)).trans
       (mul_le_mul_of_nonneg_right (hRows i) (sum_nonneg fun _ _=>by positivity))
   have hCol (j : E) :
       ∑ i,|degreeGateOperatorEntry A i j| *(u j)^2≤P*(u j)^2 := by

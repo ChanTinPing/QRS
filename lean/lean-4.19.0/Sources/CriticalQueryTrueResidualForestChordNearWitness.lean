@@ -57,9 +57,9 @@ theorem forest_near_witness_family_count {I W : Type*} [Fintype I] [DecidableEq 
   refine le_trans ?_ h
   apply card_le_card_of_injOn code _ (hInj.mono (fun w hw=>(mem_filter.mp hw).1))
   intro w hw
-  simp only [mem_filter,mem_univ,true_and]
   have hN := (mem_filter.mp hw).2
-  push_neg at hN
-  exact hN
+  push Not at hN
+  let : DecidableEq V := fun a b => Classical.propDecidable (a = b)
+  exact mem_filter.mpr ⟨mem_univ _,hN⟩
 end
 end JSP960.CriticalQuery.FixedSample

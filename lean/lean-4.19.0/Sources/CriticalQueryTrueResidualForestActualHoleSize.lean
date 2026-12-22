@@ -38,7 +38,7 @@ theorem forest_hole_insert_card_loss (G : SimpleGraph V) [DecidableRel G.Adj]
       · exact h hxy.symm
       · exact hNo y hy hxy
   have h := card_le_card hSub
-  rw [card_sdiff hB] at h
+  rw [card_sdiff_of_subset hB] at h
   have hh := (card_insert_le z (R.filter (G.Adj z))).trans (Nat.add_le_add_right hD 1)
   have hBA := card_le_card hB
   change A.card≤B.card+D+1
@@ -96,7 +96,7 @@ theorem forest_hole_size_omit_lipschitz (G : SimpleGraph V) [DecidableRel G.Adj]
   induction J using Finset.induction_on with
   | empty => simp
   | @insert z J hz ih =>
-    rw [card_insert_of_not_mem hz]
+    rw [card_insert_of_notMem hz]
     by_cases h : z∈S
     · have hzR := hSR h
       have hSet : insert z (S\insert z J)=S\J := by
@@ -157,10 +157,10 @@ theorem forest_hole_size_all_omissions_tail (G : SimpleGraph V) [DecidableRel G.
     have ha : a≤b+(K:ℝ)*((D:ℝ)+1) := by dsimp [a,b]; exact_mod_cast ht'
     have hA : |a-μ|≤(K:ℝ)*((D:ℝ)+1)+|b-μ| := by
       rw [show a-μ=a-b+(b-μ) by ring]
-      exact (abs_add_le _ _).trans (add_le_add_right (by rw [abs_of_nonneg (sub_nonneg.mpr hab)]; linarith only [ha]) _)
+      exact (abs_add_le _ _).trans (add_le_add_left (by rw [abs_of_nonneg (sub_nonneg.mpr hab)]; linarith only [ha]) _)
     change t+(K:ℝ)*((D:ℝ)+1)≤|a-μ| at hBad
     change (1:ℝ) ≤ (if t≤|b-μ| then 1 else 0)
-    rw [if_pos (show t≤|b-μ| by linarith only [hBad,hA])]
+    rw [ite_eq_left (show t≤|b-μ| by linarith only [hBad,hA])]
   · split <;> norm_num
 
 end

@@ -23,6 +23,8 @@ def pathSeedClean (H : Finset Edge) (K : Finset ℕ)
 theorem path_seed_clean_agreement (H : Finset Edge) (K : Finset ℕ)
     (hCanon : ∀ e∈H,e.1<e.2) : HostAgreement H (pathSeedClean H K hCanon) := by
   intro x hx y hy hxy
+  change x ∈ K at hx
+  change y ∈ K at hy
   change edge x y∈H ↔ edge x y∈pathSeedPhysicalInduced H K
   rw [pathSeedPhysicalInduced,mem_filter]
   have hk : (edge x y).1∈K ∧ (edge x y).2∈K := by

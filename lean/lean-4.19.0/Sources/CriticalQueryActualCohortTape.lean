@@ -85,10 +85,14 @@ theorem RecordedFIFO.cohorts_follow_real_tape (G : SimpleGraph V) [DecidableRel 
   | nil => exact ⟨C,rfl⟩
   | pop T F x old hx born hn hb ys tape rest ih =>
     obtain ⟨C',hEq⟩ := ih (recordPop T.queue C x old born hx)
-    exact ⟨C',by rw [hEq,componentBatches_recordPop,trailingPops_cons]⟩
+    refine ⟨C', ?_⟩
+    rw [hEq, trailingPops_cons]
+    exact congrArg (fun init => trailingPops init tape) (componentBatches_recordPop _ _ _ _ _ hx)
   | restart T F x hE hx hd ys tape rest ih =>
     obtain ⟨C',hEq⟩ := ih (beginCohortBook x)
-    exact ⟨C',by rw [hEq,componentBatches_begin,trailingPops_cons]⟩
+    refine ⟨C', ?_⟩
+    rw [hEq, trailingPops_cons]
+    exact congrArg (fun init => trailingPops init tape) (componentBatches_begin x)
 
 theorem actual_fifo_cohorts_are_recorded (G : SimpleGraph V) [DecidableRel G.Adj] (P S : Finset V)
     {F : LiveState V} {ys : List (Observation V)} (h : TrueBFSRun G S (initialState P) ys F) :

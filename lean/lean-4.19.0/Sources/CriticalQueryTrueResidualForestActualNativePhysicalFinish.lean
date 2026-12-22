@@ -70,7 +70,6 @@ theorem native_stopped_forest_physical_finish (t pow β C ε : ℝ)
   intro hz hU
   obtain ⟨hr,Δ,B,E,hΔ,hB,hK,hDeg,hCode,hML,hMU,hE,hD,hBS,hBW,hBC,hA⟩ := hCost z hz hU
   refine ⟨hr,Δ,B,E,hΔ,hB,hK,hDeg,hCode,hML,hMU,hE,?_⟩
-  dsimp only
   intro forst hforst
   let R := √(n:ℝ)
   let a := (159/200:ℝ)

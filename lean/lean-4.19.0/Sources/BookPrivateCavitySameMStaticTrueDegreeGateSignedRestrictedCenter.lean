@@ -25,7 +25,7 @@ theorem degree_gate_signed_restricted_center_diagonal (A K G : V→L[ℝ] V)
   have hW : |(s-s^2/2)*(h*⟪A x,A x⟫-2)|≤|s-s^2/2| *ζ := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hA2 (abs_nonneg _)
-  have hS := (abs_add (⟪x,K (G x)⟫-(s-s^2/2)*(h*⟪A x,A x⟫-2))
+  have hS := (abs_add_le (⟪x,K (G x)⟫-(s-s^2/2)*(h*⟪A x,A x⟫-2))
     ((s-s^2/2)*(h*⟪A x,A x⟫-2))).trans (add_le_add H hW)
   rwa [sub_add_cancel] at hS
 
@@ -46,7 +46,7 @@ theorem degree_gate_signed_restricted_center_neighbor (A K G : V→L[ℝ] V)
   have hW : |(s-s^2/2)*(h*⟪A x,A y⟫)|≤|s-s^2/2| *ζ := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hA2 (abs_nonneg _)
-  have hS := (abs_add (⟪x,K (G y)⟫-(s+(s-s^2/2)*(h*⟪A x,A y⟫)))
+  have hS := (abs_add_le (⟪x,K (G y)⟫-(s+(s-s^2/2)*(h*⟪A x,A y⟫)))
     ((s-s^2/2)*(h*⟪A x,A y⟫))).trans (add_le_add H hW)
   simpa only [←sub_sub,sub_add_cancel] using hS
 

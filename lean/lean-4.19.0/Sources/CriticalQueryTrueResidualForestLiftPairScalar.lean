@@ -64,7 +64,7 @@ theorem forest_polarized_link_determinant_nonpos (m s t : ℕ)
   have hB : ((1-M⁻¹)*w₂)*((1-d⁻¹)*w₀)=w₁^2 := by
     apply (mul_right_cancel₀ (mul_pos hM hd).ne')
     calc
-      _ = w₀*w₂*(M-1)*(d-1) := by field_simp [hM.ne',hd.ne']; ring
+      _ = w₀*w₂*(M-1)*(d-1) := by field_simp [hM.ne',hd.ne']
       _ = _ := by rw [←hA]; ring
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (sub_le_sub_left hInv 1) hw2) hD).trans_eq hB
 

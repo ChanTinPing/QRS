@@ -34,16 +34,16 @@ theorem pinnedPartition_pin (L : Finset E) (A : Finset K) (C : K→Finset E) (J 
       z v*pinnedPartition (L.erase v) A (oneConstraints C v) (J.erase v) z := by
   unfold pinnedPartition
   conv_lhs => rw [←Finset.insert_erase hv]
-  rw [Finset.sum_powerset_insert (Finset.not_mem_erase v L),Finset.mul_sum]
+  rw [Finset.sum_powerset_insert (Finset.notMem_erase v L),Finset.mul_sum]
   have hzero :
       (∑ S∈(L.erase v).powerset,if Compatible A C S ∧ J⊆S then ∏ e∈S,z e else 0)=0 := by
     apply Finset.sum_eq_zero
     intro S hS
-    have hnot : ¬ J⊆S := fun h => Finset.not_mem_erase v L ((Finset.mem_powerset.mp hS) (h hJ))
+    have hnot : ¬ J⊆S := fun h => Finset.notMem_erase v L ((Finset.mem_powerset.mp hS) (h hJ))
     simp [hnot]
   rw [hzero,zero_add]
   refine Finset.sum_congr rfl fun S hS => ?_
-  have hnot : v∉S := fun h => Finset.not_mem_erase v L ((Finset.mem_powerset.mp hS) h)
+  have hnot : v∉S := fun h => Finset.notMem_erase v L ((Finset.mem_powerset.mp hS) h)
   simp [compatible_one,insert_subset_reduce,Finset.prod_insert hnot,mul_ite]
 
 theorem pinnedPartition_impossible (L : Finset E) (A : Finset K) (C : K→Finset E) (J : Finset E) (z : E→R)
@@ -58,7 +58,7 @@ theorem pinnedPartition_impossible (L : Finset E) (A : Finset K) (C : K→Finset
     · apply h
       intro k hk hsub
       exact he.1 k hk (hsub.trans he.2)
-  rw [if_neg h']
+  rw [ite_eq_right h']
 
 theorem partition_add_constraint [DecidableEq K] (L : Finset E) (A : Finset K) (C : K→Finset E)
     (z : E→R) (k : K) :

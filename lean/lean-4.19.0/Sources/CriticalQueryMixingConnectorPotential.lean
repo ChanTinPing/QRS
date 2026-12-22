@@ -61,13 +61,13 @@ theorem uniform_subset_relative_to_full (F B : Finset V) (hFB : F⊆B)
   change (if y∈F then 1/(F.card:ℝ) else 0)≤γ*(if y∈B then 1/(B.card:ℝ) else 0)
   by_cases hy : y∈F
   · have hCard : (0:ℝ)<B.card := by exact_mod_cast card_pos.mpr hB
-    rw [if_pos hy,if_pos (hFB hy)]
-    apply (mul_le_mul_right hCard).mp
+    rw [ite_eq_left hy,ite_eq_left (hFB hy)]
+    apply (mul_le_mul_iff_left₀ hCard).mp
     have hE : γ*(1/(B.card:ℝ))*(B.card:ℝ)=γ := by field_simp
     rw [hE]
     convert hRatio using 1
     ring
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     apply mul_nonneg hγ
     split <;> positivity
 

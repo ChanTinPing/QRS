@@ -38,7 +38,7 @@ theorem physicalRank_degree_sum (N : ℕ) (g : Graph) (hLab : ∀ e∈g,e.1<e.2 
     have hStep : ∀ i : Fin N,degree (e::g) i.val=(if incident i.val e then 1 else 0)+degree g i.val := by
       intro i
       unfold degree
-      cases h : incident i.val e <;> simp [List.countP_cons,h,Nat.add_comm]
+      cases h : incident i.val e <;> simp [h,Nat.add_comm]
     simp_rw [hStep]
     rw [Finset.sum_add_distrib,hCount,ih hg]
     simp only [List.length_cons]

@@ -40,13 +40,13 @@ theorem exact_fresh_codegree_loss (G : SimpleGraph V) [DecidableRel G.Adj]
     have hR : w∉R := fun hr=>disjoint_left.mp hNoForce hA hr
     have hm : w∈neighborUnion G (univ : Finset V) D := by
       by_contra h
-      exact hn (mem_sdiff.mpr ⟨mem_univ _,not_mem_union.mpr ⟨hR,h⟩⟩)
+      exact hn (mem_sdiff.mpr ⟨mem_univ _,notMem_union.mpr ⟨hR,h⟩⟩)
     obtain ⟨z,hz,hwz⟩ := mem_biUnion.mp hm
     exact mem_biUnion.mpr ⟨z,hz,mem_inter.mpr ⟨hA,hwz⟩⟩
   have hCard : (A\H).card≤∑ z∈D,tripleCodegree G x y z :=
     (card_le_card hs).trans card_biUnion_le
   change (A.card:ℝ)-(H.card:ℝ)≤_
-  rw [←Nat.cast_sub (card_le_card hH),←card_sdiff hH]
+  rw [←Nat.cast_sub (card_le_card hH),←card_sdiff_of_subset hH]
   exact_mod_cast hCard
 
 omit [Fintype V] [DecidableEq V] in

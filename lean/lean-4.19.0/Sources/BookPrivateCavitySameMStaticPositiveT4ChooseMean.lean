@@ -85,7 +85,7 @@ theorem t4_choose_probability_upper (k : ℕ) (hk : 2≤k)
         simp [physicalCompleteEdges] at hSub
         simp [hSub] at hCard
         omega
-    · push_neg at ht
+    · push Not at ht
       obtain ⟨t,ht⟩ := ht
       rw [JSP960.CriticalQuery.FixedSample.forest_native_template_triangle_zero n F t ht]
       unfold t4Nominal

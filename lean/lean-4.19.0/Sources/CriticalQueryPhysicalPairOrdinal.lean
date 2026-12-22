@@ -87,13 +87,13 @@ theorem ordered_pair_target_chronological_birth
   have hsl : pairPhysicalSlot G (canonicalArrival T) (some m) C (some (side,i-B.known)) D loss=
       some (side,i-B.known) := by
     rw [hr]
-    simp only [pairPhysicalSlot,if_pos (⟨hFit,hi,hPend,hs,hRoom,hLoss⟩ :
+    simp only [pairPhysicalSlot,ite_eq_left (⟨hFit,hi,hPend,hs,hRoom,hLoss⟩ :
       m.val≤(hostHits G x T.state.unseen).card ∧ i-B.known<m.val ∧ 0<PairArms.pending C side ∧
       PairArms.focus C side=x ∧ D≤((neighbors G x).card:ℝ) ∧
       ((neighbors G x).card:ℝ)-((hostHits G x T.state.unseen).card:ℝ)≤loss)]
   refine ⟨hsl,?_⟩
   rw [hsl]
-  simp only [pairRankArrival,orderedChildPayload,dif_pos hi,chronologicalOrderedBirths,
+  simp only [pairRankArrival,orderedChildPayload,dite_eq_left hi,chronologicalOrderedBirths,
     orderedArrivalBirthList]
   congr 1
   have hSum : L.length+(i-B.known)=i := by omega

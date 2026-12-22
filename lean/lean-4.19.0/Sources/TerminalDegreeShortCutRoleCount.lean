@@ -21,7 +21,7 @@ theorem degree_short_free_count (m : ℕ) :
   classical
   have hC : (degreeShortRootRoles m).card=2 := by
     simp [degreeShortRootRoles,degree_short_root_mark_ne]
-  rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin,hC]
+  rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin,hC]
   omega
 
 theorem degree_short_orientation {m : ℕ} (P : DegreeRolePlan (m+3) (m+1))

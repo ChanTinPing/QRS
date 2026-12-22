@@ -124,7 +124,13 @@ theorem native_forest_bad_original_source_tail (β ε : ℝ) (hβ : 0<β) (hε :
       rename_i hOR hA hB hC
       exact hOR.elim hA (fun h=>h.elim hB hC))
   rw [sliceMean_add,sliceMean_add] at hSum
-  have ha := hSum.trans (add_le_add (add_le_add hRows hNewSize) hNative)
+  have hNative' : sliceMean R s f₂ ≤ (n:ℝ)*2*Real.exp (-r^(1/20:ℝ)/32) := by
+    convert hNative using 1
+    congr 1
+    funext S
+    unfold f₂ r
+    split <;> rfl
+  have ha := hSum.trans (add_le_add (add_le_add hRows hNewSize) hNative')
   have he1 : r*(2*Real.exp (-r/131072))≤ε/2 := by
     have h := hSize
     change r^((1:ℝ))*Real.exp (-(1/131072:ℝ)*r^((1:ℝ)))≤ε/4 at h

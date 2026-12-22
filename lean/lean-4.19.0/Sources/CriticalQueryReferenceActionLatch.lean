@@ -53,7 +53,7 @@ theorem referenceAction_latch_agrees
         have hD : d'=(1,s.found.card+1) := by
           simp only [d',hO,referenceLatchedCoordinates]
           change (if g d then (1,d.2+1) else d)=_
-          rw [if_pos hd,←hpD]
+          rw [ite_eq_left hd,←hpD]
           rfl
         rw [hP,hD]
         exact ⟨Iff.rfl,fun _=>rfl⟩
@@ -68,7 +68,7 @@ theorem referenceAction_latch_agrees
           have hD : d'=(s.queue.length-1+b,s.found.card+b) := by
             simp only [d',hO,referenceLatchedCoordinates]
             change (if g d then (d.1-1+visibleBirthCount a,d.2+visibleBirthCount a) else d)=_
-            rw [if_pos hd,←hpD,hC]
+            rw [ite_eq_left hd,←hpD,hC]
             rfl
           rw [hP,hD]
           exact ⟨Iff.rfl,fun _=>rfl⟩
@@ -95,7 +95,7 @@ theorem referenceAction_latch_agrees
       have hP : p'=p := congrArg referenceActionCoordinates hS
       have hD : d'=d := by
         simp only [d',referenceLatchedCoordinates]
-        exact if_neg hd
+        exact ite_eq_right hd
       rw [hP,hD]
       exact ih
 

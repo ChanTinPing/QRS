@@ -42,7 +42,7 @@ theorem forest_rank_two_pair_exact_raw
   have hD : y.val≠x.val := fun h=>he (Subtype.ext h.symm)
   have hC : T.card=m := by
     unfold T
-    rw [card_insert_of_not_mem (by simp [hD,hy]),card_insert_of_not_mem hx,hRank]
+    rw [card_insert_of_notMem (by simp [hD,hy]),card_insert_of_notMem hx,hRank]
   have hqt : uniformFaceMass Q T=Q.mass T :=
     uniform_face_mass_at_top Q m (forest_lift_top_flat_supported_rank F m _) T hC
   have hRaw := forest_lift_flat_top_exact_if F m hm q T hC
@@ -51,9 +51,9 @@ theorem forest_rank_two_pair_exact_raw
   have hN' : m-(S.card+1)=1 := by omega
   change (if x=y then 0 else uniformFaceMass Q T /
     ((↑(m-S.card:ℕ)*↑(m-(S.card+1):ℕ):ℝ)*uniformFaceMass Q S))=_
-  rw [if_neg he,hqt,hRaw,hN,hN']
+  rw [ite_eq_right he,hqt,hRaw,hN,hN']
   by_cases hT : F T.toLeft
-  · simp only [dif_pos hT,if_pos (show x≠y ∧ F T.toLeft from ⟨he,hT⟩),Nat.cast_ofNat,Nat.cast_one,mul_one]
+  · simp only [dite_eq_left hT,ite_eq_left (show x≠y ∧ F T.toLeft from ⟨he,hT⟩),Nat.cast_ofNat,Nat.cast_one,mul_one]
     have hQ : q.mass (⟨T.toLeft,hT⟩ : FeasibleEdgeState E F)=u^T.toLeft.card/edgeLawNorm F u := rfl
     rw [hQ]
     unfold a forestPolarizedCoefficient

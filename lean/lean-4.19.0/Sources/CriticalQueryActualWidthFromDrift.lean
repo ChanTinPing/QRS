@@ -40,7 +40,7 @@ theorem actual_queue_from_centered_and_drift (hS : S⊆P) (mu ref : ℕ→ℝ)
       C.scalarBatchInnovation mu t + C.scalarBatchDifference mu ref t + C.scalarReferenceDrift ref t := by
     intro t
     by_cases h : t∈C.popIndices
-    · simp only [netOffspring,scalarBatchInnovation,scalarBatchDifference,scalarReferenceDrift,if_pos h]
+    · simp only [netOffspring,scalarBatchInnovation,scalarBatchDifference,scalarReferenceDrift,ite_eq_left h]
       ring
     · simp [netOffspring,scalarBatchInnovation,scalarBatchDifference,scalarReferenceDrift,h]
   have hsq := sum_mul_sq_le_sq_mul_sq (range j) (fun _=>(1:ℝ)) (C.scalarBatchDifference mu ref)

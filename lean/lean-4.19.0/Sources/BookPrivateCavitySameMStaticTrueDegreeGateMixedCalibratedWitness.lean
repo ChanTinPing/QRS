@@ -52,7 +52,7 @@ theorem degree_gate_mixed_witness_calibrated
       (K.gatedHit (d-W.length-1) (degreeGateWordEnd e W) q (degreeGateIncoming (L x) s W))
   change (∏ q : ↥O,F q.1.1 q.1.2) ≤ _
   have hFin : (∏ q : ↥O,F q.1.1 q.1.2) ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.one_ne_top (Finset.prod_le_one' (fun _ _=>tsub_le_self))
+    ne_top_of_le_ne_top ENNReal.one_ne_top (Finset.prod_le_one (fun _ _=>tsub_le_self))
   rw [←ENNReal.ofReal_toReal hFin]
   apply ENNReal.ofReal_le_ofReal
   rw [ENNReal.toReal_prod]

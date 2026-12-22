@@ -56,7 +56,7 @@ theorem physicalMaskEnvelope_superpoly (r : ℝ) :
   refine h.congr' ?_
   filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx
   have x0 : 0<x := by linarith
-  simp only [physicalMaskEnvelope,Pi.add_apply,Real.rpow_one]
+  simp only [physicalMaskEnvelope,Real.rpow_one]
   rw [Real.rpow_add x0, Real.rpow_add x0, Real.rpow_one, Real.rpow_two]
   have hh₁ : -((1/80:ℝ))*x^(9/16:ℝ)= -x^(9/16:ℝ)/80 := by ring
   have hh₂ : Real.log 2*x-x^(17/16:ℝ)/640=Real.log 2*x-(1/640:ℝ)*x^(17/16:ℝ) := by ring

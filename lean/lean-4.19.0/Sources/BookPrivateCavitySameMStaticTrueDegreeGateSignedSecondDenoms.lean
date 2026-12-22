@@ -37,12 +37,12 @@ theorem degree_gate_first_three_denom_profiles {T : Type*} (A : Finset T)
     have hx := hSupLocal x t hvx hdx hbX
     have hy := hSupLocal y t hvy hdy hbY
     have hz := hSupLocal z t hvz hdz hbZ
-    refine ⟨((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add hx.1 hy.1)) hz.1)).trans_eq (by ring),?_⟩
+    refine ⟨((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add hx.1 hy.1)) hz.1)).trans_eq (by ring),?_⟩
     rw [show d t-q t=
       (degreeGateLogDenomD (x t).v (x t).d a-(x t).d a)+
       (degreeGateLogDenomD (y t).v (y t).d a-(y t).d a)+
       (degreeGateLogDenomD (z t).v (z t).d a-(z t).d a) by dsimp [d,q]; ring]
-    exact ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add hx.2 hy.2)) hz.2)).trans_eq (by ring)
+    exact ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add hx.2 hy.2)) hz.2)).trans_eq (by ring)
   · have hx := degree_gate_finite_mixed_denom_first A x a N M hN
       (fun t ht=>(hBase t ht).2.2.2.1) (fun t ht=>(hSup t ht).1) hX
     have hy := degree_gate_finite_mixed_denom_first A y a N M hN

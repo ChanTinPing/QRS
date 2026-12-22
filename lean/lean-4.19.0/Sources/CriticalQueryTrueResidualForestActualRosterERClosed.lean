@@ -10,6 +10,8 @@ open scoped Classical
 noncomputable section
 variable {W : Type*} [LinearOrder W] [Fintype W]
 
+local instance (U : Finset W) : DecidableEq ↥U := LinearOrder.toDecidableEq
+
 theorem forest_roster_reference_acyclic_from_closed
     (R D : Finset W) (q : ℝ) (hq : 0<q) (hq1 : q<1)
     (Z : ({e : Finset W // e∉nativeCoreHoleEdges R D}→Bool)→Prop)

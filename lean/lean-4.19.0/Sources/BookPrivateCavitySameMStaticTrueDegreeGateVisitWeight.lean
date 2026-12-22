@@ -76,7 +76,7 @@ theorem degree_gate_visit_clock_weight {R : Type*} [CommMonoid R]
   unfold degreeGateChildWords
   rw [Finset.prod_image (fun x _ y _ h=>(degree_gate_child_word_injective a a x y h).2)]
   simp only [degree_gate_incoming_snoc]
-  rw [hTwo,Finset.prod_const,Finset.card_insert_of_not_mem (by simpa using hdiff),
+  rw [hTwo,Finset.prod_const,Finset.card_insert_of_notMem (by simpa using hdiff),
     Finset.card_singleton]
 
 end

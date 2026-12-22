@@ -37,12 +37,12 @@ theorem native_finite_event_chebyshev {A : Type*} [Fintype A] (P : FiniteLaw A)
   apply sum_le_sum
   intro w _
   by_cases hw : a w
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     have hh : M^2≤(f w-pathMean P f)^2 := by
       rw [←sq_abs (f w-pathMean P f)]
       exact pow_le_pow_left₀ hM.le (h w hw) 2
     exact mul_le_mul_of_nonneg_left hh (P.nonneg w)
-  · rw [if_neg hw,zero_mul]
+  · rw [ite_eq_right hw,zero_mul]
     exact mul_nonneg (P.nonneg w) (sq_nonneg _)
 
 theorem native_eventProb_or_le {A : Type*} [Fintype A] (P : FiniteLaw A) (a b : A→Prop) :

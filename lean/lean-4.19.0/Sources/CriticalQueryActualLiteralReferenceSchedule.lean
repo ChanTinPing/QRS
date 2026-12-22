@@ -19,12 +19,12 @@ theorem literal_reference_support_good {W : ℕ} (r C : ℕ) (p : ℝ)
   by_cases hEmpty : (ordinalFromCounts h).queue=[]
   · have he : a=none := by
       by_contra hNe
-      simp only [cappedIntegerReference,literalReferenceRemaining,if_pos hEmpty] at ha
+      simp only [cappedIntegerReference,literalReferenceRemaining,ite_eq_left hEmpty] at ha
       change 0<∑ x : PUnit.{1}, if (none : IntegerAction W)=a then _ else 0 at ha
       have hn : (none : IntegerAction W)≠a := fun he=>hNe he.symm
       simp [hn] at ha
     exact he ▸ hEmpty
-  · simp only [cappedIntegerReference,literalReferenceRemaining,if_neg hEmpty] at ha
+  · simp only [cappedIntegerReference,literalReferenceRemaining,ite_eq_right hEmpty] at ha
     obtain ⟨k,rfl,hk⟩:=bounded_iid_births_support p hp.le hp1.le _ W C _ a ha
     exact ⟨hEmpty,hk⟩
 
@@ -70,8 +70,8 @@ theorem literal_reference_remaining_matches_actual_quota {V : Type*} [Fintype V]
   change (if A.queue=[] then none else some (r-A.known))=
     (if C.state.queue.current=[] then none else some C.quota)
   by_cases h : A.queue=[]
-  · rw [if_pos h,if_pos (hEmpty.mp h)]
-  · rw [if_neg h,if_neg (fun hh=>h (hEmpty.mpr hh)),hQuota]
+  · rw [ite_eq_left h,ite_eq_left (hEmpty.mp h)]
+  · rw [ite_eq_right h,ite_eq_right (fun hh=>h (hEmpty.mpr hh)),hQuota]
 
 #print axioms literal_reference_good_full_script
 end

@@ -33,7 +33,7 @@ theorem ancestry_degree_sum (parent : I→Option I) :
     _= ∑ y : I, (1:ℕ) := by
       apply sum_congr rfl
       intro y _
-      cases hy : parent y <;> simp [hy]
+      cases hy : parent y <;> simp
     _=_ := by simp
 
 theorem ancestry_branch_root_le_leaves (parent : I→Option I) :

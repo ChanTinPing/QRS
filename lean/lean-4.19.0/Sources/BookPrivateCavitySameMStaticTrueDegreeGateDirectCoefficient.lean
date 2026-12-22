@@ -77,14 +77,14 @@ theorem degree_gate_direct_marked_coefficient_eq (T : Finset Offer) (d : ℕ) (e
       unfold degreeGateTwoMarkClock
       simp only [hm,hn]
       cases i <;> cases j <;> by_cases hM : z=m <;> by_cases hN : z=n <;>
-        simp [degreeGateDirectTapeExtend,hq,degreeGateRosterForce,mem_insert,hM,hN,z] <;>
+        simp [degreeGateDirectTapeExtend,hq,degreeGateRosterForce,hM,hN,z] <;>
         split_ifs <;> simp_all
     · have hM : q≠m.1 := fun h=>hq (h.symm ▸ m.2)
       have hN : q≠n.1 := fun h=>hq (h.symm ▸ n.2)
       simp [degreeGateTwoMarkClock,hM,hN,degreeGateDirectTapeExtend,hq]
   have hF4 (i j : Bool) : Integrable (fun x=>g (degreeGateRosterForce S x) i j) μ := by
     have hA : Measurable (degreeGateRosterForce S) := by
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro q
       by_cases h : q∈S
       · simp [degreeGateRosterForce,h]

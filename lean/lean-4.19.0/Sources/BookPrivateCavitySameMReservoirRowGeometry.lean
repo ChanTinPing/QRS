@@ -9,13 +9,13 @@ open Classical
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-def rowForbidden (row : Finset V) : Finset (Sym2 V) := row.offDiag.image Sym2.mk
+def rowForbidden (row : Finset V) : Finset (Sym2 V) := row.offDiag.image Sym2.mk.uncurry
 
 def pinnedRowForbidden (I J : Finset V) : Finset (Sym2 V) := rowForbidden I∪rowForbidden J
 
 omit [Fintype V] in
 theorem rowForbidden_mk (I : Finset V) (x y : V) :
-    Sym2.mk (x,y)∈rowForbidden I ↔ x∈I ∧ y∈I ∧ x≠y := by
+    Sym2.mk.uncurry (x,y)∈rowForbidden I ↔ x∈I ∧ y∈I ∧ x≠y := by
   constructor
   · intro h
     obtain ⟨p,hp,he⟩ := Finset.mem_image.mp h
@@ -42,10 +42,10 @@ theorem rowForbidden_cross_cap (I T : Finset V) :
       (min T.card (Fintype.card V-T.card))*I.card := by
   have hsub (T : Finset V) :
       crossingSet (rowForbidden I) physicalU physicalV T ⊆
-        ((I∩T) ×ˢ (I∩Tᶜ)).image Sym2.mk := by
+        ((I∩T) ×ˢ (I∩Tᶜ)).image Sym2.mk.uncurry := by
     intro e h
     obtain ⟨hI,hS⟩ := Finset.mem_filter.mp h
-    have hr : Sym2.mk (physicalU e,physicalV e)=e := physicalEndpoints_spec e
+    have hr : Sym2.mk.uncurry (physicalU e,physicalV e)=e := physicalEndpoints_spec e
     rw [←hr] at hI
     obtain ⟨h1,h2,_⟩ := (rowForbidden_mk I _ _).mp hI
     rcases hS with ⟨hu,hv⟩|⟨hv,hu⟩
@@ -54,7 +54,7 @@ theorem rowForbidden_cross_cap (I T : Finset V) :
           Finset.mem_inter.mpr ⟨h2,Finset.mem_compl.mpr hv⟩⟩,hr⟩
     · exact Finset.mem_image.mpr ⟨(physicalV e,physicalU e),
         Finset.mem_product.mpr ⟨Finset.mem_inter.mpr ⟨h2,hv⟩,
-          Finset.mem_inter.mpr ⟨h1,Finset.mem_compl.mpr hu⟩⟩,Sym2.mk_prod_swap_eq.trans hr⟩
+          Finset.mem_inter.mpr ⟨h1,Finset.mem_compl.mpr hu⟩⟩,Sym2.eq_swap.trans hr⟩
   have h₁ (T : Finset V) : (crossingSet (rowForbidden I) physicalU physicalV T).card≤T.card*I.card := by
     refine ((Finset.card_le_card (hsub T)).trans Finset.card_image_le).trans ?_
     rw [Finset.card_product]
@@ -122,15 +122,15 @@ theorem rowReservoir_total_budget (L : Finset (Sym2 V)) (I J : Finset V) :
 
 omit [Fintype V] in
 theorem rowForbidden_new_singleton (I I' : Finset V) (z : V) (hI : I'⊆insert z I) :
-    rowForbidden I'\rowForbidden I ⊆ I.image (fun y => Sym2.mk (z,y)) := by
+    rowForbidden I'\rowForbidden I ⊆ I.image (fun y => Sym2.mk.uncurry (z,y)) := by
   intro e h
   refine Sym2.inductionOn e (fun x y h => ?_) h
   obtain ⟨hp,hn⟩ := Finset.mem_sdiff.mp h
   obtain ⟨hx,hy,hne⟩ := (rowForbidden_mk I' x y).mp hp
   rcases Finset.mem_insert.mp (hI hx) with hxz|hxI <;> rcases Finset.mem_insert.mp (hI hy) with hyz|hyI
   · exact (hne (hxz.trans hyz.symm)).elim
-  · exact Finset.mem_image.mpr ⟨y,hyI,by rw [hxz]⟩
-  · exact Finset.mem_image.mpr ⟨x,hxI,by rw [hyz]; exact Sym2.mk_prod_swap_eq (p:=(x,z))⟩
+  · exact Finset.mem_image.mpr ⟨y,hyI,by rw [hxz]; rfl⟩
+  · exact Finset.mem_image.mpr ⟨x,hxI,by rw [hyz]; exact Sym2.eq_swap⟩
   · exact (hn ((rowForbidden_mk I x y).mpr ⟨hxI,hyI,hne⟩)).elim
 
 omit [Fintype V] in
@@ -138,7 +138,7 @@ theorem rowReservoir_new_blocked (L : Finset (Sym2 V)) (I J I' J' : Finset V)
     (u v : V) (hu : I'⊆insert u I) (hv : J'⊆insert v J) :
     (rowReservoir L I J\rowReservoir L I' J').card≤I.card+J.card := by
   have hsub : rowReservoir L I J\rowReservoir L I' J' ⊆
-       (I.image fun y => Sym2.mk (u,y)) ∪ (J.image fun y => Sym2.mk (v,y)) := by
+       (I.image fun y => Sym2.mk.uncurry (u,y)) ∪ (J.image fun y => Sym2.mk.uncurry (v,y)) := by
     intro e he
     have ⟨hO,hN⟩ := Finset.mem_sdiff.mp he
     have ⟨hL,hb⟩ := Finset.mem_sdiff.mp hO

@@ -67,7 +67,7 @@ theorem forest_hole_degree_rms_neighbor_transfer (H R : Finset X) (G : SimpleGra
     simp only [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul]
     have hA := mul_le_mul_of_nonneg_left h3 (by positivity : 0≤2*c^2)
     have hB := mul_le_mul_of_nonneg_left h2 (by positivity : 0≤4*k^2)
-    exact (add_le_add (add_le_add_right hA _) hB).trans_eq (by ring)
+    exact (add_le_add (add_le_add_left hA _) hB).trans_eq (by ring)
   have hs := degree_sum_centered_minimal H new D (c*M) hm
   have hEq : (∑ x∈H,1/(H.card:ℝ)*(new x/D-1)^2)=
       (∑ x∈H,(new x-D)^2)/((H.card:ℝ)*D^2) := by

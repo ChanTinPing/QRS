@@ -27,7 +27,7 @@ theorem degree_gate_late_second_numbers (h s K ζ : ℝ) (hh : 0<h) (hs : 0≤s)
   have hKinv : K/h≤K*ζ := by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hζ hk
   have hK2inv : K^2/h≤K^2*ζ := by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hζ (sq_nonneg K)
   have hsInv : s*(ζ+1/h)≤2*K*ζ := by
-    have H := add_le_add_left hζ ζ
+    have H := add_le_add_right hζ ζ
     exact (mul_le_mul hsK H (by positivity) hk).trans_eq (by ring)
   refine ⟨?_,?_,?_⟩
   · calc

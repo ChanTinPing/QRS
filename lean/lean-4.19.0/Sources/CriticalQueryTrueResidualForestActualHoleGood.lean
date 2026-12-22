@@ -73,7 +73,6 @@ theorem forest_actual_hole_all_centered_rows (G : SimpleGraph V) [DecidableRel G
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply sum_le_sum
   intro S hS
-  dsimp only
   split
   · rename_i hbad
     obtain ⟨J,hJS,hJK,v,hv,he⟩ := hbad
@@ -100,9 +99,9 @@ theorem forest_actual_hole_all_centered_rows (G : SimpleGraph V) [DecidableRel G
       forest_hole_row_mean_center G R v hvR k m D B K hm hmK hRoom hSmall hDeg
         (hB v hvR) d σ hdn hδ
     by_cases hbS : BS S
-    · rw [if_pos hbS]; split <;> norm_num
+    · rw [ite_eq_left hbS]; split <;> norm_num
     · by_cases hbR : BR S
-      · rw [if_neg hbS,if_pos hbR]; norm_num
+      · rw [ite_eq_right hbS,ite_eq_left hbR]; norm_num
       · exfalso
         have hs : |f (S\J)-μs|<ts+(K:ℝ)*((D:ℝ)+1) :=
           lt_of_not_ge (fun hh=>hbS ⟨J,hJS,hJK,hh⟩)
@@ -140,21 +139,21 @@ theorem forest_actual_single_omission_bad_mass (G : SimpleGraph V) [DecidableRel
   refine (sliceMean_mono R k _ _ ?_).trans h
   intro S
   by_cases hs : ForestGoodHoleRows G R S p E
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     split <;> norm_num
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     have he : ∃ J⊆S,J.card≤1 ∧
       ∃ v∈residualClosedHole G R (S\J),
         E≤|(∑ y∈residualClosedHole G R (S\J),forestAdjMatrix G v y)-
           p*((residualClosedHole G R (S\J)).card:ℝ)| := by
       unfold ForestGoodHoleRows at hs
       dsimp only at hs
-      push_neg at hs
+      push Not at hs
       obtain ⟨z,hz,v,hv,hr⟩ := hs
       refine ⟨{z},singleton_subset_iff.mpr hz,by simp,v,?_,?_⟩
       · simpa only [sdiff_singleton_eq_erase] using hv
       · simpa only [sdiff_singleton_eq_erase] using hr.le
-    rw [if_pos he]
+    rw [ite_eq_left he]
 
 omit [DecidableEq V] in
 theorem forest_slice_second_moment_tail (R : Finset V) (k : ℕ) (hk : k≤R.card)

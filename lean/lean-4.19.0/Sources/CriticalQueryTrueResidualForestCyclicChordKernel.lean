@@ -69,17 +69,17 @@ theorem forest_arc_chord_short_mass
     unfold forestKernelApply f forestPointAtom
     simp only [mul_ite,mul_one,mul_zero]
     by_cases hz : z=x
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       refine le_trans ?_ (by linarith : (1:ℝ)≤c+1)
       rw [←hRow z]
       exact sum_le_sum (fun y _=>by
         by_cases h : G.Adj x y
-        · rw [if_pos h]
-        · rw [if_neg h]; exact hP _ _)
-    · exact (hCD z x hz).trans_eq (by rw [if_neg hz,add_zero])
+        · rw [ite_eq_left h]
+        · rw [ite_eq_right h]; exact hP _ _)
+    · exact (hCD z x hz).trans_eq (by rw [ite_eq_right hz,add_zero])
   refine (forest_kernel_row_mono P hP _ _ hm (a+1) x).trans ?_
   rw [forest_kernel_row_affine P hRow]
-  exact (add_le_add_left (forest_kernel_atom_return_cap univ P (fun x _ y _=>hP x y)
+  exact (add_le_add_right (forest_kernel_atom_return_cap univ P (fun x _ y _=>hP x y)
     (fun x _=>hRow x) b (fun x _ y _=>hCap x y) x (mem_univ x) a x (mem_univ x)) c).trans_eq (add_comm _ _)
 
 theorem forest_kernel_pointwise_mix
@@ -98,7 +98,7 @@ theorem forest_kernel_pointwise_mix
     unfold f forestPointAtom
     split <;> ring
   have hY : (∑ z,w z*(f z)^2)≤w y := by
-    simp_rw [hy,sum_add_distrib,←sum_mul,hwt,one_mul,mul_ite,mul_zero,sum_ite_eq',mem_univ,if_true]
+    simp_rw [hy,sum_add_distrib,←sum_mul,hwt,one_mul,mul_ite,mul_zero,sum_ite_eq',mem_univ,ite_true]
     nlinarith only [sq_nonneg (w y)]
   have h := forest_kernel_l2_iterate (univ:Finset V) Q w f δ hδ hL2 k
   have hPt : w x*(forestKernelIterate univ Q f k x)^2 ≤

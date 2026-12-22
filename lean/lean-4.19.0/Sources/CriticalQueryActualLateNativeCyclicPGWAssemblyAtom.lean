@@ -35,8 +35,12 @@ theorem native_pgw_kernel_atom_mass {X Y : Type*} [Fintype X] [Fintype Y] [Decid
   rw [Fintype.sum_prod_type]
   apply sum_congr rfl
   intro x _
-  simp only [join,←mul_ite, mul_zero,←mul_sum]
-  simp
+  simp only [join]
+  rw [Finset.sum_eq_single y]
+  · exact ite_eq_left rfl
+  · intro z _ hz
+    exact ite_eq_right hz
+  · exact fun h => (h (mem_univ y)).elim
 
 /-- Once successful histories of a labelled key recover the unique ring
 profile and inject into the order fibre, all label/count factorials cancel.
@@ -69,7 +73,7 @@ theorem native_cyclic_pgw_atom_of_recognized_fibre {r W T L : ℕ}
   have hSeed : P.mass v*B=Real.exp (-(∑ l : Fin L,nativeCyclicLengthIntensity μ l))*μ^t :=
     native_pgw_seed_count_mass_with_orbit μ hμ j
   change P.mass v*(B*((Real.exp (-μ))^s*μ^(s-t)/(r.descFactorial s:ℝ)))=_
-  rw [←mul_assoc,hSeed,←Real.exp_nat_mul]
+  rw [←mul_assoc,hSeed,←Real.exp_natCast_mul]
   have hPow : μ^t*μ^(s-t)=μ^s := by rw [←pow_add,Nat.add_sub_of_le hT]
   have hE : Real.exp (-(∑ l : Fin L,nativeCyclicLengthIntensity μ l))*Real.exp ((s:ℝ)*(-μ))=
       Real.exp (-(∑ l : Fin L,nativeCyclicLengthIntensity μ l)-μ*(s:ℝ)) := by rw [←Real.exp_add]; congr 1; ring

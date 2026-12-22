@@ -63,7 +63,6 @@ theorem forest_hole_perron_long_ear_prob (H : Finset V)
   have e : q^m=q^(m-1)*q := by rw [←pow_succ,Nat.sub_add_cancel (show 1≤m by omega)]
   rw [mul_pow,e]
   field_simp [hq.ne',hLam.ne']
-  ring
 
 theorem forest_ear_weight_sum (I : Finset ℕ) (M : ℕ) (hI : I⊆range M)
     (W : ℕ→ℝ) (q B C nu : ℝ) (hq : 0≤q) (hB : 0≤B) (hC : 0≤C)
@@ -74,8 +73,8 @@ theorem forest_ear_weight_sum (I : Finset ℕ) (M : ℕ) (hI : I⊆range M)
   classical
   have hM (m : ℕ) (hm : m∈I) : W m≤(if m=2 then q*B else 0)+C*nu^m := by
     by_cases he : m=2
-    · subst m; rw [if_pos rfl]; exact h2.trans (le_add_of_nonneg_right (by positivity))
-    · rw [if_neg he,zero_add]; exact hLong m hm (by have := hMin m hm; omega)
+    · subst m; rw [ite_eq_left rfl]; exact h2.trans (le_add_of_nonneg_right (by positivity))
+    · rw [ite_eq_right he,zero_add]; exact hLong m hm (by have := hMin m hm; omega)
   refine (sum_le_sum hM).trans ?_
   rw [sum_add_distrib,←mul_sum,sum_ite_eq']
   have hS : (∑ m∈I,nu^m)≤1/(1-nu) :=

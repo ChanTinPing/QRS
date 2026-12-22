@@ -102,7 +102,7 @@ theorem staticActualCommonSameComponentMoment {k : ℕ} (hk : k<2) (d s K : ℕ)
       (staticTrueSameComponentScore s G) else 0)≤2*observedSingleSeedBound V s := by
   classical
   let R := {G : StaticParityGraphType V k // keptGraph G=true}
-  letI : Fintype R := Subtype.fintype _
+  let : Fintype R := Subtype.fintype _
   let Q (G : StaticParityGraphType V k) := uniformMatchingSection staticGraphEdgeCount P (staticGraphEdgeCount G)
   let mass (G : StaticParityGraphType V k) := min (P G) (Q G)
   let H (G : StaticParityGraphType V k) := staticTrueSameComponentScore s G
@@ -150,11 +150,11 @@ theorem staticActualCommonSameComponentMoment {k : ℕ} (hk : k<2) (d s K : ℕ)
   intro g _
   cases hg : keptGraph g
   · simp [hg,kept]
-  · simp only [hg,if_true,score]
+  · simp only [ite_true,score]
     congr 1
     apply Finset.sum_congr rfl
     intro b _
-    simp only [kept,hg,Bool.true_and,staticObservedSingleSeedScore,staticCappedKey,score]
+    simp only [kept,hg,Bool.true_and,staticObservedSingleSeedScore,staticCappedKey]
     rw [hUV g hg]
 
 
@@ -383,7 +383,7 @@ theorem staticActual_allRoot_component_numerics
   have he : n^(2:ℝ)*n^(1/2:ℝ)=n^(5/2:ℝ) := by
     rw [←Real.rpow_add hn0]; norm_num
   rw [show (-(3/2):ℝ)=5/2-4 by norm_num,Real.rpow_sub hn0]
-  rw [←he,Real.rpow_two]
+  rw [←he,Real.rpow_two,show n^(4:ℝ) = n^(4:ℕ) by norm_num]
   simp only [div_eq_mul_inv]
   ring
 

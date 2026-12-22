@@ -96,10 +96,10 @@ theorem disjoint_edge_local (A : V→V→Bool) (hZ : ∀ v,A v v=false) (u x v y
     have uy : u≠y ↔ y≠u := ⟨Ne.symm,Ne.symm⟩
     have xy : x≠y ↔ y≠x := ⟨Ne.symm,Ne.symm⟩
     rw [uv,uy,xy]
-    simp [hvy,hux,and_comm,and_left_comm,and_assoc]
+    simp [hvy,hux,and_left_comm,and_assoc]
   by_cases h : (v≠u ∧ v≠x) ∧ (y≠u ∧ y≠x)
-  · rw [if_pos (he.mpr h),if_pos h]
-  · rw [if_neg h,if_neg (fun h' => h (he.mp h')),mul_zero]
+  · rw [ite_eq_left (he.mpr h),ite_eq_left h]
+  · rw [ite_eq_right h,ite_eq_right (fun h' => h (he.mp h')),mul_zero]
 
 theorem weightedDisjoint_center (A : V→V→Bool)
     (hZ : ∀ v,A v v=false) (hS : ∀ u v,A u v=A v u) :

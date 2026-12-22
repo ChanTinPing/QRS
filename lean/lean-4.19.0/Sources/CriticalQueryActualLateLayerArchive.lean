@@ -43,7 +43,8 @@ theorem literal_layer_book_on_width {W : ℕ} (C U : ℕ)
     | none =>
       let Q := beginCohortBook S.known
       refine ⟨Q,?_,archiveWidth_root _ U hNow⟩
-      simp [Q,componentBatches_begin,literalLayerTape,literalLayerStamp,trailingPops,List.foldl_append]
+      simp [Q,literalLayerTape,literalLayerStamp,trailingPops,List.foldl_append]
+      exact componentBatches_begin _
     | some k =>
       have hG : ordinalCountActionGood (ordinalFromCounts h) C (some k) := hGood.2
       have hFlat := (layer_ordinal_matches_flat_on_good C h hGood.1).2
@@ -57,7 +58,7 @@ theorem literal_layer_book_on_width {W : ℕ} (C U : ℕ)
       let Q := recordPop S.queue q x xs born hx
       refine ⟨Q,?_,archiveWidth_record _ q _ _ _ hx U hq hNow⟩
       have hStamp : literalLayerStamp S (some k)=some (x,born) := by simp [literalLayerStamp,hx,born]
-      rw [show componentBatches Q=componentBatches q++[(x,born)] from
+      erw [show componentBatches Q=componentBatches q++[(x,born)] from
         componentBatches_recordPop _ q _ _ _ hx,hT]
       simp only [literalLayerTape]
       change _=trailingPops [] (literalLayerTape h++[literalLayerStamp S (some k)])

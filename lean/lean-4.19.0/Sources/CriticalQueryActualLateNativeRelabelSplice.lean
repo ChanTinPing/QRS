@@ -39,9 +39,9 @@ theorem uniformly_relabel_equivalence_transport {A B : Type*}
     have h := Equiv.swap_apply_left (e.permCongr.symm a) (e.permCongr.symm b)
     change g (e.permCongr.symm a)=e.permCongr.symm b at h
     calc
-      e.permCongr (g z)=b ↔ g z=e.permCongr.symm b := e.permCongr.apply_eq_iff_eq_symm_apply
+      e.permCongr (g z)=b ↔ g z=e.permCongr.symm b := e.permCongr.eq_symm_apply.symm
       _ ↔ z=e.permCongr.symm a := by rw [←h,g.injective.eq_iff]
-      _ ↔ e.permCongr z=a := (e.permCongr.apply_eq_iff_eq_symm_apply).symm
+      _ ↔ e.permCongr z=a := (e.permCongr.eq_symm_apply.symm).symm
   unfold uniformlyRelabelPairs
   change mapLaw (mapLaw p (fun σ=>E.image (Prod.map σ σ))) (fun C=>C.image (Prod.map e e))=
     mapLaw q (fun σ=>(E.image (Prod.map e e)).image (Prod.map σ σ))
@@ -89,7 +89,6 @@ theorem native_spliced_labelled_sample_read
   have hRight := uniformly_relabel_equivalence_transport
     (readEnumerationPairs (Subtype.val ∘ e.trans u₁) (literalInducedPairs G S)) e
   have hEq := congrArg (fun p=>mapLaw p (fun U=>U.image (Prod.map e e))) hP
-  dsimp only at hEq
   rw [hLeft,hRight,hRead] at hEq
   change uniformlyRelabelPairs ((concatenateDisjointPairs P Q).image (Prod.map e e))=
     uniformlyRelabelPairs ((readEnumerationPairs (Subtype.val ∘ e.trans u₁) (literalInducedPairs G S)).image

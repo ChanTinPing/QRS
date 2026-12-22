@@ -28,7 +28,7 @@ theorem degree_gate_parameter_deriv_under_integral (F J : ℝ→ℝ→ℝ)
   have hJm : AEStronglyMeasurable (J a) μ :=
     (hJ.mono Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc
   have hae : ∀ᵐ t ∂μ,t∈Ioc (0:ℝ) b := ae_restrict_mem measurableSet_Ioc
-  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (bound:=fun _=>C) hr
+  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (bound:=fun _=>C) (Metric.ball_mem_nhds _ hr)
     hN hInt hJm (hae.mono hB) (integrable_const _) (hae.mono hD)).2
 
 end

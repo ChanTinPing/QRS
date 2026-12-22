@@ -67,7 +67,7 @@ theorem true_rank_poisson_local_bill (G : SimpleGraph V) [DecidableRel G.Adj]
   let U := canonicalHistory G T hist
   let H := readHistory (trueVisibleFIFOReadout G T W (rankBin J B)) hist
   by_cases hGuard : trueRankPoissonReadGuard G T r J B W p h hist
-  · simp only [trueRankPoissonCost,if_pos hGuard]
+  · simp only [trueRankPoissonCost,ite_eq_left hGuard]
     have hDec : visibleFIFOState H=stateSize U.state := hGuard.1
     have hRaw := hGuard.2
     change (match U.state.queue.current with
@@ -102,7 +102,7 @@ theorem true_rank_poisson_local_bill (G : SimpleGraph V) [DecidableRel G.Adj]
         (fun j=>rankBinPart_exact_color B hB A (List.nodup_cons.mp hRaw.old_noDup).2 hRaw.capacity j)
         (by simpa only [hk,Nat.cast_add,Nat.cast_one] using hRaw.noneTrue)
       simpa only [hDec,stateSize,hk,Nat.cast_add,Nat.cast_one] using hN
-  · rw [trueRankPoissonCost,if_neg hGuard,hsq_aff]
+  · rw [trueRankPoissonCost,ite_eq_right hGuard,hsq_aff]
     have hA : 0≤aff
       (mapLaw (arrivalLaw G (canonicalSchedule G T hist)) (trueVisibleFIFOReadout G T W (rankBin J B) hist))
       (visibleFIFOPoisson r W p (rankBinSize (J:=J) B)

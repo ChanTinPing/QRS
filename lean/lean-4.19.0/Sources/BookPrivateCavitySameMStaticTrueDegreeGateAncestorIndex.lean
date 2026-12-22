@@ -13,7 +13,7 @@ def degreeGateAncestorAt (W : DegreeGateWord) (i : Fin W.length) : DegreeGateWor
 
 theorem degree_gate_ancestor_at_length (W : DegreeGateWord) (i : Fin W.length) :
     (degreeGateAncestorAt W i).1.length=i.1 := by
-  simp [degreeGateAncestorAt,Nat.min_eq_left i.2.le]
+  simp [degreeGateAncestorAt]
 
 theorem degree_gate_ancestor_at_injective (W : DegreeGateWord) :
     Function.Injective (degreeGateAncestorAt W) := by

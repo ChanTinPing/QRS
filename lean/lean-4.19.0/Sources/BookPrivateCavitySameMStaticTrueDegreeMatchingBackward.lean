@@ -46,7 +46,7 @@ theorem link_theta_backward_identity (E : Finset (V×V)) (rho : (V×V)→ℝ)
   by_cases h : v=e.1 ∨ v=e.2
   · simp [h]
     ring
-  · simp only [h,not_false_eq_true,if_true,if_false,afterLinkPair_erase]
+  · simp only [h,not_false_eq_true,ite_true,ite_false,afterLinkPair_erase]
     ring
 
 theorem matching_value_energy_exact (E : Finset (V×V)) (rho : (V×V)→ℝ)

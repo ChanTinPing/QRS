@@ -18,9 +18,9 @@ theorem rowOK_iff_no_two (A : V→V→Bool) (l r : V→Bool) :
     cases b <;> simp_all
   · intro h x y hxy
     constructor
-    · cases hx : l x <;> cases hy : l y <;> simp [hx,hy]
+    · cases hx : l x <;> cases hy : l y <;> simp
       exact (h false x y hx hy hxy).elim
-    · cases hx : r x <;> cases hy : r y <;> simp [hx,hy]
+    · cases hx : r x <;> cases hy : r y <;> simp
       exact (h true x y hx hy hxy).elim
 
 theorem row_mod_eq_iff_sign (k j : ℕ) :
@@ -46,7 +46,7 @@ theorem colourPairAllowed_to_orientation_fibre (A : V→V→Bool) (r₀ r : Bool
   unfold colourPairAllowed at h₀ ⊢
   rw [hB]
   unfold rowShape rowParityRelative
-  simp only [zero_add,boolSign,if_true,mul_one,←row_mod_eq_iff_sign,boolNat]
+  simp only [zero_add,boolSign,ite_true,mul_one,←row_mod_eq_iff_sign,boolNat]
   constructor
   · rintro ⟨hs,hp,hR⟩
     exact ⟨⟨hs,hR⟩,(hp false).trans (h₀.2.1 false).symm,(hp true).trans (h₀.2.1 true).symm⟩

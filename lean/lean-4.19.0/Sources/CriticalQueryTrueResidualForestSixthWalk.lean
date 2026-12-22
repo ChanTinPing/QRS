@@ -63,7 +63,7 @@ theorem forest_symmetric_three_step_interp (H : Finset X) (A : X→X→ℝ)
   · simp only [hv0,zero_pow (by decide : 3 ≠ 0)]
     exact mul_nonneg (sq_nonneg _) hz
   have hp : 0<v := lt_of_le_of_ne hv (Ne.symm hv0)
-  apply (mul_le_mul_right hp).mp
+  apply (mul_le_mul_iff_left₀ hp).mp
   calc
     _ = (v^2)^2 := by ring
     _ ≤ (u*w)^2 := pow_le_pow_left₀ (sq_nonneg _) h1 _

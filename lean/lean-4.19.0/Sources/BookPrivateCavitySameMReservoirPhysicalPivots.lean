@@ -24,7 +24,7 @@ theorem mask_union_family {J : Type*} [Fintype J] (P : J→(K→Bool)→Prop) (q
       split
       · rename_i hB
         obtain ⟨j,hj⟩ := hB
-        have he : f j b=maskWeight q b := if_pos hj
+        have he : f j b=maskWeight q b := ite_eq_left hj
         rw [←he]
         exact Finset.single_le_sum (fun j _ => hf j b) (Finset.mem_univ j)
       · exact Finset.sum_nonneg fun j _ => hf j b
@@ -71,15 +71,15 @@ theorem physical_pivot_all_tails (A : V→V→Bool) (d q : ℝ) (hD : ∀ v,degr
 omit [Fintype (Sym2 V)] in
 theorem physicalTriangle_card (C : Finset (Sym2 V)) (hC : C∈physicalTriangleSites) : C.card=3 := by
   obtain ⟨x,y,z,hxy,hxz,hyz,rfl⟩ := (physicalTriangleSites_mem C).mp hC
-  have he : Sym2.mk (x,y)∉pivotLegs x y z := by
+  have he : Sym2.mk x y∉pivotLegs x y z := by
     intro hh
     simp only [pivotLegs,Finset.mem_insert,Finset.mem_singleton] at hh
-    rcases hh with hh|hh <;> rcases Sym2.mk_eq_mk_iff.mp hh with he|he
-    · exact hyz (congrArg Prod.snd he)
-    · exact hxz (congrArg Prod.fst he)
-    · exact hxy (congrArg Prod.fst he)
-    · exact hxz (congrArg Prod.fst he)
-  rw [pivotTriangle,Finset.card_insert_of_not_mem he,pivotLegs_card hxy hxz]
+    rcases hh with hh|hh <;> rcases Sym2.eq_iff.mp hh with ⟨ha,hb⟩|⟨ha,hb⟩
+    · exact hyz hb
+    · exact hxz ha
+    · exact hxy ha
+    · exact hxz ha
+  rw [pivotTriangle,Finset.card_insert_of_notMem he,pivotLegs_card hxy hxz]
 
 theorem physical_admissible_of_good_pivots (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (b : Sym2 V→Bool) (k : ℕ) (hGood : ∀ xy,¬pivotMaskBad A k xy b)
@@ -105,7 +105,7 @@ theorem physical_admissible_of_good_pivots (A : V→V→Bool) (sym : ∀x y,A x 
     have hB : ¬(k≤maskCard (binaryLegSites A x y) b ∨
       k≤(maskGroupSuccess (pivotThirds x y) (pivotLegs x y) b).card) :=
       fun hh => hGood (x,y) ⟨hxy,hh⟩
-    push_neg at hB
+    push Not at hB
     have hh := physical_constraint_incident_bound A sym b x y
     omega
   · intro e _ C hC hSub

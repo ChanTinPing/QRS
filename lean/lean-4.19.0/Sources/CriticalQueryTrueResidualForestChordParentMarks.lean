@@ -32,7 +32,7 @@ theorem forest_chord_parent_set_card (t : ForestShape)
     calc
       _ ≤ ∑ i∈E,(1:ℕ) := sum_le_sum (by
         intro i hi
-        cases hp : forestPosParent t i <;> simp [hp])
+        cases hp : forestPosParent t i <;> simp)
       _ = _ := by simp
   change (E ∪ E.biUnion (fun i=>(forestPosParent t i).toList.toFinset)).card≤4*F.card
   exact (card_union_le _ _).trans (by omega)

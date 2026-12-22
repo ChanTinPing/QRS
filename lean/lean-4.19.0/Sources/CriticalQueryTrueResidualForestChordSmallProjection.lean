@@ -130,7 +130,7 @@ theorem forest_chart_reduced_size (C : ForestMarkedChart V X) (S M : Finset V)
       _ = ∑ i∈S\M,(2:ℕ) := by simp; ring
       _ ≤ ∑ i∈S\M,(C.children S i).card := sum_le_sum (fun i hi=>hBranch i (mem_sdiff.mp hi).1 (mem_sdiff.mp hi).2)
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg sdiff_subset (fun _ _ _=>Nat.zero_le _)
-  have hs := card_sdiff hMin
+  have hs := card_sdiff_of_subset hMin
   have hm := card_le_card hMin
   omega
 
@@ -236,13 +236,13 @@ theorem forest_chart_small_mark_projection (H : Finset X) (C : ForestMarkedChart
   have hMain : ∀ n, Main n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       dsimp only [Main]
       intro C S hsize hMS hValid
       by_cases hBr : ∀ i∈S,i∉M → 2≤(C.children S i).card
       · exact ⟨C,S,[],hMS,Subset.rfl,forest_chart_reduced_size C S M hMS hBr,
           hValid,List.nodup_nil,by simp,fun _ h=>False.elim (List.not_mem_nil h),fun _ _ _ _ _ _=>rfl⟩
-      · push_neg at hBr
+      · push Not at hBr
         obtain ⟨v,hv,hvM,hsmall⟩ := hBr
         have hl : (S.erase v).card<n := hsize ▸ card_erase_lt_of_mem hv
         have hnewM : M⊆S.erase v := fun u hu=>mem_erase.mpr ⟨fun he=>hvM (he ▸ hu),hMS hu⟩
@@ -321,7 +321,9 @@ theorem forest_physical_chart_valid (H : Finset X) (G : SimpleGraph X) (t : Fore
   · intro i hi p hp
     apply forest_raw_mark_row_sum H G hH
     cases p with
-    | none => simpa [forestAllowed] using hne
+    | none =>
+      obtain ⟨z,hz⟩ := hne
+      exact ⟨z,mem_filter.mpr ⟨hz,trivial⟩⟩
     | some x => exact hH x hp
 
 /-- Actual finite hom law, reduced to at most twice the actual named

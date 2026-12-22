@@ -47,13 +47,15 @@ theorem forest_root_cycle_support_mass (G : SimpleGraph V) (S : Finset (Finset V
   have hBound : F.card≤(univ.filter W).card := by
     apply card_le_card_of_injOn (s:=F) (t:=univ.filter W) (fun D=>if h : D∈F then f D h else fun _=>x)
     · intro D hD
-      rw [dif_pos hD]
+      change D∈F at hD
+      dsimp only
+      rw [dite_eq_left hD]
       exact mem_filter.mpr ⟨mem_univ _,(hs D hD).choose_spec.2.2.2,(hs D hD).choose_spec.2.1⟩
     · intro D hD C hC he
       change D∈F at hD
       change C∈F at hC
       dsimp only at he
-      rw [dif_pos hD,dif_pos hC] at he
+      rw [dite_eq_left hD,dite_eq_left hC] at he
       have hEq : f D hD=f C hC := he
       exact (hs D hD).choose_spec.2.2.1.symm.trans ((congrArg (fun z=>univ.image z) hEq).trans
         (hs C hC).choose_spec.2.2.1)
@@ -63,11 +65,11 @@ theorem forest_root_cycle_support_mass (G : SimpleGraph V) (S : Finset (Finset V
   apply sum_le_sum
   intro z hz
   by_cases hw : W z
-  · rw [if_pos hw,if_pos hw.1]
+  · rw [ite_eq_left hw,ite_eq_left hw.1]
     unfold forestCyclicTapeWeight forestAdjMatrix
-    simp only [hw.2,if_true,prod_const_one,Nat.cast_one]
+    simp only [hw.2,ite_true,prod_const_one,Nat.cast_one]
     simp
-  · rw [if_neg hw,Nat.cast_zero]
+  · rw [ite_eq_right hw,Nat.cast_zero]
     split
     · exact prod_nonneg (fun i _=>by unfold forestAdjMatrix; split <;> positivity)
     · exact le_rfl

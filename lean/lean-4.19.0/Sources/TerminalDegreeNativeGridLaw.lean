@@ -41,9 +41,10 @@ theorem degree_native_grid_probability {R m fuel J M : ℕ} {q δ : ℝ}
   let P₀ := gridLaw (E:=OfferType os) m
   let T₀ := degreePhysicalProxy N g os L m fuel
   let proj (x : DegreeDriverKey g os L R→Fin (m+1)) (t : OfferType os) := x (Sum.inl t)
-  let T := T₀∘proj
-  letI dec (y : DegreeDriverKey g os L R→Fin (m+1)) : DecidableRel (T y).Adj :=
-    inferInstanceAs (DecidableRel (degreePhysicalProxy N g os L m fuel (proj y)).Adj)
+  let T (y : DegreeDriverKey g os L R→Fin (m+1)) := degreePhysicalProxy N g os L m fuel (proj y)
+  let dec (y : DegreeDriverKey g os L R→Fin (m+1)) : DecidableRel (T y).Adj := by
+    unfold T
+    infer_instance
   let F (u : Fin N) := terminalSeedWitnessLaw P (degreePhysicalSeedLaw g N u (hu u)) R
   let k (u : Fin N) (h : List (Fin N×DegreeDriverRecord g os L R m)) :=
     join (degreePhysicalSeedLaw g N u (hu u))
@@ -69,7 +70,7 @@ theorem degree_native_grid_probability {R m fuel J M : ℕ} {q δ : ℝ}
     (fun u a=>(hRate u a).1) (fun u a=>(hRate u a).2)
     (fun u z _=>by
       obtain ⟨x,s⟩ := z
-      simpa only [Lb,Ub,aud,id,T,T₀,proj,Function.comp_apply] using
+      simpa only [Lb, Ub, aud, id, T, proj, terminalTruthTrialCount] using
         degree_physical_grid_path_bracket g os L m R fuel J u x s)
   rw [Fintype.card_fin] at hB
   have hm : mapLaw P proj=P₀ :=
@@ -88,8 +89,8 @@ theorem degree_native_grid_probability {R m fuel J M : ℕ} {q δ : ℝ}
     rfl
   rw [hProb,hProb'] at hE
   change probability P₀ (fun z=>degreeRatioBad (degreePhysicalGraph N g) (T₀ z) q δ)≤_
-  rw [hE]
-  simpa only [T,Function.comp_def,proj,T₀,P] using hB
+  change probability P ((fun z => degreeRatioBad (degreePhysicalGraph N g) (T₀ z) q δ) ∘ proj) ≤ _ at hB
+  exact hE.trans_le hB
 
 theorem degree_native_rank_probability {R fuel : ℕ} {q δ : ℝ}
     (hi : ∀ T∈os,Eligible g T) (hg : g.Nodup) (hf : Fintype.card (OfferType os)≤fuel)

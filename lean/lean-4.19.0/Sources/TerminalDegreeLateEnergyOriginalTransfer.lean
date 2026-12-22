@@ -71,7 +71,7 @@ theorem terminal_late_prefix_guarded_energy {V : Type*} [Fintype V] [Nonempty V]
         (if traceGood good 0 g w then 0 else 1)+
         2/t*(if traceGood good 0 g w then terminalVectorEnergy (Q (host g w)) + B (host g w) else 0) := by
     by_cases hh : traceGood good 0 g w
-    · simp only [hh,if_true,zero_add]
+    · simp only [hh,ite_true,zero_add]
       let G := host g w
       let L := suffixLaw T G
       have hTr : good H G := by simpa [G] using hr hh
@@ -100,7 +100,6 @@ theorem terminal_late_prefix_guarded_energy {V : Type*} [Fintype V] [Nonempty V]
       refine hMean.trans_eq ?_
       change 2*terminalVectorEnergy (Q G)+2*B G=(2/t*(terminalVectorEnergy (Q G)+B G))*t
       field_simp [ht.ne']
-      ring
     · simpa [hh] using terminal_late_outcome_prob_le_one (suffixLaw T (host g w))
         (fun a=>decide (t<terminalVectorEnergy (D (suffixTerminal T (host g w) a))))
   unfold prob at ⊢
@@ -128,8 +127,7 @@ theorem terminal_late_prefix_guarded_energy {V : Type*} [Fintype V] [Nonempty V]
   rw [←show PrefixMixture.mean P (fun w=>if traceGood good 0 g w then (0:ℝ) else 1)=1-p from hBad]
   unfold PrefixMixture.mean
   rw [mul_sum,mul_sum]
-  simp only [mul_assoc]
-  simp only [P,mul_assoc,mul_left_comm,mul_comm]
+  simp only [P,mul_assoc,mul_comm]
 
 #print axioms terminal_late_prefix_guarded_energy
 end

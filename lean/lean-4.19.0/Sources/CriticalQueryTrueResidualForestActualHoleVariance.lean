@@ -75,7 +75,7 @@ theorem forest_actual_hole_density_variance (G : SimpleGraph V) [DecidableRel G.
     refine hSq.trans ?_
     have hb : 1≤bad (insert x T)+bad (insert y T) := by
       unfold bad
-      rw [if_neg hgood]
+      rw [ite_eq_right hgood]
       split <;> norm_num
     have hb' : (W ((D:ℝ)+p*(R.card:ℝ)))^2≤
         (W ((D:ℝ)+p*(R.card:ℝ)))^2*(bad (insert x T)+bad (insert y T)) := by

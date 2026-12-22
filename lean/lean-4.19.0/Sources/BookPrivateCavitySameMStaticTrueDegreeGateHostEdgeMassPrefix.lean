@@ -99,7 +99,7 @@ theorem degree_gate_native_edge_mass_prefix_small_from_raw {a v : ℝ}
       rw [hC']
       unfold B degreeGatePrefixEdgeMassThreshold
       rw [show (5/2+1/40960:ℝ)=1+(3/2+1/40960) by ring,Real.rpow_add hN0,Real.rpow_one]
-      field_simp; ring
+      field_simp
     have hLe := hTail.trans (add_le_add hStrong (div_le_div_of_nonneg_right hSmaller hB.le))
     rw [hQuot] at hLe
     exact hLe

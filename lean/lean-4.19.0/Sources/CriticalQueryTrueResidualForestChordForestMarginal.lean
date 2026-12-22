@@ -24,8 +24,9 @@ theorem forest_forest_marginal_ratio (H : Finset X) (G : SimpleGraph X) (D : ℝ
     (3/4:ℝ)*w ≤ forestMarkProb H G t none i x ∧
     forestMarkProb H G t none i x ≤ (5/4:ℝ)*w := by
   have hP := forest_allowed_nonempty_from_degree H G hd
-  have hnone : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using
-    (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+  have hnone : (forestAllowed H G none).Nonempty := by
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   induction t with
   | nil => exact nomatch i
   | cons c s ic ih =>

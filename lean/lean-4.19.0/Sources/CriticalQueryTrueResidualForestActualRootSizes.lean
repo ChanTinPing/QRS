@@ -76,8 +76,9 @@ theorem forest_label_root_size (G : SimpleGraph X) (f : V→X) (hInj : Function.
   · intro x hx
     have h : H.Reachable x (e v) := ConnectedComponent.eq.mp (mem_filter.mp hx).2
     refine ⟨e.symm x,?_ ,e.apply_symm_apply x⟩
-    have h' := h.map φ.symm.toHom
-    exact mem_filter.mpr ⟨mem_univ _,ConnectedComponent.eq.mpr (by simpa [φ] using h')⟩
+    have h' : (G.comap f).Reachable (e.symm x) (e.symm (e v)) := h.map φ.symm.toHom
+    rw [e.symm_apply_apply] at h'
+    exact mem_filter.mpr ⟨mem_univ _,ConnectedComponent.eq.mpr h'⟩
 
 end
 end JSP960.CriticalQuery.Predictable

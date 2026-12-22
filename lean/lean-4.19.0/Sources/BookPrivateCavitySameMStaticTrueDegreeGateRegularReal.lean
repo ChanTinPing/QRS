@@ -68,17 +68,17 @@ theorem degree_gate_regular_mass_continuous (C : Catalog (E := E) (T := T))
   | zero =>
     convert (continuous_const : Continuous (fun _ : ℝ => (1:ℝ))) using 1
     funext t
-    simp [Catalog.gatedMass,Catalog.gatedSurvives,Catalog.gatedTapeLaw,Measure.dirac_apply_of_mem (mem_univ _)]
+    simp [Catalog.gatedMass,Catalog.gatedSurvives,Catalog.gatedTapeLaw]
     exact congrArg ENNReal.toReal (measure_univ (μ:=Measure.dirac PUnit.unit))
   | succ n ih =>
     simp_rw [degree_gate_regular_product_toReal C τ a]
-    refine continuous_const.mul (continuous_finset_prod _ fun q _=>continuous_const.sub ?_)
+    refine continuous_const.mul (continuous_finsetProd _ fun q _=>continuous_const.sub ?_)
     simp_rw [degree_gate_regular_hit_toReal_integral C _ n e q _ (fun g=>ih g (some q))]
     have hF : Continuous (fun x=>
       (C.gatedMass (degreeGateFixedTypeClock τ a) n (C.left e q) (some q) x).toReal*
       (C.gatedMass (degreeGateFixedTypeClock τ a) n (C.right e q) (some q) x).toReal) :=
       (ih _ _).mul (ih _ _)
     exact (continuous_primitive (fun _ _=>hF.intervalIntegrable _ _) 0).comp
-      (continuous_subtype_val.comp continuous_clipTime)
+      (continuous_subtypeVal.comp continuous_clipTime)
 end
 end JSP960.BookPrivateCavity

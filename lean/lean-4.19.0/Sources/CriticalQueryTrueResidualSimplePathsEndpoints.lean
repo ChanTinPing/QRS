@@ -113,7 +113,8 @@ theorem short_actual_roster_endpoints
       have hm := hQ l hMem
       have hN' := hN
       rw [hSplit] at hN'
-      exact (List.nodup_append.mp hN').2.2 (e ▸ hm) (by simp)
+      rw [e] at hm
+      exact (List.nodup_append.mp hN').2.2 _ hm _ List.mem_cons_self rfl
     have hMark : l∈(addresses P Q).toFinset.erase q.1 :=
       Finset.mem_erase.mpr ⟨hNe,List.mem_toFinset.mpr (List.mem_append_right _ hMem)⟩
     obtain ⟨p,hBirth⟩ := hY'.2.2 l hMark

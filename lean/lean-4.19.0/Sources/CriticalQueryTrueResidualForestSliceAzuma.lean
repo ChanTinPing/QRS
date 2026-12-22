@@ -18,22 +18,22 @@ lemma forest_tail_swap_mem (U T : Finset V) (x y : V) (k : ℕ)
     (hx : x∈U) (hxy : x≠y) (hT : T∈(U.erase x).powersetCard k) :
     forestTailSwap T x y ∈ (U.erase y).powersetCard k := by
   obtain ⟨hSub,hK⟩ := mem_powersetCard.mp hT
-  have hn : x∉T := fun h=>not_mem_erase x U (hSub h)
+  have hn : x∉T := fun h=>notMem_erase x U (hSub h)
   by_cases hy : y∈T
-  · simp only [forestTailSwap,hy,if_true]
+  · simp only [forestTailSwap,hy,ite_true]
     apply mem_powersetCard.mpr
     refine ⟨insert_subset (mem_erase.mpr ⟨hxy,hx⟩) (erase_subset_erase _ (hSub.trans (erase_subset _ _))),?_⟩
-    rw [card_insert_of_not_mem (fun hh=>hn (mem_of_mem_erase hh)),card_erase_of_mem hy,hK]
+    rw [card_insert_of_notMem (fun hh=>hn (mem_of_mem_erase hh)),card_erase_of_mem hy,hK]
     have := card_pos.mpr ⟨y,hy⟩
     omega
-  · simp only [forestTailSwap,hy,if_false]
+  · simp only [forestTailSwap,hy,ite_false]
     exact mem_powersetCard.mpr ⟨fun z hz=>mem_erase.mpr ⟨fun he=>hy (he ▸ hz),
       mem_of_mem_erase (hSub hz)⟩,hK⟩
 
 lemma forest_tail_swap_involutive (T : Finset V) (x y : V) (hx : x∉T) :
     forestTailSwap (forestTailSwap T x y) y x = T := by
   by_cases hy : y∈T
-  · simp only [forestTailSwap,hy,if_true,mem_insert_self,erase_insert
+  · simp only [forestTailSwap,hy,ite_true,mem_insert_self,erase_insert
       (fun hh=>hx (mem_of_mem_erase hh)),insert_erase hy]
   · simp [forestTailSwap,hy,hx]
 
@@ -60,12 +60,12 @@ theorem forest_slice_child_mean_oscillation (U : Finset V) (k : ℕ)
     apply sum_bij (fun T _=>forestTailSwap T x y)
     · exact fun T hT=>forest_tail_swap_mem U T x y k hx hxy hT
     · intro S hS T hT h
-      have hSx : x∉S := fun hh=>not_mem_erase x U ((mem_powersetCard.mp hS).1 hh)
-      have hTx : x∉T := fun hh=>not_mem_erase x U ((mem_powersetCard.mp hT).1 hh)
+      have hSx : x∉S := fun hh=>notMem_erase x U ((mem_powersetCard.mp hS).1 hh)
+      have hTx : x∉T := fun hh=>notMem_erase x U ((mem_powersetCard.mp hT).1 hh)
       simpa only [forest_tail_swap_involutive S x y hSx,forest_tail_swap_involutive T x y hTx]
         using congrArg (fun a=>forestTailSwap a y x) h
     · intro T hT
-      have hTy : y∉T := fun hh=>not_mem_erase y U ((mem_powersetCard.mp hT).1 hh)
+      have hTy : y∉T := fun hh=>notMem_erase y U ((mem_powersetCard.mp hT).1 hh)
       exact ⟨forestTailSwap T y x,forest_tail_swap_mem U T y x k hy (Ne.symm hxy) hT,
         forest_tail_swap_involutive T y x hTy⟩
     · intro T _
@@ -80,12 +80,12 @@ theorem forest_slice_child_mean_oscillation (U : Finset V) (k : ℕ)
   apply sum_le_sum
   intro T hT
   have hTu : T⊆U := (mem_powersetCard.mp hT).1.trans (erase_subset _ _)
-  have hTx : x∉T := fun hh=>not_mem_erase x U ((mem_powersetCard.mp hT).1 hh)
+  have hTx : x∉T := fun hh=>notMem_erase x U ((mem_powersetCard.mp hT).1 hh)
   by_cases hTy : y∈T
   · have he : insert y (forestTailSwap T x y)=insert x T := by
-      rw [forestTailSwap,if_pos hTy,insert_comm,insert_erase hTy]
+      rw [forestTailSwap,ite_eq_left hTy,insert_comm,insert_erase hTy]
     simp [he,hL]
-  · exact (by simpa only [forestTailSwap,if_neg hTy] using hLip T x y hTu hx hy hTx hTy)
+  · exact (by simpa only [forestTailSwap,ite_eq_right hTy] using hLip T x y hTu hx hy hTx hTy)
 
 lemma forest_slice_mean_reveal (U : Finset V) (k : ℕ) (hk : k+1≤U.card)
     (f : Finset V→ℝ) :
@@ -118,7 +118,6 @@ lemma forest_slice_cond_mean_deviation (U : Finset V) (k : ℕ) (hk : k+1≤U.ca
   have hEq : μ x-(∑ y∈U,μ y)/(U.card:ℝ)=(∑ v∈U,(μ x-μ v))/(U.card:ℝ) := by
     rw [sum_sub_distrib,sum_const,nsmul_eq_mul]
     field_simp [hN.ne']
-    ring
   rw [hEq,abs_div,abs_of_pos hN]
   apply (div_le_iff₀ hN).mpr
   refine (abs_sum_le_sum_abs _ _).trans ?_
@@ -175,10 +174,11 @@ theorem forest_slice_exchange_mgf (k : ℕ) (U : Finset V) (hk : k≤U.card)
       simp only [a,←mul_sum,sum_sub_distrib,sum_const,nsmul_eq_mul]
       rw [hμ]
       field_simp [hN.ne']
+      simp
     have hExp (v : V) (hv : v∈U) : Real.exp (a v)≤1+a v+(θ*L)^2 := by
       have hh := forest_exp_quadratic (a v) ((hA v hv).trans hθ)
       have hsq := pow_le_pow_left₀ (abs_nonneg _) (hA v hv) 2
-      exact hh.trans (add_le_add_left (by simpa only [mul_pow,sq_abs] using hsq) _)
+      exact hh.trans (add_le_add_right (by simpa only [mul_pow,sq_abs] using hsq) _)
     have hAvg : (∑ v∈U,Real.exp (a v))/(U.card:ℝ)≤Real.exp ((θ*L)^2) := by
       apply (div_le_iff₀ hN).mpr
       calc

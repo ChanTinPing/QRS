@@ -86,7 +86,7 @@ theorem trueFIFO_empty_closed_hole (G : SimpleGraph V) [DecidableRel G.Adj]
       have hCov := hi.2.2.2.2.2.1 hxS
       rw [hA,union_empty] at hCov
       exact mem_inter.mpr ⟨hxS,(mem_union.mp hCov).resolve_left hxD⟩
-  exact ⟨hX,hY,by rw [hY,card_sdiff hD]⟩
+  exact ⟨hX,hY,by rw [hY,card_sdiff_of_subset hD]⟩
 
 theorem trueFIFO_empty_hole_slice (G : SimpleGraph V) [DecidableRel G.Adj]
     (R S : Finset V) (hS : S⊆R) {F : LiveState V} {ys : List (Observation V)}

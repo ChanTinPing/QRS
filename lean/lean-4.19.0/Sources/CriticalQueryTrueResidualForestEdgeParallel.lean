@@ -21,7 +21,7 @@ theorem forest_withEdge_reachable_iff (G : SimpleGraph V) (u v x y : V) (hne : u
   have hUV : merge u=merge v := by
     by_cases h : cmp u=cmp v
     · simp [merge,h]
-    · simp [merge,h]
+    · simp [merge]
   have hAdj (a b : V) (h : H.Adj a b) : merge a=merge b := by
     rcases (forest_withEdge_adj G u v a b).mp h with hG'|⟨hUV',_⟩
     · have he : cmp a=cmp b := SimpleGraph.ConnectedComponent.eq.mpr hG'.reachable

@@ -32,15 +32,15 @@ theorem degree_gate_poly_position_exponential_cap (k m : ℕ) :
   have hx : 0≤x := by dsimp [x]; positivity
   have hE : HasSum (fun m : ℕ=>x^m/(Nat.factorial m:ℝ)) (Real.exp x) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp x
   have hc := hE.summable.sum_le_tsum ({k}:Finset ℕ) (fun j _=>by positivity)
   rw [sum_singleton,hE.tsum_eq] at hc
   have hFact : 0<(Nat.factorial k:ℝ) := by positivity
   have hlPos : 0<(Real.log 2)^k := by positivity
   have hExp : Real.exp x=2*(2:ℝ)^m := by
     dsimp [x]
-    rw [add_mul,Real.exp_add,Real.exp_nat_mul,one_mul,Real.exp_log (by norm_num : 0<(2:ℝ))]
-    ring
+    rw [add_mul,Real.exp_add,_root_.Real.exp_natCast_mul,one_mul]
+    simp only [Real.exp_log (by norm_num : 0<(2:ℝ)), mul_comm]
   rw [hExp] at hc
   unfold x at hc
   rw [mul_pow,div_le_iff₀ hFact] at hc

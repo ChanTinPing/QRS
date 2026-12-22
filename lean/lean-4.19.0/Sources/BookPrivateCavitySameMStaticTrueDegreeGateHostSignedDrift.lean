@@ -31,12 +31,12 @@ theorem degree_gate_physical_signed_curvature_raw_bound (N : ℕ) (G : Graph) (b
     (hWeight.mul (hK t)).intervalIntegrable_of_Icc zero_le_one
   have hRaw := degree_gate_exact_physical_drift N G base e he hG
   change degreeGatePhysicalRawDrift N G base e=∑ t∈T,∫ a in (0:ℝ)..1,(1-a)*K t a at hRaw
-  rw [hRaw,←intervalIntegral.integral_finset_sum (fun t _=>hI t)]
+  rw [hRaw,←intervalIntegral.integral_finsetSum (fun t _=>hI t)]
   simp only [←mul_sum]
   let f := fun a=>(1-a)*(∑ t∈T,K t a)
   change |∫ a in (0:ℝ)..1,f a|≤P/2
   have hF : ContinuousOn f (Set.Icc (0:ℝ) 1) :=
-    hWeight.mul (continuousOn_finset_sum _ (fun t _=>hK t))
+    hWeight.mul (continuousOn_finsetSum _ (fun t _=>hK t))
   have hB : IntervalIntegrable (fun a : ℝ =>(1-a)*P) volume 0 1 :=
     (hWeight.mul continuousOn_const).intervalIntegrable_of_Icc zero_le_one
   refine (intervalIntegral.abs_integral_le_integral_abs zero_le_one).trans ?_
@@ -49,7 +49,9 @@ theorem degree_gate_physical_signed_curvature_raw_bound (N : ℕ) (G : Graph) (b
   have hPoly : (∫ a in (0:ℝ)..1,(1-a)*P)=P/2 := by
     have hDiff (a : ℝ) : HasDerivAt (fun t=>P*(t-t^2/2)) ((1-a)*P) a := by
       convert (((hasDerivAt_id a).sub (((hasDerivAt_id a).pow 2).div_const 2)).const_mul P) using 1
-      simp only [id_eq]; ring
+      · rfl
+      · norm_num
+        ring
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
       (by fun_prop) (fun a _=>hDiff a) hB]
     ring

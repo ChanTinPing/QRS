@@ -34,13 +34,12 @@ theorem t4_actual_positive_mass_eq_rank_graph {Root : Type u}
     PriorityClockLaw.clockMeasure clockMeasure
       (RemovalTerminalLaw.graphRankEvent e g Subtype.val (t4RootTerminalTest tags focus)) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hm : m = Fintype.card (OfferType os) := by simpa only [Fintype.card_fin] using Fintype.card_congr e
   subst m
   apply measure_congr
   filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure,
     iid_clocks_below_one (I:=OfferType os)] with x hx hOne
-  apply propext
   change _ ↔ x ∈ RemovalTerminalLaw.graphRankEvent e g Subtype.val (t4RootTerminalTest tags focus)
   rw [RemovalTerminalLaw.mem_graphRankEvent]
   obtain ⟨f,hf'⟩ := PriorityClockLaw.exists_chamber hx

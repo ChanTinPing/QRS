@@ -33,7 +33,7 @@ theorem actual_ordinal_stencil_up_to_pieces
     have hRep : ∀ i,col (rep (col i))=col i := by
       intro i
       unfold rep
-      rw [dif_pos (show ∃ j,col j=col i from ⟨i,rfl⟩)]
+      rw [dite_eq_left (show ∃ j,col j=col i from ⟨i,rfl⟩)]
       exact Classical.choose_spec (show ∃ j,col j=col i from ⟨i,rfl⟩)
     have hEq : ∀ i j,col i=col j→c i=c j := by
       intro i j hij

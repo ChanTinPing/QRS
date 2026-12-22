@@ -68,7 +68,7 @@ theorem finiteMaxCoupling_transpose (P Q : OutcomeLaw X) (x y : X) :
 theorem finiteMaxCoupling_left (P Q : OutcomeLaw X) (x : X) :
     ∑ y,finiteMaxCoupling P Q x y=fullWeight P x := by
   unfold finiteMaxCoupling
-  rw [Finset.sum_add_distrib,Finset.sum_ite_eq,if_pos (Finset.mem_univ x),←Finset.sum_div,
+  rw [Finset.sum_add_distrib,Finset.sum_ite_eq,ite_eq_left (Finset.mem_univ x),←Finset.sum_div,
     ←Finset.mul_sum,remMass_total Q P,←finiteTV_symm P Q]
   by_cases h0 : finiteTV P Q=0
   · rw [h0,mul_zero,zero_div,add_zero]

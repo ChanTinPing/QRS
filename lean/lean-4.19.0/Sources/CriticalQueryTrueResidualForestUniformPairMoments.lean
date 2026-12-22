@@ -35,7 +35,7 @@ theorem uniform_face_present_sum_square (q : FiniteLaw (Finset V)) (S : Finset V
     congr 1
     symm
     rw [←sum_erase_add _ _ (mem_univ x)]
-    simp only [ne_self_iff_false,false_and,if_false,add_zero]
+    simp only [ne_self_iff_false,false_and,ite_false,add_zero]
     apply sum_congr rfl
     intro y hy
     have hn : x≠y := (mem_erase.mp hy).1.symm
@@ -67,7 +67,7 @@ theorem uniform_face_distinct_pair_moment (q : FiniteLaw (Finset V)) (m : ℕ) (
   rw [uniform_face_pair_joint_exact q m S hm hS x y]
   by_cases hxy : x=y
   · simp [hxy,uniformFaceMoment]
-  · rw [if_neg hxy]
+  · rw [ite_eq_right hxy]
     unfold uniformFaceMoment uniformFaceMass at *
     have hN (T : Finset V) :
       (if S⊆T then q.mass T*(if x≠y ∧ x.val∈T ∧ y.val∈T then g x*g y else 0) else 0)=
@@ -78,6 +78,5 @@ theorem uniform_face_distinct_pair_moment (q : FiniteLaw (Finset V)) (m : ℕ) (
     have hN0 : ((m-S.card:ℕ):ℝ)≠0 := hk.ne'
     have hN1 : ((m-(S.card+1):ℕ):ℝ)≠0 := hl.ne'
     field_simp [hN0,hN1,hS.ne']
-    ring
 end
 end JSP960.CriticalQuery.Predictable

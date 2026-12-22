@@ -60,7 +60,7 @@ theorem seeded_reference_graph_tape_independent_of_pins
     unfold C
     refine congrArg B (seeded_reference_report_ignores_seed_bits R roots hRoots hND gate W 0 H _ _ Z hZ ?_)
     intro e he
-    simp only [ext,dif_pos he]
+    simp only [ext,dite_eq_left he]
   have h1 := eventProb_bit_split Z q hq hq1 A C
   have h2 := eventProb_bit_split Z q hq hq1 (fun _=>True) C
   dsimp only at h1 h2

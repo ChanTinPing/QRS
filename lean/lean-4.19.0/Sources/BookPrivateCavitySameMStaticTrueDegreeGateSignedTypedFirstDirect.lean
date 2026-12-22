@@ -38,7 +38,7 @@ theorem degree_gate_signed_physical_direct_local (g : Graph) (T : Finset Offer)
     have hOff : ¬degreeGateAttenuated e.1 q.1 τ.1 := fun x=>x.1 hPhys
     change (if degreeGateAttenuated e.1 q.1 τ.1 then (1:ℝ) else 0)=
       degreeGateIncWeight τ.1 l+degreeGateIncWeight τ.1 r-(if q=τ then 2 else 0)
-    rw [if_neg hOff,if_pos hqτ,←hPhys]
+    rw [ite_eq_right hOff,ite_eq_left hqτ,←hPhys]
     norm_num [degreeGateIncWeight,hl,hr]
   · have hPhys : q.1≠τ.1 := fun hz=>hqτ (Subtype.ext hz)
     have hAct : degreeGateAttenuated e.1 q.1 τ.1 ↔ l∈τ.1.edges ∨ r∈τ.1.edges := by
@@ -59,7 +59,7 @@ theorem degree_gate_signed_physical_direct_local (g : Graph) (T : Finset Offer)
       fun hr'=>hLR (degree_gate_affected_unique_child q.1 τ.1 hPhys l r hl hr hr'.1 hr'.2)
     change (if degreeGateAttenuated e.1 q.1 τ.1 then (1:ℝ) else 0)=
       degreeGateIncWeight τ.1 l+degreeGateIncWeight τ.1 r-(if q=τ then 2 else 0)
-    rw [hAct,if_neg hqτ,sub_zero]
+    rw [hAct,ite_eq_right hqτ,sub_zero]
     by_cases hLeft : l∈τ.1.edges
     · have hRight : r∉τ.1.edges := fun z=>hExc ⟨hLeft,z⟩
       simp [degreeGateIncWeight,hLeft,hRight]

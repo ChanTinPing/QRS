@@ -28,7 +28,7 @@ theorem forest_chart_pin_marginal (C : ForestMarkedChart V X) (H : Finset X)
   have h : ∀ n,Main n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       dsimp only [Main]
       intro C S hsize hC hμ hi
       by_cases hBr : ∀ j∈S,j≠i → 2≤(C.children S j).card
@@ -47,7 +47,7 @@ theorem forest_chart_pin_marginal (C : ForestMarkedChart V X) (H : Finset X)
           ForestMarkedChart.factor,hNone,Option.elim_none]
         rw [hμ i hi (f i) (hf i),hNone]
         rfl
-      · push_neg at hBr
+      · push Not at hBr
         obtain ⟨v,hv,hvi,hSmall⟩:=hBr
         have hi' : i∈S.erase v := mem_erase.mpr ⟨hvi.symm,hi⟩
         have hlt : (S.erase v).card<n := hsize ▸ card_erase_lt_of_mem hv

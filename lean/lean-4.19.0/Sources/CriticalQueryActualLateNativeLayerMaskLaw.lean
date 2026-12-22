@@ -64,7 +64,7 @@ theorem native_masked_two_avoidance_eq (R : Finset V) (M : Finset (Finset V))
         apply (native_masked_layer_triangle_eval M v h false t).mpr
         intro e he
         have h' := ha e he
-        simpa only [nativeMaskedFill,dif_pos (hv he)] using h'
+        simpa only [nativeMaskedFill,dite_eq_left (hv he)] using h'
       · have hi : (true,t)∈maskedTwoTriangleRoster R M := mem_filter.mpr
           ⟨mem_product.mpr ⟨mem_univ _,ht⟩,Or.inr hv⟩
         exact H _ hi ((native_masked_layer_triangle_eval M v h true t).mpr ha)
@@ -139,8 +139,8 @@ theorem native_one_replica_masked_reference
       change (if erTriangleFree R x then P.mass x else 0)=
         (if nativeMaskedOkBool R M (e x).1 (e x).2 then A.mass (e x).1*B.mass (e x).2 else 0)
       by_cases ht : erTriangleFree R x
-      · rw [if_pos ht,if_pos (hb.mpr ht),hm]
-      · rw [if_neg ht,if_neg (fun h=>ht (hb.mp h))])
+      · rw [ite_eq_left ht,ite_eq_left (hb.mpr ht),hm]
+      · rw [ite_eq_right ht,ite_eq_right (fun h=>ht (hb.mp h))])
   rw [oneReplica_eq_joint]
   rw [Fintype.sum_prod_type] at hsum
   exact hsum.symm
@@ -170,14 +170,14 @@ theorem native_two_replicas_masked_reference
       (fun b=>if b then (e x).2.2 else (e x).2.1)
     change pred (e.symm (e x))↔_ at hE
     rw [e.symm_apply_apply] at hE
-    simp only [Bool.false_eq_true,if_false,if_true] at hE
+    simp only [Bool.false_eq_true,ite_false,ite_true] at hE
     have hh : ((nativeMaskedOkBool R M (e x).1 (e x).2.1 &&
         nativeMaskedOkBool R M (e x).1 (e x).2.2)=true) ↔ pred x := by
       rw [Bool.and_eq_true,native_masked_ok_bool_iff,native_masked_ok_bool_iff]
       exact hE.symm
     by_cases hu : pred x
-    · rw [if_pos hu,if_pos (hh.mpr hu)]
-    · rw [if_neg hu,if_neg (fun hv=>hu (hh.mp hv))]
+    · rw [ite_eq_left hu,ite_eq_left (hh.mpr hu)]
+    · rw [ite_eq_right hu,ite_eq_right (fun hv=>hu (hh.mp hv))]
   have hsum := Fintype.sum_equiv e (fun x=>if pred x then P.mass x else 0) f hs
   rw [Fintype.sum_prod_type] at hsum
   simp only [Fintype.sum_prod_type] at hsum

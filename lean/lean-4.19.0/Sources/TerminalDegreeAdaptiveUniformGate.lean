@@ -49,12 +49,12 @@ theorem degree_probability_exist_le {I : Type*} [Fintype I] (P : FiniteLaw Ω)
   apply sum_le_sum
   intro x _
   by_cases he : ∃ u, t u x
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     obtain ⟨u,hu'⟩:=he
-    exact (le_of_eq (if_pos hu').symm).trans
+    exact (le_of_eq (ite_eq_left hu').symm).trans
       (single_le_sum (f:=fun v : I=>if t v x then P.mass x else 0)
         (fun _ _=>ite_nonneg (P.nonneg x) le_rfl) (mem_univ u))
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     exact sum_nonneg (fun _ _=>ite_nonneg (P.nonneg x) le_rfl)
 
 /-- The two-sided bad degree event is a single all-anchor union bound.

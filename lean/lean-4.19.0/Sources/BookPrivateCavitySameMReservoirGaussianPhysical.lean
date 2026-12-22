@@ -77,7 +77,7 @@ theorem reservoir_gaussian_actual_factor
     nlinarith only [h,hsmall]
   have hN (θ : ℝ) : Z (Complex.I*θ)≠0 :=
     (reservoir_complex_zero_free Δ _ _ _ (fun _ => (a:ℂ)*Complex.exp (Complex.I*θ)) a ha hA hsmall'
-      (fun _ => by simp [norm_mul,Complex.norm_real,abs_of_nonneg ha,Complex.norm_exp,Complex.mul_re])).1
+      (fun _ => by simp [Complex.norm_real,abs_of_nonneg ha,Complex.norm_exp,Complex.mul_re])).1
   have hD := differentiable_logActivityPartition L A C (a:ℂ)
   obtain ⟨hμ,hVar⟩ := reservoir_cumulants_mean_variance L A C Δ hA a ha
   apply centeredCharacteristic_gaussian_factor Z hD hN _ V s (128*Real.exp 1*V) hs

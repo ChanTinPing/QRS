@@ -45,7 +45,7 @@ theorem true_visible_restart_law (G : SimpleGraph V) [DecidableRel G.Adj]
     simp [trueVisibleFIFOReadout,hQ]
   rw [hOut]
   unfold visibleFIFOPoisson
-  rw [if_pos hWidth]
+  rw [ite_eq_left hWidth]
   exact mapLaw_constant (arrivalLaw G (canonicalSchedule G T hist)) (none : VisibleFIFOReport J W)
 
 def visiblePopBill (G : SimpleGraph V) [DecidableRel G.Adj] (x : V)
@@ -117,7 +117,7 @@ theorem true_visible_canonical_pop_to_common_oracle (G : SimpleGraph V) [Decidab
     funext z
     simp only [trueVisibleFIFOReadout,hX]
     rfl
-  rw [hA,hEval,←mapLaw_composite,visibleFIFOPoisson,if_neg hw]
+  rw [hA,hEval,←mapLaw_composite,visibleFIFOPoisson,ite_eq_right hw]
   refine (hsq_mapLaw _ _ some).trans (h.trans_eq ?_)
   dsimp only [visiblePopBill]
   rw [show xs.length=(hostHits G x U).card from length_toList _, visibleUpRates_exact_total _ _ _ _ _ hbTot]

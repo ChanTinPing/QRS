@@ -15,7 +15,7 @@ structure DegreeGateActualMovingData (g : Graph) (T : Finset Offer) (hw : ∀ q�
     (M : CutFace T→C(ClockWindow×ClockWindow,DegreeGateJetState (CutEdge g) (CutFace T)))
     (h X ζ : ℝ) where
   lim : ∀ τ,Tendsto ((physicalCatalog g T hw).degreeGateParameterContinuousDepth τ) atTop (𝓝 (M τ))
-  semi : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h),‖exp ℝ ((-s) • degreeGatePhysicalC g T hw h)‖≤X
+  semi : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h),‖exp ((-s) • degreeGatePhysicalC g T hw h)‖≤X
   rows : ∀ i : CutEdge g, |(((physicalCatalog g T hw).offers i).card:ℝ)/h-1|≤ζ ∧ ((physicalCatalog g T hw).offers i).card≤(2*h:ℝ)
   base : ∀ S∈Set.Ico 0 (degreeGateNormHorizon h),∀ s∈Set.Icc 0 S,∀ b∈Set.Icc (0:ℝ) 1,∀ τ,
     let C := physicalCatalog g T hw

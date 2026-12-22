@@ -65,7 +65,7 @@ theorem lifted_guarded_score_mgf (G : SimpleGraph V) [DecidableRel G.Adj]
       (fun z=>Real.exp (θ*liftedGuardedPhysicalScore G T W f L good h z))≤
       Real.exp (4*θ^2*((C:ℝ)*b)^2) := by
   by_cases hg : good h
-  · simpa only [liftedGuardedPhysicalScore,if_pos hg] using
+  · simpa only [liftedGuardedPhysicalScore,ite_eq_left hg] using!
       lifted_action_mgf G W C f _ _ b θ hb hf hθ (hA h hg)
   · simp [liftedGuardedPhysicalScore,hg,pathMean,FiniteLaw.total]
     positivity

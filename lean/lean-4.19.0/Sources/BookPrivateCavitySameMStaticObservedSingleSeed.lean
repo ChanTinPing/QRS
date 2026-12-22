@@ -87,9 +87,9 @@ theorem actual_row_single_seed_mask_witness (A : V→V→Bool) (X : RowState V)
     (fun x hx=>Bool.noConfusion ((hl x).symm.trans (Finset.mem_filter.mp hx).2.1))
   unfold frozenOneSeedCover
   refine Finset.mem_biUnion.mpr ⟨(S,ks,ps,c),Finset.mem_filter.mpr
-    ⟨(mem_combinedForestRoster F s (2*s*K) S ks ps c).mpr ⟨by simpa [S] using hS,hL,hK,hP,hc⟩,by simp [S]⟩,?_⟩
+    ⟨(mem_combinedForestRoster F s (2*s*K) S ks ps c).mpr ⟨by simpa [S] using! hS,hL,hK,hP,hc⟩,by simp [S]⟩,?_⟩
   change t∈(if X∈cappedPinnedRows F uv d parity (forestPins S ps c) then _ else _)
-  simp only [if_pos hPin,pairedMarks,Finset.mem_filter,Finset.mem_univ,true_and]
+  simp only [ite_eq_left hPin,pairedMarks,Finset.mem_filter,Finset.mem_univ,true_and]
   intro i
   exact ⟨hCov _ (List.mem_append.mpr (Or.inl (List.mem_ofFn.mpr ⟨i,rfl⟩))),
     hCov _ (List.mem_append.mpr (Or.inr (List.mem_ofFn.mpr ⟨i,rfl⟩)))⟩
@@ -127,11 +127,11 @@ theorem combinedForest_single_seed_weight_le (F : Finset (Sym2 V)) (s K : ℕ) (
             ∑ c∈forestColourRoster (frozenNeighborhood F) S ps,g (S,ks,ps,c))=
        if i=1 then Q i L else 0 := by
     by_cases hI : i=1
-    · simp only [hI,if_true,Q]
+    · simp only [hI,ite_true,Q]
       apply Finset.sum_congr rfl
       intro S hS
       simp [g,(Finset.mem_powersetCard.mp hS).2]
-    · simp only [if_neg hI]
+    · simp only [ite_eq_right hI]
       apply Finset.sum_eq_zero
       intro S hS
       simp [g,(Finset.mem_powersetCard.mp hS).2,hI]
@@ -276,7 +276,7 @@ theorem row_single_seed_mask_average {G : Type*} [Fintype G]
     obtain ⟨hc,h⟩ := Classical.choose_spec (hWitness g t hT)
     exact ⟨hc,fun b he hG=>by simpa [cover,hG] using h b he (hCap g b hG)⟩
   have h := retained_roster_card_expectation weight hW orig cover good q ε hq hq' hGood edges
-    (fun g t ht=> (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec g t ht).1) hq) _).trans hSmall)
+    (fun g t ht=> (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec g t ht).1) hq) _).trans hSmall)
     (fun g t ht b hG he=>(hSpec g t ht).2 b he hG)
   apply h.trans_eq
   congr 1
@@ -286,6 +286,6 @@ theorem row_single_seed_mask_average {G : Type*} [Fintype G]
   apply Finset.sum_congr rfl
   intro b _
   unfold cover
-  cases h : good g b <;> simp [h]
+  cases h : good g b <;> simp
 
 end JSP960.BookPrivateCavity.SameM

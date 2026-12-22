@@ -14,7 +14,7 @@ def numberedTipSet {k : ℕ} (P : NumberedTipPath V k) : Finset V :=
   Finset.univ.image P.tip
 
 def numberedStep {k : ℕ} (P : NumberedTipPath V k) (i : Fin k) : Sym2 V :=
-  Sym2.mk (P.tip i.castSucc,P.tip i.succ)
+  Sym2.mk (P.tip i.castSucc) (P.tip i.succ)
 
 def numberedSteps {k : ℕ} (P : NumberedTipPath V k) : Finset (Sym2 V) :=
   Finset.univ.image (numberedStep P)
@@ -24,10 +24,10 @@ theorem numberedStep_inj {k : ℕ} (P : NumberedTipPath V k) :
     Function.Injective (numberedStep P) := by
   intro i j he
   unfold numberedStep at he
-  rcases Sym2.mk_eq_mk_iff.mp he with h|h
-  · exact Fin.castSucc_injective _ (P.tip.injective (congrArg Prod.fst h))
-  · have h1 := congrArg Fin.val (P.tip.injective (congrArg Prod.fst h))
-    have h2 := congrArg Fin.val (P.tip.injective (congrArg Prod.snd h))
+  rcases Sym2.eq_iff.mp he with ⟨ha,hb⟩|⟨ha,hb⟩
+  · exact Fin.castSucc_injective _ (P.tip.injective ha)
+  · have h1 := congrArg Fin.val (P.tip.injective ha)
+    have h2 := congrArg Fin.val (P.tip.injective hb)
     change i.val=j.val+1 at h1
     change i.val+1=j.val at h2
     omega
@@ -38,17 +38,17 @@ theorem numberedSteps_card {k : ℕ} (P : NumberedTipPath V k) :
   rw [Finset.card_image_of_injective _ (numberedStep_inj P),Finset.card_univ,Fintype.card_fin]
 
 theorem numbered_step_endpoints_of_mem {k : ℕ} (P : NumberedTipPath V k) (x y : V)
-    (h : Sym2.mk (x,y)∈numberedSteps P) : x∈numberedTipSet P ∧ y∈numberedTipSet P := by
+    (h : Sym2.mk x y∈numberedSteps P) : x∈numberedTipSet P ∧ y∈numberedTipSet P := by
   obtain ⟨i,_,he⟩ := Finset.mem_image.mp h
   unfold numberedStep at he
   have ha : P.tip i.castSucc∈numberedTipSet P := Finset.mem_image_of_mem _ (Finset.mem_univ _)
   have hb : P.tip i.succ∈numberedTipSet P := Finset.mem_image_of_mem _ (Finset.mem_univ _)
-  rcases Sym2.mk_eq_mk_iff.mp he with h|h
-  · have h1 : P.tip i.castSucc=x := congrArg Prod.fst h
-    have h2 : P.tip i.succ=y := congrArg Prod.snd h
+  rcases Sym2.eq_iff.mp he with ⟨ha',hb'⟩|⟨ha',hb'⟩
+  · have h1 : P.tip i.castSucc=x := ha'
+    have h2 : P.tip i.succ=y := hb'
     exact ⟨h1 ▸ ha,h2 ▸ hb⟩
-  · have h1 : P.tip i.castSucc=y := congrArg Prod.fst h
-    have h2 : P.tip i.succ=x := congrArg Prod.snd h
+  · have h1 : P.tip i.castSucc=y := ha'
+    have h2 : P.tip i.succ=x := hb'
     exact ⟨h2 ▸ hb,h1 ▸ ha⟩
 
 def commonTipSlots {k l : ℕ} (P : NumberedTipPath V k) (Q : NumberedTipPath V l) : Finset (Fin (k+1)) :=
@@ -113,7 +113,7 @@ theorem commonStep_forest_bound {k l : ℕ} (P : NumberedTipPath V k) (Q : Numbe
     simp
 
 def numberedSpoke {k : ℕ} (P : NumberedTipPath V k) (u v : V) (color : Fin (k+1)→Bool) (i : Fin (k+1)) : Sym2 V :=
-  Sym2.mk ((if color i then u else v),P.tip i)
+  Sym2.mk (if color i then u else v) (P.tip i)
 
 def numberedSpokes {k : ℕ} (P : NumberedTipPath V k) (u v : V) (color : Fin (k+1)→Bool) : Finset (Sym2 V) :=
   Finset.univ.image (numberedSpoke P u v color)
@@ -126,9 +126,9 @@ theorem numberedSpoke_inj {k : ℕ} (P : NumberedTipPath V k) (u v : V) (col : F
     (hu : u∉numberedTipSet P) (hv : v∉numberedTipSet P) : Function.Injective (numberedSpoke P u v col) := by
   intro i j he
   unfold numberedSpoke at he
-  rcases Sym2.mk_eq_mk_iff.mp he with h|h
-  · exact P.tip.injective (congrArg Prod.snd h)
-  · have he : (if col i then u else v)=P.tip j := congrArg Prod.fst h
+  rcases Sym2.eq_iff.mp he with ⟨ha,hb⟩|⟨ha,hb⟩
+  · exact P.tip.injective hb
+  · have he : (if col i then u else v)=P.tip j := ha
     have hT : P.tip j∈numberedTipSet P := Finset.mem_image_of_mem _ (Finset.mem_univ _)
     have hR := (oneSpoke_root_tip P u v col i).resolve_left (fun h => hu (h ▸ (he.symm ▸ hT)))
     exact (hv (hR ▸ (he.symm ▸ hT))).elim
@@ -146,9 +146,9 @@ theorem numberedSpokes_shared_bound {k l : ℕ} (P : NumberedTipPath V k) (Q : N
     have hE := hi.trans hj.symm
     unfold numberedSpoke at hE
     have hf : P.tip i=Q.tip j := by
-      rcases Sym2.mk_eq_mk_iff.mp hE with hh|hh
-      · exact congrArg Prod.snd hh
-      · have he : P.tip i=(if col' j then u else v) := congrArg Prod.snd hh
+      rcases Sym2.eq_iff.mp hE with ⟨ha,hb⟩|⟨ha,hb⟩
+      · exact hb
+      · have he : P.tip i=(if col' j then u else v) := hb
         have hT : P.tip i∈numberedTipSet P := Finset.mem_image_of_mem _ (Finset.mem_univ _)
         rcases oneSpoke_root_tip Q u v col' j with h|h
         · exact (hu (h ▸ (he ▸ hT))).elim

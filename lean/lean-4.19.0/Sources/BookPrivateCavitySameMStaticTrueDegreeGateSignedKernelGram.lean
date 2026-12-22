@@ -12,13 +12,15 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
 def degreeGateSignedKernelOperator (A : V→L[ℝ] V) (h s : ℝ) : V→L[ℝ] V :=
-  ∫ u in (0:ℝ)..s,(exp ℝ ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:V→L[ℝ] V))
+  ∫ u in (0:ℝ)..s,(exp ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:V→L[ℝ] V))
 
 theorem degree_gate_signed_kernel_operator_apply (A : V→L[ℝ] V) (h s : ℝ) (v : V) :
     degreeGateSignedKernelOperator A h s v=degreeGateSignedFirstKernel A h s v := by
-  let F (u : ℝ) := (exp ℝ ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:V→L[ℝ] V))
-  have hC : Continuous F :=
-    (exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)).mul
+  let F (u : ℝ) := (exp ((-(s-u)) • A))*(A+((2/h)*(u-1)) • (1:V→L[ℝ] V))
+  have hC : Continuous F := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact (hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)).mul
       (continuous_const.add (((continuous_const.mul (continuous_id.sub continuous_const))).smul continuous_const))
   have hI : IntervalIntegrable F volume 0 s := hC.intervalIntegrable 0 s
   let L := ContinuousLinearMap.apply ℝ V v
@@ -27,7 +29,7 @@ theorem degree_gate_signed_kernel_operator_apply (A : V→L[ℝ] V) (h s : ℝ) 
   apply intervalIntegral.integral_congr
   intro u _
   change F u v=_
-  simp [F,ContinuousLinearMap.mul_apply]
+  rfl
 
 theorem degree_gate_signed_kernel_operator_symm (A : V→L[ℝ] V) (h s : ℝ)
     (hA : IsSelfAdjoint A) (x v : V) :
@@ -41,8 +43,10 @@ def degreeGateSignedGram {T : Type*} (U : Finset T) (w : T→V) : V→L[ℝ] V :
 omit [CompleteSpace V] in
 theorem degree_gate_signed_gram_apply {T : Type*} (U : Finset T) (w : T→V) (x : V) :
     degreeGateSignedGram U w x=∑ τ∈U,⟪w τ,x⟫ • w τ := by
-  simp only [degreeGateSignedGram,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
-    innerSL_apply]
+  unfold degreeGateSignedGram
+  exact map_sum (ContinuousLinearMap.apply ℝ V x) (fun τ => (innerSL ℝ (w τ)).smulRight (w τ)) U
+
+
 
 omit [CompleteSpace V] in
 theorem degree_gate_signed_gram_pair {T : Type*} (U : Finset T) (w : T→V) (x y : V) :

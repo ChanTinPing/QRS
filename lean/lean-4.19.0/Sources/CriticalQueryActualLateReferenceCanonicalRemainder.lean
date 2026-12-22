@@ -26,14 +26,8 @@ theorem reference_internal_pairs_agree (U : Finset V) (x y : Finset V→Bool)
     (h : ∀ e∈U.powersetCard 2,x e=y e) :
     literalInducedPairs (referenceRosterGraph U x) U=literalInducedPairs (referenceRosterGraph U y) U := by
   ext ab
-  rcases ab with ⟨a,b⟩
-  by_cases h1 : a∈U ∧ b∈U ∧ a≠b
-  · have h2 : ({a,b} : Finset V)∈U.powersetCard 2 :=
-      mem_powersetCard.mpr ⟨insert_subset h1.1 (singleton_subset_iff.mpr h1.2.1),by simp [h1.2.2]⟩
-    simp [literalInducedPairs,referenceRosterGraph,h _ h2]
-  · have h0 : ¬(a∈U ∧ b∈U ∧ a≠b) := h1
-    simp only [literalInducedPairs,mem_filter,Finset.mem_product,Prod.fst,Prod.snd,referenceRosterGraph]
-    constructor <;> intro h <;> exact (h0 ⟨h.2.1,h.2.2.1,h.2.2.2.1⟩).elim
+  simp only [literalInducedPairs,mem_filter]
+  rw [reference_graph_agrees_inside_pair_roster U x y h]
 
 omit [Fintype V] [DecidableEq V] in
 theorem reference_zero_bits_triangle_free (U : Finset V) :

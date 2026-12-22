@@ -56,7 +56,7 @@ theorem fixed_script_physical_old_quadratic_bound_from_debt
   have hZip : ((countLabelEquiv n).symm w).1=a :=
     congrArg Prod.fst ((countLabelEquiv n).symm_apply_apply (a,z))
   change costSum (physicalOldLocalSquare G T W) (finalHistory n [] w)≤liftedOldGoodDebt G W n Wh.cap d w
-  rw [physical_old_cost_sum_append,costSum,zero_add,H,liftedOldGoodDebt,if_pos (by rwa [hZip])]
+  rw [physical_old_cost_sum_append,costSum,zero_add,H,liftedOldGoodDebt,ite_eq_left (by rwa [hZip])]
   unfold liftedActualOldDebt
   rw [hZip]
   change (∑ i∈range (ordinalPopCount (h.map Prod.fst)),(ordinalHostOldLoss G L d i:ℝ)^2)≤
@@ -108,9 +108,9 @@ theorem actual_physical_old_square_lifted_mean
       unfold f liftedPhysicalOldGoodCost
       simp only [hZip]
       by_cases ha : ordinalCountScriptGood Wh.cap n [] a
-      · rw [if_pos ha]
+      · rw [ite_eq_left ha]
         exact fixed_script_physical_old_quadratic_bound_from_debt G Wh W d hr n a hLen ha z hz
-      · simp only [if_neg ha,liftedOldGoodDebt,hZip,le_refl]
+      · simp only [ite_eq_right ha,liftedOldGoodDebt,hZip,le_refl]
     · rw [le_antisymm (not_lt.mp hz) (Q.nonneg z),zero_mul,zero_mul]
   exact hp.trans (lifted_old_good_debt_mean G Wh W d hr L n hLen hHalfRoot hHalfChild m hMix)
 

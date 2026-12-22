@@ -39,10 +39,10 @@ theorem degree_gate_reduced_word_image (u v : ℕ) (s0 : Offer) (T U : Finset Of
     · intro H
       obtain ⟨e,he,h⟩ := mem_image.mp H
       have he' : e∈b.graph := List.mem_toFinset.mp he
-      exact ⟨e,he',by simpa only [degreeGateResourceCode,dif_pos he'] using h⟩
+      exact ⟨e,he',by simpa only [degreeGateResourceCode,dite_eq_left he'] using h⟩
     · rintro ⟨e,he,h⟩
       have he' : e∈b.graph := he
-      exact mem_image.mpr ⟨e,List.mem_toFinset.mpr he',by rwa [degreeGateResourceCode,dif_pos he']⟩
+      exact mem_image.mpr ⟨e,List.mem_toFinset.mpr he',by rwa [degreeGateResourceCode,dite_eq_left he']⟩
   rw [hBall,degree_gate_allowed_reduced_iff T U hUT]
   tauto
 
@@ -69,10 +69,10 @@ theorem degree_gate_reduced_offer_image (u v : ℕ) (s0 : Offer) (T U : Finset O
     constructor
     · intro H
       obtain ⟨t,ht,h⟩ := mem_image.mp H
-      exact ⟨t,ht,by simpa only [degreeGateCandidateCode,dif_pos ht] using h⟩
+      exact ⟨t,ht,by simpa only [degreeGateCandidateCode,dite_eq_left ht] using h⟩
     · rintro ⟨t,ht,h⟩
       have ht' : t∈b.roster := ht
-      exact mem_image.mpr ⟨t,ht',by rwa [degreeGateCandidateCode,dif_pos ht']⟩
+      exact mem_image.mpr ⟨t,ht',by rwa [degreeGateCandidateCode,dite_eq_left ht']⟩
   rw [hBall]
   simp only [DegreeGateWordOfferOK,degree_gate_allowed_reduced_iff T U hUT]
   constructor

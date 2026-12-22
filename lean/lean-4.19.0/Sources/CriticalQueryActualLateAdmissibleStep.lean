@@ -50,7 +50,7 @@ theorem physical_late_positive_admissible_step
     have hGood : x∈C.state.unseen ∧ 0<C.quota ∧ C.quota-1≤(C.state.unseen.erase x).card :=
       ⟨hx,hp',hQ⟩
     have hC' : C'=⟨actualRestart C.state x,C.quota-1,hQ⟩ := by
-      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dif_pos hGood]
+      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dite_eq_left hGood]
     rw [hC']
     exact .restart x hNow hx
   · simp only [ordinalCountFeasible,hNow] at hF

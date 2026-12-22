@@ -57,7 +57,7 @@ theorem sliceMean_batch (U B H : Finset V) (k : ℕ)
     dsimp [x]
     exact_mod_cast xpos.ne'
   have hy : y ≠ 0 := hY
-  field_simp [hx, hy]; ring
+  field_simp [hx, hy]
 
 theorem sliceMean_restart (U : Finset V) (x : V) (k : ℕ)
     (hx : x ∈ U) (hk : k ≤ (U.erase x).card) (f : Finset V → ℝ) :

@@ -38,8 +38,8 @@ theorem degree_gate_wordstep_prepend (e : Edge) (H : DegreeGateWord)
   rw [degree_gate_profile_prefix_transport e H q.1 q.2]
   change (if E.image f⊆W.image f then W.image f\E.image f else W.image f) = _
   by_cases h : E⊆W
-  · rw [if_pos (hSub.mpr h),if_pos h,hDif]
-  · rw [if_neg (fun hh=>h (hSub.mp hh)),if_neg h]
+  · rw [ite_eq_left (hSub.mpr h),ite_eq_left h,hDif]
+  · rw [ite_eq_right (fun hh=>h (hSub.mp hh)),ite_eq_right h]
 
 theorem degree_gate_wordscan_prepend (e : Edge) (H : DegreeGateWord)
     (A : List (DegreeGateWord×Offer)) (W : Finset DegreeGateWord) :

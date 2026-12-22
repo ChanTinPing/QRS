@@ -20,7 +20,6 @@ theorem forest_native_core_budget_power (t c q lam B C : ℝ)
   have h1 : q*B≤c^2/t^10 := by
     refine (mul_le_mul hqU hBmax hB (by positivity)).trans_eq ?_
     field_simp
-    ring
   have h2 : (16*C/(q*lam^3))/(1-q*lam)≤16*c^6/t^9 := by
     calc
       (16*C/(q*lam^3))/(1-q*lam) =
@@ -29,7 +28,7 @@ theorem forest_native_core_budget_power (t c q lam B C : ℝ)
         refine div_le_div₀ (by positivity) (mul_le_mul_of_nonneg_left hCmax (by norm_num)) (by positivity) ?_
         exact mul_le_mul (mul_le_mul hqL (pow_le_pow_left₀ (by positivity) hl 3)
           (by positivity) hq.le) hgap (by positivity) (by positivity)
-      _ = _ := by field_simp; ring
+      _ = _ := by field_simp
   have h3 : c^2/t^10≤c^2/t^9 := by
     exact div_le_div_of_nonneg_left (by positivity) (by positivity) (pow_le_pow_right₀ ht (by omega))
   exact (add_le_add (h1.trans h3) h2).trans_eq (by ring)
@@ -40,7 +39,7 @@ theorem forest_native_core_timescale_tuned (t c k μ : ℝ)
   have hc0 : 0<c := by linarith
   have ht0 : 0<t := lt_of_lt_of_le (by positivity) ht
   have h := mul_le_mul_of_nonneg_right hk (show 0≤(1/t^4)^2/8 by positivity)
-  have he : t^12/c*((1/t^4)^2/8)=t^4/(8*c) := by field_simp; ring
+  have he : t^12/c*((1/t^4)^2/8)=t^4/(8*c) := by field_simp
   have he' : t^12/c*((1/t^4)^2/8) ≤ k*(1/t^4)^2/8 := by
     simpa only [mul_div_assoc] using h
   rw [he] at he'

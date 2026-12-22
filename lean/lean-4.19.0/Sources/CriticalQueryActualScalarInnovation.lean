@@ -34,13 +34,13 @@ theorem canonical_actual_offspring_innovation (G : SimpleGraph V) [DecidableRel 
   let U := truePathCursor G T K tr t
   let z := (pathReadAt K [] tr i).2
   have hU : U=canonicalHistory G T (pathReadAt K [] tr i).1 := by
-    simp only [U,t,truePathCursor,dif_pos i.isLt]
+    simp only [U,t,truePathCursor,dite_eq_left i.isLt]
   change C.netOffspring t-(if t∈C.popIndices then actualCursorOffspringMean G U-1 else 0)=_
   have hInn :
     innovationOnPath (predictableScore G (fun _=>1) (canonicalSchedule G T) good) K [] tr t=
       canonicalCenteredScore G (fun _=>1) (canonicalArrival U) z := by
     rw [hU]
-    simp only [t,innovationOnPath,dif_pos i.isLt,predictableScore,if_pos hGood,canonicalSchedule,z]
+    simp only [t,innovationOnPath,dite_eq_left i.isLt,predictableScore,ite_eq_left hGood,canonicalSchedule,z]
   rw [hInn]
   have hMode := C.transitions t i.isLt
   generalize hState : C.state t=S0 at hMode hC
@@ -57,7 +57,7 @@ theorem canonical_actual_offspring_innovation (G : SimpleGraph V) [DecidableRel 
     have hSub : born.toFinset⊆hostHits G x U.state.unseen := by
       rw [hBorn,hUState]
       exact inter_subset_right
-    simp only [netOffspring,hPop,if_true,hBirth,actualCursorOffspringMean,hCur,canonicalArrival,
+    simp only [netOffspring,hPop,ite_true,hBirth,actualCursorOffspringMean,hCur,canonicalArrival,
       canonicalCenteredScore,hPayload,retainedPayload]
     rw [actual_centered_score_as_sets _ _ _ _ _ hSub]
     simp only [sum_const,nsmul_eq_mul,mul_one,cursorQ]
@@ -67,7 +67,7 @@ theorem canonical_actual_offspring_innovation (G : SimpleGraph V) [DecidableRel 
       rw [hUState] at hE
       exact List.append_eq_nil_iff.mp hE |>.1
     have hPop : t∉C.popIndices := by simp [popIndices,hState,hE]
-    simp only [netOffspring,hPop,if_false,sub_self,canonicalArrival,hNone]
+    simp only [netOffspring,hPop,ite_false,sub_self,canonicalArrival,hNone]
     split <;> rfl
 
 #print axioms canonical_actual_offspring_innovation

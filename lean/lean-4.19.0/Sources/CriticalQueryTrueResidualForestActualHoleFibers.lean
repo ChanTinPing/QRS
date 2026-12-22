@@ -90,7 +90,7 @@ def forest_exact_assign_labeling_equiv (H : Finset X) (G : SimpleGraph X) (t : F
     have hl := (forest_hom_labeling_position_iff H G t none a).mpr
       ⟨hr,fun i j hj=>(hA i j).mpr hj,fun _ _=>trivial⟩
     exact ⟨hl,forest_induced_no_bad G t none ∅ a hi hA
-      (fun _=>not_mem_empty _) (fun i z hz=>False.elim (not_mem_empty _ hz))⟩
+      (fun _=>notMem_empty _) (fun i z hz=>False.elim (notMem_empty _ hz))⟩
   · rintro ⟨hl,hn⟩
     exact ⟨(forest_hom_labeling_position_iff H G t none a).mp hl |>.1,
       forest_good_label_injective H G t none ∅ a hl hn,

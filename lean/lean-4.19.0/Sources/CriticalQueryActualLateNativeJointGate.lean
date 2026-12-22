@@ -47,7 +47,7 @@ theorem native_fifo_joint_host_gate_tendsto (α : ℝ) (hα : 0<α) :
     have hA := ((tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp tendsto_natCast_atTop_atTop).const_mul (2:ℝ)
     have hB := ((tendsto_rpow_neg_atTop nativeFIFOSpectralEta_pos).comp tendsto_natCast_atTop_atTop).const_mul (7*C)
     have hC := terminal_sampleHost_codegree_polynomial_cap hα
-    simpa only [G,β,mul_zero,zero_add,Pi.add_def] using (hA.add hB).add hC
+    simpa only [G,β,mul_zero,zero_add,Pi.add_def] using! (hA.add hB).add hC
   have hNon : ∀ᶠ n in atTop,(0:ℝ)≤F n := Eventually.of_forall (fun n=>by
     unfold F prob
     apply sum_nonneg
@@ -68,7 +68,7 @@ theorem native_fifo_joint_host_gate_tendsto (α : ℝ) (hα : 0<α) :
       prob P (nativeFIFOCodegreeBad n B) := by
     change prob P (fun z=>terminalHostDegreeBad n z || (nativeFIFOSpectralBad n z || nativeFIFOCodegreeBad n B z))≤_
     have h := (finite_prob_or_bound P (terminalHostDegreeBad n) (fun z=>nativeFIFOSpectralBad n z || nativeFIFOCodegreeBad n B z)).trans
-      (add_le_add_left (finite_prob_or_bound P (nativeFIFOSpectralBad n) (nativeFIFOCodegreeBad n B)) _)
+      (add_le_add_right (finite_prob_or_bound P (nativeFIFOSpectralBad n) (nativeFIFOCodegreeBad n B)) _)
     linarith
   change F n≤G n
   unfold G

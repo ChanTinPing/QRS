@@ -21,7 +21,7 @@ theorem primitive_finite_extraction (ζ : ℂ) (q t k : ℕ) (hq : IsPrimitiveRo
     have he : r=q := by dsimp [r]; omega
     rw [he,hq.pow_eq_one]
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hne : ζ^r≠1 := by
       intro he
       apply h
@@ -51,7 +51,7 @@ theorem exactSizeSigned_fourier_circle (L : Finset E) (A : Finset K) (C : K→Fi
   refine Finset.sum_congr rfl fun I hI => ?_
   have hI' : I.card<q := (Finset.card_le_card (Finset.mem_powerset.mp hI)).trans_lt hql
   by_cases hC : Compatible A C I
-  · simp only [hC,true_and,if_true]
+  · simp only [hC,true_and,ite_true]
     let W := ∏ e∈I,signedActivitySet S (a:ℂ) e
     have hpt (i : ℕ) :
       ((ζ^i)^(q-t))*(∏ e∈I,signedActivitySet S ((a:ℂ)*ζ^i) e) =
@@ -90,7 +90,7 @@ theorem reservoir_exactSize_signed_bound
     _ ≤ ∑ i∈Finset.range q,‖f i/Z‖ := norm_sum_le _ _
     _ ≤ ∑ _∈Finset.range q,(1-a/8)^(min S.card (L\S).card) := by
       refine Finset.sum_le_sum fun i _ => ?_
-      have htN : ‖(a:ℂ)*ζ^i‖=a := by simp [norm_mul,norm_pow,hζn,Complex.norm_real,abs_of_nonneg ha]
+      have htN : ‖(a:ℂ)*ζ^i‖=a := by simp [norm_pow,hζn,Complex.norm_real,abs_of_nonneg ha]
       unfold f
       rw [mul_div_assoc,norm_mul,norm_pow,norm_pow,hζn,one_pow,one_pow,one_mul]
       exact reservoir_signed_circle_decay Δ L A C a ha hA hsmall _ htN S hS hF

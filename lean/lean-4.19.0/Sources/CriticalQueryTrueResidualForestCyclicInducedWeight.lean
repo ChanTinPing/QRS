@@ -25,7 +25,7 @@ theorem forest_cyclic_chord_rotation
     simp [Equiv.piCongrLeft',Equiv.addRight]
   rw [hfun]
   dsimp only
-  rw [zero_add,he,forest_cyclic_tape_rotation]
+  simp only [zero_add,he,forest_cyclic_tape_rotation]
 
 omit [DecidableEq V] in
 theorem forest_cyclic_chord_symm
@@ -35,8 +35,8 @@ theorem forest_cyclic_chord_symm
   apply sum_congr rfl
   intro g _
   by_cases h : G.Adj (g i) (g j)
-  · rw [if_pos h,if_pos h.symm]
-  · rw [if_neg h,if_neg (fun h'=>h h'.symm)]
+  · rw [ite_eq_left h,ite_eq_left h.symm]
+  · rw [ite_eq_right h,ite_eq_right (fun h'=>h h'.symm)]
 
 def forestTapeNonadjacent {n : ℕ} [NeZero n] (i j : Fin n) : Prop :=
   i≠j ∧ i+1≠j ∧ j+1≠i
@@ -62,13 +62,13 @@ theorem forest_cyclic_chord_union_bound
       apply sum_le_sum
       intro g _
       by_cases hg : ∃ i j,forestTapeNonadjacent i j ∧ G.Adj (g i) (g j)
-      · rw [if_pos hg]
+      · rw [ite_eq_left hg]
         obtain ⟨i,j,hij⟩ := hg
         calc
-          _ = F g i j := by unfold F; rw [if_pos hij]
+          _ = F g i j := by unfold F; rw [ite_eq_left hij]
           _ ≤ ∑ j,F g i j := single_le_sum (fun j _=>hFn g i j) (mem_univ j)
           _ ≤ _ := single_le_sum (fun i _=>sum_nonneg (fun j _=>hFn g i j)) (mem_univ i)
-      · rw [if_neg hg]
+      · rw [ite_eq_right hg]
         exact sum_nonneg (fun i _=>sum_nonneg (fun j _=>hFn g i j))
     _ = ∑ i : Fin n,∑ j : Fin n,∑ g : (Fin n→V),F g i j := by
       rw [sum_comm]
@@ -87,13 +87,13 @@ theorem forest_cyclic_chord_union_bound
           intro g _
           unfold F
           by_cases heq : G.Adj (g i) (g j)
-          · rw [if_pos ⟨hij,heq⟩,if_pos heq]
-          · rw [if_neg (fun ht=>heq ht.2),if_neg heq]
+          · rw [ite_eq_left ⟨hij,heq⟩,ite_eq_left heq]
+          · rw [ite_eq_right (fun ht=>heq ht.2),ite_eq_right heq]
         exact he.trans_le (h i j hij)
       · have he : (∑ g : (Fin n→V),F g i j)=0 := sum_eq_zero (by
           intro g _
           unfold F
-          rw [if_neg (fun ht=>hij ht.1)])
+          rw [ite_eq_right (fun ht=>hij ht.1)])
         rwa [he]
     _ = _ := by simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
 
@@ -147,8 +147,8 @@ theorem forest_cyclic_chord_per_pair
     apply Fin.ext
     rw [Fin.val_add,Fin.val_one',Nat.add_mod_mod,ha,Fin.val_zero]
     rw [show a+1=n by omega,Nat.mod_self]
-  haveI : NeZero a := ⟨by omega⟩
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero a := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   subst n
   have he : t=Fin.natAdd a (0 : Fin k) := by apply Fin.ext; simpa using ha
   rw [he]
@@ -160,7 +160,7 @@ theorem forest_cyclic_chord_per_pair
     refine he.trans ?_
     rw [show l+1+1=l+2 by rfl]
     apply mul_le_mul_of_nonneg_left _ (add_nonneg hb hc)
-    apply add_le_add_left
+    apply add_le_add_right
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
     apply Real.sqrt_le_sqrt
     exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hδ hδ1 (by omega)) hR
@@ -184,13 +184,13 @@ theorem forest_cyclic_chord_per_pair
        (if G.Adj x y then forestKernelIterate univ P (forestPointAtom y) (l+2) x else 0)*
          forestKernelIterate univ P (forestPointAtom x) (s+2) y := by
       by_cases hxy : G.Adj x y
-      · rw [if_pos hxy,if_pos hxy.symm,one_mul,mul_comm]
+      · rw [ite_eq_left hxy,ite_eq_left hxy.symm,one_mul,mul_comm]
       · have hn : ¬G.Adj y x := fun hyx=>hxy hyx.symm
-        simp only [if_neg hxy,if_neg hn,zero_mul]
+        simp only [ite_eq_right hxy,ite_eq_right hn,zero_mul]
     simp_rw [hs]
     refine (hB l (s+2)).trans ?_
     apply mul_le_mul_of_nonneg_left _ (add_nonneg hb hc)
-    apply add_le_add_left
+    apply add_le_add_right
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
     apply Real.sqrt_le_sqrt
     exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hδ hδ1 (by omega)) hR
@@ -225,8 +225,8 @@ theorem forest_induced_cyclic_weight_estimate
     apply sum_le_sum
     intro g _
     by_cases hg : Function.Injective g ∧ C g
-    · rw [if_pos hg,if_pos hg.2]
-    · rw [if_neg hg]
+    · rw [ite_eq_left hg,ite_eq_left hg.2]
+    · rw [ite_eq_right hg]
       split <;> first | exact hPos g | exact le_rfl
   have hI := forest_injective_cycle_weight_estimate P w b δ hδ hδ1 hb hP hCap hRow hStat hw hwt hL2 m
   have hC := forest_cyclic_chord_union_bound (n:=m+1) G P hP _ (by positivity)

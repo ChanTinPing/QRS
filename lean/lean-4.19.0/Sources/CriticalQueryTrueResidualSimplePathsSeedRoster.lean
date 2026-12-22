@@ -17,18 +17,18 @@ theorem residual_simple_seed_roster_membership (G : SimpleGraph V) [DecidableRel
     (u,v)∈residualSimpleThreeSeedRoster G x z ↔
       u∈(neighbors G z).erase x ∧ v∈(hostHits G u (neighbors G x)).erase z := by
   unfold residualSimpleThreeSeedRoster
-  simp only [mem_biUnion,mem_map,Function.Embedding.coeFn_mk,Prod.mk.injEq]
+  simp only [mem_biUnion,mem_map]
   constructor
   · rintro ⟨w,hw,y,hy,rfl,rfl⟩
     exact ⟨hw,hy⟩
   · rintro ⟨hu,hv⟩
-    exact ⟨u,hu,v,hv,rfl,rfl⟩
+    exact ⟨u,hu,v,hv,rfl⟩
 
 theorem residual_simple_seed_roster_card (G : SimpleGraph V) [DecidableRel G.Adj]
     (x z : V) (hxz : x≠z) :
     ((residualSimpleThreeSeedRoster G x z).card:ℝ)=residualSimpleThreePaths G x z := by
   unfold residualSimpleThreePaths residualSimpleThreeSeedRoster
-  rw [if_neg hxz,card_biUnion]
+  rw [ite_eq_right hxz,card_biUnion]
   · simp only [card_map,Nat.cast_sum]
   · intro u _ v _ huv
     simp only [Function.onFun]
@@ -54,7 +54,7 @@ theorem residual_simple_seed_first_pin (G : SimpleGraph V) [DecidableRel G.Adj]
       exact mem_map.mpr ⟨t,((residual_simple_seed_roster_membership G x z u t).mp h).2,rfl⟩
     exact hS.trans ((card_le_card (erase_subset z _)).trans (hB u (mem_erase.mp hu).1))
   · have hE : ((residualSimpleThreeSeedRoster G x z).filter (fun e=>e.1=u))=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       rintro ⟨s,t⟩ h
       obtain ⟨h,hEq⟩:=mem_filter.mp h
       change s=u at hEq

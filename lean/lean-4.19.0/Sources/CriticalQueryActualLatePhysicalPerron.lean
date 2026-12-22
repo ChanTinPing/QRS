@@ -2,7 +2,7 @@ module
 
 public import CriticalQueryActualLateNativeJointGate
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
-public import Mathlib.LinearAlgebra.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.Spectrum
 @[expose] public section
 
 /-! Literal adjacency Perron input; this is not the degree-stationary
@@ -20,7 +20,7 @@ theorem native_host_point_matrix_mul (G : SimpleGraph V) [DecidableRel G.Adj] (f
   funext x
   change ∑ y,forestAdjMatrix G x y*f y=(1:ℝ)*(∑ y∈neighbors G x,f y)
   unfold neighbors hostHits
-  simp only [one_mul,sum_filter,mem_univ,true_and]
+  simp only [one_mul,sum_filter]
   apply sum_congr rfl
   intro y _
   by_cases h : G.Adj x y <;> simp [forestAdjMatrix,h]
@@ -41,7 +41,7 @@ theorem native_host_adjacency_eigenvalue_at_least_mean [Nonempty V]
   classical
   let A : Matrix V V ℝ := forestAdjMatrix G
   let L := Matrix.toEuclideanLin A
-  have hL : L.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp (native_host_real_adjacency_isHermitian G)
+  have hL : L.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr (native_host_real_adjacency_isHermitian G)
   let T := hL.toSelfAdjoint
   let a : EuclideanSpace ℝ V := (WithLp.equiv 2 _).symm (fun _=>1)
   let rad := ‖a‖
@@ -58,11 +58,11 @@ theorem native_host_adjacency_eigenvalue_at_least_mean [Nonempty V]
   have hxnorm : ‖x‖=rad := by simpa only [Metric.mem_sphere,dist_zero_right] using hx
   have hx0 : x≠0 := norm_pos_iff.mp (hxnorm ▸ hrad)
   have hLocal : IsLocalExtrOn T.val.reApplyInnerSelf (Metric.sphere 0 ‖x‖) x :=
-    Or.inr (by simpa only [←hxnorm] using hMax.localize)
+    Or.inr (by simpa only [←hxnorm] using! hMax.isLocalMaxOn)
   let Λ : ℝ := T.val.rayleighQuotient x
   have hEq := T.prop.eq_smul_self_of_isLocalExtrOn hLocal
   let f : V→ℝ := WithLp.equiv 2 _ x
-  have hF : f≠0 := fun he=>hx0 ((WithLp.equiv 2 _).injective (by simpa only [f] using he))
+  have hF : f≠0 := fun he=>hx0 ((WithLp.equiv 2 _).injective (by simpa only [f] using! he))
   refine ⟨Λ,f,hF,?_,?_⟩
   · have hAt := hMax haMem
     have hN : 0<(Fintype.card V:ℝ) := by exact_mod_cast (show 0<Fintype.card V from Fintype.card_pos)
@@ -73,7 +73,6 @@ theorem native_host_adjacency_eigenvalue_at_least_mean [Nonempty V]
       simp [hostStep,degreeReal]
     have hCalc (v : V) : (T.val a) v=degreeReal G v := by
       change (Matrix.toEuclideanLin A a) v=_
-      rw [Matrix.toEuclideanLin_apply]
       change (A *ᵥ (fun _=>1)) v=_
       rw [native_host_point_matrix_mul]
       exact hOnce v
@@ -96,7 +95,6 @@ theorem native_host_adjacency_eigenvalue_at_least_mean [Nonempty V]
   · intro v
     have hv := congrArg (fun y : EuclideanSpace ℝ V=>y v) hEq
     change (Matrix.toEuclideanLin A x) v=Λ*f v at hv
-    rw [Matrix.toEuclideanLin_apply] at hv
     change (A *ᵥ f) v=Λ*f v at hv
     rw [native_host_point_matrix_mul] at hv
     exact hv

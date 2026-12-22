@@ -68,7 +68,7 @@ theorem degree_ancestry_suffix_legal (get : Address R g os L→ℝ)
     (h : pathConditions get fuel c t (a++b)) :
     ∃ u : ℝ,pathConditions get (fuel-a.length) (follow c a) u b := by
   induction a generalizing c fuel t with
-  | nil => exact ⟨t,by simpa using h⟩
+  | nil => exact ⟨t,h⟩
   | cons e es ih =>
     cases fuel with
     | zero => exact h.elim

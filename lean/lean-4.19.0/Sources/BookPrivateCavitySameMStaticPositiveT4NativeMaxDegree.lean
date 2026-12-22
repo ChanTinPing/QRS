@@ -20,7 +20,6 @@ theorem t4_native_degree_cap_slack (m : ℕ) (hm : 20000≤m) :
     rw [←div_eq_mul_inv,div_pow,Real.sq_sqrt (by positivity)]
     push_cast
     field_simp
-    ring
   rw [mul_assoc]
   change (101/100:ℝ)*d≤(143/200:ℝ)*Real.sqrt (m:ℝ)
   apply (sq_le_sq₀ (by positivity) (by positivity)).mp
@@ -76,8 +75,8 @@ theorem actual_static_max_degree_gate_of_native {W : ℕ→Type*} [∀ i,Fintype
     change (if t4ActualMaxDegreeBad (physicalStaticRankCarrier (W i) a) then w else 0) ≤
       if t4NativeDegreeUpperBad (n i) a then w else 0
     by_cases h : t4ActualMaxDegreeBad (physicalStaticRankCarrier (W i) a)=true
-    · rw [if_pos h,if_pos (hCase h)]
-    · rw [if_neg h]
+    · rw [ite_eq_left h,ite_eq_left (hCase h)]
+    · rw [ite_eq_right h]
       split
       · exact hw
       · exact le_rfl

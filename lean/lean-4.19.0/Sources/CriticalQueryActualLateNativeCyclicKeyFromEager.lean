@@ -73,7 +73,7 @@ theorem native_cyclic_key_closed_eager_ordinal
   have hJ' : (forestCorePacketNonzero (forestCorePacketRead G K S)).biUnion id=J := by
     rw [forest_core_packet_nonzero_read]
     rfl
-  have hT : T=forestPlantedCursor J (k-J.card) (by rw [card_sdiff (subset_univ J),card_univ];omega) := by
+  have hT : T=forestPlantedCursor J (k-J.card) (by rw [card_sdiff_of_subset (subset_univ J),card_univ];omega) := by
     unfold T forestCorePacketCursor
     simp only [hJ']
   have hSt : T.state=forestPlantedFIFOState (univ : Finset V) J.toList := by rw [hT]; rfl
@@ -82,9 +82,9 @@ theorem native_cyclic_key_closed_eager_ordinal
     exact forest_planted_fifo_start G _ _ _ (nodup_toList _) (by simpa using hJ) (subset_univ _)
   have hQ : T.quota=(S∩T.state.unseen).card := by
     rw [hT]
-    have hE : S∩((univ : Finset V)\J)=S\J := by ext x; simp [and_assoc]
+    have hE : S∩((univ : Finset V)\J)=S\J := by ext x; simp
     change k-J.card=(S∩((univ : Finset V)\J.toList.toFinset)).card
-    rw [toList_toFinset,hE,card_sdiff hJ,hS]
+    rw [toList_toFinset,hE,card_sdiff_of_subset hJ,hS]
   obtain ⟨⟨ys,hRun,hNo,_⟩,_,_⟩ := forest_planted_eager_legal_run G T S hI hQ (fun _=>0) n
   change TrueBFSRun G S T.state ys F at hRun
   have hP : F.processed⊆S := forest_true_run_processed_subset G S hRun hI (by rw [hSt]; simp [forestPlantedFIFOState])
@@ -109,7 +109,7 @@ theorem native_cyclic_key_closed_eager_ordinal
     rw [mem_filter,hx,hx]
     have hE : nativeOrdinalSamplePairs G k d S=readEnumerationPairs e (literalInducedPairs G S) := rfl
     rw [hE]
-    simp only [readEnumerationPairs,literalInducedPairs,mem_filter,mem_product,mem_univ,true_and,Prod.map_apply]
+    simp only [readEnumerationPairs,literalInducedPairs,mem_filter,mem_product,mem_univ,true_and]
     have h1 : e x.1∈F.processed→e x.1∈S := fun h=>hP h
     have h2 : e x.2∈F.processed→e x.2∈S := fun h=>hP h
     tauto

@@ -20,7 +20,7 @@ theorem positiveEmbeddedRank_on (f : U↪V) (r : U→ℕ) (u : U) :
   classical
   have hx : f u∈Set.range f := ⟨u,rfl⟩
   unfold positiveEmbeddedRank
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact congrArg r (f.injective (Classical.choose_spec hx))
 
 theorem positiveEmbedded_inSupport [Fintype U] (f : U↪V) (F : Finset (U×U)) (e : V×V)
@@ -49,7 +49,7 @@ theorem positiveEmbedded_indegree [DecidableEq U] [DecidableEq V] (f : U↪V) (F
     rw [hEq,Finset.card_map]
     exact hF u
   · have hEmpty : ((F.map (positiveEdgeEmbedding f)).filter (fun e=>e.2=v))=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hF,hu⟩ := Finset.mem_filter.mp he
       obtain ⟨r,_,hr⟩ := Finset.mem_map.mp hF

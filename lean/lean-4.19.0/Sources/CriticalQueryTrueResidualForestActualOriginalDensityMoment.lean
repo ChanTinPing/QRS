@@ -25,7 +25,7 @@ theorem forest_original_slice_density_guard (G : SimpleGraph V) [DecidableRel G.
   intro J hJS hJK
   have hA : |forestPhysicalDensityDrop G R S p|+1>0 := by positivity
   unfold forestOriginalSliceDensityError
-  have he (x : ℝ) : p*(x/(p*h^2))=x/h^2 := by field_simp [hp.ne',hh.ne']; ring
+  have he (x : ℝ) : p*(x/(p*h^2))=x/h^2 := by field_simp [hp.ne',hh.ne']
   rw [he]
   exact forest_hole_density_omissions_event G R S hSR D K p E h
     (|forestPhysicalDensityDrop G R S p|+1) hp.le hE hh hA hDeg hStar hSize hRows (by linarith) J hJS hJK
@@ -58,7 +58,7 @@ theorem forest_original_slice_density_error_second
     nlinarith only [hh]
   refine (sliceMean_mono R k _ _ h).trans ?_
   rw [sliceMean_smul,sliceMean_add,sliceMean_smul,sliceMean_const R k hk]
-  have hb := mul_le_mul_of_nonneg_left (add_le_add_right
+  have hb := mul_le_mul_of_nonneg_left (add_le_add_left
     (mul_le_mul_of_nonneg_left h₂ (by norm_num : (0:ℝ)≤2)) (2*C^2)) (inv_nonneg.mpr (sq_nonneg H))
   exact hb.trans_eq (by unfold H C; ring)
 

@@ -47,7 +47,7 @@ theorem forest_raw_mark_eval_physical (H : Finset X) (G : SimpleGraph X) (D : �
       rw [forestRawMarkEval,forestPhysicalMarkEval,forestPhysicalMarkEval,
         forest_raw_mark_row_physical H G D c x y hx hy hD hN hd hav]
       unfold forestKernelApply forestPoint
-      simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',if_pos hy]
+      simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',ite_eq_left hy]
     | cons d s =>
       rw [forestRawMarkEval,forestPhysicalMarkEval]
       unfold forestKernelApply
@@ -231,13 +231,15 @@ theorem forest_actual_root_pair_relative (H : Finset X) (G : SimpleGraph X) (D :
   have hμ : 0≤μ := by unfold μ forestMarkProb; positivity
   have hHost := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hHost (ForestTop c) none hp
   have hZ : 0<∑ x∈H,forestHostDegree H (forestAdjMatrix G) x := by rw [hav]; positivity
   have hν : 0<ν := by
     have hv := (forest_mark_actual_marginal_ratio H G D c b j hc hD hN hd hav hS hdeg hbranch y hy).1
     exact (mul_pos (by norm_num : (0:ℝ)<3/4) (div_pos (hd y hy) hZ)).trans_le hv
-  have he : μ*v-μ*ν=(v/ν-1)*(μ*ν) := by field_simp [hν.ne']; ring
+  have he : μ*v-μ*ν=(v/ν-1)*(μ*ν) := by field_simp [hν.ne']
   change |forestMarkPairProb H G (ForestTop c) none (.inl ()) j x y-μ*ν|≤_
   rw [hPath,←hk]
   change |μ*v-μ*ν|≤_
@@ -306,9 +308,9 @@ theorem forest_top_ball_card (c : ForestShape) (i : ForestPosition (ForestTop c)
   rw [forest_template_neighbors_card]
   have hb := (forest_max_width_iff_child_width c B).mp hB
   rcases y with u|(x|x)
-  · simp only [forestPosChildWidth,forestPosRoot,if_true,add_zero]
+  · rw [ite_eq_left (show forestPosRoot (ForestTop c) (.inl u) from trivial),add_zero]
     exact hb.1.trans (Nat.le_succ _)
-  · simp only [forestPosChildWidth,forestPosRoot,if_false]
+  · rw [ite_eq_right (show ¬forestPosRoot (ForestTop c) (.inr (.inl x)) from id)]
     exact Nat.add_le_add_right (hb.2 x) 1
   · exact nomatch x
 
@@ -422,7 +424,9 @@ theorem forest_actual_mark_upper_two (H : Finset X) (G : SimpleGraph X) (D : ℝ
   classical
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   have hr := (forest_mark_actual_marginal_ratio H G D c b i hc hD hN hd hav hS hdeg hbranch x hx).2
   refine hr.trans ?_
@@ -431,8 +435,6 @@ theorem forest_actual_mark_upper_two (H : Finset X) (G : SimpleGraph X) (D : ℝ
   have he : (5/4:ℝ)*(forestHostDegree H (forestAdjMatrix G) x/((H.card:ℝ)*D)) =
       ((5/4:ℝ)*(forestHostDegree H (forestAdjMatrix G) x/D))/(H.card:ℝ) := by
     field_simp [hD.ne',hN.ne']
-    left
-    ring
   rw [he]
   apply div_le_div_of_nonneg_right _ hN.le
   linarith only [(abs_le.mp (hdeg x hx)).2]
@@ -461,7 +463,9 @@ theorem forest_actual_far_collision_bound (H : Finset X) (G : SimpleGraph X) (D 
   intro hOp
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   rw [forest_pair_collision_prob_exact]
   let μ := forestMarkProb H G (ForestTop c) none i
@@ -518,7 +522,7 @@ theorem forest_hom_collision_nearfar_union (H : Finset X) (G : SimpleGraph X)
     constructor
     · rintro ⟨hz,h⟩
       simp only [Function.Injective] at h
-      push_neg at h
+      push Not at h
       obtain ⟨i,j,he,hne⟩ := h
       exact ⟨(i,j),mem_product.mpr ⟨mem_univ _,mem_univ _⟩,by simp [S,hne,hz,he]⟩
     · rintro ⟨⟨i,j⟩,_,hz⟩
@@ -550,9 +554,9 @@ theorem forest_hom_collision_nearfar_union (H : Finset X) (G : SimpleGraph X)
           rw [hJ,card_empty,Nat.cast_zero,zero_div]
           exact add_nonneg (by split <;> positivity) hb
         · by_cases hm : j∈Near i
-          · rw [if_pos hm]; simp only [S,if_neg he]
+          · rw [ite_eq_left hm]; simp only [S,ite_eq_right he]
             exact (hPN i j he hm).trans (le_add_of_nonneg_right hb)
-          · rw [if_neg hm,zero_add]; simp only [S,if_neg he]
+          · rw [ite_eq_right hm,zero_add]; simp only [S,ite_eq_right he]
             exact hPF i j he hm
       _ = ((Near i).card:ℝ)*a+(t.mass:ℝ)*b := by
         rw [sum_add_distrib,←sum_filter]
@@ -561,7 +565,7 @@ theorem forest_hom_collision_nearfar_union (H : Finset X) (G : SimpleGraph X)
           simp
         rw [hf]
         simp [forest_position_card]
-      _ ≤ _ := add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast hW i) ha) _
+      _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hW i) ha) _
   calc
     _ ≤ ∑ i : ForestPosition t, ((W:ℝ)*a+(t.mass:ℝ)*b) := sum_le_sum (fun i hi=>hOne i)
     _ = _ := by simp [forest_position_card,mul_add]

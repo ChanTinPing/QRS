@@ -27,7 +27,7 @@ theorem degree_gate_finite_cone_failure_congr (T : Finset Offer) (d : ℕ) (e : 
   have hTop : t ∈ degreeGateFirstOffers T (degreeGateWordEnd e W) (degreeGateWordLast o W) :=
     mem_filter.mpr ⟨hSpec.2.2.1,hSpec.2.2.2⟩
   unfold degreeGateFiniteConeFailure degreeGateGlobalCandidateFailure degreeGateCandidateFailure
-  simp only [Function.comp_apply,Prod.fst,Prod.snd]
+  simp only [Function.comp_apply]
   have hSelf : C (degreeGatePrependCandidate W ([],t)) =
       D (degreeGatePrependCandidate W ([],t)) := by
     change C (W++[],t)=D (W++[],t)

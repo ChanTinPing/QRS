@@ -19,31 +19,40 @@ theorem forest_pos_loopless (t : ForestShape) (x : ForestPosition t) : ¬forestP
 
 def forestShapeGraph (t : ForestShape) : SimpleGraph (ForestPosition t) where
   Adj := forestPosAdj t
-  symm x y := (forest_position_adj_symm t x y).mp
-  loopless x := forest_pos_loopless t x
+  symm := ⟨fun x y => (forest_position_adj_symm t x y).mp⟩
+  loopless := ⟨forest_pos_loopless t⟩
 
 local instance (P : Prop) : Decidable P := Classical.propDecidable P
 
-theorem forest_root_pos_card (t : ForestShape) :
-    (∑ x : ForestPosition t, if forestPosRoot t x then (1:ℕ) else 0)=t.width := by
+private def forestInd (p : Prop) : ℕ := if p then 1 else 0
+private theorem forestInd_true : forestInd True = 1 := ite_eq_left trivial
+private theorem forestInd_false : forestInd False = 0 := ite_eq_right id
+
+private theorem forest_root_ind_card (t : ForestShape) :
+    (∑ x : ForestPosition t, forestInd (forestPosRoot t x))=t.width := by
   induction t with
   | nil => rfl
   | cons c s hc hs =>
     change (∑ x : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
-      if forestPosRoot (.cons c s) x then (1:ℕ) else 0)=_
-    simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosRoot,if_true,if_false,sum_const_zero,zero_add,ForestShape.width,hs,Nat.add_comm]
+      forestInd (forestPosRoot (.cons c s) x))=_
+    simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosRoot,forestInd_true,forestInd_false,sum_const_zero,zero_add,ForestShape.width,hs,Nat.add_comm]
+
+theorem forest_root_pos_card (t : ForestShape) :
+    (∑ x : ForestPosition t, if forestPosRoot t x then (1:ℕ) else 0)=t.width :=
+  forest_root_ind_card t
 
 theorem forest_adj_pos_card (t : ForestShape) :
     (∑ x : ForestPosition t,∑ y : ForestPosition t,if forestPosAdj t x y then (1:ℕ) else 0)=
       2*t.edges := by
+  change (∑ x : ForestPosition t,∑ y : ForestPosition t,forestInd (forestPosAdj t x y))=_
   induction t with
   | nil => rfl
   | cons c s hc hs =>
     change (∑ x : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
       ∑ y : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
-        if forestPosAdj (.cons c s) x y then (1:ℕ) else 0)=_
-    simp only [Fintype.sum_sum_type,forestPosAdj,if_false,sum_const_zero,
-      Fintype.sum_unique,zero_add,add_zero,forest_root_pos_card,sum_add_distrib,hc,hs,ForestShape.edges_cons]
+        forestInd (forestPosAdj (.cons c s) x y))=_
+    simp only [Fintype.sum_sum_type,forestPosAdj,forestInd_false,sum_const_zero,
+      Fintype.sum_unique,zero_add,add_zero,forest_root_ind_card,sum_add_distrib,hc,hs,ForestShape.edges_cons]
     have hh : c.width+c.edges=c.mass := by unfold ForestShape.edges; have h:=c.width_le_mass; omega
     omega
 
@@ -74,7 +83,7 @@ theorem forest_chord_pairs_card (t : ForestShape) :
   let H := (⊤ : SimpleGraph (ForestPosition t)).edgeFinset
   let f := Fintype.equivFin (ForestPosition t)
   have ce : (forestChordPairs t).card=(H \ G.edgeFinset).card := by
-    apply card_bij (fun x _=>Sym2.mk x)
+    apply card_bij (fun x _=>Sym2.mk x.1 x.2)
     · intro x hx
       have h : f x.1 < f x.2 ∧ ¬forestPosAdj t x.1 x.2 := (mem_filter.mp hx).2
       rw [mem_sdiff,SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeFinset]
@@ -88,7 +97,7 @@ theorem forest_chord_pairs_card (t : ForestShape) :
         exact False.elim ((not_lt_of_ge (le_of_lt yh)) xh)
     · intro z hz
       induction z using Sym2.ind with
-      | h x y =>
+      | mk x y =>
         rw [mem_sdiff,SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeFinset] at hz
         rcases lt_or_gt_of_ne (fun h=>hz.1 (f.injective h)) with h|h
         · exact ⟨(x,y),mem_filter.mpr ⟨mem_univ _,h,hz.2⟩,rfl⟩
@@ -97,13 +106,13 @@ theorem forest_chord_pairs_card (t : ForestShape) :
   have sub : G.edgeFinset ⊆ H := by
     intro z hz
     induction z using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       rw [SimpleGraph.mem_edgeFinset] at hz ⊢
       intro h
       change x=y at h
       subst y
       exact forest_pos_loopless t x hz
-  rw [ce,card_sdiff sub]
+  rw [ce,card_sdiff_of_subset sub]
   rw [SimpleGraph.card_edgeFinset_top_eq_card_choose_two,forest_position_card,forest_shape_edge_card]
 
 end

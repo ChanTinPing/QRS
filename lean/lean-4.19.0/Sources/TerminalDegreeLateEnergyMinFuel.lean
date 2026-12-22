@@ -23,7 +23,7 @@ theorem degree_late_local_cavity_min_fuel {Root : Type u} [Fintype Root] [Decida
     (d B minFuel : ℕ) (hd : 0<d)
     (D r δ P γ ε : ℝ) (hD : 0<D) (hr0 : 0<r) (hr1 : r<1/4)
     (hδ : 0≤δ) (hP : 0≤P)
-    (hE : (Root→CutEdge g) → ∀ t∈Icc 0 (normalizedFinalTime D), ‖NormedSpace.exp ℝ ((-t) •
+    (hE : (Root→CutEdge g) → ∀ t∈Icc 0 (normalizedFinalTime D), ‖NormedSpace.exp ((-t) •
       physicalTransition g os.toFinset hw D)‖ ≤ P)
     (hCount : ∀ a : CutEdge g,((physicalCatalog g os.toFinset hw).offers a).card ≤ B)
     (hForce : ∀ a : CutEdge g,|1 - (((physicalCatalog g os.toFinset hw).offers a).card:ℝ)/D|≤δ)
@@ -119,9 +119,11 @@ theorem degree_late_actual_cut_local_cavity_min_fuel {a : ℝ} (ha : 0<a) (haε 
   have hR := hr.eventually (Iio_mem_nhds (show (0:ℝ)<1/4 by norm_num))
   have hγ : Tendsto (fun N : ℕ=>Real.exp ((N:ℝ)^(-a/4))/(1-(N:ℝ)^(-a/4))) atTop (𝓝 1) := by
     have hr' : Tendsto (fun N : ℕ=>(N:ℝ)^(-a/4)) atTop (𝓝 0) := by
-      simpa only [neg_div] using hr
-    simpa only [Real.exp_zero,sub_zero,div_one] using (Real.continuous_exp.continuousAt.tendsto.comp hr').div
+      simpa only [neg_div, Function.comp_def] using hr
+    have hQuotient := (Real.continuous_exp.continuousAt.tendsto.comp hr').div
       (tendsto_const_nhds.sub hr') (by norm_num : (1:ℝ)-0≠0)
+    rw [Real.exp_zero, sub_zero, div_one] at hQuotient
+    exact hQuotient
   have hg := hγ.eventually (Iio_mem_nhds (show (1:ℝ)<26/25 by norm_num))
   filter_upwards [hsem,hSt,hLog,hD4,hR,hg,eventually_ge_atTop (12:ℕ)] with N hSem hSmall hLogN hDN hRN hG hn
   intro g os hw x H D ε hPool hsort hbound hrow hwheel Root iF iD iN d minFuel hd B
@@ -156,7 +158,7 @@ theorem degree_late_actual_cut_local_cavity_min_fuel {a : ℝ} (ha : 0<a) (haε 
       hC hFr hMin ?_ (by norm_num) (by norm_num)
       (by simpa only [Set.mem_Iio] using hG) (by change 2*r<3*r; linarith) ?_⟩
   · have hB : (B:ℝ)/D≤2 := (div_le_iff₀ hD0).mpr (Nat.floor_le (by positivity))
-    exact (add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add_left
+    exact (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_right
       (mul_le_mul_of_nonneg_right hB (by positivity)) _) (by positivity)) _).trans_lt hBd.2.2.2.2
   · change 3*r≤1
     linarith
@@ -215,8 +217,12 @@ theorem degree_late_actual_cut_catalogue_min_fuel {a : ℝ} (ha : 0<a)
     dsimp [D]
     rw [hNE,lowerCommonD_matches_wheelDensity,←lowerCommonM₀_matches_completeMass]
     exact hRow w hw'
-  exact hc G os hw hPool hSort hBound
-    (by simpa only [←lowerCommonD_matches_wheelDensity] using hRow') hW Root d minFuel hd
+  have hD' : D = wheelCutDensity n (n.choose 2 : ℝ) (IntegerCut.actualCut (1/10000000000) n) := by
+    change D = wheelCutDensity n (lowerCommonM₀ n) (lowerCommonSteps n)
+    rfl
+  have hResult := hc G os hw hPool hSort hBound
+    (by simpa only [← hD'] using hRow') hW Root d minFuel hd
+  simpa only [← hD'] using hResult
 
 #print axioms degree_late_actual_cut_catalogue_min_fuel
 

@@ -22,7 +22,7 @@ theorem native_terminal_p3_bad_mono {n : ℕ} (z : OriginalRank n) {e₁ e₂ : 
   rcases h with h | h
   · have hM := mul_le_mul_of_nonneg_right (sub_le_sub_left he 1) hs
     linarith only [hl,hM,h]
-  · have hM := mul_le_mul_of_nonneg_right (add_le_add_left he 1) hs
+  · have hM := mul_le_mul_of_nonneg_right (add_le_add_right he 1) hs
     linarith only [hu,hM,h]
 
 set_option maxHeartbeats 8200000 in

@@ -18,7 +18,7 @@ theorem degree_follow_respects_append (c : Call R g os L) (a b : List (OfferType
     follow c (a++b)=follow (follow c a) b := by
   induction a generalizing c with
   | nil => rfl
-  | cons x xs ih => simp [follow,ih]
+  | cons x xs ih => simp [follow]
 
 theorem degree_follow_focus_last_birth
     (hi : ∀ T∈os,Eligible g T) (c : Call R g os L)

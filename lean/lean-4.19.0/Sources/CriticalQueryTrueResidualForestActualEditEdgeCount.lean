@@ -15,7 +15,7 @@ theorem forest_graphic_edgefinset_card (a b : E→V)
   rw [Nat.card_eq_fintype_card,←edgeFinset_card]
   have h : (forestGraphicGraph a b S).edgeFinset=S.image (fun i=>s(a i,b i)) := by
     ext z
-    rw [mem_edgeFinset,forestGraphicGraph,edgeSet_fromEdgeSet,Set.mem_diff,mem_image]
+    rw [mem_edgeFinset,forestGraphicGraph,edgeSet_fromEdgeSet,Set.mem_sdiff,mem_image]
     constructor
     · exact And.left
     · rintro ⟨i,hi,rfl⟩
@@ -53,7 +53,7 @@ theorem forest_chart_edge_count {P Q : Type*} [Fintype P] [Fintype Q]
   have hNo' (i : Q) (j : P) : ¬H.Adj (C (.inr i)) (C (.inl j)) :=
     fun h=>hNo j i h.symm
   rw [hCount] at h
-  simp only [Fintype.sum_sum_type,hA,hB,hNo,hNo',if_false,sum_const_zero,add_zero,zero_add] at h
+  simp only [Fintype.sum_sum_type,hA,hB,hNo,hNo',ite_false,sum_const_zero,add_zero,zero_add] at h
   rw [forest_adj_count A,forest_adj_count B] at h
   omega
 

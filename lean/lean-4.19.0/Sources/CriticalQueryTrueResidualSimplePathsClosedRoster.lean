@@ -78,9 +78,9 @@ theorem p3_actual_layout_mem_closed_layer
     (q,p3LayoutWords X)∈p3ClosedLayer (L:=L) focus fuel t S X.r X.s z x σ D s₀
         X.stem.length X.left.length X.right.length := by
   have hl := (degree_append_route_iff (p3LayerCall (L:=L) focus X.r q) X.stem X.left).mp
-    (by simpa only [List.length_append] using actual_route _ _ _ _ _ hL)
+    (by simpa only [List.length_append] using! actual_route _ _ _ _ _ hL)
   have hr := (degree_append_route_iff (p3LayerCall (L:=L) focus X.s q) X.stem X.right).mp
-    (by simpa only [List.length_append] using actual_route _ _ _ _ _ hR)
+    (by simpa only [List.length_append] using! actual_route _ _ _ _ _ hR)
   exact (p3_closed_layer_iff ..).mpr ⟨hq,⟨hl.1,hl.2,hr.2⟩,⟨X,rfl,rfl,rfl,get,hL,hR⟩,hC⟩
 
 end

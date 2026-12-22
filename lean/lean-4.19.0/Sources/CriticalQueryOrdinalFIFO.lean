@@ -43,7 +43,7 @@ theorem ordinal_step_invariant {W : ℕ} (T : AbstractOrdinalFIFO) (a : IntegerA
       change (if T.known≤ i ∧ i < T.known+1 then (none : Option ℕ) else T.parent i) = some j → j < i
       by_cases h : T.known≤ i ∧ i < T.known+1
       · simp [h]
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact hT.2 i j
   | some k =>
     refine ⟨?_,?_⟩
@@ -56,12 +56,12 @@ theorem ordinal_step_invariant {W : ℕ} (T : AbstractOrdinalFIFO) (a : IntegerA
     · intro i j
       change (if T.known≤ i ∧ i < T.known+k.val then T.queue.head? else T.parent i) = some j → j < i
       by_cases h : T.known≤ i ∧ i < T.known+k.val
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         intro hJ
         obtain ⟨zs,hz⟩:=List.head?_eq_some_iff.mp hJ
         have hJ' : j∈T.queue := by rw [hz]; simp
         exact (hT.1 j hJ').trans_le h.1
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact hT.2 i j
 
 theorem ordinal_from_counts_invariant {W : ℕ} (h : List (IntegerAction W)) :

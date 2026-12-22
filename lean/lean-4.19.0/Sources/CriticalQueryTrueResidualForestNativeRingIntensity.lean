@@ -17,8 +17,8 @@ theorem forest_geom_linear_finite (z : ℝ) (hz : 0≤z) (hz1 : z<1) (M : ℕ) :
       rw [sum_range_succ']
       simp_rw [pow_succ',←mul_sum,pow_zero]
       calc
-        _ ≤ z*(1/(1-z))+1 := add_le_add_right (mul_le_mul_of_nonneg_left ih hz) _
-        _ = _ := by field_simp
+        _ ≤ z*(1/(1-z))+1 := add_le_add_left (mul_le_mul_of_nonneg_left ih hz) _
+        _ = _ := by field_simp; ring
   induction M with
   | zero => simp; positivity
   | succ M ih =>
@@ -83,8 +83,9 @@ theorem forest_cycle_intensity_total_budget (C : ℕ→ℝ) (a b z E Z : ℝ)
     | succ L ih =>
       rw [sum_range_succ']
       simp_rw [pow_succ',←mul_sum,pow_zero]
-      refine (add_le_add_right (mul_le_mul_of_nonneg_left ih hz) _).trans_eq ?_
+      refine (add_le_add_left (mul_le_mul_of_nonneg_left ih hz) _).trans_eq ?_
       field_simp [ha'.ne']
+      ring
   calc
     _ ≤ ∑ j∈I,((E+|a-b|)*z^j+Z*(((j:ℝ)+1)*z^j)) := sum_le_sum hf
     _ ≤ ∑ j∈range M,((E+|a-b|)*z^j+Z*(((j:ℝ)+1)*z^j)) :=

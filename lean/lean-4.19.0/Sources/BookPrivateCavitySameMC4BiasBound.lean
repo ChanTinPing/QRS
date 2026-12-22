@@ -46,6 +46,7 @@ private theorem bias_constant (D p K : ℝ) (hD : 1≤D) (hp : 0≤p)
   rw [abs_le]
   constructor <;> nlinarith only [ha,hb,hc,hd,he,hf,hD₂,hD₀,sq_nonneg D,h₁,h₂,h₃,h₄,h₅,h₆,h₇]
 
+set_option maxHeartbeats 1000000 in
 theorem c4StaticBias_abs_bound (n p D V Q R K : ℝ)
     (hn : 0≤n) (hD : 1≤D) (hp : 0≤p) (hp₁ : p≤1) (hK : D*p≤K) (hV : 0≤V) :
     |c4StaticBias n p D V Q R| ≤
@@ -54,12 +55,12 @@ theorem c4StaticBias_abs_bound (n p D V Q R K : ℝ)
   calc
     _ ≤ |(D-4*p+1)*Q-R|+|((9/2)*D*p-13*p^2-D+8*p-3/2)*V|
         +|n*(D^3*p-D^2*p^2/2-6*D*p^3-(7/2)*D^2*p+12*D*p^2+D^2/2-4*D*p+D/2)| := by
-      exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ |(D-4*p+1)*Q|+|R|+|((9/2)*D*p-13*p^2-D+8*p-3/2)*V|
         +|n*(D^3*p-D^2*p^2/2-6*D*p^3-(7/2)*D^2*p+12*D*p^2+D^2/2-4*D*p+D/2)| := by
       have hsub : |(D-4*p+1)*Q-R| ≤ |(D-4*p+1)*Q|+|R| := by
         simpa only [sub_eq_add_neg,abs_neg] using abs_add_le ((D-4*p+1)*Q) (-R)
-      exact add_le_add_right (add_le_add_right hsub _) _
+      exact add_le_add_left (add_le_add_left hsub _) _
     _ ≤ _ := by
       simp only [abs_mul,abs_of_nonneg hn,abs_of_nonneg hV]
       have hQ := mul_le_mul_of_nonneg_right (bias_Qcoefficient D p hD hp hp₁) (abs_nonneg Q)

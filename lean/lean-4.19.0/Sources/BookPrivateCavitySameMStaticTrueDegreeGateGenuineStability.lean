@@ -28,7 +28,7 @@ theorem degree_gate_genuine_clamped_stability (C : Catalog (E := E) (T := T))
     {h S r δ B P : ℝ} (hh : 0<h) (hS : 0≤S) (hCut : S<degreeGateNormHorizon h)
     (hr0 : 0<r) (hr : r≤1/4) (hδ : 0≤δ) (hB : 0≤B) (hP : 0≤P)
     (hFew : ∀ e,(((C.degreeGateIncidence H).faces e).filter (fun i=>C.degreeGateIncidenceWeight τ a i≠1)).card≤3)
-    (hOp : ∀ s∈Set.Icc 0 S, ‖exp ℝ ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
+    (hOp : ∀ s∈Set.Icc 0 S, ‖exp ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
     (hCount : ∀ e,((C.offers e).card:ℝ)/h≤B)
     (hForce : ∀ e,|1-((C.offers e).card:ℝ)/h|≤δ)
     (hSmall : P*S*(δ+B*(3*(8*S/h)+400*r^2)+96/h)+8*S/h<r) :
@@ -63,13 +63,13 @@ theorem degree_gate_genuine_clamped_stability (C : Catalog (E := E) (T := T))
     change Continuous (fun s=>-(∑ i∈R.faces e,(w i-1)*
       cavityFaceWeight (Z s (R.left i)) (Z s (R.right i)) (U s (R.selfMark i))
         (U s (R.leftMark i)) (U s (R.rightMark i)))/h)
-    exact (continuous_finset_sum _ (fun i _=>continuous_const.mul (hFW i))).neg.div_const _
+    exact (continuous_finsetSum _ (fun i _=>continuous_const.mul (hFW i))).neg.div_const _
   have hFc : Continuous (fun s=>R.forcing h (Z s) (U s)+J s) := by
     apply Continuous.add _ hJc
     apply continuous_pi
     intro e
     unfold PrivateIncidence.forcing
-    exact continuous_const.sub ((continuous_finset_sum _ fun i _=>
+    exact continuous_const.sub ((continuous_finsetSum _ fun i _=>
       (hFW i).sub ((continuous_const.add (hZC _)).add (hZC _))).div_const _)
   apply private_gated_cavity_stability_from_interior R Z U J w hh hr0 hr hδ hB hP hS
     (show 0≤96/h by positivity)
@@ -90,7 +90,8 @@ theorem degree_gate_genuine_clamped_stability (C : Catalog (E := E) (T := T))
       (fun s=>mul_ne_zero (hNZ _ _) (hNZ _ _))).div_const _
   · intro t ht
     apply Continuous.intervalIntegrable
-    have hE : Continuous (fun s : ℝ=>exp ℝ ((-(t-s)) • R.transition h)) :=
+    let +nondep : NormedAlgebra ℚ (ResourceOp E) := NormedAlgebra.restrictScalars ℚ ℝ _
+    have hE : Continuous (fun s : ℝ=>exp ((-(t-s)) • R.transition h)) :=
       NormedSpace.exp_continuous.comp (by fun_prop)
     exact hE.clm_apply hFc
 

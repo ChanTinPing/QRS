@@ -34,7 +34,7 @@ theorem degree_gate_direct_child_roster (T : Finset Offer) (d : ℕ) (e : Edge) 
   rw [degree_gate_direct_roster_spec,degree_gate_direct_roster_spec]
   unfold DegreeGatePrivateWordOfferOK
   rw [degree_gate_allowed_append,degree_gate_word_end_append,degree_gate_word_last_append]
-  simp [hA,degreeGateWordEnd,degreeGateWordLast,Nat.add_comm,Nat.add_lt_add_iff_right]
+  simp [hA,degreeGateWordEnd,degreeGateWordLast]
 
 theorem degree_gate_direct_child_resource_roster (T : Finset Offer) (d : ℕ)
     (e : Edge) (p : Option Offer) (t : Offer) (r : Edge)

@@ -48,7 +48,7 @@ theorem ordered_empty_residual_average_original_guard
       f ((F z.1).state.processed∪z.2) else 0)≤sliceMean R r f := by
   classical
   dsimp only
-  letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
+  let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
   let T := initCanonical R r hr
   let F := orderedForwardCursor G W n T
   have hJ := ordered_sample_joint_true_tape_and_residual G T W n hCap
@@ -76,7 +76,7 @@ theorem ordered_empty_residual_average_original_guard
     have hPos := pos_of_mul_pos_left hP' ((orderedSampleTape G W S n T).nonneg _)
     have hS : S∈R.powersetCard r := by
       by_contra hn
-      have hz : (retainedSliceLaw R r hr).mass S=0 := by unfold retainedSliceLaw; exact if_neg hn
+      have hz : (retainedSliceLaw R r hr).mass S=0 := by unfold retainedSliceLaw; exact ite_eq_right hn
       exact hPos.ne' hz
     have hw := pos_of_mul_pos_right hP' ((retainedSliceLaw R r hr).nonneg _)
     apply mul_le_mul_of_nonneg_left _ (Q.nonneg _)

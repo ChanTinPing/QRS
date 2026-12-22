@@ -19,7 +19,7 @@ theorem native_critical_event_positive_witness {X : Type*} [Fintype X]
     (P : FiniteLaw X) (A : X→Prop) (hA : 0<eventProb P A) : ∃ x,A x := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   have hh : A=(fun _=>False) := by funext x; exact propext (iff_false_intro (h x))
   rw [hh] at hA
   simp [eventProb] at hA

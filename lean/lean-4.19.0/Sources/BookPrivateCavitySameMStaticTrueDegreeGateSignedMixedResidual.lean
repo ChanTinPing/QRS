@@ -41,8 +41,8 @@ theorem degree_gate_signed_mixed_residual {T : Type*} (A : Finset T)
     have h2 : |b t*(u t+w t+y t)|≤B*(|u t|+|w t|+|y t|) := by
       rw [hbk t ht,abs_mul,abs_mul,abs_of_nonneg hW]
       exact mul_le_mul ((mul_le_of_le_one_left (abs_nonneg _) hW').trans (hv t ht).1)
-        ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) (abs_nonneg _) hB
-    exact (abs_add_le _ _).trans (add_le_add_right ((abs_add_le _ _).trans (add_le_add h1 h2)) _)
+        ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) (abs_nonneg _) hB
+    exact (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans (add_le_add h1 h2)) _)
   refine (sum_le_sum hS).trans ?_
   rw [sum_add_distrib,sum_add_distrib,sum_add_distrib,←mul_sum,←mul_sum,←mul_sum]
   have hlr : (∑ t∈A,(|l t|+|r t|))≤M+M := by

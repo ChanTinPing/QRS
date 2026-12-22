@@ -41,7 +41,7 @@ theorem aux_poly_numeric {x r L m δ w : ℝ}
     have h : 1+8*(δ+1/m)≤2 := by linarith only [hδsmall,hmsmall]
     rw [mul_comm 2 r]
     exact mul_le_mul_of_nonneg_left h hr
-  have hxe : x*(1/x^6)=1/x^5 := by field_simp [hx0.ne']; ring
+  have hxe : x*(1/x^6)=1/x^5 := by field_simp [hx0.ne']
   have hb : b≤6*(1/x^5) := by
     dsimp [b]
     calc
@@ -69,7 +69,7 @@ theorem aux_poly_numeric {x r L m δ w : ℝ}
     rw [heq]
     calc
       _ ≤ (x*x)*(50*(1/x^5)) := mul_le_mul hLr hu hs (by positivity)
-      _ = 50/x^3 := by field_simp [hx0.ne']; ring
+      _ = 50/x^3 := by field_simp [hx0.ne']
       _ ≤ 1/x := by
         apply (div_le_div_iff₀ (by positivity : 0<x^3) hx0).mpr
         have hu := mul_nonneg hx0.le (show 0≤x^2-50 by nlinarith)

@@ -73,7 +73,7 @@ theorem timedOrder_as_interval (ord : ℕ→ℕ) (n t : ℕ) :
   | zero => simp [timedOrder]
   | succ n ih =>
     rw [timedOrder,ih,sum_range_succ']
-    simp only [Nat.add_zero,Nat.succ_eq_add_one]
+    simp only [Nat.add_zero]
     have h : (∑ i∈range n,ord (t+1+i)) = ∑ i∈range n,ord (t+(i+1)) :=
       sum_congr rfl fun i _ => congrArg ord (by omega)
     rw [h]

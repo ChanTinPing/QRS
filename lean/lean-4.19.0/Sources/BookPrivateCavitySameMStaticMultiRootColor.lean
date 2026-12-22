@@ -53,6 +53,7 @@ theorem multiRoot_degree_root [Fintype I] (A : V→V→Bool)
   unfold graphVertexDeg rowMass
   rw [Fintype.sum_sum_type]
   simp [multiRootGraph]
+  exact Finset.sum_boole (fun x : V => row i a x = true) Finset.univ
 
 theorem multiRoot_degree_exterior (A : V→V→Bool) (row : I→Bool→V→Bool) (x : V) :
     graphVertexDeg (multiRootGraph A row) (Sum.inr x)=

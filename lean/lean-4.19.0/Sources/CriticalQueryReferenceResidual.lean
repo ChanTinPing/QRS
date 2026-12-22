@@ -25,7 +25,7 @@ def bitField (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : FiniteLaw (E → Bool) 
   nonneg w := prod_nonneg (fun e _ => by cases w e <;> simp [bernWeight,hq0,hq1])
   total := by
     rw [← Fintype.piFinset_univ, sum_prod_piFinset]
-    simp [bernWeight,Fintype.sum_bool]
+    simp [bernWeight]
 
 def split (P : E → Prop) [DecidablePred P] :
     (E → Bool) ≃ (({e // P e} → Bool) × ({e // ¬P e} → Bool)) where
@@ -78,7 +78,7 @@ theorem residual_conditional (P : E → Prop) [DecidablePred P]
     intro x _
     change (∑ z, if z = y then p.mass x * r.mass z * f x else 0) = _
     rw [sum_ite_eq' _ _ _]
-    simp only [mem_univ,if_true]
+    simp only [mem_univ,ite_true]
     ring
   have hden :
       (∑ w, (bitField q hq0 hq1).mass w * f (split P w).1) = ∑ x, p.mass x * f x := by

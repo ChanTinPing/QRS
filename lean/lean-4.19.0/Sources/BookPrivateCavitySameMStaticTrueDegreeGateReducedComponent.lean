@@ -59,7 +59,7 @@ theorem degree_gate_resident_incidence (s : DegreeGateCoverChart) (hs : DegreeGa
   · rw [h]
   · have hp' : degreeGateBirthParent t∈s.graph := hp
     simp only [degreeGateResidents,mem_filter,List.mem_toFinset,he',hp',true_and]
-    simp only [degreeGateResourceCode,dif_pos he',dif_pos hp']
+    simp only [degreeGateResourceCode,dite_eq_left he',dite_eq_left hp']
     rw [degree_gate_birth_address_of_known s hs t ht e he' h]
     simp only [degreeGateWordUses,List.mem_append,List.mem_singleton]
     constructor
@@ -84,7 +84,7 @@ theorem degree_gate_residents_prune_survive (s : DegreeGateCoverChart) (hs : Deg
   · let t := degreeGateBirthOf hs e hG' hR
     obtain ⟨ht,hC⟩ := degree_gate_birth_of_spec hs e hG' hR
     have hMail : (s.physical t,degreeGatePaintEdge s.φ e)∈degreeGateResourceCode s hs e := by
-      rw [degreeGateResourceCode,dif_pos hG',degree_gate_birth_address_of_known s hs t ht e hG' hC]
+      rw [degreeGateResourceCode,dite_eq_left hG',degree_gate_birth_address_of_known s hs t ht e hG' hC]
       simp
     have hType : s.physical t∈degreeGateReducedTypes T τ := hW _ hMail
     have heT : e∈t.edges := by

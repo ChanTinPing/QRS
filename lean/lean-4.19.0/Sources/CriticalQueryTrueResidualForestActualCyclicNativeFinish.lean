@@ -46,7 +46,7 @@ theorem native_0795_true_cyclic_forest_debt_eventually
   filter_upwards [hFinish,hLocal,hLong,hDensity,hTime,hNeg,eventually_ge_atTop (1:ℕ)] with
     n hFinish hLocal hLong hDensity hTime hNeg hn
   intro z
-  try dsimp only
+  dsimp only
   intro hG hU hr d₀ hq h1
   let R := √(n:ℝ)
   let a := (159/200:ℝ)
@@ -97,8 +97,8 @@ theorem native_0795_true_cyclic_forest_debt_eventually
     have hHK : F.state.unseen=U := hHole
     change F.state.processed.card+F.quota=r at hQuota
     have hk : (F.quota:ℝ)≤2*R := (by exact_mod_cast (show F.quota≤r by omega) : (F.quota:ℝ)≤r).trans hrU
-    letI : Fintype (Fin F.quota↪↥H) := Fintype.ofFinite _
-    letI : Nonempty (Fin F.quota↪↥H) := physical_rank_injection_nonempty H F.quota F.valid
+    let : Fintype (Fin F.quota↪↥H) := Fintype.ofFinite _
+    let : Nonempty (Fin F.quota↪↥H) := physical_rank_injection_nonempty H F.quota F.valid
     let I := uniformFinite (Fin F.quota↪↥H)
     let Fail := fun e : Fin F.quota↪↥H=>
       (nativeCyclicFineInjectionKey G H F.quota Λ e).2.2≠true
@@ -113,8 +113,8 @@ theorem native_0795_true_cyclic_forest_debt_eventually
       intro x _
       change (@ite ℝ (Fail x) (Classical.propDecidable _) (I.mass x) 0)=_
       by_cases hx : Fail x
-      · simp only [if_pos hx,mul_one]
-      · simp only [if_neg hx,mul_zero]
+      · simp only [ite_eq_left hx,mul_one]
+      · simp only [ite_eq_right hx,mul_zero]
     let Q := fun S=>forestOriginalSliceDensityError G N (F.state.processed∪S) Δ K
       (M/(n:ℝ)) E ((n:ℝ)/8)+1/(n:ℝ)
     let bad := fun S=>forestOriginalBadSource G N (F.state.processed∪S) R M E (R^(1-β)) K
@@ -131,7 +131,10 @@ theorem native_0795_true_cyclic_forest_debt_eventually
         hΔ hB hDeg hCode hML hMU hE hN hq h1
     have ht := htv H hHK F.valid
     rw [native_cyclic_physical_local_score_mean] at ht
-    exact (sub_le_iff_le_add).mpr (ht.trans (add_le_add_left hProb _)))
+    apply sub_le_iff_le_add.mpr
+    refine ht.trans (add_le_add ?_ hProb)
+    apply le_of_eq
+    congr! 10)
   have hm := native_stopped_weighted_cost_add G init n J T
     (fun j w=>debt j w-R^(-1:ℝ)) (fun _ _=>R^(-1:ℝ))
   have hSplit : nativeStoppedWeightedCost G init n J T debt=

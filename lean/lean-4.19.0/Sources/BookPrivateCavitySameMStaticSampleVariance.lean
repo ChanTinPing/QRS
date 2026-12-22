@@ -25,7 +25,7 @@ theorem sample_covariance_le_empirical_scale (bad : R→R→Bool) (hSym : ∀ i 
   refine h.trans_eq ?_
   unfold empiricalRootSq
   field_simp [hN.ne',ne_of_gt (sub_pos.mpr hDd)]
-  left; ring
+
 
 omit [Fintype R] in
 theorem sample_variance_budget_from_pair_marginals (mass : Ω→ℝ) (sample : Ω→I→R)
@@ -65,7 +65,8 @@ theorem sample_variance_budget_from_pair_marginals (mass : Ω→ℝ) (sample : �
     _ = _ := by
       simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       change n*(B+n*(c*B))=(1/n+c)*B*n^2
-      field_simp [hI.ne']
+      have hn : n ≠ 0 := hI.ne'
+      rw [one_div,add_mul,add_mul,show n⁻¹*B*n^2 = B*(n⁻¹*n)*n by ring, inv_mul_cancel₀ hn]
       ring
 
 end JSP960.BookPrivateCavity.SameM

@@ -22,7 +22,6 @@ theorem forest_tilt_pair_marginal_exact (H : Finset X) (w : X→ℝ) (P : X→X�
   intro x hx
   change w x * (A x*u x*forestKernelApply H P C x) = _
   field_simp [show Z≠0 from hZ]
-  ring
 
 theorem forest_tilt_construct_means (H : Finset X) (w : X→ℝ) (P : X→X→ℝ)
     (A C : X→ℝ)

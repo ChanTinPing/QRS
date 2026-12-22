@@ -56,7 +56,7 @@ theorem degree_gate_physical_signed_one_source (g : Graph) (T : Finset Offer)
         ((1-a*K i)*(z (I.left i)+z (I.right i)+d (I.leftMark i)+d (I.rightMark i)+d i)-K i) := by
       dsimp only [q,F]; rw [heq]
     rw [hQ]
-    exact h.trans (add_le_add_right (add_le_add_left
+    exact h.trans (add_le_add_left (add_le_add_right
       (mul_le_mul_of_nonneg_left (add_le_add (add_le_add (hd _) (hd _)) (hd _)) hB) _) _)
   have hHit (i : C.GateMark) :
       |(C.degreeGateParameterBody τ Z Y h i.1.1 i.1.2).d a|≤
@@ -73,7 +73,7 @@ theorem degree_gate_physical_signed_one_source (g : Graph) (T : Finset Offer)
     exact (degree_gate_signed_one_candidate_hit a (K i) (Real.exp (Q.v a))
       (z (I.left i)) (z (I.right i)) (d (I.leftMark i)) (d (I.rightMark i)) B
       ha.1 (hK i).1 (hK i).2 hB (hBounds i).2.2).trans
-      (mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add (add_le_add_left (hd _) _) (hd _)) _) hB)
+      (mul_le_mul_of_nonneg_left (add_le_add_left (add_le_add (add_le_add_right (hd _) _) (hd _)) _) hB)
   have hb := degree_gate_physical_one_mark_budgets g T hw τ (fun e=>|z e|) R M hR hSpecial
     (fun _=>abs_nonneg _) hRow
   have hyB := hb.2.2.2 (fun i=>|y i|) (fun _=>abs_nonneg _)

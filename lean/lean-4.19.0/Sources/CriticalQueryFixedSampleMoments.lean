@@ -44,7 +44,7 @@ theorem one_label (U : Finset V) (k : ℕ) (x : V)
     (hx : x ∈ U) (hk : k ≤ U.card) :
     sliceMean U k (fun S => indicator S x) = (k : ℝ) / U.card := by
   cases k with
-  | zero => simp only [sliceMean,powersetCard_zero,sum_singleton,indicator,not_mem_empty,if_false,zero_div,Nat.cast_zero]
+  | zero => simp only [sliceMean,powersetCard_zero,sum_singleton,indicator,notMem_empty,ite_false,zero_div,Nat.cast_zero]
   | succ k =>
     have h := card_erase_add_one hx
     have h' : k ≤ (U.erase x).card := by omega
@@ -145,7 +145,7 @@ theorem conditional_mark_collision_bound (U B : Finset V) (k : ℕ)
   apply sliceMean_mono
   intro S
   by_cases h : (S ∩ B).Nonempty
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact_mod_cast one_le_card.mpr h
   · simp [h]
 
@@ -189,10 +189,10 @@ theorem hypergeom_var_le (U B : Finset V) (k : ℕ) (hBU : B ⊆ U) (hk : k+1 �
       have hid (S : Finset V) : indicator S x * indicator S x = indicator S x := by
         by_cases h : x ∈ S <;> simp [indicator,h]
       simp only [hid,one_label_succ U k x (hBU hx) (by
-        have := card_erase_add_one (hBU hx); omega),if_pos rfl]
+        have := card_erase_add_one (hBU hx); omega)]
       change q - q^2 ≤ q*(1-q)
       nlinarith
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       linarith [two_labels_le_product U k x y (hBU hx) (hBU hy) he hk]
   calc
     _ ≤ ∑ x ∈ B, ∑ y ∈ B, if x = y then q*(1-q) else 0 :=
@@ -200,7 +200,7 @@ theorem hypergeom_var_le (U B : Finset V) (k : ℕ) (hBU : B ⊆ U) (hk : k+1 �
         simpa only [eq_comm] using hoff y x hy hx
     _ = _ := by
       simp only [sum_ite_eq]
-      rw [sum_congr rfl (fun x hx => if_pos hx),sum_const,nsmul_eq_mul]
+      rw [sum_congr rfl (fun x hx => ite_eq_left hx),sum_const,nsmul_eq_mul]
       ring
 
 #print axioms hypergeom_var_le

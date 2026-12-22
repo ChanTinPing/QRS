@@ -41,6 +41,7 @@ theorem private_gated_cavity_stability (C : PrivateIncidence R T I)
   · simpa [hZ0,hU0] using hr0
   · exact hSmall
   intro t ht hShell
+  simp only [Pi.add_apply] at hShell
   have hZabs (s : ℝ) (hs : s ∈ Icc 0 t) (e : R) : |Z s e| ≤ r := by
     have h := norm_le_pi_norm (Z s) e
     rw [Real.norm_eq_abs] at h

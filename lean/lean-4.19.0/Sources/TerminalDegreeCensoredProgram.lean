@@ -91,7 +91,7 @@ theorem degree_probability_split_key (P : FiniteLaw E) (key : E→V)
   rw [sum_eq_single (key x)]
   · by_cases h : K₀ (key x) x <;> simp [h]
   · intro b _ hb
-    rw [if_neg (fun h=>hb h.1.symm)]
+    rw [ite_eq_right (fun h=>hb h.1.symm)]
   · simp
 
 /-- The complete normalized program law given any previously read
@@ -119,7 +119,7 @@ theorem degree_censored_eval_fibre
     · by_cases ha : test none <;>
         simp [degreeCensoredEval,degreeCensoredWeight,hd,ha,probability_const]
     · have hNot : key o∉U:=fun hh=>hd (Or.inl (hOld o hh))
-      simp only [degreeCensoredEval,degreeCensoredWeight,if_neg hd,Function.comp_apply]
+      simp only [degreeCensoredEval,degreeCensoredWeight,ite_eq_right hd,Function.comp_apply]
       rw [degree_probability_split_key (piLaw P) (fun y=>y (key o))
            (fun b y=>degreeReadFibre U x y ∧
              test (degreeCensoredEval physical key reject y (insert (physical o) seen) ((o,b)::h) (f b))),

@@ -27,8 +27,8 @@ theorem p3_late_boundary_cover_two
   let Y := B.drop (d-H.length-A.length)
   have hS : S=(F++X)++Y := by
     dsimp only [S,F,X,Y]
-    rw [List.drop_append_eq_append_drop,List.length_append,List.drop_append_eq_append_drop,Nat.sub_sub]
-  have hX : (H++A).drop d=F++X := List.drop_append_eq_append_drop
+    rw [List.drop_append,List.length_append,List.drop_append,Nat.sub_sub]
+  have hX : (H++A).drop d=F++X := List.drop_append
   have hY : (H++B).drop (min d H.length+(d-H.length-A.length))=F++Y :=
     degree_fork_drop_right H A B d
   rw [hX] at hL

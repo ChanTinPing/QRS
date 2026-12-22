@@ -24,7 +24,7 @@ theorem degree_gate_signed_zero_physical_second_profile (g : Graph) (T : Finset 
     let Z := fun τ=>C.degreeGateParameterClampedLog (L τ) h S
     let Y := fun τ=>degreeGateParameterClampedHit (L τ) h S
     let k : CutEdge g→CutFace T→CutFace T→ℝ := fun e q τ=>if degreeGateAttenuated e.1 q.1 τ.1 then 1 else 0
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤B ∧ |((C.offers e).card:ℝ)/h-1|≤W)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→
       |(∑ τ,C.degreeGateZeroSecondCandidate (Z τ s) (Y τ s) e q (k e q τ))+4*s+4*s^2|≤D)→
@@ -38,8 +38,8 @@ theorem degree_gate_signed_zero_physical_second_profile (g : Graph) (T : Finset 
   let E : ℝ→CutEdge g→ℝ := fun t=>J t+A (U t)+(4*t+4*t^2) • w
   let ε := B*D+(4*S+4*S^2)*W
   have hA : (0:ℝ)∈Set.Icc 0 1 := ⟨le_rfl,zero_le_one⟩
-  have hU : Continuous U := continuous_finset_sum _ (fun τ _=>degree_gate_clamped_log_vector_cont C τ (L τ) (hL τ) h S 0 hh hS hCut 2)
-  have hJ : Continuous J := continuous_finset_sum _ (fun τ _=>degree_gate_clamped_log_rhs_cont C τ (L τ) (hL τ) h S 0 hh hS hCut 2)
+  have hU : Continuous U := continuous_finsetSum _ (fun τ _=>degree_gate_clamped_log_vector_cont C τ (L τ) (hL τ) h S 0 hh hS hCut 2)
+  have hJ : Continuous J := continuous_finsetSum _ (fun τ _=>degree_gate_clamped_log_rhs_cont C τ (L τ) (hL τ) h S 0 hh hS hCut 2)
   have hE : Continuous E := (hJ.add (A.continuous.comp hU)).add (by fun_prop)
   have hU0 : U 0=0 := by
     unfold U
@@ -47,11 +47,11 @@ theorem degree_gate_signed_zero_physical_second_profile (g : Graph) (T : Finset 
     simp [hZero]
   have hDU (t : ℝ) (ht : t∈Ioo 0 S) :
       HasDerivAt U ((-A) (U t)+(-4*t-4*t^2) • w+E t) t := by
-    have h := HasDerivAt.sum (u:=univ) (fun τ (_ : τ∈(univ:Finset (CutFace T)))=>
+    have h := HasDerivAt.fun_sum (u:=univ) (fun τ (_ : τ∈(univ:Finset (CutFace T)))=>
       degree_gate_clamped_log_vector_time C τ (L τ) (hL τ) h S 0 hh hS hCut 2 H hA t ht)
     have hAlgebra : (-A) (U t)+(-4*t-4*t^2) • w+E t=J t := by
       unfold E
-      simp only [ContinuousLinearMap.neg_apply]
+      simp only [neg_apply]
       module
     rw [hAlgebra]
     exact h
@@ -89,7 +89,7 @@ theorem degree_gate_signed_zero_physical_second_profile (g : Graph) (T : Finset 
     have hScaled : 4*t+4*t^2≤4*S+4*S^2 := add_le_add
       (mul_le_mul_of_nonneg_left ht.2 (by norm_num))
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht.1 ht.2 2) (by norm_num))
-    simpa only [add_assoc] using hh.trans (add_le_add_left (mul_le_mul_of_nonneg_right hScaled hW) _)
+    simpa only [add_assoc] using hh.trans (add_le_add_right (mul_le_mul_of_nonneg_right hScaled hW) _)
   have HH := degree_gate_signed_second_parabolic_profile A w U E S P (2*W) ε hS hP (by positivity)
     (by dsimp [ε]; positivity) hU.continuousOn hE.continuousOn hU0 hAw hDU hExp hNorm
   have h := (norm_le_pi_norm (U S+(2*S^2) • w) e).trans HH

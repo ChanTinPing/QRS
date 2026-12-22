@@ -39,7 +39,7 @@ theorem conditioning_mean_of_bounded_observable (P : FiniteLaw X)
     apply sum_congr rfl
     intro x _
     by_cases hx : e x
-    · simp only [conditionalEventLaw,hx,if_true]
+    · simp only [conditionalEventLaw,hx,ite_true]
       change _=t*(P.mass x/t*f x)
       field_simp [ht.ne']
     · simp [conditionalEventLaw,hx]
@@ -54,7 +54,7 @@ theorem conditioning_mean_of_bounded_observable (P : FiniteLaw X)
     intro x _
     by_cases hx : e x
     · simp [hx]
-    · simp only [hx,if_false,not_false_eq_true,if_true]
+    · simp only [hx,ite_false,not_false_eq_true,ite_true]
       exact (mul_le_mul_of_nonneg_left (hf x).2 (P.nonneg x)).trans_eq (mul_comm _ _)
   have hSum : pathMean P f=A+B := by
     unfold pathMean A B

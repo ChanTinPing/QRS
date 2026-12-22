@@ -17,7 +17,7 @@ theorem degree_gate_operator_as_row (A : (E→ℝ)→L[ℝ] (E→ℝ)) (v : E→
     A v e=∑ j,degreeGateOperatorEntry A e j*v j := by
   have h (j : E) : (Pi.single j (v j) : E→ℝ)=v j • (Pi.single j (1:ℝ) : E→ℝ) := by
     funext x
-    by_cases h : x=j <;> simp [Pi.single_apply,h]
+    by_cases h : x=j <;> simp [Pi.single_apply]
   rw [←Finset.univ_sum_single v, map_sum, Finset.sum_apply]
   conv_rhs => rw [Finset.univ_sum_single v]
   simp only [h,ContinuousLinearMap.map_smul,Pi.smul_apply,smul_eq_mul,degreeGateOperatorEntry,mul_comm]

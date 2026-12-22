@@ -37,7 +37,6 @@ theorem degree_gate_mean_is_bernoulli_sum (q : Finset ι→ℝ) (A : List ι) (h
       have hx : t∉X := fun h=>(ht ((mem_powerset.mp hX) h))
       have hy : t∉Y := fun h=>(ht ((mem_powerset.mp hY) h))
       have H := congrArg (fun R : Finset ι=>R.erase t) hEq
-      dsimp only at H
       rwa [erase_insert hx,erase_insert hy] at H
     have hFilter (X : Finset ι) (hX : X∈F.powerset) :
         degreeGateSelectionWeight a (insert t F) X=(1-a)*degreeGateSelectionWeight a F X := by
@@ -46,7 +45,7 @@ theorem degree_gate_mean_is_bernoulli_sum (q : Finset ι→ℝ) (A : List ι) (h
     have hInsert (X : Finset ι) :
         degreeGateSelectionWeight a (insert t F) (insert t X)=a*degreeGateSelectionWeight a F X := by
       rw [degreeGateSelectionWeight,prod_insert ht]
-      simp only [mem_insert_self,if_true]
+      simp only [mem_insert_self,ite_true]
       rw [degreeGateSelectionWeight]
       congr 1
       apply prod_congr rfl

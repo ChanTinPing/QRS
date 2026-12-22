@@ -38,7 +38,7 @@ theorem forest_actual_cubic_mass_root_sq (a b : E→V) (S : Finset E) :
       rw [forest_component_fiber_part G c]
     · have hz : (univ.filter (fun v=>comp v=C))=∅ := by
         ext v
-        simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+        simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
         exact fun hv=>hC ⟨G.connectedComponentMk v,hv⟩
       rw [hz,card_empty,Nat.cast_zero]
   have h := forest_component_cubes_eq_root_square comp

@@ -37,7 +37,7 @@ theorem reference_birth_mgf_formula (q : ℝ) (hp : 0≤q) (hq : q≤1) (θ : �
   simp_rw [hRe,←mul_sum]
   congr 1
   rw [←Fintype.piFinset_univ, sum_prod_piFinset univ (fun (_ : E) (b : Bool) => bernWeight q b * Real.exp (θ * (if b then 1 else 0)))]
-  simp [Fintype.sum_bool,bernWeight,add_comm]
+  simp [bernWeight,add_comm]
 
 omit [Fintype Ω] in
 theorem reference_birth_mgf (q : ℝ) (hp : 0≤q) (hq : q≤1) (θ : ℝ) (hθ : |θ|≤1) :
@@ -56,7 +56,7 @@ theorem reference_birth_mgf (q : ℝ) (hp : 0≤q) (hq : q≤1) (θ : ℝ) (hθ 
         Real.exp (q*(Real.exp θ-1))^Fintype.card E :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hNon hOne _) (by positivity)
     _ ≤ _ := by
-      rw [←Real.exp_nat_mul,←Real.exp_add,Real.exp_le_exp]
+      rw [←Real.exp_natCast_mul,←Real.exp_add,Real.exp_le_exp]
       nlinarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right he hp)
         (Nat.cast_nonneg (α:=ℝ) (Fintype.card E))]
 

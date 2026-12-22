@@ -48,7 +48,7 @@ theorem physical_live_invariant_after_supported_root (G : SimpleGraph V) [Decida
   have hX : x∈S∩U.unseen := mem_inter.mpr ⟨mem_union_right _ (mem_singleton_self x),hx⟩
   have hNow := restart_invariant G S U hv hE x hX hXnot
   rw [knownRetained_restart U x hE]
-  have he : S=insert x (knownRetained U) := by ext y; simp [S,or_comm]
+  have he : S=insert x (knownRetained U) := by ext y; simp [S]
   exact he ▸ hNow
 
 omit [Fintype V] in

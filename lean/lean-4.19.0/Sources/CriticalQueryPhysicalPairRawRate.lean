@@ -26,6 +26,7 @@ theorem actual_uniform_raw_codegree_rate (G : SimpleGraph V) [DecidableRel G.Adj
   let N := (Fintype.card V:ℝ)
   let D := forestActualMeanDegree (univ : Finset V) G
   let v := terminalRelativeDegreeVariance G
+  change 0 < D at hD
   have hn : 0<N := (by norm_num : (0:ℝ)<1).trans hN
   have hN' : 0<N-1 := sub_pos.mpr hN
   have hv : 0≤v := by unfold v terminalRelativeDegreeVariance forestUniformMean; positivity
@@ -37,7 +38,7 @@ theorem actual_uniform_raw_codegree_rate (G : SimpleGraph V) [DecidableRel G.Adj
     unfold v terminalRelativeDegreeVariance forestUniformMean
     rw [card_univ]
     change _=N*D^2*((∑ x,(1-degreeReal G x/D)^2)/N)
-    field_simp; ring
+    field_simp
   change |(D^2/N+(∑ x,(degreeReal G x-D)^2)/N^2-D/N)/D-D/(N-1)|≤_
   rw [E,show (D^2/N+N*D^2*v/N^2-D/N)/D-D/(N-1)=
     (D*v/N-1/N)-D/(N*(N-1)) by field_simp [hD.ne',hn.ne',hN'.ne']; ring]
@@ -50,7 +51,7 @@ theorem actual_uniform_raw_codegree_rate (G : SimpleGraph V) [DecidableRel G.Adj
   have H2 : |(D*v/N-1/N)-D/(N*(N-1))|≤|D*v/N-1/N|+D/(N*(N-1)) := by
     simpa only [←sub_eq_add_neg,abs_neg,abs_of_nonneg h3] using
       abs_add_le (D*v/N-1/N) (-(D/(N*(N-1))))
-  exact H2.trans (add_le_add_right H1 _)
+  exact H2.trans (add_le_add_left H1 _)
 
 theorem protected_physical_raw_rate_from_fixed_counts
     (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V) (W : ℕ)
@@ -108,6 +109,7 @@ theorem protected_physical_raw_rate_from_fixed_counts
   apply (add_le_add hT (actual_uniform_raw_codegree_rate G hN hD)).trans_eq
   change ((2*codeCap*(loss/room)*((C h).remaining:ℝ)+2*codeCap*probability Q (fun z=>(F z).remaining≠0))+
       (8*(2*ε+ε^2)+12*Real.sqrt v)*D^2/N)/D+(D*v/N+1/N+D/(N*(N-1)))=_
+  dsimp only [D,N,v]
   field_simp [hD.ne']
   ring
 

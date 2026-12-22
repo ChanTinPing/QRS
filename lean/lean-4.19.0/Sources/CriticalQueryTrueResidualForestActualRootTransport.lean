@@ -70,8 +70,8 @@ theorem forest_slice_largest_component_transport (G : SimpleGraph Y) (e : X↪Y)
     · rintro ⟨x,hx,hh⟩
       exact ⟨e x,mem_map.mpr ⟨x,hx,rfl⟩,(forest_rooted_component_card_map G e S x hx).symm ▸ hh⟩
   by_cases h' : ∃ v∈S.map e,N≤(rootedSampleComponent G (S.map e) v).card
-  · rw [if_pos h',if_pos (h.mp h')]
-  · rw [if_neg h',if_neg (fun hh=>h' (h.mpr hh))]
+  · rw [ite_eq_left h',ite_eq_left (h.mp h')]
+  · rw [ite_eq_right h',ite_eq_right (fun hh=>h' (h.mpr hh))]
 
 #print axioms forest_slice_component_size_transport
 #print axioms forest_slice_largest_component_transport

@@ -28,7 +28,7 @@ theorem forest_edge_deletion_energy_eq
       rw [mem_image,mem_filter]
       constructor
       · rintro ⟨e,he,rfl⟩
-        exact ⟨mem_univ _,⟨e,not_mem_erase _ _,(insert_erase he).symm⟩⟩
+        exact ⟨mem_univ _,⟨e,notMem_erase _ _,(insert_erase he).symm⟩⟩
       · rintro ⟨_,e,he,hx⟩
         refine ⟨e,?_,Subtype.ext ?_⟩
         · rw [hx]
@@ -41,7 +41,7 @@ theorem forest_edge_deletion_energy_eq
       change x.val.erase e=x.val.erase a at heq
       by_contra hne
       have hm : e∈x.val.erase a := mem_erase.mpr ⟨hne,he⟩
-      exact (not_mem_erase _ _) (heq ▸ hm)
+      exact (notMem_erase _ _) (heq ▸ hm)
     unfold B
     rw [←sum_filter,←hImage,sum_image hg,mul_sum]
   have hPoint (x y : A) :
@@ -54,9 +54,9 @@ theorem forest_edge_deletion_energy_eq
     · have hyx := hEx hxy
       have hBal := edge_heat_bath_detailed_balance F hF p hp hp1 x y
       dsimp only at hBal
-      simp only [edgeHeatBathRate,if_pos hxy,if_neg hyx] at hBal
+      simp only [edgeHeatBathRate,ite_eq_left hxy,ite_eq_right hyx] at hBal
       change q.mass x*p=q.mass y*(1-p) at hBal
-      simp only [B,edgeHeatBathRate,if_pos hxy,if_neg hyx,zero_add,hBal]
+      simp only [B,edgeHeatBathRate,ite_eq_left hxy,ite_eq_right hyx,zero_add,hBal]
       ring
     · by_cases hyx : edgeBirthNeighbor y.val x.val
       · simp [B,edgeHeatBathRate,hxy,hyx]

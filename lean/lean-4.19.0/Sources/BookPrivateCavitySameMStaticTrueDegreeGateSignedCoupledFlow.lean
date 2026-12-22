@@ -19,7 +19,7 @@ theorem degree_gate_signed_coupled_flow_bound
     (hz₀ : z 0=0) (hy₀ : y 0=0)
     (hDz : ∀ s∈Ioo 0 S,HasDerivAt z (A (z s)+R s) s)
     (hDy : ∀ s∈Ioo 0 S,HasDerivAt y (J s) s)
-    (hOp : ∀ s∈Icc 0 S,‖exp ℝ (s • A)‖≤P)
+    (hOp : ∀ s∈Icc 0 S,‖exp (s • A)‖≤P)
     (hSource : ∀ Z Y : ℝ, (∀ s∈Icc 0 S,‖z s‖≤Z)→(∀ s∈Icc 0 S,‖y s‖≤Y)→
       (∀ s∈Icc 0 S,‖R s‖≤α*Z+β*Y+f) ∧ (∀ s∈Icc 0 S,‖J s‖≤γ*Z+δ*Y+g))
     (hsmall₁ : S*δ≤1/2) (hsmall₂ : P*S*(α+2*β*S*γ)≤1/2) :

@@ -46,7 +46,7 @@ theorem forest_intersecting_cycle_conditional_ear_budget {G : SimpleGraph V}
       have h := (mem_filter.mp hD).2
       have he (i : Fin (k+1)) : w (a D i).1=q^((A D h).code i).outside.length := by
         unfold a w
-        rw [dif_pos h]
+        rw [dite_eq_left h]
         exact forest_real_ear_domain_weight_exact (A D h) (hCard D.val D.property).1 i _ q
       simp_rw [he]
       exact (A D h).exact_external_mass q
@@ -58,7 +58,7 @@ theorem forest_intersecting_cycle_conditional_ear_budget {G : SimpleGraph V}
         funext i
         have H := congrArg (fun z=>forestDecodePhysicalEar (z i)) eXY
         dsimp only [a] at H
-        simpa only [dif_pos h1,dif_pos h2,forest_decode_encode_physical_ear] using H
+        simpa only [dite_eq_left h1,dite_eq_left h2,forest_decode_encode_physical_ear] using H
       have hSet := ForestActualEarChart.code_injective G e _ _ (A x h1) (A y h2) hh
       apply Subtype.ext
       ext z

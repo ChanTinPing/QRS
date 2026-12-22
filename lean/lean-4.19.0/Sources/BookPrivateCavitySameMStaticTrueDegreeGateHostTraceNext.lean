@@ -21,7 +21,6 @@ theorem degree_gate_trace_pair_next (e : ℕ×ℕ) (B : List (ℕ×Bool)) (i : �
     (hCur : (degreeGateOrientedTrace e B)[i+1]?=some cur) :
     cur.1 = (if b.2 then prev.1.1 else prev.1.2,prev.2) := by
   have hL := congrArg (fun L : List ℕ => L[i]?) (degree_gate_oriented_trace_labels e B)
-  dsimp only at hL
   rw [List.getElem?_map,List.getElem?_map,hB,hPrev] at hL
   have hZ : prev.2=b.1 := Option.some.inj hL
   have h := degree_gate_oriented_trace_at_successor e B i b prev hB hPrev

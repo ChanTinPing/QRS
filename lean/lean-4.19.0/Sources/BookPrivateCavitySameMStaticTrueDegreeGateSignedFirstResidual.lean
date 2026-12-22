@@ -64,7 +64,7 @@ theorem degree_gate_signed_first_incidence
   apply div_le_div_of_nonneg_right _ hh.le
   refine mul_le_mul hv ((abs_sub _ _).trans ?_) (abs_nonneg _) hB
   rw [abs_of_nonneg hk]
-  apply add_le_add_right
+  apply add_le_add_left
   rw [abs_mul,abs_of_nonneg hW]
   exact (mul_le_of_le_one_left (abs_nonneg _) (sub_le_self _ (mul_nonneg ha hk))).trans hX
 

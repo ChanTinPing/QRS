@@ -51,7 +51,7 @@ theorem degree_gate_injective_marks_unique_on_support (s : DegreeGateCoverChart)
     · exact hτ u hu hU fu hfu
     · exact hτ v hv hV fv hfv
   have hCard : ({L fw,L fu,L fv} : Finset Edge).card=τ.edges.toFinset.card := by
-    rw [degree_gate_offer_card τ,card_insert_of_not_mem,card_insert_of_not_mem,card_singleton]
+    rw [degree_gate_offer_card τ,card_insert_of_notMem,card_insert_of_notMem,card_singleton]
     · simpa only [mem_singleton] using hL
     · simpa only [mem_insert,mem_singleton,not_or] using And.intro hWU hWV
   have hEq : ({L fw,L fu,L fv} : Finset Edge)=τ.edges.toFinset :=

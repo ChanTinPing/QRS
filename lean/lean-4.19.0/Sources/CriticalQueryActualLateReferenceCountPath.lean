@@ -77,7 +77,7 @@ theorem reference_ordinary_count_history_factor (R : Finset V) (W i : ℕ) (hW :
     if hz : ∃ x,T x=z then referenceGraphHistory O i (Classical.choose hz) else []
   have hv (x : Finset V→Bool) : vis (T x)=referenceGraphHistory O i x := by
     have hz : ∃ y,T y=T x := ⟨x,rfl⟩
-    rw [show vis (T x)=referenceGraphHistory O i (Classical.choose hz) by simp only [vis,dif_pos hz]]
+    rw [show vis (T x)=referenceGraphHistory O i (Classical.choose hz) by simp only [vis,dite_eq_left hz]]
     exact reference_ordinary_count_history_observable R _ x W i hi (Classical.choose_spec hz)
   have hf (z : ℕ×List (Finset V×Bool)) (D : IntegerAction W→Prop) :
       eventProb p (fun x=>T x=z ∧ D (O i x))=eventProb p (fun x=>T x=z)*eventProb (L (vis z)) D := by
@@ -113,6 +113,9 @@ theorem bounded_physical_graph_path_assembly {Ω A : Type*} [Fintype Ω] [Fintyp
     | zero =>
       cases w
       simp [referenceGraphReportPath,pathLaw,nilLaw]
+      apply congrArg (eventProb p)
+      funext x
+      exact propext ⟨And.left, fun h => ⟨h,rfl⟩⟩
     | succ m ih =>
       have hL : (fun x=>referenceGraphHistory out k x=h ∧ referenceGraphReportPath out (m+1) k x=w)=
           (fun x=>referenceGraphHistory out (k+1) x=w.1::h ∧ referenceGraphReportPath out m (k+1) x=w.2) := by
@@ -120,7 +123,7 @@ theorem bounded_physical_graph_path_assembly {Ω A : Type*} [Fintype Ω] [Fintyp
         apply propext
         change (_ ∧ (out k x,referenceGraphReportPath out m (k+1) x)=w) ↔
           (out k x::referenceGraphHistory out k x=w.1::h ∧ _)
-        rw [List.cons.injEq,Prod.ext_iff]
+        erw [List.cons.injEq,Prod.ext_iff]
         dsimp only
         tauto
       have hH : (fun x=>referenceGraphHistory out (k+1) x=w.1::h)=

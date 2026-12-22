@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Finset.Powerset
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 @[expose] public section
 
@@ -146,17 +146,17 @@ theorem force_root_atom (U : Finset V) (x : V) (T : Finset V) (k : ℕ)
     (1 : ℝ) / ((U.powersetCard (k + 1)).card * (k + 1)) =
       1 / (U.card * ((U.erase x).powersetCard k).card) := by
   obtain ⟨hTU,hTk⟩ := mem_powersetCard.mp hT
-  have hxnot : x ∉ T := fun h => (not_mem_erase x U) (hTU h)
+  have hxnot : x ∉ T := fun h => (notMem_erase x U) (hTU h)
   constructor
   · exact mem_powersetCard.mpr
       ⟨insert_subset_iff.mpr ⟨hx,hTU.trans (erase_subset _ _)⟩,
-        by rw [card_insert_of_not_mem hxnot,hTk]⟩
+        by rw [card_insert_of_notMem hxnot,hTk]⟩
   · have hUc : (U.erase x).card + 1 = U.card := card_erase_add_one hx
     have he : ((U.powersetCard (k + 1)).card * (k + 1)) =
         U.card * ((U.erase x).powersetCard k).card := by
       simp only [card_powersetCard]
       rw [← hUc]
-      exact (Nat.succ_mul_choose_eq (U.erase x).card k).symm
+      exact (Nat.add_one_mul_choose_eq (U.erase x).card k).symm
     simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one] using
       congrArg (fun m : ℕ => (1 : ℝ) / (m : ℝ)) he
 

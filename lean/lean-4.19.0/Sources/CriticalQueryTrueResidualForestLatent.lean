@@ -30,12 +30,12 @@ theorem exteriorRootMass_sum (P : FiniteLaw Ω) (F : Ω→α) (X : α→α→Ω�
   apply sum_congr rfl
   intro ω _
   by_cases h : F ω=x
-  · simp only [h,true_and,mapLaw,pushMass]
+  · simp only [h,true_and]
     rw [sum_eq_single (X x y ω)]
     · simp
     · intro z _ hz; simp [Ne.symm hz]
     · simp
-  · simp [h,mapLaw,pushMass]
+  · simp [h]
 
 theorem latent_exterior_switch_energy
     (P : FiniteLaw Ω) (F : Ω→α) (X : α→α→Ω→β) (q : FiniteLaw α)
@@ -50,7 +50,7 @@ theorem latent_exterior_switch_energy
     simp only [mul_sum]
     unfold exteriorRootMass
     have hCancel (z : β) : q.mass x*K x y*((W x y z/q.mass x)*err x y z)=
-        W x y z*(K x y*err x y z) := by field_simp [(hq x).ne']; ring
+        W x y z*(K x y*err x y z) := by field_simp [(hq x).ne']
     change (∑ z,q.mass x*K x y*((W x y z/q.mass x)*err x y z))=_
     simp_rw [hCancel,W,sum_mul]
     rw [sum_comm]

@@ -26,7 +26,7 @@ theorem native_pgw_canvas_to_prefix_injection
       nativeCanvasLift hr E := by
     unfold forestPlantedCoreCanvas
     change (if hh : D.known≤r then nativeCanvasLift hh E else none)=_
-    rw [dif_pos hr]
+    rw [dite_eq_left hr]
   rw [hc]
   unfold forestPlantedCoreCanvasRelabel
   rw [map_comp_law]

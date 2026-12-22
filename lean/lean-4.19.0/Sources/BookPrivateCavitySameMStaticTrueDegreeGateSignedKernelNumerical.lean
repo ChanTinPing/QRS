@@ -45,7 +45,7 @@ theorem degree_gate_signed_kernel_scale (P x : ℝ) (hP : 1≤P) (hx : 1≤x) (s
   · apply (le_div_iff₀ hh).mpr
     dsimp [n]
     field_simp [ne_of_gt hh]
-    nlinarith only [mul_nonneg (show 0≤P^3 by positivity) (show 0≤P-1 by linarith)]
+    linarith only [hP]
   · apply (le_div_iff₀ (show 0<x^3 by positivity)).mpr
     rw [show (P*(m*(P*P^2*n)+((2/h)*(2*P))*(P*P*m)))*x^3=2*P^5+8*P^4 by
       dsimp [h,m,n]

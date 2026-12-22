@@ -49,7 +49,7 @@ theorem true_component_guarded_tail
   have hStep (h) : Real.exp (δ^2/256)*pathMean (K h) (fun o=>if o≠none then W (o::h) else 0)≤W h := by
     let T := canonicalHistory G T₀ h
     by_cases hg : T.state.queue.current≠[] ∧ (T.quota:ℝ)/T.state.unseen.card≤p
-    · have hk : K h=arrivalLaw G (canonicalArrival T) := if_pos hg
+    · have hk : K h=arrivalLaw G (canonicalArrival T) := ite_eq_left hg
       rw [hk]
       obtain ⟨x,L,hQ⟩ := List.exists_cons_of_ne_nil hg.1
       apply le_trans _ (canonical_site_potential_one_step G T p δ hp hδ hg.2 φ hφ hRow x L hQ)
@@ -62,7 +62,7 @@ theorem true_component_guarded_tail
       split
       · exact le_rfl
       · exact zero_le_one.trans (hLow _)
-    · have hk : K h=arrivalPointLaw none := if_neg hg
+    · have hk : K h=arrivalPointLaw none := ite_eq_right hg
       rw [hk,pathMean]
       have H : (∑ o,(arrivalPointLaw (none : Arrival (V:=V))).mass o*(if o≠none then W (o::h) else 0))=0 := by
         apply sum_eq_zero

@@ -42,7 +42,7 @@ theorem degree_internal_defect_proper_exposed
     unfold exposedTestEdges
     exact filter_insert _ _ _
   by_cases hm : mark.1∈R∪F ∧ mark.2∈R∪F
-  · rw [hI,if_pos hm]
+  · rw [hI,ite_eq_left hm]
     apply Classical.byContradiction
     intro hBad
     have hOrd : H.card=2*F.card := by
@@ -79,7 +79,7 @@ theorem degree_internal_defect_proper_exposed
       | refl => exact haU
       | tail _ hEdge ih => exact hClosed _ _ ih hEdge
     exact (mem_union.mp hvU).resolve_left hvR
-  · rwa [hI,if_neg hm]
+  · rwa [hI,ite_eq_right hm]
 
 #print axioms degree_internal_defect_proper_exposed
 end

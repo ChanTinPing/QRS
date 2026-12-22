@@ -85,7 +85,7 @@ theorem actual_late_processed_prefix_score_le_host_score
   change (ordinalFromCounts (t.map Prod.fst)).known=R.length at hSize
   rw [ha] at hSize
   change scoreSum f (orderedFineCursor G T W h).state.processed≤liftedGoodHostScore f W K Wh.cap d w
-  rw [hP,liftedGoodHostScore,if_pos hG,liftedActualHostScore]
+  rw [hP,liftedGoodHostScore,ite_eq_left hG,liftedActualHostScore]
   apply (sum_le_sum_of_subset_of_nonneg hSub (fun y _ _=>hf y)).trans_eq
   change scoreSum f R.toFinset=∑ i : Fin ((ordinalFromCounts (finalHistory K [] a)).known),f (R.getD i.val d)
   rw [list_nodup_score_range f R d hN,Fin.sum_univ_eq_sum_range (fun i : ℕ=>f (R.getD i d)),hSize]

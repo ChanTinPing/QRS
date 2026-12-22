@@ -13,7 +13,6 @@ theorem seeded_reference_debt_calibrated (r T : ℕ) (q : ℝ) (hq : 0<q) (hr : 
     seededReferenceOneDebt r T q μ=2*μ^2/(r:ℝ)+μ*(T:ℝ)^2/(r:ℝ)^2 := by
   dsimp only [seededReferenceOneDebt]
   field_simp [hq.ne',show (r:ℝ)≠0 from (Nat.cast_pos.mpr hr).ne']
-  ring
 
 set_option maxHeartbeats 1300000 in
 theorem seeded_reference_0795_pointwise_debt (A ε : ℝ) (hA : 0<A) (hε : 0<ε) :

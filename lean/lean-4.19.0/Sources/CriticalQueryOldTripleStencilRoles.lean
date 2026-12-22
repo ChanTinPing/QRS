@@ -37,7 +37,7 @@ theorem repeatedRole_card (S : Finset A) (c : A→P) :
       change e z≤d z at h
       omega
     · have H : (repeatedRole S c).filter (fun y=>c y=z) = ∅ := by
-        apply eq_empty_iff_forall_not_mem.mpr
+        apply eq_empty_iff_forall_notMem.mpr
         intro y hy
         obtain ⟨hy,hY⟩:=mem_filter.mp hy
         have hh := (mem_filter.mp hy).2
@@ -49,7 +49,7 @@ theorem repeatedRole_card (S : Finset A) (c : A→P) :
   rw [hR,hS]
   change (∑ z∈I,e z)+2*I.card≤2*(∑ z∈I,d z)
   rw [mul_sum]
-  simpa only [sum_add_distrib,sum_const,nsmul_eq_mul,Nat.mul_comm] using
+  simpa only [sum_add_distrib,sum_const,nsmul_eq_mul,Nat.mul_comm] using!
     (sum_le_sum (s:=I) hle)
 
 omit [DecidableEq A] in

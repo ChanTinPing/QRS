@@ -21,7 +21,7 @@ theorem degree_gate_physical_noise_from_normalized_baseline
     let hw : ∀ q∈T,Eligible g q := fun _ hq=>(mem_filter.mp hq).2
     let C := physicalCatalog g T hw
     R≤X→6*P^2*D+177*P^5/h≤1/2→
-    (∀ s∈Set.Icc 0 R,‖exp ℝ ((-s) • degreeGatePhysicalC g T hw h)‖≤X)→
+    (∀ s∈Set.Icc 0 R,‖exp ((-s) • degreeGatePhysicalC g T hw h)‖≤X)→
     (∀ e : CutEdge g,((C.offers e).card:ℝ)≤2*h)→
     (∀ (τ : CutFace T) (M : C(ClockWindow×ClockWindow,DegreeGateJetState (CutEdge g) (CutFace T))),
       Tendsto (C.degreeGateParameterContinuousDepth τ) atTop (𝓝 M) →
@@ -57,7 +57,7 @@ theorem degree_gate_physical_noise_from_normalized_baseline
   have hCoeff : 0≤Real.exp 1*(732*P^5+3) := by positivity
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hQ hCoeff)
   have hSop (s : ℝ) (hs : s∈Set.Icc 0 R) :
-      ‖exp ℝ ((-s) • degreeGatePhysicalC g T hw h)‖≤P := (hOp s hs).trans hXP
+      ‖exp ((-s) • degreeGatePhysicalC g T hw h)‖≤P := (hOp s hs).trans hXP
   have hRadius : 0≤2*h := mul_nonneg (by norm_num) hh0.le
   have hPdiv : 0≤P/h := div_nonneg (zero_le_one.trans hP1) hh0.le
   exact degree_gate_actual_removal_jump_numeric clockMeasure A g base hG hCanon h
@@ -80,7 +80,7 @@ theorem degree_gate_one_physical_noise_first_log (g : Graph) (T : Finset Offer)
     let C := physicalCatalog g T hw
     let Z := C.degreeGateParameterClampedLog M h S
     let Y := degreeGateParameterClampedHit M h S
-    (∀ s∈Set.Icc 0 S,‖exp ℝ ((-s) • degreeGatePhysicalC g T hw h)‖≤X)→
+    (∀ s∈Set.Icc 0 S,‖exp ((-s) • degreeGatePhysicalC g T hw h)‖≤X)→
     (∀ e : CutEdge g,((C.offers e).card:ℝ)≤2*h)→
     (∀ s∈Set.Icc 0 S,∀ e q,q∈C.offers e→(Y s e q).v a≤1/2)→
     (∀ s∈Set.Icc 0 S,∀ e q,q∈C.offers e→

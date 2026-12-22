@@ -19,16 +19,16 @@ def nativeCyclicLawOnGood {Ω : Type u} [Fintype Ω] (P : FiniteLaw Ω)
     let Q := nativeConditionalFiniteLaw P good hP
     have hU : (univ : Finset {u : Ω // good u})=(univ : Finset Ω).subtype good := by
       ext x
-      simp [x.property]
+      simp
     change (∑ w : {u : Ω // good u},Q.mass w.val)=1
     rw [hU,sum_subtype_eq_sum_filter,sum_filter,←Q.total]
     apply sum_congr rfl
     intro w _
     by_cases h : good w
-    · rw [if_pos h]
-    · rw [if_neg h]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h]
       unfold Q
-      rw [native_conditional_mass_at,if_neg h] }
+      rw [native_conditional_mass_at,ite_eq_right h] }
 
 theorem native_cyclic_law_on_good_mean {Ω : Type u} [Fintype Ω] (P : FiniteLaw Ω)
     (good : Ω→Prop) [DecidablePred good] (hP : 0<eventProb P good) (f : Ω→ℝ) :
@@ -37,16 +37,16 @@ theorem native_cyclic_law_on_good_mean {Ω : Type u} [Fintype Ω] (P : FiniteLaw
   let Q := nativeConditionalFiniteLaw P good hP
   have hU : (univ : Finset {u : Ω // good u})=(univ : Finset Ω).subtype good := by
     ext x
-    simp [x.property]
+    simp
   change (∑ w : {u : Ω // good u},Q.mass w.val*f w.val)=∑ w,Q.mass w*f w
   rw [hU,sum_subtype_eq_sum_filter (fun w=>Q.mass w*f w),sum_filter]
   apply sum_congr rfl
   intro w _
   by_cases h : good w
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
     unfold Q
-    rw [native_conditional_mass_at,if_neg h,zero_mul]
+    rw [native_conditional_mass_at,ite_eq_right h,zero_mul]
 
 theorem native_cyclic_event_complement_mass {Ω : Type u} [Fintype Ω] (P : FiniteLaw Ω)
     (good : Ω→Prop) : eventProb P good+eventProb P (fun w=>¬good w)=1 := by

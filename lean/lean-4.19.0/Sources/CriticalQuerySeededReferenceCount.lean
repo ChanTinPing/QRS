@@ -51,15 +51,15 @@ theorem seeded_reference_count_given_tape
   rw [hE]
   by_cases hGate : gate s
   swap
-  · simp only [if_neg hGate,seededReferenceCountKernel]
+  · simp only [ite_eq_right hGate,seededReferenceCountKernel]
     rw [reference_event_mapLaw]
     by_cases he : E none
     · simp [he,eventProb,nilLaw]
       apply sum_congr rfl
       intro y _
-      by_cases hy : T y=T x <;> simp only [hy,if_pos,if_neg]
-    · simp [he,eventProb,nilLaw]
-  simp only [if_pos hGate,seededReferenceCountKernel]
+      by_cases hy : T y=T x <;> simp only [hy,ite_eq_left]
+    · simp [he,eventProb]
+  simp only [ite_eq_left hGate,seededReferenceCountKernel]
   cases hQ : s.queue with
   | nil =>
     simp only [physicalReferenceIntegerCount,hQ,List.head?_nil,Option.map_none,physicalReferenceCountKernel]
@@ -68,8 +68,8 @@ theorem seeded_reference_count_given_tape
     · simp [he,eventProb,nilLaw]
       apply sum_congr rfl
       intro y _
-      by_cases hy : T y=T x <;> simp only [hy,if_pos,if_neg]
-    · simp [he,eventProb,nilLaw]
+      by_cases hy : T y=T x <;> simp only [hy,ite_eq_left]
+    · simp [he,eventProb]
   | cons v L =>
     let S := R\s.found
     let I : Fin S.card≃↥S := (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm

@@ -39,7 +39,7 @@ theorem native_stop_cost_as_single_horizon_mean (G : SimpleGraph V) [DecidableRe
         if firstLateEmpty K j (mapPath Prod.fst j w)=some j then cost j w else 0
       have he : c j=f ∘ takeTape n j h := by
         funext w
-        simp only [c,dif_pos h,Function.comp_apply,f,
+        simp only [c,dite_eq_left h,Function.comp_apply,f,
           ordinal_first_late_empty_on_fine_prefix K n j h w]
       have ht : mapLaw Q (takeTape n j h)=orderedTrueTape G W j T := by
         unfold Q
@@ -60,14 +60,14 @@ theorem native_stop_cost_as_single_horizon_mean (G : SimpleGraph V) [DecidableRe
       unfold nativeCostOnFirstLateEmpty
       cases h : firstLateEmpty K n (mapPath Prod.fst n w) with
       | none =>
-        simp only [c,h,reduceCtorEq,if_false,dite_eq_ite]
+        simp only [c,h,reduceCtorEq,ite_false,dite_eq_ite]
         simp
       | some j =>
         have hj : j∈range (n+1) :=
           (mem_filter.mp (((first_late_empty_exact K n (mapPath Prod.fst n w)).2 j h).1)).1
         have hj' := Nat.le_of_lt_succ (mem_range.mp hj)
         change (∑ b∈range (n+1),c b w)=(if h' : j≤n then cost j (takeTape n j h' w) else 0)
-        rw [dif_pos hj',sum_eq_single j]
+        rw [dite_eq_left hj',sum_eq_single j]
         · simp [c,h,hj']
         · intro b hb hb'
           have hb'' : b≤n := Nat.le_of_lt_succ (mem_range.mp hb)

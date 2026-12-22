@@ -64,7 +64,7 @@ theorem nativeSameM_overlap_le_C4_windows :
   have hcp : c≤p := min_le_left _ _
   change c ≤ (if !R G then p else 0)+(if c4StaticWindowBad G.1 then c else 0)+(if c4BiasWindowBad G.1 then p else 0)
   cases h1 : R G <;> cases h2 : c4StaticWindowBad G.1 <;> cases h3 : c4BiasWindowBad G.1 <;>
-    simp [h1,h2,h3] <;> try linarith
+    simp <;> try linarith
   have hh := hR G h2 h3
   simp [h1] at hh
 
@@ -85,7 +85,7 @@ theorem nativeSameM_TV_one_from_C4_windows
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h
     · filter_upwards with i
       unfold weightedTest
-      simp only [if_true]
+      simp only [ite_true]
       exact Finset.sum_nonneg (fun G _=>le_min (actualPhysicalStaticMass_nonneg (W i) G)
         (uniformMatchingSection_nonneg staticGraphEdgeCount _ (actualPhysicalStaticMass_nonneg (W i)) _))
     · filter_upwards with i

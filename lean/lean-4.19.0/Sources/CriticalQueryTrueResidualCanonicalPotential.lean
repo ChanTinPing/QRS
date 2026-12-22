@@ -35,7 +35,7 @@ theorem canon_site_parent_slice
   have hP : 1≤∏ y∈neighbors G x\B,f y := by
     calc
       1 = ∏ y∈neighbors G x\B,(1:ℝ) := by simp
-      _ ≤ _ := prod_le_prod (fun _ _=>zero_le_one) (fun y _=>h1 y)
+      _ ≤ _ := prod_le_prod₀ (fun _ _=>zero_le_one) (fun y _=>h1 y)
   calc
     _ ≤ (∏ y∈neighbors G x\B,f y)*(∏ y∈B,f y) :=
       le_mul_of_one_le_left (prod_nonneg (fun y _=>(zero_le_one : (0:ℝ)≤1).trans (h1 y))) hP
@@ -79,7 +79,7 @@ theorem canonical_site_potential_one_step
       rw [←intersection_quota_batch S T.state.unseen (hostHits G x T.state.unseen) (filter_subset _ _)]
       exact ⟨card_le_card (inter_subset_inter Subset.rfl (filter_subset _ _)),card_le_card inter_subset_right⟩
     change siteQueuePotential φ δ (canonicalAdvance G T (some (.inl H)))=P*(∏ z∈H,u z)
-    simp only [siteQueuePotential,canonicalAdvance,hQ,dif_pos hV,actualPop,
+    simp only [siteQueuePotential,canonicalAdvance,hQ,dite_eq_left hV,actualPop,
       fifo_exact_pop T.state.queue H.toList (by simp [hQ]),List.map_append,List.prod_append]
     change P*(H.toList.map u).prod=P*_
     rw [prod_map_toList]

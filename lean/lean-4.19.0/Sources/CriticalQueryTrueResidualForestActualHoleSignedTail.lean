@@ -48,7 +48,7 @@ theorem forest_actual_hole_signed_tail (G : SimpleGraph V) [DecidableRel G.Adj]
     refine h.trans ?_
     unfold forestPhysicalVarianceBudget forestPhysicalSwapBudget
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-    apply add_le_add_left
+    apply add_le_add_right
     exact mul_le_mul_of_nonneg_left hRows (sq_nonneg _)
   · exact forest_actual_hole_signed_mean_bound G R k D B hk hDeg hB hSmall p d hp hd hMass
 

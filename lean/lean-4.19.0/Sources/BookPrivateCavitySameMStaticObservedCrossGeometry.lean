@@ -48,7 +48,7 @@ theorem projectedPairComponent_iff (A : U → U → Bool) (u v : U) (e : V↪U)
     literalRowComponent (projectedPairExterior A e) (projectedPairRows A u v e)
       (fun x y=>hs (e x) (e y)) (fun x=>hl (e x)) y ↔
     physicalXorComp A u v hs hl (e x)=physicalXorComp A u v hs hl (e y) := by
-  rw [literalRowComponent_iff,physicalXorComp_iff,SimpleGraph.reachable_iff_reflTransGen]
+  erw [literalRowComponent_iff,physicalXorComp_iff,SimpleGraph.reachable_iff_reflTransGen]
   apply reflTransGen_embedding_iff e
   · intro a b
     change exclusiveEdge (projectedPairExterior A e) (projectedPairRows A u v e false)

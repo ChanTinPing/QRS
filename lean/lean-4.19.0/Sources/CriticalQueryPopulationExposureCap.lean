@@ -38,7 +38,7 @@ theorem finite_neighborhood_union_error (G : SimpleGraph V) [DecidableRel G.Adj]
       simp only [actualUnseen,neighborUnion, F, A, mem_sdiff,mem_inter]
       tauto
     change P.card-(actualUnseen G P D R).card=F.card
-    rw [←hp,card_sdiff (show F⊆P from inter_subset_left)]
+    rw [←hp,card_sdiff_of_subset (show F⊆P from inter_subset_left)]
     exact Nat.sub_sub_self (card_le_card (show F⊆P from inter_subset_left))
   have hx1 : A.card≤E := by
     rw [hE]

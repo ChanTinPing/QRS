@@ -37,7 +37,7 @@ theorem degree_short_internal_cut_count {K k n ℓ : ℕ} {σ D : ℝ} {g : Grap
     simp only [pow_zero,one_mul] at hh
     exact (one_le_pow₀ hD1).trans hh
   have h := t4_template_count_of_quotient_bound hCut hk one_pos hp.le {u} _ hOri ρ hScale
-  have hExp : (insert a E).card=2*(ℓ+1) := by rw [card_insert_of_not_mem haE,hE]; omega
+  have hExp : (insert a E).card=2*(ℓ+1) := by rw [card_insert_of_notMem haE,hE]; omega
   rw [hR,hExp,div_one] at h
   simpa [hD,mul_pow,←pow_mul] using h
 
@@ -61,7 +61,7 @@ theorem degree_long_internal_cut_count {K k n ℓ : ℕ} {σ D : ℝ} {g : Graph
     rcases mem_insert.mp he with rfl|hh
     · exact ha
     · exact hOrd _ hh
-  have hExp : (insert a E).card=2*ℓ+1 := by rw [card_insert_of_not_mem haE,hE]
+  have hExp : (insert a E).card=2*ℓ+1 := by rw [card_insert_of_notMem haE,hE]
   have hFull : (n:ℝ)^(univ \ R).card*(t4CutP n)^(insert a E).card=c := by
     unfold c
     rw [hExp,hR,hD,mul_pow,←pow_mul,pow_succ]

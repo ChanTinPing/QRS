@@ -111,7 +111,7 @@ theorem p3_continuous_certificate
     (degree_measure_union_real μ Low Bad)
   have hU := (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (μ:=μ) hup)).trans
     (degree_measure_union_real μ truth Bad)
-  exact ⟨sub_le_iff_le_add.mpr (hcal.1.trans hL),hU.trans (add_le_add_right hcal.2 _)⟩
+  exact ⟨sub_le_iff_le_add.mpr (hcal.1.trans hL),hU.trans (add_le_add_left hcal.2 _)⟩
 
 theorem p3_grid_certificate
     [DecidableEq ((OfferType os)⊕(I×Address (Fin 3) g os L))]

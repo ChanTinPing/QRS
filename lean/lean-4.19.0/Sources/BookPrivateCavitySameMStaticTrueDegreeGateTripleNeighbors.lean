@@ -47,13 +47,13 @@ theorem degree_gate_large_triple_iff_codegree (N r : ℕ) (G : Graph)
     refine ⟨f,?_ ,?_⟩
     · intro x y h
       by_cases hx : x.val<3 <;> by_cases hy : y.val<3
-      · simp only [f,dif_pos hx,dif_pos hy] at h
+      · simp only [f,dite_eq_left hx,dite_eq_left hy] at h
         exact Fin.ext (congrArg (fun z : Fin 3 => z.val) (hu h))
-      · simp only [f,dif_pos hx,dif_neg hy] at h
+      · simp only [f,dite_eq_left hx,dite_eq_right hy] at h
         exact (hNe _ _ h).elim
-      · simp only [f,dif_neg hx,dif_pos hy] at h
+      · simp only [f,dite_eq_right hx,dite_eq_left hy] at h
         exact (hNe _ _ h.symm).elim
-      · simp only [f,dif_neg hx,dif_neg hy] at h
+      · simp only [f,dite_eq_right hx,dite_eq_right hy] at h
         have H := congrArg Fin.val (hFin h)
         apply Fin.ext
         dsimp at H

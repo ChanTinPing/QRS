@@ -16,7 +16,7 @@ theorem forest_chord_representative_map (g : I→V) :
       ((univ : Finset I).image r).card=((univ : Finset I).image g).card := by
   classical
   by_cases hn : Nonempty I
-  · letI : Nonempty I := hn
+  · let : Nonempty I := hn
     let r := fun i=>Function.invFun g (g i)
     have hR (i : I) : g (r i)=g i := Function.invFun_eq ⟨i,rfl⟩
     refine ⟨r,hR,?_⟩
@@ -31,7 +31,7 @@ theorem forest_chord_representative_map (g : I→V) :
     obtain ⟨j',_,rfl⟩:=mem_image.mp hj
     rw [hR i',hR j'] at he
     exact congrArg (Function.invFun g) he
-  · letI : IsEmpty I := not_nonempty_iff.mp hn
+  · let : IsEmpty I := not_nonempty_iff.mp hn
     exact ⟨id,fun i=>isEmptyElim i,by simp⟩
 
 theorem forest_chord_witness_family_pattern_card {W V : Type*} [DecidableEq W] [Fintype V]
@@ -49,7 +49,7 @@ theorem forest_chord_witness_family_pattern_card {W V : Type*} [DecidableEq W] [
   refine le_trans ?_ hEnd
   apply card_le_card_of_injOn code _ hInj
   intro w hw
-  simp only [mem_filter,mem_univ,true_and]
-  exact fun j _=>hTest w hw j
+  let : DecidableEq V := fun a b => Classical.propDecidable (a = b)
+  exact mem_filter.mpr ⟨mem_univ _,fun j _=>hTest w hw j⟩
 end
 end JSP960.CriticalQuery.FixedSample

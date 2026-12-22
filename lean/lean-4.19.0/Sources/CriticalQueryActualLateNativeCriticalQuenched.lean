@@ -37,7 +37,7 @@ theorem native_0795_quenched_critical_tv_energy_bound (t ε γ : ℝ) (hε : 0<�
     let v : NativeTunedValidity n z t := ⟨hn,hr',hq,h1⟩
     have hX := eventTVBound_pushMass hh (nativeCanvasLift v.fits)
     unfold nativeTunedConditionalTV
-    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dif_pos v,dif_pos v]
+    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dite_eq_left v,dite_eq_left v]
     rw [←native_er_uniform_relabel_is_same_TF_law]
     exact halfMassL1_le_of_EventTV _ _ _ hX
   have hSub : prob P (nativeTunedConditionalTVBad t ε n)≤prob P bad := by

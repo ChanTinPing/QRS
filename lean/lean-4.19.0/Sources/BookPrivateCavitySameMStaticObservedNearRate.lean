@@ -23,7 +23,7 @@ theorem near_geometry_power_budget (n : ℝ) (L : ℕ) (hn : 1≤n) :
   push_cast
   rw [←show n^(α*(3*(L:ℝ)+1))=n^(1/16:ℝ) by
     congr 1
-    dsimp [α]; field_simp; ring]
+    dsimp [α]; field_simp]
   calc
     _ ≤ (2*x)*((2*(L:ℝ)+2)*(((L:ℝ)+1)*x^L)^3) := by
       change ((D:ℝ)+1)*((2*(L:ℝ)+2)*(((L:ℝ)+1)*(max (D:ℝ) 1)^L)^3)≤_

@@ -44,7 +44,7 @@ theorem forest_retention_relative_bounds (N k s : ℕ) (hk0 : 0<k) (hs : s≤k) 
     have hh : (s:ℝ)/k≤1 := (div_le_iff₀ hk').mpr (by simpa only [one_mul] using hs')
     have h := one_add_mul_le_pow (show (-2:ℝ)≤ -((s:ℝ)/k) by linarith) s
     convert h using 1; ring
-  have hEq : L=q*(1-(s:ℝ)/k) := by unfold L q; field_simp [hk'.ne',hN.ne']; ring
+  have hEq : L=q*(1-(s:ℝ)/k) := by unfold L q; field_simp [hk'.ne',hN.ne']
   rw [he]
   constructor
   · calc
@@ -53,10 +53,10 @@ theorem forest_retention_relative_bounds (N k s : ℕ) (hk0 : 0<k) (hs : s≤k) 
         exact mul_le_mul_of_nonneg_left hB (pow_nonneg hq _)
       _ ≤ _ := by
         simpa only [prod_const,card_range] using
-          (prod_le_prod (s:=range s) (f:=fun _=>L) (g:=f)
+          (prod_le_prod₀ (s:=range s) (f:=fun _=>L) (g:=f)
             (fun _ _=>hL) (fun i hi=>(hEach i hi).1))
   · simpa only [prod_const,card_range] using
-      (prod_le_prod (s:=range s) (f:=f) (g:=fun _=>q)
+      (prod_le_prod₀ (s:=range s) (f:=f) (g:=fun _=>q)
         (fun _ _=>by unfold f; positivity) (fun i hi=>(hEach i hi).2))
 
 end

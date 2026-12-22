@@ -63,20 +63,20 @@ theorem positivePathRank_injective {L : ℕ} (a : Bool⊕Fin (L+1)) :
       by_cases hi : i=a
       · subst i; cases b <;> simp at h
       · have hr := radialPathRank_positive a.val i.val (fun he=>hi (Fin.ext he))
-        rw [if_neg hi] at h
+        rw [ite_eq_right hi] at h
         cases b <;> simp at h <;> omega
     · rename_i i b
       by_cases hi : i=a
       · subst i; cases b <;> simp at h
       · have hr := radialPathRank_positive a.val i.val (fun he=>hi (Fin.ext he))
-        rw [if_neg hi] at h
+        rw [ite_eq_right hi] at h
         cases b <;> simp at h <;> omega
     · rename_i i j
       by_cases hi : i=a <;> by_cases hj : j=a
       · simp [hi,hj]
       · simp [hi,hj] at h; omega
       · simp [hi,hj] at h
-      · simp only [hi,hj,if_false,Nat.add_left_cancel_iff] at h
+      · simp only [hi,hj,ite_false,Nat.add_left_cancel_iff] at h
         exact congrArg Sum.inr (Fin.ext (radialPathRank_injective _ h))
 
 theorem actualPathEarlier_tip_unique {L : ℕ} (a v : Bool⊕Fin (L+1)) (x y : Fin (L+1))

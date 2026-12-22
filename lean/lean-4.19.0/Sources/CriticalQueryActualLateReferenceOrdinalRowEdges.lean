@@ -93,7 +93,7 @@ theorem ref_macro_mark_pair_image (R : Finset V) (W : ℕ) (hW : R.card≤W+2) (
     have hSlot : e∈refMacroSlotSet R W x i := by
       change e∈lateOrdinalSurplusMask R.card 0 0 H (physicalReferenceCountStep R W i x)
       rw [hm]
-      simp only [lateOrdinalSurplusMask,Nat.zero_le,if_true]
+      simp only [lateOrdinalSurplusMask,Nat.zero_le,ite_true]
       apply mem_product.mpr
       refine ⟨mem_Iio.mpr hb',mem_filter.mpr ⟨mem_univ _,?_⟩⟩
       change ordinalPopCount H<p+1+j ∧ p+1+j<(ordinalFromCounts H).known ∧
@@ -151,7 +151,7 @@ theorem ref_macro_visible_row_edges (R : Finset V) (W : ℕ) (hW : R.card≤W+2)
       simp [physicalReferenceIntegerCount,hQ]
     change B=[z] at hB
     rw [hm,ordinalObservedRow,image_empty,union_empty,hStep,hB]
-    have hE : s.found∪([z] : List V).toFinset=insert z s.found := by ext u; simp [or_comm]
+    have hE : s.found∪([z] : List V).toFinset=insert z s.found := by ext u; simp
     rw [hE]
     exact hPos
   | cons v Q =>

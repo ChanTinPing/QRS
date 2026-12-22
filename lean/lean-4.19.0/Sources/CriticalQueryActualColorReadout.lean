@@ -21,10 +21,10 @@ def decodeWindow {N : ℕ} (u : Option (Fin N)) : ℕ :=
 theorem decode_addWindow {N : ℕ} (x y : Option (Fin N)) :
     decodeWindow (addWindow (x,y)) = min N (decodeWindow x + decodeWindow y) := by
   cases x with
-  | none => cases y <;> simp [addWindow,decodeWindow,Nat.min_eq_left]
+  | none => cases y <;> simp [addWindow,decodeWindow]
   | some a =>
     cases y with
-    | none => simp [addWindow,decodeWindow,Nat.min_eq_left]
+    | none => simp [addWindow,decodeWindow]
     | some b =>
       by_cases h : a.val+b.val<N
       · simp [addWindow,decodeWindow,h,Nat.min_eq_right h.le]
@@ -76,18 +76,21 @@ theorem bucket_decode_true {V I : Type*} [DecidableEq V] [Fintype I] [DecidableE
       ∑ j : {j : Fin xs.length // c j=b}, if xs.get j.1∈S then 1 else 0 := by
   let z : Path (Option (Fin (W+2))) xs.length := mapPath (bitToWindow W) _ (readBits xs S)
   change decodeWindow (countFold W (bucketSize c b) ((reshape _ (colorBuckets c) z) b)) = _
-  rw [decode_countFold]
+  refine (decode_countFold W _ _).trans ?_
   let f : {j : Fin xs.length // c j=b} ≃ Fin (bucketSize c b) := Fintype.equivFin _
   have ht (j : Fin (bucketSize c b)) :
       decodeWindow (pathEquiv _ (bucketSize c b) ((reshape _ (colorBuckets c) z) b) j) =
         if xs.get (f.symm j).1∈S then 1 else 0 := by
     let j' := (f.symm j).1
-    simp only [reshape,Equiv.coe_fn_mk,bucketSize,Equiv.apply_symm_apply]
+    change decodeWindow (pathEquiv _ (bucketSize c b)
+      ((pathEquiv _ (bucketSize c b)).symm (fun k =>
+        pathEquiv _ xs.length z ((colorBuckets c).symm ⟨b,k⟩))) j) = _
+    rw [Equiv.apply_symm_apply]
     have hj : (colorBuckets c).symm ⟨b,j⟩ = j' := rfl
     rw [hj,pathEquiv_mapPath,pathEquiv_readBits _ _ hn]
     change decodeWindow (bitToWindow W (decide (xs.get j'∈S))) =
       (if xs.get j'∈S then 1 else 0)
-    by_cases hs : xs.get j'∈S <;> simp only [hs,if_true,if_false,decide_true,decide_false,
+    by_cases hs : xs.get j'∈S <;> simp only [hs,ite_true,ite_false,decide_true,decide_false,
       bitToWindow,Bool.false_eq_true,decodeWindow,Fin.val_one,Fin.val_zero]
   simp_rw [ht]
   have hf : (∑ j : Fin (bucketSize c b), if xs.get (f.symm j).1∈S then 1 else 0) =
@@ -129,27 +132,27 @@ theorem mapped_bits_after_actual_history {V A : Type*} [DecidableEq V] [Fintype 
   · apply sum_congr rfl
     intro w _
     by_cases h : f w=a
-    · simp only [h,if_true,and_true]
+    · simp only [h,ite_true,and_true]
       apply congrArg (sliceMean U' k')
       funext S
-      by_cases ht : readBits xs S=w <;> simp only [ht,if_true,if_false]
+      by_cases ht : readBits xs S=w <;> simp only [ht,ite_true,ite_false]
     · simp [h,sliceMean]
   · rw [← sliceMean_sum]
     apply congrArg (sliceMean U' k')
     funext S
     by_cases h : f (readBits xs S)=a
-    · rw [if_pos h, sum_eq_single (readBits xs S)]
+    · rw [ite_eq_left h, sum_eq_single (readBits xs S)]
       · simp [h]
       · intro b _ hb
-        exact if_neg (fun hb' => hb hb'.1.symm)
+        exact ite_eq_right (fun hb' => hb hb'.1.symm)
       · simp
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply sum_eq_zero
       intro b _
       have hn : ¬ (readBits xs S=b ∧ f b=a) := by
         rintro ⟨he,hb⟩
         exact h (he.symm ▸ hb)
-      simp only [hn,if_false]
+      simp only [hn,ite_false]
 
 #print axioms bucket_decode_true
 #print axioms mapped_bits_after_actual_history

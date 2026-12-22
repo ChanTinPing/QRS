@@ -22,7 +22,7 @@ theorem native_degree_filter_37_quenched_support_separation (ε : ℝ) (hε : 0<
   have hkR : Tendsto (fun k : ℕ=>(k:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hSmall : Tendsto (fun k : ℕ=>Real.exp 128*(82000000/(k:ℝ))) atTop (𝓝 0) := by
     have h := hkR.inv_tendsto_atTop.const_mul (82000000:ℝ)
-    simpa only [mul_zero,div_eq_mul_inv] using h.const_mul (Real.exp 128)
+    simpa only [mul_zero,div_eq_mul_inv] using! h.const_mul (Real.exp 128)
   have hPowSmall : Tendsto (fun k : ℕ=>Real.exp (-(k:ℝ)+128)) atTop (𝓝 0) := by
     apply Real.tendsto_exp_atBot.comp
     apply tendsto_atBot_add_const_right _ _
@@ -109,7 +109,7 @@ theorem native_degree_filter_37_quenched_support_separation (ε : ℝ) (hε : 0<
         rw [←mul_pow,show (2:ℝ)*16=32 by norm_num]
       _ = Real.exp ((k:ℝ)*Real.log 32+((L-2*m:ℕ):ℝ)*(-D)) := by
         conv_lhs => arg 1; rw [←Real.exp_log (show (0:ℝ)<32 by norm_num)]
-        rw [←Real.exp_nat_mul,←Real.exp_nat_mul,←Real.exp_add]
+        rw [←Real.exp_natCast_mul,←Real.exp_natCast_mul,←Real.exp_add]
       _ ≤ Real.exp (-(k:ℝ)) := by
         apply Real.exp_le_exp.mpr
         have hh := mul_le_mul_of_nonneg_left hGap hD.le

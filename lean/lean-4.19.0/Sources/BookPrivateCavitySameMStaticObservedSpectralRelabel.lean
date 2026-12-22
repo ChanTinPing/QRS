@@ -19,8 +19,8 @@ theorem forestMeanDegree_relabel_univ (e : U≃W) (G : SimpleGraph U) (H : Simpl
   have he : ∀ x y,forestAdjMatrix G x y=forestAdjMatrix H (e x) (e y) := by
     intro x y
     by_cases hxy : G.Adj x y
-    · simp only [forestAdjMatrix,if_pos hxy,if_pos ((h x y).mp hxy)]
-    · simp only [forestAdjMatrix,if_neg hxy,if_neg (fun hy=>hxy ((h x y).mpr hy))]
+    · simp only [forestAdjMatrix,ite_eq_left hxy,ite_eq_left ((h x y).mp hxy)]
+    · simp only [forestAdjMatrix,ite_eq_right hxy,ite_eq_right (fun hy=>hxy ((h x y).mpr hy))]
   unfold forestActualMeanDegree forestUniformMean forestHostDegree
   simp only [Finset.card_univ,he]
   have eqC := Fintype.card_congr e
@@ -42,8 +42,8 @@ theorem forestSpectral_relabel_univ_one_side (e : U≃W) (G : SimpleGraph U) (H 
   have hAdj : ∀ x y,forestAdjMatrix G x y=forestAdjMatrix H (e x) (e y) := by
     intro x y
     by_cases hxy : G.Adj x y
-    · simp only [forestAdjMatrix,if_pos hxy,if_pos ((h x y).mp hxy)]
-    · simp only [forestAdjMatrix,if_neg hxy,if_neg (fun hy=>hxy ((h x y).mpr hy))]
+    · simp only [forestAdjMatrix,ite_eq_left hxy,ite_eq_left ((h x y).mp hxy)]
+    · simp only [forestAdjMatrix,ite_eq_right hxy,ite_eq_right (fun hy=>hxy ((h x y).mpr hy))]
   have hKer (x : U) : forestKernelApply Finset.univ
         (fun x y=>forestAdjMatrix G x y-forestActualMeanDegree Finset.univ G/((Finset.univ : Finset U).card:ℝ)) f x =
       forestKernelApply Finset.univ (fun x y=>forestAdjMatrix H x y-α) g (e x) := by
@@ -122,7 +122,7 @@ theorem actualPhysicalStaticMass_spectral_eq_uniform
     simp only [actualStaticSpectralBad,p,decide_eq_decide,not_congr (physicalStaticRankCarrier_spectral_relabel V r Bsq)]
     rfl
   dsimp only
-  rw [he]
+  simp only [he]
   cases p (actualRankTerminal T g r) <;> simp [bit,T,N]
 
 end JSP960.BookPrivateCavity.SameM

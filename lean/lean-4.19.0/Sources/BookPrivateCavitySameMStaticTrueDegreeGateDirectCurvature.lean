@@ -55,7 +55,7 @@ theorem degree_gate_direct_mean_eq_gated_mass (T : Finset Offer) (d : ℕ) (e : 
   apply degree_gate_direct_private_tape_eq T d e p _ s x
   intro q
   change degreeGateDirectTapeExtend T d e p (F x) (J q).1=_
-  rw [degreeGateDirectTapeExtend,dif_pos (J q).2]
+  rw [degreeGateDirectTapeExtend,dite_eq_left (J q).2]
   change K.flattenGatedTape d e p x (J.symm (J q))=_
   rw [Equiv.symm_apply_apply]
 
@@ -66,7 +66,7 @@ theorem degree_gate_direct_sync_eq_physical (u v : ℕ) (s₀ : Offer)
       (Set.Icc 0 1) := by
   intro a ha
   let b := ENNReal.ofReal a
-  letI : Fact (b≤1) := ⟨by dsimp [b]; simpa using ENNReal.ofReal_le_ofReal ha.2⟩
+  let : Fact (b≤1) := ⟨by dsimp [b]; simpa using ENNReal.ofReal_le_ofReal ha.2⟩
   have hB : b.toReal=a := ENNReal.toReal_ofReal ha.1
   rw [←hB,degree_gate_direct_mean_eq_gated_mass,degree_gate_sync_pay_eq_private_tape]
   rfl

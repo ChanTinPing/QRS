@@ -27,7 +27,7 @@ theorem degree_gate_count_decode_exact {N s : ℕ} (A : Finset Offer) (l r k : �
     degreeGateCountDecode A l r k D b Z I O t = (degreeGateCountRoot I,(V,W),t) := by
   unfold degreeGateCountDecode
   dsimp only
-  rw [dif_pos (show ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b Z O pair from ⟨(V,W),h⟩)]
+  rw [dite_eq_left (show ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b Z O pair from ⟨(V,W),h⟩)]
   let H : ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b Z O pair := ⟨(V,W),h⟩
   have hu := degree_gate_fork_generic_match_unique A (degreeGateCountRoot I) l r k hk D b Z hAll O
     H.choose.1 H.choose.2 V W (by simpa only [Prod.eta] using H.choose_spec) h

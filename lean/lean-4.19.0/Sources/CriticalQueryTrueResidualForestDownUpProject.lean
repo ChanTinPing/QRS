@@ -86,7 +86,7 @@ theorem forest_poincare_project_down_up (p : FiniteLaw X) (D : X→FiniteLaw Y) 
   have hQ := (hP (f∘π)).trans (mul_le_mul_of_nonneg_left hEnergy (by positivity))
   rw [←hV] at hQ
   have hFinal := mul_le_mul_of_nonneg_left hB (show 0≤2*m by positivity)
-  have hIdent : 2*m*((∑ x,q.mass x*R x)/m)=2*∑ x,q.mass x*R x := by field_simp [hm.ne']; ring
+  have hIdent : 2*m*((∑ x,q.mass x*R x)/m)=2*∑ x,q.mass x*R x := by field_simp [hm.ne']
   nlinarith only [hQ,hFinal,hIdent]
 end
 end JSP960.CriticalQuery.Predictable

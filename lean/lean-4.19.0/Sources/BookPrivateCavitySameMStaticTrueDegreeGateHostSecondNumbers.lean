@@ -82,7 +82,7 @@ theorem degree_gate_physical_second_numbers {a h S X P : ℝ}
   have hAP : A*P≤P^2 := by rw [pow_two]; exact mul_le_mul_of_nonneg_right hA hp.le
   have hAha : (B/h^2)*a*h≤B := by
     calc
-      _=(B/h)*a := by field_simp; ring
+      _=(B/h)*a := by field_simp
       _≤B*1 := mul_le_mul (div_le_self hB0 hh) ha ha0 hB0
       _=_ := mul_one _
   have hF : F≤600*B := by

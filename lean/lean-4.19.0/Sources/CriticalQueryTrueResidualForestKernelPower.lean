@@ -36,7 +36,7 @@ theorem forest_kernel_point_abs (H : Finset X) (Q : X→X→ℝ) (w f : X→ℝ)
       intro y hy
       rw [abs_mul]
       dsimp only [g,h]
-      field_simp [(Real.sqrt_pos.2 (hw y hy)).ne']; ring
+      field_simp [(Real.sqrt_pos.2 (hw y hy)).ne']
     _ ≤ _ := by rw [←hg,←hh]; exact Real.sum_mul_le_sqrt_mul_sqrt _ _ _
 
 theorem forest_kernel_l2_iterate (H : Finset X) (Q : X→X→ℝ) (w f : X→ℝ)

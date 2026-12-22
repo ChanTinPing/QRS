@@ -58,9 +58,9 @@ theorem degree_gate_signed_mixed_first_incidence {T : Type*} (A : Finset T)
     rw [abs_mul]
     refine mul_le_mul (hv t ht) ((abs_sub _ _).trans ?_) (abs_nonneg _) hB
     rw [abs_of_nonneg h₀,abs_mul,abs_of_nonneg (sub_nonneg.mpr h₁)]
-    refine add_le_add_right ((mul_le_of_le_one_left (abs_nonneg _) (sub_le_self _ (mul_nonneg ha h₀))).trans ?_) _
-    exact (abs_add_le _ _).trans (add_le_add_right
-      ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) _)
+    refine add_le_add_left ((mul_le_of_le_one_left (abs_nonneg _) (sub_le_self _ (mul_nonneg ha h₀))).trans ?_) _
+    exact (abs_add_le _ _).trans (add_le_add_left
+      ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)
   refine ((div_le_div_of_nonneg_right (sum_le_sum hp) hh.le).trans ?_)
   rw [←mul_sum,sum_add_distrib,sum_add_distrib,sum_add_distrib,sum_add_distrib]
   exact (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left

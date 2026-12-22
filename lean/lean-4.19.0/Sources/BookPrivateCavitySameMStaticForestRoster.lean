@@ -18,7 +18,7 @@ theorem outwardAttachment_count (N : V→Finset V) (S : Finset V) (d k : ℕ)
     _ ≤ (S.biUnion (fixedStartHostWalk N k)).card := Finset.card_filter_le _ _
     _ ≤ ∑ x∈S,(fixedStartHostWalk N k x).card := Finset.card_biUnion_le
     _ ≤ ∑ _x∈S,d^k := Finset.sum_le_sum fun x _=>fixedStartHostWalk_count N d hN k x
-    _ = _ := by simp [nsmul_eq_mul]
+    _ = _ := by simp
 
 theorem outwardAttachment_card_fresh (N : V→Finset V) (S : Finset V) (k : ℕ)
     (p : List V) (hp : p∈outwardAttachmentRoster N S k) :

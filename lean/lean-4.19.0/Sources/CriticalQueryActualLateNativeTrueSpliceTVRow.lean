@@ -66,7 +66,7 @@ theorem native_readout_at_genuine_stop
     | some obs =>
       unfold nativeEncodeExactStop
       dsimp only
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
       exact ⟨rfl,fun _=>rfl⟩
   exact hAux _ hK (by rw [ha]; simp)
 
@@ -109,7 +109,7 @@ theorem native_true_splice_row_event_diff
       uniformlyRelabelPairs (P∪putRemainingOrdinalPairs hki (nativeOrdinalSamplePairs G (r-k) d S)) := by
     unfold nativeActualClosedHoleGraphRead
     dsimp only
-    rw [dif_pos hk,hP]
+    rw [dite_eq_left hk,hP]
   let A := nativeHostHoleLabelledLaw G F.state.unseen (r-k) (hQi.symm ▸ F.valid) d
   let B := nativeERResidualLabelledLaw (r-k) q hq h1
   let C (Q : Finset (Fin (r-k)×Fin (r-k))) :=
@@ -148,7 +148,7 @@ theorem native_true_splice_row_event_diff
           subst x
           simp only [stoppedPrefixOrdinalPairs,stoppedVisibleKnown,Fin.val_last]
           change (ordinalFromCounts (finalHistory j [] m.1)).known≤r at h
-          rw [dif_pos h]
+          rw [dite_eq_left h]
         exact hAux a hki ha
       simpa only [hShape] using he
     rw [←hExact,native_roll_closed_hole_mean]

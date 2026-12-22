@@ -46,7 +46,7 @@ theorem forest_terminal_sample_spectral_power_no_pointwise
   have hh : forestSixTraceRateConstant*(n:ℝ)^(-forestT4RateExponent)≤u := by
     exact (mul_le_mul_of_nonneg_right hSix (by positivity)).trans
       (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn' (by linarith)) (by linarith))
-  have ht' := ht.trans (mul_le_mul_of_nonneg_left (add_le_add_left hh 1) (pow_nonneg hd.le _))
+  have ht' := ht.trans (mul_le_mul_of_nonneg_left (add_le_add_right hh 1) (pow_nonneg hd.le _))
   have h := forest_spectral_no_pointwise_fail_mass D.outcomes D.weight (terminalSampleHost n) univ
     d u a hd ha ha1 hN D.weight_nonneg D.total hm ht'
   have he : 7*u/a=7*C*(n:ℝ)^(η-β) := by

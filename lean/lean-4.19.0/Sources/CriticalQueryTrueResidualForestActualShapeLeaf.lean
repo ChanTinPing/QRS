@@ -25,6 +25,7 @@ theorem forest_shape_attach_leaf (t : ForestShape) (parent : ForestPosition t) :
       · intro i
         rcases i with ⟨⟩|(i|i) <;>
           simp [forestLeafRootEquiv,Equiv.coe_fn_mk,forestPosAdj,forestPosRoot]
+        exact congrArg Sum.inl (Subsingleton.elim _ _)
       · intro i
         rcases i with ⟨⟩|(i|i) <;> rfl
       · exact not_false

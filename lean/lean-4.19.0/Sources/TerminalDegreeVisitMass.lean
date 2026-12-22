@@ -51,7 +51,9 @@ theorem degree_actual_visit_budget
   let E (i : T) := degreePreparedPathEvent r focus fuel hF i.val.2 ((hDep i).trans hJ)
   have hHit (z : Address R g os L→ℝ) (hz : z∈B) :
       J+1≤(univ.filter (fun i : T=>z∈E i)).card := by
-    have hN := canonicalVisits_nodup c fuel 1 z (by simpa [c,rootCall] using hF)
+    have hN := canonicalVisits_nodup c fuel 1 z (by
+      change fuel ≤ L + 1
+      exact hF)
     obtain ⟨a,b,_,ha,hPaths⟩:=degree_many_entries_have_bounded_depth_routes c fuel J 1 z hN hz.2
     let f (i : T) := (ancestryAddresses c i.val.2).getLast?
     have hA : degreeTraceEntries a⊆(univ.filter (fun i : T=>z∈E i)).image f := by

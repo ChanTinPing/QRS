@@ -78,7 +78,7 @@ theorem degree_gate_count_decoded_ends_exact {N s : ℕ} (A : Finset Offer) (l r
        degreeGateWordEnd (degreeGateOrderedState (degreeGateCountRoot I)) W) := by
   unfold degreeGateCountDecodedEnds
   dsimp only
-  rw [dif_pos (show ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b
+  rw [dite_eq_left (show ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b
     (degreeGateRepeatSchedule (l+(r-k)) q R) O pair from ⟨(V,W),h⟩)]
   let H : ∃ pair, degreeGateForkMatches A (degreeGateCountRoot I) l r k D b
     (degreeGateRepeatSchedule (l+(r-k)) q R) O pair := ⟨(V,W),h⟩

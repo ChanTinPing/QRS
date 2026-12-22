@@ -43,9 +43,13 @@ theorem actualJointView_raw_path (K : List Z→FiniteLaw Z) (out : List Z→Z→
     pathMean (pathLaw (actualJointView K out) hs n) (fun tr=>f (mapPath Prod.snd n tr)) =
       pathMean (pathLaw K (hs.map Prod.snd) n) f := by
   induction n generalizing hs with
-  | zero => simp [Path,pathLaw,nilLaw,pathMean,mapPath]
+  | zero =>
+    change pathMean nilLaw (fun _ => f PUnit.unit) = pathMean nilLaw (fun x => f x)
+    simp [nilLaw,pathMean]
+    exact (Finset.sum_singleton _ _).symm
   | succ n ih =>
-    rw [pathLaw,pathLaw,pathMean_join_exact,pathMean_join_exact]
+    rw [pathLaw,pathLaw]
+    erw [pathMean_join_exact,pathMean_join_exact]
     have he (x : A×Z) :
         pathMean (pathLaw (actualJointView K out) (x::hs) n)
           (fun y=>f (mapPath Prod.snd (n+1) (x,y))) =

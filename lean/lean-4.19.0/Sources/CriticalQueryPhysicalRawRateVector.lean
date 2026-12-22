@@ -103,10 +103,12 @@ theorem actual_fifo_rate_vector_fixed_cut
          (chronologicalOrderedBirths h) d).remaining:ℝ)≤S at hRem
       apply hh.trans
       unfold FixedRawHostWindow.rateBill
-      apply add_le_add_right _ _
-      apply add_le_add_right _ _
-      apply add_le_add_right _ _
+      apply add_le_add_left _ _
+      apply add_le_add_left _ _
+      apply add_le_add_left _ _
       apply mul_le_mul_of_nonneg_left _ (by positivity)
+      have hd : 0<D := hD
+      have hm : 0<FixedRawHostWindow.mean G := hD
       exact mul_le_mul_of_nonneg_left hRem (by positivity)
     _=_ := by simp only [sum_const,card_univ,nsmul_eq_mul]
 

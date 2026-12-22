@@ -61,7 +61,7 @@ theorem degree_gate_attenuation_source_deriv (A : Finset Offer) (e : Edge) (τ :
     intro t _
     by_cases ht : degreeGateAttenuated e t τ <;> simp [degreeGateAttenuation,ht]
   simp only [funext hF]
-  convert ((hasDerivAt_id a).neg.mul_const _) using 1
-  ring
+  simpa only [neg_one_mul] using! ((hasDerivAt_id a).neg.mul_const
+    (∑ t∈A.filter (fun q=>e∈q.edges ∧ degreeGateAttenuated e q τ),f t))
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

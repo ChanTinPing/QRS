@@ -48,7 +48,7 @@ theorem iid_exact_marker_multi_debt (q : ℝ) (hq : 0≤q) (hq1 : q≤1) :
     unfold eventProb at hE'
     unfold probability
     have hmem : e.1∉({e.2}:Finset A) := by simp [hE]
-    have hcard : ({e.1,e.2}:Finset A).card=2 := by rw [card_insert_of_not_mem hmem,card_singleton]
+    have hcard : ({e.1,e.2}:Finset A).card=2 := by rw [card_insert_of_notMem hmem,card_singleton]
     simpa only [hcard] using hE'
   have hEq := sum_congr (rfl : (univ : Finset A).offDiag=(univ : Finset A).offDiag)
     (fun e he=>hh e he)

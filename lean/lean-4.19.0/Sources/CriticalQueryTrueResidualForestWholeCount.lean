@@ -44,7 +44,9 @@ theorem forest_whole_hom_log (H : Finset X) (G : SimpleGraph X) (D q : ℝ)
       (t.mass:ℝ)*q := by
   have hH : H.Nonempty := card_pos.mp (by exact_mod_cast hN)
   induction t with
-  | nil => simp [forestLabelings,forestWholeScale,ForestShape.width,ForestShape.mass,ForestShape.edges]
+  | nil =>
+    have h : (forestLabelings H G .nil none).card = 1 := Finset.card_singleton _
+    simp [h,forestWholeScale,ForestShape.width,ForestShape.mass,ForestShape.edges]
   | cons c s hc hs =>
     have hcB : c.maxWidth≤b :=
       ((le_max_left c.maxWidth s.maxWidth).trans (le_max_right _ _)).trans ht
@@ -79,7 +81,7 @@ theorem forest_whole_induced_log (H : Finset X) (G : SimpleGraph X) (D q ε : �
     exact_mod_cast card_pos.mpr (forest_labelings_nonempty H G hH hd t none trivial)
   have hSc : 0<forestWholeScale (H.card:ℝ) D t := by unfold forestWholeScale; positivity
   exact ⟨(mul_pos (by linarith) hZ).trans_le hind.1,
-    (forest_induced_log_relative _ _ _ ε hZ hSc hε hind.1 hind.2).trans (add_le_add_right hhom _)⟩
+    (forest_induced_log_relative _ _ _ ε hZ hSc hε hind.1 hind.2).trans (add_le_add_left hhom _)⟩
 
 end
 end JSP960.CriticalQuery.FixedSample

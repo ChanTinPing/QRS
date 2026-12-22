@@ -30,7 +30,10 @@ theorem measurable_noTapeTie (C : Catalog (E := E) (T := T)) (n : ℕ) :
     simp [Catalog.noTapeTie]
   | succ n ih =>
     intro e p
-    simp only [Catalog.noTapeTie, id_eq, Set.setOf_forall]
+    change MeasurableSet {x : ℝ × C.PrivateTape (n+1) e p | ∀ a : ↥(C.privateOffers e p),
+      (x.2 a).1 ≠ x.1 ∧ C.noTapeTie n (C.left e a.1) (some a.1) (x.2 a).1 (x.2 a).2.1 ∧
+      C.noTapeTie n (C.right e a.1) (some a.1) (x.2 a).1 (x.2 a).2.2}
+    rw [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro a
     have hm : Measurable (fun x : ℝ × C.PrivateTape (n+1) e p => x.2 a) :=
@@ -96,8 +99,8 @@ theorem strictTapeSurvives_iff (C : Catalog (E := E) (T := T)) (n : ℕ) :
   | zero => intros; rfl
   | succ n ih =>
     intro e p t x hx
-    simp only [Catalog.noTapeTie, id_eq] at hx
-    simp only [Catalog.strictTapeSurvives, Catalog.tapeSurvives, id_eq]
+    simp only [Catalog.noTapeTie] at hx
+    simp only [Catalog.strictTapeSurvives, Catalog.tapeSurvives]
     apply forall_congr'
     intro a
     obtain ⟨hclock,hleft,hright⟩ := hx a
@@ -111,6 +114,6 @@ theorem strictTapeSurvives_mass_eq (C : Catalog (E := E) (T := T)) (n : ℕ)
       (C.privateTapeLaw n e p) {x | C.tapeSurvives n e p t x} := by
   apply measure_congr
   filter_upwards [ae_noTapeTie C n e p t] with x hx
-  exact propext (strictTapeSurvives_iff C n e p t x hx)
+  exact strictTapeSurvives_iff C n e p t x hx
 
 end JSP960.BookPrivateCavity

@@ -147,7 +147,7 @@ theorem terminal_host_signed_gram_bad_tendsto {ε : ℝ} (hε : 0<ε) :
         hB hPath x y hxy
       rw [Fintype.card_fin] at hGr
       exact (not_lt_of_ge (hGr.trans hN)) he
-    · exact (finite_prob_or_bound P _ _).trans (add_le_add_right (finite_prob_or_bound P _ _) _)
+    · exact (finite_prob_or_bound P _ _).trans (add_le_add_left (finite_prob_or_bound P _ _) _)
 
 #print axioms terminal_host_signed_gram_bad_tendsto
 end

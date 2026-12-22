@@ -148,7 +148,7 @@ theorem terminal_late_joint_tail_to_tv
       hp hp1 φ s hPot hRem A hAlpha K le_rfl w hw F Φ L Q J Z O hd hph hcf ho hw' hz'
     change _<_ at hx
     have hM : 0≤(14*(2*(Wh.r:ℝ)/n)^2/a) := by positivity
-    exact not_lt_of_ge ((add_le_add_left (mul_le_mul_of_nonneg_left hDebt hM) _).trans hCash) hx
+    exact not_lt_of_ge ((add_le_add_right (mul_le_mul_of_nonneg_left hDebt hM) _).trans hCash) hx
   have hDp := actual_lifted_host_score_tail G Wh W d hr R K le_rfl hHalf hChild m hMix fD (fun _=>sq_nonneg _) F hF
   have hPp := actual_lifted_host_score_tail G Wh W d hr R K le_rfl hHalf hChild m hMix fP (fun _=>sq_nonneg _) Φ hΦ
   have hAp := actual_lifted_host_score_tail G Wh W d hr R K le_rfl hHalf hChild m hMix fA (fun _=>sq_nonneg _) L hL
@@ -187,7 +187,7 @@ theorem terminal_late_joint_tail_to_tv
   change EventTVBound P.mass S.mass
     (√Etotal+Eo+(2*(n+1)*((K:ℝ)+1))*Real.exp (-ℓ)+H*(deg/F+ph/Φ+cf/L))
   intro X
-  exact (hTV X).trans ((add_le_add_right hTail _).trans_eq (by ring))
+  exact (hTV X).trans ((add_le_add_left hTail _).trans_eq (by ring))
 
 #print axioms terminal_late_joint_tail_to_tv
 end

@@ -113,9 +113,9 @@ theorem staticCommon_bridgeScale_true_density_L2 {k : ℕ} (P : StaticParityGrap
   refine (Finset.sum_le_sum (fun G _=>?_)).trans (show ∑ G,P G*(224/n)≤_ by
     rw [←Finset.sum_mul,hMass,one_mul])
   by_cases hG : kept G=true
-  · rw [if_pos hG]
+  · rw [ite_eq_left hG]
     exact mul_le_mul_of_nonneg_right (min_le_left _ _) h0
-  · rw [if_neg hG]
+  · rw [ite_eq_right hG]
     exact mul_nonneg (hP G) h0
 
 end JSP960.BookPrivateCavity.SameM

@@ -18,7 +18,7 @@ theorem parityGraphOutside_sym {k : ℕ} (G : StaticParityGraphType V k) (x y : 
 
 theorem parityGraphOutside_loop {k : ℕ} (G : StaticParityGraphType V k) (x : V) :
     parityGraphOutside G x x=false := by
-  change decide (Sym2.mk (x,x)∈decodedExterior G.1 G.2.1)=false
+  change decide (Sym2.mk x x∈decodedExterior G.1 G.2.1)=false
   exact decide_eq_false (fun h=>decodedExterior_loopless G.1 G.2.1 _ h (Sym2.mk_isDiag_iff.mpr rfl))
 
 theorem staticCappedKey_cappedRows {k : ℕ} (hk : k<2) (d : ℕ) (G : StaticParityGraphType V k)
@@ -82,7 +82,7 @@ theorem staticActualCommonSusceptibilityMoment {k : ℕ} (hk : k<2) (d s K : ℕ
       (trueRowSusceptibility G)^s else 0)≤2*observedForestMomentBound V s := by
   classical
   let R := {G : StaticParityGraphType V k // keptGraph G=true}
-  letI : Fintype R := Subtype.fintype _
+  let : Fintype R := Subtype.fintype _
   let Q (G : StaticParityGraphType V k) := uniformMatchingSection staticGraphEdgeCount P (staticGraphEdgeCount G)
   let mass (G : StaticParityGraphType V k) := min (P G) (Q G)
   let H (G : StaticParityGraphType V k) := (trueRowSusceptibility G)^s
@@ -130,11 +130,11 @@ theorem staticActualCommonSusceptibilityMoment {k : ℕ} (hk : k<2) (d s K : ℕ
   intro g _
   cases hg : keptGraph g
   · simp [hg,kept]
-  · simp only [hg,if_true,score]
+  · simp only [ite_true,score]
     congr 1
     apply Finset.sum_congr rfl
     intro b _
-    simp only [kept,hg,Bool.true_and,staticObservedCoverScore,staticCappedKey,score]
+    simp only [kept,hg,Bool.true_and,staticObservedCoverScore,staticCappedKey]
     rw [hUV g hg]
 
 
@@ -153,8 +153,8 @@ theorem staticCommonSusceptibility_markov {k : ℕ} (s : ℕ)
   have hMass : 0≤min (P G) (uniformMatchingSection staticGraphEdgeCount P (staticGraphEdgeCount G)) :=
     le_min (hP _) (uniformMatchingSection_nonneg staticGraphEdgeCount P hP _)
   cases hg : keptGraph G
-  · simp [hg]
-  · simp only [hg,Bool.true_and,if_true]
+  · simp
+  · simp only [Bool.true_and,ite_true]
     split
     · rename_i ht
       exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hT.le (of_decide_eq_true ht) s) hMass

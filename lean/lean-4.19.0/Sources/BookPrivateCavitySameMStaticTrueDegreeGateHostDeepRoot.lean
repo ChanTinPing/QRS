@@ -45,8 +45,8 @@ theorem degree_gate_native_curv_deep_uniform (N q : ℕ) (G : Graph)
     dsimp only at H
     have hPred : DegreeGateDeepMark d q (canonicalEdge u v,(z.1.1.1,z.2.1.1.1),t) ↔ d-q ≤ max z.1.1.1.length z.2.1.1.1.length := Iff.rfl
     by_cases h : d-q ≤ max z.1.1.1.length z.2.1.1.1.length
-    · rw [if_pos (hPred.mpr h),if_pos h,←H]
-    · rw [if_neg (h ∘ hPred.mp),if_neg h]
+    · rw [ite_eq_left (hPred.mpr h),ite_eq_left h,←H]
+    · rw [ite_eq_right (h ∘ hPred.mp),ite_eq_right h]
   rw [hEq]
   exact H
 

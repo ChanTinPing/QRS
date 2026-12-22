@@ -25,7 +25,7 @@ theorem restrictConstraints_erase (A : Finset K) (C : K→Finset E) (S : Finset 
   · rintro ⟨⟨hA,hs⟩,hV⟩
     exact ⟨hA,fun x hx => Finset.mem_erase.mpr ⟨fun he => hV (he ▸ hx),hs hx⟩⟩
   · rintro ⟨hA,hs⟩
-    exact ⟨⟨hA,hs.trans (Finset.erase_subset _ _)⟩,fun h => Finset.not_mem_erase _ _ (hs h)⟩
+    exact ⟨⟨hA,hs.trans (Finset.erase_subset _ _)⟩,fun h => Finset.notMem_erase _ _ (hs h)⟩
 
 theorem restrictConstraints_all {Δ : ℕ} {L : Finset E} {A : Finset K} {C : K→Finset E}
     (h : Admissible Δ L A C) : restrictConstraints A C L=A := by
@@ -48,7 +48,7 @@ theorem exactRoster_many_remove_ratio (L : Finset E) (A : Finset K) (C : K→Fin
       let A₁ := restrictConstraints A C S
       have hErase : S.erase v=S' := by
         ext x
-        simp [S,S',Finset.mem_erase,Finset.mem_sdiff,Finset.mem_insert,not_or,and_assoc,and_left_comm,and_comm]
+        simp [S,S',Finset.mem_erase,Finset.mem_sdiff,Finset.mem_insert,not_or,and_left_comm]
       have hD' : D⊆L := (Finset.subset_insert v D).trans hD
       have hS' : S'⊆S := by
         rw [←hErase]
@@ -69,7 +69,7 @@ theorem exactRoster_many_remove_ratio (L : Finset E) (A : Finset K) (C : K→Fin
           (1-((k+1:ℕ):ℝ)/((S.card-k*(1+3*Δ):ℕ):ℝ))*((exactRoster S A₁ C (k+1)).card:ℝ) :=
         mul_le_mul_of_nonneg_right (sub_le_sub_left hr₀ 1) (by positivity)
       have hStep := hMono.trans hSingle
-      rw [Finset.card_insert_of_not_mem hv,pow_succ]
+      rw [Finset.card_insert_of_notMem hv,pow_succ]
       refine le_trans ?_ hStep
       have he := mul_le_mul_of_nonneg_left hOld (sub_nonneg.mpr hr')
       simpa [S,A₁,mul_comm,mul_left_comm,mul_assoc] using he

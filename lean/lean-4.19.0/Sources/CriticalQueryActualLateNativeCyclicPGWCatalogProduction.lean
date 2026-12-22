@@ -22,7 +22,7 @@ theorem native_no_short_chordless_ring {V : Type*} [Fintype V] [DecidableEq V]
   have h01 : G.Adj (e 0) (e 1) := hAdj 0
   have h12 : G.Adj (e 1) (e 2) := hAdj 1
   have h20 : G.Adj (e 2) (e 0) := hAdj 2
-  exact hTF _ _ _ h01 (G.symm h20) h12
+  exact hTF _ _ _ h01 (G.symm.symm _ _ h20) h12
 
 theorem native_cyclic_catalogue_remove_three {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (hTF : NoTriangle G) (M : ℕ) :

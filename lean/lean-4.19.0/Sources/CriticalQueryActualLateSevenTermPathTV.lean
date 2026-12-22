@@ -70,9 +70,9 @@ theorem actual_late_tv_from_physical_square_debt
       hsq (orderedTrueKernel G T W h) (LK h)≤B' h := by
     by_cases hh : good h
     · have hh' : h.length<Wh.K ∧ literalLatePhysicalInvariant G Wh T W d h := hh
-      simpa only [B',if_pos hh] using literal_late_actual_hsq_from_seven_term_row G Wh T W d hW
+      simpa only [B',ite_eq_left hh] using literal_late_actual_hsq_from_seven_term_row G Wh T W d hW
         D a t hN hD hA ht hp hp1 hRD hDeg hFresh hQuota hHalf hQuarter h hh'.2 hh'.1
-    · simpa only [B',if_neg hh] using hsq_le_two_any (orderedTrueKernel G T W h) (LK h)
+    · simpa only [B',ite_eq_right hh] using hsq_le_two_any (orderedTrueKernel G T W h) (LK h)
   have H := tv_from_reverse_path_upper_bill (orderedTrueKernel G T W) LK B' hLoc K e he
   have hPG (w : Path (IntegerAction W×OrderedArrival W V) K) (hw : 0<P.mass w) :
       alongLateLift good K [] w := by
@@ -97,11 +97,11 @@ theorem actual_late_tv_from_physical_square_debt
     apply sum_congr rfl
     intro w _
     by_cases hw : 0<P.mass w
-    · have hB (h : List (IntegerAction W×OrderedArrival W V)) (hh : good h) : B' h=u+v*B h := if_pos hh
+    · have hB (h : List (IntegerAction W×OrderedArrival W V)) (hh : good h) : B' h=u+v*B h := ite_eq_left hh
       have heq := actual_late_along_cost_additive W B B' u v good hB K [] w (hPG w hw)
       simp only [costSum,sub_zero] at heq
       dsimp only
-      rw [heq]
+      simp only [heq]
     · have hz := le_antisymm (le_of_not_gt hw) (P.nonneg w)
       simp [hz]
   change EventTVBound P.mass (pathLaw (orderedTrueKernel G T W) [] K).mass

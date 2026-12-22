@@ -21,8 +21,8 @@ theorem incidenceBoundary_odd (endpoints : E→Finset V) (S : Finset E) (v : V) 
       unfold incidenceDegree at ih ⊢
       rw [Finset.filter_insert]
       by_cases h : v∈endpoints e
-      · simp only [h,true_and,not_true_eq_false,and_false,or_false,if_true,ih]
-        rw [Finset.card_insert_of_not_mem (fun hin => he (Finset.mem_filter.mp hin).1)]
+      · simp only [h,true_and,not_true_eq_false,and_false,or_false,ite_true,ih]
+        rw [Finset.card_insert_of_notMem (fun hin => he (Finset.mem_filter.mp hin).1)]
         omega
       · simp [h,ih]
 

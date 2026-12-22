@@ -23,7 +23,7 @@ theorem triple_codegree_sum_over_isolated_role
       unfold F neighbors
       simp only [hostHits,mem_filter,mem_univ,true_and,mem_inter]
       tauto
-    simpa only [codegreeOff,if_neg hxy,he] using hB
+    simpa only [codegreeOff,ite_eq_right hxy,he] using hB
   have hNat (z : V) : tripleCodegree G x y z=(hostHits G z F).card := by
     unfold tripleCodegree
     have he : hostHits G z F=F∩neighbors G z := by

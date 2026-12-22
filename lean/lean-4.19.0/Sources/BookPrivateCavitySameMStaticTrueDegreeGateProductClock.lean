@@ -14,7 +14,7 @@ def degreeGateBitLaw (a : ℝ≥0∞) : Measure Bool :=
 instance degreeGateBitLaw_probability (a : ℝ≥0∞) [h : Fact (a≤1)] :
     IsProbabilityMeasure (degreeGateBitLaw a) := by
   constructor
-  simp [degreeGateBitLaw,Measure.add_apply,Measure.smul_apply,tsub_add_cancel_of_le h.out,add_comm a]
+  simp [degreeGateBitLaw,tsub_add_cancel_of_le h.out,add_comm a]
 
 def degreeGateCollapseBit (x : Bool×ℝ) : ℝ := if x.1 then 0 else x.2
 
@@ -43,8 +43,8 @@ theorem degree_gate_clock_collapse_exact (a : ℝ≥0∞) [Fact (a≤1)] :
   rw [hSplit,measure_union hDis ((measurableSet_singleton _).prod hS),
     Measure.prod_prod,Measure.prod_prod]
   by_cases h : (0:ℝ)∈S <;>
-    simp [degreeGateBitLaw,degreeGateZeroClock,A,h,hA,Measure.add_apply,Measure.smul_apply,
-      Measure.dirac_apply,indicator_of_mem,indicator_of_not_mem]
+    simp [degreeGateBitLaw,degreeGateZeroClock,A,h,
+      Measure.dirac_apply,indicator_of_mem,indicator_of_notMem]
 
 /-- Realize the independent mixed clocks as independent pairs of a
 Bernoulli gate and an ordinary positive priority, coordinate by
@@ -57,16 +57,16 @@ theorem degree_gate_clock_product_collapse {ι : Type*} [Fintype ι]
       (Measure.pi (fun i=>(degreeGateBitLaw (a i)).prod clockMeasure)) =
         Measure.pi (fun i=>degreeGateZeroClock (a i)) := by
   classical
-  letI : ∀ i,Fact (a i≤1) := fun i=>⟨h i⟩
-  letI : ∀ i,IsProbabilityMeasure ((degreeGateBitLaw (a i)).prod clockMeasure) := fun i=>inferInstance
-  letI : ∀ i,IsProbabilityMeasure (degreeGateZeroClock (a i)) := fun i=>inferInstance
-  letI : ∀ i,SigmaFinite ((degreeGateBitLaw (a i)).prod clockMeasure) := fun i=>inferInstance
-  letI : ∀ i,SigmaFinite (degreeGateZeroClock (a i)) := fun i=>inferInstance
+  let : ∀ i,Fact (a i≤1) := fun i=>⟨h i⟩
+  let : ∀ i,IsProbabilityMeasure ((degreeGateBitLaw (a i)).prod clockMeasure) := fun i=>inferInstance
+  let : ∀ i,IsProbabilityMeasure (degreeGateZeroClock (a i)) := fun i=>inferInstance
+  let : ∀ i,SigmaFinite ((degreeGateBitLaw (a i)).prod clockMeasure) := fun i=>inferInstance
+  let : ∀ i,SigmaFinite (degreeGateZeroClock (a i)) := fun i=>inferInstance
   symm
   apply Measure.pi_eq
   intro S hS
   have hMeas : Measurable (fun x : ι→Bool×ℝ => fun i=>degreeGateCollapseBit (x i)) :=
-    measurable_pi_lambda _ (fun i=>measurable_degree_gate_collapse.comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i=>measurable_degree_gate_collapse.comp (measurable_pi_apply i))
   rw [Measure.map_apply hMeas (MeasurableSet.pi (Set.to_countable (Set.univ : Set ι)) (fun i _=>hS i))]
   have hE : (fun x : ι→Bool×ℝ => fun i=>degreeGateCollapseBit (x i)) ⁻¹' (univ.pi S) =
       univ.pi (fun i=>degreeGateCollapseBit ⁻¹' S i) := by ext x; simp

@@ -75,13 +75,13 @@ theorem native_tuned_annealed_adjacency_tv_bound (a t : ℝ) (ha : (3/4:ℝ)≤a
     have he := native_tuned_stopped_hole_debt_nonneg n z a t
     have hB := hComp (e z) he (by
       change _≤nativeTunedStoppedHoleDebt n z a t
-      rw [nativeTunedStoppedHoleDebt,dif_pos v]
+      rw [nativeTunedStoppedHoleDebt,dite_eq_left v]
       exact le_rfl)
     have hFinal := (halfMassL1_mapLaw_contraction _ _ (nativeCanvasLift v.fits)).trans
-      ((halfMassL1_le_of_EventTV _ _ _ hB).trans (add_le_add_left (le_max_left (E n) 0) _))
+      ((halfMassL1_le_of_EventTV _ _ _ hB).trans (add_le_add_right (le_max_left (E n) 0) _))
     intro F
     unfold A B
-    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dif_pos v,dif_pos v]
+    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dite_eq_left v,dite_eq_left v]
     exact (eventTV_of_halfMassL1 _ _ F).trans hFinal
   have hMix := native_common_outer_risk P A B bad e (max (E n) 0)
     (fun z=>native_tuned_stopped_hole_debt_nonneg n z a t) (le_max_right _ _) hLoc

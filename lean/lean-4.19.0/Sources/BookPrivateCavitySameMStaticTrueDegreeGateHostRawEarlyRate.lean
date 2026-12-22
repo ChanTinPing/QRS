@@ -45,7 +45,7 @@ theorem degree_gate_native_unsigned_from_physical_profiles (N : ℕ) (g : Graph)
       (fun τ a ha=>(hF a ha).1 τ |>.2) (fun a ha=>(hF a ha).2) hCut a ha
     refine hBound.trans_eq ?_
     dsimp [W]
-    have hEq : P/h*(P*h)=P^2 := by field_simp; ring
+    have hEq : P/h*(P*h)=P^2 := by field_simp
     have hEq' : 2*(P/h)*(2*h)=4*P := by field_simp; ring
     rw [hEq,hEq'])
   have hq : Real.exp (-H)=degreeGateModelQ h 1 := by

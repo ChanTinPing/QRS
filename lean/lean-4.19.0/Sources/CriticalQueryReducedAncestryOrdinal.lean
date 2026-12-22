@@ -17,13 +17,13 @@ theorem labelled_ancestry_from_until_special
     (lab : I→ℕ) (hPar : ∀ x y,par x=some y→F.parent (lab x)=some (lab y))
     (a b : I) (t : List I) (h : UntilSpecial par special a t b) :
     (t.map lab).head?=some (lab a) ∧
-      List.Chain' (fun x y=>F.parent x=some y) (t.map lab) := by
+      List.IsChain (fun x y=>F.parent x=some y) (t.map lab) := by
   induction h with
   | stop x hx => simp
   | more x y t z hX hY hT ih =>
     refine ⟨rfl,?_⟩
     obtain ⟨u,he⟩:=List.head?_eq_some_iff.mp ih.1
-    rw [List.map_cons,he,List.chain'_cons]
+    rw [List.map_cons,he,List.isChain_cons_cons]
     refine ⟨hPar _ _ hY,?_⟩
     exact he ▸ ih.2
 
@@ -31,36 +31,36 @@ theorem labelled_ancestry_segment_full
     {I : Type*} (F : AbstractOrdinalFIFO) (par : I→Option I) (special : I→Prop)
     (lab : I→ℕ) (hPar : ∀ x y,par x=some y→F.parent (lab x)=some (lab y))
     (tip a b : I) (t : List I) (h : UntilSpecial par special a t b) (hp : par tip=some a) :
-    List.Chain' (fun x y=>F.parent x=some y) ((tip::t).map lab) := by
+    List.IsChain (fun x y=>F.parent x=some y) ((tip::t).map lab) := by
   obtain ⟨hm,H⟩:=labelled_ancestry_from_until_special F par special lab hPar a b t h
   obtain ⟨u,he⟩:=List.head?_eq_some_iff.mp hm
-  rw [List.map_cons,he,List.chain'_cons]
+  rw [List.map_cons,he,List.isChain_cons_cons]
   exact ⟨hPar _ _ hp,he ▸ H⟩
 
 def ordinal_chain_of_increasing_parent_list
     (F : AbstractOrdinalFIFO) (hI : ordinalInvariant F)
     (s : ℕ) (ls : List ℕ) (hL : ls.length=s+1)
-    (hP : List.Chain' (fun x y=>F.parent y=some x) ls) : OrdinalAncestryChain F s where
+    (hP : List.IsChain (fun x y=>F.parent y=some x) ls) : OrdinalAncestryChain F s where
   vertex := fun i=>ls.get ⟨i.val,hL.symm ▸ i.isLt⟩
   strictly := by
     intro i j hij
-    have hInc : List.Chain' (· < ·) ls := hP.imp
+    have hInc : List.IsChain (· < ·) ls := hP.imp
       (fun x y he=>hI.2 y x he)
-    have hPa : ls.Pairwise (· < ·) := List.chain'_iff_pairwise.mp hInc
-    exact List.pairwise_iff_get.mp hPa _ _ hij
+    have hPa : ls.Pairwise (· < ·) := List.isChain_iff_pairwise.mp hInc
+    exact List.pairwise_iff_getElem.mp hPa i.val j.val (hL.symm ▸ i.isLt) (hL.symm ▸ j.isLt) hij
   parent := by
     intro j
-    have hj : j.val<ls.length-1 := by rw [hL,Nat.succ_sub_one]; exact j.isLt
-    exact List.chain'_iff_get.mp hP j.val hj
+    have hj : j.val+1<ls.length := by rw [hL]; exact Nat.succ_lt_succ j.isLt
+    exact List.isChain_iff_getElem.mp hP j.val hj
 
 def ordinal_mixed_suffix_of_tip_first
     (F : AbstractOrdinalFIFO) (hI : ordinalInvariant F)
     (s : ℕ) (backward : List ℕ) (hs : s+1≤backward.length)
-    (hPath : List.Chain' (fun x y=>F.parent x=some y) backward) :
+    (hPath : List.IsChain (fun x y=>F.parent x=some y) backward) :
     OrdinalAncestryChain F s :=
   ordinal_chain_of_increasing_parent_list F hI s (backward.take (s+1)).reverse
     (by simp [List.length_take,Nat.min_eq_left hs])
-    (List.chain'_reverse.mpr (hPath.take (s+1)))
+    (List.isChain_reverse.mpr (hPath.take (s+1)))
 
 theorem reduced_chain_interior_only_special_is_tip
     {I : Type*} (par : I→Option I) (special : I→Prop)

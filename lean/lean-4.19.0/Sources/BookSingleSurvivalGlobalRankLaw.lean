@@ -88,7 +88,8 @@ theorem prefix_then_greedy (T : Finset Offer) (q : Graph → ℝ) (fuel steps : 
     simp [mean,prefixLaw,host]
     have hc : ({(show PrefixTrace 0 from ())} : Finset (PrefixTrace 0)).card = 1 :=
       Finset.card_singleton _
-    exact (congrArg (fun n : ℕ => (n:ℝ) * greedyMean T q fuel g) hc).trans (one_mul _)
+    exact (congrArg (fun n : ℕ => (n:ℝ) * greedyMean T q fuel g) hc).trans
+      (by rw [Nat.cast_one, one_mul])
   | succ k ih =>
     let f (t : Option Offer) (w : PrefixTrace k) := greedyMean T q fuel (host (advance g t) w)
     change mean (compoundLaw (liveChoice T g) (fun a => prefixLaw T k (advance g a)))

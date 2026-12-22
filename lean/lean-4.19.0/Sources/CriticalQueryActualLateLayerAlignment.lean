@@ -51,7 +51,7 @@ theorem literal_late_layer_alignment_step
   cases hStep with
   | restart x hX hx =>
     have hChild := indexed_appended_births old [x] d
-    simp only [List.length_singleton,List.range'_one,List.map_cons,List.map_nil,List.cons.injEq,true_and] at hChild
+    simp only [List.length_singleton,List.range'_one,List.map_cons,List.map_nil,List.cons.injEq] at hChild
     have heC : (old++[x]).getD C.known d=x := hSize.symm ▸ hChild.1
     simp only [orderedArrivalBirthList,layerOrdinalStep,actualRestart,afterRestart,
       mapLayerQueue,List.map_cons,List.map_nil,heC]

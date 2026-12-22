@@ -30,7 +30,7 @@ theorem forest_branch_sup_bootstrap (H : Finset X) (Q : X→X→ℝ) (w : X→�
     exact fun v x hx=>Hgood (height v) v rfl x hx
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro v hv x hx
     let g := fun j=>forestBranchLevel child m j v
     let d := fun j=>forestBranchLevel child e j v
@@ -68,7 +68,7 @@ theorem forest_branch_sup_bootstrap (H : Finset X) (Q : X→X→ℝ) (w : X→�
       (fun j y=>forest_branch_levels_recurrence H Q child m e hrec j v y) k
       (fun j hj=>by positivity) (fun j hj=>hd j) x hx
     change |m v x| ≤ _
-    refine HH.trans ((add_le_add_left ?_ _).trans hbudget)
+    refine HH.trans ((add_le_add_right ?_ _).trans hbudget)
     exact mul_le_mul (Real.sqrt_le_sqrt (hLeverage x hx))
       (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left h2 (pow_nonneg hδ _)))
       (Real.sqrt_nonneg _) (Real.sqrt_nonneg L)

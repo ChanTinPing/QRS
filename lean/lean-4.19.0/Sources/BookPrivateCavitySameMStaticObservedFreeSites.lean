@@ -20,7 +20,7 @@ theorem third_bonferroni_choose (c : ℕ) :
   | zero => norm_num
   | succ c =>
     rw [Nat.choose_succ_succ c 1,Nat.choose_succ_succ c 2,Nat.choose_one_right]
-    simp only [Nat.cast_add,Nat.cast_succ,Nat.succ_ne_zero,if_false]
+    simp only [Nat.cast_add,Nat.cast_succ,Nat.succ_ne_zero,ite_false]
     linarith only [show (0:ℝ)≤(c.choose 3:ℝ) from Nat.cast_nonneg _]
 
 theorem staticFreeSites_third_Bonferroni (A : V→V→Bool) :
@@ -48,7 +48,7 @@ theorem staticFreeSites_third_Bonferroni (A : V→V→Bool) :
 theorem static_allOffDiagonal_card_choose :
     (allOffDiagonal : Finset (Sym2 V)).card=(Fintype.card V).choose 2 := by
   have hEq : (allOffDiagonal:Finset (Sym2 V)) =
-      (Finset.univ : Finset V).offDiag.image Sym2.mk := by
+      (Finset.univ : Finset V).offDiag.image Sym2.mk.uncurry := by
     ext e
     refine Sym2.inductionOn e fun x y => ?_
     constructor
@@ -59,8 +59,8 @@ theorem static_allOffDiagonal_card_choose :
       obtain ⟨p,hp,hE⟩ := Finset.mem_image.mp h
       have hxy : p.1≠p.2 := by simpa using hp
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
-      rw [←hE,Sym2.isDiag_iff_proj_eq]
-      exact hxy
+      rw [←hE]
+      exact fun h => hxy (Sym2.mk_isDiag_iff.mp h)
   rw [hEq,Sym2.card_image_offDiag,Finset.card_univ]
 
 theorem staticFreeSites_ge_of_book_budgets (A : V→V→Bool) (hN : 1000≤Fintype.card V)

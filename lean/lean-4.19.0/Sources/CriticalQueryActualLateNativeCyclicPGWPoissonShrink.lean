@@ -22,7 +22,7 @@ theorem native_poisson_shrink_some_fibre {s r : ℕ} (hs : s≤r) (a : Fin s) :
   | none => simp [nativePoissonShrink]
   | some x =>
     by_cases hx : x.val<s
-    · simp only [nativePoissonShrink,Option.some_bind,dif_pos hx,Option.some.injEq]
+    · simp only [nativePoissonShrink,Option.bind,dite_eq_left hx,Option.some.injEq]
       constructor
       · intro h
         exact Fin.ext (congrArg (fun i : Fin s=>i.val) h)

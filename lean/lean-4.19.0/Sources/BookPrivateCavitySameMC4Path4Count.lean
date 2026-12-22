@@ -42,7 +42,7 @@ theorem pathMiddleFour_row_formula (A : V→V→Bool) :
   congr 1
   refine Finset.sum_congr rfl fun x _ => ?_
   unfold f edgeWeight
-  cases h : A x z <;> simp [h]
+  cases h : A x z <;> simp
 
 omit [DecidableEq V] in
 theorem degree_sum_eq (A : V→V→Bool) (D : ℝ) (hD : (∑ u,degreeDelta A D u)=0) :

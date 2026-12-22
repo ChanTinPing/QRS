@@ -34,11 +34,11 @@ theorem literal_connector_value_notouched {F : AbstractOrdinalFIFO} (P : V→Fin
     rw [literal_connector_register_anchor c d ls x hA,
       literal_connector_register_waiting c d ls hA.ge]
     by_cases h : c.allowed x
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       change connectorPotential P c.target 2 c.cost c.steps x≤1
       unfold connectorPotential
       exact (div_le_iff₀ hC.positive).mpr (by simpa only [one_mul] using hC.safeStart hf x h)
-    · simp only [if_neg h,connectorStateValue,zero_le_one]
+    · simp only [ite_eq_right h,connectorStateValue,zero_le_one]
   · have hTail : ∀ i : Fin c.steps,c.chain.vertex i.succ≠ls.length :=
       fun i hi=>hNo (Or.inr ⟨i,hi⟩)
     unfold LiteralConnectorSpec.value
@@ -59,17 +59,17 @@ theorem literal_connector_value_sample_root {F : AbstractOrdinalFIFO} (P : V→F
         (if x=c.target then 1/c.cost else 0) := by
     rw [literal_connector_register_anchor c d ls x hA,hC.rootTrivial hR]
     by_cases hx : c.allowed x
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       simp only [connectorStateValue,connector_terminal]
       rfl
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       simp only [connectorStateValue]
       split
       · exact div_nonneg (by norm_num) hC.positive.le
       · exact le_rfl
   have hSum : (∑ x,(uniformRootLaw U hU).mass x*(if x=c.target then 1/c.cost else 0))=
       (uniformRootLaw U hU).mass c.target/c.cost := by
-    simp only [mul_ite,mul_zero,←sum_filter,filter_eq',mem_univ,if_true,sum_singleton,mul_one_div]
+    simp only [mul_ite,mul_zero,←sum_filter,filter_eq',mem_univ,ite_true,sum_singleton,mul_one_div]
   change pathMean (uniformRootLaw U hU) (fun x=>connectorStateValue P c.target 2 c.cost
       (c.register d (ls++[x])))≤_
   unfold pathMean
@@ -97,10 +97,10 @@ theorem literal_connector_value_sample_child {F : AbstractOrdinalFIFO}
   unfold LiteralConnectorSpec.value
   simp_rw [hOld,hNew]
   by_cases h : c.allowed (ls.getD c.anchor d)
-  · simp only [if_pos h,hS]
+  · simp only [ite_eq_left h,hS]
     exact physical_literal_one_neighbor_factor G hN p c.target B hB hSub 2 c.cost (by norm_num)
       hC.positive hRatio (c.steps-(i.val+1))
-  · simp only [if_neg h,connectorStateValue,pathMean,mul_zero,sum_const_zero,le_refl]
+  · simp only [ite_eq_right h,connectorStateValue,pathMean,mul_zero,sum_const_zero,le_refl]
 
 #print axioms literal_connector_value_sample_child
 #print axioms literal_connector_value_sample_root

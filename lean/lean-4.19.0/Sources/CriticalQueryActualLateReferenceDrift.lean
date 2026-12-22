@@ -15,7 +15,7 @@ theorem literal_reference_nonroot_mean (W C r : ℕ) (p : ℝ) (hp : 0<p) (hp1 :
     let u := r-(ordinalFromCounts h).known
     |liftedPrescribedCountMean (cappedIntegerReference p hp hp1 C (literalReferenceRemaining r) h)-
         (u:ℝ)*p|≤(u:ℝ)*Real.exp ((u:ℝ)*p*(Real.exp t-1)-t*C) := by
-  simp only [literalReferenceRemaining,if_neg hQ,cappedIntegerReference]
+  simp only [literalReferenceRemaining,ite_eq_right hQ,cappedIntegerReference]
   exact bounded_iid_births_mean_near_raw p hp.le hp1.le _ W C hW t ht _
 
 theorem literal_reference_ordinal_nominal_drift (W C r : ℕ) (p : ℝ) (hp : 0<p) (hp1 : p<1)
@@ -56,9 +56,9 @@ theorem late_positive_drift_interval (p δ : ℝ) (M i j : ℕ) (hp : 0≤p) (h�
   have ht : ∀ k∈Ico i j,δ-(k:ℝ)*p≤(if k < M then δ else 0) := by
     intro k _
     by_cases hk : k<M
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       linarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) hp]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       have hLe : (M:ℝ)≤k := by exact_mod_cast Nat.le_of_not_gt hk
       linarith [mul_le_mul_of_nonneg_right hLe hp]
   have hCard : P.card≤M := by

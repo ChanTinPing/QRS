@@ -67,7 +67,7 @@ theorem forest_planted_physical_count_box (G : SimpleGraph V) [DecidableRel G.Ad
   have hN0 : 0<N₀ := hN.trans_le hNle
   have hK : 0<k := by linarith only [mul_pos hqMin hN0,hkL,hqK]
   have hL : degreeReal G x-m≤C := hm1.trans
-    (add_le_add_left (mul_le_mul_of_nonneg_right hLen hB0) _)
+    (add_le_add_right (mul_le_mul_of_nonneg_right hLen hB0) _)
   have hlo : qMin≤k/N := by
     apply (le_div_iff₀ hN).mpr
     have hh := mul_le_mul_of_nonneg_left hNle hqMin.le

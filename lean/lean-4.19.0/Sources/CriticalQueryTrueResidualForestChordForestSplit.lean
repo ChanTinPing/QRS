@@ -26,8 +26,9 @@ theorem forest_split_first_support (H : Finset X) (G : SimpleGraph X)
   change ((x,a,b) : ForestLabeling X (.cons c s))∈forestLabelings H G (.cons c s) p ↔
     ((x,a,PUnit.unit) : ForestLabeling X (ForestTop c))∈forestLabelings H G (ForestTop c) p ∧
       b∈forestLabelings H G s p
-  rw [forest_labelings_mem_cons,forest_labelings_mem_cons]
+  erw [forest_labelings_mem_cons,forest_labelings_mem_cons]
   simp [forestLabelings,and_assoc]
+  exact fun _ _ _ => Finset.mem_singleton_self _
 
 /-- Splitting an original forest into its first tree and its siblings is
 an exact product even with separate tests in both cells. -/
@@ -103,7 +104,7 @@ theorem forest_split_component_mark (H : Finset X) (G : SimpleGraph X)
         ((forestLabelings H G (.cons c s) p).card:ℝ) = forestMarkProb H G (ForestTop c) p i x := by
     have hh := forest_split_first_prob H G c s p (fun a=>forestPosLabel (ForestTop c) a i=x) (fun _=>True)
     have hS' : ((forestLabelings H G s p).card:ℝ)≠0 := by exact_mod_cast hS.ne'
-    simp only [and_true,filter_const,if_true,div_self hS',mul_one] at hh
+    simp only [and_true,filter_const,ite_true,div_self hS',mul_one] at hh
     unfold forestMarkProb forestMarkCount
     convert hh using 4
     ext a
@@ -113,7 +114,7 @@ theorem forest_split_component_mark (H : Finset X) (G : SimpleGraph X)
         ((forestLabelings H G (.cons c s) p).card:ℝ) = forestMarkProb H G s p i x := by
     have hh := forest_split_first_prob H G c s p (fun _=>True) (fun a=>forestPosLabel s a i=x)
     have hC' : ((forestLabelings H G (ForestTop c) p).card:ℝ)≠0 := by exact_mod_cast hC.ne'
-    simp only [true_and,filter_const,if_true,div_self hC',one_mul] at hh
+    simp only [true_and,filter_const,ite_true,div_self hC',one_mul] at hh
     unfold forestMarkProb forestMarkCount
     convert hh using 4
     ext a
@@ -136,7 +137,8 @@ theorem forest_actual_forest_mark_upper_two (H : Finset X) (G : SimpleGraph X) (
   classical
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   induction t with
   | nil => exact nomatch i
   | cons c s hc hs =>
@@ -280,13 +282,13 @@ theorem forest_collision_split_le (H : Finset X) (G : SimpleGraph X) (c s : Fore
   have hC' : ((forestLabelings H G (ForestTop c) none).card:ℝ)≠0 := by exact_mod_cast hC.ne'
   have hS' : ((forestLabelings H G s none).card:ℝ)≠0 := by exact_mod_cast hS.ne'
   have hLeft : ((C.filter L).card:ℝ)/(C.card:ℝ)=forestHomCollisionMass H G (ForestTop c) := by
-    simp only [and_true,filter_const,if_true,div_self hS',mul_one] at hl
+    simp only [and_true,filter_const,ite_true,div_self hS',mul_one] at hl
     unfold forestHomCollisionMass
     convert hl using 4
     ext a
     simp only [mem_filter]
   have hRight : ((C.filter R).card:ℝ)/(C.card:ℝ)=forestHomCollisionMass H G s := by
-    simp only [true_and,filter_const,if_true,div_self hC',one_mul] at hr
+    simp only [true_and,filter_const,ite_true,div_self hC',one_mul] at hr
     unfold forestHomCollisionMass
     convert hr using 4
     ext a
@@ -310,7 +312,7 @@ theorem forest_collision_split_le (H : Finset X) (G : SimpleGraph X) (c s : Fore
   change ((C.filter (fun a=>¬Function.Injective (forestPosLabel (.cons c s) a))).card:ℝ)/(C.card:ℝ)≤_
   have hMass := div_le_div_of_nonneg_right (show (_:ℝ)≤_ from (Nat.cast_le.mpr hcard)) (show (0:ℝ)≤C.card from Nat.cast_nonneg _)
   rw [Nat.cast_add,Nat.cast_add,Nat.cast_sum,add_div,add_div,sum_div,hLeft,hRight] at hMass
-  exact hMass.trans (add_le_add_left hSum _)
+  exact hMass.trans (add_le_add_right hSum _)
 
 /-- The complete homomorphism collision bill for a literal forest, not
 just its individual components. The cross-component cost is even
@@ -341,12 +343,13 @@ theorem forest_actual_forest_collision (H : Finset X) (G : SimpleGraph X) (D a :
   have hd' := fun x hx=>ha.trans_le (hd x hx)
   have hH := forest_allowed_nonempty_from_degree H G hd'
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   induction t with
   | nil =>
     have hF : ((forestLabelings H G .nil none).filter
         (fun a=>¬Function.Injective (forestPosLabel .nil a))) = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro x hx
       exact (mem_filter.mp hx).2 (fun {a b} _=>nomatch a)
     unfold forestHomCollisionMass
@@ -372,7 +375,7 @@ theorem forest_actual_forest_collision (H : Finset X) (G : SimpleGraph X) (D a :
     apply hSplit.trans
     calc
       _ ≤ k*(B+k*d)+l*(B+l*d)+k*l*(2/(H.card:ℝ)) := by
-        exact add_le_add_right (add_le_add hL hR) _
+        exact add_le_add_left (add_le_add hL hR) _
       _ = (k+l)*(B+(k+l)*d)-k*l*(6/(H.card:ℝ)) := by
         unfold d
         ring

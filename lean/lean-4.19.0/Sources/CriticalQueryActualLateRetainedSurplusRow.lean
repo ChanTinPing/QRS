@@ -28,7 +28,7 @@ theorem actual_retained_row_mark_rate
     trueMarkRate (mapLaw (trueUniformOrderedDraw m B hB) (actualRetainedRowMark G Y m E)) e=
       ((B∩neighbors G (Y e.val.2)).card:ℝ)/B.card := by
   classical
-  letI : Fintype (Fin m↪↥B) := Fintype.ofFinite _
+  let : Fintype (Fin m↪↥B) := Fintype.ofFinite _
   rw [trueMarkRate,probability_push_iff]
   have hEv : (fun w=>e∈actualRetainedRowMark G Y m E w)=
       orderedRankHits m e.val.1 (neighbors G (Y e.val.2)) := by
@@ -53,12 +53,12 @@ theorem actual_retained_row_mark_pair_charge
       (fun w=>ef.1∈actualRetainedRowMark G Y m E w ∧ ef.2∈actualRetainedRowMark G Y m E w)≤
         actualRetainedRowPairDebt G Y m B E ef := by
   classical
-  letI : Fintype (Fin m↪↥B) := Fintype.ofFinite _
-  letI : Fintype (OrderedDistinct ↥B) := by unfold OrderedDistinct; infer_instance
+  let : Fintype (Fin m↪↥B) := Fintype.ofFinite _
+  let : Fintype (OrderedDistinct ↥B) := by unfold OrderedDistinct; infer_instance
   simp only [actual_retained_row_mark_mem,actualRetainedRowPairDebt]
   by_cases h : ef.1.val.1=ef.2.val.1
-  · rw [if_pos h,←h,physical_same_rank_two_hits_exact]
-  · rw [if_neg h]
+  · rw [ite_eq_left h,←h,physical_same_rank_two_hits_exact]
+  · rw [ite_eq_right h]
     exact physical_distinct_rank_two_hits_upper _ _ _ m hB _ _ h
 
 theorem actual_retained_row_surplus_mismatch
@@ -75,7 +75,7 @@ theorem actual_retained_row_surplus_mismatch
   apply (maximal_mark_step_from_marginals _ r hR hTot).trans
   unfold hazardL1
   simp_rw [actual_retained_row_mark_rate G Y m B hB E]
-  apply add_le_add_left
+  apply add_le_add_right
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   apply (mark_multi_debt_ordered_pairs (trueUniformOrderedDraw m B hB) (actualRetainedRowMark G Y m E)).trans
   exact sum_le_sum (fun ef _=>actual_retained_row_mark_pair_charge G Y m B hB E ef)

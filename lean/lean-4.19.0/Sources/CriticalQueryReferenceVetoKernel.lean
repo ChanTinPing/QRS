@@ -54,7 +54,7 @@ theorem er_veto_kernel_on_untouched_edges
     apply erTriangleFree_congr_inside
     intro e he
     have hEx : e∉P := fun he' => (mem_sdiff.mp he').2 he
-    simp [A,ρ,inflateRemainder,hEx]
+    simp [ρ,inflateRemainder,hEx]
   have hN : (fun y => Z y∧(W y∧B (ρ y)))=(fun y => Z y∧(A (ρ y)∧B (ρ y))) := by
     funext y
     apply propext

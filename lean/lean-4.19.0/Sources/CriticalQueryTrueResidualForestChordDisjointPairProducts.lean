@@ -53,7 +53,7 @@ theorem forest_chart_disjoint_pair_tests (C : ForestMarkedChart V X)
   have hperm : (S x).toList.Perm ((P x).toList++(R x).toList) := by
     apply List.perm_of_nodup_nodup_toFinset_eq (S x).nodup_toList
     · exact List.nodup_append.mpr ⟨(P x).nodup_toList,(R x).nodup_toList,
-        fun v hv hw=>disjoint_left.mp hsep (by simpa using hv) (by simpa using hw)⟩
+        fun v hv w hw h => disjoint_left.mp hsep (mem_toList.mp hv) (h.symm ▸ mem_toList.mp hw)⟩
     · simp [S]
   rw [forest_chart_integrate_perm H _ _ hperm]
   have he : forall g,forestChartWeighted C (S x) p (Q x) g =

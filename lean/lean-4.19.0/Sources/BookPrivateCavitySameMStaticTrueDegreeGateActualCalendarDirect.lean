@@ -35,7 +35,7 @@ theorem degree_gate_actual_chronological_calendar_direct (u v : ℕ) (s0 : Offer
     fun w hw=>List.mem_toFinset.mpr (eligible_iff_edges.mp (G.live t (hR t ht)) w (List.mem_toFinset.mp hw))
   have hRoot : f (0,1)=[] := by
     change degreeGateResourceCode G hG (0,1)=[]
-    rw [degreeGateResourceCode,dif_pos hG.root_mem,degree_gate_resource_address_root]
+    rw [degreeGateResourceCode,dite_eq_left hG.root_mem,degree_gate_resource_address_root]
   have hRes : G.graph.toFinset.image f=degreeGateDirectResources T d e none :=
     degree_gate_actual_full_resources u v s0 T d
   have hRos : G.roster.image F=degreeGateDirectRoster T d e none :=

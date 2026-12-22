@@ -64,7 +64,7 @@ theorem true_pop_signed_diffusion_bias (G : SimpleGraph V) [DecidableRel G.Adj]
   have hA := restricted_field_drift F (neighbors G x) hC g b q p (fun z _=>hgb z) hq
   apply hA.trans
   exact mul_le_mul_of_nonneg_right
-    (add_le_add_left (mul_le_mul_of_nonneg_left hLoss hq) _) hb
+    (add_le_add_right (mul_le_mul_of_nonneg_left hLoss hq) _) hb
 
 #print axioms true_pop_signed_diffusion_bias
 end

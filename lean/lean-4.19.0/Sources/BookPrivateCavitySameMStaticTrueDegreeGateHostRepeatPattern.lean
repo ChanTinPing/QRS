@@ -61,7 +61,7 @@ theorem degree_gate_actual_fork_matches (T : Finset Offer) (root : ℕ×ℕ)
   have hi : i < O.length := by simpa using hI
   have hi' := hEq ▸ hi
   simp only [List.getElem_map,List.getElem_range]
-  rw [degreeGateForkBit,dif_pos hi']
+  rw [degreeGateForkBit,dite_eq_left hi']
   rfl
 
 end

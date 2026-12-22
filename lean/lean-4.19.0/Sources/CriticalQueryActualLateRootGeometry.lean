@@ -72,14 +72,14 @@ theorem literal_root_safety_physical_step
       | nil =>
         have he : (actualPop G S x B).queue.generation=S.queue.generation+1 := by simp [actualPop,afterPop,hNow]
         have hG : 1≤S.queue.generation := by omega
-        have hy' : y∈S.queue.next++B := by simpa only [actualPop,afterPop,hNow,List.isEmpty_nil,if_true] using hy
+        have hy' : y∈S.queue.next++B := by simpa only [actualPop,afterPop,hNow,List.isEmpty_nil,ite_true] using hy
         rcases List.mem_append.mp hy' with h|h
         · exact hInv.2.2 hG y h z hz
         · exact hBirth hG y h z hz
       | cons w ws =>
         have he : (actualPop G S x B).queue.generation=S.queue.generation := by simp [actualPop,afterPop,hNow]
         have hG : 2≤S.queue.generation := by omega
-        have hy' : y∈w::ws := by simpa only [actualPop,afterPop,hNow,List.isEmpty_cons,if_false] using hy
+        have hy' : y∈w::ws := by simpa only [actualPop,afterPop,hNow,List.isEmpty_cons,ite_false] using! hy
         exact hInv.2.1 hG y (hNow.symm ▸ List.mem_cons_of_mem _ hy') z hz
     · intro hGen y hy z hz
       change 1≤(actualPop G S x B).queue.generation at hGen
@@ -89,7 +89,7 @@ theorem literal_root_safety_physical_step
         have he : (actualPop G S x B).queue.generation=S.queue.generation := by simp [actualPop,afterPop,hNow]
         have hG : 1≤S.queue.generation := by omega
         have hy' : y∈S.queue.next++B := by
-          simpa only [actualPop,afterPop,hNow,List.isEmpty_cons,if_false] using hy
+          simpa only [actualPop,afterPop,hNow,List.isEmpty_cons,ite_false] using! hy
         rcases List.mem_append.mp hy' with h|h
         · exact hInv.2.2 hG y h z hz
         · exact hBirth hG y h z hz

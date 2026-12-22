@@ -22,8 +22,8 @@ theorem positive_domination_after_map [DecidableEq Y]
   apply sum_le_sum
   intro x _
   by_cases hx : f x=y
-  · simp only [if_pos hx,h x]
-  · simp only [if_neg hx,mul_zero,le_refl]
+  · simp only [ite_eq_left hx,h x]
+  · simp only [ite_eq_right hx,mul_zero,le_refl]
 
 omit [Fintype Y] [Fintype U] in
 theorem map_assignment_mass_equals_event [DecidableEq I] [DecidableEq V]

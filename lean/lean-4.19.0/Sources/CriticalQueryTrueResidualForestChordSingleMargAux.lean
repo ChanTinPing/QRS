@@ -15,7 +15,7 @@ theorem forest_chart_nonempty_root (C : ForestMarkedChart V X) (H : Finset X)
   have h : ∀ n i,i∈S → r i=n → ∃ j∈S,C.parent j=none := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro i hi he
       cases hP : C.parent i with
       | none => exact ⟨i,hi,hP⟩

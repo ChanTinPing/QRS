@@ -36,7 +36,7 @@ theorem forest_cyclic_tape_open_arc_factor
         rw [forest_fin_add_one_val,Nat.mod_eq_of_lt h] at he
         change i.val+1=0 at he
         omega
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       congr 1
       apply Fin.ext
       rw [forest_fin_add_one_val]
@@ -51,7 +51,7 @@ theorem forest_cyclic_tape_open_arc_factor
       have hR : i+1=(0 : Fin a) := by
         apply Fin.ext
         simp [forest_fin_add_one_val,he]
-      rw [hL,if_pos hR]
+      rw [hL,ite_eq_left hR]
   have hsecond (i : Fin c) : g (Fin.natAdd a i + 1)=
       if i+1=0 then g 0 else g (Fin.natAdd a (i+1)) := by
     by_cases h : i.val+1<c
@@ -61,7 +61,7 @@ theorem forest_cyclic_tape_open_arc_factor
         rw [forest_fin_add_one_val,Nat.mod_eq_of_lt h] at he
         change i.val+1=0 at he
         omega
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       congr 1
       apply Fin.ext
       rw [forest_fin_add_one_val]
@@ -77,7 +77,7 @@ theorem forest_cyclic_tape_open_arc_factor
       have hR : i+1=(0 : Fin c) := by
         apply Fin.ext
         simp [forest_fin_add_one_val,he]
-      rw [hL,if_pos hR]
+      rw [hL,ite_eq_left hR]
   unfold forestCyclicTapeWeight forestArcTapeWeight
   rw [Fin.prod_univ_add]
   simp_rw [hfirst,hsecond]

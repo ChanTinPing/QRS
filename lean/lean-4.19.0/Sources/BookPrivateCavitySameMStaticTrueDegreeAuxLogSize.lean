@@ -67,7 +67,7 @@ theorem degree_aux_logsize_relative {a c : ℝ}
   have hCert := degree_aux_actual_cut_relative N h hN hh a F hF hmass hm4 ha1
     (by simpa [degreeAuxEps,div_eq_mul_inv] using heps)
     (by simpa [degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using hbeta) (by
-      have ht := herr.trans (by simpa only [one_div] using hOne)
+      have ht := herr.trans (by simpa only [one_div] using! hOne)
       simpa [degreeAuxErr,degreeAuxEps,degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using ht)
   have hE : Real.log (N:ℝ)*degreeAuxErr N a (F.card:ℝ) m ≤ 1/x := by
     simpa [degreeAuxErr,degreeAuxEps,degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using herr

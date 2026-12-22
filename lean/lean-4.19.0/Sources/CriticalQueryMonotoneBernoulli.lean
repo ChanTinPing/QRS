@@ -41,7 +41,7 @@ theorem constant_marginal_tape (K : List X → FiniteLaw X) (f : X → Y) (q : F
     funext y
     have he (x : Path X 0) : mapPath f 0 x = y := by cases y; rfl
     change (∑ x : Path X 0, if mapPath f 0 x = y then (pathLaw K h 0).mass x else 0) = 1
-    simp only [he,if_true,(pathLaw K h 0).total]
+    simp only [he,ite_true,(pathLaw K h 0).total]
   | succ n ih =>
     funext w
     change (∑ z : X×Path X n, if mapPath f (n+1) z = w then
@@ -55,10 +55,10 @@ theorem constant_marginal_tape (K : List X → FiniteLaw X) (f : X → Y) (q : F
         (join (K h) (fun i => pathLaw K (i::h) n)).mass (x,z) else 0) =
           (if f x = w.1 then (K h).mass x else 0)*(constantTape q n).mass w.2 := by
       by_cases hf : f x = w.1
-      · rw [if_pos hf, ← congrFun (ih (x::h)) w.2, pushMass,mul_sum]
+      · rw [ite_eq_left hf, ← congrFun (ih (x::h)) w.2, pushMass,mul_sum]
         exact sum_congr rfl (fun z _ => by by_cases hh : mapPath f n z=w.2 <;>
           simp [join,hp,hf,hh])
-      · simp only [hp,hf,false_and,if_false,sum_const_zero,zero_mul]
+      · simp only [hp,hf,false_and,ite_false,sum_const_zero,zero_mul]
     simp only [he,← sum_mul]
     have hm : (∑ x, if f x=w.1 then (K h).mass x else 0) = q.mass w.1 :=
       congrFun (hk h) w.1
@@ -81,19 +81,19 @@ def monoLaw (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) : FiniteLa
   nonneg z := by
     rcases z with ⟨x,y⟩
     cases x <;> cases y <;> simp only [monoMass] <;> linarith
-  total := by simp [Fintype.sum_prod_type,Fintype.sum_bool,monoMass]
+  total := by simp [Fintype.sum_prod_type,monoMass]
 
 theorem mono_left_mass (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     (mapLaw (monoLaw a b ha hab hb) Prod.fst).mass =
       (bern a ha (hab.trans hb)).mass := by
   funext z
-  cases z <;> simp [mapLaw,pushMass,Fintype.sum_prod_type,Fintype.sum_bool,monoLaw,monoMass,bern]
+  cases z <;> simp [mapLaw,pushMass,Fintype.sum_prod_type,monoLaw,monoMass,bern]
 
 theorem mono_right_mass (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     (mapLaw (monoLaw a b ha hab hb) Prod.snd).mass =
       (bern b (ha.trans hab) hb).mass := by
   funext z
-  cases z <;> simp [mapLaw,pushMass,Fintype.sum_prod_type,Fintype.sum_bool,monoLaw,monoMass,bern]
+  cases z <;> simp [mapLaw,pushMass,Fintype.sum_prod_type,monoLaw,monoMass,bern]
 
 theorem proposal_tape_iid (a : List (Bool×Bool) → ℝ) (b : ℝ)
     (ha : ∀ h, 0 ≤ a h) (hab : ∀ h, a h≤b) (hb : b≤1)

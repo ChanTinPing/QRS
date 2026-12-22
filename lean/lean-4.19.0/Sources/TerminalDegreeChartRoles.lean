@@ -34,7 +34,7 @@ theorem degree_label_roster_nodup (U : Finset ℕ) (xs : List ℕ)
     (U.toList++xs).Nodup := by
   classical
   obtain ⟨hn,hU⟩:=degree_fresh_labels U xs h
-  exact List.nodup_append.mpr ⟨nodup_toList _,hn,
+  exact List.nodup_append'.mpr ⟨nodup_toList _,hn,
     by intro x hx hx'; exact hU x hx' (mem_toList.mp hx)⟩
 
 /-- Parallel concrete lists of birth and parent triples supply both

@@ -133,8 +133,7 @@ theorem native_original_all_omissions_degree_rows_uniform :
         exact (not_lt_of_ge (hActual.trans hQ)) hLarge
     · norm_num
     · exact le_rfl
-  · dsimp only
-    rw [hV]
+  · rw [hV]
     calc
       _ ≤ (n:ℝ)*(2*Real.exp (-r^(1/20:ℝ)/32)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left

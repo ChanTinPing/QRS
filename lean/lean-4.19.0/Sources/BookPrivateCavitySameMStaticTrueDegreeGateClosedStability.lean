@@ -28,7 +28,7 @@ theorem degree_gate_true_closed_window (C : Catalog (E := E) (T := T))
     {h r δ B P : ℝ} (hh : 0<h) (hr0 : 0<r) (hr : r≤1/4)
     (hδ : 0≤δ) (hB : 0≤B) (hP : 0≤P)
     (hFew : ∀ e,(((C.degreeGateIncidence H).faces e).filter (fun i=>C.degreeGateIncidenceWeight τ a i≠1)).card≤3)
-    (hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
+    (hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
     (hCount : ∀ e,((C.offers e).card:ℝ)/h≤B)
     (hForce : ∀ e,|1-((C.offers e).card:ℝ)/h|≤δ)
     (hSmall : degreeGateCavityError h (degreeGateNormHorizon h) r δ B P<r) :
@@ -56,20 +56,20 @@ theorem degree_gate_true_closed_window (C : Catalog (E := E) (T := T))
       have hn := degree_gate_windowClamp_eq (show s∈Set.Icc 0 s from ⟨hs.1,le_rfl⟩)
       have hWanted : |C.degreeGateCavityU M h s s i|≤η :=
         hNorm.trans (by linarith only [hBefore s hs,norm_nonneg (C.degreeGateCavityZ M h s s)])
-      simpa only [Catalog.degreeGateCavityU,hn] using hWanted
+      simpa only [Catalog.degreeGateCavityU,hn] using! hWanted
     apply (isClosed_le hC continuous_const).closure_subset
     apply closure_mono hSet
     rwa [hClos]
   · intro t ht e
     let F s := Real.exp s*degreeGateRegularProduct (C.offers e) (degreeGateNormalHit M h e) s
     have hF : Continuous F := Real.continuous_exp.mul
-      (continuous_finset_prod _ fun q _=>continuous_const.sub (degree_gate_continuous_normal_hit M h e q))
+      (continuous_finsetProd _ fun q _=>continuous_const.sub (degree_gate_continuous_normal_hit M h e q))
     have hSet : Set.Ico (0:ℝ) S ⊆ {s | Real.exp (-η)≤F s ∧ F s≤Real.exp η} := by
       intro s hs
       have hNorm := norm_le_pi_norm (C.degreeGateCavityZ M h s s) e
       have hn := degree_gate_windowClamp_eq (show s∈Set.Icc 0 s from ⟨hs.1,le_rfl⟩)
       have hWanted : |C.degreeGateNormalLog M h e s|≤η := by
-        simpa only [Catalog.degreeGateCavityZ,hn] using
+        simpa only [Catalog.degreeGateCavityZ,hn] using!
           (hNorm.trans (by linarith only [hBefore s hs,norm_nonneg (C.degreeGateCavityU M h s s)]) :
             |C.degreeGateCavityZ M h s s e|≤η)
       have hG (q : T) : degreeGateNormalHit M h e q s<1 := by

@@ -52,7 +52,7 @@ theorem referenceAction_mean_gain_fiber (R : Finset V) (g : RefFIFOState V→Pro
           ((R\(referenceActionState R g y i).found).filter (fun u=>y {v,u}=true)).card at HC
         simp only [G,HC,Nat.cast_add,add_sub_cancel_left,he]
         change ((S.filter (fun u=>y {v,u}=true)).card:ℝ)=_
-        simp [←sum_filter]
+        simp
       have H :
           (∑ y∈univ.filter Z,p.mass y*G y)=
           ∑ u∈S,eventProb p (fun y => Z y∧y {v,u}=true) := by

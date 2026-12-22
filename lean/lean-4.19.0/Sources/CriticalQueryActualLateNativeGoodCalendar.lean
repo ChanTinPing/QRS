@@ -69,7 +69,7 @@ theorem native_reference_good_exploration_calendar
   have hcJ := hc.2.2.2.trans (Nat.le_ceil (9*R^J0))
   have hCast : ((K*(C+1):ℕ):ℝ)=(K:ℝ)*((C:ℝ)+1) := by push_cast; rfl
   exact reference_bounded_calendar_tail C r K M U J q hq hq1 hK hCW hCount δ 1 ℓ hδ
-    (by norm_num) hCrit hM1 hℓ hℓK (by simpa only [one_mul] using hcU) (by simpa only [hCast,one_mul] using hcJ)
+    (by norm_num) hCrit hM1 hℓ hℓK (by simpa only [one_mul] using! hcU) (by simpa only [hCast,one_mul] using! hcJ)
 
 set_option linter.unnecessarySeqFocus false in
 theorem native_marker_rate_room
@@ -107,7 +107,7 @@ theorem native_marker_rate_room
     rw [hh] at h
     have he := Real.rpow_le_rpow_of_exponent_le hR1 (show a/2+6*η-1≤0 by linarith)
     rw [Real.rpow_zero] at he
-    convert h.trans he using 1 <;> ring
+    convert h.trans he using 1; ring
   refine ⟨?_,by positivity,?_⟩
   · have hh := mul_le_mul hq hCU' (by positivity : 0≤(C:ℝ)*U) (by positivity : 0≤2/R)
     push_cast

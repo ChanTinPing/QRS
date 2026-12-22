@@ -59,7 +59,7 @@ theorem forest_hole_signed_mean_exact (G : SimpleGraph V) [DecidableRel G.Adj]
       if x∈H then ∑ y∈H,(forestAdjMatrix G x y-p) else 0 := by
       intro x
       by_cases hx : x∈H
-      · simp only [hx,true_and,if_true,mul_ite,mul_one,mul_zero,←sum_filter,he]
+      · simp only [hx,true_and,ite_true,mul_ite,mul_one,mul_zero,←sum_filter,he]
       · simp [hx]
     change forestAdjacencyDiscrepancy H (forestAdjMatrix G) p=
       ∑ x∈R,∑ y∈R,(forestAdjMatrix G x y-p)*(if x∈H ∧ y∈H then 1 else 0)
@@ -82,7 +82,6 @@ theorem forest_hole_pair_mass_unit_interval (G : SimpleGraph V) [DecidableRel G.
   · calc
       _ ≤ sliceMean R k (fun _=>1) := by
         refine sliceMean_mono _ _ _ _ (fun S=>?_ )
-        dsimp only
         split <;> norm_num
       _ = _ := sliceMean_const R k hk 1
 
@@ -103,16 +102,17 @@ theorem forest_hole_signed_mean_product_approx (G : SimpleGraph V) [DecidableRel
         (if x=y then p else 0)+ε*(forestAdjMatrix G x y+p) := by
     by_cases he : x=y
     · subst y
-      have hf1 := mul_le_one₀ (hf x hx).2 (hf x hx).1 (hf x hx).2
+      have hf1 : f x*f x ≤ 1 :=
+        (mul_le_of_le_one_right (hf x hx).1 (hf x hx).2).trans (hf x hx).2
       have hQ := forest_hole_pair_mass_unit_interval G R k x x hx hx hk
       have hDiff : |forestHolePairMass G R k x x-f x*f x|≤1 := abs_le.mpr
         ⟨by linarith only [hQ.1,hf1],by linarith only [hQ.2,mul_nonneg (hf x hx).1 (hf x hx).1]⟩
-      rw [forestAdjMatrix,if_neg (G.loopless x),zero_sub,abs_mul,abs_neg,abs_of_nonneg hp,if_pos rfl,zero_add]
+      rw [forestAdjMatrix,ite_eq_right (G.loopless.irrefl x),zero_sub,abs_mul,abs_neg,abs_of_nonneg hp,ite_eq_left rfl,zero_add]
       exact (mul_le_mul_of_nonneg_left hDiff hp).trans (by nlinarith only [mul_nonneg hε hp])
     · have hA : 0≤forestAdjMatrix G x y := by unfold forestAdjMatrix; split <;> norm_num
       have hB : |forestAdjMatrix G x y-p|≤forestAdjMatrix G x y+p := by
         exact (abs_sub _ _).trans_eq (by rw [abs_of_nonneg hA,abs_of_nonneg hp])
-      rw [abs_mul,if_neg he,zero_add,mul_comm ε]
+      rw [abs_mul,ite_eq_right he,zero_add,mul_comm ε]
       exact mul_le_mul hB (hPair x hx y hy he) (abs_nonneg _) (add_nonneg hA hp)
   have hEq : (∑ x∈R,((∑ y∈R,(forestAdjMatrix G x y-p)*forestHolePairMass G R k x y)-
         (∑ y∈R,(forestAdjMatrix G x y-p)*f x*f y)))=
@@ -133,7 +133,7 @@ theorem forest_hole_signed_mean_product_approx (G : SimpleGraph V) [DecidableRel
         rw [sum_eq_single x]
         · simp
         · intro b _ hb
-          rw [if_neg (Ne.symm hb)]
+          rw [ite_eq_right (Ne.symm hb)]
         · intro h
           exact (h hx).elim
       simp only [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul,←mul_assoc]

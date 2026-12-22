@@ -13,7 +13,7 @@ noncomputable section
 private theorem native_canonical_seed_sum {r L : ℕ} (j : Fin L→Fin r) :
     (nativeCyclicCanonicalSeedList (fun l=>some (j l))).sum=∑ l,(l.val+4)*(j l).val := by
   simp [nativeCyclicCanonicalSeedList,List.sum_flatten,List.map_ofFn,List.sum_ofFn,
-    List.sum_replicate_nat,Nat.mul_comm]
+    Nat.mul_comm]
 
 set_option maxHeartbeats 14000000 in
 /-- Successful finite clipped Poisson--GW key mass, after cancellation of
@@ -31,11 +31,11 @@ theorem native_pgw_canonical_success_atom {r W T L : ℕ} (μ : ℝ) (hμ : 0≤
       change 0<(nativeCyclicCanonicalPgwKernel r W T L μ hμ u).mass (some C) at hRowPos
       unfold nativeCyclicCanonicalPgwKernel at hRowPos
       dsimp only at hRowPos
-      rw [if_neg h] at hRowPos
+      rw [ite_eq_right h] at hRowPos
       simp [dummy] at hRowPos
     have hR : C.1.card≤r := by simpa using card_le_univ C.1
-    letI : Fintype (Fin C.1.card↪Fin r) := Fintype.ofFinite _
-    letI : Nonempty (Fin C.1.card↪Fin r) := ⟨Fin.castLEEmb hR⟩
+    let : Fintype (Fin C.1.card↪Fin r) := Fintype.ofFinite _
+    let : Nonempty (Fin C.1.card↪Fin r) := ⟨Fin.castLEEmb hR⟩
     let X := NativePgwQualifiedTape (W:=W) (T:=T) u C
     have he := native_pgw_canonical_atom_labelled_path (W:=W) μ hμ u hs C
     have hNon : Nonempty X := by
@@ -48,7 +48,7 @@ theorem native_pgw_canonical_success_atom {r W T L : ℕ} (μ : ℝ) (hμ : 0≤
             (fun _=>uniformFinite (Fin C.1.card↪Fin r))).mass z else 0)=0 := by
         apply sum_eq_zero
         intro z _
-        exact if_neg (fun h=>h0 ⟨(⟨z,h⟩ : X)⟩)
+        exact ite_eq_right (fun h=>h0 ⟨(⟨z,h⟩ : X)⟩)
       rw [hz] at hRowPos
       exact (lt_irrefl _ hRowPos)
     let base := Classical.choice hNon

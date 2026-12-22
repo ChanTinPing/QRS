@@ -97,7 +97,7 @@ theorem native_0795_actual_cyclic_pgw_hole_rows_raw_roster (η : ℝ) (hη : 0<�
     (Nat.cast_le.mpr ((native_cyclic_induced_degrees_codegrees_mono G H).1 x)).trans (hDG x.val)
   have hDU : D≤2*R := by
     have hH0 : 0<(H.card:ℝ) := (show 0<R^2/2 by positivity).trans_le hHlo
-    apply (mul_le_mul_left hH0).mp
+    apply (mul_le_mul_iff_right₀ hH0).mp
     rw [←forest_actual_mean_degree_eq H G hH0]
     calc
       _ ≤ ∑ x∈H,2*R := sum_le_sum fun x hx=>by

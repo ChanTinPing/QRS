@@ -82,7 +82,7 @@ theorem degree_clean_old_read_true_path
     exact degree_actual_clean_entry_born hi c fuel t get legal S _ (hSub.subset hh)
   choose z hz hB hPhi using hAll
   let born (a : Address R g os L) := if h : a∈A then z ⟨a,h⟩ else 0
-  have hZ (a) (ha : a∈A) : born a=z ⟨a,ha⟩ := dif_pos ha
+  have hZ (a) (ha : a∈A) : born a=z ⟨a,ha⟩ := dite_eq_left ha
   have hBorn (a) (ha : a∈A) : BornOver a (born a) := hZ a ha ▸ hPhi ⟨a,ha⟩
   have hPos (a) (ha : a∈A) : 0<S.state.data.rank (born a) := hZ a ha ▸ hz ⟨a,ha⟩
   have hInj : Set.InjOn born {a | a∈A} := by
@@ -92,10 +92,9 @@ theorem degree_clean_old_read_true_path
     rw [hZ a ha,hZ b hb] at he
     have hO (a : {a // a∈A}) :
         (if h : 0<S.state.data.rank (z a) then some (S.owners.birth (z a) h).occ.1 else none)=some a.val := by
-      rw [dif_pos (hz a),hB a]
+      rw [dite_eq_left (hz a),hB a]
     have h := congrArg (fun v : ℕ=>if h : 0<S.state.data.rank v then
       some (S.owners.birth v h).occ.1 else none) he
-    dsimp only at h
     rw [hO ⟨a,ha⟩,hO ⟨b,hb⟩] at h
     exact Option.some.inj h
   have hNA : A.Nodup := by
@@ -118,7 +117,7 @@ theorem degree_clean_old_read_true_path
     exact h.trans hCap
   refine ⟨born q,p,born,hOldQ,(fun hh=>(Nat.ne_of_gt (hPos q hQa)) (hU _ hh)),hCapP,hP,
     List.length_pos_iff.mpr hP0,hPath,hBorn,hFresh,?_⟩
-  simp [A,List.getLast?_map,hLast]
+  simp [List.getLast?_map,hLast]
 
 #print axioms degree_clean_old_read_true_path
 end

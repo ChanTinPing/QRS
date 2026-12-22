@@ -52,7 +52,7 @@ theorem forest_host_count_factor (H : Finset X) (A : X→X→ℝ) (D : ℝ) (t :
   change D^t.mass*S.1*(∑ x ∈ H,phi t x*S.2 x)/((H.card:ℝ)*D^t.mass) =
     S.1*((∑ x ∈ H,phi t x*S.2 x)/(H.card:ℝ))
   field_simp [hD.ne',hN.ne']
-  ring
+
 
 /-- Bound on the local hom-count log error conditional on per-node estimates;
 the induced-count correction is separate. -/

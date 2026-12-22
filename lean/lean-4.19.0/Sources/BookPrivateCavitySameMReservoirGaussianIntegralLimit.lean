@@ -35,7 +35,7 @@ theorem rescaled_central_integral (F : ℕ→ℝ→ℂ) (b : ℕ→ℝ) (δ : �
           have h := hDom n (x/b n) he
           have hx' : b n*(x/b n)=x := mul_div_cancel₀ _ (hb n).ne'
           simpa [scaled,hx'] using h
-        · rw [show u n x=0 from indicator_of_not_mem hx _,norm_zero]
+        · rw [show u n x=0 from indicator_of_notMem hx _,norm_zero]
           positivity
     · apply ae_of_all
       intro x
@@ -65,7 +65,7 @@ theorem exp_tail_scaled (b : ℕ→ℝ) (c : ℝ) (hc : 0<c) (hb : ∀ n,0<b n)
       rw [show -c*(b n)^2=-(c*(b n)^2) by ring,Real.exp_neg,inv_eq_one_div]
       have h := div_le_div_of_nonneg_left zero_le_one hp he
       have h' := mul_le_mul_of_nonneg_left h (hb n).le
-      have heq : b n*(1/(c*(b n)^2))=(1/c)/b n := by field_simp [hc.ne',(hb n).ne']; ring
+      have heq : b n*(1/(c*(b n)^2))=(1/c)/b n := by field_simp [hc.ne',(hb n).ne']
       exact h'.trans_eq heq
 
 theorem rescaled_full_integral (F : ℕ→ℝ→ℂ) (b : ℕ→ℝ) (δ c : ℝ)

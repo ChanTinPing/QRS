@@ -39,11 +39,11 @@ theorem residual_codegreeOff_center_gram (G : SimpleGraph V) [DecidableRel G.Adj
   let c := codegreeOff G
   let b := residualRawTwoWalks G
   let Z := 3*ε*D^2+2*D
-  haveI : Nonempty V := ⟨x⟩
+  have : Nonempty V := ⟨x⟩
   have hn : 0<n := by unfold n; exact_mod_cast Fintype.card_pos
   have hθ : 0≤θ := by unfold θ; positivity
   have hθEq : n*θ=D^2 := by unfold θ; field_simp
-  have hθEq' : n*θ^2=D^4/n := by unfold θ; field_simp; ring
+  have hθEq' : n*θ^2=D^4/n := by unfold θ; field_simp
   have hx := (abs_le.mp (codegree_col_vs_degree G x D ε hD hε hε' hdeg)).1
   have hy := (abs_le.mp (codegree_col_vs_degree G y D ε hD hε hε' hdeg)).1
   have hRow : n*θ-Z≤∑ u,c u x := by rw [hθEq]; change -Z≤(∑ u,c u x)-D^2 at hx; linarith only [hx] 

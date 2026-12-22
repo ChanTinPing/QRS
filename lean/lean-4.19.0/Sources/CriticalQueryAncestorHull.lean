@@ -55,7 +55,7 @@ theorem ancestry_chain_closed (parent : I→Option I) (rank : I→ℕ)
     rw [ancestryChain,mem_insert] at hZ ⊢
     cases hP : parent x with
     | none =>
-      simp only [hP,Option.elim_none,not_mem_empty,or_false] at hZ
+      simp only [hP,Option.elim_none,notMem_empty,or_false] at hZ
       rw [hZ,hP] at hY
       cases hY
     | some a =>

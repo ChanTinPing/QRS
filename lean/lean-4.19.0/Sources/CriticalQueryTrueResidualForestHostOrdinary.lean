@@ -26,7 +26,9 @@ theorem forest_host_transition_absdiff (H : Finset X) (A : X→X→ℝ) (D : ℝ
     _ = _ := by
       rw [← abs_mul]
       congr 1
-      field_simp [hd.ne',hD.ne']; ring
+      have hd' : d ≠ 0 := ne_of_gt hd
+      change d * (1/d-1/D) = 1-d/D
+      field_simp [hd',hD.ne']
 
 theorem forest_host_stationary_uniform_absdiff (H : Finset X) (A : X→X→ℝ)
     (D δ : ℝ) (hD : 0 < D) (hN : 0 < (H.card : ℝ))
@@ -40,6 +42,7 @@ theorem forest_host_stationary_uniform_absdiff (H : Finset X) (A : X→X→ℝ)
       unfold forestHostStationary
       rw [hav, ← abs_of_nonneg hN.le,← abs_div, ← abs_neg]
       congr 1
+      rw [abs_of_nonneg hN.le]
       field_simp [hD.ne',hN.ne']; ring
     _ ≤ ∑ y ∈ H, δ/(H.card:ℝ) :=
       sum_le_sum (fun y hy=>div_le_div_of_nonneg_right (hclose y hy) hN.le)

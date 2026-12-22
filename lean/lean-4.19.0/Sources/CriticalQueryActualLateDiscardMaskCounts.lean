@@ -26,7 +26,7 @@ theorem late_ordinal_surplus_mask_nested {W : ℕ} (r depth radius : ℕ) (h : L
   | none => exact Subset.rfl
   | some m =>
     by_cases hg : depth≤(layerOrdinalFromCounts h).queue.generation
-    · simp only [lateOrdinalSurplusMask,if_pos hg,Nat.zero_le,if_true]
+    · simp only [lateOrdinalSurplusMask,ite_eq_left hg,Nat.zero_le,ite_true]
       exact product_subset_product Subset.rfl (old_mask_far_slots_nested r radius h)
     · simp [lateOrdinalSurplusMask,hg]
 
@@ -40,8 +40,8 @@ theorem literal_discarded_deep_mask_card {W : ℕ} (r depth radius cap : ℕ) (h
   have hSub : lateDiscardedOrdinalPositions r depth radius h (some m)⊆Iio m ×ˢ U := by
     intro e he
     obtain ⟨ha,hb⟩:=mem_sdiff.mp he
-    simp only [lateOrdinalSurplusMask,Nat.zero_le,if_true] at ha
-    simp only [lateOrdinalSurplusMask,if_pos hg] at hb
+    simp only [lateOrdinalSurplusMask,Nat.zero_le,ite_true] at ha
+    simp only [lateOrdinalSurplusMask,ite_eq_left hg] at hb
     have hap := mem_product.mp ha
     refine mem_product.mpr ⟨hap.1,mem_filter.mpr ⟨mem_univ _,?_⟩⟩
     apply Classical.byContradiction
@@ -80,7 +80,7 @@ theorem literal_discarded_mask_card_bound {W : ℕ} (r depth radius cap U : ℕ)
         (ordinal_count_good_yields_queue_suffix cap h hGood) hWidth hAction
       have hz := (card_le_card (sdiff_subset :
         lateDiscardedOrdinalPositions r depth radius h (some m)⊆lateOrdinalSurplusMask r 0 0 h (some m))).trans hh
-      simp only [Option.isSome_some,Bool.true_eq,true_and,if_pos (Nat.lt_of_not_ge hg)]
+      simp only [Option.isSome_some,true_and,ite_eq_left (Nat.lt_of_not_ge hg)]
       exact hz.trans (Nat.le_add_right _ _)
 
 #print axioms literal_discarded_mask_card_bound

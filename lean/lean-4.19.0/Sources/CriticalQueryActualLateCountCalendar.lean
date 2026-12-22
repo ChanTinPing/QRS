@@ -29,7 +29,7 @@ theorem count_calendar_recovers {W : ℕ} (n : ℕ) (a : Path (IntegerAction W) 
   apply frozen_path_eq_of_pointwise
   intro i
   rw [chronological_count_path_at]
-  simp only [finiteCountCalendar,dif_pos i.isLt]
+  simp only [finiteCountCalendar,dite_eq_left i.isLt]
 
 theorem count_calendar_prefix {W : ℕ} (n j : ℕ) (hj : j≤n) (a : Path (IntegerAction W) n) :
     chronologicalFixedCounts (finiteCountCalendar n a) j=takeTape n j hj a := by

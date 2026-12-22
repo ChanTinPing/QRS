@@ -48,7 +48,7 @@ theorem degree_gate_physical_schedule_numbers (N p C L : ℝ)
       simp only [div_pow,mul_pow,hN']
       dsimp [h]
       field_simp [hN.ne',hp.ne']
-      ; ring
+
     rw [hRatio,hEq,div_pow]
     have haC : 54*C≤A := by dsimp [A]; nlinarith [mul_nonneg hC0.le (sub_nonneg.mpr hC)]
     exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) haC 2) (by positivity)

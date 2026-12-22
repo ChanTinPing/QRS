@@ -50,11 +50,11 @@ theorem degree_gate_positive_clock_restriction {X : Type*} [DecidableEq X]
 theorem degree_gate_pi_scalar {I : Type*} [Fintype I] (a : I→ℝ≥0∞) (ha : ∀ i,a i≤1) :
     (Measure.pi fun i=>a i • clockMeasure) =
       (∏ i,a i) • (Measure.pi fun _ : I=>clockMeasure) := by
-  haveI : ∀ i,IsFiniteMeasure (a i • clockMeasure) := fun i=>⟨by
-    rw [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+  have : ∀ i,IsFiniteMeasure (a i • clockMeasure) := fun i=>⟨by
+    rw [smul_apply,smul_eq_mul,measure_univ,mul_one]
     exact (ha i).trans_lt ENNReal.one_lt_top⟩
   refine Measure.pi_eq (fun S _=>?_)
-  rw [Measure.smul_apply,smul_eq_mul,Measure.pi_pi,←Finset.prod_mul_distrib]
+  rw [smul_apply,smul_eq_mul,Measure.pi_pi,←Finset.prod_mul_distrib]
   congr 1
 
 /-- All strictly positive marked ancestors have regular continuous clocks.
@@ -78,7 +78,7 @@ theorem degree_gate_positive_path_remove_atoms {I X : Type*} [Fintype I] [Decida
     rw [Measure.restrict_pi_pi]
     simp_rw [degree_gate_positive_clock_restriction]
   rw [hν,degree_gate_pi_scalar _ (fun _=>tsub_le_self),Measure.restrict_smul,lintegral_smul_measure]
-  exact mul_le_of_le_one_left' (Finset.prod_le_one' (fun _ _=>tsub_le_self))
+  exact mul_le_of_le_one_left' (Finset.prod_le_one (fun _ _=>tsub_le_self))
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

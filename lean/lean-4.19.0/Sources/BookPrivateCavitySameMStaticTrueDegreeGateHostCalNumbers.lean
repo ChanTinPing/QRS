@@ -58,7 +58,7 @@ theorem degree_gate_actual_cal_numbers {a : ℝ} (ha : 0<a) :
         δ+96/h+2*(3*(8*S/h)+400*r^2) := by ring
     rw [hEq] at hE'
     rw [hEq]
-    exact add_le_add_right hE' _
+    exact add_le_add_left hE' _
   have hρ0 : 0≤ρ := by dsimp [ρ]; positivity
   have hρ : ρ≤r := by
     unfold degreeGateCavityError at hErr

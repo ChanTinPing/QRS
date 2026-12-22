@@ -53,7 +53,7 @@ theorem degree_gate_birth_no_backtrack (s : DegreeGateCoverChart) (hs : DegreeGa
   have he : e∈s.graph := (s.live T hT).1
   by_cases hR : e=(0,1)
   · have hh : degreeGateResourceAddress s hs e he=[] := by
-      rw [degreeGateResourceAddress,dif_pos hR]
+      rw [degreeGateResourceAddress,dite_eq_left hR]
     change some (s.physical T)≠degreeGateWordLast none (degreeGateResourceAddress s hs e he)
     simp [hh,degreeGateWordLast]
   · let u := degreeGateBirthOf hs e he hR
@@ -83,7 +83,7 @@ theorem degree_gate_address_allowed (s : DegreeGateCoverChart) (hs : DegreeGateT
     degreeGateAllowedWord T (degreeGatePaintEdge s.φ (0,1)) none (degreeGateResourceAddress s hs e he) := by
   generalize hx : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       rw [degree_gate_resource_address_root]

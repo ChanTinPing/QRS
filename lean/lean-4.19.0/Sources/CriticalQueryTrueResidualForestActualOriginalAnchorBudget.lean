@@ -39,7 +39,7 @@ theorem native_original_anchor_row_budget_small :
   obtain hRr := forest_original_row_center_scale R k D B K d 0 0 0 t hR8
     (Nat.cast_nonneg _) hk (Nat.cast_nonneg _) hd (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     hd0 hd' (by positivity) le_rfl le_rfl
-  simp only [zero_add,add_zero,zero_mul,zero_div] at hRr
+  simp only [zero_add,add_zero,zero_mul] at hRr
   have he : e≤t+1400*(1+(B:ℝ)+(K:ℝ)*((B:ℝ)+1)) := by
     unfold e forestAnchorMomentBias N₀ N
     have hnR : R^2=(n:ℝ) := hN

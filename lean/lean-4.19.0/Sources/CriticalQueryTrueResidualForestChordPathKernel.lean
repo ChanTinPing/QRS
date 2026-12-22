@@ -26,7 +26,7 @@ theorem forest_mark_count_child (H : Finset X) (G : SimpleGraph X) (c s : Forest
   have Hrec := forest_labelings_filtered_card_rec H G c s p
     (fun _ b=>forestPosLabel c b i=y) (fun _ _=>True)
   rw [sum_mul]
-  simpa [forestPosLabel] using Hrec
+  simpa [forestPosLabel] using! Hrec
 
 theorem forest_mark_count_sibling (H : Finset X) (G : SimpleGraph X) (c s : ForestShape)
     (p : Option X) (i : ForestPosition s) (y : X) :
@@ -38,7 +38,7 @@ theorem forest_mark_count_sibling (H : Finset X) (G : SimpleGraph X) (c s : Fore
   have Hrec := forest_labelings_filtered_card_rec H G c s p
     (fun _ _=>True) (fun _ b=>forestPosLabel s b i=y)
   rw [sum_mul]
-  simpa [forestPosLabel] using Hrec
+  simpa [forestPosLabel] using! Hrec
 
 /-- Each path step uses the true root incidence kernel; its unchosen
 branches cancel. A zero-support child contributes zero exactly. -/

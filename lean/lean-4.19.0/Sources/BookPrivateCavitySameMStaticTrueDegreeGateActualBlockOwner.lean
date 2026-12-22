@@ -20,7 +20,7 @@ theorem degree_gate_clock_block_off_iff (O P : Finset DegreeGateWordOffer)
     degreeGateClockBlock O P q=some (some p) ↔ DegreeGateClockCone p.1 q := by
   unfold degreeGateClockBlock
   by_cases h : ∃ j : {j // j∈O},DegreeGateClockCone j.1 q
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro hEq
       have ha : Classical.choose h=p := Option.some.inj (Option.some.inj hEq)
@@ -33,7 +33,7 @@ theorem degree_gate_clock_block_off_iff (O P : Finset DegreeGateWordOffer)
         exact Set.disjoint_left.mp (hD _ (Classical.choose h).2 _ p.2 hne)
           (Classical.choose_spec h) hp
       rw [hc]
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     constructor
     · intro hEq
       split at hEq <;> cases hEq
@@ -46,11 +46,11 @@ theorem degree_gate_clock_block_selected_iff (O P : Finset DegreeGateWordOffer)
     degreeGateClockBlock O P q=some none ↔ q∈P := by
   unfold degreeGateClockBlock
   by_cases h : ∃ j : {j // j∈O},DegreeGateClockCone j.1 q
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     simp only [Option.some.injEq,reduceCtorEq,false_iff]
     obtain ⟨p,hp⟩ := h
     exact fun hq=>hD p.1 p.2 q hq hp
-  · simp [dif_neg h]
+  · simp
     split <;> simp_all
 
 /-- The global finite tape's off-path factor depends only on the

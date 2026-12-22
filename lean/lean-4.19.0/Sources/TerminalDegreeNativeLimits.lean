@@ -39,7 +39,8 @@ theorem native_degree_actual_cut_base :
   have hb : D≤4*(N:ℝ)^(2*η) := by
     have heq : ((N:ℝ)^η)^2=(N:ℝ)^(2*η) := by
       rw [←Real.rpow_mul_natCast hN0.le]; congr 1; push_cast; ring
-    simpa only [heq] using hDu
+    rw [heq] at hDu
+    exact hDu
   have hD50 : D^50 ≤ (4:ℝ)^50*(N:ℝ)^(100*η) := by
     calc
       _ ≤ (4*(N:ℝ)^(2*η))^50 := pow_le_pow_left₀ (by linarith) hb _
@@ -88,7 +89,7 @@ theorem native_degree_actual_cut_tail {a : ℝ} (haη : a≤sharedCutEta) (k : �
   have hq := native_degree_benchmark_lower hD
   have hTq : D/2≤(nativeDegreeTrials D:ℝ)*q := by
     calc
-      D/2 = D^2*(2*D)⁻¹ := by field_simp; ring
+      D/2 = D^2*(2*D)⁻¹ := by field_simp
       _ ≤ _ := mul_le_mul (native_degree_plan_counts hD).2.1 hq (by positivity) (by positivity)
   have hrate : (N:ℝ)^u/32≤(nativeDegreeTrials D:ℝ)*q*((N:ℝ)^(-a/8))^2/16 := by
     calc

@@ -45,7 +45,7 @@ theorem forest_up_moment_flat (F : Finset E→Prop)
     unfold D
     rw [forest_polarized_down_shadow_mass]
     change R.mass x*(if S⊆forestLiftTopLabels x ∧ S.card=m-1 then 1/(m:ℝ) else 0)=_
-    simp only [hcard,true_and,and_true]
+    simp only [hcard,and_true]
     split_ifs <;> ring
   have hBottom : forestLiftBottomMass R D y=
       uniformFaceMass (forestLiftTopFlat F m R) S/(m:ℝ) := by
@@ -60,13 +60,13 @@ theorem forest_up_moment_flat (F : Finset E→Prop)
     rw [hBottom,h0,zero_div] at hy
     exact (lt_irrefl _ hy)
   unfold pathMean forestLiftUp uniformFaceMoment
-  rw [dif_pos hy,forest_flat_face_num,sum_div]
+  rw [dite_eq_left hy,forest_flat_face_num,sum_div]
   apply sum_congr rfl
   intro x _
   change ((R.mass x*(D x).mass y)/(forestLiftBottomMass R D y))*f (forestLiftTopLabels x)=_
   rw [hq,hBottom]
   change _=(if S⊆forestLiftTopLabels x then R.mass x*f (forestLiftTopLabels x) else 0)/uniformFaceMass (forestLiftTopFlat F m R) S
-  split_ifs <;> field_simp [hm,hs]
+  split_ifs <;> field_simp [hm,hs]; simp
 
 end
 end JSP960.CriticalQuery.Predictable

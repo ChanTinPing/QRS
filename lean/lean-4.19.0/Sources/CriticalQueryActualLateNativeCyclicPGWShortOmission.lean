@@ -49,8 +49,8 @@ private theorem native_hole_short_injective_weight_split
     rw [show w (fun i=>(f i).val)=(if Function.Injective (fun i=>(f i).val)
       then forestCyclicTapeWeight (forestAdjMatrix U) f else 0) from rfl]
     by_cases hI : Function.Injective f
-    · rw [if_pos hI,if_pos (hf.mpr hI)]
-    · rw [if_neg hI,if_neg (fun e=>hI (hf.mp e))]
+    · rw [ite_eq_left hI,ite_eq_left (hf.mpr hI)]
+    · rw [ite_eq_right hI,ite_eq_right (fun e=>hI (hf.mp e))]
   rw [hRest,←sum_add_distrib]
   apply sum_congr rfl
   intro g _
@@ -58,13 +58,13 @@ private theorem native_hole_short_injective_weight_split
   · have hn : ¬∃ i,g i∈univ\H := by
       rintro ⟨i,hi⟩
       exact (mem_sdiff.mp hi).2 (h i)
-    simp [h,hn,w,forestInjectiveCycleWeight]
+    simp [h,w]
   · have hh : ∃ i,g i∈univ\H := by
-      push_neg at h
+      push Not at h
       obtain ⟨i,hi⟩ := h
       exact ⟨i,mem_sdiff.mpr ⟨mem_univ _,hi⟩⟩
     have hNot : ∃ i,g i∉H := by simpa using hh
-    simp [h,hNot,w,forestInjectiveCycleWeight]
+    simp [h,hNot,w]
 
 omit [Fintype V] [DecidableEq V] in
 private theorem native_short_hole_NoTriangle
@@ -84,8 +84,7 @@ theorem native_pgw_short_hole_omission (G : SimpleGraph V) [DecidableRel G.Adj]
       0≤2*(k:ℝ)*((forestCoreCatalogLength G k).card-(forestCoreCatalogLength U k).card:ℝ) ∧
       2*(k:ℝ)*((forestCoreCatalogLength G k).card-(forestCoreCatalogLength U k).card:ℝ)≤
         (k:ℝ)*((univ\H).card:ℝ)*((S+2*D)*D^(k-3))) := by
-  intro U
-  intro k hk
+  intro U k hk
   have hG := forest_short_chordless_core_raw G hTF
   have hU := forest_short_chordless_core_raw U (native_short_hole_NoTriangle G H hTF)
   have hAux (m : ℕ) :

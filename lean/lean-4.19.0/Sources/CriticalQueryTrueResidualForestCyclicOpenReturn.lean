@@ -46,11 +46,11 @@ theorem forest_arc_tape_weight_cons (P : V→V→ℝ) (x y : V) (m : ℕ)
     change (i.val+1)%(m+1)=i.val+1
     exact Nat.mod_eq_of_lt (by have := i.isLt; omega)
   unfold forestArcTapeWeight
-  rw [Fin.prod_univ_castSucc,hLast,forest_arc_open_tape_product,if_pos rfl]
+  rw [Fin.prod_univ_castSucc,hLast,forest_arc_open_tape_product,ite_eq_left rfl]
   congr 1
   apply prod_congr rfl
   intro i _
-  rw [hStep,if_neg (Fin.succ_ne_zero _)]
+  rw [hStep,ite_eq_right (Fin.succ_ne_zero _)]
 
 variable [Fintype V] [DecidableEq V]
 
@@ -78,7 +78,7 @@ theorem forest_open_arc_weights_eq_kernel
         by_cases hz : z=x
         · subst z; simp
         · simp [hz]
-      simp_rw [h,sum_ite_eq',mem_univ,if_true]
+      simp_rw [h,sum_ite_eq',mem_univ,ite_true]
 
 end
 end JSP960.CriticalQuery.FixedSample

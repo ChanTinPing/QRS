@@ -62,7 +62,7 @@ theorem native_original_forest_host_caps (a : ℝ) (ha : 0<a) :
     exact_mod_cast hh
   · intro x y hxy
     have hh := hB x y
-    rw [codegreeOff,if_neg hxy] at hh
+    rw [codegreeOff,ite_eq_right hxy] at hh
     exact_mod_cast hh
   · intro x
     let S := nativeDegreeScale n

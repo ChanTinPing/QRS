@@ -46,13 +46,13 @@ theorem forest_planted_fifo_parent_mean_le_reach (G : SimpleGraph V) [DecidableR
     constructor <;> tauto
   have hq : T.quota=(S∩T.state.unseen).card := by rw [hSX,hcard]; rfl
   have hI : liveInvariant G S T.state := forest_planted_fifo_start G univ S K.toList
-    (nodup_toList _) (by simp [S,subset_union_left]) (subset_univ _)
+    (nodup_toList _) (by simp [S]) (subset_univ _)
   obtain ⟨⟨ys,hys,hNo,hLen⟩,_,_⟩ := forest_planted_eager_legal_run G T S hI hq f n
   have hTape : forestPlantedEagerTape G T X n=forestPlantedEagerTape G T S n :=
     forest_planted_eager_unseen G T X S (by rw [hSX,hU,inter_eq_left.mpr hsub]) n
   let F := (canonicalHistory G T (finalHistory n [] (forestPlantedEagerTape G T S n))).state
   have hR := (forest_seeded_fifo_reachability G univ S K.toList
-    (by simp [S,subset_union_left]) hys hNo).1
+    (by simp [S]) hys hNo).1
   change cost (forestPlantedEagerTape G T X n)≤_
   rw [hTape]
   change (∑ z∈F.processed,f z)≤_

@@ -49,7 +49,7 @@ theorem p3_driver_private_test_eq {R m : ℕ}
     change (degreeLogEval p3DriverKey id (degreeTaggedCap J) z S []
       (p3DriverProgram live c fuel h' a)).2=_
     unfold p3DriverProgram
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     have he := degree_adapted_logged_record i Fin.castSucc p3DriverKey id z (degreeTaggedCap J)
       (degreePhysicalCapReject J) (degree_tagged_cap_natural J _ i) S []
       (p3PriorityPlan fuel (Fin.last (m+1)) (c a))
@@ -138,8 +138,7 @@ theorem p3_driver_rates_from_averaged_abort {R m : ℕ} [Fintype A] [DecidableEq
     dsimp only [C] at hGrid
     rw [hGrid]
     convert hh using 4
-    try rfl
-    all_goals exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
+    exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
   have hUpper (a : A) (ha : a∈S) :
       probability (K a) (fun z=>degreeUpperCertificate z.2=true)≤(1+4*err)*q^3+bad a+ε := by
     have hh := (p3_grid_certificate i (focus a) fuel J m T q err hq he0 he4 (hmass a ha)).2
@@ -162,8 +161,7 @@ theorem p3_driver_rates_from_averaged_abort {R m : ℕ} [Fintype A] [DecidableEq
     dsimp only [C] at hGrid
     rw [hGrid]
     convert hh using 4
-    try rfl
-    all_goals exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
+    exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
   have hF (b : ℝ) : (∑ _∈S,b)/δS=b := by
     simp only [sum_const,nsmul_eq_mul,←show δS=(S.card:ℝ) from rfl]
     field_simp

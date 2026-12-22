@@ -28,7 +28,7 @@ theorem forest_common_nonedge_odds_ratio (N D q C p s₁ s₂ : ℝ)
     have hh : l^(k.choose 2)=l^(k.choose 2-e)*l^e := by
       rw [←pow_add,Nat.sub_add_cancel he]
     rw [mul_pow,hh]
-    field_simp [hq.ne',hl.ne']; ring
+    field_simp [hq.ne',hl.ne']
   change Real.log ((C*N^(k-e₂)*D^e₂*l^(k.choose 2-e₂)*s₂/q^e₂) /
     (C*N^(k-e₁)*D^e₁*l^(k.choose 2-e₁)*s₁/q^e₁))=_
   rw [he e₂ s₂ hQ₂,he e₁ s₁ hQ₁]
@@ -52,10 +52,10 @@ theorem forest_refined_induced_log (ind hom scale p : ℝ) (q : ℕ) (E_hom E_ch
   have hZlo : 1/2≤Z := by linarith only [hZ,hsmall]
   have hZ0 : 0<Z := by linarith only [hZlo]
   have hind : 0 < ind := by
-    have he : ind=Z*hom*B := by unfold Z; field_simp [hh.ne',hB.ne']; ring
+    have he : ind=Z*hom*B := by unfold Z; field_simp [hh.ne',hB.ne']
     rw [he]
     positivity
-  have hfact : ind/(scale*B)=(hom/scale)*Z := by unfold Z; field_simp [hh.ne',hs.ne',hB.ne']; ring
+  have hfact : ind/(scale*B)=(hom/scale)*Z := by unfold Z; field_simp [hh.ne',hs.ne',hB.ne']
   change 0 < ind ∧ |Real.log (ind/(scale*B))|≤_
   refine ⟨hind,?_⟩
   rw [hfact,Real.log_mul (div_pos hh hs).ne' hZ0.ne']

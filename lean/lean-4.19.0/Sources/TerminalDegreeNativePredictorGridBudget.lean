@@ -39,11 +39,11 @@ private theorem native_grid_split_sum (E H : ℕ) (f g : ℕ→ℝ)
   have ht (i : ℕ) (hi : i∈range H) : (if i<E then f i else g i)≤
       (if i<E then f i else 0)+g i := by
     by_cases he : i<E
-    · simpa only [if_pos he,le_add_iff_nonneg_right] using hg i (mem_range.mp hi)
-    · simp only [if_neg he,zero_add,le_rfl]
+    · simpa only [ite_eq_left he,le_add_iff_nonneg_right] using hg i (mem_range.mp hi)
+    · simp only [ite_eq_right he,zero_add,le_rfl]
   refine (sum_le_sum ht).trans ?_
   rw [sum_add_distrib,←sum_filter]
-  apply add_le_add_right
+  refine add_le_add ?_ le_rfl
   apply sum_le_sum_of_subset_of_nonneg
   · intro x hx
     exact mem_range.mpr (mem_filter.mp hx).2
@@ -84,9 +84,9 @@ theorem native_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
   have hκ : κ≤(1/10000000000:ℝ) := by norm_num [κ,canonicalBFLM,canonicalBFLGamma]
   have hEpow : N^(-(5:ℝ)/14)≤p E := by
     have h := native_grid_cut_density hn (show (0:ℝ)≤1/7 by norm_num) (by norm_num : (1:ℝ)/7≤1/2)
-    convert h using 1
-    congr 1
-    norm_num
+    change N^((1:ℝ)/7-1/2) ≤ p E at h
+    rw [show -(5:ℝ)/14 = (1:ℝ)/7-1/2 by norm_num]
+    exact h
   have hHpow : N^(sharedCutEta-1/2)≤p H :=
     native_grid_cut_density hn (by norm_num [sharedCutEta]) (by norm_num [sharedCutEta])
   have hEp : 0<p E := (Real.rpow_pos_of_pos hN _).trans_le hEpow
@@ -154,7 +154,7 @@ theorem native_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
       _ = (c/3)*N^(ν+1-(sharedCutEta-1/2)) := by
         unfold C
         rw [Real.rpow_sub hN (ν+1) (sharedCutEta-1/2),Real.rpow_add hN ν 1,Real.rpow_one]
-        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (sharedCutEta-1/2))] ; ring
+        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (sharedCutEta-1/2))]
       _ ≤ (c/3)*N^((3:ℝ)/2+1/200000) := mul_le_mul_of_nonneg_left hPow (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hc]) (by positivity)
   have hCEarly : C/(6*(p E)^2)≤c*N^((3:ℝ)/4+1/200000) := by
@@ -186,7 +186,7 @@ theorem native_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
         rw [Real.rpow_add hN (ν+κ/2+1-1/4) (1/1000000),
           Real.rpow_sub hN (ν+κ/2+1) (1/4),
           Real.rpow_add hN (ν+κ/2) 1, Real.rpow_one, Real.rpow_add hN ν (κ/2)]
-        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (1/4))] ; ring
+        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (1/4))]
       _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hN1 hExpo)
         (mul_nonneg (mul_nonneg (by norm_num) hc) (Real.sqrt_nonneg _))
   refine ⟨hNoise.trans hCNoise,?_,?_⟩
@@ -194,8 +194,8 @@ theorem native_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
     intro i hi
     unfold nativeDegreeGridDrift
     by_cases he : i<E
-    · exact (if_pos he : _=F i).symm ▸ hF0 i he
-    · exact (if_neg he : _=S i).symm ▸ hS0 i (mem_range.mp hi)
+    · exact (ite_eq_left he : _=F i).symm ▸ hF0 i he
+    · exact (ite_eq_right he : _=S i).symm ▸ hS0 i (mem_range.mp hi)
   · change (∑ i∈range H,if i<E then F i else S i)≤_
     calc
       _ ≤ (∑ i∈range E,F i)+(∑ i∈range H,S i) := native_grid_split_sum E H F S hF0 hS0

@@ -29,7 +29,7 @@ theorem forest_actual_cut_piece_ball (H : Finset X) (G : SimpleGraph X)
     change (if v∈J then none else C.parent v)=some u at hp
     by_cases hJ : v∈J
     · simp [hJ] at hp
-    · rw [if_neg hJ] at hp
+    · rw [ite_eq_right hJ] at hp
       have hpath := (hTrace.1 v hv).2.2.1
       rw [hp] at hpath
       exact forest_step_ball_mono _ _ _ _ (hCut v hv hJ u hp) (forest_actual_trace_in_ball H G t u v _ hpath)

@@ -27,7 +27,7 @@ theorem forest_original_hole_variance_scale (R k D p E β : ℝ)
     nlinarith only [hP,hC,mul_le_mul_of_nonneg_right hC he]
   have hPD : D+p*R^2≤4*R := by
     have H := mul_le_mul_of_nonneg_right hpU (sq_nonneg R)
-    have h : 2/R*R^2=2*R := by field_simp; ring
+    have h : 2/R*R^2=2*R := by field_simp
     rw [h] at H
     linarith only [H,hDU]
   have hW0 (e : ℝ) (he : 0≤e) : 0≤W e := by unfold W; positivity
@@ -69,7 +69,7 @@ theorem forest_original_hole_mean_scale (R k D B p d U : ℝ)
   have hb0 : 0≤b := by unfold b; positivity
   have hρ : 0≤ρ := by unfold ρ; positivity
   have hρU : ρ≤2/R := by
-    exact (div_le_div_of_nonneg_right hkU hN0.le).trans_eq (by unfold N; field_simp; ring)
+    exact (div_le_div_of_nonneg_right hkU hN0.le).trans_eq (by unfold N; field_simp)
   have hbN : b/(N-k)≤16/R := by
     exact ((div_le_div_of_nonneg_right hb hNk.le).trans
       (div_le_div_of_nonneg_left (by positivity) (by positivity) hNN)).trans_eq (by field_simp; ring)
@@ -94,7 +94,7 @@ theorem forest_original_hole_mean_scale (R k D B p d U : ℝ)
     have hh : 2*N*d≤4*R^3 := (mul_le_mul_of_nonneg_left hdU (by positivity : 0≤2*N)).trans_eq
       (by unfold N; ring)
     exact (mul_le_mul hE hh (by positivity) (by positivity)).trans_eq (by field_simp; ring)
-  have hP : p*N≤2*R := (mul_le_mul_of_nonneg_right hpU hN0.le).trans_eq (by unfold N; field_simp; ring)
+  have hP : p*N≤2*R := (mul_le_mul_of_nonneg_right hpU hN0.le).trans_eq (by unfold N; field_simp)
   have hV : 2*ρ+(D+d)*ρ^2≤20/R := by
     have hDD : D+d≤4*R := by linarith only [hDU,hdU]
     have h0 := pow_le_pow_left₀ hρ hρU 2

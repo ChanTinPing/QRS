@@ -63,7 +63,7 @@ omit [Fintype V] in
 private theorem forest_getD_rank (L : List V) (d : V) (hL : L.Nodup) (i : ℕ) (hi : i<L.length) :
     L.idxOf (L.getD i d)=i := by
   simpa only [List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi,Option.getD_some]
-    using List.idxOf_getElem hL i hi
+    using List.Nodup.idxOf_getElem hL i hi
 
 set_option maxHeartbeats 2600000 in
 theorem forest_planted_clean_closed_no_other_core
@@ -102,7 +102,7 @@ theorem forest_planted_clean_closed_no_other_core
       exact List.idxOf_lt_length_iff.mpr hx
     · intro hi
       by_contra h
-      rw [List.idxOf_append_of_not_mem h] at hi
+      rw [List.idxOf_append_of_notMem h] at hi
       omega
   have hGood : ForestPlantedOrdinalParentGood K.length J :=
     forest_planted_actual_ordinal_parent_good G T S K d W hStart hEmpty hI hQ hCap hh

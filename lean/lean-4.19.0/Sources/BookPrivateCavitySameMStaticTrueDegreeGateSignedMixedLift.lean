@@ -13,7 +13,7 @@ abbrev DegreeGateMixed (E T : Type*) := E → PiLp 1 (fun _ : T=>ℝ)
 
 def degreeGateMixedLiftLinear (A : (E→ℝ)→L[ℝ] (E→ℝ)) :
     DegreeGateMixed E T→ₗ[ℝ] DegreeGateMixed E T where
-  toFun X e := fun t=>A (fun j=>X j t) e
+  toFun X e := WithLp.toLp 1 (fun t=>A (fun j=>X j t) e)
   map_add' X Y := by
     funext e
     apply PiLp.ext

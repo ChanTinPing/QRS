@@ -28,10 +28,10 @@ theorem pi_probability_all (P : I→FiniteLaw V) (f : I→V→Prop) :
   have he (w : I→V) :
       (if ∀ i, f i (w i) then (piLaw P).mass w else 0) = ∏ i, g i (w i) := by
     by_cases hw : ∀ i, f i (w i)
-    · rw [if_pos hw]
+    · rw [ite_eq_left hw]
       exact prod_congr rfl fun i _ => by simp [g,hw i]
-    · rw [if_neg hw]
-      push_neg at hw
+    · rw [ite_eq_right hw]
+      push Not at hw
       obtain ⟨i,hi⟩ := hw
       exact (prod_eq_zero (mem_univ i) (by simp [g,hi])).symm
   have h := (prod_univ_sum (fun _ : I => (univ : Finset V)) g).symm
@@ -39,7 +39,7 @@ theorem pi_probability_all (P : I→FiniteLaw V) (f : I→V→Prop) :
   unfold probability
   calc
     _ = ∑ w : I→V, ∏ i, g i (w i) := sum_congr rfl fun w _ => by
-      by_cases hw : ∀ i, f i (w i) <;> simpa only [hw,if_true,if_false] using he w
+      by_cases hw : ∀ i, f i (w i) <;> simpa only [hw,ite_true,ite_false] using he w
     _ = _ := by rw [h]
 end
 end JSP960.CriticalQuery.Predictable
@@ -125,12 +125,12 @@ theorem privateAlive_exact (G : SimpleGraph V) [DecidableRel G.Adj]
         simp [Q,ih,hz,bern]
       · have hh (b : Bool) : (fun a : PrivateBranchTape V n => e z (b,a)) = fun _ => False := by
           funext w; simp [e,hz]
-        simp only [hh,probability_const,if_false,mul_zero,add_zero,if_neg hz]
+        simp only [hh,probability_const,ite_false,mul_zero,add_zero,ite_eq_right hz]
     have hNo (z : V) : probability J (fun u => ¬e z u) =
         if G.Adj x z then 1-p*branchSurvival G p n z else 1 := by
       have HH := probability_compl_sum J (e z)
       rw [hYes] at HH
-      by_cases hz : G.Adj x z <;> simp only [hz,if_true,if_false] at HH ⊢ <;> linarith
+      by_cases hz : G.Adj x z <;> simp only [hz,ite_true,ite_false] at HH ⊢ <;> linarith
     simp_rw [hNo] at hno'
     have hey := probability_compl_sum L (privateAlive G (n+1) x)
     rw [hno'] at hey

@@ -31,7 +31,7 @@ theorem native_injection_pair_mem_iff_adj
     (e : Fin r↪↥U) (x y : Fin r) :
     (x,y)∈nativeInjectionPairs G U r e↔G.Adj (e x).val (e y).val := by
   unfold nativeInjectionPairs readEnumerationPairs literalInducedPairs
-  simp [((e x).property),((e y).property)]
+  simp
 
 omit [Fintype V] in
 theorem native_injection_pairs_well_formed

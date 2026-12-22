@@ -26,7 +26,7 @@ theorem staticCommonGatedMoment_add {k : ℕ} (P : StaticParityGraphType V k→�
   rw [←Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro G _
-  cases h : kept G <;> simp [h,mul_add]
+  cases h : kept G <;> simp [mul_add]
 
 theorem staticCommon_abs_le_true_L2 {k : ℕ} (P : StaticParityGraphType V k→ℝ)
     (hP : ∀ G,0≤P G) (hTot : ∑ G,P G=1)
@@ -38,8 +38,8 @@ theorem staticCommon_abs_le_true_L2 {k : ℕ} (P : StaticParityGraphType V k→�
   apply Finset.sum_le_sum
   intro G _
   cases h : kept G
-  · simpa only [h,if_false,Bool.false_eq_true] using (mul_nonneg (hP G) (abs_nonneg (f G)))
-  · simp only [h,if_true]
+  · simpa only [h,ite_false,Bool.false_eq_true] using (mul_nonneg (hP G) (abs_nonneg (f G)))
+  · simp only [ite_true]
     apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
     exact min_le_left _ _
 
@@ -87,9 +87,9 @@ theorem static_common_lead_true_L2_budget {k : ℕ} (P : StaticParityGraphType V
       unfold f₁ fm f₂ staticCommonColorLead
       ring
     rw [he]
-    refine (abs_add_le _ _).trans (add_le_add_right ((abs_add_le _ _).trans ?_) _)
+    refine (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans ?_) _)
     simp only [abs_mul]
-    exact add_le_add_right (mul_le_of_le_one_left (abs_nonneg _) (hKeep G hG)) _
+    exact add_le_add_left (mul_le_of_le_one_left (abs_nonneg _) (hKeep G hG)) _
   simp only [staticCommonGatedMoment_add,staticCommonGatedMoment_mul]
   exact add_le_add (add_le_add (staticCommon_abs_le_true_L2 P hP hTot kept f₁)
     (mul_le_mul_of_nonneg_left (staticCommon_abs_le_true_L2 P hP hTot kept fm) (abs_nonneg _)))

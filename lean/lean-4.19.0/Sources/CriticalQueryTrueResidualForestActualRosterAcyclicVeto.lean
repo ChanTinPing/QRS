@@ -17,8 +17,8 @@ theorem forest_acyclic_no_triangle {X : Type*} (G : SimpleGraph X) (h : G.IsAcyc
   apply (SimpleGraph.Walk.cons_isCycle_iff _ _).mpr
   constructor
   · rw [Walk.isPath_def]
-    simp [Walk.support,hab.ne,hac.ne,hbc.ne,hac.ne.symm,hab.ne.symm]
-  · simp [Walk.edges,Sym2.eq_iff,hab.ne,hac.ne,hbc.ne,hac.ne.symm,hab.ne.symm,hbc.ne.symm]
+    simp [Walk.support,hbc.ne,hac.ne.symm,hab.ne.symm]
+  · simp [Walk.edges,hab.ne,hac.ne,hbc.ne,hab.ne.symm]
 
 theorem forest_roster_acyclic_veto (U : Finset W) (y : ↥(U.powersetCard 2)→Bool)
     (hA : (forestRosterBitGraph U y).IsAcyclic) :

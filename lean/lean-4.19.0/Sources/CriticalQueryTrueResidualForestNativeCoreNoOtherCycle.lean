@@ -20,7 +20,11 @@ private theorem forest_fin_two_cycle_ne (m : ℕ) (hm : 3≤m+1) (i : Fin (m+1))
     have : i+1+1=i := by rw [h,sub_add_cancel]
     calc
       (2:Fin (m+1))=(i+1+1)-i := by
-        have htwo : (1:Fin (m+1))+1=2 := one_add_one_eq_two
+        have htwo : (1:Fin (m+1))+1=2 := by
+          apply Fin.ext
+          rw [Fin.val_add]
+          change (1%(m+1)+1%(m+1))%(m+1)=2%(m+1)
+          rw [Nat.mod_eq_of_lt (show 1<m+1 by omega)]
         rw [add_assoc,htwo,add_comm i,add_sub_cancel_right]
       _=0 := by rw [this,sub_self]
   have hv := congrArg Fin.val h2

@@ -65,7 +65,7 @@ theorem degree_gate_raw_two_spine_volume (T : Finset Offer) (d : ℕ) (e : Edge)
   rw [measure_rankingEvent BookPrivateCavity.clockMeasure,hCardP]
   have hc : ((degreeGateForkSchedules k l r).card:ℝ≥0∞)≤((l+r).choose l:ℝ≥0∞) := by
     exact_mod_cast degree_gate_fork_schedule_card k l r
-  exact mul_le_mul_right' hc _
+  exact mul_le_mul_left hc _
 
 theorem degree_gate_actual_marked_raw_fork_mass
     (g : Graph) (T : Finset Offer) (hT : ∀ q∈T,Eligible g q)
@@ -90,7 +90,7 @@ theorem degree_gate_actual_marked_raw_fork_mass
           ((degreeGateEdgeCatalog T).gatedHit j r.1 q t)).toReal) ≤ 1*degreeGateModelQ 0 t := by
     intro j _ r Z _ t _
     simp only [hQ,mul_one]
-    apply Finset.prod_le_one (fun _ _=>ENNReal.toReal_nonneg)
+    apply Finset.prod_le_one₀ (fun _ _=>ENNReal.toReal_nonneg)
     intro q _
     simpa using ENNReal.toReal_mono ENNReal.one_ne_top (tsub_le_self : 1 -
       (degreeGateEdgeCatalog T).gatedBranchLaw (degreeGateFixedTypeClock τ a) j r.1 q
@@ -104,14 +104,10 @@ theorem degree_gate_actual_marked_raw_fork_mass
     Measure.restrict_apply_univ,one_mul] at hC
   obtain ⟨k,hkm,hkn,hPC,hV⟩ := degree_gate_raw_two_spine_volume T d e p m n hm hn s
   refine hC.trans (hV.trans ?_)
-  apply mul_le_mul_right'
+  apply mul_le_mul_left
   have hChoose : ((m.1.length-k)+(n.1.length-k)).choose (m.1.length-k)≤
       2^((m.1.length-k)+(n.1.length-k)) := by
-    by_cases h : (m.1.length-k)+(n.1.length-k)=0
-    · have h0 : m.1.length-k=0 := by omega
-      have h1 : n.1.length-k=0 := by omega
-      simp [h0,h1]
-    · exact (Nat.choose_le_two_pow _ _ (Nat.pos_of_ne_zero h)).le
+    exact Nat.choose_le_two_pow _ _
   change P.card=(m.1.length-k)+(n.1.length-k)+k at hPC
   have hE : (m.1.length-k)+(n.1.length-k)≤P.card := by omega
   exact_mod_cast hChoose.trans (Nat.pow_le_pow_right (by norm_num) hE)

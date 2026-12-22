@@ -98,22 +98,22 @@ theorem degree_gate_actual_edge_mass_schedule {a : ℝ} (ha : 0<a) :
     have hZ0 : 0≤C*q i*ζ i := by unfold q ζ; positivity
     have hNum := degree_gate_edge_mass_schedule_arithmetic (N:ℝ) (p i) C L hN0 hp hC hL
     unfold b nativeDegreeGridDriftExtended
-    rw [if_pos hi,nativeDegreeGridDrift]
+    rw [ite_eq_left hi,nativeDegreeGridDrift]
     by_cases he : i<E
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       let V := (((N:ℝ)*(3*(N:ℝ)*p i))*(C*q i)/((N:ℝ)^2*p i*h i/18))^2
       refine (degree_gate_guarded_mean_mono_terminal T A _ (fun _=>V)
         i 0 G (fun g hg=>?_)).trans ((degree_gate_guarded_mean_const_le _ _ _ (sq_nonneg _) _ _ _).trans hNum.2.1)
       have hg' : A i g := by simpa using hg
       have H := degree_gate_edge_mass_mean_le N i base g (C*q i) _ _ hQ0 hDiv
         (hSort i g hg') (hCard i g hg') (hFloor i g hg')
-        (fun e he' => by simpa only [if_pos he,mul_one] using hRaw i hi g hg' e he')
+        (fun e he' => by simpa only [ite_eq_left he,mul_one] using hRaw i hi g hg' e he')
       rw [degree_gate_one_dimensional_energy]
       exact sq_le_sq.mpr (by simpa [abs_of_nonneg (div_nonneg (mul_nonneg hD hQ0) hDiv.le)] using H.1)
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact (degree_gate_edge_mass_drift_guarded N i base A (C*q i*ζ i) _
         (C*q i*(N:ℝ)^2*(p i)^2*(h i)^2) _ hZ0 hD hDiv (hSort i) (hCard i) (hFloor i)
-        (fun g hg e he' => by simpa only [if_neg he] using hRaw i hi g hg e he')
+        (fun g hg e he' => by simpa only [ite_eq_right he] using hRaw i hi g hg e he')
         (hMean i hi (le_of_not_gt he))).trans hNum.2.2
   have hLive (i : ℕ) (g : Graph) (hg : A i g) :=
     degree_gate_t4_good_nonempty N hN a ha i g hg.1
@@ -148,7 +148,7 @@ theorem degree_gate_actual_edge_mass_schedule {a : ℝ} (ha : 0<a) :
   refine hBudget.trans ?_
   change 3*((∑ i∈range H,M i)+W*_)≤_
   rw [←hTotal]
-  exact mul_le_mul_of_nonneg_left (add_le_add_left
+  exact mul_le_mul_of_nonneg_left (add_le_add_right
     ((mul_le_mul_of_nonneg_left hD hW).trans_eq (by ring)) _) (by norm_num)
 
 end

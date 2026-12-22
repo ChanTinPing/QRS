@@ -12,7 +12,7 @@ open scoped Topology BigOperators Classical
 noncomputable section
 
 set_option maxHeartbeats 900000 in
-theorem degree_gate_actual_removal_jump_numeric (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_actual_removal_jump_numeric (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (A : Finset Offer) (g : Graph) (base : Offer) (hG : g.Nodup)
     (hCanon : ∀ e∈g,canonicalEdge e.1 e.2=e)
     (h Ξ P R B D U : ℝ) (hh : 1≤h) (hΞ : 0≤Ξ) (hP : 1≤P)
@@ -22,7 +22,7 @@ theorem degree_gate_actual_removal_jump_numeric (μ : Measure ℝ) [IsProbabilit
     let hw : ∀ q∈T,Eligible g q := fun _ hq=>(mem_filter.mp hq).2
     let C := physicalCatalog g T hw
     let H := degreeGateNormHorizon h
-    (∀ s∈Icc 0 H,‖exp ℝ ((-s) • degreeGatePhysicalC g T hw h)‖≤P)→
+    (∀ s∈Icc 0 H,‖exp ((-s) • degreeGatePhysicalC g T hw h)‖≤P)→
     (∀ e : CutEdge g,((C.offers e).card:ℝ)≤R)→
     ∀ (τ : CutFace T) (M : C(ClockWindow×ClockWindow,DegreeGateJetState (CutEdge g) (CutFace T))),
     Tendsto (C.degreeGateParameterContinuousDepth τ) atTop (𝓝 M)→

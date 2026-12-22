@@ -114,7 +114,7 @@ theorem true_births_live [DecidableEq V] (F : Births V) (ω : Addr V→Bool) (m 
     (hborn : ∀ i<m, ∀ j, F.parent i=some j → ω (child (address F j) (F.label i))=true)
     (i : ℕ) (hi : i<m) : live ω (address F i) := by
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     cases hp : F.parent i with
     | none =>
       rw [address_root F i hp]

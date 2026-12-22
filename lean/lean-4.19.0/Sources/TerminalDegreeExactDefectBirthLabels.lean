@@ -48,7 +48,7 @@ theorem degree_actual_birth_labels_with_seed
     if ha : a ∈ A.erase q.1 then z ⟨a,ha⟩ else G.z
   have hlabel : labels q.1 = G.z := by simp [labels]
   have hadd (a : Address Root g os L) (ha : a ∈ A.erase q.1) :
-      labels a = z ⟨a,ha⟩ := dif_pos ha
+      labels a = z ⟨a,ha⟩ := dite_eq_left ha
   have hno (a : {a // a ∈ A.erase q.1}) : z a ≠ G.z :=
     fun hh => G.zNew (hh ▸ S.owners.rankKnown (z a) (hz a))
   refine ⟨labels,hlabel,?_ ,?_ ,?_,?_,?_⟩
@@ -73,7 +73,7 @@ theorem degree_actual_birth_labels_with_seed
           if h : 0 < S.state.data.rank w then some (S.owners.birth w h).occ.1 else none
         have hh := congrArg getOcc heq
         apply Option.some.inj
-        simpa only [getOcc,dif_pos (hz ⟨a,hp⟩),dif_pos (hz ⟨b,hq'⟩),
+        simpa only [getOcc,dite_eq_left (hz ⟨a,hp⟩),dite_eq_left (hz ⟨b,hq'⟩),
           hPos ⟨a,hp⟩,hPos ⟨b,hq'⟩] using hh
   · intro a ha
     by_cases hh : a = q.1

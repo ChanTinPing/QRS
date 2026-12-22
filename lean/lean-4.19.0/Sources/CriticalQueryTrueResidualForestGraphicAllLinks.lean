@@ -40,7 +40,7 @@ theorem forest_graphic_rank_two_negative
         exact mem_sdiff.mpr ⟨mem_univ _,fun h=>(mem_filter.mp hx).2.1 (mem_toLeft.mp h)⟩
       rw [hEq]
       have h := card_le_card hZ
-      rw [card_sdiff (subset_univ _),card_univ] at h
+      rw [card_sdiff_of_subset (subset_univ _),card_univ] at h
       exact h.trans (Nat.sub_le_sub_right hm _)
     exact hC1.trans hCardR
   · intro x y hxy
@@ -48,7 +48,6 @@ theorem forest_graphic_rank_two_negative
       (@Finset.instInsert E (fun a b=>Classical.propDecidable (a=b)))
     have hIeq (z : E) (T : Finset E) : I z T=insert z T := by
       ext j
-      change j∈I z T ↔ _
       unfold I
       simp only [mem_insert]
     have hi : F (I x.val S.toLeft) := (hIeq x.val S.toLeft).symm ▸ x.property.2

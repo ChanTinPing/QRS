@@ -82,8 +82,7 @@ theorem p3_driver_rates_from_book_and_averaged_abort {R m : ℕ} [Fintype A] [De
     dsimp only [C] at hGrid
     rw [hGrid]
     convert hh using 4
-    try rfl
-    all_goals exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
+    exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
   have hUpper (a : A) (ha : a∈S) :
       probability (K a) (fun z=>degreeUpperCertificate z.2=true)≤(1+4*err)*q^3+bad a+ε := by
     have hh := (p3_grid_book_certificate i (focus a) fuel J m T q err (hmass a ha)).2
@@ -106,8 +105,7 @@ theorem p3_driver_rates_from_book_and_averaged_abort {R m : ℕ} [Fintype A] [De
     dsimp only [C] at hGrid
     rw [hGrid]
     convert hh using 4
-    try rfl
-    all_goals exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
+    exact p3_checked_decidable_congr _ _ _ _ _ _ _ _ _
   have hF (b : ℝ) : (∑ _∈S,b)/δS=b := by
     simp only [sum_const,nsmul_eq_mul,←show δS=(S.card:ℝ) from rfl]
     field_simp

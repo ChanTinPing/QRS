@@ -96,7 +96,7 @@ theorem mass_map_equiv {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y]
   rw [sum_eq_single (e.symm y)]
   · simp [e.apply_symm_apply]
   · intro x _ hx
-    exact if_neg (fun h => hx ((he x).mp h))
+    exact ite_eq_right (fun h => hx ((he x).mp h))
   · simp
 
 theorem reshape_constantTape {I X : Type*} [Fintype I] [DecidableEq I]

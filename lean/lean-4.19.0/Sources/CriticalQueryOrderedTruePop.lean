@@ -18,9 +18,9 @@ theorem positive_mapLaw_has_source (P : FiniteLaw A) (f : A→B) (b : B)
   change 0<(∑ a,if f a=b then P.mass a else 0) at h
   have hz (a : A) : (if f a=b then P.mass a else 0)=0 := by
     by_cases hx : f a=b
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       exact le_antisymm (le_of_not_gt (fun hp=>hh ⟨a,hx,hp⟩)) (P.nonneg a)
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
   simp only [hz,sum_const_zero,lt_self_iff_false] at h
 
 end

@@ -116,6 +116,7 @@ theorem hsq_pathLaw_le (K L : List α → FiniteLaw α) (b : List α → ℝ)
     hsq (pathLaw K h n) (pathLaw L h n) ≤ b h := by
   induction n generalizing h with
   | zero =>
+    change 0 ≤ b h at hb
     simpa [pathLaw,hsq] using hb
   | succ n ih =>
     change hsq (join (K h) (fun x => pathLaw K (x :: h) n))
@@ -127,7 +128,7 @@ theorem hsq_pathLaw_le (K L : List α → FiniteLaw α) (b : List α → ℝ)
     calc
       _ ≤ hsq (K h) (L h) +
           ∑ x, (√((K h).mass x) * √((L h).mass x)) * (b h - hsq (K h) (L h)) := by
-        apply add_le_add_left
+        apply add_le_add_right
         apply sum_le_sum
         intro x _
         exact mul_le_mul_of_nonneg_left
@@ -268,7 +269,7 @@ theorem capped_same_on_pass (K L : List α → FiniteLaw α) (e : ℝ)
       | some a => rfl
     change (K h).mass w.1 * (pathLaw K (w.1::h) n).mass w.2 =
       (capped K L e h).mass w.1 * (pathLaw (capped K L e) (w.1::h) n).mass w.2
-    rw [ih (w.1::h) w.2 hg, capped, if_pos hb]
+    rw [ih (w.1::h) w.2 hg, capped, ite_eq_left hb]
 
 def failMass (p : FiniteLaw α) (good : α → Prop) : ℝ := by
   classical

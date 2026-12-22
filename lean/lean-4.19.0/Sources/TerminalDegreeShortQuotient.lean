@@ -70,7 +70,7 @@ theorem degree_short_rooted_indegree_deficit {k : ℕ} {u w : Fin k}
     omega
   · have hEmpty : F=∅ := not_nonempty_iff_eq_empty.mp hFn
     have h0 : X=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro e he
       have hh := hOrdX e he
       have heW : e.2=w := by simpa [hEmpty] using hMap e he

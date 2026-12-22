@@ -186,7 +186,7 @@ theorem fixed_pair_replay_protected_view
         ordinalPairView L R (ordinalFromCounts (((a.1,z.1)::h).map Prod.fst)).known
           (chronologicalOrderedBirths ((a.1,z.1)::h)) d := by
       have hCutMap : cut≤(h.map Prod.fst).length := by simpa only [List.length_map] using hCut
-      simp only [protectedPairHistory,hInit,if_pos hCutMap]
+      simp only [protectedPairHistory,hInit,ite_eq_left hCutMap]
       exact hS
     exact ih ((a.1,z.1)::h) a.2 z.2 hF' hCut' hL' hR' hNext hBoot
 

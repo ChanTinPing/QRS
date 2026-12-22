@@ -27,13 +27,13 @@ theorem native_visible_constraints_independent_of_hidden (R : Finset V) (M : Fin
     intro e he
     have hx := h1 e he
     have hM := (mem_filter.mp ht).2 he
-    simpa only [nativeMaskedFill,dif_pos hM] using hx
+    simpa only [nativeMaskedFill,dite_eq_left hM] using hx
   · intro h1 t ht h0
     apply h1 t ht
     intro e he
     have hx := h0 e he
     have hM := (mem_filter.mp ht).2 he
-    simpa only [nativeMaskedFill,dif_pos hM] using hx
+    simpa only [nativeMaskedFill,dite_eq_left hM] using hx
 
 omit [Fintype V] in
 theorem native_full_veto_implies_visible_mask (R : Finset V) (M : Finset (Finset V))

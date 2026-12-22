@@ -36,7 +36,7 @@ theorem forest_chord_moment_error_le_site_rate (H : Finset X) (t : ForestShape)
   | zero => simp
   | succ m =>
     dsimp only
-    rw [if_neg (Nat.succ_ne_zero _)]
+    rw [ite_eq_right (Nat.succ_ne_zero _)]
     let B := (((b+2)^(1+16*(m+1)*L):ℕ):ℝ)
     let ρ := (1+ε)^(8*(m+1))
     let F := (1+ε)^(4*(m+1))
@@ -63,6 +63,7 @@ theorem forest_chord_moment_error_le_site_rate (H : Finset X) (t : ForestShape)
     · simp only [Nat.succ_sub_one, Nat.cast_pow]
       rw [hEq]
       simp only [B,A,F,E,k,ρ,u,ε,Nat.cast_pow]
+    · rfl
 
 end
 end JSP960.CriticalQuery.Predictable

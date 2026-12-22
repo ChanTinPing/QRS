@@ -43,7 +43,7 @@ theorem ordered_sample_joint_true_tape_and_residual
         let E := orderedForwardCursor G W n T z
         retainedSliceLaw E.state.unseen E.quota E.valid) := by
   classical
-  letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
+  let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
   let P := retainedSliceLaw T.state.unseen T.quota T.valid
   let A := orderedTrueTape G W n T
   let F := orderedForwardCursor G W n T
@@ -66,8 +66,8 @@ theorem ordered_sample_joint_true_tape_and_residual
       by_cases h : S∩(F w).state.unseen=S0 <;> simp [h,P]
     · intro v _ hv
       change (if (v,S∩(F v).state.unseen)=(w,S0) then P.mass S*(Q S).mass v else 0)=0
-      refine if_neg (fun h=>hv (congrArg Prod.fst h))
-    · simp [L]
+      refine ite_eq_right (fun h=>hv (congrArg Prod.fst h))
+    · simp
   apply ordered_law_eq_on_positive_side
   rintro ⟨w,S0⟩ h
   change 0<A.mass w*(L w).mass S0 at h
@@ -82,7 +82,7 @@ theorem ordered_sample_joint_true_tape_and_residual
     rw [sum_eq_single S0]
     · simp [L]
     · intro z _ hz; simp [hz]
-    · simp [L]
+    · simp
   rw [hf]
 
 #print axioms ordered_sample_joint_true_tape_and_residual

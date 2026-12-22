@@ -18,7 +18,7 @@ theorem outputLift_pos_implies_true (P : FiniteLaw (A×Z)) (Q : FiniteLaw A) (z0
     (hx : 0<(outputLift P Q z0).mass x) : 0<P.mass x := by
   have h := pos_of_mul_pos_right
     (show 0<Q.mass x.1*(fiberUpdate P z0 x.1).mass x.2 from hx) (Q.nonneg _)
-  rw [fiberUpdate,dif_neg hp.ne'] at h
+  rw [fiberUpdate,dite_eq_right hp.ne'] at h
   exact (div_pos_iff_of_pos_right hp).mp (show 0<P.mass x/(mapLaw P Prod.fst).mass x.1 from h)
 
 def LiftSupportAlong (K : List (A×Z)→FiniteLaw (A×Z)) :
@@ -65,10 +65,10 @@ theorem integer_feasible_count_positive
     le_antisymm (le_of_not_gt hh) ((mapLaw J Prod.fst).nonneg _)
   have h := integer_child_fiber_physical G W x U k hk m hCap hmB hmk hR
   change fiberUpdate J none (some m)=_ at h
-  rw [fiberUpdate,dif_pos hz] at h
+  rw [fiberUpdate,dite_eq_left hz] at h
   have hu : (dummy (none : Arrival (V:=V))).mass none=1 := by simp [dummy]
   rw [h] at hu
-  exact zero_ne_one (by simpa only [mapLaw,pushMass,reduceCtorEq,if_false,sum_const_zero] using hu)
+  exact zero_ne_one (by simpa only [mapLaw,pushMass,reduceCtorEq,ite_false,sum_const_zero] using hu)
 
 theorem lifted_supported_arrival_is_canonical_positive
     (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V) (W n : ℕ)

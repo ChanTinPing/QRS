@@ -42,7 +42,7 @@ theorem ordered_draw_atom (U : Finset V) (m : ℕ) (h : m≤U.card)
       rw [show Q.mass (some x)=if x∈U then 1/(U.card:ℝ) else 0 from
         uniformRootLaw_some_support U _ (some x)]
       by_cases hx : x∈U
-      · simp only [if_pos hx]
+      · simp only [ite_eq_left hx]
         have hk : m≤(U.erase x).card := by have e := card_erase_add_one hx; omega
         have hc : U.card=(U.erase x).card+1 := (card_erase_add_one hx).symm
         change (1/(U.card:ℝ))*
@@ -50,10 +50,10 @@ theorem ordered_draw_atom (U : Finset V) (m : ℕ) (h : m≤U.card)
             have e := card_erase_add_one hh
             omega) else dummy (emptyOrderedDraw m)).mass z=
           if orderedDrawAdmissible U (m+1) (some x,z) then 1/(U.card.descFactorial (m+1):ℝ) else 0
-        rw [dif_pos hx,ih _ hk]
+        rw [dite_eq_left hx,ih _ hk]
         simp only [orderedDrawAdmissible,hx,true_and]
         by_cases hZ : orderedDrawAdmissible (U.erase x) m z
-        · rw [if_pos hZ,if_pos hZ]
+        · rw [ite_eq_left hZ,ite_eq_left hZ]
           have hMul : U.card.descFactorial (m+1)=U.card*(U.erase x).card.descFactorial m := by
             nth_rw 1 [hc]
             rw [Nat.succ_descFactorial_succ, ←hc]

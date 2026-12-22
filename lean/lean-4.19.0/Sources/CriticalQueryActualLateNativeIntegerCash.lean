@@ -26,7 +26,7 @@ theorem native_integer_reference_rate_bounds
   have hp2 : p≤2/R := by
     have hh := div_le_div_of_nonneg_left hd (half_pos hn0) hn
     have hD' := div_le_div_of_nonneg_right hD (half_pos hn0).le
-    exact hh.trans (hD'.trans_eq (by unfold n; field_simp [hR0.ne']; ring))
+    exact hh.trans (hD'.trans_eq (by unfold n; field_simp [hR0.ne']))
   have hQ : 2*r/n≤4/R := by
     have h := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hrr (show 0≤(2:ℝ) by norm_num)) hn0.le
     exact h.trans_eq (by unfold n; field_simp [hR0.ne']; ring)
@@ -128,7 +128,7 @@ theorem native_late_seven_term_cash_power
   have hQ3 : (14*(2*r/n)^2/(1/32:ℝ))*S≤7168*(S/R^2) := by
     have h := mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left hQ2 (show 0≤(14:ℝ) by norm_num)) (show 0≤(1/32:ℝ) by norm_num)) hS
-    exact h.trans_eq (by field_simp [hR0.ne'] <;> ring <;> simp)
+    exact h.trans_eq (by field_simp [hR0.ne']; ring)
   unfold terminalLateJointCash
   change K*literalLateRowDeterministicBase n D r Δ C t+(14*(2*r/n)^2/(1/32:ℝ))*S≤_
   exact add_le_add hBase (hQ3.trans (mul_le_mul_of_nonneg_left hPow (by norm_num)))

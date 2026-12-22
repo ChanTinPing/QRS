@@ -22,10 +22,10 @@ theorem allAlive_iff_count_length (alive : A→Prop) [DecidablePred alive] (n : 
   | succ n ih =>
     rw [allAlive,aliveCount]
     by_cases H : alive w.1
-    · simp only [H,if_true,true_and,ih]
+    · simp only [H,ite_true,true_and,ih]
       omega
     · have hB := aliveCount_le_length alive n w.2
-      simp only [H,if_false,false_and,zero_add]
+      simp only [H,ite_false,false_and,zero_add]
       exact ⟨False.elim,fun hn=>Nat.not_succ_le_self n (hn.trans hB)⟩
 end
 end JSP960.CriticalQuery.Predictable

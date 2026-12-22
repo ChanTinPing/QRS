@@ -20,8 +20,8 @@ theorem reference_bitField_odds_factor (q : ℝ) (hp : 0≤q) (hq : q<1)
   have h (e : E) : bernWeight q (b e) =
       (1-q)*(q/(1-q))^(if b e=true then 1 else 0) := by
     cases he:b e
-    · simp [bernWeight,he]
-    · simp [bernWeight,he]; field_simp
+    · simp [bernWeight]
+    · simp [bernWeight]; field_simp
   simp_rw [h]
   rw [prod_mul_distrib,prod_const,card_univ,prod_pow_eq_pow_sum]
   rw [presentCoordinates,card_filter]

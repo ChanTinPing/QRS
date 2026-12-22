@@ -38,7 +38,7 @@ theorem seeded_reference_pop_full (R : Finset V) (roots : List V) (hRoots : root
   have hS : s=⟨s.found,v::Q,none,s.processed⟩ := by
     have he : s.scan=none := hs.scan
     rw [←hQ,←he]
-  have hA : seededReferenceAdvance R gate s=R.card+1 := if_pos ⟨hg,by change s.queue=v::Q at hQ; simp [hQ]⟩
+  have hA : seededReferenceAdvance R gate s=R.card+1 := ite_eq_left ⟨hg,by change s.queue=v::Q at hQ; simp [hQ]⟩
   have hh := reference_row_finish_from_queue R [] (R.card+1) (Nat.lt_succ_self _)
     x s.found s.processed Q v hs.found hv
   dsimp only at hh
@@ -87,9 +87,9 @@ theorem seeded_reference_discovery_invariant (R : Finset V) (roots : List V) (hR
         change L++(if gate s then match s.queue with | []=>[] | v::_=>seededReferenceNewborn R x s v else [])=_
         simp [hRun.1,hQ',B]
       have hNo : v∉s.processed := fun he=>disjoint_left.mp hs.disjoint he (by simp [s,hQ'])
-      have hCard : t.processed.card=s.processed.card+1 := by rw [ht]; exact card_insert_of_not_mem hNo
+      have hCard : t.processed.card=s.processed.card+1 := by rw [ht]; exact card_insert_of_notMem hNo
       rw [hL']
-      refine ⟨List.nodup_append.mpr ⟨hN,hBN,hBL⟩,?_ ,?_,hP.trans (List.prefix_append _ _)⟩
+      refine ⟨List.nodup_append.mpr ⟨hN,hBN,fun _ ha _ hb h => hBL ha (h.symm ▸ hb)⟩,?_ ,?_,hP.trans (List.prefix_append _ _)⟩
       · rw [List.toFinset_append,hF,ht]
       · have hLe := (forest_planted_label_at_queue_head L v v s.processed.card Q (hQ.trans hQ')).1
         rw [hCard,List.drop_append_of_le_length (by omega),←List.drop_drop,hQ,hQ']
@@ -98,7 +98,7 @@ theorem seeded_reference_discovery_invariant (R : Finset V) (roots : List V) (hR
         unfold t
         rw [seededReferenceState_next]
         exact congrArg (fun j=>(seededReferenceFIFO R).run x j s)
-          (if_neg hRun : seededReferenceAdvance R gate s=0)
+          (ite_eq_right hRun : seededReferenceAdvance R gate s=0)
       have hL' : L'=L := by
         unfold L' seededReferenceDiscovery
         change L++(if gate s then match s.queue with | []=>[] | v::_=>seededReferenceNewborn R x s v else [])=_

@@ -55,7 +55,7 @@ theorem true_visible_stopped_prefix_literal {V : Type*} [Fintype V] [DecidableEq
   let Gm := actualLateMaskMarkSet G W r 0 0 d
   change exactLateStopReadout W K n r (chronologicalMarkedReadout Gm n [] w)=_
   unfold exactLateStopReadout
-  simp only [chronological_marked_readout_count_projection,hs,dif_pos j.isLt]
+  simp only [chronological_marked_readout_count_projection,hs,dite_eq_left j.isLt]
   congr 1
   exact Sigma.ext rfl (heq_of_eq (chronological_marked_readout_takes_prefix Gm n j.val
     (Nat.le_of_lt_succ j.isLt) [] w))
@@ -66,7 +66,7 @@ theorem reference_visible_stopped_prefix_literal {V : Type*} [DecidableEq V]
     exactLateStopReadout W K n R.card (refMacroCountPath R W n x,refMacroExactMarkPath R W n d x)=
       some ⟨j,(refMacroCountPath R W j.val x,refMacroExactMarkPath R W j.val d x)⟩ := by
   unfold exactLateStopReadout
-  simp only [hs,dif_pos j.isLt]
+  simp only [hs,dite_eq_left j.isLt]
   simp only [reference_exact_mark_tape_take_prefix,refMacroCountPath,report_path_take_prefix]
 
 #print axioms true_visible_stopped_prefix_literal

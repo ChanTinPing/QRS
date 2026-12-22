@@ -42,12 +42,12 @@ theorem exactRoster_remove_split (L : Finset E) (A : Finset K) (C : K→Finset E
           (compatible_zero A C I v hv).mp hC,hc⟩
     · intro h
       obtain ⟨hI,hC,hc⟩ := (exactRoster_mem _ _ _ _ _).mp h
-      have hv : v∉I := fun hp => Finset.not_mem_erase _ _ (hI hp)
+      have hv : v∉I := fun hp => Finset.notMem_erase _ _ (hI hp)
       exact Finset.mem_filter.mpr
         ⟨(exactRoster_mem _ _ _ _ _).mpr ⟨hI.trans (Finset.erase_subset _ _),
           (compatible_zero A C I v hv).mpr hC,hc⟩,hv⟩
   rw [←hEq]
-  exact Finset.filter_card_add_filter_neg_card_eq_card (fun I => v∈I)
+  exact Finset.card_filter_add_card_filter_not (fun I => v∈I)
 
 theorem exactRoster_one_remove_ratio (L : Finset E) (A : Finset K) (C : K→Finset E)
     (Δ : ℕ) (h : Admissible Δ L A C) (hBare : ∀ k∈A,2≤(C k).card) (k : ℕ) (v : E)

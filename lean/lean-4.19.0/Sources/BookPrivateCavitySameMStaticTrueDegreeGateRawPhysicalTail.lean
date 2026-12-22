@@ -30,7 +30,6 @@ theorem degree_gate_raw_deep_curvature
       intro m n R hM hB
       have hPerm := degree_gate_mark_remainder_perm A.toList (Finset.nodup_toList _) m n R hM
       rw [Finset.toList_toFinset] at hPerm
-      dsimp only
       rw [degree_gate_mean_perm _ hPerm]
       exact degree_gate_raw_deep_coefficient g T hT e he p τ a d L m n s hs
         (of_decide_eq_true hB))
@@ -39,7 +38,7 @@ theorem degree_gate_raw_deep_curvature
 theorem degree_gate_raw_factorial_tail (B : ℝ) (c : ℕ) :
     Tendsto (fun d : ℕ => B^d / ((d-c).factorial : ℝ)) atTop (𝓝 0) := by
   apply (tendsto_add_atTop_iff_nat c).mp
-  have h := (NormedSpace.expSeries_div_summable ℝ B).tendsto_atTop_zero
+  have h := (NormedSpace.expSeries_div_summable B).tendsto_atTop_zero
   have h' := h.mul_const (B^c)
   simpa only [Nat.add_sub_cancel, pow_add, div_mul_eq_mul_div, zero_mul] using h'
 

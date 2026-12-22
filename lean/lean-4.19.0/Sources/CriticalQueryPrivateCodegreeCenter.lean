@@ -18,7 +18,7 @@ theorem off_codegree_symm (G : SimpleGraph V) [DecidableRel G.Adj] (x y : V) :
     codegreeOff G x y=codegreeOff G y x := by
   by_cases h : x=y
   · rw [h]
-  · simp only [codegreeOff,if_neg h,if_neg (Ne.symm h)]
+  · simp only [codegreeOff,ite_eq_right h,ite_eq_right (Ne.symm h)]
     have hc : hostHits G x (neighbors G y)=hostHits G y (neighbors G x) := by
       ext z
       simp only [hostHits,neighbors,mem_filter,mem_univ,true_and]

@@ -29,7 +29,7 @@ theorem seeded_reference_reached_closed (R : Finset V) (roots : List V)
 
 def seededReachPath (x : Finset V→Bool) (R S : Finset V) (u : V) : Prop :=
   ∃ a∈S,∃ l : List V, l.head?=some a ∧ l.getLast?=some u ∧
-    (∀ v∈l,v∈R) ∧ l.Chain' (fun v w=>v≠w ∧ x {v,w}=true)
+    (∀ v∈l,v∈R) ∧ l.IsChain (fun v w=>v≠w ∧ x {v,w}=true)
 
 theorem seeded_reach_step {x : Finset V→Bool} {R S : Finset V}
     {u v : V} (h : seededReachPath x R S u) (hv : v∈R) (hne : u≠v) (hb : x {u,v}=true) :
@@ -43,7 +43,7 @@ theorem seeded_reach_step {x : Finset V→Bool} {R S : Finset V}
     · exact hSub j hj
     · have : j=v := by simpa using hj
       exact this ▸ hv
-  · rw [List.chain'_append]
+  · rw [List.isChain_append]
     refine ⟨hC,by simp,?_⟩
     simp [hL,hne,hb]
 
@@ -52,7 +52,7 @@ theorem seeded_reach_closed_contains {x : Finset V→Bool} {R S D : Finset V}
     {v : V} (h : seededReachPath x R S v) : v∈D := by
   obtain ⟨a,ha,L,hH,hL,hR,hCh⟩ := h
   have hh (l : List V) (u v : V) (hh₁ : l.head?=some u) (hh₂ : l.getLast?=some v)
-      (hu : u∈D) (hR : ∀ z∈l,z∈R) (hc : l.Chain' (fun z w=>z≠w ∧ x {z,w}=true)) : v∈D := by
+      (hu : u∈D) (hR : ∀ z∈l,z∈R) (hc : l.IsChain (fun z w=>z≠w ∧ x {z,w}=true)) : v∈D := by
     induction l generalizing u v with
     | nil => simp at hh₁
     | cons b l ih =>
@@ -63,7 +63,7 @@ theorem seeded_reach_closed_contains {x : Finset V→Bool} {R S D : Finset V}
         have : u=v := by simpa using hh₂
         exact this ▸ hu
       | cons y ys =>
-        have hcy := List.chain'_cons.mp hc
+        have hcy := List.isChain_cons_cons.mp hc
         have hyR := hR y (by simp)
         have hyD : y∈D := by
           by_contra hy
@@ -103,7 +103,7 @@ theorem seeded_reference_reached_connected_to_seed (R : Finset V) (roots : List 
       rw [hTime,←hS] at hi
       have ht : t.found=s.found∪((R\s.found).filter (fun u=>x {v,u}=true)) := by
         unfold t
-        rw [seededReferenceState_next,show seededReferenceAdvance R gate s=R.card+1 from if_pos hOn]
+        rw [seededReferenceState_next,show seededReferenceAdvance R gate s=R.card+1 from ite_eq_left hOn]
         unfold seededReferenceFIFO
         rw [reference_birth_run_eq,hi]
         change _∪(referenceRowBirthList x v s.found (R.erase v).toList).toFinset=_
@@ -120,7 +120,7 @@ theorem seeded_reference_reached_connected_to_seed (R : Finset V) (roots : List 
         unfold t
         rw [seededReferenceState_next]
         exact congrArg (fun j=>(seededReferenceFIFO R).run x j s)
-          (if_neg hOn : seededReferenceAdvance R gate s=0)
+          (ite_eq_right hOn : seededReferenceAdvance R gate s=0)
       change ∀ v∈t.found,_
       rw [ht]
       exact ih

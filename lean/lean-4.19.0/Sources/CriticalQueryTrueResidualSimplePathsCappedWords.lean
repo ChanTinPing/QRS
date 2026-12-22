@@ -124,7 +124,7 @@ theorem p3_actual_first_extra_layout_capped_words
     P3LateWordChart g s₀ σ z (U∪p3WordVertices ((degreeForkConcat e).map Subtype.val))
       (p3TwoClippedFoci c' r' e) (((degreeForkConcat w).drop d).map Subtype.val)
   by_cases hShort : s<s₀
-  · rw [if_pos hShort,←hD']
+  · rw [ite_eq_left hShort,←hD']
     have hB' (i : ℕ) (hi : i∈[z.val,x.val,u.val,v.val]++ts.map Prod.fst) : i<n := by
       apply hB i
       rcases List.mem_append.mp hi with he|he
@@ -135,7 +135,7 @@ theorem p3_actual_first_extra_layout_capped_words
     exact p3_short_physical_word_chart hCut hn hp hp1 hD hD1 z x u.val v.val hLabels hSeeds
       ts (by omega) hDag (fun t ht=>⟨(hPos t ht).1,(hPos t ht).2.1⟩) (fun t ht=>(hPos t ht).2.2)
       hB' G.z G.y hZY hz hy' (hZ ▸ hFree q.1 hzAddr) hExtra hNo' words hWords
-  · rw [if_neg hShort]
+  · rw [ite_eq_right hShort]
     have hRoutesL := actual_route _ _ _ _ _ hLP
     have hRoutesR := actual_route _ _ _ _ _ hRP
     have hLL := (degree_append_route_iff c' X.stem X.left).mp (by simpa only [List.length_append] using hRoutesL)

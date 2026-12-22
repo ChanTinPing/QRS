@@ -77,7 +77,7 @@ theorem degree_gate_mixed_off_weight_calibrated (T : Finset Offer) (d : ℕ) (e 
       H^V.card * (Q s * ∏ a∈P,(Q (C a))^2) := by
   intro U O V P hF hR
   rw [degree_gate_mixed_off_weight_fibres T d e p m n hm hn F]
-  refine (Finset.prod_le_prod hF hR).trans_eq ?_
+  refine (Finset.prod_le_prod₀ hF hR).trans_eq ?_
   rw [Finset.prod_mul_distrib,Finset.prod_const]
   rw [degree_gate_visit_clock_weight T d e p m n C s Q]
 

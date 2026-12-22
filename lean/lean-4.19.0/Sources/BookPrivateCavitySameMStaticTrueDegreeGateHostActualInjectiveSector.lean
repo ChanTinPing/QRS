@@ -69,7 +69,7 @@ theorem degree_gate_actual_injective_sector (N : ℕ) (A : Finset Offer) (G : Gr
   have hS' : s=k+(V.length-k)+(W.length-k) := hS
   subst s
   have hF : F.length=V.length+(W.length-k) := by
-    simp [F,degreeGatePhysicalForkMergedTrace,degreeGateRealWordTrace,degree_gate_oriented_trace_length]
+    simp [F,degreeGatePhysicalForkMergedTrace,degree_gate_oriented_trace_length]
   let Z := List.range (V.length+(W.length-k))
   have hZF : degreeGateReindexTrace F Z=F := by
     unfold Z
@@ -104,7 +104,7 @@ theorem degree_gate_actual_injective_sector (N : ℕ) (A : Finset Offer) (G : Gr
     refine ⟨I,hMem,?_⟩
     change (I,C.physical m) ∈ (if (J I).1=(J I).2 then ∅ else _)
     have hJ : J I = _ := hEE
-    rw [hJ,if_neg hNe]
+    rw [hJ,ite_eq_right hNe]
     apply mem_image.mpr
     refine ⟨C.physical m, mem_filter.mpr ⟨hT m hm,?_,?_⟩,rfl⟩
     · rw [←List.mem_toFinset,←C.label m hm]

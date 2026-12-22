@@ -24,7 +24,7 @@ theorem degree_gate_actual_private_mix_average (u v : ℕ) (s0 : Offer) (T : Fin
   let B := degreeGateHostBitLaw G τ a
   let R := degreeGateHostRankLaw G
   let X := degreeGateActualClockSurvival u v s0 T d
-  letI : IsProbabilityMeasure R := by unfold R degreeGateHostRankLaw; infer_instance
+  let : IsProbabilityMeasure R := by unfold R degreeGateHostRankLaw; infer_instance
   have hX := degree_gate_actual_clock_event_measurable u v s0 T d
   have hPre : MeasurableSet (degreeGateJointCollapsed G ⁻¹' X) :=
     hX.preimage (degree_gate_collapse_joint_measurable G)
@@ -53,8 +53,8 @@ theorem degree_gate_actual_private_mix_average (u v : ℕ) (s0 : Offer) (T : Fin
       rw [hb,ENNReal.toReal_zero,zero_mul,zero_mul]
   · intro b _
     let w (t : I) := if G.physical t.1=τ then a else 0
-    letI : ∀ i,Fact (w i≤1) := fun i=>⟨by simp [w]; split_ifs <;> simp [ha.out]⟩
-    letI : ∀ i,IsProbabilityMeasure (degreeGateBitLaw (w i)) := fun _=>inferInstance
+    let : ∀ i,Fact (w i≤1) := fun i=>⟨by simp [w]; split_ifs <;> simp [ha.out]⟩
+    let : ∀ i,IsProbabilityMeasure (degreeGateBitLaw (w i)) := fun _=>inferInstance
     have hB : IsProbabilityMeasure B := by unfold B degreeGateHostBitLaw; infer_instance
     exact ENNReal.mul_ne_top (measure_lt_top R _).ne (measure_lt_top B _).ne
 end

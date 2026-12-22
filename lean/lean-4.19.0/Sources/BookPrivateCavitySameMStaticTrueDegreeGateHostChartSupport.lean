@@ -44,7 +44,7 @@ theorem degree_gate_chart_address_edges (C : DegreeGateCoverChart) (hs : DegreeG
       ((degreeGateAncestralBirths C hs e he).toFinset.biUnion degreeGateSpokes).image (degreeGatePaintEdge C.φ) := by
   generalize hTop : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       simp [degree_gate_resource_address_root,degreeGateRealWordTrace,degreeGateOrientedTrace,
@@ -65,7 +65,7 @@ theorem degree_gate_chart_address_edges (C : DegreeGateCoverChart) (hs : DegreeG
       rw [degree_gate_address_current] at hF
       rw [hAddr,degree_gate_real_trace_append,degree_gate_real_trace_edges_append,hPrev]
       have hA : degreeGateAncestralBirths C hs e he = degreeGateAncestralBirths C hs p hp.1 ++ [t] := by
-        rw [degreeGateAncestralBirths,dif_neg hR]
+        rw [degreeGateAncestralBirths,dite_eq_right hR]
       rw [hA,List.toFinset_append,degree_gate_finset_biUnion_union,Finset.image_union]
       congr 1
       change degreeGateRealTraceEdges (degreeGateRealWordTrace F [(C.physical t,degreeGatePaintEdge C.φ e)]) =

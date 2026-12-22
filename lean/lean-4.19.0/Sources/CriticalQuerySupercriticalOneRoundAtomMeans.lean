@@ -52,7 +52,7 @@ theorem native_mask_count_erase_present {X : Type*} [DecidableEq X] (S : Finset 
   unfold nativeMaskedBitCount
   have h : (S.erase e).filter (fun e=>w e=true)=(S.filter (fun e=>w e=true)).erase e := by
     ext i
-    simp [and_assoc,and_left_comm]
+    simp [and_assoc]
   rw [h,card_erase_add_one (mem_filter.mpr ⟨he,hw⟩)]
 
 omit [Fintype V] in
@@ -84,7 +84,7 @@ theorem native_one_round_edge_probability
   have hB : j∈B := by simp [B,nativeDegreeFilterStar,hj]
   have hInd := native_bitfield_two_remaining_stars (A.erase j) (B.erase j) j
     (native_remaining_degree_stars_disjoint S j a b hab hj hS)
-    (not_mem_erase _ _) (not_mem_erase _ _) (d-1) q hq h1
+    (notMem_erase _ _) (notMem_erase _ _) (d-1) q hq h1
   have hMask (w : ↥S→Bool) : j.val∈nativeDegreeFilterSampleEdges S w ↔ w j=true := by
     unfold nativeDegreeFilterSampleEdges
     constructor

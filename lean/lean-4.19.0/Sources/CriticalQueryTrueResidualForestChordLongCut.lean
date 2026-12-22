@@ -38,8 +38,8 @@ theorem forest_chart_cut_valid (C : ForestMarkedChart V X) (H : Finset X) (T J :
   · intro i hi p hp
     change (∑ x∈H,if i∈J then μ i x else C.row i p x)=1
     by_cases hJ : i∈J
-    · simpa only [if_pos hJ] using hμ i hi hJ
-    · simpa only [if_neg hJ] using h.2 i hi p hp
+    · simpa only [ite_eq_left hJ] using hμ i hi hJ
+    · simpa only [ite_eq_right hJ] using h.2 i hi p hp
 
 /-- Simultaneous relative replacement of any family of chart connectors.
 The entire finite joint test remains in the same multiplicative estimate,
@@ -73,7 +73,7 @@ theorem forest_chart_cut_relative (C : ForestMarkedChart V X) (T J : Finset V) (
   have hR : ∀ i∈T,∀ f∈U,|R i f-1|≤ε := by
     intro i hi f hf
     by_cases h : i∈J
-    · simpa only [R,if_pos h] using hRel f hf i hi h
+    · simpa only [R,ite_eq_left h] using hRel f hf i hi h
     · simpa [R,h] using hε0
   have he : (∑ f∈U,forestChartWeighted C T p Q f)=
       ∑ f∈U,W f*(∏ j∈T,R j f) := by
@@ -87,7 +87,7 @@ theorem forest_chart_cut_relative (C : ForestMarkedChart V X) (T J : Finset V) (
     by_cases h : i∈J
     · rw [forest_chart_cut_factor_in C J μ p f i h]
       dsimp only [R]
-      rw [if_pos h,mul_div_cancel₀ _ (hμ f hf i hi h).ne']
+      rw [ite_eq_left h,mul_div_cancel₀ _ (hμ f hf i hi h).ne']
     · rw [forest_chart_cut_factor_out C J μ p f i h]
       simp [R,h]
   rw [he]
@@ -145,7 +145,10 @@ theorem forest_actual_all_long_cut_relative (H : Finset X) (G : SimpleGraph X) (
   let μ := fun i=>forestMarkProb H G (ForestTop c) none i
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   have hZ : 0<∑ x∈H,forestHostDegree H (forestAdjMatrix G) x := by rw [hav]; positivity
   have hμ : ∀ i x,x∈H → 0<μ i x := by
@@ -160,9 +163,9 @@ theorem forest_actual_all_long_cut_relative (H : Finset X) (G : SimpleGraph X) (
     change 0≤forestRawMarkRow H G (forestPosChildShape (ForestTop c) i) q z
     unfold forestRawMarkRow
     by_cases h : z∈forestAllowed H G q
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact div_nonneg (Nat.cast_nonneg _) (sum_nonneg (fun _ _=>Nat.cast_nonneg _))
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
   refine ⟨forest_chart_cut_valid C H T J μ (forestPosDepth (ForestTop c)) hC
     (fun i _ _=>forest_mark_sum_one H G _ none i hS),?_⟩
   refine forest_chart_cut_relative C T J μ none Q U (2*(H.card:ℝ)*(4352*ω)^L) (by positivity) hsmall hQ

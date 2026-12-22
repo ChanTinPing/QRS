@@ -56,7 +56,7 @@ theorem forest_original_density_physical_source_energy
       push_cast
       rfl
     rw [he]
-    exact hhM.trans (add_le_add_left
+    exact hhM.trans (add_le_add_right
       (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hU (by norm_num)) hR0.le) _)
   have hW' : W≤30*R^2 := by
     let c := (D:ℝ)+1

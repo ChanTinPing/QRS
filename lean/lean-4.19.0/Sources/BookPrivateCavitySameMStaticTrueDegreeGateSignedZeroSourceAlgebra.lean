@@ -18,7 +18,7 @@ theorem degree_gate_zero_first_candidate_error (v k x p y : ℝ) (D M N E : ℝ)
     rw [abs_mul]
     have hP : |k-x-p|≤k+M+N :=
       (abs_sub _ _).trans (add_le_add (((abs_sub _ _).trans
-        (add_le_add_left hx _)).trans_eq (by rw [abs_of_nonneg hK])) hp)
+        (add_le_add_right hx _)).trans_eq (by rw [abs_of_nonneg hK])) hp)
     exact mul_le_mul hv hP (abs_nonneg _) hD
   exact ((abs_add_le _ _).trans (add_le_add hT hy)).trans_eq (by ring)
 
@@ -51,7 +51,7 @@ theorem degree_gate_zero_source_row_sum {Q : Type*} (A : Finset Q) (v k x p y l 
     have h := sum_le_sum (fun q hq=>degree_gate_zero_first_candidate_error (v q) (k q) (x q) (p q) (y q)
       D M N E hD (hk q hq) (hV q hq) (hx q hq) (hp q hq) (he q hq))
     rw [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul] at h
-    exact h.trans (add_le_add_right (mul_le_mul_of_nonneg_left hK hD) _)
+    exact h.trans (add_le_add_left (mul_le_mul_of_nonneg_left hK hD) _)
   have hg : |∑ q∈A,G q|≤(A.card:ℝ)*J := by
     exact (abs_sum_le_sum_abs _ _).trans (by simpa only [sum_const,nsmul_eq_mul] using sum_le_sum hy)
   have hEq : (∑ q∈A,(v q*(k q-x q-p q)+x q-k q))/h-2*S*w/h =

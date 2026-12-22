@@ -14,7 +14,7 @@ theorem mask_card_exp_mgf (q a : ℝ) (T : Finset K) :
       ∏ x : K, if x∈T ∧ b x=true then Real.exp a else 1 := by
     rw [← Finset.prod_filter]
     have heq : (Finset.univ.filter (fun x : K => x∈T ∧ b x=true)) = T.filter (fun x => b x=true) := by ext x; simp
-    rw [heq,Finset.prod_const,← Real.exp_nat_mul]
+    rw [heq,Finset.prod_const,← Real.exp_natCast_mul]
     congr 1
     exact mul_comm _ _
   simp_rw [maskWeight,he,←Finset.prod_mul_distrib]
@@ -49,7 +49,7 @@ theorem mask_centered_mgf (q a : ℝ) (T : Finset K) (hq : 0≤q) (hq₁ : q≤1
   simp_rw [heW]
   rw [← Finset.mul_sum,mask_card_exp_mgf]
   refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hPos h _) (Real.exp_pos _).le).trans_eq ?_
-  rw [← Real.exp_nat_mul,← Real.exp_add]
+  rw [← Real.exp_natCast_mul,← Real.exp_add]
   congr 1
   dsimp [μ]
   ring
@@ -102,14 +102,14 @@ theorem mask_size_relative_tail (q ε : ℝ) (T : Finset K) (hq : 0≤q) (hq₁ 
       · rename_i hh
         rcases lt_abs.mp hh with hg|hg
         · have h1 : u<a*((maskCard T b:ℝ)-μ) := by dsimp [u]; rw [mul_assoc]; exact mul_lt_mul_of_pos_left hg ha
-          rw [if_pos h1]
+          rw [ite_eq_left h1]
           exact le_add_of_nonneg_right (by split <;> first | exact hw | rfl)
         · have hn' : ε*μ < -((maskCard T b:ℝ)-μ) := by linarith
           have h2 : u< -a*((maskCard T b:ℝ)-μ) := by
             have hh := mul_lt_mul_of_pos_left hn' ha
             dsimp [u]
             nlinarith
-          rw [if_pos h2]
+          rw [ite_eq_left h2]
           exact le_add_of_nonneg_left (by split <;> first | exact hw | rfl)
       · apply add_nonneg <;> split <;> first | exact hw | rfl
     _ ≤ _ := by

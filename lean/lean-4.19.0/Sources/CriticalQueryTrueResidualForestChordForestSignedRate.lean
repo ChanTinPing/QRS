@@ -29,8 +29,12 @@ theorem forest_multicomponent_mark_density_l2 (H : Finset X) (G : SimpleGraph X)
   dsimp only
   intro hφ hφL hmsg hmsgL
   have hP := forest_allowed_nonempty_from_degree H G hd
-  have hnone : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using
-    (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+  have hnone : (forestAllowed H G none).Nonempty := by
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
+
   induction t with
   | nil => exact nomatch i
   | cons c s ic ih =>
@@ -98,7 +102,10 @@ theorem forest_independent_multicomponent_marks_relative (H : Finset X) (G : Sim
   have hE : 0≤E := by unfold E; positivity
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
   have hf : forestExpect H (fun _=>1/(H.card:ℝ)) f=1 := by
     unfold forestExpect f
     have he : (∑ x∈H,1/(H.card:ℝ)*((H.card:ℝ)*F x))=∑ x∈H,F x := by

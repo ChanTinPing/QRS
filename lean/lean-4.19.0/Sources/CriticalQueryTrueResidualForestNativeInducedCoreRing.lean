@@ -45,7 +45,7 @@ theorem forest_induced_ring_sharp_relative (G : SimpleGraph V) (P : V→V→ℝ)
       exact (sum_nonneg (fun y _=>by split <;> positivity)).trans (hD x)
     · exfalso
       have hW := hwt
-      letI : IsEmpty V := not_nonempty_iff.mp h
+      let : IsEmpty V := not_nonempty_iff.mp h
       simp at hW
   have hCh := forest_cyclic_chord_union_bound G P hP ((Fintype.card V:ℝ)*D*c^2) (by positivity)
     (forest_chord_mass_from_return_cap G P c D hc hP hD hLong (m+1))

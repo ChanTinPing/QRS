@@ -22,7 +22,7 @@ theorem degree_censored_log_avoids_seen
   | ask o k ih =>
     by_cases hh : physical o∈S ∨ reject h o=true
     · simp [degreeLogEval,hh]
-    · simp only [degreeLogEval,if_neg hh,List.mem_cons]
+    · simp only [degreeLogEval,ite_eq_right hh,List.mem_cons]
       intro q hq
       rcases hq with rfl|hq
       · exact fun h=>hh (Or.inl h)
@@ -38,7 +38,7 @@ theorem degree_censored_log_nodup_physical
   | ask o k ih =>
     by_cases hh : physical o∈S ∨ reject h o=true
     · simp [degreeLogEval,hh]
-    · simp only [degreeLogEval,if_neg hh,List.map_cons,List.nodup_cons]
+    · simp only [degreeLogEval,ite_eq_right hh,List.map_cons,List.nodup_cons]
       refine ⟨?_,ih _ _ _⟩
       intro hv
       obtain ⟨y,hy,hy'⟩:=List.mem_map.mp hv

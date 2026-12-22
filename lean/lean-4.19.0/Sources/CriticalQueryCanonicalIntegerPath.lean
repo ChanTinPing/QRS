@@ -25,7 +25,7 @@ theorem canonical_integer_kernel_mass (G : SimpleGraph V) [DecidableRel G.Adj]
   change (∑ x,if attachIntegerTag W x=z then P.mass x else 0)=_
   rw [sum_eq_single z.2]
   · intro x _ hx
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hE
     exact hx (congrArg Prod.snd hE)
   · simp
@@ -38,6 +38,7 @@ theorem integer_attached_path_snd (W : ℕ) (n : ℕ) (w : Path (Arrival (V:=V))
   | succ n ih =>
     obtain ⟨a,z⟩:=w
     simp only [mapPath,attachIntegerTag,ih z]
+    rfl
 
 theorem canonical_integer_path_mass (G : SimpleGraph V) [DecidableRel G.Adj]
     (T : CanonicalCursor V) (W n : ℕ) (h : List (IntegerAction W×Arrival (V:=V)))
@@ -70,7 +71,7 @@ theorem true_canonical_integer_lift_source_is_actual (G : SimpleGraph V) [Decida
   change _=(∑ t,if mapPath (attachIntegerTag W) n t=w then P.mass t else 0)
   rw [sum_eq_single (mapPath Prod.snd n w)]
   · intro t _ ht
-    rw [if_neg]
+    rw [ite_eq_right]
     intro e
     apply ht
     rw [←e,integer_attached_path_snd]

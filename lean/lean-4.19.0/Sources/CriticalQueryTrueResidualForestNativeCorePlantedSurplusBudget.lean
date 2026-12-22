@@ -67,8 +67,8 @@ theorem forest_planted_surplus_conditional_rate
         (fun S=>if (S∩C).Nonempty then (1:ℝ) else 0) := by
       funext S
       by_cases h : (S∩C).Nonempty
-      · rw [if_pos h,if_pos ((hEval S).mpr h)]
-      · rw [if_neg h,if_neg (fun hc=>h ((hEval S).mp hc))]
+      · rw [ite_eq_left h,ite_eq_left ((hEval S).mpr h)]
+      · rw [ite_eq_right h,ite_eq_right (fun hc=>h ((hEval S).mp hc))]
     rw [hEq]
     exact conditional_mark_collision_bound T.state.unseen C T.quota hCU T.valid
 

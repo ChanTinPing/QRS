@@ -57,7 +57,7 @@ theorem walk_payoff_eq_iterate (G : SimpleGraph V) [DecidableRel G.Adj]
             (if G.Adj x y then p*walkWeight G p s y w else 0)*f (terminalLabel s y w)) =
           if G.Adj x y then p*((hostStep G p)^[s] f y) else 0 := by
       by_cases h : G.Adj x y
-      · simp only [h,if_true,mul_assoc,← mul_sum,ih]
+      · simp only [h,ite_true,mul_assoc,← mul_sum,ih]
       · simp [h]
     simp only [hrow]
     unfold hostStep neighbors hostHits

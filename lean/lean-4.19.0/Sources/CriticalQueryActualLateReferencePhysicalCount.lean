@@ -17,7 +17,7 @@ theorem iid_path_law_is_bitfield (r : ℕ) (q : ℝ) (hq : 0≤q) (hq1 : q≤1) 
   have ht (h : List Bool) (n : ℕ) : pathLaw (fun _=>bern q hq hq1) h n=constantTape (bern q hq hq1) n := by
     induction n generalizing h with
     | zero => rfl
-    | succ n ih => simp only [pathLaw,constantTape,ih]
+    | succ n ih => simp only [pathLaw,constantTape,ih]; rfl
   apply eqLaw_of_mass
   funext w
   rw [show iid q hq hq1 r=constantTape (bern q hq hq1) r from ht [] r,constantTape_mass_prod]
@@ -27,7 +27,7 @@ theorem iid_path_law_is_bitfield (r : ℕ) (q : ℝ) (hq : 0≤q) (hq1 : q≤1) 
   · simp [bitField,bern,bernWeight]
   · intro b _ hb
     have hne : (pathEquiv Bool r).symm b≠w := fun h=>hb (by simpa only [Equiv.apply_symm_apply] using congrArg (pathEquiv Bool r) h)
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
   · simp
 
 omit [Fintype V] in
@@ -83,8 +83,8 @@ theorem physical_reference_count_given_tape
     · simp [he,eventProb,nilLaw]
       apply sum_congr rfl
       intro y _
-      by_cases hy : T y=T x <;> simp only [hy,if_pos,if_neg]
-    · simp [he,eventProb,nilLaw]
+      by_cases hy : T y=T x <;> simp only [hy,ite_eq_left]
+    · simp [he,eventProb]
   | cons v L =>
     let S := R\s.found
     let I : Fin S.card≃↥S := (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm

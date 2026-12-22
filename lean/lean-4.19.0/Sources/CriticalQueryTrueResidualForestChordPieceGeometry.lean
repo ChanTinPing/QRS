@@ -27,7 +27,11 @@ theorem forest_step_ball_reverse (A : V→Finset V) (hA : ∀ a b,b∈A a → a�
     a∈forestStepBall A b r := by
   classical
   induction r generalizing b with
-  | zero => have hh := mem_singleton.mp h; simpa only [hh] using (mem_singleton_self a)
+  | zero =>
+    change b∈({a} : Finset V) at h
+    change a∈({b} : Finset V)
+    rw [mem_singleton.mp h]
+    exact mem_singleton_self a
   | succ r ih =>
     obtain ⟨v,hv,he⟩ := mem_biUnion.mp h
     have hh := ih v hv
@@ -87,7 +91,7 @@ theorem forest_chart_piece_root_in_ball (C : ForestMarkedChart V X) (H : Finset 
       i∈forestStepBall A (forestChartRoot C r i) ((Small n).card*L) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro i hi hn
       cases hp : C.parent i with
       | none =>

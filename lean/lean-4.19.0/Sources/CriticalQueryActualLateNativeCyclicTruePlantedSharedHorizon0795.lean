@@ -53,7 +53,7 @@ theorem native_0795_actual_stopped_cyclic_key_to_planted_fixed
   let F := orderedForwardCursor G n j (initCanonical univ r hr) w
   let H := F.state.unseen
   let G₀ := G.comap (Subtype.val : ↥H→Fin n)
-  letI : DecidableRel G₀.Adj := fun x y => inferInstanceAs (Decidable (G.Adj x.val y.val))
+  let : DecidableRel G₀.Adj := fun x y => inferInstanceAs (Decidable (G.Adj x.val y.val))
   let B := nativeFIFOCap n (1/4000)
   have hR0 : 0<R := Real.sqrt_pos.mpr (by exact_mod_cast (show 0<n by omega))
   have hR1 : 1≤R := by
@@ -83,14 +83,14 @@ theorem native_0795_actual_stopped_cyclic_key_to_planted_fixed
     apply (hCodeM x y).trans
     have hxy' : x.val≠y.val:=fun e=>hxy (Subtype.ext e)
     have h := hCode₀ x.val y.val
-    rw [codegreeOff,if_neg hxy'] at h
+    rw [codegreeOff,ite_eq_right hxy'] at h
     exact Nat.cast_le.mp h
   have hDegrees (x : ↥H) : degreeReal G₀ x≤2*R := by
     exact (Nat.cast_le.mpr (hDegM x)).trans (hDeg x.val)
   have hTF := native_cyclic_induced_triangle_free G H (physical_terminal_sampleHost_isTriangleFree n z)
   have hv : F.quota≤Fintype.card ↥H := by simpa only [Fintype.card_coe] using F.valid
-  letI : Fintype (Fin F.quota↪↥H) := Fintype.ofFinite _
-  letI : Nonempty (Fin F.quota↪↥H) := ⟨(Fin.castLEEmb hv).trans (Fintype.equivFin ↥H).symm.toEmbedding⟩
+  let : Fintype (Fin F.quota↪↥H) := Fintype.ofFinite _
+  let : Nonempty (Fin F.quota↪↥H) := ⟨(Fin.castLEEmb hv).trans (Fintype.equivFin ↥H).symm.toEmbedding⟩
   have hEq := native_cyclic_labelled_hole_comap_univ G H F.quota F.valid d
   have hnLam : 0<lam := (show 0<R/8 by positivity).trans_le hLam
   have hGap' : R^(-41/200:ℝ)/128≤1-((F.quota:ℝ)/Fintype.card ↥H)*lam := by

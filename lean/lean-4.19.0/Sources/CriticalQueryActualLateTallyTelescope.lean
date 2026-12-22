@@ -56,7 +56,7 @@ theorem actual_literal_late_tally_exact_on_support
     have ht := ih (j+1) (w.1::h) w.2 hi' hTail hw2
     have hs := actual_literal_late_tally_step G Wh T W d p hp hp1 b f s h w.1.1 w.1.2 hi hLen ha hz
     dsimp only at hs ht ⊢
-    simp only [score,if_true,finalHistory]
+    simp only [score,ite_true,finalHistory]
     linarith only [ht,hs]
 
 #print axioms actual_literal_late_initial_invariant

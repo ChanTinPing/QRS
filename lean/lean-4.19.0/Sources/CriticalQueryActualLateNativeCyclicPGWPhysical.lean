@@ -17,7 +17,7 @@ def nativeCyclicPhysicalCanvas
     FiniteLaw (NativeQueryCanvas r) :=
   let k := fun ω=>r-(K ω).card
   let hk : ∀ ω,k ω≤((univ:Finset V)\K ω).card := fun ω=>by
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
     exact Nat.sub_le_sub_right hr _
   applyFiniteRandomKernel P (fun ω=>applyFiniteRandomKernel (retainedSliceLaw (univ\K ω) (k ω) (hk ω))
     (fun X=>forestPlantedPhysicalCanvasKernel G (K ω) X (k ω) T r (hk ω) d))
@@ -66,7 +66,7 @@ theorem native_cyclic_physical_canvas_to_ideal_pgw
   intro ν C f u
   let k := fun ω=>r-(K ω).card
   have hk (ω : Ω) : k ω≤((univ:Finset V)\K ω).card := by
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
     exact Nat.sub_le_sub_right hr _
   have hRates (ω : Ω) : (k ω:ℝ)/(((univ:Finset V)\K ω).card:ℝ)≤(r:ℝ)/Fintype.card V :=
     native_cyclic_planted_site_rate r hr (K ω)
@@ -75,8 +75,8 @@ theorem native_cyclic_physical_canvas_to_ideal_pgw
     Nat.cast_le.mp ((hDeg x).2.trans (Nat.le_ceil _))
   have hCode' (x y : V) : codegreeOff G x y≤(B:ℝ) := by
     by_cases h : x=y
-    · rw [codegreeOff,if_pos h]; positivity
-    · rw [codegreeOff,if_neg h]; exact Nat.cast_le.mpr (hCode x y h)
+    · rw [codegreeOff,ite_eq_left h]; positivity
+    · rw [codegreeOff,ite_eq_right h]; exact Nat.cast_le.mpr (hCode x y h)
   have hGood (ω : Ω) (X : Finset V) (hX : X∈((univ:Finset V)\K ω).powersetCard (k ω))
       (hReach : (forestPlantedReachSet G (K ω∪X) (K ω)).card≤T) :
       let F := forestPlantedCursor (K ω) (k ω) (hk ω)

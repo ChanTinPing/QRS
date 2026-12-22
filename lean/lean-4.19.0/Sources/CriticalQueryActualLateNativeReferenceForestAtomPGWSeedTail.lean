@@ -35,7 +35,7 @@ theorem native_cyclic_length_sum_mean (μ : ℝ) (hμ : 0≤μ) (hμ1 : μ<1) (L
     unfold nativeCyclicLengthIntensity
     have h4 : 0<((i.val+4:ℕ):ℝ) := by positivity
     have hId : ((i.val+4:ℕ):ℝ)*(μ^(i.val+4)/(2*((i.val+4:ℕ):ℝ)))=μ^(i.val+4)/2 := by
-      field_simp; ring
+      field_simp
     rw [hId]
     apply div_le_div_of_nonneg_right _ (by norm_num)
     rw [pow_add]
@@ -46,7 +46,7 @@ theorem native_cyclic_length_sum_mean (μ : ℝ) (hμ : 0≤μ) (hμ1 : μ<1) (L
     apply (le_div_iff₀ (sub_pos.mpr hμ1)).mpr
     rw [geom_sum_mul_neg]
     exact sub_le_self _ (pow_nonneg hμ _)
-  exact (div_le_div_of_nonneg_right hGeom (by norm_num)).trans_eq (by field_simp [show 1-μ≠0 by linarith]; ring)
+  exact (div_le_div_of_nonneg_right hGeom (by norm_num)).trans_eq (by field_simp [show 1-μ≠0 by linarith])
 
 theorem native_cyclic_seed_mean (r L : ℕ) (μ : ℝ) (hμ : 0≤μ) (hμ1 : μ<1) :
     pathMean (nativeCyclicCanonicalCountLaw r L μ hμ)

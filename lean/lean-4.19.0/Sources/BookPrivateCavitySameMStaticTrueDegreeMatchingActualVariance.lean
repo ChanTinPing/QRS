@@ -24,9 +24,9 @@ theorem gridClockHazard_valid (P : I→FiniteLaw X) (p : List (I×X)) (q : I×X)
     have hAtom : probability (P q.1) (fun a=>a=q.2)=(P q.1).mass q.2 := by
       unfold probability
       rw [Finset.sum_eq_single q.2]
-      · exact if_pos rfl
+      · exact ite_eq_left rfl
       · intro x _ hx
-        exact if_neg hx
+        exact ite_eq_right hx
       · exact fun hn=>False.elim (hn (mem_univ _))
     rw [←hAtom]
     apply probability_mono
@@ -86,7 +86,7 @@ theorem grid_actual_matching_conditional_variance
     apply sum_congr rfl
     intro x _
     by_cases h : H x
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       ring
     · simp [h]
   change gridScoreOn Q H (fun x=>(f x-v)^2)=_

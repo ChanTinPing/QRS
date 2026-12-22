@@ -24,7 +24,7 @@ theorem degree_gate_catalog_relabel_mass (C : Catalog (E := E) (T := T))
       D.gatedMass (degreeGateFixedTypeClock (g τ) a) n (f e) (p.map g) s := by
   induction n generalizing e p s with
   | zero =>
-    simp only [Catalog.gatedMass,Catalog.gatedTapeLaw,Catalog.gatedSurvives,Set.setOf_true]
+    simp only [Catalog.gatedMass,Catalog.gatedTapeLaw,Catalog.gatedSurvives,Set.ofPred_true]
     rfl
   | succ n ih =>
     rw [degree_gate_actual_regular_product C τ a,degree_gate_actual_regular_product D (g τ) a]

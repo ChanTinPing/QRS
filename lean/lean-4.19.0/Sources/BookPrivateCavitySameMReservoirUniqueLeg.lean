@@ -11,13 +11,13 @@ def fullHostSite (A : V→V→Bool) (sym : ∀x y,A x y=A y x) : Sym2 V→Bool :
 
 omit [Fintype V] [DecidableEq V] in
 @[simp] theorem fullHostSite_mk (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (x y : V) :
-    fullHostSite A sym (Sym2.mk (x,y))=A x y := rfl
+    fullHostSite A sym (Sym2.mk.uncurry (x,y))=A x y := rfl
 
 structure UniqueLegData (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (e : Sym2 V) where
   x : V
   y : V
   w : V
-  pair_eq : e = Sym2.mk (x,y)
+  pair_eq : e = Sym2.mk.uncurry (x,y)
   xy : x≠y
   xw : A x w=true
   yw : A y w=true
@@ -27,7 +27,7 @@ noncomputable def uniqueLegData (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T
     (e : {e // e∈oneNoncrossSites A T}) : UniqueLegData A sym e.1 := by
   classical
   have h : ∃ xy : V×V, xy∈noncrossOrdered T ∧ (commonNeighbors A xy.1 xy.2).card=1 ∧
-      Sym2.mk xy=e.1 := by
+      Sym2.mk.uncurry xy=e.1 := by
     obtain ⟨xy,hxy,he⟩ := Finset.mem_image.mp e.2
     have ⟨ha,hb⟩ := Finset.mem_filter.mp hxy
     exact ⟨xy,ha,hb,he⟩
@@ -54,23 +54,23 @@ theorem unique_pair_not_fullHost (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
 noncomputable def uniqueLeg (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T : Finset V)
     (e : {e // e∈oneNoncrossSites A T}) : {f : Sym2 V // fullHostSite A sym f=true} :=
   let r := uniqueLegData A sym T e
-  ⟨Sym2.mk (r.x,r.w),r.xw⟩
+  ⟨Sym2.mk.uncurry (r.x,r.w),r.xw⟩
 
 theorem unique_leg_load (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T : Finset V)
     (d : ℝ) (hD : ∀x,degreeReal A x≤d) (f : {f : Sym2 V // fullHostSite A sym f=true}) :
     legLoad (Finset.univ : Finset {e // e∈oneNoncrossSites A T}) (uniqueLeg A sym T) f≤2*d := by
   classical
   let U := (Finset.univ : Finset {e // e∈oneNoncrossSites A T}).filter (fun e => uniqueLeg A sym T e=f)
-  have hf : ∃ u v, f.1=Sym2.mk (u,v) := Sym2.inductionOn f.1 (fun u v => ⟨u,v,rfl⟩)
+  have hf : ∃ u v, f.1=Sym2.mk.uncurry (u,v) := Sym2.inductionOn f.1 (fun u v => ⟨u,v,rfl⟩)
   obtain ⟨u,v,he⟩ := hf
-  let R := ((fullNeighbors A u).image (fun y => Sym2.mk (v,y))) ∪
-      ((fullNeighbors A v).image (fun y => Sym2.mk (u,y)))
+  let R := ((fullNeighbors A u).image (fun y => Sym2.mk.uncurry (v,y))) ∪
+      ((fullNeighbors A v).image (fun y => Sym2.mk.uncurry (u,y)))
   have hMap : U.image Subtype.val ⊆ R := by
     intro xy hxy
     obtain ⟨e,hU,rfl⟩ := Finset.mem_image.mp hxy
     let r := uniqueLegData A sym T e
     have hleg := congrArg Subtype.val (Finset.mem_filter.mp hU).2
-    change Sym2.mk (r.x,r.w)=f.1 at hleg
+    change Sym2.mk.uncurry (r.x,r.w)=f.1 at hleg
     rw [he] at hleg
     rcases Sym2.mk_eq_mk_iff.mp hleg with h|h
     · have hx : r.x=u := congrArg Prod.fst h
@@ -78,13 +78,13 @@ theorem unique_leg_load (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T : Finse
       have hh : A v r.y=true := by rw [←hw,←sym r.y r.w]; exact r.yw
       apply Finset.mem_union_right
       exact Finset.mem_image.mpr ⟨r.y,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hh⟩,
-        by exact ((congrArg (fun x => Sym2.mk (x,r.y)) hx).symm.trans r.pair_eq.symm)⟩
+        by exact ((congrArg (fun x => Sym2.mk.uncurry (x,r.y)) hx).symm.trans r.pair_eq.symm)⟩
     · have hx : r.x=v := congrArg Prod.fst h
       have hw : r.w=u := congrArg Prod.snd h
       have hh : A u r.y=true := by rw [←hw,←sym r.y r.w]; exact r.yw
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨r.y,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hh⟩,
-        by exact ((congrArg (fun x => Sym2.mk (x,r.y)) hx).symm.trans r.pair_eq.symm)⟩
+        by exact ((congrArg (fun x => Sym2.mk.uncurry (x,r.y)) hx).symm.trans r.pair_eq.symm)⟩
   have hCard : U.card≤(fullNeighbors A u).card+(fullNeighbors A v).card := by
     calc
       _ = (U.image Subtype.val).card := (Finset.card_image_of_injective _ Subtype.val_injective).symm

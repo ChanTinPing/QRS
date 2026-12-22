@@ -13,11 +13,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 theorem degree_gate_signed_scalar_parent_integrand (A : V→L[ℝ] V)
     (B t c : ℝ) (x v : V) (ht : 0≤t) (hB : 0≤B)
     (hSym : ∀ u w : V, ⟪u,A w⟫=⟪A u,w⟫)
-    (hOp : ∀ u∈Icc 0 t, ‖exp ℝ ((-u) • A)‖≤B) :
-    |⟪x,(exp ℝ ((-t) • A)) (A v+c • v)⟫ -
+    (hOp : ∀ u∈Icc 0 t, ‖exp ((-u) • A)‖≤B) :
+    |⟪x,(exp ((-t) • A)) (A v+c • v)⟫ -
       (⟪x,A v⟫-t*⟪A x,A v⟫+c*⟪x,v⟫)| ≤
       ‖A x‖*(B*t^2*‖A (A v)‖)+|c| *(B*t*‖A x‖*‖v‖) := by
-  let E := exp ℝ ((-t) • A)
+  let E := exp ((-t) • A)
   have h2 := degree_gate_signed_exp_shifted_second A t B x v ht hB hSym hOp
   have h1 := degree_gate_signed_exp_shifted_first A t B x v ht hB hSym hOp
   change |⟪x,E (A v+c • v)⟫-(⟪x,A v⟫-t*⟪A x,A v⟫+c*⟪x,v⟫)|≤_

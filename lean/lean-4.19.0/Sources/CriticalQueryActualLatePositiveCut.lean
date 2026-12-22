@@ -35,7 +35,7 @@ theorem path_mean_positive_cut (P : FiniteLaw X) (f : X→ℝ) :
   by_cases hx : 0<P.mass x
   · simp [hx]
   · have hz : P.mass x=0 := le_antisymm (le_of_not_gt hx) (P.nonneg x)
-    simp [hx,hz]
+    simp [hz]
 
 omit [DecidableEq Y] in
 theorem map_join_finite_positive_cut (P : FiniteLaw X) (Q : X→FiniteLaw Y)

@@ -24,11 +24,11 @@ theorem t4_greedy_mean_relabel (T U : Finset Offer) (e : Offer ↪ Offer)
     have hN : (liveProposals T g).Nonempty ↔ (liveProposals U h).Nonempty := by rw [←hL]; simp
     have hC : (liveProposals T g).card = (liveProposals U h).card := by rw [←hL,Finset.card_map]
     by_cases he : (liveProposals T g).Nonempty
-    · rw [greedyMean,greedyMean,if_pos he,if_pos (hN.mp he),←hC]
+    · rw [greedyMean,greedyMean,ite_eq_left he,ite_eq_left (hN.mp he),←hC]
       congr 1
       rw [←hL,Finset.sum_map]
       exact Finset.sum_congr rfl (fun t ht => ih _ _ (hStep g h hr t ht))
-    · rw [greedyMean,greedyMean,if_neg he,if_neg (fun hh=>he (hN.mpr hh))]
+    · rw [greedyMean,greedyMean,ite_eq_right he,ite_eq_right (fun hh=>he (hN.mpr hh))]
       exact hReward _ _ hr
 end
 end JSP960.BookPrivateCavity.SameM

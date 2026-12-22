@@ -13,12 +13,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 theorem degree_gate_signed_scalar_kernel_composed_error (A : V→L[ℝ] V)
     (B h s : ℝ) (x v : V) (hB : 0≤B) (hh : 0<h) (hs : 0≤s)
     (hSym : ∀ u w : V, ⟪u,A w⟫=⟪A u,w⟫)
-    (hOp : ∀ u∈Icc 0 s, ‖exp ℝ ((-u) • A)‖≤B) :
+    (hOp : ∀ u∈Icc 0 s, ‖exp ((-u) • A)‖≤B) :
     |⟪x,degreeGateSignedFirstKernel A h s (A v)⟫-s*⟪A x,A v⟫| ≤
       s*(B*s*‖A x‖*‖A (A v)‖+((2/h)*(s+1))*B*‖x‖*‖A v‖) := by
-  let E : ℝ→V→L[ℝ] V := fun u=>exp ℝ ((-(s-u)) • A)
+  let E : ℝ→V→L[ℝ] V := fun u=>exp ((-(s-u)) • A)
   let f : ℝ→V := fun u=>E u (A (A v)+((2/h)*(u-1)) • A v)
-  have hC : Continuous E := exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
+  have hC : Continuous E := by
+    have hCont : Continuous (exp : (V →L[ℝ] V) → (V →L[ℝ] V)) :=
+      continuous_iff_continuousAt.mpr (fun a => (exp_analytic (𝕂 := ℝ) a).continuousAt)
+    exact hCont.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
   have hF : Continuous f := hC.clm_apply
     (continuous_const.add ((continuous_const.mul (continuous_id.sub continuous_const)).smul continuous_const))
   let L : V→L[ℝ] ℝ := innerSL ℝ x

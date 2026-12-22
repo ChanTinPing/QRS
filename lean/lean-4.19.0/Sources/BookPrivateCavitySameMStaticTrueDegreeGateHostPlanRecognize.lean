@@ -16,7 +16,7 @@ theorem degree_gate_host_plan_replay_of_relations (root : ℕ×ℕ) (P : ℕ→O
   | nil => rfl
   | append_singleton A z ih =>
     have hA (i : Fin A.length) : A[i.val].1=degreeGateHostPlanParent root P (A.take i.val) := by
-      have hi : i.val<(A++[z]).length := by simp; omega
+      have hi : i.val<(A++[z]).length := by simp
       have H := hZ ⟨i.val,hi⟩
       change (A++[z])[i.val].1=degreeGateHostPlanParent root P ((A++[z]).take i.val) at H
       rw [List.getElem_append_left i.isLt,List.take_append_of_le_length i.isLt.le] at H

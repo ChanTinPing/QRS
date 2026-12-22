@@ -60,7 +60,7 @@ theorem reference_residual_tilt_projected
       refine le_antisymm ?_ (eventProb_nonneg p _)
       exact (eventProb_mono p _ _ (fun y h => h.1)).trans_eq hZero
   · have hEmp : univ.filter (fun y => τ y=a)=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro y hy
       exact ha ⟨y,(mem_filter.mp hy).2⟩
     simp [hEmp]

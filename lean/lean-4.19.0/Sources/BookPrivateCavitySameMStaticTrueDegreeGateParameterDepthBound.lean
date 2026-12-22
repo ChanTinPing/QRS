@@ -63,11 +63,11 @@ theorem degree_gate_parameter_depth_bounds (C : Catalog (E:=E) (T:=T)) (τ : T)
       · intro g o
         have hX := degree_gate_parameter_depth_value C τ n a ha g o u hU
         have hA : ENNReal.ofReal a≤1 := by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
-        letI : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
+        let : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
         have hBds := degree_gate_depth_bounds C τ (ENNReal.ofReal a) n g o u hU
         exact ⟨⟨hBds.1.trans hX.ge, hX.le.trans (hBds.2.trans hU.2)⟩,ih g o u hU⟩
     refine ⟨?_,?_,?_⟩
-    · simpa using abs_integral_le_barrier (fun u=>(F u).d a) t L 1 ht.1 zero_le_one hFs.1
+    · simpa using! abs_integral_le_barrier (fun u=>(F u).d a) t L 1 ht.1 zero_le_one hFs.1
         (fun u hu=>by simpa using (hReg u hu).1)
     · exact abs_integral_le_barrier (fun u=>(F u).dd a) t (2*L) L ht.1 hL hFs.2.1
         (fun u hu=>(hReg u hu).2.1)

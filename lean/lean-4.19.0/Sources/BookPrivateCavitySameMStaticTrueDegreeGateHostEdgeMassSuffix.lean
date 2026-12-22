@@ -101,7 +101,7 @@ theorem degree_gate_native_edge_mass_terminal_tail_bound {a : ℝ} (ha : 0<a)
     convert hBad using 2
     funext r
     apply Bool.eq_iff_iff.mpr
-    simp [actualRankGate,good,t4ActualGood]
+    simp [actualRankGate,good]
     rfl
   have hPred : prob (prefixLaw T H g)
       (fun w=>decide (traceGood good 0 g w ∧ t/4<(Qs (host g w))^2))=
@@ -121,14 +121,14 @@ theorem degree_gate_native_edge_mass_terminal_tail_bound {a : ℝ} (ha : 0<a)
       simp [hh,Q,I,g,degree_gate_edge_mass_predictor_handshake n (host g w) base hGeo hL]
     · simp [hh]
   have hB := (late_degree_prefix_const_add_scale T good (lateDegreeAllWedgeRisk 8 n) H g C 3
-    (by unfold C; positivity)).trans (add_le_add_left (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
+    (by unfold C; positivity)).trans (add_le_add_right (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
   change prob (nativeRankSampleLaw n) (fun w=>decide (t<(nativeActualTerminalEdges n w-I)^2))≤_
   rw [hCount]
   rw [hPred,prefix_const_mul] at hTail
   refine hTail.trans ?_
   have hTerm := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hB hCnon)
     (div_nonneg (by norm_num : (0:ℝ)≤4) ht.le)
-  exact add_le_add (add_le_add_right hPrefixBad _) (hTerm.trans_eq (by dsimp [C]; ring))
+  exact add_le_add (add_le_add_left hPrefixBad _) (hTerm.trans_eq (by dsimp [C]; ring))
 
 #print axioms degree_gate_native_edge_mass_terminal_tail_bound
 

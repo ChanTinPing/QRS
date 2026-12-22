@@ -32,7 +32,11 @@ theorem constraint_ratio_deviation
       change ‖Zold/Z-1‖≤(1+b)^J.card-1 at hOld
       have hp : ‖P/Zold‖≤b := hP J hJ k (Finset.mem_insert_self _ _)
       have hNew : Znew=Zold-P := by
-        have hId : B∪insert k J=insert k (B∪J) := by ext i; simp [or_assoc,or_left_comm]
+        have hId : B∪insert k J=insert k (B∪J) := by
+          apply Finset.ext
+          intro i
+          simp only [Finset.mem_union, Finset.mem_insert]
+          tauto
         unfold Znew Zold P
         rw [hId,eq_sub_iff_add_eq]
         exact (partition_add_constraint L (B∪J) C z k).symm
@@ -42,7 +46,7 @@ theorem constraint_ratio_deviation
         field_simp [hbase,hZh]
         ring
       change ‖Znew/Z-1‖≤_
-      rw [hRat,Finset.card_insert_of_not_mem hk,pow_succ]
+      rw [hRat,Finset.card_insert_of_notMem hk,pow_succ]
       have hP' : ‖(1:ℂ)-P/Zold‖≤1+b :=
         (norm_sub_le _ _).trans (by simpa using add_le_add_left hp 1)
       calc

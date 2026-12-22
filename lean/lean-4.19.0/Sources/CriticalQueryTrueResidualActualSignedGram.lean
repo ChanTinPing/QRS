@@ -57,7 +57,7 @@ theorem residual_centered_gram_from_uniform_paths
   let E := 5*κ*d^3/n
   let m := residualRawColumnMean G x
   have hN : 0<n := by
-    haveI : Nonempty V := ⟨x⟩
+    have : Nonempty V := ⟨x⟩
     exact Nat.cast_pos.mpr Fintype.card_pos
   have hE : 0≤E := by dsimp only [E]; positivity
   have hΔ (v : V) : degreeReal G v≤2*d :=
@@ -97,7 +97,7 @@ theorem residual_centered_gram_from_uniform_paths
   have hp (z : V) : residualSimpleThreePaths G x z≤residualRawColumnMean G x*degreeReal G z+E := by
     by_cases hz : z=x
     · subst z
-      simp only [residualSimpleThreePaths,if_pos rfl]
+      simp only [residualSimpleThreePaths]
       exact add_nonneg (mul_nonneg hm0 (Nat.cast_nonneg _)) hE
     · exact (eq z hz).2
   have hUp : residualColumnGram (residualMeanCenteredCodegree G) x y≤2*d*E+2*(2*d)*B := by
@@ -124,13 +124,13 @@ theorem residual_centered_gram_from_uniform_paths
       residualThreeWalks G x z := by
     by_cases hz : z=x
     · subst z
-      simp only [if_pos True.intro]
+      simp only [ite_eq_left True.intro]
       have hO := residualThreeWalks_self_zero G hTF x
       linarith only [hO,hE]
-    · rw [if_neg hz,sub_zero]
+    · rw [ite_eq_right hz,sub_zero]
       exact (eq z hz).1.trans (residual_simple_three_le_walks G x z)
   have hLoSum := sum_le_sum (s:=neighbors G y) (fun z _=>hLo z)
-  simp only [sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul,sum_ite_eq',mul_one] at hLoSum
+  simp only [sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul,sum_ite_eq'] at hLoSum
   have hSmall : (if x∈neighbors G y then m*degreeReal G x else 0)≤8*d^3/n := by
     have hm' : m≤(2*d)^2/n :=
       hM.2.trans (div_le_div_of_nonneg_right (pow_le_pow_left₀

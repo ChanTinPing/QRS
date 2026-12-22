@@ -31,12 +31,12 @@ def NativePgwGraphChart.labelNat (F : NativePgwGraphChart G) (d : Fin r) (a : �
 theorem NativePgwGraphChart.rank_labelNat (F : NativePgwGraphChart G) (d : Fin r) {a : ℕ} (h : a<r) :
     F.rank (F.labelNat d a)=a := by
   unfold NativePgwGraphChart.labelNat NativePgwGraphChart.rank
-  rw [dif_pos h,Equiv.symm_apply_apply]
+  rw [dite_eq_left h,Equiv.symm_apply_apply]
 
 theorem NativePgwGraphChart.labelNat_rank (F : NativePgwGraphChart G) (d x : Fin r) :
     F.labelNat d (F.rank x)=x := by
   unfold NativePgwGraphChart.labelNat NativePgwGraphChart.rank
-  rw [dif_pos ((F.σ.symm x).isLt)]
+  rw [dite_eq_left ((F.σ.symm x).isLt)]
   exact F.σ.apply_symm_apply x
 
 theorem NativePgwGraphChart.parent_rank_exists (F : NativePgwGraphChart G) (x : Fin r)
@@ -49,7 +49,7 @@ theorem NativePgwGraphChart.parent_rank_exists (F : NativePgwGraphChart G) (x : 
   unfold NativePgwGraphChart.parent NativePgwGraphChart.rank
   dsimp only
   have hc' : nativePgwParentRank F.ls.sum F.D F.hU (F.σ.symm x).val<r := hc
-  rw [dif_pos hc',Equiv.symm_apply_apply]
+  rw [dite_eq_left hc',Equiv.symm_apply_apply]
   exact h
 
 theorem NativePgwGraphChart.parent_rank_matches (F : NativePgwGraphChart G) (d : Fin r)
@@ -66,7 +66,7 @@ theorem NativePgwGraphChart.parent_rank_matches (F : NativePgwGraphChart G) (d :
   dsimp only
   rw [F.rank_labelNat d hb,←he]
   unfold NativePgwGraphChart.labelNat
-  simp only [dif_pos ha]
+  simp only [dite_eq_left ha]
 
 set_option maxHeartbeats 4200000 in
 theorem NativePgwGraphChart.row_children (F : NativePgwGraphChart G) (d : Fin r)

@@ -137,7 +137,7 @@ theorem referenceActionOut_observed_next
           funext k
           rw [hMark k]
         rw [hE]
-      simp only [referenceActionKnownOut,hRun,true_and,if_true,hQ,List.head?_cons]
+      simp only [referenceActionKnownOut,hRun,true_and,ite_true,hQ,List.head?_cons]
       exact congrArg some hOutEq
   · simp [referenceActionKnownOut,hRun]
 

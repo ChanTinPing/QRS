@@ -25,7 +25,7 @@ theorem p3_three_path_factorial_sum_wide
       _=_ := by unfold timeBudget scale; field_simp; ring
   have hExp : Real.exp (3*x)≤(scale D)^24 := by
     refine (Real.exp_le_exp.mpr (by linarith : 3*x≤24*Real.log (scale D))).trans_eq ?_
-    rw [show (24:ℝ)=((24:ℕ):ℝ) by norm_num,Real.exp_nat_mul,Real.exp_log (scale_pos hD.le)]
+    rw [show (24:ℝ)=((24:ℕ):ℝ) by norm_num,Real.exp_natCast_mul,Real.exp_log (scale_pos hD.le)]
   have hSum := three_chain_sum_le_exp S T U hx 0
   simp only [pow_zero,one_mul] at hSum
   have hFac : 0≤A*(scale D)^3 := mul_nonneg hA (pow_nonneg (scale_pos hD.le).le _)
@@ -108,13 +108,13 @@ theorem p3_factorial_budget_frozen_boundaries
   have hCommon : 0≤36*(K*(n:ℝ)^σ) := by positivity
   have hLocal : 2^s*(if s<s₀ then 2*D^s*p else (4*D)^(s-s₀))≤W^s*(2*p+(D^s₀)⁻¹) := by
     by_cases hs : s<s₀
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       have hP : (2*D)^s≤W^s := pow_le_pow_left₀ (by positivity) (by unfold W; linarith) _
       calc
         _=(2*D)^s*(2*p) := by rw [mul_pow]; ring
         _≤W^s*(2*p) := mul_le_mul_of_nonneg_right hP (by positivity)
         _≤_ := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (by positivity)
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       have hs' : s₀≤s := Nat.le_of_not_gt hs
       have hB : (4*D)^(s-s₀)≤(4*D)^s*(D^s₀)⁻¹ := by
         rw [←div_eq_mul_inv]
@@ -127,7 +127,7 @@ theorem p3_factorial_budget_frozen_boundaries
         _≤2^s*((4*D)^s*(D^s₀)⁻¹) := mul_le_mul_of_nonneg_left hB (by positivity)
         _=W^s*(D^s₀)⁻¹ := by rw [show W=2*(4*D) by unfold W; ring,mul_pow (2:ℝ) (4*D) s]; ring
         _≤_ := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (by positivity)
-  convert mul_le_mul_of_nonneg_left hLocal hCommon using 1 <;> dsimp only [Y] <;> ring
+  convert mul_le_mul_of_nonneg_left hLocal hCommon using 1 <;> ring
 
 end
 end JSP960.TerminalDegreeAdaptive

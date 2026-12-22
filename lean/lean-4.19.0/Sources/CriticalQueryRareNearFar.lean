@@ -29,7 +29,7 @@ private theorem one_bitor_choose (m : ℕ) :
   cases m with
   | zero => simp
   | succ n =>
-    simp only [Nat.succ_le_succ_iff,Nat.zero_le,if_true, Nat.choose_succ_succ,
+    simp only [Nat.succ_le_succ_iff,Nat.zero_le,ite_true, Nat.choose_succ_succ,
       Nat.choose_one_right]
     omega
 
@@ -79,7 +79,7 @@ theorem true_old_far_triples (G : SimpleGraph V) [DecidableRel G.Adj]
         (∑ z ∈ C∩A, hitsNat G far z)+(∑ z ∈ C∩R, hitsNat G far z) := sum_union_inter
     omega
   apply hsplit.trans
-  apply add_le_add_right
+  refine add_le_add ?_ le_rfl
   unfold hitsNat
   rw [twoStep_incidence G (C∩A) far]
   apply sum_le_sum

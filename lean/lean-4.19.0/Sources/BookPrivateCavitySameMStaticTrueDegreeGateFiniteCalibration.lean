@@ -27,8 +27,8 @@ theorem degree_gate_prod_unit_dist {I : Type*} (A : Finset I)
     let F := ∏ j∈A,f j
     let G := ∏ j∈A,g j
     have hG₀ : 0≤G := Finset.prod_nonneg (fun j hj=>(hg' j hj).1)
-    have hG₁ : G≤1 := Finset.prod_le_one (fun j hj=>(hg' j hj).1) (fun j hj=>(hg' j hj).2)
-    rw [Finset.prod_insert hi,Finset.prod_insert hi,Finset.card_insert_of_not_mem hi,Nat.cast_add,Nat.cast_one]
+    have hG₁ : G≤1 := Finset.prod_le_one₀ (fun j hj=>(hg' j hj).1) (fun j hj=>(hg' j hj).2)
+    rw [Finset.prod_insert hi,Finset.prod_insert hi,Finset.card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     change |f i*F-g i*G|≤_
     rw [show f i*F-g i*G=f i*(F-G)+(f i-g i)*G by ring]
     refine (abs_add_le _ _).trans ?_
@@ -51,6 +51,7 @@ theorem degree_gate_normal_log_clock (h t : ℝ) (hh : 0<h) (ht : t∈Set.Icc 0 
   unfold degreeGateTime u
   rw [show 2*(Real.log (1+2*h*t)/2)=Real.log (1+2*h*t) by ring,Real.exp_log hP]
   field_simp
+  ring
 
 theorem degree_gate_finite_offpath_window (C : Catalog (E := E) (T := T))
     (τ : T) (a : ℝ≥0∞) [Fact (a≤1)]
@@ -84,11 +85,9 @@ theorem degree_gate_finite_offpath_window (C : Catalog (E := E) (T := T))
     (fun q=>1-C.degGateDepth τ a n e q t) (fun q=>1-degreeGateNormalHit M h e q u) hσ.le
     (fun q _=>by
       obtain ⟨hl,hr⟩ := degree_gate_depth_bounds C τ a n e q t ht
-      change 1-C.degGateDepth τ a n e q t∈Set.Icc 0 1
       exact ⟨by linarith [ht.2],by linarith⟩)
     (fun q hq=>by
       obtain ⟨hl,hr⟩ := hHit u hu e q (mem_sdiff.mp hq).1
-      change 1-degreeGateNormalHit M h e q u∈Set.Icc 0 1
       exact ⟨by linarith,by linarith⟩)
     (fun q hq=>by
       rw [show 1-C.degGateDepth τ a n e q t-(1-degreeGateNormalHit M h e q u)=
@@ -108,7 +107,7 @@ theorem degree_gate_finite_offpath_window (C : Catalog (E := E) (T := T))
       (Real.exp_pos (-u)).le
     calc
       _ = ((∏ q∈(C.offers e)\D,(1-degreeGateNormalHit M h e q u))-Real.exp (-u))+Real.exp (-u) := by ring
-      _ ≤ (((1+2*(D.card:ℝ)*ρ)*Real.exp η-1)*Real.exp (-u))+Real.exp (-u) := add_le_add_right H _
+      _ ≤ (((1+2*(D.card:ℝ)*ρ)*Real.exp η-1)*Real.exp (-u))+Real.exp (-u) := add_le_add_left H _
       _ = (1+2*(D.card:ℝ)*ρ)*Real.exp η * Real.exp (-u) := by ring
       _ ≤ _ := H'
   have hCard : (((C.offers e)\D).card:ℝ)≤Fintype.card T := by exact_mod_cast Finset.card_le_univ _

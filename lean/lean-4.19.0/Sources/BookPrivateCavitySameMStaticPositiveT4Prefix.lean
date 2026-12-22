@@ -72,7 +72,8 @@ noncomputable def degeneracyEquiv {A : W → W → Bool} {R : Finset (ℕ × ℕ
     have h : degeneracyDrop (degeneracyAppend hR f z)=f := by
       apply Subtype.ext
       ext i
-      simp [degeneracyDrop,degeneracyAppend]
+      change Fin.snoc (α := fun _ : Fin (m+1) => W) f.1 z.1 i.castSucc = f.1 i
+      simp
     apply Sigma.ext h
     have transportSub (a b : degeneracyEmbeddings A R m) (hab : a=b)
         (x : degeneracySlot a) (y : degeneracySlot b)
@@ -80,7 +81,8 @@ noncomputable def degeneracyEquiv {A : W → W → Bool} {R : Finset (ℕ × ℕ
       subst b
       exact heq_of_eq (Subtype.ext hxy)
     apply transportSub _ _ h
-    simp [degeneracySplit,degeneracyAppend]
+    change Fin.snoc (α := fun _ : Fin (m+1) => W) f.1 z.1 (Fin.last m) = z.1
+    simp
 
 theorem degeneracy_count_step {A : W → W → Bool} {R : Finset (ℕ × ℕ)} {m : ℕ}
     (hR : ∀ a b, (a,b)∈R → a<b) :
@@ -132,7 +134,7 @@ theorem degeneracy_count_step_bounds {A : W → W → Bool} {R : Finset (ℕ × 
     (fun f _=> (hf f).1)
   have hUpper := Finset.sum_le_sum (s := (Finset.univ : Finset (degeneracyEmbeddings A R m)))
     (fun f _=> (hf f).2)
-  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using And.intro hLower hUpper
+  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using! And.intro hLower hUpper
 
 
 noncomputable def backwardNeighbours (R : Finset (ℕ × ℕ)) (m : ℕ) : Finset (Fin m) :=

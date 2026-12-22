@@ -11,7 +11,7 @@ noncomputable section
 private theorem degree_gate_list_toFinset_map {α β : Type*} [DecidableEq α] [DecidableEq β]
     (F : α→β) (L : List α) : (L.map F).toFinset=L.toFinset.image F := by
   ext x
-  simp only [mem_image,mem_univ,true_and,List.mem_toFinset,List.mem_ofFn]
+  simp only [mem_image,List.mem_toFinset]
   simp
 theorem degree_gate_chart_fresh_embedding (C : DegreeGateCoverChart) (hUnique : degreeGateUniqueBirthTop C)
     (L : List Offer) (hL : L.Nodup) (hR : L.toFinset⊆C.roster) (hA : DegreeGateAncestral L.toFinset)

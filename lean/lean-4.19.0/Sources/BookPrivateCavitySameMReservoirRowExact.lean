@@ -11,7 +11,7 @@ def rowChoice (I J : Finset V) (flag : Bool) : Finset V := if flag then I else J
 
 noncomputable def pinnedTwoRowGraph (X : Finset (Sym2 V)) (I J : Finset V) (uv : Bool) :
     V⊕Bool → V⊕Bool → Bool
-  | .inl x, .inl y => decide (Sym2.mk (x,y)∈X)
+  | .inl x, .inl y => decide (Sym2.mk.uncurry (x,y)∈X)
   | .inl x, .inr f => decide (x∈rowChoice I J f)
   | .inr f, .inl x => decide (x∈rowChoice I J f)
   | .inr f, .inr g => if f=g then false else uv
@@ -25,8 +25,8 @@ theorem pinnedTwoRowGraph_symm (X : Finset (Sym2 V)) (I J : Finset V) (uv : Bool
   intro x y
   cases x <;> cases y
   · rename_i x y
-    simp only [pinnedTwoRowGraph,Sym2.mk_prod_swap_eq (p:=(x,y))]
-    exact congrArg (fun e => decide (e∈X)) (Sym2.mk_prod_swap_eq (p:=(x,y))).symm
+    simp only [pinnedTwoRowGraph]
+    exact congrArg (fun e => decide (e∈X)) (Sym2.eq_swap).symm
   · rfl
   · rfl
   · simp [pinnedTwoRowGraph,eq_comm]
@@ -34,7 +34,7 @@ theorem pinnedTwoRowGraph_symm (X : Finset (Sym2 V)) (I J : Finset V) (uv : Bool
 theorem exterior_triangle_free_iff (X : Finset (Sym2 V))
     (hX : ∀e∈X,¬e.IsDiag) :
     Compatible physicalTriangleSites id X ↔
-      ∀ x y z : V, Sym2.mk (x,y)∈X → Sym2.mk (x,z)∈X → Sym2.mk (y,z)∈X → False := by
+      ∀ x y z : V, Sym2.mk.uncurry (x,y)∈X → Sym2.mk.uncurry (x,z)∈X → Sym2.mk.uncurry (y,z)∈X → False := by
   constructor
   · intro h x y z hxy hxz hyz
     have hhxy : x≠y := fun he => hX _ hxy (Sym2.mk_isDiag_iff.mpr he)
@@ -53,20 +53,23 @@ theorem pinned_two_row_triangle_free_iff (X : Finset (Sym2 V)) (I J : Finset V) 
       Compatible physicalTriangleSites id X ∧
       Disjoint X (pinnedRowForbidden I J) ∧ (uv=true → Disjoint I J) := by
   let G := pinnedTwoRowGraph X I J uv
+  have hG (x y : V) : G (.inl x) (.inl y) = true ↔ Sym2.mk.uncurry (x,y) ∈ X := by
+    change decide (Sym2.mk.uncurry (x,y)∈X) = true ↔ _
+    exact decide_eq_true_iff
   constructor
   · intro h
     refine ⟨(exterior_triangle_free_iff X hX).mpr ?_,Finset.disjoint_left.mpr ?_,?_⟩
     · intro x y z hxy hxz hyz
-      exact h (.inl x) (.inl y) (.inl z) (by simpa [G,pinnedTwoRowGraph] using hxy)
-        (by simpa [G,pinnedTwoRowGraph] using hxz) (by simpa [G,pinnedTwoRowGraph] using hyz)
+      exact h (.inl x) (.inl y) (.inl z) ((hG x y).mpr hxy)
+        ((hG x z).mpr hxz) ((hG y z).mpr hyz)
     · intro e he hF
       refine Sym2.inductionOn e (fun x y he hF => ?_) he hF
       rcases Finset.mem_union.mp hF with hi|hj
       · obtain ⟨hx,hy,_⟩ := (rowForbidden_mk I x y).mp hi
-        exact h (.inl x) (.inl y) (.inr true) (by simpa [G,pinnedTwoRowGraph] using he)
+        exact h (.inl x) (.inl y) (.inr true) ((hG x y).mpr he)
           (by simpa [G,pinnedTwoRowGraph,rowChoice] using hx) (by simpa [G,pinnedTwoRowGraph,rowChoice] using hy)
       · obtain ⟨hx,hy,_⟩ := (rowForbidden_mk J x y).mp hj
-        exact h (.inl x) (.inl y) (.inr false) (by simpa [G,pinnedTwoRowGraph] using he)
+        exact h (.inl x) (.inl y) (.inr false) ((hG x y).mpr he)
           (by simpa [G,pinnedTwoRowGraph,rowChoice] using hx) (by simpa [G,pinnedTwoRowGraph,rowChoice] using hy)
     · intro huv
       apply Finset.disjoint_left.mpr
@@ -77,9 +80,9 @@ theorem pinned_two_row_triangle_free_iff (X : Finset (Sym2 V)) (I J : Finset V) 
   · rintro ⟨hComp,hD,hUV⟩
     have hEx := (exterior_triangle_free_iff X hX).mp hComp
     have hOne (x y : V) (f : Bool) (hx : x∈rowChoice I J f)
-        (hy : y∈rowChoice I J f) (hxy : Sym2.mk (x,y)∈X) : False := by
+        (hy : y∈rowChoice I J f) (hxy : Sym2.mk.uncurry (x,y)∈X) : False := by
       have hne : x≠y := fun he => hX _ hxy (Sym2.mk_isDiag_iff.mpr he)
-      have hR : Sym2.mk (x,y)∈pinnedRowForbidden I J := by
+      have hR : Sym2.mk.uncurry (x,y)∈pinnedRowForbidden I J := by
         cases f
         · exact Finset.mem_union_right _ ((rowForbidden_mk J x y).mpr ⟨hx,hy,hne⟩)
         · exact Finset.mem_union_left _ ((rowForbidden_mk I x y).mpr ⟨hx,hy,hne⟩)
@@ -93,22 +96,22 @@ theorem pinned_two_row_triangle_free_iff (X : Finset (Sym2 V)) (I J : Finset V) 
       · simp [G,pinnedTwoRowGraph] at hpq
     intro x y z hxy hxz hyz
     cases x <;> cases y <;> cases z
-    · exact hEx _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxy)
-        (by simpa [G,pinnedTwoRowGraph] using hxz) (by simpa [G,pinnedTwoRowGraph] using hyz)
+    · rename_i a b c
+      exact hEx a b c ((hG a b).mp hxy) ((hG a c).mp hxz) ((hG b c).mp hyz)
     · exact hOne _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxz)
-        (by simpa [G,pinnedTwoRowGraph] using hyz) (by simpa [G,pinnedTwoRowGraph] using hxy)
+        (by simpa [G,pinnedTwoRowGraph] using hyz) ((hG _ _).mp hxy)
     · exact hOne _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxy)
-        (by simpa [G,pinnedTwoRowGraph] using hyz) (by simpa [G,pinnedTwoRowGraph] using hxz)
+        (by simpa [G,pinnedTwoRowGraph] using hyz) ((hG _ _).mp hxz)
     · exact hTwo _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxy)
         (by simpa [G,pinnedTwoRowGraph] using hxz) hyz
     · exact hOne _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxy)
-        (by simpa [G,pinnedTwoRowGraph] using hxz) (by simpa [G,pinnedTwoRowGraph] using hyz)
+        (by simpa [G,pinnedTwoRowGraph] using hxz) ((hG _ _).mp hyz)
     · exact hTwo _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxy)
         (by simpa [G,pinnedTwoRowGraph] using hyz) hxz
     · exact hTwo _ _ _ (by simpa [G,pinnedTwoRowGraph] using hxz)
         (by simpa [G,pinnedTwoRowGraph] using hyz) hxy
     · rename_i p q r
-      cases p <;> cases q <;> cases r <;> simp [G,pinnedTwoRowGraph] at hxy hxz hyz
+      cases p <;> cases q <;> cases r <;> simp [pinnedTwoRowGraph] at hxy hxz hyz
 
 noncomputable def outsideEndpoints (e : Sym2 V) : Finset V := {physicalU e,physicalV e}
 
@@ -209,7 +212,6 @@ omit [Fintype V] in
 theorem card_symmDiff_mod_two (S T : Finset V) :
     (symmDiff S T).card%2=(S.card+T.card)%2 := by
   rw [symmDiff_def]
-  change (((S \ T)∪(T \ S)).card)%2=_
   rw [Finset.card_union_of_disjoint]
   · have hS := Finset.card_sdiff_add_card_inter S T
     have hT := Finset.card_sdiff_add_card_inter T S
@@ -226,7 +228,7 @@ theorem outsideBoundary_even (X : Finset (Sym2 V)) (hX : ∀e∈X,¬e.IsDiag) :
   | insert e X he ih =>
     have hN : physicalU e≠physicalV e := by
       intro hh
-      have hr : Sym2.mk (physicalU e,physicalV e)=e := physicalEndpoints_spec e
+      have hr : Sym2.mk.uncurry (physicalU e,physicalV e)=e := physicalEndpoints_spec e
       exact hX e (Finset.mem_insert_self _ _) (hr ▸ Sym2.mk_isDiag_iff.mpr hh)
     have hB := ih (fun a ha => hX a (Finset.mem_insert_of_mem ha))
     unfold incidenceBoundary at hB ⊢

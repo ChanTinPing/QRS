@@ -41,11 +41,11 @@ theorem late_degree_prefix_const_add_scale (T : Finset Offer) (good : ℕ→Grap
   apply sum_le_sum
   intro w hw
   by_cases hp : traceGood good 0 g w
-  · simp only [if_pos hp]
+  · simp only [ite_eq_left hp]
     change L.weight w*(c+r*f (host g w))≤L.weight w*c+r*(L.weight w*f (host g w))
     ring_nf
     exact le_rfl
-  · simp only [if_neg hp,mul_zero,add_zero]
+  · simp only [ite_eq_right hp,mul_zero,add_zero]
     exact mul_nonneg (L.weight_nonneg w hw) hc
 
 set_option maxHeartbeats 900000 in
@@ -79,8 +79,8 @@ theorem native_actual_terminal_degree_energy_late_bound {a : ℝ} (ha : 0<a)
   dsimp only at hTail
   change prob (nativeRankSampleLaw n) (fun r=>!actualRankGate T H g good r)≤_ at hBad
   have hB := (late_degree_prefix_const_add_scale T good (lateDegreeAllWedgeRisk 8 n) H g C 3
-    (by unfold C; positivity)).trans (add_le_add_left (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
-  refine hTail.trans (add_le_add hBad (mul_le_mul_of_nonneg_left (add_le_add_left hB _) (by positivity)) |>.trans_eq ?_)
+    (by unfold C; positivity)).trans (add_le_add_right (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
+  refine hTail.trans (add_le_add hBad (mul_le_mul_of_nonneg_left (add_le_add_right hB _) (by positivity)) |>.trans_eq ?_)
   unfold lateDegreePrefixEnergy
   dsimp only [T,H,g,good,C,Q]
   ring

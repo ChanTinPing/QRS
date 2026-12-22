@@ -69,8 +69,8 @@ theorem native_fine_acyclic_failure_le_long_core_trace
         (native_nonforest_fine_entails_long_core G U r M e hh)
       unfold u
       rw [hMap] at h'
-      rw [if_pos hh,if_pos h']
-    · simp only [if_neg hh]
+      rw [ite_eq_left hh,ite_eq_left h']
+    · simp only [ite_eq_right hh]
       unfold u
       split <;> norm_num
   refine h.trans ?_
@@ -81,9 +81,9 @@ theorem native_fine_acyclic_failure_le_long_core_trace
     have h := native_long_core_hole_readout G U M D
     by_cases hh : nativeLongCoreEvent (G.comap (Subtype.val : ↥U→V)) M D
     · unfold u
-      rw [if_pos hh,if_pos (h.mp hh)]
+      rw [ite_eq_left hh,ite_eq_left (h.mp hh)]
     · unfold u
-      rw [if_neg hh,if_neg (fun h'=>hh (h.mpr h'))]
+      rw [ite_eq_right hh,ite_eq_right (fun h'=>hh (h.mpr h'))]
   rw [he]
   exact native_slice_core_long_trace_budget _ M r (by simpa using hr) hr0 C ν hC hν hν1
     (fun l hl=>by simpa only [Fintype.card_coe] using hTr l hl)

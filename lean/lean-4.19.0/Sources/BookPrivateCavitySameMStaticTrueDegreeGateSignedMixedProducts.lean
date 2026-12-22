@@ -31,7 +31,7 @@ theorem degree_gate_signed_product_substitution (A : Finset T)
     rw [←sum_sub_distrib,←sum_add_distrib]
     exact sum_congr rfl (fun t _=>by ring)
   rw [hEq]
-  refine (abs_add _ _).trans ?_
+  refine (abs_add_le _ _).trans ?_
   have h₁ := degree_gate_signed_product_mixed_bound A (fun t=>f t-F t) g ε hF
   have h₂ := degree_gate_signed_product_mixed_bound A (fun t=>g t-G t) F ε hG
   exact (add_le_add (h₁.trans (mul_le_mul_of_nonneg_left hm₁ hε))
@@ -54,7 +54,7 @@ theorem degree_gate_signed_incidence_square_replace (A : Finset T)
     _ ≤ ∑ t∈A,(2*|x t|+|y t|) := by
       apply sum_le_sum
       intro t _
-      exact (abs_add _ _).trans_eq (by rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)])
+      exact (abs_add_le _ _).trans_eq (by rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)])
     _ ≤ _ := by rw [sum_add_distrib,←mul_sum]; linarith
 
 theorem degree_gate_signed_curvature_gate_extend (A : Finset T) (F F' : T→ℝ→ℝ)
@@ -78,7 +78,7 @@ theorem degree_gate_signed_curvature_gate_extend (A : Finset T) (F F' : T→ℝ�
   have hK := hC x ⟨hx'.1.le,hx'.2.le⟩
   rw [Real.norm_eq_abs, hxD, abs_div, abs_of_nonneg hb.1, div_le_iff₀ hbpos] at hK
   have hE := mul_le_mul_of_nonneg_left hb.2 hε
-  have hW := abs_add (H b-H 0) (H 0)
+  have hW := abs_add_le (H b-H 0) (H 0)
   rw [sub_add_cancel] at hW
   change |H b|≤σ+ε
   change |H 0|≤σ at hS

@@ -33,9 +33,9 @@ theorem mass_piMap [DecidableEq Y] (P : I→FiniteLaw X) (f : I→X→Y) (y : I�
   have he (x : I→X) :
       (if (fun i => f i (x i))=y then ∏ i, (P i).mass (x i) else 0) = ∏ i, g i (x i) := by
     by_cases h : (fun i => f i (x i))=y
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact prod_congr rfl fun i _ => by simp [g,congrFun h i]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       obtain ⟨i,hi⟩ : ∃ i, f i (x i)≠y i := by
         by_contra! hn
         exact h (funext hn)
@@ -76,7 +76,7 @@ theorem one_sub_prod_le (F : Finset I) (v : I→ℝ) (h : ∀ i∈F, 0≤v i ∧
     have hp := h i (mem_insert_self _ _)
     have hh := ih (fun j hj => h j (mem_insert_of_mem hj))
     have hz : 0 ≤ 1-∏ j ∈ F,v j := sub_nonneg.mpr
-      (prod_le_one (fun j hj => (h j (mem_insert_of_mem hj)).1)
+      (prod_le_one₀ (fun j hj => (h j (mem_insert_of_mem hj)).1)
         (fun j hj => (h j (mem_insert_of_mem hj)).2))
     have hf := mul_le_mul_of_nonneg_right hp.2 hz
     nlinarith

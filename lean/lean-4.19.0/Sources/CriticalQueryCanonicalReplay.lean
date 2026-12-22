@@ -97,7 +97,7 @@ theorem canonical_replay_eager (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fin
         have hBU : B⊆T.state.unseen := filter_subset _ _
         have hH : (S∩T.state.unseen)∩B=H := by
           by_contra! h
-          rw [if_neg h] at hAtom
+          rw [ite_eq_right h] at hAtom
           exact lt_irrefl _ hAtom
         have hD : children G x T.state.unseen S=H := by
           change S∩B=_
@@ -130,7 +130,7 @@ theorem canonical_replay_eager (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fin
           tauto
         rw [hNew,he]
         have hH' : (S∩T.state.unseen)∩hostHits G x T.state.unseen=H := hH
-        simpa only [B,if_pos hH'] using hAtom
+        simpa only [B,ite_eq_left hH'] using hAtom
       | restart x =>
         have hE : T.state.queue.current=[] := ht1
         have hE' : active T.state.queue=[] := by simp [active,hE,hT.2.2.2.2.2.2.2 hE]
@@ -138,7 +138,7 @@ theorem canonical_replay_eager (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fin
         have hx : x∈S∩T.state.unseen := by
           by_cases h : x∈S∩T.state.unseen
           · exact h
-          · rw [if_neg h] at hAtom
+          · rw [ite_eq_right h] at hAtom
             exact (lt_irrefl _ hAtom).elim
         have hr := canonical_observed_root G S T hT hQ x hx hE'
         refine ⟨hr.2.1,hr.2.2,?_⟩
@@ -148,14 +148,14 @@ theorem canonical_replay_eager (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fin
             · rw [hQ]; exact card_pos.mpr ⟨x,hx⟩
             · rw [hQ,←intersection_quota_restart S T.state.unseen x hx]
               exact card_le_card inter_subset_right
-          simp only [T',fifoArrival,canonicalAdvance,hE,dif_pos hOn,actualRestart]
+          simp only [T',fifoArrival,canonicalAdvance,hE,dite_eq_left hOn,actualRestart]
         rw [hNew]
         have he : S∩T.state.unseen.erase x=(S∩T.state.unseen).erase x := by
           ext z
           simp only [mem_inter,mem_erase]
           tauto
         rw [he]
-        rw [if_pos hx] at hAtom
+        rw [ite_eq_left hx] at hAtom
         exact pos_of_mul_pos_right hAtom (by positivity)
     exact .cons _ _ _ y ys hFirst.1 (ih T' ht2 (hFirst.1.invariant G S hT) hFirst.2.1 hFirst.2.2)
 

@@ -15,7 +15,7 @@ theorem p3_stage_dropped_birth (U : Finset ℕ) (ts : List (ℕ×ℕ×ℕ))
   obtain ⟨hN,hDis⟩:=degree_fresh_labels U zs (degree_dag_fresh U ts h)
   have hu : x∉U := hDis _ hx
   rw [List.map_drop]
-  simp only [p3PhysicalStage,hu,if_false,Nat.add_le_add_iff_right]
+  simp only [p3PhysicalStage,hu,ite_false,Nat.add_le_add_iff_right]
   change d≤zs.idxOf x ↔ x∈zs.drop d
   constructor
   · intro hd
@@ -30,7 +30,7 @@ theorem p3_stage_dropped_birth (U : Finset ℕ) (ts : List (ℕ×ℕ×ℕ))
     obtain ⟨j,hj,hB⟩:=List.getElem_of_mem hh
     have hI : d+j<zs.length := by simp at hj; omega
     have he : zs[d+j]=x := by simpa only [List.getElem_drop] using hB
-    rw [←he,List.idxOf_getElem hN (d+j) hI]
+    rw [←he,List.Nodup.idxOf_getElem hN (d+j) hI]
     omega
 
 theorem p3_stage_suffix_lift (U : Finset ℕ) (ts : List (ℕ×ℕ×ℕ))

@@ -53,7 +53,7 @@ theorem degree_gate_sync_zero_plain (s : DegreeGateCoverChart) (T : Finset Offer
   simp [degreeGateSyncPay,degree_gate_mean_zero,degreeGateFiniteRootPruned,
     degreeGateFiniteRoot,degreeGateFiltered]
 
-theorem degree_gate_native_cover_generator (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_native_cover_generator (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (u v : ℕ) (s0 : Offer) (T : Finset Offer) :
     let s := degreeGateCoverStart u v s0
     ∃ (Q : ℝ) (Qafter : Offer→ℝ) (K : Offer→ℝ→ℝ),
@@ -76,14 +76,14 @@ theorem degree_gate_native_cover_generator (μ : Measure ℝ) [IsProbabilityMeas
   refine ⟨Q,(fun τ=>P τ 1),K,hQ,?_,?_⟩
   · intro τ hτ
     by_cases hHit : canonicalEdge u v∈τ.edges
-    · simp only [if_pos hHit]
+    · simp only [ite_eq_left hHit]
       have hL := (hP τ).1.tendsto_at (show (1:ℝ)∈Set.Icc 0 1 by norm_num)
       have hR : Tendsto (fun k=>degreeGateSyncPay s T (0,1) (fun _=>true) τ k 1)
           atTop (𝓝 0) := by
         apply tendsto_const_nhds.congr'
         exact (eventually_ge_atTop 1).mono fun k hk=>(degree_gate_sync_one_removed_root u v s0 T τ hτ hHit k hk).symm
       exact tendsto_nhds_unique hL hR
-    · simp only [if_neg hHit]
+    · simp only [ite_eq_right hHit]
       obtain ⟨R,hR,_⟩ := degree_gate_root_limit_exists μ s (degreeGateReducedTypes T τ)
         (hTyped _) (0,1) hRoot (fun _=>true)
       have hEq := degree_gate_sync_one_rebuilt_limit μ u v s0 T τ hτ hHit (P τ 1) R

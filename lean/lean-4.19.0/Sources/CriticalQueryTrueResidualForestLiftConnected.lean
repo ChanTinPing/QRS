@@ -29,8 +29,8 @@ theorem forest_lift_supported_face_iff (F : Finset E→Prop) (m : ℕ)
         apply sum_eq_zero
         intro T _
         by_cases ht : S⊆T
-        · exact (if_pos ht).trans (le_antisymm (h' T ht) (Q.nonneg T))
-        · exact if_neg ht
+        · exact (ite_eq_left ht).trans (le_antisymm (h' T ht) (Q.nonneg T))
+        · exact ite_eq_right ht
       exact h.ne' hz
     obtain ⟨T,hST,hT⟩:=hE
     have hTop : ∃ x : ForestLiftTop F m,forestLiftTopLabels x=T := by
@@ -48,7 +48,7 @@ theorem forest_lift_supported_face_iff (F : Finset E→Prop) (m : ℕ)
     have hRD : R.card+D.card=S.card := by
       rw [←card_disjSum,toLeft_disjSum_toRight]
     have hD : m-(R.card+D.card)≤((univ:Finset (Fin m))\D).card := by
-      rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
+      rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
       omega
     obtain ⟨J,hJD,hJ⟩ := exists_subset_card_eq hD
     have hDis : Disjoint D J := by
@@ -75,9 +75,8 @@ theorem forest_lift_supported_face_iff (F : Finset E→Prop) (m : ℕ)
     change 0<uniformFaceMass Q S
     unfold uniformFaceMass
     have h := single_le_sum (f:=fun U=>if S⊆U then Q.mass U else 0)
-      (fun U _=>by dsimp only; split_ifs; exact Q.nonneg U; exact le_rfl) (mem_univ T)
-    dsimp only at h
-    rw [if_pos hST] at h
+      (fun U _=>by split_ifs; exact Q.nonneg U; exact le_rfl) (mem_univ T)
+    rw [ite_eq_left hST] at h
     exact hPos.trans_le h
 
 theorem forest_lift_faces_link_connected (F : Finset E→Prop) (m : ℕ)
@@ -102,7 +101,7 @@ theorem forest_lift_faces_link_connected (F : Finset E→Prop) (m : ℕ)
     omega
   have hUnused : ((univ:Finset (Fin m))\B.toRight).Nonempty := by
     apply Finset.card_pos.mp
-    rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
     omega
   obtain ⟨z,hz⟩:=hUnused
   have hzB : Sum.inr z∉B := fun h=>(mem_sdiff.mp hz).2 (mem_toRight.mpr h)
@@ -119,13 +118,13 @@ theorem forest_lift_faces_link_connected (F : Finset E→Prop) (m : ℕ)
   refine ⟨z',?_,?_⟩
   · have hne : x≠z' := fun h=>hzx (congrArg (fun a : UniformFaceSites Q S=>a.val) h).symm
     unfold uniformFacePairStep
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     apply div_pos _ (mul_pos (by exact_mod_cast Nat.sub_pos_of_lt (by omega : S.card+1<m)) hX.2)
     exact (forest_lift_supported_face_iff F m hDC hm q hq _).mpr
       ⟨(card_insert_le ..).trans ((Nat.succ_le_succ (card_insert_le ..)).trans (by omega)),by change F (insert (Sum.inr z) (insert x.val S)).toLeft; simpa using hFX.2⟩
   · have hne : z'≠y := fun h=>hzy (congrArg (fun a : UniformFaceSites Q S=>a.val) h)
     unfold uniformFacePairStep
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     apply div_pos _ (mul_pos (by exact_mod_cast Nat.sub_pos_of_lt (by omega : S.card+1<m)) hZ)
     exact (forest_lift_supported_face_iff F m hDC hm q hq _).mpr
       ⟨(card_insert_le ..).trans ((Nat.succ_le_succ (card_insert_le ..)).trans (by omega)),by change F (insert y.val (insert (Sum.inr z) S)).toLeft; rw [insert_comm]; simpa using hFY.2⟩

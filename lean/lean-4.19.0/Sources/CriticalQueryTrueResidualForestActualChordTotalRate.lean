@@ -39,7 +39,7 @@ theorem forest_local_chord_cost_le_site_rate (H : Finset X) (t : ForestShape)
     refine (mul_le_mul_of_nonneg_left hT (by norm_num)).trans_eq ?_
     rw [pow_succ]
     ring
-  refine (mul_le_mul_of_nonneg_left (add_le_add (add_le_add_left hMoms _) hLast)
+  refine (mul_le_mul_of_nonneg_left (add_le_add (add_le_add_right hMoms _) hLast)
     (by norm_num : (0:ℝ)≤2)).trans_eq ?_
   ring
 

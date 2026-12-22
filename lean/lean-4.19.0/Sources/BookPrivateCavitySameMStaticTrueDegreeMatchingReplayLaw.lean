@@ -95,7 +95,7 @@ theorem grid_actual_matching_expectation_from_schedule
         simp [gridScoreOn]
     have hPos := branch true
     have hNeg := branch false
-    simp only [Bool.false_eq_true,iff_false,iff_true,if_true,if_false] at hPos hNeg
+    simp only [Bool.false_eq_true,iff_false,iff_true,ite_true,ite_false] at hPos hNeg
     have hSplit := gridScoreOn_split D H hit f
     rw [hPos,hNeg] at hSplit
     have hMass : probability D H=probability D (fun x=>H x∧hit x)+probability D (fun x=>H x∧¬hit x) := by
@@ -112,10 +112,10 @@ theorem grid_actual_matching_expectation_from_schedule
           probability D H-probability D H*gridClockHazard P p q := by linarith only [hMass,hPosMass]
       have hSt : state'=afterLinkPair state (e q.1) := by simp [state',linkMatchStep,hAct,afterLinkPair]
       rw [hSplit,hPosMass,hNegMass,hSt]
-      simp only [linkValueOneClock,if_pos hAct,linkJump]
+      simp only [linkValueOneClock,ite_eq_left hAct,linkJump]
       ring
     · have hSt : state'=state := by simp [state',linkMatchStep,hAct]
-      rw [hSplit,hSt,linkValueOneClock,if_neg hAct,mul_zero,add_zero,hMass]
+      rw [hSplit,hSt,linkValueOneClock,ite_eq_right hAct,mul_zero,add_zero,hMass]
       ring
 
 end

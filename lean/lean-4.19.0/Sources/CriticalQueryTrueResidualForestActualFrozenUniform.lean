@@ -40,6 +40,7 @@ theorem finite_uniform_given_event_is_uniform_fibre
   by_cases hx : A x
   · simp [hx,vetoWeight,uniformFinite]
     field_simp
+    exact Or.inl trivial
   · simp [hx,vetoWeight]
 
 theorem forest_uniform_law_through_equiv {Y Z : Type*}
@@ -49,10 +50,10 @@ theorem forest_uniform_law_through_equiv {Y Z : Type*}
   funext x
   change (∑ f,if u f=x then (uniformFinite Z).mass f else 0)=(uniformFinite Y).mass x
   rw [sum_eq_single (u.symm x)]
-  · rw [if_pos (u.apply_symm_apply x)]
+  · rw [ite_eq_left (u.apply_symm_apply x)]
     exact congrArg (fun n : ℕ=>1/(n:ℝ)) (Fintype.card_congr u)
   · intro j _ hj
-    exact if_neg (fun h=>hj (u.apply_eq_iff_eq_symm_apply.mp h))
+    exact ite_eq_right (fun h=>hj (u.eq_symm_apply.symm.mp h))
   · simp
 
 set_option maxHeartbeats 1800000 in

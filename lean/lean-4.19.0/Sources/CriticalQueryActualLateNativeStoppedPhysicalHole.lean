@@ -46,7 +46,7 @@ theorem native_true_tape_has_positive_sample_witness
     by_cases hS : S∈T.state.unseen.powersetCard T.quota
     · have hZero := le_antisymm (hb S hS) ((orderedSampleTape G W S j T).nonneg w)
       simp [hZero]
-    · have hZero : Y.mass S=0 := by unfold Y retainedSliceLaw; exact if_neg hS
+    · have hZero : Y.mass S=0 := by unfold Y retainedSliceLaw; exact ite_eq_right hS
       simp [hZero]
   exact hw.ne' (h.symm.trans hh)
 

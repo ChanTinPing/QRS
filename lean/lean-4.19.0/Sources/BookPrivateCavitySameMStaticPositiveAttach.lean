@@ -28,7 +28,7 @@ theorem positiveAttach_deleted_le (F : Finset (V×V)) (Old : Finset V) (a : V)
     _ ≤ ∑ _v∈Old.erase a,2 := Finset.sum_le_sum (fun v _=>hIndeg v)
     _ = _ := by simp [Finset.card_erase_of_mem ha, mul_comm]
   have hPart : R.card+(positiveFreshAttach F Old).card=F.card :=
-    Finset.filter_card_add_filter_neg_card_eq_card (s:=F) (p:=fun e=>e.2∈Old)
+    Finset.card_filter_add_card_filter_not (s:=F) (p:=fun e=>e.2∈Old)
   omega
 
 theorem positiveAttach_union_capacity (E F : Finset (V×V)) (Old : Finset V) (a : V)
@@ -77,15 +77,15 @@ theorem positiveAttach_preserves_rank (E F : Finset (V×V)) (Old : Finset V)
       combinedAttachRank Old R a b e.1 < combinedAttachRank Old R a b e.2 := by
   intro e he
   rcases Finset.mem_union.mp he with he|he
-  · simpa only [combinedAttachRank,if_pos (hE e he).1,if_pos (hE e he).2] using hA e he
+  · simpa only [combinedAttachRank,ite_eq_left (hE e he).1,ite_eq_left (hE e he).2] using hA e he
   · have hF := Finset.mem_filter.mp he
     unfold combinedAttachRank
-    rw [if_neg hF.2]
+    rw [ite_eq_right hF.2]
     by_cases hOld₁ : e.1∈Old
-    · rw [if_pos hOld₁]
+    · rw [ite_eq_left hOld₁]
       have h := hOld e.1 hOld₁
       omega
-    · rw [if_neg hOld₁]
+    · rw [ite_eq_right hOld₁]
       exact Nat.add_lt_add_left (hB e hF.1) R
 
 end JSP960.BookPrivateCavity.SameM

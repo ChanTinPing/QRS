@@ -20,7 +20,7 @@ def p3PlanCalls (focus : Fin 3→Finset (HostEdge g)) : List (Call (Fin 3) g os 
 
 theorem p3_calls_deadline (focus : Fin 3→Finset (HostEdge g)) (t : ℝ) :
     (p3PlanCalls (os:=os) (L:=L) focus).map (fun c=>(c,t))=pathThreeRootPlan focus t := by
-  simp [p3PlanCalls,pathThreeRootPlan,List.map_ofFn]
+  simp [p3PlanCalls,pathThreeRootPlan]
 
 structure P3SeedReplayGeometry (z x : Fin n) (q : Fin n×Fin n)
     (focus : Fin 3→Finset (HostEdge g)) where
@@ -92,7 +92,7 @@ theorem p3_private_actual_abort_seed_mass
   let roots (q : Fin n×Fin n) := fun c=>∃ t,(c,t)∈plan q
   let labels (q : Fin n×Fin n) : Finset ℕ := {z.val,x.val,q.1.val,q.2.val}
   let seed (q : Fin n×Fin n) := if h : q∈A then (G q h).seed else ∅
-  have hs (q : Fin n×Fin n) (hq : q∈A) : seed q=(G q hq).seed := dif_pos hq
+  have hs (q : Fin n×Fin n) (hq : q∈A) : seed q=(G q hq).seed := dite_eq_left hq
   let IsOld (q : Fin n×Fin n) := q.1.val∈H ∨ q.2.val∈H
   let Init (q : Fin n×Fin n) : Set Ω := if IsOld q then Set.univ else ∅
   let U (q : Fin n×Fin n) : Set Ω := {get | p3PlanChecked i (p3PlanCalls (os:=os) (L:=L) (focus q))
@@ -122,14 +122,14 @@ theorem p3_private_actual_abort_seed_mass
   have hPlanCap (q : Fin n×Fin n) (r : Call (Fin 3) g os L×ℝ) (hr : r∈plan q) :
       fuel+r.1.history.back.length≤L+1 := by
     rw [(hPlan q r hr).1]
-    simpa [rootCall] using hF
+    simpa [rootCall] using! hF
   have hU (q : Fin n×Fin n) (hq : q∈A) : (μ (U q)).toReal≤
       (if IsOld q then (1:ℝ) else 0)+(μ (Cap q)).toReal+(μ (Extra q)).toReal+
         ∑ p∈T,(μ (Old q p)).toReal := by
     have heq : μ (U q)=μ (U q∩Box) := by
       apply measure_congr
       filter_upwards [hBox] with get hg
-      exact propext ⟨fun h=>⟨h,hg⟩,fun h=>h.1⟩
+      exact ⟨fun h=>⟨h,hg⟩,fun h=>h.1⟩
     rw [heq]
     have hSub : U q∩Box⊆Init q∪Cap q∪Extra q∪(⋃ p : T,Old q p.val) := by
       intro get hget
@@ -153,7 +153,7 @@ theorem p3_private_actual_abort_seed_mass
       · exact Or.inl (Or.inl (Or.inr ⟨hget.2,hCap⟩))
       · by_cases hC : 3*J<(trialsTrace (plan q) fuel get).countP degreeEntryBit
         · exact Or.inl (Or.inl (Or.inr ⟨hget.2,hC⟩))
-        · exact Or.inl (Or.inr ⟨by simpa only [hs q hq] using hBad,Nat.le_of_not_gt hC⟩)
+        · exact Or.inl (Or.inr ⟨by simpa only [hs q hq] using! hBad,Nat.le_of_not_gt hC⟩)
       · obtain ⟨r,rfl⟩:=(path_three_root_plan_membership _ _ _).mp hr
         exact Or.inr (mem_iUnion.mpr ⟨⟨(r,w),mem_product.mpr ⟨mem_univ _,hw'⟩⟩,hOld⟩)
     have hM₀ := ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (μ:=μ) hSub)
@@ -187,7 +187,7 @@ theorem p3_private_actual_abort_seed_mass
       (by intro q hq row hr e he; exact (G q hq).seedEnds _ ((hPlanOwn q hq row hr e he).1))
       (by intro q hq row hr; rw [(hPlan q row hr).1]; exact (G q hq).anchors _)
       (fun q hq=>(G q hq).seeds) (fun q hq=>(G q hq).labels)
-    simpa only [Finset.card_univ,Fintype.card_fin,p3InternalCost] using h
+    simpa only [Finset.card_univ,Fintype.card_fin,p3InternalCost] using! h
   have hOldCost (p : Fin 3×ℕ) (hp' : p∈T) :
       (∑ q∈A,(μ (Old q p)).toReal)/(A.card:ℝ) ≤ p3ExternalCost n ell σ D := by
     let v : Fin n := ⟨p.2,hOld _ (mem_product.mp hp').2⟩

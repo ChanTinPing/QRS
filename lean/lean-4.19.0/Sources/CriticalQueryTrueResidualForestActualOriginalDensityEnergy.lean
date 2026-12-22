@@ -56,10 +56,10 @@ theorem forest_original_density_source_energy_scale (R p h E β B U K M V W : �
     have h3' := mul_le_mul_of_nonneg_left h3 (show 0≤81000000*R^5 by positivity)
     have h4' := mul_le_mul_of_nonneg_left h4 (show 0≤1600*R^5 by positivity)
     have h5' := mul_le_mul_of_nonneg_left h5 (show 0≤1922*R^5 by positivity)
-    have hId1 : 300*R^5*((E+4)^2/R^2)=300*R^3*(E+4)^2 := by field_simp; ring
-    have hId3 : 81000000*R^5*((B+1)^2/R)=81000000*(B+1)^2*R^4 := by field_simp; ring
-    have hId4 : 1600*R^5*(U^2/R^7)=1600*(U/R)^2 := by field_simp; ring
-    have hId5 : 1922*R^5*((1+K)^2/R)=1922*(1+K)^2*R^4 := by field_simp; ring
+    have hId1 : 300*R^5*((E+4)^2/R^2)=300*R^3*(E+4)^2 := by field_simp
+    have hId3 : 81000000*R^5*((B+1)^2/R)=81000000*(B+1)^2*R^4 := by field_simp
+    have hId4 : 1600*R^5*(U^2/R^7)=1600*(U/R)^2 := by field_simp
+    have hId5 : 1922*R^5*((1+K)^2/R)=1922*(1+K)^2*R^4 := by field_simp
     rw [hId1] at h1'
     rw [hId3] at h3'
     rw [hId4] at h4'
@@ -81,7 +81,7 @@ theorem forest_original_density_source_energy_scale (R p h E β B U K M V W : �
       (div_le_div_of_nonneg_left hY (by positivity) hP') hR0.le
     _ ≤ R*((R^5*(300*S+36864*S+81000000*S+1600*S+1922*S))/(R^6/16384)) :=
       mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hY' (by positivity)) hR0.le
-    _ = 16384*(300*S+36864*S+81000000*S+1600*S+1922*S) := by field_simp; ring
+    _ = 16384*(300*S+36864*S+81000000*S+1600*S+1922*S) := by field_simp
     _ ≤ _ := by linarith only [hS]
 
 #print axioms forest_original_density_source_energy_scale

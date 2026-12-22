@@ -41,7 +41,7 @@ theorem path_three_root_plan_focus_owner (focus : Fin 3→Finset (HostEdge g)) (
   refine ⟨hSeed i,?_⟩
   unfold owner
   let h : ∃ j,N j=N i := ⟨i,rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg root (hInj (Classical.choose_spec h))
 
 theorem path_three_root_plan_pairwise (focus : Fin 3→Finset (HostEdge g)) (t : ℝ) :

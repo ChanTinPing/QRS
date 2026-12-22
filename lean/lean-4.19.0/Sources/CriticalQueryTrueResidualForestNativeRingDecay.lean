@@ -15,8 +15,9 @@ theorem forest_cycle_geometric_sum (z : ℝ) (hz : 0≤z) (hz1 : z<1) (L : ℕ) 
   | succ L ih =>
     rw [sum_range_succ']
     simp_rw [pow_succ',←mul_sum,pow_zero]
-    refine (add_le_add_right (mul_le_mul_of_nonneg_left ih hz) _).trans_eq ?_
+    refine (add_le_add_left (mul_le_mul_of_nonneg_left ih hz) _).trans_eq ?_
     field_simp [ha'.ne']
+    ring
 
 theorem forest_shifted_ring_decay (I : Finset ℕ) (M : ℕ)
     (hI : I⊆range M) (hMin : ∀ j∈I,5≤j) (δ : ℝ) (hδ : 0≤δ) (hδ1 : δ<1) :

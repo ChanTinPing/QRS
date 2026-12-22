@@ -17,13 +17,12 @@ theorem native_true_joint_tape_mean (G : SimpleGraph V) [DecidableRel G.Adj]
     (f : Path (IntegerAction W×OrderedArrival W V) n→ℝ) :
     pathMean (orderedSampleJoint G T W n) (fun z=>f z.2)=pathMean (orderedTrueTape G W n T) f := by
   classical
-  letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
+  let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
   have h := ordered_sample_joint_true_tape_and_residual G T W n hCap
   dsimp only at h
   have he := congrArg (fun P=>pathMean P (fun (z : Path (IntegerAction W×OrderedArrival W V) n×Finset V)=>f z.1)) h
-  dsimp only at he
   rw [pathMean_mapLaw,pathMean_join_exact] at he
-  simpa only [Function.comp_apply,finite_path_mean_const] using he
+  simpa only [Function.comp_apply,finite_path_mean_const] using! he
 
 theorem native_graph_event_mean_mem_unit {A : Type*} [Fintype A] [DecidableEq A]
     (P : FiniteLaw A) (E : Finset A) :
@@ -87,7 +86,7 @@ theorem native_true_labelled_adjacency_vs_completed_prefix_average
     rw [native_roll_closed_hole_mean,pathMean_mapLaw]
     unfold J orderedSampleJoint
     rw [pathMean_join_exact]
-    simp only [finite_path_mean_const,Function.comp_apply]
+    simp only [finite_path_mean_const]
     rfl
   have hB : pathMean (applyFiniteRandomKernel P C) f=pathMean J (fun z=>b z.2) := by
     rw [native_roll_closed_hole_mean]
@@ -126,7 +125,7 @@ theorem native_true_labelled_adjacency_vs_completed_prefix_average
     have hbOb (x : X) :
         (if O x=some j then b x.2 else 0)=(if O x=some j then b' (takeTape n j hj x.2) else 0) := by
       by_cases h : O x=some j
-      · simp only [h,if_true]
+      · simp only [h,ite_true]
         unfold b b' C
         have e := native_visible_closed_graph_literal_stop G W r K n d x.2 j' h
         dsimp only at e
@@ -147,7 +146,7 @@ theorem native_true_labelled_adjacency_vs_completed_prefix_average
     apply native_path_mean_abs_bound_by_cost
     intro w hw
     by_cases h : firstLateEmpty K j (mapPath Prod.fst j w)=some j
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       exact native_true_splice_row_event_diff G W r K j hr (hj.trans hn) d hCap w hw h q hq h1 EV
     · simp [h]
   have hBudget := native_partition_total_variation_charge J O n hO δ bound

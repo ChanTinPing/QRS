@@ -45,8 +45,8 @@ theorem degree_fork_concat_inj_at_lengths (a b : ℕ) (x y : DegreeForkWords os)
   obtain ⟨p',q',s'⟩:=y
   simp only [degreeForkConcat] at he
   have h1 := congrArg (List.take a) he
-  rw [List.take_append_eq_append_take,List.take_append_eq_append_take,
-    List.take_append_eq_append_take,List.take_append_eq_append_take,
+  rw [List.take_append,List.take_append,
+    List.take_append,List.take_append,
     List.length_append,List.length_append,hx.1,hx.2,hy.1,hy.2] at h1
   have h0 : a-(a+b)=0 := by omega
   simp only [Nat.sub_self,h0,List.take_zero,List.append_nil] at h1
@@ -55,7 +55,7 @@ theorem degree_fork_concat_inj_at_lengths (a b : ℕ) (x y : DegreeForkWords os)
   subst p'
   simp only [List.append_assoc,List.append_cancel_left_eq] at he
   have h2 := congrArg (List.take b) he
-  rw [List.take_append_eq_append_take,List.take_append_eq_append_take,hx.2,hy.2,Nat.sub_self,
+  rw [List.take_append,List.take_append,hx.2,hy.2,Nat.sub_self,
     List.take_zero,List.take_zero,List.append_nil,List.append_nil,
     List.take_of_length_le (show q.length≤b from hx.2.le),
     List.take_of_length_le (show q'.length≤b from hy.2.le)] at h2

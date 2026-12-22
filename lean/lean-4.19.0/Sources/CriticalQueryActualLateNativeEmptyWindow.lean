@@ -60,11 +60,11 @@ theorem native_late_empty_window_arithmetic (a η : ℝ) (ha : (3/4:ℝ)≤a) (h
   have hKUp : (K:ℝ)≤R^a := ((Nat.cast_le).mpr (show K≤T by omega)).trans hTup
   have hQlow : 1/2≤q*(r:ℝ) := by
     have h := mul_le_mul hqL hrL hR0.le hq0.le
-    have he : 1/(2*R)*R=1/2 := by field_simp [hR0.ne']; ring
+    have he : 1/(2*R)*R=1/2 := by field_simp [hR0.ne']
     rwa [he] at h
   have hQup : (r:ℝ)*q≤4 := by
     have h := mul_le_mul hrU hqU hq0.le (show 0≤2*R by positivity)
-    exact h.trans_eq (by field_simp [hR0.ne'] <;> ring)
+    exact h.trans_eq (by field_simp [hR0.ne']; ring)
   have hQgate : q^3≤1/2 := by
     have h := pow_le_pow_left₀ hq0.le (hqU.trans
       (div_le_div_of_nonneg_left (show (0:ℝ)≤2 by norm_num) (by norm_num) hR3)) 3
@@ -143,7 +143,7 @@ theorem native_late_empty_miss_power_from_prefix (a η : ℝ)
     (by simpa only [hS] using hR0) (by simpa only [hS] using hQU)
     hQ3 (by simpa only [hS] using hV) A ζ hTV
   rw [hS] at hU
-  exact hU.trans (add_le_add_left hTail ζ)
+  exact hU.trans (add_le_add_right hTail ζ)
 
 #print axioms native_late_empty_window_arithmetic
 #print axioms native_late_empty_miss_power_from_prefix

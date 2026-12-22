@@ -25,7 +25,7 @@ theorem physical_ordinal_surplus_readout_on_birth
     (z : Path (Option V) k.val) :
     physicalOrdinalSurplusReadout G Y k E code (orderedChildPayload k z)=
       (actualRetainedRowMark G Y k.val E z).map code := by
-  simp only [physicalOrdinalSurplusReadout,orderedChildPayload,dif_pos rfl, dite_true]
+  simp only [physicalOrdinalSurplusReadout,orderedChildPayload, dite_true]
 
 theorem actual_late_ordinal_surplus_row_causal_interface
     (G : SimpleGraph V) [DecidableRel G.Adj] (Wh : FixedRawHostWindow G)
@@ -63,12 +63,12 @@ theorem actual_late_ordinal_surplus_row_causal_interface
   obtain ⟨raw,hw,hBound⟩:=actual_late_exact_surplus_row_tv_bill G Wh T W d D hD h x xs hNow hGen hInv
     hRoot hK hRoom m.val hm E Y hDiff hMass
   refine ⟨raw,hw,?_⟩
-  dsimp only
+
   change halfMassL1 (mapLaw (orderedCursorUpdate G W (canonicalArrival S) (some m))
     (physicalOrdinalSurplusReadout G Y m E code)) _≤_
   rw [hArrival]
   change halfMassL1 (mapLaw (if hp : m.val≤H.card then physicalOrderedChildFiber H m hp else dummy none) _) _≤_
-  rw [dif_pos hm]
+  rw [dite_eq_left hm]
   change halfMassL1 (mapLaw (mapLaw P (orderedChildPayload m)) _) _≤_
   rw [map_comp_law]
   have he : physicalOrdinalSurplusReadout G Y m E code ∘ orderedChildPayload m =

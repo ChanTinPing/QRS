@@ -74,12 +74,12 @@ theorem forest_planted_physical_labelled_to_pgw
     intro X _
     by_cases he : n<(forestPlantedReachSet G (K ω∪X) (K ω)).card
     · have ht : (n:ℝ)<((forestPlantedReachSet G (K ω∪X) (K ω)).card:ℝ) := by exact_mod_cast he
-      simp only [A₀,if_pos he,if_pos ht,le_rfl]
+      simp only [ite_eq_left he,ite_eq_left ht,le_rfl]
     · have ht : ¬(n:ℝ)<((forestPlantedReachSet G (K ω∪X) (K ω)).card:ℝ) := by exact_mod_cast he
-      simp only [A₀,if_neg he,if_neg ht,le_rfl]
+      simp only [ite_eq_right he,ite_eq_right ht,le_rfl]
   have hP : halfMassL1 De Ph≤u+c := by
     change halfMassL1 De Ph≤pathMean P A₀+c at hp
-    exact hp.trans (add_le_add_right hTail' _)
+    exact hp.trans (add_le_add_left hTail' _)
   have hRef := forest_planted_packet_count_to_labelled_canvas P G K k hk q lam nu R hq hRates
     hRoot hlam hν hν₁ hR φ f hφ hev hf W n r d μ hμ n C A e hn0 hC hA he
     (fun ω X hX hL=>hGood ω X hX (by exact_mod_cast hL))

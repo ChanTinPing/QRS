@@ -29,15 +29,15 @@ theorem forest_slice_union3 (R : Finset V) (k : ℕ) (A B C D : Finset V→Prop)
   apply sum_le_sum
   intro S hS
   by_cases ha : A S
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     rcases h S hS ha with hb|hc|hd
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       split <;> split <;> norm_num
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       split <;> split <;> norm_num
-    · rw [if_pos hd]
+    · rw [ite_eq_left hd]
       split <;> split <;> norm_num
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     split <;> split <;> split <;> norm_num
 
 omit [DecidableEq V] in
@@ -50,8 +50,8 @@ theorem forest_slice_indicator_congr (R : Finset V) (k : ℕ) (A B : Finset V→
   intro S _
   dsimp only
   by_cases ha : A S
-  · rw [if_pos ha,if_pos ((h S).mp ha)]
-  · rw [if_neg ha,if_neg (fun hb=>ha ((h S).mpr hb))]
+  · rw [ite_eq_left ha,ite_eq_left ((h S).mp ha)]
+  · rw [ite_eq_right ha,ite_eq_right (fun hb=>ha ((h S).mpr hb))]
 
 set_option maxHeartbeats 1600000 in
 theorem forest_actual_hole_density_adaptive_tail
@@ -113,8 +113,8 @@ theorem forest_actual_hole_density_adaptive_tail
     · obtain ⟨J,hJ,h1,v,hv,he⟩ := h1
       have hK' : BR S := ⟨J,hJ,h1.trans hK,v,hv,he⟩
       have h1' : forestHoleRowsBad G R S 1 p E := ⟨J,hJ,h1,v,hv,he⟩
-      rw [if_pos h1',if_pos hK']
-    · rw [if_neg h1]
+      rw [ite_eq_left h1',ite_eq_left hK']
+    · rw [ite_eq_right h1]
       split <;> norm_num
   have hBad : sliceMean R k (fun S=>if ForestGoodHoleRows G R S p E then 0 else 1)≤β := by
     apply forest_actual_single_omission_bad_mass
@@ -148,10 +148,9 @@ theorem forest_actual_hole_density_adaptive_tail
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply sum_le_sum
   intro S _
-  dsimp only
   by_cases ha : A S
-  · exact Eq.le ((if_pos ha).trans (if_pos ha).symm)
-  · exact Eq.le ((if_neg ha).trans (if_neg ha).symm)
+  · exact Eq.le ((ite_eq_left ha).trans (ite_eq_left ha).symm)
+  · exact Eq.le ((ite_eq_right ha).trans (ite_eq_right ha).symm)
 
 end
 end JSP960.CriticalQuery.FixedSample

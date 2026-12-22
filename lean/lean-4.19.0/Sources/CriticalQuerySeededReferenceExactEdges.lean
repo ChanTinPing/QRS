@@ -25,7 +25,7 @@ theorem seeded_reference_positive_next (R : Finset V) (s : RefFIFOState V) (x : 
         have hne : v≠u := fun hh=>hD.2 (hh ▸ hD.1)
         refine ⟨card_pair hne,?_⟩
         simp only [seededReferenceFIFO,referenceBirthOnlyFIFO,AnchoredExposure.next,refBirthOnlyQuery,
-          refFIFOUpdate,hCap,hS,hD,if_false,if_true,Option.elim,hx,true_and,not_false_eq_true]
+          refFIFOUpdate,hCap,hS,hD,ite_false,ite_true,Option.elim,hx,true_and,not_false_eq_true]
         intro j hj
         rcases mem_insert.mp hj with rfl|hj
         · exact mem_insert_of_mem hD.1

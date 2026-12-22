@@ -34,7 +34,7 @@ theorem explicit_count_update_joint_atoms
       ((L (h.map Prod.fst)).mass a*(pathLaw L (a::h.map Prod.fst) n).mass as)*
       ((M h a).mass z*(fixedCountExplicitUpdates M n ((a,z)::h) as).mass zs)
     rw [ih]
-    simp only [List.map_cons,Prod.fst]
+    simp only [List.map_cons]
     ring
 
 theorem explicit_count_update_disintegration

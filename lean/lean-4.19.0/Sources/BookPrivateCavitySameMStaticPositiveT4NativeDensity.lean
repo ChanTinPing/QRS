@@ -61,9 +61,6 @@ theorem t4_scaled_density_rankCarrier (V : Type*) [Fintype V] [DecidableEq V]
     _ = Real.sqrt (m:ℝ)*(2*M/((Real.sqrt ((m:ℝ)+2))^2*(((m:ℝ)+2)-1))) := by rw [hS]
     _ = _ := by
       field_simp [hs.ne',hb.ne',show (m:ℝ)+2-1≠0 by linarith]
-      ring_nf
-      rw [show (2:ℝ)+(m:ℝ)=(m:ℝ)+2 by ring,hS]
-      ring
 
 theorem t4_densityScale_tendsto : Tendsto t4DensityScale atTop (𝓝 t4FreeB) := by
   have ht : Tendsto (fun m : ℕ => (m:ℝ)+2) atTop atTop :=
@@ -75,7 +72,8 @@ theorem t4_densityScale_tendsto : Tendsto t4DensityScale atTop (𝓝 t4FreeB) :=
     intro m
     have hm : 0<((m:ℝ)+2) := by positivity
     field_simp [hm.ne']
-  simpa only [t4DensityScale,Real.sqrt_one,mul_one] using hRat.sqrt.const_mul t4FreeB
+    exact add_sub_cancel_right _ _
+  simpa only [t4DensityScale,Real.sqrt_one,mul_one] using! hRat.sqrt.const_mul t4FreeB
 
 theorem t4_edge_relative_variance_tendsto :
     Tendsto (fun n=>mean (t4RankN n) (fun r=>((t4CountEdges n r:ℝ)/t4MeanScale n-1)^2))

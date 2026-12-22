@@ -9,14 +9,14 @@ open scoped BigOperators ENNReal Classical
 noncomputable section
 variable {I : Type*} [Fintype I]
 
-theorem degree_gate_strict_walk_probability (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_strict_walk_probability (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (P : List I) (hn : P.Nodup) :
     JSP960.PriorityClockLaw.clockMeasure μ {x : I→ℝ | StrictMono (x ∘ P.get)} =
       (P.length.factorial:ℝ≥0∞)⁻¹ := by
   let emb : Fin P.length ↪ I := ⟨P.get,List.nodup_iff_injective_get.mp hn⟩
   exact ordered_path_probability μ emb
 
-theorem degree_gate_walk_raw_union (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_walk_raw_union (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (adj : I→Finset I) (R : Finset I) (B : ℕ) (hAdj : ∀ u,(adj u).card≤B) (d : ℕ) :
     JSP960.PriorityClockLaw.clockMeasure μ {x : I→ℝ | ∃ P∈degreeGateEndingWalks adj R d,StrictMono (x ∘ P.get)} ≤
       ((R.card*B^d:ℕ):ℝ≥0∞)*((d+1).factorial:ℝ≥0∞)⁻¹ := by
@@ -38,7 +38,7 @@ theorem degree_gate_walk_raw_union (μ : Measure ℝ) [IsProbabilityMeasure μ] 
         rw [degree_gate_strict_walk_probability μ P hND, degree_gate_walk_length adj R P d hM]
       rw [sum_congr rfl hP]
       simp
-    _ ≤ _ := mul_le_mul_right' (by
+    _ ≤ _ := mul_le_mul_left (by
       exact_mod_cast (card_filter_le (degreeGateEndingWalks adj R d) List.Nodup).trans
         (degree_gate_endingwalk_bound adj R B hAdj d)) _
 end

@@ -48,24 +48,23 @@ theorem forest_rank_two_negative_of_parallel_chart
     change a*(if e x≠e y ∧ F (insert (e y).val (insert (e x).val S)).toLeft then
       forestPolarizedCoefficient m (insert (e y).val (insert (e x).val S)).toLeft.card u else 0)=_
     have hn (r : R) : r.val∉S.toLeft := fun h=>r.property.1 (mem_toLeft.mp h)
-    have hCard1 (r : R) : (insert r.val S.toLeft).card=s+1 := card_insert_of_not_mem (hn r)
+    have hCard1 (r : R) : (insert r.val S.toLeft).card=s+1 := card_insert_of_notMem (hn r)
     rcases x with x|x <;> rcases y with y|y
     · rw [heL,heL]
       simp only [toLeft_insert_inl]
       by_cases hxy : x=y
       · subst y
         simp [W,forestTwoBlockPairWeight]
-      · have hexy : e (Sum.inl x)≠e (Sum.inl y) := fun h=>hxy (Sum.inl.inj (e.injective h))
-        have hy : y.val∉insert x.val S.toLeft :=
+      · have hy : y.val∉insert x.val S.toLeft :=
           fun h=>(mem_insert.mp h).elim (fun h'=>hxy (Subtype.ext h'.symm)) (hn y)
-        rw [card_insert_of_not_mem hy,hCard1]
-        simp only [hexy,true_and,hChart x y hxy,W,forestTwoBlockPairWeight,w₂]
+        rw [card_insert_of_notMem hy,hCard1]
+        simp only [hChart x y hxy,W,forestTwoBlockPairWeight,w₂]
         by_cases hK : κ x=κ y <;> simp [hK,hxy,show s+1+1=s+2 by omega]
     · rw [heL,heR]
-      have hexy : e (Sum.inl x)≠e (Sum.inr y) := fun h=>Sum.noConfusion (e.injective h)
+      have hexy : e (Sum.inl x)≠e (Sum.inr y) := fun h=>(nomatch e.injective h)
       simp [hexy,x.property.2,hCard1,W,forestTwoBlockPairWeight,w₁]
     · rw [heR,heL]
-      have hexy : e (Sum.inr x)≠e (Sum.inl y) := fun h=>Sum.noConfusion (e.injective h)
+      have hexy : e (Sum.inr x)≠e (Sum.inl y) := fun h=>(nomatch e.injective h)
       simp [hexy,y.property.2,hCard1,W,forestTwoBlockPairWeight,w₁]
     · rw [heR,heR]
       by_cases hxy : x=y

@@ -34,7 +34,7 @@ theorem t4Risk_zero_of_missing {v : ℕ} (F : Finset Edge) (U : Finset ℕ) (lab
   have hs (r s : {e // e∈F}) (a b c : Fin d) (code : CodeEvent.Code n v a.1 b.1 c.1) :
       ¬isLive code (fun i=>{(t4IndexPair r s i : {e // e∈F}).val}) F labels G :=
     fun h=>hF (((FixedGate.guard_spec _ _ _ _ h.1).1).trans h.2)
-  simp only [t4Risk,t4ShortScore,pay,if_neg hP,hF,false_and,if_false,hs,Finset.sum_const_zero,add_zero]
+  simp only [t4Risk,t4ShortScore,pay,ite_eq_right hP,hF,false_and,ite_false,hs,Finset.sum_const_zero,add_zero]
 
 set_option maxHeartbeats 1300000 in
 theorem t4_host_suffix_sandwich
@@ -68,7 +68,7 @@ theorem t4_host_suffix_sandwich
   let focus (r : Root) : Finset (HostEdge G) := {⟨r.1,hF r.2⟩}
   let tags : List Root := Finset.univ.toList
   have hFoc (r : Root) : physicalFocus (focus r)={r.1} := by simp [focus,physicalFocus]
-  letI : Nontrivial Root := Fintype.one_lt_card_iff_nontrivial.mp (by
+  let : Nontrivial Root := Fintype.one_lt_card_iff_nontrivial.mp (by
     change 1<Fintype.card {e // e∈F}
     simpa only [Fintype.card_coe] using Nat.lt_of_succ_le hN)
   have hRank := t4_fixed_host_rank_coupling (L:=fuel) (g:=G) (os:=os)
@@ -101,7 +101,7 @@ theorem t4_host_suffix_sandwich
         (if seedExtra G F U then 1 else 0)+t4ShortScore Subtype.val F labels r s d n D G)) =
       t4Risk F U labels d n B D G := by
     have hp : ∀ e∈F,e∈G := fun e he=>List.mem_toFinset.mp (hF he)
-    simp only [t4Risk,pay,if_pos hp,hF,true_and]
+    simp only [t4Risk,pay,ite_eq_left hp,hF,true_and]
     apply Finset.sum_congr (by ext r; exact ⟨fun _=>Finset.mem_attach _ _,fun _=>Finset.mem_univ _⟩)
     intro r _
     apply Finset.sum_congr (by ext r; exact ⟨fun _=>Finset.mem_attach _ _,fun _=>Finset.mem_univ _⟩)
@@ -166,12 +166,12 @@ theorem t4_prefix_probability_sandwich (T : Finset Offer) (good : ℕ→Graph→
     by_cases hF : F⊆G.toFinset
     · have hh : ∀ e∈F,e∈G := fun e he=>List.mem_toFinset.mp (hF he)
       have h := hLocal G hG hF
-      rw [pay,if_pos hh,pay,if_pos hh]
+      rw [pay,ite_eq_left hh,pay,ite_eq_left hh]
       change A-R G≤_ ∧ _≤B'+R G at h
       constructor <;> linarith only [h.1,h.2]
     · have hh : ¬∀ e∈F,e∈G := fun h=>hF (fun e he=>List.mem_toFinset.mpr (h e he))
       have hz : R G=0 := t4Risk_zero_of_missing _ _ _ _ _ _ _ _ hF
-      rw [pay,if_neg hh,pay,if_neg hh,hz,t4SuffixProbability_zero_of_missing T F G hF]
+      rw [pay,ite_eq_right hh,pay,ite_eq_right hh,hz,t4SuffixProbability_zero_of_missing T F G hF]
       norm_num
   have hM := t4_mix_guard_gap T F good steps 0 g
   have hLo := prefix_mono_good T good

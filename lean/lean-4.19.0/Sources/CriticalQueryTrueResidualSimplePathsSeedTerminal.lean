@@ -14,7 +14,7 @@ theorem residual_simple_seed_membership_edges (G : SimpleGraph V) [DecidableRel 
       q.1≠x ∧ q.2≠z ∧ G.Adj z q.1 ∧ G.Adj q.1 q.2 ∧ G.Adj q.2 x := by
   rcases q with ⟨u,v⟩
   rw [residual_simple_seed_roster_membership]
-  simp only [neighbors,hostHits,mem_erase,mem_filter,mem_univ,true_and,Prod.fst,Prod.snd]
+  simp only [neighbors,hostHits,mem_erase,mem_filter,mem_univ,true_and]
   constructor
   · rintro ⟨⟨h₁,hz⟩,⟨h₂,hx,h⟩⟩
     exact ⟨h₁,h₂,hz,h,hx.symm⟩

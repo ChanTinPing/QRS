@@ -43,7 +43,7 @@ theorem forest_perron_two_step_codegree
     have h (s : V) : forestAdjMatrix G y s*(φ s*(if s=z then 1 else 0))=
         if s=z then forestAdjMatrix G y z*φ z else 0 := by
       split <;> simp [*]
-    simp only [h,sum_ite_eq',mem_univ,if_true]
+    simp only [h,sum_ite_eq',mem_univ,ite_true]
   simp only [forestKernelIterate]
   change forestKernelApply univ (forestAdjMatrix G)
     (fun y=>forestKernelApply univ (forestAdjMatrix G) (fun y=>φ y*forestPointAtom z y) y) x /

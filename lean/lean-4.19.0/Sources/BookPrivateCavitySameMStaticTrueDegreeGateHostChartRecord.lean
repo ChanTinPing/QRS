@@ -28,7 +28,7 @@ theorem degree_gate_chart_spoke_at (C : DegreeGateCoverChart) (hs : DegreeGateTr
     (degree_gate_ancestral_births_geom C hs e he).1 (List.mem_toFinset.mpr (List.getElem_mem i.isLt))
   change degreeGateCandidateCode C hs q=degreeGateAncestorAt W ⟨i.val,hi⟩ at hIndex
   unfold degreeGateCandidateCode degreeGateAncestorAt at hIndex
-  rw [dif_pos hQR] at hIndex
+  rw [dite_eq_left hQR] at hIndex
   have hPref : degreeGateResourceAddress C hs (degreeGateBirthParent q) (C.live q hQR).1 = W.take i.val :=
     congrArg Prod.fst hIndex
   have hType : C.physical q=W[i.val].1 := congrArg Prod.snd hIndex
@@ -36,7 +36,7 @@ theorem degree_gate_chart_spoke_at (C : DegreeGateCoverChart) (hs : DegreeGateTr
   have hE := degree_gate_oriented_end_sound T root none _ hAllowed
   change _ = degreeGateWordEnd (degreeGatePaintEdge C.φ (0,1))
       (degreeGateResourceAddress C hs (degreeGateBirthParent q) (C.live q hQR).1) at hE
-  rw [degree_gate_address_current,hPref] at hE
+  erw [degree_gate_address_current,hPref] at hE
   let F := degreeGateOrientedEnd root (W.take i.val)
   have hZ : z=(F,C.φ q.c) := by
     change ((degreeGateOrientedTrace root (degreeGateOrientedWords root W))[i.val]?).getD _ = _

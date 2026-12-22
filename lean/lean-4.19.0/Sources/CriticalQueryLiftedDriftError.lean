@@ -23,7 +23,7 @@ theorem lifted_score_drift_error (f : V→ℝ) (B D : Finset V) (hBD : B⊆D)
   have hu : 0<u := by dsimp [u]; exact_mod_cast card_pos.mpr hB
   have hl : l=v-u := by
     dsimp [l,v,u]
-    rw [card_sdiff hBD,Nat.cast_sub (card_le_card hBD)]
+    rw [card_sdiff_of_subset hBD,Nat.cast_sub (card_le_card hBD)]
   have hSplit : scoreSum f D=scoreSum f B+scoreSum f (D\B) := by
     unfold scoreSum
     have hd : Disjoint B (D\B) := disjoint_left.mpr (fun x hx hy=>(mem_sdiff.mp hy).2 hx)
@@ -46,7 +46,7 @@ theorem lifted_score_drift_error (f : V→ℝ) (B D : Finset V) (hBD : B⊆D)
     have hps : |p*(v-d₀)|=p*|v-d₀| := by rw [abs_mul,abs_of_nonneg hp]
     have hpl : |p*l|=p*l := abs_of_nonneg (mul_nonneg hp (by dsimp [l]; positivity))
     rw [hpl]
-    exact add_le_add_right ((abs_sub _ _).trans_eq (by rw [hps])) _
+    exact add_le_add_left ((abs_sub _ _).trans_eq (by rw [hps])) _
   change |μ/u*scoreSum f B-p*scoreSum f D|≤_
   rw [hSplit,show μ/u*scoreSum f B-p*(scoreSum f B+scoreSum f (D\B))=
       (μ-p*u)*(scoreSum f B/u)-p*scoreSum f (D\B) by field_simp [hu.ne']; ring]
@@ -61,7 +61,7 @@ theorem lifted_score_drift_error (f : V→ℝ) (B D : Finset V) (hBD : B⊆D)
       add_le_add (mul_le_mul_of_nonneg_left hScore (abs_nonneg _))
         (mul_le_mul_of_nonneg_left (score_sum_abs f b hf (D\B)) hp)
     _ ≤ (|μ-p*d₀|+p*|v-d₀|+p*l)*b+p*(l*b) :=
-      add_le_add_right (mul_le_mul_of_nonneg_right hNear hb) _
+      add_le_add_left (mul_le_mul_of_nonneg_right hNear hb) _
     _ = _ := by ring
 
 #print axioms lifted_score_drift_error

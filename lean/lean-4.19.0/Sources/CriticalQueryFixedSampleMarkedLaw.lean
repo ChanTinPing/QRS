@@ -85,7 +85,18 @@ theorem colorClass_markedColor (G : SimpleGraph V) [DecidableRel G.Adj]
     colorClass (markedColor G x old bin) U (some (some j)) =
       singleMarked G x U old bin j := by
   ext z
-  simp only [colorClass, singleMarked, hostHits, mem_filter]
+  have hs : z ∈ singleMarked G x U old bin j ↔
+      (z ∈ U ∧ G.Adj x z) ∧ ((hostHits G z old).card = 1 ∧ j ∈ (hostHits G z old).image bin) := by
+    constructor
+    · intro hz
+      have hz' := Finset.mem_filter.mp (show z ∈ (hostHits G x U).filter
+        (fun a => (hostHits G a old).card = 1 ∧ j ∈ (hostHits G a old).image bin) from hz)
+      exact ⟨Finset.mem_filter.mp (show z ∈ U.filter (fun a => G.Adj x a) from hz'.1),hz'.2⟩
+    · intro hz
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr hz.1,hz.2⟩
+  rw [hs]
+  unfold colorClass
+  rw [Finset.mem_filter]
   by_cases he : G.Adj x z
   · by_cases h : (hostHits G z old).card = 1
     · let y := (card_eq_one.mp h).choose

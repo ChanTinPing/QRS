@@ -53,7 +53,7 @@ theorem native_late_cap_subpower_and_tail (M σ : ℝ) (hM : 0≤M) (hσ : 0<σ)
     change ‖Real.log N‖≤(1/(2*(M+3)))*‖N^σ‖ at hlog
     rw [Real.norm_of_nonneg (Real.log_nonneg hN.le),Real.norm_of_nonneg (Real.rpow_nonneg hN0.le _)] at hlog
     have h := mul_le_mul_of_nonneg_left hlog hm3.le
-    exact h.trans_eq (by field_simp; ring)
+    exact h.trans_eq (by field_simp)
   have hC' : (C:ℝ)≤N^σ := by
     have h := Nat.ceil_lt_add_one hcl0.le
     change (C:ℝ)<(M+3)*Real.log N+1 at h

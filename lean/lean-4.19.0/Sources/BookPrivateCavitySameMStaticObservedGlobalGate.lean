@@ -37,11 +37,11 @@ theorem allFullHost_parityGraphOutside {k : ℕ} (G : StaticParityGraphType V k)
   exact ⟨And.right,fun he=>⟨decodedExterior_loopless G.1 G.2.1 _ he,he⟩⟩
 
 theorem freeFullSites_mk_iff (A : V→V→Bool) (x y : V) :
-    Sym2.mk (x,y)∈freeFullSites A ↔ x≠y ∧ ¬∃ z,A x z=true ∧ A y z=true := by
+    Sym2.mk x y∈freeFullSites A ↔ x≠y ∧ ¬∃ z,A x z=true ∧ A y z=true := by
   unfold freeFullSites allOffDiagonal
   simp only [Finset.mem_filter,Finset.mem_univ,true_and,Sym2.mk_isDiag_iff]
-  have he := physicalEndpoints_spec (Sym2.mk (x,y))
-  change Sym2.mk (physicalU (Sym2.mk (x,y)),physicalV (Sym2.mk (x,y)))=Sym2.mk (x,y) at he
+  have he := physicalEndpoints_spec (Sym2.mk x y)
+  change Sym2.mk (physicalU (Sym2.mk x y)) (physicalV (Sym2.mk x y))=Sym2.mk x y at he
   rcases Sym2.eq_iff.mp he with ⟨hu,hv⟩|⟨hu,hv⟩
   · rw [hu,hv]
   · rw [hu,hv]
@@ -49,20 +49,20 @@ theorem freeFullSites_mk_iff (A : V→V→Bool) (x y : V) :
 
 noncomputable def rootIncidentRoster (V : Type*) [Fintype V] [DecidableEq V] :
     Finset (Sym2 (V⊕Bool)) :=
-  insert (Sym2.mk (Sum.inr true,Sum.inr false))
-    (((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr true))) ∪
-      ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr false))))
+  insert (Sym2.mk (Sum.inr true) (Sum.inr false))
+    (((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr true))) ∪
+      ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr false))))
 
 theorem rootIncidentRoster_card_le :
     (rootIncidentRoster V).card≤2*Fintype.card V+1 := by
   unfold rootIncidentRoster
   refine (Finset.card_insert_le _ _).trans ?_
   have hh := Finset.card_union_le
-    ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr true)))
-    ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr false)))
-  have ht : ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr true))).card≤Fintype.card V :=
+    ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr true)))
+    ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr false)))
+  have ht : ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr true))).card≤Fintype.card V :=
     Finset.card_image_le.trans_eq Finset.card_univ
-  have hf : ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x,Sum.inr false))).card≤Fintype.card V :=
+  have hf : ((Finset.univ : Finset V).image (fun x=>Sym2.mk (Sum.inl x) (Sum.inr false))).card≤Fintype.card V :=
     Finset.card_image_le.trans_eq Finset.card_univ
   omega
 
@@ -82,7 +82,7 @@ theorem staticFreeSites_delete_two_card {k : ℕ} (G : StaticParityGraphType V k
       cases y with
       | inl y =>
         apply Finset.mem_union_left
-        refine Finset.mem_image.mpr ⟨Sym2.mk (x,y),?_,rfl⟩
+        refine Finset.mem_image.mpr ⟨Sym2.mk x y,?_,rfl⟩
         refine (freeFullSites_mk_iff _ _ _).mpr ⟨fun hh=>h.1 (congrArg Sum.inl hh),?_⟩
         rintro ⟨z,hx,hy⟩
         exact h.2 ⟨Sum.inl z,(parityGraphOutside_apply G _ _).symm ▸ hx,
@@ -116,7 +116,7 @@ theorem staticFreeSites_card_relabel {k : ℕ} (e : Equiv.Perm (V⊕Bool)) (G : 
   have he (z : Sym2 (V⊕Bool)) :
       z∈freeFullSites G.1 ↔ sym2Reindex e z∈freeFullSites (relabelStaticGraph e G).1 := by
     refine Sym2.inductionOn z (fun x y=>?_ )
-    change Sym2.mk (x,y)∈freeFullSites G.1 ↔ Sym2.mk (e x,e y)∈freeFullSites (relabelStaticGraph e G).1
+    change Sym2.mk x y∈freeFullSites G.1 ↔ Sym2.mk (e x) (e y)∈freeFullSites (relabelStaticGraph e G).1
     rw [freeFullSites_mk_iff,freeFullSites_mk_iff]
     simp only [relabelStaticGraph,relabelStaticAdjacency,Equiv.symm_apply_apply,ne_eq,Equiv.apply_eq_iff_eq]
     constructor
@@ -317,7 +317,7 @@ theorem logForestCut_long_mask_small :
   have hAdd : (↑(logForestCut n+1:ℕ):ℝ) ≤ 1*(logForestCut n:ℝ)+2 := by
     push_cast
     linarith
-  exact (add_le_add_right (mul_le_mul_of_nonneg_right hAdd hq) _).trans hn
+  exact (add_le_add_left (mul_le_mul_of_nonneg_right hAdd hq) _).trans hn
 
 noncomputable def staticGlobalMainGateB {k : ℕ} (G : StaticParityGraphType V k) : Bool := by
   classical
@@ -360,7 +360,7 @@ theorem actualStatic_bounded_geometry_eventually
     linarith only [hh]
   have hb := actualStaticHost_combined_bad_geometry (Nat.mod_lt _ (by decide)) d r
     (P i) (hP i) (hMass i) kept hHost hCrop hd hZ hdLo hdHi (by omega) hSharp hSPath hSMom
-  have hb' := add_le_add_left hb (weightedTest (P i) (fun G=> !staticGlobalMainGateB G))
+  have hb' := add_le_add_right hb (weightedTest (P i) (fun G=> !staticGlobalMainGateB G))
   refine le_trans ?_ (by simpa only [add_assoc] using hb')
   unfold weightedTest
   rw [←Finset.sum_add_distrib]
@@ -371,10 +371,10 @@ theorem actualStatic_bounded_geometry_eventually
   change (if !(kept G && !(_ || _)) then staticCommonMass (P i) G else 0)≤_
   cases hg : kept G
   · simpa only [show staticGlobalMainGateB G=kept G by rfl,hg,Bool.false_and,Bool.not_false,
-      Bool.false_eq_true,if_false,if_true,add_zero,staticCommonMass] using
+      Bool.false_eq_true,ite_false,ite_true,add_zero,staticCommonMass] using
       min_le_left (P i G) (uniformMatchingSection staticGraphEdgeCount (P i) (staticGraphEdgeCount G))
   · simp only [show staticGlobalMainGateB G=kept G by rfl,hg,Bool.true_and,
-      Bool.not_not,Bool.not_true,Bool.false_eq_true,if_false,zero_add]
+      Bool.not_not,Bool.not_true,Bool.false_eq_true,ite_false,zero_add]
     exact le_rfl
 
 end JSP960.BookPrivateCavity.SameM

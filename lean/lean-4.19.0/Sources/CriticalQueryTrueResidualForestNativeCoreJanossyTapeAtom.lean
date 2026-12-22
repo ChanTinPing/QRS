@@ -83,7 +83,7 @@ theorem forest_planted_same_inspected_eager_tape (G : SimpleGraph V) [DecidableR
               exact card_le_card inter_subset_right
           change S∩B⊆hostHits G x T.state.unseen ∧ (S∩B).card≤T.quota ∧
             T.quota-(S∩B).card≤(T.state.unseen\hostHits G x T.state.unseen).card at hg
-          simp only [T',ha,canonicalAdvance,hAct,dif_pos hg,actualPop,B]
+          simp only [T',ha,canonicalAdvance,hAct,dite_eq_left hg,actualPop,B]
         have hB : B⊆T.state.unseen\F.state.unseen := fun z hz=>
           mem_sdiff.mpr ⟨(mem_filter.mp hz).1,fun hf=>(mem_sdiff.mp (hMiss ▸ hF hf)).2 hz⟩
         have hI (A : Finset V) : A∩B=(A∩(T.state.unseen\F.state.unseen))∩B := by

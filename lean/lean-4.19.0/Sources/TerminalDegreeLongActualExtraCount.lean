@@ -55,11 +55,12 @@ theorem degree_role_vertex_indegree {k m : ℕ} (P : DegreeRolePlan k m)
       obtain ⟨j,_,hJ⟩:=mem_biUnion.mp hE
       have hm := degree_role_row_mem_child P j (h1 j) (h2 j) hJ
       have hh := hI (hm.symm.trans (hV.trans hi.symm))
-      simpa only [hh] using hJ
+      subst j
+      exact hJ
     exact (card_le_card hS).trans
       ((card_insert_le _ _).trans (by simp))
   · have hS : S=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro z hz
       obtain ⟨hE,hV⟩:=mem_filter.mp hz
       obtain ⟨j,_,hJ⟩:=mem_biUnion.mp hE
@@ -145,7 +146,7 @@ theorem degree_long_first_extra_cut_chart
   have hRole (j : Fin (U.card+L)) (v : ℕ) (h : (f j).val=v) : role v=j := by
     have hh : ∃ j : Fin (U.card+L),(f j).val=v := ⟨j,h⟩
     unfold role
-    rw [dif_pos hh]
+    rw [dite_eq_left hh]
     exact hI (Fin.ext ((Classical.choose_spec hh).trans h.symm))
   have hStep (v u : ℕ) (h : degreeTripleParent ts v u) : (role u,role v)∈E := by
     obtain ⟨j,hj,hv,hu⟩:=h
@@ -199,7 +200,7 @@ theorem degree_long_first_extra_cut_chart
       apply Fin.ext
       rw [hLabel]
       unfold ρ degreeLateBoundaryPins
-      simp only [dif_pos hiB]
+      simp only [dite_eq_left hiB]
       exact List.getElem_append_left (by simpa using hiB)
     · intro e he
       rcases mem_insert.mp he with rfl|he

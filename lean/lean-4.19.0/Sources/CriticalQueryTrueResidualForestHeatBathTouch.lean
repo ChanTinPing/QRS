@@ -29,7 +29,7 @@ theorem forest_heatbath_touched_rate
   have hK (y : FeasibleEdgeState E F) :
       (if wanted y then edgeHeatBathRate p x.val y.val else 0)≤K y := by
     by_cases hy : wanted y
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       unfold edgeHeatBathRate
       split_ifs with hb hd
       · obtain ⟨e,he,hr⟩ := hb
@@ -37,7 +37,7 @@ theorem forest_heatbath_touched_rate
         apply le_add_of_le_of_nonneg _ (sum_nonneg fun _ _=>by split_ifs <;> linarith)
         have he2 := single_le_sum (f:=fun i=>if i∉x.val ∧ y.val=insert i x.val then p else 0)
           (fun _ _=>ite_nonneg hp le_rfl) hel
-        simp only [if_pos (show e∉x.val ∧ y.val=insert e x.val from ⟨he,hr⟩)] at he2
+        simp only [ite_eq_left (show e∉x.val ∧ y.val=insert e x.val from ⟨he,hr⟩)] at he2
         exact he2
       · obtain ⟨e,he,hr⟩ := hd
         have hex : e∈x.val := by rw [hr]; simp
@@ -46,10 +46,10 @@ theorem forest_heatbath_touched_rate
         apply le_add_of_nonneg_of_le (sum_nonneg fun _ _=>by split_ifs <;> positivity)
         have he2 := single_le_sum (f:=fun i=>if i∈x.val ∧ y.val=x.val.erase i then 1-p else 0)
           (fun _ _=>ite_nonneg (sub_nonneg.mpr hp1) le_rfl) hel
-        simp only [if_pos (show e∈x.val ∧ y.val=x.val.erase e from ⟨hex,hey⟩)] at he2
+        simp only [ite_eq_left (show e∈x.val ∧ y.val=x.val.erase e from ⟨hex,hey⟩)] at he2
         exact he2
       · exact hP y
-    · rw [if_neg hy]
+    · rw [ite_eq_right hy]
       exact hP y
   have hsum : (∑ y,if wanted y then edgeHeatBathRate p x.val y.val else 0) ≤ ∑ y,K y :=
     sum_le_sum (fun y _=>hK y)
@@ -60,9 +60,9 @@ theorem forest_heatbath_touched_rate
       (∑ y : FeasibleEdgeState E F,if Q ∧ y.val=S then u else 0)≤u := by
     by_cases h : ∃ y : FeasibleEdgeState E F,Q ∧ y.val=S
     · obtain ⟨y,hy⟩ := h
-      rw [sum_eq_single y,if_pos hy]
+      rw [sum_eq_single y,ite_eq_left hy]
       · intro z _ hz
-        exact if_neg (fun hz'=>hz (Subtype.ext (hz'.2.trans hy.2.symm)))
+        exact ite_eq_right (fun hz'=>hz (Subtype.ext (hz'.2.trans hy.2.symm)))
       · simp
     · have hZ (y : FeasibleEdgeState E F) : ¬(Q ∧ y.val=S) := fun h'=>h ⟨y,h'⟩
       simpa [hZ] using hu

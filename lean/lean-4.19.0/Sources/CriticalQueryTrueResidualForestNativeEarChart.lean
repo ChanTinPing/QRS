@@ -4,7 +4,7 @@ public import CriticalQueryTrueResidualForestNativeEarPolygon
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset
-open scoped Classical
+open scoped Classical Fin.NatCast
 noncomputable section
 
 theorem forest_fin_cycle_forward_iterate (n : ℕ) [NeZero n] (x : Fin n) (j : ℕ) :
@@ -29,14 +29,14 @@ theorem forest_fin_cycle_forward_orbit_injective (n : ℕ) [NeZero n] (x : Fin n
     (h : ((Equiv.addRight (1:Fin n))^[i]) x=((Equiv.addRight (1:Fin n))^[j]) x) : i=j := by
   rw [forest_fin_cycle_forward_iterate,forest_fin_cycle_forward_iterate] at h
   have H := congrArg Fin.val (add_left_cancel h)
-  simpa only [Fin.val_natCast,Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] using H
+  simpa only [Fin.val_natCast,Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] using! H
 
 theorem forest_fin_cycle_backward_orbit_injective (n : ℕ) [NeZero n] (x : Fin n)
     (i j : ℕ) (hi : i<n) (hj : j<n)
     (h : ((Equiv.addRight (1:Fin n)).symm^[i]) x=((Equiv.addRight (1:Fin n)).symm^[j]) x) : i=j := by
   rw [forest_fin_cycle_backward_iterate,forest_fin_cycle_backward_iterate] at h
   have H := congrArg Fin.val (sub_right_inj.mp h)
-  simpa only [Fin.val_natCast,Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] using H
+  simpa only [Fin.val_natCast,Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] using! H
 
 theorem forest_fin_cycle_nonempty_closed (n : ℕ) [NeZero n] (S : Finset (Fin n))
     (hS : S.Nonempty) (hNext : ∀ x∈S,x+1∈S) : S=univ := by
@@ -64,7 +64,7 @@ def forestPolygonDirection (n : ℕ) [NeZero n] (d : Bool) : Equiv.Perm (Fin n) 
 def ForestCyclicEarCode.arcSpec {V : Type*} {n : ℕ} [NeZero n]
     (e e' : ForestCyclicEarCode V n) (l : List (Fin n)) : Prop :=
   l.length<n ∧
-  List.Chain' (fun x y=>y=forestPolygonDirection n e.forward x) (e.reentry::l) ∧
+  List.IsChain (fun x y=>y=forestPolygonDirection n e.forward x) (e.reentry::l) ∧
   (e.reentry::l).getLastD e.reentry=e'.departure
 
 theorem forest_ear_arc_completion_unique {V : Type*} {n : ℕ} [NeZero n]
@@ -79,9 +79,9 @@ theorem forest_ear_arc_completion_unique {V : Type*} {n : ℕ} [NeZero n]
   have hJ := hj.trans_lt hTop
   cases hD : e.forward
   · exact forest_fin_cycle_backward_orbit_injective n e.reentry i j hI hJ
-      (by simpa only [forestPolygonDirection,hD,Bool.false_eq_true,if_false] using h)
+      (by simpa only [forestPolygonDirection,hD,Bool.false_eq_true,ite_false] using h)
   · exact forest_fin_cycle_forward_orbit_injective n e.reentry i j hI hJ
-      (by simpa only [forestPolygonDirection,hD,if_true] using h)
+      (by simpa only [forestPolygonDirection,hD,ite_true] using h)
 
 theorem forest_ear_full_arc_completion_unique {V : Type*} {n k : ℕ} [NeZero n] [NeZero k]
     (code : Fin k→ForestCyclicEarCode V n) (l r : Fin k→List (Fin n))

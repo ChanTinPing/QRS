@@ -61,7 +61,7 @@ theorem degree_gate_child_prefix_scan (s : DegreeGateCoverChart) (hs : DegreeGat
     simp [hqt,hOff] at hqOn
   have hW : W = (F t).1++[((F t).2,degreeGatePaintEdge s.φ e)] := by
     unfold W f F degreeGateResourceCode degreeGateCandidateCode
-    rw [dif_pos he,dif_pos ht,degree_gate_birth_address_of_known s hs t ht e he hChild]
+    rw [dite_eq_left he,dite_eq_left ht,degree_gate_birth_address_of_known s hs t ht e he hChild]
     rfl
   have hI := degree_gate_wordscan_child_component (degreeGatePaintEdge s.φ (0,1))
     (F t).1 (F t).2 (degreeGatePaintEdge s.φ e) R (by simpa using hParent)

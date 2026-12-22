@@ -43,7 +43,7 @@ theorem p3_driver_completed_sound {R m : ℕ}
   have hC : p3PlanChecked i (c a) fuel J (Fin.last (m+1)) S (fun o=>x (Event.read o))=some b := by
     unfold p3PlanChecked
     rw [←hB]
-    simpa only [p3DriverRun,degreePackedRecord,p3DriverProgram,if_pos ha,S,i] using hb
+    simpa only [p3DriverRun,degreePackedRecord,degreeStripTaggedRecord,p3DriverProgram,ite_eq_left ha,S,i] using! hb
   exact p3_plan_checked_sound i (c a) fuel J (Fin.last (m+1)) S _ b hC
 
 theorem p3_driver_pointwise_certificates {R m : ℕ}

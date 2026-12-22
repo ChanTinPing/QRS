@@ -61,8 +61,7 @@ theorem forest_mark_actual_tilted_step (H : Finset X) (G : SimpleGraph X) (D : �
       (∑ z∈forestAllowed H G (some x),forestHostHom H A c z) else 0) = _
   rw [hE,hb' y hy,mul_div_mul_left _ _ hb.ne']
   have hmem : y∈forestAllowed H G (some x) ↔ G.Adj x y := by
-    unfold forestAllowed
-    simp [hy]
+    exact ⟨fun h => (mem_filter.mp h).2, fun h => mem_filter.mpr ⟨hy,h⟩⟩
   change _ = (A x y / forestHostDegree H A x)*C y /
       ((∑ z∈forestAllowed H G (some x),C z)/forestHostDegree H A x)
   rw [div_mul_eq_mul_div,div_div_div_cancel_right₀ (hd x hx).ne',ha y hy]

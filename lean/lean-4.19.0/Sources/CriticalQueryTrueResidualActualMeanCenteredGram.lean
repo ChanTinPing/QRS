@@ -36,9 +36,10 @@ theorem residual_mean_centered_gram_identity (G : SimpleGraph V) [DecidableRel G
       residualColumnGram (residualRawTwoWalks G) x y-
         residualRawColumnMean G x*(∑ u,residualRawTwoWalks G u y) := by
   unfold residualColumnGram residualMeanCenteredCodegree
-  simp only [sub_mul,mul_sub,sum_sub_distrib,←sum_mul,←mul_sum,sum_const,nsmul_eq_mul]
+  simp only [sub_mul,mul_sub,sum_sub_distrib,←sum_mul,←mul_sum,sum_const,nsmul_eq_mul,Finset.card_univ]
   unfold residualRawColumnMean
   field_simp [hN]
+  simp
 
 /-- The leading calibrated term cancels exactly, not up to the source
 sup-degree relative error multiplied by r². -/
@@ -51,7 +52,7 @@ theorem residual_mean_centered_gram_off_from_anchored_paths (G : SimpleGraph V) 
   classical
   intro x y hxy
   have hN : (Fintype.card V:ℝ)≠0 := by
-    haveI : Nonempty V := ⟨x⟩
+    have : Nonempty V := ⟨x⟩
     exact Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   have hΔ0 : 0≤Δ := (Nat.cast_nonneg _).trans (hΔ x)
   have h3 (z : V) : residualThreeWalks G x z≤

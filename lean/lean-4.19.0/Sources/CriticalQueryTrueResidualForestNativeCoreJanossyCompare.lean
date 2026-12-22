@@ -39,7 +39,7 @@ def ForestCoreJanossyGood (G : SimpleGraph V) [DecidableRel G.Adj] (K : Finset �
     let F := (forestPlantedTapeEnd G T n z.2).state
     z.1=forestCorePacket01 B ∧
     z.2=forestPlantedEagerTape G T S n ∧
-    B⊆forestCoreCatalogLengths G K ∧ B.toSet.PairwiseDisjoint id ∧
+    B⊆forestCoreCatalogLengths G K ∧ Set.PairwiseDisjoint (B : Set (Finset V)) id ∧
     S.card=k ∧ J⊆S ∧ active F.queue=[] ∧
     (∀ D∈forestCoreCatalogLengths G K,D⊆F.processed→D∈B) ∧
     (J.card:ℝ)^2/k≤η ∧
@@ -91,7 +91,7 @@ theorem forest_core_literal_decorated_census_good_atom
     exact forest_core_literal_eager_janossy_atom G K k hk n B hB S hCard hSeed hClose' hC'
   have hA (D : Finset V) (hD : D∈B) : a D=((k:ℝ)/Fintype.card V)^D.card := by
     unfold a forestCoreNativeActivity
-    rw [if_pos (hB hD)]
+    rw [ite_eq_left (hB hD)]
   have hProd : (∏ D∈B,a D)=((k:ℝ)/Fintype.card V)^J.card :=
     (prod_congr rfl hA).trans (forest_disjoint_packet_seed_power B id hPair _)
   have hPacket := forest_packet_poisson_good_atom a ha B

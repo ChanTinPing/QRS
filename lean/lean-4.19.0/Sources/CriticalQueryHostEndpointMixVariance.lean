@@ -71,7 +71,7 @@ theorem variance_gap_gives_two_sided_endpoint_mix
     unfold w forestHostStationary
     rw [hav]
     have HH := div_le_div_of_nonneg_right (hmin x hx) (mul_nonneg hN.le hD.le)
-    have hE : (D/2)/((H.card:ℝ)*D)=m := by dsimp [m]; field_simp; ring
+    have hE : (D/2)/((H.card:ℝ)*D)=m := by dsimp [m]; field_simp
     rwa [hE] at HH
   have hCon (g : X→ℝ) (hg : forestExpect H w g=0) :
       forestExpect H w (forestKernelApply H P g)=0 ∧

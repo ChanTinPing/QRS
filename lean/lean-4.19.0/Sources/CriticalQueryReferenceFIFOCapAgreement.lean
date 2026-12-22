@@ -37,7 +37,7 @@ theorem reference_fifo_caps_agree_if_below (R : Finset V) (roots : List V) (cap 
       unfold AnchoredExposure.next
       rw [hQuery]
       change refFIFOUpdate R roots cap s _=refFIFOUpdate R roots cap' s _
-      simp only [refFIFOUpdate,hc,hc',if_false]
+      simp only [refFIFOUpdate,hc,hc',ite_false]
     have hTail : (F.run x n (F.next x s)).found.card<min cap cap' := h
     obtain ⟨hRun,hRead⟩ := ih (F.next x s) hTail
     change _=F'.run x (n+1) s ∧ _=F'.readTrace x (n+1) s

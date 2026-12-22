@@ -18,7 +18,10 @@ theorem late_degree_actual_eq_literal (n : ℕ) (G : Graph) (v : Fin n) :
   unfold lateDegreeActual degreeReal neighbors hostHits
   apply congrArg (fun s : Finset (Fin n)=> (s.card:ℝ))
   ext y
-  simp [degreePhysicalGraph,removalSimpleGraph,BookJointSurvival.edge,canonicalEdge]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  change (v ≠ y ∧ edge v.val y.val ∈ G.toFinset) ↔
+    (v ≠ y ∧ canonicalEdge v.val y.val ∈ G)
+  simp [BookJointSurvival.edge, canonicalEdge]
 
 private theorem late_degree_real_congr {n : ℕ} {G H : SimpleGraph (Fin n)}
     [dg : DecidableRel G.Adj] [dh : DecidableRel H.Adj] (h : G=H) (v : Fin n) :
@@ -40,7 +43,7 @@ theorem native_actual_energy_late_guarded_rank (n : ℕ) (hn : 0<n)
       2/t*(prefixValue T good (fun G=>terminalVectorEnergy (Q G)) H 0 g+
         prefixValue T good B H 0 g) := by
   intro T g
-  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   let D := lateDegreeActual n
   let e := (Fintype.equivFin (OfferType T.toList)).symm
   have h := terminal_late_prefix_guarded_energy T H g good D Q B t ht hLate

@@ -76,8 +76,8 @@ theorem actual_predictable_score_mgf (G : SimpleGraph V) [DecidableRel G.Adj] (f
     pathMean (arrivalLaw G (schedule hs)) (fun z => Real.exp (θ*predictableScore G f schedule good hs z))
       ≤Real.exp (4*θ^2*b^2*v) := by
   by_cases h : good hs
-  · simpa only [predictableScore,if_pos h] using actual_action_mgf G f _ b θ v hb hv hθ hf (hA hs h)
-  · simp only [predictableScore,if_neg h,mul_zero,Real.exp_zero,pathMean,mul_one,
+  · simpa only [predictableScore,ite_eq_left h] using actual_action_mgf G f _ b θ v hb hv hθ hf (hA hs h)
+  · simp only [predictableScore,ite_eq_right h,mul_zero,Real.exp_zero,pathMean,mul_one,
     (arrivalLaw G (schedule hs)).total]
     exact Real.one_le_exp (by positivity)
 

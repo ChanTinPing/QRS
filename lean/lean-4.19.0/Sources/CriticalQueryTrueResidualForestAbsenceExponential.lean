@@ -20,7 +20,7 @@ theorem forest_absence_product_exponential (S : Finset I) (p : I→ℝ)
   have hl (i : I) (hi : i∈S) : Real.exp (-p i-(p i)^2/(1-p i))≤1-p i := by
     have hd : 0<1-p i := sub_pos.mpr (hp1 i hi)
     have H := Real.add_one_le_exp (p i/(1-p i))
-    have he : p i/(1-p i)+1=1/(1-p i) := by field_simp [hd.ne']
+    have he : p i/(1-p i)+1=1/(1-p i) := by field_simp [hd.ne']; ring
     rw [he] at H
     have hE : -p i-(p i)^2/(1-p i)= -(p i/(1-p i)) := by field_simp [hd.ne']; ring
     rw [hE,Real.exp_neg,inv_eq_one_div]
@@ -30,9 +30,9 @@ theorem forest_absence_product_exponential (S : Finset I) (p : I→ℝ)
   dsimp only
   constructor
   · rw [←sum_neg_distrib,←sum_sub_distrib,←e]
-    exact prod_le_prod (fun _ _=>Real.exp_nonneg _) hl
+    exact prod_le_prod₀ (fun _ _=>Real.exp_nonneg _) hl
   · rw [←sum_neg_distrib,←e]
-    exact prod_le_prod (fun i hi=>sub_nonneg.mpr (hp1 i hi).le) hu
+    exact prod_le_prod₀ (fun i hi=>sub_nonneg.mpr (hp1 i hi).le) hu
 
 #print axioms forest_absence_product_exponential
 end

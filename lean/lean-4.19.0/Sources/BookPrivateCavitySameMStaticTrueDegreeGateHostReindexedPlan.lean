@@ -32,14 +32,14 @@ theorem degree_gate_reindex_plan_recognize (e : ℕ×ℕ) (P : ℕ→Option (ℕ
   let u := Z[i.val]
   have hU : u∈Z := List.getElem_mem hI
   have hu := hValid u hU
-  have hIx : Z.idxOf u=i.val := List.idxOf_getElem hZ i.val hI
+  have hIx : Z.idxOf u=i.val := List.Nodup.idxOf_getElem hZ i.val hI
   have hCur : W[i.val]=F[u] := by
     simp [W,degreeGateReindexTrace,u,List.getElem?_eq_getElem hu]
   have H := hF ⟨u,hu⟩
   change _ = _ at H
   rw [hCur,H]
   unfold degreeGateHostPlanParent
-  have hTake : (W.take i.val).length=i.val := by simp [Nat.min_eq_left i.isLt.le]
+  have hTake : (W.take i.val).length=i.val := by simp
   have hOld : (F.take u).length=u := by simp [Nat.min_eq_left hu.le]
   rw [hOld,hTake,degreeGateReindexPlan,List.getElem?_eq_getElem hI]
   change _ = (match (P u).map (fun z => (Z.idxOf z.1,z.2)) with

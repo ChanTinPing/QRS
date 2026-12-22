@@ -23,7 +23,7 @@ theorem degree_gate_first_repeat_new_spoke (s : DegreeGateCoverChart)
     degreeGatePaintEdge s.φ (t.a,t.c)∉F ∨ degreeGatePaintEdge s.φ (t.b,t.c)∉F := by
   intro F
   by_contra hNone
-  push_neg at hNone
+  push Not at hNone
   let E := degreeGatePositiveSupport X
   have hSub := degree_gate_positive_support_sub s hs X hX
   have hOrd (r : Edge) (hr : r∈E) := (s.ord r (List.mem_toFinset.mp (hSub hr))).1

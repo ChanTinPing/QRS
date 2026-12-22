@@ -50,7 +50,7 @@ theorem forest_sixth_at_least_degree_mean (H : Finset X) (A : X→X→ℝ)
   have h1 := forest_inner_square H f g
   rw [hInner,hf] at h1
   have h1' : n*D^2≤forestSq H g := by
-    apply (mul_le_mul_right hN).mp
+    apply (mul_le_mul_iff_left₀ hN).mp
     calc
       _ = (n*D)^2 := by ring
       _ ≤ n*forestSq H g := h1
@@ -62,7 +62,7 @@ theorem forest_sixth_at_least_degree_mean (H : Finset X) (A : X→X→ℝ)
   have h6 := forest_frob_bounds_sq H (forestKernelCube H A) f
   rw [hf,←forest_closed_six_is_frob H A hA] at h6
   have hnn : 0<n^3 := pow_pos hN _
-  apply (mul_le_mul_left hnn).mp
+  apply (mul_le_mul_iff_right₀ hnn).mp
   calc
     _ = (n*D^2)^3 := by ring
     _ ≤ (forestSq H g)^3 := pow_le_pow_left₀ (mul_nonneg hN.le (sq_nonneg _)) h1' _

@@ -19,18 +19,20 @@ theorem degree_fork_right_take_mem {X : Type*} (P Q T : List X) (d : ℕ) :
   by_cases hh : d≤P.length
   · have hSub : d-P.length-Q.length=0 := by omega
     rw [min_eq_left hh,hSub,Nat.add_zero,List.take_append_of_le_length hh] at hx
-    rw [List.take_append_eq_append_take]
+    rw [List.take_append]
     apply List.mem_append_left
     rwa [List.take_append_of_le_length hh]
   · have hh' : P.length≤d := by omega
     rw [min_eq_right hh',List.take_append] at hx
-    rw [List.take_append_eq_append_take]
+    rw [List.take_append]
     rcases List.mem_append.mp hx with hP|hQ
     · exact List.mem_append_left _ (by
-        rw [List.take_append_eq_append_take,List.take_of_length_le hh']
-        exact List.mem_append_left _ hP)
+        rw [List.take_append,List.take_of_length_le hh']
+        exact List.mem_append_left _ (List.mem_of_mem_take hP))
     · have hR : d-(P++Q).length=d-P.length-Q.length := by simp [Nat.sub_sub]
       rw [hR]
+      have hTake : P.length+(d-P.length-Q.length)-P.length = d-P.length-Q.length := by omega
+      rw [hTake] at hQ
       exact List.mem_append_right _ hQ
 
 theorem degree_focus_guard_at_take
@@ -87,7 +89,7 @@ theorem degree_two_clipped_foci_are_early
       apply List.mem_toFinset.mpr
       apply List.mem_map.mpr
       refine ⟨q,?_,rfl⟩
-      rw [List.take_append_eq_append_take]
+      rw [List.take_append]
       exact List.mem_append_left _ hq
   · rcases mem_union.mp (h2 hh) with hU'|hh
     · exact mem_union_left _ hU'

@@ -28,7 +28,7 @@ theorem degree_one_path_factorial_sum
         ring
   have hExp : Real.exp (4*H*timeBudget D)≤(scale D)^4 := by
     refine (Real.exp_le_exp.mpr hb).trans_eq ?_
-    rw [show (4:ℝ)=((4:ℕ):ℝ) by norm_num,Real.exp_nat_mul,Real.exp_log (scale_pos hD.le)]
+    rw [show (4:ℝ)=((4:ℕ):ℝ) by norm_num,Real.exp_natCast_mul,Real.exp_log (scale_pos hD.le)]
   have hScale : 0≤A*(scale D)^3 := mul_nonneg hA (pow_nonneg (scale_pos hD.le).le _)
   calc
     _≤∑ d∈S,A*(scale D)^3*coeff (4*H*timeBudget D) d := sum_le_sum hf
@@ -51,7 +51,7 @@ theorem degree_three_debts_numerical
   rw [hh,mul_one_div] at ha
   refine ha.trans ?_
   rw [add_div,add_div]
-  exact add_le_add_right (add_le_add (div_le_div_of_nonneg_left h1 (pow_pos h0 _) h35)
+  exact add_le_add_left (add_le_add (div_le_div_of_nonneg_left h1 (pow_pos h0 _) h35)
      (div_le_div_of_nonneg_left h2 (pow_pos h0 _) h29)) _
 
 #print axioms degree_one_path_factorial_sum

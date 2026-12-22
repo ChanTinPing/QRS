@@ -19,7 +19,7 @@ theorem native_good_planted_atom_of_clean_trace
     (G : SimpleGraph V) [DecidableRel G.Adj] (hTF : NoTriangle G)
     (r n W : ℕ) (hr : r≤Fintype.card V) (K : Finset ℕ)
     (B : Finset (Finset V)) (hB : B⊆forestCoreCatalogLengths G K)
-    (hPair : B.toSet.PairwiseDisjoint id)
+    (hPair : Set.PairwiseDisjoint (B : Set (Finset V)) id)
     (hCross : ∀ A∈B,∀ C∈B,A≠C→∀ x∈A,∀ y∈C,¬G.Adj x y)
     (S : Finset V) (hS : S.card=r) (hJ : B.biUnion id⊆S)
     (d : V) (hW : ∀x,(neighbors G x).card≤W+2)
@@ -39,7 +39,7 @@ theorem native_good_planted_atom_of_clean_trace
   let J := B.biUnion id
   let h := finalHistory n [] tape
   have hk : r-J.card≤((univ : Finset V)\J).card := by
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
     exact Nat.sub_le_sub_right hr _
   have hT : T=forestPlantedCursor J (r-J.card) hk := by
     unfold T w forestCorePacketCursor
@@ -57,8 +57,8 @@ theorem native_good_planted_atom_of_clean_trace
     change univ\J.toList.toFinset=univ\J
     simp
   have hQ' : r-J.card=(S∩((univ : Finset V)\J)).card := by
-    have hSX : S∩((univ : Finset V)\J)=S\J := by ext x; simp [and_assoc]
-    rw [hSX,card_sdiff hJ,hS]
+    have hSX : S∩((univ : Finset V)\J)=S\J := by ext x; simp
+    rw [hSX,card_sdiff_of_subset hJ,hS]
   have hQ : T.quota=(S∩T.state.unseen).card := by
     have h0 : T.quota=r-J.card := by rw [hT];rfl
     rw [hU,h0]

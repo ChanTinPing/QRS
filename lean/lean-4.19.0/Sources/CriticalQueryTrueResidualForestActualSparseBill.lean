@@ -11,7 +11,7 @@ variable {V E Ω α : Type*} [Fintype V] [Fintype E] [Fintype Ω] [Fintype α]
 theorem forest_candidates_card_le_square (a b : E→V)
     (hI : Function.Injective (fun i=>s(a i,b i))) :
     Fintype.card E≤(Fintype.card V)^2 := by
-  have hh : Function.Injective (fun e=>(a e,b e)) := fun _ _ h=>hI (congrArg Sym2.mk h)
+  have hh : Function.Injective (fun e=>(a e,b e)) := fun _ _ h=>hI (congrArg (Function.uncurry Sym2.mk) h)
   have h := Fintype.card_le_of_injective _ hh
   rw [Fintype.card_prod,←pow_two] at h
   exact h
@@ -53,7 +53,7 @@ theorem forest_physical_sparse_remainder_bill
   have hC' := mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hJ (by positivity : 0≤4*L^2)) hC
   have hS : 0≤2*(3*N)*(16*mean P (fun w=>(δ w)^2))+4*L^2*3*mean P cubic+mean P bad := by positivity
-  exact ((mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add hD' hC') _)
+  exact ((mul_le_mul_of_nonneg_left (add_le_add_left (add_le_add hD' hC') _)
     (div_nonneg (by norm_num : (0:ℝ)≤4) (by linarith : 0≤1-p))).trans (mul_le_mul_of_nonneg_right hK hS)).trans_eq (by
       unfold N
       ring)

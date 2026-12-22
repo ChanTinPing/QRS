@@ -60,7 +60,7 @@ theorem degree_gate_strong_prefix_actual_energy_budget (N r : ℕ) (hN : 12≤N)
       rw [←heq,←pow_two]
       exact hDrift i hlt
     have hW : 0≤W := sum_nonneg (fun i _=>(hb i).le)
-    exact mul_le_mul_of_nonneg_left (add_le_add_left
+    exact mul_le_mul_of_nonneg_left (add_le_add_right
       ((mul_le_mul_of_nonneg_left hD hW).trans_eq (by ring)) _) (by norm_num)
   · have hZero : guardedHostMean T P pay H 0 G=0 := by cases H <;> simp [guardedHostMean,h0]
     rw [hZero]

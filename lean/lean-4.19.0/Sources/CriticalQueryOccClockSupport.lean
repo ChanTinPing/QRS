@@ -71,7 +71,7 @@ theorem forwardCoords_card (s p : List V) : (forwardCoords s p).card=p.length :=
   induction p generalizing s with
   | nil => simp [forwardCoords]
   | cons x xs ih =>
-    rw [forwardCoords,card_insert_of_not_mem,ih]
+    rw [forwardCoords,card_insert_of_notMem,ih]
     · simp
     · intro h
       have hh := (forwardCoord_lengths (s++[x]) xs (s++[x]) h).1

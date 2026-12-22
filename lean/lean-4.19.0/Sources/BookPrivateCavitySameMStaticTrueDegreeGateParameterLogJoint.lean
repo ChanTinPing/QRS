@@ -22,7 +22,7 @@ theorem DegreeGateParameterJet.logOneSub_joint (F : ℝ→DegreeGateParameterJet
     h₃.div hC hN
   unfold JointContinuous logOneSub
   refine ⟨hC.log hN,hD.neg,?_,?_⟩
-  · simpa only [degreeGateLogDenomDD,div_pow] using (hDD.add (hD.pow 2)).neg
+  · simpa only [degreeGateLogDenomDD,←div_pow] using! (hDD.add (hD.pow 2)).neg
   · unfold degreeGateLogDenomDDD
     have H := (hDDD.add ((((continuous_const (y:=(3:ℝ))).mul h₁).mul h₂).div (hC.pow 2)
       (fun p=>pow_ne_zero _ (hN p)))).add ((((continuous_const (y:=(2:ℝ))).mul (h₁.pow 3))).div (hC.pow 3)
@@ -49,10 +49,10 @@ theorem DegreeGateParameterJet.affineSum_joint {T : Type*} (c : ℝ→ℝ) (A : 
     (hF : ∀ q∈A,JointContinuous (F q)) :
     JointContinuous (fun t=>affineSum (c t) A (fun q=>F q t)) := by
   unfold JointContinuous affineSum
-  exact ⟨(hc.comp continuous_snd).add (continuous_finset_sum _ (fun q hq=>(hF q hq).1)),
-    continuous_finset_sum _ (fun q hq=>(hF q hq).2.1),
-    continuous_finset_sum _ (fun q hq=>(hF q hq).2.2.1),
-    continuous_finset_sum _ (fun q hq=>(hF q hq).2.2.2)⟩
+  exact ⟨(hc.comp continuous_snd).add (continuous_finsetSum _ (fun q hq=>(hF q hq).1)),
+    continuous_finsetSum _ (fun q hq=>(hF q hq).2.1),
+    continuous_finsetSum _ (fun q hq=>(hF q hq).2.2.1),
+    continuous_finsetSum _ (fun q hq=>(hF q hq).2.2.2)⟩
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

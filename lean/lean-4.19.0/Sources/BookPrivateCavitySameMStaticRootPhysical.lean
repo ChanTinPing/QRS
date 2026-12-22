@@ -26,7 +26,7 @@ theorem root_within_path_error (A : V→V→Bool) (m : ℝ) (u v : V) (comp : V�
   calc
     _ = |(S-target)+(rootWithinColor A m u v comp-S)| := by congr 1; ring
     _ ≤ |S-target|+|rootWithinColor A m u v comp-S| := abs_add_le _ _
-    _ ≤ _ := add_le_add_left h _
+    _ ≤ _ := add_le_add_right h _
 
 /-- The true graph can pay its finite-path root errors; the static law only needs to
 pay within-component tails, cross-component fluctuations, and duplicated paths. -/

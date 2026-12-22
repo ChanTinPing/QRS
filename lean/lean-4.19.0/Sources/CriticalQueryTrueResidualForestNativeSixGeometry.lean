@@ -15,7 +15,7 @@ def forestSixEmbedLabels {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbe
 def forestSixSupport {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbed n c) : Finset Edge :=
   univ.image (fun i=>edge (forestSixEmbedLabels f i) (forestSixEmbedLabels f (i+1)))
 
-private def forestSixExt {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbed n c) (j : Fin 6) : ℕ :=
+def forestSixExt {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbed n c) (j : Fin 6) : ℕ :=
   if h : j∈sixPatternVertices c then (f ⟨j,h⟩:ℕ) else 0
 
 private lemma forestSixExt_injOn {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbed n c) :
@@ -24,14 +24,14 @@ private lemma forestSixExt_injOn {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBou
   change a∈sixPatternVertices c at ha
   change b∈sixPatternVertices c at hb
   unfold forestSixExt at h
-  rw [dif_pos ha,dif_pos hb] at h
+  rw [dite_eq_left ha,dite_eq_left hb] at h
   exact congrArg Subtype.val (f.injective (Fin.ext h))
 
 private lemma forestSixExt_label {n : ℕ} {c : Fin 6→Fin 6} (f : ForestSixBoundedEmbed n c) (i : Fin 6) :
     forestSixExt f (c i)=forestSixEmbedLabels f i := by
   unfold forestSixExt forestSixEmbedLabels
   have hi : c i∈sixPatternVertices c := (sixPatternAt c i).property
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   rfl
 
 theorem forest_six_support_eq_image {n : ℕ} {c : Fin 6→Fin 6}

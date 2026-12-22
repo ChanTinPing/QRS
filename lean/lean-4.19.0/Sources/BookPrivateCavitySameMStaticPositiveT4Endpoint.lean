@@ -99,7 +99,7 @@ theorem t4_actual_guarded_seed_lower (n : ℕ) (hn : 12≤n) (a : ℝ)
       have h2 : m≤m₀-3*(i:ℝ) := by dsimp [m]; linarith
       have h3 := (div_le_div_of_nonneg_left (by positivity : 0≤3*β) hm h2).trans hb.le
       have h4 : 0≤3*β/(m₀-3*(i:ℝ)) := div_nonneg (by positivity) (hm.le.trans h2)
-      simp only [stay,if_pos hi,stay']
+      simp only [stay,ite_eq_left hi,stay']
       exact ⟨by linarith,by linarith⟩
     · simp [stay,hi]
   have hStep (i : ℕ) (G : Graph) (hG : t4ActualGood n a i G)
@@ -111,11 +111,11 @@ theorem t4_actual_guarded_seed_lower (n : ℕ) (hn : 12≤n) (a : ℝ)
       have hY0 := (Real.rpow_pos_of_pos hn0 _).trans_le hY
       have h := t4_step_seed_stay_lower _ F G hF hA hAlive Y δ hY0 hd0 hδ hRow
       rw [hMass] at h
-      simpa only [stay,if_pos hi,stay',β,mul_assoc] using h
+      simpa only [stay,ite_eq_left hi,stay',β,mul_assoc] using h
     · simp [stay,hi]
   have h := t4_survival_lower_with_failed_gate (physicalCompleteOffers n) F (t4ActualGood n a) stay hS hStep
     H 0 (physicalCompleteGraph n) hF
-  rw [t4PrefixFloor_congr_before H H 0 (by omega) (B:=stay') (fun j hj=>if_pos hj)] at h
+  rw [t4PrefixFloor_congr_before H H 0 (by omega) (B:=stay') (fun j hj=>ite_eq_left hj)] at h
   have hBase := t4PrefixFloor_mass_ratio m₀ β b (β/(1-b)) H 0 (by simpa [m] using hm) hβ
     (by simp [b,m]) hb le_rfl
   simp only [Nat.zero_add,Nat.cast_zero,mul_zero,sub_zero] at hBase
@@ -148,7 +148,7 @@ theorem t4_eventually_cut_suffix_sandwich {a : ℝ} (ha : 0<a) (haη : a≤2*sha
   let Root := {e // e∈F}
   let e (r : Root) : CutEdge G := ⟨r.1,hF r.2⟩
   have hNe : F.Nonempty := Finset.card_pos.mp (by omega)
-  letI : Nonempty Root := ⟨⟨hNe.choose,hNe.choose_spec⟩⟩
+  let : Nonempty Root := ⟨⟨hNe.choose,hNe.choose_spec⟩⟩
   have hIn (t : Offer) (ht : t∈os.toFinset) : t∈T := by
     have hx : t∈liveProposals T G := by simpa [os,suffixCatalog] using ht
     exact (Finset.mem_filter.mp hx).1
@@ -176,7 +176,7 @@ theorem t4_eventually_cut_suffix_sandwich {a : ℝ} (ha : 0<a) (haη : a≤2*sha
     rw [hNE,lowerCommonD_matches_wheelDensity,←lowerCommonM₀_matches_completeMass]
     exact hRow w hw'
   have hC := hc G os hw hPool hSort hBound
-    (by simpa only [←lowerCommonD_matches_wheelDensity] using hRow') hW Root e d hd
+    (by simpa only [←lowerCommonD_matches_wheelDensity] using! hRow') hW Root e d hd
   obtain ⟨hC, fuel,hF0,hD0,hSite,hPriv⟩ := hC
   have hDpos : 0<D := by
     have hh := wheel_integerCut_corridor hn (show 0≤sharedCutEta by norm_num [sharedCutEta])
@@ -281,7 +281,7 @@ theorem t4_original_positive_quantitative {a : ℝ} (ha0 : 0<a) (ha : a<canonica
       exact hTail
     have hh := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hTail' hS0) (pow_nonneg hp k)
-    exact mul_le_mul_of_nonneg_left (add_le_add_right hh _) (by positivity)
+    exact mul_le_mul_of_nonneg_left (add_le_add_left hh _) (by positivity)
   have hLocal' (Z : Graph) (hZ : good H Z) (hFZ : F⊆Z.toFinset) :=
     hLocal Z hZ F hFZ hF2 v labels hKnow hFree d (t4Depth_pos q hq (by omega))
   have hM := t4_prefix_probability_sandwich T good H G F U labels d n B D ε hLocal'

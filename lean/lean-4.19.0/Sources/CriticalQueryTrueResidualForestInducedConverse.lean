@@ -96,7 +96,7 @@ theorem forest_induced_no_bad (G : SimpleGraph X) (t : ForestShape) (p : Option 
           | some y => exact mem_of_mem_erase hz
         have hp' := (hCross o z hz' hz2).1
         rw [hp'] at hz
-        exact not_mem_erase _ _ hz
+        exact notMem_erase _ _ hz
     have hC : ¬forestBad G c (some x) (insert x S) a := by
       apply hc (some x) (insert x S) a
       · intro i j h
@@ -106,7 +106,7 @@ theorem forest_induced_no_bad (G : SimpleGraph X) (t : ForestShape) (p : Option 
       · intro i he
         rcases mem_insert.mp he with he|he
         · have hh : l i=o := hi he
-          exact Sum.noConfusion hh
+          nomatch hh
         · exact hOld (l i) he
       · intro i z hz h
         rcases mem_insert.mp hz with rfl|hz
@@ -121,12 +121,12 @@ theorem forest_induced_no_bad (G : SimpleGraph X) (t : ForestShape) (p : Option 
       · intro i he
         rcases mem_insert.mp he with he|he
         · have hh : r i=o := hi he
-          exact Sum.noConfusion hh
+          nomatch hh
         rcases mem_union.mp he with he|he
         · exact hOld (r i) he
         · obtain ⟨j,hj⟩ := (forest_label_used_positions c a (forestPosLabel s d i)).mp he
           have hh : l j=r i := hi hj
-          exact Sum.noConfusion (Sum.inr.inj hh)
+          nomatch hh
       · intro i z hz h
         rcases mem_insert.mp hz with rfl|hz
         · exact False.elim ((hAdj o (r i)).mp h)

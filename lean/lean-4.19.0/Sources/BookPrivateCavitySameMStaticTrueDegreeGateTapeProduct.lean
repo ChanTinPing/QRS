@@ -45,9 +45,10 @@ theorem gated_tape_survival_product (C : Catalog (E := E) (T := T))
     ext x
     change C.gatedSurvives (n+1) e p t x ↔
       ∀ a ∈ (univ : Set (C.privateOffers e p)), (x a) ∈ (H a)ᶜ
-    simp only [Set.mem_setOf_eq, Set.mem_univ, true_implies,Set.mem_compl_iff,
-      Catalog.gatedSurvives,id_eq,H,Catalog.gatedHit,Catalog.gatedChild,
+    simp only [Set.mem_ofPred_eq, Set.mem_univ, true_implies,Set.mem_compl_iff,
+      Catalog.gatedSurvives,H,Catalog.gatedHit,Catalog.gatedChild,
       Set.mem_union,Set.mem_preimage,Set.mem_singleton_iff,pairedEvent]
+    rfl
   rw [hE,Catalog.gatedTapeLaw]
   exact private_all_fail _ _ (fun a=>measurable_gated_hit C n e a.1 t)
 

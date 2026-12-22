@@ -48,20 +48,20 @@ theorem native_cyclic_catalogue_square_sum (G : SimpleGraph V) (K : Finset ℕ)
   intro C _
   by_cases hC : C∈forestCoreCatalogLengths G K
   · unfold a forestCoreNativeActivity
-    rw [if_pos hC]
+    rw [ite_eq_left hC]
     change (q^C.card)^2≤q^3*q^C.card
     rw [pow_two]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (by positivity) hq (hK _ (mem_filter.mp hC).2.1))
       (by positivity)
   · unfold a forestCoreNativeActivity
-    rw [if_neg hC]
+    rw [ite_eq_right hC]
     simp
 
 theorem native_cyclic_planted_site_rate (r : ℕ) (hr : r≤Fintype.card V) (K : Finset V) :
     ((r-K.card:ℕ):ℝ)/((univ : Finset V)\K).card≤(r:ℝ)/Fintype.card V := by
   by_cases hrK : K.card<r
   · have hK := hrK.trans_le hr
-    rw [card_sdiff (subset_univ _),card_univ,Nat.cast_sub hK.le,Nat.cast_sub hrK.le]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ,Nat.cast_sub hK.le,Nat.cast_sub hrK.le]
     exact native_planted_quota_rate_not_increased _ _ _ (Nat.cast_nonneg _) (Nat.cast_lt.mpr hK) (Nat.cast_le.mpr hr)
   · simp only [Nat.sub_eq_zero_of_le (le_of_not_gt hrK),Nat.cast_zero,zero_div]
     positivity

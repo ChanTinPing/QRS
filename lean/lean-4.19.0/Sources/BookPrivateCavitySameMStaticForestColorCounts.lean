@@ -19,7 +19,7 @@ theorem forestColour_card_le (N : V→Finset V) (ks : List ℕ) (S : Finset V) (
     (forestColourRoster N S ps).card≤2^S.card := by
   classical
   have hc : (Finset.univ : Finset ({x // x∈S}→Bool)).card=2^S.card := by
-    simp [Fintype.card_fun]
+    simp
   rw [←hc]
   apply Finset.card_le_card_of_injOn (fun f (x : {x // x∈S})=>f x.1)
   · simp

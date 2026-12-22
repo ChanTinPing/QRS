@@ -16,8 +16,8 @@ theorem weightedTest_mono (mass : M→ℝ) (h : ∀ m,0≤mass m) (a b : M→Boo
   apply Finset.sum_le_sum
   intro m _
   cases ha : a m
-  · cases hb : b m <;> simp [ha,hb,h]
-  · simp [ha,hab m ha]
+  · cases hb : b m <;> simp [h]
+  · simp [hab m ha]
 
 theorem weightedTest_of_noBad (mass : M→ℝ) (hm : (∑ m,mass m)=1)
     (good : M→Bool) (η : ℝ) (hη : weightedTest mass (fun m => !good m)≤η) :
@@ -40,7 +40,7 @@ theorem weightedTest_union_bound (mass : M→ℝ) (hm : ∀ m,0≤mass m)
   · simp only [h,Bool.false_eq_true,ite_false]
     exact Finset.sum_nonneg fun e _ => by split <;> simp [hm]
   · obtain ⟨j,hj,hbad⟩ := of_decide_eq_true h
-    simp only [h,if_true]
+    simp only [h,ite_true]
     have hs := Finset.single_le_sum (s:=pins) (f:=fun e => if bad e m then mass m else 0)
       (fun e _ => by
         change 0≤(if bad e m then mass m else 0)

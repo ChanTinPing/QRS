@@ -26,7 +26,7 @@ theorem residual_simple_three_paths_prefix_bounds (G : SimpleGraph V) [Decidable
     have hd : (h u).card≤((h u).erase z).card+1 := by
       by_cases hz : z∈h u
       · rw [card_erase_of_mem hz]; omega
-      · rw [erase_eq_of_not_mem hz]; omega
+      · rw [erase_eq_of_notMem hz]; omega
     have hd' : ((h u).card:ℝ)≤(((h u).erase z).card:ℝ)+1 := by exact_mod_cast hd
     linarith only [hc,hd']
   have hUpper (u : V) (hu : u∈C) : (((h u).erase z).card:ℝ)≤cPlus := by
@@ -39,7 +39,7 @@ theorem residual_simple_three_paths_prefix_bounds (G : SimpleGraph V) [Decidable
       unfold C
       by_cases hz : x∈neighbors G z
       · rw [card_erase_of_mem hz]; omega
-      · rw [erase_eq_of_not_mem hz]; omega
+      · rw [erase_eq_of_notMem hz]; omega
     have hh : degreeReal G z≤(C.card:ℝ)+1 := by
       unfold degreeReal
       exact_mod_cast h
@@ -50,7 +50,7 @@ theorem residual_simple_three_paths_prefix_bounds (G : SimpleGraph V) [Decidable
       exact_mod_cast card_le_card (erase_subset x (neighbors G z))
     exact h.trans hd₂
   unfold residualSimpleThreePaths
-  rw [if_neg hxz]
+  rw [ite_eq_right hxz]
   constructor
   · refine (mul_le_mul_of_nonneg_right hDC (by linarith only [hc₀])).trans ?_
     simpa only [sum_const,nsmul_eq_mul] using (sum_le_sum hLower)

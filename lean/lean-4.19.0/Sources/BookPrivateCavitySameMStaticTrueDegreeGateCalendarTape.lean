@@ -40,7 +40,7 @@ theorem degree_gate_direct_private_tape_eq (T : Finset Offer) (d : ℕ)
       exact and_congr hL hR
     unfold degreeGateDirectSurvives
     change _ ↔ K.gatedSurvives _ _ _ _ _
-    simp only [Catalog.gatedSurvives, id_eq]
+    simp only [Catalog.gatedSurvives]
     constructor
     · intro HD a ha
       have ht : a.1∈degreeGateFirstOffers T e p := degree_gate_edge_catalog_first T e p ▸ a.2

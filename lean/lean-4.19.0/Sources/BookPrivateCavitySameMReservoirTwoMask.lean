@@ -45,7 +45,7 @@ theorem weighted_mask_mgf_bound (q : ℝ) (hq : 0≤q) (hq₁ : q≤1)
     linarith [Real.add_one_le_exp (-(5/8*q*v x))]
   calc
     _ ≤ ∏ x, Real.exp (-(5/8*q*v x)) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro x _
         nlinarith [mul_nonneg hq (Real.exp_pos (-v x)).le]
       · exact fun x _ => h x
@@ -64,13 +64,13 @@ theorem weighted_mask_lower_tail (q : ℝ) (hq : 0≤q) (hq₁ : q≤1)
       have hw := maskWeight_nonneg q hq hq₁ b
       change (if weightedMask v b < a/2 then maskWeight q b else 0) ≤ _
       by_cases hb : weightedMask v b<a/2
-      · rw [if_pos hb]
+      · rw [ite_eq_left hb]
         have hpos : 1 ≤ Real.exp (a/2-weightedMask v b) :=
           Real.one_le_exp (by linarith)
         rw [sub_eq_add_neg,Real.exp_add] at hpos
         have hh := mul_le_mul_of_nonneg_left hpos hw
         simpa only [mul_one,mul_left_comm] using hh
-      · rw [if_neg hb]
+      · rw [ite_eq_right hb]
         exact mul_nonneg (Real.exp_pos _).le (mul_nonneg hw (Real.exp_pos _).le)
     _ ≤ Real.exp (a/2)*Real.exp (-(5/8*q*(∑ x,v x))) := by
       rw [← Finset.mul_sum]
@@ -88,7 +88,7 @@ theorem maskWeight_total (q : ℝ) : (∑ b : K→Bool, maskWeight q b)=1 := by
     ∏ x : K,∑ t : Bool, (if t=true then q else 1-q) from
       (Fintype.prod_sum (fun (_ : K) (t : Bool) => if t=true then q else 1-q)).symm]
   have he : (∑ t : Bool,(if t=true then q else 1-q))=1 := by simp [Fintype.univ_bool]
-  simp [he]
+  simp
 
 noncomputable def freedRoster (S : Finset L) (leg : L→K) (x : K→Bool) : Finset L :=
   S.filter (fun y => x (leg y)=true)
@@ -132,7 +132,7 @@ theorem mask_freed_lower_tail (S : Finset L) (leg : L→K) (B q : ℝ)
     rw [← Finset.sum_div]
     simpa [freedRoster] using congrArg (fun x:ℝ=>x/B) (legLoad_sum_over S leg (fun _ => true))
   simp_rw [hs,weightedMask_legLoad] at h
-  have hex : -(q*((S.card:ℝ)/B))/8 = -(q*S.card)/(8*B) := by field_simp; left; ring
+  have hex : -(q*((S.card:ℝ)/B))/8 = -(q*S.card)/(8*B) := by field_simp
   rw [hex] at h
   have ht (x : K→Bool) : ((freedRoster S leg x).card:ℝ)/B < q*((S.card:ℝ)/B)/2 ↔
     (freedRoster S leg x).card < q*S.card/2 := by
@@ -172,14 +172,14 @@ theorem mask_two_exposure_lower_tail (S : Finset L) (leg : L→K) (B q : ℝ)
       intro x _
       have hw := maskWeight_nonneg q hq hq₁ x
       by_cases hb : bad x
-      · rw [if_pos hb]
+      · rw [ite_eq_left hb]
         have hi := mul_le_mul_of_nonneg_left (hF x) hw
         nlinarith [mul_nonneg hw (Real.exp_pos (-(q^2*S.card)/16)).le]
-      · rw [if_neg hb, zero_add]
+      · rw [ite_eq_right hb, zero_add]
         exact mul_le_mul_of_nonneg_left (hG x hb) hw
     _ ≤ _ := by
       rw [Finset.sum_add_distrib,← Finset.sum_mul,maskWeight_total,one_mul]
-      exact add_le_add_right (mask_freed_lower_tail S leg B q hB hload hq hq₁) _
+      exact add_le_add_left (mask_freed_lower_tail S leg B q hB hload hq hq₁) _
 
 end JSP960.BookPrivateCavity.SameM.Reservoir
 

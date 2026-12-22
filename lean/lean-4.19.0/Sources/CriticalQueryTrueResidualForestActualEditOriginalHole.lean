@@ -21,7 +21,7 @@ theorem residual_closed_hole_nest (G : SimpleGraph X) [DecidableRel G.Adj] (R P 
 
 theorem residual_closed_hole_disjoint_removed (G : SimpleGraph X) [DecidableRel G.Adj] (R P : Finset X) :
     Disjoint (residualClosedHole G R P) P := by
-  apply disjoint_left.mpr
+  apply Finset.disjoint_left.mpr
   intro y hy
   exact ((mem_residualClosedHole_iff G R P y).mp hy).2.1
 

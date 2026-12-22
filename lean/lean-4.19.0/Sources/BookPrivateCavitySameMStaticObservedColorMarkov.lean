@@ -38,7 +38,7 @@ theorem staticCommon_color_window_bad_by_markov {k : ℕ} (P : StaticParityGraph
       have he : C/N-2*T/N=(C/N-b^5)-(2*T/N-b^5) := by ring
       rw [he]
       have hh : |C/N-b^5-(2*T/N-b^5)|≤|C/N-b^5| + |2*T/N-b^5| := by
-        simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (C/N-b^5) (-(2*T/N-b^5))
+        simpa only [sub_eq_add_neg,abs_neg] using! abs_add_le (C/N-b^5) (-(2*T/N-b^5))
       exact hh.trans_lt hFS
     have hGood : |C-2*T|<T/8 := by
       apply (div_lt_div_iff_of_pos_right hN).mp
@@ -58,16 +58,16 @@ theorem staticCommon_color_window_bad_by_markov {k : ℕ} (P : StaticParityGraph
   have hFS0 : 0≤F G+S G := by rw [hF,hS]; positivity
   cases hg : kept G
   · cases hb : c4StaticWindowBad G.1 <;> simp [hg,hb,hM]
-  · simp only [hg,Bool.not_true,Bool.false_eq_true,if_false,if_true,zero_add]
+  · simp only [hg,Bool.not_true,Bool.false_eq_true,ite_false,ite_true,zero_add]
     by_cases hc : c4StaticWindowBad G.1=true
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       have hG : b^5/64≤F G+S G := le_of_not_gt (fun h=>Bool.noConfusion (hc.symm.trans (hNotBad G h)))
       have h1 : 1≤(64/b^5)*(F G+S G) := by
         have hs : (64/b^5)*(b^5/64)=1 := by field_simp [hB.ne']
         rw [←hs]
         exact mul_le_mul_of_nonneg_left hG (by positivity)
       simpa only [mul_one] using mul_le_mul_of_nonneg_left h1 hM
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       exact mul_nonneg hM (mul_nonneg (by positivity) hFS0)
 
 end JSP960.BookPrivateCavity.SameM

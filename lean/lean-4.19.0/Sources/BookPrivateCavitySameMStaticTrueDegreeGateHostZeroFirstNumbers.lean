@@ -29,7 +29,7 @@ theorem degree_gate_zero_first_moving_numbers {h X S P ζ : ℝ}
   have hR : R≤10*P*ζ := by
     have h1 : ζ+4/h≤5*ζ := by
       have H := mul_le_mul_of_nonneg_left hζ (show 0≤(4:ℝ) by norm_num)
-      simp only [one_div,one_mul] at H
+      simp only [one_div] at H
       rw [div_eq_mul_inv (4:ℝ)]
       linarith only [H]
     dsimp only [R]

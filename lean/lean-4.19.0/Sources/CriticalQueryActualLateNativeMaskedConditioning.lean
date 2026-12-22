@@ -33,7 +33,7 @@ theorem native_veto_mean_of_supported {X : Type*} [Fintype X] (P : FiniteLaw X) 
   rw [mean_vetoWeight]
   by_cases hx : A x
   · unfold vetoWeight
-    simp only [hx,if_true,mul_one]
+    simp only [hx,ite_true,mul_one]
     ring
   · rw [hw x hx]
     simp
@@ -57,7 +57,7 @@ theorem native_masked_conditioning_two_replicas
     unfold w completion
     apply sum_eq_zero
     intro y _
-    apply if_neg
+    apply ite_eq_right
     exact fun hy=>hx (hSup x y hy)
   have hS₂ x (hx : ¬A x) : (w x)^2=0 := by rw [hS x hx]; norm_num
   have hμ' : oneReplica L Q ok=μ/p := native_veto_mean_of_supported P A hA w hS
@@ -87,8 +87,8 @@ theorem native_masked_conditioning_two_replicas
     change P.mass x*vetoWeight A x/p*w x/(μ/p)=_
     by_cases hx : A x
     · unfold vetoWeight
-      simp only [hx,if_true,mul_one]
-      field_simp [hA.ne',hμ.ne']
+      simp only [hx,ite_true,mul_one]
+      field_simp [show p≠0 from hA.ne', show μ≠0 from hμ.ne']
     · rw [hS x hx]
       simp
   rw [show completion Q ok=w from rfl,hL] at hE

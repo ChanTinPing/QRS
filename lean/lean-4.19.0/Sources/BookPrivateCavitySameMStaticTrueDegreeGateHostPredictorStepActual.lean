@@ -37,7 +37,7 @@ theorem degree_gate_actual_predictor_difference_inventory (N : ℕ) (base : Offe
     obtain ⟨he₀,he₁⟩ := mem_filter.mp he
     have hN : e∉removeOffer G q := fun hev=>hn (mem_filter.mpr ⟨List.mem_toFinset.mpr hev,he₁⟩)
     unfold degreeGatePhysicalRootPay
-    rw [hCanon e (List.mem_toFinset.mp he₀),if_neg hN]
+    rw [hCanon e (List.mem_toFinset.mp he₀),ite_eq_right hN]
 
 theorem degree_gate_actual_centered_predictor_step_sq (N : ℕ) (base : Offer) (G : Graph) (i : ℕ) (q : Offer)
     (hCanon : ∀ e∈G,canonicalEdge e.1 e.2=e)

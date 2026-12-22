@@ -45,8 +45,8 @@ theorem degree_gate_host_plan_replay_get (root : ℕ×ℕ) (P : ℕ→Option (�
   rw [List.take_succ_eq_append_getElem i.isLt,degree_gate_host_plan_replay_snoc] at hTake
   have hQ := congrArg (fun L : List ((ℕ×ℕ)×ℕ) => L[i.val]?) hTake
   have hLen : (degreeGateHostPlanReplay root P (B.take i.val)).length = i.val := by
-    simp [Nat.min_eq_left i.isLt.le]
-  have hi : i.val < (F.take (i.val+1)).length := by simp [F,Nat.lt_min,i.isLt]
+    simp
+  have hi : i.val < (F.take (i.val+1)).length := by simp [F,i.isLt]
   dsimp only at hQ
   change (F.take (i.val+1))[i.val]? = _ at hQ
   rw [List.getElem?_eq_getElem hi] at hQ

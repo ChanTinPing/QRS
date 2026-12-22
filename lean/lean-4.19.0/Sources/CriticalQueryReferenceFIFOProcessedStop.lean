@@ -89,7 +89,7 @@ theorem reference_full_fifo_late_hit_to_microstop (R : Finset V) (K : ℕ) (hk :
     ⟨hP.symm ▸ hiK,hQ,hc.scan⟩
   have hnm : n≤m := reference_stopAt_le_of_hit F (referenceProcessedLateEmpty K) H m x refFIFOStart hStop
   have hm := referenceBatchTime_le R x i
-  have hUpper := mul_le_mul_right' hiU (R.card+2)
+  have hUpper := Nat.mul_le_mul_right (R.card+2) hiU
   have hTime : n < H := by unfold n H referenceProcessedHorizon at *; dsimp only [m] at hnm; omega
   have hE := (reference_stopAt_spec F (referenceProcessedLateEmpty K) H x refFIFOStart).resolve_left hTime.ne
   refine ⟨hTime,hE,?_⟩

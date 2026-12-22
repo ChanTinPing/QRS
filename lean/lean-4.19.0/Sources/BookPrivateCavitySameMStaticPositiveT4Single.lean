@@ -93,7 +93,7 @@ theorem t4_fourth_normalized_upper (δ : ℝ) (hδ : 0<δ) :
   have hCalc : ((n.choose 2:ℝ) + 7*(1+τ)*(t4MeanScale n)^2 +
        6*(1+τ)*(t4MeanScale n)^3 + (1+τ)*(t4MeanScale n)^4)/(t4MeanScale n)^4 =
       ((n.choose 2:ℝ)/(t4MeanScale n)^4+7*(1+τ)*((t4MeanScale n)⁻¹)^2+
-      6*(1+τ)*(t4MeanScale n)⁻¹)+(1+τ) := by field_simp; ring
+      6*(1+τ)*(t4MeanScale n)⁻¹)+(1+τ) := by field_simp
   rw [hCalc]
   change _ < τ at hRem
   dsimp [τ] at hRem ⊢

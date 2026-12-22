@@ -25,10 +25,10 @@ theorem staticCommon_color_leading_with_density_L2 {k : ℕ} (P : StaticParityGr
       unfold f₁ fm f₂ staticCommonColorLead
       ring
     rw [he]
-    refine (abs_add_le _ _).trans (add_le_add_right ((abs_add_le _ _).trans ?_) _)
+    refine (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans ?_) _)
     simp only [abs_mul]
     have hn' : 2≤Fintype.card V := by exact_mod_cast (show (2:ℝ)≤(Fintype.card V:ℝ) by linarith)
-    exact add_le_add_right (mul_le_of_le_one_left (abs_nonneg _) (physicalColorCenter_le_one_of_global G (hKeep G hG) hn')) _
+    exact add_le_add_left (mul_le_of_le_one_left (abs_nonneg _) (physicalColorCenter_le_one_of_global G (hKeep G hG) hn')) _
   simp only [staticCommonGatedMoment_add,staticCommonGatedMoment_mul]
   exact add_le_add (add_le_add (staticCommon_abs_le_true_L2 P hP hTot kept f₁)
     (mul_le_mul_of_nonneg_left (staticCommon_center_true_density_L2 P hP hTot kept hKeep hn b hb) (abs_nonneg _)))

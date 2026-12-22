@@ -33,9 +33,9 @@ theorem first_late_empty_exact {W : ℕ} (K T : ℕ) (a : Path (IntegerAction W)
   constructor
   · unfold firstLateEmpty
     by_cases h : (lateEmptyCandidates K T a).Nonempty
-    · simp only [dif_pos h,Option.some_ne_none,false_iff]
+    · simp only [dite_eq_left h,Option.some_ne_none,false_iff]
       exact fun hm=>(hE.mpr hm) h
-    · simp only [dif_neg h,true_iff]
+    · simp only [dite_eq_right h,true_iff]
       exact hE.mp h
   · unfold firstLateEmpty
     intro j h
@@ -87,7 +87,7 @@ theorem actual_late_empty_miss_transferred
     rw [sum_filter]
     apply sum_congr rfl
     intro z _
-    by_cases h : firstLateEmpty K T z.1=none <;> simp only [h,if_pos,if_neg]
+    by_cases h : firstLateEmpty K T z.1=none <;> simp only [h,ite_eq_left]
   rw [hS,eventMass_pushMass,eventMass_pushMass] at h1
   have hF : ((univ : Finset (Finset V→Bool)).filter (fun x=>f x∈univ.filter (fun z=>g z∈S)))=
       univ.filter (fun x=>criticalCalendarLateMiss K T (refMacroCountPath R W T x)) := by

@@ -27,18 +27,11 @@ theorem forest_roster_mask_transport_read (r : ℕ) (C : NativeLabelledCycleBloc
         (literalInducedPairs (referenceRosterGraph (univ : Finset (Fin r)) x) univ) := by
   let U := (univ : Finset (Fin r))\C.1
   ext ⟨a,b⟩
-  have ha : a.val∈U := mem_sdiff.mpr ⟨mem_univ _,a.property⟩
-  have hb : b.val∈U := mem_sdiff.mpr ⟨mem_univ _,b.property⟩
   by_cases hab : a.val=b.val
   · simp [forestRosterMaskTransport,forestRosterMaskEquiv,forestRosterDirected,forestRosterBitGraph,
       nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,hab]
-  · have he : ({a.val,b.val}:Finset (Fin r))∈U.powersetCard 2 :=
-      mem_powersetCard.mpr ⟨by simp [insert_subset,ha,hb],by simp [hab]⟩
-    simp [forestRosterMaskTransport,forestRosterMaskEquiv,forestRosterDirected,forestRosterBitGraph,
-      nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,ha,hb,hab,he,U,a.property,b.property,insert_subset]
-    congr 1
-    ext u
-    simp
+  · simp [forestRosterMaskTransport,forestRosterMaskEquiv,forestRosterDirected,forestRosterBitGraph,
+      nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,hab,a.property,b.property,insert_subset]
 
 #print axioms forest_roster_mask_transport_read
 end

@@ -51,8 +51,9 @@ theorem degree_censored_cap_allows_clean_trace
     (p.run (x∘key)).1 hN hOld (by
       intro a o b hW
       have hb : (a++o::b).countP degreeEntryBit≤C := hW ▸ hCap
-      simpa only [List.append_nil] using degree_cap_allows_prefix C (x∘key) a o b hb)
-  rw [degree_censored_eval_full_trace,if_pos hGood]
+      simpa only [List.append_nil] using
+        degree_cap_allows_prefix C (fun z => x (key z)) a o b hb)
+  rw [degree_censored_eval_full_trace,ite_eq_left hGood]
 
 theorem degree_censored_cap_abort_cover
     (physical : Event O→K) (key : Event O→E) (x : E→V)

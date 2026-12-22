@@ -54,6 +54,7 @@ theorem actual_late_takeTape_project {X Y : Type*} (f : X→Y)
     | zero => rfl
     | succ m =>
       simp only [mapPath,takeTape,ih]
+      rfl
 
 theorem actual_late_history_project {X Y : Type*} (f : X→Y)
     (n : ℕ) (h : List X) (w : Path X n) :

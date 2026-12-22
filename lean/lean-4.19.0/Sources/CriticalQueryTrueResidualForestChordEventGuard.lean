@@ -51,7 +51,7 @@ theorem forest_chord_event_integral_le_guarded
         apply List.map_congr_left
         intro i hi
         unfold forestChordGuardedFactor
-        exact if_pos (hEvent g hg h0 i hi)
+        exact ite_eq_left (hEvent g hg h0 i hi)
       rw [he]
       exact mul_le_of_le_one_left (hPN (hNonneg g hg)) (hQ g hg)
   have hIntegrate (K : List V) (A B : (V→X)→ℝ)

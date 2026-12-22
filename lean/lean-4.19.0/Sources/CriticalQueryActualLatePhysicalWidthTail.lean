@@ -17,8 +17,8 @@ theorem actual_late_event_tail_of_supported_implication {X : Type*} [Fintype X]
   intro x _
   by_cases hx : 0<P.mass x
   · by_cases hA : A x
-    · rw [if_pos hA,if_pos (h x hx hA)]
-    · rw [if_neg hA]
+    · rw [ite_eq_left hA,ite_eq_left (h x hx hA)]
+    · rw [ite_eq_right hA]
       split
       · exact (P.nonneg _)
       · exact le_rfl

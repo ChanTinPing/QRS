@@ -10,8 +10,8 @@ noncomputable section
 
 def forestNativeGraph (g : Graph) : SimpleGraph ℕ where
   Adj x y := x≠y ∧ edge x y∈g
-  symm x y h := ⟨h.1.symm,by rw [edge_comm]; exact h.2⟩
-  loopless _ h := h.1 rfl
+  symm := ⟨fun x y h => ⟨h.1.symm,by rw [edge_comm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 def forestC6Support (f : Fin 6→ℕ) : Finset Edge :=
   univ.image (fun i=>edge (f i) (f (i+1)))

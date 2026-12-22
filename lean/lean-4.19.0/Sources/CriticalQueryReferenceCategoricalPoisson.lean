@@ -46,7 +46,7 @@ theorem referenceOneSite_map_mass (a : I→ℝ) (ha : ∀ i,0≤a i) (hA : (∑ 
   rw [Finset.sum_eq_single z]
   · simp
   · intro j _ hj
-    exact if_neg (fun hh => hj (referenceOneSite_injective W hh))
+    exact ite_eq_right (fun hh => hj (referenceOneSite_injective W hh))
   · simp
 
 theorem referenceOneSite_poi_none (a : I→ℝ) (ha : ∀ i,0≤a i) (W : ℕ) :
@@ -61,7 +61,7 @@ theorem referenceOneSite_poi_tag (a : I→ℝ) (ha : ∀ i,0≤a i) (W : ℕ) (j
       Real.exp (-a i)*(if i=j then a j else 1) := by
     by_cases hh : i=j
     · subst i
-      simp [Poisson.mass,Fin.one_eq_mk]
+      simp [Poisson.mass]
     · simp [Poisson.mass,hh,Ne.symm hh]
   simp_rw [h]
   rw [prod_mul_distrib,prod_ite_eq',←Real.exp_sum,sum_neg_distrib]
@@ -106,7 +106,7 @@ theorem referenceCategorical_site_hsq (a : I→ℝ) (ha : ∀ i,0≤a i) (hA : (
       Real.sqrt_mul_self (Real.exp_nonneg _)]
   rw [Fintype.sum_option] at hTerm
   simp_rw [h1,←sum_mul] at hTerm
-  have hLow : 1-s+s*Real.exp (-s/2)≤aff P Q := (add_le_add_right h0 _).trans hTerm
+  have hLow : 1-s+s*Real.exp (-s/2)≤aff P Q := (add_le_add_left h0 _).trans hTerm
   have he : 1-s/2≤Real.exp (-s/2) := by linarith [Real.add_one_le_exp (-s/2)]
   have hz := mul_le_mul_of_nonneg_left he hs
   change hsq P Q≤s^2

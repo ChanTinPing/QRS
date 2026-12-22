@@ -14,9 +14,9 @@ theorem degree_gate_face_weight_small_ball {r x y a b c : ℝ} (hr0 : 0≤r) (hr
     |cavityFaceWeight x y a b c|≤32 := by
   have hF := cavityFace_linear_error hr0 hr hx hy ha hb hc
   have hX : |1+x+y+a+b+c|≤1+5*r := by
-    linarith only [abs_add (1:ℝ) x,abs_add (1+x) y,abs_add (1+x+y) a,abs_add (1+x+y+a) b,
-      abs_add (1+x+y+a+b) c,abs_one (α:=ℝ),hx,hy,ha,hb,hc]
-  have H := abs_add (cavityFaceWeight x y a b c-(1+x+y+a+b+c)) (1+x+y+a+b+c)
+    linarith only [abs_add_le (1:ℝ) x,abs_add_le (1+x) y,abs_add_le (1+x+y) a,abs_add_le (1+x+y+a) b,
+      abs_add_le (1+x+y+a+b) c,abs_one (α:=ℝ),hx,hy,ha,hb,hc]
+  have H := abs_add_le (cavityFaceWeight x y a b c-(1+x+y+a+b+c)) (1+x+y+a+b+c)
   simp only [sub_add_cancel] at H
   have hR : r^2≤(1/4:ℝ)^2 := pow_le_pow_left₀ hr0 hr 2
   nlinarith only [H,hF,hX,hR,hr]

@@ -23,7 +23,7 @@ theorem selectedCount_as_interval (check : ℕ→Bool) (n offset : ℕ) :
   | zero => simp [selectedCount]
   | succ n ih =>
     rw [selectedCount,ih,sum_range_succ']
-    simp only [Nat.add_zero,Nat.succ_eq_add_one]
+    simp only [Nat.add_zero]
     have hh : (∑ t∈range n,if check (offset+1+t) then 1 else 0) =
         ∑ t∈range n,if check (offset+(t+1)) then 1 else 0 := by
       apply sum_congr rfl

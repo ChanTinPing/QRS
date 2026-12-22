@@ -47,7 +47,7 @@ theorem hazard_mean_masked_ordinal_rate (P : FiniteLaw X) (S : Finset A) (w : X�
   funext a
   by_cases ha : a∈S
   · simp [maskedOrdinalRates,ha,hazardMean]
-  · simp [maskedOrdinalRates,ha,hazardMean,pathMean]
+  · simp [maskedOrdinalRates,ha,hazardMean]
 
 theorem hazard_l1_masked_ordinal_rate (S : Finset A) (u v : ↥S→ℝ) :
     hazardL1 (maskedOrdinalRates S u) (maskedOrdinalRates S v)=hazardL1 u v := by

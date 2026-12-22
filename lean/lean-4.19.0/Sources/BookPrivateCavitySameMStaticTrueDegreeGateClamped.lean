@@ -59,7 +59,7 @@ theorem degree_gate_continuous_clamped (C : Catalog (E := E) (T := T))
       Real.log (∏ q∈C.offers e,(1-degreeGateNormalHit M h e q (degreeGateWindowClamp S s))))
     apply hCl.add
     have hCont : Continuous (fun s=>∏ q∈C.offers e,(1-degreeGateNormalHit M h e q (degreeGateWindowClamp S s))) :=
-      continuous_finset_prod _ (fun q _=>continuous_const.sub (hHit e q))
+      continuous_finsetProd _ (fun q _=>continuous_const.sub (hHit e q))
     exact hCont.log (fun s=> (Finset.prod_pos (fun q _=>sub_pos.mpr (hI e q s))).ne')
 
 end

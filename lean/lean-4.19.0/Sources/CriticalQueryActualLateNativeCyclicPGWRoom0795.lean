@@ -82,7 +82,7 @@ theorem native_0795_planted_pgw_room (A e : ℝ) (hA : 0<A) (he : 0<e) :
   have hMin : qmin*(H:ℝ)≤(s:ℝ)-(T:ℝ) := by
     have hHV : (H:ℝ)≤R^2 := (Nat.cast_le.mpr (Nat.sub_le _ _)).trans hVU
     have h := mul_le_mul_of_nonneg_left hHV (show 0≤qmin by unfold qmin; positivity)
-    have hq : qmin*R^2=R/3 := by unfold qmin; field_simp; ring
+    have hq : qmin*R^2=R/3 := by unfold qmin; field_simp
     rw [hq] at h
     linarith only [h,hs,hr,hNeed]
   have hBW : (T:ℝ)*B≤(A+1)*R^(83/200:ℝ) := by

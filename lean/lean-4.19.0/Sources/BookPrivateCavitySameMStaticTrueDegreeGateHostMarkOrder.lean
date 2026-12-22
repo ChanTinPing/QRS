@@ -37,7 +37,8 @@ theorem degree_gate_two_marks_pairs_nodup (A : List I) (hA : A.Nodup) :
           _ = _ := congrArg (List.map (fun j : I => (t,j))) (degree_gate_one_marks_fst A)
       rw [hEq]
       exact hN.map (fun _ _ h=>congrArg Prod.snd h)
-    · intro z hz hZ
+    · intro z hz z2 hZ heq
+      subst z2
       obtain ⟨⟨q,R⟩,_,rfl⟩ := List.mem_map.mp hz
       obtain ⟨⟨m,n,S⟩,hS,hEq⟩ := List.mem_map.mp hZ
       have hm : m∈A := (degree_gate_two_marks_roster A hN m n S hS).1

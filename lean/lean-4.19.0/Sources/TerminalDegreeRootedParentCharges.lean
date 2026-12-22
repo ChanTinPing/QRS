@@ -49,18 +49,18 @@ theorem degree_long_rooted_parent_charge {L : ℕ} (hL : 0<L) (F : Finset ℕ)
         else degreeParentCharge F (p j)+degreeParentCharge F (r j)
   have hδ : δ≤1 := by
     rcases hPrev L (mem_insert_self _ _) hL with hh|hh
-    · simp only [δ,hh,degreeBoundaryCharge,Option.some_ne_none,if_false,zero_add]
+    · simp only [δ,hh,degreeBoundaryCharge,Option.some_ne_none,ite_false,zero_add]
       split <;> decide
-    · simp only [δ,hh,degreeBoundaryCharge,Option.some_ne_none,if_false,add_zero]
+    · simp only [δ,hh,degreeBoundaryCharge,Option.some_ne_none,ite_false,add_zero]
       split <;> decide
   have hB (j : ℕ) (hj : j∈F) : b j≤2 := by
     have hne : j≠L := Nat.ne_of_lt (mem_range.mp (hF hj))
-    simpa only [b,if_neg hne] using
+    simpa only [b,ite_eq_right hne] using
       Nat.add_le_add (degree_incidence_at_most_one F (p j)) (degree_incidence_at_most_one F (r j))
   have hLast : b L≤2-δ := by
     have h1 := degree_marked_boundary_at_most_one F (p L)
     have h2 := degree_marked_boundary_at_most_one F (r L)
-    simp only [b,if_pos rfl,δ]
+    simp only [b,ite_eq_left rfl,δ]
     omega
   have hDrop (j : ℕ) (hj : j∈F) (hj0 : 0<j) (hMissing : j-1∉F) : b j≤1 := by
     have hne : j≠L := Nat.ne_of_lt (mem_range.mp (hF hj))
@@ -70,19 +70,19 @@ theorem degree_long_rooted_parent_charge {L : ℕ} (hL : 0<L) (F : Finset ℕ)
   have hDropLast (hL0 : 0<L) (hMissing : L-1∉F) : b L≤1-δ := by
     rcases hPrev L (mem_insert_self _ _) hL0 with hh|hh
     · have h1 := degree_marked_boundary_at_most_one F (r L)
-      simp only [b,δ,if_pos rfl,hh,degreeMarkedParentCharge,hMissing,
-        if_false,zero_add,degreeBoundaryCharge,Option.some_ne_none] at *
+      simp only [b,δ,ite_eq_left rfl,hh,degreeMarkedParentCharge,hMissing,
+        ite_false,zero_add,degreeBoundaryCharge,Option.some_ne_none] at *
       omega
     · have h1 := degree_marked_boundary_at_most_one F (p L)
-      simp only [b,δ,if_pos rfl,hh,degreeMarkedParentCharge,hMissing,
-        if_false,add_zero,degreeBoundaryCharge,Option.some_ne_none] at *
+      simp only [b,δ,ite_eq_left rfl,hh,degreeMarkedParentCharge,hMissing,
+        ite_false,add_zero,degreeBoundaryCharge,Option.some_ne_none] at *
       omega
   have hf := long_marked_suffix_birth_deficit L F hF hProper b δ hδ hB hLast hDrop hDropLast
   have hsum : (∑ i∈F,b i)=(∑ i∈F,(degreeParentCharge F (p i)+degreeParentCharge F (r i))) := by
     apply sum_congr rfl
     intro i hi
     have hn : i≠L := Nat.ne_of_lt (mem_range.mp (hF hi))
-    exact if_neg hn
+    exact ite_eq_right hn
   rw [hsum] at hf
   simpa [b,δ] using hf
 

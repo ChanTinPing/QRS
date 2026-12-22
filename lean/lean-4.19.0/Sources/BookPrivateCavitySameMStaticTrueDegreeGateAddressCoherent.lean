@@ -13,7 +13,7 @@ theorem degree_gate_address_extends {s u : DegreeGateCoverChart} (hs : DegreeGat
     degreeGateResourceAddress u hu e (h.sub e he)=degreeGateResourceAddress s hs e he := by
   generalize hx : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases heR : e=(0,1)
     · subst e
       rw [degree_gate_resource_address_root,degree_gate_resource_address_root]

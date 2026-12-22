@@ -88,7 +88,7 @@ theorem t4_actual_cut_calibrated_live_catalogue {a : ℝ} (ha : 0<a)
     rw [hNE,lowerCommonD_matches_wheelDensity,←lowerCommonM₀_matches_completeMass]
     exact hRow w hw'
   exact hc G os hw hPool hSort hBound
-    (by simpa only [←lowerCommonD_matches_wheelDensity] using hRow') hW Root e d hd
+    (by simpa only [←lowerCommonD_matches_wheelDensity] using! hRow') hW Root e d hd
 
 def t4DegreePrefixInputBad (K : ℕ) (a σ : ℝ) (n : ℕ)
     (r : ActualRank (physicalCompleteOffers n)) : Bool :=

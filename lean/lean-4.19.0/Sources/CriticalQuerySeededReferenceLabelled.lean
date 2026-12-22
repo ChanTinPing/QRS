@@ -132,9 +132,9 @@ theorem seeded_reference_closed_labelled_canvas {r : ℕ} (roots : List (Fin r))
   have hC : C=nativeCanvasLift hD P := by
     unfold C forestPlantedCoreCanvas
     rw [seeded_reference_frame_from_graph_tape]
-    exact dif_pos hD
-  letI : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
-  letI : Nonempty (Fin D.known↪Fin r) := ⟨Fin.castLEEmb hD⟩
+    exact dite_eq_left hD
+  let : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
+  let : Nonempty (Fin D.known↪Fin r) := ⟨Fin.castLEEmb hD⟩
   refine ⟨hr,?_⟩
   rw [hC,forest_planted_canvas_lift_relabel hD,
     forest_uniform_label_decoration_placement P (Fin.castLEEmb hD),

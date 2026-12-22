@@ -22,7 +22,7 @@ theorem degree_finite_iid_reindex
   have hW (a : A) : w (f a)=t a := by
     have h : ∃ b,f b=f a := ⟨a,rfl⟩
     unfold w
-    rw [dif_pos h,hf (Classical.choose_spec h)]
+    rw [dite_eq_left h,hf (Classical.choose_spec h)]
   have he : (fun z : E→V=>(fun a=>z (f a))=t)=(fun z=>∀ e∈S,z e=w e) := by
     funext z
     apply propext

@@ -21,7 +21,7 @@ theorem residualThreeWalks_self_zero (G : SimpleGraph V) [DecidableRel G.Adj]
   intro u hu
   have hAdj := (mem_filter.mp hu).2
   have hE : hostHits G u (neighbors G x)=∅ := by
-    apply eq_empty_iff_forall_not_mem.mpr
+    apply eq_empty_iff_forall_notMem.mpr
     intro v hv
     obtain ⟨h1,h2⟩ := mem_filter.mp hv
     exact hTF x u v hAdj (mem_filter.mp h1).2 h2
@@ -35,16 +35,16 @@ theorem residualThreeWalks_simple_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   by_cases hXZ : x=z
   · subst z
     rw [residualThreeWalks_self_zero G hTF x]
-    simp [residualSimpleThreePaths,G.loopless]
+    simp [residualSimpleThreePaths]
   unfold residualThreeWalks residualSimpleThreePaths
-  rw [if_neg hXZ]
+  rw [ite_eq_right hXZ]
   let C := (neighbors G z).erase x
   let H (u : V) := hostHits G u (neighbors G x)
   let A (u : V) : ℝ := ((H u).erase z).card
   have hE : z∉neighbors G x↔¬G.Adj x z := by simp [neighbors,hostHits]
   have hEX : x∈neighbors G z↔G.Adj x z := by simp [neighbors,hostHits,G.adj_comm z x]
   by_cases hEdge : G.Adj x z
-  · rw [if_pos hEdge]
+  · rw [ite_eq_left hEdge]
     have hX := hEX.mpr hEdge
     have hS : (∑ u∈neighbors G z,residualRawTwoWalks G u x)=
       (∑ u∈C,residualRawTwoWalks G u x)+degreeReal G x := by
@@ -59,7 +59,7 @@ theorem residualThreeWalks_simple_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       have hC : (H u).card≤((H u).erase z).card+1 := by
         by_cases h : z∈H u
         · rw [card_erase_of_mem h]; omega
-        · rw [erase_eq_of_not_mem h]; omega
+        · rw [erase_eq_of_notMem h]; omega
       change ((H u).card:ℝ)≤(((H u).erase z).card:ℝ)+1
       exact_mod_cast hC
     have hP := sum_le_sum (s:=C) (fun u _=>hU u)
@@ -69,14 +69,14 @@ theorem residualThreeWalks_simple_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       exact_mod_cast card_le_card (erase_subset x (neighbors G z))
     change _≤(∑ u∈C,A u)+_
     linarith only [hP,hC]
-  · rw [if_neg hEdge]
+  · rw [ite_eq_right hEdge]
     have hX : x∉neighbors G z := hEdge ∘ hEX.mp
     have hZ (u : V) : z∉H u := fun h => hE.mpr hEdge (mem_filter.mp h).1
     have hU (u : V) : A u=residualRawTwoWalks G u x := by
       unfold A residualRawTwoWalks
-      rw [erase_eq_of_not_mem (hZ u)]
+      rw [erase_eq_of_notMem (hZ u)]
     change _≤(∑ u∈C,A u)+_
-    simp only [hU,add_zero,C,erase_eq_of_not_mem hX,le_refl]
+    simp only [hU,add_zero,C,erase_eq_of_notMem hX,le_refl]
 
 theorem residual_four_walk_from_simple_three (G : SimpleGraph V) [DecidableRel G.Adj]
     (hTF : NoTriangle G) (D ε X B : ℝ) (hD : 0≤D) (hε : 0≤ε) (hX : 0≤X)

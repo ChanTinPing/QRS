@@ -100,7 +100,7 @@ theorem fixedSampleComponentStep_preserves (G : SimpleGraph V) [DecidableRel G.A
   | nil =>
     have hA : active T.queue=[] := by simp [active,hQ,hI.2.2.2.2.2.2.2 hQ]
     have hD := true_empty_component_complete G S v T hI hC hA
-    simp [fixedSampleComponentStep,hQ,hI,hC,hD,Nat.min_eq_right]
+    simp [fixedSampleComponentStep,hQ,hI,hC,hD]
   | cons x L =>
     let born := (children G x T.unseen S)
     have hx : x∈oldActive T := by simp [oldActive,active,hQ]
@@ -109,12 +109,12 @@ theorem fixedSampleComponentStep_preserves (G : SimpleGraph V) [DecidableRel G.A
     have hSafe := true_component_pop_safe G S v T hC x L hQ
     have hCard : T.processed.card+1≤C.card := by
       have H := card_le_card (show insert x T.processed⊆C from insert_subset (hC.2.1 hx) hC.1)
-      rwa [card_insert_of_not_mem hX] at H
+      rwa [card_insert_of_notMem hX] at H
     change liveInvariant G S (fixedSampleComponentStep G S T) ∧
       componentStateSafe G S v (fixedSampleComponentStep G S T)∧
         (fixedSampleComponentStep G S T).processed.card=min (T.processed.card+1) C.card
     rw [fixedSampleComponentStep,hQ]
-    exact ⟨hB,hSafe,by change (insert x T.processed).card=_; rw [card_insert_of_not_mem hX,Nat.min_eq_left hCard]⟩
+    exact ⟨hB,hSafe,by change (insert x T.processed).card=_; rw [card_insert_of_notMem hX,Nat.min_eq_left hCard]⟩
 
 end
 end JSP960.CriticalQuery.FixedSample

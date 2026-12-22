@@ -75,7 +75,7 @@ theorem forest_actual_hit_load (a b : E→V) (hI : Function.Injective (fun i=>s(
       (p*(Fintype.card V:ℝ)+1-p)*forestActualComponentSize a b x.val C := by
   classical
   by_cases hC : forestActualComponent a b x.val C
-  · rw [forestActualComponentSize,if_pos hC]
+  · rw [forestActualComponentSize,ite_eq_left hC]
     have hb (y : FeasibleEdgeState E (forestGraphicFeasible a b)) :
         edgeHeatBathRate p x.val y.val*forestActualHit a b p x.val y.val C≤
           if forestEditTouches a b x.val y.val C then edgeHeatBathRate p x.val y.val else 0 := by

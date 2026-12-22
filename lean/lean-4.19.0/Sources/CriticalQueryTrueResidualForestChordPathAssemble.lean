@@ -59,7 +59,7 @@ theorem forest_labelings_pos_of_allowed (H : Finset X) (G : SimpleGraph X)
     0<(forestLabelings H G t p).card := by
   classical
   induction t generalizing p with
-  | nil => simp [forestLabelings]
+  | nil => exact card_pos.mpr ⟨PUnit.unit,Finset.mem_singleton_self _⟩
   | cons c s hc hs =>
     rw [forest_labelings_card_rec]
     obtain ⟨x,hx⟩ := hp
@@ -102,7 +102,7 @@ theorem forest_mark_actual_path (H : Finset X) (G : SimpleGraph X)
         intro x hx
         rw [hc (some x) i (hH x (mem_filter.mp hx).1),hstep]
         unfold forestRawMarkRow
-        rw [if_pos hx]
+        rw [ite_eq_left hx]
     · exact (forest_mark_prob_sibling H G c s p i y hpos).trans (hs p i hp)
 
 end

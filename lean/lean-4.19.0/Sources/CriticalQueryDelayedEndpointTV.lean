@@ -45,13 +45,13 @@ theorem delayed_categorical_expected_cost {Z H : Type*} [Fintype Z] [Fintype H] 
   have hLocal h z : halfMassL1 (categoricalHazard (a h z) (ha h z) ((hβ h z).trans hβ1))
       (categoricalHazard target ht hT)≤hazardL1 (a h z) (hazardMean (Q h) (a h))+η :=
     ((categorical_halfMassL1_le _ _ _ _ _ _).trans (hazardL1_triangle _ _ _)).trans
-      (add_le_add_left (hBias h) _)
+      (add_le_add_right (hBias h) _)
   have h := sum_le_sum (s:=(univ : Finset H)) (fun h _=>mul_le_mul_of_nonneg_left
     (sum_le_sum (s:=(univ : Finset Z)) (fun z _=>mul_le_mul_of_nonneg_left (hLocal h z) ((Q h).nonneg z)))
     (P.nonneg h))
   simp only [mul_add,sum_add_distrib,←sum_mul,FiniteLaw.total,one_mul] at h
   have hDel := delay_mark_cells_l1 P Q z0 a β ha hβ
-  exact h.trans ((add_le_add_right hDel _).trans_eq (add_comm _ _))
+  exact h.trans ((add_le_add_left hDel _).trans_eq (add_comm _ _))
 
 #print axioms eventTV_path_average
 #print axioms delayed_categorical_expected_cost

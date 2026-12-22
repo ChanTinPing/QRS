@@ -6,8 +6,6 @@ namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable
 open scoped Classical
 noncomputable section
-private abbrev Mark (W : ℕ) := Option (Fin (W+3))
-
 def NativePGWUniqueParents (s : ℕ) (D : ForestPlantedOrdinalFrame) : Prop :=
   ∀ v, s≤v → v<D.known → ∃! u,(u,v)∈D.parentPairs
 

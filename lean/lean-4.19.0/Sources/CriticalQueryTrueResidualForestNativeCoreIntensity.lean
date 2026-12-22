@@ -37,7 +37,7 @@ theorem forest_core_catalog_doob_weight (G : SimpleGraph V) (lam : ℝ) (φ : V 
     by_cases hi : forestInducedTape G g
     · by_cases ha : ∀ i,G.Adj (g i) (g (i+1))
       · simp [hi,ha,forestCyclicTapeWeight,forestAdjMatrix]
-      · push_neg at ha
+      · push Not at ha
         obtain ⟨i,h⟩ := ha
         have hzero : forestCyclicTapeWeight (forestAdjMatrix G) g = 0 :=
           prod_eq_zero (mem_univ i) (by simp [forestAdjMatrix,h])
@@ -65,7 +65,6 @@ theorem forest_core_catalog_intensity_from_ring (G : SimpleGraph V) (lam : ℝ) 
     rw [mul_pow]
     push_cast
     field_simp
-    ring
   rw [he,abs_mul,abs_of_nonneg hqpos]
   exact mul_le_mul_of_nonneg_left h hqpos
 

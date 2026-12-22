@@ -103,7 +103,7 @@ theorem canonical_archive_interval_drive (G : SimpleGraph V) [DecidableRel G.Adj
     (canonical_path_read_is_positive G T n [] tr hPos j) g p b hb
   have hI : I i=canonicalCenteredScore G g (canonicalArrival
       (canonicalHistory G T (pathReadAt n [] tr j).1)) (pathReadAt n [] tr j).2 := by
-    simp only [I,innovationOnPath,dif_pos hi,predictableScore,if_pos (hGood j),canonicalSchedule,j]
+    simp only [I,innovationOnPath,dite_eq_left hi,predictableScore,ite_eq_left (hGood j),canonicalSchedule,j]
   rw [hI]
   exact hStep.trans (hD j)
 

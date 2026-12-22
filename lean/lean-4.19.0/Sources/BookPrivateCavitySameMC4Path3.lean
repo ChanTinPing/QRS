@@ -37,7 +37,7 @@ theorem pathThree_indicator (A : V→V→Bool) (hdiag : ∀ v,A v v=false)
           have hs₁ : u≠y ↔ y≠u := ⟨Ne.symm,Ne.symm⟩
           have hs₂ : v≠x ↔ x≠v := ⟨Ne.symm,Ne.symm⟩
           simp [huv,hux,hvy,hxy,hs₁,hs₂,and_comm]
-        by_cases hx : x=v <;> by_cases hy : y=u <;> simp [edgeWeight,h1,h2,h3,hiff,distinctCycle,huv,hux,hvy,hxy,hx,hy,Ne.symm]
+        by_cases hx : x=v <;> by_cases hy : y=u <;> simp [edgeWeight,h1,h2,h3,distinctCycle,huv,hux,hvy,hxy,hx,hy,Ne.symm]
       · simp [edgeWeight,h1,h2,h3]
     · simp [edgeWeight,h1,h2]
   · simp [edgeWeight,h1]

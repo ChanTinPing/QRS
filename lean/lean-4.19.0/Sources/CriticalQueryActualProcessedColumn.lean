@@ -28,7 +28,7 @@ theorem actual_root_injection_is_root_sum (G : SimpleGraph V) [DecidableRel G.Ad
     cases h with
     | pop x old hX born hn hb =>
       have hPop : i∈C.popIndices := by simp [popIndices,hi,a,active,hX]
-      simp [b,a,actualPop,tallyRootInjection,hPop]
+      simp [actualPop,tallyRootInjection,hPop]
     | restart x hE hS hD =>
       have hPop : i∉C.popIndices := by simp [popIndices,a,hE]
       have hNew : x∉F.roots := by
@@ -37,7 +37,7 @@ theorem actual_root_injection_is_root_sum (G : SimpleGraph V) [DecidableRel G.Ad
         · exact hD h
         · rw [hE] at h
           cases h
-      simp [a,b,actualRestart,sum_insert hNew,tallyRootInjection,hPop,births,d,observationBirth,add_comm]
+      simp [actualRestart,sum_insert hNew,tallyRootInjection,hPop,births,d,observationBirth,add_comm]
   induction n with
   | zero => simp [C.initial,initialState]
   | succ n ih =>

@@ -26,7 +26,7 @@ theorem p3_mem_fork_prefixes (c u : Call R g os L) (a b e : ℕ)
     (p,q,s)∈p3ForkPrefixes c u a b e ↔
       p∈routes c a ∧ q∈routes (follow c p) b ∧ s∈routes (follow u p) e := by
   classical
-  simp [p3ForkPrefixes, eq_comm, and_assoc, and_left_comm]
+  simp [p3ForkPrefixes, eq_comm, and_left_comm]
 
 theorem p3_fork_prefixes_card
     (hw : ∀ a∈os.toFinset,Eligible g a)
@@ -86,13 +86,14 @@ theorem p3_fork_clipped_prefix
     · rw [List.take_of_length_le h]
       exact degree_route_take _ _ _ hs
     · simp [show k-p.length-q.length=0 by omega,routes]
-  · exact List.take_append_eq_append_take
+  · exact List.take_append
   · by_cases hk : k≤p.length
     · have h0 : k-p.length-q.length=0 := by omega
       rw [min_eq_left hk,h0,Nat.add_zero,List.take_append_of_le_length hk,List.take_zero,List.append_nil]
     · have hk' : p.length≤k := by omega
-      rw [min_eq_right hk',List.take_append,List.take_of_length_le hk']
-  · rw [List.take_append_eq_append_take,List.take_append_eq_append_take,List.length_append,Nat.sub_sub]
+      rw [min_eq_right hk',List.take_append,List.take_of_length_le hk',
+        List.take_of_length_le (Nat.le_add_right _ _),Nat.add_sub_cancel_left]
+  · rw [List.take_append,List.take_append,List.length_append,Nat.sub_sub]
   · omega
 
 theorem p3_fork_prefixes_actual_card

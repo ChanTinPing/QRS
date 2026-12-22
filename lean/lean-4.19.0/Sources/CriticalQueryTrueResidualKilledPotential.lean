@@ -26,11 +26,14 @@ theorem aliveTerminalPotential_dominates (alive : A→Prop) [DecidablePred alive
     (if allAlive alive n w then (1:ℝ) else 0)≤aliveTerminalPotential alive V n h w := by
   classical
   induction n generalizing h with
-  | zero => simpa only [allAlive,if_true,aliveTerminalPotential] using hV h
+  | zero =>
+    rw [ite_eq_left (show allAlive alive 0 w from trivial)]
+    exact hV h
   | succ n ih =>
     by_cases hz : alive w.1
-    · simpa only [aliveTerminalPotential,allAlive,if_pos hz,hz,true_and] using ih (w.1::h) w.2
-    · simp only [aliveTerminalPotential,allAlive,if_neg hz,hz,false_and,if_false,le_refl]
+    · rw [aliveTerminalPotential,ite_eq_left hz]
+      simpa only [allAlive, hz, true_and] using ih (w.1::h) w.2
+    · rw [aliveTerminalPotential,ite_eq_right hz,ite_eq_right (show ¬ allAlive alive (n+1) w from fun h => hz h.1)]
 
 theorem aliveTerminalPotential_moment_le (K : List A→FiniteLaw A)
     (alive : A→Prop) [DecidablePred alive] (V : List A→ℝ) (θ : ℝ)
@@ -43,7 +46,8 @@ theorem aliveTerminalPotential_moment_le (K : List A→FiniteLaw A)
     simp only [Nat.cast_zero,mul_zero,Real.exp_zero,one_mul,pathMean,aliveTerminalPotential,←sum_mul,
       (pathLaw K h 0).total,le_refl]
   | succ n ih =>
-    rw [Nat.cast_succ,mul_add,mul_one,Real.exp_add,pathLaw,pathMean_join_exact]
+    rw [Nat.cast_succ,mul_add,mul_one,Real.exp_add,pathLaw]
+    erw [pathMean_join_exact]
     have hScaled :
         Real.exp (θ*n)*
           (∑ o,(K h).mass o*pathMean (pathLaw K (o::h) n)
@@ -53,7 +57,7 @@ theorem aliveTerminalPotential_moment_le (K : List A→FiniteLaw A)
       apply sum_le_sum
       intro o _
       by_cases ho : alive o
-      · simp only [aliveTerminalPotential,if_pos ho]
+      · simp only [aliveTerminalPotential,ite_eq_left ho]
         rw [mul_left_comm]
         exact mul_le_mul_of_nonneg_left (ih (o::h)) ((K h).nonneg _)
       · simp [aliveTerminalPotential,ho,pathMean]

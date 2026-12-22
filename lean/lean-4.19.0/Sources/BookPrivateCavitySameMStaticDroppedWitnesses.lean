@@ -27,18 +27,26 @@ theorem emptyRootBlock_exteriorCodegree_split (A : V→V→Bool) (row : I→Bool
   · apply Finset.sum_congr rfl
     intro z _
     simp [edgeWeight,multiRootGraph]
+    by_cases h : A y z = true
+    · simp [h]
+      rfl
+    · simp [h]
   · apply Finset.sum_congr rfl
     intro j _
     by_cases hj : j=i
     · subst j
-      simp only [if_true]
+      simp only [ite_true]
       apply Finset.sum_eq_zero
       intro b _
       cases b <;> simp
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       apply Finset.sum_congr rfl
       intro b _
       simp [hj,edgeWeight,multiRootGraph]
+      by_cases h : row j b y = true
+      · simp [h]
+        rfl
+      · simp [h]
 
 omit [Fintype V] [DecidableEq V] in
 theorem droppedRootWitnesses_nonneg (row : I→Bool→V→Bool) (i : I) (x y : V) :

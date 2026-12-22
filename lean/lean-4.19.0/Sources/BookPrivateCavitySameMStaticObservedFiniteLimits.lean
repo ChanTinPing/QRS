@@ -71,12 +71,12 @@ theorem staticFinite_centered_interval_limits
       simpa only [finitePositiveCancellationBound,div_eq_inv_mul,staticCommonGatedMoment_mul] using h
   · let R := Finset.Icc 3 L
     have h₁ : Tendsto (fun i=>∑ j∈R,finitePositiveCancellationBound (P i) (kept i) j (N i) b) atTop (𝓝 0) := by
-      simpa only [Finset.sum_const_zero] using tendsto_finset_sum R (fun j hj=>hB j (by
+      simpa only [Finset.sum_const_zero] using tendsto_finsetSum R (fun j hj=>hB j (by
         have := (Finset.mem_Icc.mp hj).1
         omega))
     have h₂ : Tendsto (fun i=>∑ j∈R,staticCommonGatedMoment (P i) (kept i)
         (fun G=>physicalStaleChordCount G.1 j)/N i) atTop (𝓝 0) := by
-      simpa only [Finset.sum_const_zero] using tendsto_finset_sum R hStale
+      simpa only [Finset.sum_const_zero] using tendsto_finsetSum R hStale
     have hh := h₁.add h₂
     rw [add_zero] at hh
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hh

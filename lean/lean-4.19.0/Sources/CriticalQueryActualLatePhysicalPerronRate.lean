@@ -144,7 +144,7 @@ theorem native_host_perron_deviation_of_degree (G : SimpleGraph V) [DecidableRel
   have hf := ht.trans (mul_le_mul_of_nonneg_right hSub (Real.sqrt_nonneg _))
   apply (le_div_iff₀ (mul_pos hN hη)).mpr
   have hh := mul_le_mul_of_nonneg_right hf hη.le
-  have hv : euclid S/(Λ-L)*euclid S*(Λ-L)=(euclid S)^2 := by field_simp; ring
+  have hv : euclid S/(Λ-L)*euclid S*(Λ-L)=(euclid S)^2 := by field_simp
   rw [hv] at hh
   linarith only [hh]
 

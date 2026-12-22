@@ -89,7 +89,7 @@ theorem t4_cut_errors_pointwise_rate (a q : ℝ) (k v : ℕ) :
     have hSum : (x^(-q)+p*V)*(Q^k)⁻¹ ≤
         (x^(-q)+(2*x^(sharedCutEta-1/2))*(C*x^(54*sharedCutEta)))*
           (3^k*x^(sharedCutEta*(k:ℝ))) :=
-      mul_le_mul (add_le_add_left hPv _) hInv (by positivity) (by positivity)
+      mul_le_mul (add_le_add_right hPv _) hInv (by positivity) (by positivity)
     have hEq : (x^(-q)+(2*x^(sharedCutEta-1/2))*(C*x^(54*sharedCutEta)))*
           (3^k*x^(sharedCutEta*(k:ℝ))) =
         3^k*x^(-q+sharedCutEta*(k:ℝ))+2*C*3^k*x^(((k:ℝ)+55)*sharedCutEta-1/2) := by
@@ -102,16 +102,17 @@ theorem t4_cut_errors_pointwise_rate (a q : ℝ) (k v : ℕ) :
   · change 0≤5*x^(-q)/(p*Q)^k
     positivity
   · have hI := t4_terminal_scale_inverse_pow hn k
+    unfold t4CutBase t4CutP
     rw [div_eq_mul_inv]
     have hh := mul_le_mul_of_nonneg_left hI (show 0≤5*x^(-q) by positivity)
     rw [Real.rpow_add hx]
-    convert hh using 1 <;> (dsimp [S,x]; ring)
+    convert hh using 1; (dsimp [S,x]; ring)
   · change 0≤5*x^(-q)/p^k
     positivity
   · rw [div_eq_mul_inv]
     have hh := mul_le_mul_of_nonneg_left hPInv (show 0≤5*x^(-q) by positivity)
     rw [Real.rpow_add hx]
-    convert hh using 1 <;> (dsimp [S,x]; ring)
+    convert hh using 1; (dsimp [S,x]; ring)
 
 
 end

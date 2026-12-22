@@ -14,36 +14,36 @@ to exclude immediate reversal, not ordinary graph degree information. -/
 theorem forest_polygon_directed_chain (σ : V≃V) (a b : V) (l : List V)
     (hDir : b=σ a)
     (hN : (a::b::l).Nodup)
-    (hC : List.Chain' (fun u v=>v=σ u ∨ v=σ.symm u) (a::b::l)) :
-    List.Chain' (fun u v=>v=σ u) (a::b::l) := by
+    (hC : List.IsChain (fun u v=>v=σ u ∨ v=σ.symm u) (a::b::l)) :
+    List.IsChain (fun u v=>v=σ u) (a::b::l) := by
   induction l generalizing a b with
   | nil => simpa using hDir
   | cons c l ih =>
-    have hC' := (List.chain'_cons.mp hC).2
-    have hNext := (List.chain'_cons.mp hC').1
+    have hC' := (List.isChain_cons_cons.mp hC).2
+    have hNext := (List.isChain_cons_cons.mp hC').1
     have hN' := (List.nodup_cons.mp hN).2
     have hNe : c≠a := by
       intro h
       subst c
       exact (List.nodup_cons.mp hN).1 (by simp)
     have hF : c=σ b := hNext.resolve_right (fun h=>hNe (h.trans (by rw [hDir,Equiv.symm_apply_apply])))
-    exact List.chain'_cons.mpr ⟨hDir,ih b c hF hN' hC'⟩
+    exact List.isChain_cons_cons.mpr ⟨hDir,ih b c hF hN' hC'⟩
 
 theorem forest_polygon_directed_chain_reverse (σ : V≃V) (a b : V) (l : List V)
     (hDir : b=σ.symm a)
     (hN : (a::b::l).Nodup)
-    (hC : List.Chain' (fun u v=>v=σ u ∨ v=σ.symm u) (a::b::l)) :
-    List.Chain' (fun u v=>v=σ.symm u) (a::b::l) := by
+    (hC : List.IsChain (fun u v=>v=σ u ∨ v=σ.symm u) (a::b::l)) :
+    List.IsChain (fun u v=>v=σ.symm u) (a::b::l) := by
   apply forest_polygon_directed_chain σ.symm a b l hDir hN
   exact hC.imp (fun _ _ h=>h.symm)
 
 theorem forest_polygon_chain_get (σ : V≃V) (a : V) (l : List V)
-    (hC : List.Chain' (fun u v=>v=σ u) (a::l)) (j : ℕ) (hj : j<l.length) :
+    (hC : List.IsChain (fun u v=>v=σ u) (a::l)) (j : ℕ) (hj : j<l.length) :
     l[j]'hj=(σ^[j+1]) a := by
   induction l generalizing a j with
   | nil => simp at hj
   | cons b l ih =>
-    obtain ⟨hb,ht⟩ := List.chain'_cons.mp hC
+    obtain ⟨hb,ht⟩ := List.isChain_cons_cons.mp hC
     cases j with
     | zero => exact hb
     | succ j =>
@@ -51,19 +51,19 @@ theorem forest_polygon_chain_get (σ : V≃V) (a : V) (l : List V)
       exact (Function.iterate_succ_apply σ (j+1) a).symm
 
 theorem forest_polygon_chain_end (σ : V≃V) (a : V) (l : List V)
-    (hC : List.Chain' (fun u v=>v=σ u) (a::l)) :
+    (hC : List.IsChain (fun u v=>v=σ u) (a::l)) :
     (a::l).getLastD a=(σ^[l.length]) a := by
   induction l generalizing a with
   | nil => rfl
   | cons b l ih =>
-    obtain ⟨hb,ht⟩ := List.chain'_cons.mp hC
+    obtain ⟨hb,ht⟩ := List.isChain_cons_cons.mp hC
     change (b::l).getLastD a=_
     rw [show (b::l).getLastD a=(b::l).getLastD b from by cases l <;> rfl,
       ih b ht,hb,List.length_cons,Function.iterate_succ_apply]
 
 theorem forest_polygon_directed_endpoints_unique (σ : V≃V) (a : V) (l m : List V)
-    (hL : List.Chain' (fun u v=>v=σ u) (a::l))
-    (hM : List.Chain' (fun u v=>v=σ u) (a::m))
+    (hL : List.IsChain (fun u v=>v=σ u) (a::l))
+    (hM : List.IsChain (fun u v=>v=σ u) (a::m))
     (hEnd : (a::l).getLastD a=(a::m).getLastD a)
     (hInj : ∀ i j,i≤max l.length m.length→j≤max l.length m.length→
       (σ^[i]) a=(σ^[j]) a→i=j) :

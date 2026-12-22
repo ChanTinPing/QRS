@@ -46,8 +46,8 @@ theorem forest_perron_root_mass_exact (A : V→V→ℝ) (lam : ℝ) (ψ : V→�
   rw [mul_sum]
   exact sum_congr rfl (fun f _=>by
     by_cases h : f 0=x
-    · rw [if_pos h,if_pos h,forest_perron_cycle_weight A lam ψ hLam hψ]
-    · rw [if_neg h,if_neg h,mul_zero])
+    · rw [ite_eq_left h,ite_eq_left h,forest_perron_cycle_weight A lam ψ hLam hψ]
+    · rw [ite_eq_right h,ite_eq_right h,mul_zero])
 
 theorem forest_cycle_support_uniform_root_weight (G : SimpleGraph V) (S : Finset (Finset V))
     (hG : ∀ D∈S,forestCycleSupport G D) (q lam : ℝ) (ψ : V→ℝ)

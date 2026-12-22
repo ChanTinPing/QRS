@@ -21,7 +21,7 @@ theorem enumerate_internal_pairs_of_subset {I : Type*} [Fintype I] [DecidableEq 
     readEnumerationPairs f (literalInducedPairs G A)=readEnumerationPairs f (literalInducedPairs G B) := by
   ext ab
   simp only [readEnumerationPairs,literalInducedPairs,mem_filter,mem_univ,true_and,
-    Finset.mem_product,Prod.fst,Prod.snd,hA,hB]
+    Finset.mem_product,hA,hB]
 
 omit [Fintype V] in
 theorem read_spliced_ordinal_parts (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -44,7 +44,7 @@ theorem read_spliced_ordinal_parts (G : SimpleGraph V) [DecidableRel G.Adj]
     exact hCross _ (hf i) _ (hg j) (mem_filter.mp h).2
   have hY (i : Fin L.length) (j : Fin R.length) : (g j,f i)∉literalInducedPairs G S := by
     intro h
-    exact hCross _ (hf i) _ (hg j) (G.symm (mem_filter.mp h).2)
+    exact hCross _ (hf i) _ (hg j) (G.symm.symm _ _ (mem_filter.mp h).2)
   change readEnumerationPairs (Sum.elim f g) (literalInducedPairs G S)=_
   rw [read_separate_enumerations_assemble f g _ hX hY]
   rw [enumerate_internal_pairs_of_subset G f S L.toFinset

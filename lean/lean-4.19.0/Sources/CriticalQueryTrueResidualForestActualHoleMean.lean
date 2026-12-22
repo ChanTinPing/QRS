@@ -40,7 +40,7 @@ theorem forest_hole_pair_forbidden_count (G : SimpleGraph V) [DecidableRel G.Adj
     tauto
   have hZ : Z⊆R := inter_subset_right
   have hb : R.card-U.card=Z.card := by
-    rw [hEq,card_sdiff hZ]
+    rw [hEq,card_sdiff_of_subset hZ]
     exact Nat.sub_sub_self (card_le_card hZ)
   have hXY : X∩Y=R.filter (fun z=>G.Adj x z ∧ G.Adj y z) := by
     ext z
@@ -176,7 +176,7 @@ theorem forest_actual_hole_signed_mean_bound (G : SimpleGraph V) [DecidableRel G
     have hBase := forest_hole_pair_log_product_bound G R k B x y hx hy hk (hB x hx y hy hxy) hSmall'
     refine hBase.trans ?_
     change (k:ℝ)*(2*((b':ℝ)/(N-k))^2+(b':ℝ)*k/(N*(N-k)))+ρ*((B:ℝ)+2)≤ε
-    apply add_le_add_right
+    apply add_le_add_left
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
     apply add_le_add
     · exact mul_le_mul_of_nonneg_left
@@ -209,7 +209,7 @@ theorem forest_actual_hole_signed_mean_bound (G : SimpleGraph V) [DecidableRel G
     rw [hMass,hd]
     ring
   have hProduct' : |F|≤(2*ρ+((D:ℝ)+d)*ρ^2)*S :=
-    hProduct.trans (mul_le_mul_of_nonneg_right (add_le_add_right
+    hProduct.trans (mul_le_mul_of_nonneg_right (add_le_add_left
       (by linarith only [mul_le_mul_of_nonneg_right hC hρ]) _) hS)
   exact add_le_add (hMean.trans_eq hE') hProduct'
 

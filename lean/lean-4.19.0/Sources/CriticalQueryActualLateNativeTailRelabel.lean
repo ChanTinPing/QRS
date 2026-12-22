@@ -15,7 +15,6 @@ theorem native_remaining_relabel_is_absorbed
   let e : Fin k ⊕ Fin (r-k) ≃ Fin r := finSumFinEquiv.trans (finCongr (Nat.add_sub_of_le h))
   have h' := congrArg (fun L=>mapLaw L (fun U=>U.image (Prod.map e e)))
     (residual_permuting_leaves_whole_relabel_invariant P Q σ)
-  dsimp only at h'
   rw [uniformly_relabel_equivalence_transport,uniformly_relabel_equivalence_transport] at h'
   have h1 : (concatenateDisjointPairs P (Q.image (Prod.map σ σ))).image (Prod.map e e)=
       putFirstOrdinalPairs h P∪putRemainingOrdinalPairs h (Q.image (Prod.map σ σ)) :=

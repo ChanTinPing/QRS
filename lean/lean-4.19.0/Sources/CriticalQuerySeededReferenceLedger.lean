@@ -41,7 +41,7 @@ theorem seeded_reference_positive_exact_parent (R : Finset V) (roots : List V)
     change (_∨(e,true)∈F.readTrace x (seededReferenceAdvance R gate s) s)↔
       (_∨e∈(if gate s then match s.queue with | []=>∅ | v::_ => _ else ∅))
     by_cases hG : gate s
-    · rw [if_pos hG]
+    · rw [ite_eq_left hG]
       cases hQ : s.queue with
       | nil => simp [seededReferenceAdvance,hQ,AnchoredExposure.readTrace]
       | cons v Q =>
@@ -50,7 +50,7 @@ theorem seeded_reference_positive_exact_parent (R : Finset V) (roots : List V)
           rw [h.all,hQ]
           simp
         have hA : seededReferenceAdvance R gate s=R.card+1 :=
-          if_pos ⟨hG,by simp [hQ]⟩
+          ite_eq_left ⟨hG,by simp [hQ]⟩
         rw [hA,seeded_reference_whole_row_positive R x s h v Q hQ e]
         suffices he : (∃ u∈R\s.found,x {v,u}=true ∧ e={v,u}) ↔
             e∈(seededReferenceNewborn R x s v).toFinset.image (fun u=>({v,u}:Finset V)) from or_congr Iff.rfl he
@@ -63,8 +63,8 @@ theorem seeded_reference_positive_exact_parent (R : Finset V) (roots : List V)
           obtain ⟨u,hu,he⟩ := mem_image.mp hU
           exact ⟨u,(mem_filter.mp hu).1,(mem_filter.mp hu).2,he.symm⟩
 
-    · rw [if_neg hG]
-      have hA : seededReferenceAdvance R gate s=0 := if_neg (fun h=>hG h.1)
+    · rw [ite_eq_right hG]
+      have hA : seededReferenceAdvance R gate s=0 := ite_eq_right (fun h=>hG h.1)
       simp [hA,AnchoredExposure.readTrace]
 
 def seededReferenceInducedEdges (R : Finset V) (roots : List V) (gate : RefFIFOState V→Prop)

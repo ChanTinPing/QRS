@@ -100,7 +100,7 @@ theorem forest_cut_completion_event_bound (A C : ForestMarkedChart V X)
     (fun g hg hq i hi=>hEvent' g hg hq i (hLU ▸ List.mem_toFinset.mpr hi)) ?_ f hf).trans ?_
   · intro g hg i hi
     apply hNN i (hLU ▸ List.mem_toFinset.mpr hi) _ _ _ (hg i)
-    cases h : D.parent i <;> simp [h,hg]
+    cases h : D.parent i <;> simp [hg]
   · have hu' := forest_chord_physical_guarded_bound D H G U rank hDU a L hLU hOrd ha
       d atom B₁ B₂ hd hAtom hMin hD hCodeg hNN (fun i hi z hz=>(hμ i hi z hz).2) hPhysical f hf
     refine hu'.trans_eq ?_

@@ -9,18 +9,18 @@ noncomputable section
 variable {V E : Type*}
 
 def forestChunkCycle (R : V→V→Prop) (l : List V) : Prop :=
-  List.Chain' R l ∧ ∀ x∈l.getLast?,∀ y∈l.head?,R x y
+  List.IsChain R l ∧ ∀ x∈l.getLast?,∀ y∈l.head?,R x y
 
 def forestChunkFollows (R : V→V→Prop) (W : E→List V) (a b : E) : Prop :=
   ∀ x∈(W a).getLast?,∀ y∈(W b).head?,R x y
 
 theorem forest_flatMap_chunk_chain (R : V→V→Prop) (W : E→List V) (l : List E)
-    (h : List.Chain' R (l.flatMap W)) :
-    (∀ e∈l,List.Chain' R (W e)) ∧ List.Chain' (forestChunkFollows R W) l := by
+    (h : List.IsChain R (l.flatMap W)) :
+    (∀ e∈l,List.IsChain R (W e)) ∧ List.IsChain (forestChunkFollows R W) l := by
   induction l with
   | nil => simp
   | cons a l ih =>
-    rw [List.flatMap_cons,List.chain'_append] at h
+    rw [List.flatMap_cons,List.isChain_append] at h
     obtain ⟨hBlocks,hChain⟩ := ih h.2.1
     constructor
     · intro e he
@@ -30,7 +30,7 @@ theorem forest_flatMap_chunk_chain (R : V→V→Prop) (W : E→List V) (l : List
     · cases l with
       | nil => simp
       | cons b l =>
-        refine List.chain'_cons.mpr ⟨?_,hChain⟩
+        refine List.isChain_cons_cons.mpr ⟨?_,hChain⟩
         intro x hx y hy
         apply h.2.2 x hx y
         rw [List.flatMap_cons,List.head?_append]
@@ -73,7 +73,7 @@ theorem forest_flatMap_chunk_last (W : E→List V) (l : List E)
 
 theorem forest_flatMap_chunk_cycle (R : V→V→Prop) (W : E→List V) (l : List E)
     (hW : ∀ e∈l,W e≠[]) (h : forestChunkCycle R (l.flatMap W)) :
-    (∀ e∈l,List.Chain' R (W e)) ∧ forestChunkCycle (forestChunkFollows R W) l := by
+    (∀ e∈l,List.IsChain R (W e)) ∧ forestChunkCycle (forestChunkFollows R W) l := by
   obtain ⟨hI,hC⟩ := forest_flatMap_chunk_chain R W l h.1
   refine ⟨hI,hC,?_⟩
   intro x hx y hy a ha b hb
@@ -86,8 +86,8 @@ theorem forest_flatMap_chunk_cycle (R : V→V→Prop) (W : E→List V) (l : List
     simpa [e] using hb
 
 theorem forest_ear_chunk_inner (R : V→V→Prop) (e : ForestEarBlock V)
-    (h : List.Chain' R e.word) :
-    List.Chain' R (e.outside++[e.reentry]) ∧ List.Chain' R (e.reentry::e.polygonTail) := by
+    (h : List.IsChain R e.word) :
+    List.IsChain R (e.outside++[e.reentry]) ∧ List.IsChain R (e.reentry::e.polygonTail) := by
   constructor
   · exact h.prefix ⟨e.polygonTail,by simp [ForestEarBlock.word,List.append_assoc]⟩
   · exact h.suffix ⟨e.outside,rfl⟩

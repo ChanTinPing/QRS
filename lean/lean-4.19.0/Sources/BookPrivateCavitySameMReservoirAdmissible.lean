@@ -49,7 +49,7 @@ theorem admissible_one {Δ : ℕ} {L : Finset E} {A : Finset K} {C : K→Finset 
       have hne : x≠v := fun e => hx' (Finset.mem_singleton.mpr e)
       have he := Finset.mem_erase.mpr ⟨hne,hx⟩
       rw [hn'] at he
-      exact Finset.not_mem_empty x he
+      simp at he
     exact ⟨he,fun x hx => Finset.mem_erase.mpr ⟨Finset.ne_of_mem_erase hx,hs (Finset.mem_of_mem_erase hx)⟩,
       Finset.card_erase_le.trans hc⟩
   · intro w hw

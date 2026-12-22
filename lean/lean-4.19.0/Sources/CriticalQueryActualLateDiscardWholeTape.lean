@@ -69,13 +69,13 @@ theorem frozen_count_calendar_shallow_sum {W : ℕ}
     | zero => rfl
     | succ j ih => exact ih (a.1::h) a.2
   induction n with
-  | zero => simp [chronologicalFixedCounts,finalHistory,frozenShallowPopRows]
+  | zero => simp [finalHistory,frozenShallowPopRows]
   | succ n ih =>
     rw [sum_range_succ,ih]
     change _=frozenShallowPopRows depth (finalHistory (n+1) []
       (snocMarkPath n (chronologicalFixedCounts c n) (c n)))
     rw [hs]
-    cases hh : c n <;> simp [frozenShallowPopRows,hh]
+    cases hh : c n <;> simp [frozenShallowPopRows]
 
 omit [Fintype V] [DecidableEq V] in
 theorem ordinal_good_count_bound_at_all_slots {W : ℕ} (cap : ℕ) (h : List (IntegerAction W))
@@ -110,7 +110,7 @@ theorem actual_frozen_full_to_retained_surplus_tv
         (((k*Wh.cap*(Wh.cap+2)^radius:ℕ):ℝ)+
           ((Wh.cap*B*(ordinalCountRestarts (finalHistory k [] counts))*(Wh.cap+2)^depth:ℕ):ℝ)) := by
   classical
-  letI : DecidableEq (OrderedArrival W V) := Classical.decEq _
+  let : DecidableEq (OrderedArrival W V) := Classical.decEq _
   let D := FixedRawHostWindow.mean G
   let T := initCanonical (univ : Finset V) Wh.r hr
   let M := fun h=>orderedCursorUpdate G W (canonicalArrival (orderedFineCursor G T W h))

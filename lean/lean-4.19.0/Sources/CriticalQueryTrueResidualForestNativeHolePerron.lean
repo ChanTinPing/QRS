@@ -34,7 +34,6 @@ theorem forest_hole_subtype_centered_norm (H R : Finset V)
     intro y hy
     rw [hg]
     field_simp [hd.ne',hH.ne']
-    ring
   unfold forestSq
   simp_rw [he,mul_pow,←mul_sum]
   have hm := mul_le_mul_of_nonneg_left hp (sq_nonneg d)
@@ -66,7 +65,7 @@ theorem forest_hole_positive_perron (H R : Finset V)
         (34*(2*L/lam)^2)*(∑ x,forestPerronMass ψ x*(f x)^2)) := by
   dsimp only
   let B := fun (x y : H)=>A x y
-  haveI : Nonempty H := by
+  have : Nonempty H := by
     obtain ⟨x,hx⟩ := card_pos.mp (Nat.cast_pos.mp hH)
     exact ⟨⟨x,hx⟩⟩
   have hC : Fintype.card H=H.card := Fintype.card_coe _
@@ -94,7 +93,7 @@ theorem forest_hole_positive_perron (H R : Finset V)
     unfold forestPerronTransition
     apply (div_le_iff₀ (mul_pos hm hx)).mpr
     rw [div_mul_eq_mul_div]
-    have he : 4*(lam*φ x)/lam=4*φ x := by field_simp; ring
+    have he : 4*(lam*φ x)/lam=4*φ x := by field_simp
     rw [he]
     calc
       _ ≤ 1*φ y := mul_le_mul_of_nonneg_right (hA1 x y) (by linarith [(hφ y).1])

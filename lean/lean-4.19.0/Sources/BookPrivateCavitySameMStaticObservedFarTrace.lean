@@ -45,7 +45,7 @@ theorem visibleChordTrace_le_full_host {k : ℕ} (G : StaticParityGraphType V k)
   let f (x : V) := e.symm (Sum.inl x)
   have hf : Function.Injective f := e.symm.injective.comp Sum.inl_injective
   have hMap (x y : V) (hy : y∈frozenNeighborhood F x) : f y∈fullNeighbors G.1 (f x) := by
-    have hE : Sym2.mk (x,y)∈fullExposedEdges A sym b := (Finset.mem_filter.mp hy).2
+    have hE : Sym2.mk x y∈fullExposedEdges A sym b := (Finset.mem_filter.mp hy).2
     have h : A x y=true := (Finset.mem_filter.mp hE).2.1
     unfold A at h
     rw [parityGraphOutside_apply] at h
@@ -229,7 +229,7 @@ theorem fullRootChordTail_equal_root_empty {W : Type*} [Fintype W] [DecidableEq 
     (fullRootChordTailRoster A u u L K).card=0 := by
   apply Finset.card_eq_zero.mpr
   ext p
-  simp only [Finset.not_mem_empty,iff_false]
+  simp only [Finset.notMem_empty,iff_false]
   intro hp
   obtain ⟨hj,ht⟩ := Finset.mem_sigma.mp hp
   have hX := (Finset.mem_sigma.mp ht).2
@@ -278,7 +278,6 @@ theorem actualCommon_fullChordTail_budget {k : ℕ} (hk : k<2) (d r L K : ℕ) (
     · refine (staticCommonGatedMoment_mono P hP keptGraph _
         (fun G=>((actualRootChordTailRoster L K (rootPairRelabel G u v)).card:ℝ)) ?_).trans ?_
       · intro G _
-        change ((fullRootChordTailRoster G.1 u v L K).card:ℝ)≤(actualRootChordTailRoster L K (rootPairRelabel G u v)).card
         exact_mod_cast fullRootChordTail_le_row_chord_tail G huv L K hL deflt
       · exact actualCommon_relabelled_chord_tail hk d r L K hL T hT (staticRootPerm u v)
           P hP hMass keptGraph (fun G hg=>hHost G u v hg huv) hFullTrace hCrops hd hZ hdLo hdHi

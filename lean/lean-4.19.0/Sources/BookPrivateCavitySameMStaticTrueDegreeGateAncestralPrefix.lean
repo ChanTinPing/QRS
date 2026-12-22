@@ -14,7 +14,7 @@ theorem degree_gate_ancestral_top_order (s : DegreeGateCoverChart) (hs : DegreeG
     (∀ t∈L,t.c≤e.2) ∧ L.Pairwise (fun a b=>a.c<b.c) := by
   generalize he' : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
       simp [degreeGateAncestralBirths]
@@ -26,7 +26,7 @@ theorem degree_gate_ancestral_top_order (s : DegreeGateCoverChart) (hs : DegreeG
         rcases ht.2 with H|H <;> exact (congrArg Prod.snd H).symm
       have hfk : f.2<k := hf.2.trans_le he'.le
       obtain ⟨hBound,hSort⟩ := ih f.2 hfk f hf.1 rfl
-      rw [degreeGateAncestralBirths,dif_neg h]
+      rw [degreeGateAncestralBirths,dite_eq_right h]
       change (∀ x∈degreeGateAncestralBirths s hs f hf.1++[t],x.c≤k) ∧
         (degreeGateAncestralBirths s hs f hf.1++[t]).Pairwise _
       constructor
@@ -49,10 +49,10 @@ theorem degree_gate_earlier_top_prefix {L : List Offer} (hL : L.Pairwise (fun a 
     obtain ⟨hCompare,hSorted⟩ := List.pairwise_cons.mp hL
     by_cases ha : a.c<v
     · obtain ⟨k,hk,he⟩ := ih hSorted
-      exact ⟨k+1,Nat.succ_le_succ hk,by simp [List.filter_cons,ha,he]⟩
+      exact ⟨k+1,Nat.succ_le_succ hk,by simp [ha,he]⟩
     · refine ⟨0,Nat.zero_le _,?_⟩
       have h : ∀ b∈L,¬b.c<v := fun b hb h=>ha ((hCompare b hb).trans h)
-      simp [List.filter_cons,ha,List.filter_eq_nil_iff,fun b hb=>Nat.le_of_not_lt (h b hb)]
+      simp [ha,List.filter_eq_nil_iff]
       exact fun b hb=>Nat.le_of_not_lt (h b hb)
 
 /-- Even if the global birth numbers interleave the two arms in a
@@ -72,10 +72,9 @@ theorem degree_gate_pair_prior_prefixes (s : DegreeGateCoverChart)
   obtain ⟨j,hj,hj'⟩ := degree_gate_earlier_top_prefix hA v
   obtain ⟨k,hk,hk'⟩ := degree_gate_earlier_top_prefix hB v
   refine ⟨j,hj,k,hk,?_⟩
-  change degreeGatePriorBirths (A.toFinset∪B.toFinset) v=_
   rw [←hj',←hk']
   ext q
-  simp [degreeGatePriorBirths,and_or_left,or_and_right]
+  simp [degreeGatePriorBirths,or_and_right]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

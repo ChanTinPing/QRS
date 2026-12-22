@@ -47,7 +47,6 @@ theorem fixed_slice_weighted_energy_tail (P : Finset V) (r : ℕ) (hR : r≤P.ca
   have h := sliceMean_mono P r (fun S=>if A<(∑ x∈S,f x) then 1 else 0)
     (fun S=>(1/A)*(∑ x∈S,f x)) (by
       intro S
-      change (if A<(∑ x∈S,f x) then (1:ℝ) else 0)≤(1/A)*(∑ x∈S,f x)
       rw [one_div_mul_eq_div]
       split
       · exact (le_div_iff₀ hA).mpr (by simp only [one_mul]; exact (show A<∑ x∈S,f x from ‹_›).le)

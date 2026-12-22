@@ -32,7 +32,7 @@ theorem forest_child_width_le_degree (c s : ForestShape) :
     have h := forest_root_pos_card c
     rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one] at h
     exact h
-  rw [←hCard,←card_neighborFinset_eq_degree]
+  erw [←hCard,←card_neighborFinset_eq_degree]
   apply card_le_card_of_injOn f
   · intro i hi
     exact (mem_neighborFinset _ _ _).mpr ((mem_filter.mp hi).2)

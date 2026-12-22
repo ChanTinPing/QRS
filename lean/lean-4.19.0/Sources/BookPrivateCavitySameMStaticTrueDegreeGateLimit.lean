@@ -34,7 +34,7 @@ theorem degree_gate_tail_weight_tendsto (C B A : ℝ) (hC : 0≤C) (hB : 0≤B) 
 /-- The actual root survival probability in the synthetic infinite
 incidence cover is the complete-metric limit of its finite uniform
 priority scans, with a factorial error uniform over fixed masks. -/
-theorem degree_gate_root_limit_exists (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_root_limit_exists (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) :
     ∃ q : ℝ,Tendsto (degreeGateFiniteRoot s T e m) atTop (𝓝 q) ∧

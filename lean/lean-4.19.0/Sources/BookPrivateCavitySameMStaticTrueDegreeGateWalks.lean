@@ -38,7 +38,7 @@ theorem degree_gate_endingwalk_bound (adj : I→Finset I) (R : Finset I) (B : �
       _ ≤ _ := by rw [pow_succ,←Nat.mul_assoc]; exact Nat.mul_le_mul_right _ ih
 
 theorem degree_gate_endingwalk_complete (adj : I→Finset I) (R : Finset I) (P : List I) (d : ℕ)
-    (hlen : P.length=d+1) (hChain : P.Chain' (fun u v=>u∈adj v))
+    (hlen : P.length=d+1) (hChain : P.IsChain (fun u v=>u∈adj v))
     (hR : ∃ t∈P.getLast?,t∈R) : P∈degreeGateEndingWalks adj R d := by
   induction d generalizing P with
   | zero =>
@@ -53,7 +53,7 @@ theorem degree_gate_endingwalk_complete (adj : I→Finset I) (R : Finset I) (P :
       | cons v P =>
         have hTail := ih (v::P) (by simpa only [List.length_cons,Nat.succ.injEq] using hlen)
           hChain.tail (by simpa using hR)
-        have hHead : u∈adj v := hChain.rel_head
+        have hHead : u∈adj v := hChain.rel
         exact mem_biUnion.mpr ⟨v::P,hTail,mem_image.mpr ⟨u,hHead,rfl⟩⟩
 
 theorem degree_gate_walk_length (adj : I→Finset I) (R : Finset I) (P : List I) (d : ℕ)

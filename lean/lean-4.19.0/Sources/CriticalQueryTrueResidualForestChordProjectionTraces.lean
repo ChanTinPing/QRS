@@ -26,6 +26,7 @@ theorem forest_chart_chain_append (A : ForestMarkedChart V X)
   | cons v s ih =>
     exact ⟨hs.1,ih (some v) hs.2⟩
 
+omit [DecidableEq V] in
 theorem forest_chart_chain_terminal_mem (A : ForestMarkedChart V X) (p : Option V)
     (s : List V) (i : V) (hs : s≠[])
     (h : forestChartChain A p s (some i)) : i∈s := by
@@ -106,7 +107,7 @@ theorem forest_chart_traces_contract (A C : ForestMarkedChart V X) (H : Finset X
       have hU := h.1 u hu
       dsimp only [ForestMarkedChart.contract]
       rw [Function.update_self,Function.update_self]
-      refine ⟨List.nodup_append.mpr ⟨hV.1,hU.1,h.2 v hv u hu huv.symm⟩,?_,?_,?_⟩
+      refine ⟨List.nodup_append.mpr ⟨hV.1,hU.1,fun a ha b hb hab => h.2 v hv u hu huv.symm ha (hab.symm ▸ hb)⟩,?_,?_,?_⟩
       · exact fun he=>hV.2.1 (List.append_eq_nil_iff.mp he).1
       · apply forest_chart_chain_append A _ (some v) _
         · exact hV.2.2.1
@@ -159,13 +160,13 @@ theorem forest_chart_small_mark_projection_traces (H : Finset X) (A C : ForestMa
   have hMain : ∀ n, Main n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       dsimp only [Main]
       intro C S w hsize hMS hValid hTrace
       by_cases hBr : ∀ i∈S,i∉M → 2≤(C.children S i).card
       · exact ⟨C,S,[],w,hMS,Subset.rfl,forest_chart_reduced_size C S M hMS hBr,
           hValid,hTrace,List.nodup_nil,by simp,fun _ h=>False.elim (List.not_mem_nil h),fun _ _ _ _ _ _=>rfl⟩
-      · push_neg at hBr
+      · push Not at hBr
         obtain ⟨v,hv,hvM,hsmall⟩ := hBr
         have hl : (S.erase v).card<n := hsize ▸ card_erase_lt_of_mem hv
         have hnewM : M⊆S.erase v := fun u hu=>mem_erase.mpr ⟨fun he=>hvM (he ▸ hu),hMS hu⟩

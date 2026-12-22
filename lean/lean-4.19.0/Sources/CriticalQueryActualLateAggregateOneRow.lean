@@ -175,11 +175,11 @@ theorem actual_literal_mask_full_row_expectation
         rfl s hMix x (y e.1) (y e.2) (hOrder e.1).ne (hOrder e.2).ne hneq (hFar e.1)
         (fun b hb=>⟨(hPE b hb).1,(hPE b hb).2.1⟩)
       unfold pair
-      simp only [if_pos hh]
+      simp only [ite_eq_left hh]
       rw [finite_path_mean_factor]
       exact (mul_le_mul_of_nonneg_left hP (by positivity)).trans (le_add_of_nonneg_right (by positivity))
     · unfold pair
-      simp only [if_neg hh]
+      simp only [ite_eq_right hh]
       rw [finite_path_mean_const]
       exact le_add_of_nonneg_left (by positivity)
   let rowCol := fun b (i : ↥E)=>
@@ -214,7 +214,7 @@ theorem actual_literal_mask_full_row_expectation
         exact hAct
       have hK' : (row b).length<Wh.K := by simpa [row,length_finalHistory_ordinal] using hLen
       obtain ⟨u,us,hNow,hGen,hX,hm,hDiff⟩:=literal_late_admissible_row_addresses G Wh T W d (row b)
-        hI (hRows b hb).2.2 hK' m hC' depth radius hDeep (by rw [hC b]; exact nonempty_iff_ne_empty.mpr he)
+        hI (hRows b hb).2.2 hK' m hC' depth radius hDeep (by rw [hC b]; exact ne_empty_iff_nonempty.mp he)
       have hRoom := literal_late_room_from_physical_host G Wh T W d (row b) hI hK'.le (hDMean ▸ hM) u us hNow
       rw [←hDMean] at hRoom
       have hCap' : ((lateOrdinalSurplusMask Wh.r depth radius ((row b).map Prod.fst) (some m)).card:ℝ)*Wh.B/D≤β := by
@@ -243,7 +243,7 @@ theorem actual_literal_mask_full_row_expectation
         unfold rowCol
         rw [finite_path_mean_add,finite_path_mean_factor,finite_path_mean_factor,finite_path_mean_add,finite_path_mean_const]
         exact add_le_add (mul_le_mul_of_nonneg_left (hCol i) (by positivity))
-          (mul_le_mul_of_nonneg_left (add_le_add_right hDeg _) (by positivity))
+          (mul_le_mul_of_nonneg_left (add_le_add_left hDeg _) (by positivity))
       _=_ := by simp only [sum_const,card_univ,Fintype.card_coe,nsmul_eq_mul]
   have hB : (∑ e∈(univ : Finset ↥E).offDiag,pathMean Q (fun b=>pair b e))≤
       (E.card:ℝ)^2*((4/D)*Λ+32*(Wh.B:ℝ)^2/D^2) := by

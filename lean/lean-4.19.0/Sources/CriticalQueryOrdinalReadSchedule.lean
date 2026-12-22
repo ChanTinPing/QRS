@@ -36,10 +36,10 @@ theorem ordinal_birth_parent_exact {W : ℕ} (T : AbstractOrdinalFIFO)
   cases a with
   | none =>
     change (if T.known≤ i ∧ i < T.known+1 then none else T.parent i)=none
-    rw [if_pos ⟨h₀,h₁⟩]
+    rw [ite_eq_left ⟨h₀,h₁⟩]
   | some m =>
     change (if T.known≤ i ∧ i < T.known+m.val then T.queue.head? else T.parent i)=T.queue.head?
-    rw [if_pos ⟨h₀,h₁⟩]
+    rw [ite_eq_left ⟨h₀,h₁⟩]
 
 theorem ordinal_parent_of_old_position_unchanged {W : ℕ} (T : AbstractOrdinalFIFO)
     (a : IntegerAction W) (i : ℕ) (hi : i<T.known) :

@@ -65,18 +65,19 @@ private theorem bucket_decode_min (W : ℕ) (xs : List V) (S : Finset V) (hn : x
       (∑ j : {j : Fin xs.length // c j=b}, if xs.get j.1∈S then 1 else 0) := by
   let z : Path (Option (Fin (W+2))) xs.length := mapPath (bitToWindow W) _ (readBits xs S)
   change decodeWindow (countFold W (bucketSize c b) ((reshape _ (colorBuckets c) z) b)) = _
-  rw [decode_countFold]
+  erw [decode_countFold]
   let f : {j : Fin xs.length // c j=b} ≃ Fin (bucketSize c b) := Fintype.equivFin _
   have ht (j : Fin (bucketSize c b)) :
       decodeWindow (pathEquiv _ (bucketSize c b) ((reshape _ (colorBuckets c) z) b) j) =
         if xs.get (f.symm j).1∈S then 1 else 0 := by
     let j' := (f.symm j).1
-    simp only [reshape,Equiv.coe_fn_mk,bucketSize,Equiv.apply_symm_apply]
+    simp only [reshape,Equiv.coe_fn_mk,bucketSize]
+    erw [Equiv.apply_symm_apply]
     have hj : (colorBuckets c).symm ⟨b,j⟩ = j' := rfl
-    rw [hj,pathEquiv_mapPath,pathEquiv_readBits _ _ hn]
+    erw [hj,pathEquiv_mapPath,pathEquiv_readBits _ _ hn]
     change decodeWindow (bitToWindow W (decide (xs.get j'∈S))) =
       (if xs.get j'∈S then 1 else 0)
-    by_cases hs : xs.get j'∈S <;> simp only [hs,if_true,if_false,decide_true,decide_false,
+    by_cases hs : xs.get j'∈S <;> simp only [hs,ite_true,ite_false,decide_true,decide_false,
       bitToWindow,Bool.false_eq_true,decodeWindow,Fin.val_one,Fin.val_zero]
   simp_rw [ht]
   congr 1

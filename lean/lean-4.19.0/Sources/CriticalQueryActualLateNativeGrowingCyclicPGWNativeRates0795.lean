@@ -64,7 +64,7 @@ theorem native_0795_actual_cyclic_rate_l1_raw_roster
     hE₁,hE₂,hE₃,hE₄,eventually_ge_atTop (1:ℕ)] with n hProd hMode hDen hMean hSize hTime 
     hRad hScale hBbig hE₁ hE₂ hE₃ hE₄ hn
   intro z r R a' G T hRaw hGate hP3 hTrace hU j hr hj w hw hStop F H G₀ L q μ
-  letI : DecidableRel G₀.Adj := fun x y=>inferInstanceAs (Decidable (G.Adj x.val y.val))
+  let : DecidableRel G₀.Adj := fun x y=>inferInstanceAs (Decidable (G.Adj x.val y.val))
   let D := nativeDegreeScale n
   let B := nativeFIFOCap n (1/4000)
   let A := forestAdjMatrix G
@@ -103,7 +103,7 @@ theorem native_0795_actual_cyclic_rate_l1_raw_roster
   obtain ⟨hHole,_,hMuLo,_,_⟩ := hDen z r hRaw hDegree hSpec hU j hr hj w hw hStop
   obtain ⟨v,lam,ψ,hv,hvU,hM,hCal,hνg,_⟩ := hMode z r hRaw hGate hU j hr hj w hw hStop
   have hH0 : 0<(H.card:ℝ) := (by positivity : 0<R^2/2).trans_le hHlo
-  letI : Nonempty ↥H := ⟨⟨(card_pos.mp (Nat.cast_pos.mp hH0)).choose,
+  let : Nonempty ↥H := ⟨⟨(card_pos.mp (Nat.cast_pos.mp hH0)).choose,
     (card_pos.mp (Nat.cast_pos.mp hH0)).choose_spec⟩⟩
   let d := forestActualMeanDegree H G
   have hD' (x : Fin n) : D*(1-e)≤degreeReal G x∧degreeReal G x≤D*(1+e) := by
@@ -265,7 +265,7 @@ theorem native_0795_actual_cyclic_rate_l1_raw_roster
     (Nat.cast_le.mpr ((native_cyclic_induced_degrees_codegrees_mono G H).1 x)).trans (hGD x.val)
   have hUC (x y : H) (hxy : x≠y) : residualRawTwoWalks G₀ x y≤(B:ℝ) := by
     have h := hCode x.val y.val
-    rw [codegreeOff,if_neg (fun heq=>hxy (Subtype.ext heq))] at h
+    rw [codegreeOff,ite_eq_right (fun heq=>hxy (Subtype.ext heq))] at h
     exact (Nat.cast_le.mpr ((native_cyclic_induced_degrees_codegrees_mono G H).2 x y)).trans h
   have hJbig : ((univ\H).card:ℝ)/R^2≤4*δ := by
     apply (div_le_iff₀ (by positivity)).mpr

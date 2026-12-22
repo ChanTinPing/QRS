@@ -62,7 +62,8 @@ theorem forest_bridge_tape_sum (G : SimpleGraph V) (S : Finset (Finset V)) (j : 
       have hA : ∀ x y,0≤A x y := by intro x y; unfold A forestAdjMatrix; split <;> positivity
       have hP := forest_open_tape_weight_nonneg A hA j x y g
       dsimp only [wgt]
-      by_cases hF : F∈S <;> by_cases hD : D∈S <;> by_cases hx : x∈F <;> by_cases hy : y∈D <;> (simp [hF,hD,hx,hy]; try positivity)
+      by_cases hF : F∈S <;> by_cases hD : D∈S <;> by_cases hx : x∈F <;> by_cases hy : y∈D <;> simp [hF,hD,hx,hy]
+      positivity
   have hUnion := eventProb_union_le P (univ : Finset (ForestBridgeWitness V j)) E
   simp only [mem_univ,true_and] at hUnion
   refine hUnion.trans ((sum_le_sum fun z _=>hpoint z).trans_eq ?_)

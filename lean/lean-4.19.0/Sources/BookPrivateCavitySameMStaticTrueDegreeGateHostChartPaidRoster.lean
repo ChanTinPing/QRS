@@ -110,8 +110,8 @@ theorem degree_gate_chart_paid_prefix_roster (C : DegreeGateCoverChart) (hs : De
     rw [show degreeGatePaintEdge (degreeAuxFill I) (0,1)=degreeGatePaintEdge C.φ (0,1) by
       simp [degreeGatePaintEdge,h0,h1]]
     rw [degree_gate_chart_address_edges C hs T hT e he,degree_gate_chart_address_edges C hs T hT f hf]
-    simp [X,degree_gate_union_positive_support,degree_gate_positive_support_shape,
-      Finset.image_union,Finset.image_insert,Finset.insert_union]
+    simp [X,degree_gate_positive_support_shape,
+      Finset.image_insert]
     have hBi : (A.toFinset∪B.toFinset).biUnion degreeGateSpokes =
         (A.toFinset.biUnion degreeGateSpokes)∪(B.toFinset.biUnion degreeGateSpokes) := by
       ext z

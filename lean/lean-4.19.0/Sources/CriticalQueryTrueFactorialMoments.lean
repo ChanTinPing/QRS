@@ -20,9 +20,9 @@ theorem true_force_positive_bit (U : Finset V) (k : ℕ) (x : V)
     sliceMean U k (fun S => if x∈S then f (S.erase x) else 0) =
       ((k:ℝ)/U.card)*sliceMean (U.erase x) (k-1) f := by
   have hh := sliceMean_head U k x hx hk (fun b S => if b then f S else 0)
-  simp only [Fintype.sum_bool,Bool.false_eq_true,if_false,if_true,yesOf,card_singleton] at hh
+  simp only [Fintype.sum_bool,Bool.false_eq_true,ite_false,ite_true,yesOf,card_singleton] at hh
   have hzero (j : ℕ) : sliceMean (U.erase x) j (fun _ => (0:ℝ))=0 := by simp [sliceMean]
-  simp only [hzero,mul_zero,add_zero,zero_add] at hh
+  simp only [hzero,mul_zero,add_zero] at hh
   rw [← hh]
   apply congrArg (sliceMean U k)
   funext S
@@ -59,7 +59,7 @@ theorem all_positive_slice_le (F U : Finset V) (k : ℕ) (hFU : F⊆U) (hk : k�
         have hS' := (mem_powersetCard.mp hS).2
         rw [card_eq_zero.mp hS'] at hm
         simpa using hm (mem_insert_self _ _)
-      rw [sum_eq_zero fun S hS => if_neg (he S hS),zero_div]
+      rw [sum_eq_zero fun S hS => ite_eq_right (he S hS),zero_div]
       positivity
     | succ k =>
       have hf (S : Finset V) : (if (insert x F)⊆S then (1:ℝ) else 0) =
@@ -73,7 +73,7 @@ theorem all_positive_slice_le (F U : Finset V) (k : ℕ) (hFU : F⊆U) (hk : k�
       rw [show (fun S => if (insert x F)⊆S then (1:ℝ) else 0) =
         (fun S => if x∈S then (if F⊆S.erase x then 1 else 0) else 0) from funext hf]
       rw [true_force_positive_bit U (k+1) x hxU hk (fun S => if F⊆S then 1 else 0),
-        card_insert_of_not_mem hx]
+        card_insert_of_notMem hx]
       simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]
       have hsmall : k≤(U.erase x).card := by
         have h := card_erase_add_one hxU

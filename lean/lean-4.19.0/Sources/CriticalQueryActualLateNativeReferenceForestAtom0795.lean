@@ -33,21 +33,19 @@ theorem native_0795_reference_atom_from_roster (A ε : ℝ) (hA : 0≤A) (hε : 
     dsimp only [k]
     simpa [Fintype.card_fin] using card_le_univ U
   have hSize : r-k=s := by
-    have hh := card_sdiff (subset_univ C.1)
+    have hh := card_sdiff_of_subset (subset_univ C.1)
     rw [card_univ,Fintype.card_fin] at hh
     change k=r-s at hh
     have hs : s≤r := by simpa [s,Fintype.card_fin] using card_le_univ C.1
     omega
   have hSmall : ((r-k:ℕ):ℝ)≤A*R^(41/100:ℝ) := by rwa [hSize]
   obtain ⟨hr3,hk2,_,hE⟩ := hErr r k M q hkr hr hSmall hM hq.le hδ
-  try dsimp only at hE
   rw [hSize] at hE
   have hc : c<1 := by
     have hL : 0<R^(-41/200:ℝ)/128 := by
       exact div_pos (Real.rpow_pos_of_pos (by linarith) _) (by norm_num)
     linarith only [hδ,hL]
   have h := native_reference_cyclic_atom_lower_of_roster r (M-3) hr3 K w q hq h1 hc hTF hk2 hRoster
-  try dsimp only at h
   let D₀ := c*(s:ℝ)*q/(1-q)+2/(k:ℝ)^2+(1/2+Real.exp (1/6))/(r:ℝ)+c^(M-3+4)/(1-c)
   have hD : D₀≤ε := hE
   have hF : C.2.card/2=s := by omega

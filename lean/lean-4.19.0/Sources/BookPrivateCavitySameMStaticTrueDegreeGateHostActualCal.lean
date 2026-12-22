@@ -18,6 +18,7 @@ theorem degree_gate_transition_eq_private {E T : Type} [DecidableEq T] [Fintype 
   ext z e
   rw [PrivateIncidence.transition_apply,PrivateIncidence.transition_apply]
   simp [Catalog.degreeGateIncidence,Catalog.toPrivateIncidence,Catalog.attachAt,Finset.map_eq_image]
+  rfl
 
 theorem degree_gate_physical_gate_transition (G : Graph) (T : Finset Offer)
     (hT : ∀ t∈T, Eligible G t) (h : ℝ) :
@@ -44,7 +45,7 @@ theorem degree_gate_physical_finite_cal (N : ℕ) (G : Graph) (a : ℝ≥0∞) [
     let hT : ∀ t∈T, Eligible G t := fun _ ht=>(mem_filter.mp ht).2
     let η := degreeGateCavityError h (degreeGateNormHorizon h) r δ B P
     let ρ := 8*degreeGateNormHorizon h/h
-    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-w) • physicalTransition G T hT h)‖≤P) →
+    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-w) • physicalTransition G T hT h)‖≤P) →
     (∀ e : CutEdge G,((edgeHitChoices T e.val).card:ℝ)/h≤B) →
     (∀ e : CutEdge G,|1-((edgeHitChoices T e.val).card:ℝ)/h|≤δ) →
     ∃ q : ℕ, DegreeGatePhysicalRowCal N q G a h ((1+6*ρ)*Real.exp η+ε) := by
@@ -56,7 +57,7 @@ theorem degree_gate_physical_finite_cal (N : ℕ) (G : Graph) (a : ℝ≥0∞) [
       ≤ ((1+6*ρ)*Real.exp η+ε)*degreeGateModelQ h t := by
     have H := degree_gate_actual_finite_row_calibration G T hT τ a hh hr0 hr hδ hB hP hε
       hSmall hSmallρ
-    change (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-w) •
+    change (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-w) •
       ((physicalCatalog G T hT).degreeGateIncidence (degree_gate_physical_catalog_incident G T hT)).transition h)‖≤P) →
       _ at H
     rw [degree_gate_physical_gate_transition G T hT h] at H

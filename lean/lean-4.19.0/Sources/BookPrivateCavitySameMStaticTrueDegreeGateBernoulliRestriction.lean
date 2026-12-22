@@ -36,7 +36,7 @@ theorem degree_gate_mean_restrict (q : Finset ι→ℝ) (A : List ι) (S U : Fin
     · have hI : insert t S∩U=S∩U := by
         ext j
         by_cases hj : j=t <;> simp [hj,h]
-      simp only [h,decide_false,Bool.false_eq_true,if_false,hI]
+      simp only [h,decide_false,Bool.false_eq_true,ite_false,hI]
       ring
 
 theorem degree_gate_mean_add_const (q : Finset ι→ℝ) (C : ℝ) (A : List ι) (S : Finset ι) (a : ℝ) :
@@ -67,9 +67,9 @@ theorem degree_gate_mean_abs_support (q r : Finset ι→ℝ) (A : List ι) (S : 
     |degreeGateMean q A S a-degreeGateMean r A S a|≤ε := by
   apply abs_le.mpr
   have hp := degree_gate_mean_mono_support q (fun B=>r B+ε) A S a ha ha1
-    (fun B hB=>by change q B≤r B+ε; have hh := (abs_le.mp (h B hB)).2; linarith)
+    (fun B hB=>by linarith only [(abs_le.mp (h B hB)).2])
   have hm := degree_gate_mean_mono_support r (fun B=>q B+ε) A S a ha ha1
-    (fun B hB=>by change r B≤q B+ε; have hh := (abs_le.mp (h B hB)).1; linarith)
+    (fun B hB=>by linarith only [(abs_le.mp (h B hB)).1])
   rw [degree_gate_mean_add_const] at hp hm
   constructor <;> linarith only [hp,hm]
 end

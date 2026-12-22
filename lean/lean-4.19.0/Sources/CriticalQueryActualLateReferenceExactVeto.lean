@@ -98,7 +98,7 @@ theorem reference_exact_graph_readout_veto_cost
   have hEq : f∘Τ=T := by
     funext x
     have hx : ∃ y,Τ y=Τ x := ⟨x,rfl⟩
-    simp only [Function.comp_apply,f,dif_pos hx]
+    simp only [Function.comp_apply,f,dite_eq_left hx]
     exact reference_exact_graph_readout_from_augmented R W K hW hK d x (Classical.choose hx)
       (Classical.choose_spec hx)
   have hD : δ≤D := mul_le_mul_of_nonneg_right

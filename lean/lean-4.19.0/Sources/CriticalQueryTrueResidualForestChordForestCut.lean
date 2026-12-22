@@ -39,7 +39,7 @@ theorem forest_multicomponent_ancestor_contract (H : Finset X) (G : SimpleGraph 
   let μ := forestAncestorMarginal H G t none i k
   let ν := forestAncestorMarginal H G t none i (k+1)
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    exact forest_allowed_root_nonempty _ (card_pos.mp (by exact_mod_cast hN : 0<H.card))
   have hS := forest_labelings_pos_of_allowed H G (forest_allowed_nonempty_from_degree H G hd) t none hp
   have hZ : 0<∑ x∈H,forestHostDegree H A x := by rw [hav]; positivity
   have hP : ∀ x∈H,∀ y∈H,0≤P x y := by
@@ -99,7 +99,7 @@ theorem forest_multicomponent_ancestor_endpoint_relative (H : Finset X) (G : Sim
   let K := fun j=>forestPhysicalAncestorKernel H G D t i (s+(k-(j+1)))
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    exact forest_allowed_root_nonempty _ (card_pos.mp (by exact_mod_cast hN : 0<H.card))
   have hS := forest_labelings_pos_of_allowed H G hH t none hp
   have hPos : ∀ j (z : X),z∈H → 1/(2*(H.card:ℝ))≤μ j z := by
     intro j z hz
@@ -112,8 +112,6 @@ theorem forest_multicomponent_ancestor_endpoint_relative (H : Finset X) (G : Sim
     have he : (3/4:ℝ)*(forestHostDegree H A z/((H.card:ℝ)*D))=
         ((3/4:ℝ)*(forestHostDegree H A z/D))/(H.card:ℝ) := by
       field_simp [hN.ne',hD.ne']
-      left
-      ring
     rw [he]
     have hN0 := hN.ne'
     have hf : (1:ℝ)/(2*(H.card:ℝ))=(1/2)/(H.card:ℝ) := by field_simp
@@ -243,7 +241,7 @@ theorem forest_multicomponent_all_long_cut_relative (H : Finset X) (G : SimpleGr
   let μ := fun i=>forestMarkProb H G t none i
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    exact forest_allowed_root_nonempty _ (card_pos.mp (by exact_mod_cast hN : 0<H.card))
   have hS := forest_labelings_pos_of_allowed H G hH t none hp
   have hZ : 0<∑ x∈H,forestHostDegree H (forestAdjMatrix G) x := by rw [hav]; positivity
   have hμ : ∀ i x,x∈H → 0<μ i x := by
@@ -258,9 +256,9 @@ theorem forest_multicomponent_all_long_cut_relative (H : Finset X) (G : SimpleGr
     change 0≤forestRawMarkRow H G (forestPosChildShape t i) q z
     unfold forestRawMarkRow
     by_cases h : z∈forestAllowed H G q
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact div_nonneg (Nat.cast_nonneg _) (sum_nonneg (fun _ _=>Nat.cast_nonneg _))
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
   refine ⟨forest_chart_cut_valid C H T J μ (forestPosDepth t) hC
     (fun i _ _=>forest_mark_sum_one H G _ none i hS),?_⟩
   refine forest_chart_cut_relative C T J μ none Q U (2*(H.card:ℝ)*(4352*ω)^L) (by positivity) hsmall hQ
@@ -314,7 +312,7 @@ theorem forest_multicomponent_cut_integral_relative (H : Finset X) (G : SimpleGr
     have h := (forest_chart_completions_mem H Z f g).mp hg i
     by_cases hi : i∈Z
     · simpa [hi] using h
-    · simp only [hi,if_false] at h
+    · simp only [hi,ite_false] at h
       rw [h]
       exact hf i
   simp only [forest_chart_integrate_eq_sum H Z hZ]

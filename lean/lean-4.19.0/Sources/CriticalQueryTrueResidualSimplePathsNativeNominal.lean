@@ -56,7 +56,6 @@ theorem native_p3_nominal_calibration {τ : ℝ} (hτ : 0<τ) (hτ1 : τ≤1) :
     unfold nativeP3Scale
     change (n:ℝ)^2*p^3*q^3=((n:ℝ)*p*q)^3/(n:ℝ)
     field_simp
-    ring
   rw [he]
   refine ⟨?_,div_le_div_of_nonneg_right h₂ hn0.le⟩
   unfold nativeP3Nominal

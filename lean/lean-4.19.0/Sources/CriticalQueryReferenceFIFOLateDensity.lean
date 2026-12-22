@@ -73,7 +73,7 @@ theorem reference_fifo_critical_tf_late_nonhit (R : Finset V) (K : ℕ) (hk : 2*
       unfold c₀
       rw [show -(C^3)/3= -(C^3/3) by ring, Real.exp_neg (C^3/3)]
       field_simp
-      ring
+
 
 end
 end JSP960.CriticalQuery.Reference

@@ -32,7 +32,7 @@ theorem forest_rayleigh_centered_bound
   let v := ∑ x∈H,g x*e x
   let S := forestSq H g
   have hm : ∑ x∈H,f x=N*m := by
-    unfold m
+    unfold m N
     field_simp [hN.ne']
   have hg : ∑ x∈H,g x=0 := by
     simp only [g,sum_sub_distrib,sum_const,nsmul_eq_mul,hm,N,sub_self]
@@ -64,7 +64,7 @@ theorem forest_rayleigh_centered_bound
       apply_congr
       · skip
       · rw [hf]
-    simp only [add_mul,mul_add,sum_add_distrib,←mul_sum,←sum_mul,hSymE,hMean,hv]
+    simp only [add_mul,mul_add,sum_add_distrib,←mul_sum,hSymE,hMean,hv]
     have hv' : (∑ x∈H,g x*(m*forestHostDegree H A x))=m*v := by
       calc
         _ = ∑ x∈H,m*(g x*forestHostDegree H A x) :=
@@ -94,9 +94,9 @@ theorem forest_rayleigh_centered_bound
       calc
         _≤_ := hA'
         _≤_ := by
-          apply add_le_add_left
+          apply add_le_add_right
           apply (div_le_iff₀ (mul_pos hD hSp)).mpr
-          have hEq : (2*U*m^2/D)*(D*S)=2*U*m^2*S := by field_simp; ring
+          have hEq : (2*U*m^2/D)*(D*S)=2*U*m^2*S := by field_simp
           rw [hEq]
           nlinarith only [hW]
   rw [hRay,hSq]
@@ -107,7 +107,6 @@ theorem forest_rayleigh_centered_bound
   have hTerm : (2*U/((H.card:ℝ)*D))*(N*m^2)=2*U*m^2/D := by
     dsimp only [N]
     field_simp [hN.ne',hD.ne']
-    ring
   change forestRayleighNumerator H A g≤D/2*S at hG
   nlinarith only [hC,hG,hUS',hTerm]
 
@@ -160,7 +159,6 @@ theorem forest_max_rayleigh_relative_variance
     rw [he] at h
     refine (le_of_mul_le_mul_right h hf).trans_eq ?_
     field_simp [hH.ne',hD.ne']
-    ring
 
 theorem forest_late_expected_offspring_margin
     (s n p d lam α η w : ℝ)

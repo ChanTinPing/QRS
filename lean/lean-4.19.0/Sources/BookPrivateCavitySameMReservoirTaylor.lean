@@ -24,7 +24,7 @@ theorem real_complex_taylor_two (g d1 d2 d3 : ℝ→ℂ) (s M : ℝ) (hs : 0≤s
   let r1 (θ : ℝ) := d1 θ-d1 0-(θ:ℂ)*d2 0
   have hr1 (θ : ℝ) (hθ : θ∈Icc 0 s) : HasDerivAt r1 (d2 θ-d2 0) θ := by
     have hid : HasDerivAt (fun x : ℝ => (x:ℂ)) 1 θ := (hasDerivAt_id (θ:ℂ)).comp_ofReal
-    simpa [r1] using ((h2 θ hθ).sub (hasDerivAt_const θ (d1 0))).sub (hid.mul_const (d2 0))
+    simpa [r1] using! ((h2 θ hθ).sub (hasDerivAt_const θ (d1 0))).sub (hid.mul_const (d2 0))
   have h1bound (θ : ℝ) (hθ : θ∈Icc 0 s) : ‖r1 θ‖≤M*s^2 := by
     have h := (convex_Icc (0:ℝ) s).norm_image_sub_le_of_norm_deriv_le
       (fun x hx => (hr1 x hx).differentiableAt)
@@ -40,7 +40,7 @@ theorem real_complex_taylor_two (g d1 d2 d3 : ℝ→ℂ) (s M : ℝ) (hs : 0≤s
       convert ((hid.mul hid).div_const 2).mul_const (d2 0) using 1
       norm_num [pow_two]
       ring
-    simpa [r0,r1] using (((h1 θ hθ).sub (hasDerivAt_const θ (g 0))).sub (hid.mul_const (d1 0))).sub hp
+    simpa [r0,r1] using! (((h1 θ hθ).sub (hasDerivAt_const θ (g 0))).sub (hid.mul_const (d1 0))).sub hp
   have h := (convex_Icc (0:ℝ) s).norm_image_sub_le_of_norm_deriv_le
     (fun x hx => (hr0 x hx).differentiableAt)
     (fun x hx => by rw [(hr0 x hx).deriv]; exact h1bound x hx) hz hS

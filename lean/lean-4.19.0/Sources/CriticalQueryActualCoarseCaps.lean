@@ -51,7 +51,7 @@ theorem true_exposed_card_bound (hS : S⊆P) (i : ℕ) (hi : i≤K) (D : ℕ)
       ext a
       simp only [mem_sdiff,mem_inter]
       tauto
-    rw [hx,card_sdiff (show X⊆P from inter_subset_left)]
+    rw [hx,card_sdiff_of_subset (show X⊆P from inter_subset_left)]
     exact Nat.sub_sub_self (card_le_card (show X⊆P from inter_subset_left))
   rw [hE]
   calc
@@ -75,7 +75,7 @@ theorem true_retained_quota_count (hS : S⊆P) (i : ℕ) (hi : i≤K) :
     · intro hz
       obtain ⟨hzS,hzA⟩ := mem_sdiff.mp hz
       exact mem_inter.mpr ⟨hzS,(mem_union.mp (hT.2.2.2.2.2.1 hzS)).resolve_left hzA⟩
-  rw [hEq,card_sdiff hA]
+  rw [hEq,card_sdiff_of_subset hA]
 
 theorem true_remaining_quota_lower (hS : S⊆P) (i : ℕ) (hi : i≤K) (W : ℕ)
     (hW : (active (C.state i).queue).length ≤ W) :

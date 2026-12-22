@@ -41,7 +41,6 @@ theorem degree_ancestry_word_nodup (r : R) (f : Finset (HostEdge g))
   rw [ancestry_addressAt (rootCall r f) p ⟨i.val,hi⟩,
     ancestry_addressAt (rootCall r f) p ⟨j.val,hj⟩] at he
   have hh := congrArg (fun a : Address R g os L=>(word a).length) he
-  dsimp only at hh
   rw [addressAt_word_length r f p hCap ⟨i.val,hi⟩,
     addressAt_word_length r f p hCap ⟨j.val,hj⟩] at hh
   apply Fin.ext
@@ -69,7 +68,7 @@ theorem degree_ancestry_suffix_word_longer (r : R) (f : Finset (HostEdge g))
     simp only [degree_ancestry_append,List.getElem_append_left hJ] at hu
     exact hu ▸ List.getElem_mem hJ
   have hn := degree_ancestry_word_nodup r f (s++u) hCap
-  rw [degree_ancestry_append,List.nodup_append] at hn
+  rw [degree_ancestry_append,List.nodup_append'] at hn
   exact hn.2.2 hPreWord ho
 
 theorem degree_fork_roster_nodup (r : R) (f : Finset (HostEdge g))
@@ -81,11 +80,11 @@ theorem degree_fork_roster_nodup (r : R) (f : Finset (HostEdge g))
   have hN1 := degree_ancestry_word_nodup r f (s++a) hA
   have hN2 := degree_ancestry_word_nodup r f (s++b) hB
   rw [degree_ancestry_append] at hN1 hN2
-  apply List.nodup_append.mpr
-  refine ⟨hN1,(List.nodup_append.mp hN2).2.1,?_⟩
+  apply List.nodup_append'.mpr
+  refine ⟨hN1,(List.nodup_append'.mp hN2).2.1,?_⟩
   intro o ho hb
   rcases List.mem_append.mp ho with hh|ha
-  · exact (List.nodup_append.mp hN2).2.2 hh hb
+  · exact (List.nodup_append'.mp hN2).2.2 hh hb
   · have h1 := degree_ancestry_suffix_word_longer r f s a hA o ha
     have h2 := degree_ancestry_suffix_word_longer r f s b hB o hb
     have hm := (hCommon (word o) h1.1 h2.1).length_le

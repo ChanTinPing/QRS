@@ -38,7 +38,7 @@ theorem forest_link_double_group_product (κ : R→C) (f g : R→ℝ) :
         intro c _
         by_cases hc : κ i=c <;> simp [hc,←h]
       _ = _ := by simp [h]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply sum_eq_zero
     intro c _
     by_cases hi : κ i=c

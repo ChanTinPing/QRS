@@ -21,19 +21,19 @@ theorem p3PhysicalStage_lt (U : Finset ℕ) (ts : List (ℕ×ℕ×ℕ))
   obtain ⟨hN,hDis⟩:=degree_fresh_labels U zs (degree_dag_fresh U ts h)
   have hj : i<zs.length := by simpa [zs] using hi
   have hz : zs[i]=(ts[i]).1 := List.getElem_map _
-  have hI : zs.idxOf (ts[i]).1=i := by rw [←hz]; exact List.idxOf_getElem hN i hj
+  have hI : zs.idxOf (ts[i]).1=i := by rw [←hz]; exact hN.idxOf_getElem i hj
   have hX : (ts[i]).1∉U := hDis _ (hz ▸ List.getElem_mem (l:=zs) hj)
   have hP := degree_dag_indexed U ts h ⟨i,hi⟩
   have hY : y∈U∪(zs.take i).toFinset := by
     rcases hp with hp | hp
     · simpa [zs,←List.map_take,←hp] using hP.1
     · simpa [zs,←List.map_take,←hp] using hP.2.1
-  simp only [p3PhysicalStage,hX,if_false,←show zs=ts.map Prod.fst from rfl,hI]
+  simp only [p3PhysicalStage,hX,ite_false,←show zs=ts.map Prod.fst from rfl,hI]
   by_cases hy : y∈U
   · simp [hy]
-  · simp only [hy,if_false]
+  · simp only [hy,ite_false]
     obtain ⟨j,hj',he⟩:=List.mem_take_iff_getElem.mp (List.mem_toFinset.mp ((Finset.mem_union.mp hY).resolve_left hy))
-    have hJ : zs.idxOf y=j := by rw [←he]; exact List.idxOf_getElem hN j _
+    have hJ : zs.idxOf y=j := by rw [←he]; exact hN.idxOf_getElem j _
     omega
 
 theorem p3_physical_suffix_reach (U : Finset ℕ) (ts : List (ℕ×ℕ×ℕ))

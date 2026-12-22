@@ -12,7 +12,7 @@ theorem degree_gate_offer_card (t : Offer) : t.edges.toFinset.card=3 := by
   have h1 : (t.a,t.b)≠(t.b,t.c) := fun h=>t.ab.ne (congrArg Prod.fst h)
   have h2 : (t.a,t.b)≠(t.a,t.c) := fun h=>t.bc.ne (congrArg Prod.snd h)
   have h3 : (t.b,t.c)≠(t.a,t.c) := fun h=>t.ab.ne.symm (congrArg Prod.fst h)
-  simp [Offer.edges,h1,h2,h3,card_insert_of_not_mem]
+  simp [Offer.edges,h1,h2,h3,card_insert_of_notMem]
 
 theorem degree_gate_local_edge_bijective (s : DegreeGateCoverChart) (t : Offer) (ht : t∈s.roster) :
     Set.BijOn (degreeGatePaintEdge s.φ) ↑t.edges.toFinset ↑(s.physical t).edges.toFinset := by

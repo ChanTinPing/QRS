@@ -42,7 +42,7 @@ theorem degree_gate_signed_restricted_child_logs {T : Type*} [DecidableEq T]
       intro t ht
       rw [hK t ht]
       split_ifs <;> ring
-    rw [hP,sum_sub_distrib,sum_ite_eq',if_pos hb]
+    rw [hP,sum_sub_distrib,sum_ite_eq',ite_eq_left hb]
     simp only [sum_add_distrib]
     ring
   rw [hEq]

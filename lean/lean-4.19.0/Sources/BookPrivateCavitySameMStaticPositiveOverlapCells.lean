@@ -41,7 +41,7 @@ theorem positiveEmb_overlapCell_card [Fintype U] [Fintype W] [Fintype V]
     Fintype.card (positiveEmbOverlapCell (V:=V) S p) ≤
       (Fintype.card V)^(Fintype.card U+Fintype.card W-S.card) := by
   classical
-  letI : Fintype (positiveEmbOverlapCell (V:=V) S p) := Fintype.ofFinite _
+  let : Fintype (positiveEmbOverlapCell (V:=V) S p) := Fintype.ofFinite _
   let Ψ := fun h : positiveEmbOverlapCell (V:=V) S p =>
     ((h.1.1 : U→V),fun z : {z : W // z∈((Finset.univ : Finset W)\S)}=>h.1.2 z.1)
   have hΨ : Function.Injective Ψ := by
@@ -59,7 +59,7 @@ theorem positiveEmb_overlapCell_card [Fintype U] [Fintype W] [Fintype V]
       rw [hf,hg,h1]
     · exact congrFun (congrArg Prod.snd hfg) ⟨z,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hz⟩⟩
   have hb := Fintype.card_le_of_injective Ψ hΨ
-  rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_fun,←pow_add,Fintype.card_coe,Finset.card_sdiff
+  rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_fun,←pow_add,Fintype.card_coe,Finset.card_sdiff_of_subset
     (Finset.subset_univ _),Finset.card_univ] at hb
   have hS : S.card≤Fintype.card W := Finset.card_le_univ _
   convert hb using 2

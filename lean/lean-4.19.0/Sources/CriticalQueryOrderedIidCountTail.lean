@@ -33,15 +33,15 @@ theorem raw_iid_count_mean (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n : ℕ) :
   | zero =>
     simp [rawIidCount,pathMean]
   | succ n ih =>
-    rw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
+    erw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
     have ht (b : Bool) : pathMean (iid p hp hp1 n)
         (fun w=>(rawIidCount (n+1) (b,w):ℝ))=(if b then 1 else 0)+(n:ℝ)*p := by
-      cases b <;> simp only [rawIidCount,Bool.false_eq_true,if_false,if_true,Nat.cast_add,Nat.cast_one,Nat.cast_zero]
+      cases b <;> simp only [rawIidCount,Bool.false_eq_true,ite_false,ite_true,Nat.cast_add,Nat.cast_one,Nat.cast_zero]
       all_goals
         unfold pathMean at *
         simp only [mul_add,sum_add_distrib,←sum_mul,FiniteLaw.total,one_mul,ih]
     rw [ht,ht]
-    simp only [bern,Bool.false_eq_true,if_false,if_true,Nat.cast_succ]
+    simp only [bern,Bool.false_eq_true,ite_false,ite_true,Nat.cast_succ]
     ring
 
 theorem raw_iid_count_mgf (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n : ℕ) (t : ℝ) :
@@ -51,7 +51,7 @@ theorem raw_iid_count_mgf (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n : ℕ) (t : �
   | zero =>
     simp only [rawIidCount,Nat.cast_zero,mul_zero,Real.exp_zero,pow_zero,pathMean,mul_one,FiniteLaw.total]
   | succ n ih =>
-    rw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
+    erw [iid_succ,pathMean_join_exact,Fintype.sum_bool]
     have ht (b : Bool) : pathMean (iid p hp hp1 n)
         (fun w=>Real.exp (t*(rawIidCount (n+1) (b,w):ℝ)))=
         Real.exp (t*(if b then 1 else 0))*(1-p+p*Real.exp t)^n := by
@@ -66,7 +66,7 @@ theorem raw_iid_count_mgf (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n : ℕ) (t : �
       conv_lhs => arg 2; intro w; rw [mul_left_comm]
       rw [←mul_sum,ih]
     rw [ht,ht]
-    simp only [bern,Bool.false_eq_true,if_false,if_true,mul_zero,mul_one,Real.exp_zero,pow_succ]
+    simp only [bern,Bool.false_eq_true,ite_false,ite_true,mul_zero,mul_one,Real.exp_zero,pow_succ]
     ring
 
 theorem raw_iid_count_tail (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n C : ℕ)
@@ -82,14 +82,14 @@ theorem raw_iid_count_tail (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n C : ℕ)
     apply sum_le_sum
     intro w _
     by_cases h : C<rawIidCount n w
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rw [mul_left_comm,←Real.exp_add]
       have he : 1≤Real.exp (-t*C+t*(rawIidCount n w:ℝ)) := by
         apply Real.one_le_exp
         have hR : (C:ℝ)≤rawIidCount n w := by exact_mod_cast h.le
         nlinarith [mul_nonneg ht (sub_nonneg.mpr hR)]
       nlinarith [mul_le_mul_of_nonneg_left he (P.nonneg w)]
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       exact mul_nonneg (Real.exp_nonneg _) (mul_nonneg (P.nonneg w) (Real.exp_nonneg _))
   apply h'.trans
   rw [raw_iid_count_mgf]
@@ -97,7 +97,7 @@ theorem raw_iid_count_tail (p : ℝ) (hp : 0≤p) (hp1 : p≤1) (n C : ℕ)
     linarith [Real.add_one_le_exp (p*(Real.exp t-1))]
   have h0 : 0≤1-p+p*Real.exp t := add_nonneg (sub_nonneg.mpr hp1) (mul_nonneg hp (Real.exp_nonneg _))
   apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 hBase n) (Real.exp_nonneg _)).trans_eq
-  rw [←Real.exp_nat_mul,←Real.exp_add]
+  rw [←Real.exp_natCast_mul,←Real.exp_add]
   congr 1
   ring
 

@@ -21,13 +21,13 @@ theorem degree_gate_resident_word_image_iff (u v : ℕ) (s0 : Offer) (T U : Fins
     obtain ⟨hG,hU⟩ := mem_filter.mp he
     have hG' := List.mem_toFinset.mp hG
     have hAddr : degreeGateResourceAddress c hc e hG'=w := by
-      simpa only [degreeGateResourceCode,dif_pos hG'] using hCode
+      simpa only [degreeGateResourceCode,dite_eq_left hG'] using hCode
     exact ⟨(degree_gate_physical_ball_words u v s0 T d w).mp ⟨e,hG',hAddr⟩, hCode ▸ hU⟩
   · rintro ⟨hWord,hUse⟩
     obtain ⟨e,he,hAddr⟩ := (degree_gate_physical_ball_words u v s0 T d w).mpr hWord
     have he' : e∈c.graph := he
     have hCode : degreeGateResourceCode c hc e=w := by
-      rw [degreeGateResourceCode,dif_pos he']
+      rw [degreeGateResourceCode,dite_eq_left he']
       exact hAddr
     exact mem_image.mpr ⟨e,mem_filter.mpr ⟨List.mem_toFinset.mpr he,hCode.symm ▸ hUse⟩,hCode⟩
 
@@ -43,10 +43,10 @@ theorem degree_gate_resident_offer_image_iff (u v : ℕ) (s0 : Offer) (T U : Fin
     obtain ⟨t,ht,hCode⟩ := mem_image.mp h
     obtain ⟨ht',hτ,hPar⟩ := mem_filter.mp ht
     have hAddr : degreeGateOfferAddress c hc t ht'=z := by
-      simpa only [degreeGateCandidateCode,dif_pos ht'] using hCode
+      simpa only [degreeGateCandidateCode,dite_eq_left ht'] using hCode
     have he : degreeGateBirthParent t∈c.graph := (c.live t ht').1
     have hWord : degreeGateResourceCode c hc (degreeGateBirthParent t)=z.1 := by
-      rw [degreeGateResourceCode,dif_pos he]
+      rw [degreeGateResourceCode,dite_eq_left he]
       exact congrArg Prod.fst hAddr
     exact ⟨(degree_gate_physical_ball_offers u v s0 T d z.1 z.2).mp ⟨t,ht',hAddr⟩,
       (congrArg Prod.snd hAddr) ▸ hτ,hWord ▸ (mem_filter.mp hPar).2⟩
@@ -55,11 +55,11 @@ theorem degree_gate_resident_offer_image_iff (u v : ℕ) (s0 : Offer) (T U : Fin
     have ht' : t∈c.roster := ht
     have he : degreeGateBirthParent t∈c.graph := (c.live t ht').1
     have hPar : degreeGateResourceCode c hc (degreeGateBirthParent t)=z.1 := by
-      rw [degreeGateResourceCode,dif_pos he]
+      rw [degreeGateResourceCode,dite_eq_left he]
       exact congrArg Prod.fst hAddr
     have hType : c.physical t=z.2 := congrArg Prod.snd hAddr
     refine mem_image.mpr ⟨t,mem_filter.mpr ⟨ht',hType.symm ▸ hτ,mem_filter.mpr
       ⟨List.mem_toFinset.mpr he,hPar.symm ▸ hUse⟩⟩,?_⟩
-    simpa only [degreeGateCandidateCode,dif_pos ht'] using hAddr
+    simpa only [degreeGateCandidateCode,dite_eq_left ht'] using hAddr
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

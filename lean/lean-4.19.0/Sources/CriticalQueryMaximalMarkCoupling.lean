@@ -56,7 +56,7 @@ theorem overlap_joint_row (P Q : FiniteLaw A) (a : A) : ∑ b,overlapJointMass P
     rw [sum_eq_single a]
     · simp
     · intro b _ h
-      rw [if_neg h.symm]
+      rw [ite_eq_right h.symm]
     · simp
   simp only [overlapJointMass,sum_add_distrib,←sum_div,←mul_sum,overlap_residual_sum_right,h0]
   by_cases hh : overlapDebt P Q=0
@@ -73,7 +73,7 @@ theorem overlap_joint_col (P Q : FiniteLaw A) (b : A) : ∑ a,overlapJointMass P
     rw [sum_eq_single b]
     · simp
     · intro a _ h
-      rw [if_neg h]
+      rw [ite_eq_right h]
     · simp
   simp only [overlapJointMass,sum_add_distrib,←sum_div,←sum_mul,overlap_residual_sum_left,h0]
   by_cases hh : overlapDebt P Q=0
@@ -128,7 +128,7 @@ theorem overlap_joint_disagreement (P Q : FiniteLaw A) :
     rw [sum_eq_single a]
     · simp [hDiag a]
     · intro b _ h
-      exact if_neg h.symm
+      exact ite_eq_right h.symm
     · simp
   rw [he] at hTotal
   rw [←overlap_debt_eq_halfMassL1]

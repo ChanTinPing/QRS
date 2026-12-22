@@ -16,9 +16,9 @@ theorem halfMassL1_le_of_eventTV (P Q : FiniteLaw A) (ε : ℝ)
   have ht : ∑ a,d a=0 := by unfold d; rw [sum_sub_distrib,P.total,Q.total,sub_self]
   have hnorm (a : A) : |d a|=2*(if a∈S then d a else 0)-d a := by
     by_cases ha : a∈S
-    · rw [if_pos ha,abs_of_nonneg ((hS a).mp ha)]
+    · rw [ite_eq_left ha,abs_of_nonneg ((hS a).mp ha)]
       ring
-    · rw [if_neg ha,abs_of_neg (lt_of_not_ge (fun h=>ha ((hS a).mpr h)))]
+    · rw [ite_eq_right ha,abs_of_neg (lt_of_not_ge (fun h=>ha ((hS a).mpr h)))]
       ring
   have H : (∑ a,|d a|)=2*(∑ a∈S,d a) := by
     simp_rw [hnorm]

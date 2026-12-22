@@ -44,7 +44,7 @@ theorem reference_late_empty_excursion (Q B : ℕ→ℕ) (K : ℕ)
     rw [hstep i (mem_Ico.mp hi).2]
     ring
   have hTel := sum_Ico_sub (fun i : ℕ => (Q i:ℝ)) (show j≤2*K by omega)
-  dsimp only at hTel
+
   rw [sum_congr rfl hΔ,sum_add_distrib,hSum,hj0,Nat.cast_zero,sub_zero] at hTel
   have hpos : 1≤(Q (2*K):ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (hLate (2*K) (by omega) le_rfl)

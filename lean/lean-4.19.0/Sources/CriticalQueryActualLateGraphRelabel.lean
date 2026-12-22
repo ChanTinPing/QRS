@@ -32,7 +32,7 @@ theorem read_enumeration_permuted {I V : Type*} [Fintype I] [DecidableEq I] [Dec
     readEnumerationPairs (f ∘ τ) E=(readEnumerationPairs f E).image (Prod.map τ.symm τ.symm) := by
   ext z
   rcases z with ⟨a,b⟩
-  simp only [readEnumerationPairs,mem_filter,mem_univ,true_and,Function.comp_apply,Prod.fst,Prod.snd]
+  simp only [readEnumerationPairs,mem_filter,mem_univ,true_and,Function.comp_apply]
   constructor
   · intro h
     exact mem_image.mpr ⟨(τ a,τ b),mem_filter.mpr ⟨mem_univ _,h⟩,Prod.ext (τ.symm_apply_apply a) (τ.symm_apply_apply b)⟩

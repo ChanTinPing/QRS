@@ -27,7 +27,7 @@ theorem freeFull_compatible (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (b : S
   have hw (z : V) (h1 : frozenHost A sym b (physicalU e) z=true)
       (h2 : frozenHost A sym b (physicalV e) z=true) : False :=
     hZ ⟨z,(frozenHost_sub A sym b h1).1,(frozenHost_sub A sym b h2).1⟩
-  suffices hE : Sym2.mk (physicalU e,physicalV e)∈physicalReservoir A sym b by
+  suffices hE : Sym2.mk.uncurry (physicalU e,physicalV e)∈physicalReservoir A sym b by
     convert hE using 1
     exact he.symm
   exact (physical_available_mk_iff A sym b _ _ hTri).mpr
@@ -46,7 +46,7 @@ theorem blocked_not_host (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
   intro h
   have h' : A (physicalU e.1) (physicalV e.1)=true := by
     have he := physicalEndpoints_spec e.1
-    change Sym2.mk (physicalU e.1,physicalV e.1)=e.1 at he
+    change Sym2.mk.uncurry (physicalU e.1,physicalV e.1)=e.1 at he
     rw [←fullHostSite_mk A sym,he]
     exact h
   obtain ⟨h1,h2⟩ := blocked_witness_edges A e
@@ -67,8 +67,8 @@ theorem blockedTest_card (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
 noncomputable def blockedLegPair (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (e : {p // p∈blockedFullSites A}) :
     {f : Sym2 V // fullHostSite A sym f=true} × {f : Sym2 V // fullHostSite A sym f=true} :=
-  (⟨Sym2.mk (physicalU e.1,blocked_witness A e),(blocked_witness_edges A e).1⟩,
-   ⟨Sym2.mk (physicalV e.1,blocked_witness A e),(blocked_witness_edges A e).2⟩)
+  (⟨Sym2.mk.uncurry (physicalU e.1,blocked_witness A e),(blocked_witness_edges A e).1⟩,
+   ⟨Sym2.mk.uncurry (physicalV e.1,blocked_witness A e),(blocked_witness_edges A e).2⟩)
 
 noncomputable def blockedReleased (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (x : {f : Sym2 V // fullHostSite A sym f=true}→Bool) :
@@ -86,22 +86,22 @@ theorem available_blocked_subset_released (A : V→V→Bool) (sym : ∀x y,A x y
   let t := (⟨e,hB⟩ : {e // e∈blockedFullSites A})
   let u := (⟨e,blocked_not_host A sym hTri t⟩ : {e : Sym2 V // ¬fullHostSite A sym e=true})
   have he := physicalEndpoints_spec e
-  change Sym2.mk (physicalU e,physicalV e)=e at he
-  have hL' : Sym2.mk (physicalU e,physicalV e)∈physicalReservoir A sym b := he.symm ▸ hL
+  change Sym2.mk.uncurry (physicalU e,physicalV e)=e at he
+  have hL' : Sym2.mk.uncurry (physicalU e,physicalV e)∈physicalReservoir A sym b := he.symm ▸ hL
   obtain ⟨_,hm,hFree⟩ := (physical_available_mk_iff A sym b (physicalU e) (physicalV e) hTri).mp hL'
   refine Finset.mem_image.mpr ⟨u,Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_subtype.mpr hB,?_⟩,(show b e=true from he ▸ hm)⟩,rfl⟩
   refine ⟨hB,?_⟩
   have hh := blocked_witness_edges A t
-  change b (Sym2.mk (physicalU e,blocked_witness A t))=true ∨
-    b (Sym2.mk (physicalV e,blocked_witness A t))=true
+  change b (Sym2.mk.uncurry (physicalU e,blocked_witness A t))=true ∨
+    b (Sym2.mk.uncurry (physicalV e,blocked_witness A t))=true
   by_contra hn
   rw [not_or] at hn
   have h1 : frozenHost A sym b (physicalU e) (blocked_witness A t)=true := by
-    simp only [frozenHost,fullHostSite_mk]
+    change (A (physicalU e) (blocked_witness A t) && !b (Sym2.mk.uncurry (physicalU e,blocked_witness A t)))=true
     rw [show A (physicalU e) (blocked_witness A t)=true from hh.1,Bool.eq_false_iff.mpr hn.1]
     rfl
   have h2 : frozenHost A sym b (physicalV e) (blocked_witness A t)=true := by
-    simp only [frozenHost,fullHostSite_mk]
+    change (A (physicalV e) (blocked_witness A t) && !b (Sym2.mk.uncurry (physicalV e,blocked_witness A t)))=true
     rw [show A (physicalV e) (blocked_witness A t)=true from hh.2,Bool.eq_false_iff.mpr hn.2]
     rfl
   exact hFree ⟨_,h1,h2⟩
@@ -112,19 +112,19 @@ noncomputable def legAt (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (side : Bo
 
 theorem legAt_roots (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (side : Bool)
     (e : {p // p∈blockedFullSites A}) :
-    ∃ x y : V, Sym2.mk (x,y)=e.1 ∧
-      (legAt A sym side e).1=Sym2.mk (x,blocked_witness A e) ∧ A y (blocked_witness A e)=true := by
+    ∃ x y : V, Sym2.mk.uncurry (x,y)=e.1 ∧
+      (legAt A sym side e).1=Sym2.mk.uncurry (x,blocked_witness A e) ∧ A y (blocked_witness A e)=true := by
   have he := physicalEndpoints_spec e.1
-  change Sym2.mk (physicalU e.1,physicalV e.1)=e.1 at he
+  change Sym2.mk.uncurry (physicalU e.1,physicalV e.1)=e.1 at he
   cases side
-  · exact ⟨physicalV e.1,physicalU e.1,Sym2.mk_prod_swap_eq.trans he,rfl,(blocked_witness_edges A e).1⟩
+  · exact ⟨physicalV e.1,physicalU e.1,Sym2.eq_swap.trans he,rfl,(blocked_witness_edges A e).1⟩
   · exact ⟨physicalU e.1,physicalV e.1,he,rfl,(blocked_witness_edges A e).2⟩
 
 theorem blocked_legAt_load (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (side : Bool)
     (d : ℝ) (hD : ∀x,degreeReal A x≤d) (f : {f : Sym2 V // fullHostSite A sym f=true}) :
     legLoad (Finset.univ : Finset {e // e∈blockedFullSites A}) (legAt A sym side) f≤2*d := by
   let U := (Finset.univ : Finset {e // e∈blockedFullSites A}).filter (fun e => legAt A sym side e=f)
-  have hf : ∃ u v, f.1=Sym2.mk (u,v) := Sym2.inductionOn f.1 (fun u v => ⟨u,v,rfl⟩)
+  have hf : ∃ u v, f.1=Sym2.mk.uncurry (u,v) := Sym2.inductionOn f.1 (fun u v => ⟨u,v,rfl⟩)
   obtain ⟨u,v,he⟩ := hf
   let R := binaryLegSites A u v
   have hMap : U.image Subtype.val ⊆ R := by
@@ -139,13 +139,13 @@ theorem blocked_legAt_load (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (side :
       have hy : A v y=true := by rw [←hw,←sym y]; exact hN
       apply Finset.mem_union_right
       exact Finset.mem_image.mpr ⟨y,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hy⟩,
-        ((congrArg (fun x => Sym2.mk (x,y)) hx).symm.trans hxy)⟩
+        ((congrArg (fun x => Sym2.mk.uncurry (x,y)) hx).symm.trans hxy)⟩
     · have hx : x=v := congrArg Prod.fst h
       have hw : blocked_witness A e=u := congrArg Prod.snd h
       have hy : A u y=true := by rw [←hw,←sym y]; exact hN
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨y,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hy⟩,
-        ((congrArg (fun x => Sym2.mk (x,y)) hx).symm.trans hxy)⟩
+        ((congrArg (fun x => Sym2.mk.uncurry (x,y)) hx).symm.trans hxy)⟩
   have hCard : U.card≤R.card := (Finset.card_image_of_injective _ Subtype.val_injective).ge.trans
     (Finset.card_le_card hMap)
   have hR : (U.card:ℝ)≤R.card := by exact_mod_cast hCard
@@ -169,8 +169,6 @@ theorem blocked_released_marked_count (A : V→V→Bool) (sym : ∀x y,A x y=A y
     intro a b he
     have hv (x : blockedReleased A sym x) : (lift x).1.1=x.1.1 := by
       dsimp [lift]
-      cases Finset.mem_filter.mp x.2
-      rfl
     exact Subtype.ext (Subtype.ext ((hv a).symm.trans ((congrArg (fun e : {e // e∈go true ∪ go false} => e.1.1) he).trans (hv b))))
   have h₀ := Fintype.card_le_of_injective lift hil
   simp only [Fintype.card_coe] at h₀

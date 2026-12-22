@@ -90,7 +90,7 @@ theorem literalComponentOf_square_mass (R : Finset V) (C : V → V) (hR : R.None
       intro j _ hj
       have hE : R.filter (fun x=>C x=j)=∅ := by
         ext x
-        simp only [Finset.mem_filter,Finset.not_mem_empty,iff_false]
+        simp only [Finset.mem_filter,Finset.notMem_empty,iff_false]
         exact fun ⟨hx,h⟩=>hj (Finset.mem_image.mpr ⟨x,hx,h⟩)
       simp [restrictedComponentSize,hE])
   calc
@@ -199,7 +199,7 @@ theorem literal_rowCross_arbitrary_parity (A : V → V → Bool) (r₀ : Bool �
       pairColourE A r₀ p (fun q=>(rowCrossPayoff C W q)^2)≤8*B^2*(restrictedComponentSquareMass R C)^2
     rw [pairColourE_congr_allowed A r₀ p _ (fun _=>0) hEq,
       pairColourE_congr_allowed A r₀ p (fun q=>(rowCrossPayoff C W q)^2) (fun _=>0)
-        (fun q hq=>by change (rowCrossPayoff C W q)^2=0; rw [hEq q hq]; norm_num)]
+        (fun q hq=>by rw [hEq q hq]; norm_num)]
     constructor
     · simp only [pairColourE,mul_zero,Finset.sum_const_zero,zero_div,abs_zero]; positivity
     · simp only [pairColourE,mul_zero,Finset.sum_const_zero,zero_div]; positivity

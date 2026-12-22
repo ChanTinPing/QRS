@@ -76,7 +76,7 @@ theorem forest_physical_remainder_eventTV
       rw [forest_edit_footprint_region_card a b hNe p _ _ hg.1]
       positivity
     apply pow_le_pow_left₀ _
-      (add_le_add_right ho ((2*eH+4*eC)*forestActualEditFootprint a b p (F w).val y.val))
+      (add_le_add_left ho ((2*eH+4*eC)*forestActualEditFootprint a b p (F w).val y.val))
     exact add_nonneg (abs_nonneg _) (mul_nonneg (by positivity) hN)
   have ht := forest_graphic_actual_footprint_eventTV a b hI hNe p hp hp1 P F
     (forestPhysicalExterior a b R G keep) m hm good' (fun w=>4*δ w) (2*eH+4*eC) hLoc

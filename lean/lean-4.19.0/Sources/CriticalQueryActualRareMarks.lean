@@ -75,7 +75,7 @@ theorem actual_mark_probability_bracket (U F : Finset V) (k : ℕ)
   apply sliceMean_mono
   intro S
   by_cases h : (S∩F).Nonempty
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hc : 1 ≤ (S∩F).card := one_le_card.mpr h
     have h1 : (S∩F).card-1 ≤ (S∩F).card.choose 2 := by
       generalize (S∩F).card = m at *
@@ -83,7 +83,7 @@ theorem actual_mark_probability_bracket (U F : Finset V) (k : ℕ)
       | zero => omega
       | succ t => simp [Nat.choose_succ_succ,Nat.choose_one_right]
     exact_mod_cast (show (S∩F).card-1 ≤ (S∩F).card.choose 2 from h1)
-  · simp [h,not_nonempty_iff_eq_empty.mp h]
+  · simp [not_nonempty_iff_eq_empty.mp h]
 
 /-- Probability of two retained tagged labels, separately from one child
 with two old neighbors. For the latter use the H≥2 candidate set. -/
@@ -95,9 +95,9 @@ theorem actual_two_marked_children (U F : Finset V) (k : ℕ)
   apply sliceMean_mono
   intro S
   by_cases h : 2 ≤ (S∩F).card
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact_mod_cast (Nat.choose_pos h)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     positivity
 
 #print axioms actual_positive_pair_mean

@@ -17,7 +17,9 @@ theorem forest_atomic_power_restrict_mono (H R : Finset V) (hHR : H⊆R)
   induction j generalizing x with
   | zero =>
     have hi : x=y↔(x:V)=(y:V) := Subtype.ext_iff
-    simp [forestKernelIterate,forestPointAtom,hi]
+    by_cases h : x=y
+    · simp [forestKernelIterate,forestPointAtom,h]
+    · simp only [forestKernelIterate,forestPointAtom,ite_eq_right h,ite_eq_right (mt hi.mpr h),le_refl]
   | succ j ih =>
     simp only [forestKernelIterate,forestKernelApply]
     calc

@@ -29,7 +29,7 @@ theorem forest_labelings_filtered_card_rec (H : Finset X) (G : SimpleGraph X)
       (forestAllowed H G p).biUnion S := by
     ext a
     rcases a with ⟨x,b,d⟩
-    rw [mem_filter,forest_labelings_mem_cons,mem_biUnion]
+    erw [mem_filter,forest_labelings_mem_cons,mem_biUnion]
     constructor
     · rintro ⟨⟨hx,hb,hd⟩,hl,hr⟩
       exact ⟨x,hx,mem_map.mpr ⟨(b,d),mem_product.mpr

@@ -57,7 +57,7 @@ theorem native_actual_terminal_degree_energy_from_prefix_tail_bound {a : ℝ} (h
     late_degree_actual_annealed_wedge_risk ha 8 (by norm_num),
     t4_eventually_cut_gate ha haγ 8 (by norm_num),eventually_ge_atTop (12:ℕ)] with n hW hRisk hBad hn
   intro t ht
-  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   let H := lowerCommonSteps n
   let T := physicalCompleteOffers n
   let g := physicalCompleteGraph n
@@ -81,7 +81,7 @@ theorem native_actual_terminal_degree_energy_from_prefix_tail_bound {a : ℝ} (h
     convert hBad using 2
     funext r
     apply Bool.eq_iff_iff.mpr
-    simp [actualRankGate,good,t4ActualGood]
+    simp [actualRankGate,good]
     rfl
   have hPred : prob (prefixLaw T H g)
       (fun w=>decide (traceGood good 0 g w ∧ t/4<terminalVectorEnergy (Q (host g w))))=
@@ -90,8 +90,8 @@ theorem native_actual_terminal_degree_energy_from_prefix_tail_bound {a : ℝ} (h
     exact (rank_accepted_prefix_probability T H g (completeInitial_nodup n) _).symm
   rw [hPred] at hTail
   have hB := (late_degree_prefix_const_add_scale T good (lateDegreeAllWedgeRisk 8 n) H g C 3
-    (by unfold C; positivity)).trans (add_le_add_left (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
-  exact hTail.trans (add_le_add (add_le_add_right hPrefixBad _) (mul_le_mul_of_nonneg_left hB (by positivity)))
+    (by unfold C; positivity)).trans (add_le_add_right (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
+  exact hTail.trans (add_le_add (add_le_add_left hPrefixBad _) (mul_le_mul_of_nonneg_left hB (by positivity)))
 
 #print axioms native_actual_terminal_degree_energy_from_prefix_tail_bound
 end

@@ -33,9 +33,9 @@ theorem canonical_final_cursor (G : SimpleGraph V) [DecidableRel G.Adj] (T : Can
       have hYes : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
           T.quota-H.card≤(T.state.unseen\hostHits G x T.state.unseen).card :=
         ⟨hF.2.1,hF.2.2.1,hF.2.2.2.2.1⟩
-      simp only [U,fifoArrival,canonicalAdvance,hX,dif_pos hYes,actualPop] at he
+      simp only [U,fifoArrival,canonicalAdvance,hX,dite_eq_left hYes,actualPop] at he
       change ((finalCanonical G U ys).state.unseen,(finalCanonical G U ys).quota)=_
-      simp only [U,fifoArrival,canonicalAdvance,hX,dif_pos hYes,traceCursor]
+      simp only [U,fifoArrival,canonicalAdvance,hX,dite_eq_left hYes,traceCursor]
       exact he hF.2.2.2.2.2
     | restart x =>
       have hX : T.state.queue.current=[] := hMode
@@ -50,9 +50,9 @@ theorem canonical_final_cursor (G : SimpleGraph V) [DecidableRel G.Adj] (T : Can
         exact hF
       have hYes : x∈T.state.unseen ∧ 0<T.quota ∧ T.quota-1≤(T.state.unseen.erase x).card :=
         ⟨hStep.1,hPos,hStep.2.1⟩
-      simp only [U,fifoArrival,canonicalAdvance,hX,dif_pos hYes,actualRestart] at he
+      simp only [U,fifoArrival,canonicalAdvance,hX,dite_eq_left hYes,actualRestart] at he
       change ((finalCanonical G U ys).state.unseen,(finalCanonical G U ys).quota)=_
-      simp only [U,fifoArrival,canonicalAdvance,hX,dif_pos hYes,traceCursor]
+      simp only [U,fifoArrival,canonicalAdvance,hX,dite_eq_left hYes,traceCursor]
       exact he hStep.2.2
 
 omit [Fintype V] in
@@ -73,12 +73,14 @@ theorem live_canonical_nonempty (G : SimpleGraph V) [DecidableRel G.Adj]
         intro x hx
         rcases mem_union.mp (hs hx) with hD|hU
         · exact hD
-        · exact (hn' ⟨x,mem_inter.mpr ⟨hx,hU⟩⟩).elim
+        · have hmem : x ∈ S ∩ T.state.unseen := mem_inter.mpr ⟨hx,hU⟩
+          rw [hn'] at hmem
+          exact (Finset.notMem_empty _ hmem).elim
       exact (not_le.mpr hCard) (card_le_card hsD)
     obtain ⟨x,hx⟩ := hx
     have he : T.state.unseen.Nonempty ∧ 0<T.quota :=
       ⟨⟨x,(mem_inter.mp hx).2⟩,by rw [hQ]; exact card_pos.mpr ⟨x,hx⟩⟩
-    simp only [canonicalArrival,hC,dif_pos he,ne_eq,ArrivalAction.root.injEq]
+    simp only [canonicalArrival,hC,dite_eq_left he,ne_eq]
     intro h
     cases h
 

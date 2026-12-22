@@ -15,7 +15,7 @@ theorem reference_cycle_rate_total (x : ℝ) (hx : 0≤x) (hx1 : x<1) :
   have h := (Real.hasSum_pow_div_log_of_abs_lt_one (show |x|<1 by rwa [abs_of_nonneg hx])).mul_left (1/2:ℝ)
   convert h using 1
   · funext m
-    simp only [referenceCycleRate,Nat.cast_add,Nat.cast_one]
+    simp only [referenceCycleRate]
     field_simp
   · ring
 
@@ -52,7 +52,7 @@ theorem reference_long_cycle_log_tail_bound {x : ℝ} (hx : 0≤x) (hx1 : x<1) (
   have hS := reference_cycle_rate_tail_total x hx hx1
   change HasSum f (referenceLongCycleLogVeto x) at hS
   rw [←hS.tsum_eq,←hS.summable.sum_add_tsum_nat_add L]
-  apply add_le_add_left
+  apply add_le_add_right
   have hg := hasSum_geometric_of_lt_one hx hx1
   have hg' := hg.mul_left (x^(L+4))
   have hT := (summable_nat_add_iff L).2 hS.summable

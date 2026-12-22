@@ -67,7 +67,7 @@ theorem native_pgw_labelled_atom_from_fibre
       rw [←sum_filter]
       have hUniv : (univ : Finset A)=(univ : Finset Ω).subtype F := by
         ext w
-        simp [w.property]
+        simp
       rw [hUniv,Finset.sum_subtype_eq_sum_filter]
     _ ≤ ∑ _ : A,a/(D*C) := sum_le_sum (fun w _=>hMass w.val w.property)
     _ = (Fintype.card A:ℝ)*(a/(D*C)) := by simp [nsmul_eq_mul]
@@ -75,7 +75,6 @@ theorem native_pgw_labelled_atom_from_fibre
     _ = _ := by
       change _=(Fintype.card O:ℝ)*(a/D)
       field_simp
-      ring
 
 #print axioms native_pgw_ordered_placement_atom
 #print axioms native_pgw_labelled_atom_from_fibre

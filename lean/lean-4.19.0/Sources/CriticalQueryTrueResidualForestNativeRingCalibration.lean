@@ -79,7 +79,7 @@ theorem forest_retained_ring_calibration (N k m : ℕ) (Z lam E : ℝ)
     _ ≤ q*(lam^m*E)+((m:ℝ)^2/k)*p^m*lam^m :=
       add_le_add he (mul_le_mul_of_nonneg_right hmP (pow_nonneg hl _))
     _ ≤ p^m*(lam^m*E)+((m:ℝ)^2/k)*p^m*lam^m :=
-      add_le_add_right (mul_le_mul_of_nonneg_right hql (by positivity)) _
+      add_le_add_left (mul_le_mul_of_nonneg_right hql (by positivity)) _
     _ = _ := by ring
 
 #print axioms forest_retained_ring_calibration

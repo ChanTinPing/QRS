@@ -44,7 +44,7 @@ theorem forest_polarized_down_shadow_mass
        (if i∈T then 1/(T.card:ℝ) else 0) else 0)=if S⊆T ∧ S.card=m-1 then 1/(m:ℝ) else 0
   simp_rw [hErase,hT]
   by_cases hg : S⊆T ∧ S.card=m-1
-  · have hd : (T\S).card=1 := by rw [card_sdiff hg.1,hT,hg.2]; omega
+  · have hd : (T\S).card=1 := by rw [card_sdiff_of_subset hg.1,hT,hg.2]; omega
     obtain ⟨j,hj⟩ := card_eq_one.mp hd
     have hmem := mem_sdiff.mp (show j∈T\S by rw [hj]; simp)
     have hEq : T.erase j=S := by
@@ -58,24 +58,24 @@ theorem forest_polarized_down_shadow_mass
         exact hi.1 (mem_singleton.mp hh)
       · intro hi
         exact ⟨fun he=>hmem.2 (he ▸ hi),hg.1 hi⟩
-    rw [if_pos hg,sum_eq_single j]
-    · rw [if_pos hEq,if_pos hmem.1]
+    rw [ite_eq_left hg,sum_eq_single j]
+    · rw [ite_eq_left hEq,ite_eq_left hmem.1]
     · intro i _ hi
       by_cases hp : T.erase i=S
       · by_cases hit : i∈T
         · have hh : i∈T\S := mem_sdiff.mpr ⟨hit,by rw [←hp]; simp⟩
           rw [hj] at hh
           exact (hi (mem_singleton.mp hh)).elim
-        · simp [hp,hit]
+        · simp [hit]
       · simp [hp]
     · simp
-  · rw [if_neg hg]
+  · rw [ite_eq_right hg]
     apply sum_eq_zero
     intro i _
     by_cases he : T.erase i=S
     · by_cases hi : i∈T
       · exact (hg ⟨he ▸ erase_subset _ _,by rw [←he,card_erase_of_mem hi,hT]⟩).elim
-      · simp [he,hi]
+      · simp [hi]
     · simp [he]
 
 end

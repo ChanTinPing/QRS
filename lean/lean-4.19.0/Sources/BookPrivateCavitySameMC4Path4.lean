@@ -56,8 +56,8 @@ theorem weightedPathFour_middle (A : V→V→Bool) (hZ : ∀ v,A v v=false)
             · by_cases h3 : v≠z
               · have he := pathFour_repeat_only_outer A hZ hS hT _ _ _ _ _ ha hb hc hd h1 h2 h3
                 by_cases h0 : u≠v
-                · rw [if_pos (he.mpr h0),if_pos ⟨h1,h2,h3,h0⟩]
-                · rw [if_neg (fun h => h0 (he.mp h)),if_neg (fun h => h0 h.2.2.2)]
+                · rw [ite_eq_left (he.mpr h0),ite_eq_left ⟨h1,h2,h3,h0⟩]
+                · rw [ite_eq_right (fun h => h0 (he.mp h)),ite_eq_right (fun h => h0 h.2.2.2)]
               · have h3' : v=z := by simpa using h3
                 simp [h1,h2,h3',distinctCycle]
             · have h2' : u=z := by simpa using h2
@@ -116,8 +116,8 @@ theorem middleFourRepeatOuter_C4 (A : V→V→Bool) (hZ : ∀ v,A v v=false)
           have hEq : distinctCycle u x z y ↔ x≠y ∧ u≠z := by
             simp [distinctCycle,hu,hv,hx,hy,and_comm]
           by_cases hm : x≠y ∧ u≠z
-          · rw [if_pos hm,if_pos (hEq.mpr hm)]
-          · rw [if_neg hm,if_neg (fun h => hm (hEq.mp h))]
+          · rw [ite_eq_left hm,ite_eq_left (hEq.mpr hm)]
+          · rw [ite_eq_right hm,ite_eq_right (fun h => hm (hEq.mp h))]
         · simp [edgeWeight,hd]
       · simp [edgeWeight,hc]
     · simp [edgeWeight,hb]
@@ -187,7 +187,7 @@ theorem middleFourAll_count (A : V→V→Bool) (hS : ∀ u v,A u v=A v u) :
     simp_rw [hp,Finset.sum_sub_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
     rfl
   unfold f g W
-  rw [hs,←Finset.sum_mul,hs,if_pos hxy]
+  rw [hs,←Finset.sum_mul,hs,ite_eq_left hxy]
   cases hx : A x z <;> cases hy : A y z <;> simp [edgeWeight,hx,hy]
 
 theorem pathFour_plus_C4_middle (A : V→V→Bool) (hZ : ∀ v,A v v=false)

@@ -19,6 +19,7 @@ theorem forest_stationary_degree_excess (H : Finset X) (A : X → X → ℝ)
   have hu : ∑ x ∈ H, u x = 0 := by
     simp only [u, sum_sub_distrib, sum_const, nsmul_eq_mul, mul_one, ← sum_div, havg]
     field_simp
+    simp
   unfold forestExpect
   calc
     _ = (∑ x ∈ H, ((u x)^2+u x)) / (H.card : ℝ) := by

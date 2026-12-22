@@ -87,12 +87,12 @@ theorem native_0795_compact_tuned_window_tv_given_energy (u v ε : ℝ) (hε : 0
     have hLambda' : R^(-1/6:ℝ)≤1/4 := hLambda
     linarith only [h,hLambda']
   let e := Fin.castLEEmb hk'
-  letI : Fintype (Fin r↪↥S) := Fintype.ofFinite _
-  letI : Fintype (Fin k↪↥S) := Fintype.ofFinite _
-  letI : Nonempty (Fin r↪↥S) :=
+  let : Fintype (Fin r↪↥S) := Fintype.ofFinite _
+  let : Fintype (Fin k↪↥S) := Fintype.ofFinite _
+  let : Nonempty (Fin r↪↥S) :=
     ⟨(Fin.castLEEmb (show r≤Fintype.card ↥S from by simpa only [Fintype.card_coe] using hr)).trans
        (Fintype.equivFin ↥S).symm.toEmbedding⟩
-  letI : Nonempty (Fin k↪↥S) := ⟨e.trans (Classical.choice inferInstance)⟩
+  let : Nonempty (Fin k↪↥S) := ⟨e.trans (Classical.choice inferInstance)⟩
   have hA := eventTVBound_pushMass hTV (readEnumerationPairs e)
   change EventTVBound (mapLaw (nativeHostHoleLabelledLaw G S r hr d) (readEnumerationPairs e)).mass
     (mapLaw (nativeERResidualLabelledLaw r q hq h1) (readEnumerationPairs e)).mass (ε/2) at hA

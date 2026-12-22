@@ -42,7 +42,7 @@ theorem mask_keep_exp_lower (z : ℝ) (D : ℕ) (J : ℝ) (hz : 0≤z) (hz₄ : 
     nlinarith [mul_nonneg hz (sub_nonneg.mpr hz₄)]
   calc
     _ ≤ Real.exp ((D:ℝ)*(-2*z)) := Real.exp_le_exp.mpr (by linarith)
-    _ = Real.exp (-2*z)^D := Real.exp_nat_mul _ _
+    _ = Real.exp (-2*z)^D := Real.exp_natCast_mul _ _
     _ ≤ _ := pow_le_pow_left₀ (Real.exp_pos _).le hx _
 
 theorem exactRoster_shift_after_remove (L D : Finset E) (A : Finset K) (C : K→Finset E)

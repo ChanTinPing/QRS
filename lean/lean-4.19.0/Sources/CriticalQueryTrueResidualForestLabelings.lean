@@ -55,21 +55,30 @@ theorem forest_labelings_card_eq_host (H : Finset X) (G : SimpleGraph X) (t : Fo
     ((forestLabelings H G t (some x)).card:ℝ)=forestHostHom H (forestAdjMatrix G) t x := by
   classical
   induction t generalizing x with
-  | nil => simp [forestLabelings,forestHostHom]
+  | nil =>
+    simp [forestLabelings,forestHostHom]
+    exact Finset.card_singleton _
   | cons c s hc hs =>
     rw [forest_labelings_card_rec]
     simp only [Nat.cast_sum,Nat.cast_mul,hc,hs,forestHostHom,←sum_mul]
     unfold forestAllowed forestAdjMatrix
     rw [sum_filter]
     congr 1
-    exact sum_congr rfl (fun y hy=>by simp only [Option.elim]; split_ifs <;> simp)
+    apply sum_congr rfl
+    intro y _
+    by_cases h : G.Adj x y <;> simp [h]
 
 theorem forest_labelings_card_no_parent (H : Finset X) (G : SimpleGraph X) (c s : ForestShape) :
     ((forestLabelings H G (.cons c s) none).card:ℝ)=
       (∑ x ∈ H,forestHostHom H (forestAdjMatrix G) c x)*((forestLabelings H G s none).card:ℝ) := by
   classical
-  rw [forest_labelings_card_rec]
-  simp [forestAllowed,Nat.cast_sum,Nat.cast_mul,forest_labelings_card_eq_host,sum_mul]
+  have h : forestAllowed H G none = H := by
+    ext x
+    unfold forestAllowed
+    rw [Finset.mem_filter]
+    exact ⟨And.left, fun hx => ⟨hx, trivial⟩⟩
+  rw [forest_labelings_card_rec, h]
+  simp [Nat.cast_sum,Nat.cast_mul,forest_labelings_card_eq_host,sum_mul]
 
 end
 end JSP960.CriticalQuery.FixedSample

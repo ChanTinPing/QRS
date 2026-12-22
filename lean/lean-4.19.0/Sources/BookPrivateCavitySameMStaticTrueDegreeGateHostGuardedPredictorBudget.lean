@@ -27,7 +27,7 @@ theorem degree_gate_guarded_predictor_energy_budget {V : Type*} [Fintype V]
     le_rfl le_rfl hW (by simp) (by simp [h0])
   have hInnov := degree_gate_innovation_energy_deterministic_budget T active (degreeGatePhysicalPredictorStep F)
     M hM hStep n 0 G 0
-  simp only [Nat.zero_add,h0,zero_add] at H hInnov
+  simp only [h0,zero_add] at H hInnov
   have hCosts := degree_gate_walk_cost_is_sum_of_prefix_means T active (degreeGatePredictorDriftCost T F b) n 0 G
   simp only [Nat.zero_add] at hCosts
   have hEq : degreeGateBracketTotal T active (degreeGatePredictorDriftCost T F b) n 0 G=
@@ -40,7 +40,7 @@ theorem degree_gate_guarded_predictor_energy_budget {V : Type*} [Fintype V]
     exact mul_comm _ _
   rw [hEq] at H
   refine (degree_gate_guarded_host_mean_le_stopped T active _ (fun G=>degree_gate_vector_sq_nonnegative _) n 0 G).trans (H.trans ?_)
-  exact mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add_left hInnov _) _) (by norm_num)
+  exact mul_le_mul_of_nonneg_left (add_le_add_left (add_le_add_right hInnov _) _) (by norm_num)
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

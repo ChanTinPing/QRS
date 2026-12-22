@@ -25,7 +25,7 @@ theorem degree_gate_physical_one_numeric_budget (h P S R B D U : ℝ)
   have hα : α≤6*D+9/h := by
     have H := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hRatio (by norm_num : (0:ℝ)≤3)) hD
     rw [show α=3*(R/h)*D+9/h by dsimp [α]; ring]
-    exact (add_le_add_right H (9/h)).trans_eq (by ring)
+    exact (add_le_add_left H (9/h)).trans_eq (by ring)
   have hβ : β≤14*P/h := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hBP (by norm_num)) hh₀.le
   have hγ : γ≤6*P := by
     have H := mul_le_mul (mul_le_mul_of_nonneg_left hBP (by norm_num : (0:ℝ)≤3)) hRatio
@@ -60,8 +60,8 @@ theorem degree_gate_physical_one_numeric_budget (h P S R B D U : ℝ)
         hγ (show 0≤γ by dsimp [γ]; positivity) (by positivity)))
       (show 0≤α+2*β*S*γ by dsimp [α,β,γ]; positivity) (by positivity)
     have H' : (9*P^2+168*P^5)/h≤177*P^5/h := div_le_div_of_nonneg_right
-      ((add_le_add_right (mul_le_mul_of_nonneg_left hP23 (by norm_num : (0:ℝ)≤9)) _).trans_eq (by ring)) hh₀.le
-    exact (H.trans_eq (by ring)).trans ((add_le_add_left H' _).trans hSmall)
+      ((add_le_add_left (mul_le_mul_of_nonneg_left hP23 (by norm_num : (0:ℝ)≤9)) _).trans_eq (by ring)) hh₀.le
+    exact (H.trans_eq (by ring)).trans ((add_le_add_right H' _).trans hSmall)
   · have hβ' : β≤14*P := hβ.trans (by
       rw [show 14*P/h=14*P*(1/h) by ring]
       exact mul_le_of_le_one_right (by positivity) hOne)
@@ -70,7 +70,7 @@ theorem degree_gate_physical_one_numeric_budget (h P S R B D U : ℝ)
         hb (show 0≤b by dsimp [b]; positivity) (by positivity)))
       (show 0≤f+2*β*S*b by dsimp [f,β,b]; positivity) (by positivity)
     have H' : 60*P^3+672*P^5≤732*P^5 :=
-      (add_le_add_right (mul_le_mul_of_nonneg_left hP35 (by norm_num : (0:ℝ)≤60)) _).trans_eq (by ring)
+      (add_le_add_left (mul_le_mul_of_nonneg_left hP35 (by norm_num : (0:ℝ)≤60)) _).trans_eq (by ring)
     exact (H.trans_eq (by ring)).trans H'
 
 end

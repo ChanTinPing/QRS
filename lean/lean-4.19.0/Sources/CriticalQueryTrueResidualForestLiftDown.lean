@@ -49,8 +49,8 @@ theorem forest_lift_down_real_energy (F : Finset E→Prop) (hDownClosed : ∀ x 
   unfold pathMean
   simp only [uniformRosterPoint,Function.comp_apply,g,ite_mul,zero_mul,←sum_filter,filter_mem_eq_inter,univ_inter,
     card_disjSum,hm]
-  simp only [←map_inl_disjUnion_map_inr,sum_disjUnion,sum_map,Function.Embedding.inl,Function.Embedding.inr,forestLiftErase,
-    sub_self,zero_pow (by decide : (2:ℕ)≠0),mul_zero,sum_const_zero,add_zero,←mul_sum]
+  simp only [Finset.sum_disjSum,forestLiftErase,
+    sub_self,zero_pow (by decide : (2:ℕ)≠0),sum_const_zero,add_zero,←mul_sum]
   ring
 
 end

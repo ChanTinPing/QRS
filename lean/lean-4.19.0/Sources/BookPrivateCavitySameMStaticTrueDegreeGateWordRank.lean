@@ -36,7 +36,7 @@ theorem degree_gate_resource_code_inj (s : DegreeGateCoverChart) (hs : DegreeGat
   have he' := List.mem_toFinset.mp he
   have hf' := List.mem_toFinset.mp hf
   exact degree_gate_resource_address_injective s hs e f he' hf'
-    (by simpa only [degreeGateResourceCode,dif_pos he',dif_pos hf'] using h)
+    (by simpa only [degreeGateResourceCode,dite_eq_left he',dite_eq_left hf'] using h)
 
 theorem degree_gate_candidate_code_inj (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s) :
     Set.InjOn (degreeGateCandidateCode s hs) ↑s.roster := by
@@ -44,23 +44,23 @@ theorem degree_gate_candidate_code_inj (s : DegreeGateCoverChart) (hs : DegreeGa
   have ht' : t∈s.roster := ht
   have hu' : u∈s.roster := hu
   exact degree_gate_offer_address_injective s hs t u ht' hu'
-    (by simpa only [degreeGateCandidateCode,dif_pos ht',dif_pos hu'] using h)
+    (by simpa only [degreeGateCandidateCode,dite_eq_left ht',dite_eq_left hu'] using h)
 
 theorem degree_gate_code_incidence (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s)
     (t : Offer) (ht : t∈s.roster) :
     t.edges.toFinset.image (degreeGateResourceCode s hs) =
       degreeGateOfferWordProfile (degreeGatePaintEdge s.φ (0,1))
         (degreeGateCandidateCode s hs t).1 (degreeGateCandidateCode s hs t).2 := by
-  rw [degreeGateCandidateCode,dif_pos ht,←degree_gate_offer_word_profile s hs t ht]
+  rw [degreeGateCandidateCode,dite_eq_left ht,←degree_gate_offer_word_profile s hs t ht]
   apply Finset.Subset.antisymm
   · intro x hx
     obtain ⟨e,he,rfl⟩ := mem_image.mp hx
     have hG := eligible_iff_edges.mp (s.live t ht) e (List.mem_toFinset.mp he)
-    exact mem_image.mpr ⟨⟨e,he⟩,mem_attach _ _,by rw [degreeGateResourceCode,dif_pos hG]⟩
+    exact mem_image.mpr ⟨⟨e,he⟩,mem_attach _ _,by rw [degreeGateResourceCode,dite_eq_left hG]⟩
   · intro x hx
     obtain ⟨⟨e,he⟩,_,rfl⟩ := mem_image.mp hx
     have hG := eligible_iff_edges.mp (s.live t ht) e (List.mem_toFinset.mp he)
-    exact mem_image.mpr ⟨e,he,by rw [degreeGateResourceCode,dif_pos hG]⟩
+    exact mem_image.mpr ⟨e,he,by rw [degreeGateResourceCode,dite_eq_left hG]⟩
 
 def degreeGateWordRankMass (root : Edge) (A : Finset (DegreeGateWord×Offer))
     (G : Finset DegreeGateWord) (e : DegreeGateWord) : ℝ :=

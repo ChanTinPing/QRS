@@ -49,7 +49,7 @@ theorem true_ordinal_full_mark_row_physical (G : SimpleGraph V) [DecidableRel G.
     obtain ⟨j,hj,rfl⟩:=mem_image.mp he
     obtain ⟨hM,hHit⟩:=(actual_literal_row_marker_iff G W r 0 0 d h m w j).mp hj
     have hQ : j∈Iio m ×ˢ lateOrdinalOldSlots r 0 (h.map Prod.fst) := by
-      simpa only [lateOrdinalSurplusMask,Nat.zero_le,if_true] using hM
+      simpa only [lateOrdinalSurplusMask,Nat.zero_le,ite_true] using! hM
     obtain ⟨hc,hp⟩:=mem_product.mp hQ
     have hi0 : j.1<m := mem_Iio.mp hc
     have hi : j.1.val<B.length := by rw [hB]; exact hi0
@@ -85,7 +85,7 @@ theorem true_ordinal_full_mark_row_physical (G : SimpleGraph V) [DecidableRel G.
       have hOldSlot : e.2∈lateOrdinalOldSlots r 0 (h.map Prod.fst) :=
         (full_mask_old_slot_iff_queue_tail r (h.map Prod.fst) e.2 hI.2.2.1).mpr hj
       refine ⟨?_,⟨hi',ab.1,?_,?_⟩⟩
-      · simpa only [lateOrdinalSurplusMask,Nat.zero_le,if_true] using (mem_product.mpr ⟨mem_Iio.mpr (show e.1<m from hi'),hOldSlot⟩ : e∈Iio m ×ˢ lateOrdinalOldSlots r 0 (h.map Prod.fst))
+      · simpa only [lateOrdinalSurplusMask,Nat.zero_le,ite_true] using! (mem_product.mpr ⟨mem_Iio.mpr (show e.1<m from hi'),hOldSlot⟩ : e∈Iio m ×ˢ lateOrdinalOldSlots r 0 (h.map Prod.fst))
       · change ab.1∈neighbors G (L.getD j d)
         rw [hJ]
         simp [neighbors,hostHits,hAdj.symm]

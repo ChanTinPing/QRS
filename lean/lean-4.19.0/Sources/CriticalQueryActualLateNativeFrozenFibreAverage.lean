@@ -91,9 +91,9 @@ theorem native_conditional_tv_loose_bad_gates
   by_cases hP : 0<(mapLaw P fine).mass l
   · apply mul_le_mul_of_nonneg_left _ hP.le
     by_cases hg : good l
-    · rw [if_pos hg]
+    · rw [ite_eq_left hg]
       exact hBound l hP hg
-    · rw [if_neg hg]
+    · rw [ite_eq_right hg]
       exact native_halfMassL1_unit _ _
   · rw [le_antisymm (le_of_not_gt hP) ((mapLaw P fine).nonneg l),zero_mul,zero_mul]
 

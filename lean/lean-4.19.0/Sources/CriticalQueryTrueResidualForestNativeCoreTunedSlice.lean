@@ -65,7 +65,7 @@ theorem forest_slice_core_from_tuned_iid (G : SimpleGraph V) (K : Finset ℕ)
       Real.exp (μ-(k:ℝ)*x^2/8) := Real.exp_le_exp.mpr (by linarith only [h.1])
   have eHi : Real.exp (μ+(Fintype.card V:ℝ)*qHi*(x/4)^2-(x/4)*((Fintype.card V:ℝ)*qHi-(k:ℝ)))≤
       Real.exp (μ-(k:ℝ)*x^2/8) := Real.exp_le_exp.mpr (by linarith only [h.2])
-  exact ⟨(sub_le_sub_left eHi _).trans H.1,H.2.trans (add_le_add_left eLo _)⟩
+  exact ⟨(sub_le_sub_left eHi _).trans H.1,H.2.trans (add_le_add_right eLo _)⟩
 
 #print axioms forest_slice_core_from_tuned_iid
 #print axioms forest_hole_catalog_size_weight_upper

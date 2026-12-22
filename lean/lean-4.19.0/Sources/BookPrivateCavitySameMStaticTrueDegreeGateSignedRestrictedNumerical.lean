@@ -29,10 +29,10 @@ theorem degree_gate_signed_restricted_scale (P x ζ w s E₁ E₂ : ℝ)
   have hBw : 2+w≤4 := by linarith
   have hFirst : h*E₁≤10*P^5/x := by
     have H := mul_le_mul_of_nonneg_left hE₁ hh.le
-    exact H.trans_eq (by dsimp [h]; field_simp [ne_of_gt hx']; ring)
+    exact H.trans_eq (by dsimp [h]; field_simp [ne_of_gt hx'])
   have hSecond : h*E₂≤10*P^5/x := by
     have H := mul_le_mul_of_nonneg_left hE₂ hh.le
-    exact (H.trans_eq (show h*(10*P^4/x^3)=10*P^4/x from by dsimp [h]; field_simp [ne_of_gt hx']; ring)).trans
+    exact (H.trans_eq (show h*(10*P^4/x^3)=10*P^4/x from by dsimp [h]; field_simp [ne_of_gt hx'])).trans
       (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hPow 4 (by decide)) (by norm_num)) hx'.le)
   have hBias₁ : h*E₁≤10*P^5 := hFirst.trans ((div_le_iff₀ hx').mpr (le_mul_of_one_le_right (by positivity) hx))
   have hBias₂ : (s^2/2)*(2+w)≤2*P^2 :=
@@ -41,7 +41,7 @@ theorem degree_gate_signed_restricted_scale (P x ζ w s E₁ E₂ : ℝ)
     (mul_le_mul_of_nonneg_left hAbs (by norm_num : (0:ℝ)≤2)).trans_eq (by ring)
   have hBias : (h*ζ)*(E₁+s/h+(s^2/2)*((2+w)/h)+(2/h)*|s^2/2-s|)≤ζ*(10*P^5+3*P^2+3*P) := by
     rw [show (h*ζ)*(E₁+s/h+(s^2/2)*((2+w)/h)+(2/h)*|s^2/2-s|)=
-      ζ*(h*E₁+s+(s^2/2)*(2+w)+2*|s^2/2-s|) by field_simp [ne_of_gt hh]; ring]
+      ζ*(h*E₁+s+(s^2/2)*(2+w)+2*|s^2/2-s|) by field_simp [ne_of_gt hh]]
     apply mul_le_mul_of_nonneg_left _ hζ
     linarith only [hBias₁,hsP,hBias₂,hBias₃]
   have hLast : |s-s^2/2| *w≤(P^2+2*P)*ζ := by
@@ -60,7 +60,7 @@ theorem degree_gate_signed_restricted_scale (P x ζ w s E₁ E₂ : ℝ)
     calc
       _ = 10*(P^5*ζ)+4*(P^2*ζ)+5*(P*ζ) := by ring
       _ ≤ 20*(P^5*ζ) := by linarith only [hB1,hB2,hZ]
-  have HL' := add_le_add_left HL (20*P^5/x)
+  have HL' := add_le_add_right HL (20*P^5/x)
   convert HL' using 1; ring
 
 end

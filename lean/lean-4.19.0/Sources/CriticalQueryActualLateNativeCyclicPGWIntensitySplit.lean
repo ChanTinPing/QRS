@@ -48,7 +48,6 @@ theorem native_pgw_intensity_short_long_join (G : SimpleGraph V) (q μ : ℝ) (L
     apply le_of_eq
     apply sum_congr rfl
     intro j _
-    change f j=_
     unfold f
     rw [show j+3+1=j+4 by omega]
     push_cast

@@ -55,7 +55,7 @@ theorem staticCommonGatedMass_le_one {k : ℕ} (P : StaticParityGraphType V k �
   refine (Finset.sum_le_sum (fun G _=>?_)).trans ht
   have h := min_le_left (P G) (uniformMatchingSection staticGraphEdgeCount P (staticGraphEdgeCount G))
   change (if kept G then staticCommonMass P G*1 else 0)≤_
-  cases hK : kept G <;> simp [hK,hP,staticCommonMass,h]
+  cases hK : kept G <;> simp [hP,staticCommonMass,h]
 
 theorem staticCommon_literal_cross_empirical_second {k : ℕ} (hk : k<2)
     (P : StaticParityGraphType V k → ℝ) (hP : ∀ G,0≤P G) (hTot : ∑ G,P G≤1)
@@ -96,7 +96,7 @@ theorem crossSampleWeight_sum {k : ℕ} (P : StaticParityGraphType V k → ℝ)
   apply Finset.sum_congr rfl
   intro G _
   simp only [crossSampleWeight,mul_assoc,←Finset.mul_sum]
-  cases hG : kept G <;> simp [hG]
+  cases hG : kept G <;> simp
 
 theorem crossSampleWeight_sum_permutations {k : ℕ} (P : StaticParityGraphType V k → ℝ)
     (kept : StaticParityGraphType V k → Bool)
@@ -225,7 +225,7 @@ theorem actualCommon_crossMean_budget {k : ℕ} (hk : k<2)
     cases h : kept z.1
     · simp [g',h,Err]
       positivity
-    · simp only [g',h,if_true]
+    · simp only [g',h,ite_true]
       obtain ⟨G,e⟩ := z
       have hEmpty : ∀ a b,G.1 (e (w a)) (e (w b))=false := by
         intro a b

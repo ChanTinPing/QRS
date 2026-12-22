@@ -49,7 +49,7 @@ theorem intersection_quota_batch (S U B : Finset V) (hBU : B⊆U) :
     ext x
     simp only [mem_inter,mem_sdiff]
     tauto
-  rw [he,card_sdiff (inter_subset_inter Subset.rfl hBU)]
+  rw [he, card_sdiff, inter_eq_left.mpr (inter_subset_inter Subset.rfl hBU)]
 
 theorem intersection_quota_restart (S U : Finset V) (x : V) (hx : x∈S∩U) :
     (S∩U.erase x).card=(S∩U).card-1 := by

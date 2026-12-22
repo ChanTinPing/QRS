@@ -15,7 +15,7 @@ theorem forest_true_force_sites_exact (U K : Finset V) (k : ℕ)
       ((k.descFactorial K.card:ℕ):ℝ)/(U.card.descFactorial K.card:ℝ) *
       sliceMean (U\K) (k-K.card) f := by
   classical
-  have hC : k-K.card≤(U\K).card := by rw [card_sdiff hKU]; omega
+  have hC : k-K.card≤(U\K).card := by rw [card_sdiff_of_subset hKU]; omega
   have he (S : Finset V) : K⊆S ↔ S∩K=K := by rw [inter_comm]; exact inter_eq_left.symm
   simp_rw [he]
   rw [sliceMean_batch U K K k hKU (Subset.rfl) hkK hkU hC]
@@ -48,7 +48,7 @@ theorem forest_seeded_trace_atom_exact (U K B H : Finset V) (k : ℕ)
       · intro he
         ext v
         by_cases hv : v∈K
-        · simp [hv,hK hv,hKB hv,hKH hv]
+        · simp [hK hv,hKB hv,hKH hv]
         · have hh := congrArg (fun A : Finset V=>v∈A) he
           simpa [hv] using hh
       · intro he

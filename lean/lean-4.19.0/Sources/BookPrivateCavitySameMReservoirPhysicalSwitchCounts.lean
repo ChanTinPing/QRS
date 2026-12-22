@@ -17,7 +17,8 @@ theorem physicalPairRoster_card_lower (flagA flagB : Bool) (P Q : Finset V) (r :
     (hP : r+1≤P.card) (hQ : r+1≤Q.card) :
     r^((if flagA then 1 else 0)+(if flagB then 1 else 0))≤(physicalPairRoster flagA flagB P Q).card := by
   cases flagA <;> cases flagB
-  · simpa only [Bool.false_eq_true,if_false,zero_add,pow_zero] using
+  · simp only [Bool.false_eq_true,ite_false,zero_add,pow_zero]
+    exact Nat.succ_le_of_lt
       (Finset.card_pos.mpr ⟨((none : Option V),none), by simp [physicalPairRoster]⟩ :
         0<(physicalPairRoster false false P Q).card)
   · have h : Q.image (fun z => ((none : Option V),some z)) ⊆ physicalPairRoster false true P Q := by
@@ -25,14 +26,14 @@ theorem physicalPairRoster_card_lower (flagA flagB : Bool) (P Q : Finset V) (r :
       obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp he
       simp [physicalPairRoster,hz]
     have hc := Finset.card_image_of_injective (f:=fun z => ((none : Option V),some z)) Q (fun x y h => Option.some.inj (congrArg Prod.snd h))
-    simp only [Bool.false_eq_true,Bool.true_eq,if_false,if_true,zero_add,pow_one]
+    simp only [Bool.false_eq_true,ite_false,ite_true,zero_add,pow_one]
     exact (Nat.le_of_lt (Nat.lt_of_succ_le hQ)).trans (hc.ge.trans (Finset.card_le_card h))
   · have h : P.image (fun z => (some z,(none : Option V))) ⊆ physicalPairRoster true false P Q := by
       intro e he
       obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp he
       simp [physicalPairRoster,hz]
     have hc := Finset.card_image_of_injective (f:=fun z => (some z,(none : Option V))) P (fun x y h => Option.some.inj (congrArg Prod.fst h))
-    simp only [Bool.false_eq_true,Bool.true_eq,if_false,if_true,add_zero,pow_one]
+    simp only [Bool.false_eq_true,ite_false,ite_true,add_zero,pow_one]
     exact (Nat.le_of_lt (Nat.lt_of_succ_le hP)).trans (hc.ge.trans (Finset.card_le_card h))
   · let B := (P×ˢQ).filter (fun pq => pq.1≠pq.2)
     let f (xy : V×V) := (some xy.1,some xy.2)
@@ -46,7 +47,7 @@ theorem physicalPairRoster_card_lower (flagA flagB : Bool) (P Q : Finset V) (r :
       Prod.ext (Option.some.inj (congrArg Prod.fst he)) (Option.some.inj (congrArg Prod.snd he))
     have hb := JSP960.BookPrivateCavity.SameM.placebo_two_count P Q r r (Nat.le_of_lt (Nat.lt_of_succ_le hP)) hQ
     have hh := (Finset.card_image_of_injective B hi).ge.trans (Finset.card_le_card h)
-    simpa only [Bool.true_eq,if_true,show (1+1:ℕ)=2 by norm_num,pow_two] using hb.trans hh
+    simpa only [Bool.true_eq,ite_true,show (1+1:ℕ)=2 by norm_num,pow_two] using hb.trans hh
 
 theorem rowSwitchPairs_card_lower (F : Finset (Sym2 V)) (uv : Bool) (J X : RowState V) (r : ℕ)
     (h₁ : r+1≤(JSP960.BookPrivateCavity.SameM.placeboOpts (frozenNeighborhood F)
@@ -152,16 +153,16 @@ theorem inverseOptions_mem (I J : Finset V) (p : Option V) (h : placeboPresent p
     simp [inverseOptions,←h]
   | some z =>
     change 1=J.card%2 at h
-    rw [inverseOptions,if_pos h.symm]
+    rw [inverseOptions,ite_eq_left h.symm]
     exact Finset.mem_image.mpr ⟨z,Finset.mem_insert_self _ _,rfl⟩
 
 omit [Fintype V] in
 theorem inverseOptions_card (J Y : Finset V) :
     (inverseOptions J.card Y).card=Y.card^(J.card%2) := by
   by_cases h : J.card%2=1
-  · rw [inverseOptions,if_pos h,Finset.card_image_of_injective _ (Option.some_injective _),h,pow_one]
+  · rw [inverseOptions,ite_eq_left h,Finset.card_image_of_injective _ (Option.some_injective _),h,pow_one]
   · have h0 : J.card%2=0 := by omega
-    rw [inverseOptions,if_neg h,h0,pow_zero,Finset.card_singleton]
+    rw [inverseOptions,ite_eq_right h,h0,pow_zero,Finset.card_singleton]
 
 theorem actualRowSwitch_reverse (F : Finset (Sym2 V)) (uv : Bool) (J Y : RowState V)
     (Bad : Finset (RowState V)) (d : ℕ)

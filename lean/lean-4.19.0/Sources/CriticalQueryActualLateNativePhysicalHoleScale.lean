@@ -101,7 +101,7 @@ theorem native_physical_nominal_denominator_slack (a ε : ℝ) (ha : 0≤a) (hε
       _ = 2*(n:ℝ) := by rw [←hR2]; ring
   have hTot : (s:ℝ)*D/((n:ℝ)*((n:ℝ)-1))≤4/(n:ℝ) := by
     apply (div_le_iff₀ (by positivity)).2
-    have hRw : 4/(n:ℝ)*((n:ℝ)*((n:ℝ)-1))=4*((n:ℝ)-1) := by field_simp; ring
+    have hRw : 4/(n:ℝ)*((n:ℝ)*((n:ℝ)-1))=4*((n:ℝ)-1) := by field_simp
     rw [hRw]
     linarith only [hN,hn2]
   apply hTot.trans

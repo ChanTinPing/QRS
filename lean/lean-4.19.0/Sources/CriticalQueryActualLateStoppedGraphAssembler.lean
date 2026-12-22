@@ -73,7 +73,7 @@ theorem actual_stop_discovered_length_is_visible
       split
       · exact (pathLaw (orderedTrueKernel G T W) [] n).nonneg _
       · rfl
-    simpa only [z,if_pos rfl] using single_le_sum hh (mem_univ w)
+    simpa only [z,ite_eq_left rfl] using! single_le_sum hh (mem_univ w)
   have hInit := true_ordered_ordinal_initial G W r hr d
   have hSmall : ([] : List (IntegerAction W×OrderedArrival W V)).length+j.val≤r := by
     simpa only [List.length_nil,zero_add] using h.trans hn

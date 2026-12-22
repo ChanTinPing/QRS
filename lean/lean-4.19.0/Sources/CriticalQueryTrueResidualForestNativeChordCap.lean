@@ -53,8 +53,8 @@ theorem forest_chord_mass_from_return_cap (G : SimpleGraph V) (P : V→V→ℝ) 
     apply Fin.ext
     rw [Fin.val_add,Fin.val_one',Nat.add_mod_mod,ha,Fin.val_zero]
     rw [show a+1=n by omega,Nat.mod_self]
-  haveI : NeZero a := ⟨by omega⟩
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero a := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   subst n
   have he : t=Fin.natAdd a (0 : Fin k) := by apply Fin.ext; simpa using ha
   rw [he]
@@ -82,7 +82,7 @@ theorem forest_chord_mass_from_return_cap (G : SimpleGraph V) (P : V→V→ℝ) 
           apply sum_le_sum
           intro y _
           by_cases h : G.Adj x y
-          · rw [if_pos h,one_mul,one_mul,pow_two]
+          · rw [ite_eq_left h,one_mul,one_mul,pow_two]
             exact mul_le_mul (hCap x y (G.ne_of_adj h) _ hta)
               (hCap y x (G.ne_of_adj h).symm _ hk2)
               (forest_kernel_atom_iterate_nonneg _ _ (fun x _ y _=>hP x y) x _ y (mem_univ _)) hb

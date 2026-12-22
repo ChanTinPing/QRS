@@ -39,13 +39,13 @@ theorem path_three_private_product_calibrated
   have hLower : ((1-ε)*q)^3≤P := by
     rw [hP]
     have hL : (∏ _i : Fin 3,(1-ε)*q)≤∏ i : Fin 3,qᵢ i :=
-      prod_le_prod (fun _ _=>mul_nonneg (by linarith) hq) (fun i _=>(h i).1)
-    simpa only [prod_const,Fintype.card_fin] using hL
+      prod_le_prod₀ (fun _ _=>mul_nonneg (by linarith) hq) (fun i _=>(h i).1)
+    simpa only [prod_const,Fintype.card_fin] using! hL
   have hUpper : P≤((1+ε)*q)^3 := by
     rw [hP]
     have hU : (∏ i : Fin 3,qᵢ i)≤∏ _i : Fin 3,(1+ε)*q :=
-      prod_le_prod (fun _ _=>ENNReal.toReal_nonneg) (fun i _=>(h i).2)
-    simpa only [prod_const,Fintype.card_fin] using hU
+      prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg) (fun i _=>(h i).2)
+    simpa only [prod_const,Fintype.card_fin] using! hU
   have hL : 1-4*ε≤(1-ε)^3 := by
     have h := mul_nonneg (sq_nonneg ε) (show 0≤3-ε by linarith)
     nlinarith only [hε,h]

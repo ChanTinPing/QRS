@@ -25,7 +25,7 @@ theorem degree_gate_smooth_field_on_box {V W : Type*} [NormedAddCommGroup V]
     ∃ L > (0:ℝ),∀ x∈closedBall (0:V) R,∀ y∈closedBall (0:V) R,
       ‖f x-f y‖ ≤ L*‖x-y‖ := by
   have hC := (isCompact_closedBall (0:V) R).image
-    (hf.continuous_fderiv (by norm_num : (1:WithTop ℕ∞)≤1)).norm
+    (hf.continuous_fderiv one_ne_zero).norm
   obtain ⟨B,hB⟩ := hC.bddAbove
   let L := max 1 B
   refine ⟨L,lt_of_lt_of_le zero_lt_one (le_max_left _ _),?_⟩

@@ -102,7 +102,7 @@ theorem forest_canonical_remainder_sparse_eventTV
   have hB6 := mul_le_mul_of_nonneg_left hBmean (show (0:ℝ)≤6 by norm_num)
   change _≤648*r*mean P (fun w=>(Q w)^2)+
     72*L^2*mean P (fun w=>forestActualCubicMass a b (F w).val)+18*r*mean P (fun w=>if B w then 1 else 0)
-  have hh := add_le_add (add_le_add_right hM1 (72*L^2*mean P (fun w=>forestActualCubicMass a b (F w).val))) hB6
+  have hh := add_le_add (add_le_add_left hM1 (72*L^2*mean P (fun w=>forestActualCubicMass a b (F w).val))) hB6
   exact hh.trans_eq (by ring)
 
 #print axioms forest_canonical_remainder_sparse_eventTV

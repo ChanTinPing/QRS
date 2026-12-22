@@ -54,7 +54,8 @@ theorem ordinaryCycle_roster_le_embeddingCount (N : V→Finset V) (L : ℕ) (hL 
     let F (w : List V) := if hw : w∈simpleCycleTailRoster N L then f w hw else f w₀ hw₀
     refine Finset.card_le_card_of_injOn F ?_ ?_
     · intro w hw
-      simp only [F,dif_pos hw,cycleEmbeddings]
+      have hw' : w∈simpleCycleTailRoster N L := hw
+      simp only [F,dite_eq_left hw',cycleEmbeddings]
       apply Finset.mem_filter.mpr
       refine ⟨Finset.mem_univ _,?_⟩
       intro i
@@ -67,14 +68,16 @@ theorem ordinaryCycle_roster_le_embeddingCount (N : V→Finset V) (L : ℕ) (hL 
       · rename_i hi
         have hwne : w≠[] := List.ne_nil_of_length_pos (by omega)
         have hLast : w.getLastD x=w[i.val]'(by omega) := by
-          rw [List.getLastD_eq_getLast?,List.getLast?_eq_getLast hwne,Option.getD_some,List.getLast_eq_getElem]
+          rw [List.getLastD_eq_getLast?,List.getLast?_eq_some_getLast hwne,Option.getD_some,List.getLast_eq_getElem]
           congr 1
           omega
-        simpa only [f,Function.Embedding.coeFn_mk,hostWalk_getElem_zero N hp,hLast] using hc
+        change w[0]'(by omega) ∈ N (w[i.val]'(by omega))
+        rw [hostWalk_getElem_zero N hp,← hLast]
+        exact hc
     · intro a ha b hb hab
       have ha' : a∈simpleCycleTailRoster N L := ha
       have hb' : b∈simpleCycleTailRoster N L := hb
-      simp only [F,dif_pos ha',dif_pos hb'] at hab
+      simp only [F,dite_eq_left ha',dite_eq_left hb'] at hab
       apply List.ext_getElem ((hdata ha).1.trans (hdata hb).1.symm)
       intro i hi hj
       have he := DFunLike.congr_fun hab (⟨i,by rw [←(hdata ha).1]; exact hi⟩ : Fin L)
@@ -138,19 +141,19 @@ theorem trueOrdinaryShortCycle_bad_budget {k : ℕ} (P : StaticParityGraphType V
         simp only [tally,mul_div_assoc,Finset.sum_div]
       _ ≤ ((Fintype.card (V⊕Bool):ℝ)^L*(C*(d/(Fintype.card (V⊕Bool):ℝ))^L))/(B*d^L) :=
         div_le_div_of_nonneg_right hMom (by positivity)
-      _ = _ := by rw [div_pow]; field_simp; ring
+      _ = _ := by rw [div_pow]; field_simp
   unfold weightedTest
   refine (Finset.sum_le_sum (g:=fun G=>P G*(∑ L∈R,tally G L)) ?_).trans ?_
   · intro G _
     by_cases hh : ordinaryShortCycleBad R B d G=true
     · obtain ⟨L,hL,hBad⟩ := of_decide_eq_true hh
-      rw [if_pos hh]
+      rw [ite_eq_left hh]
       calc
         P G = P G*1 := by ring
         _ ≤ P G*tally G L := mul_le_mul_of_nonneg_left ((one_le_div (by positivity)).mpr hBad.le) (hP G)
         _ ≤ P G*(∑ j∈R,tally G j) :=
           mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun _ _=>by unfold tally; positivity) hL) (hP G)
-    · rw [if_neg hh]
+    · rw [ite_eq_right hh]
       have ht : ∀ i∈R, 0≤tally G i := fun _ _=>by unfold tally; positivity
       exact mul_nonneg (hP G) (Finset.sum_nonneg ht)
   · simp only [Finset.mul_sum]

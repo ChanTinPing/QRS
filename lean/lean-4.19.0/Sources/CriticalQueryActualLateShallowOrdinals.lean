@@ -27,15 +27,15 @@ theorem frozen_ordinal_roots_card {W : ℕ} (cap : ℕ) (h : List (IntegerAction
         change (x<F.known+1 ∧ appendOrdinalParent F.parent F.known 1 none x=none)↔_
         by_cases hx : x<F.known
         · have hp : ¬(F.known≤x ∧ x<F.known+1) := fun hh=>Nat.not_le_of_lt hx hh.1
-          rw [appendOrdinalParent,if_neg hp]
+          rw [appendOrdinalParent,ite_eq_right hp]
           simp [hx,hx.trans (Nat.lt_succ_self _),ne_of_lt hx]
         · by_cases hX : x=F.known
           · subst x
-            simp only [appendOrdinalParent,le_refl,Nat.lt_succ_self,and_self,if_true,lt_irrefl,true_or]
+            simp only [appendOrdinalParent,le_refl,Nat.lt_succ_self,and_self,ite_true,lt_irrefl,true_or]
           · have hO : ¬x<F.known+1 := by omega
             simp [hx,hX,hO]
       have hNew : F.known∉frozenOrdinalRoots F := by simp [frozenOrdinalRoots]
-      rw [he,card_insert_of_not_mem hNew]
+      rw [he,card_insert_of_notMem hNew]
       exact congrArg (·+1) hr
     | some k =>
       have hN : F.queue≠[] := hg.2.1

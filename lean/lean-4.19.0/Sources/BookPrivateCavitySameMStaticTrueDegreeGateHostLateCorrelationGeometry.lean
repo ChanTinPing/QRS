@@ -47,11 +47,11 @@ theorem degree_gate_physical_late_correlation_geometry (N r : ℕ) (g : Graph) (
     rw [degree_gate_physical_quadratic_covariance g T hw h hh i j]
     by_cases he : i=j
     · subst j
-      rw [if_pos rfl,degree_gate_walk2_diagonal g T hw]
+      rw [ite_eq_left rfl,degree_gate_walk2_diagonal g T hw]
       have hEq : 2*degreeGateIncDegree T i.1/h-2=2*(degreeGateIncDegree T i.1/h-1) := by ring
       rw [hEq,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
       exact mul_le_mul_of_nonneg_left (hRows i).1 (by norm_num)
-    · rw [if_neg he,sub_zero,abs_of_nonneg
+    · rw [ite_eq_right he,sub_zero,abs_of_nonneg
         (div_nonneg (degree_gate_walk2_nonnegative g.toFinset T i.1 j.1) hh.le)]
       have hW := degree_gate_walk2_offdiag N r g T hw hG
         (fun x y w hx hy hw hxy hxw hyw=>(degree_gate_triple_labelset_of_no_large N r g
@@ -59,7 +59,7 @@ theorem degree_gate_physical_late_correlation_geometry (N r : ℕ) (g : Graph) (
         i.1 j.1 (List.mem_toFinset.mp i.2) (List.mem_toFinset.mp j.2) (fun k=>he (Subtype.ext k))
       calc
         _≤ (2*x)/h := div_le_div_of_nonneg_right (hW.trans hPx) hh.le
-        _=2*(1/x) := by dsimp [h]; field_simp; ring
+        _=2*(1/x) := by dsimp [h]; field_simp
         _≤_ := mul_le_mul_of_nonneg_left hζ (by norm_num)
   · exact (degree_gate_physical_gram_norm_le g T hw h ζ hh hz0 hζ1 hRows).trans
       (mul_le_mul_of_nonneg_right hP hh.le)

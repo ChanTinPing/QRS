@@ -30,7 +30,7 @@ theorem degree_gate_same_type_restrict {u v : DegreeGateCoverChart}
 /-- Genuine gated finite-cover approximation, uniform for a in [0,1].
 The pre-deleted states in the two Bernoulli averages are coupled by
 exact restriction, not by assuming that the retained graph is iid. -/
-theorem degree_gate_sync_finite_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_finite_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) (t : Offer)
     {d j : ℕ} (hdj : d+1≤j) (a : ℝ) (ha : 0≤a) (ha1 : a≤1) :
@@ -53,7 +53,7 @@ theorem degree_gate_sync_finite_approx (μ : Measure ℝ) [IsProbabilityMeasure 
     have hSV : S⊆v.roster := hS.trans (filter_subset _ _)
     exact degree_gate_finite_root_pruned_approx μ s T hs e he m hdj S hSV)
 
-theorem degree_gate_sync_limit_exists (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_limit_exists (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) (t : Offer) (a : ℝ) (ha : 0≤a) (ha1 : a≤1) :
     ∃ L : ℝ,Tendsto (fun j=>degreeGateSyncPay s T e m t j a) atTop (𝓝 L) ∧

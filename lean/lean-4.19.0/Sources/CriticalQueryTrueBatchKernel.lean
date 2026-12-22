@@ -98,9 +98,9 @@ theorem guarded_true_batch_mgf (K : List X→FiniteLaw X) (good : List X→Prop)
       centeredScore f (xs h) (U h) (k h) (response x) else 0))) ≤ Real.exp (4*θ^2*b^2*v) := by
   by_cases hh : good h
   · obtain ⟨hk,hn,he,hs,hf,hv,hM⟩ := local_data h hh
-    simpa only [hh,if_true] using true_batch_emission_mgf (U h) (k h) hk (xs h)
+    simpa only [hh,ite_true] using true_batch_emission_mgf (U h) (k h) hk (xs h)
       hn he hs f b θ v hb hθ hf hv (K h) response hM
-  · simp only [hh,if_false,mul_zero,Real.exp_zero,pathMean,mul_one,(K h).total]
+  · simp only [hh,ite_false,mul_zero,Real.exp_zero,pathMean,mul_one,(K h).total]
     exact Real.one_le_exp (by positivity)
 
 #print axioms true_batch_emission_mgf

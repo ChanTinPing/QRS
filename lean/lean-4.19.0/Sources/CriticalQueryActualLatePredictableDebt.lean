@@ -71,7 +71,7 @@ theorem actual_late_pay_predictable_increment
     have hGood : x∈C.state.unseen ∧ 0<C.quota ∧ C.quota-1≤(C.state.unseen.erase x).card :=
       ⟨hx,hp',hQ⟩
     have hC' : C'=⟨actualRestart C.state x,C.quota-1,hQ⟩ := by
-      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dif_pos hGood]
+      simp only [C',orderedCanonicalAdvance,hNow,eraseOrderArrival,canonicalAdvance,dite_eq_left hGood]
     have hxR : x∉C.state.roots := by
       intro hxR
       have huu : x∈actualUnseen G univ C.state.processed C.state.roots := hi.1.unseen ▸ hx
@@ -80,7 +80,7 @@ theorem actual_late_pay_predictable_increment
     unfold literalLateDeterministicError
     dsimp only
     rw [hNow',hC']
-    simp only [literalLateDebt,actualRestart,card_insert_of_not_mem hxR,Nat.cast_add,Nat.cast_one]
+    simp only [literalLateDebt,actualRestart,card_insert_of_notMem hxR,Nat.cast_add,Nat.cast_one]
     exact (hPot x).trans_eq (by ring)
   · simp only [ordinalCountFeasible,hNow] at hF
   · simp only [ordinalCountFeasible,hNow] at hF
@@ -110,7 +110,7 @@ theorem actual_late_pay_predictable_increment
     have hS' : scoreSum (fun y=>|degreeReal G y-D|) (insert x C.state.processed)=
         |degreeReal G x-D|+scoreSum (fun y=>|degreeReal G y-D|) C.state.processed := by
       simp only [scoreSum,sum_insert hx]
-    rw [hS',card_insert_of_not_mem hx,Nat.cast_add,Nat.cast_one,literalLateDebt]
+    rw [hS',card_insert_of_notMem hx,Nat.cast_add,Nat.cast_one,literalLateDebt]
     dsimp only at htB
     exact htB.trans_eq (by ring)
 

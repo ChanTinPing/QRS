@@ -23,12 +23,12 @@ theorem fin_alternating_colour {k : ℕ} (c : Fin (k+1)→Bool)
       rw [ih (n.lt_succ_self.trans hn)] at hd
       by_cases he : n%2=0
       · have he' : (n+1)%2≠0 := by omega
-        rw [if_pos he] at hd
-        rw [if_neg he']
+        rw [ite_eq_left he] at hd
+        rw [ite_eq_right he']
         cases h0 : c 0 <;> cases h1 : c (⟨n+1,hn⟩:Fin (k+1)) <;> simp_all
       · have he' : (n+1)%2=0 := by omega
-        rw [if_neg he] at hd
-        rw [if_pos he']
+        rw [ite_eq_right he] at hd
+        rw [ite_eq_left he']
         cases h0 : c 0 <;> cases h1 : c (⟨n+1,hn⟩:Fin (k+1)) <;> simp_all
   intro i
   exact h i.val i.isLt

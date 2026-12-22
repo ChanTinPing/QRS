@@ -45,11 +45,11 @@ theorem forest_pair_replace_one_slot (J : List I) (tag : I) (hTag : tag∈J)
     rw [hSame,hSame]
     by_cases hx' : (x,s)=(tag,true) <;> by_cases hy' : (y,t)=(tag,true)
     · exact False.elim (hn (hx'.trans hy'.symm))
-    · simp only [hx',hy',if_true,if_false]
+    · simp only [hx',hy',ite_true,ite_false]
       exact fun h=>hz (h ▸ hM y hy t)
-    · simp only [hx',hy',if_true,if_false]
+    · simp only [hx',hy',ite_true,ite_false]
       exact fun h=>hz (h ▸ hM x hx s)
-    · simp only [hx',hy',if_false]
+    · simp only [hx',hy',ite_false]
       exact hDistinct x hx s y hy t hn
 end
 end JSP960.CriticalQuery.FixedSample

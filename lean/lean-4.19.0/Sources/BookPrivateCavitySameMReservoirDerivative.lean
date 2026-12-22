@@ -15,9 +15,9 @@ theorem partition_congr_activity (L : Finset E) (A : Finset K) (C : K→Finset E
   unfold partition
   refine Finset.sum_congr rfl fun S hS => ?_
   by_cases hA : Compatible A C S
-  · simp only [if_pos hA]
+  · simp only [ite_eq_left hA]
     exact Finset.prod_congr rfl (fun x hx => h x ((Finset.mem_powerset.mp hS) hx))
-  · simp only [if_neg hA]
+  · simp only [ite_eq_right hA]
 
 omit [DecidableEq K] in
 theorem partition_single_variable_affine (L : Finset E) (A : Finset K) (C : K→Finset E)
@@ -38,7 +38,7 @@ theorem partition_single_variable_derivative (L : Finset E) (A : Finset K) (C : 
   simp_rw [partition_single_variable_affine L A C z v hv]
   convert (hasDerivAt_const (x:=t) (c:=partition (L.erase v) (zeroConstraints A C v) C z)).add
     ((hasDerivAt_id t).mul_const (partition (L.erase v) A (oneConstraints C v) z)) using 1
-  simp
+  all_goals first | rfl | simp
 
 private theorem norm_one_add_lower (s : ℂ) : 1-‖s‖≤‖(1:ℂ)+s‖ := by
   have h := norm_sub_le (1+s) s
@@ -89,7 +89,8 @@ theorem reservoir_log_derivative_coordinate (Δ : ℕ) (L : Finset E) (A : Finse
     rw [hZ]
     have hSg : Z0*S=Z1 := by unfold S; exact mul_div_cancel₀ _ h0
     rw [←hSg]
-    field_simp [h0,hS0,hSv]
+    rw [mul_div_mul_left _ _ h0, div_sub_div _ _ hS0 hSv]
+    congr 1
     ring
   rw [he,norm_div]
   apply (div_le_iff₀ (lt_of_lt_of_le (by norm_num) hD)).mpr

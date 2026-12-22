@@ -29,9 +29,9 @@ theorem forest_sampled_max_degree_exact_tail
       obtain ⟨x,hx,hxB⟩ := h
       have he : hostHits G x S=S∩hostHits G x H := by ext y; simp [hostHits]; tauto
       have hh := single_le_sum (f:=fun y=>E y S)
-        (fun y _=>by unfold E; dsimp only; split <;> norm_num) (hsub hx)
+        (fun y _=>by unfold E; split <;> norm_num) (hsub hx)
       rw [he] at hxB
-      simpa only [E,if_pos hxB] using hh
+      simpa only [E,ite_eq_left hxB] using hh
     · exact sum_nonneg (fun y _=>by unfold E; split <;> norm_num)
   have hM (x : X) (hx : x∈H) : sliceMean H s (E x)≤(((Δ:ℝ)*q)/((b+1-j:ℕ):ℝ))^j := by
     let F := hostHits G x H
@@ -47,12 +47,12 @@ theorem forest_sampled_max_degree_exact_tail
       intro S
       unfold E
       by_cases hb' : b≤(S∩F).card
-      · rw [if_pos hb',mul_one]
+      · rw [ite_eq_left hb',mul_one]
         have hc' : c≤(b.choose j:ℝ) := by
           unfold c
           exact Nat.pow_le_choose (α:=ℝ) j b
         exact hc'.trans (by exact_mod_cast Nat.choose_le_choose j hb')
-      · rw [if_neg hb',mul_zero]
+      · rw [ite_eq_right hb',mul_zero]
         positivity
     have hF := true_hypergeom_factorial_cap H F s j (filter_subset _ _) hs
     have hq : 0≤q := by unfold q; positivity
@@ -66,7 +66,6 @@ theorem forest_sampled_max_degree_exact_tail
       have hD' : (0:ℝ)<((b+1-j:ℕ):ℝ) := by exact_mod_cast (show 0<b+1-j by omega)
       have hD0 : (((b+1-j:ℕ):ℝ)^j)≠0 := ne_of_gt (pow_pos hD' _)
       field_simp [hD0]
-      ring
     rw [hEq]
     exact hh.trans hF'
   apply hS.trans

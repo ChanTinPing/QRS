@@ -22,7 +22,7 @@ theorem actual_no_root_long_path_length {k K : ℕ} (G : StaticParityGraphType V
     intro he
     subst v
     have he' := fullRootSimplePath_equal_root_empty G.1 u K hK
-    exact Finset.not_mem_empty p ((Finset.card_eq_zero.mp he') ▸
+    exact Finset.notMem_empty p ((Finset.card_eq_zero.mp he') ▸
       (rowSimplePathRoster_mem _ _ _).mpr ⟨⟨x,hp⟩,hd'⟩)
   obtain ⟨y,_,he,hy⟩ := fullXorWalk_project G huv hK hp
   have hD : (((p.map (staticRootPerm u v)).filterMap dropCanonicalRoots).map Sum.inl).Nodup :=
@@ -47,7 +47,7 @@ theorem orderedXorPathWeight_abs_le {W : Type*} [Fintype W] [DecidableEq W]
   rw [exterior_codegree_card]
   simp only [abs_mul]
   refine (mul_le_mul_of_nonneg_right
-    (mul_le_one₀ (tipSign_abs_le_one ..) (abs_nonneg _) (tipSign_abs_le_one ..)) (abs_nonneg _)).trans ?_
+    ((mul_le_of_le_one_left (abs_nonneg _) (tipSign_abs_le_one ..)).trans (tipSign_abs_le_one ..)) (abs_nonneg _)).trans ?_
   rw [one_mul]
   simpa [abs_of_nonneg (show (0:ℝ)≤(exteriorWitnessRoster A u v (w.headD u) (w.getLastD v)).card by positivity),add_comm] using
     (abs_sub_le ((exteriorWitnessRoster A u v (w.headD u) (w.getLastD v)).card:ℝ) 0 m)
@@ -107,7 +107,7 @@ theorem actual_far_root_weight_split {k K : ℕ} (G : StaticParityGraphType V k)
       intro j hj
       have hE : allSimpleXorPaths G.1 u v j=∅ := by
         ext w
-        simp only [Finset.not_mem_empty,iff_false]
+        simp only [Finset.notMem_empty,iff_false]
         intro hw
         exact (Finset.mem_filter.mp hj).2 (actual_no_root_long_path_length G hK hNo u v j w hw)
       simp [hE]
@@ -124,10 +124,10 @@ theorem actual_far_root_weight_split {k K : ℕ} (G : StaticParityGraphType V k)
       (∑ j∈Finset.Ico (r+1) K,∑ w∈allSimpleXorPaths G.1 u v j,
         (1+((exteriorWitnessRoster G.1 u v (w.headD u) (w.getLastD v)).card:ℝ))) :=
     Finset.sum_le_sum fun j _=>Finset.sum_le_sum fun w _=>
-      (orderedXorPathWeight_abs_le G.1 u v m w).trans (add_le_add_right hm _)
+      (orderedXorPathWeight_abs_le G.1 u v m w).trans (add_le_add_left hm _)
   refine hLocal.trans ?_
   simp_rw [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,mul_one]
-  exact add_le_add_left (actual_far_path_chords_bounded G.1 u v hSym (r+1) K) _
+  exact add_le_add_right (actual_far_path_chords_bounded G.1 u v hSym (r+1) K) _
 
 theorem actual_far_allRoots_weight_split {k K : ℕ} (G : StaticParityGraphType V k)
     (hK : 0<K) (hNo : actualAnyRootLongPath K G=false)
@@ -191,10 +191,10 @@ theorem actualCommon_far_weight {k : ℕ} (hk : k<2) (d r L K : ℕ) (hK : 0<K)
     rw [←Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro G _
-    cases hG:keptGraph G <;> simp [hG,mul_add]
+    cases keptGraph G <;> simp [mul_add]
   rw [hadd]
   have hSmall' : (K:ℝ)*fixedMaskQ (Fintype.card V) + staticSharpMaskEnvelope (Fintype.card V)≤1/2 := by
-    refine (add_le_add_right (mul_le_mul_of_nonneg_right (by linarith)
+    refine (add_le_add_left (mul_le_mul_of_nonneg_right (by linarith)
       (Real.rpow_nonneg (by positivity) _)) _).trans hSmall
   exact add_le_add
     (actualCommon_fullSimplePath_tail hk d r (L+1) K (by omega) P hP hMass keptGraph hHost hCrops hd hZ hdLo hdHi hN hSharp hSmall')

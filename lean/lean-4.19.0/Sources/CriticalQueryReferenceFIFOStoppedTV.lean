@@ -48,7 +48,7 @@ theorem reference_stopped_is_fixed_tape_function (F : AnchoredExposure V E S)
     if h : ∃ x,F.readTrace x H s=L then referenceStoppedTape F stop H (Classical.choose h) s else (0,[])
   refine ⟨g,fun x => ?_⟩
   have h : ∃ y,F.readTrace y H s=F.readTrace x H s := ⟨x,rfl⟩
-  simp only [g,dif_pos h]
+  simp only [g,dite_eq_left h]
   exact hf x (Classical.choose h) (Classical.choose_spec h).symm
 
 variable [Fintype V]

@@ -114,7 +114,7 @@ theorem p3_native_rank_probability {R fuel J M : ℕ} {q δ : ℝ}
   have hRank := grid_event_to_uniform_rank m
     (fun u=>j u≤(1-3*δ)*q^3 ∨ (1+3*δ)*q^3≤j u)
     (fun e=>f e≤(1-3*δ)*q^3 ∨ (1+3*δ)*q^3≤f e)
-    (fun u e hu=>by dsimp only; rw [he u e hu])
+    (fun u e hu=>by rw [he u e hu])
   have hh := (abs_le.mp hRank).1
   change probability _ (fun u=>j u≤_ ∨ _≤j u)≤_ at hG
   change probability _ (fun e=>f e≤_ ∨ _≤f e)≤_

@@ -26,7 +26,7 @@ theorem degree_gate_toggle_clock_measurable {X : Type*} [MeasurableSpace X]
     (m n q : DegreeGateWordOffer) (i j : Bool) :
     Measurable (fun x=>degreeGateTwoMarkClock (C x) m n i j q) := by
   by_cases h : q=m ∧ i=true ∨ q=n ∧ j=true
-  · simp only [degreeGateTwoMarkClock,h,if_true]
+  · simp only [degreeGateTwoMarkClock,h,ite_true]
     exact
       (measurable_const : Measurable (fun _ : X=>(0:ℝ)))
   · simpa [degreeGateTwoMarkClock,h] using hC q
@@ -57,7 +57,7 @@ theorem degree_gate_mixed_truth_abs_mean {X : Type*} [MeasurableSpace X]
       by_cases hx : x∈B
       · rw [Set.indicator_of_mem hx]
         exact degree_gate_truth_mixed_abs_le (fun a b=>x∈F a b)
-      · rw [Set.indicator_of_not_mem hx]
+      · rw [Set.indicator_of_notMem hx]
         have hz : g x=0 := not_not.mp hx
         simp [hz]
     _ = _ := by rw [integral_indicator_const _ hB]; simp [mul_comm,Measure.real,B]

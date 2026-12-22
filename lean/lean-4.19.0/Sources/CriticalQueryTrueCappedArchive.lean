@@ -113,7 +113,7 @@ theorem true_same_sample_capped_book_at_preread
     rw [canonical_at_path_prefix_agrees G T K i.val i.isLt.le tr ys.length hj] at hq
     let j : Fin K := ⟨ys.length,hj.trans_lt i.isLt⟩
     have hC := hAlign j
-    rw [truePathCursor,dif_pos j.isLt] at hC
+    rw [truePathCursor,dite_eq_left j.isLt] at hC
     have he := canonical_cursor_is_path_read G T K [] tr j
     change canonicalAt G T (pathPayloads K tr) ys.length=canonicalHistory G T (pathReadAt K [] tr j).1 at he
     change C.state ys.length=(canonicalHistory G T (pathReadAt K [] tr j).1).state at hC

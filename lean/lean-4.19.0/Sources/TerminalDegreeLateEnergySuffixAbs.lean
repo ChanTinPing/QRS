@@ -45,7 +45,7 @@ theorem degree_late_host_selected_suffix_abs
   let os := suffixCatalog T G
   let focus (r : Root) : Finset (HostEdge G) := {⟨r.1,hF r.2⟩}
   have hFoc (r : Root) : physicalFocus (focus r)={r.1} := by simp [focus,physicalFocus]
-  letI : Nontrivial Root := Fintype.one_lt_card_iff_nontrivial.mp (by
+  let : Nontrivial Root := Fintype.one_lt_card_iff_nontrivial.mp (by
     change 1<Fintype.card {e // e∈F}
     simpa only [Fintype.card_coe] using Nat.lt_of_succ_le hN)
   have hRank := degree_late_host_rank_coupling (L:=fuel) (g:=G) (os:=os) tags
@@ -59,7 +59,7 @@ theorem degree_late_host_selected_suffix_abs
         (if seedExtra G F U then 1 else 0)+t4ShortScore Subtype.val F labels r s d n D G)) =
       t4Risk F U labels d n B D G := by
     have hp : ∀ e∈F,e∈G := fun e he=>List.mem_toFinset.mp (hF he)
-    simp only [t4Risk,pay,if_pos hp,hF,true_and]
+    simp only [t4Risk,pay,ite_eq_left hp,hF,true_and]
     apply Finset.sum_congr (by ext r; exact ⟨fun _=>Finset.mem_attach _ _,fun _=>Finset.mem_univ _⟩)
     intro r _
     apply Finset.sum_congr (by ext r; exact ⟨fun _=>Finset.mem_attach _ _,fun _=>Finset.mem_univ _⟩)

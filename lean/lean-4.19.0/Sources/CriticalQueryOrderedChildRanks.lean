@@ -33,7 +33,7 @@ theorem uniform_map_from_fibre_permutations
       by_cases hx : f x=a
       · simp [hx,(he x).mpr hx]
       · have hy : ¬f (e x)=b := fun hz=>hx ((he x).mp hz)
-        rw [if_neg hx,if_neg hy]
+        rw [ite_eq_right hx,ite_eq_right hy]
   apply eqLaw_of_mass
   funext a
   change P.mass a=1/(Fintype.card Y:ℝ)
@@ -124,8 +124,8 @@ theorem uniform_finite_event_card {U : Type*} [Fintype U] [Nonempty U]
     rw [sum_filter]
     exact sum_congr rfl fun z _=>by
       by_cases h : e z
-      · rw [if_pos h,if_pos h]
-      · rw [if_neg h,if_neg h]
+      · rw [ite_eq_left h,ite_eq_left h]
+      · rw [ite_eq_right h,ite_eq_right h]
   rw [hh]
   simp only [uniformFinite,sum_const,nsmul_eq_mul]
   ring

@@ -85,9 +85,9 @@ theorem frozen_shallow_pop_rows_eq_card {W : ℕ} (cap depth : ℕ)
         exact (frozen_birth_depth_old h (some m) p (hSize.symm ▸ hpF)).symm
       change frozenShallowPopRows depth h+(if (layerOrdinalFromCounts h).queue.generation<depth
         then 1 else 0)=((range (p+1)).filter (fun x=>frozenBirthOrdinalDepth (some m::h) x<depth)).card
-      rw [hP,range_succ,filter_insert,hp,ih hg.1]
+      rw [hP,range_add_one,filter_insert,hp,ih hg.1]
       split
-      · rw [card_insert_of_not_mem]
+      · rw [card_insert_of_notMem]
         simp
       · simp [p]
 

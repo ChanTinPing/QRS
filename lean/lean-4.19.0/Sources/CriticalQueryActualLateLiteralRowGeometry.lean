@@ -91,7 +91,7 @@ theorem literal_late_admissible_row_addresses
     apply Classical.byContradiction
     intro hn
     have hZ : E=∅ := by simp [E,lateLocalRetainedMask,hn]
-    apply (nonempty_iff_ne_empty.mp hOpen) hZ
+    apply hOpen.ne_empty hZ
   refine ⟨x,xs,hx,hG,hStarts,hRdy.1,?_⟩
   intro z hz
   have hn := hInv.2.2.2.1

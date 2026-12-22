@@ -20,7 +20,6 @@ theorem native_poisson_hasSum_count (q : ℝ) :
   have hF : (0:ℝ)<(j.factorial:ℝ) := by positivity
   push_cast
   field_simp
-  ring
 
 theorem native_poisson_window_mean (q : ℝ) (hq : 0≤q) (m : ℕ) :
     pathMean (window q hq m) (fun c=>(decodeWindow c:ℝ))≤q := by

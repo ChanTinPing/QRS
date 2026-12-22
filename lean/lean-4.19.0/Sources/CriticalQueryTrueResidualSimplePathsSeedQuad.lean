@@ -20,7 +20,7 @@ theorem residual_seedQuad_triangleFree (G : SimpleGraph V) (x z : V) (q : V×V)
       ¬G.Adj (residualSeedQuad x z q b) (residualSeedQuad x z q c) := by
   intro a b c
   fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp_all [residualSeedQuad,G.loopless,G.adj_comm]
+    simp_all [residualSeedQuad,G.adj_comm]
  
 theorem residual_seedQuad_injective (G : SimpleGraph V) [DecidableRel G.Adj]
     (x z : V) (hxz : x≠z) (q : V×V) (hq : q∈residualSimpleThreeSeedRoster G x z) :

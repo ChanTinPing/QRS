@@ -74,10 +74,10 @@ theorem frozen_birth_depth_correct {W : ℕ} (cap : ℕ) (h : List (IntegerActio
           subst i
           have hp : (ordinalFromCounts (none::h)).parent F.known=none := by
             change appendOrdinalParent F.parent F.known 1 none F.known=none
-            rw [appendOrdinalParent,if_pos ⟨le_rfl,Nat.lt_succ_self _⟩]
+            rw [appendOrdinalParent,ite_eq_left ⟨le_rfl,Nat.lt_succ_self _⟩]
           rw [hp]
           have hCF : (layerOrdinalFromCounts h).known=F.known := hK
-          simp only [frozenBirthOrdinalDepth,hCF,lt_irrefl,if_false]
+          simp only [frozenBirthOrdinalDepth,hCF,lt_irrefl,ite_false]
       · have hEq : frozenBirthOrdinalDepth (none::h) C.known=0 := by
           simp [frozenBirthOrdinalDepth,C]
         simpa [layerDepthOnQueue,layerOrdinalFromCounts,layerOrdinalStep,afterRestart,C] using hEq
@@ -117,7 +117,7 @@ theorem frozen_birth_depth_correct {W : ℕ} (cap : ℕ) (h : List (IntegerActio
           have hP : (ordinalFromCounts (some k::h)).parent i=some a := by
             change appendOrdinalParent F.parent F.known k.val F.queue.head? i=some a
             unfold appendOrdinalParent
-            rw [if_pos hRange,hFh]
+            rw [ite_eq_left hRange,hFh]
           rw [hP]
           refine ⟨(hHere a ha).trans_le hRange.1,?_⟩
           rw [hNew i (hK.symm ▸ hRange.1),hf a (hHere a ha),hdA]
@@ -138,10 +138,10 @@ theorem frozen_birth_depth_correct {W : ℕ} (cap : ℕ) (h : List (IntegerActio
               frozenBirthOrdinalDepth (some k::h) x=(afterPop C.queue (List.range' C.known k.val)).generation+1)
         cases as with
         | nil =>
-          simp only [afterPop,hNow,List.isEmpty_nil,if_true,List.not_mem_nil,false_implies,and_true]
+          simp only [afterPop,hNow,List.isEmpty_nil,ite_true,List.not_mem_nil,false_implies]
           exact ⟨hChildren,fun _=>True.intro⟩
         | cons y ys =>
-          simp only [afterPop,hNow,List.isEmpty_cons,if_false]
+          simp only [afterPop,hNow,List.isEmpty_cons]
           exact ⟨fun x hx=>hOldNow x (hNow.symm ▸ List.mem_cons_of_mem _ hx),hChildren⟩
 
 #print axioms frozen_birth_depth_correct

@@ -33,7 +33,7 @@ theorem degree_gate_signed_physical_second_mixed (g : Graph) (T : Finset Offer)
     let f := G*(2*m₂*a*B*K+B*(12*n₁*N₁+((2*m₁+6*n₁)*(2*M₁+6*N₁)+2*(2*m₁+6*n₁)*K)))
     let z := (B/h)*(8*n₁*N₁+(2*m₁+4*n₁)*(2*M₁+4*N₁)+2*(2*m₁+4*n₁)*K)
     let U := 2*P*S*(f+2*β*S*z)
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→(Y τ s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -72,7 +72,7 @@ theorem degree_gate_signed_physical_second_mixed (g : Graph) (T : Finset Offer)
     have heq : (-A) (fun j=>E₂ s j τ) e+R₁ s e τ=D₁ τ s e := by
       change (-A) (E₁ τ s) e+(D₁ τ s e+A (E₁ τ s) e)=D₁ τ s e
       have hneg : (-A) (E₁ τ s) e = -(A (E₁ τ s) e) :=
-        congrFun (ContinuousLinearMap.neg_apply A (E₁ τ s)) e
+        congrFun (neg_apply A (E₁ τ s)) e
       rw [hneg]
       abel
     rw [heq]
@@ -140,7 +140,7 @@ theorem degree_gate_signed_physical_third_mixed (g : Graph) (T : Finset Offer)
     let f := G*(2*m₃*a*B*K+B*(3*(12*n₁*N₂+16*n₁^2*N₁)+(3*(2*m₁+6*n₁)*(2*M₂+6*N₂+12*n₁*N₁)+(2*m₁+6*n₁)^2*(2*M₁+6*N₁)+3*((2*m₂+6*n₂+12*n₁^2)+(2*m₁+6*n₁)^2)*K)))
     let z := (B/h)*(24*n₁*N₂+32*n₁^2*N₁+3*(2*m₁+4*n₁)*(2*M₂+4*N₂+8*n₁*N₁)+(2*m₁+4*n₁)^2*(2*M₁+4*N₁)+3*((2*m₂+4*n₂+8*n₁^2)+(2*m₁+4*n₁)^2)*K)
     let U := 2*P*S*(f+2*β*S*z)
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→(Y τ s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -179,7 +179,7 @@ theorem degree_gate_signed_physical_third_mixed (g : Graph) (T : Finset Offer)
     have heq : (-A) (fun j=>E₂ s j τ) e+R₁ s e τ=D₁ τ s e := by
       change (-A) (E₁ τ s) e+(D₁ τ s e+A (E₁ τ s) e)=D₁ τ s e
       have hneg : (-A) (E₁ τ s) e = -(A (E₁ τ s) e) :=
-        congrFun (ContinuousLinearMap.neg_apply A (E₁ τ s)) e
+        congrFun (neg_apply A (E₁ τ s)) e
       rw [hneg]
       abel
     rw [heq]

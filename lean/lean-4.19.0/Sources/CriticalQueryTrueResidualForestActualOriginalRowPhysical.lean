@@ -59,7 +59,7 @@ theorem forest_original_row_physical_omission_gate
       hd0 hdU hpU hσ (by unfold ts; positivity)
     dsimp only at hh
     have he : tr+2*ts/R+13*σ+1400*(1+(B:ℝ)+(K:ℝ)*((B:ℝ)+1))≤E := by
-      have hts : 2*ts/R=2*a*R := by unfold ts; field_simp; ring
+      have hts : 2*ts/R=2*a*R := by unfold ts; field_simp
       rw [hts]
       unfold E tr
       linarith only [hσU]
@@ -72,7 +72,7 @@ theorem forest_original_row_physical_omission_gate
     split
     · rename_i h
       obtain ⟨J,hJ,hJk,x,hx,hxE⟩ := h
-      exact le_of_eq (if_pos ⟨J,hJ,hJk,x,hx,hE.trans hxE⟩).symm
+      exact le_of_eq (ite_eq_left ⟨J,hJ,hJk,x,hx,hE.trans hxE⟩).symm
     · split <;> norm_num
   · rw [hN]
     refine (add_le_add (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr heS) (by norm_num))

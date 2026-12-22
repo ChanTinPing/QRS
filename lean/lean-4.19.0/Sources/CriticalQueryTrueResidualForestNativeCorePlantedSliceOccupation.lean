@@ -28,7 +28,7 @@ theorem forest_seeded_exact_reach_occupation (G : SimpleGraph V) [DecidableRel G
       if e x w=z ∧ w.toFinset⊆S then f z else 0
     have hpoint (z : V) : (if forestSeedReachable G (K∪S) K z then f z else 0)≤L z := by
       by_cases h : forestSeedReachable G (K∪S) K z
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         obtain ⟨x,hx,j,hj,w,hw,hN,hSeg,he⟩ :=
           forest_seed_reach_has_fresh_simple_tape G univ K S (subset_univ _) hS z h
         have hJM : j∈range M := mem_range.mpr (by simpa [M] using Nat.lt_succ_of_le hj)
@@ -42,14 +42,13 @@ theorem forest_seeded_exact_reach_occupation (G : SimpleGraph V) [DecidableRel G
         calc
           _ ≤ ∑ w'∈W j x,if e x w'=z ∧ w'.toFinset⊆S then f z else 0 := by
             have hh := single_le_sum (f:=fun w'=>if e x w'=z ∧ w'.toFinset⊆S then f z else 0)
-              (fun w' _=>by dsimp only; split <;> simp [hf]) hwW
-            dsimp only at hh
+              (fun w' _=>by split <;> simp [hf]) hwW
             have hE : e x w=z := he
-            rwa [if_pos ⟨hE,hSeg⟩] at hh
+            rwa [ite_eq_left ⟨hE,hSeg⟩] at hh
           _ ≤ ∑ x'∈K,∑ w'∈W j x',if e x' w'=z ∧ w'.toFinset⊆S then f z else 0 :=
             single_le_sum (fun x' _=>hS1 j x') hx
           _ ≤ _ := single_le_sum (fun j' _=>hS2 j') hJM
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact sum_nonneg (fun j _=>sum_nonneg (fun x _=>sum_nonneg (fun w _=>by split <;> simp [hf])))
     have heq : (∑ z : V,L z)=g S := by
       unfold L g
@@ -63,7 +62,7 @@ theorem forest_seeded_exact_reach_occupation (G : SimpleGraph V) [DecidableRel G
       apply sum_congr rfl
       intro w _
       by_cases hw : w.toFinset⊆S
-      · simpa only [hw,and_true,if_true,mem_univ,eq_comm (a:=e x w)] using
+      · simpa only [hw,and_true,ite_true,mem_univ,eq_comm (a:=e x w)] using
           (sum_ite_eq' (s:=(univ : Finset V)) (a:=e x w) (b:=f))
       · simp [hw]
     exact (sum_le_sum (fun z _=>hpoint z)).trans_eq heq

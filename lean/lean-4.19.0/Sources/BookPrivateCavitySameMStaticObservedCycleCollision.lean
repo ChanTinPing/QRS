@@ -65,7 +65,7 @@ theorem hostWalk_to_induced_walk (G : SimpleGraph V) (N : V→Finset V)
       simp only [List.getLastD_cons] at hEnd
       rw [←hEnd,hostWalk_last_default_irrel N j a w hw a z]
     obtain ⟨p,hp⟩ := ih hs ha hy he
-    exact ⟨.cons (hAdj _ _ e) p,by simp only [SimpleGraph.Walk.support_cons,List.map_cons,hp]⟩
+    exact ⟨.cons (show (G.induce S).Adj ⟨z,hx⟩ ⟨a,ha⟩ from hAdj z a e) p,congrArg (fun l => z::l) hp⟩
 
 omit [Fintype V] in
 theorem unequal_host_paths_force_local_cycle (G : SimpleGraph V) (N : V→Finset V)
@@ -93,7 +93,7 @@ theorem unequal_host_paths_force_local_cycle (G : SimpleGraph V) (N : V→Finset
   have hA : ¬(G.induce (↑S : Set V)).IsAcyclic := by
     intro ha
     have hh := congrArg (fun t : (G.induce (↑S : Set V)).Path _ _=>t.1.support.map Subtype.val)
-      (ha.path_unique ⟨p,hp'⟩ ⟨q,hq'⟩)
+      ((ha.subsingleton_path ⟨x,hx⟩ ⟨y,hy⟩).allEq ⟨p,hp'⟩ ⟨q,hq'⟩)
     exact hneq (hp.symm.trans (hh.trans hq))
   have hE : ∃ a : (↑S : Set V), ∃ t : (G.induce (↑S : Set V)).Walk a a,t.IsCycle := by
     by_contra! hz
@@ -156,7 +156,7 @@ theorem hostWalk_chord_at_nonadjacent_forces_cycle (G : SimpleGraph V) (N : V→
     rw [hostWalk_length N hPre,hostWalk_length N hPair] at hh
     omega
   exact unequal_host_paths_force_local_cycle G N hAdj (le_refl i) (by omega) hPre hPair
-    hn hp hEnd (by simp [List.getLastD_cons,List.getLastD_nil]) hneq
+    hn hp hEnd (by simp) hneq
 
 
 omit [DecidableEq V] in

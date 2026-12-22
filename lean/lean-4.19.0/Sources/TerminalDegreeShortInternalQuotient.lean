@@ -60,7 +60,7 @@ theorem degree_short_internal_extra_quotient {k : ℕ} (u : Fin k)
     omega
   · have hE0 : F=∅ := not_nonempty_iff_eq_empty.mp hFn
     have hNo : exposedTestEdges (insert a E) R F=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hB,h1,h2⟩:=mem_filter.mp he
       have hU1 : e.1=u := by simpa [R,hE0] using h1

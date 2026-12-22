@@ -70,10 +70,10 @@ theorem native_reference_labelled_atom_upper (k : ℕ) (q : ℝ) (hq : 0<q) (h1 
     have hb : (∏ e : ↥S,bernWeight q (x e.val))≤(1-q)^(k.choose 2) := by
       have hc : Fintype.card ↥S=k.choose 2 := by
         rw [Fintype.card_coe,card_powersetCard,show R.card=k by simp [R]]
-      have hp := Finset.prod_le_prod (s:=(univ : Finset ↥S))
+      have hp := Finset.prod_le_prod₀ (s:=(univ : Finset ↥S))
         (f:=fun e=>bernWeight q (x e.val)) (g:=fun _=>1-q)
-        (fun e _=>by cases he:x e.val <;> simp [bernWeight,he,hq.le,h1.le])
-        (fun e _=>by cases he:x e.val <;> simp [bernWeight,he]; linarith)
+        (fun e _=>by cases he:x e.val <;> simp [bernWeight,hq.le,h1.le])
+        (fun e _=>by cases he:x e.val <;> simp [bernWeight]; linarith)
       simpa only [prod_const,card_univ,hc] using hp
     have hz := native_reference_raw_tf_lower_union k q hq h1
     have he := native_er_residual_ordinal_exact_mass k q hq h1 ({F} : Finset _)

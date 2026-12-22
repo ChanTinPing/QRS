@@ -37,7 +37,7 @@ theorem actual_literal_lift_batch_good
       simp [canonicalArrival,hs,hR,liftedBatchGood]
   | cons x xs =>
     have hh : literalReferenceRemaining Wh.r (h.map Prod.fst)=some S.quota := by
-      simpa only [hs,List.cons_ne_nil,if_false] using hRef
+      simpa only [hs,List.cons_ne_nil,ite_false] using hRef
     have hCap : (hostHits G x S.state.unseen).card≤W+2 :=
       ((card_le_card (filter_subset_filter _ (subset_univ _) :
          hostHits G x S.state.unseen ⊆ neighbors G x)).trans (Wh.degrees x)).trans hW

@@ -22,7 +22,7 @@ theorem degree_gate_path_off_blocks_fubini {X J : Type*} {Y : J→Type*}
   have hF : MeasurableSet F := by
     change MeasurableSet ({z : X×(∀ j,Y j) | z.1∈A} ∩ {z : X×(∀ j,Y j) | ∀ j,(z.1,z.2 j)∈B j})
     apply (hA.preimage measurable_fst).inter
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun j=>(hB j).preimage
       (measurable_fst.prodMk ((measurable_pi_apply j).comp measurable_snd)))
   rw [Measure.prod_apply hF,←lintegral_indicator hA]
@@ -34,7 +34,7 @@ theorem degree_gate_path_off_blocks_fubini {X J : Type*} {Y : J→Type*}
       ext z
       simp [F,hx]
     rw [hSect,Measure.pi_pi]
-  · rw [indicator_of_not_mem hx]
+  · rw [indicator_of_notMem hx]
     have hSect : Prod.mk x ⁻¹' F=∅ := by ext z; simp [F,hx]
     simp [hSect]
 

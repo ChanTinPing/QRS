@@ -55,17 +55,18 @@ theorem referenceActionState_clean (R : Finset V) (gate : RefFIFOState V→Prop)
       | nil =>
         have h := (refFIFO_prep_queue R x s ih hA.2).1
         unfold referenceActionAdvance
-        simp only [hA,if_true,hQ]
-        simpa only [referencePreRowTime,hQ,if_true,referenceFullFIFO] using h
+        rw [ite_eq_left hA,ite_eq_left hQ]
+        simpa only [referencePreRowTime,hQ,ite_true,referenceFullFIFO] using h
       | cons v Q =>
         have h := (refFIFO_batch_finish_clean R x s ih v Q hQ).1
-        simpa only [referenceActionAdvance,hA,if_true,hQ,List.cons_ne_nil,if_false,referenceFullFIFO] using h
+        rw [referenceActionAdvance,ite_eq_left hA,ite_eq_right (show s.queue ≠ [] by simp [hQ])]
+        exact h
     · rw [referenceActionState_freeze R gate x i hA]
       exact ih
 
 theorem referenceActionTime_mono (R : Finset V) (gate : RefFIFOState V→Prop) (x : Finset V→Bool) :
     Monotone (referenceActionTime R gate x) :=
-  monotone_nat_of_le_succ (fun i => by rw [referenceActionTime]; omega)
+  monotone_nat_of_le_succ (fun i => by rw [referenceActionTime]; exact Nat.le_add_right _ _)
 
 theorem referenceActionTime_trace_eq (R : Finset V) (gate : RefFIFOState V→Prop) (x y : Finset V→Bool)
     (H i : ℕ) (h : (referenceFullFIFO R).readTrace x H refFIFOStart=
@@ -79,7 +80,9 @@ theorem referenceActionTime_trace_eq (R : Finset V) (gate : RefFIFOState V→Pro
     have he := ih ht
     have hRun := (referenceFullFIFO R).trace_agreement_prefix x y H refFIFOStart h
       (referenceActionTime R gate x i) ht
-    rw [referenceActionTime,referenceActionTime,←he,hRun]
+    rw [referenceActionTime,referenceActionTime]
+    dsimp only
+    rw [←he,hRun]
 
 def referenceActionTape (R : Finset V) (gate : RefFIFOState V→Prop) (i : ℕ)
     (x : Finset V→Bool) : ℕ×List (Finset V×Bool) :=

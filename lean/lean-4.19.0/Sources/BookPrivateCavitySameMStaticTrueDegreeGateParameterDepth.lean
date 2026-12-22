@@ -54,7 +54,7 @@ theorem degree_gate_parameter_depth_value (C : Catalog (E:=E) (T:=T)) (τ : T)
     ∀ e q t,t∈Icc (0:ℝ) 1→
       (C.degreeGateParameterDepth τ n e q t).v a=C.degGateDepth τ (.ofReal a) n e q t := by
   have hA : ENNReal.ofReal a≤1 := by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal ha.2
-  letI : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
+  let : Fact (ENNReal.ofReal a≤1) := ⟨hA⟩
   induction n with
   | zero =>
     intro e q t ht

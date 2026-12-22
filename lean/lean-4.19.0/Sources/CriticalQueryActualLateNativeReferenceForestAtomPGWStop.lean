@@ -7,8 +7,6 @@ open Finset Predictable Reference
 open scoped Classical
 noncomputable section
 
-private abbrev Mark (W : ℕ) := Option (Fin (W+3))
-
 private theorem pgw_mean_const {X : Type*} [Fintype X] (P : FiniteLaw X) (a : ℝ) :
     pathMean P (fun _=>a)=a := by
   unfold pathMean
@@ -20,24 +18,24 @@ private theorem pgw_mean_add_const {X : Type*} [Fintype X] (P : FiniteLaw X)
   unfold pathMean
   simp only [mul_add,sum_add_distrib,←sum_mul,P.total,one_mul]
 
-def nativePGWPopCount (W : ℕ) : (n : ℕ) → Path (Mark W) n → ℕ
+def nativePGWPopCount (W : ℕ) : (n : ℕ) → Path (Option (Fin (W+3))) n → ℕ
   | 0,_ => 0
   | n+1,tr => (if tr.1.isSome then 1 else 0)+nativePGWPopCount W n tr.2
 
-theorem native_pgw_one_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : List (Mark W)) :
+theorem native_pgw_one_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : List (Option (Fin (W+3)))) :
     pathMean (forestPlantedVisibleKernel s W μ hμ h)
       (fun x=>(forestPlantedVisibleWidth s W (x::h):ℝ)+(1-μ)*(if x.isSome then 1 else 0))≤
     forestPlantedVisibleWidth s W h := by
   by_cases hh : forestPlantedVisibleWidth s W h=0
   · simp [forestPlantedVisibleKernel,hh,pathMean,dummy,forestPlantedVisibleWidth]
-  · rw [forestPlantedVisibleKernel,if_neg hh,pathMean_mapLaw]
+  · rw [forestPlantedVisibleKernel,ite_eq_right hh,pathMean_mapLaw]
     have hv : 1≤forestPlantedVisibleWidth s W h := by omega
     have he (x : Fin (W+3)) :
         (forestPlantedVisibleWidth s W (some x::h):ℝ)+(1-μ)*(if (some x).isSome then 1 else 0)=
         ((forestPlantedVisibleWidth s W h:ℝ)-μ)+(x.val:ℝ) := by
       simp [forestPlantedVisibleWidth,Nat.cast_sub hv]
       ring
-    have hf : ((fun x : Mark W=>(forestPlantedVisibleWidth s W (x::h):ℝ)+
+    have hf : ((fun x : Option (Fin (W+3))=>(forestPlantedVisibleWidth s W (x::h):ℝ)+
         (1-μ)*(if x.isSome then 1 else 0)) ∘ some) =
         fun x : Fin (W+3)=>(x.val:ℝ)+((forestPlantedVisibleWidth s W h:ℝ)-μ) := by
       funext x
@@ -46,7 +44,7 @@ theorem native_pgw_one_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : List (Mar
     linarith only [native_pgw_count_mean W μ hμ]
 
 theorem native_pgw_width_pop_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ)
-    (h : List (Mark W)) (n : ℕ) :
+    (h : List (Option (Fin (W+3)))) (n : ℕ) :
     pathMean (pathLaw (forestPlantedVisibleKernel s W μ hμ) h n)
       (fun tr=>(forestPlantedVisibleWidth s W (finalHistory n h tr):ℝ)+
         (1-μ)*(nativePGWPopCount W n tr:ℝ))≤forestPlantedVisibleWidth s W h := by
@@ -54,10 +52,10 @@ theorem native_pgw_width_pop_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ)
   induction n generalizing h with
   | zero => simp only [finalHistory,nativePGWPopCount,Nat.cast_zero,mul_zero,add_zero,pgw_mean_const,le_refl]
   | succ n ih =>
-    rw [pathLaw,pathMean_join_exact]
+    erw [pathLaw,pathMean_join_exact]
     refine (sum_le_sum (fun x _=>mul_le_mul_of_nonneg_left ?_ ((K h).nonneg x))).trans
       (native_pgw_one_mean s W μ hμ h)
-    have hEq (tr : Path (Mark W) n) :
+    have hEq (tr : Path (Option (Fin (W+3))) n) :
         (forestPlantedVisibleWidth s W (finalHistory (n+1) h (x,tr)):ℝ)+
           (1-μ)*(nativePGWPopCount W (n+1) (x,tr):ℝ) =
         ((forestPlantedVisibleWidth s W (finalHistory n (x::h) tr):ℝ)+
@@ -67,10 +65,10 @@ theorem native_pgw_width_pop_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤μ)
       | none => simp
       | some a => simp; ring
     simp only [hEq,pgw_mean_add_const]
-    exact add_le_add_right (ih (x::h)) _
+    exact add_le_add_left (ih (x::h)) _
 
 theorem native_pgw_unfinished_uses_every_pop (s W : ℕ) (μ : ℝ) (hμ : 0≤μ)
-    (h : List (Mark W)) (n : ℕ) (tr : Path (Mark W) n)
+    (h : List (Option (Fin (W+3)))) (n : ℕ) (tr : Path (Option (Fin (W+3))) n)
     (hp : 0<(pathLaw (forestPlantedVisibleKernel s W μ hμ) h n).mass tr)
     (hLeft : 0<forestPlantedVisibleWidth s W (finalHistory n h tr)) :
     nativePGWPopCount W n tr=n := by
@@ -90,7 +88,7 @@ theorem native_pgw_unfinished_uses_every_pop (s W : ℕ) (μ : ℝ) (hμ : 0≤�
     cases x with
     | some a => simp [nativePGWPopCount,hTail,Nat.add_comm]
     | none =>
-      have habs : ∀ (m : ℕ) (g : List (Mark W)) (u : Path (Mark W) m),
+      have habs : ∀ (m : ℕ) (g : List (Option (Fin (W+3)))) (u : Path (Option (Fin (W+3))) m),
           forestPlantedVisibleWidth s W g=0 →
           0<(pathLaw K g m).mass u →
           forestPlantedVisibleWidth s W (finalHistory m g u)=0 := by
@@ -128,7 +126,7 @@ theorem native_pgw_unfinished_tail (s W T : ℕ) (μ : ℝ) (hμ : 0≤μ) (hμ1
   rw [sum_mul]
   refine sum_le_sum fun tr _=>?_
   by_cases h : 0<forestPlantedVisibleWidth s W (finalHistory T [] tr)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     by_cases hp : 0<P.mass tr
     · have hp' := native_pgw_unfinished_uses_every_pop s W μ hμ [] T tr hp h
       dsimp only
@@ -137,7 +135,7 @@ theorem native_pgw_unfinished_tail (s W T : ℕ) (μ : ℝ) (hμ : 0≤μ) (hμ1
     · have hz : P.mass tr=0 := le_antisymm (le_of_not_gt hp) (P.nonneg _)
       change P.mass tr*_≤P.mass tr*_
       rw [hz,zero_mul,zero_mul]
-  · rw [if_neg h,zero_mul]
+  · rw [ite_eq_right h,zero_mul]
     exact mul_nonneg (P.nonneg _) (add_nonneg (Nat.cast_nonneg _)
       (mul_nonneg (sub_nonneg.mpr hμ1.le) (Nat.cast_nonneg _)))
 

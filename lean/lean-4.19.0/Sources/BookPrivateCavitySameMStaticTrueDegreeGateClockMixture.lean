@@ -14,13 +14,13 @@ def degreeGateZeroClock (a : ℝ≥0∞) : Measure ℝ :=
 instance degreeGateZeroClock_probability (a : ℝ≥0∞) [h : Fact (a≤1)] :
     IsProbabilityMeasure (degreeGateZeroClock a) := by
   constructor
-  rw [degreeGateZeroClock,Measure.add_apply,Measure.smul_apply,Measure.smul_apply]
+  change ((a • Measure.dirac 0 + (1-a) • clockMeasure : Measure ℝ)) Set.univ = 1
   simp [tsub_add_cancel_of_le h.out,add_comm a]
 
 theorem degree_gate_zero_clock_atom (a : ℝ≥0∞) :
     degreeGateZeroClock a {0}=a := by
-  simp [degreeGateZeroClock,Measure.add_apply,Measure.smul_apply,clockMeasure,
-    Measure.restrict_apply,show ({0}:Set ℝ)∩Ioc 0 1=∅ from by ext x; simp; aesop]
+  simp [degreeGateZeroClock,clockMeasure]
+
 
 theorem degree_gate_zero_clock_regular (a : ℝ≥0∞) (t : ℝ) (F : ℝ→ℝ≥0∞) :
     (∫⁻ x in Ioc (0:ℝ) t,F x ∂degreeGateZeroClock a) =
@@ -36,7 +36,7 @@ def degreeGateFixedTypeClock {T : Type*} [DecidableEq T] (τ : T) (a : ℝ≥0�
 instance degreeGateFixedTypeClock_probability {T : Type*} [DecidableEq T] (τ : T)
     (a : ℝ≥0∞) [h : Fact (a≤1)] (t : T) :
     IsProbabilityMeasure (degreeGateFixedTypeClock τ a t) := by
-  letI : Fact ((if t=τ then a else 0)≤1) := ⟨by split_ifs <;> simp_all [h.out]⟩
+  let : Fact ((if t=τ then a else 0)≤1) := ⟨by split_ifs <;> simp_all [h.out]⟩
   unfold degreeGateFixedTypeClock
   infer_instance
 

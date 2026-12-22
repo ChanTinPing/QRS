@@ -51,7 +51,7 @@ theorem forest_hole_row_mean_center (G : SimpleGraph V) [DecidableRel G.Adj]
       have hn : (R.filter (G.Adj v)).card≤(R.erase v).card := card_le_card (by
         intro x hx
         obtain ⟨hR,hA⟩ := mem_filter.mp hx
-        exact mem_erase.mpr ⟨fun he=>G.loopless v (he ▸ hA),hR⟩)
+        exact mem_erase.mpr ⟨fun he=>G.loopless.irrefl v (he ▸ hA),hR⟩)
       rw [card_erase_of_mem hv] at hn
       omega
     have hh : (U.card:ℝ)+(dv:ℝ)+1=N := by dsimp [N]; exact_mod_cast (by omega : U.card+dv+1=R.card)
@@ -64,7 +64,7 @@ theorem forest_hole_row_mean_center (G : SimpleGraph V) [DecidableRel G.Adj]
   have hAtom (y : V) (hy : y∈R.filter (G.Adj v)) :
       |(((forestHoleExclusion G U y).card.choose m):ℝ)/(U.card.choose m:ℝ)-c|≤e := by
     obtain ⟨hyR,hvY⟩ := mem_filter.mp hy
-    have hYv : y≠v := fun he=>G.loopless v (he ▸ hvY)
+    have hYv : y≠v := fun he=>G.loopless.irrefl v (he ▸ hvY)
     let dy := (R.filter (G.Adj y)).card
     let byv := (R.filter (fun z=>G.Adj v z∧G.Adj y z)).card
     let z := dy-1-byv
@@ -97,8 +97,8 @@ theorem forest_hole_row_mean_center (G : SimpleGraph V) [DecidableRel G.Adj]
     refine hH.trans ?_
     change (m:ℝ)*(2*((z:ℝ)/((U.card:ℝ)-m))^2+(z:ℝ)*m/((U.card:ℝ)*((U.card:ℝ)-m)))+_≤e
     rw [←add_assoc]
-    apply add_le_add_right
-    apply add_le_add_right
+    apply add_le_add_left
+    apply add_le_add_left
     apply mul_le_mul (by exact_mod_cast hm) _ _ (Nat.cast_nonneg _)
     · have hz : (z:ℝ)≤D := by exact_mod_cast hzD
       have hmk : (m:ℝ)≤k := by exact_mod_cast hm

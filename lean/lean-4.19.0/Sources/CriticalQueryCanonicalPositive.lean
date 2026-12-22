@@ -25,9 +25,9 @@ theorem map_mass_pos_witness {A B : Type*} [Fintype A] [Fintype B] [DecidableEq 
     apply sum_eq_zero
     intro a _
     by_cases hEq : f a=b
-    · rw [if_pos hEq]
+    · rw [ite_eq_left hEq]
       exact le_antisymm (hn a hEq) (p.nonneg a)
-    · exact if_neg hEq
+    · exact ite_eq_right hEq
   rw [he] at h
   exact lt_irrefl _ h
 
@@ -45,7 +45,7 @@ theorem pop_payload_positive (G : SimpleGraph V) [DecidableRel G.Adj]
     by_cases hn : S∈U.powersetCard k
     · exact hn
     · change 0 < (if S∈U.powersetCard k then 1/((U.powersetCard k).card:ℝ) else 0) at hP
-      rw [if_neg hn] at hP
+      rw [ite_eq_right hn] at hP
       exact (lt_irrefl _ hP).elim
   exact ⟨S,hu,hH.symm.trans (congrArg (fun H : Finset V => (some (Sum.inl H) : Arrival (V:=V))) hS.symm)⟩
 
@@ -59,7 +59,7 @@ theorem root_payload_positive (G : SimpleGraph V) [DecidableRel G.Adj]
     by_cases hn : x∈U
     · exact hn
     · change 0 < (if x∈U then 1/(U.card:ℝ) else 0) at hP
-      rw [if_neg hn] at hP
+      rw [ite_eq_right hn] at hP
       exact (lt_irrefl _ hP).elim
   exact ⟨x,hu,hx.symm⟩
 
@@ -74,7 +74,7 @@ theorem canonical_positive_active_step (G : SimpleGraph V) [DecidableRel G.Adj]
     have hOn : T.state.unseen.Nonempty ∧ 0<T.quota := by
       by_cases hn : T.state.unseen.Nonempty ∧ 0<T.quota
       · exact hn
-      · exact (hActive (by simp only [canonicalArrival,hQ,dif_neg hn])).elim
+      · exact (hActive (by simp only [canonicalArrival,hQ,dite_eq_right hn])).elim
     have hMode : canonicalArrival T=.root T.state.unseen hOn.1 := by simp [canonicalArrival,hQ,hOn]
     rw [hMode] at h
     obtain ⟨x,hu,hr⟩ := root_payload_positive G T.state.unseen hOn.1 z h
@@ -86,7 +86,7 @@ theorem canonical_positive_active_step (G : SimpleGraph V) [DecidableRel G.Adj]
       ⟨hu,hOn.2,hK⟩
     refine ⟨.restart x,hr.symm,hQ,?_⟩
     intro ys he
-    simp only [hr,canonicalAdvance,hQ,dif_pos hC,actualRestart] at he
+    simp only [hr,canonicalAdvance,hQ,dite_eq_left hC,actualRestart] at he
     have hq : T.quota=(T.quota-1)+1 := by omega
     rw [hq,feasible]
     exact ⟨hu,hK,he⟩
@@ -112,7 +112,7 @@ theorem canonical_positive_active_step (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [he] at ht
     change feasible (canonicalAdvance G T (some (.inl H))).state.unseen
       (canonicalAdvance G T (some (.inl H))).quota ys at ht
-    simp only [canonicalAdvance,hQ,dif_pos hd,actualPop] at ht
+    simp only [canonicalAdvance,hQ,dite_eq_left hd,actualPop] at ht
     simp only [feasible]
     exact ⟨hBU,hC.1,hC.2.1,T.valid,hC.2.2,ht⟩
 

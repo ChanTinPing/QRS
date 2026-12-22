@@ -50,7 +50,7 @@ theorem native_labelled_closed_block_same_placement
   classical
   let P := nativeOrdinalSamplePairs G H.card d H
   let f : Fin H.card→V := Subtype.val ∘ nativeSampleEquiv H d H.card rfl
-  letI : Nonempty (Fin H.card↪Fin r) := ⟨Fin.castLEEmb hR⟩
+  let : Nonempty (Fin H.card↪Fin r) := ⟨Fin.castLEEmb hR⟩
   have hF : ∀ i,f i∈H := fun i=>(nativeSampleEquiv H d H.card rfl i).property
   have hf : Function.Injective f := Subtype.val_injective.comp (nativeSampleEquiv H d H.card rfl).injective
   have hE := native_ordinal_sample_push_back_pairs G H H.card d rfl
@@ -88,7 +88,7 @@ theorem native_key_of_uniform_ordinal_sample
       rfl
     have hJ := forest_physical_core_seed_subset G K S
     have hT : T=forestPlantedCursor J (r-J.card) (by
-      rw [card_sdiff (subset_univ J),card_univ];omega) := by
+      rw [card_sdiff_of_subset (subset_univ J),card_univ];omega) := by
       unfold T forestCorePacketCursor
       simp only [hJT]
     have hSt : T.state=forestPlantedFIFOState (univ : Finset V) J.toList := by rw [hT]; rfl
@@ -97,9 +97,9 @@ theorem native_key_of_uniform_ordinal_sample
       exact forest_planted_fifo_start G _ _ _ (nodup_toList _) (by simpa using hJ) (subset_univ _)
     have hQ : T.quota=(S∩T.state.unseen).card := by
       rw [hT]
-      have hE : S∩((univ : Finset V)\J)=S\J := by ext x; simp [and_assoc]
+      have hE : S∩((univ : Finset V)\J)=S\J := by ext x; simp
       change r-J.card=(S∩((univ : Finset V)\J.toList.toFinset)).card
-      rw [toList_toFinset,hE,card_sdiff hJ,hS]
+      rw [toList_toFinset,hE,card_sdiff_of_subset hJ,hS]
     obtain ⟨⟨ys,hRun,_,_⟩,_,_⟩ := forest_planted_eager_legal_run G T S hI hQ (fun _=>0) n
     exact forest_true_run_processed_subset G S hRun hI (by rw [hSt]; simp [forestPlantedFIFOState])
   have hC : H.card≤r := hS ▸ card_le_card hP
@@ -125,7 +125,7 @@ theorem native_key_of_uniform_ordinal_sample
   rw [hLaw,hA,native_labelled_closed_block_same_placement G S H r d hS hP]
   unfold nativeCyclicTapeKeyPlacement
   dsimp only
-  rw [dif_pos hC]
+  rw [dite_eq_left hC]
 
 #print axioms native_labelled_closed_block_same_placement
 #print axioms native_key_of_uniform_ordinal_sample

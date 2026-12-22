@@ -37,11 +37,9 @@ theorem forest_degree_quadratic_var_decomp (H : Finset X) (A : X→X→ℝ)
     (hav : ∑ x ∈ H,forestHostDegree H A x=(H.card:ℝ)*D) :
     forestUniformMean H (fun x=>(forestHostDegree H A x)^2) =
       D^2+forestUniformMean H (fun x=>(forestHostDegree H A x-D)^2) := by
-  let n := (H.card:ℝ)
   have h : ∀ x,(forestHostDegree H A x-D)^2 =
       (forestHostDegree H A x)^2 - 2*D*forestHostDegree H A x +D^2 := fun x=>by ring
   simp only [forestUniformMean,h,sum_add_distrib,sum_sub_distrib,←mul_sum,hav,sum_const,nsmul_eq_mul]
-  change _/n=D^2+_/n
   field_simp [hN.ne']
   ring
 

@@ -61,9 +61,12 @@ theorem parityColorings_card_real (O : Finset I) (b : Bool) (h : 0<O.card) :
     ((parityColorings O b).card : ℝ)=(Fintype.card (I→Bool) : ℝ)/2 := by
   have h0 : ((∅ : Finset I).card)+((∅ : Finset I).card)<O.card := by simpa using h
   have he := colorChar_parity_cross O ∅ ∅ b h0
-  simp only [colorChar,Finset.prod_empty,mul_one,ite_true] at he
-  rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one] at he
-  exact he
+  have hEmpty (s : I→Bool) : colorChar (∅ : Finset I) s = 1 := by simp [colorChar]
+  simp only [hEmpty,mul_one,ite_true] at he
+  have hc : (∑ s : I→Bool, if colorChar O s = boolSign b then (1:ℝ) else 0) =
+      ((parityColorings O b).card:ℝ) :=
+    Finset.sum_boole (fun s : I→Bool => colorChar O s = boolSign b) Finset.univ
+  exact hc.symm.trans he
 
 theorem colorChar_parity_cross_sum (O S T : Finset I) (b : Bool)
     (h : S.card+T.card<O.card) :

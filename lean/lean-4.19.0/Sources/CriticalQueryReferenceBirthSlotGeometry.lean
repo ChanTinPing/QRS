@@ -31,10 +31,10 @@ theorem refFIFOUpdate_queue_separated (R : Finset V) (roots : List V) (cap : ℕ
     cases hq : s.queue with
     | nil =>
       cases hr : roots.find? (fun v=>decide (v∈R∧v∉s.found)) with
-      | none => simpa only [refFIFOUpdate,hc,if_false,hs,hq,hr] using h
+      | none => simpa only [refFIFOUpdate,hc,ite_false,hs,hq,hr] using h
       | some v =>
         have hv := (of_decide_eq_true (List.find?_some (p:=fun v : V=>decide (v∈R∧v∉s.found)) hr)).2
-        simp only [refFIFOUpdate,hc,if_false,hs,hq,hr]
+        simp only [refFIFOUpdate,hc,ite_false,hs,hq,hr]
         refine ⟨h.procFound.trans (subset_insert _ _),by simp,?_ ,by simp,by simp⟩
         intro x hx
         have he : x=v := by simpa using hx
@@ -42,7 +42,7 @@ theorem refFIFOUpdate_queue_separated (R : Finset V) (roots : List V) (cap : ℕ
         have hn : v∉s.processed := fun hP=>hv (h.procFound hP)
         simpa [RefFIFORowReached] using hn
     | cons v Q =>
-      simp only [refFIFOUpdate,hc,if_false,hs,hq]
+      simp only [refFIFOUpdate,hc,ite_false,hs,hq]
       have hn := List.nodup_cons.mp (show (v::Q).Nodup from hq ▸ h.queueNodup)
       refine ⟨h.procFound,fun u hu=>h.queueFound u (hq.symm ▸ List.mem_cons_of_mem _ hu),?_,hn.2,?_⟩
       · intro u hu huR
@@ -58,7 +58,7 @@ theorem refFIFOUpdate_queue_separated (R : Finset V) (roots : List V) (cap : ℕ
     rcases t with ⟨v,L⟩
     cases L with
     | nil =>
-      simp only [refFIFOUpdate,hc,if_false,hs]
+      simp only [refFIFOUpdate,hc,ite_false,hs]
       refine ⟨insert_subset (h.scanFound v [] hs) h.procFound,h.queueFound,?_,h.queueNodup,by simp⟩
       intro u hu hh
       rcases hh with hp|⟨_,he⟩
@@ -68,9 +68,9 @@ theorem refFIFOUpdate_queue_separated (R : Finset V) (roots : List V) (cap : ℕ
         · exact h.queueUnreached u hu (Or.inl he)
       · simp at he
     | cons u L =>
-      simp only [refFIFOUpdate,hc,if_false,hs]
+      simp only [refFIFOUpdate,hc,ite_false,hs]
       by_cases hBirth : b=true∧v∈s.found∧u∉s.found
-      · simp only [if_pos hBirth]
+      · simp only [ite_eq_left hBirth]
         have huQ : u∉s.queue := fun hm=>hBirth.2.2 (h.queueFound u hm)
         refine ⟨h.procFound.trans (subset_insert _ _),?_,?_,?_,?_⟩
         · intro z hz
@@ -88,11 +88,14 @@ theorem refFIFOUpdate_queue_separated (R : Finset V) (roots : List V) (cap : ℕ
           · have he : z=u := by simpa using hz
             subst z
             exact hBirth.2.2 (hR'.elim (fun hp=>h.procFound hp) (fun hv=>hv.symm ▸ hBirth.2.1))
-        · exact List.nodup_append.mpr ⟨h.queueNodup,by simp,by simpa using huQ⟩
+        · refine List.nodup_append.mpr ⟨h.queueNodup, by simp, ?_⟩
+          intro a ha b hb he
+          have hbu : b = u := by simpa using hb
+          exact huQ ((he.trans hbu) ▸ ha)
         · intro z L' hh
           have he : v=z := congrArg Prod.fst (Option.some.inj hh)
           exact he ▸ mem_insert_of_mem hBirth.2.1
-      · simp only [if_neg hBirth]
+      · simp only [ite_eq_right hBirth]
         refine ⟨h.procFound,h.queueFound,?_,h.queueNodup,?_⟩
         · intro z hz hR
           apply h.queueUnreached z hz

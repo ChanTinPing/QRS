@@ -19,7 +19,7 @@ theorem forest_original_base_size_bias (R k D σ : ℝ) (hR : 8≤R)
   have hD3 : D+1≤3*R := by linarith only [hDU,hR]
   have hNc : R^2/2≤N-k := by unfold N; nlinarith only [hkU,mul_le_mul_of_nonneg_right hR r0.le]
   have hnC : 0<N-k := (by positivity : 0<R^2/2).trans_le hNc
-  have hq : k/N≤2/R := (div_le_div_of_nonneg_right hkU hN.le).trans_eq (by unfold N; field_simp; ring)
+  have hq : k/N≤2/R := (div_le_div_of_nonneg_right hkU hN.le).trans_eq (by unfold N; field_simp)
   have hZs : (D+1)/(N-k)≤6/R := ((div_le_div_of_nonneg_right hD3 hnC.le).trans
     (div_le_div_of_nonneg_left (by positivity) (by positivity) hNc)).trans_eq (by field_simp; ring)
   have hSquare (q u H : ℝ) (hqn : 0≤q) (hqu : q≤u/R) (hHn : 0≤H) (hHu : H≤u/R)

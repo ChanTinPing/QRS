@@ -40,7 +40,9 @@ theorem reverse_count_lift_full_fine_tv
     apply sum_congr rfl
     intro w _
     dsimp only
-    rw [remain_symmetric P K,bill_matches_remain K L z0 _ e he]
+    have hBill := (remain_symmetric P K e (finalHistory n [] w)).trans
+      (bill_matches_remain K L z0 _ e he)
+    simp only [hBill]
     by_cases hw : observableBill K L (finalHistory n [] w)≤e
     · simp [hw,not_lt.mpr hw]
     · simp [hw,lt_of_not_ge hw]
@@ -58,7 +60,7 @@ theorem reverse_count_lift_full_fine_tv_from_bound
     | cons z h ih => exact add_le_add ih (hBound h)
   intro s
   exact ((reverse_count_lift_full_fine_tv K L z0 n e he) s).trans
-    (add_le_add_right (probability_mono _ _ _ (fun x h=>h.trans_le (hh _))) _)
+    (add_le_add_left (probability_mono _ _ _ (fun x h=>h.trans_le (hh _))) _)
 
 #print axioms reverse_count_lift_full_fine_tv_from_bound
 end

@@ -28,7 +28,7 @@ theorem shallowCredit_pop (M s : ℕ) (Q : Queue V)
       (if Q.generation<s then 1 else 0)≤shallowBudget M (s-Q.generation) := by
     by_cases h : Q.generation<s
     · have hEq : s-Q.generation=(s-(Q.generation+1))+1 := by omega
-      rw [if_pos h,hEq,shallowBudget]
+      rw [ite_eq_left h,hEq,shallowBudget]
       have hu := Nat.mul_le_mul_right (shallowBudget M (s-(Q.generation+1))) hM
       omega
     · have h0 : s-Q.generation=0 := by omega
@@ -40,12 +40,12 @@ theorem shallowCredit_pop (M s : ℕ) (Q : Queue V)
     subst curr
     cases old with
     | nil =>
-      simp only [shallowCredit,afterPop,List.isEmpty_nil,if_true,List.length_append,List.length_nil,
+      simp only [shallowCredit,afterPop,List.isEmpty_nil,ite_true,List.length_append,List.length_nil,
         List.length_cons,zero_mul,zero_add,add_zero,one_mul] at *
       rw [Nat.add_mul]
       omega
     | cons y rest =>
-      simp only [shallowCredit,afterPop,List.isEmpty_cons,Bool.false_eq_true,if_false,
+      simp only [shallowCredit,afterPop,List.isEmpty_cons,Bool.false_eq_true,ite_false,
         List.length_append,List.length_cons,Nat.add_mul,one_mul]
       change born.length*shallowBudget M (s-(gen+1))+(if gen<s then 1 else 0)≤
         shallowBudget M (s-gen) at hCore
@@ -82,7 +82,7 @@ theorem actual_shallow_pop_count (C : TrueChronology G P S K) (M s n : ℕ) (hn 
       have hPop : i∈C.popIndices := by simp [popIndices,hi,hA,active,hX]
       have hB : born.length≤M := by
         simpa only [births,hZ,observationBirth,List.toFinset_card_of_nodup hN] using hM'
-      simp only [hA,hNext,actualPop,hPop,true_and]
+      simp only [actualPop,hPop,true_and]
       apply Nat.add_le_add_right
       exact shallowCredit_pop M s F.queue x old born hX hB
     | restart x hE hRet hD =>
@@ -93,8 +93,8 @@ theorem actual_shallow_pop_count (C : TrueChronology G P S K) (M s n : ℕ) (hn 
         · exact hD h
         · rw [hE] at h
           cases h
-      simp only [hA,hNext,actualRestart,hp,false_and,if_false,add_zero,
-        card_insert_of_not_mem hNew,Nat.add_mul,one_mul,shallowCredit,afterRestart,
+      simp only [actualRestart,hp,false_and,ite_false,add_zero,
+        card_insert_of_notMem hNew,Nat.add_mul,one_mul,shallowCredit,afterRestart,
         List.length_cons,List.length_nil,zero_add,one_mul,zero_mul,add_zero,Nat.sub_zero]
       omega
   induction n with
@@ -105,9 +105,9 @@ theorem actual_shallow_pop_count (C : TrueChronology G P S K) (M s n : ℕ) (hn 
     have hs := hStep n hK
     have hCount : (C.shallowPopIndices s (n+1)).card = (C.shallowPopIndices s n).card+
         if n∈C.popIndices ∧ (C.state n).queue.generation<s then 1 else 0 := by
-      simp only [shallowPopIndices,range_succ,filter_insert]
+      simp only [shallowPopIndices,range_add_one,filter_insert]
       split
-      · rw [card_insert_of_not_mem]
+      · rw [card_insert_of_notMem]
         simp
       · simp
     omega

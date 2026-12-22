@@ -37,7 +37,7 @@ theorem degree_gate_native_finite_row_upper (g : Graph) (T : Finset Offer)
   intro C K D
   have hOff : ((C.offers e)\D).image Subtype.val=(K.offers e.1)\Z := by
     ext q
-    rw [←degree_gate_native_offers_image g T hT e,mem_sdiff]
+    rw [←degree_gate_native_offers_image g T hT e,Finset.mem_sdiff]
     constructor
     · intro h
       obtain ⟨j,hj,rfl⟩ := mem_image.mp h
@@ -47,7 +47,7 @@ theorem degree_gate_native_finite_row_upper (g : Graph) (T : Finset Offer)
       obtain ⟨j,hj,rfl⟩ := mem_image.mp h
       exact mem_image.mpr ⟨j,mem_sdiff.mpr ⟨hj,fun H=>hNot (mem_filter.mp H).2⟩,rfl⟩
   rw [←hOff,Finset.prod_image (fun _ _ _ _ h=>Subtype.ext h)]
-  apply Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg)
+  apply Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg)
   intro q hq
   rw [←degree_gate_native_branch_fail_transport g T hT τ a n e q s (mem_sdiff.mp hq).1]
   rw [degree_gate_gated_branch_regular_factor C τ a]
@@ -72,7 +72,7 @@ theorem degree_gate_actual_finite_row_calibration (g : Graph) (T : Finset Offer)
     let K := degreeGateEdgeCatalog T
     let η := degreeGateCavityError h (degreeGateNormHorizon h) r δ B P
     let ρ := 8*degreeGateNormHorizon h/h
-    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
+    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
     (∀ e,((C.offers e).card:ℝ)/h≤B) →
     (∀ e,|1-((C.offers e).card:ℝ)/h|≤δ) →
     ∃ N,∀ n≥N,∀ (e : CutEdge g) (Z : Finset Offer), Z.card≤3→∀ t∈Set.Icc (0:ℝ) 1,

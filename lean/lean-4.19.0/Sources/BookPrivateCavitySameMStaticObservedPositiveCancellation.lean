@@ -40,7 +40,7 @@ theorem staticCommon_positiveCentered_budget {k : ℕ} (P : StaticParityGraphTyp
       linarith
     · rw [abs_mul]
   · simp only [staticCommonGatedMoment_add,staticCommonGatedMoment_mul]
-    exact add_le_add_right (add_le_add
+    exact add_le_add_left (add_le_add
       (mul_le_mul_of_nonneg_left (staticCommon_abs_le_true_L2 P hP hMass kept F) (by norm_num))
       (mul_le_mul_of_nonneg_left (staticCommon_abs_le_true_L2 P hP hMass kept H) (by norm_num))) _
 

@@ -136,12 +136,12 @@ theorem fixed_count_snoc_reassociated_law (M : List (C×X)→C→FiniteLaw X)
           f (snocMarkPath n v a)
     have hS := frozen_reassociate_snoc 0 n PUnit.unit v a
     change frozenSnocReassociate n 0 (appendFrozenTape 1 n v (a,PUnit.unit))=snocMarkPath n v a at hS
-    rw [hS, fixed_count_append_frozen_atoms,fixed_count_snoc_atom]
+    erw [hS, fixed_count_append_frozen_atoms]
     have hz : (fixedCountExplicitUpdates M 1 (finalHistory n h (zipCountLabels n near v)) (c,PUnit.unit)).mass
         (a,PUnit.unit)=(M (finalHistory n h (zipCountLabels n near v)) c).mass a := by
       change _*1=_
       rw [mul_one]
-    rw [hz]
+    erw [hz,fixed_count_snoc_atom]
   | succ m ih =>
     apply finite_law_eq_of_path_means
     intro f
@@ -152,7 +152,7 @@ theorem fixed_count_snoc_reassociated_law (M : List (C×X)→C→FiniteLaw X)
     let H := fun x=>fixedCountExplicitUpdates M (n+m+1) ((pre.1,x)::h)
       (snocMarkPath (n+m) (appendFrozenTape n m pre.2 near) c)
     change pathMean (join P Q) (fun z=>f (z.1,frozenSnocReassociate n m z.2))=pathMean (join P H) f
-    rw [pathMean_join_exact,pathMean_join_exact]
+    erw [pathMean_join_exact,pathMean_join_exact]
     apply sum_congr rfl
     intro z _
     congr 1

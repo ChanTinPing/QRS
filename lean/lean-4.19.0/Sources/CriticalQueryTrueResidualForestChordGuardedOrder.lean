@@ -33,6 +33,7 @@ theorem forest_chord_guarded_factor_off
   | some k =>
     have hn : k≠j := fun hkj=>ha (hkj ▸ h)
     simp [Function.update_of_ne hn]
+    rfl
 
 theorem forest_chord_guarded_ordered_bound
     (C : ForestMarkedChart V X) (H : Finset X) (G : SimpleGraph X)
@@ -70,10 +71,10 @@ theorem forest_chord_guarded_ordered_bound
   apply forest_chart_ordered_product_bound H F B _ _ _ L _ f hf
   · intro i g hg
     by_cases hi : i∈T
-    · simp only [F,hi,if_true,forestChordGuardedFactor]
+    · simp only [F,hi,ite_true,forestChordGuardedFactor]
       split
       · apply hNonneg i hi _ _ _ (hg i)
-        cases he : C.parent i <;> simp [he,hg]
+        cases he : C.parent i <;> simp [hg]
       · exact le_rfl
     · simp [F,hi]
   · intro i
@@ -89,7 +90,7 @@ theorem forest_chord_guarded_ordered_bound
             (hC.2 i hi none trivial).le
         | some v =>
           have hvi : v≠i := fun h=>ha i hi (h ▸ hv)
-          simp only [F,B,hi,if_true,forestChordGuardedFactor,ForestMarkedChart.factor,he,hv,
+          simp only [F,B,hi,ite_true,forestChordGuardedFactor,ForestMarkedChart.factor,he,hv,
             Option.elim_none,Option.map_none,Option.elim_some,Option.isSome_some,
             Function.update_self,Function.update_of_ne hvi]
           rw [←sum_filter]
@@ -102,7 +103,7 @@ theorem forest_chord_guarded_ordered_bound
             (hC.2 i hi (some (g p)) (hg p)).le
         | some v =>
           have hvi : v≠i := fun h=>ha i hi (h ▸ hv)
-          simp only [F,B,hi,if_true,forestChordGuardedFactor,ForestMarkedChart.factor,he,hv,
+          simp only [F,B,hi,ite_true,forestChordGuardedFactor,ForestMarkedChart.factor,he,hv,
             Option.map_some,Option.elim_some,Option.isSome_some,Function.update_self,Function.update_of_ne hvi,Function.update_of_ne hpi]
           rw [←sum_filter]
           simpa [Option.map,Function.update_of_ne hpi] using

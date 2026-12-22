@@ -62,14 +62,14 @@ theorem bitWindow_KL (q : ℝ) (h0 : 0 < q) (h1 : q < 1) (n : ℕ) :
   have hm0 : Poisson.mass q 0 = Real.exp (-q) := by simp [Poisson.mass]
   have hm1 : Poisson.mass q 1 = Real.exp (-q) * q := by simp [Poisson.mass]
   simp only [bitWindow,window,Fin.val_zero,Fin.val_succ,Fin.val_succ,zero_add,
-    Nat.succ_ne_zero,Nat.reduceAdd,hm0,hm1,if_true,if_false]
+    Nat.succ_ne_zero,hm0,hm1,ite_true,ite_false]
   have hRest (i : Fin n) : ¬ i.val + 1 + 1 = 1 := by omega
-  simp only [hRest, xlog, if_pos rfl, sum_const_zero, add_zero, zero_add]
+  simp only [hRest, xlog]
   have ha : 0 < 1-q := by linarith
-  rw [if_neg ha.ne',if_neg h0.ne',Real.log_div ha.ne' (Real.exp_ne_zero _),
+  rw [ite_eq_right ha.ne',ite_eq_right h0.ne',Real.log_div ha.ne' (Real.exp_ne_zero _),
     Real.log_div h0.ne' (mul_ne_zero (Real.exp_ne_zero _) h0.ne'),
     Real.log_mul (Real.exp_ne_zero _) h0.ne',Real.log_exp]
-  simp only [if_true,if_false,if_pos rfl,sum_const_zero,add_zero,zero_add]
+  simp only [ite_true,ite_false,sum_const_zero,add_zero,zero_add]
   have hh := Real.log_le_sub_one_of_pos ha
   have hg := mul_le_mul_of_nonneg_left hh ha.le
   nlinarith

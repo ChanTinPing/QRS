@@ -29,7 +29,7 @@ theorem native_mean_bound_norm (f : V→ℝ) :
   change |∑ v,f v|/N≤euclid f*r/N at he
   apply he.trans_eq
   rw [←hs]
-  field_simp; ring
+  field_simp
 
 omit [Nonempty V] in
 theorem native_host_step_power_ones (G : SimpleGraph V) [DecidableRel G.Adj]

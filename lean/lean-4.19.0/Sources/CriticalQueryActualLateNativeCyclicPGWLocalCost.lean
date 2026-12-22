@@ -95,10 +95,10 @@ theorem native_cyclic_planted_row_cost_0795
     have hu₀ : 0≤u₀ := by unfold u₀; positivity
     have hu : u₀≤u := by
       apply div_le_div_of_nonneg_right _ (by unfold N; positivity)
-      exact add_le_add_left (mul_le_mul_of_nonneg_right
+      exact add_le_add_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hq' (Nat.cast_nonneg T))
         (show 0≤2*R by positivity)) _
-    have hb : b≤b' := add_le_add_right (Nat.cast_le.mpr hSeed) _
+    have hb : b≤b' := add_le_add_left (Nat.cast_le.mpr hSeed) _
     have hqb : q₀*b≤q*b' := mul_le_mul hq' hb (by unfold b; positivity) (by unfold q; positivity)
     have h1 := pow_le_pow_left₀ (add_nonneg hq₀ hu₀) (add_le_add hq' hu) 2
     have h2 := pow_le_pow_left₀ (show 0≤2*R*u₀ by positivity)

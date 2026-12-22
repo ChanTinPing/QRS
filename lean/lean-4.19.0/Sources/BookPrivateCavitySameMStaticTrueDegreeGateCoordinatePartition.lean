@@ -22,8 +22,8 @@ def degreeGateCoordinateGroup {I J X : Type*} (g : I→J) :
 def degreeGateCoordinateGroupMeasurable {I J X : Type*} [MeasurableSpace X] (g : I→J) :
     (I→X) ≃ᵐ ((j : J)→{i // g i=j}→X) where
   toEquiv := degreeGateCoordinateGroup g
-  measurable_toFun := measurable_pi_lambda _ (fun _=>measurable_pi_lambda _ (fun i=>measurable_pi_apply i.1))
-  measurable_invFun := measurable_pi_lambda _ (fun i=>(measurable_pi_apply (⟨i,rfl⟩ : {q // g q=g i})).comp (measurable_pi_apply (g i)))
+  measurable_toFun := Measurable.of_eval (fun _=>Measurable.of_eval (fun i=>measurable_pi_apply i.1))
+  measurable_invFun := Measurable.of_eval (fun i=>(measurable_pi_apply (⟨i,rfl⟩ : {q // g q=g i})).comp (measurable_pi_apply (g i)))
 
 /-- Exact grouping of independent finite clock coordinates into
 disjoint path, used-core, and off-path subtree blocks. This is a
@@ -49,8 +49,10 @@ theorem degree_gate_measure_group_coordinates {I J X : Type*} [Fintype I] [Finty
       · intro H j i
         obtain ⟨i,hi⟩ := i
         subst j
+        change E.symm x i ∈ s i
         exact H i
       · intro H i
+        change x (g i) ⟨i,rfl⟩ ∈ s i
         exact H (g i) ⟨i,rfl⟩
     rw [hPre,Measure.pi_pi]
     change (∏ j,ν j (Set.univ.pi fun i : {i // g i=j}=>s i.1))=_

@@ -35,7 +35,7 @@ theorem forest_flat_last_shadow (F : Finset E→Prop)
       pathMean (forestLiftBottom R (forestPolarizedDown F hDC m hm0)) (f ∘ forestShadowLabels) := by
   unfold uniformFaceLastShadow
   rw [forest_flat_empty_moment]
-  simp only [sdiff_empty,card_empty,Nat.sub_zero,Function.comp_apply]
+  simp only [sdiff_empty,card_empty,Nat.sub_zero]
   have he (x : ForestLiftTop F m) := forest_down_mean_flat F hDC m hm0 x f
   have eqF : ((fun T : Finset (E⊕Fin m)=>(∑ i∈T,f (T.erase i))/(m:ℝ)) ∘ forestLiftTopLabels)=
       fun x=>pathMean (forestPolarizedDown F hDC m hm0 x) (f ∘ forestShadowLabels) := funext (fun x=>(he x).symm)
@@ -93,7 +93,7 @@ theorem forest_lift_gap_from_all_links (F : Finset E→Prop)
     have he : ∃ x' : ForestLiftTop F m,forestLiftTopLabels x'=forestLiftTopLabels x := ⟨x,rfl⟩
     change g (forestLiftTopLabels x)=f x
     unfold g
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact congrArg f (forest_lift_top_labels_injective F m he.choose_spec)
   have hv0 : uniformFaceVariance Q ∅ g=finiteVariance R f := by
     unfold Q uniformFaceVariance

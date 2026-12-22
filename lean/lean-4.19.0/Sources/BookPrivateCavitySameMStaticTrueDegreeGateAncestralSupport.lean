@@ -37,7 +37,7 @@ theorem degree_gate_positive_support_card (s : DegreeGateCoverChart) (hs : degre
     apply disjoint_left.mpr
     intro e he hp'
     exact hne (hs q (hX hq) p (hX hp) ((degree_gate_spoke_top he).symm.trans (degree_gate_spoke_top hp')))
-  rw [degree_gate_positive_support_shape,card_insert_of_not_mem hRoot,card_biUnion hPair]
+  rw [degree_gate_positive_support_shape,card_insert_of_notMem hRoot,card_biUnion hPair]
   simp_rw [degree_gate_spokes_card]
   simp [mul_comm,Nat.add_comm]
 
@@ -51,11 +51,11 @@ theorem degree_gate_positive_support_vertices_mem (X : Finset Offer) (x : ℕ) :
   · rintro (h|⟨e,⟨q,hq,he⟩,he'⟩)
     · rcases h with rfl|rfl <;> simp
     · rcases mem_insert.mp he with rfl|he
-      · simp only [mem_insert,mem_singleton] at he'
+      · simp only at he'
         exact Or.inr (Or.inr ⟨q,hq,by tauto⟩)
       · rw [mem_singleton] at he
         subst e
-        simp only [mem_insert,mem_singleton] at he'
+        simp only at he'
         exact Or.inr (Or.inr ⟨q,hq,by tauto⟩)
   · rintro (rfl|rfl|⟨q,hq,rfl|rfl|rfl⟩)
     · exact Or.inl (Or.inl rfl)
@@ -75,7 +75,7 @@ theorem degree_gate_ancestor_birth_vertices (X : Finset Offer) (H : DegreeGateAn
     (q.a=0 ∨ q.a=1 ∨ q.a∈X.image Offer.c) ∧
       (q.b=0 ∨ q.b=1 ∨ q.b∈X.image Offer.c) := by
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro q hq hqk
       have hf := H q hq
       rcases mem_insert.mp hf with hf|hf
@@ -114,7 +114,7 @@ theorem degree_gate_ancestor_vertices_card (s : DegreeGateCoverChart) (hs : degr
       · exact Or.inr (Or.inl h)
       · obtain ⟨q,hq,hqv⟩ := mem_image.mp h
         exact Or.inr (Or.inr ⟨q,hq,Or.inr (Or.inr hqv.symm)⟩)
-  rw [hSet,card_insert_of_not_mem,card_insert_of_not_mem]
+  rw [hSet,card_insert_of_notMem,card_insert_of_notMem]
   · rw [card_image_of_injOn (fun q hq u hu h=>hs q (hX hq) u (hX hu) h)]
     omega
   · intro h

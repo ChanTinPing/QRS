@@ -26,7 +26,7 @@ theorem forest_original_anchor_row_exponent (R k B : ℝ) (hR : 1≤R)
     simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_le hR
       (show (53/100:ℝ)≤1 by norm_num)
   have hθ : 0≤θ := by unfold θ; positivity
-  have he : θ*(B+1)=tr/(4*R*(B+1)) := by unfold θ; field_simp; ring
+  have he : θ*(B+1)=tr/(4*R*(B+1)) := by unfold θ; field_simp [hR0.ne',hBp.ne']
   refine ⟨hθ,?_,?_⟩
   · change θ*(B+1)≤1
     rw [he]

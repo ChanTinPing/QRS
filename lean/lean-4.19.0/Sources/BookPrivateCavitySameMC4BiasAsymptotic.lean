@@ -32,7 +32,7 @@ theorem c4StaticBias_scaled_bound (d p D V Q R K L η : ℝ)
   calc
     _ ≤ ((L+6)*η)*d^5+(L*(L+5*K+23)+(K+30)*L^2)*d^4 := by
       linarith only [hb,hQ',hV',hC,hR]
-    _ = _ := by field_simp [hd₀.ne']; ring
+    _ = _ := by field_simp [hd₀.ne']
 
 theorem c4StaticBias_scaled_tendsto {I : Type*} (l : Filter I)
     (d p D V Q R η : I→ℝ) (K L : ℝ) (hL : 0≤L)

@@ -39,10 +39,12 @@ theorem DegreeGateParameterJet.exp_wellFormed (F : DegreeGateParameterJet) (U : 
   obtain ⟨h₀,h₁,h₂⟩ := hF a ha
   refine ⟨h₀.exp,?_,?_⟩
   · convert h₀.exp.mul h₁ using 1
+    · rfl
     simp only [exp]
     ring
   · convert h₀.exp.mul (h₂.add (h₁.pow 2)) using 1
-    simp only [exp]
+    · rfl
+    simp only [exp, Pi.add_apply, Pi.pow_apply]
     ring
 
 end

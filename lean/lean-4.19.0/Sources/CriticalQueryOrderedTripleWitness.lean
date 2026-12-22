@@ -15,6 +15,7 @@ open Finset
 variable {V : Type*} [DecidableEq V]
 noncomputable section
 
+set_option linter.unusedSectionVars false in
 theorem offDiag_card_eq_twice_choose (S : Finset V) :
     S.offDiag.card = 2 * S.card.choose 2 := by
   apply Nat.cast_inj (R := ℝ).mp

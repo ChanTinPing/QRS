@@ -49,7 +49,6 @@ theorem physical_integer_count_hsq
   have he : 4*(((xs.length:ℝ)*(((k:ℝ)+1)/U.card)-(R:ℝ)*p)^2/(4*h))=
       (((xs.length:ℝ)*(((k:ℝ)+1)/U.card)-(R:ℝ)*p)^2/h) := by
     field_simp [hh.ne']
-    ring
   linarith only [hA,hB',he]
 
 #print axioms physical_integer_count_hsq

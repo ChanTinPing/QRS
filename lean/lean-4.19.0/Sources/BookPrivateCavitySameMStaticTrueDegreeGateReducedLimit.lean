@@ -9,7 +9,7 @@ open Finset Filter MeasureTheory JSP960.TerminalInvariants JSP960.RemovalProcess
 open scoped Classical Topology
 noncomputable section
 
-theorem degree_gate_sync_one_rebuilt_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_one_rebuilt_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (u v : ℕ) (s0 : Offer) (T : Finset Offer) (τ : Offer) (hτ : τ∈T)
     (hRoot : canonicalEdge u v∉τ.edges) {d k : ℕ} (hdk : d+1≤k) :
     let s := degreeGateCoverStart u v s0
@@ -45,7 +45,7 @@ theorem degree_gate_sync_one_rebuilt_approx (μ : Measure ℝ) [IsProbabilityMea
   simpa only [degreeGateSyncPay,degree_gate_mean_one,empty_union,toList_toFinset,
     degreeGateFiniteRootPruned,degreeGateFiniteRoot] using hBound
 
-theorem degree_gate_sync_one_rebuilt_limit (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_one_rebuilt_limit (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (u v : ℕ) (s0 : Offer) (T : Finset Offer) (τ : Offer) (hτ : τ∈T)
     (hRoot : canonicalEdge u v∉τ.edges) (L R : ℝ) :
     let s := degreeGateCoverStart u v s0

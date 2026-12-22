@@ -33,13 +33,13 @@ theorem native_cyclic_fine_fibre_range_mean
   have hA : 0<eventProb P (NativeCyclicPinnedAcyclic G U r K e₀) :=
     eventProb_of_positive_atom _ _ _ h hu
   unfold nativeFiniteKeyFibre
-  rw [dif_pos hB]
+  rw [dite_eq_left hB]
   rw [native_cyclic_conditional_event_coincide P (fun e=>key e=key e₀)
     (NativeCyclicPinnedAcyclic G U r K e₀) hB hA
     (fun e=>native_cyclic_good_fine_fibre_iff G U r K e₀ e h0)]
   let T := {e : Fin r↪↥U // NativeCyclicPinnedAcyclic G U r K e₀ e}
-  letI : Fintype T := Fintype.ofFinite T
-  letI : Nonempty T := ⟨⟨e₀,h⟩⟩
+  let : Fintype T := Fintype.ofFinite T
+  let : Nonempty T := ⟨⟨e₀,h⟩⟩
   rw [finite_uniform_given_event_is_uniform_fibre _ hA]
   let E := nativeCyclicFrozenAcyclicEquiv G U r K e₀
   have hLaw : mapLaw (uniformFinite T) E=uniformFinite Y := forest_uniform_law_through_equiv E

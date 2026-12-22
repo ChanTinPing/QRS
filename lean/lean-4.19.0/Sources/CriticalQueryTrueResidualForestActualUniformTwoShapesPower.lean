@@ -71,7 +71,7 @@ theorem forest_actual_edit_two_shapes_uniform_types (α : ℝ) (hα : 0<α) :
   rw [←hw_eq] at hw
   refine ⟨hw,?_⟩
   intro V X E _ _ _ a b' S T H G D σ ω B₁ B₂ K
-  intro hN hNU hD hDU hB₁ hB₂ hK hσ hσ1 hσU hω hωU hDeg hCode hMean hSup hRMS
+    hN hNU hD hDU hB₁ hB₂ hK hσ hσ1 hσU hω hωU hDeg hCode hMean hSup hRMS
     hSpec hNear hNoLoop hSrc hReg W' hW'
   let A := forestAdjMatrix G
   have hN0 : 0<(H.card:ℝ) := (by positivity : 0<r^2/8).trans_le hN

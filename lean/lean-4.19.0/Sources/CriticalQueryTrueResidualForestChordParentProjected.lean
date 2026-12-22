@@ -35,9 +35,10 @@ theorem forest_clean_joint_mass_le_projected (H : Finset X) (G : SimpleGraph X)
   intro f hf
   let L := J++T.toList
   have hL : L.Nodup := List.nodup_append.mpr
-    ⟨hJn,T.nodup_toList,fun v hv hvt=>by
+    ⟨hJn,T.nodup_toList,fun v hv w hvt hvw=>by
+      subst w
       have hInJ : v∈J.toFinset := List.mem_toFinset.mpr hv
-      have hInT : v∈T := by simpa using hvt
+      have hInT : v∈T := by simpa using! hvt
       rw [hJ] at hInJ
       exact (mem_sdiff.mp hInJ).2 hInT⟩
   have hLU : L.toFinset=univ := by
@@ -61,8 +62,8 @@ theorem forest_clean_joint_mass_le_projected (H : Finset X) (G : SimpleGraph X)
     by_cases h : ∀ ij∈F,forestCleanChord G t (E.symm g) ij.1 ij.2
     · have hP : ∀ ij∈F,forestPhysicalParentClean G t g ij.1 ij.2 :=
         fun ij hij=>forest_clean_implies_parent_clean G t g _ _ (h ij hij)
-      rw [if_pos h,if_pos hP]
-    · simp only [if_neg h]
+      rw [ite_eq_left h,ite_eq_left hP]
+    · simp only [ite_eq_right h]
       split <;> norm_num
   refine hLe.trans_eq ?_
   rw [show L=J++T.toList from rfl,forest_chart_integrate_append]

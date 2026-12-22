@@ -43,15 +43,15 @@ theorem grid_probability_pair_tie (m : ℕ) {i j : E} (hij : i≠j) :
     apply sum_congr rfl
     intro x _
     by_cases heq : x i=x j
-    · rw [if_pos heq]
+    · rw [ite_eq_left heq]
       rw [sum_eq_single (x i)]
-      · rw [if_pos ⟨rfl,heq.symm⟩]
+      · rw [ite_eq_left ⟨rfl,heq.symm⟩]
       · intro z _ hz
-        rw [if_neg (fun h=>hz h.1.symm)]
+        rw [ite_eq_right (fun h=>hz h.1.symm)]
       · simp
-    · rw [if_neg heq]
+    · rw [ite_eq_right heq]
       symm
-      exact sum_eq_zero (fun z _=>if_neg (fun hz=>heq (hz.1.trans hz.2.symm)))
+      exact sum_eq_zero (fun z _=>ite_eq_right (fun hz=>heq (hz.1.trans hz.2.symm)))
   change probability B _ = q
   rw [hEq]
   simp_rw [hb]
@@ -68,7 +68,7 @@ theorem grid_probability_any_tie (m : ℕ) :
       (fun x=>∃ p : E×E, S p x) := by
     ext x
     simp only [Function.Injective, ne_eq,S, Prod.exists]
-    push_neg
+    push Not
     constructor <;> rintro ⟨a,b,h₁,h₂⟩ <;> exact ⟨a,b,h₂,h₁⟩
   rw [hEq]
   calc
@@ -99,7 +99,7 @@ theorem grid_chamber_iff_exists {m : ℕ} (x : E→Fin (m+1)) :
     apply e.symm.injective
     exact he.injective (by simpa using h)
   · intro hx
-    letI : LinearOrder E := LinearOrder.lift' x hx
+    let : LinearOrder E := LinearOrder.lift' x hx
     let e := Fintype.orderIsoFinOfCardEq E rfl
     exact ⟨e.toEquiv,e.strictMono⟩
 
@@ -156,16 +156,16 @@ theorem grid_rank_fibre_uniform_scaled (m : ℕ) (B : GridRank E→Prop) :
       apply sum_congr rfl
       intro x _
       by_cases h : ∃ e,gridChamber e x ∧ S e
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         obtain ⟨e,he⟩ := h
         rw [sum_eq_single e]
-        · rw [if_pos he]
+        · rw [ite_eq_left he]
         · intro f _ hfe
-          rw [if_neg (fun hf=>hfe (grid_chamber_unique hf.1 he.1))]
+          rw [ite_eq_right (fun hf=>hfe (grid_chamber_unique hf.1 he.1))]
         · simp
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         symm
-        exact sum_eq_zero (fun e _=>if_neg (fun he=>h ⟨e,he⟩))
+        exact sum_eq_zero (fun e _=>ite_eq_right (fun he=>h ⟨e,he⟩))
     rw [hOne]
     apply sum_congr rfl
     intro e _
@@ -173,7 +173,7 @@ theorem grid_rank_fibre_uniform_scaled (m : ℕ) (B : GridRank E→Prop) :
     · simp [he,c,grid_chamber_equal m e e₀,p]
     · simp [he,probability_const]
   have hTotal := hs (fun _=>True)
-  simp only [and_true,sum_const,card_univ,nsmul_eq_mul,if_true] at hTotal
+  simp only [and_true,sum_const,card_univ,nsmul_eq_mul,ite_true] at hTotal
   simp_rw [grid_chamber_iff_exists] at hTotal
   rw [hs B,hTotal]
   unfold probability
@@ -183,9 +183,9 @@ theorem grid_rank_fibre_uniform_scaled (m : ℕ) (B : GridRank E→Prop) :
   apply sum_congr rfl
   intro e _
   by_cases he : B e
-  · rw [if_pos he,if_pos he]
+  · rw [ite_eq_left he,ite_eq_left he]
     field_simp
-  · rw [if_neg he,if_neg he,mul_zero]
+  · rw [ite_eq_right he,ite_eq_right he,mul_zero]
 
 #print axioms grid_probability_any_tie
 #print axioms grid_rank_fibre_uniform_scaled

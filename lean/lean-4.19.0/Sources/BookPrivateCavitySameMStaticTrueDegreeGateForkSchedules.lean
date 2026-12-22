@@ -26,7 +26,7 @@ theorem degree_gate_fork_slots_card (k l r : ℕ) :
 theorem degree_gate_card_chamber {I : Type*} [Fintype I] {m : ℕ}
     (hm : Fintype.card I=m) {x : I→ℝ} (hx : Function.Injective x) :
     ∃ e : Fin m ≃ I,x∈chamber e := by
-  letI : LinearOrder I := LinearOrder.lift' x hx
+  let : LinearOrder I := LinearOrder.lift' x hx
   let e := Fintype.orderIsoFinOfCardEq I hm
   exact ⟨e.toEquiv,e.strictMono⟩
 

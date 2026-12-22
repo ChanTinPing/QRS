@@ -8,8 +8,6 @@ namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical
 noncomputable section
-private abbrev Mark (W : ℕ) := Option (Fin (W+3))
-
 def nativePGWFrame (s W : ℕ) (h : List (Mark W)) :=
   forestPlantedOrdinalDecode s (h.reverse.map (Option.map Fin.val))
 
@@ -32,7 +30,7 @@ theorem native_pgw_frame_step_valid (s W : ℕ) (h : List (Mark W)) (a : Mark W)
     | none => simpa [ForestPlantedOrdinalFrame.step,forestPlantedVisibleWidth,show forestPlantedVisibleWidth s W h=0 from ha0 rfl] using hLeft
     | some a =>
       have hpos := ha1 (by simp)
-      simp only [Option.map_some',ForestPlantedOrdinalFrame.step,forestPlantedVisibleWidth]
+      simp only [Option.map_some,ForestPlantedOrdinalFrame.step,forestPlantedVisibleWidth]
       omega
   · cases a <;> simp [ForestPlantedOrdinalFrame.step] <;> omega
   · cases a with

@@ -32,7 +32,7 @@ theorem normalizedForestRow_atom (U : Finset V) (w : V→ℝ)
     ∀ x∈U,p.mass x≤b/(a*(U.card:ℝ)) := by
   dsimp only
   intro x hx
-  simp only [normalizedForestRow,if_pos hx]
+  simp only [normalizedForestRow,ite_eq_left hx]
   have hB : 0≤b := ha.le.trans ((hw x hx).1.trans (hw x hx).2)
   have hn : 0<(U.card:ℝ) := by exact_mod_cast card_pos.mpr hU
   have hd : a*(U.card:ℝ)≤∑ y∈U,w y := by

@@ -45,8 +45,8 @@ theorem weightedPositivePath_pair_overlap (A : Ω→V→V→Bool) (hSym : ∀ ω
   refine (weightedTest_mono P hP _ (fun x=>positiveHostHit (A x) H) ?_).trans (hT4 H hc hCap ⟨r,hr⟩ hd)
   intro x hx
   obtain ⟨hf,hg'⟩ := Bool.and_eq_true_iff.mp hx
-  let f' : staticLabelledAlternatingPath (A x) L := ⟨f,by simpa only [positivePathEmbeddingBool,decide_eq_true_eq] using hf⟩
-  let g' : staticLabelledAlternatingPath (A x) L := ⟨g,by simpa only [positivePathEmbeddingBool,decide_eq_true_eq] using hg'⟩
+  let f' : staticLabelledAlternatingPath (A x) L := ⟨f,by simpa only [positivePathEmbeddingBool,decide_eq_true_eq] using! hf⟩
+  let g' : staticLabelledAlternatingPath (A x) L := ⟨g,by simpa only [positivePathEmbeddingBool,decide_eq_true_eq] using! hg'⟩
   simp only [positiveHostHit,decide_eq_true_eq]
   intro e hE
   rcases Finset.mem_union.mp (hsub hE) with hf|hg
@@ -91,7 +91,7 @@ theorem weightedPositiveChord_pair_overlap (A : Ω→V→V→Bool) (hSym : ∀ �
     rw [Finset.card_map,Finset.card_map]
     dsimp [F,G]
     rw [orientedPositiveChordEdges_card hL,orientedPositiveChordEdges_card hL]
-    cases h : chordRankKeepLast z <;> simp [chordRankKeepLast,a,h] <;> omega
+    cases h : chordRankKeepLast z <;> simp [chordRankKeepLast,a] <;> omega
   refine (weightedTest_mono P hP _ (fun x=>positiveHostHit (A x) H) ?_).trans (hT4 H hc' hCap ⟨r,hr⟩ hd)
   intro x hx
   obtain ⟨hf,hg'⟩ := Bool.and_eq_true_iff.mp hx

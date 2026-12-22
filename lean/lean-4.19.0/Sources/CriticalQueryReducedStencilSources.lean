@@ -106,7 +106,7 @@ theorem literal_connector_terminal_register
     (c.chain.strictly.monotone (Fin.zero_le (Fin.last c.steps))).trans_lt hTip
   have hStep := ordinal_chain_progress_at_full_path c.chain ls.length hTip
   have hP : ordinalChainPosition c.chain ls.length=Fin.last c.steps := Fin.ext hStep
-  simp only [LiteralConnectorSpec.register,if_pos hA,if_pos hAllow,hStep,hP,Nat.sub_self]
+  simp only [LiteralConnectorSpec.register,ite_eq_left hA,ite_eq_left hAllow,hStep,hP,Nat.sub_self]
 
 #print axioms reduced_source_factor_touches
 #print axioms literal_connector_terminal_register

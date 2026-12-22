@@ -49,7 +49,7 @@ theorem ref_macro_row_decomposition (R : Finset V) (x : Finset V→Bool) (i : �
       have hh := hc.all
       change s.found=s.processed∪s.queue.toFinset at hh
       simpa only [hQ,List.toFinset_nil,union_empty] using hh
-    refine ⟨by simp [hQ,hB],?_,?_,?_,?_⟩
+    refine ⟨by simp [hB],?_,?_,?_,?_⟩
     · rw [hB,hS,←hProc]
       exact ht.all
     · rw [hB]; exact ht.nodup
@@ -86,7 +86,7 @@ theorem ref_macro_row_decomposition (R : Finset V) (x : Finset V→Bool) (i : �
       · simp [hz,hMo hz]
       · simp [hz]
     exact ⟨by simpa only [hQ,List.tail_cons] using hB.2.2.1,hD,hB.2.2.2.2,hDS,
-      by simpa only [hQ,List.cons_ne_nil,if_false] using hB.2.1⟩
+      by simpa only [hQ,List.cons_ne_nil,ite_false] using hB.2.1⟩
 
 theorem ref_macro_discovered_aligned (R : Finset V) (x : Finset V→Bool) (i : ℕ) (hi : i≤R.card) :
     let s := referenceActionState R (fun _=>True) x i
@@ -111,18 +111,19 @@ theorem ref_macro_discovered_aligned (R : Finset V) (x : Finset V→Bool) (i : �
     refine ⟨?_,by rw [List.toFinset_append,hI.2.1,hStep.2.1],?_⟩
     · apply List.nodup_append.mpr
       refine ⟨hI.1,hStep.2.2.1,?_⟩
-      intro u hu hv
+      intro u hu v hv huv
+      subst v
       exact disjoint_left.mp hStep.2.2.2.1
         (by rw [←hI.2.1,List.mem_toFinset]; exact hu) (List.mem_toFinset.mpr hv)
     · have hLe : t.processed.card≤a.length := by
         rw [hL,hC,hStep.2.2.2.2]
-        cases hs : s.queue <;> simp [hs]
+        cases s.queue <;> simp
       have hTail : s.queue.tail=a.drop t.processed.card := by
         rw [hStep.2.2.2.2]
         cases hs : s.queue with
         | nil => simpa [hs] using hI.2.2
         | cons v L =>
-          simp only [List.cons_ne_nil,if_false]
+          simp only [List.cons_ne_nil,ite_false]
           rw [←List.drop_drop,←hI.2.2,hs]
           rfl
       rw [List.drop_append_of_le_length hLe,hStep.1,hTail]

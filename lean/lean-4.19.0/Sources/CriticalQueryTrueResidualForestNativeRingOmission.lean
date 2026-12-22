@@ -27,12 +27,12 @@ theorem forest_cyclic_omitted_position_rotate (A : V→V→ℝ) (J : Finset V)
       apply sum_congr rfl
       intro g _
       by_cases h : g 0∈J
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         simp_rw [eq_comm (a:=g 0)]
-        rw [sum_ite_eq',if_pos h]
-      · rw [if_neg h]
+        rw [sum_ite_eq',ite_eq_left h]
+      · rw [ite_eq_right h]
         simp_rw [eq_comm (a:=g 0)]
-        rw [sum_ite_eq',if_neg h]
+        rw [sum_ite_eq',ite_eq_right h]
 
 theorem forest_cyclic_omission_budget (A : V→V→ℝ) (J : Finset V)
     (hA : ∀ x y,0≤A x y) (m : ℕ) [NeZero m]
@@ -47,9 +47,9 @@ theorem forest_cyclic_omission_budget (A : V→V→ℝ) (J : Finset V)
       split
       · rename_i hg
         obtain ⟨i,hi⟩ := hg.2
-        simpa only [if_pos hi] using single_le_sum (f:=fun i : Fin m=>
+        simpa only [ite_eq_left hi] using single_le_sum (f:=fun i : Fin m=>
           if g i∈J then forestCyclicTapeWeight A g else 0)
-          (fun j _=>by dsimp only; split <;> positivity) (mem_univ i)
+          (fun j _=>by split <;> positivity) (mem_univ i)
       · exact sum_nonneg (fun j _=>by split <;> positivity)
     _ ≤ _ := by
       rw [sum_comm]

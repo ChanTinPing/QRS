@@ -98,7 +98,7 @@ theorem native_labelled_cycle_key_bad_true_zero
   intro e _
   have h := native_labelled_cycle_key_closed r K _
       (native_pairs_well_formed_relabel _ e (native_well_formed_ordinal_sample G r d S))
-  simp only [if_neg (not_not.mpr h),mul_zero]
+  simp only [ite_eq_right (not_not.mpr h),mul_zero]
 
 theorem native_labelled_cycle_key_bad_reference_zero (r : ℕ) (q : ℝ) (hq : 0<q) (hq' : q<1)
     (K : Finset ℕ) :
@@ -123,7 +123,7 @@ theorem native_labelled_cycle_key_bad_reference_zero (r : ℕ) (q : ℝ) (hq : 0
   intro e _
   have h := native_labelled_cycle_key_closed r K _
       (native_pairs_well_formed_relabel E e (native_well_formed_literal_pairs _ univ))
-  simp only [Function.comp_apply,if_neg (not_not.mpr h),mul_zero]
+  simp only [Function.comp_apply,ite_eq_right (not_not.mpr h),mul_zero]
 
 #print axioms native_labelled_cycle_key_closed
 #print axioms native_labelled_cycle_key_bad_true_zero

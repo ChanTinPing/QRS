@@ -18,7 +18,7 @@ theorem forest_finite_has_leaf [Nonempty V] (G : SimpleGraph V) (hG : G.IsAcycli
   let C := G.connectedComponentMk root
   let H := G.induce C.supp
   let φ : H →g G := ⟨Subtype.val,fun h=>h⟩
-  have hT : H.IsTree := ⟨C.connected_induce_supp,fun _ w cyc=>hG (w.map φ) (cyc.map Subtype.val_injective)⟩
+  have hT : H.IsTree := ⟨C.connected_toSimpleGraph,fun _ w cyc=>hG (w.map φ) (cyc.map Subtype.val_injective)⟩
   have hD : ∃ v : C.supp,H.degree v≤1 := by
     by_contra! h
     have hn : (2:ℕ)*Fintype.card (↥C.supp)≤∑ v,H.degree v := by
@@ -42,7 +42,7 @@ theorem forest_finite_has_leaf [Nonempty V] (G : SimpleGraph V) (hG : G.IsAcycli
     rcases hz with rfl|rfl
     · exact hx'
     · exact hy')
-  rw [card_insert_of_not_mem (by simpa using hN),card_singleton,card_neighborFinset_eq_degree] at hCard
+  rw [card_insert_of_notMem (by simpa using hN),card_singleton,card_neighborFinset_eq_degree] at hCard
   omega
 
 end

@@ -43,13 +43,15 @@ theorem fixed_count_labels_prefix_mean (M : List (C×X)→C→FiniteLaw X)
   | succ n ih =>
     cases j with
     | zero =>
-      have heq (z : Path X 0) : f z=f PUnit.unit := by cases z; rfl
+      change PUnit → ℝ at f
+      have heq (z : PUnit) : f z=f PUnit.unit := by cases z; rfl
       change pathMean (fixedCountExplicitUpdates M (n+1) h a) (fun _=>f PUnit.unit)=
-        pathMean (nilLaw : FiniteLaw (Path X 0)) f
+        pathMean (nilLaw : FiniteLaw PUnit) f
       unfold pathMean
       simp_rw [heq]
       simp only [←sum_mul,FiniteLaw.total,one_mul]
     | succ j =>
+      change X × Path X j → ℝ at f
       let Q := M h a.1
       let P := fun x=>fixedCountExplicitUpdates M n ((a.1,x)::h) a.2
       let P' := fun x=>fixedCountExplicitUpdates M j ((a.1,x)::h) (takeTape n j (by omega) a.2)

@@ -49,7 +49,7 @@ theorem degree_gate_uniform_of_eventual_geometric {X : Type*} (F : ℕ→X→ℝ
   exact hc.trans_lt (hM n hnM)
 
 theorem degree_gate_sync_uniform_derivative_limits (μ : Measure ℝ)
-    [IsProbabilityMeasure μ] [NoAtoms μ]
+    [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (hsize : s.roster.card≤s.graph.length)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) (t : Offer) :
@@ -75,7 +75,7 @@ theorem degree_gate_sync_uniform_derivative_limits (μ : Measure ℝ)
     obtain ⟨d,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show j≠0 by omega)
     have h := (Classical.choose_spec (hExists a ha)).2 d
     rw [Real.dist_eq,abs_sub_comm]
-    exact (by simpa only [P,dif_pos ha] using h : _≤degreeGateTail (T.card:ℝ) (3*(T.card:ℝ)) d)
+    exact (by simpa only [P,dite_eq_left ha] using h : _≤degreeGateTail (T.card:ℝ) (3*(T.card:ℝ)) d)
       |>.trans_lt (hN d (by omega))
   refine ⟨P,D,K,hP,hD,hK,fun a ha=>⟨?_,?_⟩⟩
   · apply hasDerivAt_of_tendstoUniformlyOn (f:=degreeGateSyncPay s T e m t) isOpen_Ioo (hD.mono Ioo_subset_Icc_self) ?_ ?_ ha

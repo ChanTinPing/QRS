@@ -13,7 +13,7 @@ theorem degree_gate_plan_label_range {N s : ℕ} (f : DegreeGatePlanLabels N s) 
   apply List.ext_getElem
   · simp
   · intro i h h'
-    have hi : i<s+2 := by simpa using h'
+    have hi : i<s+2 := by simpa only [List.length_ofFn] using h'
     rw [List.getElem_map,List.getElem_range',List.getElem_ofFn]
     simp [degreeAuxFill,hi]
 

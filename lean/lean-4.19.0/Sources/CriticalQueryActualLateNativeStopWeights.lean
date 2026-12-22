@@ -78,7 +78,7 @@ theorem native_stop_hole_average_bill (G : SimpleGraph V) [DecidableRel G.Adj]
       let P := orderedTrueTape G W j T
       by_cases hw : 0<P.mass w
       · by_cases h : firstLateEmpty K j (mapPath Prod.fst j w)=some j
-        · simp only [h,if_true,mul_one]
+        · simp only [h,ite_true,mul_one]
           simpa only [mul_comm] using mul_le_mul_of_nonneg_left
             (hCost j (Nat.le_of_lt_succ (mem_range.mp hj)) w hw h) hw.le
         · simp [h]

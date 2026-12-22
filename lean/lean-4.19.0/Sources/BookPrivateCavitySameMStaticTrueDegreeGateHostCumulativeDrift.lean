@@ -40,7 +40,7 @@ theorem degree_gate_drift_energy_accumulate {V : Type*} [Fintype V]
     unfold degreeGateVectorSq at hX ⊢
     refine (sum_le_sum (fun v _=>hP v)).trans ?_
     rw [←mul_sum, sum_add_distrib, ←sum_div, ←sum_div]
-    exact mul_le_mul_of_nonneg_left (add_le_add_right hX _) (add_nonneg hS hb.le)
+    exact mul_le_mul_of_nonneg_left (add_le_add_left hX _) (add_nonneg hS hb.le)
 
 theorem degree_gate_energy_three_sum {V : Type*} [Fintype V] (x y z : V→ℝ) :
     degreeGateVectorSq (fun v=>x v+y v+z v)≤3*(degreeGateVectorSq x+degreeGateVectorSq y+degreeGateVectorSq z) := by

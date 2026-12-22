@@ -27,7 +27,7 @@ theorem native_nested_finite_conditioning {X : Type*} [Fintype X]
   apply eqLaw_of_mass
   funext x
   rw [native_conditional_mass_at,native_conditional_mass_at,native_conditional_mass_at]
-  by_cases hA' : A x <;> by_cases hB' : B x <;> simp only [hA',hB',if_true,if_false,
+  by_cases hA' : A x <;> by_cases hB' : B x <;> simp only [hA',hB',ite_true,ite_false,
     false_and,and_false,true_and,zero_div]
   rw [native_conditioned_eventProb_ratio,div_div_div_cancel_right₀ hA.ne']
 
@@ -57,9 +57,9 @@ theorem native_positive_event_has_atom {X : Type*} [Fintype X] (P : FiniteLaw X)
     apply sum_eq_zero
     intro x _
     by_cases hx : A x
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       exact le_antisymm (h x hx) (P.nonneg x)
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
   linarith
 
 #print axioms native_nested_finite_conditioning

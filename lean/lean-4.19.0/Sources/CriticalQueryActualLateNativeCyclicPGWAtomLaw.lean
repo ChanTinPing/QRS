@@ -27,7 +27,7 @@ theorem native_pgw_canvas_some_card {r W T L : ℕ}
   change nativeCyclicCanvasOptionKey (forestPlantedCoreCanvasPerm
     (if hr : D.known≤r then nativeCanvasLift hr (forestPlantedDecoratedOrdinalPairs
       (nativeCyclicCanonicalSeedPairs 0 ls) D) else none) σ)=_ at hC
-  rw [dif_pos hR] at hC
+  rw [dite_eq_left hR] at hC
   unfold nativeCanvasLift forestPlantedCoreCanvasPerm nativeCyclicCanvasOptionKey at hC
   rw [native_pgw_lift_decoration_exact r ls D hR hP] at hC
   have he : nativeCycleKeyFromPairs r (E.image (Prod.map σ σ))=C := Option.some.inj hC
@@ -57,7 +57,7 @@ theorem native_pgw_canonical_atom_labelled_path {r W T L : ℕ}
   intro P Q
   unfold nativeCyclicCanonicalPgwKernel
   dsimp only
-  rw [if_pos hSeed,native_pgw_kernel_atom_mass]
+  rw [ite_eq_left hSeed,native_pgw_kernel_atom_mass]
   unfold eventProb
   rw [Fintype.sum_prod_type]
   apply sum_congr rfl
@@ -80,11 +80,11 @@ theorem native_pgw_canonical_atom_labelled_path {r W T L : ℕ}
   rw [hFactor]
   apply congrArg (fun z=>P.mass w*z)
   by_cases hw : nativeCyclicCanonicalForestLegal r W T ls.sum w
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     by_cases hk : D.known=C.1.card
     · let m := (finCongr hk).embeddingCongr (Equiv.refl (Fin r))
-      letI : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
-      letI : Nonempty (Fin D.known↪Fin r) := ⟨m.symm (Classical.choice inferInstance)⟩
+      let : Fintype (Fin D.known↪Fin r) := Fintype.ofFinite _
+      let : Nonempty (Fin D.known↪Fin r) := ⟨m.symm (Classical.choice inferInstance)⟩
       have h := native_pgw_canvas_to_prefix_injection r W T ls w hw.2.2.1
       dsimp only at h
       rw [h,←forest_uniform_law_through_equiv m.symm,map_comp_law,forest_planted_map_mass_event]
@@ -96,15 +96,15 @@ theorem native_pgw_canonical_atom_labelled_path {r W T L : ℕ}
       exact if_congr ⟨fun h=>⟨hk,h⟩,by rintro ⟨he,h⟩; exact h⟩ rfl rfl
     · have hNo (e : Fin C.1.card↪Fin r) : ¬nativePgwQualifiedPlacement u C w e :=
         fun hn=>hk ((hS e).mp hn).2.choose
-      simp only [hNo,if_false,sum_const_zero]
+      simp only [hNo,ite_false,sum_const_zero]
       unfold forestPlantedCoreCanvasRelabel
       rw [map_comp_law,forest_planted_map_mass_event]
       unfold eventProb
       apply sum_eq_zero
       intro σ _
       simp only [Function.comp_apply]
-      rw [if_neg (fun h=>hk (native_pgw_canvas_some_card u w hw σ C h).symm)]
-  · rw [if_neg hw]
+      rw [ite_eq_right (fun h=>hk (native_pgw_canvas_some_card u w hw σ C h).symm)]
+  · rw [ite_eq_right hw]
     have hNo (e : Fin C.1.card↪Fin r) : ¬nativePgwQualifiedPlacement u C w e :=
       fun hn=>hw ((hS e).mp hn).1
     simp [hNo,dummy]

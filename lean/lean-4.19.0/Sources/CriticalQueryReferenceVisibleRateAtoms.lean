@@ -30,7 +30,7 @@ theorem referenceMarkOutcome_tag (bin : A→J) (w : Option A→Bool) (j : J) :
   classical
   unfold referenceMarkOutcome
   by_cases hpar : w none=true
-  · rw [if_pos hpar]
+  · rw [ite_eq_left hpar]
     split
     · rename_i h
       constructor
@@ -44,7 +44,7 @@ theorem referenceMarkOutcome_tag (bin : A→J) (w : Option A→Bool) (j : J) :
       · intro hEq; cases hEq
       · rintro ⟨a,_,hExact⟩
         exact (h ⟨a,hExact⟩).elim
-  · rw [if_neg hpar]
+  · rw [ite_eq_right hpar]
     constructor
     · intro hEq; cases hEq
     · rintro ⟨a,_,hExact⟩
@@ -56,7 +56,7 @@ theorem referenceMarkOutcome_none (bin : A→J) (w : Option A→Bool) :
   classical
   unfold referenceMarkOutcome
   by_cases hpar : w none=true
-  · rw [if_pos hpar]
+  · rw [ite_eq_left hpar]
     split <;> simp [hpar]
   · simp [hpar]
 
@@ -79,17 +79,17 @@ theorem referenceMarked_tag_rate (bin : A→J) (j : J) (q : ℝ) (hp : 0≤q) (h
     by_cases hw : referenceMarkOutcome bin w=some (some j)
     · obtain ⟨a,ha,hm⟩ := (referenceMarkOutcome_tag bin w j).mp hw
       have haT : a∈T := mem_filter.mpr ⟨mem_univ _,ha⟩
-      rw [if_pos hw,Finset.sum_eq_single a]
+      rw [ite_eq_left hw,Finset.sum_eq_single a]
       · simp [E,hm]
       · intro b hb hba
         have hnot : ¬E b w := fun h => hba (reference_unique_single_mark w b a h hm)
-        rw [if_neg hnot]
+        rw [ite_eq_right hnot]
       · exact fun h => (h haT).elim
-    · rw [if_neg hw]
+    · rw [ite_eq_right hw]
       apply (sum_eq_zero fun a ha => ?_).symm
       have hnot : ¬E a w := fun h => hw ((referenceMarkOutcome_tag bin w j).mpr
         ⟨a,(mem_filter.mp ha).2,h⟩)
-      rw [if_neg hnot]
+      rw [ite_eq_right hnot]
   rw [hSum]
   simp_rw [E,p,reference_mark_exactly_one]
   rw [sum_const,nsmul_eq_mul]

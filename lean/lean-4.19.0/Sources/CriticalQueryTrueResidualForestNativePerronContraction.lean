@@ -155,9 +155,8 @@ theorem forest_perron_centered_contraction (A : V→V→ℝ) (φ : V→ℝ)
   have hm : ∑ x,φ x^2*f x=S*m := by
     unfold m π forestPerronMass
     simp only [div_mul_eq_mul_div,←sum_div]
+    dsimp only [S] at hS ⊢
     field_simp [hS.ne']
-    dsimp only [S]
-    ring
   have hg : ∑ x,φ x*g x=0 := by
     unfold g
     simp only [←mul_assoc,←pow_two,mul_sub,sum_sub_distrib,←sum_mul,hm,S,sub_self]
@@ -176,22 +175,20 @@ theorem forest_perron_centered_contraction (A : V→V→ℝ) (φ : V→ℝ)
     unfold P forestPerronTransition
     simp only [div_mul_eq_mul_div,←sum_div]
     have hSum : (∑ y,A x y*g y)=(∑ y,A x y*φ y*f y)-m*(lam*φ x) := by
-      simp only [g,mul_sub,mul_assoc,sum_sub_distrib,←mul_sum]
+      simp only [g,mul_sub,mul_assoc,sum_sub_distrib]
       have h := hev x
       rw [←h]
       simp only [←mul_assoc,←sum_mul]
       ring
     rw [hSum]
     field_simp [hLam.ne',(hp x).ne']
-    ring
   have hMetric (x : V) :
       π x*(forestKernelApply univ (fun x y=>P x y-π y) f x)^2=
         (forestKernelApply univ A g x)^2/(lam^2*S) := by
     rw [hK]
     unfold π forestPerronMass
+    dsimp only [S] at hS ⊢
     field_simp [hLam.ne',(hp x).ne',hS.ne']
-    dsimp only [S]
-    ring
   have hInput : ∑ x,π x*f x^2 = (∑ x,φ x^2*f x^2)/S := by
     unfold π forestPerronMass
     simp only [div_mul_eq_mul_div,←sum_div]
@@ -203,6 +200,7 @@ theorem forest_perron_centered_contraction (A : V→V→ℝ) (φ : V→ℝ)
   have h' := h.trans (mul_le_mul_of_nonneg_left hF (show 0≤34*L^2 by positivity))
   apply (div_le_iff₀ (mul_pos (pow_pos hLam _) hS)).mpr
   convert h' using 1
+  · rfl
   field_simp [hLam.ne',hS.ne']
 
 #print axioms forest_perron_centered_contraction

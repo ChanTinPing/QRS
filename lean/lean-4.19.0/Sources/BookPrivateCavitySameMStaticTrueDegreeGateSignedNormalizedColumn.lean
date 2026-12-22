@@ -45,7 +45,7 @@ theorem degree_gate_normalized_walk_columns (N r : ℕ) (G : Graph) (A : Finset 
     rw [H]
     apply (div_le_iff₀ (by positivity : 0<h^2)).mpr
     have hb := hRow e he
-    rw [show 4/h*h^2=4*h by field_simp [hh.ne']; ring]
+    rw [show 4/h*h^2=4*h by field_simp [hh.ne']]
     linarith only [hb]
   · have H := degree_gate_walk2_l2_actual_no_large N r G A hA hG hT (2*h)
       (by positivity) hRow e he

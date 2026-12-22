@@ -25,7 +25,10 @@ theorem forest_hom_factor_exact (H : Finset X) (G : SimpleGraph X)
   induction t generalizing p with
   | nil =>
     cases a
-    simp [forestHomFactorWeight,forestLabelings]
+    have hm : PUnit.unit ∈ forestLabelings H G .nil p := Finset.mem_singleton_self _
+    have hc : (forestLabelings H G .nil p).card = 1 := Finset.card_singleton _
+    erw [ite_eq_left hm,hc]
+    simp [forestHomFactorWeight]
   | cons c s hc hs =>
     rcases a with ⟨x,a,b⟩
     rw [forestHomFactorWeight,hc,hs]
@@ -34,9 +37,9 @@ theorem forest_hom_factor_exact (H : Finset X) (G : SimpleGraph X)
     · by_cases ha : a∈forestLabelings H G c (some x)
       · by_cases hb : b∈forestLabelings H G s p
         · have hm := hmem.mpr ⟨hx,ha,hb⟩
-          rw [if_pos hm,if_pos ha,if_pos hb]
+          erw [ite_eq_left hm,ite_eq_left ha,ite_eq_left hb]
           unfold forestRawMarkRow
-          rw [if_pos hx]
+          rw [ite_eq_left hx]
           let C := ((forestLabelings H G c (some x)).card:ℝ)
           let R := ((forestLabelings H G s p).card:ℝ)
           let S : ℝ := ∑ x∈forestAllowed H G p,((forestLabelings H G c (some x)).card:ℝ)
@@ -51,10 +54,9 @@ theorem forest_hom_factor_exact (H : Finset X) (G : SimpleGraph X)
           rw [htot]
           change C/S*(1/C)*(1/R)=1/(S*R)
           field_simp [hC.ne',hS.ne',hR.ne']
-          ring
-        · rw [if_neg (fun h=>hb (hmem.mp h).2.2),if_neg hb]; simp
-      · rw [if_neg (fun h=>ha (hmem.mp h).2.1),if_neg ha]; simp
-    · rw [if_neg (fun h=>hx (hmem.mp h).1)]; simp [hx,forestRawMarkRow]
+        · erw [ite_eq_right (fun h=>hb (hmem.mp h).2.2),ite_eq_right hb]; simp
+      · erw [ite_eq_right (fun h=>ha (hmem.mp h).2.1),ite_eq_right ha]; simp
+    · erw [ite_eq_right (fun h=>hx (hmem.mp h).1)]; simp [hx,forestRawMarkRow]
 
 end
 end JSP960.CriticalQuery.FixedSample

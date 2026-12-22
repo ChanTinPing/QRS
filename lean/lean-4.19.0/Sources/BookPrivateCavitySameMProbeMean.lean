@@ -50,7 +50,7 @@ theorem empiricalProbeMean_square (mass : Ω→ℝ) (Z : I→Ω→ℝ) (σ κ : 
   rw [hform]
   calc
     _ ≤ (n*(σ+n*κ))/n^2 := div_le_div_of_nonneg_right hsum' (sq_nonneg n)
-    _ = _ := by field_simp [hn.ne']; ring
+    _ = _ := by field_simp [hn.ne']
 
 theorem empiricalProbeMean_tail (mass : Ω→ℝ) (Z : I→Ω→ℝ) (σ κ r : ℝ)
     (hm : ∀ w,0≤mass w) (hr : 0<r)

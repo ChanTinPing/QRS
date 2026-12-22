@@ -105,7 +105,7 @@ theorem xor_length_two_center_exact (A : V→V→Bool) (m : ℝ) (u v x w y : V)
     have h := congrArg₂ (· * ·) hS₁ hS₂
     have hr : tipSign A u v x*tipSign A u v w*(tipSign A u v w*tipSign A u v y) =
         (tipSign A u v w)^2*(tipSign A u v x*tipSign A u v y) := by ring
-    dsimp only at h
+
     rw [hr,tipSign_sq A u v w hw,one_mul] at h
     linarith
   rw [hS,one_mul,tipPairWeight]

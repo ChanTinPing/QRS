@@ -62,7 +62,7 @@ def forestCorePacketCursor (k : ℕ) (hk : k≤Fintype.card V)
     (w : ForestCorePacket V) : CanonicalCursor V :=
   let J := (forestCorePacketNonzero w).biUnion id
   forestPlantedCursor J (k-J.card) (by
-    rw [card_sdiff (subset_univ J),card_univ]
+    rw [card_sdiff_of_subset (subset_univ J),card_univ]
     omega)
 
 def forestCoreActualDecoratedTapeLaw
@@ -118,7 +118,7 @@ theorem forest_core_literal_eager_janossy_atom
   classical
   intro J v T tape F Q
   have hT : T=forestPlantedCursor J (k-J.card) (by
-      rw [card_sdiff (subset_univ J),card_univ];omega) := by
+      rw [card_sdiff_of_subset (subset_univ J),card_univ];omega) := by
     unfold T v forestCorePacketCursor
     simp only [forest_core_packet_nonzero_01]
     rfl
@@ -135,7 +135,7 @@ theorem forest_core_literal_eager_janossy_atom
     rw [hSt]
     exact forest_planted_fifo_start G _ X _ (nodup_toList J) (by simpa using hX) (subset_univ X)
   have hQua (X : Finset V) (hX : J⊆X) (hXk : X.card=k) :
-      T.quota=(X∩T.state.unseen).card := by rw [hQuota,hJ X hX,card_sdiff hX,hXk]
+      T.quota=(X∩T.state.unseen).card := by rw [hQuota,hJ X hX,card_sdiff_of_subset hX,hXk]
   have hS' : J⊆S := hSeedS
   have hIs := hInit S hS'
   have hqs := hQua S hS' hS
@@ -187,8 +187,8 @@ theorem forest_core_literal_eager_janossy_atom
         rw [hA,(hh X hX hxk).mpr hRun]
     dsimp only
     by_cases hY : J⊆X ∧ TrueBFSRun G X T.state ys F ∧ forestClosedCoreCensus G K B X
-    · rw [if_pos hY,if_pos (he.mpr hY)]
-    · rw [if_neg hY,if_neg (fun hh=>hY (he.mp hh))]
+    · rw [ite_eq_left hY,ite_eq_left (he.mpr hY)]
+    · rw [ite_eq_right hY,ite_eq_right (fun hh=>hY (he.mp hh))]
   have hPlant :
       (pathLaw (trueComponentKernel G T) [] n).mass tape=
       sliceMean ((univ : Finset V)\J) (k-J.card)
@@ -215,8 +215,8 @@ theorem forest_core_literal_eager_janossy_atom
       simpa only [hSt,toList_toFinset] using he
     dsimp only
     by_cases hp : forestPlantedEagerTape G T X n=tape
-    · rw [if_pos hp,if_pos (he'.mp hp)]
-    · rw [if_neg hp,if_neg (fun h=>hp (he'.mpr h))]
+    · rw [ite_eq_left hp,ite_eq_left (he'.mp hp)]
+    · rw [ite_eq_right hp,ite_eq_right (fun h=>hp (he'.mpr h))]
   have hRun' : TrueBFSRun G S (forestPlantedFIFOState univ J.toList) ys F := hSt ▸ hRun
   have hRe := forest_closed_core_census_tape_product G univ S J.toList (nodup_toList J)
     (by simpa using hS') (subset_univ S) hRun' hClosed K B hC

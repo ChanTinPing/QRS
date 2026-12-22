@@ -84,7 +84,7 @@ theorem hsq_productLaw_le {X : Type*} [Fintype X] (d : ℕ) (K L : Fin d → Fin
       unfold hsq; positivity
     have hp := mul_le_mul_of_nonneg_right (aff_le_one (K 0) (L 0)) hn
     simp only [one_mul] at hp
-    exact add_le_add_left (hp.trans (ih _ _)) _
+    exact add_le_add le_rfl (hp.trans (ih _ _))
 
 /-- Joint Poissonized child/mark comparison for any number of bins. The
 zero coordinate is the unmarked count (rates bounded below); marked bins

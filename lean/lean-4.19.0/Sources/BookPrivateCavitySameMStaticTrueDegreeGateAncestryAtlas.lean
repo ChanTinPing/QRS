@@ -31,11 +31,11 @@ theorem degree_gate_ancestral_code_atlas (s : DegreeGateCoverChart) (hs : Degree
       DegreeGateStrictCone q (degreeGateResourceAddress s hs e he) := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
-      rw [degreeGateAncestralBirths,dif_pos rfl,degree_gate_resource_address_root]
-      simp only [List.toFinset_nil,image_empty,Finset.not_mem_empty,false_iff]
+      rw [degreeGateAncestralBirths,dite_eq_left rfl,degree_gate_resource_address_root]
+      simp only [List.toFinset_nil,image_empty,Finset.notMem_empty,false_iff]
       rintro ⟨y,L,he⟩
       have he := congrArg List.length he
       simp at he
@@ -45,12 +45,12 @@ theorem degree_gate_ancestral_code_atlas (s : DegreeGateCoverChart) (hs : Degree
       have hp := degree_gate_tree_parent_decreases s e t ht.1 ht.2
       have hpk : p.2<k := hp.2.trans_le hk.le
       have hI := ih p.2 hpk p hp.1 rfl
-      rw [degree_gate_resource_address_step s hs e he h,degreeGateAncestralBirths,dif_neg h]
+      rw [degree_gate_resource_address_step s hs e he h,degreeGateAncestralBirths,dite_eq_right h]
       change q∈(degreeGateAncestralBirths s hs p hp.1++[t]).toFinset.image (degreeGateCandidateCode s hs) ↔
         DegreeGateStrictCone q (degreeGateResourceAddress s hs p hp.1++[(s.physical t,degreeGatePaintEdge s.φ e)])
       rw [degree_gate_strict_cone_snoc]
       have hCode : degreeGateCandidateCode s hs t=(degreeGateResourceAddress s hs p hp.1,s.physical t) := by
-        rw [degreeGateCandidateCode,dif_pos ht.1]
+        rw [degreeGateCandidateCode,dite_eq_left ht.1]
         rfl
       rw [←hCode,←hI,List.toFinset_append,List.toFinset_cons,List.toFinset_nil,insert_empty_eq,Finset.image_union,Finset.image_singleton,
         Finset.mem_union,Finset.mem_singleton]
@@ -71,11 +71,11 @@ theorem degree_gate_pair_ancestry_roster_exact (u v : ℕ) (s₀ : Offer)
   have hN := degree_gate_ancestral_code_atlas s hs (degreeGateBirthParent n.1) (s.live n.1 n.2).1 q
   have hEM : (E m).1.1=degreeGateResourceAddress s hs (degreeGateBirthParent m.1) (s.live m.1 m.2).1 := by
     change (degreeGateCandidateCode s hs m.1).1=_
-    rw [degreeGateCandidateCode,dif_pos m.2]
+    rw [degreeGateCandidateCode,dite_eq_left m.2]
     rfl
   have hEN : (E n).1.1=degreeGateResourceAddress s hs (degreeGateBirthParent n.1) (s.live n.1 n.2).1 := by
     change (degreeGateCandidateCode s hs n.1).1=_
-    rw [degreeGateCandidateCode,dif_pos n.2]
+    rw [degreeGateCandidateCode,dite_eq_left n.2]
     rfl
   rw [Finset.image_union,Finset.mem_union,hM,hN,←hEM,←hEN]
   constructor

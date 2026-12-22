@@ -8,7 +8,8 @@ open JSP960.RemovalTerminalLaw JSP960.TerminalInvariants JSP960.RemovalProcess
 open scoped BigOperators
 
 noncomputable def restrictedRoster (s : LadderState) (hs : 1≤s.last) (N : ℕ)
-    (a b : Fin N) (g : Graph) (Q : (Fin (s.last+1) → Fin N) → Prop) := by
+    (a b : Fin N) (g : Graph) (Q : (Fin (s.last+1) → Fin N) → Prop) :
+    Finset (Fin (s.last+1) → Fin N) := by
   classical
   exact (ladderLiveRoster s hs N a b g).filter Q
 

@@ -47,7 +47,7 @@ theorem residual_total_pairs_of_neighbor_lists
         have hY : y∈hostHits G z P := H (by simp)
         exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hY).2.symm⟩,(mem_filter.mp hX).2.symm⟩
       exact (card_le_card hSub).trans (hB x y hxy)
-    _ = _ := by simp [sum_const,nsmul_eq_mul]
+    _ = _ := by simp [sum_const]
 
 /-- Squared pair-overcount payment at the genuine late hole, uniform
 over the processed set. Each triple overcount is paid by a pair of
@@ -86,7 +86,7 @@ theorem residual_overcount_square_bound
     unfold residualOvercount
     refine (Nat.sub_le ..).trans ?_
     exact (sum_le_sum fun y hy=>hB y x (fun H=>disjoint_left.mp hU hx (H ▸ hy))).trans_eq
-      (by simp [sum_const,nsmul_eq_mul])
+      (by simp [sum_const])
   calc
     _ ≤ ∑ x∈U,(P.card*B)*residualOvercount G P x :=
       sum_le_sum (fun x hx => by rw [pow_two]; exact Nat.mul_le_mul_right _ (hMax x hx))

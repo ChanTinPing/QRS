@@ -153,8 +153,8 @@ theorem degree_tracked_suffix (tr : List (Event O)) (hs : Supported A tr)
       have he : (revDone.reverse++ .enter o::todo).Nodup:=hSplit ▸ hUnique
       have hn : .enter o∉revDone := by
         intro h
-        exact (List.disjoint_left.mp (List.nodup_append.mp he).2.2 (List.mem_reverse.mpr h))
-          List.mem_cons_self
+        exact (List.nodup_append.mp he).2.2 _ (List.mem_reverse.mpr h) _
+          List.mem_cons_self rfl
       rcases degree_tracked_fresh_step A S o hAct hn hOrigin with h|h
       · obtain ⟨S',hOrigin'⟩:=h
         exact ih _ hAfter S' hOrigin'
@@ -240,14 +240,15 @@ theorem degree_single_edge_actual_clean_or_extra
     exact hx⟩
   have hs : RawSupport (·=c) tr :=
     fun _ _ _ h=>(single_replay_admits_actual_prefix hinit c hr fuel t get hcap h).2
+  have hErase : (lift tr legal).map erase = tr := erase_lift tr legal
   have hN : (lift tr legal).Nodup := List.Nodup.of_map erase (by
-    rw [erase_lift]; exact canonicalVisits_nodup c fuel t get hcap)
+    rw [hErase]; exact canonicalVisits_nodup c fuel t get hcap)
   rcases degree_tracked_suffix A (lift tr legal)
     (supported_lift (·=c) tr legal hinit hs) hN (lift tr legal) [] rfl T hInit with H|H
   · exact Or.inl H
   · obtain ⟨pre,o,post,hh,E,hE⟩:=H
     have hh' := congrArg (List.map erase) hh
-    rw [erase_lift,List.map_append,List.map_cons] at hh'
+    rw [hErase,List.map_append,List.map_cons] at hh'
     exact Or.inr ⟨pre,o,post,hh',E,hE⟩
 
 #print axioms degree_single_edge_actual_clean_or_extra

@@ -25,9 +25,9 @@ theorem forest_short_induced_tape_weight (G : SimpleGraph V) (hTF : NoTriangle G
       · rw [h] at hC
         exact hTF _ _ _ (hA i) hC (hA (i+1))
       · rw [h] at hC
-        exact hTF _ _ _ (hA j) (G.symm hC) (hA (j+1))
+        exact hTF _ _ _ (hA j) (G.symm.symm _ _ hC) (hA (j+1))
     simp only [forestInducedTape,hNo,not_false_eq_true,and_true]
-  · push_neg at hA
+  · push Not at hA
     obtain ⟨i,hi⟩ := hA
     have hz : forestCyclicTapeWeight (forestAdjMatrix G) g=0 :=
       prod_eq_zero (mem_univ i) (by simp [forestAdjMatrix,hi])

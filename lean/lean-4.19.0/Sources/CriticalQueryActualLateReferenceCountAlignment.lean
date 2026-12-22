@@ -72,7 +72,6 @@ theorem ordinary_reference_count_state_aligned (R : Finset V) (x : Finset V→Bo
         unfold out physicalReferenceCountStep physicalReferenceIntegerCount
         change s.queue.head?.map _=_
         simp only [hQ,List.head?_cons,Option.map_some]
-        change some _=some _
         apply congrArg some
         apply Fin.ext
         exact min_eq_right hB
@@ -96,7 +95,7 @@ theorem ordinary_reference_count_kernel_from_calendar (R : Finset V) (x : Finset
   let h := referenceGraphHistory (physicalReferenceCountStep R W) i x
   have he := ordinary_reference_count_state_aligned R x W i hW hi
   have hRm : (R\s.found).card=R.card-(ordinalFromCounts h).known := by
-    rw [card_sdiff (referenceActionState_clean R (fun _=>True) x i).found,←he.2]
+    rw [card_sdiff_of_subset (referenceActionState_clean R (fun _=>True) x i).found,←he.2]
   have hE : s.queue=[]↔(ordinalFromCounts h).queue=[] := by
     rw [←List.length_eq_zero_iff,←List.length_eq_zero_iff,he.1]
   change physicalReferenceCountKernel R W q hq hq1 s=

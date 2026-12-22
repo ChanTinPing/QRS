@@ -34,7 +34,7 @@ theorem host_new_row_signed_depletion
     apply sum_congr rfl
     intro y hy
     have hn : y≠x := fun he=>hX (he ▸ hy)
-    exact if_neg hn
+    exact ite_eq_right hn
   have he := exact_fresh_depletion G univ D R x
   change (hostHits G x (actualUnseen G univ D R)).card+
       (∑ y∈D,(hostHits G y B).card)+physicalForcedNeighborLoss G D R x =

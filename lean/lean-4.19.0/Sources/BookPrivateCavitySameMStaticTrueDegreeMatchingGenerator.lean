@@ -38,7 +38,7 @@ theorem match_energy_one_generator_term (S : Finset V) (e : V×V)
     have h' := mem_erase.mp h.2
     simp [responseDriftContribution,h.1,h'.1]
   rw [he]
-  simp only [responseDriftContribution,true_or,or_true,if_true]
+  simp only [responseDriftContribution,true_or,or_true,ite_true]
   have hN : (∑ v∈afterLinkPair S e,2*θ v*(θ v-post e v))+
       ((∑ v∈afterLinkPair S e,(post e v)^2)-(∑ v∈afterLinkPair S e,(θ v)^2)) =
       ∑ v∈afterLinkPair S e,(post e v-θ v)^2 := by

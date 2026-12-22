@@ -62,7 +62,7 @@ theorem reduced_source_sigma_weight_with_local_roster {F : AbstractOrdinalFIFO} 
   have H := reduced_source_sigma_weight p b i (S b i) P v
   rw [H]
   unfold shortPieceKernel
-  simp only [if_pos rfl,if_true]
+  simp only [ite_true]
 
 theorem reduced_piece_local_earlier {F : AbstractOrdinalFIFO} {J : Type*} (m : J→ℕ)
     (p : (b : J)→Fin (m b)→ℕ) (b : J) (hp : StrictMono (p b))

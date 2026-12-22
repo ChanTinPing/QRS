@@ -31,7 +31,7 @@ theorem reference_all_cycle_intensity_le (r : ℕ) (q : ℝ) (hq : 0≤q) :
     (∑ A∈referenceAllCycleMaskFamily r,q^A.card)≤
       ∑ m∈(range r).filter (fun m=>3≤m+1),referenceCycleRate ((r:ℝ)*q) m := by
   let L := (range r).filter (fun m=>3≤m+1)
-  have hd : L.toSet.PairwiseDisjoint (referenceCycleMaskFamily r) := by
+  have hd : Set.PairwiseDisjoint ↑L (referenceCycleMaskFamily r) := by
     intro m hm j hj hne
     apply Finset.disjoint_left.mpr
     intro A hA hB
@@ -63,7 +63,7 @@ theorem reference_cycle_intensity_log_upper (r : ℕ) (hr : 2≤r)
     have hh := (Real.hasSum_pow_div_log_of_abs_lt_one (show |c|<1 by rwa [abs_of_nonneg hc])).mul_left (1/2:ℝ)
     convert hh using 1
     · funext m
-      simp only [f,referenceCycleRate,Nat.cast_add,Nat.cast_one]
+      simp only [f,referenceCycleRate]
       field_simp
     · ring
   have hs : ∑ m∈range r,f m≤-Real.log (1-c)/2 :=

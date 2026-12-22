@@ -36,9 +36,9 @@ theorem residual_centered_column_sum_bound (C : V→V→ℝ) (P : Finset V) (A B
       intro y hy
       by_cases H : x=y
       · subst y
-        simp only [if_true]
+        simp only [ite_true]
         exact (hDiag x).trans (le_add_of_nonneg_right hB)
-      · simpa only [H,if_false,zero_add] using hOff x y H
+      · simpa only [H,ite_false,zero_add] using hOff x y H
     _ = _ := by
       have h (x : V) (hx : x∈P) : (∑ y∈P,((if x=y then A else 0)+B))=A+(P.card:ℝ)*B := by
         rw [sum_add_distrib,sum_const,nsmul_eq_mul]
@@ -69,7 +69,7 @@ theorem residual_centered_gram_diagonal (c : V→V→ℝ) (x : V) (θ B S : ℝ)
       nlinarith only [h1,h2]
     _ ≤ _ := by
       rw [sum_add_distrib,←mul_sum,sum_const,card_univ,nsmul_eq_mul]
-      exact add_le_add_right (mul_le_mul_of_nonneg_left hSum hB) _
+      exact add_le_add_left (mul_le_mul_of_nonneg_left hSum hB) _
 
 end
 end JSP960.CriticalQuery.FixedSample

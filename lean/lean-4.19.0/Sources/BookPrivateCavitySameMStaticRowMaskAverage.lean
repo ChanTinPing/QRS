@@ -41,7 +41,7 @@ theorem row_susceptibility_mask_average
     obtain ⟨hc,h⟩ := Classical.choose_spec (hWitness g t hT)
     exact ⟨hc,fun b he hG=>by simpa [cover,hG] using h b he (hCap g b hG)⟩
   have h := retained_roster_card_expectation weight hW orig cover good q ε hq hq' hGood edges
-    (fun g t ht=> (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec g t ht).1) hq) _).trans hSmall)
+    (fun g t ht=> (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec g t ht).1) hq) _).trans hSmall)
     (fun g t ht b hG he=>(hSpec g t ht).2 b he hG)
   simp_rw [orig,rowMarkedTupleRoster_card] at h
   apply h.trans_eq
@@ -52,6 +52,6 @@ theorem row_susceptibility_mask_average
   apply Finset.sum_congr rfl
   intro b _
   unfold cover
-  cases h : good g b <;> simp [h]
+  cases h : good g b <;> simp
 
 end JSP960.BookPrivateCavity.SameM

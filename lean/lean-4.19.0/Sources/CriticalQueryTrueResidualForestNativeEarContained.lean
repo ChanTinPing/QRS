@@ -42,7 +42,7 @@ theorem forest_inside_chordless_support_equal (G : SimpleGraph V) (n m : ℕ) [N
     have hP : G.Adj (e x) (e p) := by rw [←hi,hp]; exact hAdj i
     have hR : G.Adj (e x) (e r) := by
       rw [←hi,hr]
-      exact G.symm (by simpa only [sub_add_cancel] using hAdj (i-1))
+      exact G.symm.symm _ _ (by simpa only [sub_add_cancel] using hAdj (i-1))
     have hNe : p≠r := by
       intro h
       exact forest_cycle_both_neighbors_distinct m hm i (hg (hp.symm.trans (h ▸ hr)))

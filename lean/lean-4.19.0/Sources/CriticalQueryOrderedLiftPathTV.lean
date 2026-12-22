@@ -29,9 +29,9 @@ theorem remain_generic_costSum (P Q : List (A×Z)→FiniteLaw (A×Z)) (e : ℝ) 
     by_cases hA : a≤e
     · by_cases hB : a+b≤e
       · have H : b≤e-a := by linarith
-        rw [if_pos hA,if_pos hB]
+        rw [ite_eq_left hA,ite_eq_left hB]
         change (if b≤e-a then some ((e-a)-b) else none)=some (e-(a+b))
-        rw [if_pos H]
+        rw [ite_eq_left H]
         congr 1
         ring
       · have H : ¬ b≤e-a := by intro h; exact hB (by linarith)
@@ -60,12 +60,12 @@ theorem tv_from_reverse_path_upper_bill
     apply sum_congr rfl
     intro w _
     dsimp only
-    rw [remain_generic_costSum L K e he]
+    simp only [remain_generic_costSum L K e he]
     by_cases hX : costSum (fun g=>hsq (L g) (K g)) (finalHistory n [] w)≤e
     · simp [hX,not_lt.mpr hX]
     · simp [hX,lt_of_not_ge hX]
   rw [hFail] at H
-  exact fun X=>(H X).trans (add_le_add_right (probability_mono _ _ _
+  exact fun X=>(H X).trans (add_le_add_left (probability_mono _ _ _
     (fun y hy=>hy.trans_le (hLe _))) _)
 
 #print axioms tv_from_reverse_path_upper_bill

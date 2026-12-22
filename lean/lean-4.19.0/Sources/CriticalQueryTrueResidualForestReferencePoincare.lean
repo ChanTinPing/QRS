@@ -52,6 +52,5 @@ theorem forest_reference_poincare_from_polarized
   rw [ht]
   refine hP.trans_eq ?_
   field_simp [(sub_pos.mpr hp1).ne']
-  ring
 end
 end JSP960.CriticalQuery.Predictable

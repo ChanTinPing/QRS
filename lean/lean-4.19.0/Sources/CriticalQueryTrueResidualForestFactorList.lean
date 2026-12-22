@@ -45,7 +45,7 @@ theorem forest_stationary_root_compensation (H : Finset X) (A : X→X→ℝ)
   apply sum_congr rfl
   intro x hx
   field_simp [hD,hN,hd x hx]
-  ring
+
 
 end
 end JSP960.CriticalQuery.FixedSample

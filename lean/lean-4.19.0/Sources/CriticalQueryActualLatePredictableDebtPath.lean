@@ -53,7 +53,7 @@ theorem actual_late_pay_predictable_path
     have hs := actual_late_pay_predictable_increment G Wh T W d hW hC D t b e hN hD ht hb hp hp1
       f s hPot hRem h w.1.1 w.1.2 hi hLen ha hz
     dsimp only at hh hs ⊢
-    simp only [score,if_true,finalHistory]
+    simp only [score,ite_true,finalHistory]
     apply (abs_add_le _ _).trans
     exact (add_le_add hs hh).trans_eq (by ring)
 
@@ -133,7 +133,7 @@ theorem actual_late_signed_processed_potential_budget
   change |X|≤literalLateDebt G D p0 b U e C at hPay
   change |Q|≤b*((active C.state.queue).length:ℝ) at hB
   exact (abs_sub (A+X) Q).trans
-    ((add_le_add ((abs_add_le A X).trans (add_le_add_left hPay _)) hB).trans_eq (by ring))
+    ((add_le_add ((abs_add_le A X).trans (add_le_add_right hPay _)) hB).trans_eq (by ring))
 
 #print axioms actual_late_signed_processed_potential_budget
 end

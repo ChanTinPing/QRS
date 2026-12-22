@@ -25,7 +25,8 @@ theorem forest_normalizer_degree_child (H : Finset X) (w d : X→ℝ) (s : Finse
   have hn : (none : Option I) ∉ s.map emb := by simp [emb]
   have hs' : ∀ x ∈ H,∑ i ∈ insert none (s.map emb),|u i x|≤T := by
     intro x hx
-    simpa only [sum_insert hn,sum_map] using hs x hx
+    rw [sum_insert hn,sum_map]
+    exact hs x hx
   have hlinear : |∑ i ∈ insert none (s.map emb),forestExpect H w (u i)|≤v := by
     rw [sum_insert hn,sum_map]
     change |forestExpect H w d+∑ i ∈ s,forestExpect H w (m i)|≤v
@@ -35,9 +36,10 @@ theorem forest_normalizer_degree_child (H : Finset X) (w d : X→ℝ) (s : Finse
   simp only [prod_insert hn,prod_map,sum_insert hn,sum_map] at hh
   change |forestExpect H w (fun x=>(1+d x)*∏ i ∈ s,(1+m i x))-1| ≤
     v+Real.exp T*(forestL2 H w d+∑ i ∈ s,forestL2 H w (m i))^2 at hh
-  refine hh.trans (add_le_add_left (mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg T)) v)
+  refine hh.trans (add_le_add_right (mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg T)) v)
   apply pow_le_pow_left₀ (add_nonneg (Real.sqrt_nonneg _) (sum_nonneg (fun _ _=>Real.sqrt_nonneg _)))
   apply add_le_add hD
+  change (∑ i ∈ s, forestL2 H w (m i)) ≤ (s.card:ℝ)*M
   simpa only [sum_const,nsmul_eq_mul] using sum_le_sum hnorm
 
 theorem forest_log_near_one (x : ℝ) (hx : 1/2≤x) : |Real.log x|≤2*|x-1| := by

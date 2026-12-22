@@ -67,7 +67,7 @@ theorem forest_actual_all_witnesses_pattern_upper (H : Finset X) (G : SimpleGrap
   have hpD : ∀ x∈H,0<forestHostDegree H (forestAdjMatrix G) x := fun x hx=>hd.trans_le (hMin x hx)
   have hne : H.Nonempty := card_pos.mp (by exact_mod_cast hN)
   have hH := forest_allowed_nonempty_from_degree H G hpD
-  have hP : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hP : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hPos := forest_labelings_pos_of_allowed H G hH t none hP
   have hA := forest_physical_chart_valid H G t hne hH
   obtain ⟨C,T,w,hMark,hSize,hC,hTrace,hOld⟩:=forest_clean_joint_mass_le_projected H G t F hne hH

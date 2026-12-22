@@ -25,12 +25,12 @@ theorem degreeAuxGeometry_next (N i : ℕ) (z : DegreeAuxState) (hz : degreeAuxG
   classical
   by_cases hTrue : degreeAuxTrue (physicalCompleteOffers N) good i z
   · unfold degreeAuxRoster at ht
-    rw [if_pos hTrue] at ht
+    rw [ite_eq_left hTrue] at ht
     obtain ⟨u,hu,rfl⟩ := mem_map.mp ht
     have ha := (hz.2.2 hTrue.1).step ((mem_filter.mp hu).2)
     exact ⟨ha.1,ha.2.1,fun _=>ha⟩
   · unfold degreeAuxRoster at ht
-    rw [if_neg hTrue] at ht
+    rw [ite_eq_right hTrue] at ht
     obtain ⟨u,hu,rfl⟩ := mem_map.mp ht
     have hn := uniform_three_delete_nodup z.graph u hz.1
     have hc := uniform_three_delete_length z.graph u hz.1 hu

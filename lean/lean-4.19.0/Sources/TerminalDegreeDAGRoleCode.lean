@@ -59,7 +59,7 @@ theorem degree_dag_ordered_code (g : Graph) (U : Finset ℕ)
   let f (i : Fin xs.length) : Fin n := ⟨xs.get i,hBound _ (List.get_mem xs i)⟩
   obtain ⟨hZ,hU⟩:=degree_fresh_labels U zs (degree_dag_fresh U ts h)
   have hN' : xs.Nodup := by
-    refine List.nodup_append.mpr ⟨hN,hZ,?_⟩
+    refine List.nodup_append'.mpr ⟨hN,hZ,?_⟩
     intro x hx hy
     exact hU x hy (by simpa [←hRoots] using hx)
   have hF : Function.Injective f := fun _ _ he=>

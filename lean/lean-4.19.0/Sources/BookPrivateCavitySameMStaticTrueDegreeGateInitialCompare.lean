@@ -17,7 +17,7 @@ def degreeGateFiniteRootPruned (s : DegreeGateCoverChart) (T : Finset Offer)
 /-- Actual pre-killed resource configurations may be arbitrary.
 Truncating a large cover with all those gates restricted to the
 smaller roster costs only one layer in the same factorial bound. -/
-theorem degree_gate_finite_root_pruned_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_finite_root_pruned_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) {d j : ℕ} (hdj : d+1≤j)
     (S : Finset Offer) (hS : S⊆(degreeGateLayers T s j).roster) :

@@ -14,7 +14,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 theorem finite_indicator_coordinate_mass (Q : FiniteLaw V) (z : V) :
     pathMean Q (fun x=>if x=z then (1:ℝ) else 0)=Q.mass z := by
   unfold pathMean
-  simp only [mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,if_true]
+  simp only [mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,ite_true]
 
 theorem finite_map_coordinate_mass_as_mean {X : Type*} [Fintype X]
     (Q : FiniteLaw X) (f : X→V) (z : V) :

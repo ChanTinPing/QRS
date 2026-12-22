@@ -27,7 +27,7 @@ theorem root_neighbors_exact (G : SimpleGraph V) [DecidableRel G.Adj]
   · rintro ⟨hzS,haz⟩
     have hd : z∉D := fun h => hPast z h a ha haz.symm
     have hzU : z∈U := (mem_union.mp (hS hzS)).resolve_left hd
-    have hne : z≠a := fun h => G.loopless a (h ▸ haz)
+    have hne : z≠a := fun h => G.irrefl (v := a) (h ▸ haz)
     exact ⟨hzS,⟨hne,hzU⟩,haz⟩
   · rintro ⟨hzS,_,haz⟩
     exact ⟨hzS,haz⟩

@@ -38,11 +38,13 @@ theorem native_reference_roster_restriction_tv {r k : ℕ} (e : Fin k↪Fin r)
     funext w
     ext ij
     obtain ⟨i,j⟩ := ij
-    simp [read,readEnumerationPairs,literalInducedPairs,referenceRosterGraph,hS,R]
+    simp only [read,readEnumerationPairs,mem_filter,mem_univ,true_and]
+    simp only [literalInducedPairs,mem_filter,mem_product]
+    simp [referenceRosterGraph,hS]
   have h := native_reference_nested_veto_tv S R hSS q hq h1
   dsimp only at h
   have hEdge : R.card.choose 2=r.choose 2 := by simp [R]
-  have hD : (R\S).card=r-k := by rw [card_sdiff hSS]; simp [R,S]
+  have hD : (R\S).card=r-k := by rw [card_sdiff_of_subset hSS]; simp [R,S]
   rw [hEdge,hD] at h
   rw [hRestr,←hPure]
   intro E

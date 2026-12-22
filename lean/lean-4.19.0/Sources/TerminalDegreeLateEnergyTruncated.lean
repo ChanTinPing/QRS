@@ -47,7 +47,7 @@ theorem terminal_late_prefix_predictor_tail {V : Type*} [Fintype V] [Nonempty V]
         simpa [A,bd,qe,bv,hg,hQ,bit] using (terminal_late_outcome_prob_le_one
           (suffixLaw T (host g w)) (fun u=>decide (t<terminalVectorEnergy (D (suffixTerminal T (host g w) u))))).trans
           (le_add_of_nonneg_right h0)
-      · simp only [bd,qe,bv,hg,hQ,not_true_eq_false,false_and,true_and,if_true,decide_false,bit,if_false,zero_add]
+      · simp [bd, qe, bv, hg, hQ, bit]
         have hi : A w≤prob (suffixLaw T (host g w))
             (fun u=>decide (t/4<∑ v,(D (suffixTerminal T (host g w) u) v-Q (host g w) v)^2)) := by
           unfold A prob
@@ -66,7 +66,6 @@ theorem terminal_late_prefix_predictor_tail {V : Type*} [Fintype V] [Nonempty V]
         have hh := div_le_div_of_nonneg_right hB (show 0≤t/4 by positivity)
         convert hh using 1
         field_simp [ht.ne']
-        ring
     · simpa [bd,qe,bv,hg,bit,A] using terminal_late_outcome_prob_le_one (suffixLaw T (host g w))
         (fun u=>decide (t<terminalVectorEnergy (D (suffixTerminal T (host g w) u))))
   change PrefixMixture.mean (mixedLaw T H g)

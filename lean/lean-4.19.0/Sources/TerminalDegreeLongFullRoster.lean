@@ -39,12 +39,12 @@ theorem degree_long_marked_boundary_at_most_one {B L : ℕ} (hL : 0<L)
     degreeLongMarkerBoundary P≤1 := by
   rcases hLast with hw|hw
   · have hB : ¬ (P (Fin.last L)).2.1.val<B := by omega
-    simp only [degreeLongMarkerBoundary,degreeLongParentIndex,if_neg hB,
-      degreeBoundaryCharge,Option.some_ne_none,if_false,zero_add]
+    simp only [degreeLongMarkerBoundary,degreeLongParentIndex,ite_eq_right hB,
+      degreeBoundaryCharge,Option.some_ne_none,ite_false,zero_add]
     split <;> simp
   · have hB : ¬ (P (Fin.last L)).2.2.val<B := by omega
-    simp only [degreeLongMarkerBoundary,degreeLongParentIndex,if_neg hB,
-      degreeBoundaryCharge,Option.some_ne_none,if_false,add_zero]
+    simp only [degreeLongMarkerBoundary,degreeLongParentIndex,ite_eq_right hB,
+      degreeBoundaryCharge,Option.some_ne_none,ite_false,add_zero]
     split <;> simp
 
 theorem degree_long_full_edge_card {B L : ℕ} (P : DegreeRolePlan (B+L+1) (L+1))

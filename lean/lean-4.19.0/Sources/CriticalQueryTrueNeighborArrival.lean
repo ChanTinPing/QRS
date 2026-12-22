@@ -65,7 +65,7 @@ theorem true_pop_neighbor_factorial (G : SimpleGraph V) [DecidableRel G.Adj]
       expCoeff (B*((k:ℝ)/U.card)) j := by
   rw [trueReadSubset,pathMean_mapLaw]
   rw [pathMean_sliceLaw]
-  simpa only [Function.comp_def,inter_assoc] using
+  simpa only [Function.comp_def,inter_assoc,expCoeff] using
     true_neighbor_arrival_factorial_cap G U x w hxw B hcode k j hk
 
 /-- Common step envelope: a scheduler can mix operations without losing

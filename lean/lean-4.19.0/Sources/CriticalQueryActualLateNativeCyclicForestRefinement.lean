@@ -34,7 +34,7 @@ theorem native_conditional_fibre_mapLaw
     mapLaw (if h : 0<eventProb P B then nativeConditionalFiniteLaw P B h else P) f
   by_cases hB : 0<eventProb P B
   · have hA : 0<eventProb (mapLaw P f) A := hEq.symm ▸ hB
-    rw [dif_pos hA,dif_pos hB]
+    rw [dite_eq_left hA,dite_eq_left hB]
     apply finite_law_eq_of_path_means
     intro u
     rw [pathMean_mapLaw]
@@ -44,7 +44,7 @@ theorem native_conditional_fibre_mapLaw
     have h3 : (fun x=>if A x then u x else 0) ∘ f = (fun x=>if B x then (u ∘ f) x else 0) := rfl
     rw [h3] at h1
     exact mul_left_cancel₀ hB.ne' (h1.trans h2.symm)
-  · rw [dif_neg (by simpa only [hEq] using hB),dif_neg hB]
+  · rw [dite_eq_right (by simpa only [hEq] using hB),dite_eq_right hB]
 
 theorem native_half_l1_mapLaw_injection
     {A B : Type*} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]

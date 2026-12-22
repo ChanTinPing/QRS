@@ -40,10 +40,10 @@ theorem native_uniform_injection_reparam (U : Finset V) (k : ℕ)
   have hu : r (τ.symm a)=τ.symm b := Equiv.swap_apply_left _ _
   change τ (r e)=b ↔ τ e=a
   calc
-    τ (r e)=b ↔ r e=τ.symm b := τ.apply_eq_iff_eq_symm_apply
+    τ (r e)=b ↔ r e=τ.symm b := τ.eq_symm_apply.symm
     _ ↔ r e=r (τ.symm a) := by rw [hu]
     _ ↔ e=τ.symm a := r.injective.eq_iff
-    _ ↔ τ e=a := τ.apply_eq_iff_eq_symm_apply.symm
+    _ ↔ τ e=a := τ.eq_symm_apply
 
 omit [Fintype V] in
 theorem native_injection_image_card (U : Finset V) (k : ℕ) (e : Fin k↪↥U) :
@@ -68,7 +68,7 @@ theorem native_injection_pairs_on_image (G : SimpleGraph V) [DecidableRel G.Adj]
     obtain ⟨i,j⟩:=z
     have he (i : Fin k) : (f i).val=(e i).val := rfl
     unfold nativeInjectionPairs literalInducedPairs readEnumerationPairs
-    simp only [Function.comp_apply,Prod.fst,Prod.snd,he,mem_filter,mem_product,mem_univ,true_and,hS,(e _).property]
+    simp only [Function.comp_apply,he,mem_filter,mem_product,mem_univ,true_and,hS,(e _).property]
   rw [hE,uniform_read_enumeration_independent S _ f g]
   rfl
 
@@ -96,7 +96,6 @@ theorem native_labelled_hole_is_uniform_injection
   have hInside (σ : Equiv.Perm (Fin k)) :
       pathMean K (fun e=>f (read (σ.symm.toEmbedding.trans e)))=pathMean K (f ∘ read) := by
     have h := congrArg (fun Q=>pathMean Q (f ∘ read)) (native_uniform_injection_reparam U k σ.symm)
-    dsimp only at h
     rw [pathMean_mapLaw] at h
     exact h
   calc

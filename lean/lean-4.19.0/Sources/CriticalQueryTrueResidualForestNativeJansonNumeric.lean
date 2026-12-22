@@ -19,7 +19,7 @@ theorem forest_core_size_weighted_intensity_upper (G : SimpleGraph V) (S : Finse
     rw [←hU,card_image_of_injective _ hg,card_univ,Fintype.card_fin]
     exact hm
   rw [←sum_fiberwise_of_maps_to (s:=S) (t:=range M) (g:=fun D=>D.card-1)
-    (fun D hD=>mem_range.mpr (by change D.card-1<M; have := hCard D hD; have := hM D hD; omega))]
+    (fun D hD=>mem_range.mpr (by have := hCard D hD; have := hM D hD; omega))]
   have hf (m : ℕ) :
       (∑ D∈S.filter (fun D=>D.card-1=m),(D.card:ℝ)^2*q^D.card)≤T*(((m:ℝ)+1)*nu^m) := by
     have he : S.filter (fun D=>D.card-1=m)=S.filter (fun D=>D.card=m+1) := by
@@ -43,7 +43,7 @@ theorem forest_core_size_weighted_intensity_upper (G : SimpleGraph V) (S : Finse
       nlinarith only [H,H']
     · have he : S.filter (fun D=>D.card=m+1)=∅ := by
         ext D
-        simp only [not_mem_empty,iff_false,mem_filter]
+        simp only [notMem_empty,iff_false,mem_filter]
         intro h
         have := hCard D h.1
         omega

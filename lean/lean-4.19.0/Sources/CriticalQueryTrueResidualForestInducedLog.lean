@@ -16,11 +16,13 @@ theorem forest_labelings_nonempty (H : Finset X) (G : SimpleGraph X)
     (forestLabelings H G t p).Nonempty := by
   classical
   induction t generalizing p with
-  | nil => exact ⟨PUnit.unit,by simp [forestLabelings]⟩
+  | nil => exact ⟨PUnit.unit,Finset.mem_singleton_self _⟩
   | cons c s hc hs =>
     have hA : (forestAllowed H G p).Nonempty := by
       cases p with
-      | none => simpa [forestAllowed] using hH
+      | none =>
+        obtain ⟨x,hx⟩ := hH
+        exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
       | some x =>
         apply card_pos.mp
         have h := forest_allowed_some_card H G x
@@ -46,14 +48,15 @@ theorem forest_induced_log_relative (x Z g ε : ℝ) (hZ : 0<Z) (hg : 0<g)
     rw [Real.log_div hx.ne' hg.ne',Real.log_div hZ.ne' hg.ne',Real.log_div hx.ne' hZ.ne']
     ring
   rw [he]
-  exact (abs_add_le _ _).trans (add_le_add_left hb _)
+  exact (abs_add_le _ _).trans (add_le_add_right hb _)
 
 omit [DecidableEq X] in
 theorem forest_tree_card_total_hom (H : Finset X) (G : SimpleGraph X) (c : ForestShape) :
     ((forestLabelings H G (.cons c .nil) none).card:ℝ) =
       ∑ x ∈ H,forestHostHom H (forestAdjMatrix G) c x := by
   rw [forest_labelings_card_no_parent]
-  simp [forestLabelings]
+  have h : (forestLabelings H G .nil none).card = 1 := Finset.card_singleton _
+  rw [h,Nat.cast_one,mul_one]
 
 theorem forest_tree_induced_log (H : Finset X) (G : SimpleGraph X)
     (c : ForestShape) (D q ε : ℝ)
@@ -71,7 +74,7 @@ theorem forest_tree_induced_log (H : Finset X) (G : SimpleGraph X)
   have hZ := forest_labelings_nonempty H G hN' hd (.cons c .nil) none trivial
   have hZ' : 0<((forestLabelings H G (.cons c .nil) none).card:ℝ) := by exact_mod_cast card_pos.mpr hZ
   refine (forest_induced_log_relative _ _ _ ε hZ' (by positivity) hε hind.1 hind.2).trans ?_
-  exact add_le_add_right (by rw [forest_tree_card_total_hom]; exact hhom) _
+  exact add_le_add_left (by rw [forest_tree_card_total_hom]; exact hhom) _
 
 end
 end JSP960.CriticalQuery.FixedSample

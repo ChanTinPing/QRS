@@ -12,8 +12,8 @@ noncomputable section
 
 theorem degree_gate_birth_age_indexed (L : List Offer) (s i : ℕ) (t : Offer)
     (hT : L[i]?=some t) : i∈degreeGateBirthAgeIndices L s ↔ t.c<s := by
-  have hI := (List.getElem?_eq_some_iff.mp hT).choose
-  simp [degreeGateBirthAgeIndices,hI,hT]
+  obtain ⟨hI,hEq⟩ := List.getElem?_eq_some_iff.mp hT
+  simp [degreeGateBirthAgeIndices,hI,hEq]
 
 private theorem degree_gate_fork_plan_cast (k l r l' r' : ℕ)
     (hl : l=l') (hr : r=r') (D : DegreeGateForkPlanCode k l r) :

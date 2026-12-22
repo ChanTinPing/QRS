@@ -10,7 +10,7 @@ noncomputable section
 theorem forest_binomial_mass_mgf (N : ℕ) (q s : ℝ) :
     (∑ j∈range (N+1),forestBinomialMass N q j * Real.exp (s*(j:ℝ)))=
       (1+q*(Real.exp s-1))^N := by
-  have he (j : ℕ) : Real.exp (s*(j:ℝ))=(Real.exp s)^j := by rw [mul_comm,Real.exp_nat_mul]
+  have he (j : ℕ) : Real.exp (s*(j:ℝ))=(Real.exp s)^j := by rw [mul_comm,Real.exp_natCast_mul]
   simp_rw [forestBinomialMass,he]
   have H (j : ℕ) : (N.choose j:ℝ)*q^j*(1-q)^(N-j)*(Real.exp s)^j=
       (q*Real.exp s)^j*(1-q)^(N-j)*(N.choose j:ℝ) := by rw [mul_pow]; ring
@@ -32,7 +32,7 @@ theorem forest_binomial_mass_chernoff_centered (N : ℕ) (q s : ℝ)
   have hQ : 0≤1+q*(Real.exp s-1) := by
     linarith only [hq1,mul_nonneg hq (Real.exp_nonneg s)]
   have hu := pow_le_pow_left₀ hQ (by simpa only [add_comm] using h) N
-  rw [←Real.exp_nat_mul] at hu
+  rw [←Real.exp_natCast_mul] at hu
   refine hu.trans (Real.exp_le_exp.mpr ?_)
   have H := mul_le_mul_of_nonneg_left (show Real.exp s-1≤s+s^2 by linarith only [hExp])
     (show 0≤(N:ℝ)*q by positivity)

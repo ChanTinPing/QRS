@@ -119,7 +119,7 @@ theorem forest_planted_ordinal_eager_history
             ←intersection_quota_batch S F.state.unseen (hostHits G x F.state.unseen) (filter_subset _ _)]
           exact card_le_card inter_subset_right
       have hState : F'.state=actualPop G F.state x B.toList := by
-        simp only [F',ha,canonicalAdvance,hAct,dif_pos hValid]
+        simp only [F',ha,canonicalAdvance,hAct,dite_eq_left hValid]
       have hB : B.card≤W+2 := (card_le_card (hSub.trans (filter_subset_filter _ (subset_univ _)))).trans (hCap x)
       have hLi : L'=L++B.toList := by simp [hLS,ha,forestPlantedAnswerBirths]
       have hDi : D'=D.step (some B.card) := by
@@ -138,14 +138,15 @@ theorem forest_planted_ordinal_eager_history
       have hQueue' : L'.drop D'.processed=active F'.state.queue := by
         rw [hLi,hDi,hAct']
         change (L++B.toList).drop (D.processed+1)=(active F.state.queue).tail++B.toList
-        rw [List.drop_append_eq_append_drop,List.drop_add_one_eq_tail_drop,hQueue]
+        rw [List.drop_append,List.drop_add_one_eq_tail_drop,hQueue]
         have he : D.processed+1-L.length=0 := by omega
         rw [he,List.drop_zero]
       have hNo' : L'.Nodup := by
         rw [hLi]
         apply List.nodup_append.mpr
         refine ⟨hNo,B.nodup_toList,?_⟩
-        intro y hyL hyB
+        intro y hyL b hyB heq
+        subst b
         have hL : y∈F.state.processed∪oldActive F.state := by rw [←hSites]; exact List.mem_toFinset.mpr hyL
         have hU := hBU (mem_toList.mp hyB)
         rcases mem_union.mp hL with hp|ha

@@ -61,12 +61,12 @@ theorem native_filtered_support_read_injection {V : Type*} [Fintype V] [Decidabl
   obtain ⟨a,b⟩ := ab
   have hE : (a,b)∈E ↔ G.Adj (e a).val (e b).val := by
     unfold E nativeInjectionPairs literalInducedPairs readEnumerationPairs
-    simp [(e a).property,(e b).property]
+    simp
   change (a,b)∈(univ.filter (fun p=>p.1∈S ∧ p.2∈S ∧
         G.Adj (nativeFilteredSupportLift S (fun i=>(e i.val).val) d p.1)
           (nativeFilteredSupportLift S (fun i=>(e i.val).val) d p.2))) ↔
     (a,b)∈E.filter (fun p=>p.1∈S ∧ p.2∈S)
-  simp only [mem_filter,mem_univ,true_and,Prod.fst,Prod.snd,hE]
+  simp only [mem_filter,mem_univ,true_and,hE]
   by_cases ha : a∈S <;> by_cases hb : b∈S <;>
     simp [ha,hb,nativeFilteredSupportLift]
 

@@ -26,21 +26,21 @@ theorem degree_gate_catalog_address_inj (T : Finset Offer) (n : ℕ) :
         rfl
       | some y =>
         rcases y with l|r <;> exfalso <;>
-          simpa [degreeGateCatalogAddress,degreeGateWordPrepend] using congrArg Prod.fst H
+          simpa [degreeGateCatalogAddress,id,degreeGateWordPrepend] using! congrArg Prod.fst H
     | some x =>
       cases y with
       | none =>
         rcases x with l|r <;> exfalso <;>
-          simpa [degreeGateCatalogAddress,degreeGateWordPrepend] using congrArg Prod.fst H
+          simpa [degreeGateCatalogAddress,id,degreeGateWordPrepend] using! congrArg Prod.fst H
       | some y =>
         rcases x with l|r <;> rcases y with l'|r'
         all_goals
           have hQ := congrArg Prod.fst H
-          simp only [degreeGateCatalogAddress,id_eq,degreeGateWordPrepend,List.cons.injEq,Prod.mk.injEq] at hQ
+          simp only [degreeGateCatalogAddress,id,degreeGateWordPrepend,List.cons.injEq,Prod.mk.injEq] at hQ
         · have hv := Subtype.ext hQ.1.1
           subst v
           have hTail := congrArg Prod.snd H
-          simp only [degreeGateCatalogAddress,id_eq,degreeGateWordPrepend] at hTail
+          simp only [degreeGateCatalogAddress,id,degreeGateWordPrepend] at hTail
           have hz := ih _ _ (Prod.ext hQ.2 hTail)
           subst l'
           rfl
@@ -55,7 +55,7 @@ theorem degree_gate_catalog_address_inj (T : Finset Offer) (n : ℕ) :
         · have hv := Subtype.ext hQ.1.1
           subst v
           have hTail := congrArg Prod.snd H
-          simp only [degreeGateCatalogAddress,id_eq,degreeGateWordPrepend] at hTail
+          simp only [degreeGateCatalogAddress,id,degreeGateWordPrepend] at hTail
           have hz := ih _ _ (Prod.ext hQ.2 hTail)
           subst r'
           rfl

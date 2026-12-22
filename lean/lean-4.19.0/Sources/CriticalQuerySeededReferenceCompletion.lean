@@ -50,7 +50,7 @@ theorem seeded_reference_small_reach_finishes (R : Finset V) (roots : List V) (h
           unfold st
           rw [seededReferenceState_next]
           exact congrArg (fun t=>(seededReferenceFIFO R).run x t (st i))
-            (if_neg hNo : seededReferenceAdvance R g (st i)=0)
+            (ite_eq_right hNo : seededReferenceAdvance R g (st i)=0)
         exact hQ (hE ▸ he)
       obtain ⟨v,Q,he⟩ := List.exists_cons_of_ne_nil hQ'
       have hg : g (st i) := (hBound i).trans hHT
@@ -58,7 +58,7 @@ theorem seeded_reference_small_reach_finishes (R : Finset V) (roots : List V) (h
       have hs := seededReferenceState_clean R roots hRoots hND g x i
       have hNo : v∉(st i).processed := fun h=>disjoint_left.mp hs.disjoint h (by simp [st,he])
       have hP : (st (i+1)).processed=insert v (st i).processed := congrArg RefFIFOState.processed hPop
-      rw [hP,card_insert_of_not_mem hNo,ih hQ']
+      rw [hP,card_insert_of_notMem hNo,ih hQ']
   change (st H).queue=[]
   by_contra hN
   obtain ⟨v,Q,he⟩ := List.exists_cons_of_ne_nil hN

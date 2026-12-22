@@ -33,7 +33,7 @@ theorem degree_log_cylinder
   | ask o k ih =>
     by_cases hd : physical o∈seen ∨ reject h o=true
     · simp [degreeLogEval,hd]
-    · simp only [degreeLogEval,if_neg hd,List.mem_cons]
+    · simp only [degreeLogEval,ite_eq_right hd,List.mem_cons]
       constructor
       · intro he
         have hhead : y (key o)=x (key o) :=
@@ -97,7 +97,7 @@ theorem degree_log_eval_fibre
     by_cases hd : physical o∈seen ∨ reject h o=true
     · cases hb : test ([],none) <;> simp [degreeLogEval,degreeLogWeight,hd,hb,probability_const]
     · have hNot : key o∉U:=fun hh=>hd (Or.inl (hOld o hh))
-      simp only [degreeLogEval,degreeLogWeight,if_neg hd,Function.comp_apply]
+      simp only [degreeLogEval,degreeLogWeight,ite_eq_right hd,Function.comp_apply]
       let K₀ := fun (b : V) (y : E→V) => degreeReadFibre U x y ∧
         let res := degreeLogEval physical key reject y (insert (physical o) seen) ((o,b)::h) (f b)
         test ((o,b)::res.1,res.2)=true

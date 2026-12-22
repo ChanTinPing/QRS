@@ -62,7 +62,7 @@ theorem forest_planted_reach_cap_pays_actual_cost
     have hL : forestPlantedTrueCountCost G T W μ hμ a=0 := by
       unfold forestPlantedTrueCountCost trueComponentKernel forestPlantedVisibleKernel
       dsimp only
-      rw [if_neg (by simp [F,hf]),if_pos hW0]
+      rw [ite_eq_right (by simp [F,hf]),ite_eq_left hW0]
       have H : mapLaw (arrivalPointLaw (V:=V) none) (forestPlantedArrivalCount (V:=V) W)=dummy none := by
         apply eqLaw_of_mass
         funext z
@@ -72,7 +72,7 @@ theorem forest_planted_reach_cap_pays_actual_cost
             (if forestPlantedArrivalCount (V:=V) W a=z then (if a=none then (1:ℝ) else 0) else 0)=
               if a=none then (if z=none then (1:ℝ) else 0) else 0 := by
           by_cases h : a=none <;> simp [h,forestPlantedArrivalCount,eq_comm]
-        simp only [he,sum_ite_eq',mem_univ,if_true,dummy]
+        simp only [he,sum_ite_eq',mem_univ,ite_true,dummy]
         by_cases hz : z=none <;> simp [hz]
       rw [H,hsq_self]
     rw [hL]
@@ -129,7 +129,7 @@ theorem forest_planted_reach_cap_pays_actual_cost
       rw [hWidth]
       simp [F,active,hf]
     unfold forestPlantedTrueCountCost forestPlantedVisibleKernel
-    rw [if_neg hW0]
+    rw [ite_eq_right hW0]
     change _≤C+A*forestPlantedParentHere F (fun x=>(degreeReal G x/D-1)^2)
     simpa only [forestPlantedParentHere,hf] using hBnd
 

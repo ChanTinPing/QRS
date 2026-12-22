@@ -50,7 +50,7 @@ theorem native_filter_card_diff_bound {A : Type*} [DecidableEq A] {U W : Finset 
     |(W.card:ℝ)-U.card|≤B := by
   have hC := card_le_card h
   have hC' : (U.card:ℝ)≤W.card := by exact_mod_cast hC
-  rw [abs_of_nonneg (sub_nonneg.mpr hC'),←Nat.cast_sub hC,←card_sdiff h]
+  rw [abs_of_nonneg (sub_nonneg.mpr hC'),←Nat.cast_sub hC,←card_sdiff_of_subset h]
   exact_mod_cast hB
 
 set_option maxHeartbeats 3200000 in

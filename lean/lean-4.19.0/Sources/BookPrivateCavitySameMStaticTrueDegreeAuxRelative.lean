@@ -33,13 +33,12 @@ theorem degree_aux_power_telescopes (N H n i : ℕ) (hJ : i+n≤H)
       unfold degreeAuxMass
       push_cast
       ring
-    simp only [degreeAuxStepProduct,if_pos hi,hQ,ih (i+1) (by omega)]
+    simp only [degreeAuxStepProduct,ite_eq_left hi,hQ,ih (i+1) (by omega)]
     rw [←Real.mul_rpow (div_nonneg (hp (i+1) (by omega)).le (hp i hi.le).le)
       (div_nonneg (hp (i+1+n) (by omega)).le (hp (i+1) (by omega)).le)]
     congr 1
     rw [show i+1+n=i+(n+1) by omega]
     field_simp [(hp (i+1) (by omega)).ne',(hp i hi.le).ne']
-    ring
 
 set_option maxHeartbeats 1100000 in
 theorem degree_aux_prefix_relative_powers (N H h : ℕ) (hh : h≤H)
@@ -83,14 +82,12 @@ theorem degree_aux_prefix_relative_powers (N H h : ℕ) (hh : h≤H)
     (fun i=>if i<H then (degreeAuxRatio N i)^lo else 0)
     (fun i=>if i<H then (degreeAuxRatio N i)^hi else 0)
     (fun i=>by
-      dsimp only
       split
       · apply Real.rpow_nonneg
         unfold degreeAuxRatio
         exact sub_nonneg.mpr ((div_le_div_of_nonneg_left (by norm_num) hm (hMle i (by omega))).trans hLim.le)
       · exact le_rfl)
     (fun i=>by
-      dsimp only
       split
       · apply Real.rpow_nonneg
         unfold degreeAuxRatio
@@ -117,7 +114,7 @@ theorem degree_aux_prefix_relative_powers (N H h : ℕ) (hh : h≤H)
     have hU : 3/(degreeAuxMass N i)≤3/m := div_le_div_of_nonneg_left (by norm_num) hm hMin
     have hβF' : (F.card:ℝ)*(degreeAuxMass N i)≤β*(degreeAuxMass N i-2) := by
       have hh : (F.card:ℝ)≤β := by
-        apply (mul_le_mul_right hm).mp
+        apply (mul_le_mul_iff_left₀ hm).mp
         exact hβF.trans (mul_le_mul_of_nonneg_left (by linarith) hb0)
       nlinarith only [hβF,mul_nonneg (sub_nonneg.mpr hh) (sub_nonneg.mpr hMin)]
     have hCard : F.card+3≤z.graph.toFinset.card := by
@@ -129,7 +126,7 @@ theorem degree_aux_prefix_relative_powers (N H h : ℕ) (hh : h≤H)
     have hE := degree_aux_shared_step_envelope T good i z F hs hz.1 hCard δ ε β hδ hδ1 hε hε1 hβ hB hGood'
     dsimp only at hE
     rw [hM] at hE
-    simp only [if_pos hI]
+    simp only [ite_eq_left hI]
     unfold degreeAuxRatio
     constructor
     · have hL := t4_fractional_stay_step (u:=3/(degreeAuxMass N i)) (β:=β) (H:=3*β/m) (α:=lo)
@@ -143,6 +140,6 @@ theorem degree_aux_prefix_relative_powers (N H h : ℕ) (hh : h≤H)
       have hW := aux_nohit_upper_power h3 hU hLim hα
       change Real.exp (-(3*(F.card:ℝ)*(1-ε)/degreeAuxMass N i))≤
         (1-3/degreeAuxMass N i)^hi
-      (convert hW using 2; simp only [A, hi]; ring)
+      (convert hW using 2; simp only [A]; ring)
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

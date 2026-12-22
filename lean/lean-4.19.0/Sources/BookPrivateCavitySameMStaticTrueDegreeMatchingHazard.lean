@@ -76,9 +76,9 @@ theorem grid_active_matching_conditional_hazard
     classical
     unfold probability
     rw [Finset.sum_eq_single k]
-    · exact if_pos rfl
+    · exact ite_eq_left rfl
     · intro x _ hx
-      exact if_neg hx
+      exact ite_eq_right hx
     · exact fun h=>False.elim (h (mem_univ k))
   have hh := finite_clock_history_refines_one_coordinate P (gridOneRowFibre schedule base) i (fun a=>a=k)
   rw [hAtom,hSingle] at hh

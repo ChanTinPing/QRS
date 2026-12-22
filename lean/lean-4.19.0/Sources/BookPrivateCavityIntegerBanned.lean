@@ -24,7 +24,7 @@ theorem eventually_sharedIntegerCut_semigroup
       (∀ e ∈ g.toFinset, |((edgeHitChoices os.toFinset e).card:ℝ)-D| ≤ x^(-a)*D) →
       wheelGuard N H (2^(33+1)-3) m₀ (x^(-a/4)) H g →
       ∀ (_w : CutEdge g), ∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ x^v := by
+        ‖NormedSpace.exp ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ x^v := by
   let γ : ℝ := (a/4)/(2*((2^(33+1):ℕ):ℝ))
   have hγ : 0<γ := by unfold γ; positivity
   obtain ⟨k,hk⟩ := exists_nat_ge ((8:ℝ)/γ)

@@ -23,7 +23,8 @@ def forestEditExterior (a b : E→V) (S T : Finset E) (f : V→X) : V→Option X
 theorem forest_edit_region_symmetric (a b : E→V) (S T : Finset E) :
     forestEditRegion a b S T=forestEditRegion a b T S := by
   ext v
-  simp only [forestEditRegion,mem_filter,mem_univ,true_and,forestEditChanged]
+  simp only [forestEditRegion,mem_filter,mem_univ,true_and]
+  unfold forestEditChanged
   constructor <;> rintro ⟨e,he,hv⟩ <;> exact ⟨e,by tauto,by tauto⟩
 
 theorem forest_edit_exterior_symmetric (a b : E→V) (S T : Finset E) (f : V→X) :

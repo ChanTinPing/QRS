@@ -29,13 +29,13 @@ theorem map_comp_law {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
   apply sum_congr rfl
   intro a _
   by_cases ha : g (f a)=c
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     have hh (b : B) : (f a=b ∧ g b=c) ↔ b=f a := by
       constructor
       · exact fun h => h.1.symm
       · rintro rfl; exact ⟨rfl,ha⟩
     simp [hh]
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     have hh (b : B) : ¬(f a=b ∧ g b=c) := fun h => ha (h.1.symm ▸ h.2)
     simp [hh]
 
@@ -46,14 +46,14 @@ theorem map_bern_window (q : ℝ) (h0 : 0≤q) (h1 : q≤1) (W : ℕ) :
   apply eqLaw_of_mass
   funext y
   cases y with
-  | none => simp [mapLaw,pushMass,bitToWindow,Fintype.sum_bool,bitWindow]
+  | none => simp [mapLaw,pushMass,bitToWindow,bitWindow]
   | some k =>
     have h0k : (0 : Fin (W+2))=k ↔ k.val=0 := by
       rw [Fin.ext_iff,Fin.val_zero,eq_comm]
     have h1k : (1 : Fin (W+2))=k ↔ k.val=1 := by
       rw [Fin.ext_iff,Fin.val_one,eq_comm]
     unfold mapLaw pushMass bitWindow
-    simp only [Fintype.sum_bool,bitToWindow, Bool.false_eq_true, if_false,if_true,
+    simp only [Fintype.sum_bool,bitToWindow, Bool.false_eq_true, ite_false,ite_true,
       Option.some.injEq,bern,h0k,h1k]
     by_cases hk0 : k.val=0
     · simp [hk0]

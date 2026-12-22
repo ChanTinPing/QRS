@@ -43,7 +43,7 @@ theorem canonical_root_mass (G : SimpleGraph V) [DecidableRel G.Adj] (x : V)
   rw [←sum_filter]
   have hh : (univ : Finset V).filter (fun w=>w=x)={x} := by ext w; simp
   rw [hh,sum_singleton]
-  exact if_pos hx
+  exact ite_eq_left hx
 
 def modeConsistent (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V) :
     Observation V→Prop
@@ -78,12 +78,12 @@ theorem canonical_transcript_atom (G : SimpleGraph V) [DecidableRel G.Adj] (f : 
       obtain ⟨hBU,hHB,hC,hU,hR,hF⟩ := h2
       have he : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
           T.quota-H.card≤(T.state.unseen \ hostHits G x T.state.unseen).card := ⟨hHB,hC,hR⟩
-      simp only [scheduledAtom,canonicalArrival,canonicalAdvance,hQ,fifoArrival,dif_pos he,lazyWeight]
+      simp only [scheduledAtom,canonicalArrival,canonicalAdvance,hQ,fifoArrival,dite_eq_left he,lazyWeight]
       rw [canonical_pop_mass G x T.state.unseen H T.quota T.valid hHB hC hR]
       apply congrArg (fun y : ℝ => (((T.state.unseen \ hostHits G x T.state.unseen).powersetCard
         (T.quota-H.card)).card:ℝ)/(T.state.unseen.powersetCard T.quota).card*y)
       have hh := ih (canonicalAdvance G T (fifoArrival (.batch (hostHits G x T.state.unseen) H))) hn
-      simp only [fifoArrival,canonicalAdvance,hQ,dif_pos he,actualPop] at hh
+      simp only [fifoArrival,canonicalAdvance,hQ,dite_eq_left he,actualPop] at hh
       exact hh hF
     | restart x =>
       have hQ : T.state.queue.current=[] := hm
@@ -100,7 +100,7 @@ theorem canonical_transcript_atom (G : SimpleGraph V) [DecidableRel G.Adj] (f : 
       have hOn : T.state.unseen.Nonempty ∧ 0<T.quota := ⟨hU,hP⟩
       have he : x∈T.state.unseen ∧ 0<T.quota ∧ T.quota-1≤(T.state.unseen.erase x).card :=
         ⟨hF.1,hP,hF.2.1⟩
-      simp only [scheduledAtom,canonicalArrival,canonicalAdvance,hQ,fifoArrival,dif_pos hOn,dif_pos he]
+      simp only [scheduledAtom,canonicalArrival,canonicalAdvance,hQ,fifoArrival,dite_eq_left hOn,dite_eq_left he]
       rw [canonical_root_mass G x _ hU hF.1]
       have hR : lazyWeight f T.state.unseen T.quota (.restart x::ys) =
           (1/(T.state.unseen.card:ℝ))*lazyWeight f (T.state.unseen.erase x) k ys := by
@@ -109,7 +109,7 @@ theorem canonical_transcript_atom (G : SimpleGraph V) [DecidableRel G.Adj] (f : 
       rw [hR]
       apply congrArg (fun y : ℝ => (1/(T.state.unseen.card:ℝ))*y)
       have hh := ih (canonicalAdvance G T (fifoArrival (.restart x))) hn
-      simp only [fifoArrival,canonicalAdvance,hQ,dif_pos he,actualRestart] at hh
+      simp only [fifoArrival,canonicalAdvance,hQ,dite_eq_left he,actualRestart] at hh
       exact hh hF.2.2
 
 /-- Exact eager original-sample / canonical conditional-kernel law.

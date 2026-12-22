@@ -108,9 +108,9 @@ theorem ref_macro_slot_geometry (R : Finset V) (W : ℕ) (hW : R.card≤W+2)
   have hp : ordinalPopCount H=p := ref_macro_pop_count R W x i hi.le
   change u∈lateOrdinalSurplusMask R.card 0 0 H (C i x) at hu
   cases hm : C i x with
-  | none => simp only [hm,lateOrdinalSurplusMask,not_mem_empty] at hu
+  | none => simp only [hm,lateOrdinalSurplusMask,notMem_empty] at hu
   | some m =>
-    simp only [hm,lateOrdinalSurplusMask,Nat.zero_le,if_true] at hu
+    simp only [hm,lateOrdinalSurplusMask,Nat.zero_le,ite_true] at hu
     obtain ⟨h1,h2⟩:=mem_product.mp hu
     obtain ⟨_,hPQ,hUF,_⟩:=show u.2∈(univ : Finset (Fin R.card)) ∧
         ordinalPopCount H<u.2.val ∧ u.2.val<F.known ∧ _ from mem_filter.mp h2

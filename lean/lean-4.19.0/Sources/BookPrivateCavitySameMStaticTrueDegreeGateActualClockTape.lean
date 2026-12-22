@@ -19,7 +19,7 @@ theorem degree_gate_code_same_type_disjoint (s : DegreeGateCoverChart) (hs : Deg
         (degreeGateCandidateCode s hs q).1 (degreeGateCandidateCode s hs q).2) := by
   rw [←degree_gate_code_incidence s hs t ht,←degree_gate_code_incidence s hs q hq]
   have hEq : s.physical t=s.physical q := by
-    simpa only [degreeGateCandidateCode,dif_pos ht,dif_pos hq,degreeGateOfferAddress] using hType
+    simpa only [degreeGateCandidateCode,dite_eq_left ht,dite_eq_left hq,degreeGateOfferAddress] using hType
   have hD := degree_gate_same_type_resource_disjoint s ht hq hne hEq
   apply disjoint_left.mpr
   intro w hwT hwQ
@@ -60,7 +60,7 @@ theorem degree_gate_actual_chronological_calendar_tape (u v : ℕ) (s0 : Offer) 
     fun w hw=>List.mem_toFinset.mpr (eligible_iff_edges.mp (G.live t (hR t ht)) w (List.mem_toFinset.mp hw))
   have hRoot : f (0,1)=[] := by
     change degreeGateResourceCode G hG (0,1)=[]
-    rw [degreeGateResourceCode,dif_pos hG.root_mem,degree_gate_resource_address_root]
+    rw [degreeGateResourceCode,dite_eq_left hG.root_mem,degree_gate_resource_address_root]
   have hRes : G.graph.toFinset.image f=degreeGateDirectResources T d e none :=
     degree_gate_actual_full_resources u v s0 T d
   have hRos : G.roster.image F=degreeGateDirectRoster T d e none :=

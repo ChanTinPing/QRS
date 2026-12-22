@@ -22,7 +22,7 @@ theorem degree_gate_actual_first_jet_correlation_rates (g : Graph) (T : Finset O
     let b := fun i : CutEdge g=>EuclideanSpace.single i (1:ℝ)
     let G := degreeGateSignedGram univ (degreeGatePhysicalWeight g T)
     let X := fun τ i=>degreeGateSignedFirstKernel C h s (fun j=>degreeGateIncWeight τ.1 j.1) i
-    (∀ t∈Icc 0 s,‖exp ℝ ((-t) • C)‖≤P)→
+    (∀ t∈Icc 0 s,‖exp ((-t) • C)‖≤P)→
     (∀ i,‖A (b i)‖≤2/x ∧ ‖A (A (b i))‖≤P/h)→
     (∀ i : CutEdge g, |degreeGateIncDegree T i.1/h-1|≤ζ ∧ ((physicalCatalog g T hw).offers i).card≤2*h)→
     (∀ i j : CutEdge g, |h*⟪A (b i),A (b j)⟫-(if i=j then 2 else 0)|≤2*ζ)→
@@ -73,7 +73,7 @@ theorem degree_gate_actual_first_jet_correlation_rates (g : Graph) (T : Finset O
         ((∑ τ,f τ i*f τ j)-M i j)+(M i j-s^2*a)+(s^2*a-s^2*δ) := by
       dsimp [δ]; split_ifs <;> ring
     rw [hEq]
-    refine ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add hD hKA)) hQ)).trans ?_
+    refine ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add hD hKA)) hQ)).trans ?_
     have hXζ := mul_le_mul_of_nonneg_left hζ (show 0≤47*P^9 by positivity)
     nlinarith only [hPow2,hXζ,show 0≤P^9*ζ by positivity]
   · intro i j hRel
@@ -82,11 +82,11 @@ theorem degree_gate_actual_first_jet_correlation_rates (g : Graph) (T : Finset O
     have hN := degree_gate_signed_restricted_scale P x ζ (2*ζ) s E₁ E₂ hP₁ hx hζ₀ hζ'
       (by positivity) le_rfl hs hsP hSmall.2.1 hSmall.2.2
     have hQ := hK.trans hN
-    have hD := (hSub.2 i j).trans_eq (show P*ζ/h*(2*h)=2*P*ζ by field_simp [hh.ne']; ring)
+    have hD := (hSub.2 i j).trans_eq (show P*ζ/h*(2*h)=2*P*ζ by field_simp [hh.ne'])
     rw [show (∑ τ,f τ i*degreeGateIncWeight τ.1 j.1)-(if i=j then 0 else s)=
         ((∑ τ,f τ i*degreeGateIncWeight τ.1 j.1)-(∑ τ,X τ i*degreeGateIncWeight τ.1 j.1))+
         ((∑ τ,X τ i*degreeGateIncWeight τ.1 j.1)-(if i=j then 0 else s)) by ring]
-    refine ((abs_add _ _).trans (add_le_add hD hQ)).trans ?_
+    refine ((abs_add_le _ _).trans (add_le_add hD hQ)).trans ?_
     have hA : P≤P^5 := by
       rw [show P^5=P*P^4 by ring]
       exact le_mul_of_one_le_right hP₀ (one_le_pow₀ hP₁)

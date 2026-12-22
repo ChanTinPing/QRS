@@ -36,7 +36,7 @@ theorem cutMask_any_bad (A : V→V→Bool) (d q : ℝ) (hq : 0≤q) (hq₁ : q�
         obtain ⟨S,hp,hk,hS⟩ := hh
         have hI : S.card∈I := by simp [I,Nat.ne_of_gt hp]; omega
         have hF : S∈F S.card := by simp [F]
-        have hEq : g S b = maskWeight q b := if_pos hS
+        have hEq : g S b = maskWeight q b := ite_eq_left hS
         rw [←hEq]
         exact (Finset.single_le_sum (fun T _ => hgn T b) hF).trans
           (Finset.single_le_sum (fun k _ => Finset.sum_nonneg (fun T _ => hgn T b)) hI)
@@ -70,7 +70,7 @@ theorem cutMask_any_bad (A : V→V→Bool) (d q : ℝ) (hq : 0≤q) (hq₁ : q�
             (-q*(Fintype.card V:ℝ)*k/80) = -(q*k*((Fintype.card V:ℝ)/2-k))/40 by ring]
         _ ≤ _ := by
           simp only [Finset.sum_const,nsmul_eq_mul,F,Finset.card_powersetCard,Finset.card_univ]
-          rw [mul_pow,← Real.exp_nat_mul]
+          rw [mul_pow,← Real.exp_natCast_mul]
           have he : (k:ℝ)*(-q*(Fintype.card V:ℝ)/80) = -q*Fintype.card V*k/80 := by ring
           rw [he]
           exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.choose_le_pow (Fintype.card V) k)

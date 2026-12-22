@@ -52,7 +52,7 @@ theorem first_late_empty_prefix_property {W : ℕ} (K n j : ℕ) (hj : j≤n)
       have hj1 := h.2 _ (min'_mem _ hn)
       have hj2 := min'_le _ _ h.1
       have he := Nat.le_antisymm hj2 hj1
-      simp only [firstLateEmpty,dif_pos hn,he]
+      simp only [firstLateEmpty,dite_eq_left hn,he]
   rw [hMin,hMin]
   constructor
   · intro h
@@ -103,10 +103,11 @@ theorem generic_take_tape_law {A : Type*} [Fintype A] [DecidableEq A]
       change pathMean (pathLaw K h (n+1)) (fun _=>f PUnit.unit)=pathMean (nilLaw : FiniteLaw (Path A 0)) f
       rw [finite_path_mean_const]
       simp [pathMean,nilLaw]
+      erw [Finset.sum_singleton]
     | succ j =>
       change pathMean (join (K h) (fun a=>pathLaw K (a::h) n))
         (fun w=>f (w.1,takeTape n j _ w.2))=pathMean (join (K h) (fun a=>pathLaw K (a::h) j)) f
-      rw [pathMean_join_exact,pathMean_join_exact]
+      erw [pathMean_join_exact,pathMean_join_exact]
       unfold pathMean
       apply sum_congr rfl
       intro a _

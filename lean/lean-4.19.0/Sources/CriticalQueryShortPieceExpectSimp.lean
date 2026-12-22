@@ -62,7 +62,7 @@ theorem shortenedParent_earlier {m : ℕ} (pa : Fin (m+1)→Option (Fin (m+1)))
     have hkm : k.val < m := H.trans i.isLt
     rw [hp] at hij
     change (if h : k.val < m then some (⟨k.val,h⟩ : Fin m) else none)=some j at hij
-    rw [dif_pos hkm,Option.some.injEq] at hij
+    rw [dite_eq_left hkm,Option.some.injEq] at hij
     subst j
     exact H
 
@@ -82,7 +82,7 @@ theorem shortenedParent_kernel (U : FiniteLaw V) (P : V→FiniteLaw V) {m : ℕ}
       unfold shortenedParent
       rw [hp]
       change (if h : j.val < m then some (⟨j.val,h⟩ : Fin m) else none)=_
-      rw [dif_pos hJ]
+      rw [dite_eq_left hJ]
     simp only [shortPieceKernel,hp,hs]
     have heval : Fin.snoc (α:=fun _=>V) v x j=v ⟨j.val,hJ⟩ := by
       have hj : Fin.snoc (α:=fun _=>V) v x ((⟨j.val,hJ⟩ : Fin m).castSucc)=v ⟨j.val,hJ⟩ :=

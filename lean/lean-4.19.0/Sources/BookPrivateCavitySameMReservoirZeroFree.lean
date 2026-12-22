@@ -22,7 +22,7 @@ theorem zero_branch_ratio_near
     ext k
     simp [B,J,zeroConstraints]
     tauto
-  have hB : ∀ k∈B,C k=C' k := fun k hk => (Finset.erase_eq_of_not_mem (Finset.mem_filter.mp hk).2).symm
+  have hB : ∀ k∈B,C k=C' k := fun k hk => (Finset.erase_eq_of_notMem (Finset.mem_filter.mp hk).2).symm
   have hz : partition L' B C z=partition L' B C' z := partition_congr_constraints L' B C C' z hB
   have hA' : Admissible Δ L' A C' := admissible_one hA v hvFeas
   have hadd (J' : Finset K) (hJ' : J'⊆J) : Admissible Δ L' (B∪J') C' :=
@@ -108,7 +108,7 @@ theorem partition_empty_space {Δ : ℕ} (A : Finset K) (C : K→Finset E) (z : 
   have h : Compatible A C ∅ := by
     intro k hk hsub
     obtain ⟨v,hv⟩ := (hA.1 k hk).1
-    exact Finset.not_mem_empty v (hsub hv)
+    exact Finset.notMem_empty v (hsub hv)
   simp [partition,h]
 
 theorem reservoir_siteReady (Δ : ℕ) (z : E→ℂ) (a : ℝ) (ha : 0≤a)
@@ -119,7 +119,7 @@ theorem reservoir_siteReady (Δ : ℕ) (z : E→ℂ) (a : ℝ) (ha : 0≤a)
       intro L A C hcard hA
       have hL : L=∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hcard)
       subst L
-      refine ⟨?_,fun v hv => (Finset.not_mem_empty v hv).elim⟩
+      refine ⟨?_,fun v hv => (Finset.notMem_empty v hv).elim⟩
       rw [partition_empty_space A C z hA]
       exact one_ne_zero
   | succ n ih =>

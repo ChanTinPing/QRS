@@ -22,7 +22,7 @@ theorem exact_sample_condition_on_root (U : Finset V) (k : ℕ) (v : V)
       apply sum_congr rfl
       intro S hS
       by_cases hp : v∈S
-      · simp only [hp,if_true,(mem_powersetCard.mp hS).2,Nat.cast_succ]
+      · simp only [hp,ite_true,(mem_powersetCard.mp hS).2,Nat.cast_succ]
         field_simp
       · simp [hp]
     _ = _ := H.trans (by ring)
@@ -53,7 +53,7 @@ theorem exact_sample_root_union (U : Finset V) (k : ℕ)
       have H := single_le_sum (f:=fun v=>A v S) (s:=U)
         (fun x _=>by dsimp only [A]; split <;> (try split) <;> positivity) (hSub hv)
       simpa [A,hv,hF,show ∃ v∈S,F S v from ⟨v,hv,hF⟩] using H
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact sum_nonneg (fun x _=>by dsimp only [A]; split <;> (try split) <;> positivity)
   rw [sliceMean_sum] at hDom
   apply hDom.trans
@@ -62,7 +62,7 @@ theorem exact_sample_root_union (U : Finset V) (k : ℕ)
     have hkr : k≤(U.erase v).card := by omega
     have hE : A v=(fun S=>if v∈S then (if F (insert v (S.erase v)) v then (1:ℝ) else 0) else 0) := by
       funext S
-      by_cases h : v∈S <;> simp [A,h,insert_erase]
+      by_cases h : v∈S <;> simp [A,h]
     rw [hE,exact_sample_condition_on_root U k v hv hkr (fun T=>if F (insert v T) v then (1:ℝ) else 0)]
     exact mul_le_mul_of_nonneg_left (hTail v hv) (by positivity)
   exact (sum_le_sum hRoot).trans_eq (by rw [sum_const,nsmul_eq_mul]; field_simp)

@@ -64,7 +64,7 @@ theorem disjoint (s : ActualHullSegment (hA:=hA) x) (u : ActualHullSegment (hA:=
   have hc : ∀ a b,¬sp a→pa b=some a→ch a=some b := by
     intro a b hA' h
     rw [show ch a=some (Classical.choose
-      (actual_ordinal_hull_non_special_unique_child A hA S a hA')) from dif_neg hA']
+      (actual_ordinal_hull_non_special_unique_child A hA S a hA')) from dite_eq_right hA']
     exact congrArg some ((Classical.choose_spec
       (actual_ordinal_hull_non_special_unique_child A hA S a hA')).2 b h).symm
   exact reduced_ancestry_tip_first_sites_disjoint pa ch sp hc
@@ -98,7 +98,7 @@ theorem mixed_read_routed (s : ActualHullSegment (hA:=hA) x) (m : ℕ)
   obtain ⟨v,hv,he⟩:=List.mem_map.mp hv
   refine ⟨v,hv,?_,he.trans hval.symm⟩
   have hc : full.Pairwise (· > ·) :=
-    List.chain'_iff_pairwise.mp ((actual_hull_segment_is_parent_chain s).imp
+    List.isChain_iff_pairwise.mp ((actual_hull_segment_is_parent_chain s).imp
       (fun a b h=>hA.2 a b h))
   have hstrict := List.pairwise_iff_getElem.mp hc q (full.length-1) hq (by omega) hlt
   have hlast : full[full.length-1]=s.anchor.val.val := by

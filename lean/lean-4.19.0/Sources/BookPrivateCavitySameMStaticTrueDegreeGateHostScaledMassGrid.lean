@@ -31,7 +31,7 @@ theorem degree_gate_prefix_grid_scaled_early (N M C : ℝ) (E : ℕ)
   convert hz using 1
   · dsimp [p,x]
     field_simp [hN.ne',hM.ne',hE.ne']
-    ring
+
   · ring
 
 theorem degree_gate_prefix_grid_scaled_noise (N M C : ℝ) (H : ℕ)
@@ -58,7 +58,7 @@ theorem degree_gate_prefix_grid_scaled_noise (N M C : ℝ) (H : ℕ)
   convert hz using 1
   · dsimp [p,x]
     field_simp [hN.ne',hM.ne',hH.ne']
-    ring
+
   · ring
 
 theorem degree_gate_prefix_grid_scaled_harmonic (N M C : ℝ) (H : ℕ)
@@ -83,7 +83,7 @@ theorem degree_gate_prefix_grid_scaled_harmonic (N M C : ℝ) (H : ℕ)
       exact div_nonneg (by norm_num) (show 0≤M-3*(i:ℝ) by linarith)).trans hHar
   refine (mul_le_mul_of_nonneg_left hHar (by positivity)).trans ?_
   have hCoef : C*M/(N*z)≤C*N/z := by
-    rw [show C*N/z=C*N^2/(N*z) by field_simp [hN.ne',hz.ne']; ring]
+    rw [show C*N/z=C*N^2/(N*z) by field_simp [hN.ne',hz.ne']]
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hM' hC) (by positivity)
   exact mul_le_mul_of_nonneg_right hCoef hLog0
 

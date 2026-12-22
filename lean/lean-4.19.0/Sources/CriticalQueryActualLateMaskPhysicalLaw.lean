@@ -25,7 +25,7 @@ theorem late_local_mask_maps_to_ordinal_mask {W : ℕ} (r depth radius : ℕ)
     (lateLocalRetainedMask r depth radius h m).map (lateLocalPositionEmbedding m)=
       lateOrdinalSurplusMask r depth radius h (some m) := by
   by_cases hg : depth≤(layerOrdinalFromCounts h).queue.generation
-  · simp only [lateLocalRetainedMask,lateOrdinalSurplusMask,if_pos hg]
+  · simp only [lateLocalRetainedMask,lateOrdinalSurplusMask,ite_eq_left hg]
     ext e
     constructor
     · intro he
@@ -103,7 +103,7 @@ theorem actual_late_mask_raw_law_some (G : SimpleGraph V) [DecidableRel G.Adj]
     (actualLateMaskRawLaw G W r depth radius d D β hD hβ h a).mass (some i)=
       actualLateMaskRates G W r depth radius d D h a i := by
   unfold actualLateMaskRawLaw
-  rw [dif_pos hf]
+  rw [dite_eq_left hf]
   rfl
 
 theorem actual_late_mask_rates_sum_bound (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -121,7 +121,7 @@ theorem actual_late_mask_rates_sum_bound (G : SimpleGraph V) [DecidableRel G.Adj
       apply div_le_div_of_nonneg_right _ hD.le
       by_cases he : (chronologicalOrderedBirths h).getD (ordinalPopCount (h.map Prod.fst)) d=
           (chronologicalOrderedBirths h).getD i.val.2.val d
-      · simp only [codegreeOff,he,if_pos rfl]
+      · simp only [codegreeOff,he]
         positivity
       · exact Wh.codegrees _ _ he
     _=_ := by simp only [sum_const,card_univ,Fintype.card_coe,nsmul_eq_mul,S]; ring

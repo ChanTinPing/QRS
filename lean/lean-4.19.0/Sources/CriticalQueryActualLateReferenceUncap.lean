@@ -28,7 +28,7 @@ theorem fixed_law_conditioning_half_l1 {A : Type*} [Fintype A] (P : FiniteLaw A)
     by_cases h : s x
     · have hA : P.mass x≤P.mass x/z :=
         (le_div_iff₀ hz).mpr (by nlinarith [mul_le_mul_of_nonneg_left hz1 (P.nonneg x)])
-      simp only [conditionalEventLaw,h,if_true]
+      simp only [conditionalEventLaw,h,ite_true]
       change |P.mass x-P.mass x/z|=P.mass x*(1/z-1)
       rw [abs_of_nonpos (sub_nonpos.mpr hA)]
       ring
@@ -47,7 +47,7 @@ theorem fixed_law_conditioning_half_l1 {A : Type*} [Fintype A] (P : FiniteLaw A)
     unfold z probability
     apply sum_congr rfl
     intro i _
-    by_cases hi : s i <;> simp only [if_pos,if_neg,hi]
+    by_cases hi : s i <;> simp only [ite_eq_left,hi]
   rw [hZ]
   have hh : z*(1/z-1)=1-z := by field_simp
   rw [hh]

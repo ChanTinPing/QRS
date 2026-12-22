@@ -67,7 +67,7 @@ theorem seeded_reference_conditioned_labelled_canvas_tv {r : ℕ} (roots : List 
     change (if nativeCyclicCanonicalForestLegal r W H roots.length (out x) then _ else _) =
       (if nativeCyclicCanonicalForestLegal r W H roots.length (out x) then _ else _)
     by_cases hh : nativeCyclicCanonicalForestLegal r W H roots.length (out x)
-    · rw [if_pos hh,if_pos hh]
+    · rw [ite_eq_left hh,ite_eq_left hh]
       have hSize := (seeded_reference_legal_is_closed roots hND T W H hW x d hh).2.trans hHT
       have hNo (e : Finset (Fin r)) (he : e∈seededReferenceUnreadEdges univ roots g H x Z) : x e=false := by
         cases heq : x e
@@ -76,7 +76,7 @@ theorem seeded_reference_conditioned_labelled_canvas_tv {r : ℕ} (roots : List 
       obtain ⟨hhR,hExact⟩ := seeded_reference_closed_labelled_canvas roots hND T W H hW x d Z seed
         hZ hSeedIdx (hSeed x hPin) hNo
       exact hExact.symm
-    · rw [if_neg hh,if_neg hh]
+    · rw [ite_eq_right hh,ite_eq_right hh]
   have hThin := (forest_same_source_random_kernel_agree_except Q J (K∘out) bad hAgree).trans hb
   have hCount : EventTVBound (mapLaw Q out).mass L.mass
       (seededReferenceProductionDebt r roots.length T W H q μ) :=

@@ -15,23 +15,22 @@ theorem arbitrary_parity_color_cross_mean (O C : Finset J) (hC : C≠∅) :
   classical
   by_cases h : C=O
   · subst C
-    simp only [if_true]
+    simp only [ite_true]
     rw [show (∑ s∈parityColorings O true,colorChar O s)=
         ∑ _s∈parityColorings O true,(1:ℝ) from
       Finset.sum_congr rfl fun s hs=>by simpa [parityColorings,boolSign] using (Finset.mem_filter.mp hs).2]
     simp
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     unfold parityColorings
     rw [Finset.sum_filter]
     have hin (s : J→Bool) : (if colorChar O s=boolSign true then colorChar C s else 0) =
         (1/2)*(colorChar C s)+(1/2)*(colorChar O s*colorChar C s) := by
       have hh := congrArg (fun x : ℝ=>x*colorChar C s) (parityIndicator_eq O s true)
-      simp only [apply_ite,one_mul,zero_mul] at hh
       have he : ((if colorChar O s=boolSign true then 1 else 0):ℝ)*colorChar C s =
           (if colorChar O s=boolSign true then colorChar C s else 0) := by split <;> simp
       rw [←he,hh]
       simp [boolSign]; ring
-    simp_rw [hin,Finset.sum_add_distrib,←Finset.mul_sum,colorChar_sum_cross O C,if_neg (Ne.symm h),
+    simp_rw [hin,Finset.sum_add_distrib,←Finset.mul_sum,colorChar_sum_cross O C,ite_eq_right (Ne.symm h),
       mul_zero,add_zero]
     have ht := colorChar_sum_cross C ∅
     simpa [colorChar,hC] using congrArg (fun s : ℝ=>(1/2)*s) ht
@@ -45,16 +44,16 @@ theorem arbitrary_parity_score_mean (O : Finset J)
   rw [Finset.sum_comm]
   simp_rw [←Finset.mul_sum]
   by_cases h : O∈C
-  · rw [if_pos h,Finset.sum_eq_single O]
-    · rw [arbitrary_parity_color_cross_mean O O (fun h' => hC (h' ▸ h)),if_pos rfl,mul_comm]
+  · rw [ite_eq_left h,Finset.sum_eq_single O]
+    · rw [arbitrary_parity_color_cross_mean O O (fun h' => hC (h' ▸ h)),ite_eq_left rfl,mul_comm]
     · intro j hj hne
-      rw [arbitrary_parity_color_cross_mean O j (fun h' => hC (h' ▸ hj)),if_neg hne,mul_zero]
+      rw [arbitrary_parity_color_cross_mean O j (fun h' => hC (h' ▸ hj)),ite_eq_right hne,mul_zero]
     · exact fun h'=>False.elim (h' h)
-  · rw [if_neg h,mul_zero]
+  · rw [ite_eq_right h,mul_zero]
     apply Finset.sum_eq_zero
     intro j hj
     have hne : j≠O := fun h'=>h (h' ▸ hj)
-    rw [arbitrary_parity_color_cross_mean O j (fun h' => hC (h' ▸ hj)),if_neg hne,mul_zero]
+    rw [arbitrary_parity_color_cross_mean O j (fun h' => hC (h' ▸ hj)),ite_eq_right hne,mul_zero]
 
 theorem arbitrary_parity_score_second (O : Finset J) (C : Finset (Finset J)) (w : Finset J→ℝ) :
     ((∑ s∈parityColorings O true,(colorScore C w s)^2)/((parityColorings O true).card:ℝ))≤
@@ -67,7 +66,7 @@ theorem arbitrary_parity_score_second (O : Finset J) (C : Finset (Finset J)) (w 
     have he : parityColorings (∅ : Finset J) true=Finset.univ := by ext; simp [parityColorings,colorChar,boolSign]
     rw [he,Finset.card_univ,hAll,mul_div_cancel_left₀ _ hN.ne']
     exact le_mul_of_one_le_left (Finset.sum_nonneg fun j _=>sq_nonneg _) (by norm_num)
-  · rw [parityColorings_card_real O true (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr ho))]
+  · rw [parityColorings_card_real O true (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp ho))]
     apply (div_le_iff₀ (by positivity)).mpr
     refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun j _ _=>sq_nonneg _)).trans_eq ?_
     rw [hAll]
@@ -110,13 +109,13 @@ theorem actual_rowCross_arbitrary_parity (A : V→V→Bool) (r₀ : Bool→V→B
     · simp [hx,hy,hB]
     · simp [hx,hy,hB]
     · simp [hx,hy,hB]
-    · simp only [hx,hy,if_false,mul_one]
+    · simp only [hx,hy,ite_false,mul_one]
       exact hW xy (by simp [xorRowsSupport,hx]) (by simp [xorRowsSupport,hy])
   have hSupp (xy : V×V) (h : ¬(xy.1∈xorRowsSupport r₀ ∧ xy.2∈xorRowsSupport r₀)) :
       W xy*rowSign r₀ xy.1*rowSign r₀ xy.2=0 := by
     have he : ¬(r₀ false xy.1≠r₀ true xy.1 ∧ r₀ false xy.2≠r₀ true xy.2) := by
       simpa [xorRowsSupport] using h
-    push_neg at he
+    push Not at he
     by_cases h₁ : r₀ false xy.1=r₀ true xy.1
     · simp [rowSign,h₁]
     · simp [rowSign,he h₁]
@@ -179,19 +178,18 @@ theorem jointColour_nonzero_mean_second_le (A : V→V→Bool) (r₀ : I→Bool�
       intro j _
       by_cases hij : i=j
       · subst j
-        simp only [if_true,←pow_two]
+        simp only [ite_true,←pow_two]
         rw [jointColour_one_moment A r₀ p hA h0 i (fun q=>(f i q)^2)]
         exact (hB i).trans (le_add_of_nonneg_right (sq_nonneg _))
-      · simp only [if_neg hij,zero_add]
+      · simp only [ite_eq_right hij,zero_add]
         rw [jointColour_two_moments A r₀ p hA h0 i j hij]
         refine (le_abs_self _).trans ?_
         rw [abs_mul,pow_two]
         exact mul_le_mul (hMean i) (hMean j) (abs_nonneg _) hC
     _ = _ := by
-      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,
-        Finset.sum_const,nsmul_eq_mul,Finset.card_univ,n]
+      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true,
+        Finset.sum_const,nsmul_eq_mul,Finset.card_univ]
       field_simp [hN.ne']
-      ring
 
 theorem actual_multiRoot_cross_any_parity
     {J : I→Type*} [∀ i,Fintype (J i)] [∀ i,DecidableEq (J i)]

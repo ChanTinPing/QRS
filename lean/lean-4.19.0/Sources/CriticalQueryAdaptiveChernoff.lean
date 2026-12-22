@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryPredictableHellinger
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 /-!
@@ -60,7 +60,7 @@ theorem pathMean_selected_exp_le (K : List X → FiniteLaw X) (d : List X → X 
       ring
     have hAb : (∑ x, p.mass x*A x) ≤ Real.exp (if check j then c else 0) := by
       cases hcj : check j with
-      | true => simpa only [hcj,if_true,A,p,pathMean] using hc h
+      | true => simpa only [hcj,ite_true,A,p,pathMean] using hc h
       | false => simp [hcj,A,p,(K h).total]
     rw [he]
     calc
@@ -74,7 +74,7 @@ theorem pathMean_selected_exp_le (K : List X → FiniteLaw X) (d : List X → X 
         dsimp only [C]
         rw [← Real.exp_add,selectedCount,Nat.cast_add,mul_add]
         congr 1
-        cases hb : check j <;> simp [hb]
+        cases hb : check j <;> simp
 
 def eventMass (P : FiniteLaw X) (ok : X → Prop) [DecidablePred ok] : ℝ :=
   ∑ w ∈ univ.filter ok, P.mass w
@@ -119,8 +119,8 @@ theorem eventMass_exist_le (p : FiniteLaw X) (t : I → X → Prop)
   · obtain ⟨i,hi⟩ := hw
     have hh := single_le_sum (f := fun j : I => if t j w then p.mass w else 0)
        (s := univ) (fun j _ => ite_nonneg (p.nonneg w) le_rfl) (mem_univ i)
-    simpa only [if_pos hi,if_pos (show ∃ j, t j w from ⟨i,hi⟩)] using hh
-  · rw [if_neg hw]
+    simpa only [ite_eq_left hi,ite_eq_left (show ∃ j, t j w from ⟨i,hi⟩)] using hh
+  · rw [ite_eq_right hw]
     exact sum_nonneg fun i _ => ite_nonneg (p.nonneg w) le_rfl
 
 #print axioms pathMean_selected_exp_le

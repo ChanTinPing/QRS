@@ -29,14 +29,14 @@ theorem finite_option_embedding_mass_outside (P : FiniteLaw (Option E)) (e : E�
     (h : ∀ i,e i≠a) : (mapLaw P (Option.map e)).mass (some a)=0 := by
   classical
   change (∑ i : Option E,if Option.map e i=some a then P.mass i else 0)=0
-  simp [Fintype.sum_option,h]
+  simp [h]
 
 omit [Fintype V] [DecidableEq V] [DecidableEq E] in
 theorem finite_option_embedding_mass_inside (P : FiniteLaw (Option E)) (e : E↪A) (i : E) :
     (mapLaw P (Option.map e)).mass (some (e i))=P.mass (some i) := by
   classical
   change (∑ j : Option E,if Option.map e j=some (e i) then P.mass j else 0)=_
-  simp only [Fintype.sum_option,Option.map_none,reduceCtorEq,if_false,zero_add,Option.map_some,
+  simp only [Fintype.sum_option,Option.map_none,reduceCtorEq,ite_false,zero_add,Option.map_some,
     Option.some.injEq,e.injective.eq_iff]
   simp
 
@@ -108,9 +108,9 @@ theorem literal_actual_mask_one_row_full_bill
       unfold actualLateMaskRates
       dsimp only
       change _=maskedOrdinalRates K _ (code e)
-      rw [maskedOrdinalRates,dif_pos hE]
+      rw [maskedOrdinalRates,dite_eq_left hE]
       simp only [Y,hx,code,lateLocalMaskCode,lateLocalPositionEmbedding,
-        Function.Embedding.trans_apply,Function.Embedding.refl_apply]
+        Function.Embedding.trans_apply]
       rfl
     · have hOut (i : ↥E) : code i≠a := by
         intro hi

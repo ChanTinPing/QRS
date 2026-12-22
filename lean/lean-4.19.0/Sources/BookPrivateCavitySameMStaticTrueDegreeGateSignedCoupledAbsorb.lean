@@ -19,13 +19,13 @@ theorem degree_gate_signed_coupled_absorb (Z Y P S α β γ δ f g : ℝ)
     linarith only [h,h₁,show S*(γ*Z+δ*Y+g)=S*(γ*Z+g)+S*δ*Y by ring]
   have hZ₁ : Z≤P*S*(α*Z+β*(2*S*(γ*Z+g))+f) :=
     h₂.trans (mul_le_mul_of_nonneg_left
-      (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hY₁ hβ) _) _) (mul_nonneg hP hS))
+      (add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hY₁ hβ)) le_rfl) (mul_nonneg hP hS))
   have hZ₂ : Z≤2*P*S*(f+2*β*S*g) := by
     have h := mul_le_mul_of_nonneg_right hsmall₂ hZ
     linarith only [h,hZ₁,show P*S*(α*Z+β*(2*S*(γ*Z+g))+f)=
       (P*S*(α+2*β*S*γ))*Z+P*S*(f+2*β*S*g) by ring]
   exact ⟨hZ₂,hY₁.trans (mul_le_mul_of_nonneg_left
-    (add_le_add_right (mul_le_mul_of_nonneg_left hZ₂ hγ) _) (by positivity))⟩
+    (add_le_add (mul_le_mul_of_nonneg_left hZ₂ hγ) le_rfl) (by positivity))⟩
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

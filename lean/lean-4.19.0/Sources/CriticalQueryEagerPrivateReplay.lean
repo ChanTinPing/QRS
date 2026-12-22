@@ -49,7 +49,7 @@ theorem proposals_are_factors (q : ℝ) (next : List X→Option E) (bit : X→Bo
   | nil => simp [proposalWeight,auxiliaryWeight,proposalReads]
   | cons x xs ih =>
     simp only [proposalWeight,auxiliaryWeight,proposalReads,ih]
-    cases e : next h <;> simp only [e,Option.isSome_none,Option.isSome_some,Bool.false_eq_true,if_false,if_true,
+    cases e : next h <;> simp only [Option.isSome_none,Option.isSome_some,Bool.false_eq_true,ite_false,ite_true,
       List.map_cons,List.prod_cons] <;> ring
 
 omit [Fintype E] in
@@ -91,8 +91,8 @@ theorem bern_cylinder_list (q : ℝ) (hq0 : 0≤q) (hq1 : q≤1) (w : List (E×B
       unfold probability
       exact sum_congr rfl fun tape _ => by
         by_cases h : ∀ e∈w, tape e.1=e.2
-        · rw [if_pos h,if_pos ((he tape).mp h)]
-        · rw [if_neg h,if_neg (fun h' => h ((he tape).mpr h'))]
+        · rw [ite_eq_left h,ite_eq_left ((he tape).mp h)]
+        · rw [ite_eq_right h,ite_eq_right (fun h' => h ((he tape).mpr h'))]
     _ = _ := (cylinder_mass S q hq0 hq1 a).trans hprod
 
 /-- Marginalize a globally preassigned private field. The root kernel,
@@ -109,7 +109,7 @@ theorem fixed_trace_eager_replay (q : ℝ) (hq0 : 0≤q) (hq1 : q≤1)
   unfold probability
   rw [mul_sum]
   exact sum_congr rfl fun tape _ => by
-    by_cases he : ∀ e∈proposalReads next bit h w,tape e.1=e.2 <;> simp [he]
+    by_cases he : ∀ e∈proposalReads next bit h w,tape e.1=e.2 <;> simp
 
 #print axioms bern_cylinder_list
 #print axioms fixed_trace_eager_replay

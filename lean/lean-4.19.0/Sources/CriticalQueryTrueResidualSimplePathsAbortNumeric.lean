@@ -45,7 +45,6 @@ theorem path_first_extra_factorial_budget
       rw [pow_succ]
       rw [hScale]
       field_simp
-      ring
     calc
       _ = (((n:ℝ)^2*p^3)/nSeed)*(K*(n:ℝ)^σ*D^(a+b+c)*p*W) := by unfold W; ring
       _≤_ := hM

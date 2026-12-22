@@ -38,7 +38,7 @@ structure ForestActualEarChart (G : SimpleGraph V) {n k : ℕ} [NeZero n] [NeZer
   code : Fin k→ForestCyclicEarCode V n
   tail : Fin k→List (Fin n)
   hasArc : ∀ i,(code i).arcSpec (code (i+1)) (tail i)
-  hasEar : ∀ i,List.Chain' G.Adj (e (code i).departure::((code i).outside++[e (code i).reentry]))
+  hasEar : ∀ i,List.IsChain G.Adj (e (code i).departure::((code i).outside++[e (code i).reentry]))
   nonemptyEar : ∀ i,(code i).outside≠[]
   outside : ∀ i x,x∈(code i).outside→¬∃ j,e j=x
   wordValid : (List.ofFn (fun i : Fin k=>
@@ -83,10 +83,10 @@ theorem forest_physical_blocks_to_chart (G : SimpleGraph V)
     simp
   obtain ⟨hI,hC⟩ := forest_flatMap_chunk_cycle G.Adj ForestEarBlock.word (List.ofFn b) hW hc
   have hAdj := forest_chunk_cycle_ofFn_get _ k b hC
-  have hBlk (i : Fin (k+1)) : List.Chain' G.Adj (b i).word := hI _ (List.mem_ofFn.mpr ⟨i,rfl⟩)
+  have hBlk (i : Fin (k+1)) : List.IsChain G.Adj (b i).word := hI _ (List.mem_ofFn.mpr ⟨i,rfl⟩)
   have hArc (i : Fin (k+1)) : ∃ (d : Bool) (t : List (Fin n)),
       t.map e=(b i).polygonTail ∧ t.length<n ∧
-      List.Chain' (fun x y=>y=forestPolygonDirection n d x) (u (b i).reentry::t) := by
+      List.IsChain (fun x y=>y=forestPolygonDirection n d x) (u (b i).reentry::t) := by
     apply forest_ear_polygon_arc_chart G n e (u (b i).reentry) (b i).polygonTail hE (hvalid i).2.2.2
     · rw [hRe i]
       exact forest_ear_subword_nodup _ hN _ (List.mem_ofFn.mpr ⟨i,rfl⟩)
@@ -121,9 +121,9 @@ theorem forest_physical_blocks_to_chart (G : SimpleGraph V)
       apply H
       · rw [forest_ear_word_last]; simp
       · simp [ForestEarBlock.word,hx]
-    change List.Chain' G.Adj (e (u (b (i-1)).endSite)::((b i).outside++[e (u (b i).reentry)]))
+    change List.IsChain G.Adj (e (u (b (i-1)).endSite)::((b i).outside++[e (u (b i).reentry)]))
     rw [hRe i,he _ (hEnd (i-1)),hx]
-    exact List.chain'_cons.mpr ⟨hL,hr⟩
+    exact List.isChain_cons_cons.mpr ⟨hL,hr⟩
   · simpa only [hRebuild] using hN
   · intro x
     rw [hRebuild]
@@ -174,7 +174,7 @@ theorem forest_intersecting_distinct_cycles_to_chart (G : SimpleGraph V)
   have hAll : forestChunkCycle G.Adj ((List.ofFn b).flatMap ForestEarBlock.word) := by
     rw [hB,hWord]
     refine ⟨hC,?_⟩
-    rw [List.getLast?_eq_getLast (by simp : a::l≠[])]
+    rw [List.getLast?_eq_some_getLast (by simp : a::l≠[])]
     intro x hx y hy
     have Hx : x=(a::l).getLast (by simp) := (show (a::l).getLast (by simp)=x from by simpa using hx).symm
     have Hy : y=a := (show a=y from by simpa using hy).symm

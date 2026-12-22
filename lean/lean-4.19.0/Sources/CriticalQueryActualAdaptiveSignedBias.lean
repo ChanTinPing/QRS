@@ -80,7 +80,7 @@ theorem actual_adaptive_late_lift_signed_score_bias
   have hBias := lifted_score_drift_error f B (neighbors G x) hSub hRoom b p0 μ D hb hp0 hf
   change |μ/(B.card:ℝ)*scoreSum f B-hostStep G p0 f x|≤_
   rw [show hostStep G p0 f x=p0*scoreSum f (neighbors G x) from rfl]
-  exact hBias.trans (mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add_right H' _) _) hb)
+  exact hBias.trans (mul_le_mul_of_nonneg_left (add_le_add_left (add_le_add_left H' _) _) hb)
 
 #print axioms actual_adaptive_late_lift_signed_score_bias
 end

@@ -22,7 +22,7 @@ theorem retention_rate_from_population_change (N U r k H Vsc K W P : ℝ)
     ring
   have hD : |k/U-P|≤|r/N-P|+((r-k)+(r/N)*(N-U))/U := by
     rw [he]
-    refine ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)).trans_eq ?_
+    refine ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)).trans_eq ?_
     have hV : 0≤(r/N)*(N-U)/U :=
       div_nonneg (mul_nonneg (div_nonneg hr hN0.le) (sub_nonneg.mpr hUN)) hU0.le
     rw [abs_of_nonneg hV,abs_div,abs_of_pos hU0,abs_of_nonpos (sub_nonpos.mpr hkr),neg_sub,add_div]
@@ -31,7 +31,7 @@ theorem retention_rate_from_population_change (N U r k H Vsc K W P : ℝ)
     have hw : 0≤K+W := (sub_nonneg.mpr hkr).trans hDiff
     have he : 0≤Vsc := (sub_nonneg.mpr hUN).trans hExp
     positivity
-  refine ⟨hQ,hD.trans (add_le_add_left ?_ _)⟩
+  refine ⟨hQ,hD.trans (add_le_add_right ?_ _)⟩
   exact (div_le_div_of_nonneg_right
     (add_le_add hDiff (mul_le_mul_of_nonneg_left hExp (div_nonneg hr hN0.le))) hU0.le).trans
       (div_le_div_of_nonneg_left ht hH hU)

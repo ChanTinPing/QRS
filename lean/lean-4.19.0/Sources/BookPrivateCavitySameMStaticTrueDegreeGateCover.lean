@@ -24,7 +24,7 @@ theorem degree_gate_filter_singleton (G : Graph) (hG : G.Nodup) (t : Offer) :
   congr 1
   funext e
   apply Bool.eq_iff_iff.mpr
-  simp [Offer.edges,ne_comm,and_left_comm,and_assoc]
+  simp [Offer.edges,and_assoc]
   tauto
 
 def degreeGateCoverPay (T : Finset Offer) (q : Graph→ℝ) (G : Graph) (S : Finset Offer) : ℝ :=

@@ -47,7 +47,7 @@ theorem parityGraphObsTotal {k : ℕ} (G : StaticParityGraphType V k) :
     intro H S he
     cases he
     rfl
-  rw [←hh _ _ h,allFullHost_pinnedTwoRows _ _ _ _ (decodedExterior_loopless G.1 G.2.1),
+  rw [←hh _ (pinnedTwoRowGraph_symm _ _ _ _) h,allFullHost_pinnedTwoRows _ _ _ _ (decodedExterior_loopless G.1 G.2.1),
     encodedTwoRootEdges_card]
   rfl
 
@@ -119,7 +119,8 @@ theorem staticCappedKey_eq_good_fibre {k : ℕ} (hk : k<2) (d : ℕ)
   classical
   rw [physicalCappedObservation_on_parity_graph x.1 hk]
   unfold staticCappedKey
-  simp only [Prod.mk.injEq,decide_eq_true_eq,staticDegreeCap]
+  simp only [Prod.mk.injEq,decide_eq_true_eq]
+  unfold staticDegreeCap
   constructor
   · rintro ⟨hb,hc,hu,he,hD⟩
     have h := parityGraphObsTotal x.1
@@ -134,6 +135,6 @@ theorem staticCappedKey_eq_good_fibre {k : ℕ} (hk : k<2) (d : ℕ)
       have h := parityGraphObsTotal x.1
       rw [hu,hM] at h
       omega
-    · simpa only [hu] using hD
+    · simpa only [hu] using! hD
 
 end JSP960.BookPrivateCavity.SameM

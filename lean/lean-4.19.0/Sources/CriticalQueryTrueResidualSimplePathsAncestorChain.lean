@@ -15,15 +15,15 @@ theorem path_actual_ancestor_face_chain
     (get : Address Root g os L→ℝ) (fuel : ℕ) (t : ℝ) (p : List (OfferType os))
     (hP : pathConditions get fuel c t p) (hR : Regular (physicalCall c))
     (born : Address Root g os L→ℕ) (hBorn : ∀ o∈ancestryAddresses c p,BornOver o (born o)) :
-    List.Chain' (fun a b=>born a∈faceVerts b.2.1) (ancestryAddresses c p) := by
+    List.IsChain (fun a b=>born a∈faceVerts b.2.1) (ancestryAddresses c p) := by
   induction p generalizing c fuel t with
-  | nil => simp [ancestryAddresses,List.Chain']
+  | nil => simp [ancestryAddresses]
   | cons u p ih =>
     cases fuel with
     | zero => exact hP.elim
     | succ j =>
       cases p with
-      | nil => simp [ancestryAddresses,List.Chain']
+      | nil => simp [ancestryAddresses]
       | cons v vs =>
         let a : Address Root g os L := (c,u)
         let b : Address Root g os L := (nextCall a,v)
@@ -39,13 +39,13 @@ theorem path_actual_ancestor_face_chain
             rcases hN with rfl|rfl <;> simp
           · rw [edge_comm x y,edge_of_le h] at hN
             rcases hN with rfl|rfl <;> simp
-        exact .cons hNext (ih (nextCall a) j (get a) hP.2 (next_regular hi hR ha)
-          (fun a ha=>hBorn a (List.mem_cons_of_mem _ ha)))
+        exact List.isChain_cons_cons.mpr ⟨hNext, ih (nextCall a) j (get a) hP.2 (next_regular hi hR ha)
+          (fun a ha=>hBorn a (List.mem_cons_of_mem _ ha))⟩
 
 open Relation
 
 theorem path_reverse_chain_old_from_last {V : Type*} (r : V→V→Prop)
-    (l : List V) (hChain : List.Chain' r l) (last : V) (hLast : l.getLast?=some last) :
+    (l : List V) (hChain : List.IsChain r l) (last : V) (hLast : l.getLast?=some last) :
     ∀ x∈l,ReflTransGen (fun a b=>r b a) last x := by
   induction l with
   | nil => simp at hLast
@@ -59,7 +59,7 @@ theorem path_reverse_chain_old_from_last {V : Type*} (r : V→V→Prop)
       subst y
       exact .refl
     | cons y ys =>
-      have hPair : r x y ∧ List.Chain' r (y::ys) := by simpa using (List.chain'_cons'.mp hChain)
+      have hPair : r x y ∧ List.IsChain r (y::ys) := List.isChain_cons_cons.mp hChain
       have hLast' : (y::ys).getLast?=some last := by simpa [List.getLast?_cons] using hLast
       intro v hv
       rcases List.mem_cons.mp hv with rfl|hv

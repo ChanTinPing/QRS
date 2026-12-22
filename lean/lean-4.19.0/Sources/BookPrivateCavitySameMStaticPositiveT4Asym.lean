@@ -67,7 +67,7 @@ theorem t4_cut_spread_limit {a : ℝ} (ha : 0<a) (q : ℝ) (hq : 0≤q) (k : ℕ
   have hRp := (tendsto_rpow_neg_atTop hb).comp hCast
   have hLp := ((isLittleO_log_rpow_rpow_atTop (2:ℝ) hb).tendsto_div_nhds_zero).comp hCast
   have hL' : Tendsto (fun n : ℕ=>(Real.log (n:ℝ))^2/(n:ℝ)^b) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (2:ℝ)=((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] using hLp
+    simpa only [Function.comp_apply,show (2:ℝ)=((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] using! hLp
   have hW := hRp.const_mul (2:ℝ) |>.add (hL'.const_mul (C/2))
   simp only [mul_zero,add_zero] at hW
   refine ⟨?_,hS⟩
@@ -158,7 +158,7 @@ theorem t4_cut_beta_log_limit {a : ℝ} (ha : 0<a) (k : ℕ) :
       linarith only [hh]
     have he : t4CutAlpha a k n-(k:ℝ)=(k:ℝ)*(2*δ n+b-δ n*b)/((1-δ n)*(1-b)) := by
       change (k:ℝ)*((1+δ n)/(1-δ n))/(1-b)-(k:ℝ)=_
-      field_simp [hD1.ne',hB.ne']
+      field_simp [hD1.ne',show 1-b≠0 from hB.ne']
       ring
     rw [he]
     refine ⟨div_nonneg (by positivity) (by positivity),?_⟩
@@ -169,7 +169,7 @@ theorem t4_cut_beta_log_limit {a : ℝ} (ha : 0<a) (k : ℕ) :
         have hh : 2*δ n+b-δ n*b≤2*(δ n+b) := by nlinarith only [hB0,mul_nonneg hn.1 hB0]
         have hh' := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℝ) k)
         linarith only [hh']
-      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left hn.2.2.2 _) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_right hn.2.2.2 _) (by positivity)
   have hVal : Tendsto (fun n=>Real.log (t4CutP n)*(t4CutAlpha a k n-(k:ℝ))) atTop (𝓝 0) := by
     have hA := (hLogPower ha).add ((hLogPower (by norm_num : (0:ℝ)<1/2)).const_mul (9*(k:ℝ)))
     have hW := hA.const_mul (8*(k:ℝ))

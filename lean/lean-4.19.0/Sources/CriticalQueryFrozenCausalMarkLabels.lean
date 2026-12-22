@@ -32,8 +32,8 @@ theorem fixed_count_causal_mark_expected_labels
   | zero =>
     change pathMean (nilLaw : FiniteLaw (Path (X×A) 0)) (fun _=>f PUnit.unit)=
       pathMean (nilLaw : FiniteLaw (Path X 0)) f
-    have hf (x : Path X 0) : f x=f PUnit.unit := by cases x; rfl
-    simp only [pathMean,nilLaw,one_mul,hf,sum_const,nsmul_eq_mul,card_univ,Fintype.card_unique,Nat.cast_one,one_mul]
+    simp only [pathMean,nilLaw,one_mul]
+    exact (Fintype.sum_unique _).trans (Fintype.sum_unique _).symm
   | succ n ih =>
     change pathMean (join (fixedCountCausalMarkKernel M Add h c.1)
        (fun z=>fixedCountExplicitUpdates (fixedCountCausalMarkKernel M Add) n ((c.1,z)::h) c.2))
@@ -41,7 +41,7 @@ theorem fixed_count_causal_mark_expected_labels
       pathMean (join (M (h.map eraseCountMark) c.1)
         (fun x=>fixedCountExplicitUpdates M n ((c.1,x)::h.map eraseCountMark) c.2))
           f
-    rw [pathMean_join_exact,pathMean_join_exact]
+    erw [pathMean_join_exact,pathMean_join_exact]
     have hx (z : X×A) :
         pathMean (fixedCountExplicitUpdates (fixedCountCausalMarkKernel M Add) n ((c.1,z)::h) c.2)
           (fun w=>f (mapPath Prod.fst (n+1) (z,w)))=

@@ -18,16 +18,16 @@ noncomputable section
 theorem head_contains_iff (S : Finset V) (x : V) (b : Bool) :
     S ∩ {x} = yesOf x b ↔ decide (x ∈ S) = b := by
   cases b with
-  | true => simp [yesOf,inter_eq_right]
+  | true => simp [yesOf]
   | false =>
-    simp only [yesOf,Bool.false_eq_true,if_false,decide_eq_false_iff_not]
+    simp only [yesOf,Bool.false_eq_true,ite_false,decide_eq_false_iff_not]
     constructor
     · intro he hx
       have h : x ∈ S ∩ {x} := mem_inter.mpr ⟨hx,mem_singleton_self x⟩
       rw [he] at h
-      exact not_mem_empty _ h
+      exact notMem_empty _ h
     · intro hn
-      exact eq_empty_iff_forall_not_mem.mpr fun y h =>
+      exact eq_empty_iff_forall_notMem.mpr fun y h =>
         hn (by simpa only [mem_singleton.mp (mem_inter.mp h).2] using (mem_inter.mp h).1)
 
 theorem head_four_budget (U S : Finset V) (k : ℕ) (x : V) (b : Bool)
@@ -74,9 +74,9 @@ theorem sliceMean_head (U : Finset V) (k : ℕ) (x : V)
       fun he => hf (head_four_budget U S k x b hS ((head_contains_iff S x b).mp he))
     have hzero : sliceMean U k (fun S => if S ∩ {x} = yesOf x b then (1:ℝ) else 0) = 0 := by
       unfold sliceMean
-      rw [sum_eq_zero (fun S hS => if_neg (hn S hS)),zero_div]
+      rw [sum_eq_zero (fun S hS => ite_eq_right (hn S hS)),zero_div]
     rw [← bits_head_weight U k x hx hk b,hzero,zero_mul,sliceMean]
-    rw [sum_eq_zero (fun S hS => if_neg (hn S hS)),zero_div]
+    rw [sum_eq_zero (fun S hS => ite_eq_right (hn S hS)),zero_div]
 
 def iid (q : ℝ) (h0 : 0 ≤ q) (h1 : q ≤ 1) (n : ℕ) :
     FiniteLaw (Path Bool n) := pathLaw (fun _ => bern q h0 h1) [] n
@@ -105,7 +105,7 @@ theorem bern_pos (q : ℝ) (h0 : 0 < q) (h1 : q < 1) (b : Bool) :
 
 theorem KL_bern (a b : ℝ) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hb : 0 ≤ b) (hb1 : b ≤ 1) :
     KL (bern a ha ha1) (bern b hb hb1) = bernKL a b := by
-  simp [KL,Fintype.sum_bool,bern,bernKL,add_comm]
+  simp [KL,bern,bernKL]
 
 /-- The sum of the stepwise divergences, evaluated along one true retained
 set S. Given S, the change of remaining quota is deterministic. -/
@@ -125,7 +125,7 @@ theorem KL_bitsLaw_eq_charge (q : ℝ) (h0 : 0 < q) (h1 : q < 1)
   | nil =>
     have hmass (w : Path Bool ([] : List V).length) : bitsMass U k [] w = 1 := by
       have he : readBits ([] : List V) = fun _ => w := by funext S; cases w; rfl
-      simp only [bitsMass, he, if_pos rfl]
+      simp only [bitsMass, he]
       exact sliceMean_one U k hk
     simp [KL, iid,pathLaw,nilLaw,charge,sliceMean,xlog,show (1:ℝ)≠0 by norm_num,
       show ∀ w, (bitsLaw U k [] hk).mass w = 1 from hmass]
@@ -141,8 +141,9 @@ theorem KL_bitsLaw_eq_charge (q : ℝ) (h0 : 0 < q) (h1 : q < 1)
     change KL (bitsLaw U k (x::xs) hk) (iid q h0.le h1.le (xs.length+1)) = _
     have hip (w : Path Bool xs.length) : 0 < (iid q h0.le h1.le xs.length).mass w :=
       positive_pathLaw _ (fun _ => bern_pos q h0 h1) [] xs.length w
-    rw [bitsLaw_cons U k x xs hx hk, iid_succ,
-      KL_join _ _ _ _ (bern_pos q h0 h1) (fun _ => hip), KL_bern]
+    rw [bitsLaw_cons U k x xs hx hk, iid_succ]
+    refine (KL_join _ _ _ _ (bern_pos q h0 h1) (fun _ => hip)).trans ?_
+    rw [KL_bern]
     have hre :
         charge q (x::xs) U k = fun S =>
           bernKL ((k : ℝ)/U.card) q +
@@ -156,13 +157,13 @@ theorem KL_bitsLaw_eq_charge (q : ℝ) (h0 : 0 < q) (h1 : q < 1)
       KL (tailBits U k x xs b) (iid q h0.le h1.le xs.length) =
       (if b then (k : ℝ)/U.card else 1-(k : ℝ)/U.card) * _
     by_cases ht : k-(yesOf x b).card ≤ (U.erase x).card
-    · rw [tailBits,dif_pos ht,ih (List.nodup_cons.mp hn).2 _ _ ht htails]
+    · rw [tailBits,dite_eq_left ht,ih (List.nodup_cons.mp hn).2 _ _ ht htails]
     · have hf (S : Finset V) (hS : S ∈ U.powersetCard k) :
         S ∩ {x} ≠ yesOf x b := fun he =>
         ht (head_four_budget U S k x b hS ((head_contains_iff S x b).mp he)).2
       have hzero : sliceMean U k (fun S => if S ∩ {x} = yesOf x b then (1:ℝ) else 0) = 0 := by
         unfold sliceMean
-        rw [sum_eq_zero (fun S hS => if_neg (hf S hS)),zero_div]
+        rw [sum_eq_zero (fun S hS => ite_eq_right (hf S hS)),zero_div]
       rw [← bits_head_weight U k x hx hk b,hzero,zero_mul,zero_mul]
 
 
@@ -191,11 +192,11 @@ theorem erase_batch_rate (U B S : Finset V) (k : ℕ) (x : V) (hS : S ∈ U.powe
         · rintro (rfl | ⟨⟨_,hy⟩,h⟩)
           · exact ⟨hx,Or.inl rfl⟩
           · exact ⟨hy,Or.inr h⟩
-      have hn : x ∉ S.erase x ∩ B := fun h => not_mem_erase _ _ (mem_inter.mp h).1
-      rw [hs, card_insert_of_not_mem hn]
+      have hn : x ∉ S.erase x ∩ B := fun h => notMem_erase _ _ (mem_inter.mp h).1
+      rw [hs, card_insert_of_notMem hn]
       simp [b, hx,yesOf]
     · have hs : S ∩ insert x B = S.erase x ∩ B := by
-        rw [erase_eq_of_not_mem hx]
+        rw [erase_eq_of_notMem hx]
         ext y
         simp only [mem_inter,mem_insert]
         constructor

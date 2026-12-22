@@ -51,7 +51,6 @@ theorem native_cyclic_perron_long_intensity_l1
     have hZ : |(∑ g : Fin (m+2)→V,if forestInducedTape G g then forestCyclicTapeWeight P g else 0)-1|≤
         Real.sqrt (δ^(m+2-6))*E+Z*((((m+1:ℕ):ℝ)+1)^2) := by
       refine hR.trans_eq ?_
-      change _=_
       push_cast
       ring
     have h := forest_core_catalog_intensity_from_ring G lam φ hlam (fun x=>(hφ x).ne')
@@ -71,13 +70,11 @@ theorem native_cyclic_perron_long_intensity_l1
       unfold C
       push_cast
       field_simp
-      ring
     rw [show m.succ=j from hjj,hdiff,abs_mul,abs_of_nonneg hd]
     have hU : (q*lam)^(j+1)≤z^(j+1) := pow_le_pow_left₀ (by positivity) ha _
     refine le_trans ?_ (mul_le_mul_of_nonneg_left hU (by unfold Z; positivity))
     refine ht.trans_eq ?_
     field_simp
-    all_goals first | exact Or.inl (by ring) | ring
   have h := forest_cycle_decaying_intensity_total_budget C (q*lam) μ z δ E Z (by positivity)
     hμ ha hμz h1 hδ hδ1 hE (by unfold Z; positivity) I M hI hMin hC
   have hEq (j : ℕ) : |q^(j+1)*(forestCoreCatalogLength G (j+1)).card-μ^(j+1)/(2*((j:ℝ)+1))|=
@@ -88,10 +85,8 @@ theorem native_cyclic_perron_long_intensity_l1
       unfold C
       push_cast
       field_simp
-      ring
     rw [hD,abs_div,abs_of_pos (show 0<2*((j:ℝ)+1) by positivity)]
     field_simp
-    exact Or.inl (by ring)
   simp_rw [hEq,←sum_div]
   exact div_le_div_of_nonneg_right h (by norm_num)
 

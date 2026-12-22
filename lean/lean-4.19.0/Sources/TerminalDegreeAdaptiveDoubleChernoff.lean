@@ -49,7 +49,7 @@ theorem terminal_seed_sum_bad_conditional_bound
   have hg (x : Ω) : probability (pathLaw (fun _=>S) [] n) (fun w=>bad x ∧ e x w)≤b := by
     by_cases hx : bad x
     · simpa only [hx,true_and] using h x hx
-    · simpa only [hx,false_and,probability_const,if_false] using hb
+    · simpa only [hx,false_and,probability_const,ite_false] using hb
   calc
     _≤∑ x,P.mass x*b:=sum_le_sum (fun x _=>mul_le_mul_of_nonneg_left (hg x) (P.nonneg x))
     _=b:=by rw [←sum_mul,P.total,one_mul]

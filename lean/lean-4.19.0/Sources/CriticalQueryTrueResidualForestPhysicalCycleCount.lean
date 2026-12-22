@@ -25,11 +25,11 @@ theorem forest_cycle_weight_degree_sandwich
     exact prod_congr rfl (fun i _=>hA _ _)
   have hLo (g : Fin n→V) : lo^n≤∏ i : Fin n,d (g i) := by
     simpa only [prod_const,card_univ,Fintype.card_fin] using
-      (prod_le_prod (s:=(univ:Finset (Fin n))) (f:=fun _=>lo) (g:=fun i=>d (g i))
+      (prod_le_prod₀ (s:=(univ:Finset (Fin n))) (f:=fun _=>lo) (g:=fun i=>d (g i))
         (fun _ _=>hlo) (fun i _=>(hd (g i)).1))
   have hHi (g : Fin n→V) : (∏ i : Fin n,d (g i))≤hi^n := by
     simpa only [prod_const,card_univ,Fintype.card_fin] using
-      (prod_le_prod (s:=(univ:Finset (Fin n))) (f:=fun i=>d (g i)) (g:=fun _=>hi)
+      (prod_le_prod₀ (s:=(univ:Finset (Fin n))) (f:=fun i=>d (g i)) (g:=fun _=>hi)
         (fun i _=>hlo.trans (hd (g i)).1) (fun i _=>(hd (g i)).2))
   have hW (g : Fin n→V) : 0≤forestCyclicTapeWeight P g := prod_nonneg (fun i _=>hP _ _)
   constructor
@@ -38,17 +38,17 @@ theorem forest_cycle_weight_degree_sandwich
     apply sum_le_sum
     intro g _
     by_cases hg : Function.Injective g
-    · rw [if_pos hg,if_pos hg,hWt]
+    · rw [ite_eq_left hg,ite_eq_left hg,hWt]
       exact mul_le_mul_of_nonneg_right (hLo _) (hW _)
-    · rw [if_neg hg,if_neg hg,mul_zero]
+    · rw [ite_eq_right hg,ite_eq_right hg,mul_zero]
   · unfold forestInjectiveCycleWeight
     rw [mul_sum]
     apply sum_le_sum
     intro g _
     by_cases hg : Function.Injective g
-    · rw [if_pos hg,if_pos hg,hWt]
+    · rw [ite_eq_left hg,ite_eq_left hg,hWt]
       exact mul_le_mul_of_nonneg_right (hHi _) (hW _)
-    · rw [if_neg hg,if_neg hg,mul_zero]
+    · rw [ite_eq_right hg,ite_eq_right hg,mul_zero]
 
 theorem forest_relative_growing_cycle_count
     (A P : V→V→ℝ) (w d : V→ℝ) (lo hi b δ : ℝ)

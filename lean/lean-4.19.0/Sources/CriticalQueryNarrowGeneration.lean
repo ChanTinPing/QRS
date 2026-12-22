@@ -42,12 +42,12 @@ theorem stoppedGate_domination (K : List X→FiniteLaw X) (good : List X→Prop)
   induction n generalizing h with
   | zero =>
     by_cases hg : good h
-    · simpa only [stoppedGate,if_pos hg] using hbound h hg
+    · simpa only [stoppedGate,_root_.ite_eq_left hg] using hbound h hg
     · simp [stoppedGate,hg]
   | succ n ih =>
     by_cases hg : good h
-    · simpa only [stoppedGate,if_pos hg] using hbound h hg
-    · simp only [stoppedGate,if_neg hg,mul_sum]
+    · simpa only [stoppedGate,_root_.ite_eq_left hg] using hbound h hg
+    · simp only [stoppedGate,_root_.ite_eq_right hg,mul_sum]
       apply sum_le_sum
       intro x _
       exact (mul_le_mul_of_nonneg_left (ih (x::h)) ((K h).nonneg x)).trans_eq (by ring)
@@ -67,7 +67,7 @@ theorem stopping_two_stage (p : FiniteLaw X) (ready : X→Prop)
     | succ n ih =>
       by_cases hg : good h
       · simp [stoppedGate,hg]
-      · simp only [stoppedGate,if_neg hg]
+      · simp only [stoppedGate,_root_.ite_eq_right hg]
         exact (sum_le_sum (fun x (_ : x∈univ) => (mul_le_mul_of_nonneg_left (ih (x::h))
           ((K h).nonneg x)).trans_eq (mul_one _))).trans_eq (K h).total
   have hr (h : List X) : stoppedGate K good r n h≤b :=
@@ -77,7 +77,7 @@ theorem stopping_two_stage (p : FiniteLaw X) (ready : X→Prop)
   have ht (x : X) : (if ready x then p.mass x*stoppedGate K good r n [x] else 0) ≤
       if ready x then p.mass x*b else 0 := by
     by_cases hx : ready x
-    · rw [if_pos hx,if_pos hx]
+    · rw [ite_eq_left hx,ite_eq_left hx]
       exact mul_le_mul_of_nonneg_left (hr [x]) (p.nonneg x)
     · simp [hx]
   have hh := sum_le_sum (s := (univ : Finset X)) (fun x _ => ht x)
@@ -97,13 +97,13 @@ theorem nearcritical_power_R (ν C : ℝ) (R : ℕ) (hν0 : 0≤ν) (hC : 0≤C)
   have hs : (0:ℝ)<R := by exact_mod_cast hR
   have hd : ν≤Real.exp (C/R) := hν.trans (by simpa only [add_comm] using Real.add_one_le_exp (C/R))
   apply (pow_le_pow_left₀ hν0 hd _).trans
-  rw [← Real.exp_nat_mul]
+  rw [← _root_.Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hSR : (1:ℝ)≤R := by exact_mod_cast hR
   have he : (R:ℝ)+1≤2*R := by linarith
   have hh := mul_le_mul_of_nonneg_right he (show 0≤C/R by positivity)
   push_cast
-  exact hh.trans_eq (by field_simp [hs.ne']; ring)
+  exact hh.trans_eq (by field_simp [hs.ne'])
 
 #print axioms first_narrow_exists
 #print axioms stopping_two_stage

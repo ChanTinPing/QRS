@@ -88,8 +88,7 @@ theorem native_exact_marker_budget_independent_population
   obtain ⟨σ,hσ,hPol⟩ := native_marker_tiny_powers s depth radius (ε/4) (by positivity)
   refine ⟨σ,hσ,?_⟩
   filter_upwards [eventually_ge_atTop (4:ℕ),hPol] with n hn hPol
-  intro z W K U J E δ
-  intro hE hδ0 hδ hDL hDU hΔ hK hEnergy hB hCap hEA hT hU hJ
+  intro z W K U J E δ hE hδ0 hδ hDL hDU hΔ hK hEnergy hB hCap hEA hT hU hJ
   let G := terminalSampleHost n z
   let R := √(n:ℝ)
   let D := FixedRawHostWindow.mean G
@@ -108,7 +107,7 @@ theorem native_exact_marker_budget_independent_population
     rw [Fintype.card_fin]
     exact (Real.sq_sqrt hN0.le).symm
   have hRH : 1≤R := by linarith
-  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   have hBudget := native_exact_marker_budget_from_population_energy G W R E δ K U J s depth radius
     hR hE hδ0 hδ hN hDL hDU hΔ hK hEnergy
   have hM : M≤M₀*E^2 := native_marker_pop_energy_dilate _ _ _ s depth radius (Nat.cast_nonneg _) (Nat.cast_nonneg _) hE

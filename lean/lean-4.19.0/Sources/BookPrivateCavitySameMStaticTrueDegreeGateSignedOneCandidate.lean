@@ -19,18 +19,18 @@ theorem degree_gate_signed_one_candidate_log (a k v l r u w y B D : ℝ)
     exact (mul_le_of_le_one_left (abs_nonneg _) hqu).trans hv
   have hq : |1-q*v|≤D+k := by
     rw [show 1-q*v=-(q*(v-1))+a*k by dsimp [q]; ring]
-    refine (abs_add _ _).trans (add_le_add ?_ ?_)
+    refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
     · rw [abs_neg,abs_mul,abs_of_nonneg hql]
       exact (mul_le_of_le_one_left (abs_nonneg _) hqu).trans hD
     · rw [abs_of_nonneg (mul_nonneg ha hk)]
       exact mul_le_of_le_one_left hk ha₁
   rw [show l+r-v*((1-a*k)*(l+r+u+w+y)-k)=(1-q*v)*(l+r)-(q*v)*(u+w+y)+v*k by
     dsimp [q]; ring]
-  refine (abs_add _ _).trans (add_le_add ((abs_sub _ _).trans (add_le_add ?_ ?_)) ?_)
+  refine (abs_add_le _ _).trans (add_le_add ((abs_sub _ _).trans (add_le_add ?_ ?_)) ?_)
   · rw [abs_mul]
-    exact mul_le_mul hq (abs_add _ _) (abs_nonneg _) ((abs_nonneg _).trans hq)
+    exact mul_le_mul hq (abs_add_le _ _) (abs_nonneg _) ((abs_nonneg _).trans hq)
   · rw [abs_mul]
-    exact mul_le_mul hb ((abs_add _ _).trans (add_le_add_right (abs_add _ _) _)) (abs_nonneg _) hB
+    exact mul_le_mul hb ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) (abs_nonneg _) hB
   · rw [abs_mul,abs_of_nonneg hk]
     exact mul_le_mul_of_nonneg_right hv hk
 
@@ -45,8 +45,8 @@ theorem degree_gate_signed_one_candidate_hit (a k v l r u w B : ℝ)
   refine (abs_sub _ _).trans (add_le_add ?_ (le_of_eq (abs_of_nonneg hk)))
   rw [abs_mul]
   exact (mul_le_of_le_one_left (abs_nonneg _) hq).trans
-    ((abs_add _ _).trans (add_le_add_right
-      ((abs_add _ _).trans (add_le_add_right (abs_add _ _) _)) _))
+    ((abs_add_le _ _).trans (add_le_add_left
+      ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _))
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

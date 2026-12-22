@@ -15,13 +15,13 @@ theorem numbered_pins_subset_iff {k : ℕ} (P : NumberedTipPath V k) (c : Fin (k
   constructor
   · intro h i
     cases hi : c i
-    · simpa only [hi, Bool.false_eq_true, if_false] using
+    · simpa only [hi, Bool.false_eq_true, ite_false] using
         h.2 (Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩,rfl⟩)
-    · simpa only [hi, if_true] using
+    · simpa only [hi, ite_true] using
         h.1 (Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩,rfl⟩)
   · intro h
     constructor <;> intro x hx <;> obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx <;>
-      simpa only [(Finset.mem_filter.mp hi).2,Bool.false_eq_true,if_false,if_true] using h i
+      simpa only [(Finset.mem_filter.mp hi).2,Bool.false_eq_true,ite_false,ite_true] using h i
 
 variable [Fintype V]
 

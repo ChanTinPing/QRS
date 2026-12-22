@@ -50,7 +50,7 @@ theorem forest_bad_count_split (H : Finset X) (G : SimpleGraph X) (c s : ForestS
     intro x hx
     apply sum_congr rfl
     intro a ha
-    simp [forestBadCount,←sum_filter]
+    simp [forestBadCount]
 
 end
 end JSP960.CriticalQuery.FixedSample

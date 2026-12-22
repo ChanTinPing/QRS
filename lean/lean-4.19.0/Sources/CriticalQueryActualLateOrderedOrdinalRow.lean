@@ -45,7 +45,7 @@ theorem ordered_actual_ordinal_row (G : SimpleGraph V) [DecidableRel G.Adj]
     have hFit' : drawnOrderFinset m.val v⊆hostHits G x T.state.unseen ∧
         m.val≤T.quota ∧ T.quota-m.val≤(T.state.unseen\hostHits G x T.state.unseen).card := ⟨hSub,hm,hL⟩
     have hQuota : (orderedCanonicalAdvance G W T (orderedChildPayload m v)).quota=T.quota-m.val := by
-      simp only [orderedCanonicalAdvance,orderedChildPayload,hx,dif_pos hFit,hC,dif_pos hFit']
+      simp only [orderedCanonicalAdvance,orderedChildPayload,hx,hC,dite_eq_left hFit']
     refine ⟨?_,?_,?_⟩
     · simp only [ordinalCountFeasible,hx]
       exact ⟨hC ▸ card_le_card hSub,hm,hL,by positivity,

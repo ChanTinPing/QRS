@@ -53,10 +53,10 @@ theorem eventProb_union_le (p : FiniteLaw α) (S : Finset ι) (A : ι→α→Pro
   intro x _
   by_cases h : ∃ j∈S,A j x
   · obtain ⟨j,hj,ha⟩ := h
-    rw [if_pos (show ∃ j∈S,A j x from ⟨j,hj,ha⟩)]
+    rw [_root_.ite_eq_left (show ∃ j∈S,A j x from ⟨j,hj,ha⟩)]
     exact (by simpa [ha] using (single_le_sum (f:=fun k => if A k x then p.mass x else 0)
-      (fun k _ => by dsimp only; split <;> simp [p.nonneg]) hj))
-  · rw [if_neg h]
+      (fun k _ => by split <;> simp [p.nonneg]) hj))
+  · rw [_root_.ite_eq_right h]
     exact sum_nonneg fun k _ => by split <;> simp [p.nonneg]
 
 def avoids (A : ι→α→Prop) (S : Finset ι) (x : α) : Prop := ∀ i∈S,¬A i x
@@ -181,7 +181,7 @@ theorem veto_product_approx (p : FiniteLaw α) (A : ι→α→Prop)
     rw [show eventProb p (avoids A (insert i S))-a*(∏ j∈S,(1-eventProb p (A j))) =
         (eventProb p (avoids A (insert i S))-a*eventProb p (avoids A S))+
         a*(eventProb p (avoids A S)-∏ j∈S,(1-eventProb p (A j))) by ring,
-      card_insert_of_not_mem hi,Nat.cast_add,Nat.cast_one]
+      card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul,abs_of_nonneg ha₀]
     have hOld' := (mul_le_mul_of_nonneg_left hOld ha₀).trans

@@ -16,7 +16,7 @@ theorem degree_gate_address_oriented_birth_labels (C : DegreeGateCoverChart) (hs
   intro B
   generalize hTop : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       simp [B,degree_gate_resource_address_root,degreeGateOrientedWords,degreeGateAncestralBirths]
@@ -35,7 +35,7 @@ theorem degree_gate_address_oriented_birth_labels (C : DegreeGateCoverChart) (hs
       change (degreeGateOrientedWords (C.φ 0,C.φ 1) (degreeGateResourceAddress C hs e he)).map Prod.fst=_
       rw [hAddr,degree_gate_oriented_words_append,List.map_append,hPrev]
       have hA : degreeGateAncestralBirths C hs e he = degreeGateAncestralBirths C hs p hp.1 ++ [t] := by
-        rw [degreeGateAncestralBirths,dif_neg hR]
+        rw [degreeGateAncestralBirths,dite_eq_right hR]
       rw [hA,List.map_append]
       congr 1
       change [degreeGateThird (degreeGateOrderedState (degreeGateOrientedEnd (C.φ 0,C.φ 1)

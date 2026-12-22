@@ -50,12 +50,12 @@ theorem finite_priority_cylinder_mass [DecidableEq A]
   have hh (y : E→A) :
       (if ∀ e∈S,y e=x e then (piLaw P).mass y else 0)=∏ e,row e (y e) := by
     by_cases h : ∀ e∈S,y e=x e
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact prod_congr rfl (fun e _=>by
         have hn : ¬(e∈S ∧ y e≠x e) := fun u=>u.2 (h e u.1)
         simp [row,hn])
-    · rw [if_neg h]
-      push_neg at h
+    · rw [ite_eq_right h]
+      push Not at h
       obtain ⟨e,he,hd⟩:=h
       exact (prod_eq_zero (mem_univ e) (by simp [row,he,hd])).symm
   unfold probability
@@ -63,12 +63,12 @@ theorem finite_priority_cylinder_mass [DecidableEq A]
   · apply sum_congr rfl
     intro y _
     by_cases h : ∀ e∈S,y e=x e
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hy := hh y
-      rwa [if_pos h] at hy
-    · rw [if_neg h]
+      rwa [ite_eq_left h] at hy
+    · rw [ite_eq_right h]
       have hy := hh y
-      rwa [if_neg h] at hy
+      rwa [ite_eq_right h] at hy
   rw [←Fintype.piFinset_univ,sum_prod_piFinset]
   have hS : univ.filter (fun e=>e∈S)=S := by ext e; simp
   nth_rw 1 [←hS]

@@ -29,7 +29,7 @@ theorem degree_log_events_prefix
     · simp [degreeLogEval,hP]
     · obtain ⟨q,hq⟩:=ih (get (key o)) (insert (physical o) S) ((o,get (key o))::h)
       refine ⟨q,?_⟩
-      simp only [degreeLogEval,if_neg hP,List.map_cons,List.cons_append,Program.run,Function.comp_apply]
+      simp only [degreeLogEval,ite_eq_right hP,List.map_cons,List.cons_append,Program.run,Function.comp_apply]
       exact congrArg (List.cons o) hq
 
 theorem degree_logged_enter_count
@@ -48,12 +48,12 @@ theorem degree_logged_enter_count
         | read x => simpa [List.countP_cons,degreeEntryBit,Function.comp_def] using hJ
         | enter x =>
           have hi : ¬J≤h.countP (degreeEntryBit ∘ Prod.fst) := fun h=>hP (Or.inr (by simp [degreePhysicalCapReject,h]))
-          simp only [List.countP_cons,Function.comp_apply,Prod.fst,degreeEntryBit,if_true]
+          simp only [List.countP_cons,Function.comp_apply,degreeEntryBit,ite_true]
           omega
       have hh := ih (get (key o)) (insert (physical o) S) ((o,get (key o))::h) hNew
-      simp only [degreeLogEval,if_neg hP,List.map_cons,List.countP_cons,Function.comp_apply] at hh ⊢
+      simp only [degreeLogEval,ite_eq_right hP,List.map_cons,List.countP_cons,Function.comp_apply] at hh ⊢
       split at hh <;> split <;> simp_all
-      all_goals omega
+      omega
 
 theorem degree_read_words_nodup (tr : List (Event O)) (h : tr.Nodup) : (words tr).Nodup := by
   induction tr with
@@ -92,8 +92,10 @@ theorem degree_logged_real_reads_count
   let f : Address Unit g os L→V := fun o=>get (key (Event.read o))
   have hPre := degree_log_events_prefix (degreePhysicalToken i) key (degreePhysicalCapReject J) get seen [] prog
   have hPref : tr <+: (canonicalVisits c fuel t f).1 := by
+    change tr <+: (prog.run (get ∘ key)).1 at hPre
     unfold prog degreePriorityScout at hPre
-    simpa only [degree_instrumented_scanner_run,Function.comp_apply,canonicalVisits] using hPre
+    rw [degree_instrumented_scanner_run] at hPre
+    exact hPre
   have hn := hPref.sublist.nodup (canonicalVisits_nodup c fuel t f hF)
   have hj : tr.countP degreeEntryBit≤J := by
     simpa only [List.countP_nil,add_zero,tr,q] using

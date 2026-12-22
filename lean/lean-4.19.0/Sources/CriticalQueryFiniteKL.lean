@@ -24,7 +24,7 @@ theorem xlog_product {a b c d : ℝ} (hb : 0 < b) (hd : 0 < d) :
   · simp [h2,xlog]
   have hz1 : a/b ≠ 0 := div_ne_zero h1 hb.ne'
   have hz2 : c/d ≠ 0 := div_ne_zero h2 hd.ne'
-  simp only [xlog, if_neg h1, if_neg h2, if_neg (mul_ne_zero h1 h2)]
+  simp only [xlog, ite_eq_right h1, ite_eq_right h2, ite_eq_right (mul_ne_zero h1 h2)]
   rw [← div_mul_div_comm, Real.log_mul hz1 hz2]
   ring
 
@@ -57,7 +57,7 @@ theorem twice_aff_le_xlog (a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) :
     nlinarith [Real.sq_sqrt ha]
   have h := Real.log_le_sub_one_of_pos (div_pos hsqb hsqa)
   have h' := mul_le_mul_of_nonneg_left h (show 0 ≤ 2*a by positivity)
-  rw [xlog,if_neg hz,hLog]
+  rw [xlog,ite_eq_right hz,hLog]
   nlinarith
 
 /-- H² ≤ KL for normalized finite laws, including silent source atoms. -/

@@ -12,11 +12,11 @@ theorem powerset_size_gen (F : Finset V) (r : ℝ) :
   induction F using Finset.induction_on with
   | empty => simp
   | insert v F hv ih =>
-      rw [Finset.sum_powerset_insert hv,Finset.card_insert_of_not_mem hv,pow_succ,ih]
+      rw [Finset.sum_powerset_insert hv,Finset.card_insert_of_notMem hv,pow_succ,ih]
       have hp (S : Finset V) (hS : S∈F.powerset) :
           r^(insert v S).card=r^S.card*r := by
         have h : v∉S := fun h => hv ((Finset.mem_powerset.mp hS) h)
-        rw [Finset.card_insert_of_not_mem h,pow_succ]
+        rw [Finset.card_insert_of_notMem h,pow_succ]
       rw [Finset.sum_congr rfl hp,←Finset.sum_mul,ih]
       ring
 
@@ -26,7 +26,7 @@ theorem all_subsets_size_gen (r : ℝ) :
     (∑ S : Finset V,r^S.card)=(1+r)^Fintype.card V := by
   have he : (Finset.univ : Finset (Finset V))=(Finset.univ : Finset V).powerset := by
     ext S
-    simp [Finset.mem_powerset]
+    simp
   rw [he,powerset_size_gen,Finset.card_univ]
 
 theorem complemented_subsets_size_gen (r : ℝ) :
@@ -44,7 +44,7 @@ theorem hamming_center_bound (T : Finset V) (r : ℝ) (hr : 0≤r) :
   let e : Finset V ≃ Finset V :=
     (show Function.Involutive (fun S : Finset V => symmDiff S T) from by
       intro S
-      simp [symmDiff_assoc]).toPerm _
+      simp).toPerm _
   let f (S : Finset V) := r^(min S.card (Fintype.card V-S.card))
   have h : (∑ S : Finset V,r^(hammingSide S T))=∑ S,f S := e.sum_comp f
   rw [h]
@@ -93,8 +93,8 @@ theorem edge_cut_side_bound (r : ℝ) (hr : 0≤r) :
         simpa only [Finset.compl_empty] using (compl_inj_iff (x:=S) (y:=∅))
       simp [he1,he2,and_comm]
     by_cases hp : S≠∅ ∧ S≠Finset.univ
-    · rw [if_pos hp,if_pos (he.mp hp)]
-    · rw [if_neg hp,if_neg (fun hh => hp (he.mpr hh))]
+    · rw [ite_eq_left hp,ite_eq_left (he.mp hp)]
+    · rw [ite_eq_right hp,ite_eq_right (fun hh => hp (he.mpr hh))]
   have h :
       (∑ S∈T,r^(min S.card (Fintype.card V-S.card)))≤
        ∑ S∈T,(r^S.card+r^(Fintype.card V-S.card)) := by

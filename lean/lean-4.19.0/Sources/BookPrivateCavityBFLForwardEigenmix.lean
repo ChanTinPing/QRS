@@ -17,19 +17,23 @@ private theorem symm_rank_one_mul (A : EucOp R) (hA : cavitySymmetric A)
     averageProjection u * A = ell • averageProjection u := by
   constructor
   · ext x : 1
-    simp only [ContinuousLinearMap.mul_apply,averageProjection_apply,map_smul,huA,
-      ContinuousLinearMap.smul_apply,smul_smul,mul_comm]
+    change A (averageProjection u x) = ell • averageProjection u x
+    simp only [averageProjection_apply, map_smul, huA, smul_smul]
+    rw [mul_comm (inner ℝ u x) ell]
+
   · ext x : 1
-    have h : (inner u (A x) : ℝ) = ell*inner u x := by
+    have h : (inner ℝ u (A x) : ℝ) = ell*inner ℝ u x := by
       rw [hA u x,huA,real_inner_smul_left]
-    simp only [ContinuousLinearMap.mul_apply,averageProjection_apply,
-      ContinuousLinearMap.smul_apply,h,smul_smul]
+    change averageProjection u (A x) = ell • averageProjection u x
+    simp only [averageProjection_apply, h, smul_smul]
+
 
 private theorem rank_one_idem (u : EuclideanSpace ℝ R) (hu : ‖u‖=1) :
     averageProjection u * averageProjection u = averageProjection u := by
   ext x : 1
-  have hU : (inner u u : ℝ)=1 := by rw [real_inner_self_eq_norm_sq,hu]; norm_num
-  simp only [ContinuousLinearMap.mul_apply,averageProjection_apply,real_inner_smul_right,hU,mul_one]
+  have hU : (inner ℝ u u : ℝ)=1 := by rw [real_inner_self_eq_norm_sq,hu]; norm_num
+  change averageProjection u (averageProjection u x) = averageProjection u x
+  simp only [averageProjection_apply, real_inner_smul_right, hU, mul_one]
 
 theorem split_eigenmode_power (A : EucOp R) (hA : cavitySymmetric A)
     (u : EuclideanSpace ℝ R) (hu : ‖u‖=1) {ell : ℝ} (huA : A u = ell • u)
@@ -59,27 +63,28 @@ theorem split_eigenmode_power (A : EucOp R) (hA : cavitySymmetric A)
       _ = A*(ell^(k+1)•P+B^(k+1)) := by rw [pow_succ',ih]
       _ = ell^(k+1+1)•P+B^(k+1+1) := by
         conv_lhs => rw [hAb]
-        simp only [add_mul,mul_add,hsMul,hmSul,hP,hPb,hbP,hPB,smul_zero,add_zero,
-          zero_add,smul_smul]
+        simp only [add_mul,mul_add,hsMul,hmSul,hP,hbP,hPB,add_zero,
+          smul_smul]
         rw [pow_succ' ell (k+1),pow_succ' B (k+1)]
         simp [mul_comm ell]
         ext z : 1
-        simp [ContinuousLinearMap.smul_apply]
+        simp
 
 theorem euc_link_power_bilinear (A : EucOp R) (hA : cavitySymmetric A)
     (u x y : EuclideanSpace ℝ R) (hu : ‖u‖=1) {ell β : ℝ}
     (huA : A u = ell • u) (hB : ‖A-ell • averageProjection u‖ ≤ β)
     (k : ℕ) :
-    |(inner x ((A^(k+1)) y) : ℝ) -
-      ell^(k+1)*(inner u x:ℝ)*(inner u y:ℝ)| ≤ β^(k+1)*‖x‖*‖y‖ := by
+    |(inner ℝ x ((A^(k+1)) y) : ℝ) -
+      ell^(k+1)*(inner ℝ u x:ℝ)*(inner ℝ u y:ℝ)| ≤ β^(k+1)*‖x‖*‖y‖ := by
   rw [split_eigenmode_power A hA u hu huA k]
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,averageProjection_apply,
-    inner_add_right,real_inner_smul_right]
-  have he : (inner x u : ℝ) = inner u x := real_inner_comm u x
-  rw [he, show ell^(k+1)*((inner u y:ℝ)*(inner u x:ℝ)) +
-      (inner x (((A-ell • averageProjection u)^(k+1)) y):ℝ) -
-      ell^(k+1)*(inner u x:ℝ)*(inner u y:ℝ) =
-      (inner x (((A-ell • averageProjection u)^(k+1)) y):ℝ) by ring]
+  change |(inner ℝ x (ell^(k+1) • averageProjection u y + ((A-ell • averageProjection u)^(k+1)) y) : ℝ) - ell^(k+1)*(inner ℝ u x:ℝ)*(inner ℝ u y:ℝ)| ≤ _
+  simp only [averageProjection_apply, inner_add_right, real_inner_smul_right]
+
+  have he : (inner ℝ x u : ℝ) = inner ℝ u x := real_inner_comm u x
+  rw [he, show ell^(k+1)*((inner ℝ u y:ℝ)*(inner ℝ u x:ℝ)) +
+      (inner ℝ x (((A-ell • averageProjection u)^(k+1)) y):ℝ) -
+      ell^(k+1)*(inner ℝ u x:ℝ)*(inner ℝ u y:ℝ) =
+      (inner ℝ x (((A-ell • averageProjection u)^(k+1)) y):ℝ) by ring]
   rw [← Real.norm_eq_abs]
   refine (norm_inner_le_norm _ _).trans ?_
   let B := A-ell • averageProjection u
@@ -105,21 +110,21 @@ noncomputable def linkGate (S : Finset R) : EuclideanSpace ℝ R :=
 theorem linkGate_apply (S : Finset R) (i : R) :
     linkGate S i = if i ∈ S then 1 else 0 := by
   unfold linkGate
-  have hEval (v : EuclideanSpace ℝ R) : (inner (EuclideanSpace.single i (1:ℝ)) v : ℝ) = v i := by simp
+  have hEval (v : EuclideanSpace ℝ R) : (inner ℝ (EuclideanSpace.single i (1:ℝ)) v : ℝ) = v i := by rw [EuclideanSpace.inner_single_left, map_one, one_mul]
   rw [← hEval (∑ j ∈ S, EuclideanSpace.single j 1),inner_sum]
   simp_rw [hEval]
-  simp only [EuclideanSpace.single_apply]
+  simp only [PiLp.single_apply]
   by_cases h : i ∈ S
-  · rw [if_pos h,Finset.sum_eq_single i]
+  · rw [ite_eq_left h,Finset.sum_eq_single i]
     · simp
     · intro j hj hne
       simp [Ne.symm hne]
     · simp [h]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro j hj
     have he : i ≠ j := fun hh => h (hh.symm ▸ hj)
-    simp [he,Ne.symm he]
+    simp [he]
 
 theorem linkGate_norm (S : Finset R) : ‖linkGate S‖ = Real.sqrt S.card := by
   rw [EuclideanSpace.norm_eq]
@@ -130,13 +135,13 @@ theorem linkGate_norm (S : Finset R) : ‖linkGate S‖ = Real.sqrt S.card := by
   simp only [hc,Finset.sum_boole,Finset.filter_mem_eq_inter,Finset.univ_inter]
 
 theorem inner_linkGate (u : EuclideanSpace ℝ R) (S : Finset R) :
-    (inner u (linkGate S):ℝ) = ∑ j ∈ S, u j := by
+    (inner ℝ u (linkGate S):ℝ) = ∑ j ∈ S, u j := by
   unfold linkGate
   rw [inner_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [real_inner_comm]
-  simp
+  rw [real_inner_comm, EuclideanSpace.inner_single_left, map_one, one_mul]
+
 
 variable (adj : R → R → Prop) [DecidableRel adj]
 
@@ -149,16 +154,18 @@ theorem gate_to_pin_normalized_entry (A : EucOp R) (hA : cavitySymmetric A)
       ell^(k+1)*u v*(∑ j∈S,u j)| ≤ beta^(k+1)*Real.sqrt S.card := by
   have hh := euc_link_power_bilinear A hA u (EuclideanSpace.single v 1)
     (linkGate S) hu huA hBeta k
-  rw [inner_linkGate,linkGate_norm,EuclideanSpace.norm_single] at hh
+  rw [inner_linkGate,linkGate_norm,PiLp.norm_single] at hh
   norm_num only [norm_one,mul_one] at hh
   rw [real_inner_comm (EuclideanSpace.single v 1) u] at hh
-  simp only [EuclideanSpace.inner_single_left,RCLike.conj_to_real,one_mul] at hh
-  have he : (inner (EuclideanSpace.single v (1:ℝ)) ((A^(k+1)) (linkGate S)):ℝ) =
+  simp only [EuclideanSpace.inner_single_left,map_one,one_mul] at hh
+  have he : (inner ℝ (EuclideanSpace.single v (1:ℝ)) ((A^(k+1)) (linkGate S)):ℝ) =
       q^(k+1)*(∑ j∈S,(closedWalkCone adj (k+1) v j:ℝ)) := by
-    simp only [linkGate,map_sum,inner_sum,EuclideanSpace.inner_single_left,RCLike.conj_to_real,
+    simp only [linkGate,map_sum,inner_sum,EuclideanSpace.inner_single_left,map_one,
       one_mul,eucPow_walk adj A q hEntry,Finset.mul_sum]
-  simp only [EuclideanSpace.inner_single_left,RCLike.conj_to_real,one_mul] at he
-  rwa [he] at hh
+
+  rw [EuclideanSpace.inner_single_left, map_one, one_mul] at he
+  rw [he] at hh
+  exact hh
 
 end
 end JSP960.BookPrivateCavity

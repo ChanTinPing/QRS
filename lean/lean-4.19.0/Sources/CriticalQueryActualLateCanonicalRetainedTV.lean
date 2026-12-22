@@ -50,7 +50,7 @@ theorem actual_canonical_retained_surplus_tape_tv
         4*((B*(s+1):ℕ):ℝ)*β^2)) +
       (∑ j∈range k,(3/2)*(((S j).card:ℝ)*q)^2) := by
   classical
-  letI : DecidableEq (OrderedArrival W V) := Classical.decEq _
+  let : DecidableEq (OrderedArrival W V) := Classical.decEq _
   let D := FixedRawHostWindow.mean G
   let T := initCanonical (univ : Finset V) Wh.r hr
   let M := fun h=>orderedCursorUpdate G W (canonicalArrival (orderedFineCursor G T W h))
@@ -91,7 +91,7 @@ theorem actual_canonical_retained_surplus_tape_tv
     simp only [sum_const,card_univ,Fintype.card_coe,nsmul_eq_mul]
     exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (hSize j)) hq).trans hQFit
   have hLog (j : ℕ) (hj : j<k) : ((lateOrdinalSurplusMask Wh.r depth radius (H j) (c j)).card:ℝ)*Wh.B/D≤β := by
-    have hS : S j=lateOrdinalSurplusMask Wh.r depth radius (H j) (c j) := if_pos hj
+    have hS : S j=lateOrdinalSurplusMask Wh.r depth radius (H j) (c j) := ite_eq_left hj
     rw [←hS]
     apply le_trans _ hB
     apply div_le_div_of_nonneg_right _ Wh.mean_pos.le
@@ -109,7 +109,7 @@ theorem actual_canonical_retained_surplus_tape_tv
     hβ hβ1 hq hq1 hs (actual_late_mask_raw_law_cap G W Wh.r depth radius d D β Wh.mean_pos.le hβ1 hβ)
     (fun j hj z hz=>by
       have h := (hCut j hj).2 z hz
-      have hS : S j=lateOrdinalSurplusMask Wh.r depth radius (H j) (c j) := if_pos hj
+      have hS : S j=lateOrdinalSurplusMask Wh.r depth radius (H j) (c j) := ite_eq_left hj
       change hazardL1 _ (maskedOrdinalRates (S j) (fun _=>q))≤
         ((S j).card:ℝ)*FixedRawHostWindow.rateBill G Wh (2*s+1) ε
       rw [hS,hCal]
@@ -138,7 +138,7 @@ theorem actual_canonical_retained_surplus_tape_tv
         (chronologicalFixedCounts c j) p hp hp1 (hPos j hj.le) (hj.trans_le hk) hHalfRoot hHalfChild s hMix1 hRadius
         D β hD rfl hβ hβ1 hFresh m (hm ▸ hAct j hj) (hm ▸ hLog j hj)
       unfold e S
-      simp only [if_pos hj,hm]
+      simp only [ite_eq_left hj,hm]
       exact H0
   have hDebt := fixed_count_calendar_debt_by_prefixes M B3 [] c k e hb
   rw [←fixed_count_mark_debt_add M B1 B2] at hDebt
@@ -149,7 +149,7 @@ theorem actual_canonical_retained_surplus_tape_tv
     have hh := (hCut j (mem_range.mp hj)).1
     have hh' : ((cuts j).recent:ℝ)≤((B*(s+1):ℕ):ℝ) := Nat.cast_le.mpr hh
     nlinarith only [mul_le_mul_of_nonneg_right hh' (sq_nonneg β)]
-  exact hT.trans (add_le_add_right (add_le_add hDebt hc) _)
+  exact hT.trans (add_le_add_left (add_le_add hDebt hc) _)
 
 #print axioms actual_canonical_retained_surplus_tape_tv
 end

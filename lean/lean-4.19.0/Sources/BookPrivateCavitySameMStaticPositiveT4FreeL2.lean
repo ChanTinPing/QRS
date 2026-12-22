@@ -37,7 +37,7 @@ theorem t4BookOverlap_normalized_second_term
     (∑ p : (U↪V)×(W↪V), (if (exactPositiveOverlapChart p.1 p.2).1.Nonempty then w p else 0))/n^4 ≤
       (Fintype.card (@ExactPositiveOverlapChart U W):ℝ)*C*n^(-1/2:ℝ) := by
   classical
-  letI : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
   let n : ℝ := Fintype.card V
   let Q (c : @ExactPositiveOverlapChart U W) := C*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ)
   let hq (c : @ExactPositiveOverlapChart U W) : ℝ :=
@@ -56,13 +56,13 @@ theorem t4BookOverlap_normalized_second_term
         have h₃ : 2*(c.1.card-1)+δ≤e := by omega
         have h := t4BookOverlap_scale n hn' (Fintype.card U+Fintype.card W) e c.1.card δ
           (by push_cast; exact hE) h₁ hδ (by omega) h₃
-        simp only [hq,hc,if_true,Nat.cast_pow]
+        simp only [hq,hc,ite_true,Nat.cast_pow]
         change n^(Fintype.card U+Fintype.card W-c.1.card)*Q c/n^4≤_
         unfold Q
         rw [show n^(Fintype.card U+Fintype.card W-c.1.card)*(C*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ))/n^4=
           C*(n^(Fintype.card U+Fintype.card W-c.1.card)*(1/Real.sqrt n)^(e-2*(c.1.card-1)-δ)/n^4) by ring]
         exact mul_le_mul_of_nonneg_left h hC
-      · simp only [hq,hc,if_false,zero_div]
+      · simp only [hq,hc,ite_false,zero_div]
         positivity
     _ = _ := by simp [n,nsmul_eq_mul,mul_assoc]
 
@@ -94,7 +94,7 @@ theorem t4BookFixedTemplate_L2_from_relative_queries
       (b^e)^2*(3*η+2*(Fintype.card U:ℝ)^2/n)+
         (Fintype.card (@ExactPositiveOverlapChart U U):ℝ)*C*n^(-1/2:ℝ) := by
   classical
-  letI : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
   let n : ℝ := Fintype.card V
   let N := n^(2:ℝ)
   let m := b^e
@@ -157,11 +157,10 @@ theorem t4BookFixedTemplate_L2_from_relative_queries
       _ = (1+η)*m^2*(n^(Fintype.card U)*n^(-(e:ℝ)/2))^2 := by ring
       _ = _ := by rw [hBase]
   refine hMain.trans ?_
-  have hx := div_le_div_of_nonneg_right (add_le_add_right hM2 (N^2*B)) (sq_nonneg N)
+  have hx := div_le_div_of_nonneg_right (add_le_add_left hM2 (N^2*B)) (sq_nonneg N)
   have hEq : ((1+η)*m^2*N^2+N^2*B)/N^2=(1+η)*m^2+B := by
     have hn' : N≠0 := hN.ne'
     field_simp
-    ring
   rw [hEq] at hx
   change _≤m^2*(3*η+2*(Fintype.card U:ℝ)^2/n)+B
   calc

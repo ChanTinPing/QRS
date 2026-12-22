@@ -32,19 +32,19 @@ theorem degree_gate_native_tape_weighted_closed_signed_bound (C : Catalog (E:=E)
     have h := degree_gate_signed_curvature_gate_extend (univ:Finset T) (fun τ=>(J τ s).dd) (fun τ=>(J τ s).ddd)
       (Real.exp (-s)*ε) (Real.exp (-s)*σ) (by positivity)
       (fun b hb=>by rw [Real.norm_eq_abs]; exact (abs_sum_le_sum_abs _ _).trans (hThird s hs b hb))
-      (fun b hb=>HasDerivAt.sum (fun τ _=>(hJ τ b hb).2.2))
-      (continuousOn_finset_sum _ (fun τ _=>(hCont s τ).continuousOn))
+      (fun b hb=>HasDerivAt.fun_sum (fun τ _=>(hJ τ b hb).2.2))
+      (continuousOn_finsetSum _ (fun τ _=>(hCont s τ).continuousOn))
       (hZero s hs) a ha
     exact h.trans_eq (by ring)
   have hSc : Continuous (fun s=>∑ τ,(J τ s).dd a) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro τ _
     exact (degree_gate_native_tape_jet_joint C τ (M τ) e).2.2.1.comp
       (continuous_const.prodMk (by fun_prop))
   have hClosed : IsClosed {s | |∑ τ,(J τ s).dd a|≤Real.exp (-s)*(σ+ε)} :=
     isClosed_le hSc.abs (Real.continuous_exp.comp continuous_id.neg |>.mul continuous_const)
   have hMember : H∈closure (Ioo 0 H) := by rw [closure_Ioo hH.ne]; exact ⟨hH.le,le_rfl⟩
-  exact closure_minimal hSBound hClosed hMember
+  exact closure_minimal (fun ⦃s⦄ hs => hSBound s hs) hClosed hMember
 
 end
 end JSP960.BookPrivateCavity

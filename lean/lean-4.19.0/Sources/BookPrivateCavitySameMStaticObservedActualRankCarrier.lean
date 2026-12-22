@@ -164,7 +164,7 @@ theorem actualPhysicalStaticMass_total (V : Type*) [Fintype V] [DecidableEq V] :
   change weightedTest (actualPhysicalStaticMass V) (fun _=>true)=1
   unfold actualPhysicalStaticMass actualStaticRankPush
   rw [weightedTest_pushforward_finite]
-  simp only [weightedTest,if_true]
+  simp only [weightedTest,ite_true]
   exact fullWeight_total _
 
 theorem actualPhysicalStaticMass_codegree_gate

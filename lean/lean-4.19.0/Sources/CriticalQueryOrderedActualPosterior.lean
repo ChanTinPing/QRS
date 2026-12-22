@@ -27,7 +27,7 @@ theorem ordered_child_fiber_payload_mass (B : Finset V) {W : ℕ}
   classical
   change (∑ t,if orderedChildPayload m t=orderedChildPayload m w then
     (trueUniformOrderedDraw m.val B hB).mass t else 0)=_
-  simp only [(ordered_payload_injective m).eq_iff,sum_ite_eq',mem_univ,if_true]
+  simp only [(ordered_payload_injective m).eq_iff,sum_ite_eq',mem_univ,ite_true]
 
 theorem ordered_actual_pop_count_mass_choose
     (G : SimpleGraph V) [DecidableRel G.Adj] (W : ℕ) (x : V) (U : Finset V)
@@ -50,7 +50,7 @@ theorem ordered_actual_pop_count_mass_choose
   have hL (Q : FiniteLaw (Finset V)) : (mapLaw Q (fun C=>(some (offspringCountWindow W C) : IntegerAction W))).mass (some m)=
       pathMean Q (fun C=>if some (offspringCountWindow W C)=some m then 1 else 0) := by
     unfold pathMean
-    simp only [mapLaw,pushMass,FiniteLaw.mass,mul_ite,mul_one,mul_zero]
+    simp only [mapLaw,pushMass,mul_ite,mul_one,mul_zero]
   change (mapLaw Q (fun C=>(some (offspringCountWindow W C) : IntegerAction W))).mass (some m)=_
   rw [hL]
   have hEq :
@@ -99,28 +99,28 @@ theorem ordered_actual_pop_atom_with_fresh_posterior
   change sliceMean U k (fun S=>if S∩B=H then g*f (S\B) else 0)=_
   rw [hShift,sliceMean_batch U B H k (filter_subset _ _) hHB (hCard.trans_le hmk) hk
     (by simpa only [hCard] using hR),hCard]
-  unfold orderedActualStep orderedCursorUpdate
+  unfold orderedActualStep
   change _=(orderedActualCount G W (.pop x U k hk)).mass (some m)*
     (if h : m.val≤B.card then physicalOrderedChildFiber B m h else dummy none).mass (orderedChildPayload m w)*
     sliceMean (U\B) (k-m.val) f
-  rw [dif_pos hmB,ordered_child_fiber_payload_mass,
+  rw [dite_eq_left hmB,ordered_child_fiber_payload_mass,
     ordered_actual_pop_count_mass_choose G W x U k hk m hCap hmB hmk hR]
   have hAtom := ordered_draw_chosen_set_atom B H m.val hmB
     (mem_powersetCard.mpr ⟨hHB,hCard⟩) w rfl
-  simp only [hAtom,retainedSliceLaw,if_pos (mem_powersetCard.mpr ⟨hHB,hCard⟩)]
+  simp only [hAtom,retainedSliceLaw]
   have hB0 : ((B.powersetCard m.val).card:ℝ)≠0 := by
     rw [card_powersetCard]
     exact_mod_cast (Nat.choose_pos hmB).ne'
   have hChoose : ((B.card.choose m.val):ℝ)≠0 := by
     exact_mod_cast (Nat.choose_pos hmB).ne'
   have hIf : H⊆B ∧ H.card=m.val := ⟨hHB,hCard⟩
-  simp only [mem_powersetCard,if_pos hIf,card_powersetCard]
+  simp only [mem_powersetCard,ite_eq_left hIf,card_powersetCard]
   change g * ((((U\B).card.choose (k-m.val):ℕ):ℝ)/(U.card.choose k:ℕ) *
       sliceMean (U\B) (k-m.val) f) =
     ((B.card.choose m.val:ℕ):ℝ)*((U\B).card.choose (k-m.val):ℕ)/(U.card.choose k:ℕ)*
       (1/(B.card.choose m.val:ℕ)*g)*sliceMean (U\B) (k-m.val) f
   have hTop : ((U.card.choose k):ℝ)≠0 := by exact_mod_cast (Nat.choose_pos hk).ne'
-  field_simp [hChoose,hTop]; ring
+  field_simp [hChoose,hTop]
 
 #print axioms ordered_actual_pop_atom_with_fresh_posterior
 end

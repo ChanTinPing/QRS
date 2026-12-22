@@ -23,7 +23,8 @@ theorem ordinal_children_new_blocks
     ordinalChildSet ⟨B.known+n,Q,appendOrdinalParent B.parent B.known n p⟩ w =
       ordinalChildSet B w∪(if p=some w then (List.range' B.known n).toFinset else ∅) := by
   ext x
-  simp only [ordinalChildSet,mem_filter,mem_range,mem_union,appendOrdinalParent]
+  simp only [ordinalChildSet,mem_filter,mem_range,mem_union]
+  simp only [appendOrdinalParent]
   by_cases h : x<B.known
   · have h' : ¬B.known≤x := by omega
     have h'' : x<B.known+n := by omega
@@ -41,7 +42,7 @@ theorem ordinal_children_new_blocks
 theorem no_old_child_at_unborn_ordinal (B : AbstractOrdinalFIFO) (hB : ordinalInvariant B)
     (u : ℕ) (hu : B.known≤u) : ordinalChildSet B u=∅ := by
   ext x
-  simp only [not_mem_empty,iff_false]
+  simp only [notMem_empty,iff_false]
   intro hx
   have H := mem_filter.mp hx
   have hi := mem_range.mp H.1
@@ -88,7 +89,7 @@ theorem ordinal_cap_step {W : ℕ} (B : AbstractOrdinalFIFO) (cap : ℕ)
       exact (hB.1.1 u (List.mem_of_mem_tail hu)).trans_le (List.mem_range'_1.mp hv).1
     · intro u hu
       change u∈Q at hu
-      rw [hc,if_neg (hSeen u hu),union_empty]
+      rw [hc,ite_eq_right (hSeen u hu),union_empty]
       rcases List.mem_append.mp hu with hT|hN
       · exact hB.2.2.1 u (List.mem_of_mem_tail hT)
       · exact no_old_child_at_unborn_ordinal B hB.1 u (List.mem_range'_1.mp hN).1
@@ -96,7 +97,7 @@ theorem ordinal_cap_step {W : ℕ} (B : AbstractOrdinalFIFO) (cap : ℕ)
       rw [hc]
       by_cases hU : B.queue.head?=some u
       · obtain ⟨l,hl⟩ := List.head?_eq_some_iff.mp hU
-        rw [if_pos hU,hB.2.2.1 u (by rw [hl]; exact List.mem_cons_self),empty_union]
+        rw [ite_eq_left hU,hB.2.2.1 u (by rw [hl]; exact List.mem_cons_self),empty_union]
         exact (List.toFinset_card_le _).trans (by simpa using hk)
       · simpa [hU] using hB.2.2.2 u
 

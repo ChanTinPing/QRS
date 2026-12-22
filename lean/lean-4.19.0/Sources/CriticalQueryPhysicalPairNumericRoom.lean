@@ -28,7 +28,7 @@ theorem deterministic_full_host_fresh_debt
         intro y hy
         have hyx : y≠x := fun e=>hx (e ▸ hy)
         have hh := hB y x hyx
-        rw [codegreeOff,if_neg hyx] at hh
+        rw [codegreeOff,ite_eq_right hyx] at hh
         exact_mod_cast hh
       _=_ := by simp
   have h₁ := exact_fresh_depletion G univ H R x
@@ -68,7 +68,7 @@ theorem deterministic_host_pop_numeric_room
   have hSub : hostHits G x T.state.unseen⊆neighbors G x := filter_subset_filter _ (subset_univ _)
   have hFilt : hostHits G x T.state.unseen⊆T.state.unseen := filter_subset (G.Adj x) T.state.unseen
   have hBig : T.quota-m.val≤(T.state.unseen\hostHits G x T.state.unseen).card := by
-    rw [card_sdiff hFilt]
+    rw [card_sdiff_of_subset hFilt]
     have hh := (card_le_card hSub).trans (hΔ x)
     omega
   have hLost' : ((neighbors G x).card:ℝ)-((hostHits G x T.state.unseen).card:ℝ)≤((K*B+J:ℕ):ℝ) := by

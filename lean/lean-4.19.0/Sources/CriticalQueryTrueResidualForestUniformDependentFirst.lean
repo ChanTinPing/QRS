@@ -23,21 +23,20 @@ theorem uniform_face_dependent_first (q : FiniteLaw (Finset V)) (m : ℕ) (S : F
     change (uniformFaceMass q (insert x.val S)/(k*uniformFaceMass q S))*
       ((∑ T,if insert x.val S⊆T then q.mass T*f x T else 0)/uniformFaceMass q (insert x.val S))=_
     field_simp [hx.ne',hk.ne',hS.ne']
-    ring
   simp_rw [hCut]
   rw [←sum_div,sum_comm]
   have hE (T : Finset V) :
       (∑ x : UniformFaceSites q S,if insert x.val S⊆T then q.mass T*f x T else 0)=
         if S⊆T then q.mass T*(∑ x : UniformFaceSites q S,if x.val∈T then f x T else 0) else 0 := by
     by_cases h : S⊆T
-    · rw [if_pos h,mul_sum]
+    · rw [ite_eq_left h,mul_sum]
       have he (x : UniformFaceSites q S) : insert x.val S⊆T ↔ x.val∈T := by simp [h,insert_subset_iff]
       simp only [he]
       exact sum_congr rfl (fun x _=>by split_ifs <;> ring)
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply sum_eq_zero
       intro x _
-      exact if_neg (fun hh=>h ((subset_insert _ _).trans hh))
+      exact ite_eq_right (fun hh=>h ((subset_insert _ _).trans hh))
   simp_rw [hE]
   unfold uniformFaceMoment
   ring
@@ -64,11 +63,11 @@ theorem uniform_face_moment_congr_supported (q : FiniteLaw (Finset V)) (S : Fins
   apply sum_congr rfl
   intro T _
   by_cases hS : S⊆T
-  · rw [if_pos hS,if_pos hS]
+  · rw [ite_eq_left hS,ite_eq_left hS]
     by_cases hM : 0<q.mass T
     · rw [h T hS hM]
     · rw [le_antisymm (le_of_not_gt hM) (q.nonneg T),zero_mul,zero_mul]
-  · rw [if_neg hS,if_neg hS]
+  · rw [ite_eq_right hS,ite_eq_right hS]
 
 omit [Fintype V] in
 theorem uniform_face_double_erase_sum (A : Finset V) (hA : 0<A.card) (f : V→ℝ) :

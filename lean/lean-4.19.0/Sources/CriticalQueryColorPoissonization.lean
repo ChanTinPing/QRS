@@ -29,7 +29,7 @@ theorem independent_right_map {A B C Y : Type*} [Fintype A] [Fintype B] [Fintype
   have hf (c : C) : (if g (a,c)=y then p.mass a*(∑ b : B, if f b=c then q.mass b else 0) else 0) =
       ∑ b : B, if f b=c ∧ g (a,c)=y then p.mass a*q.mass b else 0 := by
     by_cases h : g (a,c)=y
-    · rw [if_pos h,mul_sum]
+    · rw [ite_eq_left h,mul_sum]
       exact sum_congr rfl fun b _ => by by_cases hb : f b=c <;> simp [h,hb]
     · simp [h]
   simp_rw [hf]
@@ -37,11 +37,11 @@ theorem independent_right_map {A B C Y : Type*} [Fintype A] [Fintype B] [Fintype
   apply sum_congr rfl
   intro b _
   by_cases hb : g (a,f b)=y
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     have he (c : C) : (f b=c ∧ g (a,c)=y) ↔ c=f b :=
       ⟨fun h => h.1.symm, fun h => by subst c; exact ⟨rfl,hb⟩⟩
     simp [he]
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     have he (c : C) : ¬(f b=c ∧ g (a,c)=y) := fun h => hb (h.1.symm ▸ h.2)
     simp [he]
 
@@ -52,9 +52,9 @@ def countFold (W : ℕ) : (m : ℕ) → Path (Option (Fin (W+2))) m → Option (
 theorem window_zero (W : ℕ) : window 0 (by norm_num) (W+2) = dummy (some 0) := by
   have h (k : Fin (W+2)) : Poisson.mass 0 k.val = if k=0 then 1 else 0 := by
     by_cases hk : k=0
-    · rw [if_pos hk,hk]
+    · rw [ite_eq_left hk,hk]
       simp [Poisson.mass]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       have hv : k.val≠0 := fun h => hk (Fin.ext h)
       simp [Poisson.mass,zero_pow hv]
   apply eqLaw_of_mass
@@ -71,6 +71,7 @@ theorem constant_path {A : Type*} [Fintype A] (P : FiniteLaw A)
   | zero => rfl
   | succ n ih =>
     simp only [pathLaw,constantTape,ih]
+    rfl
 
 theorem poisson_countFold (q : ℝ) (hq : 0≤q) (W m : ℕ) :
     mapLaw (constantTape (window q hq (W+2)) m) (countFold W m) =

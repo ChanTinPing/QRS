@@ -31,9 +31,9 @@ theorem forest_hole_exclusion_card (G : SimpleGraph V) [DecidableRel G.Adj]
   have hN : R.filter (G.Adj v)⊆R.erase v := by
     intro x hx
     obtain ⟨hR,hA⟩ := mem_filter.mp hx
-    exact mem_erase.mpr ⟨fun he=>G.loopless v (he ▸ hA),hR⟩
+    exact mem_erase.mpr ⟨fun he=>G.loopless.irrefl v (he ▸ hA),hR⟩
   unfold forestHoleExclusion
-  rw [card_sdiff hN,card_erase_of_mem hv,Nat.sub_sub,Nat.add_comm 1]
+  rw [card_sdiff_of_subset hN,card_erase_of_mem hv,Nat.sub_sub,Nat.add_comm 1]
 
 theorem forest_hole_size_mean_center (G : SimpleGraph V) [DecidableRel G.Adj]
     (R : Finset V) (k D : ℕ) (hk : k<R.card) (hs : 2*(D+1)≤R.card-k)
@@ -71,7 +71,7 @@ theorem forest_hole_size_mean_center (G : SimpleGraph V) [DecidableRel G.Adj]
     have hh := forest_hypergeom_exp_to_center R.card b' k hk hS (ρ*d) (mul_nonneg hρ hd) _ hErr
     rw [←neg_mul] at hh
     refine hh.trans ?_
-    apply add_le_add_right
+    apply add_le_add_left
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
     apply add_le_add
     · exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀

@@ -49,7 +49,7 @@ theorem true_canonical_visible_mean_split (G : SimpleGraph V) [DecidableRel G.Ad
   rw [hOld] at hS
   rw [visibleRowMeanSquare,hX,←hm,hSame]
   convert hS using 1
-  ring
+  all_goals unfold cursorQ; ring
 
 #print axioms true_canonical_visible_mean_split
 end

@@ -64,7 +64,7 @@ theorem actual_smooth_mean_from_processed_energy
       have hn : i.val∉C.popIndices := by
         simp [popIndices,hSame,active,hCurrent,hNext]
       change visibleRowMeanSquare G r (D/N) U≤5*(Q^2*C.tallyMove x0 _ i.val+actualCursorOldSquare G univ U+b)
-      simp only [visibleRowMeanSquare,actualCursorOldSquare,hCurrent,tallyMove,if_neg hn,mul_zero,zero_add]
+      simp only [visibleRowMeanSquare,actualCursorOldSquare,hCurrent,tallyMove,ite_eq_right hn,mul_zero,zero_add]
       positivity
     | cons x old =>
       obtain ⟨hi,hx⟩ := canonical_host_pop_head G C U i hSame x old hCurrent
@@ -118,7 +118,7 @@ theorem actual_smooth_mean_from_processed_energy
       dsimp only [b,P] at h4 ⊢
       exact hs.trans (by linarith only [h1,h2,h3,h4])
   have hS := sum_le_sum (s:=univ) (fun i _=>hRow i)
-  simp only [sum_mul,sum_add_distrib,←mul_sum,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hS
+  simp only [sum_add_distrib,←mul_sum,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hS
   rw [Fin.sum_univ_eq_sum_range (fun i=>C.tallyMove x0 (fun x=>(degreeReal G x-D)^2) i),
     C.tally_processed_sum (subset_univ _) x0 (fun x=>(degreeReal G x-D)^2) K (le_refl K),
     Fin.sum_univ_eq_sum_range (fun i=>actualCursorOldSquare G univ (truePathCursor G T K tr i))] at hS

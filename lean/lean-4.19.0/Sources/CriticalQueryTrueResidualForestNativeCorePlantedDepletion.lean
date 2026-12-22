@@ -87,7 +87,7 @@ theorem forest_planted_physical_row_depletion (G : SimpleGraph V) [DecidableRel 
       _ ≤ _ := mul_le_mul_of_nonneg_right hP hD0
   · obtain ⟨h0,hL⟩ := forest_planted_fifo_actual_loss G S K.toList hr x hx
     rw [hK] at hL
-    refine ⟨h0,hL.trans (add_le_add_left ?_ _)⟩
+    refine ⟨h0,hL.trans (add_le_add_right ?_ _)⟩
     have hB0 : 0≤B := by simpa [codegreeOff] using hB x
     calc
       _ ≤ ∑ _y∈P,B := sum_le_sum (fun y _=>hB y)

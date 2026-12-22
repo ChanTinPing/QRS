@@ -56,13 +56,13 @@ theorem native_0795_planted_pgw_base_cost
     rw [Real.rpow_zero] at e1
     have hi := mul_le_mul_of_nonneg_left e1 hε.le
     calc
-      _ = ε*(2*C/ε*R^(-59/100:ℝ))/2 := by field_simp;ring
+      _ = ε*(2*C/ε*R^(-59/100:ℝ))/2 := by field_simp
       _ ≤ _ := by linarith only [hi]
   have h2 : D*R^(-19/25:ℝ)≤ε/2 := by
     rw [Real.rpow_zero] at e2
     have hi := mul_le_mul_of_nonneg_left e2 hε.le
     calc
-      _ = ε*(2*D/ε*R^(-19/25:ℝ))/2 := by field_simp;ring
+      _ = ε*(2*D/ε*R^(-19/25:ℝ))/2 := by field_simp
       _ ≤ _ := by linarith only [hi]
   change (T:ℝ)*nativeCyclicPlantedPgwBase R T B J≤_
   have hp' : (T:ℝ)*nativeCyclicPlantedPgwBase R T B J≤

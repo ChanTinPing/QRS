@@ -47,7 +47,7 @@ theorem triangleRoster_residual_gap (R D : Finset V) :
       intro v hv hu
       exact (mem_sdiff.mp ((mem_powersetCard.mp H').1 hv)).2 hu
   have hBound := touched_triangle_templates_card R D
-  rw [←H,card_sdiff hSub] at hBound
+  rw [←H,card_sdiff_of_subset hSub] at hBound
   simpa only [triangleRoster,card_powersetCard] using hBound
 
 set_option maxHeartbeats 1400000 in
@@ -97,9 +97,9 @@ theorem positive_veto_product_lb (u : ℝ) (h0 : 0≤u) (h1 : u≤1/2) (m : ℕ)
   have hlog : -(2*u)≤Real.log (1-u) := by linarith only [H,hI]
   have hM := mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg m)
   have hE := Real.exp_le_exp.mpr hM
-  rw [Real.exp_nat_mul,Real.exp_nat_mul,Real.exp_log hPos] at hE
+  rw [Real.exp_natCast_mul,Real.exp_natCast_mul,Real.exp_log hPos] at hE
   rw [show -(2*(m:ℝ)*u)=(m:ℝ)*(-(2*u)) by ring]
-  simpa only [Real.exp_nat_mul] using hE
+  simpa only [Real.exp_natCast_mul] using hE
 
 end
 end JSP960.CriticalQuery.Reference

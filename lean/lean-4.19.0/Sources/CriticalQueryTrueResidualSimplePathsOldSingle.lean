@@ -54,7 +54,7 @@ theorem p3_actual_old_short_word_chart
   have hPositive : 0<ts.length := by
     cases he : ts with
     | nil => simp [he] at hLast'
-    | cons t cs => simp [he]
+    | cons t cs => simp
   have hB (y : ℕ) (hy : y∈[z.val,x.val,u.val,v.val]++ts.map Prod.fst) : y<n := by
     rcases List.mem_append.mp hy with h|h
     · simp only [List.mem_cons,List.not_mem_nil,or_false] at h

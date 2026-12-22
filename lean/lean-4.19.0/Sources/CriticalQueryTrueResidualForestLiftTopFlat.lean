@@ -56,15 +56,15 @@ theorem uniform_face_mass_at_top (q : FiniteLaw (Finset E)) (m : ℕ)
   classical
   unfold uniformFaceMass
   rw [sum_eq_single S]
-  · exact if_pos Subset.rfl
+  · exact ite_eq_left Subset.rfl
   · intro T _ hT
     by_cases hST : S⊆T
     · have hZ : q.mass T=0 := by
         refine le_antisymm (le_of_not_gt (fun hP=>?_)) (q.nonneg T)
         have hCard : S.card=T.card := hS.trans (hr T hP).symm
         exact hT (eq_of_subset_of_card_le hST hCard.ge).symm
-      rw [hZ,if_pos hST]
-    · exact if_neg hST
+      rw [hZ,ite_eq_left hST]
+    · exact ite_eq_right hST
   · simp
 end
 end JSP960.CriticalQuery.Predictable

@@ -75,7 +75,7 @@ theorem forest_omission_anchor_rows_tail (G : SimpleGraph X) [DecidableRel G.Adj
     have hRC : |μr v m-c*degree v|≤(D:ℝ)*forestAnchorMomentBias N N₀ k D B K d+
         (k:ℝ)/N₀*(∑ y∈R.filter (G.Adj v),|degree y-d|) := by
       have h := forest_hole_row_mean_anchor_rms G R v hvR k m D B K hm hmK hRoom hSmall hDeg (hB v hvR) d hd
-      simpa only [mul_comm c] using h
+      simpa only [mul_comm c] using! h
     have hbad' : BR S := by
       refine ⟨v,hvR,J,hJS,hJK,hv,?_⟩
       have hTri := abs_sub_le ((forestHoleRow G R (S\J) v).card:ℝ) (μr v m) (c*degree v)

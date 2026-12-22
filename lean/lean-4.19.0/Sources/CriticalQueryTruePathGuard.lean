@@ -47,7 +47,7 @@ theorem actual_rank_guards_from_physical_width
   let T := initCanonical (univ : Finset V) r hr
   let hist := (pathReadAt K [] tr i).1
   let U := canonicalHistory G T hist
-  have hU : truePathCursor G T K tr i.val=U := by simp only [truePathCursor,dif_pos i.isLt,U,hist]
+  have hU : truePathCursor G T K tr i.val=U := by simp only [truePathCursor,dite_eq_left i.isLt,U,hist]
   obtain ⟨hSame,hQuota,_⟩ := hAlign i
   rw [hU] at hSame hQuota
   have hW : (active U.state.queue).length≤W := by rw [←hSame]; exact hWidths i i.isLt.le
@@ -99,7 +99,7 @@ theorem actual_rank_guards_from_physical_width
     rw [hX',hSame] at hLoss
     have hSub : hostHits G x U.state.unseen⊆hostHits G x univ :=
       filter_subset_filter _ (subset_univ _)
-    rw [card_sdiff hSub,Nat.cast_sub (card_le_card hSub)] at hLoss
+    rw [card_sdiff_of_subset hSub,Nat.cast_sub (card_le_card hSub)] at hLoss
     change degreeReal G x-((hostHits G x U.state.unseen).card:ℝ)≤(K:ℝ)*c+M at hLoss
     linarith only [hLoss,hMindeg x]
   · exact hCode

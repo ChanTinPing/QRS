@@ -80,7 +80,7 @@ theorem native_fifo_fix_depth (M : ℝ) (hM : 0≤M) :
   intro p hp hpD
   have hLp : 3*p*L≤2*(3*L/D) := by
     have ha := mul_le_mul_of_nonneg_right hpD (show 0≤3*L/D by positivity)
-    have hb : p*D*(3*L/D)=3*p*L := by field_simp; ring
+    have hb : p*D*(3*L/D)=3*p*L := by field_simp
     rwa [hb] at ha
   have hb := mul_le_mul_of_nonneg_left hω (show 0≤(2:ℝ) by norm_num)
   exact hGeneral (by positivity) (hLp.trans (hb.trans hT))

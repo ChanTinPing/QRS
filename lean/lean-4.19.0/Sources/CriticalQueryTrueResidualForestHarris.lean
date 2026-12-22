@@ -23,10 +23,10 @@ theorem forest_bit_mean_succ (n : ℕ) (q : ℝ) (hp : 0≤q) (hq : q≤1)
       refine (Fintype.sum_equiv e _ _ ?_).symm
       intro z
       simp only [bitField,Fin.prod_univ_succ,e,Fin.consEquiv_apply,Fin.cons_zero,Fin.cons_succ]
-      rfl
+
     _ = _ := by
       rw [Fintype.sum_prod_type,Fintype.sum_bool]
-      simp only [bernWeight,Bool.false_eq_true,if_false,if_true]
+      simp only [bernWeight,Bool.false_eq_true,ite_false,ite_true]
       simp_rw [mul_assoc,←mul_sum]
       exact add_comm _ _
 
@@ -41,8 +41,8 @@ theorem forest_harris_bitfield_fin (n : ℕ) (q : ℝ) (hp : 0≤q) (hq : q≤1)
     let w : Fin 0→Bool := fun i=>Fin.elim0 i
     have hh : ∀ z : Fin 0→Bool,z=w := by intro z; funext i; exact Fin.elim0 i
     unfold pathMean
-    simp only [hh,(bitField q hp hq : FiniteLaw (Fin 0→Bool)).total]
-    simp [bitField,Fintype.card_fun,Fintype.card_fin]
+    simp only [hh]
+    simp [bitField]
   | succ n ih =>
     let f₀ := fun w : Fin n→Bool=>f (Fin.cons false w)
     let f₁ := fun w : Fin n→Bool=>f (Fin.cons true w)

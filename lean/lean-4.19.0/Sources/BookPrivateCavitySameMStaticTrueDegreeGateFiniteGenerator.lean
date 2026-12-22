@@ -27,8 +27,6 @@ theorem degree_gate_rank_root_mean (A : List Offer) (hA : A.Nodup) (g : Graph) (
     unfold degreeGateRankProbe terminalGraph q degreeGateRootReward
     rw [degree_gate_set_scan_correct _ _ g hg]
     simp only [List.filter_true, Function.comp_def,List.mem_toFinset]
-    apply congrArg bit
-    exact Bool.eq_iff_iff.mpr (by simp only [decide_eq_true_eq]; rfl)
   change mean D (fun ρ=>bit (degreeGateRankProbe Subtype.val g.toFinset e (fun _=>true) ρ)) =
     greedyMean A.toFinset q g.length g
   rw [hP]
@@ -43,7 +41,7 @@ theorem degree_gate_finite_pruned_greedy (s : DegreeGateCoverChart) (T : Finset 
   let g := degreeGateFiltered c.graph S
   have hg : g.Nodup := c.nodup.filter _
   have h := degree_gate_rank_root_mean c.roster.toList (nodup_toList _) g hg e
-  simpa only [toList_toFinset] using h
+  simpa only [toList_toFinset] using! h
 
 theorem degree_gate_cover_all_offers_live (s : DegreeGateCoverChart) :
     liveProposals s.roster s.graph=s.roster := by

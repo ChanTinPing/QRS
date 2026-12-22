@@ -79,8 +79,7 @@ theorem t4_moment_lower_rate :
       2*(((n.choose 2).choose 2:ℝ)*((1-C*t)*(t4Nominal n)^2)) := by
     rw [Nat.cast_choose_two]
     change (1-M⁻¹)*(1-C*t)*(M*t4Nominal n)^2=2*((M*(M-1)/2)*((1-C*t)*(t4Nominal n)^2))
-    field_simp
-    ring
+    field_simp [show M≠0 from hM0.ne']
   rw [hEq] at hL'
   exact hL'.trans ((mul_le_mul_of_nonneg_left he (by norm_num : 0≤(2:ℝ))).trans (t4_count_moment_two_lower n))
 theorem t4_fixed_upper_constant_nonneg (k v : ℕ) : 0≤t4FixedUpperC k v := by
@@ -118,7 +117,7 @@ theorem t4_moment_upper_rate :
     linarith only [hM,h2,h3,h4]
   refine (div_le_div_of_nonneg_right hBound (pow_nonneg hμ0.le _)).trans ?_
   have hCalc : (M+7*(1+c2*t)*μ^2+6*(1+c3*t)*μ^3+(1+c4*t)*μ^4)/μ^4 =
-      M/μ^4+7*(1+c2*t)*(μ⁻¹)^2+6*(1+c3*t)*μ⁻¹+(1+c4*t) := by field_simp; ring
+      M/μ^4+7*(1+c2*t)*(μ⁻¹)^2+6*(1+c3*t)*μ⁻¹+(1+c4*t) := by field_simp [show μ≠0 from hμ0.ne']
   change (M+7*(1+c2*t)*μ^2+6*(1+c3*t)*μ^3+(1+c4*t)*μ^4)/μ^4 ≤ _
   rw [hCalc]
   have hU2 : (1+c2*t)*(μ⁻¹)^2≤(1+c2)*(16*t) :=

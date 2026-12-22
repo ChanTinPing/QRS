@@ -31,31 +31,26 @@ theorem native_shortest_cycle_contains_all_internal_edges (G : SimpleGraph V)
     s(x,y)∈p.edges := by
   classical
   by_contra h
-  let c := p.rotate hx
+  let c := p.rotate x hx
   have hC : c.IsCycle := hp.rotate hx
-  have hy' : y∈c.support := by
-    unfold c Walk.rotate
-    rw [Walk.mem_support_append_iff,or_comm,←Walk.mem_support_append_iff,Walk.take_spec]
-    exact hy
+  have hy' : y∈c.support := (p.mem_support_rotate_iff x hx).mpr hy
   let u := c.takeUntil y hy'
   let v := c.dropUntil y hy'
   have hEq : u.append v=c := c.take_spec hy'
-  have hLen : c.length=p.length := by
-    unfold c Walk.rotate
-    rw [Walk.length_append,add_comm,←Walk.length_append,Walk.take_spec]
+  have hLen : c.length=p.length := p.length_rotate x hx
   have hAdd : u.length+v.length=p.length := (Walk.length_append u v).symm.trans ((congrArg Walk.length hEq).trans hLen)
-  have hA : s(x,y)∉c.edges := fun hc=>h ((Walk.rotate_edges p hx).mem_iff.mp hc)
+  have hA : s(x,y)∉c.edges := fun hc=>h ((Walk.rotate_edges p x hx).mem_iff.mp hc)
   have hu : u.IsPath := hC.isPath_takeUntil hy'
   have hv : v.IsPath := (hEq.symm ▸ hC).isPath_of_append_right (Walk.not_nil_of_ne hxy.ne)
   have h3 := hp.three_le_length
   by_cases hSmall : u.length≤v.length
   · have hNo : s(y,x)∉u.edges := by
       rw [Sym2.eq_swap]
-      exact fun he=>hA (c.edges_takeUntil_subset hy' he)
+      exact fun he=>hA (c.edges_takeUntil_subset_edges hy' he)
     have hNew := hm y (.cons hxy.symm u) ((Walk.cons_isCycle_iff u hxy.symm).mpr ⟨hu,hNo⟩)
     rw [Walk.length_cons] at hNew
     omega
-  · have hNo : s(x,y)∉v.edges := fun he=>hA (c.edges_dropUntil_subset hy' he)
+  · have hNo : s(x,y)∉v.edges := fun he=>hA (c.edges_dropUntil_subset_edges hy' he)
     have hNew := hm x (.cons hxy v) ((Walk.cons_isCycle_iff v hxy).mpr ⟨hv,hNo⟩)
     rw [Walk.length_cons] at hNew
     omega
@@ -67,7 +62,7 @@ theorem native_nonforest_has_chordless_support (G : SimpleGraph V) (hG : ¬G.IsA
   let P := fun n : ℕ=>∃ (x : V) (p : G.Walk x x),p.IsCycle ∧ p.length=n
   have hEx : ∃ n,P n := by
     unfold IsAcyclic at hG
-    push_neg at hG
+    push Not at hG
     obtain ⟨x,p,hp⟩ := hG
     exact ⟨p.length,x,p,hp,rfl⟩
   obtain ⟨x,p,hp,hLen⟩ := Nat.find_spec hEx
@@ -78,8 +73,8 @@ theorem native_nonforest_has_chordless_support (G : SimpleGraph V) (hG : ¬G.IsA
   have hm : m+1=p.length := by unfold m; omega
   let e : Fin (m+1)↪V :=
     ⟨fun i=>p.getVert i.val,fun a b h=>Fin.ext (hp.getVert_injOn'
-      (show a.val≤p.length-1 by have h:=a.isLt; omega)
-      (show b.val≤p.length-1 by have h:=b.isLt; omega) h)⟩
+      (show a.val<p.length by have h:=a.isLt; omega)
+      (show b.val<p.length by have h:=b.isLt; omega) h)⟩
   have hop (i : Fin (m+1)) : e (i+1)=p.getVert (i.val+1) := by
     change p.getVert ((i+1 : Fin (m+1)).val)=p.getVert _
     rw [Fin.val_add]

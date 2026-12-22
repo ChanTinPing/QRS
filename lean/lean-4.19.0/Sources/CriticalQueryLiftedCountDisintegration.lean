@@ -39,7 +39,7 @@ theorem reverse_lift_joint_count_label_factor (K : List (A×Z)→FiniteLaw (A×Z
       ((L (h.map Prod.fst)).mass a*(pathLaw L (a::h.map Prod.fst) n).mass as)*
       ((fiberUpdate (K h) z0 a).mass z*(fixedReferenceCountLabels K z0 n ((a,z)::h) as).mass zs)
     rw [ih]
-    simp only [List.map_cons,Prod.fst]
+    simp only [List.map_cons]
     ring
 
 omit [Fintype A] [DecidableEq A] [Fintype Z] in
@@ -54,14 +54,16 @@ def countLabelEquiv (n : ℕ) : Path A n×Path Z n ≃ Path (A×Z) n where
       obtain ⟨a,as⟩:=a
       obtain ⟨z,zs⟩:=z
       have h := ih as zs
-      simp only [zipCountLabels,mapPath,Prod.mk.injEq] at *
-      exact ⟨Prod.ext rfl h.1,Prod.ext rfl h.2⟩
+      have h1 := congrArg Prod.fst h
+      have h2 := congrArg Prod.snd h
+      exact Prod.ext (Prod.ext rfl h1) (Prod.ext rfl h2)
   right_inv w := by
     induction n with
     | zero => cases w; rfl
     | succ n ih =>
       obtain ⟨⟨a,z⟩,w⟩:=w
       simp only [zipCountLabels,mapPath,ih w]
+      rfl
 
 theorem reverse_lift_full_count_disintegration (K : List (A×Z)→FiniteLaw (A×Z))
     (L : List A→FiniteLaw A) (z0 : Z) (n : ℕ) (h : List (A×Z))

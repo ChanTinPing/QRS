@@ -118,7 +118,7 @@ theorem degree_gate_walk2_column_l2_sq (N K : ℕ) (G : Graph) (A : Finset Offer
       exact (sq (W f)).symm ▸ (mul_le_mul_of_nonneg_right hOff (hNonneg f))
     _ ≤ (2*H)^2 + V*(4*H^2) := by
       rw [←Finset.mul_sum]
-      apply add_le_add_left _ _
+      apply add_le_add_right _ _
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       apply le_trans (Finset.sum_le_sum_of_subset_of_nonneg (erase_subset _ _) (fun f _ _=>hNonneg f))
       exact hRowSum

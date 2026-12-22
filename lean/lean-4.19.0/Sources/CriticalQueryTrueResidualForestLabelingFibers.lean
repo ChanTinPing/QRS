@@ -19,15 +19,20 @@ theorem forest_labelings_mem_cons (H : Finset X) (G : SimpleGraph X) (c s : Fore
     ((x,a,b) : ForestLabeling X (.cons c s)) ∈ forestLabelings H G (.cons c s) p ↔
       x ∈ forestAllowed H G p ∧ a ∈ forestLabelings H G c (some x) ∧ b ∈ forestLabelings H G s p := by
   classical
-  simp only [forestLabelings,mem_biUnion,mem_map]
+  let : DecidableEq (X × ForestLabeling X c × ForestLabeling X s) :=
+    fun u v => Classical.propDecidable (u = v)
+  rw [forestLabelings]
   constructor
-  · rintro ⟨y,hy,⟨a',b'⟩,hab,he⟩
+  · intro hx
+    obtain ⟨y,hy,hm⟩ := Finset.mem_biUnion.mp hx
+    obtain ⟨⟨a',b'⟩,hab,he⟩ := Finset.mem_map.mp hm
     obtain ⟨ha,hb⟩ := mem_product.mp hab
     change (y,a',b')=(x,a,b) at he
     cases he
     exact ⟨hy,ha,hb⟩
   · rintro ⟨hx,ha,hb⟩
-    exact ⟨x,hx,(a,b),mem_product.mpr ⟨ha,hb⟩,rfl⟩
+    exact Finset.mem_biUnion.mpr ⟨x,hx,Finset.mem_map.mpr
+      ⟨(a,b),mem_product.mpr ⟨ha,hb⟩,rfl⟩⟩
 
 theorem forest_labelings_root_fiber_card (H : Finset X) (G : SimpleGraph X) (c s : ForestShape)
     (p : Option X) (x : X) :
@@ -41,8 +46,8 @@ theorem forest_labelings_root_fiber_card (H : Finset X) (G : SimpleGraph X) (c s
     have hE : (forestLabelings H G (.cons c s) p).filter (fun a=>forestLabelRoot a=x) =
         ((forestLabelings H G c (some x)).product (forestLabelings H G s p)).map inj := by
       ext y
-      rcases y with ⟨y,a,b⟩
       rw [mem_filter,mem_map]
+      rcases y with ⟨y,a,b⟩
       constructor
       · rintro ⟨hL,hr⟩
         have hh : y=x := hr
@@ -57,7 +62,7 @@ theorem forest_labelings_root_fiber_card (H : Finset X) (G : SimpleGraph X) (c s
     rw [hE,card_map]
     exact Finset.card_product _ _
   · have hE : (forestLabelings H G (.cons c s) p).filter (fun a=>forestLabelRoot a=x) = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       rintro ⟨y,a,b⟩ hy
       obtain ⟨h,he⟩ := mem_filter.mp hy
       have H := (forest_labelings_mem_cons H G c s p y a b).mp h

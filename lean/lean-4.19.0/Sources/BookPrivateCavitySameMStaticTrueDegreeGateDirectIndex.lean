@@ -93,9 +93,9 @@ theorem degree_gate_cover_direct_roster (u v : ℕ) (s0 : Offer) (T : Finset Off
   constructor
   · intro H
     obtain ⟨q,hq,hEq⟩ := mem_image.mp H
-    exact ⟨q,hq,by simpa only [degreeGateCandidateCode,dif_pos hq] using hEq⟩
+    exact ⟨q,hq,by simpa only [degreeGateCandidateCode,dite_eq_left hq] using hEq⟩
   · rintro ⟨q,hq,hEq⟩
     have hq' : q∈c.roster := hq
-    exact mem_image.mpr ⟨q,hq',by rwa [degreeGateCandidateCode,dif_pos hq']⟩
+    exact mem_image.mpr ⟨q,hq',by rwa [degreeGateCandidateCode,dite_eq_left hq']⟩
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

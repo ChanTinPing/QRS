@@ -33,9 +33,9 @@ theorem mass_depPiMap [∀ i, DecidableEq (Y i)] (P : ∀ i : I, FiniteLaw (X i)
   have he (x : ∀ i, X i) :
       (if (fun i => f i (x i))=y then ∏ i, (P i).mass (x i) else 0) = ∏ i, g i (x i) := by
     by_cases h : (fun i => f i (x i))=y
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact prod_congr rfl fun i _ => by simp [g,congrFun h i]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       obtain ⟨i,hi⟩ : ∃ i, f i (x i)≠y i := by
         by_contra! hn
         exact h (funext hn)

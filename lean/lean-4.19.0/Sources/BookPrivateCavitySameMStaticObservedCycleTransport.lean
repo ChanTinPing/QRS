@@ -145,7 +145,7 @@ theorem fullActualXorCycles_zero_at_equal_roots {k : ℕ} (G : StaticParityGraph
     (simpleCycleTailRoster (xorNeighborhood G.1 u u) L).card=0 := by
   apply Finset.card_eq_zero.mpr
   ext w
-  simp only [Finset.not_mem_empty,iff_false]
+  simp only [Finset.notMem_empty,iff_false]
   intro hw
   obtain ⟨x,_,_,hx⟩ := (simpleCycleTailRoster_mem _ _ _).mp hw
   exact (xor_neighborhood_mem _ _ _ _ _).mp hx |>.2.1.2.2 rfl
@@ -242,7 +242,7 @@ theorem actualCommon_full_root_cycle_count {k : ℕ} (hk : k<2) (d r L : ℕ)
     le_min (hP G) (uniformMatchingSection_nonneg staticGraphEdgeCount P hP _)
   cases hG : keptGraph G
   · simp [f,kept,hE,hG]
-  · simp only [f,kept,hE,hG,if_true]
+  · simp only [f,kept,hE,hG,ite_true]
     exact mul_le_mul_of_nonneg_left (by exact_mod_cast fullActualXorCycles_le_relabelled_rows G hUV L) hW
 
 end JSP960.BookPrivateCavity.SameM

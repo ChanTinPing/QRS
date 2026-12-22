@@ -16,14 +16,14 @@ theorem uniform_face_triple_pair_marginal (q : FiniteLaw (Finset V)) (m : ℕ)
   classical
   let R := insert x.val S
   have hX := (uniform_face_link_support_mem q S _).mp x.property
-  have hR : R.card=S.card+1 := card_insert_of_not_mem hX.1
+  have hR : R.card=S.card+1 := card_insert_of_notMem hX.1
   by_cases hy : y.val∈uniformFaceLinkSupport q R
   · let y' : UniformFaceSites q R := ⟨y.val,hy⟩
     unfold uniformFaceTripleFactor
-    simp only [dif_pos (show y.val∈uniformFaceLinkSupport q (insert x.val S) from hy)]
+    simp only [dite_eq_left (show y.val∈uniformFaceLinkSupport q (insert x.val S) from hy)]
     have h := uniform_face_sum_over_lower q S x (fun z : UniformFaceSites q R=>
       uniformFaceStepMass q m S x*(uniformFaceStepMass q m R y'*uniformFacePairStep q m R y' z))
-    rw [h,uniform_face_pair_lower_eq q m S x y,dif_pos hy]
+    rw [h,uniform_face_pair_lower_eq q m S x y,dite_eq_left hy]
     simp only [←mul_sum]
     rw [uniform_face_pair_rows q m hr R (by rw [hR]; omega),mul_one]
   · unfold uniformFaceTripleFactor
@@ -49,7 +49,7 @@ theorem uniform_face_link_triple_conditional (q : FiniteLaw (Finset V)) (m : ℕ
       (∑ z,uniformFaceTripleFactor q m S x y z*g y*g z)=
         if hy : y.val∈uniformFaceLinkSupport q R then ∑ z,D ⟨y.val,hy⟩ z else 0 := by
     by_cases hy : y.val∈uniformFaceLinkSupport q R
-    · rw [dif_pos hy]
+    · rw [dite_eq_left hy]
       let y' : UniformFaceSites q R := ⟨y.val,hy⟩
       have hEy : e y'=y := rfl
       calc
@@ -58,13 +58,13 @@ theorem uniform_face_link_triple_conditional (q : FiniteLaw (Finset V)) (m : ℕ
           apply sum_congr rfl
           intro z _
           unfold uniformFaceTripleFactor
-          rw [dif_pos hy]
+          rw [dite_eq_left hy]
           split
           · unfold D
             rw [hEy,show e ⟨z.val,‹z.val∈uniformFaceLinkSupport q R›⟩=z from rfl]
           · ring
         _ = _ := uniform_face_sum_over_lower q S x (D y')
-    · rw [dif_neg hy]
+    · rw [dite_eq_right hy]
       unfold uniformFaceTripleFactor
       simp [hy,R]
   simp_rw [hRow]
@@ -87,8 +87,8 @@ theorem uniform_face_link_apply_lower_mean (q : FiniteLaw (Finset V)) (m : ℕ)
   intro y _
   rw [uniform_face_pair_lower_eq q m S x y]
   by_cases h : y.val∈uniformFaceLinkSupport q (insert x.val S)
-  · simp only [dif_pos h,Function.comp_apply,show uniformFaceUpperSite q S x ⟨y.val,h⟩=y from rfl]
-  · simp only [dif_neg h,zero_mul]
+  · simp only [dite_eq_left h,Function.comp_apply,show uniformFaceUpperSite q S x ⟨y.val,h⟩=y from rfl]
+  · simp only [dite_eq_right h,zero_mul]
 
 end
 end JSP960.CriticalQuery.Predictable

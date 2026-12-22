@@ -59,13 +59,13 @@ theorem degree_gate_physical_raw_drift_abs_le (N : ℕ) (G : Graph) (base : Offe
   have hF (e : Edge) (he : e∈X) (t : Offer) : IntervalIntegrable (F e t) volume 0 1 :=
     (hWeight.mul (hK e he t).abs).intervalIntegrable_of_Icc zero_le_one
   have hSum (e : Edge) (he : e∈X) : IntervalIntegrable (fun a=>∑ t∈T,F e t a) volume 0 1 :=
-    (continuousOn_finset_sum _ (fun t _=>hWeight.mul (hK e he t).abs)).intervalIntegrable_of_Icc zero_le_one
+    (continuousOn_finsetSum _ (fun t _=>hWeight.mul (hK e he t).abs)).intervalIntegrable_of_Icc zero_le_one
   have hIntegrals : (∫ a in (0:ℝ)..1, (1-a)*degreeGatePhysicalCurvLimitAbs N G base a) =
       ∑ e∈X,∑ t∈T,∫ a in (0:ℝ)..1,F e t a := by
     change (∫ a in (0:ℝ)..1, (1-a)*(∑ e∈X,∑ t∈T,|K e t a|)) = _
     simp only [mul_sum]
-    rw [intervalIntegral.integral_finset_sum hSum]
-    exact sum_congr rfl (fun e he=>intervalIntegral.integral_finset_sum (fun t _=>hF e he t))
+    rw [intervalIntegral.integral_finsetSum hSum]
+    exact sum_congr rfl (fun e he=>intervalIntegral.integral_finsetSum (fun t _=>hF e he t))
   rw [hIntegrals]
   apply sum_le_sum
   intro e he

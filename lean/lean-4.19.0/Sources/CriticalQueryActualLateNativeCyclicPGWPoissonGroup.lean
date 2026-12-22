@@ -70,7 +70,7 @@ theorem native_poisson_partition_aggregation (f : I→L) (W : ℕ) (a : I→ℝ)
     rw [forest_planted_map_mass_event]
     have hEq : (fun x=>m x=y)=(fun x=>x=m.symm y) := by
       funext x
-      exact propext (m.apply_eq_iff_eq_symm_apply)
+      exact propext (m.eq_symm_apply.symm)
     rw [hEq,native_eventProb_atom_mass]
     change (∏ i,(window (a i) (ha i) (W+2)).mass (m.symm y i)) =
       ∏ l,(inhomogeneousPoissonTape W (nativePoissonFibreCard f l) (a' l) (ha' l)).mass (y l)

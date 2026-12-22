@@ -69,7 +69,7 @@ theorem canonical_replay_recorded_annotated (G : SimpleGraph V) [DecidableRel G.
       have hBU : B⊆T.state.unseen := filter_subset _ _
       have hEq : (S∩T.state.unseen)∩B=H := by
         by_contra! h
-        simp only [eagerWeight,if_neg (show (S∩T.state.unseen)∩hostHits G x T.state.unseen≠H
+        simp only [eagerWeight,ite_eq_right (show (S∩T.state.unseen)∩hostHits G x T.state.unseen≠H
           from h)] at hAtom
         exact (lt_irrefl _ hAtom).elim
       have hD : children G x T.state.unseen S=H := by
@@ -94,7 +94,7 @@ theorem canonical_replay_recorded_annotated (G : SimpleGraph V) [DecidableRel G.
       have hCap' : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
           T.quota-H.card≤(T.state.unseen\hostHits G x T.state.unseen).card := hCap
       have hState : T'.state=actualPop G T.state x H.toList := by
-        simp only [T',canonicalAdvance,hX,dif_pos hCap']
+        simp only [T',canonicalAdvance,hX,dite_eq_left hCap']
       have hNew : T'.state.unseen=T.state.unseen\B := by
         rw [hState]; rfl
       have hA' : 0<eagerWeight (fun _=>1) ys (S∩T'.state.unseen) := by
@@ -102,7 +102,7 @@ theorem canonical_replay_recorded_annotated (G : SimpleGraph V) [DecidableRel G.
         have he : S∩(T.state.unseen\B)=(S∩T.state.unseen)\B := by
           ext z; simp only [mem_sdiff,mem_inter]; tauto
         rw [he]
-        simpa only [eagerWeight,if_pos (show (S∩T.state.unseen)∩hostHits G x T.state.unseen=H from hEq)]
+        simpa only [eagerWeight,ite_eq_left (show (S∩T.state.unseen)∩hostHits G x T.state.unseen=H from hEq)]
           using hAtom
       obtain ⟨hTail,hAligned⟩ := ih T' hTrace.2 (hN.2.1.invariant G S hT) hN.2.2 hA'
       have hTail' : RecordedFIFO G S (actualPop G T.state x H.toList) ys
@@ -122,7 +122,7 @@ theorem canonical_replay_recorded_annotated (G : SimpleGraph V) [DecidableRel G.
       have hx : x∈S∩T.state.unseen := by
         by_cases h : x∈S∩T.state.unseen
         · exact h
-        · simp only [eagerWeight,if_neg h] at hAtom
+        · simp only [eagerWeight,ite_eq_right h] at hAtom
           exact (lt_irrefl _ hAtom).elim
       have hN := canonical_observed_root G S T hT hQ x hx hE
       have hu := (mem_inter.mp hx).2
@@ -131,14 +131,14 @@ theorem canonical_replay_recorded_annotated (G : SimpleGraph V) [DecidableRel G.
         rw [hQ,←intersection_quota_restart S T.state.unseen x hx]
         exact card_le_card inter_subset_right
       have hState : T'.state=actualRestart T.state x := by
-        simp only [T',canonicalAdvance,hX,dif_pos hOn]
+        simp only [T',canonicalAdvance,hX,dite_eq_left hOn]
       have hA' : 0<eagerWeight (fun _=>1) ys (S∩T'.state.unseen) := by
         rw [hState]
         change 0<eagerWeight (fun _=>1) ys (S∩T.state.unseen.erase x)
         have he : S∩T.state.unseen.erase x=(S∩T.state.unseen).erase x := by
           ext z; simp only [mem_erase,mem_inter]; tauto
         rw [he]
-        simp only [eagerWeight,if_pos hx] at hAtom
+        simp only [eagerWeight,ite_eq_left hx] at hAtom
         exact pos_of_mul_pos_right hAtom (by positivity)
       obtain ⟨hTail,hAligned⟩ := ih T' hTrace.2 (hN.2.1.invariant G S hT) hN.2.2 hA'
       have hTail' : RecordedFIFO G S (actualRestart T.state x) ys

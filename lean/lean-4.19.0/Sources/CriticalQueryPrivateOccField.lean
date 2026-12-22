@@ -28,13 +28,13 @@ theorem cylinder_mass (S : Finset E) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (if ∀ a∈S, z a=w a then (bitField q hq0 hq1).mass z else 0) =
       ∏ a, weight a (z a) := by
     by_cases h : ∀ a∈S, z a=w a
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       apply prod_congr rfl
       intro a _
       have hn : ¬(a∈S ∧ z a ≠ w a) := fun h' => h'.2 (h a h'.1)
       simp [weight,hn]
-    · rw [if_neg h]
-      push_neg at h
+    · rw [ite_eq_right h]
+      push Not at h
       obtain ⟨a,ha,hn⟩ := h
       exact (prod_eq_zero (mem_univ a) (by simp [weight,ha,hn])).symm
   simp_rw [hh]
@@ -45,8 +45,8 @@ theorem cylinder_mass (S : Finset E) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
   apply prod_congr rfl
   intro a _
   by_cases ha : a∈S
-  · cases hw : w a <;> simp [Fintype.sum_bool,weight,ha,hw]
-  · simp [Fintype.sum_bool,weight,ha,bernWeight]
+  · cases hw : w a <;> simp [weight,ha,hw]
+  · simp [weight,ha,bernWeight]
 
 theorem positive_witness_mass (S : Finset E) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     (∑ z : E→Bool, if ∀ a∈S, z a=true then (bitField q hq0 hq1).mass z else 0) = q^S.card := by

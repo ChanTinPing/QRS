@@ -11,7 +11,7 @@ theorem forest_one_plus_pow_le_exp (x : ℝ) (hx : 0≤x) (m : ℕ) :
     (1+x)^m≤Real.exp ((m:ℝ)*x) := by
   have h : 1+x≤Real.exp x := by simpa only [add_comm] using Real.add_one_le_exp x
   have h' := pow_le_pow_left₀ (by linarith : 0≤1+x) h m
-  simpa only [←Real.exp_nat_mul] using h'
+  simpa only [←Real.exp_natCast_mul] using h'
 
 theorem forest_chord_small_exponential_factors (ε δ : ℝ) (j : ℕ)
     (hε : 0≤ε) (hδ : 0≤δ) (hεj : ((8*j:ℕ):ℝ)*ε≤1/4)

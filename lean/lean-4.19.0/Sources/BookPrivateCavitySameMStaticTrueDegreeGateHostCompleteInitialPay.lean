@@ -13,7 +13,7 @@ noncomputable section
 
 set_option maxHeartbeats 650000 in
 theorem degree_gate_actual_complete_predictor_constant (μ : Measure ℝ)
-    [IsProbabilityMeasure μ] [NoAtoms μ] (N : ℕ) (hN : 3≤N) (base : Offer) :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (N : ℕ) (hN : 3≤N) (base : Offer) :
     let g := physicalCompleteGraph N
     let A := physicalCompleteOffers N
     ∀ e∈g,∀ f∈g,degreeGatePhysicalRootPay μ e.1 e.2 base A g=
@@ -52,7 +52,7 @@ theorem degree_gate_actual_complete_predictor_constant (μ : Measure ℝ)
       degreeGateFiniteRoot (degreeGateCoverStart f.1 f.2 base) T (0,1) (fun _=>true) n := by
     rw [←degree_gate_sync_zero_plain _ _ _ _ τ.1,←degree_gate_sync_zero_plain
       (degreeGateCoverStart f.1 f.2 base) T (0,1) (fun _=>true) τ.1]
-    letI : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
+    let : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
     have h1 := degree_gate_sync_pay_eq_native_finite e.1 e.2 base g T hw hE n τ 0
     have h2 := degree_gate_sync_pay_eq_native_finite f.1 f.2 base g T hw hF n τ 0
     simp only [ENNReal.toReal_zero] at h1 h2
@@ -61,7 +61,7 @@ theorem degree_gate_actual_complete_predictor_constant (μ : Measure ℝ)
     exact degree_gate_uniform_zero_regular_catalogue C τ (N-2) hRow
       (degree_gate_physical_catalog_incident g T hw) n e₀ f₀ none none 1
       (by simp only [Catalog.privateOffers,hRow])
-  rw [degreeGatePhysicalRootPay,if_pos hE,degreeGatePhysicalRootPay,if_pos hF]
+  rw [degreeGatePhysicalRootPay,ite_eq_left hE,degreeGatePhysicalRootPay,ite_eq_left hF]
   exact tendsto_nhds_unique (degree_gate_cover_limit_spec μ e.1 e.2 base T)
     ((degree_gate_cover_limit_spec μ f.1 f.2 base T).congr (fun n=>(hEq n).symm))
 

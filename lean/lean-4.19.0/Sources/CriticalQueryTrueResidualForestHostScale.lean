@@ -68,7 +68,7 @@ theorem forest_raw_eq_scaled_on (H : Finset X) (w : X → ℝ) (P : X → X → 
         ring
       rw [he, hs x hx]
       change (c'.1 * forestExpect H (P x) psi) * (s'.1 * s'.2 x) = _
-      field_simp; ring
+      field_simp
 
 end
 end JSP960.CriticalQuery.FixedSample

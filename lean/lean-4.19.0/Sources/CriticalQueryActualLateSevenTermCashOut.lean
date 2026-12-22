@@ -148,7 +148,6 @@ theorem actual_late_path_square_debt_cash_out
       have hTally := actual_late_signed_processed_potential_budget G Wh W d hr hW hC D t b e hN hD ht hb
         hp hp1 (codegreeResidual G φ y) s (hPot y) (hRem y) m.val v (m.isLt.le.trans hK) hv
       apply hTally.trans
-      dsimp only
       unfold literalLateDebt
       have h1 := hNoise y i
       have h2 := mul_le_mul_of_nonneg_left hQ hb

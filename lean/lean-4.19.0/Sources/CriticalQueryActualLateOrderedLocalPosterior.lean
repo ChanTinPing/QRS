@@ -35,7 +35,7 @@ theorem ordered_actual_pop_supported_atom
   obtain ⟨m,he,hmB,hmK,hLeft⟩:=ordered_actual_count_has_physical_support G W x U k hk hCap a.1 hm.1
   have hLaw : M a.1=physicalOrderedChildFiber B m hmB := by
     rw [he]
-    simp only [M,orderedCursorUpdate,dif_pos hmB,B]
+    simp only [M,orderedCursorUpdate,dite_eq_left hmB,B]
   have hP : 0<(mapLaw (trueUniformOrderedDraw m.val B hmB) (orderedChildPayload m)).mass a.2 := by
     have h := hm.2
     rw [hLaw] at h
@@ -62,11 +62,11 @@ theorem ordered_actual_root_atom_fresh_posterior
     unfold orderedActualCount arrivalLaw
     rw [map_comp_law]
     change (∑ v,if (integerArrival W (some (Sum.inr v)))=none then (uniformRootLaw U hU).mass v else 0)=_
-    simp only [integerArrival,if_true,FiniteLaw.total]
+    simp only [integerArrival,ite_true,FiniteLaw.total]
   rw [hOne,one_mul]
   change 1/(U.card:ℝ)=(∑ y,if (some (Sum.inr y) : OrderedArrival W V)=some (Sum.inr x)
     then (uniformRootLaw U hU).mass y else 0)
-  simp only [Option.some.injEq,Sum.inr.injEq,sum_ite_eq',mem_univ,if_true,uniformRootLaw,hx]
+  simp only [Option.some.injEq,Sum.inr.injEq,sum_ite_eq',mem_univ,ite_true,uniformRootLaw,hx]
 
 theorem ordered_actual_positive_root_update
     (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V) (W : ℕ)
@@ -81,7 +81,7 @@ theorem ordered_actual_positive_root_update
   have hS : S.Nonempty := card_pos.mp (hK.trans_le T.valid)
   have hA : canonicalArrival T=ArrivalAction.root S hS := by
     have hR : T.state.unseen.Nonempty ∧ 0<T.quota := ⟨hS,hK⟩
-    simp only [canonicalArrival,hQ,dif_pos hR,S]
+    simp only [canonicalArrival,hQ,dite_eq_left hR,S]
   rw [hA] at ha
   have hM : 0<(orderedActualCount G W (.root S hS)).mass a.1 ∧
       0<(orderedCursorUpdate G W (.root S hS) a.1).mass a.2 := by
@@ -113,7 +113,7 @@ theorem ordered_actual_positive_root_update
     (canonicalAdvance G T (some (.inr x))).quota=T.quota-1
   have hf : x∈T.state.unseen ∧ 0<T.quota ∧ T.quota-1≤(T.state.unseen.erase x).card :=
     ⟨hMem,hK,hFit⟩
-  simp only [canonicalAdvance,hQ,dif_pos hf,and_self]
+  simp only [canonicalAdvance,hQ,dite_eq_left hf,and_self]
 
 #print axioms ordered_actual_pop_supported_atom
 #print axioms ordered_actual_root_atom_fresh_posterior

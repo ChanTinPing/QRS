@@ -15,7 +15,7 @@ variable {V I : Type*} [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I]
 
 omit [Fintype V] [Fintype I] [DecidableEq I] in
 theorem forest_disjoint_packet_seed_power
-    (B : Finset I) (support : I→Finset V) (hp : B.toSet.PairwiseDisjoint support)
+    (B : Finset I) (support : I→Finset V) (hp : Set.PairwiseDisjoint ↑B support)
     (q : ℝ) :
     (∏ i∈B,q^(support i).card)=q^(B.biUnion support).card := by
   rw [prod_pow_eq_pow_sum,card_biUnion hp]
@@ -27,7 +27,7 @@ theorem forest_native_census_planted_poisson_lower
     {F : LiveState V} {ys : List (Observation V)}
     (h : TrueBFSRun G S (forestPlantedFIFOState U seed) ys F)
     (hEmpty : active F.queue=[]) (K : Finset ℕ) (B : Finset I) (support : I→Finset V)
-    (hPair : B.toSet.PairwiseDisjoint support) (hUnion : B.biUnion support=seed.toFinset)
+    (hPair : Set.PairwiseDisjoint ↑B support) (hUnion : B.biUnion support=seed.toFinset)
     (hC : ∀ D∈forestCoreCatalogLengths G K,D⊆F.processed→D∈B.image support)
     (activity : I→ℝ) (ha : ∀ i,0≤activity i)
     (hAct : ∀ i∈B,activity i=((S.card:ℝ)/U.card)^(support i).card)

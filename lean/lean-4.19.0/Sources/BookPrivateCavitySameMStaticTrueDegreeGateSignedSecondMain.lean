@@ -40,11 +40,11 @@ theorem degree_gate_signed_second_main_from_gram_and_hit {T : Type*}
       simp only [W,mul_add,sum_add_distrib]
       ring
     rw [hEq]
-    exact (abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add hlog hhit)) hRep)
+    exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add hlog hhit)) hRep)
   have hSQ : |(∑ t∈A,(W t)^2)-4*s^2|≤(Ex+Ey+2*Exy)+J*(2*P+Q) := by
     rw [show (∑ t∈A,(W t)^2)-4*s^2=
       ((∑ t∈A,(u t)^2)-4*s^2)+((∑ t∈A,(W t)^2)-(∑ t∈A,(u t)^2)) by ring]
-    exact (abs_add _ _).trans (add_le_add hSQ₀ hSQ₁)
+    exact (abs_add_le _ _).trans (add_le_add hSQ₀ hSQ₁)
   change |(∑ t∈A,(2*k t*W t-(W t)^2))+4*s+4*s^2|≤_
   rw [show (∑ t∈A,(2*k t*W t-(W t)^2))+4*s+4*s^2=
     2*((∑ t∈A,k t*W t)+2*s)-((∑ t∈A,(W t)^2)-4*s^2) by

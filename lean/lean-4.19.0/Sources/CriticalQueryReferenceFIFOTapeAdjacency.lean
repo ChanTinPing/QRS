@@ -32,15 +32,15 @@ theorem referenceFIFO_next_agreement (R : Finset V) (roots : List V) (cap : ℕ)
     | nil =>
       cases hR : roots.find? (fun v => decide (v∈R∧v∉s.found)) with
       | none =>
-        simpa only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOAgreement]
+        simpa only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOAgreement]
           using And.intro hClosed hPartial
       | some v =>
-        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOAgreement]
+        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOAgreement]
         refine ⟨?_,by simp⟩
         intro a ha b hb hne
         exact hClosed a ha b hb hne
     | cons v L =>
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,RefFIFOAgreement]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,RefFIFOAgreement]
       refine ⟨hClosed,?_⟩
       intro a todo hScan u hu hne hTodo
       have he := Option.some.inj hScan
@@ -53,7 +53,7 @@ theorem referenceFIFO_next_agreement (R : Finset V) (roots : List V) (cap : ℕ)
     obtain ⟨v,L⟩ := vL
     cases L with
     | nil =>
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,RefFIFOAgreement]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,RefFIFOAgreement]
       refine ⟨?_,by simp⟩
       intro a ha u hu hne
       rcases mem_insert.mp ha with rfl|ha
@@ -61,8 +61,8 @@ theorem referenceFIFO_next_agreement (R : Finset V) (roots : List V) (cap : ℕ)
       · exact hClosed a ha u hu hne
     | cons j L =>
       have hv : v∈s.found := hInv.2.1 v _ hS
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,refFIFOQuery,hCap,if_false,hS,
-        hv,if_true,Option.elim,true_and]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,refFIFOQuery,hCap,ite_false,hS,
+        hv,ite_true,Option.elim,true_and]
       have hXY : x {v,j}=y {v,j} := hRead _ (by simp [refFIFOQuery,hCap,hS,hv])
       split
       all_goals

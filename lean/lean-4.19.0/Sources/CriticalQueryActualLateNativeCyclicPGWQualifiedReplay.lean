@@ -102,7 +102,7 @@ theorem native_pgw_qualified_common_replay {r W T L : ℕ}
   have hApply (a : X) : (F a).labelNat d i.val=a.val.2 i := by
     have hR : i.val<r := i.isLt.trans_le (by simpa using card_le_univ C.1)
     unfold NativePgwGraphChart.labelNat
-    rw [dif_pos hR]
+    rw [dite_eq_left hR]
     exact (hFrame a).2.2.2.1 i
   exact (hApply a).symm.trans (hGet.trans (hApply b))
 

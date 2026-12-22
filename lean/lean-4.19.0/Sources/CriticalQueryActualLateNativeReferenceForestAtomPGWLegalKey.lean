@@ -76,7 +76,7 @@ theorem native_pgw_canonical_legal_canvas_key {r W T L : ℕ}
     change nativeCyclicCanvasOptionKey (forestPlantedCoreCanvasPerm
       (if hr : D.known≤r then nativeCanvasLift hr (forestPlantedDecoratedOrdinalPairs
         (nativeCyclicCanonicalSeedPairs 0 ls) D) else none) σ)=_
-    rw [dif_pos hR]
+    rw [dite_eq_left hR]
     unfold nativeCanvasLift forestPlantedCoreCanvasPerm nativeCyclicCanvasOptionKey
     rw [native_pgw_lift_decoration_exact r ls D hR hP]
     rfl

@@ -22,9 +22,9 @@ theorem forest_induced_count_complement (H : Finset X) (G : SimpleGraph X)
   classical
   unfold forestBadCount forestInducedCount
   exact_mod_cast ((card_union_of_disjoint
-    (disjoint_filter_filter_neg (forestLabelings H G t p) (forestLabelings H G t p)
+    (disjoint_filter_filter_not (forestLabelings H G t p) (forestLabelings H G t p)
       (forestBad G t p S))).symm.trans (congrArg Finset.card
-        (filter_union_filter_neg_eq (forestBad G t p S) (forestLabelings H G t p))))
+        (filter_union_filter_not_eq (forestBad G t p S) (forestLabelings H G t p))))
 
 /-- Conditional physical hom-to-induced removal error: each root incurs the
 degree obstruction and each child the codegree obstruction, under the

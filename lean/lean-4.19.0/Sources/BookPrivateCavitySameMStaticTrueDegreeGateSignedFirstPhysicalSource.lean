@@ -71,7 +71,7 @@ theorem degree_gate_physical_first_source_hit (g : Graph) (T : Finset Offer)
     (degree_gate_physical_weight_is_affine g T hw τ e q hq) hk.1 hk.2.1 hBase hZ
     (hY _ q (H e q hq).1) (hY _ q (H e q hq).2)
   refine hBound.trans ((div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (add_le_add_left hk.2.2 _) hB) hh.le).trans_eq ?_)
+    (mul_le_mul_of_nonneg_left (add_le_add_right hk.2.2 _) hB) hh.le).trans_eq ?_)
   ring
 
 end

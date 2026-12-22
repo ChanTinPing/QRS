@@ -31,7 +31,7 @@ theorem residual_site_mgf_supersolution
   calc
     _ ≤ Real.exp (δ^2/256)*(∏ y∈neighbors G x,Real.exp (p*δ*φ y/16)) := by
       apply mul_le_mul_of_nonneg_left _ (Real.exp_nonneg _)
-      refine prod_le_prod (fun y _=>?_) (fun y _=>?_)
+      refine prod_le_prod₀ (fun y _=>?_) (fun y _=>?_)
       · have h : 0≤p*δ*φ y/16 := by have := (hφ y).1; positivity
         have H : 1-p+p*(1+δ*φ y/16)=1+p*δ*φ y/16 := by ring
         rw [H]
@@ -88,12 +88,12 @@ theorem residual_site_exp_iter_bounds
     have hOne : 1≤(∏ y∈neighbors G x,(1-p+p*residualSiteExpIter G p δ k y)) := by
       calc
         1 = ∏ y∈neighbors G x,(1:ℝ) := by simp
-        _ ≤ _ := prod_le_prod (fun _ _=>zero_le_one) (fun y _=>hF y)
+        _ ≤ _ := prod_le_prod₀ (fun _ _=>zero_le_one) (fun y _=>hF y)
     have hExp : 1≤Real.exp (δ^2/256) := (Real.one_le_exp_iff).mpr (by positivity)
     refine ⟨one_le_mul_of_one_le_of_one_le hExp hOne,?_⟩
     apply le_trans _ (residual_site_mgf_supersolution G p δ hp hδ φ hφ hRow x)
     apply mul_le_mul_of_nonneg_left _ (Real.exp_nonneg _)
-    refine prod_le_prod (fun y _=>(zero_le_one : (0:ℝ)≤1).trans (hF y)) (fun y _=>?_)
+    refine prod_le_prod₀ (fun y _=>(zero_le_one : (0:ℝ)≤1).trans (hF y)) (fun y _=>?_)
     linarith only [mul_le_mul_of_nonneg_left (ih y).2 hp]
 
 end

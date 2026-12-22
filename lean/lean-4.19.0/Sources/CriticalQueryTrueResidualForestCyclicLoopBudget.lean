@@ -24,7 +24,7 @@ theorem forest_kernel_atom_return_cap (H : Finset V) (P : V→V→ℝ)
   induction l generalizing x with
   | zero =>
     simp only [forestKernelIterate,forestKernelApply,forestPointAtom,
-      mul_ite,mul_one,mul_zero,sum_ite_eq',if_pos hz]
+      mul_ite,mul_one,mul_zero,sum_ite_eq',ite_eq_left hz]
     exact hCap x hx z hz
   | succ l ih =>
     change (∑ y∈H,P x y*forestKernelIterate H P (forestPointAtom z) (l+1) y)≤b

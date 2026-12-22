@@ -42,7 +42,7 @@ theorem forest_labeling_atom_of_messages (H : Finset X) (G : SimpleGraph X) (D :
   let a : ForestOccurrence b := (⟨c,hc⟩,0)
   have hF : F.Nonempty := by
     by_contra! h
-    have h0 : F=∅ := not_nonempty_iff_eq_empty.mp h
+    have h0 : F=∅ := h
     rw [forest_labelings_card_rec] at hS
     change 0<∑ x ∈ F,(forestLabelings H G c (some x)).card*(forestLabelings H G s p).card at hS
     simp [h0] at hS
@@ -69,7 +69,7 @@ theorem forest_labeling_atom_of_messages (H : Finset X) (G : SimpleGraph X) (D :
   · rw [forest_labelings_root_fiber_probability H G c s p x hS]
     change law.mass x=if x∈F then forestHostHom H A c x/(∑ y ∈ F,forestHostHom H A c y) else 0
     by_cases hx : x ∈ F
-    · simp only [law,normalizedForestRow,if_pos hx]
+    · simp only [law,normalizedForestRow,ite_eq_left hx]
       have he : (∑ y ∈ F,forestHostHom H A c y)=K*(∑ y ∈ F,ψ y) := by
         rw [mul_sum]
         exact sum_congr rfl (fun y hy=>hKψ y (hFH y hy))

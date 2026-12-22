@@ -55,7 +55,7 @@ theorem RecordedFIFO.canonical_prefix_state
       rw [hStart]
       have hPop' : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
           T.quota-H.card≤(T.state.unseen\hostHits G x T.state.unseen).card := hPop
-      simp only [canonicalAdvance,hx',dif_pos hPop',hStamp]
+      simp only [canonicalAdvance,hx',dite_eq_left hPop',hStamp]
     have hInv' : liveInvariant G S q.state := by
       rw [hNext]
       exact pop_invariant G S U (hStart.symm ▸ hInv) x old hx born hn hb
@@ -79,7 +79,7 @@ theorem RecordedFIFO.canonical_prefix_state
         ⟨(mem_inter.mp hIn).2,hQ',hR.symm ▸ card_le_card inter_subset_right⟩
       change (canonicalAdvance G T (some (.inr x))).state=actualRestart U x
       rw [hStart]
-      simp only [canonicalAdvance,hx',dif_pos hOk]
+      simp only [canonicalAdvance,hx',dite_eq_left hOk]
     have hInv' : liveInvariant G S q.state := by
       rw [hNext]
       exact restart_invariant G S U (hStart.symm ▸ hInv) hx x hin hdiff

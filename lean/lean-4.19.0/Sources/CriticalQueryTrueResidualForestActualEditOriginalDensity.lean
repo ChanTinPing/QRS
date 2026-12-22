@@ -74,7 +74,7 @@ theorem forest_edit_original_density_geometry
     change Q+1/(R.card:ℝ)≤1/2 at hQ
     linarith only [hQ,show 0≤1/(R.card:ℝ) by positivity]
   have hpL : 1/(2*r)≤p := by
-    refine (le_of_eq (show 1/(2*r)=(r/2)/(R.card:ℝ) by rw [hN]; field_simp; ring)).trans
+    refine (le_of_eq (show 1/(2*r)=(r/2)/(R.card:ℝ) by rw [hN]; field_simp)).trans
       (div_le_div_of_nonneg_right hM hR0.le)
   have hB : p/2≤D/(H.card:ℝ) := by
     have h1 := (abs_le.mp hDens).1

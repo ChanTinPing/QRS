@@ -35,6 +35,7 @@ theorem frozen_raw_recent_union [DecidableEq A]
       apply propext
       cases p
       simp [mapPath,constantTrace]
+      rfl
     rw [hf]
     simp [probability]
   | succ n ih =>

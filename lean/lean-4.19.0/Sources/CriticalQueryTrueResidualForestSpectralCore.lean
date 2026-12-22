@@ -31,20 +31,20 @@ theorem forest_spectral_core (H : Finset X) (A : X→X→ℝ) (q L : ℝ)
     by_cases h : ∀ x∈K,d/2≤forestHostDegree K A x
     · exact ⟨K,hK,h,hBound⟩
     have hx : ∃ x∈K,forestHostDegree K A x<d/2 := by
-      push_neg at h
+      push Not at h
       exact h
     obtain ⟨x,hxK,hxD⟩ := hx
     let J := K.erase x
     have hJK : J⊆K := erase_subset _ _
     have hJ : J⊆H := hJK.trans hK
     have hκ : (H\J).card=(H\K).card+1 := by
-      rw [card_sdiff hJ,card_sdiff hK,card_erase_of_mem hxK]
+      rw [card_sdiff_of_subset hJ,card_sdiff_of_subset hK,card_erase_of_mem hxK]
       have hh := card_le_card hK
       have h1 : 1≤K.card := by simpa using card_pos.mpr ⟨x,hxK⟩
       omega
     have hBound8 : 8*(H\K).card≤H.card := by
       have hR : (8:ℝ)*((H\K).card:ℝ)≤(H.card:ℝ) := by
-        apply (mul_le_mul_right (sq_pos_of_pos hd)).mp
+        apply (mul_le_mul_iff_left₀ (sq_pos_of_pos hd)).mp
         have hRate := mul_le_mul_of_nonneg_right hGap hN.le
         change ((H\K).card:ℝ)*d^2≤_ at hBound
         change 128*L^2*(H.card:ℝ)≤d^2*(H.card:ℝ) at hRate

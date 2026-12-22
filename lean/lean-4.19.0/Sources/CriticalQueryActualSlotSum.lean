@@ -38,7 +38,7 @@ theorem actual_raw_slot_error_bound
       have hz : 0≤codegreeOff G y x := by unfold codegreeOff; split <;> positivity
       exact (abs_sub _ _).trans (by
         rw [abs_of_nonneg hz,abs_of_nonneg hc]
-        exact add_le_add_right (hCode x y hv) _)
+        exact add_le_add_left (hCode x y hv) _)
     simp only [visibleRowSlotError,hQ,rankSlotDeviation]
     apply (sum_le_sum (fun j _=>hBin j)).trans
     rw [←sum_mul,←Nat.cast_sum,rankBinParts_total B hB A hNd (hLen.trans hWJ)]
@@ -89,7 +89,6 @@ theorem actual_rank_slot_sum_from_deep_bound
       (actual_birth_card_from_retained_sample G C M hM hS hSample)
     have hd : A.card≤(C.state K).roots.card*shallowBudget M d := by
       exact (Nat.le_add_right _ _).trans h
-    push_cast at *
     exact (show (A.card:ℝ)≤_ from by exact_mod_cast hd).trans
       (mul_le_mul_of_nonneg_right hRoot (Nat.cast_nonneg _))
   have hPoint : ∀ i∈range K,cost i≤L+(if i∈A then ((W:ℝ)*(b+c)) else 0) := by
@@ -98,11 +97,11 @@ theorem actual_rank_slot_sum_from_deep_bound
     let U := truePathCursor G T K tr i
     have hu : C.state i=U.state := hSame j
     by_cases h : i∈A
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have he := actual_raw_slot_error_bound G U (hu ▸ C.invariant hS i j.isLt.le) J B W hB hWJ
         (hu ▸ hWidths i j.isLt.le) b c hb hc hCode
       exact he.trans (le_add_of_nonneg_left hL)
-    · rw [if_neg h,add_zero]
+    · rw [ite_eq_right h,add_zero]
       by_cases hp : i∈C.popIndices
       · have hd' : d≤(C.state i).queue.generation := by
           by_contra hn
@@ -124,7 +123,7 @@ theorem actual_rank_slot_sum_from_deep_bound
     ext i
     exact mem_filter.trans ⟨And.right,fun hi=>⟨(mem_filter.mp hi).1,hi⟩⟩
   rw [he,sum_const,nsmul_eq_mul]
-  exact add_le_add_left (mul_le_mul_of_nonneg_right hC (by positivity)) _
+  exact add_le_add_right (mul_le_mul_of_nonneg_right hC (by positivity)) _
 
 #print axioms actual_rank_slot_sum_from_deep_bound
 end

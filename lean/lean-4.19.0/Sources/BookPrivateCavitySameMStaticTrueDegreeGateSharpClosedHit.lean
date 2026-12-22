@@ -17,7 +17,7 @@ theorem degree_gate_true_closed_sharp_hits (C : Catalog (E := E) (T := T))
     {h r δ B P : ℝ} (hh : 0<h) (hr0 : 0<r) (hr : r≤1/4)
     (hδ : 0≤δ) (hB : 0≤B) (hP : 0≤P)
     (hFew : ∀ e,(((C.degreeGateIncidence H).faces e).filter (fun i=>C.degreeGateIncidenceWeight τ a i≠1)).card≤3)
-    (hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
+    (hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-s) • (C.degreeGateIncidence H).transition h)‖≤P)
     (hCount : ∀ e,((C.offers e).card:ℝ)/h≤B)
     (hForce : ∀ e,|1-((C.offers e).card:ℝ)/h|≤δ)
     (hSmall : degreeGateCavityError h (degreeGateNormHorizon h) r δ B P<r) :

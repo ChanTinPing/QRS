@@ -61,8 +61,8 @@ theorem ordered_sample_joint_empty_graph_splice (G : SimpleGraph V) [DecidableRe
       if active (F z.1).state.queue=[] then some (z.1,
         exactTapeEdges (orderedExactRecording G W n T z.1)∪literalInducedPairs G z.2) else none) := by
   classical
-  letI : DecidableEq (Option (Path (IntegerAction W×OrderedArrival W V) n × Finset (V×V))) := Classical.decEq _
-  letI : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
+  let : DecidableEq (Option (Path (IntegerAction W×OrderedArrival W V) n × Finset (V×V))) := Classical.decEq _
+  let : DecidableEq (Path (IntegerAction W×OrderedArrival W V) n × Finset V) := Classical.decEq _
   let T := initCanonical P r hr
   let A := Path (IntegerAction W×OrderedArrival W V) n
   let F := orderedForwardCursor G W n T
@@ -89,12 +89,12 @@ theorem ordered_sample_joint_empty_graph_splice (G : SimpleGraph V) [DecidableRe
     have hPos := pos_of_mul_pos_left hP' ((orderedSampleTape G W S n T).nonneg _)
     have hS : S∈P.powersetCard r := by
       by_contra hn
-      have hz : (retainedSliceLaw P r hr).mass S=0 := by unfold retainedSliceLaw; exact if_neg hn
+      have hz : (retainedSliceLaw P r hr).mass S=0 := by unfold retainedSliceLaw; exact ite_eq_right hn
       exact hPos.ne' hz
     have hw := pos_of_mul_pos_right hP' ((retainedSliceLaw P r hr).nonneg _)
     have hSp : f (S,w)=g (s (S,w)) := by
       by_cases he : active (F w).state.queue=[]
-      · simpa only [f,g,s,he,if_true,Option.some.injEq,Prod.mk.injEq,true_and] using
+      · simpa only [f,g,s,he,ite_true,Option.some.injEq,Prod.mk.injEq,true_and] using
           ordered_sample_true_graph_splice G P S r W n hr hS hTF hCap w hw he
       · simp [f,g,s,he]
     rw [hSp]

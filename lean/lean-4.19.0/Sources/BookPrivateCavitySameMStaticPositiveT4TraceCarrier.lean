@@ -79,12 +79,13 @@ theorem t4_carrier_trace_eq_terminal (r : ActualRank (physicalCompleteOffers (Fi
     · have hne : (e x).val≠(e y).val := fun hh=>h (e.injective (Fin.ext hh))
       unfold finiteTerminalGraphBool forestNativeGraph
       simp [hne,edge]
+      exact decide_eq_true_iff
   unfold forestAdjMatrix
   by_cases hb : G.1 x y=true
-  · exact if_pos (show (staticBoolSimpleGraph G.1 G.2.1 G.2.2.1).Adj x y from hb) |>.trans
-      (if_pos (hE.mp hb)).symm
-  · exact if_neg (show ¬(staticBoolSimpleGraph G.1 G.2.1 G.2.2.1).Adj x y from hb) |>.trans
-      (if_neg (fun hh=>hb (hE.mpr hh))).symm
+  · exact ite_eq_left (show (staticBoolSimpleGraph G.1 G.2.1 G.2.2.1).Adj x y from hb) |>.trans
+      (ite_eq_left (hE.mp hb)).symm
+  · exact ite_eq_right (show ¬(staticBoolSimpleGraph G.1 G.2.1 G.2.2.1).Adj x y from hb) |>.trans
+      (ite_eq_right (fun hh=>hb (hE.mpr hh))).symm
 theorem t4_nominal_six_below_static_cap (m : ℕ) (hm : 20000≤m) :
     (7/5:ℝ)*(((m+2:ℕ):ℝ)*t4Nominal (m+2))^6≤2*(staticGlobalDegreeCap m:ℝ)^6 := by
   let x := (m:ℝ)
@@ -105,7 +106,6 @@ theorem t4_nominal_six_below_static_cap (m : ℕ) (hm : 20000≤m) :
     push_cast
     unfold x
     field_simp
-    ring
   have hUp : d≤(73/100:ℝ)*Real.sqrt x := by
     apply (sq_le_sq₀ hd0 (by positivity)).mp
     rw [hd2,mul_pow,hs]
@@ -164,9 +164,9 @@ theorem actual_static_trace_six_gate {W : ℕ→Type*} [∀ i,Fintype (W i)] [�
       rw [decide_eq_true_eq]
       exact hE ▸ Iff.rfl
     by_cases hp' : t4ActualTraceSixBad G=true
-    · rw [hp',bit,if_pos rfl,mul_one,if_pos (hCap.trans_lt (hp.mp hp'))]
+    · rw [hp',bit,ite_eq_left rfl,mul_one,ite_eq_left (hCap.trans_lt (hp.mp hp'))]
     · have hF : t4ActualTraceSixBad G=false := Bool.eq_false_iff.mpr hp'
-      rw [hF,bit,if_neg (by decide : false≠true),mul_zero]
+      rw [hF,bit,ite_eq_right (by decide : false≠true),mul_zero]
       split
       · exact D.weight_nonneg r hr
       · exact le_rfl

@@ -31,7 +31,7 @@ theorem degree_gate_signed_physical_second_ordinary (g : Graph) (T : Finset Offe
     let f := B*(G*(12*Q₁^2+(2*P₁+6*Q₁)^2)+(6*(2*P₁+6*Q₁))/h)
     let z := (B/h)*((8*Q₁^2+(2*P₁+4*Q₁)^2)+(2*(2*P₁+4*Q₁)))
     let U := 2*P*S*(f+2*β*S*z)
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→(Y s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→
@@ -57,7 +57,7 @@ theorem degree_gate_signed_physical_second_ordinary (g : Graph) (T : Finset Offe
   have hI₀ : I₁ 0=0 := degree_gate_clamped_hit_vector_zero C τ M hM h S a hh hS hCut 2 H ha
   have hDE (s : ℝ) (hs : s∈Set.Ioo 0 S) : HasDerivAt E₁ ((-A) (E₁ s)+R₁ s) s := by
     have hd := degree_gate_clamped_log_vector_time C τ M hM h S a hh hS hCut 2 H ha s hs
-    have h : ((-A) (E₁ s)+R₁ s)=D₁ s := by simp only [R₁,ContinuousLinearMap.neg_apply]; abel
+    have h : ((-A) (E₁ s)+R₁ s)=D₁ s := by simp only [R₁,neg_apply]; abel
     rw [h]
     exact hd
   have hDI (s : ℝ) (hs : s∈Set.Ioo 0 S) : HasDerivAt I₁ (J₁ s) s :=
@@ -115,7 +115,7 @@ theorem degree_gate_signed_physical_third_ordinary (g : Graph) (T : Finset Offer
     let f := B*(G*(36*Q₁*Q₂+48*Q₁^3+3*(2*P₁+6*Q₁)*(2*P₂+6*Q₂+12*Q₁^2)+(2*P₁+6*Q₁)^3)+(9*((2*P₂+6*Q₂+12*Q₁^2)+(2*P₁+6*Q₁)^2))/h)
     let z := (B/h)*((24*Q₁*Q₂+32*Q₁^3+3*(2*P₁+4*Q₁)*(2*P₂+4*Q₂+8*Q₁^2)+(2*P₁+4*Q₁)^3)+(3*((2*P₂+4*Q₂+8*Q₁^2)+(2*P₁+4*Q₁)^2)))
     let U := 2*P*S*(f+2*β*S*z)
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→(Y s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ e q,q∈C.offers e→
@@ -141,7 +141,7 @@ theorem degree_gate_signed_physical_third_ordinary (g : Graph) (T : Finset Offer
   have hI₀ : I₁ 0=0 := degree_gate_clamped_hit_vector_zero C τ M hM h S a hh hS hCut 3 H ha
   have hDE (s : ℝ) (hs : s∈Set.Ioo 0 S) : HasDerivAt E₁ ((-A) (E₁ s)+R₁ s) s := by
     have hd := degree_gate_clamped_log_vector_time C τ M hM h S a hh hS hCut 3 H ha s hs
-    have h : ((-A) (E₁ s)+R₁ s)=D₁ s := by simp only [R₁,ContinuousLinearMap.neg_apply]; abel
+    have h : ((-A) (E₁ s)+R₁ s)=D₁ s := by simp only [R₁,neg_apply]; abel
     rw [h]
     exact hd
   have hDI (s : ℝ) (hs : s∈Set.Ioo 0 S) : HasDerivAt I₁ (J₁ s) s :=

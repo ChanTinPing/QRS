@@ -50,8 +50,8 @@ theorem reference_fifo_fullscan_exact (R : Finset V) (roots : List V) (cap : ℕ
     · have hStep :
           (referenceFIFO R roots cap).next x ⟨D,Q,some (v,u::L),Z⟩ =
           ⟨D,Q,some (v,L),Z⟩ := by
-        simp only [AnchoredExposure.next,referenceFIFO,refFIFOQuery,refFIFOUpdate,hc,if_false,hv,
-          if_true,Option.elim,true_and]
+        simp only [AnchoredExposure.next,referenceFIFO,refFIFOQuery,refFIFOUpdate,hc,ite_false,hv,
+          ite_true,Option.elim,true_and]
         simp [hb]
       rw [hStep,ih _ _ hD hv ht hNd]
       have hbHead : referenceRowBirthList x v D (u::L)=referenceRowBirthList x v D L := by

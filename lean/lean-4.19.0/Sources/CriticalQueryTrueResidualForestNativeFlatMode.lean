@@ -45,7 +45,7 @@ theorem forest_positive_mode_flat_by_iterates
     rw [hφ]
   have hg : forestInner univ φ g=0 := by
     unfold forestInner g ψ
-    simp only [mul_sub,mul_one,←mul_assoc,←pow_two,sum_sub_distrib]
+    simp only [mul_sub,mul_one,←mul_assoc,sum_sub_distrib]
     have he (x : V) : φ x*a*φ x=a*φ x^2 := by ring
     simp only [he,←mul_sum,←show S=∑ x,φ x^2 from rfl,ha,←show t=∑ x,φ x from rfl,sub_self]
   have hgSq : forestSq univ g≤(Fintype.card V:ℝ) := by

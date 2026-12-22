@@ -41,7 +41,7 @@ theorem forest_cyclic_tape_collision_rotation
     funext hR
   rw [hfun]
   dsimp only
-  rw [zero_add,he,forest_cyclic_tape_rotation]
+  simp only [zero_add, he, forest_cyclic_tape_rotation]
 
 theorem forest_cyclic_tape_collision_symm
     {n : ℕ} [NeZero n] [Fintype V] [DecidableEq V]
@@ -51,8 +51,8 @@ theorem forest_cyclic_tape_collision_symm
   apply sum_congr rfl
   intro g _
   by_cases h : g i=g j
-  · rw [if_pos h,if_pos h.symm]
-  · rw [if_neg h,if_neg (fun h'=>h h'.symm)]
+  · rw [ite_eq_left h,ite_eq_left h.symm]
+  · rw [ite_eq_right h,ite_eq_right (fun h'=>h h'.symm)]
 
 theorem forest_cyclic_tape_collision_noninj_bound
     {n : ℕ} [NeZero n] [Fintype V] [DecidableEq V]
@@ -74,17 +74,17 @@ theorem forest_cyclic_tape_collision_noninj_bound
       apply sum_le_sum
       intro g _
       by_cases hg : Function.Injective g
-      · rw [if_pos hg]
+      · rw [ite_eq_left hg]
         exact sum_nonneg (fun i _=>sum_nonneg (fun j _=>hFn g i j))
-      · rw [if_neg hg]
+      · rw [ite_eq_right hg]
         have hw : ∃ i j : Fin n,i≠j ∧ g i=g j := by
           unfold Function.Injective at hg
-          push_neg at hg
+          push Not at hg
           obtain ⟨i,j,heq,hne⟩ := hg
           exact ⟨i,j,hne,heq⟩
         obtain ⟨i,j,hij⟩ := hw
         calc
-          _ = F g i j := by unfold F; rw [if_pos hij]
+          _ = F g i j := by unfold F; rw [ite_eq_left hij]
           _ ≤ ∑ j,F g i j := single_le_sum (fun j _=>hFn g i j) (mem_univ j)
           _ ≤ _ := single_le_sum (fun i _=>sum_nonneg (fun j _=>hFn g i j)) (mem_univ i)
     _ = ∑ i : Fin n,∑ j : Fin n,∑ g : (Fin n→V),F g i j := by
@@ -98,15 +98,15 @@ theorem forest_cyclic_tape_collision_noninj_bound
       apply sum_le_sum
       intro j _
       by_cases hij : i=j
-      · simp only [F,hij,ne_eq,not_true_eq_false,false_and,if_false,sum_const_zero,hR]
+      · simp only [F,hij,ne_eq,not_true_eq_false,false_and,ite_false,sum_const_zero,hR]
       · have he : (∑ g : (Fin n→V),F g i j)=forestCyclicTapeCollision P i j := by
           unfold forestCyclicTapeCollision
           apply sum_congr rfl
           intro g _
           unfold F
           by_cases heq : g i=g j
-          · rw [if_pos ⟨hij,heq⟩,if_pos heq]
-          · rw [if_neg (fun ht=>heq ht.2),if_neg heq]
+          · rw [ite_eq_left ⟨hij,heq⟩,ite_eq_left heq]
+          · rw [ite_eq_right (fun ht=>heq ht.2),ite_eq_right heq]
         exact he.trans_le (h i j hij)
     _ = _ := by simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
 

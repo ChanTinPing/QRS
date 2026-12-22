@@ -90,8 +90,9 @@ theorem uniform_spread_exponent_log_power {b : ℝ}
     have hFinal' := mul_le_mul hc hFinal hZero (by positivity)
     change _ ≤ W*(l^5/(n:ℝ)^b)
     convert hFinal' using 1
-    unfold f W l
-    ring
+    · rfl
+    · unfold f W l
+      ring
 
 end
 end JSP960.BookSingleSurvival.PrefixMultiplierRates

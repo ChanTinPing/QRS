@@ -43,7 +43,7 @@ theorem chord_factorial_moments_to_absence (O : Finset Ω) (w : Ω→ℝ) (Z : �
   calc
     _ = |(x-A)+(A-B)+(B-(1-p)^q)| := by congr 1; ring
     _ ≤ |x-A|+|A-B|+|B-(1-p)^q| :=
-      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ _ := by rw [sum_range_succ]; linarith only [hA,hB,hM,hTail]
 
 theorem chord_common_factor_floor (q : ℕ) (p : ℝ) (hp1 : p≤1) (hsmall : (q:ℝ)*p≤1/2) :

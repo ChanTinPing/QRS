@@ -76,7 +76,7 @@ theorem native_host_hole_labelled_default_invariant (G : SimpleGraph V) [Decidab
     by_cases hPos : 0<(retainedSliceLaw U k hk).mass S
     · have hh : S∈U.powersetCard k := by
         by_contra hbad
-        have h0 : (retainedSliceLaw U k hk).mass S=0 := by unfold retainedSliceLaw; exact if_neg hbad
+        have h0 : (retainedSliceLaw U k hk).mass S=0 := by unfold retainedSliceLaw; exact ite_eq_right hbad
         linarith
       have hlen : S.toList.length=k := by rw [length_toList,(mem_powersetCard.mp hh).2]
       have hf : (fun i : Fin k=>S.toList.getD i.val d)=(fun i : Fin k=>S.toList.getD i.val d') := by

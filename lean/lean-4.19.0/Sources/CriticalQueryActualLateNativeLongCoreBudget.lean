@@ -33,10 +33,10 @@ theorem native_slice_core_first_moment (G : SimpleGraph V) (M k : ℕ)
     · obtain ⟨D,hD,hm,hSub⟩ := hEv
       have hK : D.card≤k := (card_le_card hSub).trans_eq (mem_powersetCard.mp hA).2
       have hMem : D∈C := mem_filter.mpr ⟨mem_univ _,mem_filter.mpr ⟨mem_range.mpr (by omega),hm⟩,hD⟩
-      have hOne : u D A=1 := if_pos hSub
-      rw [if_pos (show nativeLongCoreEvent G M A from ⟨D,hD,hm,hSub⟩),←hOne]
+      have hOne : u D A=1 := ite_eq_left hSub
+      rw [ite_eq_left (show nativeLongCoreEvent G M A from ⟨D,hD,hm,hSub⟩),←hOne]
       exact single_le_sum (f:=fun D=>u D A) (fun D _=>by dsimp [u]; split <;> norm_num) hMem
-    · rw [if_neg hEv]
+    · rw [ite_eq_right hEv]
       exact sum_nonneg (fun D _=>by dsimp [u]; split <;> norm_num)
   have hLe : sliceMean (univ : Finset V) k (fun A=>if nativeLongCoreEvent G M A then (1:ℝ) else 0)≤
       sliceMean univ k (fun A=>∑ D∈C,u D A) := by

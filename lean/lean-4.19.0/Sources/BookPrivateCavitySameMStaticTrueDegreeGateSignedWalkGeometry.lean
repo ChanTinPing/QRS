@@ -23,7 +23,7 @@ theorem degree_gate_adj_is_indicator (A : Finset Offer) (e f : Edge) :
   by_cases h : e=f
   · simp [degreeGateAdjWitness,degreeGateTriangleAdj,h]
   · unfold degreeGateTriangleAdj
-    rw [if_neg h]
+    rw [ite_eq_right h]
     let B := A.filter fun t=>e∈t.edges ∧ f∈t.edges
     have hu (t u : Offer) (ht : t∈B) (hU : u∈B) : t=u := by
       obtain ⟨_,h1,h2⟩ := mem_filter.mp ht
@@ -37,10 +37,10 @@ theorem degree_gate_adj_is_indicator (A : Finset Offer) (e f : Edge) :
         simp only [mem_singleton]
         exact ⟨fun hu' => hu _ _ hu' htB, fun H => H.symm ▸ htB⟩
       change (B.card:ℝ) = _
-      rw [if_pos ⟨h,t,ht,hE,hF⟩,he]
+      rw [ite_eq_left ⟨h,t,ht,hE,hF⟩,he]
       simp
     · have he : B=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro t ht
         obtain ⟨htA,hE,hF⟩ := mem_filter.mp ht
         exact hh ⟨h,t,htA,hE,hF⟩

@@ -27,7 +27,7 @@ theorem forest_mark_root_child_joint_count (H : Finset X) (G : SimpleGraph X)
     by_cases h : z=x
     · simp [L,h,forestMarkCount]
     · simp [L,h]
-  simp only [and_true,filter_const,if_true,hfilter] at hr
+  simp only [and_true,filter_const,ite_true,hfilter] at hr
   rw [hr]
   have hsum : (∑ z∈forestAllowed H G p,
       (if z=x then forestMarkCount H G c (some z) i y else 0)*

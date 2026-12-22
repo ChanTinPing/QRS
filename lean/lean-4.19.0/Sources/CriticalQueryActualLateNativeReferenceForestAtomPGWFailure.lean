@@ -89,7 +89,7 @@ theorem native_cyclic_canonical_pgw_failure (r W T L : ℕ) (hT : 0<T) (hr : T�
       ((nativeCyclicCanonicalSeedList u).sum:ℝ)/((1-μ)*(T:ℝ))+(T:ℝ)*(μ/((W:ℝ)+2)) := by
     by_cases hS : legal u
     · rw [show K u=applyFiniteRandomKernel (Q u) (J u) by simp [K,hS],native_pgw_event_random_apply]
-      simp only [not_true_eq_false,if_false,zero_add,hS]
+      simp only [not_true_eq_false,ite_false,zero_add,hS]
       let F := fun w : Path (Option (Fin (W+3))) T=>
         0<forestPlantedVisibleWidth (nativeCyclicCanonicalSeedList u).sum W (finalHistory T [] w)
       let O := nativePGWTapeOverflow W T
@@ -101,7 +101,7 @@ theorem native_cyclic_canonical_pgw_failure (r W T L : ℕ) (hT : 0<T) (hr : T�
         intro w _
         by_cases hp : 0<(Q u).mass w
         · by_cases hW : F w∨O w
-          · simp only [if_pos hW]
+          · simp only [ite_eq_left hW]
             simpa only [mul_one] using mul_le_mul_of_nonneg_left
               (eventProb_le_one (J u w) (fun x=>x=none)) hp.le
           · obtain ⟨hF,hO⟩ := not_or.mp hW
@@ -109,7 +109,7 @@ theorem native_cyclic_canonical_pgw_failure (r W T L : ℕ) (hT : 0<T) (hr : T�
             have he := hl.2.2.1
             have hNo : eventProb (J u w) (fun x=>x=none)=0 := by
               unfold J
-              rw [if_pos hl,native_eventProb_mapLaw_pullback]
+              rw [ite_eq_left hl,native_eventProb_mapLaw_pullback]
               unfold forestPlantedCoreCanvasRelabel
               rw [native_eventProb_mapLaw_pullback]
               unfold eventProb

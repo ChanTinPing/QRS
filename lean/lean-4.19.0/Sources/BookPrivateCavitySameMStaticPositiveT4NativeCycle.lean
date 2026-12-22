@@ -31,9 +31,9 @@ theorem t4_cycle_successor_twice_ne {j : ℕ} (hj : 3≤j) (i : Fin j) :
   rw [t4_cycle_successor_val,t4_cycle_successor_val] at he
   have hi := i.isLt
   by_cases hn : i.val+1<j
-  · simp only [if_pos hn] at he
+  · simp only [ite_eq_left hn] at he
     split at he <;> omega
-  · simp only [if_neg hn,zero_add,if_pos (show 1<j by omega)] at he
+  · simp only [ite_eq_right hn,zero_add,ite_eq_left (show 1<j by omega)] at he
     omega
 
 theorem t4_cycle_support_card {j n : ℕ} (hj : 3≤j) (f : Fin j↪Fin n) :
@@ -75,13 +75,11 @@ theorem t4_native_cycle_query_exact {V : Type*} [Fintype V] [DecidableEq V]
   · intro h i
     have hh := h i
     unfold finiteTerminalGraphBool at hh
-    simp only [show (staticCarrierRelabel V) (f i) ≠ (staticCarrierRelabel V) (f (cycleSuccessor j i))
-      from hne i,if_false,decide_eq_true_eq] at hh
+    simp only [decide_eq_true_eq] at hh
     exact ⟨hne i,hh⟩
   · intro h i
     unfold finiteTerminalGraphBool
-    simp only [show (staticCarrierRelabel V) (f i) ≠ (staticCarrierRelabel V) (f (cycleSuccessor j i))
-      from hne i,if_false,decide_eq_true_eq]
+    simp only [decide_eq_true_eq]
     exact (h i).2
 
 theorem t4_nominal_le_static_cap {m : ℕ} (hm : 40000≤m) :

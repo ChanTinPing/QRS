@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryTripleGeometricLedger
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 /-!
@@ -21,12 +21,12 @@ theorem near_critical_pow_le (ν C H R : ℝ) (l : ℕ)
     ν^l ≤ Real.exp (C*H) := by
   have h := hνU.trans (by simpa only [add_comm] using Real.add_one_le_exp (C/R))
   apply (pow_le_pow_left₀ hν h l).trans
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hR' : R ≠ 0 := hR.ne'
   have hC' : 0 ≤ C/R := div_nonneg hC hR.le
   have hh := mul_le_mul_of_nonneg_left hdepth hC'
-  have he : (C/R)*(H*R) = C*H := by field_simp [hR']; ring
+  have he : (C/R)*(H*R) = C*H := by field_simp [hR']
   rw [he] at hh
   simpa only [mul_comm (C/R) (l : ℝ)] using hh
 
@@ -56,7 +56,7 @@ theorem bounded_depth_pinned_shape (d L : ℕ) (ν C H R A : ℝ)
     near_critical_pow_le ν C H R l hν hR hC hνU
       ((by exact_mod_cast hl.le : (l : ℝ)≤L).trans hD)
   have hb (v : Fin d→Fin L) : ∏ i, ν^(v i).val ≤ M^d := by
-    have hh := prod_le_prod (f := fun i => ν^(v i).val) (g := fun _ => M)
+    have hh := prod_le_prod₀ (f := fun i => ν^(v i).val) (g := fun _ => M)
       (s := (univ : Finset (Fin d))) (fun i _ => pow_nonneg hν _) (fun i _ => hpow _ (v i).isLt)
     simpa only [prod_const,card_univ,Fintype.card_fin] using hh
   have hx (v : Fin d→Fin L) :

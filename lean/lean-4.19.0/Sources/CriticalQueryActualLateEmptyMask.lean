@@ -25,7 +25,7 @@ theorem literal_physical_marks_stay_in_count_mask (G : SimpleGraph V) [Decidable
     intro a ha
     unfold physicalOrdinalSurplusReadout at ha
     split at ha <;> try simp at ha
-    split at ha <;> try simp at ha
+    split at ha <;> simp at ha
     obtain ⟨u,v,hE,_,rfl⟩:=ha
     exact mem_map.mpr ⟨(u,v),hE,rfl⟩
 
@@ -84,7 +84,7 @@ theorem literal_empty_mask_cost_zero (G : SimpleGraph V) [DecidableRel G.Adj]
     intro H _
     by_cases hH : H=∅
     · simp [hH]
-    · simp [dummy,hH,Ne.symm hH]
+    · simp [dummy,hH]
 
 #print axioms literal_empty_mask_cost_zero
 end

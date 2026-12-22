@@ -66,14 +66,14 @@ theorem native_host_perron_orthogonal_contraction (G : SimpleGraph V) [Decidable
       rw [abs_div,abs_of_pos (show (0:ℝ)<(Fintype.card V:ℝ) from hN)]
       change d*(|∑ x,f x|/N)*root=d*(|∑ x,f x|/root)
       rw [←hrs]
-      field_simp; ring
+      field_simp
     rw [hcalc]
     have hM : d*L/(Λ-L)≤2*L := by
       apply (div_le_iff₀ hΛL).mpr
       have hA : d≤2*(Λ-L) := by change L≤d/2 at hSmall; change d≤Λ at hΛ; linarith
       nlinarith only [mul_le_mul_of_nonneg_right hA hL]
     have hF := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hfs hr.le) hD.le
-    have he : d*(euclid f*(L*root)/(Λ-L)/root)=d*L/(Λ-L)*euclid f := by field_simp; ring
+    have he : d*(euclid f*(L*root)/(Λ-L)/root)=d*L/(Λ-L)*euclid f := by field_simp
     rw [he] at hF
     exact hF.trans (mul_le_mul_of_nonneg_right hM (Real.sqrt_nonneg _))
   have hSplit : hostStep G 1 f = (fun x=>nativeHostErrorOperator G f x+d*hostMean f) := by

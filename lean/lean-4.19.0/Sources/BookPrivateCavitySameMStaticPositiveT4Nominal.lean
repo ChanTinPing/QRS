@@ -82,7 +82,7 @@ theorem t4_benchmark_correction_limit :
   have hh := tendsto_inv_atTop_zero.comp ha
   have h1 : Tendsto (fun _ : ℕ=>(1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
   have he := (h1.sub hh).sqrt
-  simpa only [sub_zero,Real.sqrt_one] using he
+  simpa only [sub_zero,Real.sqrt_one] using! he
 
 theorem t4_terminal_scale_inverse_pow {n : ℕ} (hn : 12≤n) (k : ℕ) :
     ((actualFraction sharedCutEta n*benchmark (lowerCommonD n) 1)^k)⁻¹ ≤

@@ -17,7 +17,7 @@ theorem le_product_of_all_positive_paddings
     (a : ℝ) (w : I→ℝ) (h : ∀ ε : ℝ,0<ε→a≤∏ i,(w i+ε)) :
     a≤∏ i,w i := by
   have hc : Continuous (fun ε : ℝ=>∏ i,(w i+ε)) :=
-    continuous_finset_prod (f:=fun i (ε : ℝ)=>w i+ε) (univ : Finset I)
+    continuous_finsetProd (f:=fun i (ε : ℝ)=>w i+ε) (univ : Finset I)
       (fun i _=>show Continuous (fun ε : ℝ=>w i+(id ε)) from continuous_const.add continuous_id)
   have h0 : ContinuousWithinAt (fun ε : ℝ=>∏ i,(w i+ε)) (Set.Ioi (0:ℝ)) 0 := hc.continuousWithinAt
   have hlim : Tendsto (fun ε : ℝ=>∏ i,(w i+ε)) (𝓝[Set.Ioi (0:ℝ)] 0) (𝓝 (∏ i,w i)) := by
@@ -78,7 +78,7 @@ theorem actual_reduced_stencil_atom_upper
   have hw (i) : (chronologicalOrderedBirths h).length≤(C i).anchor := by
     have H := hWaiting i
     dsimp only [C]
-    cases Hs : Src i <;> simpa only [Hs] using H
+    cases Hs : Src i <;> simpa only [Hs] using! H
   have hTouch : ∀ i j k,(C i).touches k→(C j).touches k→i=j := by
     intro i j k hi hj
     exact hUnique i j k ((reduced_source_factor_touches (Src i) P val ε k).mp hi)
@@ -103,14 +103,14 @@ theorem actual_reduced_stencil_atom_upper
             hLast,hit i]
           dsimp only [C]
           cases Src i <;> rfl
-        rw [if_pos hit,if_pos hW]
-      · simp only [if_neg hit]
+        rw [ite_eq_left hit,ite_eq_left hW]
+      · simp only [ite_eq_right hit]
         split
         · exact Q.nonneg _
         · exact le_rfl
     · simp only [le_antisymm (not_lt.mp hu) (Q.nonneg u),ite_self,le_refl]
   apply (hCompare.trans hProb).trans
-  refine prod_le_prod (s:=univ) (f:=fun i=>(C i).cost)
+  refine prod_le_prod₀ (s:=univ) (f:=fun i=>(C i).cost)
     (g:=fun i=>(Src i).weight P val+ε) ?_ ?_
   · intro i _
     exact (hv i).positive.le

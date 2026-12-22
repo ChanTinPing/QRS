@@ -61,7 +61,7 @@ theorem degree_gate_native_tape_jet_is_normalized_exp (C : Catalog (E:=E) (T:=T)
     · exact DegreeGateParameterJet.const_joint _ ⟨continuous_const,continuous_const,continuous_const,continuous_const⟩
     · apply DegreeGateParameterJet.mul_joint
       · apply DegreeGateParameterJet.const_joint
-        exact ⟨by fun_prop,continuous_const,continuous_const,continuous_const⟩
+        exact ⟨by unfold DegreeGateParameterJet.affine; fun_prop,continuous_const,continuous_const,continuous_const⟩
       · exact DegreeGateParameterJet.exp_joint _ (degree_gate_parameter_clamped_log_joint C τ M hM h S hh hS hCut e)
   refine ⟨hVal,?_,?_,?_⟩
   · exact degree_gate_eqOn_closed_of_open ((hJC.2.1.comp (continuous_id.prodMk (continuous_const (y:=degreeGateTime h s)))).continuousOn)

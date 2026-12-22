@@ -159,10 +159,10 @@ theorem degree_short_first_extra_cut_chart
     have hSeedN : (degreeShortRoot m,degreeShortSeed m)∉degreeRoleEdges P :=
       fun he=>degree_short_seed_not_birth P (fun i=>(hP i).1) hP1 hP2 he rfl
     have hEFull : (degreeShortBaseEdges P).card=2*(m+1)+1 := by
-      rw [degreeShortBaseEdges,card_insert_of_not_mem hSeedN,
+      rw [degreeShortBaseEdges,card_insert_of_notMem hSeedN,
         degree_role_edge_count_exact P hI' hP1 hP2 (fun i=>(hP i).2.2.2)]
     have hFree : (univ \ ({degreeShortRoot m}:Finset (Fin (m+3)))).card=m+1+1 := by
-      rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin,card_singleton]
+      rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin,card_singleton]
       omega
     simpa only [Nat.add_assoc] using degree_short_internal_cut_count hCut hk hn hp hp1 hD hD1
       (degreeShortRoot m) (fun v=>Fin.zero_le v) (degreeShortBaseEdges P) hOrd

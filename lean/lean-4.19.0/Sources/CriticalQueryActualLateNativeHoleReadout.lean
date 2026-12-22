@@ -43,9 +43,10 @@ by the actual graph; it makes the readout total on all finite bit tables. -/
 def nativeGraphOfPairs {I : Type*} [DecidableEq I] (E : Finset (I×I)) : SimpleGraph I where
   Adj x y := x≠y ∧ (x,y)∈E ∧ (y,x)∈E
   symm := by
+    constructor
     intro x y h
     exact ⟨h.1.symm,h.2.2,h.2.1⟩
-  loopless := fun x h=>h.1 rfl
+  loopless := ⟨fun x h=>h.1 rfl⟩
 
 def nativeGraphOfPairsRelabel {I : Type*} [DecidableEq I]
     (E : Finset (I×I)) (σ : Equiv.Perm I) :
@@ -98,7 +99,7 @@ def nativeOrdinalSampleGraphIso (G : SimpleGraph V) [DecidableRel G.Adj]
   rw [hp,hp]
   constructor
   · intro h
-    refine ⟨fun hxy=>G.loopless _ (hxy ▸ h),h,G.symm h⟩
+    refine ⟨fun hxy=>G.loopless.irrefl _ (hxy ▸ h),h,G.symm.symm _ _ h⟩
   · exact fun h=>h.2.1
 
 /-- Any score on abstract finite graphs invariant under graph isomorphism

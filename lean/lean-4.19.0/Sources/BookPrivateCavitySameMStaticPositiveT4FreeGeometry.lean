@@ -73,7 +73,7 @@ theorem t4_book_pair_overlap_card {r n : ℕ} (c : @ExactPositiveOverlapChart (B
     have hLeaf : leaf.map ⟨Sum.inr,hinj⟩ ⊆ S.erase (.inl b) := by
       intro v hv
       obtain ⟨i,hi,rfl⟩ := mem_map.mp hv
-      exact mem_erase.mpr ⟨fun h=>Sum.noConfusion h,(mem_filter.mp hi).2⟩
+      exact mem_erase.mpr ⟨fun h=>(nomatch h),(mem_filter.mp hi).2⟩
     have hCard := card_le_card hLeaf
     rw [card_map,card_erase_of_mem hb] at hCard
     have hSub : t4BookHostSeed f ∩ t4BookHostSeed g ⊆ res := by
@@ -84,7 +84,7 @@ theorem t4_book_pair_overlap_card {r n : ℕ} (c : @ExactPositiveOverlapChart (B
     refine (card_image_le (s:=(univ : Finset Bool) ×ˢ leaf)).trans ?_
     simpa using Nat.mul_le_mul_left 2 hCard
   · have hEmp : t4BookHostSeed f ∩ t4BookHostSeed g = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨b,_,hh,_,_⟩ := hMap e he
       exact hb ⟨b,hh⟩

@@ -60,12 +60,12 @@ theorem physical_literal_one_neighbor_factor
   intro y
   unfold ordinaryNeighborLaw uniformRootLaw
   by_cases hy : y∈B
-  · simp only [if_pos hy,if_pos (hSub hy)]
+  · simp only [ite_eq_left hy,ite_eq_left (hSub hy)]
     have hPn : 0<((neighbors G x).card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr (hN x))
     have hQ : 0<(B.card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr hB)
     rw [mul_one_div]
     exact (div_le_div_iff₀ hQ hPn).mpr (by simpa only [one_mul,mul_comm] using hRatio)
-  · simp only [if_neg hy]
+  · simp only [ite_eq_right hy]
     exact mul_nonneg hγ ((uniformRootLaw (neighbors G x) (hN x)).nonneg y)
 
 theorem literal_connector_product_count_replay
@@ -124,14 +124,15 @@ theorem literal_connector_product_count_replay
   have hPoint (y : Path (OrderedArrival W V) n) :
       (if ∀ i,st (labs y) i=.active 0 (z i) then (1:ℝ) else 0)≤c*Φ (labs y) := by
     by_cases hs : ∀ i,st (labs y) i=.active 0 (z i)
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       change 1≤(∏ i,κ i)*(∏ i,F (labs y) i)
       rw [←prod_mul_distrib]
       have he (i : I) : κ i*F (labs y) i=1 := by
-        simp only [F,hs i,connectorStateValue,connector_terminal,if_pos rfl]
+        simp only [F,hs i,connectorStateValue,connector_terminal]
+        rw [ite_true]
         field_simp [(hκ i).ne']
       simp [he]
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       exact mul_nonneg hC (hΦ _)
   calc
     _≤c*pathMean Q (fun y=>Φ (labs y)) := by
@@ -143,12 +144,12 @@ theorem literal_connector_product_count_replay
       rw [mul_left_comm]
       by_cases he : ∀ i,st (labs y) i=.active 0 (z i)
       · have hh := hPoint y
-        rw [if_pos he] at hh
+        rw [ite_eq_left he] at hh
         have he' : ∀ i,st (chronologicalOrderedBirths (finalHistory n h (zipCountLabels n a y))) i=.active 0 (z i) := he
-        simp only [if_pos he']
+        simp only [ite_eq_left he']
         exact mul_le_mul_of_nonneg_left hh (Q.nonneg y)
       · have he' : ¬∀ i,st (chronologicalOrderedBirths (finalHistory n h (zipCountLabels n a y))) i=.active 0 (z i) := he
-        simp only [if_neg he',mul_zero]
+        simp only [ite_eq_right he',mul_zero]
         exact mul_nonneg (Q.nonneg y) (mul_nonneg hC (hΦ _))
     _≤_ := (mul_le_mul_of_nonneg_left hFinal hC).trans_eq (mul_one _)
 

@@ -25,7 +25,7 @@ theorem native_pgw_chart_ordered_seed_word {r : ℕ} {G : SimpleGraph (Fin r)}
   have h' : B.card=l := by rw [hI']; exact native_pgw_interval_card r pre.sum l hFitR
   have he : l=j := h'.symm.trans hJ
   rw [he] at hI' hl hFit hFitR
-  letI : NeZero j := ⟨by omega⟩
+  let : NeZero j := ⟨by omega⟩
   let e₀ : Fin j↪Fin r :=
     ⟨fun i=>⟨pre.sum+i.val,by have := i.isLt; omega⟩,
       fun i k h=>Fin.ext (Nat.add_left_cancel (congrArg Fin.val h))⟩

@@ -70,7 +70,7 @@ theorem triangleNbrs_card {R t : Finset V} (ht : t∈triangleRoster R) :
     have hjC := (mem_powersetCard.mp hj').2
     have heJ := (mem_powersetCard.mp hjE).1
     have heC := (mem_powersetCard.mp hjE).2
-    have hCard : (j\e).card=1 := by rw [card_sdiff heJ,hjC,heC]
+    have hCard : (j\e).card=1 := by rw [card_sdiff_of_subset heJ,hjC,heC]
     obtain ⟨v,hV⟩ := card_eq_one.mp hCard
     have hvj : v∈j := (mem_sdiff.mp (by rw [hV]; simp)).1
     have hJ : insert v e=j := by

@@ -27,11 +27,11 @@ theorem padded_path_exponential_moment (K : List A→FiniteLaw A)
       simp only [aliveCount,finalHistory,Nat.cast_zero,mul_zero,Real.exp_zero,one_mul,pathMean,
         ←sum_mul,(pathLaw K h 0).total,le_refl]
     | succ n ih =>
-      rw [pathLaw,pathMean_join_exact]
+      erw [pathLaw,pathMean_join_exact]
       have hExp (o : A) (w : Path A n) :
           Real.exp (θ*(aliveCount alive (n+1) (o,w):ℝ)) =
             Real.exp (if alive o then θ else 0)*Real.exp (θ*(aliveCount alive n w:ℝ)) := by
-        rw [aliveCount,Nat.cast_add,mul_add,Real.exp_add]
+        erw [aliveCount,Nat.cast_add,mul_add,Real.exp_add]
         by_cases ho : alive o <;> simp [ho]
       simp_rw [hExp,finalHistory]
       have hLift (o : A) :
@@ -83,7 +83,7 @@ theorem true_component_exact_slice_exp_moment
   intro h
   let T := canonicalHistory G T₀ h
   by_cases hg : T.state.queue.current≠[] ∧ (T.quota:ℝ)/T.state.unseen.card≤p
-  · have hk : K h=arrivalLaw G (canonicalArrival T) := if_pos hg
+  · have hk : K h=arrivalLaw G (canonicalArrival T) := ite_eq_left hg
     rw [hk]
     obtain ⟨x,L,hQ⟩ := List.exists_cons_of_ne_nil hg.1
     have H := canonical_site_potential_one_step G T p δ hp hδ hg.2 φ hφ hRow x L hQ
@@ -91,13 +91,13 @@ theorem true_component_exact_slice_exp_moment
       (fun o=>Real.exp (if o≠none then δ^2/256 else 0)*siteQueuePotential φ δ (canonicalAdvance G T o))≤
        siteQueuePotential φ δ T
     rw [canonicalArrival,hQ,arrivalLaw,pathMean_mapLaw]
-    simp only [Function.comp_def,ne_eq,Option.some_ne_none,not_false_eq_true,if_true]
+    simp only [Function.comp_def,ne_eq,Option.some_ne_none,not_false_eq_true,ite_true]
     simp only [canonicalArrival,hQ,arrivalLaw,pathMean_mapLaw,Function.comp_def] at H
     unfold pathMean at H ⊢
     rw [mul_sum] at H
     convert H using 1
     exact sum_congr rfl (fun _ _=>by ring)
-  · have hk : K h=arrivalPointLaw none := if_neg hg
+  · have hk : K h=arrivalPointLaw none := ite_eq_right hg
     rw [hk,pathMean]
     have hNone : canonicalAdvance G T none=T := by cases he:T.state.queue.current <;> simp [canonicalAdvance,he]
     have H :

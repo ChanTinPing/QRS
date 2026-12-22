@@ -78,8 +78,8 @@ theorem reference_fifo_next_birth_row_iid
       exact disjoint_left.mp hSP hu hwp
   let D (w : {e // e∉P}→Bool) := B (w∘f)
   have H := reference_fifo_pending_row_product R roots cap n q hp hq x U hScan hU D
-  have heq (y : Finset V→Bool) : D (fun e => y e.val) = B (fun u : ↥S => y {v,u.val}) := rfl
-  simp only [heq] at H
+
+
   exact H.trans (reference_bitfield_reindex f q hp.le hq.le B)
 
 end

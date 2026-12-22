@@ -51,14 +51,14 @@ theorem uniform_face_garland_from_codim_two (q : FiniteLaw (Finset V)) (m : ℕ)
   have h (k : ℕ) (R : Finset V) (hK : m-R.card=k) (hmR : R.card+2≤m)
       (hR : 0<uniformFaceMass q R) : uniformFaceNegative q m R := by
     induction k using Nat.strong_induction_on generalizing R with
-    | h k ih =>
+    | ind k ih =>
       by_cases he : R.card+2=m
       · exact hBase R he hR
       have hlt : R.card+2<m := by omega
       apply uniform_face_garland_one_step q m hr R hlt hR (hConn R hlt hR)
       intro x
       have hx := (uniform_face_link_support_mem q R _).mp x.property
-      have hCard : (insert x.val R).card=R.card+1 := card_insert_of_not_mem hx.1
+      have hCard : (insert x.val R).card=R.card+1 := card_insert_of_notMem hx.1
       exact ih (m-(R.card+1)) (by omega) (insert x.val R) (by rw [hCard])
         (by rw [hCard]; omega) hx.2
   exact h _ S rfl hm hS

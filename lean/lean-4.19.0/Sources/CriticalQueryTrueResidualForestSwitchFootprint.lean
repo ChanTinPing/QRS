@@ -22,8 +22,8 @@ theorem forest_switch_squared_footprint
     ∑ a,rate a*foot a^2≤M*J*∑ c,(sz c)^3 := by
   have hCS (a : A) :
       (∑ c,hit a c*sz c)^2≤(∑ c,hit a c)*(∑ c,hit a c*(sz c)^2) := by
-    exact sum_sq_le_sum_mul_sum_of_sq_eq_mul univ (fun j _=>hHit a j)
-      (fun j _=>mul_nonneg (hHit a j) (sq_nonneg _)) (fun j _=>by ring)
+    exact sum_sq_le_sum_mul_sum_of_sq_le_mul univ (fun j _=>hHit a j)
+      (fun j _=>mul_nonneg (hHit a j) (sq_nonneg _)) (fun j _=>le_of_eq (by ring))
   have hPt (a : A) : foot a^2≤M*(∑ c,hit a c*(sz c)^2) :=
     (pow_le_pow_left₀ (hf a) (hFoot a) 2).trans
       ((hCS a).trans
@@ -96,7 +96,7 @@ theorem forest_exchange_hit_load {V : Type*} [Fintype V] [DecidableEq C]
     ∑ e : (V×V)×(V×V), (forestPairHit comp e.1 c+forestPairHit comp e.2 c) =
       4*(Fintype.card V:ℝ)^3*((univ.filter (fun v=>comp v=c)).card:ℝ) := by
   rw [Fintype.sum_prod_type]
-  simp only [sum_add_distrib,sum_const,card_univ,nsmul_eq_mul,←mul_sum,←sum_mul,
+  simp only [sum_add_distrib,sum_const,card_univ,nsmul_eq_mul,←mul_sum,
     forest_pair_hit_load,Fintype.card_prod,Nat.cast_mul]
   ring
 

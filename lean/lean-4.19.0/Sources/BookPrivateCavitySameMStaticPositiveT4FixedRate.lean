@@ -42,7 +42,7 @@ theorem t4_fixed_rate_budget (k v : ℕ) (hk : k≤6) :
   have hn1 : 1≤(n:ℝ) := by exact_mod_cast hn
   have ht0 : 0≤t := by unfold t t4FixedRateT; positivity
   have ht1 : t≤1 := Real.rpow_le_one_of_one_le_of_nonpos hn1 (by linarith [t4_rate_constants.1])
-  have hs : S≤1+2*t := hSp.trans (add_le_add_left (mul_le_mul_of_nonneg_left
+  have hs : S≤1+2*t := hSp.trans (add_le_add_right (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_exponent_le hn1 (by linarith [t4_rate_constants.1] : -t4FixedRateA/2≤ -t4FixedRateA/4)) (by norm_num)) 1)
   have hs3 : S≤3 := by linarith only [hs,ht1]
   have htR : (n:ℝ)^(-q+sharedCutEta*(k:ℝ))≤t := by
@@ -165,7 +165,7 @@ theorem t4_fixed_envelopes_power (k v : ℕ) (hk : k≤6) :
   have hPow1 : (1-3*t)^k≤1 := pow_le_one₀ ht0' (by linarith)
   have hPow' := one_add_mul_le_pow (a:= -(3*t)) (by linarith : (-2:ℝ)≤-(3*t)) k
   have hPow : 1-3*(k:ℝ)*t≤(1-3*t)^k := by
-    convert hPow' using 1 <;> ring
+    convert hPow' using 1; ring
   have hB' : 1-t≤P := by
     rw [←neg_div] at hB
     change 1-P≤t at hB

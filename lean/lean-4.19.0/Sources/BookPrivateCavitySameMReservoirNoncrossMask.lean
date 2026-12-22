@@ -8,19 +8,19 @@ open Classical
 variable {V : Type*} [Fintype V] [DecidableEq V] [Fintype (Sym2 V)]
 
 noncomputable def frozenHost (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (b : Sym2 V→Bool)
-    (x y : V) : Bool := fullHostSite A sym (Sym2.mk (x,y)) && !b (Sym2.mk (x,y))
+    (x y : V) : Bool := fullHostSite A sym (Sym2.mk x y) && !b (Sym2.mk x y)
 
 noncomputable def availableNoncross (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (T : Finset V) (b : Sym2 V→Bool) : Finset (Sym2 V) :=
   ((noncrossOrdered T).filter fun xy =>
-    ¬∃ w, frozenHost A sym b xy.1 w=true ∧ frozenHost A sym b xy.2 w=true).image Sym2.mk
+    ¬∃ w, frozenHost A sym b xy.1 w=true ∧ frozenHost A sym b xy.2 w=true).image (fun xy => Sym2.mk xy.1 xy.2)
      |>.filter (fun e => b e = true)
 
 omit [Fintype V] [DecidableEq V] [Fintype (Sym2 V)] in
 theorem frozenHost_sub (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (b : Sym2 V→Bool)
     {x y : V} (h : frozenHost A sym b x y=true) :
-    A x y=true ∧ b (Sym2.mk (x,y))=false := by
-  simpa [frozenHost] using h
+    A x y=true ∧ b (Sym2.mk x y)=false := by
+  simpa [frozenHost] using! h
 
 omit [Fintype (Sym2 V)] in
 theorem zero_sites_masked_available (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
@@ -55,7 +55,7 @@ theorem one_sites_masked_available (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
   obtain ⟨hT,hL⟩ := Finset.mem_filter.mp hf
   have h1 := Finset.mem_subtype.mp hT
   let r := uniqueLegData A sym T ⟨y.1,h1⟩
-  have ha : b (Sym2.mk (r.x,r.w))=true := by
+  have ha : b (Sym2.mk r.x r.w)=true := by
     change b (physicalLeg A sym T fallback y).1=true at hL
     simpa [physicalLeg,h1,uniqueLeg,r] using hL
   obtain ⟨p,hp,he⟩ := Finset.mem_image.mp h1
@@ -63,7 +63,7 @@ theorem one_sites_masked_available (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
   refine Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨p,Finset.mem_filter.mpr ⟨hsymp,?_⟩,he⟩,hm⟩
   rintro ⟨z,hz,hz'⟩
   have hx := he.trans r.pair_eq
-  rcases Sym2.mk_eq_mk_iff.mp hx with h|h
+  rcases (Sym2.mk_eq_mk_iff (p := p) (q := (r.x,r.y))).mp hx with h|h
   · have h₁ : p.1=r.x := congrArg Prod.fst h
     have h₂ : p.2=r.y := congrArg Prod.snd h
     rw [h₁] at hz
@@ -106,7 +106,7 @@ theorem one_non_cross_tails (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T : F
         have ha' : ((maskCard (freedRoster S (physicalLeg A sym T fallback) (fun x => b x.1))
             (fun y => b y.1)):ℝ)≤(availableNoncross A sym T b).card := by exact_mod_cast ha
         unfold test
-        rw [if_pos (ha'.trans_lt hb),mul_one]
+        rw [ite_eq_left (ha'.trans_lt hb),mul_one]
       · exact mul_nonneg (maskWeight_nonneg q hq hq₁ _) (by dsimp [test]; split <;> norm_num)
     _ = ∑ x : {f // P f}→Bool,∑ y : {f // ¬P f}→Bool,
         if (maskCard (freedRoster S (physicalLeg A sym T fallback) x) y:ℝ)<w
@@ -146,7 +146,7 @@ theorem actual_non_cross_tail (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T :
       · rename_i hb
         have hB : (maskCard (zeroNoncrossSites A T) b:ℝ)≤(availableNoncross A sym T b).card := by
           exact_mod_cast zero_sites_masked_available A sym T b
-        rw [if_pos (hB.trans_lt hb)]
+        rw [ite_eq_left (hB.trans_lt hb)]
       · split
         · exact maskWeight_nonneg q hq hq₁ _
         · rfl
@@ -165,7 +165,7 @@ theorem actual_non_cross_tail (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (T :
     · split
       · rename_i hb
         have ha := mul_le_mul_of_nonneg_left hO (sq_nonneg q)
-        rw [if_pos (hb.trans_le (show q^2*(Fintype.card V:ℝ)^2/160≤q^2*(oneNoncrossSites A T).card/4 by linarith))]
+        rw [ite_eq_left (hb.trans_le (show q^2*(Fintype.card V:ℝ)^2/160≤q^2*(oneNoncrossSites A T).card/4 by linarith))]
       · split
         · exact maskWeight_nonneg q hq hq₁ _
         · rfl
@@ -202,7 +202,7 @@ theorem actual_non_cross_all_cuts_tail (A : V→V→Bool) (sym : ∀x y,A x y=A 
       split
       · rename_i hB
         obtain ⟨T,hT⟩ := hB
-        have he : f T b=maskWeight q b := if_pos hT
+        have he : f T b=maskWeight q b := ite_eq_left hT
         rw [←he]
         exact Finset.single_le_sum (fun T _ => hn T b) (Finset.mem_univ T)
       · exact Finset.sum_nonneg fun T _ => hn T b

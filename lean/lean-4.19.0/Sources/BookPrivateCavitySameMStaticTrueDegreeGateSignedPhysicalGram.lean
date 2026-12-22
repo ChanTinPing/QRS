@@ -50,7 +50,7 @@ theorem degree_gate_physical_gram_comp (g : Graph) (T : Finset Offer)
   have hD : (∑ j : CutEdge g,(if i.1=j.1 then degreeGateIncDegree T i.1 else 0)*u j)=degreeGateIncDegree T i.1*u i := by
     have heq (j : CutEdge g) : (i.1=j.1)=(j=i) := propext
       ⟨fun h=>Subtype.ext h.symm,fun h=>congrArg Subtype.val h.symm⟩
-    simp only [heq,ite_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    simp only [heq,ite_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [hD]
   congr 1
   change _=h*((degreeGateConjugate degreeGateToEuclidean (degreeGatePhysicalC g T hw h)) u) i

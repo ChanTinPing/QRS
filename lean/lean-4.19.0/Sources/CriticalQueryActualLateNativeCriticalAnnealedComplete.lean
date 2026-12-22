@@ -35,9 +35,9 @@ theorem native_0795_annealed_critical_tv_energy_bound (t ε : ℝ) (hε : 0<ε) 
     let v : NativeTunedValidity n z t := ⟨hn,hr',hq,h1⟩
     have hX := eventTVBound_pushMass hLoc (nativeCanvasLift v.fits)
     unfold A B
-    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dif_pos v,dif_pos v]
+    rw [nativeTunedActualKernel,nativeTunedReferenceKernel,dite_eq_left v,dite_eq_left v]
     rw [←native_er_uniform_relabel_is_same_TF_law]
-    simpa only [zero_add] using hX
+    simpa only [zero_add] using! hX
   have hMix := native_common_outer_risk P A B bad (fun _=>0) (ε/2) (fun _=>le_rfl) (by positivity) hLoc
   have hBad : prob P bad≤prob P (b n)+prob P E := finite_prob_or_bound P (b n) E
   have hMean : pathMean (nativeFiniteOutcomeLaw P) (fun _=>0)=0 := by simp [pathMean]

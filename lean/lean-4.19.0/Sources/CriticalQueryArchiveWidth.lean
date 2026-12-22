@@ -44,7 +44,7 @@ theorem RecordedFIFO.cohort_book_on_width_event
     have hB : ArchiveWidthCap book W := archiveWidth_record _ C _ _ _ hx W hC hN
     obtain ⟨C',hEq,hCap⟩ := ih hW' book hB
     refine ⟨C',?_,hCap⟩
-    rw [hEq,show componentBatches book=componentBatches C++[(x,born)] from
+    erw [hEq,show componentBatches book=componentBatches C++[(x,born)] from
       componentBatches_recordPop _ C _ _ _ hx,trailingPops_cons]
   | restart T F x hE hx hd ys tape tail ih =>
     let U := actualRestart T x
@@ -56,7 +56,7 @@ theorem RecordedFIFO.cohort_book_on_width_event
       exact hW X (O::left) right (none::a) b (by simp only [O,List.cons_append,hy])
         (by simp only [List.cons_append,hb']) (.restart T X x hE hx hd left a hL) hR
     obtain ⟨C',hEq,hCap⟩ := ih hW' (beginCohortBook x) (archiveWidth_root x W hN)
-    exact ⟨C',by rw [hEq,componentBatches_begin,trailingPops_cons],hCap⟩
+    exact ⟨C',by erw [hEq,componentBatches_begin,trailingPops_cons],hCap⟩
 
 theorem actual_capped_cohort_book {P : Finset V}
     {F : LiveState V} {ys : List (Observation V)} {tape : List (Option (V×List V))}

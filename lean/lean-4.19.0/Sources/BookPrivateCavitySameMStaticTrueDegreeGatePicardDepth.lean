@@ -23,7 +23,7 @@ theorem degree_gate_child_weight_unit (C : Catalog (E := E) (T := T)) (τ : T) (
     simpa only [ENNReal.toReal_one] using ENNReal.toReal_mono ENNReal.one_ne_top
       (tsub_le_self : 1-a≤1)
   split_ifs <;> constructor <;> try positivity
-  · exact mul_le_one₀ h1 ENNReal.toReal_nonneg h1
+  · exact (mul_le_of_le_one_left ENNReal.toReal_nonneg h1).trans h1
   · simpa using h1
   · simpa using h1
   · norm_num
@@ -70,7 +70,7 @@ theorem degree_gate_regular_hit_time_upper (C : Catalog (E := E) (T := T))
   refine ⟨ENNReal.toReal_nonneg,?_⟩
   have hM (g : E) (x : ℝ) : C.gatedMass μ n g (some q) x≤1 := prob_le_one
   have hI : C.gatedRegularHit μ n e q t≤clockMeasure (Ioc 0 t) := by
-    refine (lintegral_mono (fun x=>mul_le_one₀ (hM _ _) (zero_le _) (hM _ _))).trans ?_
+    refine (lintegral_mono (fun x=>(mul_le_of_le_one_left zero_le (hM _ _)).trans (hM _ _))).trans ?_
     simp
   have hTime : clockMeasure (Ioc 0 t)=ENNReal.ofReal t := by
     simp [clockMeasure,Measure.restrict_apply,inter_eq_left.mpr (Ioc_subset_Ioc_right ht.2),Real.volume_Ioc]

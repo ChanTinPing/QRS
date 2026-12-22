@@ -57,12 +57,12 @@ theorem rows_eq_of_childCode (D E : NativePgwReplayData S B) (hQ : D.roots=E.roo
   · intro x ys h
     have hx := hMem D x ys h
     unfold f
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact D.rowChildren_eq ⟨x,hx⟩ ys h
   · intro x ys h
     have hx := hMem E x ys h
     unfold f
-    rw [dif_pos hx,he]
+    rw [dite_eq_left hx,he]
     exact E.rowChildren_eq ⟨x,hx⟩ ys h
 
 theorem row_count (D : NativePgwReplayData S B) : D.rows.length=S.card := by

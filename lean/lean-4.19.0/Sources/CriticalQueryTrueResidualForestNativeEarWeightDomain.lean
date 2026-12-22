@@ -47,11 +47,11 @@ theorem forest_physical_ear_weights_sum {n M : ℕ} (A : V→V→ℝ) (e : Fin n
       · by_cases hxy : x=y
         · simp [forestActualEarWeight,h1,hxy]
           positivity
-        · simp only [forestActualEarWeight,h0,h1,hxy,false_and,or_false,if_false]
-          norm_num only [Nat.one_ne_zero,true_and,and_false,or_self,if_true,if_false,pow_one]
+        · simp only [forestActualEarWeight,h1,hxy]
+          norm_num only [Nat.one_ne_zero,true_and,and_false,or_self,ite_true,ite_false,pow_one]
           rw [←mul_sum,forest_open_tape_expectation,h1]
           exact (mul_le_mul_of_nonneg_left (hShort x y hxy) hq).trans (le_add_of_nonneg_right (by positivity))
-      · simp only [forestActualEarWeight,h0,h1,false_and,or_false,if_false,zero_add]
+      · simp only [forestActualEarWeight,h0,h1,false_and,or_false,ite_false,zero_add]
         rw [←mul_sum,forest_open_tape_expectation]
         refine (hLong x y j.val (by omega)).trans ?_
         exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hν hν1.le (by omega)) hC
@@ -61,7 +61,7 @@ theorem forest_physical_ear_weights_sum {n M : ℕ} (A : V→V→ℝ) (e : Fin n
       by_cases h1 : 1<M
       · let t : Fin M := ⟨1,h1⟩
         have he (j : Fin M) : j.val=1↔j=t := ⟨fun h=>Fin.ext h,fun h=>congrArg Fin.val h⟩
-        simp only [he,sum_ite_eq',mem_univ,if_true,le_refl]
+        simp only [he,sum_ite_eq',mem_univ,ite_true,le_refl]
       · have hJ (j : Fin M) : j.val≠1 := by have := j.isLt; omega
         simp [hJ]
         exact mul_nonneg hq hB

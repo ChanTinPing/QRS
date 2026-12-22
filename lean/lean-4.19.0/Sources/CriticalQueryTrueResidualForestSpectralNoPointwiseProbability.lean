@@ -67,7 +67,7 @@ theorem forest_spectral_no_pointwise_fail_mass (O : Finset Ω) (w : Ω→ℝ) (G
       linarith only [hZ i,hg',hNon]
     exact hi (forest_spectral_of_excess_on_mean_good H (G i) d a hd ha ha1 hN hMD hSmall)
   have hPos : 0<a*d^6 := mul_pos ha (pow_pos hd 6)
-  apply (mul_le_mul_right hPos).mp
+  apply (mul_le_mul_iff_left₀ hPos).mp
   calc
     _ = ∑ i ∈ O,(if ¬forestSpectralOpOK H (G i) (13*d^2*a^(1/3:ℝ)) then w i else 0)*(a*d^6) :=
       sum_mul _ _ _
@@ -75,10 +75,10 @@ theorem forest_spectral_no_pointwise_fail_mass (O : Finset Ω) (w : Ω→ℝ) (G
       apply sum_le_sum
       intro i hi
       by_cases h : ¬forestSpectralOpOK H (G i) (13*d^2*a^(1/3:ℝ))
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         exact mul_le_mul_of_nonneg_left (hDom i h) (hw i hi)
-      · rw [if_neg h,zero_mul]
+      · rw [ite_eq_right h,zero_mul]
         exact mul_nonneg (hw i hi) (by linarith only [hZ i,hEx i,show 0≤5*d^4*(m i-d)^2 by positivity])
-    _ ≤ _ := hEZ.trans_eq (by field_simp [ha.ne']; ring)
+    _ ≤ _ := hEZ.trans_eq (by field_simp [ha.ne'])
 end
 end JSP960.CriticalQuery.FixedSample

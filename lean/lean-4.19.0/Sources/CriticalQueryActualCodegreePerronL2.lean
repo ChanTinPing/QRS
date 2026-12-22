@@ -39,7 +39,7 @@ theorem actual_late_perron_coeff_squared_error [Nonempty V]
       ∑ y,3*(((Λ^2/N)*(φ y-1))^2+((Λ^2-D^2)/N)^2+(Δ/N)^2*(φ y)^2) := by
     apply sum_le_sum
     intro y _
-    exact mul_le_mul_of_nonneg_left (add_le_add_left (he y) _) (by norm_num)
+    exact mul_le_mul_of_nonneg_left (add_le_add_right (he y) _) (by norm_num)
   apply hS.trans_eq
   simp only [←mul_sum,sum_add_distrib,mul_pow,sum_const,card_univ,nsmul_eq_mul,hNorm]
   change _ = 3*((Λ^2/N)^2*(∑ y,(φ y-1)^2)+N*((Λ^2-D^2)/N)^2+N*(Δ/N)^2)

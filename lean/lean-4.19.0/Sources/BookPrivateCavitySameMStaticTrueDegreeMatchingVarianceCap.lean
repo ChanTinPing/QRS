@@ -16,7 +16,7 @@ theorem linkScheduleMean_unconditional_step (pay : Finset V→ℝ)
   rw [linkScheduleMean_cons]
   by_cases h : e.1∈S ∧ e.2∈S
   · simp [linkMatchStep,afterLinkPair,h]
-  · simp only [linkMatchStep,if_neg h]
+  · simp only [linkMatchStep,ite_eq_right h]
     ring
 
 theorem linkScheduleValue_one_tip {S T : Finset V} (h : oneTipApart S T)
@@ -50,7 +50,7 @@ theorem linkScheduleValue_removed_tip (S : Finset V) (v : V)
     |linkScheduleValue r S-linkScheduleValue r (S.erase v)|≤1 := by
   by_cases hv : v∈S
   · exact linkScheduleValue_one_tip (Or.inl ⟨v,hv,rfl⟩) r hr
-  · simp [erase_eq_of_not_mem hv]
+  · simp [erase_eq_of_notMem hv]
 
 theorem linkScheduleValue_jump_bound (S : Finset V) (e : V×V)
     (r : List ((V×V)×ℝ)) (hr : ∀ x∈r,x.1.1≠x.1.2 ∧ 0≤x.2 ∧ x.2≤1) :
@@ -80,7 +80,7 @@ theorem link_schedule_variance_by_consumed_tips (r : List ((V×V)×ℝ)) (S : Fi
       linkScheduleMean_cons _ _ _ _ _
     rw [hM]
     by_cases h : e.1∈S ∧ e.2∈S
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       have hCa : (afterLinkPair S e).card+2=S.card := by
         have hA : (S.erase e.1).card+1=S.card := card_erase_add_one h.1
         have hB : ((S.erase e.1).erase e.2).card+1=(S.erase e.1).card :=
@@ -98,7 +98,7 @@ theorem link_schedule_variance_by_consumed_tips (r : List ((V×V)×ℝ)) (S : Fi
       have hJ' : β*(1-β)*(linkJump (linkScheduleValue r) S e)^2≤4*β := by nlinarith only [hJ,sq_nonneg β]
       rw [←hC] at h0 ⊢
       nlinarith only [h0,h1,hJ']
-    · simpa only [if_neg h] using ih S hR
+    · simpa only [ite_eq_right h] using ih S hR
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

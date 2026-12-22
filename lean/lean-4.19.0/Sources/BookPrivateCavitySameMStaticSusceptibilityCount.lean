@@ -25,7 +25,7 @@ theorem connectedMarkedPairs_card_eq (R : Finset V) (comp : V→J) :
       simp only [connectedMarkedPairs,Finset.mem_filter,Finset.mem_product,F,B]
       aesop
     rw [he,Finset.card_product,pow_two]
-  simp only [Finset.mem_univ,Finset.filter_true_of_mem (fun _ _=>Finset.mem_univ _),hCard] at h
+  simp only [Finset.mem_univ,hCard] at h
   exact_mod_cast (show (connectedMarkedPairs R comp).card=∑ i,(B i).card^2 from by simpa using h.symm)
 
 omit [Fintype V] in

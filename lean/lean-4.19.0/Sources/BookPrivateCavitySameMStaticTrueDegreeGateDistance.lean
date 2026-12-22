@@ -11,7 +11,7 @@ noncomputable section
 theorem degree_gate_path_head_layer (s : DegreeGateCoverChart) (T : Finset Offer)
     (hs : degreeGateTyped s T) (j : ℕ) (P : List Offer) (e : Edge) (he : e∈s.graph)
     (hP : ∀ t∈P,t∈(degreeGateLayers T s j).roster)
-    (hChain : P.Chain' degreeGateShare) (hLast : ∃ t∈P.getLast?,e∈t.edges) :
+    (hChain : P.IsChain degreeGateShare) (hLast : ∃ t∈P.getLast?,e∈t.edges) :
     ∀ u∈P.head?,u∈(degreeGateLayers T s P.length).roster := by
   induction P with
   | nil => simp at hLast
@@ -29,7 +29,7 @@ theorem degree_gate_path_head_layer (s : DegreeGateCoverChart) (T : Finset Offer
       have hTail := hChain.tail
       have hTP (r : Offer) (hr : r∈t::P) := hP r (List.mem_cons_of_mem _ hr)
       have ht := ih hTP hTail (by simpa using hLast) t (by simp)
-      have hS := hChain.rel_head
+      have hS := hChain.rel
       exact degree_gate_layer_neighbour_earliest s T hs ht (hP f (by simp)) hS
 
 /-- A genuine depth-r disagreement must traverse more than r offers.
@@ -40,7 +40,7 @@ theorem degree_gate_scan_depth_disagreement (s : DegreeGateCoverChart) (T : Fins
     (A : List Offer) (hA : ∀ t∈A,t∈(degreeGateLayers T s j).roster) (l r : Offer→Bool)
     (hAgree : ∀ u∈(degreeGateLayers T s d).roster,l u=r u)
     (h : ¬(e∈degreeGateSetScan l A G ↔ e∈degreeGateSetScan r A G)) :
-    ∃ P : List Offer,P.Sublist A ∧ P.Chain' degreeGateShare ∧
+    ∃ P : List Offer,P.Sublist A ∧ P.IsChain degreeGateShare ∧
       d<P.length ∧ ∃ t∈P.getLast?,e∈t.edges := by
   obtain ⟨P,hSub,hChain,⟨f,hH,hMismatch⟩,hLast⟩ := degree_gate_scan_difference_path l r A G e h
   refine ⟨P,hSub,hChain,?_,hLast⟩

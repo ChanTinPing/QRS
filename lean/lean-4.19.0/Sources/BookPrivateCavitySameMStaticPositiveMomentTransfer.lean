@@ -72,7 +72,7 @@ theorem literalPositiveCount_normalized_L2_bound
           ∑ i,∑ j,if overlap i j then weightedTest P (fun x=>ok i x && ok j x) else 0 := by
         simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,Finset.card_univ]
         ring
-      _ ≤ _ := add_le_add_left hOverlap _
+      _ ≤ _ := add_le_add_right hOverlap _
   have h1 : m-ε≤(∑ i,weightedTest P (ok i))/N := (le_div_iff₀ hN).mpr (by simpa [mul_comm] using hMarg)
   have h2 := div_le_div_of_nonneg_right hPair' (sq_nonneg N)
   have h3 := mul_le_mul_of_nonneg_left h1 (show 0≤2*m from mul_nonneg (by norm_num) hm)

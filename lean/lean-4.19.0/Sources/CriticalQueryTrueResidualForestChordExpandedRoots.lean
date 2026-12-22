@@ -56,7 +56,7 @@ theorem forest_cut_expanded_same_mark_root (A C : ForestMarkedChart V X) (H : Fi
   have hm : ∀ n i,i∈T → rank i=n → forestChartRoot B rank i=forestChartRoot D rank i := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro i hi hn
       by_cases hKeep : i∈J ∨ C.parent i=none
       · have hBnone : B.parent i=none := by simp [B,forestExpandedCutChart,hi,hKeep]

@@ -22,9 +22,9 @@ theorem protected_pair_before_cut
   | nil => rfl
   | cons x h ih =>
     obtain ⟨a,z⟩:=x
-    have hc' : h.length < cut := by simpa only [List.length_cons] using hc
+    have hc' : h.length < cut := by simpa only [List.length_cons] using! hc
     have hn : ¬cut≤(h.map Prod.fst).length := by simpa only [List.length_map] using not_le_of_gt hc'
-    simp only [protectedPairHistory,if_neg hn,pairPhysicalSlot_empty]
+    simp only [protectedPairHistory,ite_eq_right hn,pairPhysicalSlot_empty]
     exact ih hc'.le
 
 omit [DecidableEq V] in
@@ -42,7 +42,7 @@ theorem probability_zero_on_positive_atoms {Z : Type*} [Fintype Z] (Q : FiniteLa
     (h : ∀ z,0<Q.mass z→¬e z) :
     probability Q e=0 := by
   classical
-  rw [probability_eq_pathMean_indicator,mean_congr_positive_atom Q _ (fun _=>0) (fun z hz=>if_neg (h z hz))]
+  rw [probability_eq_pathMean_indicator,mean_congr_positive_atom Q _ (fun _=>0) (fun z hz=>ite_eq_right (h z hz))]
   simp [pathMean]
 
 theorem actual_fixed_fifo_literal_pair_raw_rate

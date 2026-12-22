@@ -25,7 +25,7 @@ theorem t4_choose_probability_upper_rate (k : ℕ) (hk : 2≤k)
       have hn0 : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
       have hp : 0<(t4Nominal n)^k := by unfold t4Nominal; positivity
       exact (div_le_iff₀ hp).mp hU
-    · push_neg at ht
+    · push Not at ht
       obtain ⟨t,ht⟩ := ht
       rw [JSP960.CriticalQuery.FixedSample.forest_native_template_triangle_zero n F t ht]
       unfold t4Nominal t4FixedUpperC t4FixedRateK t4FixedRateT t4CutErrorConstant

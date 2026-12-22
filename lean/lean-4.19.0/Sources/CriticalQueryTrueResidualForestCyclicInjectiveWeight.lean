@@ -36,7 +36,7 @@ theorem forest_repeat_two_arc_bound (P : V→V→ℝ) (w : V→ℝ)
       · refine (hM a (c+1)).trans ?_
         rw [card_univ]
         apply mul_le_mul_of_nonneg_left _ hb
-        apply add_le_add_left
+        apply add_le_add_right
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
         apply Real.sqrt_le_sqrt
         exact pow_le_pow_of_le_one hδ0 hδ1 (by omega)
@@ -49,7 +49,7 @@ theorem forest_repeat_two_arc_bound (P : V→V→ℝ) (w : V→ℝ)
         refine (hM c (a+1)).trans ?_
         rw [card_univ]
         apply mul_le_mul_of_nonneg_left _ hb
-        apply add_le_add_left
+        apply add_le_add_right
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
         apply Real.sqrt_le_sqrt
         exact pow_le_pow_of_le_one hδ0 hδ1 (by omega)
@@ -75,8 +75,8 @@ theorem forest_repeat_collision_bound (P : V→V→ℝ) (w : V→ℝ)
   generalize ha : t.val=a at ht hLt
   obtain ⟨c,hc⟩ := Nat.exists_eq_add_of_le hLt.le
   have hcpos : 0<c := by omega
-  haveI : NeZero a := ⟨ht.ne'⟩
-  haveI : NeZero c := ⟨hcpos.ne'⟩
+  have : NeZero a := ⟨ht.ne'⟩
+  have : NeZero c := ⟨hcpos.ne'⟩
   subst n
   have he : t=Fin.natAdd a (0 : Fin c) := by apply Fin.ext; simpa using ha
   rw [he]
@@ -104,7 +104,7 @@ theorem forest_all_cyclic_tape_trace (P : V→V→ℝ) (m : ℕ) :
   rw [sum_comm]
   apply sum_congr rfl
   intro g _
-  simp only [sum_ite_eq,mem_univ,if_true]
+  simp only [sum_ite_eq,mem_univ,ite_true]
 
 theorem forest_injective_cycle_weight_estimate
     (P : V→V→ℝ) (w : V→ℝ)

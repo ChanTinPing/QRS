@@ -90,7 +90,7 @@ theorem t4_rooted_unbalanced_quotient {L : Type*} [Fintype L] [DecidableEq L]
     rw [←Finset.card_sdiff_add_card_eq_card hD]
     congr 2
     ext j
-    simp [U,not_or, and_assoc]
+    simp [not_or]
   have hQ : n^(Finset.univ \ (R∪D)).card*p^(E.card-s)*(n^D.card*p^s)=n^U.card*p^E.card := by
     rw [show n^(Finset.univ \ (R∪D)).card*p^(E.card-s)*(n^D.card*p^s)=
       (n^(Finset.univ \ (R∪D)).card*n^D.card)*(p^(E.card-s)*p^s) by ring,

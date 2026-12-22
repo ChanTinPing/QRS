@@ -21,7 +21,7 @@ theorem forest_clean_below_edge_test (G : SimpleGraph X) (t : ForestShape)
       intro x hx
       have hx' := (forest_clean_implies_parent_clean G t g x.1 x.2 (h x hx)).1.1
       exact hx'
-    rw [if_pos he]
+    rw [ite_eq_left he]
   · exact forest_chord_edge_test_nonneg G t F g
 
 /-- A genuinely strongly separated leading witness has its actual clean
@@ -66,7 +66,7 @@ theorem forest_actual_hom_leading_clean (H : Finset X) (G : SimpleGraph X)
     hPos hav hdeg hBranch ω hω hω1 hω' hSmall hSpec hEdge
   have hne : H.Nonempty := card_pos.mp (by exact_mod_cast hH)
   have hAllow := forest_allowed_nonempty_from_degree H G hPos
-  have hAllow₀ : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hAllow₀ : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hHpos := forest_labelings_pos_of_allowed H G hAllow t none hAllow₀
   have hAtom (z : ForestPosition t) (y : X) (hy : y∈H) :
       forestMarkProb H G t none z y≤2/(H.card:ℝ) := by
@@ -79,7 +79,7 @@ theorem forest_actual_hom_leading_clean (H : Finset X) (G : SimpleGraph X)
     apply (div_le_div_iff_of_pos_right hH).mpr
     linarith [(abs_le.mp (hdeg y hy)).2]
   have hWidth : t.maxWidth≤bnd+1 := by
-    simp only [t,ForestTop,ForestShape.maxWidth,ForestShape.width,max_le_iff]
+    simp only [t,ForestShape.maxWidth,ForestShape.width,max_le_iff]
     omega
   have hNb (v : ForestPosition t) : (forestTemplateNeighbors t v).card≤bnd+2 := by
     rw [forest_template_neighbors_card]

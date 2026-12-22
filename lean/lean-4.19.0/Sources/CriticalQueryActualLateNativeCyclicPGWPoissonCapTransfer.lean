@@ -86,7 +86,7 @@ theorem native_poisson_physical_count_tv (f : I→L) (W : ℕ) (a : I→ℝ) (ha
       | some j =>
         by_cases hj : j.val<2
         · have hb : j.val=0∨j.val=1 := by omega
-          have hLo : lo x a₀=some (⟨j.val,hj⟩ : Fin 2) := by simp [lo,hA,nativePoissonShrink,hj]
+          have hLo : lo x a₀=some (⟨j.val,hj⟩ : Fin 2) := by simp [lo,hA,nativePoissonShrink]; omega
           rw [hLo]
           rcases hb with hj₀|hj₁
           · have hE : (⟨j.val,hj⟩ : Fin 2)=0 := Fin.ext hj₀
@@ -95,7 +95,7 @@ theorem native_poisson_physical_count_tv (f : I→L) (W : ℕ) (a : I→ℝ) (ha
           · have hE : (⟨j.val,hj⟩ : Fin 2)=1 := Fin.ext hj₁
             simp [hE,nativePoissonSaturate]
             exact Fin.ext hj₁
-        · exact (hn (by simp [lo,hA,nativePoissonShrink,hj])).elim
+        · exact (hn (by simp [lo,hA,nativePoissonShrink]; omega)).elim
     change countFold W N (nativePoissonGroupedTapes f x l)=_
     rw [native_count_fold_when_small W N _ T hLetter]
     congr 1
@@ -123,15 +123,15 @@ theorem native_poisson_physical_count_tv (f : I→L) (W : ℕ) (a : I→ℝ) (ha
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
   intro x _
   by_cases hBad : bad x
-  · rw [if_pos hBad]
+  · rw [ite_eq_left hBad]
     by_cases hA : h x∈D <;> by_cases hB : g x∈D <;>
       simp [hA,hB,abs_of_nonneg (R.nonneg x),R.nonneg x]
-  · rw [if_neg hBad]
+  · rw [ite_eq_right hBad]
     by_cases hA : h x∈D
     · have hB : g x∈D := (he x hBad).symm ▸ hA
-      rw [if_pos hA,if_pos hB,sub_self,abs_zero]
+      rw [ite_eq_left hA,ite_eq_left hB,sub_self,abs_zero]
     · have hB : g x∉D := (he x hBad).symm ▸ hA
-      rw [if_neg hA,if_neg hB,sub_self,abs_zero]
+      rw [ite_eq_right hA,ite_eq_right hB,sub_self,abs_zero]
 
 #print axioms native_poisson_physical_count_tv
 end

@@ -13,7 +13,7 @@ noncomputable section
 the first d layers cannot disagree at the root except on a genuine
 ordered suffix of d+1 distinct independent priority clocks. The bound
 is independent of the radius of the larger cover. -/
-theorem degree_gate_physical_depth_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_physical_depth_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (j d : ℕ) (G : Finset Edge) (e : Edge) (he : e∈s.graph) (l r : Offer→Bool)
     (hAgree : ∀ u∈(degreeGateLayers T s d).roster,l u=r u) :
@@ -69,13 +69,13 @@ theorem degree_gate_physical_depth_tail (μ : Measure ℝ) [IsProbabilityMeasure
       | none => simp [h] at ht
       | some u =>
         have hh : u.1=t := by simpa [h] using ht
-        exact ⟨u,by simp [h],mem_filter.mpr ⟨mem_univ _,hh.symm ▸ hInc⟩⟩
-    have hQchain : Q.Chain' (fun u v : I=>u∈adj v) := by
-      have hc := (List.chain'_map Subtype.val).mp hChain
+        exact ⟨u,by simp,mem_filter.mpr ⟨mem_univ _,hh.symm ▸ hInc⟩⟩
+    have hQchain : Q.IsChain (fun u v : I=>u∈adj v) := by
+      have hc := (List.isChain_map Subtype.val).mp hChain
       refine hc.imp ?_
       intro u v huv
       exact mem_filter.mpr ⟨mem_univ u,huv⟩
-    have hUadj : U.Chain' (fun u v : I=>u∈adj v) := hQchain.drop k
+    have hUadj : U.IsChain (fun u v : I=>u∈adj v) := hQchain.drop k
     have hUwalk := degree_gate_endingwalk_complete adj R U d hU hUadj hUend
     have hUord := List.Pairwise.sublist ((List.drop_sublist k Q).trans hQA) hSort
     exact ⟨U,hUwalk,(List.pairwise_iff_get.mp hUord)⟩
@@ -83,6 +83,6 @@ theorem degree_gate_physical_depth_tail (μ : Measure ℝ) [IsProbabilityMeasure
     _ ≤ _ := measure_mono hIncl
     _ ≤ ((R.card*(3*T.card)^d:ℕ):ℝ≥0∞)*((d+1).factorial:ℝ≥0∞)⁻¹ :=
       degree_gate_walk_raw_union μ adj R (3*T.card) hAdj d
-    _ ≤ _ := mul_le_mul_right' (by exact_mod_cast Nat.mul_le_mul_right _ hR) _
+    _ ≤ _ := mul_le_mul_left (by exact_mod_cast Nat.mul_le_mul_right _ hR) _
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

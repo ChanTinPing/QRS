@@ -34,9 +34,9 @@ theorem bounded_iid_event_positive (p : ℝ) (hp : 0<p) (hp1 : p<1) (R C : ℕ) 
     (f:=fun w=>if rawIidCount R w≤C then P.mass w else 0)
     (fun w _=>by
       by_cases h : rawIidCount R w≤C
-      · simpa only [if_pos h] using P.nonneg w
+      · simpa only [ite_eq_left h] using P.nonneg w
       · simp [h]) (mem_univ (zeroBitTape R))
-  simp only [if_pos hE] at H
+  simp only [ite_eq_left hE] at H
   convert H using 1
   apply sum_congr rfl
   intro w _

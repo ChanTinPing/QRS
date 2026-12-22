@@ -57,9 +57,9 @@ theorem actual_lifted_host_L1_score_mean
     unfold liftedGoodHostScore
     simp only [hZip]
     by_cases ha : ordinalCountScriptGood Wh.cap n [] a
-    · simp only [if_pos ha,hScore]
+    · simp only [ite_eq_left ha,hScore]
       exact actual_empty_replay_positive_host_score G Wh W d hr n a hLen ha hHalfRoot hHalfChild m hMix f hf
-    · simp only [if_neg ha,pathMean,mul_zero,sum_const_zero]
+    · simp only [ite_eq_right ha,pathMean,mul_zero,sum_const_zero]
       dsimp only [B,oneOrdinalScoreFactor]
       exact mul_nonneg (by positivity) (mul_nonneg (by positivity)
         (div_nonneg (sum_nonneg fun x _=>hf x) (Nat.cast_nonneg _)))

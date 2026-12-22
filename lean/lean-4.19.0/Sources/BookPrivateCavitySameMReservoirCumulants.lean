@@ -15,10 +15,10 @@ theorem logActivityMoment_derivative (L : Finset E) (A : Finset K) (C : K→Fins
     (a0 : ℂ) (d : ℕ) (w : ℂ) :
     HasDerivAt (logActivityMoment L A C a0 d) (logActivityMoment L A C a0 (d+1) w) w := by
   unfold logActivityMoment
-  apply HasDerivAt.sum
+  apply HasDerivAt.fun_sum
   intro I _
   by_cases h : Compatible A C I
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     have hf := (((Complex.hasDerivAt_exp w).const_mul a0).pow I.card).const_mul ((I.card:ℂ)^d)
     have hpow : (I.card:ℂ)*(a0*Complex.exp w)^(I.card-1)*(a0*Complex.exp w) =
         (I.card:ℂ)*(a0*Complex.exp w)^I.card := by
@@ -28,7 +28,7 @@ theorem logActivityMoment_derivative (L : Finset E) (A : Finset K) (C : K→Fins
         rw [mul_assoc,←pow_succ,hc]
     rw [hpow] at hf
     simpa [pow_succ,mul_assoc] using hf
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact hasDerivAt_const w 0
 
 theorem logActivityMoment_zero (L : Finset E) (A : Finset K) (C : K→Finset E) (a0 : ℂ) :
@@ -60,7 +60,7 @@ theorem ordinaryRealMoment_zero_pos (L : Finset E) (A : Finset K) (C : K→Finse
   have hFeas : Compatible A C ∅ := by
     intro k hk h
     obtain ⟨x,hx⟩ := (hA.1 k hk).1
-    exact Finset.not_mem_empty x (h hx)
+    exact Finset.notMem_empty x (h hx)
   have h := Finset.single_le_sum (s:=L.powerset)
     (f:=fun I => if Compatible A C I then (I.card:ℝ)^0*a^I.card else 0)
     (fun I _ => by
@@ -100,12 +100,11 @@ theorem reservoir_cumulants_mean_variance (L : Finset E) (A : Finset K) (C : K�
   · simp [hcast,ordinaryMean]
   · have hD₁ : HasDerivAt (H 1) (H 2 0) 0 := logActivityMoment_derivative L A C (a:ℂ) 1 0
     have hD₀ : HasDerivAt (H 0) (H 1 0) 0 := logActivityMoment_derivative L A C (a:ℂ) 0 0
-    have hDer := hD₁.div hD₀ (show H 0 0≠0 by simpa [h0] using hn)
+    have hDer := hD₁.fun_div hD₀ (show H 0 0≠0 by simpa [h0] using hn)
     rw [hDer.deriv,hcast,hcast,hcast]
     unfold ordinaryVariance ordinaryMean
     push_cast
     have hR : (ordinaryRealMoment L A C a 0:ℂ)≠0 := by rwa [←hcast,h0]
     field_simp [hR]
-    ring
 
 end JSP960.BookPrivateCavity.SameM.Reservoir

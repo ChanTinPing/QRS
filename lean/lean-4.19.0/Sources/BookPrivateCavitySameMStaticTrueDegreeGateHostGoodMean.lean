@@ -21,7 +21,7 @@ theorem degree_gate_guarded_mean_mono_terminal (T : Finset Offer) (good : ℕ→
     · simp [guardedHostMean,hg]
   | succ n ih =>
     by_cases hG : good i G
-    · simp only [guardedHostMean,if_pos hG]
+    · simp only [guardedHostMean,ite_eq_left hG]
       apply div_le_div_of_nonneg_right _ (by positivity)
       apply sum_le_sum
       intro u _
@@ -45,7 +45,7 @@ theorem degree_gate_native_host_row_bound (N : ℕ) (a : ℝ) (h L : ℕ) (G : G
       linarith only [hUpper,hL]
     exact_mod_cast h
   · have hEmpty : ((liveProposals (physicalCompleteOffers N) G).filter fun t=>e∈t.edges)=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro t ht
       obtain ⟨ht,hE⟩ := mem_filter.mp ht
       have hLive := (mem_filter.mp ht).2

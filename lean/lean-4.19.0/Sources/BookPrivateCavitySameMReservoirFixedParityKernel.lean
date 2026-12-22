@@ -80,9 +80,13 @@ theorem fixed_parity_kernel_eventual
   refine ⟨m+k,?_⟩
   intro n hn
   have h := hm (n-k) (by omega)
-  dsimp [j] at h
-  rw [Nat.sub_add_cancel (show k≤n by omega)] at h
-  exact h
+  let Good (i : ℕ) : Prop :=
+    let c := (3/2:ℝ)/(Fintype.card (V i→Bool))
+    let T := ((exactRoster (L i) (A i) (C i) (t i)).card:ℝ)
+    let P := ((exactParityRoster (L i) (A i) (C i) (t i) outsideEndpoints (p i)).card:ℝ)
+    c*T≤P ∧ P≤2*c*T
+  have hj : j (n-k) = n := Nat.sub_add_cancel (by omega)
+  exact Eq.mp (congrArg Good hj) h
 
 end JSP960.BookPrivateCavity.SameM.Reservoir
 

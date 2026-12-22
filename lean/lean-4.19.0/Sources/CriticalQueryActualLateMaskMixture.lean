@@ -41,7 +41,7 @@ theorem ordered_lift_marked_count_disintegration
   change pathMean P _=pathMean (mapLaw P _) (fun x=>f (a,x))
   rw [pathMean_mapLaw]
   unfold chronologicalMarkedReadout
-  simp only [he,Function.comp_apply]
+  simp only [he]
   rfl
 
 theorem half_mass_l1_upper_one {Z : Type*} [Fintype Z] (P Q : FiniteLaw Z) :
@@ -91,7 +91,7 @@ theorem actual_marked_calendar_mixture_tv
       · apply mul_le_mul_of_nonneg_left _ (P.nonneg x)
         by_cases hg : good x
         · simpa [hg] using hMark x hPx hg
-        · simp only [if_pos hg]
+        · simp only [ite_eq_left hg]
           exact (half_mass_l1_upper_one _ _).trans (by linarith)
       · simp only [le_antisymm (le_of_not_gt hPx) (P.nonneg x),zero_mul,le_rfl]
     apply hb.trans_eq

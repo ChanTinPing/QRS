@@ -37,7 +37,6 @@ theorem forest_link_normalized_mulVec (p : V→ℝ) (P : V→V→ℝ)
       Real.sqrt (p x)*(P x y-p y)/Real.sqrt (p y)*(Real.sqrt (p y)*g y)=
       Real.sqrt (p x)*((P x y)*g y-p y*g y) := by
     field_simp [(Real.sqrt_pos.mpr (hp y)).ne']
-    ring
   simp only [hEq,←mul_sum,sum_sub_distrib]
 
 theorem forest_link_garland_descent (p : V→ℝ) (P : V→V→ℝ)

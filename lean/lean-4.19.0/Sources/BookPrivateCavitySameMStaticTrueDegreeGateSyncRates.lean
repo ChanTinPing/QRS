@@ -10,7 +10,7 @@ open MeasureTheory Filter Set
 open scoped Topology Classical
 noncomputable section
 
-theorem degree_gate_sync_derivative_steps_geometric (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_derivative_steps_geometric (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (hsize : s.roster.card≤s.graph.length)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) (t : Offer) :

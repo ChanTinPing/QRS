@@ -104,10 +104,10 @@ theorem forest_native_census_janossy_exact (G : SimpleGraph V) [DecidableRel G.A
   · have he := forest_planted_closed_core_lists G U X seed hSeed hGood.1 hXU
       hGood.2 hEmpty K C hC hPlanted
     change _ = if _ then forestSliceNoCore Q (X\B) else 0
-    simp only [hGood,true_and,if_true,hDel,forestSliceNoCore]
+    simp only [hGood,true_and,ite_true,hDel,forestSliceNoCore]
     by_cases hh : ∀D∈forestCoreCatalogLengths G K,D⊆X→D∈C
-    · rw [if_pos hh,if_pos (he.mp hh)]
-    · rw [if_neg hh,if_neg (fun H=>hh (he.mpr H))]
+    · rw [ite_eq_left hh,ite_eq_left (he.mp hh)]
+    · rw [ite_eq_right hh,ite_eq_right (fun H=>hh (he.mpr H))]
   · simp [hGood]
 
 #print axioms forest_native_census_janossy_exact

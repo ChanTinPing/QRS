@@ -62,10 +62,10 @@ noncomputable def sym2Reindex {U : Type*} (e : Equiv.Perm U) : Equiv.Perm (Sym2 
   toFun := Sym2.map e
   invFun := Sym2.map e.symm
   left_inv z := Sym2.inductionOn z (fun x y=>by
-    change Sym2.mk (e.symm (e x),e.symm (e y))=Sym2.mk (x,y)
+    change Sym2.mk.uncurry (e.symm (e x),e.symm (e y))=Sym2.mk.uncurry (x,y)
     simp)
   right_inv z := Sym2.inductionOn z (fun x y=>by
-    change Sym2.mk (e (e.symm x),e (e.symm y))=Sym2.mk (x,y)
+    change Sym2.mk.uncurry (e (e.symm x),e (e.symm y))=Sym2.mk.uncurry (x,y)
     simp)
 
 theorem staticGraphEdgeCount_relabel {k : ℕ} (e : Equiv.Perm (V⊕Bool)) (G : StaticParityGraphType V k) :
@@ -80,8 +80,8 @@ theorem staticGraphEdgeCount_relabel {k : ℕ} (e : Equiv.Perm (V⊕Bool)) (G : 
     refine Sym2.inductionOn z (fun x y=>?_ )
     unfold allFullHost allOffDiagonal
     simp only [Finset.mem_filter,Finset.mem_univ,true_and]
-    change (¬(Sym2.mk (x,y)).IsDiag ∧ G.1 x y=true) ↔
-      (¬(Sym2.mk (e x,e y)).IsDiag ∧ G.1 (e.symm (e x)) (e.symm (e y))=true)
+    change (¬(Sym2.mk.uncurry (x,y)).IsDiag ∧ G.1 x y=true) ↔
+      (¬(Sym2.mk.uncurry (e x,e y)).IsDiag ∧ G.1 (e.symm (e x)) (e.symm (e y))=true)
     simp [Sym2.mk_isDiag_iff]
   symm
   refine Finset.card_bij (fun z _=>sym2Reindex e z) (fun z hz=>(he z).mp hz) ?_ ?_

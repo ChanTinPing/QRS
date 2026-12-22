@@ -22,6 +22,7 @@ theorem terminal_vector_energy_minimum {V : Type*} [Fintype V] [Nonempty V] (f :
     rw [sum_sub_distrib,sum_const,nsmul_eq_mul]
     unfold terminalVectorMean
     field_simp [hN.ne']
+    simp
   unfold terminalVectorEnergy
   calc
     _ = ∑ v,((f v-terminalVectorMean f)^2+

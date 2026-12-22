@@ -37,11 +37,11 @@ theorem observable_window_tail {I : Type*} [Fintype I]
     apply sum_congr rfl
     intro z _
     by_cases hz : bad z
-    · rw [if_pos hz]
-      rw [if_pos (show ∃ (i : I) (off len : ℕ),len≤W ∧ off+len≤K ∧ intervalThreshold b v W l≤
+    · rw [ite_eq_left hz]
+      rw [ite_eq_left (show ∃ (i : I) (off len : ℕ),len≤W ∧ off+len≤K ∧ intervalThreshold b v W l≤
         |intervalScalar (innovationOnPath (predictableScore G (f i) (canonicalSchedule G T) good) K [] z) off len| from hz)]
-    · rw [if_neg hz]
-      rw [if_neg (show ¬∃ (i : I) (off len : ℕ),len≤W ∧ off+len≤K ∧ intervalThreshold b v W l≤
+    · rw [ite_eq_right hz]
+      rw [ite_eq_right (show ¬∃ (i : I) (off len : ℕ),len≤W ∧ off+len≤K ∧ intervalThreshold b v W l≤
         |intervalScalar (innovationOnPath (predictableScore G (f i) (canonicalSchedule G T) good) K [] z) off len| from hz)]
   refine (probability_mono P _ bad (fun tr h=>?_)).trans ?_
   · have hx : ∃ (i : I) (off len : ℕ),len≤W ∧ off+len≤K ∧ intervalThreshold b v W l<

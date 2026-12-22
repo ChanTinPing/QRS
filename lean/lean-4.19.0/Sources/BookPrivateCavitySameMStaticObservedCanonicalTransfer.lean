@@ -33,12 +33,12 @@ theorem pairCanonicalExteriorEmbedding_excludes {u v : V⊕Bool} (huv : u≠v) (
     have hh := congrArg e h
     change e (e.symm (Sum.inl x))=e u at hh
     rw [e.apply_symm_apply,hu] at hh
-    exact Sum.noConfusion hh
+    cases hh
   · intro h
     have hh := congrArg e h
     change e (e.symm (Sum.inl x))=e v at hh
     rw [e.apply_symm_apply,hv] at hh
-    exact Sum.noConfusion hh
+    cases hh
 
 omit [Fintype V] in
 theorem pairCanonicalExteriorEmbedding_covers_tips (A : (V⊕Bool) → (V⊕Bool) → Bool)
@@ -88,7 +88,7 @@ theorem canonical_exteriorCodegree_reduced {k : ℕ} (G : StaticParityGraphType 
   simp_rw [he]
   have hZ : ∀ b : Bool, ¬(Sum.inr b ≠ (Sum.inr false : V⊕Bool) ∧ (Sum.inr b : V⊕Bool) ≠ Sum.inr true ∧
       Sum.inr b ≠ Sum.inl x ∧ (Sum.inr b : V⊕Bool) ≠ Sum.inl y) := by intro b; cases b <;> simp
-  simp [hZ]
+  simp
   apply Finset.sum_congr rfl
   intro z _
   by_cases hx : z=x

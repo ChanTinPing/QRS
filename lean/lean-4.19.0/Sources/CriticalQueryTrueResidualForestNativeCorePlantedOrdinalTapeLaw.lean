@@ -56,7 +56,7 @@ theorem forest_planted_actual_joint_count_path (G : SimpleGraph V) [DecidableRel
   | succ n ih =>
     apply finite_law_eq_of_path_means
     intro g
-    rw [pathMean_mapLaw,pathMean_mapLaw,pathLaw,pathLaw,pathMean_join_exact,pathMean_join_exact]
+    erw [pathMean_mapLaw,pathMean_mapLaw,pathLaw,pathLaw,pathMean_join_exact,pathMean_join_exact]
     let out := forestPlantedArrivalCount (V:=V) W
     let K := trueComponentKernel G T
     let J := actualJointView K (fun _=>out)
@@ -66,7 +66,7 @@ theorem forest_planted_actual_joint_count_path (G : SimpleGraph V) [DecidableRel
         f x=pathMean (pathLaw K (x.2::h.map Prod.snd) n)
           (fun w=>g (x.1,mapPath out n w)) := by
       have he := congrArg (fun P=>pathMean P (fun w=>g (x.1,w))) (ih (x::h))
-      simpa only [f,pathMean_mapLaw,List.map_cons] using he
+      simpa only [f,pathMean_mapLaw,List.map_cons] using! he
     change pathMean (mapLaw (K (h.map Prod.snd)) (fun z=>(out z,z))) f=_
     rw [pathMean_mapLaw]
     unfold pathMean

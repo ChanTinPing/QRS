@@ -41,7 +41,7 @@ theorem degree_gate_signed_second_candidate_residual {T : Type*} (A : Finset T)
     exact H.trans (add_le_add hg' hX)
   have hfR : ∑ t∈A,|f t-l t-r t|≤2*P*K+P*Q+2*L := by
     have h := sum_le_sum (s:=A) fun t _ => (abs_sub (f t-l t) (r t)).trans
-      (add_le_add_right (abs_sub (f t) (l t)) _)
+      (add_le_add_left (abs_sub (f t) (l t)) _)
     simp only [sum_add_distrib] at h
     exact h.trans ((add_le_add (add_le_add hf hl) hr).trans_eq (by ring))
   have hg := degree_gate_abs_mixed_product A (fun t=>v t-1) (fun t=>f t-l t-r t)
@@ -63,7 +63,7 @@ theorem degree_gate_signed_second_parabolic_profile {V : Type*} [NormedAddCommGr
     (hZA : ContinuousOn Z (Icc 0 S)) (hE : ContinuousOn E (Icc 0 S))
     (hZ0 : Z 0=0) (hAw : ‖A w-(2:ℝ) • w‖≤D)
     (hDE : ∀ s∈Ioo 0 S, HasDerivAt Z ((-A) (Z s)+(-4*s-4*s^2) • w+E s) s)
-    (hOp : ∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)
+    (hOp : ∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)
     (hNorm : ∀ s∈Icc 0 S,‖E s‖≤ε) :
     ‖Z S+(2*S^2) • w‖≤P*S*(ε+2*S^2*D) := by
   let e := A w-(2:ℝ) • w
@@ -80,7 +80,7 @@ theorem degree_gate_signed_second_parabolic_profile {V : Type*} [NormedAddCommGr
     exact hDE s hs
   have hDU (s : ℝ) (_ : s∈Ioo 0 S) : HasDerivAt U ((-A) (U s)+F s) s := by
     have h : (-A) (U s)+F s=(-4*s) • w := by
-      simp only [U,F,e,ContinuousLinearMap.neg_apply,map_smul,map_neg,smul_sub,neg_smul,smul_smul,neg_neg]
+      simp only [U,F,e,neg_apply,map_smul,map_neg,smul_sub,neg_smul,smul_smul]
       module
     rw [h]
     convert ((((hasDerivAt_id s).pow 2).const_mul (-2)).smul_const w) using 1

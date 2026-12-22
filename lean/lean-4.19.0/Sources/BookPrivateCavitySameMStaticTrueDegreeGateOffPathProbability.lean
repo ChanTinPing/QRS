@@ -28,7 +28,7 @@ theorem degree_gate_off_path_fail_measure (C : Catalog (E := E) (T := T))
     · exact (measurable_gated_hit C n e q.1 t).compl
   have hh : C.degreeGateOffPathEvent n e p D t=Set.univ.pi H := by
     ext x
-    simp only [Catalog.degreeGateOffPathEvent,mem_setOf_eq,mem_univ_pi]
+    simp only [Catalog.degreeGateOffPathEvent,mem_ofPred_eq]
     constructor
     · intro hx q
       by_cases h : q.1∈D
@@ -44,7 +44,7 @@ theorem degree_gate_off_path_fail_measure (C : Catalog (E := E) (T := T))
         (if q.1∈D then 1 else 1-C.gatedBranchLaw μ n e q.1 (C.gatedHit n e q.1 t)) := by
     by_cases h : q.1∈D
     · simp [H,h]
-    · simp only [H,if_neg h]
+    · simp only [H,ite_eq_right h]
       rw [measure_compl (measurable_gated_hit C n e q.1 t) (measure_ne_top _ _),measure_univ]
   simp_rw [hP]
   rw [←Finset.prod_subtype (C.privateOffers e p) (fun _=>Iff.rfl) (fun q=>if q∈D then 1 else 1-C.gatedBranchLaw μ n e q (C.gatedHit n e q t))]
@@ -60,7 +60,7 @@ theorem degree_gate_off_path_regular_upper (C : Catalog (E := E) (T := T))
       ∏ q∈(C.privateOffers e p)\D,(1-(C.gatedRegularHit μ n e q t).toReal) := by
   intro μ
   rw [degree_gate_off_path_fail_measure,ENNReal.toReal_prod]
-  apply Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg)
+  apply Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg)
   intro q _
   have he := degree_gate_gated_branch_regular_factor C τ a n e q t
   change 1-C.gatedBranchLaw μ n e q (C.gatedHit n e q t) =

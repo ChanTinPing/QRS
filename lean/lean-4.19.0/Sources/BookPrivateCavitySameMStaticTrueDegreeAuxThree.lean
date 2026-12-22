@@ -23,7 +23,7 @@ theorem uniform_three_delete_nodup (g : Graph) (s : Finset Edge) (h : g.Nodup) :
 theorem uniform_three_delete_length (g : Graph) (s : Finset Edge) (h : g.Nodup)
     (hs : s∈uniformThreeRoster g) : (uniformThreeDelete g s).length=g.length-3 := by
   rw [←List.toFinset_card_of_nodup (uniform_three_delete_nodup g s h),uniform_three_delete_set,
-    card_sdiff (mem_powersetCard.mp hs).1,(mem_powersetCard.mp hs).2,List.toFinset_card_of_nodup h]
+    card_sdiff_of_subset (mem_powersetCard.mp hs).1,(mem_powersetCard.mp hs).2,List.toFinset_card_of_nodup h]
 
 theorem uniform_three_seed_survival_fibre (g : Graph) (F : Finset Edge) (hF : F⊆g.toFinset) :
     (uniformThreeRoster g).filter (fun s=>F⊆(uniformThreeDelete g s).toFinset)=
@@ -42,7 +42,7 @@ theorem uniform_three_seed_survival_exact (g : Graph) (F : Finset Edge) (hF : F�
       (uniformThreeRoster g).card)=
       (((g.toFinset.card-F.card).choose 3):ℝ)/(g.toFinset.card.choose 3:ℝ) := by
   rw [uniform_three_seed_survival_fibre g F hF,uniformThreeRoster,
-    card_powersetCard,card_powersetCard,card_sdiff hF]
+    card_powersetCard,card_powersetCard,card_sdiff_of_subset hF]
 
 theorem uniform_three_seed_hit_fibre (g : Graph) (e : Edge) (he : e∈g.toFinset) :
     ((uniformThreeRoster g).filter (fun s=>e∈s)).card=(g.toFinset.card-1).choose 2 := by
@@ -63,7 +63,7 @@ theorem uniform_three_seed_hit_fibre (g : Graph) (e : Edge) (he : e∈g.toFinset
       rcases mem_insert.mp hx with rfl|hx
       · exact he
       · exact mem_of_mem_erase (hSub hx)
-    · rw [card_insert_of_not_mem hn,hC]
+    · rw [card_insert_of_notMem hn,hC]
   have hC : Q.card=P.card := by
     apply card_bij (fun s _=>s.erase e) hMap
     · intro a ha b hb hab

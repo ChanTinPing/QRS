@@ -56,8 +56,7 @@ theorem native_actual_forest_frozen_kernel (β : ℝ) (hβ : 0<β) (hβ' : β≤
   filter_upwards [hLocal,eventually_ge_atTop (100:ℕ)] with n hLocal hn
   dsimp only
   refine ⟨hLocal.1,?_⟩
-  intro V _ _ z frozen Δ B K m M E₀
-  intro hSpec hV hK hKM hΔ hB hDeg hCode hM hMU hE P c hc hUniform
+  intro V _ _ z frozen Δ B K m M E₀ hSpec hV hK hKM hΔ hB hDeg hCode hM hMU hE P c hc hUniform
   let r := √(n:ℝ)
   let d := ⌈(n:ℝ)^pow⌉₊
   let w := 2*d+5
@@ -148,7 +147,7 @@ theorem native_actual_forest_frozen_kernel (β : ℝ) (hβ : 0<β) (hβ' : β≤
   have hInd : (fun f=>@ite ℝ (bad f) (Classical.propDecidable (bad f)) 1 0)=
       (fun f=>if bad f then (1:ℝ) else 0) := by
     funext f
-    by_cases hh : bad f <;> simp only [if_pos,if_neg,hh]
+    by_cases hh : bad f <;> simp only [ite_eq_left,hh]
   rw [hInd]
   change 648*(2*r)*mean P (fun f=>(Q f)^2)+
     72*(2*eH+4*eC)^2*mean P (fun f=>forestActualCubicMass a b (F f).val)+18*(2*r)*mean P (fun f=>if bad f then 1 else 0)≤

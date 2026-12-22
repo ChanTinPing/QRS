@@ -16,7 +16,7 @@ theorem degree_gate_guarded_mean_add (T : Finset Offer) (good : ℕ→Graph→Pr
   | zero => by_cases h : good i G <;> simp [guardedHostMean,h]
   | succ k ih =>
     by_cases h : good i G
-    · simp only [guardedHostMean,if_pos h,ih,sum_add_distrib,add_div]
+    · simp only [guardedHostMean,ite_eq_left h,ih,sum_add_distrib,add_div]
     · simp [guardedHostMean,h]
 
 theorem degree_gate_guarded_mean_one_le (T : Finset Offer) (good : ℕ→Graph→Prop)
@@ -25,7 +25,7 @@ theorem degree_gate_guarded_mean_one_le (T : Finset Offer) (good : ℕ→Graph�
   | zero => by_cases h : good i G <;> simp [guardedHostMean,h]
   | succ k ih =>
     by_cases h : good i G
-    · simp only [guardedHostMean,if_pos h]
+    · simp only [guardedHostMean,ite_eq_left h]
       refine (div_le_div_of_nonneg_right (sum_le_sum (fun u _=>ih _ _))
         (Nat.cast_nonneg _)).trans ?_
       simp only [sum_const,nsmul_eq_mul,mul_one]
@@ -42,7 +42,7 @@ theorem degree_gate_guarded_mean_final_mono (T : Finset Offer) (good : ℕ→Gra
     · simp [guardedHostMean,hw]
   | succ k ih =>
     by_cases hw : good i G
-    · simp only [guardedHostMean,if_pos hw]
+    · simp only [guardedHostMean,ite_eq_left hw]
       exact div_le_div_of_nonneg_right (sum_le_sum (fun u _=>ih (i+1) (removeOffer G u)
         (fun H hg=>h H (by convert hg using 1; omega)))) (Nat.cast_nonneg _)
     · simp [guardedHostMean,hw]

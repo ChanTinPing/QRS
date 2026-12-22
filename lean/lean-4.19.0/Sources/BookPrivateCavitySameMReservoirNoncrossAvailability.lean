@@ -57,7 +57,7 @@ theorem noncrossOrdered_card (S : Finset V) :
       by_cases hx : x∈S
       · exact Finset.mem_union_left _ (Finset.mem_product.mpr ⟨hx,hx⟩)
       · exact Finset.mem_union_right _ (Finset.mem_product.mpr ⟨Finset.mem_compl.mpr hx, Finset.mem_compl.mpr hx⟩)
-  have hC := Finset.filter_card_add_filter_neg_card_eq_card (s:=U) (fun xy : V×V => xy.1≠xy.2)
+  have hC := Finset.card_filter_add_card_filter_not (s:=U) (fun xy : V×V => xy.1≠xy.2)
   change (noncrossOrdered S).card+(U.filter (fun xy => ¬xy.1≠xy.2)).card=U.card at hC
   have hj : Function.Injective (fun x:V => (x,x)) := fun _ _ h => congrArg Prod.fst h
   rw [hdiag,Finset.card_image_of_injective _ hj,Finset.card_univ] at hC
@@ -88,7 +88,7 @@ theorem lowNoncross_card (A : V→V→Bool) (S : Finset V) (d : ℝ)
       _ ≤ ∑ _ : V, (3/5:ℝ)*Fintype.card V := by
         refine Finset.sum_le_sum fun w _ => (pow_le_pow_left₀ (by unfold degreeReal; positivity) (hD w) 2).trans hscale
       _ = _ := by simp [nsmul_eq_mul]
-  have hC := Finset.filter_card_add_filter_neg_card_eq_card
+  have hC := Finset.card_filter_add_card_filter_not
     (s:=U) (fun xy : V×V => (commonNeighbors A xy.1 xy.2).card≤1)
   change (lowNoncross A S).card+Hi.card=U.card at hC
   have he := congrArg (fun x:ℕ => (x:ℝ)) hC
@@ -98,29 +98,29 @@ theorem lowNoncross_card (A : V→V→Bool) (S : Finset V) (d : ℝ)
 
 omit [Fintype V] in
 theorem sym2_image_card_half (T : Finset (V×V)) :
-    T.card≤2*(T.image Sym2.mk).card := by
+    T.card≤2*(T.image Sym2.mk.uncurry).card := by
   classical
-  have h (e : Sym2 V) (he : e∈T.image Sym2.mk) :
-      (T.filter (fun v => Sym2.mk v=e)).card≤2 := by
+  have h (e : Sym2 V) (he : e∈T.image Sym2.mk.uncurry) :
+      (T.filter (fun v => Sym2.mk.uncurry v=e)).card≤2 := by
     obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp he
-    have hs : T.filter (fun v => Sym2.mk v=Sym2.mk x) ⊆ {x,x.swap} := by
+    have hs : T.filter (fun v => Sym2.mk.uncurry v=Sym2.mk.uncurry x) ⊆ {x,x.swap} := by
       intro y hy
       exact Finset.mem_insert.mpr ((Sym2.mk_eq_mk_iff.mp (Finset.mem_filter.mp hy).2).imp id Finset.mem_singleton.mpr)
     refine (Finset.card_le_card hs).trans ?_
     exact (Finset.card_insert_le _ _).trans (by simp)
   calc
-    _ = ∑ e∈T.image Sym2.mk, (T.filter (fun v => Sym2.mk v=e)).card := by
+    _ = ∑ e∈T.image Sym2.mk.uncurry, (T.filter (fun v => Sym2.mk.uncurry v=e)).card := by
       rw [Finset.sum_card_fiberwise_eq_card_filter]
       congr 1
       exact (Finset.filter_true_of_mem (fun x hx => Finset.mem_image_of_mem _ hx)).symm
-    _ ≤ ∑ _ ∈ T.image Sym2.mk, 2 := Finset.sum_le_sum h
+    _ ≤ ∑ _ ∈ T.image Sym2.mk.uncurry, 2 := Finset.sum_le_sum h
     _ = _ := by simp [mul_comm]
 
 noncomputable def zeroNoncrossSites (A : V→V→Bool) (S : Finset V) : Finset (Sym2 V) :=
-  ((noncrossOrdered S).filter fun xy => (commonNeighbors A xy.1 xy.2).card=0).image Sym2.mk
+  ((noncrossOrdered S).filter fun xy => (commonNeighbors A xy.1 xy.2).card=0).image Sym2.mk.uncurry
 
 noncomputable def oneNoncrossSites (A : V→V→Bool) (S : Finset V) : Finset (Sym2 V) :=
-  ((noncrossOrdered S).filter fun xy => (commonNeighbors A xy.1 xy.2).card=1).image Sym2.mk
+  ((noncrossOrdered S).filter fun xy => (commonNeighbors A xy.1 xy.2).card=1).image Sym2.mk.uncurry
 
 theorem noncross_zero_or_one_many (A : V→V→Bool) (S : Finset V) (d : ℝ)
     (hD : ∀ x, degreeReal A x≤d) (hSym : ∀ x y,A x y=A y x)
@@ -153,7 +153,7 @@ theorem noncross_zero_or_one_many (A : V→V→Bool) (S : Finset V) (d : ℝ)
   by_cases h₀ : (Fintype.card V:ℝ)^2/40≤(zeroNoncrossSites A S).card
   · exact Or.inl h₀
   · apply Or.inr
-    push_neg at h₀
+    push Not at h₀
     nlinarith
 
 end JSP960.BookPrivateCavity.SameM.Reservoir

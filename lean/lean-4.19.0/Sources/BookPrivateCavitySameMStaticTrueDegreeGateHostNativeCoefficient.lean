@@ -78,7 +78,7 @@ theorem degree_gate_native_sector_coefficient_bound
     unfold degreeGateNativeMarkedCoefficient
     dsimp only
     change (if h : (m.1,m.2)∈degreeGateDirectRoster T d e none then _ else _) = _
-    rw [dif_pos (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm), hEq, dif_pos hn]
+    rw [dite_eq_left (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm), hEq, dite_eq_left hn]
   rw [hCoeff]
   simpa only [I,J,hP,hl',hr'] using hEst
 

@@ -46,13 +46,13 @@ theorem forest_two_block_centered_nonpositive
   · have hI : IsEmpty C := Fintype.card_eq_zero_iff.mp hc
     have hM : w₀*((Fintype.card B:ℝ)-1)*(∑ x,t x)=0 := by
       unfold forestPairBilin at hMC
-      simp only [Finset.sum_of_isEmpty,zero_mul,sub_self,zero_sub,mul_zero,add_zero,zero_add] at hMC
+      simp only [Finset.sum_of_isEmpty,zero_mul,sub_self,mul_zero,add_zero,zero_add] at hMC
       unfold z at hMC
       simp only [sum_const,nsmul_eq_mul,mul_one,card_univ] at hMC
       linarith only [hMC]
     have h0 : ∑ x,t x=0 := (mul_eq_zero.mp hM).resolve_left (mul_pos hw₀ (sub_pos.mpr hB₁)).ne'
     unfold forestPairBilin
-    simp only [Finset.sum_of_isEmpty,zero_mul,sub_self,zero_sub,mul_zero,add_zero,zero_add,←pow_two]
+    simp only [Finset.sum_of_isEmpty,zero_mul,mul_zero,add_zero,←pow_two]
     simpa only [zero_pow (by decide : (2:ℕ)≠0),sub_self,mul_zero,zero_add]
       using forest_pair_no_real_coordinates w₀ hw₀.le t h0
   · have hC0 : 0<(Fintype.card C:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hc
@@ -78,7 +78,7 @@ theorem forest_two_block_centered_nonpositive
       rw [←h]
       refine sum_nonneg (fun x _=>sum_nonneg (fun y _=>?_))
       simp only [mul_one]
-      cases x <;> cases y <;> simp [forestTwoBlockPairWeight,hw₀.le,hw₁.le,hw₂.le]
+      cases x <;> cases y <;> simp [forestTwoBlockPairWeight,hw₁.le]
       all_goals split_ifs <;> first | exact hw₀.le | exact hw₂.le | exact le_rfl
     exact forest_pair_centered_nonpositive w₀ w₁ w₂ hw₀.le hw₂.le hC0
       (zero_lt_one.trans hB₁) b hb rfl hD' r v t z hL hBase hMC

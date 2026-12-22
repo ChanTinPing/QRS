@@ -31,7 +31,7 @@ theorem forest_edit_chart_actual_shape (a b : E→V) (S T W : Finset E)
       ∀ i j, ((forestGraphicGraph a b W).comap (forestEditAllLabels a b S T t f)).Adj (.inl i) (.inl j) ↔
         (forestShapeGraph t).Adj i j := by
   let G := forestGraphicGraph a b W
-  let H := G.induce (fun v=>v∈forestEditRegion a b S T)
+  let H := G.induce {v | v∈forestEditRegion a b S T}
   let φ : H →g G := ⟨Subtype.val,fun h=>h⟩
   have hF : H.IsAcyclic := fun _ p hp=>hW (p.map φ) (hp.map Subtype.val_injective)
   obtain ⟨t,f,hf⟩:=forest_acyclic_exists_shape H hF

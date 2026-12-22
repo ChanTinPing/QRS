@@ -64,7 +64,7 @@ theorem seeded_reference_unread_extra_global
       funext y
       apply propext
       by_cases h : F y=F x
-      · simp only [h,true_and,Bad,hS y h,hSize,false_and,and_false]
+      · simp only [h,Bad,hS y h,hSize,false_and,and_false]
       · simp [h]
     rw [hEq]
     have h0 : eventProb P (fun _=>False)=0 := by simp [eventProb]

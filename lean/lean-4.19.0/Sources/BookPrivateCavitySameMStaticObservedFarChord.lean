@@ -45,19 +45,19 @@ theorem actualRowXorWalk_exact_pins (A : V→V→Bool) (sym : ∀ x y,A x y=A y 
       rw [←hi]
       exact h'.2.1
   obtain ⟨c,hp⟩ := actual_XOR_event_in_two_pin_fibres F uv d parity P X hCap hSteps hEx
-  exact ⟨hF,c,by simpa only [listAlternatingPins,dif_pos (And.intro hLen hD),P] using hp⟩
+  exact ⟨hF,c,by simpa only [listAlternatingPins,dite_eq_left (And.intro hLen hD),P] using hp⟩
 
 def actualWalkChordFreezeEdges (w : List V) (x z : V) : Finset (Sym2 V) :=
-  insert (Sym2.mk (w.getLastD x,z)) (insert (Sym2.mk (z,x)) (walkFreezeEdges w))
+  insert (Sym2.mk (w.getLastD x) z) (insert (Sym2.mk z x) (walkFreezeEdges w))
 
 omit [Fintype V] in
 theorem actualWalkChordFreezeEdges_card_le (N : V→Finset V) {L : ℕ} {x z : V} {w : List V}
     (hw : IsHostWalkFrom N L x w) :
     (actualWalkChordFreezeEdges w x z).card≤L+2 := by
   unfold actualWalkChordFreezeEdges
-  have h := (Finset.card_insert_le (Sym2.mk (w.getLastD x,z))
-    (insert (Sym2.mk (z,x)) (walkFreezeEdges w)))
-  have h' := Finset.card_insert_le (Sym2.mk (z,x)) (walkFreezeEdges w)
+  have h := (Finset.card_insert_le (Sym2.mk (w.getLastD x) z)
+    (insert (Sym2.mk z x) (walkFreezeEdges w)))
+  have h' := Finset.card_insert_le (Sym2.mk z x) (walkFreezeEdges w)
   have h'' := walkFreezeEdges_card_le N hw
   omega
 
@@ -177,7 +177,7 @@ theorem actual_row_weighted_chord_tail (A : V→V→Bool) (sym : ∀x y,A x y=A 
       apply Finset.sum_congr rfl
       intro q _
       by_cases hQ : q.1.Nodup
-      · simp only [hQ,true_and,if_true]
+      · simp only [hQ,true_and,ite_true]
         congr 1
         ext X
         simp only [Finset.mem_filter]
@@ -330,18 +330,18 @@ theorem actualRootChordTail_mask_average {k : ℕ} (hk : k<2) (d L K : ℕ) (hL 
     have hCap' := staticCappedKey_cappedRows hk d G b (hCap b hg)
     have h := actualRowChord_visible_of_mask A sy X b uv d parity p.1 hPos p.2.1 p.2.2.1 p.2.2.2
       hh hm hCap'
-    simp only [cover,hg,if_true]
+    simp only [cover,hg,ite_true]
     exact Finset.mem_sigma.mpr ⟨hj,Finset.mem_sigma.mpr ⟨Finset.mem_univ _,h⟩⟩
   have h := retained_roster_card_expectation (G:=Unit) (fun _=>1) (fun _=>zero_le_one)
     (fun _=>Z) (fun _=>cover) (fun _=>good) q ε hq hq' (fun _=>hGood) (fun _=>edges)
-    (fun _ p hp=> (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec p hp).1) hq) _).trans hSmall)
+    (fun _ p hp=> (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec p hp).1) hq) _).trans hSmall)
     (fun _ p hp b hg hm=>(hSpec p hp).2 b hg hm)
   simp only [Finset.univ_unique,Finset.sum_singleton,one_mul] at h
   refine h.trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun b _=>?_)) (by norm_num))
   apply mul_le_mul_of_nonneg_left _ (maskWeight_nonneg q hq hq' b)
   cases hb : good b
   · simp [cover,hb]
-  · simp only [cover,hb,if_true,staticObservedChordTailScore,staticCappedKey]
+  · simp only [cover,hb,ite_true,staticObservedChordTailScore,staticCappedKey]
     exact frozenRootChordTailRoster_le_coloured _ _ _ _ _ _ _
 
 theorem actualCommon_root_chord_tail {k : ℕ} (hk : k<2) (d L K : ℕ) (hL : 0<L)
@@ -380,7 +380,7 @@ theorem actualCommon_root_chord_tail {k : ℕ} (hk : k<2) (d L K : ℕ) (hL : 0<
         (staticCappedKey d (G,b)).2.2.2.2=true :=
       (Classical.choice (hReady G b hg hb).1).cap
     have hR := actualRootChordTail_mask_average hk d L K hL G (goodMask G) q ε hq hq' hSmall (hGood G hg) hCap
-    simp only [hg,if_true,kept,Bool.true_and]
+    simp only [hg,ite_true,kept,Bool.true_and]
     rw [mul_comm (2:ℝ),mul_assoc]
     exact mul_le_mul_of_nonneg_left (hR.trans_eq (mul_comm _ _)) hW
 

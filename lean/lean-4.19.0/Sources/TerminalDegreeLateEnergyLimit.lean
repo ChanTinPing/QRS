@@ -22,12 +22,16 @@ theorem late_degree_joint_abs_limit (M₁ M₂ J Q₁ Q₂ R : ℝ) (e : ℕ→�
     refine tendsto_iff_dist_tendsto_zero.mpr ?_
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (ht.comp hK)
       (Eventually.of_forall fun _=>dist_nonneg) ?_
-    exact Eventually.of_forall (fun a=>by simpa only [Real.dist_eq] using hx a)
+    exact Eventually.of_forall (fun a => by
+      rw [Real.dist_eq]
+      exact hx a)
   have hY : Tendsto y atTop (𝓝 Q₂) := by
     refine tendsto_iff_dist_tendsto_zero.mpr ?_
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (ht.comp hK)
       (Eventually.of_forall fun _=>dist_nonneg) ?_
-    exact Eventually.of_forall (fun a=>by simpa only [Real.dist_eq] using hy a)
+    exact Eventually.of_forall (fun a => by
+      rw [Real.dist_eq]
+      exact hy a)
   exact ⟨le_of_tendsto (tendsto_const_nhds.sub hX).abs (Eventually.of_forall h1),
     le_of_tendsto (tendsto_const_nhds.sub hY).abs (Eventually.of_forall h2),
     le_of_tendsto (tendsto_const_nhds.sub (hX.mul hY)).abs (Eventually.of_forall hJ)⟩

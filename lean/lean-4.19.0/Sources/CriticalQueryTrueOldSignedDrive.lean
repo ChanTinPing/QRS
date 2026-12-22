@@ -37,11 +37,11 @@ theorem actual_full_tally_cost_via_canonical_innovations
     let z := (pathReadAt K [] tr j).2
     have hUC : C.state i=U.state := hCursor j
     have hEqU : U=canonicalHistory G T (pathReadAt K [] tr j).1 := by
-      simp only [U,truePathCursor,dif_pos hiK,j]
+      simp only [U,truePathCursor,dite_eq_left hiK,j]
     have hInn : I i=canonicalCenteredScore G g (canonicalArrival U) z := by
       rw [hEqU]
-      simp only [I,innovationOnPath,dif_pos hiK,predictableScore,canonicalSchedule,j,z,
-        if_pos (hGood j)]
+      simp only [I,innovationOnPath,dite_eq_left hiK,predictableScore,canonicalSchedule,j,z,
+        ite_eq_left (hGood j)]
     rw [hInn]
     have hMode := C.transitions i hiK
     generalize hCurState : C.state i=AA at hMode
@@ -65,7 +65,7 @@ theorem actual_full_tally_cost_via_canonical_innovations
         exact canonical_path_read_is_positive G T K [] tr hPos j
       have hBound := canonical_stamp_signed_drive G U z x _ hStamp hp g p b hb
       rw [fifo_weight_finset _ _ (nodup_toList _),toList_toFinset] at hBound
-      simpa only [tallyPotentialError,if_pos hPop,hx,hbSet,g] using hBound.trans (hDrift j)
+      simpa only [tallyPotentialError,ite_eq_left hPop,hx,hbSet,g] using hBound.trans (hDrift j)
     | restart x hEmpty hRet hD =>
       have hCur : U.state.queue.current=[] := by
         rw [hUC] at hEmpty
@@ -73,7 +73,7 @@ theorem actual_full_tally_cost_via_canonical_innovations
       have hPop : i∉C.popIndices := by
         have hE : active (C.state i).queue=[] := by rw [hCurState]; exact hEmpty
         simp [popIndices,hE]
-      simp only [tallyPotentialError,if_neg hPop,canonicalArrival,hCur]
+      simp only [tallyPotentialError,ite_eq_right hPop,canonicalArrival,hCur]
       split <;> simpa only [canonicalCenteredScore,sub_self,abs_zero] using hd
   have hTot : |(∑ i∈range n,C.tallyPotentialError x0 p f s i)-
       intervalScalar I 0 n|≤(n:ℝ)*d := by

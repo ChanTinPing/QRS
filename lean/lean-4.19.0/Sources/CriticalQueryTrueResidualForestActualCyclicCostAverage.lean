@@ -55,11 +55,11 @@ theorem native_cyclic_forest_average_physical_score
     intro e _
     by_cases h : (fine e).2.2=true
     · simp [h,Function.comp_apply]
-    · simp only [if_neg h,if_pos h,Function.comp_apply,mul_one]
+    · simp only [ite_eq_right h,ite_eq_left h,Function.comp_apply,mul_one]
       have hh : 0≤I.mass e*E (fine e) :=
         mul_nonneg (I.nonneg e) (Real.sqrt_nonneg _)
       linarith
-  refine hsum.trans (add_le_add_right ?_ _)
+  refine hsum.trans (add_le_add_left ?_ _)
   rw [←pathMean_mapLaw]
   have hN (z) : 0≤B z := sum_nonneg (fun e _=>mul_nonneg ((nativeFiniteKeyFibre I fine z).nonneg e) (hScore _))
   have hj := forest_average_sqrt_subprobability (mapLaw I fine).mass B

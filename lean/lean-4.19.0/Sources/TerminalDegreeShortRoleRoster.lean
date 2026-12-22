@@ -85,7 +85,7 @@ theorem degree_short_base_indegree {m : ℕ} (P : DegreeRolePlan (m+3) (m+1))
       unfold degreeRoleRow
       exact (card_insert_le _ _).trans (by simp)
     · have h0 : S=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro e he
         obtain ⟨hE,hV⟩:=mem_filter.mp he
         rcases mem_insert.mp hE with he|he
@@ -109,13 +109,13 @@ theorem degree_short_edge_roster {m : ℕ} (P : DegreeRolePlan (m+3) (m+1))
     fun h=>degree_short_seed_not_birth P hChild h1 h2 h rfl
   have hb : (degreeShortBaseEdges P).card=2*(m+1)+1 := by
     unfold degreeShortBaseEdges
-    rw [card_insert_of_not_mem hSeed,degree_role_edge_count_exact P hI h1 h2 hD]
+    rw [card_insert_of_notMem hSeed,degree_role_edge_count_exact P hI h1 h2 hD]
   unfold degreeShortEdges degreeShortBoundary
   by_cases he : (degreeShortRoot m,degreeShortMark m)∈degreeShortBaseEdges P
-  · rw [if_pos he,←hb]
+  · rw [ite_eq_left he,←hb]
     have hh := card_erase_add_one he
     omega
-  · rw [if_neg he,erase_eq_of_not_mem he,hb,Nat.sub_zero]
+  · rw [ite_eq_right he,erase_eq_of_notMem he,hb,Nat.sub_zero]
 
 theorem degree_short_last_indegree {m : ℕ} (P : DegreeRolePlan (m+3) (m+1))
     (hChild : ∀ i,(P i).1.val=2+i.val) (h1 : ∀ i,(P i).2.1<(P i).1)
@@ -130,12 +130,12 @@ theorem degree_short_last_indegree {m : ℕ} (P : DegreeRolePlan (m+3) (m+1))
   rw [hSet]
   have hB := degree_short_base_indegree P hChild h1 h2 (degreeShortMark m)
   by_cases he : x∈E
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     have hx : x∈{e∈E | f e} := mem_filter.mpr ⟨he,rfl⟩
     have hC := card_erase_add_one hx
     change #({e∈E | f e})≤2 at hB
     omega
-  · rw [if_neg he,erase_eq_of_not_mem (fun h=>he (mem_filter.mp h).1),Nat.sub_zero]
+  · rw [ite_eq_right he,erase_eq_of_notMem (fun h=>he (mem_filter.mp h).1),Nat.sub_zero]
     exact hB
 
 #print axioms degree_short_edge_roster

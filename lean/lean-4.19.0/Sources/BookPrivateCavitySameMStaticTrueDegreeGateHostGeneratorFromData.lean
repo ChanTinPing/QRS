@@ -34,7 +34,7 @@ theorem degree_gate_moving_second_profile_of_data (g : Graph) (T : Finset Offer)
     refine le_trans ?_ hSmall
     refine mul_le_mul (mul_le_mul_of_nonneg_left hS.2.le hx0) ?_ (by have := hS.1; positivity)
       (mul_nonneg hx0 (hS.1.trans hS.2.le))
-    exact add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hS.2.le (by norm_num)) hh0.le) _
+    exact add_le_add_right (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hS.2.le (by norm_num)) hh0.le) _
   have hQ := degree_gate_physical_second_profiles g T hw M d.lim a h s X D P ha hh hS.1 hS.2
     hX (hS.2.le.trans hs) hD hMh hSm hP
     (fun u hu=>d.semi u ⟨hu.1,hu.2.trans hS.2.le⟩) (fun e=>(div_le_iff₀ hh0).mpr (d.rows e).2)
@@ -80,7 +80,7 @@ theorem degree_gate_moving_late_endpoint_of_data (N r : ℕ) (g : Graph) (T : Fi
     refine le_trans ?_ hSmall
     refine mul_le_mul (mul_le_mul_of_nonneg_left hS.2.le hx0) ?_ (by have := hS.1; positivity)
       (mul_nonneg hx0 (hS.1.trans hS.2.le))
-    exact add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hS.2.le (by norm_num)) hh0.le) _
+    exact add_le_add_right (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hS.2.le (by norm_num)) hh0.le) _
   have hBox (s : ℝ) (hS : s∈Set.Ico 0 H) :
       DegreeGateLateSiteBox g T hw (fun τ=>C.degreeGateParameterClampedLog (M τ) h s s)
         (fun τ=>degreeGateParameterClampedHit (M τ) h s s) h s K ζ :=

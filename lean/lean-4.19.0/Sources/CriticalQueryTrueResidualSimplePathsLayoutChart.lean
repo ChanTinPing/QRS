@@ -242,7 +242,7 @@ theorem p3_selected_spines_layout_chart
       obtain ⟨hD,hRD⟩:=p3_aligned_arm_late_cover hi Q.start Q.path Q.limit Q.conditions
         (hReg _ Q.origin) U (hInside _ Q.origin) born hB' B hB hBW _ hDag hSubB (d-A.length)
       have hJ : A.length=P.path.length := by simpa using (congrArg List.length hAW).symm
-      simp only [Nat.min_zero,Nat.zero_add,←hJ]
+      simp only [←hJ]
       have h := p3_late_boundary_cover_two [] A B d z y
         (degreeFocusVertices (follow P.start (P.path.take d)))
         (degreeFocusVertices (follow Q.start (Q.path.take (d-A.length)))) hC hD (by

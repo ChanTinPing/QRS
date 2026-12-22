@@ -1,7 +1,8 @@
 module
 
 public import BookPrivateCavitySameMStaticPathTail
-public import Mathlib.Combinatorics.SimpleGraph.Path
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM
@@ -13,12 +14,14 @@ noncomputable def physicalXorGraph (A : V→V→Bool) (u v : V)
     (hSym : ∀ x y,A x y=A y x) (hLoop : ∀ x,A x x=false) : SimpleGraph V where
   Adj := fun x y=>y∈xorNeighborhood A u v x
   symm := by
+    constructor
     intro x y h
     obtain ⟨hx,hy,hxy⟩ := (xor_neighborhood_mem A u v x y).mp h
     exact (xor_neighborhood_mem A u v y x).mpr ⟨hy,hx,(hSym x y) ▸ hxy⟩
   loopless := by
+    constructor
     intro x hx
-    exact Bool.noConfusion ((hLoop x).symm.trans ((xor_neighborhood_mem A u v x x).mp hx).2.2)
+    exact Bool.false_ne_true ((hLoop x).symm.trans ((xor_neighborhood_mem A u v x x).mp hx).2.2)
 
 noncomputable def physicalXorComp (A : V→V→Bool) (u v : V)
     (hSym : ∀ x y,A x y=A y x) (hLoop : ∀ x,A x x=false) : V→V :=

@@ -59,7 +59,7 @@ theorem retainedSliceBitsLaw (U : Finset V) (k : ℕ) (hk : k≤U.card) (xs : Li
   simp only [bitsLaw,bitsMass,Function.comp_def]
   apply congrArg (sliceMean U k)
   funext S
-  by_cases h : readBits xs S=b <;> simp only [h,if_true,if_false]
+  by_cases h : readBits xs S=b <;> simp only [h,ite_true,ite_false]
 
 omit [Fintype B] [DecidableEq B] in
 theorem canonical_pop_exact_bit_readout (G : SimpleGraph V) [DecidableRel G.Adj] (x : V)
@@ -81,7 +81,7 @@ theorem canonical_root_readout_constant (G : SimpleGraph V) [DecidableRel G.Adj]
   rw [arrivalLaw,push_trans_exact,mass_as_indicator,pathMean_mapLaw]
   simp only [Function.comp_def,h,pathMean]
   by_cases he : y=a
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     simp [he,(uniformRootLaw U hU).total]
   · have hne : a≠y := Ne.symm he
     simp [he,hne]

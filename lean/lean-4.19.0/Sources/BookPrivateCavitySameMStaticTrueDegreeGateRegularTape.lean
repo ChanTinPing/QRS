@@ -22,7 +22,7 @@ theorem gated_regular_hit_le_one (C : Catalog (E := E) (T := T)) (μ : T→Measu
     [∀ q, IsProbabilityMeasure (μ q)] (n : ℕ) (e : E) (q : T) (t : ℝ) :
     C.gatedRegularHit μ n e q t ≤ 1 := by
   have hM (e' : E) (x : ℝ) : C.gatedMass μ n e' (some q) x≤1 := prob_le_one
-  refine (lintegral_mono (fun x=>mul_le_one₀ (hM _ _) (zero_le _) (hM _ _))).trans ?_
+  refine (lintegral_mono (fun x=>(mul_le_mul' (hM _ _) (hM _ _)).trans_eq (one_mul _))).trans ?_
   simpa only [lintegral_const,one_mul,Measure.restrict_apply_univ] using
     (prob_le_one : clockMeasure (Ioc 0 t)≤1)
 

@@ -37,7 +37,7 @@ theorem seeded_reference_small_reach_legal {r : ℕ} (roots : List (Fin r)) (hND
     change (match (if g (S k) then physicalReferenceIntegerCount R W (S k) x else none) with
       | none=>forestPlantedVisibleWidth roots.length W (hist k)=0
       | some a=>0<forestPlantedVisibleWidth roots.length W (hist k)∧a.val<W+2)
-    rw [if_pos hG,hw]
+    rw [ite_eq_left hG,hw]
     cases hQ : (S k).queue with
     | nil => simp [hQ,physicalReferenceIntegerCount]
     | cons v Q =>
@@ -51,7 +51,7 @@ theorem seeded_reference_small_reach_legal {r : ℕ} (roots : List (Fin r)) (hND
         exact mem_union_right _ hm
       have hp : 0<(S k).found.card := card_pos.mpr ⟨v,hv⟩
       have hF : ((R\(S k).found).filter (fun u=>x {v,u}=true)).card≤R.card-(S k).found.card := by
-        exact (card_le_card (filter_subset _ _)).trans_eq (card_sdiff hs.found)
+        exact (card_le_card (filter_subset _ _)).trans_eq (card_sdiff_of_subset hs.found)
       change min (W+2) ((R\(S k).found).filter (fun u=>x {v,u}=true)).card<W+2
       exact (min_le_right _ _).trans_lt (by omega)
   have hGood (n k : ℕ) : nativePgwLiteralTapeGood roots.length W (hist k) n

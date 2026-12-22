@@ -23,7 +23,7 @@ def literalRootFactor (F : AbstractOrdinalFIFO) (b : ℕ) (x : V) : LiteralConne
 theorem literal_root_factor_ok (P : V→FiniteLaw V) (F : AbstractOrdinalFIFO)
     (b : ℕ) (x : V) (hP : F.parent b=none) :
     LiteralConnectorGood P (literalRootFactor F b x) := by
-  letI : Nonempty V := ⟨x⟩
+  let : Nonempty V := ⟨x⟩
   have hN : (0:ℝ)<Fintype.card V := Nat.cast_pos.mpr Fintype.card_pos
   refine ⟨div_pos (by norm_num) hN,?_,fun _=>hP,fun _=>rfl,fun _=>le_rfl⟩
   intro hf
@@ -36,7 +36,7 @@ def literalOneEdgeChain (F : AbstractOrdinalFIFO) (b a : ℕ) (hAB : a<b)
     intro i j h
     have hi : i.val=0 := by have hi:=i.isLt; have hj:=j.isLt; change i.val<j.val at h; omega
     have hj : j.val≠0 := by change i.val<j.val at h; omega
-    simp only [hi,hj,if_true,if_false]
+    simp only [hi,hj,ite_true,ite_false]
     exact hAB
   parent := by
     intro j
@@ -61,7 +61,7 @@ theorem literal_pinned_edge_factor_ok (P : V→FiniteLaw V) (F : AbstractOrdinal
     change u=x at hu
     subst u
     have hReach : targetReach P y 1 x=(P x).mass y := by
-      simp only [targetReach,pathMean,mul_ite,mul_one,mul_zero,←sum_filter,filter_eq',mem_univ,if_true,sum_singleton]
+      simp only [targetReach,pathMean,mul_ite,mul_one,mul_zero,←sum_filter,filter_eq',mem_univ,ite_true,sum_singleton]
     simp only [literalPinnedEdgeFactor,pow_one,hReach]
     linarith only [he]
   all_goals intro h; cases h
@@ -81,7 +81,7 @@ theorem literal_mixed_suffix_factor_ok (G : SimpleGraph V) [DecidableRel G.Adj]
     (c : OrdinalAncestryChain F s) (z : V)
     (hs : (FixedRawHostWindow.ω G Wh)^s*(2*(Fintype.card V:ℝ))≤1) :
     LiteralConnectorGood (ordinaryNeighborLaw G Wh.nonemptyRow) (literalMixedSuffixFactor c z) := by
-  letI : Nonempty V := ⟨z⟩
+  let : Nonempty V := ⟨z⟩
   let N := (Fintype.card V:ℝ)
   let D := FixedRawHostWindow.mean G
   have hn : 0<N := Nat.cast_pos.mpr Fintype.card_pos
@@ -89,6 +89,7 @@ theorem literal_mixed_suffix_factor_ok (G : SimpleGraph V) [DecidableRel G.Adj]
   refine ⟨mul_pos (pow_pos (by norm_num) _) (div_pos (by norm_num) hn),?_,?_,?_,?_⟩
   · intro _ x _
     have hAvg : (∑ x,degreeReal G x)=N*D := by
+      change (∑ x,degreeReal G x)=(Fintype.card V:ℝ)*forestActualMeanDegree (univ : Finset V) G
       simpa only [card_univ,degreeReal_eq_forest_univ_degree] using
         forest_actual_mean_degree_eq (univ : Finset V) G (by simpa only [card_univ] using hn)
     let π := forestHostStationary univ (forestAdjMatrix G) z

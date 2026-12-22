@@ -108,8 +108,8 @@ theorem literal_reference_count_width_roots_tail {W : ℕ} (C r K M : ℕ)
   intro w _
   by_cases hw : 0<(pathLaw L [] K).mass w
   · by_cases hf : F w
-    · rw [if_pos hf,if_pos (hnz w hw hf)]
-    · rw [if_neg hf]
+    · rw [ite_eq_left hf,ite_eq_left (hnz w hw hf)]
+    · rw [ite_eq_right hf]
       split
       · exact (pathLaw L [] K).nonneg w
       · exact le_rfl

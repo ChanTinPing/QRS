@@ -27,7 +27,7 @@ theorem forest_stationary_degree_l2 (H : Finset X) (A : X → X → ℝ) (D C : 
   rw [havg]
   have h := div_le_div_of_nonneg_right (hcap x hx) (mul_nonneg hN.le hD.le)
   refine h.trans_eq ?_
-  field_simp [hD.ne',hN.ne']; ring
+  field_simp [hD.ne',hN.ne']
 
 end
 end JSP960.CriticalQuery.FixedSample

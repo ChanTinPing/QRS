@@ -35,7 +35,8 @@ theorem native_reference_inner_roster_literal_pairs
   ext ab
   rcases ab with ⟨a,b⟩
   by_cases hA : a∈U <;> by_cases hB : b∈U
-  · simp [literalInducedPairs,referenceRosterGraph,hA,hB,hU hA,hU hB]
+  · simp only [literalInducedPairs,mem_filter,Finset.mem_product]
+    simp [referenceRosterGraph,hA,hB,hU hA,hU hB]
   · simp [literalInducedPairs,hB]
   · simp [literalInducedPairs,hA]
   · simp [literalInducedPairs,hA]

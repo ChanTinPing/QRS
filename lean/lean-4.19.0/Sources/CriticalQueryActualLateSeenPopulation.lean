@@ -61,7 +61,7 @@ theorem actual_late_seen_population_L2
       (fun _ : V=>(1:ℝ)) (fun x=>|degreeReal G x-μ|)
     simpa [U,j,sq_abs,pow_two] using H
   refine hh.trans ((real_three_nonneg_sum_square _ _ _).trans ?_)
-  exact mul_le_mul_of_nonneg_left (add_le_add_left h₂ _) (by norm_num)
+  exact mul_le_mul_of_nonneg_left (add_le_add_right h₂ _) (by norm_num)
 
 #print axioms actual_late_seen_population_L2
 end

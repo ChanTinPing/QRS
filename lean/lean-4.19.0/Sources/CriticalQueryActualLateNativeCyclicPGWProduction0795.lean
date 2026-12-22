@@ -57,7 +57,7 @@ theorem native_0795_actual_stopped_planted_physical_to_pgw
     native_0795_actual_cyclic_pgw_hole_rows t η hη,eventually_ge_atTop (1:ℕ)] with n hComp hPow hModes hRows hn
   intro z R a G r T hGate hP3 hU j hr hj w hw hStop F H G₀ μ τ hQuota
   let D := forestActualMeanDegree H G
-  letI : DecidableRel G₀.Adj := fun x y=>inferInstanceAs (Decidable (G.Adj x.val y.val))
+  let : DecidableRel G₀.Adj := fun x y=>inferInstanceAs (Decidable (G.Adj x.val y.val))
   let B := nativeFIFOCap n (1/4000)
   obtain ⟨hL,hH,hkL,hkU,_,lam,ψ,hLam,hψ,hEv,hCal,hGap,hGapU,hRet⟩ :=
     hModes z hGate hP3 hU j hr hj w hw hStop
@@ -83,7 +83,7 @@ theorem native_0795_actual_stopped_planted_physical_to_pgw
     apply (hMono x y).trans
     have hx : x.val≠y.val := fun e=>hxy (Subtype.ext e)
     have hh := hCode₀ x.val y.val
-    rw [codegreeOff,if_neg hx] at hh
+    rw [codegreeOff,ite_eq_right hx] at hh
     exact Nat.cast_le.mp hh
   have hTF := native_cyclic_induced_triangle_free G H (physical_terminal_sampleHost_isTriangleFree n z)
   have hl : 0<lam := (show 0<R/8 by positivity).trans_le hLam

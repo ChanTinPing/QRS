@@ -12,12 +12,12 @@ omit [DecidableEq K] in
 theorem ordinaryRealMoment_continuous (L : Finset E) (A : Finset K) (C : K→Finset E) (d : ℕ) :
     Continuous (fun a : ℝ => ordinaryRealMoment L A C a d) := by
   unfold ordinaryRealMoment
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro I _
   by_cases hI : Compatible A C I
-  · simp only [if_pos hI]
+  · simp only [ite_eq_left hI]
     exact continuous_const.mul (continuous_id.pow _)
-  · simp only [if_neg hI]
+  · simp only [ite_eq_right hI]
     exact continuous_const
 
 omit [DecidableEq K] in
@@ -88,7 +88,7 @@ theorem reservoir_saddle_exists (Δ : ℕ) (L : Finset E) (A : Finset K) (C : K�
   have h := reservoir_mean_approx Δ L A C a has hA hsmall hF
   rw [hAe,←mul_sub,abs_mul,abs_of_nonneg hLc.le,abs_sub_comm] at h
   have h' : (L.card:ℝ)*|a-ρ|≤(L.card:ℝ)*(a^2*(1+8*(Δ:ℝ))) := by nlinarith only [h]
-  have h'' := (mul_le_mul_left hLc).mp h'
+  have h'' := (mul_le_mul_iff_right₀ hLc).mp h'
   have hpow := pow_le_pow_left₀ has ha.2 2
   exact h''.trans (by nlinarith only [mul_le_mul_of_nonneg_right hpow (show 0≤1+8*(Δ:ℝ) by positivity)])
 

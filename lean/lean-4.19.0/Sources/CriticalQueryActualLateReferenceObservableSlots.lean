@@ -50,7 +50,7 @@ theorem ref_macro_count_from_birth_list (R : Finset V) (W : ℕ) (hW : R.card≤
     have hl : l=m.val := (ref_macro_row_nonroot_size R W hW x i hi m hm).1
     change physicalReferenceCountStep R W i x=_
     rw [hm]
-    simp only [List.cons_ne_nil,if_false]
+    simp only [List.cons_ne_nil,ite_false]
     apply congrArg some
     apply Fin.ext
     change m.val=min (W+2) l
@@ -106,7 +106,7 @@ theorem matching_actual_reference_mask (R : Finset V) (W K : ℕ) (x : Finset V�
   let c := finiteCountCalendar K a
   have hEq (j : ℕ) (hj : j<K) : c j=O j x := by
     unfold c finiteCountCalendar
-    rw [dif_pos hj,←ha,reference_graph_path_pointwise,zero_add]
+    rw [dite_eq_left hj,←ha,reference_graph_path_pointwise,zero_add]
   have hH : finalHistory i [] (chronologicalFixedCounts c i)=referenceGraphHistory O i x := by
     rw [chronological_script_as_reference_history]
     induction i with

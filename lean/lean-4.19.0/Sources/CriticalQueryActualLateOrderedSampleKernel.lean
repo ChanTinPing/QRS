@@ -51,7 +51,7 @@ theorem true_ordered_sample_root_atom
   simp only [trueOrderedSampleRow,hQ,inter_eq_left.mpr hS]
   split
   · rename_i h
-    simp only [mapLaw,pushMass,Prod.mk.injEq,Option.some.injEq,Sum.inr.injEq,true_and,sum_ite_eq',mem_univ,if_true,uniformRootLaw]
+    simp only [mapLaw,pushMass,Prod.mk.injEq,Option.some.injEq,Sum.inr.injEq,true_and,sum_ite_eq',mem_univ,ite_true,uniformRootLaw]
   · rename_i h
     rw [not_nonempty_iff_eq_empty] at h
     subst S
@@ -86,31 +86,31 @@ theorem true_ordered_sample_pop_atom
     if Z=H then (trueUniformOrderedDraw m.val H hH.ge).mass w else 0
   have hLaw : trueOrderedSampleRow G W T S=mapLaw P f := by
     have hZ' : (S∩hostHits G x T.state.unseen).card≤W+2 := hZ
-    simp only [trueOrderedSampleRow,hQ,dif_pos hZ',P,n,Z,B,f]
+    simp only [trueOrderedSampleRow,hQ,dite_eq_left hZ',P,n,Z,B,f]
   rw [hLaw]
   by_cases hEq : n=m
   · have he : f=(fun z=>(some m,z)) := by funext z; rw [show f z=(some n,z) from rfl,hEq]
     rw [he]
     have hf : (mapLaw P (fun z=>(some m,z))).mass (some m,orderedChildPayload m w)=P.mass (orderedChildPayload m w) := by
-      simp only [mapLaw,pushMass,Prod.mk.injEq,true_and,sum_ite_eq',mem_univ,if_true]
+      simp only [mapLaw,pushMass,Prod.mk.injEq,true_and,sum_ite_eq',mem_univ,ite_true]
     rw [hf]
     have hM : m.val≤Z.card := (congrArg Fin.val hEq).ge
     have hP : P=physicalOrderedChildFiber Z m hM := by unfold P; congr
     rw [hP,ordered_child_fiber_payload_mass]
     by_cases hz : Z=H
-    · simp only [hz,if_true]
-    · rw [if_neg hz,ordered_draw_atom]
-      apply if_neg
+    · simp only [hz,ite_true]
+    · rw [ite_eq_right hz,ordered_draw_atom]
+      apply ite_eq_right
       intro ha
       obtain ⟨_,_,hh⟩:=ordered_draw_admissible_geometry _ _ _ ha
       have hCard : Z.card=H.card := (congrArg Fin.val hEq).trans hH.symm
       exact hz ((eq_of_subset_of_card_le hh hCard.le).symm)
   · have hNo : Z≠H := fun h=>hEq (Fin.ext (by change Z.card=m.val; rw [h,hH]))
-    rw [if_neg hNo]
+    rw [ite_eq_right hNo]
     simp only [mapLaw,pushMass]
     apply sum_eq_zero
     intro z _
-    refine if_neg ?_
+    refine ite_eq_right ?_
     intro h
     exact hEq (Option.some.inj (congrArg Prod.fst h))
 

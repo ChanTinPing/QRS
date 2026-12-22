@@ -35,12 +35,12 @@ theorem forest_chord_edge_test_ite (G : SimpleGraph X) (t : ForestShape)
     forestChordEdgesTest G t F g=(if ∀ e∈F,G.Adj (g e.1) (g e.2) then 1 else 0) := by
   classical
   by_cases h : ∀ e∈F,G.Adj (g e.1) (g e.2)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply prod_eq_one
     intro e he
     simp [forestAdjMatrix,h e he]
-  · rw [if_neg h]
-    push_neg at h
+  · rw [ite_eq_right h]
+    push Not at h
     obtain ⟨e,he,hE⟩:=h
     unfold forestChordEdgesTest
     rw [←prod_erase_mul _ _ he]
@@ -67,14 +67,14 @@ theorem forest_chord_contamination_pointwise (G : SimpleGraph X) (t : ForestShap
     split <;> split <;> norm_num
   rw [forest_chord_edge_test_ite]
   by_cases h : ∀ e∈F,G.Adj (g e.1) (g e.2)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     unfold forestChordCleanTest
     by_cases hc : ∀ e∈F,forestCleanChord G t f e.1 e.2
-    · rw [if_pos hc,sub_self]
+    · rw [ite_eq_left hc,sub_self]
       exact sum_nonneg (fun e he=>add_nonneg (sum_nonneg (fun z hz=>hNN e z false))
         (sum_nonneg (fun z hz=>hNN e z true)))
-    · rw [if_neg hc,sub_zero]
-      push_neg at hc
+    · rw [ite_eq_right hc,sub_zero]
+      push Not at hc
       obtain ⟨e,he,hn⟩:=hc
       have hCont : (∃ z∈forestTemplateNeighbors t e.2,g e.1=g z) ∨
           (∃ z∈forestTemplateNeighbors t e.1,g e.2=g z) := by
@@ -86,7 +86,7 @@ theorem forest_chord_contamination_pointwise (G : SimpleGraph X) (t : ForestShap
         exact ⟨h e he,fun z hz he=>hnone (Or.inl ⟨z,mem_filter.mpr ⟨mem_univ _,hz⟩,he⟩),
           fun z hz he=>hnone (Or.inr ⟨z,mem_filter.mpr ⟨mem_univ _,hz⟩,he⟩)⟩
       have hErase : forestChordEdgesTest G t (F.erase e) g=1 := by
-        rw [forest_chord_edge_test_ite,if_pos (fun q hq=>h q (mem_erase.mp hq).2)]
+        rw [forest_chord_edge_test_ite,ite_eq_left (fun q hq=>h q (mem_erase.mp hq).2)]
       let bill := fun e => (∑ z∈forestTemplateNeighbors t e.2,forestChordContamination G t F g e z false)+
         (∑ z∈forestTemplateNeighbors t e.1,forestChordContamination G t F g e z true)
       have hTotal : bill e≤∑ ee∈F,bill ee := single_le_sum (f:=bill)
@@ -103,7 +103,7 @@ theorem forest_chord_contamination_pointwise (G : SimpleGraph X) (t : ForestShap
           simp [forestChordContamination,heq,hErase]
         rw [hE] at hZ
         exact (hZ.trans (le_add_of_nonneg_left (sum_nonneg (fun z _=>hNN e z false)))).trans hTotal
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hc : 0≤forestChordCleanTest G t F g := by
       unfold forestChordCleanTest
       split <;> norm_num

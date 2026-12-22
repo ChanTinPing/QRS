@@ -16,15 +16,15 @@ theorem degree_aux_fill_injective {v N : ℕ} {f : Fin (v+1)→Fin N}
   intro i j he
   unfold degreeAuxFill at he
   by_cases hi : i<v+1 <;> by_cases hj : j<v+1
-  · simp only [dif_pos hi,dif_pos hj] at he
+  · simp only [dite_eq_left hi,dite_eq_left hj] at he
     exact congrArg Fin.val (hf (Fin.ext he))
-  · simp only [dif_pos hi,dif_neg hj] at he
+  · simp only [dite_eq_left hi,dite_eq_right hj] at he
     have hh := (f ⟨i,hi⟩).isLt
     omega
-  · simp only [dif_neg hi,dif_pos hj] at he
+  · simp only [dite_eq_right hi,dite_eq_left hj] at he
     have hh := (f ⟨j,hj⟩).isLt
     omega
-  · simp only [dif_neg hi,dif_neg hj] at he
+  · simp only [dite_eq_right hi,dite_eq_right hj] at he
     omega
 
 def degreeAuxPhysicalMotif {v N : ℕ} (E : Finset (ℕ×ℕ)) (f : Fin (v+1)→Fin N) : Finset Edge :=
@@ -41,7 +41,7 @@ theorem degree_aux_physical_motif_complete {v N : ℕ} (E : Finset (ℕ×ℕ))
   obtain ⟨ho,hr⟩ := hOrd b hb
   have hl := ho.trans hr
   exact List.mem_toFinset.mpr (by
-    simpa only [degreeAuxFill,dif_pos hl,dif_pos hr] using
+    simpa only [degreeAuxFill,dite_eq_left hl,dite_eq_left hr] using
       physicalCompleteGraph_pair N (f ⟨b.1,hl⟩) (f ⟨b.2,hr⟩)
         (fun he=>ho.ne (congrArg Fin.val (hf he))))
 
@@ -62,20 +62,20 @@ theorem degree_aux_physical_motif_overlap {v N : ℕ} (E X : Finset (ℕ×ℕ))
     obtain ⟨i,hi,hei⟩ := mem_map.mp ht
     exact (mem_erase.mp (mem_filter.mp hi).1).1 (Fin.ext hei)
   have hSCard : S.card-1=T.card := by
-    simp [S,card_insert_of_not_mem hzero]
+    simp [S,card_insert_of_notMem hzero]
   have hHit (i : ℕ) (hi : i<v+1) (h : ge i∈V) : i∈S := by
     by_cases h0 : i=0
     · subst i; simp [S]
     · have hVal : g ⟨i,hi⟩∈W := by
         obtain ⟨y,hy,hey⟩ := mem_map.mp h
-        have he : y=g ⟨i,hi⟩ := Fin.ext (by simpa [ge,degreeAuxFill,hi] using hey)
+        have he : y=g ⟨i,hi⟩ := Fin.ext (by simpa [ge,degreeAuxFill,Nat.lt_succ_iff.mp hi] using! hey)
         exact he ▸ hy
       apply mem_insert_of_mem
       refine mem_map.mpr ⟨⟨i,hi⟩,?_,rfl⟩
       exact mem_filter.mpr ⟨mem_erase.mpr ⟨fun hh=>h0 (congrArg Fin.val hh),mem_univ _⟩,hVal⟩
   have hOld (i : ℕ) (hi : i<v+1) : fe i∈V := by
     refine mem_map.mpr ⟨f ⟨i,hi⟩,mem_image_of_mem _ (mem_univ _),?_⟩
-    simp [fe,degreeAuxFill,hi]
+    simp [fe,degreeAuxFill,Nat.lt_succ_iff.mp hi]
   refine ⟨?_,?_⟩
   · have hh := degree_aux_rooted_image_overlap E X (E∪X) S V fe ge (mem_insert_self _ _)
       (fun e he=>(hOrd e (mem_union_left _ he)).1) (fun e he=>(hOrd e (mem_union_right _ he)).1)
@@ -84,6 +84,6 @@ theorem degree_aux_physical_motif_overlap {v N : ℕ} (E X : Finset (ℕ×ℕ))
     rw [hSCard] at hh
     exact hh
   · have hh := card_filter_le (univ.erase (0 : Fin (v+1))) (fun i=>g i∈W)
-    simpa only [card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin,Nat.add_sub_cancel] using hh
+    simpa only [card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin,Nat.add_sub_cancel] using! hh
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

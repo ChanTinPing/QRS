@@ -60,7 +60,7 @@ theorem literal_connector_register_waiting {F : AbstractOrdinalFIFO}
     (c : LiteralConnectorSpec F V) (d : V) (ls : List V)
     (hk : ls.length≤c.anchor) :
     c.register d ls=.waiting := by
-  simp only [LiteralConnectorSpec.register,if_neg (not_lt_of_ge hk)]
+  simp only [LiteralConnectorSpec.register,ite_eq_right (not_lt_of_ge hk)]
 
 theorem literal_connector_register_anchor {F : AbstractOrdinalFIFO}
     (c : LiteralConnectorSpec F V) (d : V) (ls : List V) (x : V)
@@ -81,12 +81,12 @@ theorem literal_connector_register_anchor {F : AbstractOrdinalFIFO}
       omega
     have hf : ((univ : Finset (Fin c.steps)).filter (fun j=>c.chain.vertex j.succ < (ls++[x]).length))=∅ := by
       ext i
-      simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+      simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
       exact hp i
     rw [hf,card_empty]
   have hPos : ordinalChainPosition c.chain (ls++[x]).length=0 := Fin.ext hd
   have hV : (ls++[x]).getD (c.chain.vertex 0) d=x := he
-  simp only [LiteralConnectorSpec.register,if_pos hKnown,he,hd,hPos,Nat.sub_zero,hV]
+  simp only [LiteralConnectorSpec.register,ite_eq_left hKnown,he,hd,hPos,Nat.sub_zero,hV]
 
 theorem literal_connector_register_active_advance {F : AbstractOrdinalFIFO}
     (c : LiteralConnectorSpec F V) (d : V) (ls : List V) (x : V)
@@ -115,8 +115,8 @@ theorem literal_connector_register_active_advance {F : AbstractOrdinalFIFO}
     rw [hi,List.getD_eq_getElem?_getD,List.getElem?_append_right le_rfl,Nat.sub_self]
     rfl
   constructor
-  · simp only [LiteralConnectorSpec.register,if_pos hn,hpL,hL]
-  · simp only [LiteralConnectorSpec.register,if_pos hN,hpR,hR,hh,ht]
+  · simp only [LiteralConnectorSpec.register,ite_eq_left hn,hpL,hL]
+  · simp only [LiteralConnectorSpec.register,ite_eq_left hN,hpR,hR,hh,ht]
 
 theorem literal_connector_register_passive {F : AbstractOrdinalFIFO}
     (c : LiteralConnectorSpec F V) (d : V) (ls : List V) (x : V)
@@ -136,7 +136,7 @@ theorem literal_connector_register_passive {F : AbstractOrdinalFIFO}
     have ha : (ls++[x]).getD c.anchor d=ls.getD c.anchor d := by
       rw [List.getD_eq_getElem?_getD,List.getElem?_append_left hL,←List.getD_eq_getElem?_getD]
     have hm := ordinal_chain_position_sticky c.chain ls [x] d ls.length (ls++[x]).length rfl hL hEq
-    simp only [LiteralConnectorSpec.register,if_pos hL,if_pos hR,ha,hm,hEq]
+    simp only [LiteralConnectorSpec.register,ite_eq_left hL,ite_eq_left hR,ha,hm,hEq]
   · have hR : (ls++[x]).length≤c.anchor := by
       simp only [List.length_append,List.length_singleton]
       omega

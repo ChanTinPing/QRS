@@ -46,7 +46,7 @@ theorem native_cyclic_good_fine_fibre_iff
     intro x
     have hp := congrFun hPins x.val
     have hh : x.val∈D.1 := hK.symm ▸ x.property
-    rw [if_pos hh,if_pos x.property] at hp
+    rw [ite_eq_left hh,ite_eq_left x.property] at hp
     exact Option.some.inj hp
   · rintro ⟨hK,hp,hA⟩
     change D=C at hK
@@ -57,8 +57,8 @@ theorem native_cyclic_good_fine_fibre_iff
         (if i∈C.1 then some (e₀ i).val else none)
       have hK' : (i∈D.1)↔(i∈C.1) := by rw [hK]
       by_cases h : i∈C.1
-      · exact (if_pos (hK'.mpr h)).trans (by rw [hp ⟨i,h⟩,if_pos h])
-      · exact (if_neg (fun h'=>h (hK'.mp h'))).trans (if_neg h).symm
+      · exact (ite_eq_left (hK'.mpr h)).trans (by rw [hp ⟨i,h⟩,ite_eq_left h])
+      · exact (ite_eq_right (fun h'=>h (hK'.mp h'))).trans (ite_eq_right h).symm
     · change decide (G.comap (fun x : nativeForestPositions r D=>(e x.val).val)).IsAcyclic=
         decide (G.comap (fun x : nativeForestPositions r C=>(e₀ x.val).val)).IsAcyclic
       rw [hK,h0]
@@ -104,7 +104,7 @@ theorem native_cyclic_fine_read_uniform_frozen
   have hA : 0<eventProb P (NativeCyclicPinnedAcyclic G U r K e₀) :=
     eventProb_of_positive_atom _ _ _ h hu
   unfold nativeFiniteKeyFibre
-  rw [dif_pos hB]
+  rw [dite_eq_left hB]
   rw [native_cyclic_conditional_event_coincide P (fun e=>key e=key e₀)
     (NativeCyclicPinnedAcyclic G U r K e₀) hB hA
     (fun e=>native_cyclic_good_fine_fibre_iff G U r K e₀ e h0)]

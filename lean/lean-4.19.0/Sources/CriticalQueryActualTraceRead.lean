@@ -52,7 +52,7 @@ theorem trace_birth_count (G : SimpleGraph V) [DecidableRel G.Adj] (w : V)
     (i : Fin K) (o : Observation V) (hSame : (pathReadAt K hs tr i).2=fifoArrival o)
     (hGood : good (pathReadAt K hs tr i).1) :
     birthsOnPath (stoppedArrivals G w good) K hs tr i=(hostHits G w (observationBirth o)).card := by
-  rw [birthsOnPath_readAt,hSame,stoppedArrivals,if_pos hGood,fifoArrival_neighbor_count]
+  rw [birthsOnPath_readAt,hSame,stoppedArrivals,ite_eq_left hGood,fifoArrival_neighbor_count]
 
 #print axioms trace_birth_count
 end

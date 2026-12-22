@@ -134,7 +134,7 @@ theorem degree_native_finite_ratio
       (hHd _ (hDen u))
   apply degree_driver_rates_from_averaged_abort ((degreePhysicalGraph N g).Adj u) c fuel J M h S
     (hU u) (fun v hv=>⟨(hSeed v hv).1,(hSeed v hv).2.1⟩) hMass (hA.trans hO)
-  exact (add_le_add_left (hm₀ m hm) (err*q+B)).trans_eq (by ring)
+  exact (add_le_add_right (hm₀ m hm) (err*q+B)).trans_eq (by ring)
 
 #print axioms degree_native_finite_ratio
 end

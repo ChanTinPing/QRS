@@ -62,12 +62,12 @@ theorem staticFinite_centered_bounded_interval_limits
       simpa only [finitePositiveCancellationBound,div_eq_inv_mul,staticCommonGatedMoment_mul] using h
   · let R := Finset.Icc 3 L
     have h₁ : Tendsto (fun i=>∑ j∈R,finitePositiveCancellationBound (P i) (kept i) j (N i) b) atTop (𝓝 0) := by
-      simpa only [Finset.sum_const_zero] using tendsto_finset_sum R (fun j hj=>hB j (by
+      simpa only [Finset.sum_const_zero] using tendsto_finsetSum R (fun j hj=>hB j (by
         have := (Finset.mem_Icc.mp hj).1
         omega) (Finset.mem_Icc.mp hj).2)
     have h₂ : Tendsto (fun i=>∑ j∈R,staticCommonGatedMoment (P i) (kept i)
         (fun G=>physicalStaleChordCount G.1 j)/N i) atTop (𝓝 0) := by
-      simpa only [Finset.sum_const_zero] using tendsto_finset_sum R hStale
+      simpa only [Finset.sum_const_zero] using tendsto_finsetSum R hStale
     have hh := h₁.add h₂
     rw [add_zero] at hh
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hh
@@ -145,6 +145,6 @@ theorem actual_static_six_keep_tends_zero
   · have hCy := t4_actual_carrier_cycles_fixed_cap hInf (2*L+2) hK
     filter_upwards [fullKeep_loss_eventually hInf' P hP (fun i=>(actualPhysicalStaticMass_total _).le)
       L 2 (by norm_num) hCy] with i hi
-    simpa only [neg_div] using (t4ActualSixKeep_loss L (P i) (hP i)).trans (add_le_add_right hi _)
+    simpa only [neg_div] using! (t4ActualSixKeep_loss L (P i) (hP i)).trans (add_le_add_left hi _)
 
 end JSP960.BookPrivateCavity.SameM

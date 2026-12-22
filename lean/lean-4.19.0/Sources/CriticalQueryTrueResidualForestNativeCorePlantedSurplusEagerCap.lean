@@ -51,7 +51,7 @@ theorem forest_planted_actual_surplus_cost_on_small_reach
       · subst v
         simp [codegreeOff]
       · unfold codegreeOff
-        rw [if_neg hv]
+        rw [ite_eq_right hv]
         exact_mod_cast hB v x hv
     obtain ⟨hSub,hDeplete,_,_⟩ := forest_planted_physical_row_depletion G K S
       (show TrueBFSRun G S (forestPlantedFIFOState univ K.toList) ys F.state from hRun)

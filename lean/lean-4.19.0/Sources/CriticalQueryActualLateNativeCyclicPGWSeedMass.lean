@@ -22,7 +22,7 @@ theorem native_pgw_seed_order_code_card {L : ℕ} (j : Fin L→ℕ) :
       ∏ l : Fin L,(j l).factorial*(2*(l.val+4))^(j l) := by
   change Fintype.card (∀ l : Fin L, Equiv.Perm (Fin (j l)) × (Fin (j l)→Fin (2*(l.val+4))))=_
   simp only [Fintype.card_pi,Fintype.card_prod,Fintype.card_perm,Fintype.card_fin,
-    Fintype.card_fun,Finset.prod_const,Finset.card_univ]
+    Finset.prod_const,Finset.card_univ]
 
 theorem native_pgw_seed_count_mass_with_orbit {r L : ℕ} (μ : ℝ) (hμ : 0≤μ)
     (j : Fin L→Fin r) :
@@ -45,8 +45,6 @@ theorem native_pgw_seed_count_mass_with_orbit {r L : ℕ} (μ : ℝ) (hμ : 0≤
   rw [div_pow,pow_mul]
   push_cast
   field_simp [hC.ne',hJ.ne']
-  ring_nf
-  simp
 
 #print axioms native_pgw_seed_count_mass_with_orbit
 end

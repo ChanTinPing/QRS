@@ -64,7 +64,7 @@ theorem referenceAction_common_oracle_hsq
   let m := (R\s.found).card
   let L := s.queue.tail.toFinset.card
   have hm : m≤R.card := card_le_card sdiff_subset
-  have hSz : m=R.card-s.found.card := card_sdiff (referenceActionState_clean R g x i).found
+  have hSz : m=R.card-s.found.card := card_sdiff_of_subset (referenceActionState_clean R g x i).found
   change hsq (referenceActionFineKernel R g W q hp hq bin s) _ ≤
     2*(m:ℝ)*q^2+4*(((R.card:ℝ)-(m:ℝ))*q^2*(L:ℝ)+(m:ℝ)*q^3*(L:ℝ)^2)
   change g s ∧ s.processed.card<R.card at hActive
@@ -82,7 +82,7 @@ theorem referenceAction_common_oracle_hsq
     have hk : referenceActionFineKernel R g W q hp hq bin s=referenceNoneAction W := by
       simp [referenceActionFineKernel,hActive,hQ]
     rw [hk]
-    simp only [List.length_nil,if_true]
+    simp only [List.length_nil,ite_true]
     change hsq (referenceNoneAction W) (referenceNoneAction W) ≤ _
     rw [hsq_self]
     exact add_nonneg (by positivity)
@@ -90,7 +90,7 @@ theorem referenceAction_common_oracle_hsq
         (mul_nonneg (mul_nonneg (sub_nonneg.mpr (by exact_mod_cast hm)) (sq_nonneg q)) (Nat.cast_nonneg _))
         (by positivity)))
   | cons v Q =>
-    simp only [List.length_cons,Nat.add_one_ne_zero,if_false]
+    simp only [List.length_cons,Nat.add_one_ne_zero,ite_false]
     let b := visibleUpRates R.card q slots (v::Q).length s.found.card
     let hb := visibleUpRates_nonneg R.card q slots (v::Q).length s.found.card
     have hk : referenceActionFineKernel R g W q hp hq bin s=

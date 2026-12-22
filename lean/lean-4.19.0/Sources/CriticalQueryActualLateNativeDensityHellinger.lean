@@ -31,7 +31,7 @@ theorem native_bit_field_affinity {I : Type*} [Fintype I] [DecidableEq I]
   simp_rw [h p hp hp1,h q hq hq1,←prod_mul_distrib]
   rw [←Fintype.piFinset_univ,sum_prod_piFinset (univ : Finset Bool)
     (fun _ : I=>fun b=>√(bernWeight p b)*√(bernWeight q b))]
-  simp [Fintype.sum_bool,bernWeight,add_comm]
+  simp [bernWeight]
 
 theorem native_square_root_gap (p q : ℝ) (hp : 0≤p) (hq : 0<q) :
     (√p-√q)^2≤(p-q)^2/q := by
@@ -97,7 +97,7 @@ theorem native_conditioned_ratio_tv {A : Type*} [Fintype A]
   have hpos : 0≤d := (abs_nonneg _).trans hx
   change |x/a-y/b|≤_
   have hI : x/a-y/b=((x-y)-(y/b)*(a-b))/a := by
-    field_simp [ha.ne',hQ.ne']; ring
+    field_simp [ha.ne', show b ≠ 0 from hQ.ne']; ring
   rw [hI,abs_div,abs_of_pos ha]
   apply (div_le_div_of_nonneg_left (by positivity : 0≤2*d) hγ hC).ge.trans' ?_
   apply div_le_div_of_nonneg_right _ ha.le

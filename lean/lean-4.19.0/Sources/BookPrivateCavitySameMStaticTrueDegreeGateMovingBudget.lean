@@ -26,7 +26,7 @@ theorem degree_gate_sharp_prefix_cut_powers (N : ℝ) (hN : 1≤N)
     N^(-(2:ℝ)/7+1/10000000000-γ) ≤ N^(-(1:ℝ)/4) ∧
       N^(-(3:ℝ)/11+1/10000000000-γ) ≤ N^(-(1:ℝ)/4) ∧
       N^(-(1:ℝ)/3+1/10000000000-γ) ≤ N^(-(1:ℝ)/4) := by
-  repeat' constructor
+  refine ⟨?_, ?_, ?_⟩
   all_goals
     apply Real.rpow_le_rpow_of_exponent_le hN
     linarith only [hγ]

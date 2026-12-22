@@ -34,9 +34,9 @@ theorem native_query_small_support_tv_lower {A B : Type*} [Fintype A] [Fintype B
     intro y _
     by_cases hs : y∈S
     · by_cases hb : bad y
-      · simpa only [if_pos hs,if_pos hb] using le_add_of_nonneg_right hβ (a:=Q.mass y)
-      · simpa only [if_pos hs,if_neg hb,zero_add] using hAtom y hb
-    · rw [if_neg hs,if_neg hs,add_zero]
+      · simpa only [ite_eq_left hs,ite_eq_left hb] using le_add_of_nonneg_right hβ (a:=Q.mass y)
+      · simpa only [ite_eq_left hs,ite_eq_right hb,zero_add] using hAtom y hb
+    · rw [ite_eq_right hs,ite_eq_right hs,add_zero]
       split
       · exact Q.nonneg y
       · exact le_rfl
@@ -65,8 +65,8 @@ theorem native_quenched_support_tv_lower {V : Type*} [Fintype V] [DecidableEq V]
     (Q : FiniteLaw (Finset (Fin k×Fin k))) (bad : Finset (Fin k×Fin k)→Prop)
     (β : ℝ) (hβ : 0≤β) (hAtom : ∀ y, ¬bad y → Q.mass y≤β) :
     1-eventProb Q bad-(U.card:ℝ)^k*β≤halfMassL1 (nativeHostHoleLabelledLaw G U k hk d) Q := by
-  letI : Fintype (Fin k ↪ ↥U) := Fintype.ofFinite _
-  letI : Nonempty (Fin k ↪ ↥U) := physical_rank_injection_nonempty U k hk
+  let : Fintype (Fin k ↪ ↥U) := Fintype.ofFinite _
+  let : Nonempty (Fin k ↪ ↥U) := physical_rank_injection_nonempty U k hk
   rw [native_labelled_hole_is_uniform_injection]
   have hC : Fintype.card (Fin k ↪ ↥U)≤U.card^k := by
     have h := Fintype.card_le_of_injective

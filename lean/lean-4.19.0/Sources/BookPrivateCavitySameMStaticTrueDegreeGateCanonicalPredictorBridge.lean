@@ -19,7 +19,7 @@ theorem degree_gate_zero_native_mass_equals_private {E T : Type} [DecidableEq T]
     ∀ (e : E) (p : Option T) (t : ℝ), t∈Set.Icc (0:ℝ) 1→
       (C.gatedMass (degreeGateFixedTypeClock τ 0) n e p t).toReal =
       ((C.privateTapeLaw n e p) {x : C.PrivateTape n e p | C.tapeSurvives n e p t x}).toReal := by
-  letI : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
+  let : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
   induction n with
   | zero =>
     intro e p t _
@@ -57,7 +57,7 @@ theorem degree_gate_plain_finite_is_native_private (u v : ℕ) (base : Offer)
     degreeGateFiniteRoot (degreeGateCoverStart u v base) T (0,1) (fun _=>true) n =
       ((C.privateTapeLaw n e none) {x | C.tapeSurvives n e none 1 x}).toReal := by
   intro C e
-  letI : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
+  let : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
   rw [←degree_gate_sync_zero_plain (degreeGateCoverStart u v base) T (0,1) (fun _=>true) τ.1 n]
   have hv := degree_gate_sync_pay_eq_native_finite u v base g T hw hr n τ 0
   simp only [ENNReal.toReal_zero] at hv

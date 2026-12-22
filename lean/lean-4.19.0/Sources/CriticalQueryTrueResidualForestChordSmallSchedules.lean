@@ -25,10 +25,10 @@ theorem forest_chord_one_internal (U : Finset V) (F : Finset (V×V))
   have hI : v.1∈U ∧ v.2∈U ∧ root v.1=r ∧ root v.2=r ∧
       v.1≠v.2 ∧ rank v.1≤rank v.2 ∧ (v∈F ∨ v.swap∈F) := by
     by_cases h : rank e.1≤rank e.2
-    · simp only [v,if_pos h]
+    · simp only [v,ite_eq_left h]
       exact ⟨heU.1,heU.2,heRoot.1,heRoot.2,heNe,h,Or.inl he⟩
     · have h' := (not_le.mp h).le
-      simp only [v,if_neg h]
+      simp only [v,ite_eq_right h]
       exact ⟨heU.2,heU.1,heRoot.2,heRoot.1,heNe.symm,h',Or.inr (by simpa using he)⟩
   obtain ⟨h1,h2,hr1,hr2,hn,hRank,hF⟩:=hI
   let a := fun j=>if j=v.2 then some v.1 else none

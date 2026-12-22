@@ -29,7 +29,7 @@ theorem forest_core_catalog_oriented_count (G : SimpleGraph V) (m : ℕ) (hm : 3
       apply hind
       refine ⟨i,j,⟨?_,Ne.symm H.1,?_⟩,h⟩
       · rintro rfl
-        exact G.loopless _ h
+        exact G.loopless.irrefl _ h
       · intro he
         apply H.2
         rw [← he,add_sub_cancel_right]

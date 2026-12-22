@@ -36,8 +36,8 @@ theorem forest_repeat_three_arc_budget (P : V→V→ℝ) (b E : ℝ) (hb : 0≤b
   generalize ha : t.val=a at hp hLt
   obtain ⟨c,hc⟩ := Nat.exists_eq_add_of_le hLt.le
   have hcpos : 0<c := by omega
-  haveI : NeZero a := ⟨hp.ne'⟩
-  haveI : NeZero c := ⟨hcpos.ne'⟩
+  have : NeZero a := ⟨hp.ne'⟩
+  have : NeZero c := ⟨hcpos.ne'⟩
   subst n
   have he : t=Fin.natAdd a (0 : Fin c) := by apply Fin.ext; simpa using ha
   rw [he,forest_cyclic_tape_root_split]

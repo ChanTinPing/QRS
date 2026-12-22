@@ -18,7 +18,7 @@ theorem degree_gate_rank_filter_le (A : List Offer) (hA : A.Nodup)
       prob (rankOutcomeLaw (Fintype.equivFin (OfferType (A.filter keep))).symm) (fun ρ=>P (rankList ρ)) := by
   rw [←orderedEvent_mass_eq_uniform_rank A (fun B=>P (B.filter keep)),
     ←orderedEvent_mass_eq_uniform_rank (A.filter keep) P]
-  letI : IsProbabilityMeasure (JSP960.BookJointSurvival.offerClock (A.filter keep)) := by
+  let : IsProbabilityMeasure (JSP960.BookJointSurvival.offerClock (A.filter keep)) := by
     unfold JSP960.BookJointSurvival.offerClock JSP960.PriorityClockLaw.clockMeasure
     infer_instance
   exact ENNReal.toReal_mono (measure_ne_top _ _) (orderedEvent_restrict_mass_le A hA keep (fun B=>P B=true))

@@ -2,7 +2,7 @@ module
 
 public import BookPrivateCavityDepth
 public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Algebra.GeomSum
+public import Mathlib.Algebra.Order.Field.GeomSum
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
@@ -43,7 +43,7 @@ theorem degree_gate_exponential_window_sum (A : Finset ℕ) (S : ℝ) (hS : 0≤
     (∑ m∈A,(4*S)^m/(Nat.factorial m:ℝ))≤Real.exp (4*S) := by
   have H : HasSum (fun m : ℕ=>(4*S)^m/(Nat.factorial m:ℝ)) (Real.exp (4*S)) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   rw [←H.tsum_eq]
   exact H.summable.sum_le_tsum A (fun m _=>by positivity)
 
@@ -55,7 +55,7 @@ theorem degree_gate_two_arm_tail (A : Finset ℕ) (L : ℕ) (S : ℝ) (hS : 0≤
     (∑ m∈A,(4*S)^m/(Nat.factorial m:ℝ))≤(1/2:ℝ)^L*Real.exp (8*S) := by
   have H : HasSum (fun m : ℕ=>(8*S)^m/(Nat.factorial m:ℝ)) (Real.exp (8*S)) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   calc
     _ = ∑ m∈A,(1/2:ℝ)^m*((8*S)^m/(Nat.factorial m:ℝ)) := by
       apply sum_congr rfl

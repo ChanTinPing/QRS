@@ -137,7 +137,7 @@ theorem cycleFold_edge (A : V→V→Bool) (hZ : ∀ x,A x x=false) (hn : 2≤Fin
     by_cases h : a=b
     · subst b
       simp [edgeWeight,hZ]
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
   simp_rw [he]
   change ((Fintype.card V:ℝ)-3)*((Fintype.card V:ℝ)-2)*(∑ a,observedDegree A a)=_
   rw [degree_sum_eq A _ (observedDegree_centered_zero A hn)]

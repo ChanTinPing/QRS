@@ -38,7 +38,7 @@ theorem degree_gate_completion_budget {X : Type*} [DecidableEq X]
         _ ≤ ∑ _x∈next u k,h^(K.count .fresh)*L^(K.count .repeated) := sum_le_sum (fun x _=>ih _)
         _ = _ := by simp
     apply hcard.trans
-    cases k <;> simp [List.count_cons,degreeGateSlotBudget,pow_succ]
+    cases k <;> simp [pow_succ]
     · calc
         _ ≤ h*(h^(K.count .fresh)*L^(K.count .repeated)) := Nat.mul_le_mul_right _ (hNext u .fresh)
         _ = _ := by ring

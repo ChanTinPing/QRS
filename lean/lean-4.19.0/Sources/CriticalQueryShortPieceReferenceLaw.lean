@@ -20,7 +20,7 @@ theorem normalized_earlier_kernel_product (d : V) (n : ℕ)
     (∑ v : Fin n→V,∏ i,(K v i).mass (v i))=1 := by
   induction n with
   | zero =>
-    letI : Unique (Fin 0→V) := ⟨⟨fun j=>j.elim0⟩,fun f=>funext (fun j=>j.elim0)⟩
+    let : Unique (Fin 0→V) := ⟨⟨fun j=>j.elim0⟩,fun f=>funext (fun j=>j.elim0)⟩
     simp only [Finset.univ_eq_empty,prod_empty,sum_const,card_univ,Fintype.card_unique,nsmul_eq_mul,
       Nat.cast_one,mul_one]
   | succ n ih =>

@@ -48,7 +48,7 @@ theorem referenceNoneAction_event (W : ℕ) (E : VisibleFIFOReport J W→Prop) [
   unfold referenceNoneAction
   rw [reference_event_mapLaw]
   unfold eventProb
-  by_cases he : E none <;> simp [he,Function.comp_def,nilLaw]
+  by_cases he : E none <;> simp [he,nilLaw]
 
 theorem reference_action_output_given_augmented_tape
     (R : Finset V) (g : RefFIFOState V→Prop) (W i : ℕ)
@@ -129,7 +129,7 @@ theorem reference_action_output_given_augmented_tape
       rw [hE]
       simp_rw [hOut]
       unfold referenceActionFineKernel
-      simp only [hG,if_true,hQ,List.head?_cons,true_and]
+      simp only [hG,ite_true,hQ,List.head?_cons,true_and]
       rw [reference_event_mapLaw]
       exact hAdj.trans (mul_comm _ _)
   · apply hNone

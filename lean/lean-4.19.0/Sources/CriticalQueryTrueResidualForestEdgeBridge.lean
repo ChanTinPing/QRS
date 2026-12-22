@@ -39,15 +39,14 @@ theorem forest_acyclic_with_edge_iff (G : SimpleGraph V) (u v : V)
   have hDel := forest_withEdge_remove G u v hna
   have hB : H.IsBridge s(u,v) ↔ ¬G.Reachable u v := by
     rw [SimpleGraph.isBridge_iff]
-    change H.Adj u v ∧ ¬(forestWithEdge G u v\SimpleGraph.fromEdgeSet {s(u,v)}).Reachable u v ↔ _
+    change ¬(forestWithEdge G u v\SimpleGraph.fromEdgeSet {s(u,v)}).Reachable u v ↔ _
     rw [hDel]
-    simp [hAdj]
   constructor
   · intro h
     exact hB.mp ((SimpleGraph.isAcyclic_iff_forall_adj_isBridge.mp h) hAdj)
   · intro h x w hc
     have hBr := hB.mpr h
-    have hNot : s(u,v)∉w.edges := (SimpleGraph.isBridge_iff_adj_and_forall_cycle_not_mem.mp hBr).2 w hc
+    have hNot : s(u,v)∉w.edges := hBr.notMem_edges_of_isCycle hc
     have hSub : ∀ e∈w.edges,e∈G.edgeSet := by
       refine Sym2.ind (fun a b=>?_ )
       intro he

@@ -23,7 +23,7 @@ theorem fixedShortCycle_mask_small (L : ℕ) :
   simp only [mul_zero,zero_add] at h
   filter_upwards [h.eventually_le_const (by norm_num : (0:ℝ)<1/2),eventually_ge_atTop (1:ℝ)] with n hn hOne
   intro j hj
-  exact (add_le_add_right (mul_le_mul_of_nonneg_right
+  exact (add_le_add_left (mul_le_mul_of_nonneg_right
     (by exact_mod_cast (Finset.mem_Icc.mp hj).2) (Real.rpow_nonneg (by linarith) _)) _).trans hn
 
 set_option maxHeartbeats 500000 in

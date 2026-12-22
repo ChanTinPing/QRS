@@ -51,7 +51,7 @@ theorem decoded_birth_neighborhood_splice (G : SimpleGraph V) [DecidableRel G.Ad
     literalInducedPairs G (D∪B)=literalInducedPairs G D∪decodedBirthPairs p B M := by
   ext ab
   rcases ab with ⟨a,b⟩
-  simp only [literalInducedPairs,mem_filter,Finset.mem_product,Prod.fst,Prod.snd,mem_union,decoded_birth_pair_membership]
+  simp only [literalInducedPairs,mem_filter,Finset.mem_product,mem_union,decoded_birth_pair_membership]
   constructor
   · rintro ⟨⟨ha,hb⟩,hAdj⟩
     rcases ha with ha|ha <;> rcases hb with hb|hb
@@ -102,10 +102,10 @@ theorem true_fifo_restart_no_new_edges (G : SimpleGraph V) [DecidableRel G.Adj]
   have hm := hT.2.2.2.2.2.2.1
   ext ab
   rcases ab with ⟨a,b⟩
-  simp only [literalInducedPairs,mem_filter,Finset.mem_product,Prod.fst,Prod.snd,mem_insert]
+  simp only [literalInducedPairs,mem_filter,Finset.mem_product,mem_insert]
   constructor
   · rintro ⟨⟨ha|ha,hb|hb⟩,he⟩
-    · subst a; subst b; exact (G.loopless _ he).elim
+    · subst a; subst b; exact (G.irrefl he).elim
     · subst a; exact (hm b hb x hx he.symm).elim
     · subst b; exact (hm a ha x hx he).elim
     · exact ⟨⟨ha,hb⟩,he⟩

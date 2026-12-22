@@ -30,7 +30,7 @@ theorem actual_host_two_step_delta (G : SimpleGraph V) [DecidableRel G.Adj] (x y
   · subst x
     simp [codegreeOff,degreeReal,neighbors,hostHits,filter_filter]
   · unfold codegreeOff
-    rw [if_neg he,if_neg he,add_zero]
+    rw [ite_eq_right he,ite_eq_right he,add_zero]
     apply congrArg (fun s : Finset V=>(s.card:ℝ))
     ext z
     simp only [neighbors,hostHits,mem_filter,mem_univ,true_and,and_comm]
@@ -47,7 +47,7 @@ theorem actual_codegree_perron_exact_column (G : SimpleGraph V) [DecidableRel G.
   rw [hIt] at hp
   unfold hostDot at hp
   simp_rw [actual_host_two_step_delta,add_mul,sum_add_distrib,ite_mul,zero_mul,
-    sum_ite_eq',mem_univ,if_true] at hp
+    sum_ite_eq',mem_univ,ite_true] at hp
   linarith only [hp]
 
 theorem actual_codegree_perron_coefficient (G : SimpleGraph V) [DecidableRel G.Adj]

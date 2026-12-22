@@ -17,7 +17,7 @@ theorem half_mass_l1_same_source_agree_except
   intro S
   change |(∑ x∈S,pushMass f P.mass x)-(∑ x∈S,pushMass g P.mass x)| ≤ _
   rw [eventMass_pushMass,eventMass_pushMass]
-  simp only [sum_filter,mem_univ,true_and]
+  simp only [sum_filter]
   rw [←sum_sub_distrib]
   apply (abs_sum_le_sum_abs _ _).trans
   unfold probability

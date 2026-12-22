@@ -17,7 +17,7 @@ theorem canonical_advance_unseen_subset (G : SimpleGraph V) [DecidableRel G.Adj]
   | some z =>
     cases z <;> simp only [canonicalAdvance,hQ]
     all_goals try exact Subset.rfl
-    all_goals split <;> first | exact erase_subset _ _ | exact sdiff_subset | exact Subset.rfl
+    split <;> first | exact erase_subset _ _ | exact sdiff_subset | exact Subset.rfl
 
 omit [Fintype V] in
 theorem ordered_advance_unseen_subset (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -57,7 +57,7 @@ theorem ordered_positive_pop_update
       (drawnOrderFinset m.val w).card≤T.quota ∧
       T.quota-(drawnOrderFinset m.val w).card≤(T.state.unseen\hostHits G x T.state.unseen).card :=
     ⟨hS,by rwa [hh],by rwa [hh]⟩
-  simp only [orderedCanonicalAdvance,hq,orderedChildPayload,dif_pos hf]
+  simp only [orderedCanonicalAdvance,hq,orderedChildPayload,dite_eq_left hf]
   rw [hh]
 
 set_option maxHeartbeats 1200000 in
@@ -88,7 +88,7 @@ theorem ordered_actual_support_atom_slice_identity
         apply eqLaw_of_mass
         funext a
         simp [orderedActualStep,orderedActualCount,orderedCursorUpdate,arrivalLaw,integerArrival,join,dummy,mapLaw,pushMass,
-          nilLaw,Fintype.sum_unique,Prod.ext_iff,arrivalPointLaw]
+          Prod.ext_iff,arrivalPointLaw]
         split <;> simp_all [eq_comm]
       have h0 : a=(none,none) := by
         change 0<M.mass a at ha
@@ -108,7 +108,7 @@ theorem ordered_actual_support_atom_slice_identity
       have hU : U.Nonempty := ⟨x,hx⟩
       have hQ' : canonicalArrival T=.root U hU := by
         have hOn : T.state.unseen.Nonempty ∧ 0<T.quota:=⟨hU,hK'⟩
-        simp only [canonicalArrival,hQ,dif_pos hOn,U]
+        simp only [canonicalArrival,hQ,dite_eq_left hOn,U]
       have hUn : T'.state.unseen=U.erase x := congrArg LiveState.unseen h.1
       have hQt : T'.quota=k := by simpa only [hK,Nat.succ_sub_one] using h.2
       have hk : k≤(U.erase x).card := by rw [←hUn,←hQt]; exact T'.valid

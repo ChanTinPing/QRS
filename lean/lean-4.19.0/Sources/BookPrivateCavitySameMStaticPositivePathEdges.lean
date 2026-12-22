@@ -57,21 +57,21 @@ theorem rawPositivePathEdge_injective {L : ℕ} :
       have h' := Sum.inr.inj (congrArg Prod.fst h)
       exact congrArg Sum.inl (Fin.ext (congrArg (fun i : Fin (L+1)=>i.val) h'))
     | inr y =>
-      exact False.elim (Sum.noConfusion (congrArg Prod.fst h))
+      exact nomatch congrArg Prod.fst h
   | inr x =>
     cases y with
     | inl y =>
-      exact False.elim (Sum.noConfusion (congrArg Prod.fst h))
+      exact nomatch congrArg Prod.fst h
     | inr y => exact congrArg Sum.inr (Sum.inr.inj (congrArg Prod.snd h))
 
 theorem rawPositivePathEdge_no_reverse {L : ℕ} (x y : Fin L⊕Fin (L+1)) :
     rawPositivePathEdge x≠((rawPositivePathEdge y).2,(rawPositivePathEdge y).1) := by
   intro h
   cases x with
-  | inr x => cases y <;> exact Sum.noConfusion (congrArg Prod.fst h)
+  | inr x => cases y <;> exact nomatch congrArg Prod.fst h
   | inl x =>
     cases y with
-    | inr y => exact Sum.noConfusion (congrArg Prod.snd h)
+    | inr y => exact nomatch congrArg Prod.snd h
     | inl y =>
       have hx := congrArg Fin.val (Sum.inr.inj (congrArg Prod.fst h))
       have hy := congrArg Fin.val (Sum.inr.inj (congrArg Prod.snd h))

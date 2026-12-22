@@ -32,7 +32,7 @@ theorem degree_gate_actual_prefix_semigroup {a v : ℝ} (ha : 0<a) (hv : 0<v)
       let hT : ∀ t∈T,Eligible G t := fun _ ht=>(mem_filter.mp ht).2
       let D := wheelCutDensity N (lowerCommonM₀ N) i
       ∀ (_w : CutEdge G),∀ t∈Set.Icc 0 (degreeGateNormHorizon D),
-        ‖exp ℝ ((-t) • physicalTransition G T hT D)‖ ≤ (N:ℝ)^v := by
+        ‖exp ((-t) • physicalTransition G T hT D)‖ ≤ (N:ℝ)^v := by
   let j := 36
   let γ := (a/4)/(2*((2^(j+1):ℕ):ℝ))
   have hγ : 0<γ := by dsimp [γ]; positivity

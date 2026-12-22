@@ -38,9 +38,9 @@ theorem forest_same_source_random_kernel_agree_except
   · apply mul_le_mul_of_nonneg_left _ (P.nonneg x)
     change halfMassL1 (K x) (J x)≤(if bad x then (1:ℝ) else 0)
     by_cases hb : bad x
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       exact native_halfMassL1_unit _ _
-    · rw [if_neg hb,h x hx hb]
+    · rw [ite_eq_right hb,h x hx hb]
       simp [halfMassL1]
   · have hz : P.mass x=0 := le_antisymm (le_of_not_gt hx) (P.nonneg x)
     simp [hz]
@@ -106,7 +106,7 @@ theorem forest_planted_actual_canvas_comparison
     intro X hx hE
     have hX : X∈U.powersetCard k := by
       by_contra h
-      have he : P.mass X=0 := by unfold P retainedSliceLaw; exact if_neg h
+      have he : P.mass X=0 := by unfold P retainedSliceLaw; exact ite_eq_right h
       exact hx.ne' he
     have hXu := (mem_powersetCard.mp hX).1
     have hXS : (K∪X)∩U=X := by
@@ -146,7 +146,7 @@ theorem forest_planted_actual_canvas_comparison
       (fun x=>(hΔ x).trans hCap) hFin hClean
     change ideal (z X)=_
     unfold forestPlantedPhysicalCanvasKernel
-    simp only [dif_pos hR,dif_pos hSize]
+    simp only [dite_eq_left hR,dite_eq_left hSize]
     exact hDec
   have hCheb : probability P E₂≤(n:ℝ)*((n:ℝ)*(B:ℝ)*((k:ℝ)/N)) := by
     rw [forest_probability_indicator_as_mean,pathMean_sliceLaw U k hk]
@@ -164,10 +164,10 @@ theorem forest_planted_actual_canvas_comparison
     by_cases hX : E₂ X
     · have hh : F₂ := hX
       dsimp only [F₂] at hh
-      simp only [if_pos hX,if_pos hh,le_rfl]
+      simp only [ite_eq_left hX,ite_eq_left hh,le_rfl]
     · have hh : ¬F₂ := hX
       dsimp only [F₂] at hh
-      simp only [if_neg hX,if_neg hh,le_rfl]
+      simp only [ite_eq_right hX,ite_eq_right hh,le_rfl]
   have hTail : probability P E₁≤sliceMean U k (fun X=>if E₁ X then (1:ℝ) else 0) := by
     rw [forest_probability_indicator_as_mean,pathMean_sliceLaw U k hk]
     apply le_of_eq

@@ -53,7 +53,7 @@ theorem late_degree_actual_wedge_compare {a : ℝ} (ha : 0<a) (haη : a≤2*shar
     · exact hzG
   let r : R := ⟨_,hyF⟩
   let s : R := ⟨_,hzF⟩
-  letI : Nonempty R := ⟨r⟩
+  let : Nonempty R := ⟨r⟩
   have hrs : r≠s := fun h=>late_degree_wedge_edge_ne v y z hne (congrArg Subtype.val h)
   have hFCard : F.card=2 := late_degree_wedge_card v y z hne
   have hFree (t : Offer) : ¬faceEdges t⊆F := by
@@ -93,7 +93,7 @@ theorem late_degree_actual_wedge_compare {a : ℝ} (ha : 0<a) (haη : a≤2*shar
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     exact_mod_cast hRows ⟨_,hF hwF⟩
   refine ⟨fuel+1,hm,P r,P s,hApp y hyF,hApp z hzF,?_⟩
-  simpa only [lateDegreeWedgeRisk,if_neg hne,lateDegreeActualTemplateRisk] using
+  simpa only [lateDegreeWedgeRisk,ite_eq_right hne,lateDegreeActualTemplateRisk] using
     degree_late_host_pair_marginal_abs T G F hF (by omega) hND U _ rfl hSort
       (late_degree_wedge_label_cover v y z) hFree d n B D hD hVert hRows fuel hf hdf
       (hSite e).1 r s hrs

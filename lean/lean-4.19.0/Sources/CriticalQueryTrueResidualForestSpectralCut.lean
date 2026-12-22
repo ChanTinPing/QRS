@@ -61,7 +61,7 @@ theorem forest_spectral_small_removed_set [DecidableEq X] (H S : Finset X) (hS :
   have hs0 : 0<s := by unfold s; exact_mod_cast Nat.pos_of_ne_zero hs
   have hsN : 4*s≤n := by unfold s n; exact_mod_cast hSmall
   have hn0 : 0≤n := by positivity
-  have hT : (H\S).card=H.card-S.card := card_sdiff hS
+  have hT : (H\S).card=H.card-S.card := card_sdiff_of_subset hS
   have hT' : ((H\S).card:ℝ)=n-s := by
     rw [hT,Nat.cast_sub (card_le_card hS)]
   have h := forest_spectral_cut_square H A q L hOp S (H\S) hS sdiff_subset
@@ -78,7 +78,7 @@ theorem forest_spectral_small_removed_set [DecidableEq X] (H S : Finset X) (hS :
     rw [he]
     exact h.trans (mul_le_mul_of_nonneg_left (sub_le_self n hs0.le) (by positivity))
   change s*(q*n)^2≤_
-  apply (mul_le_mul_left hs0).mp
+  apply (mul_le_mul_iff_right₀ hs0).mp
   linarith only [hTotal,show s*(s*(q*n)^2)=16*(s*(q*n/4))^2 by ring,
     show s*(16*L^2*n)=16*(L^2*s*n) by ring]
 end

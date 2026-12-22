@@ -113,6 +113,6 @@ theorem t4_free_book_M2_bound (r : ℕ) (hr : 1≤r) (hr3 : r≤3)
     hη.le hη1 (by norm_num)
     (by simpa using hOne) (by simpa using hTwo) (by simpa using hOverlap)
   change _≤_
-  simpa only [t4FreeBookM2,t4BookTotal,literalPositiveCount,U,e,ok,Fintype.card_fin,Real.rpow_two] using h
+  simpa only [t4FreeBookM2,t4BookTotal,literalPositiveCount,U,e,ok,Fintype.card_fin,Real.rpow_two] using! h
 end
 end JSP960.BookPrivateCavity.SameM

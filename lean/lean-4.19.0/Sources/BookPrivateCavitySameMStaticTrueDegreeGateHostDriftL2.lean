@@ -21,8 +21,7 @@ theorem degree_gate_signed_and_absolute_guarded_L2 (T : Finset Offer) (good : �
     guardedHostMean T good (fun G=>∑ e∈X G,(F G e)^2) i 0 G₀≤P*Q := by
   refine (degree_gate_guarded_mean_mono_terminal T good
     (fun G=>∑ e∈X G,(F G e)^2) (fun G=>P*(∑ e∈X G,|F G e|)) i 0 G₀ (fun G hG=>?_)).trans ?_
-  · dsimp only
-    rw [mul_sum]
+  · rw [mul_sum]
     apply sum_le_sum
     intro e he
     have H := mul_le_mul_of_nonneg_right (hSigned G (by simpa using hG) e he) (abs_nonneg (F G e))

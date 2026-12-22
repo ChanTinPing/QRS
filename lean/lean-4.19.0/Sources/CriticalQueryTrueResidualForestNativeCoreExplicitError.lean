@@ -76,7 +76,7 @@ theorem forest_true_hole_core_explicit_error (G : SimpleGraph V) [DecidableRel G
   have hJ := forest_core_overlap_exponent_bound Q q A Λ hq.le hq1 hA
     (fun F hF=>by have := hmin F hF; omega) hA' hΛ
   exact ⟨(Real.exp_le_exp.mpr (sub_le_sub_left hV _)).trans hP.1,
-    hP.2.trans (Real.exp_le_exp.mpr (add_le_add_left hJ _))⟩
+    hP.2.trans (Real.exp_le_exp.mpr (add_le_add_right hJ _))⟩
 
 #print axioms forest_core_diagonal_exponent_bound
 #print axioms forest_true_hole_core_explicit_error

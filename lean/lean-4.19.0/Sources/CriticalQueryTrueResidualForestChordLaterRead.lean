@@ -140,14 +140,14 @@ theorem forest_reveal_selected_bounds (H : Finset X) (P : ℕ→List X→X→ℝ
     intro j h hh
     by_cases hj : j∈J
     · simpa [B,hj] using hTest j hj h hh
-    · simp only [B,if_neg hj]
+    · simp only [B,ite_eq_right hj]
       rw [←hNorm j h hh]
       exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun x hx _=>hP _ _ _ hx)
   have hU := forest_reveal_product_upper H P T B hB hP he n 0 h hh
   rw [show (∏ k∈range n,B (0+k))=∏ k∈range n,B k from by simp] at hU
   have hProd : (∏ k∈range n,B k)=u^J.card := by
-    rw [←prod_subset hJ (fun j hj hj'=>if_neg hj')]
-    simp [B]
+    rw [←prod_subset hJ (fun j hj hj'=>ite_eq_right hj')]
+    simp
   exact hProd ▸ hU
 
 end

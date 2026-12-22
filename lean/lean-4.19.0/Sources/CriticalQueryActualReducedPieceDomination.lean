@@ -45,7 +45,7 @@ theorem actual_reduced_piece_product_domination
       (reduced_piece_local_earlier m pos b (hMono b) Src)
     (mapLaw Q (fun z b i=>(labels z).getD (pos b i) d)).mass v≤
       (∏ b,∏ i,(Src b i).multiplier)*(independentPieceLaws R).mass v := by
-  letI : Nonempty V := ⟨d⟩
+  let : Nonempty V := ⟨d⟩
   dsimp only
   let p := fun w : Sigma (fun b=>Fin (m b))=>pos w.1 w.2
   let c : (w : Sigma (fun b=>Fin (m b)))→ReducedStencilSource F p w := by
@@ -73,8 +73,11 @@ theorem actual_reduced_piece_product_domination
     rcases i with ⟨b,i⟩
     have H := hMix b i
     dsimp only [c]
-    cases hS : Src b i <;> simp only [hS,ReducedStencilSource.intoSigma] at H ⊢
-    all_goals exact H
+    cases hS : Src b i with
+    | root _ => simp only [ReducedStencilSource.intoSigma]
+    | mixed _ _ _ => simpa only [hS,ReducedStencilSource.intoSigma] using H
+    | short _ _ _ => simp only [ReducedStencilSource.intoSigma]
+
   have hWait (i : Sigma (fun b=>Fin (m b))) :
       (chronologicalOrderedBirths h).length≤match c i with
       | .root _ => p i
@@ -87,8 +90,11 @@ theorem actual_reduced_piece_product_domination
   have H := actual_reduced_stencil_atom_upper G Wh T W d h n a hL hLen hAct hHalfRoot hHalfChild
     p F hF c (fun i=>by
       have hm := hMix' i
-      cases ci : c i <;> simp only [ci] at hm ⊢
-      all_goals exact hm)
+      cases ci : c i with
+      | root _ => simp only
+      | mixed _ _ _ => simpa only [ci] using hm
+      | short _ _ _ => simp only)
+
     hN (fun i=>by
       have hw := hWait i
       cases ci : c i <;> simp only [ci] at hw ⊢
@@ -112,7 +118,7 @@ theorem actual_reduced_piece_product_domination
     unfold mapLaw pushMass probability
     apply sum_congr rfl
     intro z _
-    by_cases hz : (fun b i=>(labs z).getD (pos b i) d)=v <;> simp [hz]
+    by_cases hz : (fun b i=>(labs z).getD (pos b i) d)=v <;> simp
   change (mapLaw Q (fun z b i=>(labs z).getD (pos b i) d)).mass v≤_
   rw [hMass,hE]
   apply H.trans_eq

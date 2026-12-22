@@ -23,7 +23,7 @@ theorem forest_decode_encode_physical_ear {n M : ℕ} (c : ForestCyclicEarCode V
   simp only [forestDecodePhysicalEar,forestEncodePhysicalEar,List.ofFn_get]
 
 theorem forest_adjacency_open_tape_weight_one (G : SimpleGraph V) (x y : V) (j : ℕ) (f : Fin j→V)
-    (h : List.Chain' G.Adj (x::(List.ofFn f++[y]))) :
+    (h : List.IsChain G.Adj (x::(List.ofFn f++[y]))) :
     forestOpenTapeWeight (forestAdjMatrix G) j x y f=1 := by
   induction j generalizing x with
   | zero =>
@@ -31,8 +31,8 @@ theorem forest_adjacency_open_tape_weight_one (G : SimpleGraph V) (x y : V) (j :
     simp [forestOpenTapeWeight,forestAdjMatrix,he]
   | succ j ih =>
     rw [List.ofFn_succ] at h
-    change List.Chain' G.Adj (x::f 0::(List.ofFn (fun i=>f i.succ)++[y])) at h
-    rw [List.chain'_cons] at h
+    change List.IsChain G.Adj (x::f 0::(List.ofFn (fun i=>f i.succ)++[y])) at h
+    rw [List.isChain_cons_cons] at h
     simp [forestOpenTapeWeight,forestAdjMatrix,h.1,ih _ _ h.2]
 
 variable [Fintype V] [DecidableEq V]
@@ -55,7 +55,7 @@ theorem forest_real_ear_domain_weight_exact {G : SimpleGraph V} {n k M : ℕ}
     _ (A.code i).outside.get (by simpa only [List.ofFn_get] using hChain)
   unfold forestEncodePhysicalEar forestActualEarWeight
   dsimp only
-  rw [if_neg hTest,hOne,mul_one]
+  rw [ite_eq_right hTest,hOne,mul_one]
 
 omit [Fintype V] in
 theorem ForestActualEarChart.outside_len_le_size {G : SimpleGraph V} {n k : ℕ}

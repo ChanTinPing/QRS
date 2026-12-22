@@ -36,10 +36,18 @@ theorem old_count_le_charge (x0 : V) (i : ℕ) :
     (C.oldCount x0 i:ℝ)≤C.triCharge x0 i := by
   let A := hostHits G (C.parent x0 i) P
   let D := (C.state i).processed
-  have hh := true_rare_near_far G A A ∅ D Subset.rfl (by simp)
+
   have hb : (C.oldCount x0 i)≤∑ z∈A,(hitsNat G D z).choose 2 := by
-    simpa only [empty_union,hitsNat,hostHits,filter_empty,card_empty,sum_const_zero,
-      zero_add,sdiff_self,bot_eq_empty,sum_empty,oldCount,oldHistoryLoss,A,D] using hh
+    change (∑ z ∈ A, hitsNat G D z) - (A.filter fun z => 1 ≤ hitsNat G D z).card ≤ _
+    have hsum := Finset.sum_le_sum (s := A) (fun z _ => show
+      hitsNat G D z ≤ (if 1 ≤ hitsNat G D z then 1 else 0) + (hitsNat G D z).choose 2 from by
+        rcases hm : hitsNat G D z with _ | m
+        · simp
+        · simp only [Nat.succ_le_succ_iff, Nat.zero_le, ite_true, Nat.choose_succ_succ, Nat.choose_one_right]
+          omega)
+    rw [Finset.sum_add_distrib, ← Finset.card_filter] at hsum
+    omega
+
   have hc := (Nat.cast_le (α:=ℝ)).2 hb
   push_cast at hc
   exact hc

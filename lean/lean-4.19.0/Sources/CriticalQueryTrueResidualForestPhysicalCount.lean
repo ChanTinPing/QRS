@@ -88,10 +88,11 @@ theorem forest_physical_count_log_of_messages (H : Finset X) (A : X→X→ℝ) (
     have he := forest_normalizer_degree_child H w (d k) C (fun u=>m u.1.val)
       T Dtilt M v hw hw1 hsize (hdMean k hk) (hdL k hk) hmean
       (fun u hu=>(hm u.1.val u.1.property).2)
-    refine he.trans (add_le_add_left (mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg T)) v)
+    refine he.trans (add_le_add_right (mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg T)) v)
     have hpos : 0≤Dtilt := (Real.sqrt_nonneg _).trans (hdL 0 (Nat.zero_le _))
     apply pow_le_pow_left₀ (by positivity)
-    exact add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hC) hM) _
+    have hCr : (↑(forestOccurrenceChildren b a).card : ℝ) ≤ (b : ℝ) := by exact_mod_cast hC
+    exact add_le_add_right (mul_le_mul_of_nonneg_right hCr hM) _
   have hLocal : ∀ z ∈ forestNormFactors H w P phi t,1/2≤z ∧ |z-1|≤q := by
     intro z hz
     obtain ⟨c,hc,rfl⟩ := forest_norm_factor_origin H w P phi t z hz

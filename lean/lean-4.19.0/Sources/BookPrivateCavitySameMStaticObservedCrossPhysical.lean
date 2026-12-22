@@ -13,7 +13,8 @@ theorem canonicalColour_exclusive_support {k : ℕ} (G : StaticParityGraphType V
   ext x
   have hh := parityCanonical_xorTip_iff G x
   unfold xorTip at hh
-  simp [canonicalColourRows,xorRowsSupport,rowExclusiveSupport,hh.symm,ne_comm]
+  simp only [xorRowsSupport,rowExclusiveSupport,Finset.mem_filter,Finset.mem_univ,true_and]
+  simp [canonicalColourRows,hh.symm,ne_comm]
 
 theorem canonicalColour_component_literal {k : ℕ} (G : StaticParityGraphType V k) :
     literalRowComponent (parityGraphOutside G) (canonicalColourRows G.1) (parityGraphOutside_sym G)
@@ -231,6 +232,6 @@ theorem staticCommon_root_cross_second {k : ℕ} (hk : k<2)
   change rootCrossColor G.1 (physicalColorCenter G.1) u v (staticActualComp G u v)=
     canonicalCrossPayoff (relabelStaticGraph e G) at he
   rw [he]
-  cases hG : kept G <;> simp [hG]
+  cases kept G <;> simp
 
 end JSP960.BookPrivateCavity.SameM

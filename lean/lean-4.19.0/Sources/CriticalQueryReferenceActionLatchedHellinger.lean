@@ -79,11 +79,11 @@ theorem referenceAction_uniform_latched_hsq
         _ ≤ (((R.card:ℝ)-s.found.card)*q) := mul_le_mul_of_nonneg_right (by linarith) hp
     have H := referenceAction_common_oracle_hsq R G W i q hp hq b (rankBinSize B) x h hRun hDec hSlot hG
     rw [show referenceLatchedIdeal R.card W J B q g h=visibleFIFOPoisson R.card W q (rankBinSize B) h by
-      exact if_pos hD]
+      exact ite_eq_left hD]
     apply H.trans
     simp only [referenceActionBill]
     have hD' : (R.card:ℝ)-(R\s.found).card=(s.found.card:ℝ) := by
-      rw [card_sdiff hClean.found,Nat.cast_sub hSub]; ring
+      rw [card_sdiff_of_subset hClean.found,Nat.cast_sub hSub]; ring
     rw [hD']
     have h1 := mul_le_mul_of_nonneg_right (show ((R\s.found).card:ℝ)≤R.card by exact_mod_cast hm) (sq_nonneg q)
     have h2 := mul_le_mul (mul_le_mul_of_nonneg_right hf (sq_nonneg q)) hL
@@ -94,8 +94,8 @@ theorem referenceAction_uniform_latched_hsq
       (sq_nonneg _) (by positivity : 0≤(R.card:ℝ)*q^3)
     linarith
   · have hNS : ¬(G s ∧ s.processed.card<R.card) := fun H=>hD (ha.1.mp H.1)
-    rw [show referenceLatchedIdeal R.card W J B q g h=referenceNoneAction W by exact if_neg hD]
-    simp only [referenceActionFineKernel,hNS,if_false,hsq_self]
+    rw [show referenceLatchedIdeal R.card W J B q g h=referenceNoneAction W by exact ite_eq_right hD]
+    simp only [referenceActionFineKernel,hNS,ite_false,hsq_self]
     unfold referenceActionBill
     positivity
 

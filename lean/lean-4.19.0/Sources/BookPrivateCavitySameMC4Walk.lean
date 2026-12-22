@@ -34,7 +34,7 @@ theorem cycleWeight_split (B : V → V → ℝ) (hZ : ∀ v,B v v=0) (a b c d : 
   split
   · rfl
   · rename_i hn
-    simp only [distinctCycle,ne_eq,h,k,not_false_eq_true,true_and,and_true,not_and,not_not] at hn
+    simp only [distinctCycle,ne_eq,h,k,not_false_eq_true,true_and,not_and,not_not] at hn
     unfold cycleWeight
     by_cases h₁ : a=b
     · simp [h₁,hZ]

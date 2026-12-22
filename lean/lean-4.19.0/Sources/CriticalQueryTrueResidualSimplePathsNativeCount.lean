@@ -25,7 +25,7 @@ theorem p3_physical_codegree_exact {N : ℕ} {g : Graph}
   have he : A.image Fin.val=B := by
     ext y
     simp only [A,B,mem_image,hostHits,neighbors,mem_filter,mem_univ,true_and,commonNeighbors,
-      mem_range,mem_insert,mem_singleton,forall_mem_insert,forall_eq,not_or]
+      mem_range,mem_insert,mem_singleton,not_or]
     constructor
     · rintro ⟨a,⟨hv,hu⟩,rfl⟩
       exact ⟨a.isLt,⟨fun h=>hu.1 (Fin.ext h).symm,fun h=>hv.1 (Fin.ext h).symm⟩,

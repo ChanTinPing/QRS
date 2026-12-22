@@ -35,7 +35,7 @@ theorem t4_cut_errors_tend_zero {a : ℝ} (ha : 0<a) (q : ℝ) (hq : 0≤q) (k v
   have hCast : Tendsto (fun n : ℕ=>(n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hpow {b : ℝ} (hb : b<0) : Tendsto (fun n : ℕ=>(n:ℝ)^b) atTop (𝓝 0) := by
     have h := (tendsto_rpow_neg_atTop (show 0< -b by linarith)).comp hCast
-    simpa only [neg_neg] using h
+    simpa only [neg_neg] using! h
   have h1 := (hpow (show -q+sharedCutEta*(k:ℝ)<0 from by
     have h := mul_le_mul_of_nonneg_right hη1 (Nat.cast_nonneg (α:=ℝ) k)
     linarith)).const_mul (3^k:ℝ)
@@ -114,7 +114,7 @@ theorem t4_cut_errors_tend_zero {a : ℝ} (ha : 0<a) (q : ℝ) (hq : 0≤q) (k v
       have hSum : (x^(-q)+p*V)*(Q^k)⁻¹ ≤
           (x^(-q)+(2*x^(sharedCutEta-1/2))*(C*x^(54*sharedCutEta)))*
             (3^k*x^(sharedCutEta*(k:ℝ))) :=
-        mul_le_mul (add_le_add_left hPv _) hInv (by positivity) (by positivity)
+        mul_le_mul (add_le_add_right hPv _) hInv (by positivity) (by positivity)
       have hEq : (x^(-q)+(2*x^(sharedCutEta-1/2))*(C*x^(54*sharedCutEta)))*
             (3^k*x^(sharedCutEta*(k:ℝ))) =
           3^k*x^(-q+sharedCutEta*(k:ℝ))+2*C*3^k*x^(((k:ℝ)+55)*sharedCutEta-1/2) := by
@@ -127,16 +127,17 @@ theorem t4_cut_errors_tend_zero {a : ℝ} (ha : 0<a) (q : ℝ) (hq : 0≤q) (k v
     · change 0≤5*x^(-q)/(p*Q)^k
       positivity
     · have hI := t4_terminal_scale_inverse_pow hn k
+      unfold t4CutBase t4CutP
       rw [div_eq_mul_inv]
       have hh := mul_le_mul_of_nonneg_left hI (show 0≤5*x^(-q) by positivity)
       rw [Real.rpow_add hx]
-      convert hh using 1 <;> (dsimp [S,x]; ring)
+      convert hh using 1; (dsimp [S,x]; ring)
     · change 0≤5*x^(-q)/p^k
       positivity
     · rw [div_eq_mul_inv]
       have hh := mul_le_mul_of_nonneg_left hPInv (show 0≤5*x^(-q) by positivity)
       rw [Real.rpow_add hx]
-      convert hh using 1 <;> (dsimp [S,x]; ring)
+      convert hh using 1; (dsimp [S,x]; ring)
   exact ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hB
       (hN.mono (fun _ h=>h.1)) (hN.mono (fun _ h=>h.2.1)),
     tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hB3

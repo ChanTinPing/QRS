@@ -36,7 +36,7 @@ theorem degree_gate_initial_scan_depth_disagreement (s : DegreeGateCoverChart) (
     (hAgree : ∀ u∈(degreeGateLayers T s d).roster,l u=r u)
     (hInit : ∀ u∈(degreeGateLayers T s d).graph,u∈G↔u∈H)
     (h : ¬(e∈degreeGateSetScan l A G ↔ e∈degreeGateSetScan r A H)) :
-    ∃ P : List Offer,P.Sublist A ∧ P.Chain' degreeGateShare ∧
+    ∃ P : List Offer,P.Sublist A ∧ P.IsChain degreeGateShare ∧
       d<P.length ∧ ∃ t∈P.getLast?,e∈t.edges := by
   have hRoot : e∈(degreeGateLayers T s d).graph := (degree_gate_layers_extends s T (Nat.zero_le d)).sub e he
   rcases degree_gate_initial_influence l r A G H e h with hB|⟨u,hu,hU⟩

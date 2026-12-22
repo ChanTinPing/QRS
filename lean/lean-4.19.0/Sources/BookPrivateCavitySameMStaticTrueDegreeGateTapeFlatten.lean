@@ -55,12 +55,12 @@ theorem measurable_flatten_gated_tape (C : Catalog (E := E) (T := T)) (n : ℕ) 
   induction n with
   | zero =>
     intro e p
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro a
     exact PEmpty.elim a
   | succ n ih =>
     intro e p
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     rintro ⟨q,_|s⟩
     · exact measurable_fst.comp (measurable_pi_apply q)
     · rcases s with l|r
@@ -89,7 +89,7 @@ theorem gated_tape_flatten_measure (C : Catalog (E := E) (T := T)) (μ : T→Mea
       intro a
       exact PEmpty.elim a
     rw [hE,Measure.map_apply (measurable_flatten_gated_tape C 0 e p) MeasurableSet.univ]
-    letI : IsEmpty (C.GatedTapeIndex 0 e p) := ⟨fun i=>PEmpty.elim i⟩
+    let : IsEmpty (C.GatedTapeIndex 0 e p) := ⟨fun i=>PEmpty.elim i⟩
     simp
   | succ n ih =>
     intro e p
@@ -119,7 +119,7 @@ theorem gated_tape_flatten_measure (C : Catalog (E := E) (T := T)) (μ : T→Mea
     rw [Measure.map_apply (measurable_flatten_gated_tape C (n+1) e p)
       (MeasurableSet.pi (Set.to_countable _) (fun i _=>hS i)),hE]
     let μB (q : C.privateOffers e p) := C.gatedBranchLaw μ n e q.1
-    letI : ∀ q,SigmaFinite (μB q) := fun q=>by dsimp only [μB]; infer_instance
+    let : ∀ q,SigmaFinite (μB q) := fun q=>by dsimp only [μB]; infer_instance
     change (Measure.pi μB) (univ.pi SS) =
       ∏ i : Σ q : C.privateOffers e p, Option (C.GatedTapeIndex n (C.left e q.1) (some q.1) ⊕
         C.GatedTapeIndex n (C.right e q.1) (some q.1)), μ (C.gatedTapeTag (n+1) e p i) (S i)

@@ -40,7 +40,7 @@ theorem native_key_fibre_mean (P : FiniteLaw A) (key : A→K) (u : K→A→ℝ) 
     rw [native_finite_key_mass P key]
     by_cases hh : 0<eventProb P (fun x=>key x=k)
     · unfold nativeFiniteKeyFibre
-      rw [dif_pos hh]
+      rw [dite_eq_left hh]
       exact native_conditional_mean_scaled P _ hh _
     · have h0 : eventProb P (fun x=>key x=k)=0 :=
         le_antisymm (le_of_not_gt hh) (eventProb_nonneg _ _)
@@ -57,7 +57,7 @@ theorem native_key_fibre_mean (P : FiniteLaw A) (key : A→K) (u : K→A→ℝ) 
   rw [sum_comm]
   apply sum_congr rfl
   intro x _
-  rw [←mul_sum,Finset.sum_ite_eq,if_pos (mem_univ _)]
+  rw [←mul_sum,Finset.sum_ite_eq,ite_eq_left (mem_univ _)]
 
 abbrev NativeLabelledCycleBlock (r : ℕ) :=
   Finset (Fin r) × Finset (Fin r×Fin r)
@@ -137,8 +137,8 @@ theorem native_cycle_forest_recovered_tv (r : ℕ) (P : FiniteLaw (Finset (Fin r
       (if ¬NativeCycleBlockClosed r (key E) E then 1 else 0) := by
     intro E
     by_cases h : NativeCycleBlockClosed r (key E) E
-    · rw [native_cycle_forest_reconstruct r _ E h,if_neg (not_not.mpr h),sub_self,abs_zero]
-    · rw [if_pos h]
+    · rw [native_cycle_forest_reconstruct r _ E h,ite_eq_right (not_not.mpr h),sub_self,abs_zero]
+    · rw [ite_eq_left h]
       split_ifs <;> norm_num
   rw [native_graph_event_as_mean,native_graph_event_as_mean,pathMean_mapLaw]
   unfold pathMean eventProb
@@ -167,7 +167,7 @@ theorem native_labelled_cycle_forest_splice_bound
     unfold A B nativeCycleForestRecoveredLaw applyFiniteRandomKernel
     apply (halfMassL1_mapLaw_contraction _ _ _).trans
     apply (halfMassL1_join _ _ _ _).trans
-    apply add_le_add_left
+    apply add_le_add_right
     unfold pathMean
     apply sum_le_sum
     intro C _

@@ -44,7 +44,7 @@ theorem frozen_append_empty_normalized {C : Type*} (k : ℕ) (w : Path C k) :
   | succ k ih =>
     change castFrozenPath (C:=C) (i:=0+k+1) (j:=k+1) (congrArg Nat.succ (Nat.zero_add k))
       ((w.1,appendFrozenTape 0 k w.2 PUnit.unit) : Path C (0+k+1))=w
-    rw [cast_frozen_path_succ_pair,ih]
+    rw [cast_frozen_path_succ_pair (Nat.zero_add k),ih]
     cases w
     rfl
 
@@ -127,7 +127,8 @@ theorem actual_canonical_late_cut_bias_family
         frozen_keep_all_old (chronologicalFixedCounts c k)
       refine ⟨Kc,Nat.zero_le _,?_⟩
       intro z _
-      let old := (finalHistory k [] (zipCountLabels k (chronologicalFixedCounts c k) z)).map eraseCountMark
+      let z' : Path (OrderedArrival W V × Option (Fin (W+3) × Fin Wh.r)) k := z
+      let old := (finalHistory k [] (zipCountLabels k (chronologicalFixedCounts c k) z')).map eraseCountMark
       have hOldCount : old.map Prod.fst=H k := by
         unfold old
         rw [erase_final_frozen_marks,finalHistory_zipped_counts]
@@ -164,7 +165,7 @@ theorem actual_canonical_late_cut_bias_family
         apply hZero
         rw [hm]
         change ¬depth≤(layerOrdinalFromCounts (H k)).queue.generation at hh
-        simp only [lateOrdinalSurplusMask,if_neg hh]
+        simp only [lateOrdinalSurplusMask,ite_eq_right hh]
       have hgs : s≤Γ k := hDepth.trans hg
       obtain ⟨Kc,hGen,hReady,hNon,hRec⟩:=literal_raw_calendar_clean_layer_split Wh.cap B
         (chronologicalFixedCounts c k) (hGood k hk.le) (hWidth k hk.le) (Γ k-s) (Nat.sub_le _ _)
@@ -220,7 +221,7 @@ theorem actual_canonical_late_cut_bias_family
   intro k hk
   have H' : OK k (cuts k) := by
     unfold cuts
-    rw [dif_pos hk]
+    rw [dite_eq_left hk]
     exact Classical.choose_spec (hE k hk)
   exact H'
 

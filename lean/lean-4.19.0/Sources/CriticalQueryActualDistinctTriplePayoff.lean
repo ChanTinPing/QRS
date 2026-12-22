@@ -26,9 +26,9 @@ theorem distinct_triple_payoff_swap (G : SimpleGraph V) [DecidableRel G.Adj] (x 
     simp only [ne_comm (a:=x) (b:=y)]; tauto
   unfold distinctTriplePayoff
   by_cases hx : x≠y ∧ x≠z ∧ y≠z
-  · rw [if_pos hx,if_pos (h.mp hx)]
+  · rw [ite_eq_left hx,ite_eq_left (h.mp hx)]
     simp only [tripleCodegree,inter_comm (neighbors G x) (neighbors G y)]
-  · rw [if_neg hx,if_neg (fun hy=>hx (h.mpr hy))]
+  · rw [ite_eq_right hx,ite_eq_right (fun hy=>hx (h.mpr hy))]
 
 theorem distinct_triple_payoff_rot (G : SimpleGraph V) [DecidableRel G.Adj] (x y z : V) :
     distinctTriplePayoff G x y z=distinctTriplePayoff G y z x := by
@@ -36,10 +36,10 @@ theorem distinct_triple_payoff_rot (G : SimpleGraph V) [DecidableRel G.Adj] (x y
     simp only [ne_comm (a:=x) (b:=y),ne_comm (a:=x) (b:=z)]; tauto
   unfold distinctTriplePayoff
   by_cases hx : x≠y ∧ x≠z ∧ y≠z
-  · rw [if_pos hx,if_pos (h.mp hx)]
+  · rw [ite_eq_left hx,ite_eq_left (h.mp hx)]
     unfold tripleCodegree
     rw [inter_assoc,inter_comm (neighbors G x)]
-  · rw [if_neg hx,if_neg (fun hy=>hx (h.mpr hy))]
+  · rw [ite_eq_right hx,ite_eq_right (fun hy=>hx (h.mpr hy))]
 
 theorem distinct_triple_payoff_le (G : SimpleGraph V) [DecidableRel G.Adj] (x y z : V)
     (B : ℝ) (hB : 0≤B) (hCode : ∀ a b,a≠b→codegreeOff G a b≤B) :
@@ -48,7 +48,7 @@ theorem distinct_triple_payoff_le (G : SimpleGraph V) [DecidableRel G.Adj] (x y 
   split
   · rename_i h
     have hC := hCode x y h.1
-    simp only [codegreeOff,if_neg h.1] at hC
+    simp only [codegreeOff,ite_eq_right h.1] at hC
     apply le_trans _ hC
     apply Nat.cast_le.mpr
     unfold tripleCodegree

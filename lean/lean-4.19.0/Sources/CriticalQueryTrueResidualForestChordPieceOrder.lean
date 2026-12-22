@@ -24,7 +24,7 @@ theorem forest_chord_order_of_key (C : ForestMarkedChart V X) (T : Finset V)
   have hL : L.toFinset=T := (List.toFinset_eq_of_perm _ _ hP).trans (toList_toFinset _)
   have hN : L.Nodup := hP.nodup_iff.mpr T.nodup_toList
   have hS : L.Pairwise (fun i j=>le i j) := by
-    apply List.sorted_mergeSort (le:=le)
+    apply List.pairwise_mergeSort (le:=le)
     · intro i j k hi hj
       exact decide_eq_true (Nat.le_trans (of_decide_eq_true hj) (of_decide_eq_true hi))
     · intro i j
@@ -62,7 +62,7 @@ theorem forest_chord_order_first_piece (C : ForestMarkedChart V X) (H : Finset X
   · intro j hj i hi he
     obtain ⟨hr,hs⟩:=hTag j hj i hi he
     have hMax : rank i≤T.sup rank := le_sup (f:=rank) hi
-    simp only [key,hr,if_true,hs,if_false,K]
+    simp only [key,hr,ite_true,hs,ite_false,K]
     omega
 end
 end JSP960.CriticalQuery.FixedSample

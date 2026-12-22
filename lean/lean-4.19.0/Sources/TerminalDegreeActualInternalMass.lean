@@ -90,7 +90,9 @@ theorem degree_actual_internal_bad_budget
     intro x hx z hZ
     obtain ⟨hu,hJ,pre,q,post,hSplit,G,hO⟩:=hZ
     have hNodup : (DegreeTrace (cr x) fuel 1 z).Nodup :=
-      canonicalVisits_nodup (cr x) fuel 1 z (by simpa [cr,rootCall] using hF)
+      canonicalVisits_nodup (cr x) fuel 1 z (by
+        change fuel ≤ L + 1
+        exact hF)
     exact ⟨hu,degree_internal_fork_actual_cover hi () (focus x ()) fuel J hF z pre post q hSplit hNodup hJ G
       N ell u x (hSeed x hx).1 (hSeed x hx).2.1 hO (hSeed x hx).2.2 hg⟩
 

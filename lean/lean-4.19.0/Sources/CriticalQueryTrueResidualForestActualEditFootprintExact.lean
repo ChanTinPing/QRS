@@ -26,7 +26,7 @@ theorem forest_edit_region_death (a b : E→V) (S : Finset E) (e : E) (he : e∈
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr h)
   rw [forest_edit_region_symmetric]
-  have hr := forest_edit_region_insert a b (S.erase e) e (not_mem_erase _ _) hNe v
+  have hr := forest_edit_region_insert a b (S.erase e) e (notMem_erase _ _) hNe v
   rw [insert_erase he] at hr
   rw [hr]
   constructor
@@ -91,7 +91,7 @@ theorem forest_edit_footprint_region_card (a b : E→V) (hNe : ∀ i,a i≠b i)
   by_cases hAB : A=B
   · simp [hAB]
   · have hD : Disjoint A B := by
-      apply disjoint_left.mpr
+      apply Finset.disjoint_left.mpr
       intro v ha hb
       have ha' : G.connectedComponentMk v=ca := (mem_filter.mp ha).2
       have hb' : G.connectedComponentMk v=cb := (mem_filter.mp hb).2

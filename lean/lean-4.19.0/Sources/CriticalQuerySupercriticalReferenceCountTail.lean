@@ -22,13 +22,13 @@ theorem native_raw_iid_lower_count_tail (q : ℝ) (hq : 0≤q) (h1 : q≤1) (m L
     apply sum_le_sum
     intro w _
     by_cases h : rawIidCount m w<L
-    · rw [if_pos h,mul_left_comm,←Real.exp_add]
+    · rw [ite_eq_left h,mul_left_comm,←Real.exp_add]
       have he : 1≤Real.exp (t*L+(-t)*(rawIidCount m w:ℝ)) := by
         apply Real.one_le_exp
         have hR : (rawIidCount m w:ℝ)≤L := by exact_mod_cast h.le
         nlinarith only [mul_nonneg ht (sub_nonneg.mpr hR)]
       nlinarith only [mul_le_mul_of_nonneg_left he (P.nonneg w)]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact mul_nonneg (Real.exp_nonneg _) (mul_nonneg (P.nonneg w) (Real.exp_nonneg _))
   apply h'.trans
   rw [raw_iid_count_mgf]
@@ -37,7 +37,7 @@ theorem native_raw_iid_lower_count_tail (q : ℝ) (hq : 0≤q) (h1 : q≤1) (m L
   have h0 : 0≤1-q+q*Real.exp (-t) :=
     add_nonneg (sub_nonneg.mpr h1) (mul_nonneg hq (Real.exp_nonneg _))
   apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 hBase m) (Real.exp_nonneg _)).trans_eq
-  rw [←Real.exp_nat_mul,←Real.exp_add]
+  rw [←Real.exp_natCast_mul,←Real.exp_add]
   congr 1
   ring
 

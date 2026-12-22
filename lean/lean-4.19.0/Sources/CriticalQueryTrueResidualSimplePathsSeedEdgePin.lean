@@ -58,7 +58,7 @@ theorem residual_simple_seed_bad_resources (G : SimpleGraph V) [DecidableRel G.A
   let F := fun e:Sym2 V=>Q.filter (residualSimpleSeedEdgeHit x z e)
   have hp (e : Sym2 V) : (F e).card≤4*B+2 := by
     induction e using Sym2.ind with
-    | h l r => exact residual_simple_seed_edge_pin G x z B hBx hBz l r
+    | mk l r => exact residual_simple_seed_edge_pin G x z B hBx hBz l r
   have he : (Q.filter (fun q=>∃ e∈U,residualSimpleSeedEdgeHit x z e q))=U.biUnion F := by
     ext q
     simp only [mem_filter,mem_biUnion,F]

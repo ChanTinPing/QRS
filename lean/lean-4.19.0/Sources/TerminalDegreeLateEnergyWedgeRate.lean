@@ -70,7 +70,7 @@ theorem late_degree_wedge_rate {a δ : ℝ} (ha : 0<a) (hδ : 57*sharedCutEta<δ
     change x^3*t4CutError a 8 2 3 n/x^(3/2+δ)≤_
     refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hv (by positivity)) (by positivity)).trans_eq ?_
     change x^3*((36*u+72*C*v)*2*(2*x)⁻¹)/x^(3/2+δ)=36*x^h₁+72*C*x^h₂
-    have hA : x^3*2*(2*x)⁻¹=x^2 := by field_simp [hx.ne']; ring
+    have hA : x^3*2*(2*x)⁻¹=x^2 := by field_simp [hx.ne']
     calc
       _ = (36*u+72*C*v)*(x^2/x^(3/2+δ)) := by rw [←hA]; ring
       _ = _ := by

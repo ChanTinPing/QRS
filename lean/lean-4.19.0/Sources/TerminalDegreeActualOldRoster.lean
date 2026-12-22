@@ -108,7 +108,8 @@ theorem degree_actual_old_long_depth_count
     exact_mod_cast Nat.add_le_add_right hFC ell
   have hRoutes := route_count hw c hR H hCap a
   calc
-    _≤(((routes c a).biUnion (fun q=>(S q).image (fun b=>q++b))).card:ℝ) := by exact_mod_cast card_le_card hCover
+    _≤(((routes c a).biUnion (fun q=>(S q).image (fun b=>q++b))).card:ℝ) := by
+      exact_mod_cast Finset.card_le_card hCover
     _≤∑ q∈routes c a,(((S q).image (fun b=>q++b)).card:ℝ) := by
       rw [←Nat.cast_sum]
       exact_mod_cast card_biUnion_le

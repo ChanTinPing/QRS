@@ -33,7 +33,7 @@ theorem induced_walk_support_last (G : SimpleGraph V) (S : Set V)
     {x y : S} (p : (G.induce S).Walk x y) (z : V) :
     (p.support.map Subtype.val).getLastD z=y.1 := by
   induction p generalizing z with
-  | nil => simp [List.getLastD_cons,List.getLastD_nil]
+  | nil => simp
   | cons h q ih => rw [SimpleGraph.Walk.support_cons,List.map_cons,List.getLastD_cons,ih]
 
 theorem simpleCycleTailRoster_of_induced_cycle (G : SimpleGraph V) (N : V→Finset V)
@@ -41,7 +41,7 @@ theorem simpleCycleTailRoster_of_induced_cycle (G : SimpleGraph V) (N : V→Fins
     (p : (G.induce S).Walk x x) (hp : p.IsCycle) :
     ∃ w∈simpleCycleTailRoster N p.length,∀ z∈w,z∈S := by
   cases p with
-  | nil => exact False.elim (hp.not_of_nil)
+  | nil => exact False.elim (SimpleGraph.Walk.not_isCycle_nil hp)
   | cons a q =>
     rename_i y
     let w := q.support.map Subtype.val
@@ -60,7 +60,7 @@ theorem simpleCycleTailRoster_of_induced_cycle (G : SimpleGraph V) (N : V→Fins
 
 
 def cycleFreezeEdges (w : List V) (x : V) : Finset (Sym2 V) :=
-  insert (Sym2.mk (w.getLastD x,x)) (walkFreezeEdges w)
+  insert (Sym2.mk (w.getLastD x) x) (walkFreezeEdges w)
 
 omit [Fintype V] in
 theorem cycleFreezeEdges_card_le (N : V→Finset V) {k : ℕ} {x : V} {w : List V}
@@ -119,7 +119,7 @@ theorem trueRowCycle_visible_cover (A : V→V→Bool) (sym : ∀ x y,A x y=A y x
       exact h'.2.1
   obtain ⟨c,hp⟩ := actual_XOR_event_in_two_pin_fibres F uv d parity P X hCap hSteps hEx
   exact Finset.mem_filter.mpr ⟨(simpleCycleTailRoster_mem _ _ _).mpr ⟨x,hF,hD,hClose⟩,c,
-    by simpa only [listAlternatingPins,dif_pos (And.intro hL hD),P] using hp⟩
+    by simpa only [listAlternatingPins,dite_eq_left (And.intro hL hD),P] using hp⟩
 
 theorem simpleCycleTailRoster_mono (N M : V→Finset V) (k : ℕ) (hle : ∀ x,N x⊆M x) :
     simpleCycleTailRoster N k⊆simpleCycleTailRoster M k := by
@@ -351,7 +351,7 @@ theorem actualRootXorCycleRoster_mask_average {k : ℕ} (hk : k<2) (d L : ℕ) (
   have hSpec (w : List V) (hw : w∈Z) :
       (edges w).card≤L ∧ ∀ b,good b=true → (∀ e∈edges w,b e=false)→w∈cover b := by
     dsimp only [edges]
-    rw [dif_pos hw]
+    rw [dite_eq_left hw]
     obtain ⟨ha,hD,hLast⟩ := Classical.choose_spec (hWitness w hw)
     refine ⟨cycleFreezeEdges_card_le N ha (by omega),?_⟩
     intro b hg hMask
@@ -360,14 +360,14 @@ theorem actualRootXorCycleRoster_mask_average {k : ℕ} (hk : k<2) (d L : ℕ) (
     simpa [cover,hg] using h
   have h := retained_roster_card_expectation (G:=Unit) (fun _=>1) (fun _=>zero_le_one)
     (fun _=>Z) (fun _=>cover) (fun _=>good) q ε hq hq' (fun _=>hGood) (fun _=>edges)
-    (fun _ w hw=> (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec w hw).1) hq) _).trans hSmall)
+    (fun _ w hw=> (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast (hSpec w hw).1) hq) _).trans hSmall)
     (fun _ w hw b hg hm=>(hSpec w hw).2 b hg hm)
   simp only [Finset.univ_unique,Finset.sum_singleton,one_mul] at h
   refine h.trans_eq ?_
   congr 1
   apply Finset.sum_congr rfl
   intro b _
-  cases hb : good b <;> simp [cover,hb,staticObservedCycleScore,staticCappedKey,A,sym,X,uv,parity,parityGraphObsExterior]
+  cases hb : good b <;> simp [cover,hb,staticObservedCycleScore,staticCappedKey,A,X,uv,parity,parityGraphObsExterior]
   exact Or.inl rfl
 
 theorem staticVisibleCycleCap_of_host {k : ℕ} (d L : ℕ) (B : ℝ) (G : StaticParityGraphType V k)
@@ -378,7 +378,7 @@ theorem staticVisibleCycleCap_of_host {k : ℕ} (d L : ℕ) (B : ℝ) (G : Stati
   apply Nat.cast_le.mpr
   apply Finset.card_le_card
   refine simpleCycleTailRoster_mono _ _ L (fun x t ht=>?_ )
-  have hE : Sym2.mk (x,t)∈fullExposedEdges (parityGraphOutside G) (parityGraphOutside_sym G) b :=
+  have hE : Sym2.mk x t∈fullExposedEdges (parityGraphOutside G) (parityGraphOutside_sym G) b :=
     (Finset.mem_filter.mp ht).2
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hE).2.1⟩
 
@@ -419,7 +419,7 @@ theorem actualCommon_root_cycle_count {k : ℕ} (hk : k<2) (d L : ℕ) (hL : 2�
       (Classical.choice (hReady G b hG hb)).cap
     have hR := actualRootXorCycleRoster_mask_average hk d L hL G (goodMask G)
       q ε hq hq' hSmall (hGood G hG) hCap
-    simp only [hG,if_true,kept,Bool.true_and]
+    simp only [hG,ite_true,kept,Bool.true_and]
     rw [mul_comm (2:ℝ),mul_assoc]
     exact mul_le_mul_of_nonneg_left (hR.trans_eq (mul_comm _ _)) hW
 

@@ -61,7 +61,7 @@ theorem actual_stationary_flat_l1_aux (π g : V→ℝ)
   rw [←pow_two,←pow_two,Real.sq_sqrt (by positivity),div_pow]
   calc
     _≤(N*(∑ x,(g x)^2))/N^2 := div_le_div_of_nonneg_right hCS (sq_nonneg _)
-    _=_ := by field_simp; ring
+    _=_ := by field_simp
 
 theorem actual_host_mixed_endpoint_codegree
     (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -83,7 +83,7 @@ theorem actual_host_mixed_endpoint_codegree
     |(∑ x,∑ y,u x*w y*codegreeOff G x y)-
       (D^2/N+(∑ x,(degreeReal G x-D)^2)/N^2-D/N)|≤
       (8*(2*ε+ε^2)+12*Real.sqrt v)*D^2/N := by
-  letI : Nonempty V := ⟨a⟩
+  let : Nonempty V := ⟨a⟩
   dsimp only
   let N := (Fintype.card V:ℝ)
   let D := forestActualMeanDegree (univ : Finset V) G

@@ -31,7 +31,7 @@ theorem colorChar_flip (S : Finset I) (s : I→Bool) (i : I) :
   change (∏ j ∈ S,boolSign (Function.update s i (!s i) j)) =
     (if i∈S then -1 else 1) * ∏ j∈S,boolSign (s j)
   by_cases h : i∈S
-  · rw [if_pos h,←Finset.mul_prod_erase _ _ h,←Finset.mul_prod_erase _ _ h]
+  · rw [ite_eq_left h,←Finset.mul_prod_erase _ _ h,←Finset.mul_prod_erase _ _ h]
     simp only [Function.update_self,boolSign_not]
     have hp : (∏ j ∈ S.erase i,boolSign (Function.update s i (!s i) j)) =
       ∏ j ∈ S.erase i,boolSign (s j) := by
@@ -39,7 +39,7 @@ theorem colorChar_flip (S : Finset I) (s : I→Bool) (i : I) :
       rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
     rw [hp]
     ring
-  · rw [if_neg h,one_mul]
+  · rw [ite_eq_right h,one_mul]
     exact Finset.prod_congr rfl fun j hj => by
       have hji : j≠i := fun hji => h (hji ▸ hj)
       rw [Function.update_of_ne hji]
@@ -56,7 +56,7 @@ theorem colorChar_sum_cross (S T : Finset I) :
   by_cases h : S=T
   · subst T
     simp only [ite_true,←pow_two,colorChar_sq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hi : ∃ i : I,(i∈S ∧ i∉T) ∨ (i∈T ∧ i∉S) := by
       by_contra hn
       apply h

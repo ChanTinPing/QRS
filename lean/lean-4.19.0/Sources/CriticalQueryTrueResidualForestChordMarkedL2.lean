@@ -39,11 +39,14 @@ theorem forest_actual_mark_density_l2 (H : Finset X) (G : SimpleGraph X) (D : �
   let w := forestHostStationary H A
   let P := forestHostTransition H A
   let phi := forestHostField H A D
-  have hu : ∑ x∈H,u x=1 := by simp [u,hN.ne',mul_inv_cancel₀]
+  have hu : ∑ x∈H,u x=1 := by simp [u,hN.ne']
   have hu0 : ∀ x∈H,0≤u x := fun x hx=>by positivity
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   obtain ⟨c',E,hE,hmark⟩ := forest_mark_reroot c i
   have hWidth : c'.maxWidth≤n := forest_top_reroot_width c c' b E hE hc
@@ -125,7 +128,7 @@ theorem forest_physical_independent_edge_relative (H : Finset X) (G : SimpleGrap
   let k := D/(H.card:ℝ)
   have hk : 0<k := div_pos hD hN
   have hZ : 0<∑ x∈H,forestHostDegree H A x := by rw [hav]; positivity
-  have hu : ∑ x∈H,u x=1 := by simp [u,hN.ne',mul_inv_cancel₀]
+  have hu : ∑ x∈H,u x=1 := by simp [u,hN.ne']
   have hw := forest_host_stationary_sum H A hZ.ne'
   have hu0 : ∀ x∈H,0≤u x := fun x hx=>by positivity
   have hw0 : ∀ x∈H,0≤w x := fun x hx=>(div_pos (hd x hx) hZ).le
@@ -207,7 +210,10 @@ theorem forest_independent_actual_marks_relative (H : Finset X) (G : SimpleGraph
   have hE : 0≤E := by unfold E; positivity
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
   have hf : forestExpect H (fun _=>1/(H.card:ℝ)) f=1 := by
     unfold forestExpect f
     have he : (∑ x∈H,1/(H.card:ℝ)*((H.card:ℝ)*F x))=∑ x∈H,F x := by

@@ -25,7 +25,7 @@ theorem degree_gate_positive_prefix_filter {ι : Type*} (clock : ι→ℝ) (A : 
     | zero =>
       have hqt : q=t := by simpa using ht
       subst q
-      simp only [List.take_zero,List.filter_cons,lt_irrefl,decide_false,if_false]
+      simp only [List.take_zero,List.filter_cons,lt_irrefl,decide_false]
       symm
       apply List.filter_eq_nil_iff.mpr
       intro x hx
@@ -36,7 +36,7 @@ theorem degree_gate_positive_prefix_filter {ι : Type*} (clock : ι→ℝ) (A : 
       have hQ : q≠t := fun h=>hNd.1 (h.symm ▸ hT)
       have hqt : clock q<clock t := lt_of_le_of_ne (hOrd.1 t hT) (hTie q (by simp) hQ hPositive)
       have hs := ih hNd.2 hOrd.2 k hTail (fun x hx=>hTie x (by simp [hx]))
-      simp [List.filter_cons,hqt,hs]
+      simp [hqt,hs]
 
 theorem degree_gate_chronological_positive_child (s : DegreeGateCoverChart) (hs : DegreeGateTreeChart s)
     (mask : Offer→Bool) (clock : Offer→ℝ) (A : List Offer)

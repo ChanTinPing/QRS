@@ -67,9 +67,9 @@ theorem physical_Ball_four_error (A : V→V→Bool) (m : ℝ) (r : ℕ) (hr : 2�
   rw [show Within+physicalCrossTotal A m comp-(m*forcedPathCount A 1+forcedPathCount A 2)=
     (((Within-Paths)+physicalCrossTotal A m comp)+lengthTwoFreshCentered A m)+longFinitePathCentered A m r by
       rw [hPath]; ring]
-  refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
-  refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
-  exact (abs_add_le _ _).trans (add_le_add_right hWithin _)
+  refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+  refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+  exact (abs_add_le _ _).trans (add_le_add_left hWithin _)
 
 end JSP960.BookPrivateCavity.SameM
 

@@ -26,7 +26,7 @@ theorem degree_gate_bounded_host_graph_mem (N i : ℕ) (G : Graph) (hG : Complet
     exact Finset.card_le_card hSub
   let f (i : Fin G.length) : ↥E := ⟨G[i.val],hSub (List.mem_toFinset.mpr (List.getElem_mem i.isLt))⟩
   refine mem_biUnion.mpr ⟨G.length,mem_range.mpr (Nat.lt_succ_of_le hLen),mem_image.mpr ⟨f,mem_univ _,?_⟩⟩
-  exact List.ofFn_getElem _
+  exact List.ofFn_getElem
 
 theorem degree_gate_common_finite_row_depth (N i : ℕ) (a : ℝ)
     (b : ℝ≥0∞) [Fact (b≤1)] (h H : ℝ)
@@ -38,7 +38,7 @@ theorem degree_gate_common_finite_row_depth (N i : ℕ) (a : ℝ)
   intro G hg t ht j hj r Z hZ u hu
   have hIn : G∈X := mem_filter.mpr ⟨degree_gate_bounded_host_graph_mem N i G hg.1.1.2.1,hg⟩
   have hLe : depth G≤j := (Finset.le_sup (f:=depth) hIn).trans hj
-  have hQ : (hEach G hg).choose≤j := by simpa only [depth,dif_pos hg] using hLe
+  have hQ : (hEach G hg).choose≤j := by simpa only [depth,dite_eq_left hg] using hLe
   exact (hEach G hg).choose_spec t ht j hQ r Z hZ u hu
 
 end

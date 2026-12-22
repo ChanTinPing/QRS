@@ -42,9 +42,9 @@ theorem true_rooted_component_full_second
           exact HS
         exact_mod_cast (Hp.trans Hp')
       have hh : (C S:ℝ)^2≤u := pow_le_pow_left₀ (by positivity) hC 2
-      simp only [g,h,if_true,mul_one]
+      simp only [g,h,ite_true,mul_one]
       exact hh.trans (le_add_of_nonneg_left (sq_nonneg _))
-    · simp only [g,h,if_false,mul_zero,add_zero,f,Nat.min_eq_right (by omega : C S≤n),le_refl]
+    · simp only [g,h,ite_false,mul_zero,add_zero,f,Nat.min_eq_right (by omega : C S≤n),le_refl]
   rw [sliceMean_add,sliceMean_smul] at H
   have h1 : sliceMean (R.erase v) k f≤16384/δ^3 :=
     true_rooted_component_counts_capped_second G R v hv k n Δ hk hOne hΔ δ hδ hδ1 hN hLoss φ hφ hRow

@@ -24,7 +24,7 @@ theorem blocked_host_mark_count (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     have hn : ¬f.1.IsDiag := by
       intro he
       have hr := physicalEndpoints_spec f.1
-      rw [←hr,Sym2.isDiag_iff_proj_eq] at he
+      rw [←hr,Sym2.mk_isDiag_iff] at he
       have ht := f.2
       conv at ht => lhs; rw [←hr]
       change A (physicalU f.1) (physicalV f.1)=true at ht
@@ -43,10 +43,12 @@ theorem mask_count_upper_exp {K : Type*} [DecidableEq K] [Fintype K]
     (∑ b : K→Bool, if k≤maskCard T b then maskWeight q b else 0) ≤
       Real.exp (2*T.card*q)/(2:ℝ)^k := by
   have h := mask_group_tail_exp T (fun x => {x}) q hq hq₁ 1 k
-    (by simp) (by simp [ne_comm])
+    (by simp) (by simp)
   have he (b : K→Bool) : maskGroupSuccess T (fun x=>{x}) b = T.filter (fun x=>b x=true) := by
     ext x; simp [maskGroupSuccess]
-  simpa only [he,pow_one,maskCard] using h
+  simp only [he,pow_one] at h
+  unfold maskCard
+  exact h
 
 theorem physical_blocked_extra_tail (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (d q R : ℝ) (hq : 0≤q) (hq₁ : q≤1) (hd : 0≤d)
@@ -75,7 +77,7 @@ theorem physical_blocked_extra_tail (A : V→V→Bool) (sym : ∀x y,A x y=A y x
         rw [Finset.card_image_of_injective _ Subtype.val_injective] at hh
         have hM : k≤maskCard (blockedReleased A sym (fun x=>b x.1)) (fun y=>b y.1) := hk.trans hh
         unfold test
-        rw [if_pos ⟨hR,hM⟩,mul_one]
+        rw [ite_eq_left ⟨hR,hM⟩,mul_one]
       · exact mul_nonneg (maskWeight_nonneg q hq hq₁ b) (by dsimp [test]; split <;> norm_num)
     _ = ∑ x : {f // P f}→Bool,∑ y : {f // ¬P f}→Bool,
         maskWeight q x*maskWeight q y*test x y := maskSplit_sum q P test
@@ -99,11 +101,11 @@ theorem physical_blocked_extra_tail (A : V→V→Bool) (sym : ∀x y,A x y=A y x
           intro y _
           unfold test
           by_cases hky : k≤maskCard (blockedReleased A sym x) y
-          · rw [if_pos ⟨hx,hky⟩,mul_one,if_pos hky]
-          · rw [if_neg (fun h => hky h.2),mul_zero,if_neg hky]
+          · rw [ite_eq_left ⟨hx,hky⟩,mul_one,ite_eq_left hky]
+          · rw [ite_eq_right (fun h => hky h.2),mul_zero,ite_eq_right hky]
         · apply div_le_div_of_nonneg_right _ (by positivity)
           exact Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_right hR hq])
-      · have he (y : {e // ¬P e}→Bool) : test x y=0 := by unfold test; exact if_neg (fun h=>hx h.1)
+      · have he (y : {e // ¬P e}→Bool) : test x y=0 := by unfold test; exact ite_eq_right (fun h=>hx h.1)
         simpa only [he,mul_zero,Finset.sum_const_zero] using hN
 
 theorem physical_sharp_available_of_checks (A : V→V→Bool) (sym : ∀x y,A x y=A y x)

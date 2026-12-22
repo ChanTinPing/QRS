@@ -19,15 +19,14 @@ theorem forest_max_rayleigh_exists (A : V→V→ℝ) (hSym : ∀ x y,A x y=A y x
   let emb : (V→ℝ) ≃ EuclideanSpace ℝ V := (WithLp.equiv 2 (V→ℝ)).symm
   have hOp (f : V→ℝ) : op (emb f)=emb (forestKernelApply univ A f) := by
     change Matrix.toEuclideanLin (A : Matrix V V ℝ) (emb f)=_
-    rw [Matrix.toEuclideanLin_piLp_equiv_symm]
     rfl
-  have hInner (f g : V→ℝ) : (inner (emb f) (emb g):ℝ)=forestInner univ f g := by
-    change (inner ((WithLp.equiv 2 (V→ℝ)).symm f) ((WithLp.equiv 2 (V→ℝ)).symm g):ℝ)=_
+  have hInner (f g : V→ℝ) : (inner ℝ (emb f) (emb g):ℝ)=forestInner univ f g := by
+    change (inner ℝ ((WithLp.equiv 2 (V→ℝ)).symm f) ((WithLp.equiv 2 (V→ℝ)).symm g):ℝ)=_
     rw [EuclideanSpace.inner_eq_star_dotProduct]
-    simp only [Equiv.apply_symm_apply,star_trivial,dotProduct,forestInner]
+    simp only [star_trivial,dotProduct,forestInner]
     apply sum_congr rfl
     intro x _
-    ring
+    exact mul_comm (g x) (f x)
   have hNorm (f : V→ℝ) : ‖emb f‖^2=forestSq univ f := by
     rw [←real_inner_self_eq_norm_sq,hInner]
     unfold forestInner forestSq

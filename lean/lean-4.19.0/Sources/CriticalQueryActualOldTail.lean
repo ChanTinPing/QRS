@@ -60,7 +60,7 @@ theorem actual_old_square_tail (G : SimpleGraph V) [DecidableRel G.Adj]
       congr 1
       exact sum_congr rfl fun _ _=>by ring
     rw [he]
-    exact mul_le_mul_of_nonneg_left (add_le_add_left hEx _) hc
+    exact mul_le_mul_of_nonneg_left (add_le_add_right hEx _) hc
   have hPath (tr) (htr : ok tr) : err tr≤f tr := by
     obtain ⟨S,C,q,hS,hM,hQ,hO,hG,hE⟩ := hreal tr htr
     have hW (w : V) (hw : w∈P) (hD : w∉(C.state K).processed) :
@@ -76,7 +76,7 @@ theorem actual_old_square_tail (G : SimpleGraph V) [DecidableRel G.Adj]
   change probability p (fun tr=>b<err tr)≤_
   apply (probability_mono p _ (fun tr=> (¬ok tr) ∨ (ok tr∧b<err tr)) _).trans
   · apply (probability_union_le p _ _).trans
-    apply add_le_add_left
+    apply add_le_add_right
     apply (finite_predictable_markov p _ f b hb hf _).trans
     · exact div_le_div_of_nonneg_right hEf hb.le
     · intro tr htr

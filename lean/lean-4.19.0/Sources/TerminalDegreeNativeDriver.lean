@@ -122,7 +122,7 @@ theorem degree_driver_key_history_map {A : Type*} {R m : ℕ}
   | cons q qs ih =>
     have hI := ih ((q.1,q.2)::h)
     simp only [degreeDriverHistoryKeys,List.mem_toFinset,degreeObservedRecordKeys,degreeDropLogBound] at hI
-    simp only [degreeReadTrialKeys,mem_union,ih,List.reverse_cons,degreeDriverHistoryKeys,
+    simp only [degreeReadTrialKeys,mem_union,List.reverse_cons,degreeDriverHistoryKeys,
       List.flatMap_append,List.flatMap_cons,List.flatMap_nil,List.append_nil,List.mem_toFinset,
       List.mem_append,degreeObservedRecordKeys,degreeDropLogBound]
     rw [hI]
@@ -159,8 +159,8 @@ theorem degree_driver_appends_valid {A : Type*} {R m : ℕ}
     intro o ho
     by_cases hL : live a
     · exact degree_adapted_read_tag _ _ _ _ _ _ _ _ _ o
-        (by simpa only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,if_pos hL] using ho)
-    · simp only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,if_neg hL,
+        (by simpa only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,ite_eq_left hL] using ho)
+    · simp only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,ite_eq_right hL,
         degreeLogEval,List.not_mem_nil] at ho
   have hCount : (degreeDriverRecordWords r).length≤(J+1)*(2*M) := by
     by_cases hL : live a
@@ -172,11 +172,11 @@ theorem degree_driver_appends_valid {A : Type*} {R m : ℕ}
       have hB := degree_logged_real_reads_count hw j (c a) (hc a hL).1 fuel J M (hc a hL).2
         (Fin.last (m+1)) id (fun o=>Fin.castSucc (z (degreeDriverKey (j,o)))) (degreeDriverHistoryKeys h) hM
       have he' := congrArg (fun q=>q.1.map Prod.fst) he
-      simp only [degreeStripTaggedRecord,List.map_map,Function.comp_def,List.map_nil,Prod.fst] at he'
+      simp only [degreeStripTaggedRecord,List.map_map,Function.comp_def,List.map_nil] at he'
       unfold degreeDriverRecordWords
       rw [List.length_map]
       rw [show r.1.back.map (fun a=>a.1.2)=_ from (by
-        simpa only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,if_pos hL] using he')]
+        simpa only [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,ite_eq_left hL] using he')]
       exact hB
     · simp [r,degreeDriverRun,degreePackedRecord,degreeDriverProgram,hL,degreeDriverRecordWords,degreeLogEval,words]
   constructor

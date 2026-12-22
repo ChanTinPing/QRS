@@ -45,7 +45,7 @@ theorem reference_fifo_splice_eq (R : Finset V) (roots : List V) (cap n : ℕ) (
     have he : e.val={v,u} := by
       rw [← insert_erase hve,hu]
     have hUR := (mem_powersetCard.mp e.property).1 hp.2
-    rw [referenceSplice,dif_neg (not_not_intro heP),he]
+    rw [referenceSplice,dite_eq_right (not_not_intro heP),he]
     exact reference_fifo_empty_tapeBit_correct R roots cap n x hQ hS v hvd u hUR hp.1
   · simp [referenceSplice,heP]
 

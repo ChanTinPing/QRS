@@ -88,7 +88,6 @@ theorem native_er_uniform_relabel_is_same_TF_law (k : ℕ) (q : ℝ) (hq : 0<q) 
       pathMean P (fun E=>f (E.image (Prod.map σ σ)))=pathMean P f := by
     have hσ := native_tf_law_invariant_under_every_permutation k q hq hq' σ
     have hh := congrArg (fun U=>pathMean U f) hσ
-    dsimp only at hh
     rw [pathMean_mapLaw] at hh
     exact hh
   simp only [hMean,finite_path_mean_const]
@@ -102,7 +101,6 @@ theorem native_reference_labelled_full_is_literal_TF (R : Finset V) (d : V)
     rw [native_fin_list_embedding_image,toList_toFinset]
   have h := native_reference_roster_law_in_any_enumeration R R.card e he q hq hq'
   have hh := congrArg (fun P=>applyFiniteRandomKernel P uniformlyRelabelPairs) h
-  dsimp only at hh
   change applyFiniteRandomKernel
       (mapLaw (criticalReferenceTFLaw R q hq hq') (fun x=>nativeOrdinalSamplePairs (referenceRosterGraph R x) R.card d R))
       uniformlyRelabelPairs=nativeERResidualLabelledLaw R.card q hq hq' at hh

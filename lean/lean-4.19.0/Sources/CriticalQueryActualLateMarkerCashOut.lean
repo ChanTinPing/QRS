@@ -40,6 +40,9 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
   let O : ℝ := (Wh.K*Wh.B+Wh.K:ℕ)
   let A := literalMaskNumericalBill K (Wh.cap*U) d Wh.B O Λ E
   let b := FixedRawHostWindow.rateBill G Wh (2*s+1) ε
+  change 1/d ≤ H/R at hD
+  change (Wh.B:ℝ)/d^2 ≤ H/R^2 at hBD
+  change Λ ≤ H/R at hΓ
   have hD0 : 0<d := Wh.mean_pos
   have hm0 : 0≤m := by unfold m; positivity
   have hm : m≤H*U := mul_le_mul_of_nonneg_right hA (Nat.cast_nonneg _)
@@ -61,18 +64,18 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
   have h1 : (4/d)*((K:ℝ)*Λ)≤4*H^2*(K:ℝ)/R^2 := by
     have h := mul_le_mul hD hΓ hΛ0 (by positivity : 0≤H/R)
     have h' := mul_le_mul_of_nonneg_left h (show 0≤4*(K:ℝ) by positivity)
-    convert h' using 1 <;> field_simp <;> ring
+    convert h' using 1 <;> field_simp
   have h2 : (4*(Wh.B:ℝ)/d^2)*(E+O)≤4*H^2*(√R+K)/R^2 := by
     have hEO : E+O≤H*(√R+K) := by
       rw [mul_add]
       exact add_le_add hMean hOld
     have h := mul_le_mul hBD hEO (add_nonneg hE ho) (by positivity : 0≤H/R^2)
     have h' := mul_le_mul_of_nonneg_left h (show 0≤(4:ℝ) by norm_num)
-    convert h' using 1 <;> field_simp <;> ring
+    convert h' using 1 <;> field_simp
   have h3a : (4/d)*Λ≤4*H^2/R^2 := by
     have h := mul_le_mul hD hΓ hΛ0 (by positivity : 0≤H/R)
     have h' := mul_le_mul_of_nonneg_left h (show 0≤(4:ℝ) by norm_num)
-    convert h' using 1 <;> field_simp <;> ring
+    convert h' using 1 <;> field_simp
   have h3 : (4/d)*Λ+32*(Wh.B:ℝ)^2/d^2≤36*H^2/R^2 := by
     have hh : H≤H^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hH) hp]
     have h := mul_le_mul_of_nonneg_left (hB2D.trans (div_le_div_of_nonneg_right hh (sq_nonneg R))) (show 0≤(32:ℝ) by norm_num)
@@ -86,14 +89,14 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
       (5/2)*m^2*((4/d)*Λ+32*(Wh.B:ℝ)^2/d^2)≤_
     apply add_le_add
     · have h := mul_le_mul hm (add_le_add h1 h2) (by positivity) (by positivity : 0≤H*(U:ℝ))
-      convert h using 1 <;> ring
+      convert h using 1; ring
     · have h := mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm0 hm 2)
         (show 0≤(5/2:ℝ) by norm_num)) h3 (by positivity) (by positivity : 0≤(5/2:ℝ)*(H*(U:ℝ))^2)
-      convert h using 1 <;> ring
+      convert h using 1; ring
   have h5 : m*b≤H^2*(U:ℝ)*((K:ℝ)+√R)/R^2 := by
     have h := mul_le_mul hm hRate (fixed_raw_host_rate_bill_nonneg G Wh (2*s+1) ε hε)
       (by positivity : 0≤H*(U:ℝ))
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have h6 : 4*((U*(s+1):ℕ):ℝ)*β^2≤4*H^3*(U:ℝ)^3/R^2 := by
     have h := mul_le_mul (mul_le_mul_of_nonneg_left hs (show 0≤4*(U:ℝ) by positivity))
       (pow_le_pow_left₀ hβ0 hB 2) (sq_nonneg _) (by positivity : 0≤4*(U:ℝ)*H)
@@ -102,7 +105,7 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
   have h7 : (3/2)*(m*q)^2≤(3/2)*H^4*(U:ℝ)^2/R^2 := by
     have h := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg hm0 hq0)
       (mul_le_mul hm hQ hq0 (by positivity : 0≤H*(U:ℝ))) 2) (show 0≤(3/2:ℝ) by norm_num)
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hd : (4*(Wh.B:ℝ)/d+q)*((K*Wh.cap*(Wh.cap+2)^radius+
       Wh.cap*U*J*(Wh.cap+2)^depth:ℕ):ℝ)≤H^2*((K:ℝ)+(U:ℝ)*J)/R := by
     have h1 : ((K*Wh.cap*(Wh.cap+2)^radius:ℕ):ℝ)≤(K:ℝ)*H := by
@@ -113,7 +116,7 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
       exact mul_le_mul_of_nonneg_left hDepth (by positivity)
     have h := mul_le_mul hDrop (add_le_add h1 h2) (by positivity) (by positivity : 0≤H/R)
     rw [Nat.cast_add]
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hh2 : H^2≤H^4 := by nlinarith [mul_nonneg (sq_nonneg H) (show 0≤H^2-1 by nlinarith)]
   have hh3 : H^3≤H^4 := by nlinarith [mul_nonneg (pow_nonneg hp 3) (sub_nonneg.mpr hH)]
   have h4' : A≤H^4*(8*(K:ℝ)*(U:ℝ)/R^2+4*(U:ℝ)/R^(3/2:ℝ)+90*(U:ℝ)^2/R^2) := by
@@ -122,8 +125,8 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
     rw [hMU]
     calc
       _≤H^4*(4*(U:ℝ)*(2*(K:ℝ)+√R)/R^2)+90*H^4*(U:ℝ)^2/R^2 := by
-        apply add_le_add_right _ _
-        convert hx using 1 <;> ring
+        apply add_le_add_left _ _
+        convert hx using 1; ring
       _=_ := by ring
   have h5' : m*b≤H^4*((K:ℝ)*(U:ℝ)/R^2+(U:ℝ)/R^(3/2:ℝ)) := by
     rw [hMU]
@@ -133,7 +136,7 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
   have h6' : 4*((U*(s+1):ℕ):ℝ)*β^2≤H^4*(4*(U:ℝ)^3/R^2) := by
     apply h6.trans
     have hx := mul_le_mul_of_nonneg_right hh3 (show 0≤4*(U:ℝ)^3/R^2 by positivity)
-    convert hx using 1 <;> ring
+    convert hx using 1; ring
   have hd' : (4*(Wh.B:ℝ)/d+q)*((K*Wh.cap*(Wh.cap+2)^radius+
       Wh.cap*U*J*(Wh.cap+2)^depth:ℕ):ℝ)≤H^4*((K:ℝ)/R+(U:ℝ)*J/R) := by
     apply hd.trans
@@ -150,7 +153,7 @@ theorem exact_marker_budget_scaled_upper (G : SimpleGraph V) [DecidableRel G.Adj
   apply sub_nonneg.mp
   convert (show 0≤H^4*(91*((K:ℝ)^2*U/R^2)+96*((K:ℝ)*(U:ℝ)^3/R^2)+
      95*((K:ℝ)*(U:ℝ)/R^(3/2:ℝ))+(17/2)*((K:ℝ)*(U:ℝ)^2/R^2)+
-     99*((K:ℝ)/R)+99*((J:ℝ)*(U:ℝ)/R)) by positivity) using 1 <;> ring
+     99*((K:ℝ)/R)+99*((J:ℝ)*(U:ℝ)/R)) by positivity) using 1; ring
 
 #print axioms exact_marker_budget_scaled_upper
 end

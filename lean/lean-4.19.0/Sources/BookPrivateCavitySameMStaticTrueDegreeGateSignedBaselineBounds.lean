@@ -20,7 +20,7 @@ theorem degree_gate_small_log_one_sub (y ρ : ℝ) (hρ : 0≤ρ) (hP : ρ≤1/2
   · have h := Real.log_le_sub_one_of_pos (inv_pos.mpr hPos)
     rw [Real.log_inv] at h
     have hB : (1-y)⁻¹-1≤2*ρ := by
-      have hi : (1-y)⁻¹-1=y/(1-y) := by field_simp
+      have hi : (1-y)⁻¹-1=y/(1-y) := by field_simp; ring
       rw [hi,div_le_iff₀ hPos]
       exact hE.2.trans (by nlinarith only [mul_nonneg hρ (show 0≤1-2*y by linarith [hE.2])])
     linarith only [h,hB]

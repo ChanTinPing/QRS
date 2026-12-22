@@ -37,7 +37,7 @@ theorem fixed_independent_mark_mass_product {A : Type*} [Fintype A] [DecidableEq
     rw [sum_eq_single (v,a)]
     · simp
     · intro z _ hz
-      refine if_neg (fun hf=>hz (Prod.ext ?_ ?_))
+      refine ite_eq_right (fun hf=>hz (Prod.ext ?_ ?_))
       · simpa only [frozen_take_snoc] using congrArg (takeSnocTape n) hf
       · simpa only [frozen_last_snoc] using congrArg (lastSnocTape n) hf
     · simp
@@ -85,21 +85,19 @@ theorem sigma_mark_bit_field_product {n : ℕ} (S : ℕ→Finset A)
     rw [map_comp_law]
     rfl
   · intro z
-    change (if (pathEquiv (Finset A) n).symm (fun i=>f i (e z i))=w then
-      (bitField q hq hq1).mass z else 0)=∏ i,T i (e z i)
     have he : ((pathEquiv (Finset A) n).symm (fun i=>f i (e z i))=w)↔∀ i,f i (e z i)=j i := by
       rw [Equiv.symm_apply_eq,funext_iff]
     by_cases h : ∀ i,f i (e z i)=j i
-    · rw [if_pos (he.mpr h)]
+    · rw [ite_eq_left (he.mpr h)]
       change (∏ a : Σ i : Fin n,I i, bernWeight q (z a))=∏ i,T i (e z i)
       rw [Fintype.prod_sigma]
       apply prod_congr rfl
       intro i _
-      exact (if_pos (h i)).symm
-    · rw [if_neg (fun hh=>h (he.mp hh))]
-      push_neg at h
+      exact (ite_eq_left (h i)).symm
+    · rw [ite_eq_right (fun hh=>h (he.mp hh))]
+      push Not at h
       obtain ⟨i,hi⟩:=h
-      exact (prod_eq_zero (mem_univ i) (if_neg hi)).symm
+      exact (prod_eq_zero (mem_univ i) (ite_eq_right hi)).symm
 
 #print axioms sigma_mark_bit_field_product
 end

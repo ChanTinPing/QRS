@@ -49,7 +49,9 @@ theorem p3_total_visit_cap
     have hSum := sum_le_sum (s:=Finset.univ) (fun i (_ : i∈(Finset.univ : Finset (Fin 3)))=>hEach i)
     simp only [sum_const,nsmul_eq_mul,card_univ,Fintype.card_fin] at hSum
     exact (not_lt_of_ge ((p3_count_entered_sum focus fuel get).symm ▸ hSum)) h.2
-  have hh := degree_measure_cover_real μ (Finset.univ : Finset (Fin 3)) _ E (by
+  have hh := degree_measure_cover_real μ (Finset.univ : Finset (Fin 3))
+      {get : Address (Fin 3) g os L→ℝ | (∀ o,get o∈Icc (0:ℝ) 1) ∧
+        3*J<(trialsTrace (pathThreeRootPlan focus 1) fuel get).countP degreeEntryBit} E (by
     intro get hg
     obtain ⟨i,hi⟩:=hCover get hg
     exact mem_iUnion.mpr ⟨⟨i,mem_univ _⟩,hi⟩)

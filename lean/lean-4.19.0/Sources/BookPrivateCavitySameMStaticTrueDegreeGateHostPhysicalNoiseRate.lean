@@ -55,7 +55,7 @@ theorem degree_gate_actual_prefix_noise_rate {a v : ℝ} (ha : 0<a) (hv : 0<v) (
     change (min t.a t.b,max t.a t.b)∈t.edges
     rw [min_eq_left t.ab.le,max_eq_right t.ab.le]
     simp [Offer.edges]⟩
-  have hOp (u : ℝ) (hu : u∈Set.Icc 0 R) : ‖exp ℝ ((-u) • degreeGatePhysicalC g T hw h)‖≤X := by
+  have hOp (u : ℝ) (hu : u∈Set.Icc 0 R) : ‖exp ((-u) • degreeGatePhysicalC g T hw h)‖≤X := by
     unfold degreeGatePhysicalC
     rw [degree_gate_physical_gate_transition]
     exact hSem i hi g hg.1 e₀ u hu
@@ -70,7 +70,7 @@ theorem degree_gate_actual_prefix_noise_rate {a v : ℝ} (ha : 0<a) (hv : 0<v) (
     have hXR : 0≤X*R := mul_nonneg hX0.le (hs.1.le.trans hs.2.le)
     have hXS := mul_le_mul_of_nonneg_left hs.2.le hX0.le
     have hBody : 4*D+6/h+192*S/h≤4*D+6/h+192*R/h :=
-      add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs.2.le (by norm_num)) hh.le) _
+      add_le_add_right (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs.2.le (by norm_num)) hh.le) _
     have hNon : 0≤4*D+6/h+192*S/h :=
       add_nonneg (add_nonneg (mul_nonneg (by norm_num) hD0) (div_nonneg (by norm_num) hh.le))
         (div_nonneg (mul_nonneg (by norm_num) hs.1.le) hh.le)

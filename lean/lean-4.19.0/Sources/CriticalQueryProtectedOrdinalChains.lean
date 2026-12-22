@@ -101,7 +101,7 @@ theorem disjoint_chain_pair_row_is_pop {W : ℕ}
   rw [g] at hh
   cases a with
   | none => simp at hh
-  | some m => exact ⟨m,rfl,by simpa only [Option.isNone_some,if_false,Bool.false_eq_true] using hh.symm⟩
+  | some m => exact ⟨m,rfl,by simpa only [Option.isNone_some,ite_false,Bool.false_eq_true] using hh.symm⟩
 
 def ordinalPairSchedule {W : ℕ} {F : AbstractOrdinalFIFO} {l r : ℕ}
     (L : OrdinalAncestryChain F l) (R : OrdinalAncestryChain F r)
@@ -122,7 +122,7 @@ theorem ordinal_pair_schedule_reads_exact_rank {W : ℕ}
     ordinalPairSchedule L R past a=
       some (chainPairOrientation q,chainPairTail L R q-(ordinalFromCounts past).known) := by
   have hs : ∃ q,chainPairTail L R q∈ordinalBirthIndices (ordinalFromCounts past) a := ⟨q,hq⟩
-  simp only [ordinalPairSchedule,dif_pos hs]
+  simp only [ordinalPairSchedule,dite_eq_left hs]
   rw [disjoint_chain_pair_unique_row past future a L R hDisj (Classical.choose hs) q
     (Classical.choose_spec hs) hq]
 

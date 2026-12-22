@@ -32,7 +32,7 @@ theorem forest_host_uniform_variance_compare (H : Finset X) (A : X→X→ℝ)
   intro x hx
   have hS : 1/(H.card:ℝ) ≤ 2*(forestHostDegree H A x/((H.card:ℝ)*D)) := by
     have he := div_le_div_of_nonneg_right (hd x hx) (mul_nonneg hN.le hD.le)
-    have ha : (D/2)/((H.card:ℝ)*D)=(1/(H.card:ℝ))/2 := by field_simp [hD.ne',hN.ne']; ring
+    have ha : (D/2)/((H.card:ℝ)*D)=(1/(H.card:ℝ))/2 := by field_simp [hD.ne',hN.ne']
     rw [ha] at he
     linarith only [he]
   have he := mul_le_mul_of_nonneg_right hS (sq_nonneg (f x))

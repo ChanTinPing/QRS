@@ -87,7 +87,7 @@ theorem native_pgw_decode_labelled_rows {V : Type*} (t : List (Option ℕ)) (Q U
         · change (U.take k).length::nativePgwFifoCountList
             (nativePgwDecodeLabelledRows t (Q++U.take k) (U.drop k))=k::nativePgwCountLetters t
           rw [hTake,hCount]
-        · simp only [nativePgwFifoBirthLabelList,List.map_cons,List.flatten_cons]
+        · simp only [nativePgwFifoBirthLabelList]
           change U.take k++nativePgwFifoBirthLabelList
             (nativePgwDecodeLabelledRows t (Q++U.take k) (U.drop k))=U
           rw [hBirth,List.take_append_drop]

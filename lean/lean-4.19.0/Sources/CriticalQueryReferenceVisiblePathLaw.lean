@@ -43,6 +43,9 @@ theorem reference_graph_visible_path_cylinder (p : FiniteLaw Ω) (out : ℕ→Ω
   | zero =>
     cases w
     simp [referenceGraphReportPath,pathLaw,nilLaw]
+    apply congrArg (eventProb p)
+    funext x
+    exact propext (and_iff_left rfl)
   | succ n ih =>
     have hL : (fun x => referenceGraphHistory out k x=h ∧
         referenceGraphReportPath out (n+1) k x=w)=
@@ -52,7 +55,7 @@ theorem reference_graph_visible_path_cylinder (p : FiniteLaw Ω) (out : ℕ→Ω
       apply propext
       change (_ ∧ (out k x,referenceGraphReportPath out n (k+1) x)=w) ↔
         (out k x::referenceGraphHistory out k x=w.1::h ∧ _)
-      rw [List.cons.injEq,Prod.ext_iff]
+      erw [List.cons.injEq,Prod.ext_iff]
       dsimp only
       tauto
     have hH : (fun x => referenceGraphHistory out (k+1) x=w.1::h)=

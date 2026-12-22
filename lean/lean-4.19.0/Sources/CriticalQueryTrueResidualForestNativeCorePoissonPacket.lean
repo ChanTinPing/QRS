@@ -15,14 +15,14 @@ theorem forest_packet_coordinate_event (P : I→FiniteLaw X) (i : I) (E : X→Pr
   have he (w : I→X) :
       (if E (w i) then (piLaw P).mass w else 0) = ∏ j,g j (w j) := by
     by_cases h : E (w i)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       change (∏ j,(P j).mass (w j))=_
       apply prod_congr rfl
       intro j _
       by_cases hj : j=i
       · subst j; simp [g,h]
       · simp [g,hj]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact (prod_eq_zero (mem_univ i) (by simp [g,h])).symm
   unfold eventProb
   simp_rw [he]
@@ -50,7 +50,7 @@ theorem forest_packet_poisson_activity (lam : ℝ) (hlam : 0≤lam) :
   have he : eventProb (window lam hlam 2) (fun z=>z≠some 0) =
       1-(window lam hlam 2).mass (some 0) := by
     have hs : (∑ z : Option (Fin 2),if z=some (0:Fin 2) then (window lam hlam 2).mass z else 0) =
-        (window lam hlam 2).mass (some 0) := by rw [sum_ite_eq',if_pos (mem_univ _)]
+        (window lam hlam 2).mass (some 0) := by rw [sum_ite_eq',ite_eq_left (mem_univ _)]
     unfold eventProb
     conv_rhs => rw [←hs,←(window lam hlam 2).total,←sum_sub_distrib]
     apply sum_congr rfl
@@ -104,7 +104,7 @@ theorem forest_packet_seed_mean
     by_cases h : ∃ i,v∈F i∧w i≠some 0
     · simp [h,H.mpr h]
     · have h' : ¬∃ i,w i≠some 0 ∧ v∈F i := fun a=>h (H.mp a)
-      rw [if_neg h,if_neg h',mul_zero]
+      rw [ite_eq_right h,ite_eq_right h',mul_zero]
   rw [he]
   exact forest_packet_root_weight_upper _ F (fun _ z=>z≠some 0) wgt
     (fun i=>forest_packet_poisson_activity _ (hwgt i)) v

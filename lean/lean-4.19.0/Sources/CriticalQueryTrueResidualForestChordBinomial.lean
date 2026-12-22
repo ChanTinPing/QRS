@@ -39,7 +39,7 @@ theorem chord_binomial_truncated (q : ℕ) (p : ℝ) (m : ℕ)
   by_cases hqm : q≤m
   · have he : chordBinomialPartial q p q=chordBinomialPartial q p m := by
       unfold chordBinomialPartial
-      apply sum_subset (range_subset.mpr (by omega))
+      apply sum_subset (range_subset_range.mpr (Nat.add_le_add_right hqm 1))
       intro j hj hj0
       have hh : q<j := by have hh := mem_range.not.mp hj0; omega
       rw [Nat.choose_eq_zero_of_lt hh]

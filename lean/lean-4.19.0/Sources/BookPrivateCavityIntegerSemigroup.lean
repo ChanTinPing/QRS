@@ -28,7 +28,7 @@ theorem eventually_wheels_to_semigroup
         ((motifLive (Finset.univ : Finset (WheelEmbedding N (2^(j+1)-3) u.1))
           wheelRequired g).card:ℝ) ≤ (1+η)*D^(2^(j+1))) →
       ∀ (_w : CutEdge g), ∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ (N:ℝ)^v := by
+        ‖NormedSpace.exp ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ (N:ℝ)^v := by
   classical
   let γ := a/(2*((2^(j+1):ℕ):ℝ))
   have hγ : 0 < γ := by unfold γ; positivity
@@ -80,7 +80,7 @@ theorem eventually_wheels_to_semigroup
       (by linarith) hΔ1 hΔ2 hHi (by norm_num) (hwheel u)
       ((div_le_iff₀ (pow_pos hDpos _)).mpr (hmain u)) hBudget
   have hGlobal := physical_local_link_to_resource g os.toFinset hw D hNo (add_nonneg hδ0 hβ) hLoc
-  letI : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
+  let : Nonempty (GraphVertex g) := ⟨graphLeft g w⟩
   let A := (physicalCatalog g os.toFinset hw).toPrivateIncidence (cutCatalog_incidence _ _ _)
   let S := normalizedFinalTime D
   have hS0 : 0 ≤ S := (normalizedFinalTime_pos hDpos).le
@@ -98,7 +98,10 @@ theorem eventually_wheels_to_semigroup
   refine (transition_spectral_semigroup A (graphLeft g) (graphRight g) (graphDegree_pos g)
     hS0 hDpos (by norm_num) (by positivity) ?_ hGlobal k t ht).trans hb
   intro i
-  simpa only [A,toPrivateIncidence_card] using hc i
+  have hcard : (A.faces i).card = ((physicalCatalog g os.toFinset hw).offers i).card :=
+    toPrivateIncidence_card _ _ i
+  rw [hcard]
+  exact hc i
 
 theorem eventually_integerCut_semigroup
     {a ε v : ℝ} (ha : 0<a) (hv : 0<v) (hε : 0<ε) (hε1 : ε≤1/2)
@@ -116,7 +119,7 @@ theorem eventually_integerCut_semigroup
       (∀ e ∈ g.toFinset, |((edgeHitChoices os.toFinset e).card:ℝ)-D| ≤ x^(-a)*D) →
       wheelGuard N H (2^(j+1)-3) m₀ (x^(-a/4)) H g →
       ∀ (_w : CutEdge g), ∀ t ∈ Icc 0 (normalizedFinalTime D),
-        ‖NormedSpace.exp ℝ ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ x^v := by
+        ‖NormedSpace.exp ((-t) • physicalTransition g os.toFinset _hw D)‖ ≤ x^v := by
   have ha' : 0 < a/4 := by linarith
   have hbase := eventually_wheels_to_semigroup j k ha' hv haε hj hSize hk
   filter_upwards [hbase,eventually_ge_atTop (12:ℕ)] with N hbaseN hN

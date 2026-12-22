@@ -25,7 +25,7 @@ theorem uniform_face_mass_antitone (q : FiniteLaw (Finset V)) :
   intro T _
   by_cases h : R⊆T
   · simp [h,hSR.trans h]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     split_ifs
     · exact q.nonneg T
     · exact le_rfl
@@ -46,9 +46,9 @@ theorem uniform_face_mass_extend_sum (q : FiniteLaw (Finset V)) (m : ℕ)
     have hEq : ((univ\S).filter (fun x=>x∈T))=T\S := by
       ext x
       simp [and_comm]
-    rw [hEq,sum_const,nsmul_eq_mul,if_pos hST]
+    rw [hEq,sum_const,nsmul_eq_mul,ite_eq_left hST]
     by_cases h : 0<q.mass T
-    · rw [card_sdiff hST,hr T h]
+    · rw [card_sdiff_of_subset hST,hr T h]
     · rw [le_antisymm (le_of_not_gt h) (q.nonneg T)]
       simp only [mul_zero]
   · have hNo (x : V) : ¬(insert x S⊆T) := fun h=>hST ((subset_insert _ _).trans h)
@@ -64,8 +64,8 @@ theorem uniform_face_mass_valid_growth (q : FiniteLaw (Finset V)) (m : ℕ)
       apply sum_eq_zero
       intro T _
       by_cases hs : S⊆T
-      · exact (if_pos hs).trans (le_antisymm (h T hs) (q.nonneg T))
-      · exact if_neg hs
+      · exact (ite_eq_left hs).trans (le_antisymm (h T hs) (q.nonneg T))
+      · exact ite_eq_right hs
     rw [h0] at hS
     exact (lt_irrefl _ hS)
   obtain ⟨T,hst,hq⟩ := h
@@ -88,8 +88,8 @@ theorem uniform_face_link_support_sum (q : FiniteLaw (Finset V)) (m : ℕ)
   apply sum_congr rfl
   intro x _
   by_cases h : 0<uniformFaceMass q (insert x S)
-  · exact if_pos h
-  · rw [if_neg h,le_antisymm (le_of_not_gt h) (uniform_face_mass_nonneg _ _)]
+  · exact ite_eq_left h
+  · rw [ite_eq_right h,le_antisymm (le_of_not_gt h) (uniform_face_mass_nonneg _ _)]
 
 end
 end JSP960.CriticalQuery.Predictable

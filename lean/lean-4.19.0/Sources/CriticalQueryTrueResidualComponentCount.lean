@@ -35,11 +35,11 @@ theorem fixedSampleComponentPops_eq_min (G : SimpleGraph V) [DecidableRel G.Adj]
       have hx : x∈oldActive T := by simp [oldActive,active,hQ]
       have hX : x∉T.processed := fun h=>disjoint_left.mp hI.2.2.2.1 hx h
       have hSum : (fixedSampleComponentStep G S T).processed.card=T.processed.card+1 := by
-        simp only [fixedSampleComponentStep,hQ,actualPop,card_insert_of_not_mem hX]
+        simp only [fixedSampleComponentStep,hQ,actualPop,card_insert_of_notMem hX]
       have hM : T.processed.card+1≤(rootedSampleComponent G S v).card := by
         have hC' := (card_le_card (show insert x T.processed⊆rootedSampleComponent G S v from
           insert_subset (hC.2.1 hx) hC.1))
-        rwa [card_insert_of_not_mem hX] at hC'
+        rwa [card_insert_of_notMem hX] at hC'
       simp only [fixedSampleComponentPops,hQ,ih _ H.1 H.2.1,hSum]
       omega
 

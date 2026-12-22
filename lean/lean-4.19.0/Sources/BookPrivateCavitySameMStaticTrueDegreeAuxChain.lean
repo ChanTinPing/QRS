@@ -43,7 +43,7 @@ theorem degree_aux_advance_subset (z : DegreeAuxState) (t : DegreeAuxMove) :
   intro e he
   cases t with
   | inl u =>
-    letI : BEq Edge := instBEqEdge_removalProcess
+    let : BEq Edge := instBEqEdge_removalProcess
     exact List.mem_toFinset.mpr (List.mem_of_mem_erase (List.mem_of_mem_erase (List.mem_of_mem_erase (List.mem_toFinset.mp he))))
   | inr U =>
     change e∈(uniformThreeDelete z.graph U).toFinset at he
@@ -56,7 +56,7 @@ theorem degree_aux_fallback_core (T : Finset Offer) (good : ℕ→Graph→Prop) 
     degreeAuxSeedStay T good F i z =
       (((z.graph.toFinset.card-F.card).choose 3):ℝ)/(z.graph.toFinset.card.choose 3:ℝ) := by
   unfold degreeAuxSeedStay degreeAuxRoster
-  rw [if_neg hz]
+  rw [ite_eq_right hz]
   dsimp only
   rw [filter_map,card_map,card_map]
   exact uniform_three_seed_survival_exact z.graph F hF
@@ -86,11 +86,11 @@ theorem degree_aux_true_core (T : Finset Offer) (good : ℕ→Graph→Prop) (F :
       intro h
       exact hk (mem_filter.mpr ⟨ha,touches_iff.mpr ⟨e,h,mem_toList.mpr he⟩⟩)
   unfold degreeAuxSeedStay degreeAuxRoster
-  rw [if_pos hz]
+  rw [ite_eq_left hz]
   dsimp only
   rw [filter_map,card_map,card_map]
   change ((A.filter (fun t=>F⊆(removeOffer z.graph t).toFinset)).card:ℝ)/A.card=1-(K.card:ℝ)/A.card
-  rw [hE,card_sdiff hK,Nat.cast_sub (card_le_card hK),sub_div,div_self hA0.ne']
+  rw [hE,card_sdiff_of_subset hK,Nat.cast_sub (card_le_card hK),sub_div,div_self hA0.ne']
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

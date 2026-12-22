@@ -21,7 +21,7 @@ theorem forest_clean_joint_full_integral (H : Finset X) (G : SimpleGraph X)
   classical
   let A := forestLabelings H G t none
   let E := forest_labeling_positions_equiv (X:=X) t
-  letI : Fintype (ForestLabeling X t) := Fintype.ofEquiv _ E.symm
+  let : Fintype (ForestLabeling X t) := Fintype.ofEquiv _ E.symm
   let W := fun a=> (if ∀ ij∈F,forestCleanChord G t a ij.1 ij.2 then (1:ℝ) else 0)*
         forestHomFactorWeight H G t none a
   let U := univ.filter (fun a : ForestLabeling X t=>∀ i,forestPosLabel t a i∈H)
@@ -55,7 +55,7 @@ theorem forest_clean_joint_full_integral (H : Finset X) (G : SimpleGraph X)
       exact mem_filter.mpr ⟨mem_univ _,(forest_hom_labeling_position_iff H G t none a).mp ha |>.1⟩
     · intro a hU hNot
       unfold W
-      rw [forest_hom_factor_exact,if_neg hNot,mul_zero]
+      rw [forest_hom_factor_exact,ite_eq_right hNot,mul_zero]
   rw [←hS2]
   have hW : (∑ a∈A,W a)=∑ a∈A.filter (fun a=>∀ ij∈F,forestCleanChord G t a ij.1 ij.2),
       1/(A.card:ℝ) := by
@@ -63,7 +63,7 @@ theorem forest_clean_joint_full_integral (H : Finset X) (G : SimpleGraph X)
     apply sum_congr rfl
     intro a ha
     unfold W
-    rw [forest_hom_factor_exact,if_pos ha]
+    rw [forest_hom_factor_exact,ite_eq_left ha]
     split <;> simp_all [A]
   rw [hW,sum_const,nsmul_eq_mul]
   unfold forestCleanJointMass

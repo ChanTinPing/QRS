@@ -19,9 +19,18 @@ theorem bool_simpleGraph_edgeFinset (A : V → V → Bool) (hs : ∀ x y,A x y=A
   ext e
   refine Sym2.inductionOn e ?_
   intro x y
-  simp only [SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeSet,staticBoolSimpleGraph,
-    allFullHost,allOffDiagonal,Finset.mem_filter,Finset.mem_univ,true_and,Sym2.mk_isDiag_iff,fullHostSite]
-  exact ⟨fun h=>⟨fun hxy=>Bool.false_ne_true ((hl x).symm.trans (hxy ▸ h)),h⟩,And.right⟩
+  rw [SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeSet]
+  change A x y = true ↔ _
+  unfold allFullHost allOffDiagonal
+  constructor
+  · intro h
+    refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,h⟩
+    intro hd
+    have hxy := Sym2.mk_isDiag_iff.mp hd
+    subst y
+    exact Bool.false_ne_true ((hl x).symm.trans h)
+  · intro h
+    exact (Finset.mem_filter.mp h).2
 
 theorem bool_degree_sum_edges (A : V → V → Bool) (hs : ∀ x y,A x y=A y x) (hl : ∀ x,A x x=false) :
     (∑ x,graphVertexDeg A x)=2*(allFullHost A hs).card := by
@@ -30,7 +39,8 @@ theorem bool_degree_sum_edges (A : V → V → Bool) (hs : ∀ x y,A x y=A y x) 
   have hD (x : V) : G.degree x=graphVertexDeg A x := by
     have he : G.neighborFinset x = (Finset.univ.filter fun y=>A x y=true) := by
       ext y
-      simp [G,staticBoolSimpleGraph]
+      rw [SimpleGraph.mem_neighborFinset,Finset.mem_filter]
+      exact ⟨fun h => ⟨Finset.mem_univ _,h⟩,And.right⟩
     rw [SimpleGraph.degree,he]
     unfold graphVertexDeg
     rw [←Finset.sum_filter]

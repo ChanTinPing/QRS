@@ -65,7 +65,7 @@ theorem native_closed_planted_janossy_veto
     apply mul_le_mul _ hΛ hΛ0 (by positivity)
     linarith only [hPower]
   have hBound : (((1+3*x)^M-1)+2*qHi^3*(1+3*x)^M)*Λ+
-       Real.exp (Λ-(s:ℝ)*x^2/8)≤fail := hVeto.trans (add_le_add_right hW _)
+       Real.exp (Λ-(s:ℝ)*x^2/8)≤fail := hVeto.trans (add_le_add_left hW _)
   have hΛE : Λ=∑ A∈forestCoreCatalogLengths G K,q^A.card := forest_core_native_activity_sum G K r
   dsimp only at hA
   rw [←hΛE] at hA

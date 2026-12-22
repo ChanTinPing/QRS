@@ -27,8 +27,8 @@ theorem forest_slice_core_absence_from_iid_bounds (S : Finset (Finset V)) (k : �
   have hF (A B : Finset V) (hAB : A⊆B) : f B≤f A := by
     unfold f forestSliceNoCore
     by_cases H : ∀ F∈S,¬F⊆B
-    · rw [if_pos H,if_pos (fun F hF hFA=>H F hF (hFA.trans hAB))]
-    · rw [if_neg H]
+    · rw [ite_eq_left H,ite_eq_left (fun F hF hFA=>H F hF (hFA.trans hAB))]
+    · rw [ite_eq_right H]
       split <;> norm_num
   have hf0 (A : Finset V) : 0≤f A := by unfold f forestSliceNoCore; split <;> norm_num
   have hf1 (A : Finset V) : f A≤1 := by unfold f forestSliceNoCore; split <;> norm_num
@@ -47,8 +47,8 @@ theorem forest_slice_core_absence_from_iid_bounds (S : Finset (Finset V)) (k : �
       · intro h F hF hZ
         exact h F hF (fun z hz=>hZ hz)
     by_cases h : ∀ F∈S,¬∀ z∈F,x z=true
-    · rw [if_pos (he.mpr h),if_pos h]
-    · rw [if_neg (fun H=>h (he.mp H)),if_neg h]
+    · rw [ite_eq_left (he.mpr h),ite_eq_left h]
+    · rw [ite_eq_right (fun H=>h (he.mp H)),ite_eq_right h]
   have hLower := (forest_bitfield_exact_slice_sandwich qHi hHi hHi₁ f hF hf0 hf1 k hk).1
   have hUpper := (forest_bitfield_exact_slice_sandwich qLo hLo hLo₁ f hF hf0 hf1 k hk).2
   dsimp only at hLower hUpper ⊢

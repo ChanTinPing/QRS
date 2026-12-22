@@ -17,7 +17,7 @@ noncomputable def reservoirResidual (A : V→V→Bool) (sym : ∀x y,A x y=A y x
 
 theorem card_AllOffDiagonal_le_square : ((allOffDiagonal : Finset (Sym2 V)).card:ℝ)≤(Fintype.card V:ℝ)^2 := by
   have h : (allOffDiagonal : Finset (Sym2 V)) ⊆
-      (Finset.univ : Finset (V×V)).image Sym2.mk := by
+      (Finset.univ : Finset (V×V)).image (fun p => Sym2.mk p.1 p.2) := by
     intro e _
     exact Finset.mem_image.mpr ⟨physicalEndpoints e,Finset.mem_univ _,physicalEndpoints_spec e⟩
   have hh := (Finset.card_le_card h).trans Finset.card_image_le
@@ -48,9 +48,9 @@ theorem physical_residual_le (A : V→V→Bool) (sym : ∀x y,A x y=A y x) (b : 
       · exact (Finset.mem_filter.mp he).2.1
       · exact (Finset.mem_filter.mp (Finset.mem_filter.mp he).1).2
     exact hTri x y z
-      (hFull (Sym2.mk (x,y)) (hSub (by simp [pivotTriangle])))
-      (hFull (Sym2.mk (x,z)) (hSub (by simp [pivotTriangle,pivotLegs])))
-      (hFull (Sym2.mk (y,z)) (hSub (by simp [pivotTriangle,pivotLegs])))
+      (hFull (Sym2.mk x y) (hSub (by simp [pivotTriangle])))
+      (hFull (Sym2.mk x z) (hSub (by simp [pivotTriangle,pivotLegs])))
+      (hFull (Sym2.mk y z) (hSub (by simp [pivotTriangle,pivotLegs])))
   exact Finset.card_le_card (completion_occupied_allowed physicalTriangleSites F R T hTR hc)
 
 omit [Fintype (Sym2 V)] in
@@ -96,10 +96,10 @@ theorem maskBadMass_mono (q : ℝ) (hq : 0≤q) (hq₁ : q≤1)
     maskBadMass q P≤maskBadMass q Q := by
   apply Finset.sum_le_sum
   intro b _
-  dsimp only
+
   by_cases hp : P b
-  · rw [if_pos hp,if_pos (h b hp)]
-  · rw [if_neg hp]
+  · rw [ite_eq_left hp,ite_eq_left (h b hp)]
+  · rw [ite_eq_right hp]
     split
     · exact maskWeight_nonneg q hq hq₁ b
     · rfl
@@ -175,7 +175,8 @@ theorem physical_mask_all_checks (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     dsimp only [P₃]
     split_ifs <;> simp_all
   have ha₄ : maskBadMass q P₄ ≤ 2*Real.exp (-(q*(allFullHost A sym).card)*ε^2/4) := by
-    simpa only [maskBadMass,P₄,reservoirResidual] using mask_size_relative_tail q ε (allFullHost A sym) hq hq₁ hε hε₁
+    unfold maskBadMass P₄ reservoirResidual
+    exact mask_size_relative_tail q ε (allFullHost A sym) hq hq₁ hε hε₁
   have ha₅ : maskBadMass q P₅ ≤ 2*Real.exp (-(q*(allOffDiagonal : Finset (Sym2 V)).card)*ε^2/4) := by
     simpa only [maskBadMass,P₅] using mask_size_relative_tail q ε (allOffDiagonal : Finset (Sym2 V)) hq hq₁ hε hε₁
   have hb₂ := maskBadMass_or q hq hq₁ P₁ P₂

@@ -17,7 +17,7 @@ theorem retained_walk_frozen_of_sub (A : V→V→Bool) (sym : ∀ a b,A a b=A b 
   | @next k x y w hxy hw ih =>
     have he : ∃ t,w=y::t := by cases hw <;> exact ⟨_,rfl⟩
     obtain ⟨t,rfl⟩ := he
-    have hEdge : Sym2.mk (x,y)∈fullExposedEdges A sym mask := by
+    have hEdge : Sym2.mk x y∈fullExposedEdges A sym mask := by
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,hN x y hxy,?_⟩
       exact hMask _ (by simp [walkFreezeEdges])
     exact .next (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hEdge⟩)

@@ -98,8 +98,8 @@ theorem clip_budget (C F : Finset V) (h : V → ℕ) (hFC : F ⊆ C) :
     · by_cases ho : h z = 1
       · simp [f,s,hz,ho]
       · by_cases hq : 1 ≤ h z
-        · simp only [f,s,hz,hq,ho,true_and,if_true,if_false]; omega
-        · simp only [f,s,hz,hq,ho,true_and,if_true,if_false]; omega
+        · simp only [f,s,hz,hq,ho,true_and,ite_true,ite_false]; omega
+        · simp only [f,s,hz,hq,ho,true_and,ite_false]; omega
     · simp [f,s,hz]; omega
   have hf' : (∑ z ∈ C, f z) ≤ ∑ z ∈ C, h z := sum_le_sum (fun z _ => hf z)
   have he' := sum_le_sum (s := C) (fun z _ => he z)
@@ -138,12 +138,12 @@ theorem single_mark_count_exact (G : SimpleGraph V) [DecidableRel G.Adj]
 a simple graph; distances and BFS use the same retained edges. -/
 def deletionHost (g : JSP960.TerminalInvariants.Graph) : SimpleGraph Nat where
   Adj a b := a ≠ b ∧ JSP960.TerminalInvariants.adjacent g a b
-  symm := by
+  symm := ⟨by
     intro a b h
-    exact ⟨h.1.symm,h.2.symm⟩
-  loopless := by
+    exact ⟨h.1.symm,h.2.symm⟩⟩
+  loopless := ⟨by
     intro a h
-    exact h.1 rfl
+    exact h.1 rfl⟩
 
 instance deletionHost_decAdj (g : JSP960.TerminalInvariants.Graph) :
     DecidableRel (deletionHost g).Adj := fun _ _ =>
@@ -178,9 +178,9 @@ theorem twoStep_incidence (G : SimpleGraph V) [DecidableRel G.Adj]
   rw [sum_comm]
   exact sum_congr rfl (fun y _ => sum_congr rfl (fun z _ => by
     by_cases hz : G.Adj z y
-    · simp only [hz, hz.symm, if_true]
+    · simp only [hz, hz.symm, ite_true]
     · have hy : ¬G.Adj y z := fun h => hz h.symm
-      simp only [hz, hy, if_false]))
+      simp only [hz, hy, ite_false]))
 #print axioms twoStep_incidence
 
 #print axioms exact_terminal_birth_marks

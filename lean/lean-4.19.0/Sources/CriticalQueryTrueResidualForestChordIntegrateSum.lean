@@ -26,7 +26,7 @@ theorem forest_chart_integrate_eq_sum (H : Finset X) (L : List V)
   | nil =>
     have hS : forestChartCompletions H [] f={f} := by
       ext g
-      simp only [forest_chart_completions_mem,List.not_mem_nil,if_false,mem_singleton]
+      simp only [forest_chart_completions_mem,List.not_mem_nil,ite_false,mem_singleton]
       exact ⟨funext,fun h=>congrFun h⟩
     simp [forestChartIntegrate,hS]
   | cons i L ih =>

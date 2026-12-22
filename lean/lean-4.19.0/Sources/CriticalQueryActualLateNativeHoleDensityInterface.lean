@@ -52,7 +52,6 @@ theorem native_terminal_hole_density_interface (n : ℕ) (z : OriginalRank n)
     change (∑ x∈K,forestHostDegree K (forestAdjMatrix G) x)/(K.card:ℝ)^2=_
     rw [forest_actual_mean_degree_eq K G hk]
     field_simp
-    ring
   rw [hm,hc,hu] at hh
   exact hh
 

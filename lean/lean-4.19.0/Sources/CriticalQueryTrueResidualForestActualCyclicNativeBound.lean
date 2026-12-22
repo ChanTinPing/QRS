@@ -42,11 +42,9 @@ theorem native_cyclic_stopped_forest_local_bound (β : ℝ) (hβ : 0<β) (hβ' :
   obtain ⟨C,hC,pow,hpow,hKernel⟩ := native_actual_forest_frozen_kernel.{0} β hβ hβ'
   refine ⟨C,hC,pow,hpow,?_⟩
   filter_upwards [hKernel] with n hKernel
-  try dsimp only
+  dsimp only
   refine ⟨hKernel.1,?_⟩
-  intro z P Λ k Δ B K m M E d₀ hSpec hkR hK hKm hΔ hB hDeg hCode hML hMU hE hk hq h1
-  intro _ _
-  try dsimp only
+  intro z P Λ k Δ B K m M E d₀ hSpec hkR hK hKm hΔ hB hDeg hCode hML hMU hE hk hq h1 _ _
   let R := √(n:ℝ)
   let d := ⌈(n:ℝ)^pow⌉₊
   let w := 2*d+5

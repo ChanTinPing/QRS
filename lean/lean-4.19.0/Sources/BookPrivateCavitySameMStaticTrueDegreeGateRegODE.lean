@@ -21,14 +21,15 @@ theorem degree_gate_regular_log_deriv {ι : Type*} (A : Finset ι) (I : ι→ℝ
   have hEach (i : ι) (hi : i∈A) : HasDerivAt (fun s=>Real.log (1-I i s)) (-(D i/(1-I i s))) s := by
     simpa only [neg_div] using ((hD i hi).const_sub 1).log (sub_pos.mpr (hI i hi)).ne'
   have hDel := (hasDerivAt_id s).add (HasDerivAt.sum hEach)
-  simp only [id_eq,sum_neg_distrib,←sub_eq_add_neg] at hDel
+  simp only [sum_neg_distrib,←sub_eq_add_neg] at hDel
   have hE : ∀ᶠ t : ℝ in 𝓝 s,∀ i∈A,I i t<1 := by
     rw [eventually_all_finset A]
     exact fun i hi => (hD i hi).continuousAt.eventually (gt_mem_nhds (hI i hi))
   refine hDel.congr_of_eventuallyEq ?_
   filter_upwards [hE] with t ht
   unfold degreeGateRegularLog degreeGateRegularProduct
-  rw [Real.log_prod A (fun i=>1-I i t) (fun i hi=>(sub_pos.mpr (ht i hi)).ne')]
+  rw [Real.log_prod (s:=A) (f:=fun i=>1-I i t) (fun i hi=>(sub_pos.mpr (ht i hi)).ne')]
+  simp only [Pi.add_apply,id_eq,Finset.sum_apply]
 
 theorem degree_gate_regular_parent_omission {ι : Type*} [DecidableEq ι] (A : Finset ι)
     (I : ι→ℝ→ℝ) (s : ℝ) (p : ι) (hp : p∈A) (hI : I p s<1) :

@@ -18,11 +18,12 @@ theorem degree_gate_branch_measurable (T : Finset Offer) (d : ℕ) (e : Edge)
     (s : X → ℝ) (t : Offer) (hs : Measurable s) (hC : ∀ q,Measurable (fun x=>C x q)) :
     MeasurableSet {x | degreeGateCandidateFailure T d e (C x) (s x) t} := by
   unfold degreeGateCandidateFailure
+  rw [←Set.compl_ofPred,Set.ofPred_or,Set.ofPred_and,Set.ofPred_and]
   apply MeasurableSet.compl
   apply (measurableSet_eq_fun (hC ([],t)) measurable_const).union
   apply (measurableSet_lt measurable_const (hC ([],t))).inter
   apply (measurableSet_le (hC ([],t)) hs).inter
-  simpa only [←Set.setOf_forall] using (MeasurableSet.iInter fun (r : Edge)=>
+  simpa only [←Set.ofPred_forall] using (MeasurableSet.iInter fun (r : Edge)=>
     MeasurableSet.iInter fun (_ : r∈degreeGateFirstChildren e t)=>
       degree_gate_measurable_direct_survives T d r (some t)
         (fun x=>C x∘degreeGatePrependCandidate [(t,r)]) (fun x=>C x ([],t))
@@ -69,7 +70,7 @@ theorem degree_gate_actual_one_candidate_mass (T : Finset Offer) (d : ℕ) (e : 
     by_cases h : q∈degreeGateDirectRoster T (d+1) e p
     · simpa [degreeGateDirectTapeExtend,h] using
         (measurable_pi_apply (⟨q,h⟩ : {i // i∈degreeGateDirectRoster T (d+1) e p}))
-    · simp only [degreeGateDirectTapeExtend,dif_neg h]
+    · simp only [degreeGateDirectTapeExtend,dite_eq_right h]
       exact measurable_const
   change (Measure.pi _) E = _
   rw [←(degree_gate_direct_tape_measure T (d+1) e p μ).measure_preimage hE.nullMeasurableSet]
@@ -79,11 +80,10 @@ theorem degree_gate_actual_one_candidate_mass (T : Finset Offer) (d : ℕ) (e : 
     apply degree_gate_candidate_failure_private_tape T d e p _ s x a
     intro q
     change degreeGateDirectTapeExtend T (d+1) e p (F x) (g q).1 = _
-    rw [degreeGateDirectTapeExtend,dif_pos (g q).2]
+    rw [degreeGateDirectTapeExtend,dite_eq_left (g q).2]
     change K.flattenGatedTape (d+1) e p x (g.symm (g q)) = _
     rw [Equiv.symm_apply_apply]
   rw [hC,Catalog.gatedTapeLaw,←univ_pi_update_univ]
-  simp only [id_eq]
   change (Measure.pi (fun b : K.privateOffers e p=>K.gatedBranchLaw μ d e b.1))
     (Set.univ.pi (Function.update (fun _=>Set.univ) a (K.gatedHit d e a.1 s)ᶜ)) = _
   rw [Measure.pi_pi]

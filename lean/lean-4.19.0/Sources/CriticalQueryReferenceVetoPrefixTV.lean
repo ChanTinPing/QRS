@@ -69,11 +69,12 @@ theorem er_triangle_veto_on_fine_prefix
       _ ≤ ∑ x,p.mass x*(E+d) := by
         apply sum_le_sum
         intro x _
+        have hcard : ((F.discovered (F.run x n s)).card : ℝ) ≤ (K : ℝ) := by exact_mod_cast hK x
         have H := er_triangle_free_residual_near_common R (F.discovered (F.run x n s)) q hp hq
         exact mul_le_mul_of_nonneg_left
-          (H.trans (add_le_add_left (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_right (by exact_mod_cast hK x) (by positivity))
-            (pow_nonneg hp 3)) _)) (p.nonneg x)
+          (H.trans (add_le_add (le_refl E) (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right hcard (Nat.cast_nonneg (R.card.choose 2)))
+            (pow_nonneg hp 3)))) (p.nonneg x)
       _ = _ := by rw [←sum_mul,p.total,one_mul]
   have hW := reference_push_tv_any_target (normalized_tilt_total_variation p w c (E+d) hFlat h) (g∘τ)
   have hEq := reference_residual_tilt_projected F hF R q hp hq n s g

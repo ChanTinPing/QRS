@@ -27,7 +27,7 @@ theorem uniform_face_last_shadow_tower (q : FiniteLaw (Finset V)) (m : ℕ)
   apply uniform_face_moment_congr_supported q S
   intro T hST hT
   let A := T\S
-  have hA : A.card=m-S.card := by unfold A; rw [card_sdiff hST,hr T hT]
+  have hA : A.card=m-S.card := by unfold A; rw [card_sdiff_of_subset hST,hr T hT]
   have hA0 : 0<A.card := by omega
   have hAl : ((A.card-1:ℕ):ℝ)=l := by unfold l; rw [hA]; congr 1
   have hH (x : UniformFaceSites q S) :
@@ -38,7 +38,7 @@ theorem uniform_face_last_shadow_tower (q : FiniteLaw (Finset V)) (m : ℕ)
       ext j
       simp only [A,mem_sdiff,mem_insert,mem_erase,not_or]
       tauto
-    rw [hE,card_insert_of_not_mem hx]
+    rw [hE,card_insert_of_notMem hx]
   have hE : (∑ x : UniformFaceSites q S,if x.val∈T then
       (∑ y∈T\insert x.val S,f (T.erase y))/((m-(insert x.val S).card:ℕ):ℝ) else 0)=
         (∑ y∈A,f (T.erase y)) := by
@@ -60,7 +60,7 @@ theorem uniform_face_last_shadow_one (q : FiniteLaw (Finset V)) (m : ℕ)
       uniformFaceMoment q S (fun _=>f S) := by
     apply uniform_face_moment_congr_supported q S
     intro T hST hT
-    have hOne : (T\S).card=1 := by rw [card_sdiff hST,hr T hT,hN]
+    have hOne : (T\S).card=1 := by rw [card_sdiff_of_subset hST,hr T hT,hN]
     obtain ⟨x,hx⟩ := card_eq_one.mp hOne
     have he : T.erase x=S := by
       ext j
@@ -87,7 +87,7 @@ theorem uniform_face_poincare_from_all_links (q : FiniteLaw (Finset V)) (m : ℕ
   have h (k : ℕ) (R : Finset V) (hR : m-R.card=k) (hM : R.card<m) (hP : 0<uniformFaceMass q R) :
       v R≤((m-R.card:ℕ):ℝ)*uniformFaceLastShadow q m R v := by
     induction k using Nat.strong_induction_on generalizing R with
-    | h k ih =>
+    | ind k ih =>
       by_cases he : R.card+1=m
       · rw [uniform_face_last_shadow_one q m hr R he hP,show m-R.card=1 by omega,Nat.cast_one,one_mul]
       have hlt : R.card+1<m := by omega
@@ -108,13 +108,13 @@ theorem uniform_face_poincare_from_all_links (q : FiniteLaw (Finset V)) (m : ℕ
         apply sum_le_sum
         intro x _
         have hx := (uniform_face_link_support_mem q R _).mp x.property
-        have hCard : (insert x.val R).card=R.card+1 := card_insert_of_not_mem hx.1
+        have hCard : (insert x.val R).card=R.card+1 := card_insert_of_notMem hx.1
         have hI := ih (m-(R.card+1)) (by omega) (insert x.val R) (by rw [hCard]) (by rwa [hCard]) hx.2
         rw [hCard] at hI
         have hA := mul_le_mul_of_nonneg_left hI (uniform_face_step_mass_pos q m R hM hP x).le
         exact hA.trans_eq (by change _=l*_; ring)
       rw [uniform_face_last_shadow_tower q m hr R hlt hP v] at hC
-      apply (mul_le_mul_left hl).mp
+      apply (mul_le_mul_iff_right₀ hl).mp
       exact (hStep.trans (mul_le_mul_of_nonneg_left hC hk')).trans_eq (by ring)
   exact h _ S rfl hm hS
 

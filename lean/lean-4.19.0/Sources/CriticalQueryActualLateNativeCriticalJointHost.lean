@@ -48,7 +48,7 @@ theorem native_0795_joint_host_critical_tv_energy_bound (t γ : ℝ) (hγ : 0<γ
         simpa only [decide_eq_false_iff_not,not_lt] using hz
       simpa [hz,bit] using hN
     · have hN : u z≤1 := native_halfMassL1_unit _ _
-      exact hN.trans (by simp only [hz,bit,if_true]; linarith only [hγ])
+      exact hN.trans (by simp only [bit,ite_true]; linarith only [hγ])
   change halfMassL1 (join (nativeFiniteOutcomeLaw P) K) (join (nativeFiniteOutcomeLaw P) L)≤_
   rw [native_l1_common_outer_exact]
   change pathMean (nativeFiniteOutcomeLaw P) u≤_

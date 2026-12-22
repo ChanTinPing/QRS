@@ -86,12 +86,12 @@ theorem actual_canonical_width_from_raw_drift
         filter_subset_filter _ (subset_univ _)
       have hS : s≤degreeReal G x := Nat.cast_le.mpr (card_le_card hSub)
       have hS' : degreeReal G x-s≤(K:ℝ)*B+M := by
-        rw [card_sdiff hSub,Nat.cast_sub (card_le_card hSub)] at hLoss
+        rw [card_sdiff_of_subset hSub,Nat.cast_sub (card_le_card hSub)] at hLoss
         exact hLoss
       have hBound : |s-D|≤|degreeReal G x-D|+((K:ℝ)*B+M) := by
         have he := abs_sub_le s (degreeReal G x) D
         rw [abs_of_nonpos (sub_nonpos.mpr hS),neg_sub,add_comm] at he
-        exact he.trans (add_le_add_left hS' _)
+        exact he.trans (add_le_add_right hS' _)
       have he : cursorQ U*s-1=cursorQ U*(s-D)+D*(cursorQ U-u)+(u*D-1) := by ring
       rw [hP,show actualCursorOffspringMean G (truePathCursor G T K tr i)=cursorQ U*s by
         change actualCursorOffspringMean G U=_
@@ -105,7 +105,7 @@ theorem actual_canonical_width_from_raw_drift
         apply (mul_le_mul_of_nonneg_left hqu hD).trans_eq
         ring
       have ht := (abs_add_le (cursorQ U*(s-D)+D*(cursorQ U-u)) (u*D-1)).trans
-        (add_le_add_right (abs_add_le _ _) _)
+        (add_le_add_left (abs_add_le _ _) _)
       exact ht.trans (by dsimp only [A0]; linarith only [h1,h2])
   apply C.actual_queue_from_linear_feedback (subset_univ _)
     (fun i=>actualCursorOffspringMean G (truePathCursor G T K tr i)) base E α hb0

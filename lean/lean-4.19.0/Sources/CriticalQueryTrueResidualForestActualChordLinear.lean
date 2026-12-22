@@ -40,7 +40,7 @@ theorem forest_chord_moment_linear_bound (t : ForestShape) (k p u B ρ A C : ℝ
     have hR := add_le_add hP (mul_le_mul_of_nonneg_left hU hρ)
     have h' := mul_le_mul_of_nonneg_left hR (mul_nonneg (sq_nonneg Q) hB)
     nlinarith only [h']
-  exact (add_le_add_right (add_le_add hFirst hSecond) _).trans_eq (by ring)
+  exact (add_le_add_left (add_le_add hFirst hSecond) _).trans_eq (by ring)
 
 end
 end JSP960.CriticalQuery.Predictable

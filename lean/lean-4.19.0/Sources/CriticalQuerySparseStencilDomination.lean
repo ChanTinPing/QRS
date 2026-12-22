@@ -33,7 +33,7 @@ theorem actual_sparse_projection_relative_upper
   | zero =>
     have he (x : Path X 0) : mapPath f 0 x=w := by cases w; rfl
     change (∑ x : Path X 0,if mapPath f 0 x=w then (pathLaw K h 0).mass x else 0)≤(1:ℝ)*1
-    simp only [he,if_true,(pathLaw K h 0).total,mul_one,le_refl]
+    simp only [he,ite_true,(pathLaw K h 0).total,mul_one,le_refl]
   | succ n ih =>
     let mult := pathRelativeMultiplier c n (h.length+1)
     let tail := (pathLaw L (w.1::h.map f) n).mass w.2
@@ -48,7 +48,7 @@ theorem actual_sparse_projection_relative_upper
           (join (K h) (fun i=>pathLaw K (i::h) n)).mass (x,z) else 0)≤
           (if f x=w.1 then (K h).mass x else 0)*(mult*tail) := by
       by_cases hf : f x=w.1
-      · rw [if_pos hf]
+      · rw [ite_eq_left hf]
         have hI := ih (x::h) w.2
         have hHx : (x::h).map f=w.1::h.map f := by simp [hf]
         rw [hHx,List.length_cons] at hI
@@ -58,7 +58,7 @@ theorem actual_sparse_projection_relative_upper
           rw [pushMass,mul_sum]
           exact sum_congr rfl (fun z _=>by by_cases hz : mapPath f n z=w.2 <;> simp [join,hEq,hf,hz])
         exact hEq' ▸ mul_le_mul_of_nonneg_left hI ((K h).nonneg x)
-      · simp only [hEq,hf,false_and,if_false,sum_const_zero,zero_mul,le_refl]
+      · simp only [hEq,hf,false_and,ite_false,sum_const_zero,zero_mul,le_refl]
     apply (sum_le_sum (fun x _=>hTail x)).trans
     rw [←sum_mul]
     have hK : (∑ x,if f x=w.1 then (K h).mass x else 0)≤c h.length*(L (h.map f)).mass w.1 :=

@@ -24,7 +24,8 @@ theorem native_reference_stop_roster (R : Finset V) (j : ℕ) (hj : j≤R.card) 
   have he : (L++H).Nodup := by
     apply List.nodup_append.mpr
     refine ⟨hN,nodup_toList _,?_⟩
-    intro z hL hB
+    intro z hL w hB hzw
+    subst w
     have hZ : z∈F.found := hA ▸ List.mem_toFinset.mpr hL
     have hY : z∈R\F.found := hH ▸ List.mem_toFinset.mpr hB
     exact (mem_sdiff.mp hY).2 hZ

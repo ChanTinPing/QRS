@@ -23,7 +23,7 @@ theorem degree_gate_depth_cont (C : Catalog (E := E) (T := T)) (τ : T) (a : ℝ
     (C.gatedMass (degreeGateFixedTypeClock τ a) n (C.right e q) (some q) x).toReal) :=
     (degree_gate_regular_mass_continuous C τ a n _ _).mul (degree_gate_regular_mass_continuous C τ a n _ _)
   exact (continuous_primitive (fun _ _=>hF.intervalIntegrable _ _) 0).comp
-    (continuous_subtype_val.comp continuous_clipTime)
+    (continuous_subtypeVal.comp continuous_clipTime)
 
 theorem degree_gate_depth_bounds (C : Catalog (E := E) (T := T)) (τ : T) (a : ℝ≥0∞)
     [Fact (a≤1)] (n : ℕ) (e : E) (q : T) (t : ℝ) (ht : t∈Set.Icc 0 1) :
@@ -91,14 +91,13 @@ theorem degree_gate_successive_limit_error (C : Catalog (E := E) (T := T)) (τ :
             have hn : (n:ℝ)+1+1≠0 := by positivity
             have hf : (Nat.factorial (n+1):ℝ)≠0 := by exact_mod_cast (Nat.factorial_pos (n+1)).ne'
             field_simp [hn,hf]
-            exact Or.inl (mul_comm _ _)
 
 variable [Fintype E] [Fintype T]
 
 def Catalog.degreeGateDepthMap (C : Catalog (E := E) (T := T))
     (τ : T) (a : ℝ≥0∞) [Fact (a≤1)] (n : ℕ) : C(ClockWindow,(E×T)→ℝ) :=
   ⟨fun t j=>C.degGateDepth τ a n j.1 j.2 t,
-    continuous_pi fun j=>(degree_gate_depth_cont C τ a n j.1 j.2).comp continuous_subtype_val⟩
+    continuous_pi fun j=>(degree_gate_depth_cont C τ a n j.1 j.2).comp continuous_subtypeVal⟩
 
 theorem degree_gate_depth_map_dist (C : Catalog (E := E) (T := T)) (τ : T) (a : ℝ≥0∞)
     [Fact (a≤1)] {B : ℝ} (hB₀ : 0≤B) (hB : ∀ e,(C.offers e).card≤B) (n : ℕ) :

@@ -26,7 +26,7 @@ theorem degree_gate_C4_bridge_scale_lower {V : Type*} [Fintype V] [DecidableEq V
     apply (div_le_iff₀ (by positivity : 0<2*d)).mpr
     have h1 : d/2≤n*p := by linarith only [hMean,hp]
     rw [←hs,pow_two] at h1
-    apply (mul_le_mul_right hd).mp
+    apply (mul_le_mul_iff_left₀ hd).mp
     nlinarith only [h1]
   have h1 : n/2≤n-1 := by linarith
   have h2 : n/2≤n-2 := by linarith

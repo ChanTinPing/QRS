@@ -27,7 +27,7 @@ theorem degree_gate_raw_direct_coefficient
     degree_gate_measurable_direct_survives T d e p _ _ measurable_const (fun q=>
         degree_gate_toggle_clock_measurable _
           (degree_gate_measurable_direct_tape_extend T d e p) m.1 n.1 q i j)
-  letI : IsFiniteMeasure ν := by unfold ν; infer_instance
+  let : IsFiniteMeasure ν := by unfold ν; infer_instance
   have hB := degree_gate_mixed_truth_abs_mean ν E hE
   have hMass := degree_gate_actual_marked_raw_fork_mass g T hT e he p τ a d m.1 n.1 m.2 n.2 s hs
   change |∫ x,degreeGateSecondBit (fun i j=>degreeGateTruth (x∈E i j)) ∂ν|≤_

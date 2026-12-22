@@ -57,7 +57,7 @@ theorem degreeAuxSeed_product_sandwich (T : Finset Offer) (good : ℕ→Graph→
       intro t _
       by_cases h : F⊆(degreeAuxAdvance z t).graph.toFinset
       · simp [h]
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         exact degreeAuxSeed_failed T good F _ _ _ h
     have hB (t : DegreeAuxMove) (ht : t∈K) : qL≤c t ∧ c t≤qU := by
       obtain ⟨ht,htF⟩ := mem_filter.mp ht

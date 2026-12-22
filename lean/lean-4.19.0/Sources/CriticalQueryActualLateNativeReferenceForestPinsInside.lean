@@ -57,7 +57,7 @@ theorem native_reference_closed_pins_mass_inside
   rw [hM,native_reference_exterior_ones_inside R D hD x hCross]
   have hZ : (P.filter (fun e=>x e.val=false)).card=
       P.card-(P.filter (fun e=>x e.val=true)).card := by
-    rw [←card_sdiff (filter_subset _ _)]
+    rw [←card_sdiff_of_subset (filter_subset _ _)]
     congr 1
     ext e
     cases h : x e.val <;> simp [h]

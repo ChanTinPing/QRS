@@ -30,21 +30,21 @@ theorem degree_gate_fork_parent_strict_age
     rw [hi',hj'] at H
     exact H
   unfold degreeGateForkPlan at hP
-  rw [dif_pos hI] at hP
+  rw [dite_eq_left hI] at hP
   by_cases hF : i=A.length
-  · rw [if_pos (hF.trans hLe.symm)] at hP
+  · rw [ite_eq_left (hF.trans hLe.symm)] at hP
     by_cases hK : k=0
     · simp [hK] at hP
-    · rw [if_neg hK] at hP
+    · rw [ite_eq_right hK] at hP
       have hj : k-1=j := congrArg Prod.fst (Option.some.inj hP)
       subst j
       rw [hF,List.getElem?_append_right le_rfl,List.getElem?_drop,Nat.sub_self,add_zero] at hu
       rw [List.getElem?_append_left (by omega),hShared _ (by omega)] at hv
       exact hAge B hBS k (k-1) u v hu hv (by omega)
-  · rw [if_neg (fun h=>hF (h.trans hLe))] at hP
+  · rw [ite_eq_right (fun h=>hF (h.trans hLe))] at hP
     by_cases hI0 : i=0
     · simp [hI0] at hP
-    · rw [if_neg hI0] at hP
+    · rw [ite_eq_right hI0] at hP
       have hj : i-1=j := congrArg Prod.fst (Option.some.inj hP)
       subst j
       by_cases hIL : i<A.length

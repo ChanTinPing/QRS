@@ -25,7 +25,7 @@ theorem degree_gate_signed_covariance_decomposition (C E : V→L[ℝ] V) (h : �
     (hh : 0≤h) :
     |⟪C x, (h • (ContinuousLinearMap.id ℝ V)+E+h • C) (C y)⟫-h*⟪C x,C y⟫|≤
       ‖C x‖*(‖E‖*‖C y‖+h*‖C (C y)‖) := by
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply]
+  change |⟪C x, h • C y + E (C y) + h • C (C y)⟫-h*⟪C x,C y⟫|≤_
   rw [inner_add_right,inner_add_right,real_inner_smul_right,real_inner_smul_right]
   rw [show h*⟪C x,C y⟫+⟪C x,E (C y)⟫+h*⟪C x,C (C y)⟫-h*⟪C x,C y⟫=
     ⟪C x,E (C y)⟫+h*⟪C x,C (C y)⟫ by ring]

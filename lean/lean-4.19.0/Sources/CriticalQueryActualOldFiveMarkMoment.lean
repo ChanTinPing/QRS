@@ -29,8 +29,8 @@ theorem actual_five_sets_cards (t : Fin 5→Fin A.known) (hT : actualValidDouble
   have neq (i j : Fin 5) (h : t i≠t j) : actualFiveMark t i≠actualFiveMark t j :=
     fun hh=>h (congrArg Subtype.val hh)
   refine ⟨?_,?_,⟨actualFiveMark t 0,by simp [actualFiveX,actualFiveY]⟩⟩
-  · simp [actualFiveX,card_insert_of_not_mem,neq 1 2 hT.1,neq 1 0 hT.2.1,neq 2 0 hT.2.2.1]
-  · simp [actualFiveY,card_insert_of_not_mem,neq 3 4 hT.2.2.2.1,neq 3 0 hT.2.2.2.2.1,neq 4 0 hT.2.2.2.2.2]
+  · simp [actualFiveX,card_insert_of_notMem,neq 1 2 hT.1,neq 1 0 hT.2.1,neq 2 0 hT.2.2.1]
+  · simp [actualFiveY,card_insert_of_notMem,neq 3 4 hT.2.2.2.1,neq 3 0 hT.2.2.2.2.1,neq 4 0 hT.2.2.2.2.2]
 
 theorem actual_five_mark_set_card (t : Fin 5→Fin A.known) : (actualFiveMarks t).card≤5 :=
   (card_image_le (s:=univ) (f:=t)).trans_eq (by simp)
@@ -120,14 +120,14 @@ theorem actual_frozen_five_mark_overlap
     unfold actualIsolatedTripleRate
     positivity
   by_cases hh : 4≤(univ.image (actualStencilMarkPiece A hA m t)).card
-  · simp only [if_pos hh]
+  · simp only [ite_eq_left hh]
     exact mul_le_mul hM (pow_le_pow_left₀ (hNon _) hE _) (by positivity) (by positivity)
-  · simp only [if_neg hh]
+  · simp only [ite_eq_right hh]
     by_cases hm : 3≤(univ.image (actualStencilMarkPiece A hA m t)).card
-    · simp only [if_pos hm]
+    · simp only [ite_eq_left hm]
       exact mul_le_mul hM (mul_le_mul_of_nonneg_left hE (by positivity))
         (mul_nonneg (by positivity) (hNon _)) (by positivity)
-    · simp only [if_neg hm]
+    · simp only [ite_eq_right hm]
       exact mul_le_mul_of_nonneg_right hM (by positivity)
 
 #print axioms actual_frozen_five_mark_overlap

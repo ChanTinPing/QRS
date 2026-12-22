@@ -89,7 +89,7 @@ theorem reference_pgw_ratio_eventual (A ε : ℝ) (hA : 0≤A) (hε : 0<ε) :
     |referencePGWIntensity c L-referencePGWIntensity μ L|≤ε := by
     have hηE : (6*A+64)*η=ε/2 := by
       unfold η
-      field_simp [show 6*A+64≠0 by positivity]; ring
+      field_simp [show 6*A+64≠0 by positivity]
     rw [mul_add]
     nlinarith only [hAFirst,hASecond,hIE,hηE]
   refine (reference_pgw_weight_ratio r s q μ (referencePGWIntensity c L) (referencePGWIntensity μ L) (by exact_mod_cast hS) hq hμ hc1.le).trans ?_

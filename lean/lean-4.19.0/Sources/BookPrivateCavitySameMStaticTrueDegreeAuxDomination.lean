@@ -30,17 +30,17 @@ theorem degree_aux_dominates_actual_good (T : Finset Offer) (good : ℕ→Graph�
     · by_cases hL : (liveProposals T G).Nonempty
       · have hT : degreeAuxTrue T good i ⟨G,false⟩ := ⟨rfl,hG,hL⟩
         unfold guardedHostMean degreeAuxMean degreeAuxRoster
-        rw [if_pos hG,if_pos hT]
+        rw [ite_eq_left hG,ite_eq_left hT]
         dsimp only
         rw [sum_map,card_map]
         apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
         exact sum_le_sum (fun t _=>ih (i+1) (removeOffer G t))
       · have hE : liveProposals T G=∅ := not_nonempty_iff_eq_empty.mp hL
         unfold guardedHostMean
-        rw [if_pos hG,hE,sum_empty,zero_div]
+        rw [ite_eq_left hG,hE,sum_empty,zero_div]
         exact degreeAuxMean_nonneg T good pay hPay _ _ _
     · unfold guardedHostMean
-      rw [if_neg hG]
+      rw [ite_eq_right hG]
       exact degreeAuxMean_nonneg T good pay hPay _ _ _
 
 end

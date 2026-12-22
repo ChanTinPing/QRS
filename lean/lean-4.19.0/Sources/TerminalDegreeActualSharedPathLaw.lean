@@ -49,7 +49,7 @@ theorem degree_path_audit_seeds (run : List (A×B)→A→(E→V)→B) (x : E→V
     degreePathSeeds n (degreePathAudit run x n h s)=s := by
   induction n generalizing h with
   | zero => cases s; rfl
-  | succ n ih => simp [degreePathAudit,degreePathSeeds,ih]
+  | succ n ih => simp [degreePathAudit,degreePathSeeds,ih]; rfl
 
 theorem degree_path_audit_observe (run : List (A×B)→A→(E→V)→B) (x : E→V)
     (n : ℕ) (h : List (A×B)) (s : Path A n) :
@@ -87,8 +87,7 @@ theorem degree_product_append {X : Type*} (k : List X→X→ℝ) (h obs : List X
   induction obs generalizing h with
   | nil => simp [degreeSequentialProducts]
   | cons a as ih =>
-    simp only [List.cons_append,degreeSequentialProducts,ih,List.reverse_cons,List.append_assoc,
-      List.singleton_append,List.nil_append]
+    simp only [List.cons_append,degreeSequentialProducts,ih,List.reverse_cons,List.append_assoc,List.nil_append]
     ring
 
 theorem degree_conditional_atoms_product [Fintype E] [DecidableEq E] [Fintype V]
@@ -106,7 +105,7 @@ theorem degree_conditional_atoms_product [Fintype E] [DecidableEq E] [Fintype V]
     have h0 : degreeFitsHistory run h []=(fun _=>True) := by
       funext x
       simp [degreeFitsHistory,degreeTrials]
-    rw [h0,probability_const,if_true]
+    rw [h0,probability_const,ite_true]
     rfl
   | append_singleton rest w ih =>
     obtain ⟨a,b⟩:=w
@@ -181,7 +180,7 @@ theorem degree_actual_shared_path_law [Fintype E] [DecidableEq E] [Fintype V]
         if degreeFitsHistory run [] (degreePathObserve n w) x then
           (pathLaw (fun _=>S) [] n).mass (degreePathSeeds n w) else 0 := by
     split
-    · simpa only [*,and_true] using reference_event_atom (pathLaw (fun _=>S) [] n) (degreePathSeeds n w)
+    · simpa only [*,and_true] using! reference_event_atom (pathLaw (fun _=>S) [] n) (degreePathSeeds n w)
     · simp [*,probability_const]
   simp_rw [hT]
   have hTran (x : E→V) :

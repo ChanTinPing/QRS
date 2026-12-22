@@ -38,7 +38,6 @@ theorem native_observed_degree_mean_eq {W : Type*} [Fintype W] [DecidableEq W]
   have hh : (2:ℝ)≤Fintype.card W := by exact_mod_cast hW
   unfold observedDensity
   field_simp [show (Fintype.card W:ℝ)≠0 by linarith, show (Fintype.card W:ℝ)-1≠0 by linarith]
-  ring
 
 theorem native_host_mean_is_mean_degree {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :

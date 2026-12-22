@@ -52,7 +52,7 @@ theorem NativePgwGraphChart.parent_step (F : NativePgwGraphChart G) (x : Fin r)
   have hP := native_pgw_parent_rank_edge F.ls.sum F.D F.hU (F.rank x) hx
   change (p,F.rank x)∈F.D.parentPairs at hP
   have hp : p<r := ((F.hD.2.2 _ hP).1.trans hx.2).trans_le F.hR
-  have he : F.parent x=F.σ ⟨p,hp⟩ := by unfold NativePgwGraphChart.parent; dsimp only; rw [dif_pos hp]
+  have he : F.parent x=F.σ ⟨p,hp⟩ := by unfold NativePgwGraphChart.parent; dsimp only; rw [dite_eq_left hp]
   have hr : F.rank (F.parent x)=p := by rw [he,NativePgwGraphChart.rank,Equiv.symm_apply_apply]
   constructor
   · apply (F.adj_rank _ _).2
@@ -74,7 +74,7 @@ theorem NativePgwGraphChart.height_edge (F : NativePgwGraphChart G) (x y : Fin r
   have hpr : nativePgwParentRank F.ls.sum F.D F.hU (F.rank x)<r := hp ▸ (F.σ.symm y).isLt
   unfold NativePgwGraphChart.parent
   dsimp only
-  rw [dif_pos hpr]
+  rw [dite_eq_left hpr]
   apply F.σ.symm.injective
   rw [Equiv.symm_apply_apply]
   exact Fin.ext hp

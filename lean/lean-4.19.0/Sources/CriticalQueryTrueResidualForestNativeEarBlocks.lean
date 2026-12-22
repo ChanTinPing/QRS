@@ -26,7 +26,7 @@ theorem forest_ear_block_decompose (P : V→Prop) (a : V) (l : List V)
   classical
   generalize hLen : l.length=n
   induction n using Nat.strong_induction_on generalizing a l with
-  | h n ih =>
+  | ind n ih =>
     have hHit : ∃ x∈l,P x := by
       cases l with
       | nil => exact False.elim (hOut hLast)

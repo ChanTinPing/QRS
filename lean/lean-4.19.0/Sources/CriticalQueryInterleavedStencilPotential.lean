@@ -24,7 +24,7 @@ theorem positive_read_potential_one_step (K : FiniteLaw X)
   have hQ : 0≤Q := prod_nonneg (fun j _=>hb j)
   have hPoint (x : X) : (∏ j,after x j)≤after x i*Q := by
     rw [←mul_prod_erase _ _ (mem_univ i)]
-    exact mul_le_mul_of_nonneg_left (prod_le_prod (fun j _=>ha x j)
+    exact mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun j _=>ha x j)
       (fun j hj=>hKeep x j (mem_erase.mp hj).1)) (ha x i)
   unfold pathMean at *
   calc

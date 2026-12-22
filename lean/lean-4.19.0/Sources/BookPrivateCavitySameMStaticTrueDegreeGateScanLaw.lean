@@ -18,7 +18,7 @@ theorem degree_gate_set_remove (g : Graph) (hg : g.Nodup) (t : Offer) :
   rw [←degree_gate_filter_singleton g hg t]
   ext e
   classical
-  simp [degreeGateFiltered,Finset.mem_sdiff,List.mem_filter]
+  simp [degreeGateFiltered,Finset.mem_sdiff]
 
 theorem degree_gate_set_scan_correct (mask : Offer→Bool) (A : List Offer) (g : Graph) (hg : g.Nodup) :
     degreeGateSetScan mask A g.toFinset=(scan g (A.filter mask)).1.toFinset := by

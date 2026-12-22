@@ -53,7 +53,7 @@ theorem native_hole_rms_host_ledger (ε : ℝ) :
   have hb0 : 1≤B0 := Real.one_le_rpow hR1 (by norm_num)
   have hCo (x y : Fin n) (hxy : x≠y) : residualRawTwoWalks G x y≤B0 := by
     have h := hCode x y
-    rw [codegreeOff,if_neg hxy] at h
+    rw [codegreeOff,ite_eq_right hxy] at h
     change ((hostHits G x (neighbors G y)).card:ℝ)≤B0
     unfold B0 R
     rw [native_sqrt_power_to_population]
@@ -76,7 +76,7 @@ theorem native_hole_rms_host_ledger (ε : ℝ) :
     change ((hostHits G x (neighbors G y)).card:ℝ)≤(⌈B0⌉₊:ℝ) at hh
     exact_mod_cast hh
   · intro x
-    letI : Nonempty (Fin n) := ⟨x⟩
+    let : Nonempty (Fin n) := ⟨x⟩
     apply (forest_gram_diagonal_from_off_cap G x (2*R) B0 (hDeg x) (fun y hy=>hCo y x hy)).trans
     have hC : 5*R^(2+2/1000:ℝ)≤R^(201/100:ℝ) := by
       unfold R

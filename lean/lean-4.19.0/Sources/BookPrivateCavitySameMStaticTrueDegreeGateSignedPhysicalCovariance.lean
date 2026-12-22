@@ -26,7 +26,6 @@ theorem degree_gate_physical_quadratic_covariance (g : Graph) (T : Finset Offer)
   change (A (A (b j))) i=_ at hA
   rw [hA,degree_gate_normalized_adj_sq_eq]
   field_simp
-  ring
 
 theorem degree_gate_physical_quadratic_diagonal (g : Graph) (T : Finset Offer)
     (hw : ∀ q∈T,Eligible g q) (h ζ : ℝ) (hh : 0<h) (i : CutEdge g)

@@ -67,10 +67,10 @@ theorem actualGoodGeometry_all_ordered_sus {k : ℕ} (G : StaticParityGraphType 
       simpa [actualStaticGoodGeometry] using (Bool.and_eq_true_iff.mp hg).2
     exact hh.2
   have hnone := of_decide_eq_false hbad
-  let e := Sym2.mk (v,u)
+  let e := Sym2.mk v u
   have hm : e∈(allOffDiagonal : Finset (Sym2 (V⊕Bool))) := by
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,fun hh=>hUV.symm (Sym2.mk_isDiag_iff.mp hh)⟩
-  have hh := Sym2.mk_eq_mk_iff.mp (physicalEndpoints_spec e)
+  have hh := (Sym2.mk_eq_mk_iff (p := (physicalU e,physicalV e)) (q := (v,u))).mp (physicalEndpoints_spec e)
   have hlt : trueRowSusceptibility (rootPairRelabel G (physicalU e) (physicalV e)) <
       staticSusceptibilityThreshold (Fintype.card V) := lt_of_not_ge (fun h=>hnone ⟨e,hm,h⟩)
   rcases hh with h|h

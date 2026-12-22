@@ -97,7 +97,7 @@ theorem t4_free_bonferroni_count (A : V→V→Bool) (h0 : ∀ x,A x x=false) :
       t4BookTotal A 2/2-t4BookTotal A 3/6≤2*((freeFullSites A).card:ℝ) := by
   classical
   by_cases hV : Nonempty V
-  · letI : Nonempty V := hV
+  · let : Nonempty V := hV
     have hN : 1≤Fintype.card V := Fintype.card_pos
     have hCard : (∑ x : V,∑ _y∈(univ : Finset V).erase x,(1:ℝ)) =
         (Fintype.card V:ℝ)*((Fintype.card V:ℝ)-1) := by
@@ -124,7 +124,7 @@ theorem t4_free_bonferroni_count (A : V→V→Bool) (h0 : ∀ x,A x x=false) :
     rw [h1,h2,h3]
     exact t4_free_bonferroni_point j
   · have he : IsEmpty V := not_nonempty_iff.mp hV
-    letI : IsEmpty V := he
+    let : IsEmpty V := he
     simp [t4_book_total_fibres A h0]
 end
 end JSP960.BookPrivateCavity.SameM

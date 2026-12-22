@@ -45,9 +45,16 @@ theorem actual_color_singleMarked (G : SimpleGraph V) [DecidableRel G.Adj]
       singleMarked G x U old bin j := by
   rw [← colorClass_markedColor G x U old bin j]
   ext z
+  simp only [colorClass, Finset.mem_filter]
+  change (z ∈ hostHits G x U ∧ (markedColor G x old bin z).getD none = some j) ↔
+    (z ∈ U ∧ markedColor G x old bin z = some (some j))
+  have hz : z ∈ hostHits G x U ↔ z ∈ U ∧ G.Adj x z := Finset.mem_filter
+  rw [hz]
   by_cases ha : G.Adj x z
-  · simp [colorClass,hostHits,actualNeighborColor,markedColor,ha]
-  · simp [colorClass,hostHits,actualNeighborColor,markedColor,ha]
+  · simp only [ha, and_true, markedColor, ite_true, Option.getD_some, Option.some.injEq]
+  · simp [ha, markedColor]
+
+
 
 theorem actual_bucket_rate_is_true_tag_mean (G : SimpleGraph V) [DecidableRel G.Adj]
     (x : V) (U old : Finset V) (bin : V→I) (xs : List V)

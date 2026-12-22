@@ -34,6 +34,6 @@ theorem path_weight_le_chord_count (A : V→V→Bool) (u v x y : V)
   rw [abs_of_nonneg hc,abs_neg] at hb
   exact hb.trans (by
     rw [add_comm |m|]
-    exact add_le_add_right (by exact_mod_cast hw) _)
+    exact add_le_add_left (by exact_mod_cast hw) _)
 
 end JSP960.BookPrivateCavity.SameM

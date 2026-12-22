@@ -52,9 +52,9 @@ theorem forest_packet_seed_size_tail
   apply sum_le_sum
   intro w _
   by_cases hw : L<(forestPacketSeed F w).card
-  · simp only [if_pos hw]
+  · simp only [ite_eq_left hw]
     exact mul_le_mul_of_nonneg_left hw.le (P.nonneg w)
-  · simp only [if_neg hw,zero_mul]
+  · simp only [ite_eq_right hw,zero_mul]
     exact mul_nonneg (P.nonneg w) (Nat.cast_nonneg _)
 
 theorem forest_packet_overflow_tail (a : I→ℝ) (ha : ∀i,0≤a i) :
@@ -94,7 +94,7 @@ theorem native_cyclic_packet_outside_catalogue_zero
     apply le_antisymm _ (eventProb_nonneg _ _)
     refine (forest_packet_poisson_activity (a i) (forest_core_native_activity_nonneg G K r i)).trans_eq ?_
     unfold a forestCoreNativeActivity U at *
-    rw [if_neg (mem_sdiff.mp hi).2]
+    rw [ite_eq_right (mem_sdiff.mp hi).2]
   rw [hZ] at h
   exact le_antisymm h (eventProb_nonneg _ _)
 

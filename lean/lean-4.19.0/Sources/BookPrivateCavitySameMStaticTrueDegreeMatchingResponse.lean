@@ -21,7 +21,7 @@ theorem linkMatch_insert_bound (S : Finset V) (e : V×V) (q r : List (V×V))
   change |((linkMatch (linkMatchStep (linkMatch S q) e) r).card:ℝ)-
     ((linkMatch (linkMatch S q) r).card:ℝ)|≤2
   by_cases he : e.1∈linkMatch S q ∧ e.2∈linkMatch S q
-  · rw [linkMatchStep,if_pos he,abs_sub_comm]
+  · rw [linkMatchStep,ite_eq_left he,abs_sub_comm]
     exact linkMatch_two_tip_card _ _ _ _ hr
   · simp [linkMatchStep,he]
 

@@ -21,7 +21,7 @@ theorem forest_parent_test_imp_selected (G : SimpleGraph X) (t : ForestShape)
     forestLaterClean G ((forestPosParent t j).map g) (g i) (g j) := by
   have h : ∀ ij∈F,forestPhysicalParentClean G t g ij.1 ij.2 := by
     by_contra hn
-    exact hg (if_neg hn)
+    exact hg (ite_eq_right hn)
   rcases hij with hij|hji
   · exact (h (i,j) hij).1
   · exact (h (j,i) hji).2

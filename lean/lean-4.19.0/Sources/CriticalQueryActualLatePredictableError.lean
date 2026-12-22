@@ -75,7 +75,7 @@ theorem actual_late_deterministic_error_at_pop
   have hSub : B⊆neighbors G x := by
     intro v hv
     exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hv).2⟩
-  have hCardLoss : (neighbors G x\B).card=((neighbors G x).card-B.card) := card_sdiff hSub
+  have hCardLoss : (neighbors G x\B).card=((neighbors G x).card-B.card) := card_sdiff_of_subset hSub
   have hLoss : (((neighbors G x\B).card:ℕ):ℝ)≤((Wh.K*Wh.B+Wh.K:ℕ):ℝ) := by
     rw [hCardLoss,Nat.cast_sub (card_le_card hSub)]
     exact hF.2.2.2.2

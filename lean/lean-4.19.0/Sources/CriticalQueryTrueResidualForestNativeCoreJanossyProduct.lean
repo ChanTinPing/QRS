@@ -82,7 +82,7 @@ theorem forest_closed_core_census_tape_product
           TrueBFSRun G X (forestPlantedFIFOState U seed) ys F := by
         unfold forestClosedCoreTape
         rw [hUnion]
-      simp only [hX,true_and,if_true,hT]
+      simp only [hX,true_and,ite_true,hT]
     · simp [hX]
   have hp := forest_planted_fifo_closed_atom_mass G U S seed h hSeedS hS (fun _=>(1:ℝ))
   dsimp only at hp
@@ -105,11 +105,11 @@ theorem forest_closed_core_census_tape_product
       by_cases hs : J⊆X∧TrueBFSRun G X (forestPlantedFIFOState U seed) ys F∧forestClosedCoreCensus G K C X
       · have hh : (J⊆X∧TrueBFSRun G X (forestPlantedFIFOState U seed) ys F)∧
             (∀ D∈forestCoreCatalogLengths G K,D⊆X→D∈C) := ⟨⟨hs.1,hs.2.1⟩,hs.2.2⟩
-        simp only [if_pos hs,if_pos hh]
+        simp only [ite_eq_left hs,ite_eq_left hh]
       · have hh : ¬((J⊆X∧TrueBFSRun G X (forestPlantedFIFOState U seed) ys F)∧
             (∀ D∈forestCoreCatalogLengths G K,D⊆X→D∈C)) :=
           fun h=>hs ⟨h.1.1,h.1.2,h.2⟩
-        simp only [if_neg hs,if_neg hh]
+        simp only [ite_eq_right hs,ite_eq_right hh]
     rw [hEq]
     exact hCensus
   rw [he,←hTape,hp]

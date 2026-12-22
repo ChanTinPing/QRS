@@ -19,7 +19,7 @@ theorem forest_host_detailed_balance (H : Finset X) (A : X → X → ℝ)
   by_cases hz : Z = 0
   · simp [hz]
   · rw [← hA x hx y hy]
-    field_simp [hz, hd x hx, hd y hy]; ring
+    field_simp [hz, hd x hx, hd y hy]
 
 /-- Literal degree-weighted common neighbors, not ordinary codegree. -/
 theorem forest_host_two_step_centered (H : Finset X) (A : X → X → ℝ) (y z : X) :

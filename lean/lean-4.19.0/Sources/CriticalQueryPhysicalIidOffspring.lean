@@ -22,17 +22,19 @@ theorem physical_uncolored_bit_count (W m : ℕ) (w : Path Bool m) :
   let c := uncoloredCountTag m
   let z : Path (Option (Fin (W+2))) m := mapPath (bitToWindow W) _ w
   change decodeWindow (countFold W (bucketSize c none) ((reshape _ (colorBuckets c) z) none))=_
-  rw [decode_countFold]
+  erw [decode_countFold]
   let f : {j : Fin m // c j=(none : Option Empty)} ≃ Fin (bucketSize c none) :=
     Fintype.equivFin _
   have ht (j : Fin (bucketSize c none)) :
       decodeWindow (pathEquiv _ (bucketSize c none) ((reshape _ (colorBuckets c) z) none) j) =
         if pathEquiv Bool m w (f.symm j).1 then 1 else 0 := by
     let j' := (f.symm j).1
-    simp only [reshape,Equiv.coe_fn_mk,bucketSize,Equiv.apply_symm_apply]
-    have hj : (colorBuckets c).symm ⟨none,j⟩ = j' := rfl
-    rw [hj,pathEquiv_mapPath]
-    cases h : pathEquiv Bool m w j' <;> simp [h,bitToWindow,decodeWindow]
+    simp only [reshape,Equiv.coe_fn_mk,bucketSize]
+    erw [Equiv.apply_symm_apply]
+    change decodeWindow (pathEquiv _ m (mapPath (bitToWindow W) m w) j') =
+      if pathEquiv Bool m w j' then 1 else 0
+    rw [pathEquiv_mapPath]
+    cases h : pathEquiv Bool m w j' <;> simp [bitToWindow,decodeWindow]
   simp_rw [ht]
   change min (W+2) (∑ j : Fin (bucketSize c none),
       if pathEquiv Bool m w (f.symm j).1 then 1 else 0)=

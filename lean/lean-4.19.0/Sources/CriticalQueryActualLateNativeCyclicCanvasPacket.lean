@@ -29,7 +29,7 @@ theorem native_labelled_planted_key_vs_legal_packet_canvas
     let k := fun ω : Ω=>r-(nativePacketSeed ω.val).card
     let K := fun ω : Ω=>nativePacketSeed ω.val
     let hk : ∀ ω,k ω≤((univ : Finset V)\K ω).card := fun ω=>by
-      rw [card_sdiff (subset_univ _),card_univ]
+      rw [card_sdiff_of_subset (subset_univ _),card_univ]
       exact Nat.sub_le_sub_right hr _
     let P₀ : FiniteLaw Ω := {
       mass := fun ω=>Q.mass ω.val
@@ -37,16 +37,16 @@ theorem native_labelled_planted_key_vs_legal_packet_canvas
       total := by
         have hU : (univ : Finset Ω)=(univ : Finset (ForestCorePacket V)).subtype good := by
           ext x
-          simp [x.property]
+          simp
         change (∑ ω : Ω,Q.mass ω.val)=1
         rw [hU,Finset.sum_subtype_eq_sum_filter,Finset.sum_filter,←Q.total]
         apply sum_congr rfl
         intro w _
         by_cases hw : good w
-        · rw [if_pos hw]
-        · rw [if_neg hw]
+        · rw [ite_eq_left hw]
+        · rw [ite_eq_right hw]
           change 0=(nativeConditionalFiniteLaw P good hP).mass w
-          rw [native_conditional_mass_at,if_neg hw] }
+          rw [native_conditional_mass_at,ite_eq_right hw] }
     let target := applyFiniteRandomKernel P₀ (fun ω=>applyFiniteRandomKernel
       (retainedSliceLaw (univ\K ω) (k ω) (hk ω))
       (fun X=>mapLaw (forestPlantedPhysicalCanvasKernel G (K ω) X (k ω) n r (hk ω) d) nativeCyclicKeyOfCanvas))
@@ -73,7 +73,7 @@ theorem native_labelled_planted_key_vs_legal_packet_canvas
         exact propext (iff_false_intro (fun h=>hg' (h ▸ z.property)))
       rw [ht]
       unfold Q
-      rw [native_conditional_mass_at,if_neg hg']
+      rw [native_conditional_mass_at,ite_eq_right hg']
       simp [eventProb]
   have hTarget : applyFiniteRandomKernel Q J=target := by
     rw [←hLift,forest_apply_kernel_map_input]
@@ -98,7 +98,7 @@ theorem native_labelled_planted_key_vs_legal_packet_canvas
         X∈((univ : Finset V)\K ω).powersetCard (k ω) := by
       by_cases h : X∈((univ : Finset V)\K ω).powersetCard (k ω)
       · exact h
-      · have hz : (retainedSliceLaw (univ\K ω) (k ω) (hk ω)).mass X=0 := if_neg h
+      · have hz : (retainedSliceLaw (univ\K ω) (k ω) (hk ω)).mass X=0 := ite_eq_right h
         linarith
     have hAg : ∀ X,0<(retainedSliceLaw (univ\K ω) (k ω) (hk ω)).mass X →
         (nativeCyclicTapeKeyPlacement G r hr d n

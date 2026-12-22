@@ -14,7 +14,7 @@ noncomputable section
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 theorem degree_clock_cylinder_measure_eq_ranks
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (A : (E→ℝ)→Prop) (B : GridRank E→Prop) [DecidablePred B]
     (good : (E→ℝ)→Prop)
     (hGood : ∀ᵐ x ∂(clockMeasure μ),good x)
@@ -25,8 +25,6 @@ theorem degree_clock_cylinder_measure_eq_ranks
   have hEq : ({x | A x} : Set (E→ℝ)) =ᵐ[clockMeasure μ] rankingEvent S := by
     filter_upwards [ae_injective (I:=E) μ,hGood] with x hI hX
     obtain ⟨e,he⟩:=exists_chamber hI
-    apply propext
-    change A x↔x∈rankingEvent S
     constructor
     · intro hx
       have hB := (hC x e he hX).mp hx
@@ -38,7 +36,7 @@ theorem degree_clock_cylinder_measure_eq_ranks
   exact (uniform_rank_probability_eq_clock_chambers μ B).symm
 
 theorem degree_clock_grid_to_continuous_event
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] (m : ℕ)
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (m : ℕ)
     (U : (E→Fin (m+1))→Prop) (A : (E→ℝ)→Prop) (B : GridRank E→Prop) [DecidablePred B]
     (good : (E→ℝ)→Prop) (hGood : ∀ᵐ x ∂(clockMeasure μ),good x)
     (hC : ∀ x e,x∈chamber e→good x→(A x↔B e))

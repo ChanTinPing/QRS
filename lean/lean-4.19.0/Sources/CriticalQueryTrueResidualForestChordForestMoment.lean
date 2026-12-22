@@ -75,7 +75,7 @@ theorem forest_multicomponent_clean_binomial_moment_bound (H : Finset X) (G : Si
   have hd' : ∀ x∈H,0<forestHostDegree H (forestAdjMatrix G) x := fun x hx=>hd.trans_le (hMin x hx)
   have hne : H.Nonempty := card_pos.mp (by exact_mod_cast hN)
   have hAllow := forest_allowed_nonempty_from_degree H G hd'
-  have hA₀ : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hA₀ : (forestAllowed H G none).Nonempty := by exact forest_allowed_root_nonempty _ hne
   have hPos := forest_labelings_pos_of_allowed H G hAllow t none hA₀
   have hAll (w : W) := forest_multicomponent_all_witnesses_pattern_upper H G t b L hc w.val
     (mem_powersetCard.mp w.2).1 D d B₁ B₂ hD hd hN hMin hav hdeg hBranch hB₁ hB₂ ω hω hω1 hω' hSmall hSpec
@@ -171,10 +171,10 @@ theorem forest_multicomponent_clean_binomial_moment_bound (H : Finset X) (G : Si
     change (∑ w∈U',mass w) ≤ (Fintype.card (I→I):ℝ)*(ρ*(B:ℝ)^(2*m)*(k*u)) at hBadSum
     rw [hFun] at hBadSum
     simpa only [Nat.cast_pow,mul_assoc] using hBadSum
-  have hSum := add_le_add (add_le_add_left hMid
+  have hSum := add_le_add (add_le_add_right hMid
     (((forestChordPairs t).card.choose m:ℝ)*err)) hBad'
   convert hSum using 1 <;> simp only [V,k,B,R,ρ,ε,u,err,E,Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,mul_assoc]
-  all_goals (unfold U'; congr 6)
+  (unfold U'; congr 6)
 end
 end JSP960.CriticalQuery.FixedSample
 

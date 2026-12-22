@@ -36,13 +36,13 @@ theorem degree_gate_repeat_schedule_chronological (n q : ℕ) (F : Finset ℕ)
     have hb' : b∈L := (mem_sort (·≤·)).mpr hb
     have hA' : L.idxOf a<L.length := List.idxOf_lt_length_iff.mpr ha'
     have hB' : L.idxOf b<L.length := List.idxOf_lt_length_iff.mpr hb'
-    have hOrder := sort_sorted (r:=(·≤·)) S
+    have hOrder := S.pairwise_sort (·≤·)
     have hlt (hr : L.idxOf b < L.idxOf a) : False := by
       have H := hOrder.rel_get_of_lt (a:=⟨L.idxOf b,hB'⟩) (b:=⟨L.idxOf a,hA'⟩) hr
       change L[L.idxOf b]≤L[L.idxOf a] at H
       rw [List.getElem_idxOf,List.getElem_idxOf] at H
       omega
-    have hne : L.idxOf b ≠ L.idxOf a := fun H => hab.ne ((List.idxOf_inj ha' hb').mp H.symm)
+    have hne : L.idxOf b ≠ L.idxOf a := fun H => hab.ne ((List.idxOf_inj ha').mp H.symm)
     change L.idxOf a<L.idxOf b
     exact lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm hne)
   have hLeft (i : ℕ) (hi : i∈F) : Z.idxOf i=A.idxOf i :=
@@ -50,11 +50,11 @@ theorem degree_gate_repeat_schedule_chronological (n q : ℕ) (F : Finset ℕ)
   have hRight (i : ℕ) (hi : i∉F) (hne : i≠q) :
       Z.idxOf i = A.length+1+B.idxOf i := by
     dsimp [Z,degreeGateRepeatSchedule,A,B,D]
-    rw [List.idxOf_append_of_not_mem (by simpa using hi),List.idxOf_cons_ne _ (Ne.symm hne)]
-    simp [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+    rw [List.idxOf_append_of_notMem (by simpa using hi),List.idxOf_cons_ne _ (Ne.symm hne)]
+    simp [Nat.add_assoc,Nat.add_comm]
   have hMid : Z.idxOf q=A.length := by
     dsimp [Z,degreeGateRepeatSchedule,A,B,D]
-    rw [List.idxOf_append_of_not_mem (by simpa using hq),List.idxOf_cons_self]
+    rw [List.idxOf_append_of_notMem (by simpa using hq),List.idxOf_cons_self]
     simp
   intro i hi j b hp
   have hj := hO i j b hp

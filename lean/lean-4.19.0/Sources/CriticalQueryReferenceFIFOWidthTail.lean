@@ -37,7 +37,6 @@ theorem reference_high_queue_excursion (Q B : ℕ→ℕ) (μ : ℕ→ℝ) (N i W
     · intro k hk hne; simp [hN k hk hne]
     · intro hn; exact (hn (mem_Ico.mpr ⟨le_rfl,hji⟩)).elim
   have hTel := sum_Ico_sub (fun k : ℕ => (Q k:ℝ)) hji.le
-  dsimp only at hTel
   have hI (k : ℕ) (hk : k∈Ico j i) : (Q (k+1):ℝ)-(Q k:ℝ)=
       ((B k:ℝ)-1)+(if Q k=0 then 1 else 0) := by
     rw [hstep k ((mem_Ico.mp hk).2.trans_le hi)]

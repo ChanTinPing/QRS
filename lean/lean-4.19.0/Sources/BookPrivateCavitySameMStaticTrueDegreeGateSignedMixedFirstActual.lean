@@ -32,7 +32,7 @@ theorem degree_gate_signed_physical_first_mixed (g : Graph) (T : Finset Offer)
     let f := G*(2*m*a*B*K+B*K)
     let z := B*K/h
     let U := 2*P*S*(f+2*β*S*z)
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e,((C.offers e).card:ℝ)/h≤G)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→(Y τ s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -69,7 +69,7 @@ theorem degree_gate_signed_physical_first_mixed (g : Graph) (T : Finset Offer)
     have heq : (-A) (fun j=>E₂ s j τ) e+R₁ s e τ=D₁ τ s e := by
       change (-A) (E₁ τ s) e+(D₁ τ s e+A (E₁ τ s) e)=D₁ τ s e
       have hneg : (-A) (E₁ τ s) e = -(A (E₁ τ s) e) :=
-        congrFun (ContinuousLinearMap.neg_apply A (E₁ τ s)) e
+        congrFun (neg_apply A (E₁ τ s)) e
       rw [hneg]
       abel
     rw [heq]

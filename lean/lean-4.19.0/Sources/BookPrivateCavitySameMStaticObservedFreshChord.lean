@@ -165,8 +165,7 @@ theorem exteriorOtherWitnesses_eq_fresh_path_two (A : V→V→Bool) (u v : V) (w
         rw [exteriorOtherWitnesses_eq_erase_card]
         apply congrArg (fun F : Finset V=>(F.card:ℝ))
         ext z
-        simp [freshChordWitnessRoster,exteriorWitnessRoster,middleTipDefault,List.getLastD_cons,
-          List.getLastD_nil]
+        simp [freshChordWitnessRoster,exteriorWitnessRoster,middleTipDefault]
         tauto
 
 theorem lengthTwoFreshCentered_exact (A : V→V→Bool) (m : ℝ) :
@@ -267,7 +266,7 @@ theorem longFinite_centered_from_labelled_law {I : Type*} (l : Filter I) {W : I�
     have h := ((fresh_centered_from_labelled_law l A m d b hp hTri hM (hPath L hL) (hFresh L hL)).add
       (hStale L hL)).const_mul ((-1:ℝ)^L)
     simpa only [add_zero,mul_zero] using h
-  have hh := tendsto_finset_sum (Finset.Icc 3 r) (fun L hL=>hEach L hL)
+  have hh := tendsto_finsetSum (Finset.Icc 3 r) (fun L hL=>hEach L hL)
   simp only [Finset.sum_const_zero] at hh
   refine hh.congr' ?_
   filter_upwards [hTri] with i hi

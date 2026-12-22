@@ -46,11 +46,11 @@ theorem exactRecordedMarks_keep_decoder (G : SimpleGraph V) [DecidableRel G.Adj]
   simp only [decoded_birth_pair_membership]
   constructor
   · rintro (⟨hu,hv⟩|⟨hv,hu⟩)
-    · exact Or.inl ⟨hu,by simpa only [exactRecordedMarks,hu,if_true] using hv⟩
-    · exact Or.inr ⟨hv,by simpa only [exactRecordedMarks,hv,if_true] using hu⟩
+    · exact Or.inl ⟨hu,by simpa only [exactRecordedMarks,hu,ite_true] using hv⟩
+    · exact Or.inr ⟨hv,by simpa only [exactRecordedMarks,hv,ite_true] using hu⟩
   · rintro (⟨hu,hv⟩|⟨hv,hu⟩)
-    · exact Or.inl ⟨hu,by simpa only [exactRecordedMarks,hu,if_true] using hv⟩
-    · exact Or.inr ⟨hv,by simpa only [exactRecordedMarks,hv,if_true] using hu⟩
+    · exact Or.inl ⟨hu,by simpa only [exactRecordedMarks,hu,ite_true] using hv⟩
+    · exact Or.inr ⟨hv,by simpa only [exactRecordedMarks,hv,ite_true] using hu⟩
 
 /-- Exact marks are retained only at a newborn position. The transcript
 is not augmented with edges or projected fields on unrelated labels. -/
@@ -135,7 +135,7 @@ theorem literalInducedPairs_cut (G : SimpleGraph V) [DecidableRel G.Adj]
     literalInducedPairs G S=literalInducedPairs G D∪literalInducedPairs G (S\D) := by
   ext ab
   rcases ab with ⟨a,b⟩
-  simp only [literalInducedPairs,mem_filter,Finset.mem_product,Prod.fst,Prod.snd,mem_union]
+  simp only [literalInducedPairs,mem_filter,Finset.mem_product,mem_union]
   constructor
   · rintro ⟨⟨ha,hb⟩,he⟩
     by_cases haD : a∈D <;> by_cases hbD : b∈D

@@ -62,7 +62,7 @@ theorem join_fiberUpdate (P : FiniteLaw (A×Z)) (z0 : Z) :
     change (mapLaw P Prod.fst).mass a*(fiberUpdate P z0 a).mass z = _
     rw [h,hz,zero_mul]
   · change (mapLaw P Prod.fst).mass a*(fiberUpdate P z0 a).mass z = _
-    simp [fiberUpdate,h,mul_div_cancel₀, mul_comm]
+    simp [fiberUpdate,h,mul_div_cancel₀]
 
 def outputLift (P : FiniteLaw (A×Z)) (Q : FiniteLaw A) (z0 : Z) :
     FiniteLaw (A×Z) := join Q (fiberUpdate P z0)
@@ -94,7 +94,7 @@ theorem projected_adaptive_path (K : List X→FiniteLaw X) (L : List Y→FiniteL
     funext y
     have he (x : Path X 0) : mapPath f 0 x = y := by cases y; rfl
     change (∑ x : Path X 0, if mapPath f 0 x = y then (pathLaw K h 0).mass x else 0) = 1
-    simp only [he,if_true,(pathLaw K h 0).total]
+    simp only [he,ite_true,(pathLaw K h 0).total]
   | succ n ih =>
     funext w
     change (∑ z : X×Path X n, if mapPath f (n+1) z = w then
@@ -108,11 +108,11 @@ theorem projected_adaptive_path (K : List X→FiniteLaw X) (L : List Y→FiniteL
         (join (K h) (fun i => pathLaw K (i::h) n)).mass (x,z) else 0) =
           (if f x = w.1 then (K h).mass x else 0)*(pathLaw L (w.1::h.map f) n).mass w.2 := by
       by_cases hf : f x = w.1
-      · rw [if_pos hf, ← show (x::h).map f = w.1::h.map f by simp [hf],
+      · rw [ite_eq_left hf, ← show (x::h).map f = w.1::h.map f by simp [hf],
           ← congrFun (ih (x::h)) w.2, pushMass,mul_sum]
         exact sum_congr rfl (fun z _ => by by_cases hh : mapPath f n z=w.2 <;>
           simp [join,hp,hf,hh])
-      · simp only [hp,hf,false_and,if_false,sum_const_zero,zero_mul]
+      · simp only [hp,hf,false_and,ite_false,sum_const_zero,zero_mul]
     simp only [he,← sum_mul]
     have hm : (∑ x, if f x=w.1 then (K h).mass x else 0) = (L (h.map f)).mass w.1 :=
       congrFun (hk h) w.1
@@ -142,9 +142,9 @@ theorem bill_matches_remain (K : List (A×Z)→FiniteLaw (A×Z)) (L : List A→F
     by_cases ha : a≤e
     · by_cases h : a+b≤e
       · have h' : b≤e-a := by linarith
-        rw [if_pos ha,if_pos h]
+        rw [ite_eq_left ha,ite_eq_left h]
         change (if b≤e-a then some ((e-a)-b) else none) = some (e-(a+b))
-        rw [if_pos h']
+        rw [ite_eq_left h']
         congr 1
         ring
       · have h' : ¬ b≤e-a := by intro hh; apply h; linarith
@@ -176,7 +176,7 @@ theorem visible_path_TV (K : List (A×Z)→FiniteLaw (A×Z)) (L : List A→Finit
     intro w
     rw [bill_matches_remain K L z0 _ e he]
     split <;> simp_all
-  simpa only [visiblePathFail,hp] using h1
+  simpa only [visiblePathFail,hp,List.map_nil] using h1
 
 #print axioms outputLift_hsq
 #print axioms projected_adaptive_path

@@ -14,8 +14,8 @@ theorem forest_chunk_cycle_ofFn_get (R : V→V→Prop) (m : ℕ) (f : Fin (m+1)�
     ∀ i,R (f i) (f (i+1)) := by
   intro i
   by_cases hi : i.val<m
-  · have hj := List.chain'_iff_get.mp h.1 i.val (by simpa using hi)
-    simp only [List.get_ofFn] at hj
+  · have hj := List.isChain_iff_getElem.mp h.1 i.val (by simpa using hi)
+    simp only [List.getElem_ofFn] at hj
     convert hj using 1
     congr 1
     apply Fin.ext
@@ -37,13 +37,13 @@ theorem forest_chunk_cycle_ofFn_get (R : V→V→Prop) (m : ℕ) (f : Fin (m+1)�
       have h1 := Fin.val_natCast 1 (m+1)
       change (1:Fin (m+1)).val=1%(m+1) at h1
       cases m with
-      | zero => simp [h1]
+      | zero => simp
       | succ m => rw [h1,Nat.mod_eq_of_lt (by omega : 1<m+1+1),Nat.mod_self]
     rw [hI,hLast]
     apply h.2 (f (Fin.last m)) ?_ (f 0) ?_
-    · rw [List.getLast?_eq_getLast (by simp : List.ofFn f≠[]),List.getLast_ofFn_succ]
+    · rw [List.getLast?_eq_some_getLast (by simp : List.ofFn f≠[]),List.getLast_ofFn_succ]
       simp
-    · rw [List.head?_eq_head (by simp : List.ofFn f≠[]),List.head_ofFn]
+    · rw [List.head?_eq_some_head (by simp : List.ofFn f≠[]),List.head_ofFn]
       simp
 
 #print axioms forest_chunk_cycle_ofFn_get

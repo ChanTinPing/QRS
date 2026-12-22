@@ -40,7 +40,7 @@ private theorem mem_rank_segment (A : List V) (hA : A.Nodup) (B o : ℕ) (x : V)
     have hx' : A[o+i]=x := by
       simpa only [FIFO.segment,List.getElem_take,List.getElem_drop] using h
     refine ⟨hx' ▸ List.getElem_mem _,?_,?_⟩
-    all_goals rw [←hx',List.idxOf_getElem hA]; omega
+    all_goals rw [←hx',hA.idxOf_getElem]; omega
   · rintro ⟨hX,hI,hEnd⟩
     obtain ha := List.idxOf_lt_length_iff.mpr hX
     let i := A.idxOf x-o

@@ -67,7 +67,7 @@ theorem forest_chart_drop_unused_pieces (C : ForestMarkedChart V X)
     exact sdiff_union_of_subset hUT
   have hPerm : T.toList.Perm (L++E) :=
     List.perm_of_nodup_nodup_toFinset_eq T.nodup_toList
-      (List.nodup_append.mpr ⟨hL,hN,hNot⟩) ((toList_toFinset _).trans hTE.symm)
+      (List.nodup_append.mpr ⟨hL,hN,fun a ha b hb h => hNot ha (h.symm ▸ hb)⟩) ((toList_toFinset _).trans hTE.symm)
   change _ = forestChartIntegrate H E (forestChartWeighted C U p K) f
   rw [forest_chart_integrate_perm H T.toList _ hPerm,forest_chart_integrate_append]
   apply forest_chart_integrate_congr H E _ _ _ f hf

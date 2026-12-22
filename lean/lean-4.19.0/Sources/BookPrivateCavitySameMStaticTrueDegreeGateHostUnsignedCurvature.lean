@@ -39,9 +39,9 @@ theorem degree_gate_root_jet_mixed_second_abs {T : Type*} (A : Finset T)
         _ ≤ (2*k τ)*m := mul_le_mul_of_nonneg_left (hOrd τ ht) (mul_nonneg two_pos.le (hk τ ht).1)
         _ = _ := by ring
     have h3 : |(Z τ).dd a+((Z τ).d a)^2|≤|(Z τ).dd a|+m*|(Z τ).d a| := by
-      refine (abs_add _ _).trans ?_
+      refine (abs_add_le _ _).trans ?_
       rw [abs_pow]
-      exact add_le_add_left (hSq τ ht) _
+      exact add_le_add_right (hSq τ ht) _
     have h4 := (abs_sub _ _).trans (add_le_add ((h1 _).trans h3) h2)
     exact mul_le_mul (mul_le_mul_of_nonneg_left (hBase τ ht) (Real.exp_nonneg _))
       h4 (abs_nonneg _) hB

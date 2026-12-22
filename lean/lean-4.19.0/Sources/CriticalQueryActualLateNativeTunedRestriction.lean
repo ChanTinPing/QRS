@@ -36,6 +36,11 @@ theorem native_uniform_injection_restrict
     ext i
     exact (congrArg σ (congrArg (fun g : I↪V=>g i) h)).trans (hσ i)
 
+private theorem mem_enumeration_pairs_restrict {I W : Type*} [Fintype I]
+    [DecidableEq I] [DecidableEq W] (f : I → W) (E : Finset (W × W)) (z : I × I) :
+    z ∈ readEnumerationPairs f E ↔ (f z.1, f z.2) ∈ E :=
+  mem_filter.trans (and_iff_right (mem_univ _))
+
 theorem native_labelled_host_restriction_exact
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V) {k r : ℕ}
@@ -50,7 +55,8 @@ theorem native_labelled_host_restriction_exact
   apply congrArg (mapLaw (uniformFinite (Fin r↪↥U)))
   funext e
   ext uv
-  simp [Function.comp_apply,nativeInjectionPairs,readEnumerationPairs]
+  simp only [nativeInjectionPairs,mem_enumeration_pairs_restrict]
+  rfl
 
 #print axioms native_labelled_host_restriction_exact
 end

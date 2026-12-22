@@ -45,18 +45,18 @@ theorem actual_aligned_capped_reference_row_hsq
   cases hc : S.state.queue.current with
   | nil =>
     have hEq : literalReferenceRemaining r (h.map Prod.fst)=none := by
-      simpa only [hc,if_true] using hRef
+      simpa only [hc,ite_true] using hRef
     rw [hEq] at H
     by_cases hR : S.state.unseen.Nonempty ∧ 0<S.quota
-    · simpa only [canonicalArrival,hc,dif_pos hR,cappedIntegerRowBill,pairIntegerAllowance] using H
-    · simpa only [canonicalArrival,hc,dif_neg hR,cappedIntegerRowBill,pairIntegerAllowance] using H
+    · simpa only [canonicalArrival,hc,dite_eq_left hR,cappedIntegerRowBill,pairIntegerAllowance] using H
+    · simpa only [canonicalArrival,hc,dite_eq_right hR,cappedIntegerRowBill,pairIntegerAllowance] using H
   | cons x xs =>
     have hEq : literalReferenceRemaining r (h.map Prod.fst)=some S.quota := by
-      simpa only [hc,List.cons_ne_nil,if_false] using hRef
+      simpa only [hc,List.cons_ne_nil,ite_false] using hRef
     rw [hEq] at H
     have hOk : physicalCountRegular (hostHits G x S.state.unseen).card S.quota S.state.unseen.card S.quota W p a := hReg x xs hc
     simp only [canonicalArrival,hc,cappedIntegerRowBill,pairIntegerAllowance,physicalCountAllowance] at H
-    rw [if_pos hOk] at H
+    rw [ite_eq_left hOk] at H
     exact H
 
 #print axioms actual_aligned_capped_reference_row_hsq

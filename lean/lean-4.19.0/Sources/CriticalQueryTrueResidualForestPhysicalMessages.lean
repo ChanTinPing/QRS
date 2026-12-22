@@ -78,7 +78,7 @@ theorem forest_physical_messages_bounds (H : Finset X) (A : X→X→ℝ) (D : �
     (Real.sqrt_nonneg _) hU hM (fun y hy=>(hw y hy).le) hw1 hp
     (forestOccurrence_children_height b) (forestOccurrence_children_card b)
     (fun v=>hDt v.1.val v.1.property)
-    (fun v x hx=>(add_le_add_right (heta v.1.val v.1.property x hx) _).trans hT)
+    (fun v x hx=>(add_le_add_left (heta v.1.val v.1.property x hx) _).trans hT)
     hSup hm hsmall hL hbudget2
   intro t ht
   exact ⟨hSup (⟨t,ht⟩,0),h2 (⟨t,ht⟩,0)⟩

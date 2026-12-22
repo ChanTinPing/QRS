@@ -26,10 +26,10 @@ theorem jointColourIndicator_product (A : V→V→Bool) (r₀ r : I→Bool→V�
   split
   next h => simp [h]
   next h =>
-    push_neg at h
+    push Not at h
     obtain ⟨i,hi⟩ := h
     symm
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 variable [DecidableEq I] [DecidableEq V]
 

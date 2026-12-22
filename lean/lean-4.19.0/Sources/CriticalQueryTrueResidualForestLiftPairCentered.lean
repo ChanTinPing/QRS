@@ -56,7 +56,7 @@ theorem forest_pair_nonpositive_on_line (w₀ w₁ w₂ : ℝ) (hw₀ : 0≤w₀
   change forestPairBilin w₀ w₁ w₂ r r s s≤a*A^2+2*w₁*A*D+b*D^2 at h
   refine h.trans ?_
   rw [he]
-  apply (mul_le_mul_right hb).mp
+  apply (mul_le_mul_iff_left₀ hb).mp
   have hDet' := mul_le_mul_of_nonneg_right hDet (sq_nonneg A)
   change a*b*A^2≤w₁^2*A^2 at hDet'
   calc

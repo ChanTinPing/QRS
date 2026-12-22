@@ -11,14 +11,14 @@ noncomputable section
 
 /-- Clock probability of an actual long causal path, independent of
 which pre-deletion or mask discrepancy caused it. -/
-theorem degree_gate_physical_path_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_physical_path_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (j d : ℕ) (e : Edge) :
     let c := degreeGateLayers T s j
     let I := {u : Offer // u∈c.roster}
     JSP960.PriorityClockLaw.clockMeasure μ
       {x : I→ℝ | ∃ A : List I,A.Pairwise (fun t u=>x t<x u) ∧
-        ∃ P : List Offer,P.Sublist (A.map Subtype.val) ∧ P.Chain' degreeGateShare ∧
+        ∃ P : List Offer,P.Sublist (A.map Subtype.val) ∧ P.IsChain degreeGateShare ∧
           d<P.length ∧ ∃ t∈P.getLast?,e∈t.edges} ≤
       ((T.card*(3*T.card)^d:ℕ):ℝ≥0∞)*((d+1).factorial:ℝ≥0∞)⁻¹ := by
   intro c I
@@ -41,7 +41,7 @@ theorem degree_gate_physical_path_tail (μ : Measure ℝ) [IsProbabilityMeasure 
     obtain ⟨f,hf1,hf2⟩ := (mem_filter.mp hv).2
     exact (degree_gate_neighbours_iff c t.1 v.1).mpr ⟨v.2,f,hf2,hf1⟩
   have hIncl : {x : I→ℝ | ∃ A : List I,A.Pairwise (fun t u=>x t<x u) ∧
-      ∃ P : List Offer,P.Sublist (A.map Subtype.val) ∧ P.Chain' degreeGateShare ∧
+      ∃ P : List Offer,P.Sublist (A.map Subtype.val) ∧ P.IsChain degreeGateShare ∧
         d<P.length ∧ ∃ t∈P.getLast?,e∈t.edges} ⊆
       {x : I→ℝ | ∃ P∈degreeGateEndingWalks adj R d,StrictMono (x ∘ P.get)} := by
     intro x hx
@@ -63,13 +63,13 @@ theorem degree_gate_physical_path_tail (μ : Measure ℝ) [IsProbabilityMeasure 
       | none => simp [h] at ht
       | some u =>
         have hh : u.1=t := by simpa [h] using ht
-        exact ⟨u,by simp [h],mem_filter.mpr ⟨mem_univ _,hh.symm ▸ hInc⟩⟩
-    have hQchain : Q.Chain' (fun u v : I=>u∈adj v) := by
-      have hc := (List.chain'_map Subtype.val).mp hChain
+        exact ⟨u,by simp,mem_filter.mpr ⟨mem_univ _,hh.symm ▸ hInc⟩⟩
+    have hQchain : Q.IsChain (fun u v : I=>u∈adj v) := by
+      have hc := (List.isChain_map Subtype.val).mp hChain
       refine hc.imp ?_
       intro u v huv
       exact mem_filter.mpr ⟨mem_univ u,huv⟩
-    have hUadj : U.Chain' (fun u v : I=>u∈adj v) := hQchain.drop k
+    have hUadj : U.IsChain (fun u v : I=>u∈adj v) := hQchain.drop k
     have hUwalk := degree_gate_endingwalk_complete adj R U d hU hUadj hUend
     have hUord := List.Pairwise.sublist ((List.drop_sublist k Q).trans hQA) hSort
     exact ⟨U,hUwalk,(List.pairwise_iff_get.mp hUord)⟩
@@ -77,8 +77,8 @@ theorem degree_gate_physical_path_tail (μ : Measure ℝ) [IsProbabilityMeasure 
     _ ≤ _ := measure_mono hIncl
     _ ≤ ((R.card*(3*T.card)^d:ℕ):ℝ≥0∞)*((d+1).factorial:ℝ≥0∞)⁻¹ :=
       degree_gate_walk_raw_union μ adj R (3*T.card) hAdj d
-    _ ≤ _ := mul_le_mul_right' (by exact_mod_cast Nat.mul_le_mul_right _ hR) _
-theorem degree_gate_physical_initial_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    _ ≤ _ := mul_le_mul_left (by exact_mod_cast Nat.mul_le_mul_right _ hR) _
+theorem degree_gate_physical_initial_tail (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (j d : ℕ) (G H : Finset Edge) (e : Edge) (he : e∈s.graph) (l r : Offer→Bool)
     (hAgree : ∀ u∈(degreeGateLayers T s d).roster,l u=r u)

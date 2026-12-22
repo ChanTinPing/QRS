@@ -38,7 +38,7 @@ theorem degree_gate_clock_event_fixed_gate (u v : ℕ) (s0 : Offer) (T : Finset 
       exact (ρ i).2
     · intro h
       exact ⟨ρ.symm ⟨t,h⟩,by simp⟩
-  have hC (i : Fin (Fintype.card {t // t∈G.roster})) : c (ρ i).1=z (ρ i) := dif_pos (ρ i).2
+  have hC (i : Fin (Fintype.card {t // t∈G.roster})) : c (ρ i).1=z (ρ i) := dite_eq_left (ρ i).2
   have hAN : A.Nodup := List.nodup_ofFn.mpr (fun i j h=>ρ.injective (Subtype.ext h))
   have hAS : A.Pairwise (fun t q=>c t≤c q) := by
     apply List.pairwise_ofFn.mpr

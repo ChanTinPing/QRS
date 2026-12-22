@@ -49,7 +49,7 @@ noncomputable def staticLabelledBook_equiv (A : V→V→Bool) (hLoop : ∀ x,A x
             · exact False.elim (f.1.2 h.symm)
             · exact False.elim (f.1.2 h)
           | inr bb =>
-            cases aa <;> simp only [Bool.false_eq_true,if_false,if_true] at h
+            cases aa <;> simp only [Bool.false_eq_true,ite_false,ite_true] at h
             · have hh := (f.2 bb).2.2
               rw [←h,hLoop] at hh
               contradiction
@@ -59,7 +59,7 @@ noncomputable def staticLabelledBook_equiv (A : V→V→Bool) (hLoop : ∀ x,A x
         | inr aa =>
           cases b with
           | inl bb =>
-            cases bb <;> simp only [Bool.false_eq_true,if_false,if_true] at h
+            cases bb <;> simp only [Bool.false_eq_true,ite_false,ite_true] at h
             · have hh := (f.2 aa).2.2
               rw [h,hLoop] at hh
               contradiction
@@ -104,18 +104,18 @@ theorem physicalEndpoints_distinct_of_offDiagonal (e : StaticUnorderedRoot V) :
 
 noncomputable def orientStaticRoot (x : StaticUnorderedRoot V×Bool) : StaticOrderedRoot V :=
   ⟨if x.2 then (physicalU x.1.1,physicalV x.1.1) else (physicalV x.1.1,physicalU x.1.1),by
-    cases h : x.2 <;> simp [h,physicalEndpoints_distinct_of_offDiagonal x.1,
+    cases h : x.2 <;> simp [physicalEndpoints_distinct_of_offDiagonal x.1,
       (physicalEndpoints_distinct_of_offDiagonal x.1).symm]⟩
 
 omit [Fintype V] [DecidableEq V] in
 theorem orientStaticRoot_mk (x : StaticUnorderedRoot V×Bool) :
-    Sym2.mk (orientStaticRoot x).1=x.1.1 := by
+    Sym2.mk.uncurry (orientStaticRoot x).1=x.1.1 := by
   cases h : x.2
-  · change Sym2.mk (if x.2 then _ else _)=x.1.1
-    simp only [h,Bool.false_eq_true,if_false,Sym2.eq_swap]
-    exact physicalEndpoints_spec _
-  · change Sym2.mk (if x.2 then _ else _)=x.1.1
-    simp only [h,if_true]
+  · change Sym2.mk.uncurry (if x.2 then _ else _)=x.1.1
+    simp only [h,Bool.false_eq_true,ite_false]
+    exact Sym2.eq_swap.trans (physicalEndpoints_spec _)
+  · change Sym2.mk.uncurry (if x.2 then _ else _)=x.1.1
+    simp only [h,ite_true]
     exact physicalEndpoints_spec _
 
 omit [Fintype V] [DecidableEq V] in
@@ -124,7 +124,7 @@ theorem orientStaticRoot_bijective : Function.Bijective (orientStaticRoot (V:=V)
   constructor
   · intro x y h
     have h1 : x.1=y.1 := Subtype.ext ((orientStaticRoot_mk x).symm.trans
-      ((congrArg (fun p : StaticOrderedRoot V=>Sym2.mk p.1) h).trans (orientStaticRoot_mk y)))
+      ((congrArg (fun p : StaticOrderedRoot V=>Sym2.mk.uncurry p.1) h).trans (orientStaticRoot_mk y)))
     rcases x with ⟨u,c⟩
     rcases y with ⟨v,b⟩
     change u=v at h1
@@ -137,9 +137,9 @@ theorem orientStaticRoot_bijective : Function.Bijective (orientStaticRoot (V:=V)
       exact physicalEndpoints_distinct_of_offDiagonal u (congrArg (fun p : StaticOrderedRoot V=>p.1.1) h)
     · rfl
   · intro p
-    let e : StaticUnorderedRoot V := ⟨Sym2.mk p.1,fun h=>p.2 (Sym2.isDiag_iff_proj_eq p.1 |>.mp h)⟩
+    let e : StaticUnorderedRoot V := ⟨Sym2.mk.uncurry p.1,fun h=>p.2 (Sym2.mk_isDiag_iff.mp h)⟩
     have he := physicalEndpoints_spec e.1
-    change Sym2.mk (physicalU e.1,physicalV e.1)=Sym2.mk (p.1.1,p.1.2) at he
+    change Sym2.mk (physicalU e.1) (physicalV e.1)=Sym2.mk p.1.1 p.1.2 at he
     rcases Sym2.eq_iff.mp he with ⟨h1,h2⟩|⟨h1,h2⟩
     · refine ⟨(e,true),Subtype.ext ?_⟩
       change (physicalU e.1,physicalV e.1)=p.1
@@ -181,7 +181,7 @@ theorem orientedRoot_neighbor_card (A : V→V→Bool) (x : StaticUnorderedRoot V
 theorem staticLabelledBook_card_eq_twice_choose (A : V→V→Bool) (hLoop : ∀ x,A x x=false) (j : ℕ) :
     (Fintype.card (staticLabelledBook A j):ℝ)=2*(j.factorial:ℝ)*staticBookSum A j := by
   classical
-  letI rootFin : Fintype (StaticUnorderedRoot V) := Subtype.fintype _
+  let rootFin : Fintype (StaticUnorderedRoot V) := Subtype.fintype _
   let e : StaticUnorderedRoot V×Bool ≃ StaticOrderedRoot V :=
     Equiv.ofBijective orientStaticRoot orientStaticRoot_bijective
   rw [staticLabelledBook_card_ordered A hLoop j,Nat.cast_mul,Nat.cast_sum]
@@ -289,7 +289,7 @@ theorem static_global_free_failure_by_book_variance {k : ℕ}
   · have habs : (1/2000:ℝ)^2≤|staticLabelledBookNorm G j-(1/2:ℝ)^j|^2 :=
       pow_le_pow_left₀ (by norm_num) h.le _
     rw [sq_abs] at habs
-    simp only [bad,h,decide_true,if_true]
+    simp only [bad,h,decide_true,ite_true]
     have hbig : (1:ℝ)≤(2000:ℝ)^2*(staticLabelledBookNorm G j-(1/2:ℝ)^j)^2 := by
       linarith only [habs]
     calc
@@ -297,7 +297,7 @@ theorem static_global_free_failure_by_book_variance {k : ℕ}
       _ ≤ P G*((2000:ℝ)^2*(staticLabelledBookNorm G j-(1/2:ℝ)^j)^2) :=
         mul_le_mul_of_nonneg_left hbig (hP G)
       _ = _ := by ring
-  · simp only [bad,h,decide_false,Bool.false_eq_true,if_false]
+  · simp only [bad,h,decide_false,Bool.false_eq_true,ite_false]
     exact mul_nonneg (by norm_num) (mul_nonneg (hP G) (sq_nonneg _))
 
 end JSP960.BookPrivateCavity.SameM

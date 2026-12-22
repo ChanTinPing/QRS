@@ -35,7 +35,7 @@ theorem degree_gate_remove_regular_factors {ι : Type*} (A D : Finset ι) (hD : 
   let removed := ∏ q∈D,(1-f q)
   have hEq : off*removed=full := prod_sdiff hD
   have hOff : 0≤off := prod_nonneg (fun q h=>sub_nonneg.mpr ((hf q (mem_sdiff.mp h).1).2))
-  have hRemoved : removed≤1 := prod_le_one (fun q h=>sub_nonneg.mpr ((hf q (hD h)).2))
+  have hRemoved : removed≤1 := prod_le_one₀ (fun q h=>sub_nonneg.mpr ((hf q (hD h)).2))
     (fun q h=>by linarith [(hf q (hD h)).1])
   have hLower : 1-(D.card:ℝ)*ρ≤removed := by
     have hSum : (∑ q∈D,f q)≤(D.card:ℝ)*ρ := by

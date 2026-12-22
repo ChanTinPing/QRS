@@ -88,7 +88,7 @@ theorem t4_eventually_live_pair_prefix_tail {a : ℝ} (ha : a<canonicalBFLGamma)
   have hBound : trackingHit T ∅ G B H s≤(n:ℝ)^(-q) := by
     refine (trackingHit_mono T ∅ G B _ (fun z h=>?_ ) H s).trans hP
     unfold B t4PairCutGood at h
-    push_neg at h
+    push Not at h
     exact h
   calc
     _ ≤ trackingHit T ∅ G (fun z=>A z ∨ B z) H s := by

@@ -1,7 +1,7 @@
 module
 
 public import CriticalQueryTrueResidualForestChordPatternDefect
-public import Mathlib.Combinatorics.SimpleGraph.Path
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 noncomputable section

@@ -67,7 +67,7 @@ theorem actual_visible_latch_active_on_width
       rw [←hn]
       simp only [readHistory]
       cases hO : out (pathReadAt K [] tr i).1 (pathReadAt K [] tr i).2 <;>
-        simp only [referenceLatchedCoordinates,if_pos hA,hprev,visibleFIFOState,hDec',hO]
+        simp only [referenceLatchedCoordinates,ite_eq_left hA,hprev,visibleFIFOState,hDec']
   intro i
   have hi := he i.val i.isLt.le
   rw [history_prefix_eq_preread K [] tr i] at hi

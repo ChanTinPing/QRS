@@ -79,9 +79,9 @@ theorem native_fifo_spectral_bad_small :
   change w*bit (t4ClassicalBit (¬S)) ≤ (if ¬S then w else 0)
   by_cases he : S
   · have hb : t4ClassicalBit (¬S)=false := by unfold t4ClassicalBit; simp [he]
-    rw [if_neg (not_not_intro he),hb]; simp [bit]
+    rw [ite_eq_right (not_not_intro he),hb]; simp [bit]
   · have hb := (t4ClassicalBit_iff _).mpr he
-    rw [if_pos he,hb]; simp [bit]
+    rw [ite_eq_left he,hb]; simp [bit]
 
 theorem native_fifo_spectral_gate_extract {n : ℕ} (r : OriginalRank n)
     (h : nativeFIFOSpectralBad n r=false) :

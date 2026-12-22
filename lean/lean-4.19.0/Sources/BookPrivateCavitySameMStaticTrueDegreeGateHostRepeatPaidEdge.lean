@@ -35,7 +35,7 @@ theorem degree_gate_same_vertex_count_extra_paid (C : DegreeGateCoverChart)
     rcases mem_insert.mp hx with rfl|hx
     · norm_num
     · obtain ⟨t,_,ht⟩ := mem_biUnion.mp hx
-      simp only [degreeGateSpokes,mem_insert,mem_singleton] at ht
+      simp only [mem_insert,mem_singleton] at ht
       rcases ht with rfl|rfl
       · exact t.ab.trans t.bc
       · exact t.bc

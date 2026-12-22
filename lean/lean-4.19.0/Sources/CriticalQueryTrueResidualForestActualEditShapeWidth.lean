@@ -63,9 +63,11 @@ theorem forest_edit_actual_shape_max_width (a b : E→V) (S T : Finset E)
   obtain ⟨a',b',hC⟩:=forest_edit_region_old_has_two_roots a b S T hNear hNe
   have hR (i : ForestPosition t) : (forestShapeGraph t).Reachable i (e.symm a') ∨
       (forestShapeGraph t).Reachable i (e.symm b') := by
-    exact (hC (e i)).imp
-      (fun h=>by have hh:=h.map φ.symm.toHom; simpa [φ] using hh)
-      (fun h=>by have hh:=h.map φ.symm.toHom; simpa [φ] using hh)
+    have transfer (x) (h : H.Reachable (e i) x) :
+        (forestShapeGraph t).Reachable i (e.symm x) := by
+      have hh : (forestShapeGraph t).Reachable (e.symm (e i)) (e.symm x) := h.map φ.symm.toHom
+      rwa [e.symm_apply_apply] at hh
+    exact (hC (e i)).imp (transfer _) (transfer _)
   exact (forest_shape_width_from_degree t d hg).trans
     (max_le_max_right d (forest_chart_top_width_two t _ _ hR))
 

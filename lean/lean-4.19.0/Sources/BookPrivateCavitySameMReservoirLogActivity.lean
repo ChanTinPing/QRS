@@ -18,10 +18,10 @@ theorem logActivityDerivative_sum (L : Finset E) (A : Finset K) (C : K→Finset 
       (∑ I∈L.powerset, if Compatible A C I then (I.card:ℂ)*(a0*Complex.exp w)^I.card else 0) w := by
   unfold logActivityPartition partition
   simp only [Finset.prod_const]
-  apply HasDerivAt.sum
+  apply HasDerivAt.fun_sum
   intro I _
   by_cases h : Compatible A C I
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     have hf := ((Complex.hasDerivAt_exp w).const_mul a0).pow I.card
     have hpow : (I.card:ℂ)*(a0*Complex.exp w)^(I.card-1)*(a0*Complex.exp w) =
         (I.card:ℂ)*(a0*Complex.exp w)^I.card := by
@@ -30,7 +30,7 @@ theorem logActivityDerivative_sum (L : Finset E) (A : Finset K) (C : K→Finset 
       · have hc : I.card-1+1=I.card := by omega
         rw [mul_assoc,←pow_succ, hc]
     rwa [←hpow]
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact hasDerivAt_const w 0
 
 theorem logActivityDerivative_pin_sum (L : Finset E) (A : Finset K) (C : K→Finset E)
@@ -43,7 +43,7 @@ theorem logActivityDerivative_pin_sum (L : Finset E) (A : Finset K) (C : K→Fin
   refine Finset.sum_congr rfl fun I hI => ?_
   simp only [Finset.prod_const,Finset.singleton_subset_iff]
   by_cases hC : Compatible A C I
-  · simp only [hC,true_and,if_true]
+  · simp only [hC,true_and,ite_true]
     rw [←Finset.sum_filter]
     have hsub := Finset.mem_powerset.mp hI
     have he : L.filter (fun v => v∈I)=I := by

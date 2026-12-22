@@ -20,7 +20,7 @@ theorem actual_cropped_parity_all_exteriors_eventually
   classical
   by_contra! h
   obtain ⟨f,hf,hbad⟩ := extraction_of_frequently_atTop (Filter.not_eventually.mp h)
-  push_neg at hbad
+  push Not at hbad
   choose A sym b Base p d hD X Y hxy hNot using hbad
   have ht : Tendsto (fun i => (Fintype.card (V (f i)):ℝ)) atTop atTop :=
     hInf.comp hf.tendsto_atTop
@@ -142,7 +142,7 @@ theorem actualStaticGoodMask_bad {k : ℕ} (d r : ℕ) (G : StaticParityGraphTyp
   intro b _
   by_cases hb : PhysicalSharpInput (parityGraphOutside G) (parityGraphOutside_sym G) b <;>
     simp [actualStaticGoodMask,hb]
-
+  rfl
 
 theorem actualStaticHost_common_susceptibility {k : ℕ} (hk : k<2) (d r s K : ℕ) (uv : Bool)
     (P : StaticParityGraphType V k→ℝ) (hP : ∀ G,0≤P G) (hMass : ∑ G,P G≤1)

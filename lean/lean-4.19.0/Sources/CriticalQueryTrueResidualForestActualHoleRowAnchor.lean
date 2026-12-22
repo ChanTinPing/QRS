@@ -51,7 +51,7 @@ theorem forest_hole_row_mean_anchor_rms (G : SimpleGraph V) [DecidableRel G.Adj]
       have hn : (R.filter (G.Adj v)).card≤(R.erase v).card := card_le_card (by
         intro x hx
         obtain ⟨hR,hA⟩ := mem_filter.mp hx
-        exact mem_erase.mpr ⟨fun he=>G.loopless v (he ▸ hA),hR⟩)
+        exact mem_erase.mpr ⟨fun he=>G.loopless.irrefl v (he ▸ hA),hR⟩)
       rw [card_erase_of_mem hv] at hn
       omega
     have hh : (U.card:ℝ)+(dv:ℝ)+1=N := by dsimp [N]; exact_mod_cast (by omega : U.card+dv+1=R.card)
@@ -62,7 +62,7 @@ theorem forest_hole_row_mean_anchor_rms (G : SimpleGraph V) [DecidableRel G.Adj]
       |(((forestHoleExclusion G U y).card.choose m):ℝ)/(U.card.choose m:ℝ)-c|≤
         e+(k:ℝ)/N₀ * |((R.filter (G.Adj y)).card:ℝ)-d| := by
     obtain ⟨hyR,hvY⟩ := mem_filter.mp hy
-    have hYv : y≠v := fun he=>G.loopless v (he ▸ hvY)
+    have hYv : y≠v := fun he=>G.loopless.irrefl v (he ▸ hvY)
     let dy := (R.filter (G.Adj y)).card
     let byv := (R.filter (fun z=>G.Adj v z∧G.Adj y z)).card
     let z := dy-1-byv
@@ -118,7 +118,7 @@ theorem forest_hole_row_mean_anchor_rms (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [sum_div,show (dv:ℝ)*c=∑ _∈R.filter (G.Adj v),c by simp [dv,nsmul_eq_mul],←sum_sub_distrib]
     exact (abs_sum_le_sum_abs _ _).trans ((sum_le_sum hAtom).trans_eq (by
       rw [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul]))
-  exact hsum.trans (add_le_add_right (mul_le_mul_of_nonneg_right (by exact_mod_cast hD v hv) he0) _)
+  exact hsum.trans (add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hD v hv) he0) _)
 
 end
 end JSP960.CriticalQuery.FixedSample

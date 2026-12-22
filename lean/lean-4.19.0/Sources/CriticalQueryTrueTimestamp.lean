@@ -99,7 +99,7 @@ def birthColor (hK : 0<K) (x : V) : Fin K :=
 theorem birthColor_spec (hS : S⊆P) (hK : 0<K) (j : Fin K) (x : V)
     (hx : x∈C.births j.val) : C.birthColor hK x=j := by
   have he : ∃ z : Fin K, x∈C.births z.val := ⟨j,hx⟩
-  rw [birthColor,dif_pos he]
+  rw [birthColor,dite_eq_left he]
   have hs : x∈C.births (Classical.choose he).val := Classical.choose_spec he
   apply Fin.ext
   by_contra! hne

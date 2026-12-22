@@ -9,23 +9,23 @@ open Classical
 variable {V : Type*} [Fintype V] [DecidableEq V] [Fintype (Sym2 V)]
 
 noncomputable def physicalEndpoints (e : Sym2 V) : V×V :=
-  Classical.choose (Sym2.inductionOn e (fun x y => ⟨(x,y),rfl⟩) : ∃ p : V×V,Sym2.mk p=e)
+  Classical.choose (Sym2.inductionOn e (fun x y => ⟨(x,y),rfl⟩) : ∃ p : V×V,Sym2.mk p.1 p.2=e)
 
 omit [Fintype V] [DecidableEq V] [Fintype (Sym2 V)] in
-theorem physicalEndpoints_spec (e : Sym2 V) : Sym2.mk (physicalEndpoints e)=e := by
+theorem physicalEndpoints_spec (e : Sym2 V) : Sym2.mk (physicalEndpoints e).1 (physicalEndpoints e).2=e := by
   unfold physicalEndpoints
-  exact Classical.choose_spec (Sym2.inductionOn e (fun x y => ⟨(x,y),rfl⟩) : ∃ p : V×V,Sym2.mk p=e)
+  exact Classical.choose_spec (Sym2.inductionOn e (fun x y => ⟨(x,y),rfl⟩) : ∃ p : V×V,Sym2.mk p.1 p.2=e)
 
 noncomputable def physicalU (e : Sym2 V) : V := (physicalEndpoints e).1
 noncomputable def physicalV (e : Sym2 V) : V := (physicalEndpoints e).2
 
 omit [Fintype V] [DecidableEq V] [Fintype (Sym2 V)] in
 theorem endpoints_mk_cases (x y : V) :
-    (physicalU (Sym2.mk (x,y))=x ∧ physicalV (Sym2.mk (x,y))=y) ∨
-      (physicalU (Sym2.mk (x,y))=y ∧ physicalV (Sym2.mk (x,y))=x) := by
-  rcases Sym2.mk_eq_mk_iff.mp (physicalEndpoints_spec (Sym2.mk (x,y))) with hh|hh
-  · exact Or.inl ⟨congrArg Prod.fst hh,congrArg Prod.snd hh⟩
-  · exact Or.inr ⟨congrArg Prod.fst hh,congrArg Prod.snd hh⟩
+    (physicalU (Sym2.mk x y)=x ∧ physicalV (Sym2.mk x y)=y) ∨
+      (physicalU (Sym2.mk x y)=y ∧ physicalV (Sym2.mk x y)=x) := by
+  exact Sym2.eq_iff.mp (physicalEndpoints_spec (Sym2.mk x y))
+
+
 
 theorem physical_crossing_subset (A : V→V→Bool) (sym : ∀x y,A x y=A y x)
     (b : Sym2 V→Bool) (S : Finset V)

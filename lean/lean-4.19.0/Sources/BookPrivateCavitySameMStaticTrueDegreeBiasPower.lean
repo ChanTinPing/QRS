@@ -39,7 +39,7 @@ theorem degree_energy_bias_scalar (d D op Δ K U e u X : ℝ)
   apply (div_le_iff₀ (pow_pos hd0 5)).mpr
   calc
     _ ≤ (8*e*d^2+106*d)*(d^3*u)+184*d^4 := by linarith only [hX,hM,hP]
-    _ = _ := by field_simp [hd0.ne']; ring
+    _ = _ := by field_simp [hd0.ne']
 
 theorem degree_energy_bias_power_bound
     {V : Type*} [Fintype V] [DecidableEq V] (A : V→V→Bool)

@@ -71,7 +71,7 @@ theorem forest_planted_eager_legal_run (G : SimpleGraph V) [DecidableRel G.Adj]
         have hg : children G x T.state.unseen S⊆hostHits G x T.state.unseen ∧
             (children G x T.state.unseen S).card≤T.quota ∧
             T.quota-(children G x T.state.unseen S).card≤(T.state.unseen\hostHits G x T.state.unseen).card := hG
-        simp only [T',canonicalAdvance,ha,h,dif_pos hg,actualPop]
+        simp only [T',canonicalAdvance,ha,h,dite_eq_left hg,actualPop]
       have hTSub : T.state.processed⊆F.processed := by rw [hProcessed] at hSub; exact subset_insert _ _ |>.trans hSub
       have hX : x∈F.processed := by rw [hProcessed] at hSub; exact hSub (mem_insert_self _ _)
       have hSplit : F.processed\T.state.processed = insert x (F.processed\T'.state.processed) := by
@@ -86,8 +86,7 @@ theorem forest_planted_eager_legal_run (G : SimpleGraph V) [DecidableRel G.Adj]
         rcases List.mem_cons.mp hZ with hZ|hZ
         · cases hZ
         · exact h0 z hZ
-      · change forestPlantedParentSum G f T S (n+1)=_
-        unfold forestPlantedParentSum
+      · unfold forestPlantedParentSum
         rw [h]
         change f x+forestPlantedParentSum G f T' S n=_
         change f x+forestPlantedParentSum G f T' S n=∑ z∈F.processed\T.state.processed,f z

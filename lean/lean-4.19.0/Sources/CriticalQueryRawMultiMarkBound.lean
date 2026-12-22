@@ -31,8 +31,8 @@ theorem halfMassL1_le_of_EventTV (P Q : FiniteLaw A) (E : ℝ) (hE : EventTVBoun
         apply sum_congr rfl
         intro a _
         by_cases h : 0≤f a
-        · rw [abs_of_nonneg h,if_pos h]; ring
-        · rw [abs_of_neg (lt_of_not_ge h),if_neg h]; ring
+        · rw [abs_of_nonneg h,ite_eq_left h]; ring
+        · rw [abs_of_neg (lt_of_not_ge h),ite_eq_right h]; ring
       _ = _ := by rw [sum_sub_distrib,hT,sub_zero,←mul_sum,←sum_filter]
   have h := hE S
   rw [←sum_sub_distrib] at h
@@ -98,7 +98,7 @@ theorem differs_from_soleMark_iff (H : Finset A) :
     simp only [singletonMark]
     constructor
     · intro h
-      have h0 : 0<H.card := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
+      have h0 : 0<H.card := card_pos.mpr (ne_empty_iff_nonempty.mp h)
       have h1 : H.card≠1 := fun hs=>hn (card_eq_one.mp hs)
       omega
     · intro h h0
@@ -142,7 +142,7 @@ theorem mark_singleton_loss_sum (P : FiniteLaw (Finset A)) :
   apply sum_congr rfl
   intro H _
   by_cases h : 2≤H.card
-  · simp only [h,and_true,if_true,←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,nsmul_eq_mul]
+  · simp only [h,and_true,ite_true,←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,nsmul_eq_mul]
     ring
   · simp [h]
 
@@ -168,10 +168,10 @@ theorem probability_multi_mark_le_weight (P : FiniteLaw (Finset A)) :
   apply sum_le_sum
   intro H _
   by_cases h : 2≤H.card
-  · rw [if_pos h,if_pos h]
+  · rw [ite_eq_left h,ite_eq_left h]
     apply (le_div_iff₀ (by norm_num : (0:ℝ)<2)).mpr
     exact mul_le_mul_of_nonneg_left (by exact_mod_cast h) (P.nonneg H)
-  · rw [if_neg h,if_neg h,zero_div]
+  · rw [ite_eq_right h,ite_eq_right h,zero_div]
 
 theorem maximal_mark_step_from_marginals (P : FiniteLaw (Finset A)) (w : A→ℝ)
     (hw : ∀ a,0≤w a) (hs : (∑ a,w a)≤1) :
@@ -202,9 +202,9 @@ theorem maximal_mark_step_from_marginals (P : FiniteLaw (Finset A)) (w : A→ℝ
     intro H _
     by_cases hH : 2≤H.card
     · have hh := (differs_from_soleMark_iff H).mpr hH
-      rw [if_pos hH,if_pos (show id H≠(singletonMark ∘ soleMark) H from hh)]
+      rw [ite_eq_left hH,ite_eq_left (show id H≠(singletonMark ∘ soleMark) H from hh)]
     · have hh := fun h=>(hH ((differs_from_soleMark_iff H).mp h))
-      rw [if_neg hH,if_neg (show ¬id H≠(singletonMark ∘ soleMark) H from hh)]
+      rw [ite_eq_right hH,ite_eq_right (show ¬id H≠(singletonMark ∘ soleMark) H from hh)]
   have hSome : halfMassL1 R Q≤hazardL1 (trueMarkRate P) w+markMultiWeight P := by
     refine (option_halfMassL1_into_hazard R Q).trans ?_
     unfold hazardL1

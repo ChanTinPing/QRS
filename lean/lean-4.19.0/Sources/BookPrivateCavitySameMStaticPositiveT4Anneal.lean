@@ -35,7 +35,7 @@ theorem t4_one_shape_bin
   have hS1 := hS0.trans (mul_le_mul_of_nonneg_right hCount hB)
   apply hS1.trans
   apply le_of_eq
-  change _ * bnd = _
+
   unfold bnd coeff
   have hh : p^(m+2*j+1) = p^(m+1)*(p^2)^j := by
     rw [← pow_mul,← pow_add]
@@ -145,9 +145,9 @@ theorem t4_prefix_all_short_codes
     have hh := prefix_fixed_code_score code physical seed labels T good steps i g D p S hD hp hS
       (fun F hF => hSpread F (by rw [hF]; omega))
     change codeMass a b c code ≤ _
-    unfold PairScore.clockCoef at hh
-    convert hh using 1
-    ring
+    simpa only [codeMass, PairScore.clockCoef, ← mul_div_assoc] using hh
+
+
   have hEach : ∀ a ∈ Finset.range d, ∀ b ∈ Finset.range d, ∀ c ∈ Finset.range d,
       let j := a+b+c
       bins a b c ≤ ((16:ℝ)/((3:ℝ)/4)^2) * S * p^(seed.card+1) * (OffPathEnvelope.scale D)^3 *

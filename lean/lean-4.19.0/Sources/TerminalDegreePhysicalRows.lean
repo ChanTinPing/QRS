@@ -34,7 +34,7 @@ theorem degree_physical_row_exact (g : Graph) (hg : g.Nodup) (hSort : Canonical 
     rw [degree,List.countP_eq_length_filter]
     have hh : (g.filter (incident u.val)).toFinset=M := by
       ext e
-      simp [M,List.mem_filter]
+      simp [M]
     rw [←hh,List.toFinset_card_of_nodup (hg.filter _)]
   change S.card=_
   rw [←hM]

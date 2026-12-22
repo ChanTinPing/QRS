@@ -74,7 +74,7 @@ theorem simultaneous_ordered_lift_signed_drive (G : SimpleGraph V) [DecidableRel
     (by simpa only [one_mul] using hℓR) n j h hcnt
   intro i θ hθ t
   by_cases ht : good t
-  · simpa only [orderedGuardedPhysicalScore,if_pos ht,mul_one,orderedLiftKernel] using
+  · simpa only [orderedGuardedPhysicalScore,ite_eq_left ht,mul_one,orderedLiftKernel] using
       ordered_prescribed_action_mgf G W C (f i) _ _ b θ hb.le (hf i) hθ (hA t ht)
   · simp [orderedGuardedPhysicalScore,ht,pathMean,FiniteLaw.total]
     positivity

@@ -24,8 +24,8 @@ theorem forest_slice_sum_selected_roots (R : Finset V) (k : ℕ) (hk : k+1≤R.c
     unfold b
     exact_mod_cast Nat.choose_pos (by omega : k≤R.card-1)
   have hFact : (R.card:ℝ)*b=((R.card.choose (k+1)):ℝ)*((k+1:ℕ):ℝ) := by
-    have hh := Nat.succ_mul_choose_eq (R.card-1) k
-    rw [show Nat.succ (R.card-1)=R.card by omega] at hh
+    have hh := Nat.add_one_mul_choose_eq (R.card-1) k
+    rw [show R.card-1+1=R.card by omega] at hh
     unfold b
     exact_mod_cast hh
   have hSwap : (∑ S∈U,∑ v∈S,f S v)=∑ v∈R,∑ S∈U.filter (fun S=>v∈S),f S v := by
@@ -41,13 +41,13 @@ theorem forest_slice_sum_selected_roots (R : Finset V) (k : ℕ) (hk : k+1≤R.c
     apply sum_bij (fun T _=>insert v T)
     · intro T ht
       obtain ⟨hSub,hK⟩ := mem_powersetCard.mp ht
-      have hn : v∉T := fun hh=>not_mem_erase v R (hSub hh)
+      have hn : v∉T := fun hh=>notMem_erase v R (hSub hh)
       exact mem_filter.mpr ⟨mem_powersetCard.mpr
-        ⟨insert_subset hv (hSub.trans (erase_subset _ _)),by rw [card_insert_of_not_mem hn,hK]⟩,
+        ⟨insert_subset hv (hSub.trans (erase_subset _ _)),by rw [card_insert_of_notMem hn,hK]⟩,
         mem_insert_self _ _⟩
     · intro a ha d hd he
       have hn (T : Finset V) (hT : T∈(R.erase v).powersetCard k) : v∉T :=
-        fun hvT=>not_mem_erase v R ((mem_powersetCard.mp hT).1 hvT)
+        fun hvT=>notMem_erase v R ((mem_powersetCard.mp hT).1 hvT)
       simpa only [erase_insert (hn a ha),erase_insert (hn d hd)] using congrArg (fun S=>S.erase v) he
     · intro S hS
       obtain ⟨hS,hvS⟩ := mem_filter.mp hS
@@ -70,9 +70,7 @@ theorem forest_slice_sum_selected_roots (R : Finset V) (k : ℕ) (hk : k+1≤R.c
     rw [card_erase_of_mem hv,←hB v hv]
   rw [hInner]
   field_simp [hNorm.ne',hbp.ne',show (R.card:ℝ)≠0 by exact_mod_cast hR.ne']
-  rw [hFact]
-  push_cast
-  ring
+  rw [mul_assoc, hFact, mul_assoc]
 
 theorem forest_slice_sum_root_bound (R : Finset V) (k : ℕ) (hk : k+1≤R.card)
     (f : Finset V→V→ℝ) (B : ℝ)
@@ -82,7 +80,7 @@ theorem forest_slice_sum_root_bound (R : Finset V) (k : ℕ) (hk : k+1≤R.card)
   have hR : (0:ℝ)<(R.card:ℝ) := by exact_mod_cast (by omega : 0<R.card)
   have hSum : (∑ v∈R,sliceMean (R.erase v) k (fun S=>f (insert v S) v))≤(R.card:ℝ)*B := by
     simpa only [sum_const,nsmul_eq_mul] using (sum_le_sum h : _≤∑ _∈R,B)
-  exact (mul_le_mul_of_nonneg_left hSum (by positivity)).trans_eq (by field_simp [hR.ne']; ring)
+  exact (mul_le_mul_of_nonneg_left hSum (by positivity)).trans_eq (by field_simp [hR.ne'])
 
 theorem forest_actual_sampled_root_square_budget [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V)

@@ -94,6 +94,6 @@ theorem degree_gate_physical_middle_curv_window (N d q J : ℕ) (G : Graph) (s a
   apply sum_le_sum
   intro l _
   unfold degreeGateMiddleSector degreeGateNativeSectorAbs
-  split_ifs <;> simp only [sum_empty,le_refl,F]
+  split_ifs <;> simp only [sum_empty,le_refl]
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

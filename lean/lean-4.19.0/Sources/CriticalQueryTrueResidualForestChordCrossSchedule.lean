@@ -38,9 +38,9 @@ theorem forest_two_crossing_chords_distinct_reads (root : V→V) (a b : V)
     rcases hf with ⟨hfa,hfb⟩|⟨hfb,hfa⟩
   · simp [forestOrientChord,hea,hfa,hab] at h
     exact hEF (Prod.ext h.2 h.1)
-  · simp [forestOrientChord,hea,hfa,hfb,hab,hab.symm] at h
+  · simp [forestOrientChord,hea,hfb,hab,hab.symm] at h
     exact hSwap (Prod.ext h.2 h.1)
-  · simp [forestOrientChord,hea,heb,hfa,hab,hab.symm] at h
+  · simp [forestOrientChord,heb,hfa,hab,hab.symm] at h
     exact hSwap (Prod.ext h.1 h.2)
   · simp [forestOrientChord,heb,hfb,hab.symm] at h
     exact hEF (Prod.ext h.1 h.2)

@@ -24,7 +24,7 @@ theorem exterior_codegree_card (A : V→V→Bool) (u v x y : V) :
   · have h' : ¬(z≠u ∧ z≠v ∧ z≠x ∧ z≠y ∧ A x z=true ∧ A y z=true) := by
       intro hh
       exact h ⟨hh.1,hh.2.1,hh.2.2.1,hh.2.2.2.1⟩
-    rw [if_neg h,if_neg h']
+    rw [ite_eq_right h,ite_eq_right h']
 
 omit [DecidableEq V] in
 theorem xorWalk_is_plainWalk (A : V→V→Bool) (u v : V) {k : ℕ} {x : V} {w : List V}

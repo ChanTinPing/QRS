@@ -98,7 +98,7 @@ theorem native_actual_37_degree_filter_tv_tends_one (ε : ℝ) (hε : 0<ε) :
   obtain ⟨hk,hq,h1,hT⟩ := hTV z hG d
   unfold nativeFixedSupercriticalTVFailure at hz
   dsimp only at hz
-  rw [dif_pos ⟨hn,hk,hq,h1⟩] at hz
+  rw [dite_eq_left ⟨hn,hk,hq,h1⟩] at hz
   exact (not_lt_of_ge hT) ((t4ClassicalBit_iff _).mp hz)
 
 #print axioms native_actual_37_degree_filter_separation

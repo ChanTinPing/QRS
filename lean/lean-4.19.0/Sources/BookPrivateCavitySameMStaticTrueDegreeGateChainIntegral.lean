@@ -18,8 +18,9 @@ theorem degree_gate_priority_primitive_deriv (h t : ℝ) (hh : 0<h) (ht : 0≤t)
   have hD := (hAff.log (by simpa only [id_eq] using hArg.ne')).div_const (2*h)
   rw [benchmark_sq hh.le ht]
   convert hD using 1
-  simp only [id_eq]
-  field_simp [hArg.ne',hh.ne']
+  · rfl
+  · simp only [id_eq]
+    field_simp [hArg.ne',hh.ne']
 
 def degreeGateChainMass (h : ℝ) : ℕ→ℝ→ℝ
   | 0,_=>1
@@ -54,7 +55,7 @@ theorem degree_gate_chain_mass_closed (h : ℝ) (hh : 0<h) (k : ℕ) :
       have hK : ((k+1:ℕ):ℝ)≠0 := by positivity
       have hf : (Nat.factorial k:ℝ)≠0 := by exact_mod_cast (Nat.factorial_pos k).ne'
       field_simp [hK,hf]
-      ring
+
     have hCont : ContinuousOn
         (fun x=>benchmark h x^2*((degreeGatePriorityPrimitive h x)^k/(Nat.factorial k:ℝ))) (Icc 0 t) := by
       intro x hx

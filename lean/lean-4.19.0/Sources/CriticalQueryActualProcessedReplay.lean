@@ -27,7 +27,7 @@ theorem physical_processed_ordinals_positive_step
   · have hp : 0<C.quota := by simpa only [ordinalCountFeasible,hS] using hF
     have hFit : C.state.unseen.Nonempty ∧ 0<C.quota :=
       ⟨card_pos.mp (hp.trans_le C.valid),hp⟩
-    simp only [canonicalArrival,hS,dif_pos hFit,orderedCursorUpdate] at hz
+    simp only [canonicalArrival,hS,dite_eq_left hFit,orderedCursorUpdate] at hz
     obtain ⟨x,he,hX⟩:=positive_mapLaw_has_source _ _ _ hz
     have hx : x∈C.state.unseen := by
       by_contra hn

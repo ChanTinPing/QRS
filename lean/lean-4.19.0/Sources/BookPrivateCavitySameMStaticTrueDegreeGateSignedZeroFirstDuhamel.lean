@@ -36,16 +36,17 @@ theorem degree_gate_signed_first_forced_kernel {V : Type*} [NormedAddCommGroup V
     (hZ : ContinuousOn Z (Icc 0 S)) (hE : ContinuousOn E (Icc 0 S)) (hZ0 : Z 0=0)
     (hDer : ∀ t∈Ioo 0 S,HasDerivAt Z ((-A) (Z t)+(A w+((2/h)*(t-1)) • w)+E t) t)
     (hNorm : ∀ t∈Icc 0 S,‖E t‖≤ε)
-    (hOp : ∀ t∈Icc 0 S,‖exp ℝ ((-t) • A)‖≤B) :
+    (hOp : ∀ t∈Icc 0 S,‖exp ((-t) • A)‖≤B) :
     ‖Z S-degreeGateSignedFirstKernel A h S w‖≤B*S*ε := by
-  let H : ℝ→V→L[ℝ] V := fun u=>exp ℝ ((-(S-u)) • A)
+  let H : ℝ→V→L[ℝ] V := fun u=>exp ((-(S-u)) • A)
   let F : ℝ→V := fun u=>A w+((2/h)*(u-1)) • w
+  let +nondep : NormedAlgebra ℚ (V →L[ℝ] V) := NormedAlgebra.restrictScalars ℚ ℝ _
   have hH : Continuous H := exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)
   have hF : Continuous F := continuous_const.add (((continuous_const.mul (continuous_id.sub continuous_const))).smul continuous_const)
   have hI₁ : IntervalIntegrable (fun u=>H u (F u)) volume 0 S := (hH.clm_apply hF).intervalIntegrable 0 S
   have hI₂ : IntervalIntegrable (fun u=>H u (E u)) volume 0 S :=
     (hH.continuousOn.clm_apply hE).intervalIntegrable_of_Icc hS
-  have hI : IntervalIntegrable (fun u=>(exp ℝ ((S-u) • (-A))) (F u+E u)) volume 0 S := by
+  have hI : IntervalIntegrable (fun u=>(exp ((S-u) • (-A))) (F u+E u)) volume 0 S := by
     simpa only [map_add,smul_neg,←neg_smul,H] using hI₁.add hI₂
   have hD (t : ℝ) (ht : t∈Ioo 0 S) : HasDerivAt Z ((-A) (Z t)+(F t+E t)) t := by
     simpa only [F,add_assoc] using hDer t ht

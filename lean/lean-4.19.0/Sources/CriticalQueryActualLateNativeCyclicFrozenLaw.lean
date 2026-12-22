@@ -102,11 +102,11 @@ theorem native_cyclic_frozen_conditional_directed
         (fun f=>forestCanonicalDirected (forestCanonicalRetainedDecode R G f)) := by
   classical
   intro C X R Y P
-  letI : Fintype Y := Fintype.ofFinite Y
-  letI : Nonempty Y := ⟨nativeCyclicFrozenAcyclicEquiv G U r K e₀ ⟨e₀,h0⟩⟩
+  let : Fintype Y := Fintype.ofFinite Y
+  let : Nonempty Y := ⟨nativeCyclicFrozenAcyclicEquiv G U r K e₀ ⟨e₀,h0⟩⟩
   let T := { e : Fin r↪↥U // NativeCyclicPinnedAcyclic G U r K e₀ e }
-  letI : Fintype T := Fintype.ofFinite T
-  letI : Nonempty T := ⟨⟨e₀,h0⟩⟩
+  let : Fintype T := Fintype.ofFinite T
+  let : Nonempty T := ⟨⟨e₀,h0⟩⟩
   let e := nativeCyclicFrozenAcyclicEquiv G U r K e₀
   let g := fun y : Y=>forestCanonicalDirected (forestCanonicalRetainedDecode R G y)
   have he (f : T) :
@@ -116,6 +116,8 @@ theorem native_cyclic_frozen_conditional_directed
     ext p
     simp only [e,nativeMaskedForestRead,mem_filter,mem_univ,true_and,native_injection_pair_mem_iff_adj,
       native_cyclic_frozen_equiv_values]
+    exact (@Finset.mem_filter _ _ (fun _ => Classical.propDecidable _) _ _).trans
+      (and_iff_right (Finset.mem_univ _))
   have hU : mapLaw (uniformFinite T) e=uniformFinite Y :=
     forest_uniform_law_through_equiv e
   apply finite_law_eq_of_path_means

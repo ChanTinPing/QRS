@@ -55,7 +55,11 @@ theorem forest_actual_cut_ordered_chords (H : Finset X) (G : SimpleGraph X)
     fun x hx=>hd.trans_le (hMin x hx)
   have hne : H.Nonempty := card_pos.mp (by exact_mod_cast hN)
   have hH := forest_allowed_nonempty_from_degree H G hpD
-  have hP : (forestAllowed H G none).Nonempty := by simpa [forestAllowed] using hne
+  have hP : (forestAllowed H G none).Nonempty := by
+    classical
+    unfold forestAllowed
+    obtain ⟨x,hx⟩ := hne
+    exact ⟨x,mem_filter.mpr ⟨hx,True.intro⟩⟩
   have hPos := forest_labelings_pos_of_allowed H G hH t none hP
   have hValid := forest_physical_chart_valid H G t hne hH
   apply forest_cut_completion_ordered_event_bound A C H G univ T J w (forestPosDepth t)
@@ -101,7 +105,7 @@ theorem forest_actual_cut_ordered_chords (H : Finset X) (G : SimpleGraph X)
     · intro z hz
       have hW : s.maxWidth≤b+1 := (forest_child_shape_width_le t i).trans
         (show t.maxWidth≤b+1 from by
-          simp only [t,ForestTop,ForestShape.maxWidth,ForestShape.width,max_le_iff]
+          simp only [t,ForestShape.maxWidth,ForestShape.width,max_le_iff]
           omega)
       have h := abs_le.mp (hBranch s hW z hz)
       change -(1/32:ℝ)≤M z-1 ∧ M z-1≤1/32 at h

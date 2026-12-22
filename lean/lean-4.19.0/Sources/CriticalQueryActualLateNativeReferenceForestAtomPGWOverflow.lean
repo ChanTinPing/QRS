@@ -7,7 +7,7 @@ namespace JSP960.CriticalQuery.FixedSample
 open Finset Predictable Reference
 open scoped Classical
 noncomputable section
-private abbrev Mark (W : ℕ) := Option (Fin (W+3))
+abbrev Mark (W : ℕ) := Option (Fin (W+3))
 
 def nativePGWOverflow (W : ℕ) (x : Mark W) : Prop := ∃ y, x=some y ∧ y.val=W+2
 
@@ -18,8 +18,8 @@ def nativePGWTapeOverflow (W : ℕ) : (T : ℕ)→Path (Mark W) T→Prop
 theorem native_pgw_local_overflow (s W : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : List (Mark W)) :
     eventProb (forestPlantedVisibleKernel s W μ hμ h) (nativePGWOverflow W)≤μ/((W:ℝ)+2) := by
   by_cases hh : forestPlantedVisibleWidth s W h=0
-  · simp [forestPlantedVisibleKernel,hh,eventProb,dummy,nativePGWOverflow,hμ]; positivity
-  · rw [forestPlantedVisibleKernel,if_neg hh]
+  · simp [forestPlantedVisibleKernel,hh,eventProb,dummy,nativePGWOverflow]; positivity
+  · rw [forestPlantedVisibleKernel,ite_eq_right hh]
     apply (le_div_iff₀ (show 0<(W:ℝ)+2 by positivity)).mpr
     refine le_trans ?_ (native_pgw_count_mean W μ hμ)
     unfold eventProb pathMean
@@ -41,8 +41,8 @@ theorem native_pgw_local_overflow (s W : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : Lis
     by_cases h : nativePGWOverflow W (some a)
     · obtain ⟨y,hy,hy'⟩:=h
       have ha : a.val=W+2 := (congrArg Fin.val (Option.some.inj hy)).trans hy'
-      rw [if_pos ⟨y,hy,hy'⟩,ha,Nat.cast_add,Nat.cast_ofNat]
-    · simp only [if_neg h,Nat.cast_nonneg]
+      rw [ite_eq_left ⟨y,hy,hy'⟩,ha,Nat.cast_add,Nat.cast_ofNat]
+    · simp only [ite_eq_right h,Nat.cast_nonneg]
 
 theorem native_pgw_overflow_tail (s W T : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : List (Mark W)) :
     eventProb (pathLaw (forestPlantedVisibleKernel s W μ hμ) h T) (nativePGWTapeOverflow W T) ≤
@@ -54,20 +54,20 @@ theorem native_pgw_overflow_tail (s W T : ℕ) (μ : ℝ) (hμ : 0≤μ) (h : Li
     rw [pathLaw]
     have hSplit := native_eventProb_join_exact (K h) (fun x=>pathLaw K (x::h) T)
       (nativePGWTapeOverflow W (T+1))
-    rw [hSplit]
+    erw [hSplit]
     unfold pathMean
     have hU (x : Mark W) : eventProb (pathLaw K (x::h) T)
         (fun tr=>nativePGWTapeOverflow W (T+1) (x,tr)) ≤
         (if nativePGWOverflow W x then (1:ℝ) else 0)+(T:ℝ)*(μ/((W:ℝ)+2)) := by
       by_cases hx : nativePGWOverflow W x
-      · simp only [nativePGWTapeOverflow,hx,true_or,if_pos,eventProb_true]
+      · simp only [nativePGWTapeOverflow,hx,true_or,ite_eq_left,eventProb_true]
         exact le_add_of_nonneg_right (by positivity)
-      · simpa only [nativePGWTapeOverflow,hx,false_or,if_false,zero_add] using ih (x::h)
+      · simpa only [nativePGWTapeOverflow,hx,false_or,ite_false,zero_add] using ih (x::h)
     refine (sum_le_sum (fun x _=>mul_le_mul_of_nonneg_left (hU x) ((K h).nonneg x))).trans ?_
     simp only [mul_add,sum_add_distrib,←sum_mul,(K h).total,one_mul,Nat.cast_succ,add_mul,one_mul]
     have hLoc := native_pgw_local_overflow s W μ hμ h
     unfold eventProb at hLoc
-    exact (add_le_add_right (by simpa only [mul_ite,mul_one,mul_zero,K] using hLoc) _).trans_eq (add_comm _ _)
+    exact (add_le_add_left (by simpa only [mul_ite,mul_one,mul_zero,K] using hLoc) _).trans_eq (add_comm _ _)
 
 #print axioms native_pgw_overflow_tail
 end

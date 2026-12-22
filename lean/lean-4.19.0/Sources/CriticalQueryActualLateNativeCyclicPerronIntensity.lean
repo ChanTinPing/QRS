@@ -48,7 +48,6 @@ theorem native_perron_all_returns_from_three
       (show 0≤X+2*D by positivity)
     refine hw.trans (hz.trans_eq ?_)
     field_simp [pow_ne_zero 3 hl.ne']
-    ring
   have h (l : ℕ) (x y : V) : forestKernelIterate univ P (forestPointAtom y) (l+3) x≤4*(X+2*D)/lam^3 := by
     induction l generalizing x with
     | zero => exact hBase x y

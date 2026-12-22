@@ -135,7 +135,7 @@ theorem native_0795_labelled_cyclic_key_to_planted_packet_fixed
   let k := fun w=>r-(f w).card
   have hk : ∀w,k w≤((univ : Finset V)\f w).card := fun w=>by
     unfold k
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
     exact Nat.sub_le_sub_right hr _
   have hReach : pathMean P (fun w=>sliceMean (univ\f w) (k w)
         (fun X=>if T<(forestPlantedReachSet G (f w∪X) (f w)).card then (1:ℝ) else 0))≤e := by
@@ -188,7 +188,6 @@ theorem native_0795_labelled_cyclic_key_to_planted_packet_fixed
       (by unfold N; positivity) (hLr.trans hrLo) hDeg' hCode hRoom' hη ?_
       (by linarith only [hPacketPaid,hReach])
     intro w hw S hS hSS T₁ F hClose
-    dsimp only at hClose ⊢
     have hSeedL : ((nativePacketSeed w).card:ℝ)≤2*R^(21/100:ℝ) := by
       have hh := hw.2.2.2.2
       change ((nativePacketSeed w).card:ℝ)≤L at hh

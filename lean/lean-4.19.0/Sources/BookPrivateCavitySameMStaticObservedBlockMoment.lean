@@ -213,7 +213,7 @@ theorem staticCommon_literal_block_second {k : ℕ} (w : (I×Bool)↪(V⊕Bool))
   classical
   let O := literalEmptyBlockKey (k:=k) w
   let Key := Set.range O
-  letI : Fintype Key := Fintype.ofFinite _
+  let : Fintype Key := Fintype.ofFinite _
   let observe (G : StaticParityGraphType V k) : Key := ⟨O G,G,rfl⟩
   let Q := fun key : Key=>uniformMatchingSection staticGraphEdgeCount P key.1.2.2.2
   let visible := fun key=>decide (∃ G : StaticParityGraphType V k, observe G=key ∧ LiteralBlockVarianceGate w B M χ G)
@@ -228,7 +228,7 @@ theorem staticCommon_literal_block_second {k : ℕ} (w : (I×Bool)↪(V⊕Bool))
     refine le_trans (le_of_eq ?_) hb
     apply Finset.sum_congr rfl
     intro G _
-    cases hG : kept G <;> simp [hG,Q,observe,O,literalEmptyBlockKey,staticCommonMass]
+    cases hG : kept G <;> simp [Q,observe,O,literalEmptyBlockKey,staticCommonMass]
   · intro key hk
     obtain ⟨G,hKey,hG⟩ := of_decide_eq_true hk
     subst key

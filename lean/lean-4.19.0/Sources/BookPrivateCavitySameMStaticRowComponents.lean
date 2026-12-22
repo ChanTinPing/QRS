@@ -18,8 +18,8 @@ theorem mem_rowXorNeighbors (A : V→V→Bool) (X : RowState V) (x y : V) :
 def neighborSimpleGraph (N : V→Finset V) (hSym : ∀ x y,y∈N x→x∈N y)
     (hLoop : ∀ x,x∉N x) : SimpleGraph V where
   Adj := fun x y=>y∈N x
-  symm := hSym
-  loopless := hLoop
+  symm := ⟨fun _ _ h => hSym _ _ h⟩
+  loopless := ⟨hLoop⟩
 
 noncomputable def neighborComponent (N : V→Finset V) (hSym : ∀ x y,y∈N x→x∈N y)
     (hLoop : ∀ x,x∉N x) : V→V :=

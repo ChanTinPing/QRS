@@ -23,7 +23,11 @@ theorem DegreeGateParameterJet.logOneSub_wellFormed (F : DegreeGateParameterJet)
   have hA := (degree_gate_logdenom_first F.v F.d a h₀ hN).neg
   have hB := (degree_gate_logdenom_second F.v F.d F.dd a h₀ h₁ hN).neg
   have hC := (degree_gate_logdenom_third F.v F.d F.dd F.ddd a h₀ h₁ h₂ hN).neg
-  exact ⟨by simpa [logOneSub,degreeGateLogDenom] using hA,hB,hC⟩
+  refine ⟨?_,hB,hC⟩
+  convert hA using 1
+  · funext b
+    simp [logOneSub,degreeGateLogDenom]
+  · rfl
 
 def DegreeGateParameterJet.affineSum {T : Type*} (c : ℝ) (A : Finset T)
     (F : T→DegreeGateParameterJet) : DegreeGateParameterJet :=
@@ -34,9 +38,9 @@ theorem DegreeGateParameterJet.affineSum_wellFormed {T : Type*} (c : ℝ) (A : F
     (F : T→DegreeGateParameterJet) (U : Set ℝ) (hF : ∀ q∈A,(F q).WellFormed U) :
     (affineSum c A F).WellFormed U := by
   intro a ha
-  exact ⟨(HasDerivAt.sum (fun q hq=>(hF q hq a ha).1)).const_add c,
-    HasDerivAt.sum (fun q hq=>(hF q hq a ha).2.1),
-    HasDerivAt.sum (fun q hq=>(hF q hq a ha).2.2)⟩
+  exact ⟨(HasDerivAt.fun_sum (fun q hq=>(hF q hq a ha).1)).const_add c,
+    HasDerivAt.fun_sum (fun q hq=>(hF q hq a ha).2.1),
+    HasDerivAt.fun_sum (fun q hq=>(hF q hq a ha).2.2)⟩
 
 theorem degree_gate_parameter_log_normalized (A : Finset T) (F : T→DegreeGateParameterJet)
     (s a : ℝ) (hF : ∀ q∈A,(F q).v a<1) :

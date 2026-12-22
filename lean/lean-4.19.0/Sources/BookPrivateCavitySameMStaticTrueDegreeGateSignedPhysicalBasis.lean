@@ -26,7 +26,7 @@ theorem degree_gate_physical_gram_basis (g : Graph) (T : Finset Offer)
   by_cases hij : i=j
   · subst i
     ring
-  · simp [b,EuclideanSpace.single_apply,hij]
+  · simp [b,hij]
 
 theorem degree_gate_physical_basis_eval (g : Graph) (T : Finset Offer)
     (hw : ∀ q∈T,Eligible g q) (h : ℝ) (i j : CutEdge g) :
@@ -35,7 +35,7 @@ theorem degree_gate_physical_basis_eval (g : Graph) (T : Finset Offer)
     ⟪b i,b j⟫=(if i=j then 1 else 0) ∧ ⟪b i,A (b j)⟫=degreeGateNormalizedAdj T h i.1 j.1 := by
   intro A b
   constructor
-  · simp [b,EuclideanSpace.inner_single_left,EuclideanSpace.single_apply]
+  · simp [b,EuclideanSpace.inner_single_left]
   · change ⟪EuclideanSpace.single i (1:ℝ),A (b j)⟫=_
     simp only [EuclideanSpace.inner_single_left,map_one,one_mul]
     exact degree_gate_physical_euclidean_first_column g T hw h i j
@@ -62,7 +62,7 @@ theorem degree_gate_physical_basis_incident (g : Graph) (T : Finset Offer)
   change ⟪b i,A (b j)⟫=_ at H
   rw [H,degreeGateNormalizedAdj,degree_gate_adj_is_indicator]
   have hW : degreeGateAdjWitness T i.1 j.1 := ⟨fun heq=>hij (Subtype.ext heq),q.1,q.2,hi,hj⟩
-  rw [if_pos hW]
+  rw [ite_eq_left hW]
   field_simp
 
 end

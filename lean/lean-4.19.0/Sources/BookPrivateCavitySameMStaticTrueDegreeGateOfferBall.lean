@@ -79,7 +79,7 @@ theorem degree_gate_physical_ball_offers (u v : ℕ) (s0 : Offer) (T : Finset Of
     have hEq := congrArg
       (fun r=>if hr : r∈c.graph then degreeGateResourceAddress c hc r hr else []) hp
     have hMem : degreeGateBirthParent t∈c.graph := (c.live t ht).1
-    exact ((by simpa only [dif_pos hMem,dif_pos heC] using hEq :
+    exact ((by simpa only [dite_eq_left hMem,dite_eq_left heC] using hEq :
       degreeGateResourceAddress c hc (degreeGateBirthParent t) hMem=
         degreeGateResourceAddress c hc e heC)).trans hA
 end

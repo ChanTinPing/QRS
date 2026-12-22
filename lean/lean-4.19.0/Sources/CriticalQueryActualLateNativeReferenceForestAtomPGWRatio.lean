@@ -21,7 +21,7 @@ theorem reference_pgw_weight_ratio (r s : ℕ) (q μ I J : ℝ)
     referencePGWWeight r s μ J ≤ referencePGWBaseWeight s q c I * Real.exp e := by
   dsimp only
   let c := (r:ℝ)*q
-  have hr : 0<(r:ℝ) := by exact_mod_cast (zero_le s).trans_lt hs
+  have hr : 0<(r:ℝ) := by exact_mod_cast (Nat.zero_le s).trans_lt hs
   have hrs : 0<(r:ℝ)-s := sub_pos.mpr (by exact_mod_cast hs)
   have hc0 : 0<c := mul_pos hr hq
   have hf : ((r:ℝ)-s)^s ≤ (r.descFactorial s:ℝ) := by
@@ -34,12 +34,11 @@ theorem reference_pgw_weight_ratio (r s : ℕ) (q μ I J : ℝ)
   have hx : μ/((r:ℝ)-s) = q*x := by
     dsimp [x,c]
     field_simp
-    ring
   have hpow : μ^s/(r.descFactorial s:ℝ) ≤ q^s * Real.exp ((s:ℝ)*(x-1)) := by
     refine (div_le_div_of_nonneg_left (pow_nonneg hμ _) (pow_pos hrs _) hf).trans ?_
     rw [←div_pow,hx,mul_pow]
     apply mul_le_mul_of_nonneg_left _ (pow_nonneg hq.le _)
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hx0 (by linarith only [Real.add_one_le_exp (x-1)]) _
   have hShift : x-1-(μ-c) = (μ-c)*(1-c)/c + (μ/c)*(s:ℝ)/((r:ℝ)-s) := by
     dsimp only [x]
@@ -50,7 +49,7 @@ theorem reference_pgw_weight_ratio (r s : ℕ) (q μ I J : ℝ)
     have hA := div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right (le_abs_self (μ-c)) (sub_nonneg.mpr hc)) hc0.le
     have hB := mul_le_mul_of_nonneg_left
-      (add_le_add_right hA ((μ/c)*(s:ℝ)/((r:ℝ)-s))) (Nat.cast_nonneg s)
+      (add_le_add_left hA ((μ/c)*(s:ℝ)/((r:ℝ)-s))) (Nat.cast_nonneg s)
     rw [←hShift] at hB
     nlinarith only [hB,le_abs_self (I-J)]
   unfold referencePGWWeight referencePGWBaseWeight

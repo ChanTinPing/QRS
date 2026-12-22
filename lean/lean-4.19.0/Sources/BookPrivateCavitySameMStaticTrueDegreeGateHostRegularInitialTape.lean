@@ -17,12 +17,12 @@ theorem degree_gate_uniform_zero_regular_catalogue {E T : Type} [DecidableEq T]
       (C.privateOffers e p).card=(C.privateOffers f q).card→
       C.gatedMass μ n e p t=C.gatedMass μ n f q t := by
   intro μ
-  letI : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
-  letI : ∀ t,IsProbabilityMeasure (μ t) := by intro t; dsimp [μ]; infer_instance
+  let : Fact ((0:ℝ≥0∞)≤1) := ⟨zero_le_one⟩
+  let : ∀ t,IsProbabilityMeasure (μ t) := by intro t; dsimp [μ]; infer_instance
   induction n with
   | zero =>
     intro e f p q t _
-    simp only [Catalog.gatedMass,Catalog.gatedSurvives,Set.setOf_true,measure_univ]
+    simp only [Catalog.gatedMass,Catalog.gatedSurvives,Set.ofPred_true,measure_univ]
   | succ n ih =>
     intro e f p q t hR
     have hReg (u v : E) (s r : T) (hs : s∈C.offers u) (hr : r∈C.offers v) :

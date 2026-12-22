@@ -69,7 +69,7 @@ theorem ref_macro_mark_path_joint_atoms (R : Finset V) (W K : ℕ) (hW : R.card�
   have hPair (x : Finset V→Bool) (hc : cal (τ x)) (i : I) :
       addr (τ x) i=refMacroSlotPair R W d x i.1.val i.2.val := by
     rw [show addr (τ x) i=refMacroSlotPair R W d (Classical.choose hc) i.1.val i.2.val by
-      simp only [addr,dif_pos hc]]
+      simp only [addr,dite_eq_left hc]]
     exact ref_macro_pair_address_from_trace R W K _ x (Classical.choose_spec hc).1 d i.1.val i.1.isLt i.2.val
   have hS (x : Finset V→Bool) (hc : cal (τ x)) (i : Fin K) : refMacroSlotSet R W x i.val=S i.val :=
     matching_actual_reference_mask R W K x a ((hCal x).mp hc) i.val i.isLt

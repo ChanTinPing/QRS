@@ -25,7 +25,7 @@ theorem forest_roster_bit_graph_exact (U : Finset W) (y : ↥(U.powersetCard 2)�
     have hm : ({e.val.1.val,e.val.2.val}:Finset W)∈U.powersetCard 2 := by
       simpa only [forest_two_subset_ordered_pair_apply] using (forestTwoSubsetOrderedPair U e).property
     simp [forestCanonicalEdgeSet,forestRosterBitGraph,referenceRosterGraph,nativeExtendRosterEdgeBits,
-      forestCanonicalLeft,forestCanonicalRight,S,hn,hm,(mem_powersetCard.mp hm).1,e.val.1.property,e.val.2.property]
+      forestCanonicalLeft,forestCanonicalRight,S,hn,e.property.ne,(mem_powersetCard.mp hm).1]
     congr 1
   change forestGraphicGraph forestCanonicalLeft forestCanonicalRight S=forestRosterBitGraph U y
   rw [←he,forest_canonical_graph_edgeSet]

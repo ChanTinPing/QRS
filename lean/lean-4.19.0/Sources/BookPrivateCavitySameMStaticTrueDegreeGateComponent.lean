@@ -41,7 +41,7 @@ theorem degree_gate_setscan_disjoint_mask (p : Offer→Bool) (A : List Offer) (G
       · have ht' : Disjoint t.edges.toFinset V := by simpa [h] using ht
         have hn : e∉t.edges.toFinset := fun hh=>disjoint_left.mp ht' hh he
         unfold degreeGateSetStep
-        simp only [h,Bool.false_eq_true,false_and,if_false,true_and]
+        simp only [h,Bool.false_eq_true,false_and,ite_false,true_and]
         split <;> simp [mem_sdiff,hn,hG e he]
       · have ht' : t.edges.toFinset⊆V := by simpa [h] using ht
         have hG' := degree_gate_setstep_support p t V G H hG (fun _=>ht') e he

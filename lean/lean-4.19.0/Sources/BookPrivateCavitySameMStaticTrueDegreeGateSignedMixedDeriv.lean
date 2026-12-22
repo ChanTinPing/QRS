@@ -10,7 +10,7 @@ open scoped Classical BigOperators ENNReal
 noncomputable section
 variable {E I T : Type*} [Fintype E] [Fintype I] [Fintype T] [DecidableEq E]
 
-def degreeGateMix (X : E→T→ℝ) : DegreeGateMixed E T := fun e=>X e
+def degreeGateMix (X : E→T→ℝ) : DegreeGateMixed E T := fun e=>WithLp.toLp 1 (X e)
 
 omit [DecidableEq E] in
 theorem degree_gate_mix_norm_le (X : E→T→ℝ) (R : ℝ) (hR : 0≤R) :
@@ -18,7 +18,7 @@ theorem degree_gate_mix_norm_le (X : E→T→ℝ) (R : ℝ) (hR : 0≤R) :
   rw [pi_norm_le_iff_of_nonneg hR]
   simp only [degreeGateMix,PiLp.norm_eq_of_L1,Real.norm_eq_abs]
 
-omit [DecidableEq E] in
+omit [Fintype E] [DecidableEq E] in
 theorem degree_gate_mix_hasDerivAt (X : ℝ→E→T→ℝ) (D : E→T→ℝ) (s : ℝ)
     (h : ∀ e t,HasDerivAt (fun u=>X u e t) (D e t) s) :
     HasDerivAt (fun t=>degreeGateMix (X t)) (degreeGateMix D) s := by
@@ -50,7 +50,7 @@ theorem degree_gate_mixed_operator_coordinate_solve
     (hzD : ∀ s∈Ioo 0 S,∀ e t,HasDerivAt (fun u=>z u e t)
       (A (fun j=>z s j t) e+R s e t) s)
     (hyD : ∀ s∈Ioo 0 S,∀ i t,HasDerivAt (fun u=>y u i t) (J s i t) s)
-    (hOp : ∀ s∈Icc 0 S,‖exp ℝ (s • A)‖≤P)
+    (hOp : ∀ s∈Icc 0 S,‖exp (s • A)‖≤P)
     (hSrc : ∀ Z Y : ℝ, (∀ s∈Icc 0 S,‖degreeGateMix (z s)‖≤Z)→
       (∀ s∈Icc 0 S,‖degreeGateMix (y s)‖≤Y)→
       (∀ s∈Icc 0 S,‖degreeGateMix (R s)‖≤α*Z+β*Y+f)∧

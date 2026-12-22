@@ -15,7 +15,7 @@ theorem logActivity_conj (L : Finset E) (A : Finset K) (C : K→Finset E) (a : �
   rw [map_sum]
   refine Finset.sum_congr rfl fun I _ => ?_
   by_cases hC : Compatible A C I <;>
-    simp only [hC,if_true,if_false,map_zero,map_prod,map_mul,Complex.conj_ofReal,Complex.exp_conj]
+    simp only [hC,ite_true,ite_false,map_zero,map_prod,map_mul,Complex.conj_ofReal,Complex.exp_conj]
 
 theorem reservoir_centered_characteristic_conj (L : Finset E) (A : Finset K) (C : K→Finset E)
     (a μ s : ℝ) :
@@ -62,7 +62,6 @@ theorem gaussian_rescaled_point_limits
     have hE : (C*(b n)^2)*s^3 = C*|x|^3/b n := by
       unfold s
       field_simp [(hb n).ne']
-      ring
     have hSafe : (C*(b n)^2)*s^3≤1 := by
       rw [hE]
       exact (div_le_iff₀ (hb n)).mpr (by simpa using h₂)
@@ -71,7 +70,6 @@ theorem gaussian_rescaled_point_limits
       congr 1
       rw [div_pow,sq_abs]
       field_simp [(hb n).ne']
-      ring
     change ‖F n (x/b n)-(Real.exp (-x^2/2):ℂ)‖≤_
     rw [characteristic_error_to_abs (hSym n),abs_div,abs_of_nonneg (hb n).le]
     change ‖F n s-(Real.exp (-x^2/2):ℂ)‖≤_

@@ -43,7 +43,7 @@ theorem seeded_gated_pgw_mass_eq_on_completion (s T W : ℕ) (μ : ℝ) (hμ : 0
       (pathLaw (seededReferenceGatedPgw s T W μ hμ) (a::h) n).mass tr =
       (forestPlantedVisibleKernel s W μ hμ h).mass a*
       (pathLaw (forestPlantedVisibleKernel s W μ hμ) (a::h) n).mass tr
-    rw [hSame,seededReferenceGatedPgw,if_pos hN]
+    rw [hSame,seededReferenceGatedPgw,ite_eq_left hN]
 
 theorem seeded_gated_pgw_path_vs_plain (s T W H : ℕ) (hH : 0<H) (hHT : H≤T)
     (μ : ℝ) (hμ : 0≤μ) (hμ1 : μ<1) :

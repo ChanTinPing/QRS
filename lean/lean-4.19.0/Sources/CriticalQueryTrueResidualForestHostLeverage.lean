@@ -38,7 +38,7 @@ theorem forest_host_centered_leverage (H : Finset X) (A : X→X→ℝ) (D : ℝ)
   calc
     _ ≤ (H.card:ℝ)*D := by simpa only [one_mul] using
       mul_le_mul_of_nonneg_right (hA1 x hx y hy) (mul_nonneg hN.le hD.le)
-    _ = 4*(H.card:ℝ)/D*(D^2/4) := by field_simp [hD.ne']; ring
+    _ = 4*(H.card:ℝ)/D*(D^2/4) := by field_simp [hD.ne']
     _ ≤ _ := mul_le_mul_of_nonneg_left hden (by positivity)
 
 end

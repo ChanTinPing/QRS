@@ -54,7 +54,7 @@ theorem actual_visible_state_under_path_width
     intro ht
     let i : Fin K := ⟨t,ht⟩
     have hs := hCursor i
-    rw [truePathCursor,dif_pos i.isLt] at hs
+    rw [truePathCursor,dite_eq_left i.isLt] at hs
     have hStep := C.transitions t i.isLt
     have hInv := C.invariant hS t i.isLt.le
     rw [hs] at hStep hInv

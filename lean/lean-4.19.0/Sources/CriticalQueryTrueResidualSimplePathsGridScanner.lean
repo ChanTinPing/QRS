@@ -78,7 +78,7 @@ theorem p3_private_plan_grid_probability [Fintype R]
         {z | test (p3PlanChecked i cs fuel J (1:ℝ) S z)}).toReal| ≤
       (Fintype.card (Address R g os L):ℝ)^2/(m+1:ℝ) := by
   classical
-  letI : NoAtoms BookPrivateCavity.clockMeasure := by
+  let : NullSingletonClass BookPrivateCavity.clockMeasure := by
     unfold BookPrivateCavity.clockMeasure
     infer_instance
   let A := Address R g os L

@@ -25,7 +25,6 @@ theorem degree_gate_signed_absolute_divided_L2 (T : Finset Offer) (good : ℕ→
     (fun G=>∑ e∈X G,(F G e/((liveProposals T G).card:ℝ))^2)
     (fun G=>(L^2)⁻¹*(∑ e∈X G,(F G e)^2)) i 0 G₀ (fun G hG=>?_)).trans ?_
   · have hGL := hFloor G (by simpa using hG)
-    dsimp only
     rw [mul_sum]
     apply sum_le_sum
     intro e _

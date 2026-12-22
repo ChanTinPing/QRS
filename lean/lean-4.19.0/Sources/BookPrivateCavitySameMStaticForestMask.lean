@@ -10,7 +10,7 @@ variable {V : Type*} [DecidableEq V]
 def walkFreezeEdges : List V→Finset (Sym2 V)
   | []=>∅
   | [_]=>∅
-  | x::y::l=>insert (Sym2.mk (x,y)) (walkFreezeEdges (y::l))
+  | x::y::l=>insert (Sym2.mk.uncurry (x,y)) (walkFreezeEdges (y::l))
 
 def forestFreezeEdges : List (List V)→Finset (Sym2 V)
   | []=>∅
@@ -57,7 +57,7 @@ theorem retained_walk_frozen (A : V→V→Bool) (sym : ∀ a b,A a b=A b a)
   | @next k x y w hxy hw ih =>
     have he : ∃ t,w=y::t := by cases hw <;> exact ⟨_,rfl⟩
     obtain ⟨t,rfl⟩ := he
-    have hEdge : Sym2.mk (x,y)∈fullExposedEdges A sym mask := by
+    have hEdge : Sym2.mk.uncurry (x,y)∈fullExposedEdges A sym mask := by
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,(xor_neighborhood_mem A u v x y).mp hxy |>.2.2,?_⟩
       exact hMask _ (by simp [walkFreezeEdges])
     exact .next (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hEdge⟩)

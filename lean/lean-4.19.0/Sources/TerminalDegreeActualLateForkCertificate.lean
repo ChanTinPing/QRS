@@ -96,12 +96,12 @@ theorem degree_clipped_actual_fork_certificate
     (fun o ho=>hZ o (List.mem_append_left _ ho)) (hTP ▸ hFP) (P++Q) hTP hWP d
   obtain ⟨hD1,hTC⟩:=degree_late_face_roster_for_drop hi c get fuel t (h++b) hR hReg U hU born
     (fun o ho=>hZ o (List.mem_append_right _ ho)) (hTT ▸ hFT) (P++T) hTT hWT j
-  have hCutA : (P++Q).drop d=P.drop d++Q.drop (d-P.length) := List.drop_append_eq_append_drop
+  have hCutA : (P++Q).drop d=P.drop d++Q.drop (d-P.length) := List.drop_append
   have hCutB : (P++T).drop j=P.drop d++T.drop (d-P.length-Q.length) :=
     degree_fork_drop_right P Q T d
   have hCut : S=(P++Q).drop d++T.drop (d-P.length-Q.length) := by
     change ((P++Q)++T).drop d=_
-    rw [List.drop_append_eq_append_drop,List.length_append,Nat.sub_sub]
+    rw [List.drop_append,List.length_append,Nat.sub_sub]
   have hLetter (v) (hv : v∈S) : v∈(P++Q).drop d ∨ v∈(P++T).drop j := by
     rw [hCut] at hv
     exact (List.mem_append.mp hv).imp id (fun hh=>hCutB.symm ▸ List.mem_append_right _ hh)
@@ -129,7 +129,7 @@ theorem degree_clipped_actual_fork_certificate
     · have hN' : (((ps.take d).map Prod.fst)++S.map Prod.fst).Nodup := by
         rw [←List.map_append,List.take_append_drop]
         exact hNps
-      exact (List.nodup_append.mp hN').2.2 (List.mem_toFinset.mp hPre) hx
+      exact (List.nodup_append'.mp hN').2.2 (List.mem_toFinset.mp hPre) hx
   have hDag := degree_dag_clip_change_boundary U B ps d hD hNo (by
     intro v hv
     rcases hLetter v hv with hh|hh

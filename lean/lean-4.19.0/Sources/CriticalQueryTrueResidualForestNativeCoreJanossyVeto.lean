@@ -55,8 +55,8 @@ theorem forest_core_no_hole_exact (G : SimpleGraph V) (H : Finset V) (K : Finset
       exact mem_map.mpr ⟨F,hF,rfl⟩
   unfold forestSliceNoCore
   by_cases h : ∀ F∈C,¬F⊆S
-  · rw [if_pos h,if_pos (hS.mp h)]
-  · rw [if_neg h,if_neg (fun hl=>h (hS.mpr hl))]
+  · rw [ite_eq_left h,ite_eq_left (hS.mp h)]
+  · rw [ite_eq_right h,ite_eq_right (fun hl=>h (hS.mpr hl))]
 
 set_option maxHeartbeats 2250000 in
 theorem forest_physical_hole_relative_veto_lower
@@ -82,7 +82,6 @@ theorem forest_physical_hole_relative_veto_lower
   have hI : I≤(1+b)^M*Λ := by
     unfold I
     rw [forest_core_hole_weight_exact]
-    change (∑ F∈(forestCoreCatalogLengths G K).filter (fun F=>F⊆H),qHi^F.card)≤_
     refine le_trans (sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
       (fun F _ _=>pow_nonneg hhi _)) ?_
     unfold Λ
@@ -116,7 +115,7 @@ theorem forest_physical_hole_relative_veto_lower
   have hP :
       Real.exp (-Λ-a)≤eventProb (bitField qHi hhi hHi.le) (avoids (fun F=>allPresent F) C) := by
     have hJ := (forest_bitfield_relative_janson C (fun F=>F) qHi hhi hHi
-        (fun F hF=>by change 0<F.card; exact lt_of_lt_of_le (by decide) (hC F hF))).1
+        (fun F hF=>by exact lt_of_lt_of_le (by decide) (hC F hF))).1
     have hProd := (forest_absence_product_exponential C (fun F=>qHi^F.card) hD).1
     refine (Real.exp_le_exp.mpr ?_).trans (hProd.trans hJ)
     have hm := mul_le_mul_of_nonneg_left hI (show 0≤2*qHi^3 by positivity)

@@ -21,7 +21,7 @@ theorem retained_smaller_succ (x y : Kept)
     (retainedSmaller y).card+1≤(retainedSmaller x).card := by
   classical
   have hn : y∉retainedSmaller y := by simp [retainedSmaller]
-  rw [←card_insert_of_not_mem hn]
+  rw [←card_insert_of_notMem hn]
   apply card_le_card
   intro z hz
   rcases mem_insert.mp hz with rfl|hz'
@@ -42,7 +42,7 @@ theorem actual_piece_root_reaches (x : Kept) :
         (actualKeptOrdinalRank (actualPieceRoot x)) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro x hX
       cases hp : (certifiedActualKeptSource x).shortVertex with
       | none =>

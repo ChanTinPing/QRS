@@ -71,11 +71,10 @@ theorem forest_centered_cube_frob_of_trace (H : Finset X) (A : X→X→ℝ)
     simp only [hpoint,sum_add_distrib,sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul]
     unfold n
     ring
-  have hconst : n^2*u^2=D^6 := by unfold u; field_simp [show n ≠ 0 from hN.ne']; ring
+  have hconst : n^2*u^2=D^6 := by unfold u; field_simp [show n ≠ 0 from hN.ne']
   have hcross : 2*u*(n*D^3)=2*D^6 := by
     unfold u
     field_simp [show n ≠ 0 from hN.ne']
-    ring
   have ht : 0≤2*u := by unfold u n; positivity
   change forestFrobSq H (fun x y=>C x y-u) ≤ forestClosedSixMass H A-D^6
   rw [he,hconst,forest_closed_six_is_frob H A hsym]
@@ -121,7 +120,7 @@ theorem forest_spectral_of_excess_on_mean_good (H : Finset X) (G : SimpleGraph X
     change 3*D^4*V≤a*d^6 at hQ
     have h₄ : (d/2)^4≤D^4 := pow_le_pow_left₀ (half_pos hd).le hD 4
     have hR := (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h₄ (by norm_num : 0≤(3:ℝ))) hV0).trans hQ
-    apply (mul_le_mul_left (show 0<3*(d/2)^4 by positivity)).mp
+    apply (mul_le_mul_iff_right₀ (show 0<3*(d/2)^4 by positivity)).mp
     convert hR using 1
     ring
   have haR : a≤a^(1/3:ℝ) := by

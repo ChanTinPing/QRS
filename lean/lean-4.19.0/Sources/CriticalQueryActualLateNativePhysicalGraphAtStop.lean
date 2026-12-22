@@ -21,8 +21,7 @@ theorem native_concat_ordinal_cast {k l r : ℕ} (h : k+l=r)
   dsimp only
   rw [ordinal_splice_fin_transport hk]
   have he : finCongr (rfl : r-k=r-k)=Equiv.refl (Fin (r-k)) := by ext x; rfl
-  simp only [he,Equiv.refl_apply,show Prod.map (id : Fin (r-k)→Fin (r-k)) id=id from
-    funext (fun z=>by cases z; rfl),image_id]
+  simp only [he]
   have hI : Q.image (Prod.map (Equiv.refl (Fin (r-k))) (Equiv.refl (Fin (r-k))))=Q := by
     have he' : Prod.map (Equiv.refl (Fin (r-k))) (Equiv.refl (Fin (r-k)))=id := by funext z; cases z; rfl
     rw [he',image_id]
@@ -84,7 +83,7 @@ theorem native_true_labelled_adjacency_at_stop
     unfold stoppedPrefixOrdinalPairs
     dsimp only [Fin.val_last]
     have hk' : (ordinalFromCounts (finalHistory j [] marked.1)).known≤r := hKnow.symm ▸ hk
-    rw [dif_pos hk']
+    rw [dite_eq_left hk']
     have hCast (k : ℕ) (e : k=L.length) (h : k≤r) :
         putFirstOrdinalPairs h (finiteOrdinalPairs k u)=putFirstOrdinalPairs hk P := by subst k; rfl
     exact hCast _ hKnow hk'

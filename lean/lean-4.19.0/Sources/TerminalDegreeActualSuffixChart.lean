@@ -30,7 +30,7 @@ theorem degree_follow_boundaries
     have he : (insert (born o) U)∪((ancestryAddresses (nextCall o) bs).map born).toFinset =
       U∪((ancestryAddresses c (b::bs)).map born).toFinset := by
       ext j
-      simp [ancestryAddresses,o,or_comm,or_left_comm]
+      simp [ancestryAddresses,o,or_left_comm]
     rw [he] at hh
     exact hh
 

@@ -70,7 +70,7 @@ theorem actual_critical_marked_mixture_tv
     Ecount η hη hPQ hMark
   change halfMassL1 (mapLaw P (chronologicalMarkedReadout marks K []))
     (join (pathLaw L [] K) R)≤Ecount+η+Ecal
-  exact H.trans (add_le_add_left hCalBad _)
+  exact H.trans (add_le_add_right hCalBad _)
 
 #print axioms actual_critical_marked_mixture_tv
 end

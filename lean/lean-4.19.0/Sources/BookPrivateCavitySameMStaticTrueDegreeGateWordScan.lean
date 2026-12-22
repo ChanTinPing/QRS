@@ -69,11 +69,11 @@ theorem degree_gate_wordscan_transport (f : Edge→DegreeGateWord) (F : Offer→
       rw [←hF.2]
       by_cases h : t.edges.toFinset⊆G
       · have h' := (degree_gate_image_subset_iff hf hF.1 hG).mpr h
-        simp only [h,h',and_self,if_true]
+        simp only [h,h',and_self,ite_true]
         exact degree_gate_image_sdiff hf hG hF.1
       · have h' : ¬t.edges.toFinset.image f⊆G.image f := fun hh=>
           h ((degree_gate_image_subset_iff hf hF.1 hG).mp hh)
-        simp only [h,h',and_false,if_false]
+        simp only [h,h',and_false,ite_false]
     change (degreeGateSetScan (fun _=>true) A (degreeGateSetStep (fun _=>true) G t)).image f =
       degreeGateWordScan root (A.map F) (degreeGateWordStep root (G.image f) (F t))
     rw [ih _ ((degree_gate_setstep_subset _ _ _).trans hG) (fun x hx=>hA x (by simp [hx])),hStep]

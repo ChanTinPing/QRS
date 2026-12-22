@@ -83,7 +83,6 @@ private theorem cancel_inv_pow {D : ℝ} (hD : D ≠ 0) (a b : ℕ) :
   rw [pow_add, mul_inv_rev]
   have h : D^a ≠ 0 := pow_ne_zero _ hD
   field_simp
-  ring
 
 def nativeDegreeAbortConstant : ℝ :=
   144 * 4^15 + 2*3^7 + 2*60^152*3^15*(2*4^16+1) +

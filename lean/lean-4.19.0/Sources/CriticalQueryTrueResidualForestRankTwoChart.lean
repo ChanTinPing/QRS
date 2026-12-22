@@ -18,13 +18,13 @@ theorem forest_lift_flat_top_exact_if (F : Finset E→Prop) (m : ℕ) (hm : Fint
   · let x : ForestLiftTop F m := ⟨(⟨T.toLeft,hF⟩,T.toRight),(card_toLeft_add_card_toRight (u:=T)).trans hT⟩
     have hx : forestLiftTopLabels x=T := toLeft_disjSum_toRight
     rw [←hx,forest_lift_top_flat_mass_exact]
-    simp only [forestLiftTopLabels,toLeft_disjSum,dif_pos x.val.1.property,forest_polarized_lift_mass_exact]
-  · rw [dif_neg hF]
+    simp only [forestLiftTopLabels,toLeft_disjSum,dite_eq_left x.val.1.property,forest_polarized_lift_mass_exact]
+  · rw [dite_eq_right hF]
     change (∑ x : ForestLiftTop F m,if forestLiftTopLabels x=T then
       (forestPolarizedLift F m hm q).mass x else 0)=0
     apply sum_eq_zero
     intro x _
-    apply if_neg
+    apply ite_eq_right
     intro he
     have h := congrArg Finset.toLeft he
     simp only [forestLiftTopLabels,toLeft_disjSum] at h
@@ -42,7 +42,7 @@ theorem forest_free_dummy_card (m : ℕ) (S : Finset (E⊕Fin m)) :
   have he : (univ : Finset (Fin m)).filter (fun d=>Sum.inr d∉S)=univ\S.toRight := by
     ext d; simp
   have h := Fintype.card_subtype (p:=fun d : Fin m=>Sum.inr d∉S)
-  rw [h,he,card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
+  rw [h,he,card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
 
 def forest_lift_split_real_dummy (F : Finset E→Prop) (m : ℕ)
     (hDC : ∀ x y : Finset E,y⊆x → F x → F y) (hm : Fintype.card E≤m)

@@ -13,7 +13,7 @@ def degreeGateCoordinateCollapse {I : Type*} (x : (I→Bool)×(I→ℝ)) : I→�
 
 theorem degree_gate_coordinate_collapse_measurable {I : Type*} :
     Measurable (degreeGateCoordinateCollapse (I:=I)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_degree_gate_collapse.comp
     (((measurable_pi_apply i).comp measurable_fst).prodMk ((measurable_pi_apply i).comp measurable_snd))
@@ -23,10 +23,10 @@ theorem degree_gate_coordinate_collapse_law {I : Type*} [Fintype I] (c : I→ℝ
     MeasurePreserving degreeGateCoordinateCollapse
       ((Measure.pi fun i=>degreeGateBitLaw (c i)).prod (Measure.pi fun _ : I=>clockMeasure))
       (Measure.pi fun i=>degreeGateZeroClock (c i)) := by
-  letI (i : I) : Fact (c i≤1) := ⟨hc i⟩
-  letI (i : I) : IsProbabilityMeasure (degreeGateBitLaw (c i)) := inferInstance
-  letI (i : I) : SigmaFinite (degreeGateBitLaw (c i)) := inferInstance
-  letI (_ : I) : SigmaFinite clockMeasure := inferInstance
+  let (i : I) : Fact (c i≤1) := ⟨hc i⟩
+  let (i : I) : IsProbabilityMeasure (degreeGateBitLaw (c i)) := inferInstance
+  let (i : I) : SigmaFinite (degreeGateBitLaw (c i)) := inferInstance
+  let (_ : I) : SigmaFinite clockMeasure := inferInstance
   refine ⟨degree_gate_coordinate_collapse_measurable,?_⟩
   have hm := measurePreserving_arrowProdEquivProdArrow Bool ℝ I (fun i=>degreeGateBitLaw (c i))
     (fun _=>clockMeasure)
@@ -42,8 +42,8 @@ theorem degree_gate_coin_law_singleton {I : Type*} [Fintype I] [DecidableEq I]
       if degreeGateCoinPick b⊆A then degreeGateSelectionWeight a.toReal A (degreeGateCoinPick b) else 0 := by
   let c (i : I) := if i∈A then a else 0
   have hC (i : I) : c i≤1 := by by_cases h : i∈A <;> simp [c,h,ha]
-  letI (i : I) : Fact (c i≤1) := ⟨hC i⟩
-  letI (i : I) : IsProbabilityMeasure (degreeGateBitLaw (c i)) := inferInstance
+  let (i : I) : Fact (c i≤1) := ⟨hC i⟩
+  let (i : I) : IsProbabilityMeasure (degreeGateBitLaw (c i)) := inferInstance
   have hb : ({b} : Set (I→Bool))=Set.univ.pi (fun i=>{b i}) := by
     ext x
     simp only [Set.mem_singleton_iff,Set.mem_univ_pi]
@@ -52,10 +52,10 @@ theorem degree_gate_coin_law_singleton {I : Type*} [Fintype I] [DecidableEq I]
   rw [hb,Measure.pi_pi,ENNReal.toReal_prod]
   have hAt (i : I) : (degreeGateBitLaw (c i) {b i}).toReal =
       if b i then (c i).toReal else 1-(c i).toReal := by
-    cases hb : b i <;> simp [degreeGateBitLaw,hb,Measure.add_apply,ENNReal.toReal_sub_of_le (hC i) ENNReal.one_ne_top]
+    cases hb : b i <;> simp [degreeGateBitLaw,add_apply,ENNReal.toReal_sub_of_le (hC i) ENNReal.one_ne_top]
   simp_rw [hAt]
   by_cases hA : degreeGateCoinPick b⊆A
-  · rw [if_pos hA]
+  · rw [ite_eq_left hA]
     have hOut : ∀ i∈(Finset.univ : Finset I),i∉A→(if b i then (c i).toReal else 1-(c i).toReal)=1 := by
       intro i _ hi
       have hb : b i=false := by
@@ -68,7 +68,7 @@ theorem degree_gate_coin_law_singleton {I : Type*} [Fintype I] [DecidableEq I]
     apply Finset.prod_congr rfl
     intro i hi
     cases hb : b i <;> simp [degreeGateCoinPick,hb,c,hi]
-  · rw [if_neg hA]
+  · rw [ite_eq_right hA]
     obtain ⟨i,hi,hNot⟩ := Finset.not_subset.mp hA
     have hb := (mem_filter.mp hi).2
     apply Finset.prod_eq_zero (Finset.mem_univ i)
@@ -80,7 +80,7 @@ theorem degree_gate_coin_law_average {I : Type*} [Fintype I] [DecidableEq I]
       q (degreeGateCoinPick b)) = degreeGateMean q A.toList ∅ a.toReal := by
   let bValid (b : I→Bool) := degreeGateCoinPick b⊆A
   rw [degree_gate_mean_is_bernoulli_sum q _ (Finset.nodup_toList _) ∅ _]
-  simp only [empty_union,toList_toFinset]
+  simp only [toList_toFinset]
   have hTerm (b : I→Bool) :
       ((Measure.pi fun i=>degreeGateBitLaw (if i∈A then a else 0)) {b}).toReal*q (degreeGateCoinPick b) =
       if bValid b then degreeGateSelectionWeight a.toReal A (degreeGateCoinPick b)*q (degreeGateCoinPick b) else 0 := by

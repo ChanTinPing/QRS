@@ -59,12 +59,12 @@ theorem forest_canonical_bad_rate (p r δ : ℝ) (x : CanonicalForestState V)
   refine le_trans ?_ (original_density_bad_rate_pointwise δ (3*r) _ B hδ
     (by have hr0 : 0≤r := (Nat.cast_nonneg (Fintype.card V)).trans hr; positivity) hBound)
   by_cases hBad : bad
-  · rw [if_pos hBad]
+  · rw [ite_eq_left hBad]
     apply sum_le_sum
     intro y _
     have hR := edge_heat_bath_rate_nonneg p hp hp1 x.val y.val
     split <;> linarith only [hR]
-  · rw [if_neg hBad]
+  · rw [ite_eq_right hBad]
     apply sum_nonpos
     intro y _
     have hR := edge_heat_bath_rate_nonneg p hp hp1 x.val y.val

@@ -73,7 +73,7 @@ theorem canonical_observed_pop (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fin
   have hG' : H⊆hostHits G x T.state.unseen ∧ H.card≤T.quota ∧
       T.quota-H.card≤(T.state.unseen \ hostHits G x T.state.unseen).card := hG
   simp only [canonicalArrival,canonicalAdvance,hx,show children G x T.state.unseen S=H from rfl,
-    dif_pos hG']
+    dite_eq_left hG']
   have hp := TrueBFSStep.pop (G:=G) (S:=S) T.state x old hx H.toList H.nodup_toList
     (toList_toFinset H)
   exact ⟨True.intro,by simpa only [toList_toFinset] using hp,hh⟩
@@ -97,7 +97,7 @@ theorem canonical_observed_root (G : SimpleGraph V) [DecidableRel G.Adj] (S : Fi
     rw [he]
     exact card_le_card inter_subset_right
   have hOn : T.state.unseen.Nonempty ∧ 0<T.quota := ⟨hn,hPos⟩
-  simp only [canonicalArrival,canonicalAdvance,hCurrent,dif_pos hOn,dif_pos hIf]
+  simp only [canonicalArrival,canonicalAdvance,hCurrent,dite_eq_left hOn,dite_eq_left hIf]
   exact ⟨⟨hn,True.intro⟩,TrueBFSStep.restart _ _ hEmpty hx
     (fun hD=>disjoint_left.mp hT.2.2.2.2.1 hD hu),he⟩
 

@@ -27,7 +27,7 @@ theorem degree_gate_signed_row_residual {T : Type*} (A : Finset T)
     have h₂ : |u q+v q+w q|≤3*Y := (abs_add_le _ _).trans
       ((add_le_add ((abs_add_le _ _).trans (add_le_add (hu q hq) (hv q hq))) (hw q hq)).trans_eq (by ring))
     rw [abs_mul,abs_mul]
-    exact add_le_add_right (add_le_add
+    exact add_le_add_left (add_le_add
       ((mul_le_mul_of_nonneg_left h₁ (abs_nonneg _)).trans_eq (mul_comm _ _))
       ((mul_le_mul (hb q hq) h₂ (abs_nonneg _) hB).trans_eq (mul_comm _ _))) _
   refine (sum_le_sum hq).trans ?_
@@ -43,9 +43,9 @@ theorem degree_gate_signed_gate_total_dev {T : Type*} (A : Finset T) (w v : T→
     rw [show w q*v q-1=w q*(v q-1)+(w q-1) by ring]
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul,abs_of_nonneg (hw q hq).1,abs_of_nonpos (sub_nonpos.mpr (hw q hq).2),neg_sub]
-    exact add_le_add_right ((mul_le_of_le_one_left (abs_nonneg _) (hw q hq).2).trans (hv q hq)) _
+    exact add_le_add_left ((mul_le_of_le_one_left (abs_nonneg _) (hw q hq).2).trans (hv q hq)) _
   refine (sum_le_sum hq).trans ?_
-  simpa only [sum_add_distrib,sum_const,nsmul_eq_mul] using (add_le_add_left hcut ((A.card:ℝ)*D))
+  simpa only [sum_add_distrib,sum_const,nsmul_eq_mul] using (add_le_add_right hcut ((A.card:ℝ)*D))
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

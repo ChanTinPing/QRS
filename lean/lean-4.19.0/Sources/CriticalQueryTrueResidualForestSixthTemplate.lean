@@ -19,15 +19,15 @@ theorem sixWalkWeight_adj (G : SimpleGraph X) (a : SixWalkTuple X) [Decidable (s
   classical
   rw [sixWalkWeight_eq_product]
   by_cases h : sixWalkOK G a
-  · simp [forestAdjMatrix,h,if_pos (h _)]
-  · rw [if_neg h]
+  · simp [forestAdjMatrix,h,ite_eq_left (h _)]
+  · rw [ite_eq_right h]
     obtain ⟨i,hi⟩ : ∃ i, ¬G.Adj (sixWalkRoles a i) (sixWalkRoles a (i+1)) := not_forall.mp h
     exact prod_eq_zero (mem_univ i) (by simp [forestAdjMatrix,hi])
 
 def sixPatternGraph (c : Fin 6→Fin 6) : SimpleGraph (SixPatternVertex c) where
   Adj i j := i≠j ∧ (min i.val j.val,max i.val j.val)∈sixPatternEdges c
-  symm i j h := ⟨h.1.symm,by simpa only [min_comm,max_comm] using h.2⟩
-  loopless i h := h.1 rfl
+  symm := ⟨fun i j h => ⟨h.1.symm,by rw [min_comm,max_comm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 theorem six_pattern_edges_expected (c : Fin 6→Fin 6) (hL : ∀ i,c i≠c (i+1))
     (G : SimpleGraph X) (g : SixPatternVertex c→X) :

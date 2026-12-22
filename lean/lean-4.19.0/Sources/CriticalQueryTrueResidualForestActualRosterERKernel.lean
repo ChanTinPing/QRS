@@ -12,6 +12,8 @@ open scoped Classical
 noncomputable section
 variable {W : Type*} [LinearOrder W]
 
+local instance (U : Finset W) : DecidableEq ↥U := LinearOrder.toDecidableEq
+
 set_option maxHeartbeats 1800000 in
 theorem forest_roster_reference_acyclic_event (U : Finset W)
     (q : ℝ) (hq : 0<q) (hq1 : q<1) (B : Finset (↥U×↥U)→Prop) :

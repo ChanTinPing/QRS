@@ -91,7 +91,7 @@ theorem forest_good_label_adjacency (H : Finset X) (G : SimpleGraph X) (t : Fore
         (forest_position_occurs s d v) (mem_insert_of_mem (mem_union_right _ hu)) huv).1
       exact disjoint_left.mp hC hu (mem_insert_of_mem (by simpa [he] using hp))
     rcases i with i|(i|i) <;> rcases j with j|(j|j)
-    · exact iff_false_intro (G.loopless x)
+    · exact iff_false_intro (G.loopless.irrefl x)
     · exact hposC j
     · exact iff_false_intro (hposS j)
     · exact ⟨fun h=>(hposC i).mp h.symm,fun h=>((hposC i).mpr h).symm⟩

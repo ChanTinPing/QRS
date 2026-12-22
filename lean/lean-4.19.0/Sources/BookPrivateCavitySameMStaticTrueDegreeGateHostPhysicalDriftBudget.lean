@@ -20,7 +20,7 @@ theorem degree_gate_guarded_mean_const_le (T : Finset Offer) (good : ℕ→Graph
     · exact hc
   | succ n ih =>
     by_cases hG : good i g
-    · rw [guardedHostMean,if_pos hG]
+    · rw [guardedHostMean,ite_eq_left hG]
       by_cases hL : (liveProposals T g).Nonempty
       · have hL' : (0:ℝ)<(liveProposals T g).card := by exact_mod_cast card_pos.mpr hL
         apply (div_le_iff₀ hL').mpr
@@ -43,12 +43,12 @@ theorem degree_gate_guarded_mean_restrict (T : Finset Offer) (A B : ℕ→Graph�
   | zero =>
     by_cases h : A i g
     · simp [guardedHostMean,h,hAB i g h]
-    · simpa only [guardedHostMean,if_neg h] using hNon 0 i g
+    · simpa only [guardedHostMean,ite_eq_right h] using hNon 0 i g
   | succ n ih =>
     by_cases h : A i g
-    · simp only [guardedHostMean,if_pos h,if_pos (hAB i g h)]
+    · simp only [guardedHostMean,ite_eq_left h,ite_eq_left (hAB i g h)]
       exact div_le_div_of_nonneg_right (sum_le_sum fun u _=>ih (i+1) (removeOffer g u)) (by positivity)
-    · simpa only [guardedHostMean,if_neg h] using hNon (n+1) i g
+    · simpa only [guardedHostMean,ite_eq_right h] using hNon (n+1) i g
 
 theorem degree_gate_actual_centered_early_drift (N i : ℕ) (base : Offer) (A : ℕ→Graph→Prop)
     (P D L : ℝ) (hP : 0≤P) (hD : 0≤D) (hL : 0<L)

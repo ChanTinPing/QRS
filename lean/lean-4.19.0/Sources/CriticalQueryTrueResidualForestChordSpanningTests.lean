@@ -41,11 +41,11 @@ theorem forest_piece_spanning_test_schedule (P U : Finset V) (key : V→V)
     by_cases h : ∃ v : K,target v=j
     · obtain ⟨v,hv⟩ := h
       have h' : ∃ v : K,target v=j := ⟨v,hv⟩
-      simp [a,h',←hv,hTarget v]
+      simp [a,←hv,hTarget v]
     · simp [a,h]
   refine ⟨a,level,?_,?_⟩
   · rw [hSet,card_image_of_injective _ hInj,card_univ,Fintype.card_subtype_compl]
-    simp [K]
+    simp
   · intro j i h
     unfold a at h
     split at h
@@ -56,7 +56,7 @@ theorem forest_piece_spanning_test_schedule (P U : Finset V) (key : V→V)
       rw [←hv,←hi]
       refine ⟨hOrigin v,hTarget v,hTests v,?_⟩
       unfold level
-      rw [hKey₁ v,hKey₂ v,dif_pos (parent v.1).2,dif_pos v.1.2]
+      rw [hKey₁ v,hKey₂ v,dite_eq_left (parent v.1).2,dite_eq_left v.1.2]
       exact (hBFS v.1 v.2).2
     · contradiction
 end

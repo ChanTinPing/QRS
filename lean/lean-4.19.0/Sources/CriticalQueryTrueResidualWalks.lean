@@ -29,7 +29,7 @@ theorem residualRawTwoWalks_gram_last_edge (G : SimpleGraph V) [DecidableRel G.A
   have ha (u : V) : residualRawTwoWalks G u y=
       ∑ z∈neighbors G y,if G.Adj z u then (1:ℝ) else 0 := by
     unfold residualRawTwoWalks
-    simp only [hostHits,←sum_filter,sum_const,one_mul,nsmul_eq_mul]
+    simp only [hostHits,←sum_filter,sum_const,nsmul_eq_mul]
     simp_rw [G.adj_comm u,mul_one]
   have hb (z : V) : residualThreeWalks G x z=
       ∑ u,if G.Adj z u then residualRawTwoWalks G u x else 0 := by

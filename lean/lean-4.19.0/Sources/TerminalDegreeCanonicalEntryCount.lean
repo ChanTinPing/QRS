@@ -36,7 +36,7 @@ private theorem entryKeys_mem {O : Type*} (l : List (Event O)) (o : O) :
     some o∈entryKeys l ↔ Event.enter o∈l := by
   induction l with
   | nil => simp [entryKeys]
-  | cons e xs ih => cases e <;> simp [entryKeys,ih,eq_comm]
+  | cons e xs ih => cases e <;> simp [entryKeys,ih]
 
 private theorem entryKeys_nodup {O : Type*} (l : List (Event O)) (h : l.Nodup) :
     (entryKeys l).Nodup := by
@@ -75,10 +75,10 @@ theorem degree_has_prefix_of_entry_count {O : Type*} (l : List (Event O))
       | read o =>
         have hh : k≤l.countP degreeEntryBit := by simpa [List.countP_cons,degreeEntryBit] using hk
         obtain ⟨a,b,ha,hB⟩:=ih k hh
-        exact ⟨.read o::a,b,by rw [List.cons_append,ha],by simp [List.countP_cons,degreeEntryBit,hB]⟩
+        exact ⟨.read o::a,b,by rw [List.cons_append,ha],by simp [degreeEntryBit,hB]⟩
       | enter o =>
         have hh : k-1≤l.countP degreeEntryBit := by
-          simp only [List.countP_cons,degreeEntryBit,if_true] at hk
+          simp only [List.countP_cons,degreeEntryBit,ite_true] at hk
           omega
         obtain ⟨a,b,ha,hB⟩:=ih (k-1) hh
         exact ⟨.enter o::a,b,by rw [List.cons_append,ha],by simp [List.countP_cons,degreeEntryBit,hB]; omega⟩
@@ -107,7 +107,6 @@ theorem degree_many_entries_have_bounded_depth_routes
   rw [degree_trace_entry_card_eq_count _ hN'] at hC
   have hh : (pre++[Event.enter q]).countP degreeEntryBit≤budget+1 := by
     have he := congrArg (fun l : List (Event (Address R g os L))=>l.countP degreeEntryBit) hAb.choose_spec
-    dsimp only at he
     rw [List.countP_append,hA] at he
     omega
   exact ⟨p,hL,hC.trans hh,hLast,hP⟩

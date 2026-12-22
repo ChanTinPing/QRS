@@ -20,15 +20,15 @@ theorem finite_recent_union_bound (P : FiniteLaw Ω) (S : Finset J) (e : J→Ω�
         ∑ j∈S,@ite ℝ (e j x) (Classical.propDecidable _) (P.mass x) 0 := by
     by_cases h : ∃ j∈S,e j x
     · obtain ⟨j,hj,hh⟩ := h
-      rw [if_pos (show ∃ j∈S,e j x from ⟨j,hj,hh⟩)]
+      rw [ite_eq_left (show ∃ j∈S,e j x from ⟨j,hj,hh⟩)]
       have hSum := single_le_sum (f:=fun j=>if e j x then P.mass x else 0)
         (fun k _=>by
           change 0≤(if e k x then P.mass x else 0)
           split
           · exact P.nonneg x
           · exact le_rfl) hj
-      simpa only [if_pos hh] using hSum
-    · rw [if_neg h]
+      simpa only [ite_eq_left hh] using hSum
+    · rw [ite_eq_right h]
       exact sum_nonneg fun j _=>by split; exact P.nonneg x; exact le_rfl
   exact (sum_le_sum (fun x _=>hStep x)).trans_eq (sum_comm)
 
@@ -70,12 +70,12 @@ theorem delayed_endpoint_late_window
     apply sum_congr rfl
     intro z _
     by_cases h : z≠z0
-    · rw [if_pos h,if_pos h]
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_left h,ite_eq_left h]
+    · rw [ite_eq_right h,ite_eq_right h]
   rw [he] at h
   have hp := (probability_mono (join P Q) _ _ hRecent).trans
     (finite_recent_union_uniform (join P Q) S e β hPer)
-  exact h.trans ((add_le_add_left (mul_le_mul_of_nonneg_left hp (by positivity : 0≤4*β)) _).trans_eq (by ring))
+  exact h.trans ((add_le_add_right (mul_le_mul_of_nonneg_left hp (by positivity : 0≤4*β)) _).trans_eq (by ring))
 
 #print axioms delayed_endpoint_late_window
 end

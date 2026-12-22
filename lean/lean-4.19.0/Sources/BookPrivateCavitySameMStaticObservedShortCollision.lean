@@ -19,8 +19,8 @@ theorem staticCommonGatedMoment_mono {k : ℕ} (P : StaticParityGraphType V k→
   apply Finset.sum_le_sum
   intro G _
   cases hG : kept G
-  · simp [hG]
-  · simp only [hG,if_true]
+  · simp
+  · simp only [ite_true]
     exact mul_le_mul_of_nonneg_left (h G hG) (le_min (hP G)
       (uniformMatchingSection_nonneg staticGraphEdgeCount P hP _))
 
@@ -33,7 +33,7 @@ theorem staticCommonGatedMoment_sum {k : ℕ} (P : StaticParityGraphType V k→�
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro G _
-  cases hG : kept G <;> simp [hG,Finset.mul_sum]
+  cases hG : kept G <;> simp [Finset.mul_sum]
 
 theorem staticCommonGatedMoment_mul {k : ℕ} (P : StaticParityGraphType V k→ℝ)
     (kept : StaticParityGraphType V k→Bool) (C : ℝ) (f : StaticParityGraphType V k→ℝ) :
@@ -42,7 +42,7 @@ theorem staticCommonGatedMoment_mul {k : ℕ} (P : StaticParityGraphType V k→�
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro G _
-  cases hG : kept G <;> simp [hG,mul_left_comm]
+  cases hG : kept G <;> simp [mul_left_comm]
 
 noncomputable def fullXorCycleTotal {k : ℕ} (R : Finset ℕ) (G : StaticParityGraphType V k) : ℝ :=
   ∑ u : V⊕Bool,∑ v : V⊕Bool,∑ L∈R,((simpleCycleTailRoster (xorNeighborhood G.1 u v) L).card:ℝ)

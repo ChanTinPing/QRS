@@ -42,8 +42,8 @@ theorem tendsto_TV_one_of_separated_centers
       apply mul_le_mul_of_nonneg_left _ (le_min (fullWeight_nonneg _ _) (fullWeight_nonneg _ _))
       change bit (within (f n) a r x) ≤ bit (!(within (f n) b r x))
       cases h : within (f n) a r x
-      · cases hb : within (f n) b r x <;> simp [bit,hb]
+      · cases within (f n) b r x <;> simp [bit]
       · rw [within_disjoint _ _ _ _ hsep x h]
-        simp [bit,h]
+        simp [bit]
 
 end JSP960.BookPrivateCavity.SameM

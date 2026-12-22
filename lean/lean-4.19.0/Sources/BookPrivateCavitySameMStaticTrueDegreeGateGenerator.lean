@@ -24,7 +24,7 @@ theorem degree_gate_greedy_stable_one (T : Finset Offer) (q : Graph→ℝ) (k : 
   | succ k ih =>
     intro g hg
     by_cases hA : (liveProposals T g).Nonempty
-    · simp only [greedyMean,if_pos hA]
+    · simp only [greedyMean,ite_eq_left hA]
       apply congrArg (fun x : ℝ=>x / _)
       apply sum_congr rfl
       intro t ht
@@ -52,7 +52,7 @@ theorem degree_gate_single_cover_generator_zero (T : Finset Offer) (q : Graph→
   by_cases hA : A.Nonempty
   · have h := degree_gate_greedy_stable_one T q g.length g le_rfl
     change greedyMean T q (g.length+1) g=degreeCoverValue T q g at h
-    rw [greedyMean, if_pos hA] at h
+    rw [greedyMean, ite_eq_left hA] at h
     have hs (t : Offer) (ht : t∈A) :
         greedyMean T q g.length (removeOffer g t) = degreeCoverValue T q (removeOffer g t) := by
       have hel := (mem_filter.mp ht).2

@@ -30,7 +30,7 @@ theorem physical_ordered_literal_rank_is_uniform (U : Finset V) (m : ℕ) (h : m
     · obtain ⟨y,hy,he⟩:= ((ordered_admissible_coordinatewise U m w).mp hw).1 i
       rw [he]
       rfl
-    · rw [ordered_draw_atom,if_neg hw]
+    · rw [ordered_draw_atom,ite_eq_right hw]
       split <;> rfl
   | some z =>
     have he : (fun w=>pathEquiv (Option V) m w i=some z)=
@@ -49,8 +49,8 @@ theorem physical_ordered_literal_rank_is_uniform (U : Finset V) (m : ℕ) (h : m
     change (((U∩{z}).card:ℝ)/U.card)=if z∈U then 1/(U.card:ℝ) else 0
     by_cases hz : z∈U
     · have hE : U∩{z}={z} := by ext a; simp [eq_comm]; intro hh; simpa [hh] using hz
-      simp [hE,hz]
-    · have hE : U∩{z}=∅ := by ext a; simp only [mem_inter,mem_singleton,not_mem_empty,iff_false]; rintro ⟨hA,rfl⟩; exact hz hA
+      simp [hz]
+    · have hE : U∩{z}=∅ := by ext a; simp only [mem_inter,mem_singleton,notMem_empty,iff_false]; rintro ⟨hA,rfl⟩; exact hz hA
       simp [hE,hz]
 
 theorem physical_ordered_literal_rank_payoff (U : Finset V) (m : ℕ) (h : m≤U.card)

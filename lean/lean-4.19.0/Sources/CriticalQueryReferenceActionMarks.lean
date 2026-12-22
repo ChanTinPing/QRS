@@ -82,7 +82,7 @@ theorem referenceActionAugmentedTape_fiber (R : Finset V) (g : RefFIFOState V→
     change (if e∈referenceActionSupplement R g y i then some (y e) else none)=
       (if e∈referenceActionSupplement R g x i then some (x e) else none) at hBit
     rw [hs] at hBit
-    simpa only [he,if_true,Option.some.injEq] using hBit
+    simpa only [he,ite_true,Option.some.injEq] using hBit
   · rintro ⟨h,he⟩
     have hT := ((referenceActionTape_fiber R g i x y).mpr h.symm).symm
     have hs := referenceActionSupplement_known R g y x i hT
@@ -92,8 +92,8 @@ theorem referenceActionAugmentedTape_fiber (R : Finset V) (g : RefFIFOState V→
       (if e∈referenceActionSupplement R g x i then some (x e) else none)
     rw [hs]
     by_cases hb : e∈referenceActionSupplement R g x i
-    · rw [if_pos hb,if_pos hb,he e hb]
-    · simp only [if_neg hb]
+    · rw [ite_eq_left hb,ite_eq_left hb,he e hb]
+    · simp only [ite_eq_right hb]
 
 end
 end JSP960.CriticalQuery.Reference

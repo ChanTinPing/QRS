@@ -19,7 +19,7 @@ theorem forest_path_eval_expand (H : Finset X) (K : ℕ→X→X→ℝ) (f : X→
   classical
   induction j generalizing x with
   | zero =>
-    simp only [forestPathEval,forestPoint,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,if_pos hx]
+    simp only [forestPathEval,forestPoint,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,ite_eq_left hx]
   | succ j ih =>
     simp only [forestPathEval,forestKernelApply]
     have he : (∑ z∈H,K j x z*forestPathEval H K f j z)=
@@ -49,7 +49,6 @@ theorem forest_path_bridge_weighted (H : Finset X) (K : ℕ→X→X→ℝ)
   let Q := forestPathEval H K (forestPoint y) j x
   have hE : Q*f y-ν y*f y=(Q/ν y-1)*(ν y*f y) := by
     field_simp [(hν y hy).ne']
-    ring
   rw [hE,abs_mul,abs_of_nonneg (mul_nonneg (hν y hy).le (hf y hy)),←mul_assoc]
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hK y hy) (hν y hy).le) (hf y hy)).trans_eq (mul_assoc _ _ _)
 
@@ -84,7 +83,9 @@ theorem forest_actual_connector_relative (H : Finset X) (G : SimpleGraph X) (D :
   change |forestPathEval H K f k x-forestExpect H ν f|≤_
   have hH := forest_allowed_nonempty_from_degree H G hd
   have hp : (forestAllowed H G none).Nonempty := by
-    simpa [forestAllowed] using (card_pos.mp (by exact_mod_cast hN : 0<H.card))
+    classical
+    obtain ⟨x,hx⟩ := card_pos.mp (by exact_mod_cast hN : 0<H.card)
+    exact ⟨x,mem_filter.mpr ⟨hx,trivial⟩⟩
   have hS := forest_labelings_pos_of_allowed H G hH (ForestTop c) none hp
   have hZ : 0<∑ x∈H,forestHostDegree H (forestAdjMatrix G) x := by rw [hav]; positivity
   refine forest_path_bridge_weighted H K ν k x f _ hx ?_ hf ?_

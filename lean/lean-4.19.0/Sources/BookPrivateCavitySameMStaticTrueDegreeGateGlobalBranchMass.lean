@@ -14,7 +14,7 @@ theorem degree_gate_measurable_direct_tape_extend (T : Finset Offer) (d : ℕ) (
   by_cases h : q∈degreeGateDirectRoster T d e p
   · simpa [degreeGateDirectTapeExtend,h] using
       (measurable_pi_apply (⟨q,h⟩ : {i // i∈degreeGateDirectRoster T d e p}))
-  · simp only [degreeGateDirectTapeExtend,dif_neg h]
+  · simp only [degreeGateDirectTapeExtend,dite_eq_right h]
     exact measurable_const
 
 theorem degree_gate_actual_global_candidate_mass (T : Finset Offer) (d : ℕ) (e : Edge)

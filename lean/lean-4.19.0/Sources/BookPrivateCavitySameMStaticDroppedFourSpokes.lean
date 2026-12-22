@@ -23,7 +23,7 @@ theorem dropped_error_le_four_positive_spokes (r : I→Bool→V→Bool) (i : I) 
   have hone (x : V) (hx : x∈R) : (∑ a : Bool,spokeBit r i a x)=1 := by
     have h := (Finset.mem_filter.mp hx).2
     cases ha : r i false x <;> cases hb : r i true x <;> simp [ha,hb] at h ⊢
-    all_goals simp [spokeBit,ha,hb,Fintype.univ_bool]
+    all_goals simp [spokeBit,ha,hb]
   have htwo (x y : V) (hx : x∈R) (hy : y∈R) :
       (∑ a : Bool,∑ e : Bool,spokeBit r i a x*spokeBit r i e y)=1 := by
     simp_rw [←Finset.mul_sum,←Finset.sum_mul,hone x hx,hone y hy,mul_one]

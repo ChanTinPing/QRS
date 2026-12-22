@@ -44,7 +44,7 @@ theorem degree_gate_physical_root_pay_close_of_log
     have hR : (degreeGateSignedRootJet (if τ∈C.offers e then 1 else 0) s Z).v 0=
         w s*Real.exp (Z.v 0) := by
       simp [degreeGateSignedRootJet,DegreeGateParameterJet.const,DegreeGateParameterJet.mul,
-        degreeGateParameterAffineExp,DegreeGateParameterJet.affine,DegreeGateParameterJet.exp,Real.exp_add,w]
+        degreeGateParameterAffineExp,DegreeGateParameterJet.affine,DegreeGateParameterJet.exp,w]
     rw [hR,←mul_sub_one,abs_mul,abs_of_nonneg (Real.exp_nonneg _)]
     exact mul_le_mul_of_nonneg_left hExp (Real.exp_nonneg _)
   have hf : Continuous f := by

@@ -2,7 +2,7 @@ module
 
 public import CriticalQueryIndependentFields
 public import CriticalQueryPerronSmoothing
-public import Mathlib.Algebra.GeomSum
+public import Mathlib.Algebra.Order.Field.GeomSum
 @[expose] public section
 
 /-!
@@ -43,7 +43,7 @@ theorem aliveParentBounds (F : Finset V) (t : V→ℝ) (h : ∀ x∈F,0≤t x �
   have hh : (∏ x∈F,(1-t x))*(1+S) ≤ 1 := by
     apply (mul_le_mul_of_nonneg_left (one_add_sum_le_prod F t (fun x hx => (h x hx).1)) hP).trans
     rw [← prod_mul_distrib]
-    exact prod_le_one (fun x hx => mul_nonneg (sub_nonneg.mpr (h x hx).2) (by linarith [(h x hx).1]))
+    exact prod_le_one₀ (fun x hx => mul_nonneg (sub_nonneg.mpr (h x hx).2) (by linarith [(h x hx).1]))
       (fun x _ => by nlinarith [sq_nonneg (t x)])
   refine ⟨?_,?_⟩
   · unfold aliveParent
@@ -120,7 +120,7 @@ theorem reciprocal_survival_recursion (ν c : ℝ) (a : ℕ→ℝ)
       dsimp [b,γ]
       simp only [pow_succ]
       field_simp [(hpos k).ne',hν0.ne']
-      ring
+
     rw [he]
     have hd : c*(a k)^2/ν^k≤c*(a k)^2 := (div_le_iff₀ (hpos k)).mpr
       (le_mul_of_one_le_right (by positivity) hpow)

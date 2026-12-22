@@ -37,11 +37,11 @@ theorem positive_fixed_pop_draw_supported
     (hz : 0<(orderedCursorUpdate G W (.pop x U k hk) (some m)).mass z) :
     ∃ w : Path (Option V) m.val,z=orderedChildPayload m w ∧
       orderedDrawAdmissible (hostHits G x U) m.val w := by
-  simp only [orderedCursorUpdate,dif_pos hFit,physicalOrderedChildFiber] at hz
+  simp only [orderedCursorUpdate,dite_eq_left hFit,physicalOrderedChildFiber] at hz
   obtain ⟨w,he,hp⟩:=positive_mapLaw_has_source _ _ _ hz
   refine ⟨w,he.symm,?_⟩
   by_contra hw
-  rw [ordered_draw_atom,if_neg hw] at hp
+  rw [ordered_draw_atom,ite_eq_right hw] at hp
   exact (lt_irrefl _) hp
 
 omit [Fintype V] in
@@ -61,8 +61,8 @@ theorem actual_ordered_restart_preserves_ordinal_labels
     have ht := T.valid
     omega
   have hB : x∈T.state.unseen ∧ 0<T.quota ∧ T.quota-1≤(T.state.unseen.erase x).card := ⟨hX,hQ,hFit⟩
-  simp only [orderedCanonicalAdvance,hT,eraseOrderArrival,canonicalAdvance,dif_pos hB,ordinalFromCounts,
-    chronologicalOrderedBirths,orderedArrivalBirthList,ordinalStep,List.map_cons,Prod.fst,List.map_singleton,
+  simp only [orderedCanonicalAdvance,hT,eraseOrderArrival,canonicalAdvance,dite_eq_left hB,ordinalFromCounts,
+    chronologicalOrderedBirths,orderedArrivalBirthList,ordinalStep,List.map_cons,
     hAligned,List.length_append,List.length_singleton]
   constructor
   · trivial
@@ -88,12 +88,12 @@ theorem positive_fixed_count_row_certificate
   · have hp : 0<C.quota := by simpa only [ordinalCountFeasible,hQ] using hF
     have hU : C.state.unseen.Nonempty := card_pos.mp (hp.trans_le C.valid)
     have hA : C.state.unseen.Nonempty ∧ 0<C.quota := ⟨hU,hp⟩
-    simp only [canonicalArrival,hQ,dif_pos hA,orderedCursorUpdate] at hz
+    simp only [canonicalArrival,hQ,dite_eq_left hA,orderedCursorUpdate] at hz
     obtain ⟨x,he,hX⟩:=positive_mapLaw_has_source _ _ _ hz
     have hX' : x∈C.state.unseen := by
       by_contra hm
       change 0<(if x∈C.state.unseen then 1/(C.state.unseen.card:ℝ) else 0) at hX
-      rw [if_neg hm] at hX
+      rw [ite_eq_right hm] at hX
       exact (lt_irrefl _) hX
     subst z
     refine ⟨PairOrdinalPhysicalRow.root x hAl.1,?_⟩

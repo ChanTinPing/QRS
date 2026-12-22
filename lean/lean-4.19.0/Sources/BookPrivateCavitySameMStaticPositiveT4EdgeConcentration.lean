@@ -87,10 +87,10 @@ theorem t4_edge_ratio_bad_zero :
         norm_num at hP
         have he : (t4RankN n).weight a = 1000000*((t4RankN n).weight a*(1/1000000:ℝ)) := by ring
         change (t4RankN n).weight a*bit (t4EdgeRatioBad n a)≤1000000*((t4RankN n).weight a*t^2)
-        rw [hE,bit,if_pos rfl,mul_one]
+        rw [hE,bit,ite_eq_left rfl,mul_one]
         exact he.trans_le (mul_le_mul_of_nonneg_left hP (by norm_num))
       · have hE : t4EdgeRatioBad n a=false := decide_eq_false hh
-        rw [hE,bit,if_neg (by decide : false≠true),mul_zero]
+        rw [hE,bit,ite_eq_right (by decide : false≠true),mul_zero]
         positivity
     exact hP.trans ((mul_le_mul_of_nonneg_left hn (by norm_num : (0:ℝ)≤1000000)).trans_eq (by ring))
 theorem t4_meanScale_sqrt_form (n : ℕ) (hn : 0<n) :
@@ -103,8 +103,8 @@ theorem t4_meanScale_sqrt_form (n : ℕ) (hn : 0<n) :
   field_simp [hs.ne',h2.ne']
   have he : Real.sqrt (n:ℝ)*Real.sqrt (n:ℝ)=(n:ℝ) := by rw [←pow_two,Real.sq_sqrt hn0.le]
   calc
-    _ = 2*Real.sqrt 2*((n:ℝ)-1)*(n:ℝ) := by ring
-    _ = 2*Real.sqrt 2*((n:ℝ)-1)*(Real.sqrt (n:ℝ)*Real.sqrt (n:ℝ)) := by rw [he]
+    _ = ((n:ℝ)-1)*(n:ℝ) := by ring
+    _ = ((n:ℝ)-1)*(Real.sqrt (n:ℝ)*Real.sqrt (n:ℝ)) := by rw [he]
     _ = _ := by ring
 
 theorem t4_meanScale_static_window (m : ℕ) (hm : 20000≤m) :
@@ -213,8 +213,8 @@ theorem actual_static_edge_window_gate {W : ℕ→Type*} [∀ i,Fintype (W i)] [
     change (if t4ActualEdgeWindowBad (physicalStaticRankCarrier (W i) a) then w else 0) ≤
       if t4EdgeRatioBad (n i) a then w else 0
     by_cases h : t4ActualEdgeWindowBad (physicalStaticRankCarrier (W i) a)=true
-    · rw [if_pos h,if_pos (hCase h)]
-    · rw [if_neg h]
+    · rw [ite_eq_left h,ite_eq_left (hCase h)]
+    · rw [ite_eq_right h]
       split
       · exact hw
       · exact le_rfl
@@ -253,7 +253,7 @@ theorem actual_static_global_gate_of_max_degree {W : ℕ→Type*} [∀ i,Fintype
           t4ActualMaxDegreeBad G=true ∨ t4ActualEdgeWindowBad G=true ∨ t4ActualFreeBad G=true := by
         intro h
         by_contra hh
-        push_neg at hh
+        push Not at hh
         have hD : ∀ x,(graphVertexDeg G.1 x:ℝ)≤(143/200:ℝ)*Real.sqrt (Fintype.card (W i)) :=
           fun x=>le_of_not_gt (fun hx=>hh.1 (decide_eq_true ⟨x,hx⟩))
         have hLoHi :
@@ -265,15 +265,15 @@ theorem actual_static_global_gate_of_max_degree {W : ℕ→Type*} [∀ i,Fintype
         have hOK : staticGlobalMainGateB G=true := decide_eq_true ⟨hD,hLoHi.1,hLoHi.2,hFree⟩
         simp [hOK] at h
       by_cases h : (!staticGlobalMainGateB G)=true
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         rcases hBad h with hf|hf|hf
-        · rw [if_pos hf]
+        · rw [ite_eq_left hf]
           split <;> split <;> linarith
-        · rw [if_pos hf]
+        · rw [ite_eq_left hf]
           split <;> split <;> linarith
-        · rw [if_pos hf]
+        · rw [ite_eq_left hf]
           split <;> split <;> linarith
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         split <;> split <;> split <;> linarith
 end
 end JSP960.BookPrivateCavity.SameM

@@ -17,7 +17,7 @@ theorem true_residual_closed_hole_row_loss (G : SimpleGraph V) [DecidableRel G.A
       ((hostHits G x (residualClosedHole G univ P)).card:ℝ)≤degreeReal G x := by
   have hN : neighbors G x∩P=∅ := by
     ext y
-    simp only [not_mem_empty,iff_false]
+    simp only [notMem_empty,iff_false]
     intro hy
     have hY := mem_inter.mp hy
     obtain ⟨_,_,h⟩ := (mem_residualClosedHole_iff G univ P x).mp hx

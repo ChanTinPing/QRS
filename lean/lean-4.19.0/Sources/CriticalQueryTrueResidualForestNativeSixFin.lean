@@ -31,10 +31,10 @@ theorem forest_terminal_adjacency_fin_nat (n : ℕ) (r : OriginalRank n) (x y : 
   unfold forestAdjMatrix
   by_cases h : (terminalSampleHost n r).Adj x y
   · have hn := (forest_native_adj_iff_deletion g (physical_terminal_sampleHost_canonical n r) x.val y.val).mpr h
-    rw [if_pos h,if_pos hn]
+    rw [ite_eq_left h,ite_eq_left hn]
   · have hn : ¬(forestNativeGraph g).Adj x.val y.val := fun hn=>h
       ((forest_native_adj_iff_deletion g (physical_terminal_sampleHost_canonical n r) x.val y.val).mp hn)
-    rw [if_neg h,if_neg hn]
+    rw [ite_eq_right h,ite_eq_right hn]
 
 theorem forest_terminal_sample_host_six (n : ℕ) (r : OriginalRank n) :
     forestClosedSixMass (univ:Finset (Fin n)) (forestAdjMatrix (terminalSampleHost n r))=

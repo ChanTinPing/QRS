@@ -63,7 +63,7 @@ theorem terminal_host_degree_gate_extract {n : ℕ} (hn : 0<n) (r : OriginalRank
     (∀ v,D/2≤degreeReal G v ∧ degreeReal G v≤2*D) ∧
     terminalRelativeDegreeVariance G≤(3*κ)^2 := by
   dsimp only
-  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   have hB : 0<nativeDegreeScale n := Real.sqrt_pos.mpr (by
     have h : 0<(n:ℝ) := by exact_mod_cast hn
     positivity)

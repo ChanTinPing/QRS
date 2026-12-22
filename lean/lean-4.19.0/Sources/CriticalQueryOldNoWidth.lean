@@ -52,17 +52,17 @@ theorem actual_canonical_old_square_no_width
   have hT := actual_old_square_tail G P (canonicalSchedule G T) good B a hB ha hCode
     (fun _ _ _ h=>h) K M [] x0 Q b hb sampleOK old ?_
   · rw [card_univ] at hT
-    exact hT.trans (add_le_add_right hBad _)
+    exact hT.trans (add_le_add_left hBad _)
   · intro tr hOK
     obtain ⟨S,hPos,hM⟩ := hOK
     obtain ⟨hS,C,hLast,hSame⟩ := true_joint_path_chronology G P r hr K hKr S tr hPos
     have hSub := (mem_powersetCard.mp hS).1
     have hState (i : ℕ) (hi : i≤K) : C.state i=(truePathCursor G T K tr i).state := by
       by_cases h : i<K
-      · rw [truePathCursor,dif_pos h]
+      · rw [truePathCursor,dite_eq_left h]
         exact (hSame ⟨i,h⟩).1
       · have he : i=K := by omega
-        rw [he,truePathCursor,dif_neg (Nat.lt_irrefl K)]
+        rw [he,truePathCursor,dite_eq_right (Nat.lt_irrefl K)]
         exact hLast
     have hMin (i : Fin K) : H≤((truePathCursor G T K tr i.val).state.unseen.card:ℝ) := by
       have hP := C.true_exposed_card_bound hSub i.val i.isLt.le D (fun x _=>hD x)
@@ -77,7 +77,7 @@ theorem actual_canonical_old_square_no_width
     have hQ (i : Fin K) : cursorQ (truePathCursor G T K tr i.val)≤Q := by
       let U := truePathCursor G T K tr i.val
       have hQt : U.quota=(S∩U.state.unseen).card := by
-        simp only [U,truePathCursor,dif_pos i.isLt]
+        simp only [U,truePathCursor,dite_eq_left i.isLt]
         exact (hSame i).2.1
       have hCL : U.quota≤r := by rw [hQt,←(mem_powersetCard.mp hS).2]; exact card_le_card inter_subset_left
       unfold cursorQ Q
@@ -94,7 +94,7 @@ theorem actual_canonical_old_square_no_width
       change ActionBudget G w B a (canonicalSchedule G T (pathReadAt K [] tr i).1)
       let U := truePathCursor G T K tr i.val
       have hm : canonicalSchedule G T (pathReadAt K [] tr i).1=canonicalArrival U := by
-        simp only [U,truePathCursor,dif_pos i.isLt,canonicalSchedule]
+        simp only [U,truePathCursor,dite_eq_left i.isLt,canonicalSchedule]
       rw [hm]
       cases hX : U.state.queue.current with
       | nil =>

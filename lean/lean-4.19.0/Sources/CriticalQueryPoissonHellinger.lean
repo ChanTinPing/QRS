@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic
 @[expose] public section
 
@@ -26,7 +26,7 @@ theorem mass_nonneg {a : ℝ} (ha : 0 ≤ a) (n : ℕ) : 0 ≤ mass a n := by
 theorem hasSum_mass (a : ℝ) : HasSum (mass a) 1 := by
   have h : HasSum (fun n : ℕ => a ^ n / (n.factorial : ℝ)) (exp a) := by
     rw [exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ a
+    exact NormedSpace.expSeries_div_hasSum_exp a
   have he := h.mul_left (exp (-a))
   rw [← exp_add, neg_add_cancel, exp_zero] at he
   have hEq : (fun n : ℕ => exp (-a) * (a^n / (n.factorial : ℝ))) = mass a := by
@@ -37,7 +37,7 @@ theorem hasSum_mass (a : ℝ) : HasSum (mass a) 1 := by
 theorem sqrt_mass {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
     √(mass a n) = exp (-a/2) * (√a)^n / √(n.factorial : ℝ) := by
   have hex : √(exp (-a)) = exp (-a/2) := by
-    rw [← sqrt_sq (exp_pos (-a/2)).le, ← exp_nat_mul]
+    rw [← sqrt_sq (exp_pos (-a/2)).le, ← exp_natCast_mul]
     congr 2
     ring
   have hpow (m : ℕ) : √(a ^ m) = (√a)^m := by

@@ -46,7 +46,7 @@ theorem independent_marker_product_push [DecidableEq A] (P : ℕ→FiniteLaw A)
     apply finite_law_eq_of_path_means
     intro g
     change pathMean (mapLaw (nilLaw : FiniteLaw (Path A 0)) (mapPath f 0)) g=_
-    rw [pathMean_mapLaw]
+    erw [pathMean_mapLaw]
     rfl
   | succ n ih =>
     change mapLaw (mapLaw (join (fixedIndependentMarkProduct P n) (fun _=>P n))

@@ -62,7 +62,7 @@ theorem degree_gate_actual_temporal_numbers {a : ℝ} (ha : 0<a) :
     dsimp [ζ]
     rw [hH]
     nlinarith
-  have hLId : (L:ℝ)=h*(1+η) := by unfold η; field_simp
+  have hLId : (L:ℝ)=h*(1+η) := by unfold η; field_simp; ring
   have hL2 : (L:ℝ)≤2*h := by
     rw [hLId]
     have H : 1+η≤2 := by linarith only [hηr,hr1]

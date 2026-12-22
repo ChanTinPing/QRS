@@ -50,8 +50,8 @@ theorem physical_ordered_rank_hits_exact (B D : Finset V) (m : ℕ) (h : m≤B.c
     [Fintype (Fin m↪↥B)] (i : Fin m) :
     probability (trueUniformOrderedDraw m B h) (orderedRankHits m i D)=((B∩D).card:ℝ)/B.card := by
   classical
-  letI := physical_rank_injection_nonempty B m h
-  letI : Nonempty ↥B := ⟨(Classical.choice (physical_rank_injection_nonempty B m h)) i⟩
+  let := physical_rank_injection_nonempty B m h
+  let : Nonempty ↥B := ⟨(Classical.choice (physical_rank_injection_nonempty B m h)) i⟩
   rw [physical_ordered_row_is_uniform_injection B m h,probability_push_iff]
   have he : (fun a=>orderedRankHits m i D (injectedRankTape B m a))=
       (fun a=>a i∈restrictRankTarget B D) := by
@@ -83,9 +83,9 @@ theorem physical_distinct_rank_two_hits_upper (B D E : Finset V) (m : ℕ) (h : 
       (fun w=>orderedRankHits m i D w ∧ orderedRankHits m j E w)≤
       ((B∩D).card:ℝ)*((B∩E).card:ℝ)/((B.card*(B.card-1):ℕ):ℝ) := by
   classical
-  letI := physical_rank_injection_nonempty B m h
+  let := physical_rank_injection_nonempty B m h
   let g := Classical.choice (physical_rank_injection_nonempty B m h)
-  letI : Nonempty (OrderedDistinct ↥B) := ⟨orderedReadPair i j hij g⟩
+  let : Nonempty (OrderedDistinct ↥B) := ⟨orderedReadPair i j hij g⟩
   rw [physical_ordered_row_is_uniform_injection B m h,probability_push_iff]
   have he : (fun a=>orderedRankHits m i D (injectedRankTape B m a) ∧
     orderedRankHits m j E (injectedRankTape B m a))=

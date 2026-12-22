@@ -120,7 +120,7 @@ theorem terminal_degree_predictor_energy_upper {Ω V : Type*} [Fintype Ω] [Fint
             [mul_le_mul_of_nonneg_right (hQ v z).2 (hδ0 v y),
              mul_le_mul_of_nonneg_right (hQ v y).2 (hδ0 v z)])
         · rw [sum_add_distrib]
-          exact add_le_add_left hh _
+          exact add_le_add_right hh _
       linarith only [hd,hZ]
     refine (sum_le_sum hLocal).trans ?_
     simp only [sum_add_distrib,sum_const,nsmul_eq_mul,mul_one]

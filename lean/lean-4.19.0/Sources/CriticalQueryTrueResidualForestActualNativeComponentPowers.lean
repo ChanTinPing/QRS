@@ -72,7 +72,13 @@ theorem native_true_physical_component_power_bounds (q : ℝ) :
   rw [hXeq,Real.rpow_add hR,Real.rpow_one] at hT
   rw [hXeq,show R^(3:ℝ)=R^3 by norm_cast] at hT'
   refine ⟨h3,?_,?_⟩
-  · apply hMax.trans
+  · refine le_trans (b:=(s:ℝ)*(1+δ/8)*Real.exp (-(δ^2/256*(m:ℝ)))) ?_ ?_
+    · convert hMax using 1
+      congr 1
+      funext S
+      by_cases hh : ∃ v∈S, m≤(rootedSampleComponent G S v).card
+      · exact (ite_eq_left hh).trans (ite_eq_left hh).symm
+      · exact (ite_eq_right hh).trans (ite_eq_right hh).symm
     have hS : (s:ℝ)*(1+δ/8)*Real.exp (-(δ^2/256*(m:ℝ)))≤3*R*X := by
       rw [mul_assoc]
       refine (mul_le_mul hsU hE' (by positivity) (by positivity)).trans ?_
@@ -86,7 +92,7 @@ theorem native_true_physical_component_power_bounds (q : ℝ) :
   · apply hC.trans
     have hC₁ : (s:ℝ)^2*((1+δ/8)*Real.exp (-(δ^2/256*(m:ℝ))))≤(2*R)^2*((9/8:ℝ)*X) :=
       mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) hsU 2) hE' (by positivity) (sq_nonneg _)
-    have hC₂ := mul_le_mul hsU (add_le_add_left hC₁ (16384/δ^3)) (by positivity) (by positivity)
+    have hC₂ := mul_le_mul hsU (add_le_add_right hC₁ (16384/δ^3)) (by positivity) (by positivity)
     apply hC₂.trans
     have he1 : 2*R*(16384/δ^3)=68719476736*R^(323/200:ℝ) := by
       unfold δ

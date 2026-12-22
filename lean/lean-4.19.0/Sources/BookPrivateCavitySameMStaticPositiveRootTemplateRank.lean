@@ -38,12 +38,12 @@ theorem t4_prob_finite_cover {I X : Type*} [Fintype I]
   · obtain ⟨i,hi⟩ := hCover x hp
     have h : bit (Q i x) ≤ ∑ j,bit (Q j x) :=
       single_le_sum (f:=fun j=>bit (Q j x))
-        (fun j _=>by cases hq : Q j x <;> simp [bit,hq]) (mem_univ i)
+        (fun j _=>by cases hq : Q j x <;> simp [bit]) (mem_univ i)
     simpa only [hp,hi] using h
   · have hp' : P x=false := Bool.eq_false_iff.mpr hp
     rw [hp']
-    simp only [bit,Bool.false_eq_true,if_false]
-    exact sum_nonneg (fun j _=>by cases hq : Q j x <;> simp [hq])
+    simp only [bit,Bool.false_eq_true,ite_false]
+    exact sum_nonneg (fun j _=>by cases hq : Q j x <;> simp)
 
 theorem t4_prob_finite_function_tail {L X : Type*} [Fintype L]
     {n : ℕ} (hn0 : 0 < (n:ℝ)) (D : OutcomeLaw X) (good : X→Prop)

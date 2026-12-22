@@ -24,7 +24,7 @@ theorem physical_rank_injection_nonempty (B : Finset V) (m : ℕ) (h : m≤B.car
   have hW : orderedDrawAdmissible B m w := by
     by_contra hh
     change 0<(trueUniformOrderedDraw m B h).mass w at hw
-    rw [ordered_draw_atom,if_neg hh] at hw
+    rw [ordered_draw_atom,ite_eq_right hh] at hw
     exact lt_irrefl _ hw
   obtain ⟨a,_⟩:=admissible_rank_tape_has_injection B m w hW
   exact ⟨a⟩
@@ -39,10 +39,10 @@ theorem physical_ordered_row_is_uniform_injection (B : Finset V) (m : ℕ) (h : 
   have hAtom (w) (hw : w∈A) : P.mass w=c := by
     obtain ⟨a,_,rfl⟩:=mem_image.mp hw
     dsimp only [P,c]
-    rw [ordered_draw_atom,if_pos (injected_rank_tape_admissible B m a)]
+    rw [ordered_draw_atom,ite_eq_left (injected_rank_tape_admissible B m a)]
   have hZero (w) (hw : w∉A) : P.mass w=0 := by
     dsimp only [P]
-    rw [ordered_draw_atom,if_neg]
+    rw [ordered_draw_atom,ite_eq_right]
     intro ht
     obtain ⟨a,ha⟩:=admissible_rank_tape_has_injection B m w ht
     exact hw (mem_image.mpr ⟨a,mem_univ _,ha⟩)
@@ -66,10 +66,10 @@ theorem physical_ordered_row_is_uniform_injection (B : Finset V) (m : ℕ) (h : 
   by_cases hw : w∈A
   · rw [hAtom w hw,hC]
     obtain ⟨a,_,rfl⟩:=mem_image.mp hw
-    simp only [(injected_rank_tape_injective B m).eq_iff,sum_ite_eq',mem_univ,if_true,uniformFinite]
+    simp only [(injected_rank_tape_injective B m).eq_iff,sum_ite_eq',mem_univ,ite_true,uniformFinite]
   · have hNone (a : Fin m↪↥B) : ¬injectedRankTape B m a=w :=
       fun hE=>hw (mem_image.mpr ⟨a,mem_univ _,hE⟩)
-    simp only [hZero w hw,hNone,if_false,sum_const_zero]
+    simp only [hZero w hw,hNone,ite_false,sum_const_zero]
 
 #print axioms physical_ordered_row_is_uniform_injection
 end

@@ -99,7 +99,7 @@ theorem native_exact_marker_budget_from_population_energy [Nonempty V]
   have hq : q≤2/R := by
     have h := div_le_div_of_nonneg_left hD.le (show 0<N/2 by positivity) hNhalf
     have hh := div_le_div_of_nonneg_right hDU (show 0≤N/2 by positivity)
-    exact h.trans (hh.trans_eq (by change N=R^2 at hN; rw [hN]; field_simp [hR0.ne']; ring))
+    exact h.trans (hh.trans_eq (by change N=R^2 at hN; rw [hN]; field_simp [hR0.ne']))
   have hV : terminalRelativeDegreeVariance G≤(2*E)^2/R := by
     rw [literal_host_relative_variance_eq_energy G hD]
     change (euclid (fun x=>degreeReal G x-D))^2/(N*D^2)≤_
@@ -123,7 +123,7 @@ theorem native_exact_marker_budget_from_population_energy [Nonempty V]
     have hh : β≤(2*C*B)*(U:ℝ)/R := by
       unfold β
       push_cast
-      convert h using 1 <;> field_simp [hR0.ne'] <;> ring
+      convert h using 1; field_simp [hR0.ne']
     exact hh.trans (div_le_div_of_nonneg_right h' hR0.le)
   · have hh : frozenLiteralTripleBudget G Wh s≤2*nativeMarkerDepthConstant s*B/R := by
       have h := mul_le_mul_of_nonneg_right hΔ hB0
@@ -134,7 +134,7 @@ theorem native_exact_marker_budget_from_population_energy [Nonempty V]
           unfold frozenLiteralTripleBudget nativeMarkerDepthConstant N B
           ring
         _≤_ := hh
-        _=_ := by change N=R^2 at hN; rw [hN]; field_simp [hR0.ne']; ring
+        _=_ := by change N=R^2 at hN; rw [hN]; field_simp [hR0.ne']
     exact hh.trans (div_le_div_of_nonneg_right hh5 hR0.le)
   · have hh := div_le_div_of_nonneg_left (show (0:ℝ)≤1 by norm_num) (half_pos hR0) hDL
     rw [one_div_div] at hh

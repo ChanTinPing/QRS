@@ -64,7 +64,7 @@ theorem native_planted_cyclic_janossy_failure_paid
   let U := fun w=>(univ : Finset V)\f w
   let hk : ∀w,k w≤(U w).card := fun w=>by
     unfold U k
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
     exact Nat.sub_le_sub_right hr _
   let T := fun w=>forestCorePacketCursor r hr w
   let W := fun w=>retainedSliceLaw (U w) (k w) (hk w)
@@ -89,7 +89,7 @@ theorem native_planted_cyclic_janossy_failure_paid
         have hSize : ((f w).card:ℝ)≤L := hw.2.2.2.2
         exact Nat.cast_le.mp (hSize.trans hLegal)
       have hDg : N+(n:ℝ)*Δ≤((univ\f w).card:ℝ) := by
-        rw [card_sdiff (subset_univ _),card_univ,Nat.cast_sub (card_le_univ (f w))]
+        rw [card_sdiff_of_subset (subset_univ _),card_univ,Nat.cast_sub (card_le_univ (f w))]
         have hSize : ((f w).card:ℝ)≤L := hw.2.2.2.2
         linarith only [hSize,hRoom]
       let B₀ := forestCorePacketNonzero w
@@ -101,7 +101,7 @@ theorem native_planted_cyclic_janossy_failure_paid
       rw [←pathMean_sliceLaw (univ\f w) (k w) (hk w)] at hOther
       change _≤(if NativeCyclicCleanPacket G K L w then 0 else 1)+
         sliceMean (U w) (k w) (fun X=>if n<(forestPlantedReachSet G (f w∪X) (f w)).card then (1:ℝ) else 0)+cost
-      rw [←pathMean_sliceLaw (U w) (k w) (hk w), if_pos hw,zero_add]
+      rw [←pathMean_sliceLaw (U w) (k w) (hk w), ite_eq_left hw,zero_add]
       let R := fun X=>n<(forestPlantedReachSet G (f w∪X) (f w)).card
       let A := fun X=>anyError (fun hs=>forestPlantedSurplusAnswer G (canonicalHistory G (T w) hs)) n []
         (forestPlantedEagerTape G (T w) X n)
@@ -177,17 +177,17 @@ theorem native_planted_cyclic_janossy_failure_paid
         intro X _
         by_cases hX : X∈(U w).powersetCard (k w)
         · by_cases hR : R X <;> by_cases hA : A X
-          · simp [U₁,U₂,hR,hA,(W w).nonneg X,Function.comp_apply]; split <;> simp [(W w).nonneg X]
-          · simp [U₁,U₂,hR,hA,(W w).nonneg X,Function.comp_apply]; split <;> simp [(W w).nonneg X]
-          · simp [U₁,U₂,hR,hA,(W w).nonneg X,Function.comp_apply]; split <;> simp [(W w).nonneg X]
+          · simp [U₁,U₂,hR,hA,Function.comp_apply]; split <;> simp [(W w).nonneg X]
+          · simp [U₁,U₂,hR,hA,Function.comp_apply]; split <;> simp [(W w).nonneg X]
+          · simp [U₁,U₂,hR,hA,Function.comp_apply]; split <;> simp [(W w).nonneg X]
           · simp [U₁,U₂,hR,hA,hC X hX hR hA,Function.comp_apply]
-        · have h0 : (W w).mass X=0 := if_neg hX
+        · have h0 : (W w).mass X=0 := ite_eq_right hX
           simp [h0]
-      exact hP.trans (add_le_add_left hS _)
+      exact hP.trans (add_le_add_right hS _)
     · calc
         _ ≤ 1 := eventProb_le_one _ _
         _ ≤ _ := by
-          rw [if_neg hw]
+          rw [ite_eq_right hw]
           have hM : 0≤reach w := by
             unfold reach sliceMean
             exact div_nonneg (sum_nonneg (fun x _=>by split <;> positivity)) (by positivity)
@@ -212,7 +212,7 @@ theorem native_planted_cyclic_janossy_failure_paid
     apply sum_congr rfl
     intro w _
     by_cases hw : NativeCyclicCleanPacket G K L w <;> simp [hw]
-  exact hA.trans (hB.le.trans (add_le_add_right hD _))
+  exact hA.trans (hB.le.trans (add_le_add_left hD _))
 
 #print axioms native_planted_cyclic_janossy_failure_paid
 end

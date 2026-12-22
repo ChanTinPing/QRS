@@ -21,7 +21,10 @@ theorem forest_induced_bad_budget (H : Finset X) (G : SimpleGraph X) (b N : ℕ)
     forestBadCount H G t p S ≤ (t.mass:ℝ)*(N:ℝ)*ε*((forestLabelings H G t p).card:ℝ) := by
   classical
   induction t generalizing p S with
-  | nil => simp [forestBadCount,forestBad,ForestShape.mass]
+  | nil =>
+    simp [forestBadCount,ForestShape.mass]
+    intro x _
+    simp [forestBad]
   | cons c s hc hs =>
     have hcB : c.maxWidth≤b :=
       ((le_max_left c.maxWidth s.maxWidth).trans (le_max_right _ _)).trans ht

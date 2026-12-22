@@ -43,7 +43,7 @@ theorem actualPhysicalStaticLaw_prob (p : StaticParityGraphType V ((Fintype.card
   change (∑ G,actualPhysicalStaticMass V G*bit (p G))=_
   apply Finset.sum_congr rfl
   intro G _
-  cases h : p G <;> simp [h,bit]
+  cases h : p G <;> simp [bit]
 
 theorem actualPhysicalStaticLaw_overlap (p : StaticParityGraphType V ((Fintype.card V+1)%2)→Bool) :
     letI : DecidableEq (StaticParityGraphType V ((Fintype.card V+1)%2)) := Classical.decEq _
@@ -54,7 +54,7 @@ theorem actualPhysicalStaticLaw_overlap (p : StaticParityGraphType V ((Fintype.c
   apply Finset.sum_congr rfl
   intro G _
   rw [actualPhysicalStaticLaw_fullWeight,actualSameMCandidateLaw_fullWeight]
-  cases h : p G <;> simp [h,bit,staticCommonMass]
+  cases h : p G <;> simp [bit,staticCommonMass]
 
 theorem actualSameMCandidateLaw_matched_mass (m : Fin (Fintype.card (Sym2 (V⊕Bool))+1)) :
     prob (actualSameMCandidateLaw V) (fun G=>decide (staticGraphEdgeCount G=m))=

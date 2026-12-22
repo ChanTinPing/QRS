@@ -45,7 +45,7 @@ theorem forest_planted_physical_quota_depletion (G : SimpleGraph V) [DecidableRe
   change (S∩F.unseen).card≤(S∩U₀).card ∧ (S∩U₀).card≤_
   have hCard := card_le_card hSub
   exact ⟨card_le_card hSub',by
-    rw [card_sdiff hSub'] at hCard
+    rw [card_sdiff_of_subset hSub'] at hCard
     omega⟩
 
 #print axioms forest_planted_physical_quota_depletion

@@ -25,7 +25,7 @@ theorem degree_gate_physical_root_gate_total (g : Graph) (T : Finset Offer)
   norm_num
 
 set_option maxHeartbeats 650000 in
-theorem degree_gate_actual_removal_root_pay_jump (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_actual_removal_root_pay_jump (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (A : Finset Offer) (g : Graph) (base : Offer) (hG : g.Nodup)
     (hCanon : ∀ e∈g,canonicalEdge e.1 e.2=e)
     (h Ξ L : ℝ) (hh : 0<h) (hΞ : 0≤Ξ) :

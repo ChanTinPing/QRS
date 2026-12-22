@@ -30,21 +30,20 @@ theorem uniform_face_weighted_first (q : FiniteLaw (Finset V)) (m : ℕ) (S : Fi
     change uniformFaceMass q (insert x.val S)/(k*uniformFaceMass q S)*g x*
       ((∑ T,if insert x.val S⊆T then q.mass T*f T else 0)/uniformFaceMass q (insert x.val S))=_
     field_simp [hx.ne',hk.ne',hS.ne']
-    ring
   simp_rw [hCut]
   rw [←sum_div,sum_comm]
   have hE (T : Finset V) :
       (∑ x : UniformFaceSites q S,if insert x.val S⊆T then q.mass T*g x*f T else 0)=
         if S⊆T then q.mass T*(uniformFacePresentSum q S g T*f T) else 0 := by
     by_cases h : S⊆T
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have he (x : UniformFaceSites q S) : insert x.val S⊆T ↔ x.val∈T := by simp [h,insert_subset_iff]
       simp only [he,uniformFacePresentSum,mul_sum,sum_mul]
       exact sum_congr rfl (fun x _=>by split_ifs <;> ring)
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply sum_eq_zero
       intro x _
-      exact if_neg (fun hh=>h ((subset_insert _ _).trans hh))
+      exact ite_eq_right (fun hh=>h ((subset_insert _ _).trans hh))
   simp_rw [hE]
   unfold uniformFaceMoment
   ring

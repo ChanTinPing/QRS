@@ -38,11 +38,11 @@ theorem degree_left_mark_cut_complete
   have hM := degree_last_of_nonempty_drop_mem ((P++Q).map Prod.fst) d z hz (by simpa using h)
   have hm : z∈((P++Q++T).drop d).map Prod.fst := by
     rw [List.map_drop] at *
-    rw [List.map_append,List.drop_append_eq_append_drop]
+    rw [List.map_append,List.drop_append]
     exact List.mem_append_left _ hM
   have hh : ((((P++Q++T).take d).map Prod.fst)++(((P++Q++T).drop d).map Prod.fst)).Nodup := by
     rwa [←List.map_append,List.take_append_drop]
-  exact (List.nodup_append.mp hh).2.2 hEarly hm
+  exact (List.nodup_append'.mp hh).2.2 hEarly hm
 
 theorem degree_right_mark_cut_complete
     (P Q T : List (ℕ×ℕ×ℕ)) (d y : ℕ)
@@ -57,13 +57,13 @@ theorem degree_right_mark_cut_complete
   rw [←List.map_drop,degree_fork_drop_right,List.map_append] at hM
   have hm : y∈((P++Q++T).drop d).map Prod.fst := by
     rcases List.mem_append.mp hM with hu|hu
-    · rw [List.drop_append_eq_append_drop,List.drop_append_eq_append_drop,List.map_append,List.map_append]
+    · rw [List.drop_append,List.drop_append,List.map_append,List.map_append]
       exact List.mem_append_left _ (List.mem_append_left _ hu)
-    · rw [List.drop_append_eq_append_drop,List.length_append,←Nat.sub_sub,List.map_append]
+    · rw [List.drop_append,List.length_append,←Nat.sub_sub,List.map_append]
       exact List.mem_append_right _ hu
   have hh : ((((P++Q++T).take d).map Prod.fst)++(((P++Q++T).drop d).map Prod.fst)).Nodup := by
     rwa [←List.map_append,List.take_append_drop]
-  exact (List.nodup_append.mp hh).2.2 hEarly hm
+  exact (List.nodup_append'.mp hh).2.2 hEarly hm
 
 theorem degree_finished_mark_in_focus
     (hi : ∀ T∈os,Eligible g T) (c : Call R g os L)
@@ -152,7 +152,7 @@ theorem degree_clipped_actual_fork_fixed_pins
     · have hh : ((((ps.take d).map Prod.fst)++S.map Prod.fst)).Nodup := by
         rw [←List.map_append,List.take_append_drop]
         exact hN
-      exact (List.nodup_append.mp hh).2.2 (List.mem_toFinset.mp h1) hw
+      exact (List.nodup_append'.mp hh).2.2 (List.mem_toFinset.mp h1) hw
   have hTP : (P++Q).map Prod.fst=(ancestryAddresses c (h++a)).map born := by
     rw [degree_ancestry_append,List.map_append,List.map_append,hHp,hQa]
   have hTT : (P++T).map Prod.fst=(ancestryAddresses c (h++b)).map born := by

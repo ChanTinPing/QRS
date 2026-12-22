@@ -111,7 +111,7 @@ theorem degree_single_defect_spines_exact_births
   have hNotQ : q.1∉ancestryAddresses c s := by
     intro h
     have hQ := hBefore _ h
-    rw [split,List.nodup_append] at hN
+    rw [split,List.nodup_append'] at hN
     exact hN.2.2 hQ List.mem_cons_self
   refine ⟨p,s,z,hP,hS,hCp,hCs,hLast,hz,hZ,
     (fun a ha=>hBorn a (List.mem_toFinset.mpr ha)),hY',

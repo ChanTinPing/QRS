@@ -80,12 +80,12 @@ theorem forest_closed_star_discrepancy (G : SimpleGraph V) (J : Finset V)
         intro y hy
         by_cases hX : x=z <;> by_cases hY : y=z
         · unfold forestAdjMatrix
-          simp only [hX,hY,if_true]
+          simp only [hX,hY,ite_true]
           split <;> norm_num
-        · simp only [hX,hY,if_true,if_false,add_zero]
+        · simp only [hX,hY,ite_true,ite_false,add_zero]
           unfold forestAdjMatrix
           split <;> norm_num
-        · simp only [hX,hY,if_true,if_false,zero_add]
+        · simp only [hX,hY,ite_true,ite_false,zero_add]
           unfold forestAdjMatrix
           split <;> norm_num
         · have hFalse := hStar x y ((hJ x hx).resolve_left hX) ((hJ y hy).resolve_left hY)
@@ -95,7 +95,7 @@ theorem forest_closed_star_discrepancy (G : SimpleGraph V) (J : Finset V)
           rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
           exact_mod_cast (card_le_card (show J.filter (fun x=>x=z)⊆{z} from
             fun x hx=>mem_singleton.mpr (mem_filter.mp hx).2)).trans_eq (card_singleton _)
-        simp only [sum_add_distrib,sum_const,nsmul_eq_mul,←mul_sum,←sum_mul]
+        simp only [sum_add_distrib,sum_const,nsmul_eq_mul,←mul_sum]
         linarith only [mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg J.card)]
   exact (abs_sub _ _).trans (add_le_add (by simpa only [abs_of_nonneg hnon] using hSum)
     (by rw [abs_of_nonneg (mul_nonneg hp (sq_nonneg _))]))

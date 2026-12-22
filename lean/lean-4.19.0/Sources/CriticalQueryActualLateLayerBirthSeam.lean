@@ -51,7 +51,7 @@ theorem literal_clean_cut_parent_provenance {W : ℕ} (cap : ℕ)
           exact hPar x y hxA hx (he.symm ▸ hP) hy
         · have nr : F.known ≤ x ∧ x < F.known+k.val := ⟨le_of_not_gt hx,hxB⟩
           change appendOrdinalParent F.parent F.known k.val F.queue.head? x=some y at hP
-          rw [appendOrdinalParent,if_pos nr] at hP
+          rw [appendOrdinalParent,ite_eq_left nr] at hP
           have hyF : y∈F.queue := by
             cases hq : F.queue with
             | nil => simp [hq] at hP
@@ -102,7 +102,7 @@ theorem literal_clean_cut_depth_lower_for_new {W : ℕ} (cap : ℕ)
         rw [frozen_birth_depth_old _ _ x (by simpa only [hK] using hOld)]
         exact hD x hx hOld
       · have hOld' : ¬x<(ordinalFromCounts (new++old)).known := hOld
-        simp only [List.cons_append,frozenBirthOrdinalDepth,hK,if_neg hOld']
+        simp only [List.cons_append,frozenBirthOrdinalDepth,hK,ite_eq_right hOld']
         exact Nat.succ_le_succ hh
 
 theorem literal_clean_cut_old_active_depth {W : ℕ} (cap : ℕ)

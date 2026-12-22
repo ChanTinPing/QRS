@@ -64,13 +64,13 @@ theorem native_reference_veto_raw_scales
     exact h.trans_eq (by field_simp [hR0.ne']; ring)
   have hRQ : (r:ℝ)*q≤4 := by
     have h := mul_le_mul hr hQ hq (by positivity : (0:ℝ)≤2*R)
-    exact h.trans_eq (by field_simp [hR0.ne'] <;> ring)
+    exact h.trans_eq (by field_simp [hR0.ne']; ring)
   have hD : D≤160*(K:ℝ)/R := by
     unfold D
     have h1 := mul_le_mul_of_nonneg_left (show 1+(r:ℝ)*q≤5 by linarith) (Nat.cast_nonneg K)
     have h2 := mul_le_mul (hqPow 3) h1 (by positivity : 0≤(K:ℝ)*(1+r*q)) (by positivity : 0≤(2/R)^3)
     have h := mul_le_mul h2 (hPow 2) (Nat.cast_nonneg _) (by positivity)
-    exact h.trans_eq (by field_simp [hR0.ne'] <;> ring)
+    exact h.trans_eq (by field_simp [hR0.ne']; ring)
   exact ⟨hDen,by positivity,hE,by positivity,hD⟩
 
 set_option maxHeartbeats 1500000 in

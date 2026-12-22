@@ -50,7 +50,7 @@ theorem degree_gate_oriented_lastbit_eq (e : ℕ×ℕ) (i : ℕ) (V : DegreeGate
   conv_lhs => rw [←List.take_append_drop i V,degree_gate_oriented_words_append,
     List.drop_eq_getElem_cons hV, degreeGateOrientedWords]
   have hL : (degreeGateOrientedWords e (V.take i)).length = i := by simp [Nat.min_eq_left hV.le]
-  simp [List.getElem?_append_right, hL]
+  simp [hL]
 
 theorem degree_gate_oriented_take_allowed (T : Finset Offer) (e : ℕ×ℕ)
     (p : Option Offer) (V : DegreeGateWord) (i : ℕ)

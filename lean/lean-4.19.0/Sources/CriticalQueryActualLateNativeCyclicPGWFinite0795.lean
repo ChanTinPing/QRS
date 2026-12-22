@@ -47,7 +47,7 @@ theorem native_0795_planted_physical_to_pgw_uniform
   have hη1 : η≤1 := min_le_left _ _
   have hηL : L*η≤ε*e/8 := by
     have h := mul_le_mul_of_nonneg_left (min_le_right 1 (ε*e/(8*L))) hL.le
-    exact h.trans_eq (by field_simp; ring)
+    exact h.trans_eq (by field_simp)
   refine ⟨η,hη,?_⟩
   have hSeed := native_eventual_power_domination (1/A) (21/100) (41/100) (by norm_num)
   filter_upwards [native_0795_planted_pgw_room A η hA hη,
@@ -67,7 +67,7 @@ theorem native_0795_planted_physical_to_pgw_uniform
     exact ⟨Nat.cast_le.mp ((hKL ω).trans (hLr.trans hrLo)),
       Nat.cast_le.mp ((hKL ω).trans (hS.trans hTlo))⟩
   have hCard (ω : Ω) : ((univ:Finset V)\K ω).card=Fintype.card V-(K ω).card := by
-    rw [card_sdiff (subset_univ _),card_univ]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ]
   have hNorm (ω : Ω) :
       let H := (((univ:Finset V)\K ω).card:ℝ)
       let k := ((r-(K ω).card:ℕ):ℝ)
@@ -99,7 +99,6 @@ theorem native_0795_planted_physical_to_pgw_uniform
     have hN : 0<A*R^(41/100:ℝ) := by positivity
     refine (div_le_div_of_nonneg_left (by positivity) hN hTlo).trans_eq ?_
     field_simp
-    ring
   have hExtra' : (T:ℝ)*((T:ℝ)*(B:ℝ)*((r:ℝ)/(R^2/4)))≤ε/4 := by
     have h := mul_le_mul hB (div_le_div_of_nonneg_right hrHi (by positivity : 0≤R^2/4))
       (show 0≤(r:ℝ)/(R^2/4) by positivity) (by positivity)

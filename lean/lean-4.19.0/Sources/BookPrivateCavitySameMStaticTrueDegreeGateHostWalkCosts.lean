@@ -20,15 +20,15 @@ theorem degree_gate_walk_cost_is_sum_of_prefix_means (T : Finset Offer)
   | zero=>simp [degreeGateBracketTotal]
   | succ n ih =>
     by_cases h : active i G ∧ (liveProposals T G).Nonempty
-    · rw [degreeGateBracketTotal,if_pos h,sum_range_succ']
-      simp only [Nat.add_zero,guardedHostMean,if_pos h]
+    · rw [degreeGateBracketTotal,ite_eq_left h,sum_range_succ']
+      simp only [Nat.add_zero,guardedHostMean,ite_eq_left h]
       simp only [ih]
       simp only [←sum_div]
       rw [sum_comm]
       have hShift (j : ℕ) : i+1+j=i+(j+1) := by omega
       simp only [hShift]
       ring
-    · rw [degreeGateBracketTotal,if_neg h]
+    · rw [degreeGateBracketTotal,ite_eq_right h]
       symm
       exact sum_eq_zero (fun j _=>by cases j <;> simp [guardedHostMean,h])
 

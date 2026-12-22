@@ -34,7 +34,7 @@ theorem actual_deep_fresh_to_raw_candidate_rate
       ext z
       simp only [G0,hostHits,neighbors,mem_filter,mem_univ,true_and,mem_inter]
       tauto
-    simp only [codegreeOff,if_neg hne,hEq]
+    simp only [codegreeOff,ite_eq_right hne,hEq]
   have hRoots := actual_deep_parent_avoids_forced_roots G C (subset_univ _) i hi x hx hDeep
   have hDisj : Disjoint G0 (C.state i).roots := hRoots.mono_left inter_subset_left
   have hLoss := exact_fresh_codegree_loss G (C.state i).processed (C.state i).roots x y hDisj
@@ -44,7 +44,7 @@ theorem actual_deep_fresh_to_raw_candidate_rate
     (Nat.cast_nonneg _) (Nat.cast_le.mpr (card_le_card hSub)) hD (Nat.cast_pos.mpr hm)
   rw [he]
   apply hRate.trans
-  exact add_le_add_right (div_le_div_of_nonneg_right hLoss (Nat.cast_nonneg _)) _
+  exact add_le_add_left (div_le_div_of_nonneg_right hLoss (Nat.cast_nonneg _)) _
 
 #print axioms actual_deep_fresh_to_raw_candidate_rate
 end

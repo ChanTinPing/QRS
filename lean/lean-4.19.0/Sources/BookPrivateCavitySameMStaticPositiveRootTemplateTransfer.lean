@@ -67,7 +67,7 @@ theorem t4_prob_finite_exists {I X : Type*} [Fintype I]
     have h1 : bit (decide (∃ i,p i x))=bit (decide (p i x)) := by simp [bit,he',hi]
     rw [h1]
     exact hj
-  · simp only [bit,decide_eq_false he,Bool.false_eq_true,if_false]
+  · simp only [bit,decide_eq_false he,Bool.false_eq_true,ite_false]
     exact sum_nonneg (fun j _=>by by_cases hj : p j x <;> simp [hj])
 
 

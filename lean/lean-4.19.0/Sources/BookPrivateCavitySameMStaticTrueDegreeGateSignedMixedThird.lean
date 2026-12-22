@@ -27,7 +27,7 @@ theorem degree_gate_signed_third_exp_mixed {T : Type*} (A : Finset T)
       refine (abs_add_le _ _).trans ((add_le_add (abs_add_le _ _) le_rfl).trans ?_)
       simp only [abs_mul,abs_pow,abs_of_nonneg (by norm_num : (0:ℝ)≤3)]
       rw [pow_succ (_:ℝ) 2]
-      exact add_le_add (add_le_add_left (mul_le_mul_of_nonneg_right
+      exact add_le_add (add_le_add_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hx t ht) (by positivity)) (abs_nonneg _)) _)
           (mul_le_mul_of_nonneg_right hP2 (abs_nonneg _))
     have hB : |y t+(x t)^2| ≤ Q+P^2 := by

@@ -89,13 +89,13 @@ theorem expected_bounded_payoff_change_on_bad
   intro z _
   rw [←mul_sub,abs_mul,abs_of_nonneg (Q.nonneg z)]
   by_cases hz : bad z
-  · rw [if_pos hz,mul_comm (2*B)]
+  · rw [ite_eq_left hz,mul_comm (2*B)]
     apply mul_le_mul_of_nonneg_left _ (Q.nonneg z)
     have hAbs : |f z-g z|≤|f z|+|g z| := by
       simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (f z) (-g z)
     have A := hAbs.trans (add_le_add (hF z) (hG z))
     linarith only [A]
-  · simp only [if_neg hz,hEq z hz,sub_self,abs_zero,mul_zero,le_refl]
+  · simp only [ite_eq_right hz,hEq z hz,sub_self,abs_zero,mul_zero,le_refl]
 
 theorem protected_pair_fixed_count_endpoints
     (G : SimpleGraph V) [DecidableRel G.Adj] (T : CanonicalCursor V) (W : ℕ)

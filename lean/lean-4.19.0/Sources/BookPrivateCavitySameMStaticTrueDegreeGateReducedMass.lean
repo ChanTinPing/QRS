@@ -26,10 +26,10 @@ theorem degree_gate_rank_reduce_component (s : DegreeGateCoverChart)
     obtain ⟨ht',hp⟩ := mem_filter.mp ht
     have hType : s.physical t∈U := by simpa [p] using hp
     by_cases hPar : degreeGateBirthParent t∈degreeGateResidents s hs U
-    · simp only [q,if_pos (decide_eq_true hPar)]
+    · simp only [q,ite_eq_left (decide_eq_true hPar)]
       intro e he
       exact (degree_gate_resident_incidence s hs U t ht' hType e (List.mem_toFinset.mp he)).mpr hPar
-    · simp only [q,decide_eq_true_eq,if_neg hPar]
+    · simp only [q,decide_eq_true_eq,ite_eq_right hPar]
       exact disjoint_left.mpr fun e he hV' =>
         hPar ((degree_gate_resident_incidence s hs U t ht' hType e (List.mem_toFinset.mp he)).mp hV')
 
@@ -62,9 +62,9 @@ theorem degree_gate_reduced_rank_mass (u v : ℕ) (s0 : Offer) (T U : Finset Off
   have hRootB : degreeGatePaintEdge b.φ (0,1) = canonicalEdge u v :=
     degree_gate_truncated_root_physical u v s0 U d
   have hWordC : degreeGateResourceCode c hc (0,1) = [] := by
-    rw [degreeGateResourceCode,dif_pos hc.root_mem,degree_gate_resource_address_root]
+    rw [degreeGateResourceCode,dite_eq_left hc.root_mem,degree_gate_resource_address_root]
   have hWordB : degreeGateResourceCode b hb (0,1) = [] := by
-    rw [degreeGateResourceCode,dif_pos hb.root_mem,degree_gate_resource_address_root]
+    rw [degreeGateResourceCode,dite_eq_left hb.root_mem,degree_gate_resource_address_root]
   rw [hRootC,hRootB,hWordC,hWordB]
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

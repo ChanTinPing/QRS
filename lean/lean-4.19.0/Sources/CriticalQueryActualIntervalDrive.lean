@@ -23,7 +23,7 @@ theorem intervalScalar_cons (innovation : ℕ→ℝ) (offset length : ℕ) :
       innovation offset+intervalScalar innovation (offset+1) length := by
   unfold intervalScalar
   rw [sum_range_succ']
-  simp only [Nat.add_zero,Nat.succ_eq_add_one]
+  simp only [Nat.add_zero]
   have h : (∑ j∈range length,innovation (offset+(j+1))) =
        ∑ j∈range length,innovation (offset+1+j) :=
     sum_congr rfl fun j _=>congrArg innovation (by omega)

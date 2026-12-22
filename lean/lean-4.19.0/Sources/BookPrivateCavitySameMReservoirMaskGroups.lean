@@ -50,7 +50,7 @@ theorem mask_group_tail (U : Finset L) (group : L→Finset K) (q : ℝ)
         have hGood (x : K) (hx : x∈S.biUnion group) : b x=true := by
           obtain ⟨w,hw,hxw⟩ := Finset.mem_biUnion.mp hx
           exact (Finset.mem_filter.mp (hS hw)).2 x hxw
-        have he : f S b=maskWeight q b := if_pos hGood
+        have he : f S b=maskWeight q b := ite_eq_left hGood
         rw [←he]
         exact Finset.single_le_sum (fun S _ => hn S b) hMem
       · exact Finset.sum_nonneg fun S _ => hn S b
@@ -69,7 +69,7 @@ theorem mask_group_tail (U : Finset L) (group : L→Finset K) (q : ℝ)
           rw [Finset.card_biUnion hD]
           have h (x : L) (hx : x∈S) : (group x).card=r := hcard x (hSU hx)
           rw [Finset.sum_congr rfl h,Finset.sum_const,hSC]
-          simp [nsmul_eq_mul,mul_comm]
+          simp [mul_comm]
         _ = _ := by simp [nsmul_eq_mul,Finset.card_powersetCard]
 
 omit [DecidableEq L] in

@@ -51,7 +51,7 @@ theorem native_closed_fifo_energy_markov
     rw [show -1+η/4=(1+η/4)-2 by ring,Real.rpow_sub hR0,Real.rpow_two]
     ring
   have hCoeff : VC/R^2≤3516*R^(-1+η/4) := by
-    have h := div_le_div_of_nonneg_right (hVC.trans (add_le_add_right
+    have h := div_le_div_of_nonneg_right (hVC.trans (add_le_add_left
       (mul_le_mul_of_nonneg_left hDn (by norm_num : (0:ℝ)≤876)) 12)) hQ.le
     have hC' : 12/R^2≤12*R^(-1+η/4) := by
       rw [show 12/R^2=12*R^(-2:ℝ) by rw [Real.rpow_neg hR0.le,Real.rpow_two]; ring]

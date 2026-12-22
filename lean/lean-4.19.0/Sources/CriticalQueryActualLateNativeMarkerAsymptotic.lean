@@ -52,7 +52,7 @@ theorem native_exact_marker_budget_power_tail
     rw [Fintype.card_fin]
     exact (Real.sq_sqrt hN0.le).symm
   have hRH : 1≤R := by linarith
-  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   have hBudget := native_exact_marker_budget_from_population_energy G W R E δ K U J s depth radius
     hR hE hδ0 hδ hN hDL hDU hΔ hK hEnergy
   have hE0 : 0≤E := by linarith

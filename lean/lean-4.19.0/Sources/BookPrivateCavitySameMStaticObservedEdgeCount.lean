@@ -9,51 +9,38 @@ open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 def encodedExteriorEdge (e : Sym2 V) : Sym2 (V⊕Bool) := e.map Sum.inl
-def encodedSpoke (b : Bool) (x : V) : Sym2 (V⊕Bool) := Sym2.mk (Sum.inl x,Sum.inr b)
-def encodedRootEdge : Sym2 (V⊕Bool) := Sym2.mk (Sum.inr false,Sum.inr true)
+def encodedSpoke (b : Bool) (x : V) : Sym2 (V⊕Bool) := Sym2.mk (Sum.inl x) (Sum.inr b)
+def encodedRootEdge : Sym2 (V⊕Bool) := Sym2.mk (Sum.inr false) (Sum.inr true)
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedExteriorEdge_injective : Function.Injective (encodedExteriorEdge (V:=V)) := by
-  intro e e' h
-  refine Sym2.inductionOn e (fun a b h => ?_) h
-  refine Sym2.inductionOn e' (fun c d h => ?_) h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh
-  · exact Sym2.mk_eq_mk_iff.mpr (Or.inl (Prod.ext (Sum.inl.inj (congrArg Prod.fst hh)) (Sum.inl.inj (congrArg Prod.snd hh))))
-  · exact Sym2.mk_eq_mk_iff.mpr (Or.inr (Prod.ext (Sum.inl.inj (congrArg Prod.fst hh)) (Sum.inl.inj (congrArg Prod.snd hh))))
+  exact Sym2.map.injective (fun _ _ h => Sum.inl.inj h)
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedSpoke_injective (b : Bool) : Function.Injective (encodedSpoke (V:=V) b) := by
   intro x y h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh
-  · exact Sum.inl.inj (congrArg Prod.fst hh)
-  · exact Sum.noConfusion (congrArg Prod.fst hh)
+  simpa [encodedSpoke,Sym2.eq_iff] using h
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedExterior_ne_spoke (e : Sym2 V) (b : Bool) (x : V) :
     encodedExteriorEdge e≠encodedSpoke b x := by
   refine Sym2.inductionOn e ?_
-  intro z w h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh
-  · exact Sum.noConfusion (congrArg Prod.snd hh)
-  · exact Sum.noConfusion (congrArg Prod.fst hh)
+  intro z w
+  simp [encodedExteriorEdge,encodedSpoke]
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedExterior_ne_bridge (e : Sym2 V) : encodedExteriorEdge e≠(encodedRootEdge : Sym2 (V⊕Bool)) := by
   refine Sym2.inductionOn e ?_
-  intro z w h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh <;> exact Sum.noConfusion (congrArg Prod.fst hh)
+  intro z w
+  simp [encodedExteriorEdge,encodedRootEdge]
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedSpoke_ne_bridge (b : Bool) (x : V) : encodedSpoke b x≠encodedRootEdge := by
-  intro h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh <;> exact Sum.noConfusion (congrArg Prod.fst hh)
+  simp [encodedSpoke,encodedRootEdge]
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedSpoke_true_ne_false (x y : V) : encodedSpoke true x≠encodedSpoke false y := by
-  intro h
-  rcases Sym2.mk_eq_mk_iff.mp h with hh|hh
-  · exact Bool.noConfusion (Sum.inr.inj (congrArg Prod.snd hh))
-  · exact Sum.noConfusion (congrArg Prod.fst hh)
+  simp [encodedSpoke]
 
 def encodedTwoRootEdges (S : Finset (Sym2 V)) (I J : Finset V) (uv : Bool) : Finset (Sym2 (V⊕Bool)) :=
   (S.image encodedExteriorEdge∪I.image (encodedSpoke true)∪J.image (encodedSpoke false))∪
@@ -163,38 +150,26 @@ theorem encodedTwoRootEdges_bridge (S : Finset (Sym2 V)) (I J : Finset V) (uv : 
 
 omit [Fintype V] [DecidableEq V] in
 theorem encodedRootLoop_eq_neither (b : Bool) (e : Sym2 V) (c : Bool) (x : V) :
-    Sym2.mk (Sum.inr b,Sum.inr b)≠encodedExteriorEdge e ∧
-    Sym2.mk (Sum.inr b,Sum.inr b)≠encodedSpoke c x ∧
-    Sym2.mk (Sum.inr b,Sum.inr b)≠(encodedRootEdge : Sym2 (V⊕Bool)) := by
-  constructor
-  · refine Sym2.inductionOn e ?_
-    intro z w h
-    rcases Sym2.mk_eq_mk_iff.mp h with hh|hh <;> exact Sum.noConfusion (congrArg Prod.fst hh)
-  · constructor
-    · intro h
-      rcases Sym2.mk_eq_mk_iff.mp h with hh|hh
-      · exact Sum.noConfusion (congrArg Prod.fst hh)
-      · exact Sum.noConfusion (congrArg Prod.snd hh)
-    · intro h
-      rcases Sym2.mk_eq_mk_iff.mp h with hh|hh <;>
-        have h₁ := Sum.inr.inj (congrArg Prod.fst hh) <;>
-        have h₂ := Sum.inr.inj (congrArg Prod.snd hh) <;> simp_all
+    Sym2.mk (Sum.inr b) (Sum.inr b)≠encodedExteriorEdge e ∧
+    Sym2.mk (Sum.inr b) (Sum.inr b)≠encodedSpoke c x ∧
+    Sym2.mk (Sum.inr b) (Sum.inr b)≠(encodedRootEdge : Sym2 (V⊕Bool)) := by
+  refine Sym2.inductionOn e ?_
+  intro z w
+  cases b <;> simp [encodedExteriorEdge,encodedSpoke,encodedRootEdge]
 
 omit [Fintype V] in
 theorem encodedTwoRootEdges_loop (S : Finset (Sym2 V)) (I J : Finset V) (uv b : Bool) :
-    Sym2.mk (Sum.inr b,Sum.inr b)∉encodedTwoRootEdges S I J uv := by
+    Sym2.mk (Sum.inr b) (Sum.inr b)∉encodedTwoRootEdges S I J uv := by
   unfold encodedTwoRootEdges
   simp only [Finset.mem_union,Finset.mem_image]
   rintro (((⟨z,_,h⟩|⟨y,_,he⟩)|⟨y,_,he⟩)|hR)
   · exact (encodedRootLoop_eq_neither b z b (physicalU z)).1 h.symm
-  · exact (encodedRootLoop_eq_neither b (Sym2.mk (y,y)) true y).2.1 he.symm
-  · exact (encodedRootLoop_eq_neither b (Sym2.mk (y,y)) false y).2.1 he.symm
+  · exact (encodedRootLoop_eq_neither b (Sym2.mk y y) true y).2.1 he.symm
+  · exact (encodedRootLoop_eq_neither b (Sym2.mk y y) false y).2.1 he.symm
   · cases uv
     · simp at hR
     · have hh := Finset.mem_singleton.mp hR
-      rcases Sym2.mk_eq_mk_iff.mp hh with h|h <;>
-        have h₁ := Sum.inr.inj (congrArg Prod.fst h) <;>
-        have h₂ := Sum.inr.inj (congrArg Prod.snd h) <;> simp_all
+      cases b <;> simp [encodedRootEdge] at hh
 
 theorem allFullHost_pinnedTwoRows (S : Finset (Sym2 V)) (I J : Finset V) (uv : Bool)
     (hS : ∀ e∈S,¬e.IsDiag) :
@@ -208,8 +183,8 @@ theorem allFullHost_pinnedTwoRows (S : Finset (Sym2 V)) (I J : Finset V) (uv : B
   | inl x =>
     cases y with
     | inl y =>
-      change (Sum.inl x ≠ Sum.inl y ∧ decide (Sym2.mk (x,y)∈S)=true) ↔
-        encodedExteriorEdge (Sym2.mk (x,y))∈encodedTwoRootEdges S I J uv
+      change (Sum.inl x ≠ Sum.inl y ∧ decide (Sym2.mk x y∈S)=true) ↔
+        encodedExteriorEdge (Sym2.mk x y)∈encodedTwoRootEdges S I J uv
       rw [encodedTwoRootEdges_exterior,decide_eq_true_eq]
       exact ⟨And.right,fun h=>⟨fun hh=>hS _ h (Sym2.mk_isDiag_iff.mpr (Sum.inl.inj hh)),h⟩⟩
     | inr b =>
@@ -220,16 +195,16 @@ theorem allFullHost_pinnedTwoRows (S : Finset (Sym2 V)) (I J : Finset V) (uv : B
     cases y with
     | inl x =>
       change (Sum.inr b ≠ Sum.inl x ∧ decide (x∈rowChoice I J b)=true) ↔
-        Sym2.mk (Sum.inr b,Sum.inl x)∈encodedTwoRootEdges S I J uv
-      rw [show Sym2.mk (Sum.inr b,Sum.inl x)=encodedSpoke b x from Sym2.eq_swap]
+        Sym2.mk (Sum.inr b) (Sum.inl x)∈encodedTwoRootEdges S I J uv
+      rw [show Sym2.mk (Sum.inr b) (Sum.inl x)=encodedSpoke b x from Sym2.eq_swap]
       cases b <;> simp [rowChoice,encodedTwoRootEdges_spoke_true,encodedTwoRootEdges_spoke_false]
     | inr c =>
       change (Sum.inr b ≠ Sum.inr c ∧ (if b=c then false else uv)=true) ↔
-        Sym2.mk (Sum.inr b,Sum.inr c)∈encodedTwoRootEdges S I J uv
+        Sym2.mk (Sum.inr b) (Sum.inr c)∈encodedTwoRootEdges S I J uv
       cases b <;> cases c
       · simp [encodedTwoRootEdges_loop]
       · simp [encodedRootEdge,←encodedTwoRootEdges_bridge S I J uv]
-      · rw [show Sym2.mk (Sum.inr true,Sum.inr false)=(encodedRootEdge : Sym2 (V⊕Bool)) from Sym2.eq_swap]
+      · rw [show Sym2.mk (Sum.inr true) (Sum.inr false)=(encodedRootEdge : Sym2 (V⊕Bool)) from Sym2.eq_swap]
         simp [encodedTwoRootEdges_bridge]
       · simp [encodedTwoRootEdges_loop]
 

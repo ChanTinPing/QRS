@@ -30,7 +30,7 @@ theorem degree_gate_physical_fixed_gate_one_flow (g : Graph) (T : Finset Offer)
     let δ := 12*B/h
     let f := (9*R*U+6*B*R)/h
     let b := 6*B*R/h
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤P)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤P)→
     (∀ e : CutEdge g,((C.offers e).card:ℝ)≤R)→
     (∀ s∈Icc 0 S,∀ e : CutEdge g,e.1∈τ.1.edges→|(Z s e).d a|≤U)→
     (∀ s∈Icc 0 S,∀ i : C.GateMark,(Y s i.1.1 i.1.2).v a≤1/2)→
@@ -72,14 +72,14 @@ theorem degree_gate_physical_fixed_gate_one_flow (g : Graph) (T : Finset Offer)
     have H'' := E.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt s H'
     have hEq : (-AA) (X s)+U' s=E (U₀ s) := by
       dsimp only [AA,X,U']
-      rw [ContinuousLinearMap.neg_apply,degree_gate_conjugate_apply,map_add]
+      rw [neg_apply,degree_gate_conjugate_apply,map_add]
       abel
     rw [hEq]
     exact H''
   have hJDer (s : ℝ) (hs : s∈Ioo 0 S) : HasDerivAt J (V' s) s :=
     F.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt s
       (degree_gate_clamped_hit_vector_time C τ M hM h S a hh hS hCut 1 H ha s hs)
-  have hOp' (s : ℝ) (hs : s∈Icc 0 S) : ‖exp ℝ (s • (-AA))‖≤P := by
+  have hOp' (s : ℝ) (hs : s∈Icc 0 S) : ‖exp (s • (-AA))‖≤P := by
     rw [smul_neg,←neg_smul]
     exact (degree_gate_physicalC_one_semigroup g T hw h s).trans (hOp s hs)
   have hExpr (s : ℝ) (hs : s∈Icc 0 S) :
@@ -99,15 +99,15 @@ theorem degree_gate_physical_fixed_gate_one_flow (g : Graph) (T : Finset Offer)
   have H' := degree_gate_signed_coupled_flow_bound (-AA) X U' J V' P S α β γ δ f b
     hP hS hβ hγ hX.continuousOn hU'.continuousOn hJ.continuousOn hV'.continuousOn
     hXz hJz hXDer hJDer hOp'
-    (fun z y hz hy=>⟨fun s hs=>(hExpr s hs).1.trans (add_le_add_right
+    (fun z y hz hy=>⟨fun s hs=>(hExpr s hs).1.trans (add_le_add_left
       (add_le_add (mul_le_mul_of_nonneg_left (hz s hs) hα) (mul_le_mul_of_nonneg_left (hy s hs) hβ)) _),
-      fun s hs=>(hExpr s hs).2.trans (add_le_add_right
+      fun s hs=>(hExpr s hs).2.trans (add_le_add_left
       (add_le_add (mul_le_mul_of_nonneg_left (hz s hs) hγ) (mul_le_mul_of_nonneg_left (hy s hs) hδ)) _)⟩)
     hSmall₁ hSmall₂
   intro s hs
   have h := H'.1 s hs
   rw [PiLp.norm_eq_of_L1] at h
-  simpa only [Real.norm_eq_abs] using h
+  simpa only [Real.norm_eq_abs] using! h
 
 end
 end JSP960.BookPrivateCavity

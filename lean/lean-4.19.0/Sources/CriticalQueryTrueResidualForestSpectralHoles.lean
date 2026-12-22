@@ -59,7 +59,7 @@ theorem forest_trace_control_all_large_holes (R H : Finset X) (G : SimpleGraph X
   · have hR' := (mul_le_mul_of_nonneg_left hB2 (Nat.cast_nonneg ((H\K).card))).trans hR
     rw [hL] at hR'
     have hPositive : 0<(d/4)^2 := sq_pos_of_pos (by positivity)
-    apply (mul_le_mul_right hPositive).mp
+    apply (mul_le_mul_iff_left₀ hPositive).mp
     convert hR' using 1
     ring
 end

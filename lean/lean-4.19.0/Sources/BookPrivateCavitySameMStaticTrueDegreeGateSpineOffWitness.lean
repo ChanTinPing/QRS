@@ -60,7 +60,7 @@ theorem degree_gate_pivot_spine_off_candidate (T : Finset Offer) (d : ℕ)
             (W,m) ([],o) hmc hoc hSpine.2.2.2 hOff.2 hV hav
           have hlen : d+1-([(u,r)] : DegreeGateWord).length-1=d-1 := by simp
           unfold degreeGateFiniteConeFailure degreeGateGlobalCandidateFailure at h ⊢
-          simp only [degreeGateIncoming,Prod.fst,Prod.snd,List.length_nil,Nat.sub_zero] at h ⊢
+          simp only [degreeGateIncoming,List.length_nil,Nat.sub_zero] at h ⊢
           rw [hlen]
           simpa [Function.comp_def,degreeGatePrependCandidate,degreeGateWordEnd] using h
         · have hs := hSpine.2.2.1 y hy hyR
@@ -84,7 +84,7 @@ theorem degree_gate_pivot_spine_off_candidate (T : Finset Offer) (d : ℕ)
           (W,m) (L,o) hmc hoc hSpine.2.2.2 hOff.2 hV hav
         have hlen : d+1-((u,r)::L).length-1=d-L.length-1 := by simp
         unfold degreeGateFiniteConeFailure degreeGateGlobalCandidateFailure at h ⊢
-        simp only [degreeGateIncoming,Prod.fst,Prod.snd]
+        simp only [degreeGateIncoming]
         rw [hlen]
         have hEnd : degreeGateWordEnd e ((u,r)::L)=degreeGateWordEnd r L :=
           degree_gate_word_end_append e [(u,r)] L

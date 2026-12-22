@@ -32,8 +32,11 @@ theorem forest_actual_root_density (H : Finset X) (G : SimpleGraph X) (D : ℝ) 
     split <;> norm_num
   obtain ⟨b,hb,hb'⟩ := forest_host_raw_row_factor H A D c hD hN hA hd hav
   change ∀ x∈H,forestHostHom H A c x=b*B x at hb'
-  have hH : forestAllowed H G none=H := by simp [forestAllowed]
-  rw [forest_labelings_root_fiber_probability H G c s none x hS,hH,if_pos hx]
+  have hH : forestAllowed H G none=H := by
+    apply Finset.filter_eq_self.mpr
+    intro x _
+    trivial
+  rw [forest_labelings_root_fiber_probability H G c s none x hS,hH,ite_eq_left hx]
   change (H.card:ℝ)*(forestHostHom H A c x / (∑ y∈H,forestHostHom H A c y))=_
   rw [hb' x hx,sum_congr rfl hb',←mul_sum,mul_div_mul_left _ _ hb.ne']
   unfold forestExpect

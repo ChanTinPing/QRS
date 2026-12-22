@@ -49,8 +49,8 @@ theorem fixed_count_literal_far_triple_mean
   have hS : S.card=3 := by
     have hNot : x∉({y,z}:Finset (Fin F.known)) := by simp [hxy,hxz]
     have hNot' : y∉({z}:Finset (Fin F.known)) := by simp [hyz]
-    exact (by rw [show S=insert x (insert y {z}) from rfl,card_insert_of_not_mem hNot,
-      card_insert_of_not_mem hNot',card_singleton])
+    exact (by rw [show S=insert x (insert y {z}) from rfl,card_insert_of_notMem hNot,
+      card_insert_of_notMem hNot',card_singleton])
   have hSep : Y.val.val∉ordinalClosedBall F (4*S.card*(m+1)) X.val.val := by
     rw [hS]
     exact hFar
@@ -71,7 +71,7 @@ theorem fixed_count_literal_far_triple_mean
     let e := labelsOrdinalEmbedding (labels b) hNodup d F hLength
     symm
     change distinctTriplePayoff G (e x) (e y) (e z)=(tripleCodegree G (e x) (e y) (e z):ℝ)
-    exact if_pos ⟨fun h=>hxy (e.injective h),fun h=>hxz (e.injective h),fun h=>hyz (e.injective h)⟩
+    exact ite_eq_left ⟨fun h=>hxy (e.injective h),fun h=>hxz (e.injective h),fun h=>hyz (e.injective h)⟩
   change pathMean Q _≤_
   rw [he]
   exact hh

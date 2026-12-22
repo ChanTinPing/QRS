@@ -75,7 +75,7 @@ theorem actual_marked_hellinger_bill (G : SimpleGraph V) [DecidableRel G.Adj]
   have hL1 : (∑ j : J,|a (some j)-b (some j)|)≤cap := by
     have hL := sum_le_sum (s:=(univ : Finset J)) (fun j _=>hmass j)
     rw [sum_add_distrib,hcap2] at hL
-    exact hL.trans (add_le_add_right hcap1 _)
+    exact hL.trans (add_le_add hcap1 le_rfl)
   have ha : (∑ i,a i)=q*xs.length := by
     unfold a
     rw [←sum_mul,←Nat.cast_sum,bucketSize_sum]
@@ -88,16 +88,16 @@ theorem actual_marked_hellinger_bill (G : SimpleGraph V) [DecidableRel G.Adj]
   simp only [Nat.cast_add,Nat.cast_one,← hbMark] at hRate
   change hsq (mapLaw (bitsLaw U (k+1) xs hk.le) (markedEval col W)) (poiColors b hb W) ≤
       8*((xs.length:ℝ)/((U.card:ℝ)-xs.length))+4*xs.length*q^2+
-      (q*xs.length-(∑ j,b j))^2/h+cap^2/h+_ 
-  have hSqu := div_le_div_of_nonneg_right (hs.trans (add_le_add_left
-    (mul_le_mul_of_nonneg_left hsqL (by norm_num)) _)) (show 0≤4*h by positivity)
+      (q*xs.length-(∑ j,b j))^2/h+cap^2/h+_
+  have hSqu := div_le_div_of_nonneg_right (hs.trans (add_le_add le_rfl
+    (mul_le_mul_of_nonneg_left hsqL (by norm_num)))) (show 0≤4*h by positivity)
   have hSqu' : (a none-b none)^2/(4*h)≤
       (q*xs.length-(∑ j,b j))^2/(2*h)+cap^2/(2*h) := hSqu.trans_eq (by ring)
   have hA := hab.trans
-    (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add hSqu' hRate) (by norm_num)) _)
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_left (add_le_add hSqu' hRate) (by norm_num)))
   apply hA.trans_eq
   simp only [q,allMarked,hitsNat]
-  ring
+  ring!
 
 #print axioms actual_marked_hellinger_bill
 end

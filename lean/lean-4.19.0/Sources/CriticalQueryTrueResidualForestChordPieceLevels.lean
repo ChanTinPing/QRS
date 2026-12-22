@@ -56,7 +56,7 @@ theorem forest_internal_chord_tie (C : ForestMarkedChart V X) (H : Finset X)
     have hh := (hC.1 j hj i hp).2
     unfold tie
     split <;> split <;> omega
-  · simp only [tie,hxy,if_false,if_true]
+  · simp only [tie,hxy,ite_false,ite_true]
     omega
 end
 end JSP960.CriticalQuery.FixedSample

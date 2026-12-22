@@ -23,7 +23,7 @@ theorem ordinal_roster_parent_exact (A : AbstractOrdinalFIFO) (hA : ordinalInvar
   | none => simp [ordinalParentOnRoster,h]
   | some k =>
     have hk : k<A.known := (hA.2 _ _ h).trans i.isLt
-    simp only [ordinalParentOnRoster,h,dif_pos hk,Option.some.injEq,Fin.ext_iff]
+    simp only [ordinalParentOnRoster,h,dite_eq_left hk,Option.some.injEq,Fin.ext_iff]
 
 theorem ordinal_roster_parent_lower (A : AbstractOrdinalFIFO) (hA : ordinalInvariant A)
     (i j : Fin A.known) (h : ordinalParentOnRoster A i=some j) : j.val < i.val :=
@@ -102,7 +102,7 @@ def ActualHullSegment.ordinalList {A : AbstractOrdinalFIFO} {hA : ordinalInvaria
 theorem actual_hull_segment_is_parent_chain {A : AbstractOrdinalFIFO} {hA : ordinalInvariant A}
     {marks : Finset (Fin A.known)} {tip : ↥(actualOrdinalHull A marks)}
     (s : ActualHullSegment (hA:=hA) tip) :
-    List.Chain' (fun x y=>A.parent x=some y) (ActualHullSegment.ordinalList (hA:=hA) s) := by
+    List.IsChain (fun x y=>A.parent x=some y) (ActualHullSegment.ordinalList (hA:=hA) s) := by
   unfold ActualHullSegment.ordinalList
   exact labelled_ancestry_segment_full A _ _ (fun w : ↥(actualOrdinalHull A marks)=>w.val.val)
     (fun x y h=>(actual_ordinal_hull_parent_agrees A hA marks x y).mp h)

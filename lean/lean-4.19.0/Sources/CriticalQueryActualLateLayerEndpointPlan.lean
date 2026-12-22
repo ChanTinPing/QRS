@@ -73,11 +73,11 @@ theorem literal_clean_cut_raw_endpoint_plan {W : ℕ} (cap : ℕ)
     (fun i=>(hLD i).2) (fun i=>(hRD i).2) hSep'
   have hLZ : ordinalChainProgress L k=0 := card_eq_zero.mpr (by
     ext i
-    simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+    simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
     exact not_lt_of_ge (hLN i))
   have hRZ : ordinalChainProgress R k=0 := card_eq_zero.mpr (by
     ext i
-    simp only [mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+    simp only [mem_filter,mem_univ,true_and,notMem_empty,iff_false]
     exact not_lt_of_ge (hRN i))
   change ordinalChainProgress L (ordinalFromCounts old).known=0 at hLZ
   change ordinalChainProgress R (ordinalFromCounts old).known=0 at hRZ

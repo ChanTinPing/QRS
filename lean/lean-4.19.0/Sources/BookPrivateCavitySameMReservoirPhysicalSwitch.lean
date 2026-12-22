@@ -11,7 +11,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 abbrev RowState (V : Type*) := Finset V × Finset V
 
 noncomputable def frozenNeighborhood (F : Finset (Sym2 V)) (x : V) : Finset V :=
-  Finset.univ.filter (fun y => Sym2.mk (x,y)∈F)
+  Finset.univ.filter (fun y => Sym2.mk x y∈F)
 
 def addPlacebo (p : Option V) (I : Finset V) : Finset V :=
   p.elim I (fun z => insert z I)
@@ -36,10 +36,10 @@ def placeboPresent (p : Option V) : ℕ := p.elim 0 (fun _=>1)
 theorem rowSwitchOpts_card_presence (F : Finset (Sym2 V)) (uv : Bool) (J I T : Finset V)
     (p : Option V) (hp : p∈rowSwitchOpts F uv J I T) :
     placeboPresent p=J.card%2 ∧ ∀ z : V,p=some z →
-      z∉I ∧ z∉(if uv then T else ∅) ∧ (∀ y∈I,Sym2.mk (y,z)∉F) := by
+      z∉I ∧ z∉(if uv then T else ∅) ∧ (∀ y∈I,Sym2.mk y z∉F) := by
   unfold rowSwitchOpts at hp
   by_cases hJ : J.card%2=1
-  · rw [if_pos hJ] at hp
+  · rw [ite_eq_left hJ] at hp
     obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp hp
     have hZ := (JSP960.BookPrivateCavity.SameM.placebo_mem (frozenNeighborhood F) I
         (if uv then T else ∅) J z).mp hz
@@ -47,9 +47,9 @@ theorem rowSwitchOpts_card_presence (F : Finset (Sym2 V)) (uv : Bool) (J I T : F
     intro x hx
     cases hx
     exact ⟨hZ.2.1,hZ.2.2.1,fun y hy hn => hZ.1 y hy (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hn⟩)⟩
-  · rw [if_neg hJ] at hp
+  · rw [ite_eq_right hJ] at hp
     obtain rfl := Finset.mem_singleton.mp hp
-    exact ⟨by change 0=J.card%2; omega,fun _ h => Option.noConfusion h⟩
+    exact ⟨by change 0=J.card%2; omega,fun _ h => nomatch h⟩
 
 omit [Fintype V] in
 theorem addPlacebo_subset_switch (p : Option V) (I J : Finset V) :
@@ -69,7 +69,7 @@ theorem addPlacebo_card_switch (p : Option V) (I J : Finset V)
   | none => simpa [addPlacebo,placeboPresent] using hc
   | some z =>
     have h := hp z rfl
-    simp [addPlacebo,placeboPresent,Finset.card_insert_of_not_mem (fun hh => h (Finset.mem_sdiff.mp hh).1),hc]
+    simp [addPlacebo,placeboPresent,Finset.card_insert_of_notMem (fun hh => h (Finset.mem_sdiff.mp hh).1),hc]
 
 theorem rowSwitchOutput_size_parity (F : Finset (Sym2 V)) (uv : Bool) (J X : RowState V)
     (pq : Option V × Option V) (hJ₁ : J.1⊆X.1) (hJ₂ : J.2⊆X.2) (hP : pq∈rowSwitchPairs F uv J X) :
@@ -94,7 +94,7 @@ theorem rowSwitchOutput_size_parity (F : Finset (Sym2 V)) (uv : Bool) (J X : Row
 omit [Fintype V] in
 theorem good_placebo_preserves_row (F : Finset (Sym2 V)) (I J : Finset V) (p : Option V)
     (hF : Disjoint F (rowForbidden I))
-    (hp : ∀ z,p=some z → z∉I ∧ ∀ y∈I,Sym2.mk (y,z)∉F) :
+    (hp : ∀ z,p=some z → z∉I ∧ ∀ y∈I,Sym2.mk y z∉F) :
     Disjoint F (rowForbidden (addPlacebo p (I\J))) := by
   apply Finset.disjoint_left.mpr
   intro e he he'
@@ -111,7 +111,7 @@ theorem good_placebo_preserves_row (F : Finset (Sym2 V)) (I J : Finset V) (p : O
     rcases Finset.mem_insert.mp hx with hhx|hhx <;> rcases Finset.mem_insert.mp hy with hhy|hhy
     · exact hne (hhx.trans hhy.symm)
     · apply hz.2 y (Finset.mem_sdiff.mp hhy).1
-      rw [←Sym2.mk_prod_swap_eq (p:=(y,z)),←hhx]
+      rw [Sym2.eq_swap (a := y) (b := z),←hhx]
       exact he
     · apply hz.2 x (Finset.mem_sdiff.mp hhx).1
       rwa [←hhy]
@@ -141,10 +141,12 @@ theorem rowSwitchOutput_good (F : Finset (Sym2 V)) (uv : Bool) (J X : RowState V
   change z∈addPlacebo pq.2 (X.2\J.2) at hz'
   have hFst : z∈X.1 ∨ pq.1=some z := by
     cases h : pq.1 <;> simp_all [addPlacebo,Finset.mem_sdiff,Finset.mem_insert,eq_comm]
-    all_goals tauto
+    exact hz.elim Or.inr (fun h => Or.inl h.1)
+
   have hSnd : z∈X.2 ∨ pq.2=some z := by
     cases h : pq.2 <;> simp_all [addPlacebo,Finset.mem_sdiff,Finset.mem_insert,eq_comm]
-    all_goals tauto
+    exact hz'.elim Or.inr (fun h => Or.inl h.1)
+
   rcases hFst with h|h <;> rcases hSnd with h'|h'
   · exact hd h h'
   · exact (by simpa [huv] using (h2f z h').2.1 : z∉X.1) h

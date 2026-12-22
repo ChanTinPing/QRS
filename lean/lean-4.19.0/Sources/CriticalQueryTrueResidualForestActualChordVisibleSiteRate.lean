@@ -23,7 +23,7 @@ theorem forest_chord_site_rate_first_order
   by_cases hj : j=0
   · subst j
     simpa [forestChordRatePerVertex] using hu
-  rw [forestChordRatePerVertex,if_neg hj]
+  rw [forestChordRatePerVertex,ite_eq_right hj]
   dsimp only
   let F := (1+ε)^(4*j)
   let ρ := (1+ε)^(8*j)
@@ -38,7 +38,7 @@ theorem forest_chord_site_rate_first_order
       _ = k*((2*j*(b+2):ℕ):ℝ)*(2/N)*(F*(1+δ)^(j-1)) := by ring
       _ ≤ _ := hp.trans_eq (by ring)
   have h3 : J^2*B*(p+ρ*u)≤J^2*B*(p+2*u) :=
-    mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_right hρ hu) _) (by unfold B; positivity)
+    mul_le_mul_of_nonneg_left (add_le_add_right (mul_le_mul_of_nonneg_right hρ hu) _) (by unfold B; positivity)
   have h4 : J^(2*j)*ρ*B^(2*j)*u≤2*J^(2*j)*B^(2*j)*u := by
     have h := mul_le_mul_of_nonneg_left hρ
       (show 0≤J^(2*j)*B^(2*j)*u by unfold J B; positivity)

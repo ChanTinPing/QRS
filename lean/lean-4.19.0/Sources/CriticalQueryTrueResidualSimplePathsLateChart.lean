@@ -62,7 +62,7 @@ theorem p3_late_suffix_chart
   refine ⟨hSize,hSub,P,f,a,hB,he,hf,?_,ht⟩
   unfold degreeRoleDecode
   apply List.ext_get
-  · simp [S,d,Nat.sub_sub_self hs]
+  · simp [Nat.sub_sub_self hs]
   · intro j hj hj'
     have hJ : j<s₀ := by simpa [S,d,Nat.sub_sub_self hs] using hj
     have h' := hParents ⟨j,hJ⟩

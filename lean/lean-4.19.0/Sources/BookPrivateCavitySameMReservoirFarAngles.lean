@@ -83,7 +83,7 @@ theorem reservoir_replaceOn_contract_k (Δ : ℕ) (L : Finset E) (A : Finset K) 
         rw [replaceOn_insert]
         field_simp [hnz _ hz',hnz _ hz]
         rfl
-      rw [he,norm_mul,Finset.card_insert_of_not_mem hv,pow_succ,mul_comm]
+      rw [he,norm_mul,Finset.card_insert_of_notMem hv,pow_succ,mul_comm]
       exact mul_le_mul h2 h1 (norm_nonneg _) (pow_nonneg hPos _)
 
 private theorem one_factor_far (a k : ℝ) (t : ℂ) (ha : 0≤a) (ha' : a≤1/16)
@@ -126,7 +126,7 @@ theorem logActivity_far_base
     simp [replaceOn,hx]
   rw [he] at h
   apply h.trans
-  conv_rhs => rw [mul_comm,Real.exp_nat_mul]
+  conv_rhs => rw [mul_comm,Real.exp_natCast_mul]
   have h0 : 0≤1-k*a/2 := by nlinarith [mul_le_mul_of_nonneg_right hk' ha]
   exact pow_le_pow_left₀ h0 (by linarith [Real.add_one_le_exp (-k*a/2)]) _
 
@@ -145,7 +145,7 @@ theorem centeredCharacteristic_far_angle
   have hsmall' : a*(1+(Δ:ℝ))≤k/64 := by dsimp [k]; linarith
   let t : ℂ := (a:ℂ)*Complex.exp (Complex.I*θ)
   have ht : ‖t‖=a := by
-    simp [t,norm_mul,Complex.norm_real,abs_of_nonneg ha,Complex.norm_exp,Complex.mul_re]
+    simp [t,Complex.norm_real,abs_of_nonneg ha,Complex.norm_exp,Complex.mul_re]
   have hc : Real.cos θ≤Real.cos δ := by
     rw [←Real.cos_abs θ]
     exact Real.strictAntiOn_cos.antitoneOn ⟨hδ.le,hδπ⟩ ⟨abs_nonneg _,hθπ⟩ hθ

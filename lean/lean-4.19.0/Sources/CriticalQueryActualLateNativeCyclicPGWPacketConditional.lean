@@ -45,7 +45,7 @@ private theorem native_seeded_canvas_untrimmed_tv (r W H s : ℕ) (hH : 0<H) (hr
     have hO : ¬nativePGWTapeOverflow W H w := fun h=>hn (Or.inr h)
     have hG := native_pgw_forest_legal_of_closed r s W H hr μ hμ w hp hO hF
     unfold seededReferenceCanonicalCanvas
-    rw [if_pos hG])
+    rw [ite_eq_left hG])
   have hU := native_pgw_unfinished_tail s W H μ hμ hμ1 hH
   have hO := native_pgw_overflow_tail s W H μ hμ []
   have hB : eventProb P bad≤eventProb P U+eventProb P O := by
@@ -100,19 +100,13 @@ theorem native_clean_physical_pgw_to_canonical_row
     rw [native_prob_kernel_map_out]
     unfold nativeCyclicCanonicalPgwKernel
     dsimp only
-    rw [if_pos hLeg]
+    rw [ite_eq_left hLeg]
     congr 1
     funext tr
     unfold seededReferenceCanonicalCanvas
     by_cases hGood : nativeCyclicCanonicalForestLegal r W H ls.sum tr
-    · change mapLaw (if nativeCyclicCanonicalForestLegal r W H ls.sum tr
-          then forestPlantedCoreCanvasRelabel (forestPlantedCoreCanvas r W H K ls.sum tr) else dummy none)
-         nativeCyclicCanvasOptionKey=_
-      rw [if_pos hGood,if_pos hGood]
-    · change mapLaw (if nativeCyclicCanonicalForestLegal r W H ls.sum tr
-          then forestPlantedCoreCanvasRelabel (forestPlantedCoreCanvas r W H K ls.sum tr) else dummy none)
-         nativeCyclicCanvasOptionKey=_
-      rw [if_neg hGood,if_neg hGood,map_law_dummy_exact]
+    · rw [ite_eq_left hGood,ite_eq_left hGood]
+    · rw [ite_eq_right hGood,ite_eq_right hGood,map_law_dummy_exact]
       rfl
   change EventTVBound
     (mapLaw (nativePgwClosedCanvasLaw r W H E s μ (by positivity)) nativeCyclicCanvasOptionKey).mass

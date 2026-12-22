@@ -39,7 +39,7 @@ theorem degree_gate_physical_zero_signed_family (g : Graph) (T : Finset Offer)
     let Z := fun τ s=>C.degreeGateParameterClampedLog (M τ) h s s
     let Y := fun τ s=>degreeGateParameterClampedHit (M τ) h s s
     H≤K→
-    (∀ s∈Set.Icc 0 H,‖exp ℝ ((-s) • A)‖≤K) →
+    (∀ s∈Set.Icc 0 H,‖exp ((-s) • A)‖≤K) →
     (∀ i,|((C.offers i).card:ℝ)/h-1|≤ζ ∧ ((C.offers i).card:ℝ)≤2*h) →
     (∀ s∈Set.Ico 0 H,DegreeGateLateSiteBox g T hw (fun τ=>Z τ s) (fun τ=>Y τ s) h s K ζ) →
     ∀ s∈Set.Ioo 0 H,∀ e,
@@ -69,10 +69,10 @@ theorem degree_gate_physical_zero_signed_family (g : Graph) (T : Finset Offer)
     simp_rw [hl,hy]
     exact Hpack
   · have Hcov := hAt.covariance e e
-    rw [if_pos rfl] at Hcov
+    rw [ite_eq_left rfl] at Hcov
     simpa only [pow_two] using Hcov
   · have Hres := hAt.restriction e e (Or.inl rfl)
-    rw [if_pos rfl,sub_zero] at Hres
+    rw [ite_eq_left rfl,sub_zero] at Hres
     have hEq : (∑ τ,(if τ∈C.offers e then (1:ℝ) else 0)*(Z τ s e).d 0) =
         ∑ τ,(Z τ s e).d 0*degreeGateIncWeight τ.1 e.1 := by
       apply sum_congr rfl

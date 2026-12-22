@@ -17,8 +17,8 @@ theorem observedDegree_centered_zero (A : V → V → Bool) (hn : 2≤Fintype.ca
   unfold observedDensity
   have hz : (Fintype.card V : ℝ)*((Fintype.card V : ℝ)-1) ≠ 0 :=
     ne_of_gt (mul_pos (by linarith) (by linarith))
-  field_simp [hz]
-  ring
+  rw [←mul_assoc,mul_div_cancel₀ _ hz,sub_self]
+
 
 theorem centered_sqRows_sum (A : V → V → Bool) (hA : ∀ v,A v v=false)
     (hn : 2≤Fintype.card V) :
@@ -58,7 +58,8 @@ theorem centered_quartic_sum (A : V → V → Bool) (hA : ∀ v,A v v=false)
     · subst w
       simp [hA,centeredAdjacency]
     · cases ha : A v w <;> simp [centeredAdjacency,hvw,ha]
-      all_goals ring
+      ring
+
   have hc (v : V) : (∑ w : V, if v=w then (0:ℝ) else 1) = (Fintype.card V : ℝ)-1 := by
     have ht (w : V) : (if v=w then (0:ℝ) else 1)=1-(if v=w then 1 else 0) := by split <;> norm_num
     simp_rw [ht,Finset.sum_sub_distrib]

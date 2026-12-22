@@ -53,13 +53,13 @@ theorem overlap_C4_bad_le_color_bias (P Q : OutcomeLaw X) (A : X→V→V→Bool)
   cases h₁ : c4StaticWindowBad (A x) <;> cases h₂ : c4BiasWindowBad (A x)
   · have h := radius_quarter_of_color_and_bias (A x) h₁ h₂
     have hw : w=true := decide_eq_true h
-    simp [hw,h₁,h₂,bit]
-  · cases hw : w <;> simp [hw,h₁,h₂,bit,fullWeight_nonneg]
-  · cases hw : w <;> simp [hw,h₁,h₂,bit,hm]
-  · cases hw : w
-    · simp only [h₁,h₂,hw,Bool.not_false,bit,if_true,mul_one]
+    simp [hw,bit]
+  · cases w <;> simp [bit,fullWeight_nonneg]
+  · cases w <;> simp [bit,hm]
+  · cases w
+    · simp only [Bool.not_false,bit,ite_true,mul_one]
       linarith [fullWeight_nonneg P x]
-    · simp [h₁,h₂,hw,bit]
+    · simp [bit]
       exact add_nonneg hm (fullWeight_nonneg P x)
 
 /-- Physical same-edge-count separation criterion, with the true 8/3 centre and

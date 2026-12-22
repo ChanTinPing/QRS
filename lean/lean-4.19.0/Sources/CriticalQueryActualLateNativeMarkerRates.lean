@@ -21,8 +21,8 @@ theorem literal_host_relative_variance_eq_energy (G : SimpleGraph V) [DecidableR
   unfold terminalRelativeDegreeVariance forestUniformMean
   rw [card_univ]
   change (∑ x,(1-degreeReal G x/D)^2)/(Fintype.card V:ℝ)=_
-  have he (x : V) : (1-degreeReal G x/D)^2=(degreeReal G x-D)^2/D^2 := by field_simp [hD.ne']; ring
-  simp only [he,←sum_div,euclid,Real.sq_sqrt (by positivity : 0≤∑ x,(degreeReal G x-D)^2)]
+  have he (x : V) : (1-degreeReal G x/D)^2=(degreeReal G x-D)^2/D^2 := by field_simp [show D≠0 from hD.ne']; ring
+  simp only [he,←sum_div,euclid]
   rw [div_div,mul_comm]
   change _=Real.sqrt (∑ x,(degreeReal G x-D)^2)^2/_
   rw [Real.sq_sqrt (by positivity)]
@@ -45,8 +45,10 @@ theorem literal_host_abs_degree_mean_upper [Nonempty V]
   have hA : euclid f≤E*R*√R := by
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
     rw [mul_pow,mul_pow,Real.sq_sqrt hR0.le]
-    convert hEnergy using 1 <;> ring
-  exact hC.trans ((div_le_div_of_nonneg_right hA hR0.le).trans_eq (by field_simp [hR0.ne']; ring))
+    convert hEnergy using 1
+    · rfl
+    ring
+  exact hC.trans ((div_le_div_of_nonneg_right hA hR0.le).trans_eq (by field_simp [hR0.ne']))
 
 set_option maxHeartbeats 1100000 in
 theorem literal_mark_rate_bill_native_scale
@@ -108,13 +110,13 @@ theorem literal_mark_rate_bill_native_scale
     have hDr : D/N≤1/R := by
       rw [hNs]
       have h := div_le_div_of_nonneg_right hDU (sq_nonneg R)
-      exact h.trans_eq (by field_simp [hR0.ne']; ring)
+      exact h.trans_eq (by field_simp [hR0.ne'])
     have h := mul_le_mul hTone hDr (div_nonneg hD.le hN0.le) (show 0≤(24+12*E+E^2)/w by positivity)
     rw [mul_div_assoc]
     refine h.trans_eq ?_
     have he : (1/w)*(1/R)=w/R^2 := by
       rw [←hw2]
-      field_simp [hw.ne']; ring
+      field_simp [hw.ne']
     have hFactor : (24+12*E+E^2)/w*(1/R)=(24+12*E+E^2)*((1/w)*(1/R)) := by ring
     rw [hFactor,he]
     ring
@@ -122,7 +124,7 @@ theorem literal_mark_rate_bill_native_scale
     have hc : D/(N-1)≤2/R := by
       have h := div_le_div_of_nonneg_left hD.le (show 0<N/2 by positivity) hNhalf
       have hh := div_le_div_of_nonneg_right hDU (show 0≤N/2 by positivity)
-      exact h.trans (hh.trans_eq (by rw [hNs]; field_simp [hR0.ne']; ring))
+      exact h.trans (hh.trans_eq (by rw [hNs]; field_simp [hR0.ne']))
     have hc' : D/(N*(N-1))≤2/R^2 := by
       rw [mul_comm N (N-1),←div_div]
       have hh := div_le_div_of_nonneg_right (hc.trans ((div_le_one hR0).mpr hR)) hN0.le
@@ -131,7 +133,7 @@ theorem literal_mark_rate_bill_native_scale
     have hNr : 1/N=1/R^2 := by rw [hNs]
     rw [hNr]
     have hs := div_le_div_of_nonneg_right (show (3:ℝ)≤3*w by linarith) (sq_nonneg R)
-    have hh := add_le_add_left hc' (1/R^2)
+    have hh := add_le_add_right hc' (1/R^2)
     exact hh.trans ((show 1/R^2+2/R^2=3/R^2 by ring).trans_le hs)
   unfold FixedRawHostWindow.rateBill
   push_cast

@@ -35,7 +35,7 @@ theorem static_fullColor_from_forcedPath_limits
   let m (i : I) := physicalColorCenter (A i)
   let Lead (i : I) := (m i*forcedPathCount (A i) 1+forcedPathCount (A i) 2)/(4*(d i)^5)
   have hd₂ : Tendsto (fun i => (d i)^2) l atTop := by
-    simpa only [Function.comp_apply,Real.rpow_two] using (tendsto_rpow_atTop (show (0:ℝ)<2 by norm_num)).comp hd
+    simpa only [Function.comp_def,Real.rpow_two] using (tendsto_rpow_atTop (show (0:ℝ)<2 by norm_num)).comp hd
   have hM : Tendsto m l (𝓝 (b^2)) := by
     have h1 : Tendsto (fun i => 1-4/(d i)^2) l (𝓝 1) := by
       simpa only [sub_zero] using (hd₂.const_div_atTop (4:ℝ)).const_sub (1:ℝ)
@@ -47,7 +47,7 @@ theorem static_fullColor_from_forcedPath_limits
     rw [hS]
     have hpos : 0<d i := by linarith
     field_simp [hpos.ne']
-    ring
+
   have hLead : Tendsto Lead l (𝓝 (b^5)) := by
     have h := ((hM.mul hP₁).add hP₂).div_const 4
     have hI : (b^2*(2*b^3)+2*b^5)/4=b^5 := by ring
@@ -102,7 +102,7 @@ theorem static_C4_coefficient_from_color_and_bias {I : Type*} (l : Filter I)
          centeredC4Capacity (A i)) l (𝓝 2) := by
   let T (i : I) := signedC4 (centeredAdjacency (A i) (observedDensity (A i)))
   have hd₂ : Tendsto (fun i => (d i)^2) l atTop := by
-    simpa only [Function.comp_apply,Real.rpow_two] using (tendsto_rpow_atTop (show (0:ℝ)<2 by norm_num)).comp hd
+    simpa only [Function.comp_def,Real.rpow_two] using (tendsto_rpow_atTop (show (0:ℝ)<2 by norm_num)).comp hd
   have hNorm (k : ℝ) : Tendsto (fun i=>1-k/(d i)^2) l (𝓝 1) := by
     simpa only [sub_zero] using (hd₂.const_div_atTop k).const_sub (1:ℝ)
   have h13 : Tendsto (fun i=>1-3/(d i)^2) l (𝓝 1) := hNorm 3
@@ -122,7 +122,7 @@ theorem static_C4_coefficient_from_color_and_bias {I : Type*} (l : Filter I)
     have he : (d i)^2-3≠0 := by intro hh; nlinarith [sq_nonneg (d i-2)]
     have he' : 1-3/(d i)^2≠0 := by intro hh; field_simp [hd0.ne'] at hh; exact he (by linarith)
     field_simp [hd0.ne',he']
-    ring
+
   have hC : Tendsto (fun i=>centeredC4Capacity (A i)/(d i)^3) l (𝓝 (b^5/8)) := by
     have h := ((((hNorm 1).mul (hNorm 2)).mul (hNorm 3)).mul (hDen.pow 5)).div_const 8
     simp only [one_mul] at h
@@ -132,7 +132,7 @@ theorem static_C4_coefficient_from_color_and_bias {I : Type*} (l : Filter I)
     rw [hS]
     have hd0 : 0<d i := by linarith
     field_simp [hd0.ne']
-    ring
+
   have hB : b^5/8≠0 := (div_pos (pow_pos hb _) (by norm_num)).ne'
   have h := hT.div hC hB
   have hEq : (b^5/4)/(b^5/8)=2 := by field_simp [hb.ne']; ring

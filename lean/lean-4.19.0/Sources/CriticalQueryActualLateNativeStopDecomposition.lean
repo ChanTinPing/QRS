@@ -49,7 +49,7 @@ theorem native_partition_total_variation_charge (P : FiniteLaw A) (stop : A→Op
   refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
   · rw [probability_eq_pathMean_indicator]
     exact native_path_mean_abs_bound_by_cost P _ _
-      (fun x hx=>by by_cases he : stop x=none <;> simp only [he,if_true,if_false,abs_zero,le_refl,hmiss x hx])
+      (fun x hx=>by by_cases he : stop x=none <;> simp only [he,ite_true,ite_false,abs_zero,le_refl,hmiss x hx])
   · exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum (fun j hj=>hb j (Nat.le_of_lt_succ (mem_range.mp hj))))
 
 #print axioms native_partition_total_variation_charge

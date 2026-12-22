@@ -11,7 +11,7 @@ noncomputable section
 
 theorem degree_gate_influence_path {bad : Offer→Prop} {A : List Offer} {t : Offer}
     (h : DegreeGateInfluence bad A t) :
-    ∃ P : List Offer,P.Sublist A ∧ P.Chain' degreeGateShare ∧
+    ∃ P : List Offer,P.Sublist A ∧ P.IsChain degreeGateShare ∧
       (∃ f∈P.head?,bad f) ∧ P.getLast?=some t := by
   induction h with
   | @start A t ht =>
@@ -37,7 +37,7 @@ theorem degree_gate_influence_path {bad : Offer→Prop} {A : List Offer} {t : Of
 theorem degree_gate_scan_difference_path (l r : Offer→Bool) (A : List Offer)
     (G : Finset Edge) (e : Edge)
     (h : ¬(e∈degreeGateSetScan l A G ↔ e∈degreeGateSetScan r A G)) :
-    ∃ P : List Offer,P.Sublist A ∧ P.Chain' degreeGateShare ∧
+    ∃ P : List Offer,P.Sublist A ∧ P.IsChain degreeGateShare ∧
       (∃ f∈P.head?,l f≠r f) ∧ ∃ t∈P.getLast?,e∈t.edges := by
   obtain ⟨t,ht,w⟩ := degree_gate_scan_difference_has_chronological_witness l r A G e h
   obtain ⟨P,hs,hc,hh,hl⟩ := degree_gate_influence_path w

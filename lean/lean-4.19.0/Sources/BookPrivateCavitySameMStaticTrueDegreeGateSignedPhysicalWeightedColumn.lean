@@ -79,9 +79,9 @@ theorem degree_gate_raw_weighted_column_same (T : Finset Offer) (τ : Offer) (b 
         unfold degreeGateIncDegree
         exact_mod_cast card_le_card (show (T.filter (fun q=>i∈q.edges ∧ ∃ j∈τ.edges,j∈q.edges))⊆T.filter (fun q=>i∈q.edges) from
           fun q hq=>mem_filter.mpr ⟨(mem_filter.mp hq).1,(mem_filter.mp hq).2.1⟩)
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       exact (mul_le_mul H (hB i hi) (hb i) hR).trans (le_add_of_nonneg_left (mul_nonneg (by norm_num : (0:ℝ)≤3) (hb i)))
-    · rw [if_neg hi,add_zero]
+    · rw [ite_eq_right hi,add_zero]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast degree_gate_fixed_gate_nonspecial_triangle_count T τ i hi) (hb i)
   refine (sum_le_sum fun i _=>hOne i).trans ?_
   rw [sum_add_distrib,←mul_sum,←sum_filter,sum_const,nsmul_eq_mul]
@@ -91,7 +91,7 @@ theorem degree_gate_raw_weighted_column_same (T : Finset Offer) (τ : Offer) (b 
   have h' := mul_le_mul_of_nonneg_right hCount (show 0≤R*B from by
     obtain ⟨i,hi⟩ : τ.edges.toFinset.Nonempty := by rw [←card_pos,degree_gate_offer_card]; decide
     exact mul_nonneg hR ((hb i).trans (hB i (List.mem_toFinset.mp hi))))
-  exact add_le_add_left (h'.trans_eq (by ring)) _
+  exact add_le_add_right (h'.trans_eq (by ring)) _
 
 end
 end JSP960.BookPrivateCavity

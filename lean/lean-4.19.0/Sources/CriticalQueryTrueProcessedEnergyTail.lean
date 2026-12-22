@@ -34,8 +34,8 @@ theorem actual_canonical_processed_energy_tail
      sliceMean P r (fun S=>if ¬good S then 1 else 0)≤_ by
       refine (sliceMean_mono P r _ _ (fun S=>?_)).trans hTail'
       by_cases h : good S
-      · rw [if_neg (not_not_intro h),if_neg (not_lt.mpr h)]
-      · rw [if_pos h,if_pos (lt_of_not_ge h)])
+      · rw [ite_eq_right (not_not_intro h),ite_eq_right (not_lt.mpr h)]
+      · rw [ite_eq_left h,ite_eq_left (lt_of_not_ge h)])
   apply le_trans ?_ hh
   apply probability_mono
   intro tr hBad hGood
@@ -45,11 +45,11 @@ theorem actual_canonical_processed_energy_tail
     fun x hx=>C.retained_subset (mem_powersetCard.mp hSS).1 K (le_refl K) (mem_union_left _ hx)
   have hBnd := tail_subset_splitting f h0 t ht S (C.state K).processed hSub K (C.processed_card K (le_refl K))
   have hFin : (C.state K)=(truePathCursor G T K tr K).state := by
-    rw [truePathCursor,dif_neg (Nat.lt_irrefl K)]
+    rw [truePathCursor,dite_eq_right (Nat.lt_irrefl K)]
     exact hEnd
   rw [hFin] at hBnd
   have hOk : (∑ x∈S,topTail f t x)≤b := hg
-  exact not_lt_of_ge (hBnd.trans (add_le_add_left hOk _)) hBad
+  exact not_lt_of_ge (hBnd.trans (add_le_add_right hOk _)) hBad
 
 #print axioms actual_canonical_processed_energy_tail
 end

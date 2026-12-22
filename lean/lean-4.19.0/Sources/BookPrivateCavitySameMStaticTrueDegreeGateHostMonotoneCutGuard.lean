@@ -18,7 +18,7 @@ theorem degree_gate_trackingHit_zero_if_closed_true (T : Finset Offer) (F : Fins
   | succ n ih =>
     by_cases h : stop z ∨ ¬(ordinaryChoices T z.graph F).Nonempty
     · exact trackingHit_stop _ _ _ _ _ _ (hQ z hz) h
-    · push_neg at h
+    · push Not at h
       rw [trackingHit_go _ _ _ _ _ _ (hQ z hz) h.1 h.2]
       simp only [sum_eq_zero (fun q hq=>ih _ (hStay z q hz hq)),zero_div]
 
@@ -45,7 +45,7 @@ theorem degree_gate_graph_monotone_bad_at_cut (T : Finset Offer) (F : Finset Edg
     have hQ' : ¬(z.index=c ∧ bad z.graph) := fun h=>Nat.ne_of_lt hlo h.1
     by_cases hS : stop z ∨ ¬(ordinaryChoices T z.graph F).Nonempty
     · rw [trackingHit_stop _ _ _ _ _ _ hQ hS,trackingHit_stop _ _ _ _ _ _ hQ' hS]
-    · push_neg at hS
+    · push Not at hS
       have hNe : (ordinaryChoices T z.graph F).Nonempty := hS.2
       rw [Nat.add_succ,trackingHit_go _ _ _ _ _ _ hQ hS.1 hNe,
         trackingHit_go _ _ _ _ _ _ hQ' hS.1 hNe]
@@ -82,7 +82,7 @@ theorem degree_gate_graph_monotone_before_stop_bad_at_cut (T : Finset Offer) (F 
     have hQ' : ¬(z.index=c ∧ ¬stop z ∧ bad z.graph) := fun h=>Nat.ne_of_lt hlo h.1
     by_cases hS : stop z ∨ ¬(ordinaryChoices T z.graph F).Nonempty
     · rw [trackingHit_stop _ _ _ _ _ _ hQ hS,trackingHit_stop _ _ _ _ _ _ hQ' hS]
-    · push_neg at hS
+    · push Not at hS
       have hNe : (ordinaryChoices T z.graph F).Nonempty := hS.2
       rw [Nat.add_succ,trackingHit_go _ _ _ _ _ _ hQ hS.1 hNe,
         trackingHit_go _ _ _ _ _ _ hQ' hS.1 hNe]

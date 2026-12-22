@@ -18,7 +18,7 @@ theorem degree_gate_restricted_tape_measurable {A : Type*} (g : A→DegreeGateWo
   · have h : ∀ x,degreeGateRestrictedTapeExtend g x z=x (Classical.choose hz) := by
       intro x
       unfold degreeGateRestrictedTapeExtend Function.extend
-      rw [dif_pos (show ∃ a,g a=z from hz)]
+      rw [dite_eq_left (show ∃ a,g a=z from hz)]
     simp_rw [h]
     exact measurable_pi_apply _
   · have h : ∀ x,degreeGateRestrictedTapeExtend g x z=0 := fun _=>Function.extend_apply' _ _ _ hz

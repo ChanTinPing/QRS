@@ -19,8 +19,8 @@ local instance (P : Prop) : Decidable P := Classical.propDecidable P
 the original labels. Undirected adjacency uses the same canonical edge. -/
 def removalSimpleGraph (n : ℕ) (g : Graph) : SimpleGraph (Fin n) where
   Adj x y := x≠y ∧ canonicalEdge x.val y.val∈g
-  symm x y h := ⟨h.1.symm,by simpa only [canonicalEdge,min_comm,max_comm] using h.2⟩
-  loopless x h := h.1 rfl
+  symm := ⟨fun x y h => ⟨h.1.symm,by simpa only [canonicalEdge,min_comm,max_comm] using h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 theorem removal_simple_initial_complete (n : ℕ) :
     removalSimpleGraph n (physicalCompleteGraph n) = ⊤ := by
@@ -73,7 +73,7 @@ theorem removal_uniform_spectral_of_moments (n : ℕ) (hn : 0<n)
     intro r hr
     change (if Q (L r) then D.weight r else 0)=D.weight r*q (L r)
     rw [hq]
-    by_cases hQ : Q (L r) <;> simp only [if_pos,if_neg,if_false,if_true,hQ,mul_one,mul_zero]
+    by_cases hQ : Q (L r) <;> simp only [ite_eq_left,ite_false,hQ,mul_one,mul_zero]
   have hMain := forest_spectral_fail_mass D.outcomes D.weight (fun r=>removalSimpleGraph n (L r)) H
     d u a hd hu ha ha1 hn' D.weight_nonneg D.total
     (show d*(1-u)≤forestExpect D.outcomes D.weight (fun r=>removalDegreeReward n (L r)) from
@@ -85,8 +85,8 @@ theorem removal_uniform_spectral_of_moments (n : ℕ) (hn : 0<n)
       intro F
       unfold removalSpectralFailReward bit
       by_cases hh : forestSpectralOpOK H (removalSimpleGraph n F) (26*d^2*a^(1/3:ℝ))
-      · dsimp only [H] at hh ⊢; simp [hh]
-      · dsimp only [H] at hh ⊢; simp [hh])
+      · dsimp only [H] at hh ⊢; simp
+      · dsimp only [H] at hh ⊢; simp)
   have h2 := heP (fun g=>¬forestDegreeAtMeanOK H (removalSimpleGraph n g) d a)
     (removalDegreeFailReward n d a) (by
       intro F

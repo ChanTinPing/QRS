@@ -39,7 +39,7 @@ theorem forest_expansion_roster_perm_core (C : ForestMarkedChart V X)
     apply (((List.reverse_perm (forestCutExpansionSlots C J w i)).append_right [i]).append ih).trans
     have hswap : ([i] ++ B.flatMap (forestCutExpansionSlots C J w)).Perm
         (B.flatMap (forestCutExpansionSlots C J w) ++ [i]) := List.perm_append_comm
-    simpa only [List.append_assoc,List.singleton_append] using
+    simpa only [List.append_assoc,List.singleton_append,List.cons_append,List.nil_append] using
       (hswap.append_right B).append_left (forestCutExpansionSlots C J w i)
 
 /-- Exact equality of the expanded physical joint integral and the old cut

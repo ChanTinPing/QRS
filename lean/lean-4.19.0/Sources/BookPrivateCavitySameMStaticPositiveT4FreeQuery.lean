@@ -20,10 +20,11 @@ theorem t4_fin_book_query_eq (r n : ℕ) (f : (Bool⊕Fin r) ↪ Fin n)
       t4SeedHit (t4BookHostSeed f) (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) a) := by
   classical
   apply Bool.eq_iff_iff.mpr
-  have hne (b : Bool) (i : Fin r) : f (.inl b)≠f (.inr i) := fun h=>Sum.noConfusion (f.injective h)
-  simp only [t4BookQuery,decide_eq_true_eq,t4FinAdj,finiteTerminalGraphBool,Equiv.refl_apply,
-    hne,if_false,t4SeedHit_spec,t4_book_seed_image,image_subset_iff,mem_univ,forall_true_left,Prod.forall,
+  rw [t4BookQuery, decide_eq_true_eq]
+  simp only [t4FinAdj,finiteTerminalGraphBool,Equiv.refl_apply,
+    t4SeedHit_spec,t4_book_seed_image,image_subset_iff,mem_univ,forall_true_left,Prod.forall,
     List.mem_toFinset]
+  exact forall_congr' fun _ => forall_congr' fun _ => decide_eq_true_iff
 
 theorem t4_weightedTest_fullWeight {X : Type*} [Fintype X] [DecidableEq X] (D : OutcomeLaw X) (f : X→Bool) :
     weightedTest (fullWeight D) f=prob D f := by
@@ -31,7 +32,7 @@ theorem t4_weightedTest_fullWeight {X : Type*} [Fintype X] [DecidableEq X] (D : 
   unfold weightedTest
   apply sum_congr rfl
   intro a _
-  cases h : f a <;> simp [h,bit]
+  cases f a <;> simp [bit]
 
 theorem t4_book_single_weighted_eq (r n : ℕ) (f : (Bool⊕Fin r)↪Fin n) :
     weightedTest (fullWeight (t4RankN n)) (fun a=>t4BookQuery (t4FinAdj n a) f) =
@@ -74,7 +75,7 @@ theorem t4_small_host_upper (η : ℝ) (hη : 0<η) :
         have hn0 : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
         have hp : 0<(t4Nominal n)^k := by unfold t4Nominal; positivity
         exact ((div_lt_iff₀ hp).mp (by linarith only [hUp])).le
-      · push_neg at hTF
+      · push Not at hTF
         obtain ⟨t,ht⟩ := hTF
         rw [forest_native_template_triangle_zero n F t ht]
         unfold t4Nominal

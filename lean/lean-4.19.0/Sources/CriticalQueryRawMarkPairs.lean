@@ -25,22 +25,22 @@ theorem mark_multi_debt_ordered_pairs (P : FiniteLaw Z) (M : Z→Finset A) :
       tauto
     rw [hS,sum_const,nsmul_eq_mul,mul_one,offDiag_card]
     by_cases h : 2≤(M z).card
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hi : 1≤(M z).card-1 := by omega
       apply Nat.cast_le.mpr
       calc
         (M z).card=(M z).card*1 := (mul_one _).symm
         _≤(M z).card*((M z).card-1) := Nat.mul_le_mul_left _ hi
         _=_ := by rw [Nat.mul_sub_left_distrib,mul_one]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       positivity
   have hMean : markMultiWeight (mapLaw P M)=
       pathMean (mapLaw P M) (fun H=>if 2≤H.card then (H.card:ℝ) else 0) := by
     unfold markMultiWeight pathMean
     exact sum_congr rfl (fun H _=>by
       by_cases h : 2≤H.card
-      · simp only [if_pos h]
-      · simp only [if_neg h,mul_zero])
+      · simp only [ite_eq_left h]
+      · simp only [ite_eq_right h,mul_zero])
   rw [hMean,pathMean_mapLaw]
   have H := sum_le_sum (s:=(univ : Finset Z)) (fun z _=>mul_le_mul_of_nonneg_left (hStep z) (P.nonneg z))
   unfold pathMean
@@ -53,8 +53,8 @@ theorem mark_multi_debt_ordered_pairs (P : FiniteLaw Z) (M : Z→Finset A) :
   apply sum_congr rfl
   intro z _
   by_cases h : ef.1∈M z ∧ ef.2∈M z
-  · rw [if_pos h,if_pos h,mul_one]
-  · rw [if_neg h,if_neg h,mul_zero]
+  · rw [ite_eq_left h,ite_eq_left h,mul_one]
+  · rw [ite_eq_right h,ite_eq_right h,mul_zero]
 
 #print axioms mark_multi_debt_ordered_pairs
 end

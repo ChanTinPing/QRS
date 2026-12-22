@@ -24,7 +24,7 @@ theorem forest_good_root_not_old (H : Finset X) (G : SimpleGraph X) (p : Option 
   | some z =>
     by_cases he : x=z
     · subst z
-      exact G.loopless x ((mem_filter.mp hx).2)
+      exact G.loopless.irrefl x ((mem_filter.mp hx).2)
     · exact h (mem_erase.mpr ⟨he,hs⟩)
 
 theorem forest_induced_labels_exact_card (H : Finset X) (G : SimpleGraph X)
@@ -56,7 +56,7 @@ theorem forest_induced_labels_exact_card (H : Finset X) (G : SimpleGraph X)
       rcases mem_union.mp hy with hy|hy
       · exact disjoint_left.mp hC hy (mem_insert_of_mem hz)
       · exact disjoint_left.mp hT hy (mem_insert_of_mem (mem_union_left _ hz))
-    · rw [card_insert_of_not_mem (fun h=> (mem_union.mp h).elim hxc hxs),card_union_of_disjoint hcs,hCC,hTC]
+    · rw [card_insert_of_notMem (fun h=> (mem_union.mp h).elim hxc hxs),card_union_of_disjoint hcs,hCC,hTC]
       omega
 
 /-- The only retained links to the earlier roster go from the designated

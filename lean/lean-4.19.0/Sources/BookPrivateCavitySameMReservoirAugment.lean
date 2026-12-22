@@ -34,7 +34,7 @@ theorem pairedRoster_card (F : Finset (Finset E)) (g : Finset E → Finset E) :
     (pairedRoster F g).card=∑ I∈F,(g I).card := by
   unfold pairedRoster
   rw [Finset.card_biUnion]
-  · simp [Finset.card_product]
+  · simp
   · intro I _ J _ hIJ
     refine Finset.disjoint_left.mpr fun p hp hq => hIJ ?_
     have hi := Finset.mem_singleton.mp (Finset.mem_product.mp hp).1
@@ -72,7 +72,7 @@ theorem exactRoster_augmentation (L : Finset E) (A : Finset K) (C : K→Finset E
       obtain ⟨hsub,_,hc,he,hn,hC⟩ := hF r hr
       apply (pairedRoster_mem _ _ (f r)).mpr
       exact ⟨(exactRoster_mem _ _ _ _ _).mpr
-        ⟨Finset.insert_subset he hsub,hC,by simp [f,Finset.card_insert_of_not_mem hn,hc]⟩,
+        ⟨Finset.insert_subset he hsub,hC,by simp [f,Finset.card_insert_of_notMem hn,hc]⟩,
         Finset.mem_insert_self _ _⟩
     · intro hp
       obtain ⟨hI,he⟩ := (pairedRoster_mem _ _ p).mp hp
@@ -87,7 +87,7 @@ theorem exactRoster_augmentation (L : Finset E) (A : Finset K) (C : K→Finset E
         rw [Finset.card_erase_of_mem he,hc]
         exact Nat.add_sub_cancel _ _
       · exact Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr
-          ⟨hsub he,Finset.not_mem_erase _ _⟩,by simpa only [heq] using hC⟩
+          ⟨hsub he,Finset.notMem_erase _ _⟩,by simpa only [heq] using hC⟩
   have hinj : Set.InjOn f ↑F := by
     intro p hp p' hp' he
     have hy := congrArg Prod.snd he

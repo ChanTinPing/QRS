@@ -47,6 +47,7 @@ theorem fixed_count_causal_raw_replacement_debt [DecidableEq A]
       funext w
       cases w
       simp [fixedCountStampedTruth]
+      rfl
     change probability (nilLaw : FiniteLaw (Path (X×A) 0)) _≤0
     rw [he]
     simp [probability]

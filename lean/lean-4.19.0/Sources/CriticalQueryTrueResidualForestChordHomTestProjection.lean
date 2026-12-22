@@ -19,7 +19,7 @@ theorem forest_hom_test_full_integral (H : Finset X) (G : SimpleGraph X)
   classical
   let A := forestLabelings H G t none
   let E := forest_labeling_positions_equiv (X:=X) t
-  letI : Fintype (ForestLabeling X t) := Fintype.ofEquiv _ E.symm
+  let : Fintype (ForestLabeling X t) := Fintype.ofEquiv _ E.symm
   let W := fun a=>Q (E a)*forestHomFactorWeight H G t none a
   let U := univ.filter (fun a : ForestLabeling X t=>∀ i,forestPosLabel t a i∈H)
   have hPos (g : ForestPosition t→X) (i : ForestPosition t) :
@@ -58,12 +58,12 @@ theorem forest_hom_test_full_integral (H : Finset X) (G : SimpleGraph X)
       exact mem_filter.mpr ⟨mem_univ _,(forest_hom_labeling_position_iff H G t none a).mp ha |>.1⟩
     · intro a hU hNot
       unfold W
-      rw [forest_hom_factor_exact,if_neg hNot,mul_zero]
+      rw [forest_hom_factor_exact,ite_eq_right hNot,mul_zero]
   rw [←hS2]
   apply sum_congr rfl
   intro a ha
   unfold W
-  rw [forest_hom_factor_exact,if_pos ha,div_eq_mul_one_div,one_mul]
+  rw [forest_hom_factor_exact,ite_eq_left ha,div_eq_mul_one_div,one_mul]
   simp [E,div_eq_mul_inv]
 /-- Exact physical uniform-hom expectation projected to an actual marked
 Steiner chart, for any supported test. -/
@@ -87,9 +87,10 @@ theorem forest_hom_test_projection (H : Finset X) (G : SimpleGraph X)
   intro Q hQ f hf
   let L := J++T.toList
   have hL : L.Nodup := List.nodup_append.mpr
-    ⟨hJn,T.nodup_toList,fun v hv hvt=>by
+    ⟨hJn,T.nodup_toList,fun v hv w hvt hvw=>by
+      subst w
       have hInJ : v∈J.toFinset := List.mem_toFinset.mpr hv
-      have hInT : v∈T := by simpa using hvt
+      have hInT : v∈T := by simpa using! hvt
       rw [hJ] at hInJ
       exact (mem_sdiff.mp hInJ).2 hInT⟩
   have hLU : L.toFinset=univ := by

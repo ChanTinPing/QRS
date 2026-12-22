@@ -17,18 +17,18 @@ theorem actual_ordered_sample_positive_implies_true_positive
     0<(orderedTrueTape G W j T).mass w := by
   classical
   let A := Path (IntegerAction W×OrderedArrival W V) j
-  letI : DecidableEq (A×Finset V) := Classical.decEq _
+  let : DecidableEq (A×Finset V) := Classical.decEq _
   let Q := orderedSampleJoint G T W j
   let f := fun z : Finset V×A=>(z.2,z.1∩(orderedForwardCursor G W j T z.2).state.unseen)
   have hSlice : 0<(retainedSliceLaw T.state.unseen T.quota T.valid).mass S := by
     change 0<(if S∈T.state.unseen.powersetCard T.quota then 1/((T.state.unseen.powersetCard T.quota).card:ℝ) else 0)
-    rw [if_pos hS]
+    rw [ite_eq_left hS]
     exact one_div_pos.mpr (Nat.cast_pos.mpr (card_pos.mpr ⟨S,hS⟩))
   have hJ : 0<Q.mass (S,w) := mul_pos hSlice hW
   have hM : 0<(mapLaw Q f).mass (f (S,w)) := by
     unfold mapLaw pushMass
     exact hJ.trans_le (by
-      simpa only [if_pos rfl] using single_le_sum (f:=fun z=>if f z=f (S,w) then Q.mass z else 0)
+      simpa only [ite_eq_left rfl] using! single_le_sum (f:=fun z=>if f z=f (S,w) then Q.mass z else 0)
         (fun z _=>by by_cases he : f z=f (S,w) <;> simp [he,Q.nonneg z])
         (mem_univ (S,w)))
   have hLaw := ordered_sample_joint_true_tape_and_residual G T W j hCap
@@ -78,13 +78,14 @@ theorem true_stopped_sample_roster_concatenation
   refine ⟨hQ,?_,?_,?_⟩
   · apply List.nodup_append.mpr
     refine ⟨hN,R.nodup_toList,?_⟩
-    intro z hz hq
+    intro z hz w hq he
+    subst w
     have hZ : z∈F.state.processed := hL ▸ List.mem_toFinset.mpr hz
     have hRr : z∈R := mem_toList.mp hq
     rw [hR] at hRr
     exact (mem_sdiff.mp hRr).2 hZ
   · rw [List.toFinset_append,toList_toFinset,hL,hR,union_sdiff_of_subset hSub]
-  · rw [List.length_append,length_toList,←List.toFinset_card_of_nodup hN,hL,hR,card_sdiff hSub,
+  · rw [List.length_append,length_toList,←List.toFinset_card_of_nodup hN,hL,hR,card_sdiff_of_subset hSub,
       (mem_powersetCard.mp hS).2]
     exact Nat.add_sub_of_le (by rw [←(mem_powersetCard.mp hS).2]; exact card_le_card hSub)
 

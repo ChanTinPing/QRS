@@ -18,10 +18,10 @@ theorem native_acyclic_has_no_chordless_support (G : SimpleGraph V) (C : Finset 
   have hj : j+1=0 := by
     apply Fin.ext
     rw [Fin.val_add]
-    simp [j,Fin.val_one,Nat.mod_eq_of_lt (show 1<m+1 by omega)]
+    simp [j,Nat.mod_eq_of_lt (show 1<m+1 by omega)]
   have hLast : G.Adj (e j) (e 0) := by simpa only [hj] using hA j
   have hBridge := (isAcyclic_iff_forall_adj_isBridge.mp hG) hLast
-  have hD := (isBridge_iff.mp hBridge).2
+  have hD := isBridge_iff.mp hBridge
   apply hD
   let H := G \ fromEdgeSet {s(e j,e 0)}
   have hStep (i : ℕ) (hi : i<m) :
@@ -29,7 +29,7 @@ theorem native_acyclic_has_no_chordless_support (G : SimpleGraph V) (C : Finset 
     have hs : (⟨i,by omega⟩ : Fin (m+1))+1=⟨i+1,by omega⟩ := by
       apply Fin.ext
       rw [Fin.val_add]
-      simp [Fin.val_one,Nat.mod_eq_of_lt (show 1<m+1 by omega),Nat.mod_eq_of_lt (show i+1<m+1 by omega)]
+      simp [Nat.mod_eq_of_lt (show 1<m+1 by omega),Nat.mod_eq_of_lt (show i+1<m+1 by omega)]
     have hP := hA (⟨i,by omega⟩ : Fin (m+1))
     rw [hs] at hP
     have hNe : s(e ⟨i,by omega⟩,e ⟨i+1,by omega⟩) ≠ s(e j,e 0) := by
@@ -55,7 +55,7 @@ theorem native_acyclic_has_no_chordless_support (G : SimpleGraph V) (C : Finset 
 theorem native_acyclic_has_empty_catalog (G : SimpleGraph V) (K : Finset ℕ) (hG : G.IsAcyclic) :
     forestCoreCatalogLengths G K=∅ := by
   ext C
-  simp only [not_mem_empty,iff_false]
+  simp only [notMem_empty,iff_false]
   intro hC
   exact native_acyclic_has_no_chordless_support G C hG (mem_filter.mp hC).2.2
 

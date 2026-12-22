@@ -34,7 +34,7 @@ theorem forestAttachmentRoster_count (N : V→Finset V) (d : ℕ)
             Finset.card_biUnion_le
       _ ≤ ∑ _p∈outwardAttachmentRoster N S k,t^ks.length*d^ks.sum :=
         Finset.sum_le_sum hbound
-      _ = (outwardAttachmentRoster N S k).card*(t^ks.length*d^ks.sum) := by simp [nsmul_eq_mul]
+      _ = (outwardAttachmentRoster N S k).card*(t^ks.length*d^ks.sum) := by simp
       _ ≤ (t*d^k)*(t^ks.length*d^ks.sum) := by
         have h := (outwardAttachment_count N S d k hN).trans (Nat.mul_le_mul_right _ hS)
         exact Nat.mul_le_mul_right _ h

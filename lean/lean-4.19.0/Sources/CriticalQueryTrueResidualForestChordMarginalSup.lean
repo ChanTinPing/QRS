@@ -35,7 +35,7 @@ theorem forest_mark_actual_marginal_ratio (H : Finset X) (G : SimpleGraph X) (D 
   let u := fun _ : X=>1/(H.card:ℝ)
   let M := forestExpect H u B
   have hM : (31/32:ℝ)≤M ∧ M≤33/32 := by
-    have h' : ∑ x∈H,u x=1 := by simp [u,hN.ne', mul_inv_cancel₀]
+    have h' : ∑ x∈H,u x=1 := by simp [u,hN.ne']
     have h0 : ∀ x∈H,0≤u x := fun x hx=>by positivity
     have hl : (∑ x∈H,u x*(31/32:ℝ))≤M := by
       refine sum_le_sum (fun y hy=>mul_le_mul_of_nonneg_left ?_ (h0 y hy))
@@ -59,7 +59,6 @@ theorem forest_mark_actual_marginal_ratio (H : Finset X) (G : SimpleGraph X) (D 
     unfold forestHostStationary
     rw [hav]
     field_simp [hN.ne']
-    ring
   have hB := abs_le.mp (hbranch c' hWidth x hx)
   change -(1/32:ℝ)≤B x-1 ∧ B x-1≤1/32 at hB
   have hF : (31/33:ℝ)≤B x/M ∧ B x/M≤33/31 := by
@@ -71,7 +70,7 @@ theorem forest_mark_actual_marginal_ratio (H : Finset X) (G : SimpleGraph X) (D 
   have hR := abs_le.mp (hdeg x hx)
   change -(1/32:ℝ)≤forestHostDegree H A x / D-1 ∧ forestHostDegree H A x/D-1≤1/32 at hR
   dsimp only
-  constructor <;> apply (mul_le_mul_left hN).mp
+  constructor <;> apply (mul_le_mul_iff_right₀ hN).mp
   · rw [hr',←mul_left_comm,hw]
     linarith [hF.1,hR.2]
   · rw [hr',←mul_left_comm,hw]

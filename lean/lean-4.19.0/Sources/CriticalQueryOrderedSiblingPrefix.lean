@@ -24,7 +24,7 @@ theorem ordered_draw_prefix_suffix_atoms (U : Finset V) (j ℓ : ℕ)
     let hsub : j≤U.card := (Nat.le_add_left j ℓ).trans h
     let hℓ : ℓ≤F.card := by
       obtain ⟨hn,hL,hS⟩:=ordered_draw_admissible_geometry U j a ha
-      rw [card_sdiff hS,drawnOrderFinset_eq_list,List.toFinset_card_of_nodup hn,hL]
+      rw [card_sdiff_of_subset hS,drawnOrderFinset_eq_list,List.toFinset_card_of_nodup hn,hL]
       omega
     (trueUniformOrderedDraw (ℓ+j) U h).mass (orderedDrawConcat j ℓ a b)=
       (trueUniformOrderedDraw j U hsub).mass a*(trueUniformOrderedDraw ℓ F hℓ).mass b := by
@@ -45,13 +45,13 @@ theorem ordered_draw_prefix_suffix_atoms (U : Finset V) (j ℓ : ℕ)
         ext y
         simp only [drawnOrderFinset,Option.elim_some,mem_sdiff,mem_insert,mem_erase]
         tauto
-      simp only [orderedDrawConcat,trueUniformOrderedDraw,join,dif_pos hx]
+      simp only [orderedDrawConcat,trueUniformOrderedDraw,join,dite_eq_left hx]
       have hU : U.Nonempty := ⟨x,hx⟩
-      simp only [uniformRootLaw_some_support,Option.elim_some,if_pos hx]
+      simp only [uniformRootLaw_some_support,Option.elim_some,ite_eq_left hx]
       have hP : ℓ≤(U\drawnOrderFinset (j+1) (some x,a)).card := by
         have ha' : orderedDrawAdmissible U (j+1) (some x,a) := ⟨hx,hChild⟩
         obtain ⟨hN,hL,hS⟩:=ordered_draw_admissible_geometry U (j+1) (some x,a) ha'
-        rw [card_sdiff hS,drawnOrderFinset_eq_list,List.toFinset_card_of_nodup hN,hL]
+        erw [card_sdiff_of_subset hS,drawnOrderFinset_eq_list,List.toFinset_card_of_nodup hN,hL]
         omega
       have hEq : (trueUniformOrderedDraw ℓ (U\drawnOrderFinset (j+1) (some x,a)) hP).mass b=
           (trueUniformOrderedDraw ℓ ((U.erase x)\drawnOrderFinset j a)

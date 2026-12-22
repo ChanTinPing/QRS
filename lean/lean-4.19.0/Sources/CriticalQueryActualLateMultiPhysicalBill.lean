@@ -44,7 +44,7 @@ theorem actual_late_surplus_row_multi_bill
       ext q
       simp [hostHits,neighbors,and_comm]
     rw [hEq] at hC
-    rw [codegreeOff,if_neg (hDiff z)] at hBd
+    rw [codegreeOff,ite_eq_right (hDiff z)] at hBd
     exact hC.trans hBd
   dsimp only
   apply (mark_multi_debt_ordered_pairs (trueUniformOrderedDraw m B hm) (actualRetainedRowMark G Y m E)).trans
@@ -52,7 +52,7 @@ theorem actual_late_surplus_row_multi_bill
   intro e _
   apply (actual_retained_row_mark_pair_charge G Y m B hm E e).trans
   by_cases hs : e.1.val.1=e.2.val.1
-  · rw [actualRetainedRowPairDebt,if_pos hs,if_pos hs]
+  · rw [actualRetainedRowPairDebt,ite_eq_left hs,ite_eq_left hs]
     have hSub : B∩(neighbors G (Y e.1.val.2)∩neighbors G (Y e.2.val.2))⊆
         (neighbors G x∩neighbors G (Y e.1.val.2))∩neighbors G (Y e.2.val.2) := by
       have hC : B⊆neighbors G x := filter_subset_filter _ (subset_univ _)
@@ -63,7 +63,7 @@ theorem actual_late_surplus_row_multi_bill
     apply (div_le_div_of_nonneg_right hC hmP.le).trans
     rw [div_eq_inv_mul,←one_div]
     exact mul_le_mul_of_nonneg_right hFrac (Nat.cast_nonneg _)
-  · rw [actualRetainedRowPairDebt,if_neg hs,if_neg hs]
+  · rw [actualRetainedRowPairDebt,ite_eq_right hs,ite_eq_right hs]
     have hmNat : 1≤B.card := by
       have hh : 1≤(B.card:ℝ) := by change 2≤(B.card:ℝ) at hm0; linarith
       exact_mod_cast hh

@@ -67,9 +67,9 @@ theorem forest_theta_physical_long_arc {n : ℕ} [NeZero n]
   apply sum_le_sum
   intro g _
   by_cases hg : Function.Injective g
-  · rw [if_pos hg,if_pos hg]
+  · rw [ite_eq_left hg,ite_eq_left hg]
     exact mul_le_mul_of_nonneg_left (hPath g) (prod_nonneg (fun i _=>hA _ _))
-  · rw [if_neg hg,if_neg hg,zero_mul]
+  · rw [ite_eq_right hg,ite_eq_right hg,zero_mul]
 
 end
 end JSP960.CriticalQuery.FixedSample

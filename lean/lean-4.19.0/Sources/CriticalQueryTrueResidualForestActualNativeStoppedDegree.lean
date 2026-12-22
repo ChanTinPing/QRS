@@ -67,11 +67,15 @@ theorem native_actual_stopped_forest_degree_tail (t pow q : ℝ) (hpow : 0<pow) 
     have hδ : (F.quota:ℝ)/(H.card:ℝ)≤2*R/((n:ℝ)/2) :=
       (div_le_div_of_nonneg_right hRs hH0.le).trans (div_le_div_of_nonneg_left (by positivity) (by positivity) hH)
     refine (mul_le_mul hΔ hδ (by positivity) (by positivity)).trans_eq ?_
-    rw [←hR2]
-    field_simp; ring
-  refine hWidth (Fin n) G H F.quota Δ hHn F.valid (hh1.trans (by norm_num)) ?_
-  intro x _
-  exact (card_le_card (filter_subset_filter _ (subset_univ H))).trans (hDeg x)
+    rw [←hR2,Real.sqrt_sq (show 0≤R by positivity)]
+    field_simp
+    ring
+  have hW := hWidth (Fin n) G H F.quota Δ hHn F.valid (hh1.trans (by norm_num))
+    (fun x _ => (card_le_card (filter_subset_filter _ (subset_univ H))).trans (hDeg x))
+  convert hW using 1
+  congr 1
+  funext S
+  split <;> rfl
 
 #print axioms native_actual_stopped_forest_degree_tail
 end

@@ -35,7 +35,7 @@ theorem seededReference_count_pop (R : Finset V) (roots : List V)
   have hVr : v∈R := h.found hv
   have hA : seededReferenceAdvance R gate s=R.card+1 := by
     unfold seededReferenceAdvance
-    exact if_pos ⟨hGate,by simp [s,hQ]⟩
+    exact ite_eq_left ⟨hGate,by simp [s,hQ]⟩
   have hEq : t=(referenceFIFO R R.toList (R.card+1)).run x (R.card+1) s := by
     unfold t
     rw [seededReferenceState_next,hA,seededReference_whole_row R x s h v Q hQ]
@@ -95,7 +95,7 @@ theorem seededReference_count_calendar (R : Finset V) (roots : List V)
       have hz : z=some ⟨B.card,hB.trans_lt (Nat.lt_succ_self _)⟩ := by
         simp only [z,seededReferenceCountStep]
         change (if gate s then physicalReferenceIntegerCount R W s x else none)=_
-        rw [if_pos hRun.1]
+        rw [ite_eq_left hRun.1]
         simp only [physicalReferenceIntegerCount,hQ,List.head?_cons,Option.map_some]
         apply congrArg some
         apply Fin.ext
@@ -110,14 +110,14 @@ theorem seededReference_count_calendar (R : Finset V) (roots : List V)
         unfold t
         rw [seededReferenceState_next]
         exact congrArg (fun j=>(seededReferenceFIFO R).run x j s)
-          (if_neg hRun : seededReferenceAdvance R gate s=0)
+          (ite_eq_right hRun : seededReferenceAdvance R gate s=0)
       have hz : z=none := by
         by_cases hg : gate s
         · have hQ : s.queue=[] := by
             by_contra hn
             exact hRun ⟨hg,hn⟩
-          simp [z,seededReferenceCountStep,show seededReferenceCapGate T s from hg,s,hQ,physicalReferenceIntegerCount]
-        · exact if_neg hg
+          simp [z,seededReferenceCountStep,s,hQ,physicalReferenceIntegerCount]
+        · exact ite_eq_right hg
       rw [hz,ht]
       simp only [seededReferenceKnown,forestPlantedVisibleWidth,ih.1,true_and]
       intro hS

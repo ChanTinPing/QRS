@@ -34,7 +34,7 @@ def degreeGateSyncCurv (s : DegreeGateCoverChart) (T : Finset Offer) (e : Edge)
   degreeGateCurv (fun S=>degreeGateFiniteRootPruned s T e m S j)
     (degreeGateSameType (degreeGateLayers T s j) t).toList ∅ a
 
-theorem degree_gate_sync_derivatives_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem degree_gate_sync_derivatives_approx (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (e : Edge) (he : e∈s.graph) (m : Offer→Bool) (t : Offer)
     {d j : ℕ} (hdj : d+1≤j) (a : ℝ) (ha : 0≤a) (ha1 : a≤1) :

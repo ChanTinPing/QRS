@@ -66,7 +66,6 @@ theorem native_pgw_short_physical_budget (G : SimpleGraph V) [DecidableRel G.Adj
       rw [mul_pow]
       have he : q^k*l₀-q^k*d^k/(2*(k:ℝ))=q^k*(2*(k:ℝ)*l₀-d^k)/(2*(k:ℝ)) := by
         field_simp
-        ring
       rw [he,abs_div,abs_mul,abs_of_pos (by positivity : 0<2*(k:ℝ)),abs_of_nonneg (pow_nonneg hq _)]
     rw [hF]
     have h₁ : q^k*|2*(k:ℝ)*l₀-d^k|≤10*e*(q*d)^k := by

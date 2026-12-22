@@ -88,6 +88,5 @@ theorem common_susceptibility_union_budget {G E : Type*} [Fintype G]
   rw [show (-3:ℝ)=-(3:ℝ) by norm_num,Real.rpow_neg hn.le]
   rw [show n^(3:ℝ)=n^(3:ℕ) from Real.rpow_natCast n 3]
   field_simp [hn.ne']
-  ring
 
 end JSP960.BookPrivateCavity.SameM

@@ -48,7 +48,7 @@ theorem forest_planted_cost_scale_0795 (R A n L K d B N q J : ℝ)
     calc
       _ ≤ 36*A*R/R^2 := div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_left hTR (by positivity)) (sq_nonneg R)
-      _ = _ := by field_simp; ring
+      _ = _ := by field_simp
   have hDU : d*u≤72*A*T/R := by
     exact (mul_le_mul hdU hU hu (by positivity)).trans_eq (by field_simp; ring)
   have hb : 0≤b := by unfold b; positivity

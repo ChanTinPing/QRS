@@ -41,8 +41,8 @@ theorem exactPositiveOverlapCell_card [Fintype V] (c : @ExactPositiveOverlapChar
     Fintype.card (ExactPositiveOverlapCell (V:=V) c) ≤
       (Fintype.card V)^(Fintype.card U+Fintype.card W-c.1.card) := by
   classical
-  letI : Fintype (ExactPositiveOverlapCell (V:=V) c) := Fintype.ofFinite _
-  letI : Fintype (positiveEmbOverlapCell (V:=V) c.1 c.2) := Fintype.ofFinite _
+  let : Fintype (ExactPositiveOverlapCell (V:=V) c) := Fintype.ofFinite _
+  let : Fintype (positiveEmbOverlapCell (V:=V) c.1 c.2) := Fintype.ofFinite _
   exact (Fintype.card_le_of_injective Subtype.val Subtype.val_injective).trans
     (positiveEmb_overlapCell_card (V:=V) c.1 c.2)
 
@@ -75,8 +75,8 @@ theorem exactPositiveOverlapCell_weight_sum [Fintype V] [DecidableEq V]
       ∑ c : @ExactPositiveOverlapChart U W, (if c.1.Nonempty then
         ((Fintype.card V)^(Fintype.card U+Fintype.card W-c.1.card):ℕ)*Q c else 0) := by
   classical
-  letI : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
-  letI (c : @ExactPositiveOverlapChart U W) : Fintype (ExactPositiveOverlapCell (V:=V) c) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U W) := Fintype.ofFinite _
+  let (c : @ExactPositiveOverlapChart U W) : Fintype (ExactPositiveOverlapCell (V:=V) c) := Fintype.ofFinite _
   let T := Σ c : @ExactPositiveOverlapChart U W, ExactPositiveOverlapCell (V:=V) c
   let h (x : T) : ℝ := if x.1.1.Nonempty then w x.2.1.1 else 0
   let E := exactPositiveOverlapEmbedding (U:=U) (W:=W) (V:=V)
@@ -91,7 +91,7 @@ theorem exactPositiveOverlapCell_weight_sum [Fintype V] [DecidableEq V]
   apply Finset.sum_le_sum
   intro c _
   by_cases hc : c.1.Nonempty
-  · simp only [h,hc,if_true]
+  · simp only [h,hc,ite_true]
     refine (Finset.sum_le_sum (fun p _=>hBound c p hc)).trans ?_
     rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast exactPositiveOverlapCell_card (V:=V) c) (hQ c)

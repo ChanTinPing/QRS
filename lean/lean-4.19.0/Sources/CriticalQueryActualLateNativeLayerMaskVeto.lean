@@ -31,7 +31,7 @@ theorem masked_two_triangle_roster_card (R : Finset V) (M : Finset (Finset V)) :
     tauto
   rw [hE,card_union_of_disjoint hXY,card_product,card_product,card_singleton,card_singleton,one_mul,one_mul]
   have hFT : F⊆T := filter_subset _ _
-  rw [card_sdiff hFT]
+  rw [card_sdiff_of_subset hFT]
 
 set_option maxHeartbeats 2300000 in
 theorem native_two_masked_layer_avoidance_approx (R : Finset V) (M : Finset (Finset V))
@@ -75,16 +75,16 @@ theorem native_two_masked_layer_avoidance_approx (R : Finset V) (M : Finset (Fin
         rw [show m=n+(m-n) by omega,pow_add]
         exact mul_le_of_le_one_right (pow_nonneg hq _) (pow_le_one₀ hq h1)
       by_cases h : e j
-      · rw [if_pos h]
-        exact add_le_add_right (hPow (masked_layer_union_same_base M i j hi hjS h hjNe)) _
-      · rw [if_neg h]
-        exact add_le_add_right (hPow (masked_layer_union_distinct_base M i j (hT i hi) h (mem_inter.mp hj).2)) _
+      · rw [ite_eq_left h]
+        exact add_le_add_left (hPow (masked_layer_union_same_base M i j hi hjS h hjNe)) _
+      · rw [ite_eq_right h]
+        exact add_le_add_left (hPow (masked_layer_union_distinct_base M i j (hT i hi) h (mem_inter.mp hj).2)) _
     have hL : (∑ j∈F.filter e,vetoPairCost P A i j)≤q^4+q^6 := by
-      refine (sum_le_sum (fun j hj=>(hp j (mem_filter.mp hj).1).trans_eq (if_pos (mem_filter.mp hj).2))).trans ?_
+      refine (sum_le_sum (fun j hj=>(hp j (mem_filter.mp hj).1).trans_eq (ite_eq_left (mem_filter.mp hj).2))).trans ?_
       rw [sum_const,nsmul_eq_mul]
       exact (mul_le_mul_of_nonneg_right (by exact_mod_cast hLeft) (by positivity)).trans_eq (one_mul _)
     have hR : (∑ j∈F.filter (fun j=>¬e j),vetoPairCost P A i j)≤6*(R.card:ℝ)*(q^5+q^6) := by
-      refine (sum_le_sum (fun j hj=>(hp j (mem_filter.mp hj).1).trans_eq (if_neg (mem_filter.mp hj).2))).trans ?_
+      refine (sum_le_sum (fun j hj=>(hp j (mem_filter.mp hj).1).trans_eq (ite_eq_right (mem_filter.mp hj).2))).trans ?_
       rw [sum_const,nsmul_eq_mul]
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       exact_mod_cast hRight

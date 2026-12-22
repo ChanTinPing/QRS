@@ -17,7 +17,7 @@ theorem literal_reference_mean_increment_from_support (W C r : ℕ) (p : ℝ)
     cappedIntegerReference p hp hp1 C (literalReferenceRemaining r) h
   change pathMean Q ordinalIntegerIncrement=_
   by_cases hQ : (ordinalFromCounts h).queue=[]
-  · rw [if_pos hQ]
+  · rw [ite_eq_left hQ]
     unfold pathMean
     apply sum_eq_zero
     intro a _
@@ -27,7 +27,7 @@ theorem literal_reference_mean_increment_from_support (W C r : ℕ) (p : ℝ)
       | none => simp [ordinalIntegerIncrement]
       | some k => exact (hS.1 hQ).elim
     · rw [le_antisymm (le_of_not_gt ha) (Q.nonneg a),zero_mul]
-  · rw [if_neg hQ]
+  · rw [ite_eq_right hQ]
     change pathMean Q ordinalIntegerIncrement=pathMean Q (fun a=>(eventTagCount a:ℝ))-1
     unfold pathMean
     calc
@@ -75,13 +75,13 @@ theorem literal_reference_step_mean_bounds (W C r K M : ℕ) (p : ℝ)
   rw [literal_reference_mean_increment_from_support]
   cases a with
   | none =>
-    rw [if_pos (show (ordinalFromCounts h).queue=[] from hA)]
+    rw [ite_eq_left (show (ordinalFromCounts h).queue=[] from hA)]
     simp only [ordinalPopCount,sub_self,zero_add]
     refine ⟨?_,hE⟩
     change -(δ+((K*(C+1):ℕ):ℝ)*p+E)≤0
     linarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) (K*(C+1))) hp.le]
   | some k =>
-    rw [if_neg hA.1]
+    rw [ite_eq_right hA.1]
     let I := (ordinalFromCounts h).known
     let Q := cappedIntegerReference p hp hp1 C (literalReferenceRemaining r) h
     have hB := (literal_reference_nonroot_mean W C r p hp hp1 h hA.1 hW t ht).trans

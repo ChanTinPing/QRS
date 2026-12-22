@@ -79,8 +79,8 @@ theorem reference_fifo_deferred_mark_stencil
   let J₀ (w : {e // e∉P}→Bool) := J (w∘f)
   have hh := reference_fifo_augmented_fresh_stencil R roots cap n q hp hq x L U
     hScan hOld hNew J₀
-  have hEval (y : Finset V→Bool) : J₀ (fun e => y e.val)=J (fun ab : ↥A×↥B => y {ab.1.val,ab.2.val}) := rfl
-  simp only [hEval] at hh
+
+
   exact hh.trans (reference_bitfield_reindex f q hp.le hq.le J)
 
 /-- Interpretation as iid *site vectors*: grouping the rectangular

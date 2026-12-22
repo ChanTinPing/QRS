@@ -58,10 +58,12 @@ theorem degree_prepared_path_mass
   let d := p.length
   have hC := prepared_calibrated X focus hD.le fuel hf
     (single_layout_legal r focus d p hp hLeg) hCal
-  have hC' : Shape.Calibrated P D (localK D d) := by
-    simpa only [P,X,singleLayout,Layout.lenStem,Layout.lenLeft,Layout.lenRight,List.length_nil,
-      Nat.zero_add,Nat.add_zero,localK,d] using hC
-  have h := Shape.unconditional_mass_le P hD (localK D d) hC' 
+  have hBound := @Shape.unconditional_mass_le R _ g os L (Opps X focus) _ _
+    X.lenStem X.lenLeft X.lenRight P D hD _ hC
+  have h : (Measure.pi (fun _ : Address R g os L => clockMeasure)) (Shape.needs P) ≤
+      timingBound D (localK D d) 0 d 0 := by
+    simpa only [X,singleLayout,Layout.lenStem,Layout.lenLeft,Layout.lenRight,List.length_nil,
+      Nat.zero_add,Nat.add_zero,localK,d] using hBound
   have hFac : (d.factorial:ℝ≥0∞)⁻¹≠⊤ := by
     rw [ENNReal.inv_ne_top]
     exact_mod_cast Nat.factorial_ne_zero d

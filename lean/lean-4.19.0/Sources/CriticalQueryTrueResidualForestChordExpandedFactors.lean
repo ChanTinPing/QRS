@@ -27,7 +27,7 @@ theorem forest_expand_trace_factor_list (A C : ForestMarkedChart V X) (T J : Fin
     change forestTraceWeight A f (some (f i)) w = _ at h'
     rw [h']
     have hh : (forestExpandedCutChart A C T J μ).factor none f i=A.row i (p.map f) (f i) := by
-      simp only [ForestMarkedChart.factor,forestExpandedCutChart,hn,if_false,hp]
+      simp only [ForestMarkedChart.factor,forestExpandedCutChart,hn,ite_false,hp]
       cases p <;> rfl
     rw [List.map_cons,List.prod_cons,hh]
 

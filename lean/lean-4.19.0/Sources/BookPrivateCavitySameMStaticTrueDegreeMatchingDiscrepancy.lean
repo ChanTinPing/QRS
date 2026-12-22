@@ -29,18 +29,18 @@ theorem linkMatchStep_one_erase (S : Finset V) (v : V) (hv : v∈S)
     · subst x
       have hN : ¬(v∈S.erase v ∧ y∈S.erase v) := by simp
       right
-      simp only [linkMatchStep,if_pos hS,if_neg hN]
+      simp only [linkMatchStep,ite_eq_left hS,ite_eq_right hN]
       exact ⟨y,mem_erase.mpr ⟨Ne.symm he,hS.2⟩,rfl⟩
     · by_cases hy : y=v
       · subst y
         have hN : ¬(x∈S.erase v ∧ v∈S.erase v) := by simp
         right
-        simp only [linkMatchStep,if_pos hS,if_neg hN]
+        simp only [linkMatchStep,ite_eq_left hS,ite_eq_right hN]
         exact ⟨x,mem_erase.mpr ⟨hx,hS.1⟩,by ext z; simp only [mem_erase]; tauto⟩
       · have hN : x∈S.erase v ∧ y∈S.erase v :=
           ⟨mem_erase.mpr ⟨hx,hS.1⟩,mem_erase.mpr ⟨hy,hS.2⟩⟩
         left
-        simp only [linkMatchStep,if_pos hS,if_pos hN]
+        simp only [linkMatchStep,ite_eq_left hS,ite_eq_left hN]
         refine ⟨v,by exact mem_erase.mpr ⟨Ne.symm hy,mem_erase.mpr ⟨Ne.symm hx,hv⟩⟩,?_⟩
         ext z
         simp only [mem_erase]
@@ -48,7 +48,7 @@ theorem linkMatchStep_one_erase (S : Finset V) (v : V) (hv : v∈S)
   · have hN : ¬(x∈S.erase v ∧ y∈S.erase v) :=
       fun h=>hS ⟨mem_of_mem_erase h.1,mem_of_mem_erase h.2⟩
     left
-    simp only [linkMatchStep,if_neg hS,if_neg hN]
+    simp only [linkMatchStep,ite_eq_right hS,ite_eq_right hN]
     exact ⟨v,hv,rfl⟩
 
 theorem linkMatchStep_one_tip {S T : Finset V} (h : oneTipApart S T)
@@ -81,7 +81,7 @@ theorem linkMatch_one_tip_card (S : Finset V) (v : V)
     |((linkMatch S r).card:ℝ)-((linkMatch (S.erase v) r).card:ℝ)|≤1 := by
   by_cases hv : v∈S
   · exact (oneTipApart_abs_card (linkMatch_one_tip (Or.inl ⟨v,hv,rfl⟩) r hr)).le
-  · simp [erase_eq_of_not_mem hv]
+  · simp [erase_eq_of_notMem hv]
 
 theorem linkMatch_two_tip_card (S : Finset V) (u v : V)
     (r : List (V×V)) (hr : ∀ e∈r,e.1≠e.2) :

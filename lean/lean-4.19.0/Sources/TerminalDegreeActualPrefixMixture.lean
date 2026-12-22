@@ -67,7 +67,7 @@ theorem degree_actual_prefix_mixture
     _=prob P (fun w=> !(good (host initial w)))+localErr := by
       unfold mean prob
       simp [mul_add,sum_add_distrib,←sum_mul,P.total]
-    _≤_ := add_le_add_right hBad _
+    _≤_ := add_le_add_left hBad _
 
 #print axioms degree_actual_prefix_mixture
 end

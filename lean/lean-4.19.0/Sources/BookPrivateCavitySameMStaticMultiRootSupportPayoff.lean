@@ -39,12 +39,12 @@ theorem actual_rowCross_support_bound (A : V→V→Bool) (r₀ : Bool→V→Bool
     · simp [hx,hy,hB]
     · simp [hx,hy,hB]
     · simp [hx,hy,hB]
-    · simp only [hx,hy,if_false,mul_one]
+    · simp only [hx,hy,ite_false,mul_one]
       exact hW xy (by simp [xorRowsSupport,hx]) (by simp [xorRowsSupport,hy])
   · intro xy h
     have he : ¬(r₀ false xy.1≠r₀ true xy.1 ∧ r₀ false xy.2≠r₀ true xy.2) := by
       simpa [xorRowsSupport] using h
-    push_neg at he
+    push Not at he
     by_cases h₁ : r₀ false xy.1=r₀ true xy.1
     · simp [rowSign,h₁]
     · simp [rowSign,he h₁]

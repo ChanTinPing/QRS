@@ -12,13 +12,13 @@ def referenceCycleOrder (m : ℕ) (b : Bool) (s : Fin (m+1)) : Equiv.Perm (Fin (
   if b then
     { toFun := fun i=>s-i
       invFun := fun i=>s-i
-      left_inv := fun i=>by simp [sub_eq_add_neg,add_left_comm,add_assoc]
-      right_inv := fun i=>by simp [sub_eq_add_neg,add_left_comm,add_assoc] }
+      left_inv := fun i=>by simp [sub_eq_add_neg]
+      right_inv := fun i=>by simp [sub_eq_add_neg] }
   else
     { toFun := fun i=>s+i
       invFun := fun i=>i-s
-      left_inv := fun i=>by simp [sub_eq_add_neg,add_left_comm,add_assoc]
-      right_inv := fun i=>by simp [sub_eq_add_neg,add_left_comm,add_assoc] }
+      left_inv := fun i=>by simp [sub_eq_add_neg,add_assoc]
+      right_inv := fun i=>by simp [sub_eq_add_neg] }
 
 theorem reference_cycle_order_apply {m : ℕ} (b : Bool) (s i : Fin (m+1)) :
     referenceCycleOrder m b s i=if b then s-i else s+i := by cases b <;> rfl
@@ -35,8 +35,8 @@ theorem reference_cycle_order_masks {r m : ℕ} (e : Fin (m+1)↪Fin r)
         if b then {e (O (i+1)),e (O (i+1)+1)} else {e (O i),e (O i+1)} := by
     dsimp only [O]
     cases b
-    · simp only [reference_cycle_order_apply,Bool.false_eq_true,if_false,add_assoc]
-    · simp only [reference_cycle_order_apply,if_true]
+    · simp only [reference_cycle_order_apply,Bool.false_eq_true,ite_false,add_assoc]
+    · simp only [reference_cycle_order_apply,ite_true]
       have h : s-(i+1)+1=s-i := by abel
       rw [h]
       ext x
@@ -47,9 +47,9 @@ theorem reference_cycle_order_masks {r m : ℕ} (e : Fin (m+1)↪Fin r)
   change (∃ i : Fin (m+1),({e (O i),e (O (i+1))}:Finset (Fin r))=M) ↔ _
   simp only [f]
   cases b
-  · try simp only [Bool.false_eq_true,if_false]
+  · simp only [Bool.false_eq_true,ite_false]
     exact ⟨fun ⟨i,hi⟩=>⟨O i,hi⟩,fun ⟨i,hi⟩=>⟨O.symm i,by simpa only [O.apply_symm_apply] using hi⟩⟩
-  · try simp only [if_true]
+  · simp only [ite_true]
     refine ⟨fun ⟨i,hi⟩=>⟨O (i+1),hi⟩,?_⟩
     rintro ⟨i,hi⟩
     refine ⟨O.symm i-1,?_⟩
@@ -69,7 +69,11 @@ theorem reference_cycle_order_injective {r m : ℕ} (hm : 3≤m+1) (e : Fin (m+1
     intro h
     have h2 : (2:Fin (m+1))=0 := by
       calc
-        2 = 1+1 := (one_add_one_eq_two).symm
+        (2:Fin (m+1)) = 1+1 := by
+          apply Fin.ext
+          rw [Fin.val_add]
+          change 2%(m+1)=(1%(m+1)+1%(m+1))%(m+1)
+          rw [Nat.mod_eq_of_lt (show 1<m+1 by omega)]
         _ = -(1:Fin (m+1))+1 := congrArg (fun i=>i+1) h
         _ = 0 := neg_add_cancel 1
     have hh' := congrArg Fin.val h2
@@ -81,11 +85,11 @@ theorem reference_cycle_order_injective {r m : ℕ} (hm : 3≤m+1) (e : Fin (m+1
   · rfl
   · exfalso
     change (referenceCycleOrder m false s) 1=(referenceCycleOrder m true s) 1 at h1
-    simp only [reference_cycle_order_apply,if_true,Bool.false_eq_true,if_false,sub_eq_add_neg] at h1
+    simp only [reference_cycle_order_apply,ite_true,Bool.false_eq_true,ite_false,sub_eq_add_neg] at h1
     exact hNe (add_left_cancel h1)
   · exfalso
     change (referenceCycleOrder m true s) 1=(referenceCycleOrder m false s) 1 at h1
-    simp only [reference_cycle_order_apply,if_true,Bool.false_eq_true,if_false,sub_eq_add_neg] at h1
+    simp only [reference_cycle_order_apply,ite_true,Bool.false_eq_true,ite_false,sub_eq_add_neg] at h1
     exact hNe (add_left_cancel h1.symm)
   · rfl
 

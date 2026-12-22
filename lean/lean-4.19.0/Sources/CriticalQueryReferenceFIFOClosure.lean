@@ -30,15 +30,15 @@ theorem referenceFIFO_next_edgeInvariant (R : Finset V) (roots : List V) (cap : 
     | nil =>
       cases hR : roots.find? (fun v => decide (v∈R∧v∉s.found)) with
       | none =>
-        simpa only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOEdgeInvariant]
+        simpa only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOEdgeInvariant]
           using And.intro hClosed hPartial
       | some v =>
-        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,hR,RefFIFOEdgeInvariant]
+        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,hR,RefFIFOEdgeInvariant]
         refine ⟨?_,by simp⟩
         intro a ha b hb hne hbit
         exact mem_insert_of_mem (hClosed a ha b hb hne hbit)
     | cons v L =>
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,hQ,RefFIFOEdgeInvariant]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,hQ,RefFIFOEdgeInvariant]
       refine ⟨hClosed,?_⟩
       intro a todo hScan u hu hne hTodo _
       have he := Option.some.inj hScan
@@ -51,7 +51,7 @@ theorem referenceFIFO_next_edgeInvariant (R : Finset V) (roots : List V) (cap : 
     obtain ⟨v,L⟩ := vL
     cases L with
     | nil =>
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,if_false,hS,RefFIFOEdgeInvariant]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hCap,ite_false,hS,RefFIFOEdgeInvariant]
       refine ⟨?_,by simp⟩
       intro a ha u hu hne hbit
       rcases mem_insert.mp ha with rfl|ha
@@ -59,8 +59,8 @@ theorem referenceFIFO_next_edgeInvariant (R : Finset V) (roots : List V) (cap : 
       · exact hClosed a ha u hu hne hbit
     | cons j L =>
       have hv : v∈s.found := hInv.2.1 v _ hS
-      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,refFIFOQuery,hCap,if_false,hS,
-        hv,if_true,Option.elim,true_and]
+      simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,refFIFOQuery,hCap,ite_false,hS,
+        hv,ite_true,Option.elim,true_and]
       split
       · refine ⟨?_,?_⟩
         · intro a ha u hu hne hbit

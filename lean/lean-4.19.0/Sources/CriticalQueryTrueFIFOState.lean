@@ -69,7 +69,9 @@ theorem restart_invariant (G : SimpleGraph V) (S : Finset V) (T : LiveState V)
   · rw [hOld]
     exact disjoint_singleton_left.mpr hxd
   · exact disjoint_of_subset_right (erase_subset _ _) hDU
-  · simpa only [actualRestart,hOld] using hCover'
+  · change S ⊆ T.processed ∪ oldActive (actualRestart T x) ∪ T.unseen.erase x
+    rw [hOld]
+    exact hCover'
 
 theorem pop_invariant (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) (T : LiveState V)
     (h : liveInvariant G S T) (x : V) (rest : List V) (hh : T.queue.current=x::rest)
@@ -113,7 +115,7 @@ theorem pop_invariant (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) (T
     intro y hys
     have hhS := hCover hys
     rw [hQ] at hhS
-    simp only [mem_union,mem_insert,mem_sdiff] at hhS ⊢
+    simp only [mem_union,mem_insert] at hhS ⊢
     rcases hhS with (hyD | rfl | hyA) | hyU
     · exact Or.inl (Or.inl (Or.inr hyD))
     · exact Or.inl (Or.inl (Or.inl rfl))
@@ -123,8 +125,11 @@ theorem pop_invariant (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) (T
       · exact Or.inr (mem_sdiff.mpr ⟨hyU,hyN⟩)
   refine ⟨?_,?_,?_,?_,?_,?_,noMissed_step G x _ _ _ hMiss,?_⟩
   · rw [hPop,List.nodup_append]
-    exact ⟨hnD.2,hnew,List.disjoint_left.mpr fun y hy hz =>
-      disjoint_left.mp hAB (List.mem_toFinset.mpr hy) (List.mem_toFinset.mpr hz)⟩
+    refine ⟨hnD.2,hnew,?_⟩
+    intro y hy z hz heq
+    subst z
+    exact
+      disjoint_left.mp hAB (List.mem_toFinset.mpr hy) (List.mem_toFinset.mpr hz)
   · rw [hNew]
     exact union_subset (hAQ.trans hqs) hBS
   · rw [hNew,disjoint_union_left]

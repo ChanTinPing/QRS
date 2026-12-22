@@ -48,7 +48,7 @@ private theorem interval_negate (G : SimpleGraph V) [DecidableRel G.Adj]
   apply sum_congr rfl
   intro x _
   by_cases h : off+x<n
-  · simp only [innovationOnPath,dif_pos h,score_negate]
+  · simp only [innovationOnPath,dite_eq_left h,score_negate]
   · simp [innovationOnPath,h]
 
 local instance (P : Prop) : Decidable P := Classical.propDecidable P
@@ -145,7 +145,7 @@ theorem interval_scalar_of_takeTape (d : List Z→Z→ℝ) (n m : ℕ) (hm : m�
   intro j hj
   have hJ := mem_range.mp hj
   have hjm : off+j<m := by omega
-  simp only [innovationOnPath,dif_pos hjm,dif_pos (hjm.trans_le hm)]
+  simp only [innovationOnPath,dite_eq_left hjm,dite_eq_left (hjm.trans_le hm)]
   rw [time_read_of_takeTape]
 
 #print axioms interval_scalar_of_takeTape

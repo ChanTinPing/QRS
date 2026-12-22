@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import CriticalQueryTrueResidualForestRelativeJanson
 public import CriticalQueryTrueResidualForestSliceAzuma
 @[expose] public section
@@ -60,7 +61,6 @@ theorem forest_bitfield_mean_card_mixture (q : ℝ) (hp : 0≤q) (hq : q≤1)
     exact sum_congr rfl (fun S hS=>by rw [(mem_powersetCard.mp hS).2])
   rw [he',card_powersetCard,card_univ]
   field_simp [show ((Fintype.card X).choose k : ℝ) ≠ 0 by exact_mod_cast hC.ne']
-  ring
 
 #print axioms forest_bitfield_mean_card_mixture
 end

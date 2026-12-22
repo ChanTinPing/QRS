@@ -50,9 +50,9 @@ theorem forest_physical_switch_energy
         intro y _
         apply mul_le_mul_of_nonneg_left _ (hK _ _)
         by_cases hy : good ω y
-        · rw [if_pos hy,if_pos hy]
+        · rw [ite_eq_left hy,ite_eq_left hy]
           nlinarith only [sq_nonneg (density ω-L*foot ω y)]
-        · rw [if_neg hy,if_neg hy]
+        · rw [ite_eq_right hy,ite_eq_right hy]
           have he : 0≤2*L^2*(foot ω y)^2 := by positivity
           nlinarith only [he,sq_nonneg (density ω)]
       _ = 2*(∑ y,K (F ω) y)*(density ω)^2+
@@ -73,7 +73,7 @@ theorem forest_physical_switch_energy
           (mul_le_mul_of_nonneg_left (hRate ω) (show (0:ℝ)≤2 by norm_num))
           (sq_nonneg (density ω))
         have hB := mul_le_mul_of_nonneg_left hb (show (0:ℝ)≤2*L^2 by positivity)
-        refine (add_le_add_right (add_le_add hR hB) (bad ω)).trans_eq ?_
+        refine (add_le_add_left (add_le_add hR hB) (bad ω)).trans_eq ?_
         ring
   calc
     _ ≤ mean P (fun ω=>2*U*(density ω)^2+2*L^2*H*J*(∑ c,(sz ω c)^3)+bad ω) :=

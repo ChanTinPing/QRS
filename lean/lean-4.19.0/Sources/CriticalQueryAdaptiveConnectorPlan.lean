@@ -56,13 +56,13 @@ theorem interleaved_connector_terminal_probability
       (if ∀ i,st (finalHistory n h w) i=.active 0 (z i) then (1:ℝ) else 0)≤
         (∏ i,κ i)*(∏ i,F (finalHistory n h w) i) := by
     by_cases ht : ∀ i,st (finalHistory n h w) i=.active 0 (z i)
-    · rw [if_pos ht,←prod_mul_distrib]
+    · rw [ite_eq_left ht,←prod_mul_distrib]
       have he (i : I) : κ i*F (finalHistory n h w) i=1 := by
-        simp only [F,ht i,connectorStateValue,connector_terminal,if_true]
+        simp only [F,ht i,connectorStateValue,connector_terminal,ite_true]
         field_simp [(hκ i).ne']
       simp_rw [he]
       simp
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       exact mul_nonneg hC (prod_nonneg (fun i _=>hNon _ i))
   calc
     _ ≤ (∏ i,κ i)*pathMean (pathLaw K h n) (fun w=>∏ i,F (finalHistory n h w) i) := by
@@ -72,12 +72,12 @@ theorem interleaved_connector_terminal_probability
       intro w _
       rw [mul_left_comm]
       by_cases ht : ∀ i,st (finalHistory n h w) i=.active 0 (z i)
-      · rw [if_pos ht]
+      · rw [ite_eq_left ht]
         have h' := hPoint w
-        rw [if_pos ht] at h'
+        rw [ite_eq_left ht] at h'
         simpa only [mul_one] using
           mul_le_mul_of_nonneg_left h' ((pathLaw K h n).nonneg w)
-      · rw [if_neg ht]
+      · rw [ite_eq_right ht]
         exact mul_nonneg ((pathLaw K h n).nonneg w)
           (mul_nonneg hC (prod_nonneg (fun i _=>hNon _ i)))
     _≤_ := (mul_le_mul_of_nonneg_left hFinal hC).trans_eq (mul_one _)

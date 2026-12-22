@@ -18,8 +18,8 @@ noncomputable section
 /-- Keep the physical labels while restricting the vertex type to `Fin n`. -/
 def physicalSampleHost (n : ℕ) (g : Graph) : SimpleGraph (Fin n) where
   Adj x y := (deletionHost g).Adj x.val y.val
-  symm := fun _ _ h => (deletionHost g).symm h
-  loopless x := (deletionHost g).loopless x.val
+  symm := ⟨fun _ _ h => (deletionHost g).adj_symm h⟩
+  loopless := ⟨fun x => (deletionHost g).irrefl (v := x.val)⟩
 
 instance physicalSampleHost_decAdj (n : ℕ) (g : Graph) :
     DecidableRel (physicalSampleHost n g).Adj :=
@@ -96,7 +96,7 @@ theorem sampleHost_codegree_le_physical_max (n : ℕ) (g : Graph) (hC : Canonica
   have hCount : U.card≤C.card := by
     rw [←card_map (f:=⟨Fin.val,Fin.val_injective⟩) (s:=U)]
     exact card_le_card hU
-  simp only [codegreeOff,if_neg h]
+  simp only [codegreeOff,ite_eq_right h]
   change (U.card:ℝ) ≤ _
   have hm : C.card≤maximumCodegree (range n) g := by
     unfold maximumCodegree

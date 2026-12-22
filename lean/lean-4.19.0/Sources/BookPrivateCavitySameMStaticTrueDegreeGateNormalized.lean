@@ -16,9 +16,9 @@ theorem degree_gate_time_deriv (h s : ℝ) (hh : 0<h) :
     HasDerivAt (degreeGateTime h) (Real.exp (2*s)/h) s := by
   have hD := ((((hasDerivAt_id s).const_mul 2).exp).sub_const 1).div_const (2*h)
   convert hD using 1
+  · rfl
   dsimp only [id_eq]
   field_simp [hh.ne']
-  ring
 
 def degreeGateNormalHit (M : C(ClockWindow,(E×T)→ℝ)) (h : ℝ) (e : E) (q : T) (s : ℝ) : ℝ :=
   extendMap M e q (degreeGateTime h s)
@@ -71,6 +71,5 @@ theorem degree_gate_normalized_hit_hasDerivAt (C : Catalog (E := E) (T := T))
     ring
   rw [hExp]
   field_simp [hh.ne',hL.ne',hR.ne']
-  ring
 end
 end JSP960.BookPrivateCavity

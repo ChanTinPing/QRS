@@ -34,12 +34,12 @@ theorem forest_five_tape_injective_adj (G : SimpleGraph V)
   have h12 := G.ne_of_adj hbc
   have h23 := G.ne_of_adj hcd
   have h34 := G.ne_of_adj hde
-  have h04 := G.ne_of_adj (G.symm hea)
-  have h02 : a≠c := by intro H; subst c; exact hTF a d e hcd (G.symm hea) hde
-  have h03 : a≠d := by intro H; subst d; exact hTF a b c hab (G.symm hcd) hbc
-  have h13 : b≠d := by intro H; subst d; exact hTF a b e hab (G.symm hea) hde
-  have h14 : b≠e := by intro H; subst e; exact hTF b c d hbc (G.symm hde) hcd
-  have h24 : c≠e := by intro H; subst e; exact hTF a b c hab (G.symm hea) hbc
+  have h04 := G.ne_of_adj (G.symm.symm _ _ hea)
+  have h02 : a≠c := by intro H; subst c; exact hTF a d e hcd (G.symm.symm _ _ hea) hde
+  have h03 : a≠d := by intro H; subst d; exact hTF a b c hab (G.symm.symm _ _ hcd) hbc
+  have h13 : b≠d := by intro H; subst d; exact hTF a b e hab (G.symm.symm _ _ hea) hde
+  have h14 : b≠e := by intro H; subst e; exact hTF b c d hbc (G.symm.symm _ _ hde) hcd
+  have h24 : c≠e := by intro H; subst e; exact hTF a b c hab (G.symm.symm _ _ hea) hbc
   intro i j h
   fin_cases i <;> fin_cases j <;> first
     | rfl
@@ -66,7 +66,7 @@ theorem forest_native_C5_as_walk_product (G : SimpleGraph V) [DecidableRel G.Adj
     rw [forest_five_tape_weight]
     by_cases hab : G.Adj a b <;> by_cases hbc : G.Adj b c <;> by_cases hcd : G.Adj c d <;>
       by_cases hde : G.Adj d e <;> by_cases hea : G.Adj e a
-    · rw [if_pos (forest_five_tape_injective_adj G hTF hab hbc hcd hde hea)]
+    · rw [ite_eq_left (forest_five_tape_injective_adj G hTF hab hbc hcd hde hea)]
     all_goals simp [A,forestAdjMatrix,hab,hbc,hcd,hde,hea]
   unfold forestInjectiveCycleWeight
   calc
@@ -99,7 +99,7 @@ theorem forest_native_C5_as_walk_product (G : SimpleGraph V) [DecidableRel G.Adj
       congr 1
       rw [←forest_adj_kernel_pow_three_eq G d a]
       simp only [forestKernelIterate,forestKernelApply,forestPointAtom,mul_ite,mul_one,mul_zero,
-        sum_ite_eq',mem_univ,if_true]
+        sum_ite_eq',mem_univ,ite_true]
       apply sum_congr rfl
       intro c hc
       rw [←mul_sum]

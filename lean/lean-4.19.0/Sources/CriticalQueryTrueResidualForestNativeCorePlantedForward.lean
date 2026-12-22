@@ -62,7 +62,7 @@ theorem forest_planted_fifo_forward_hsq (G : SimpleGraph V) [DecidableRel G.Adj]
   have hP : trueComponentKernel G T₀ a = mapLaw (trueReadSubset U (k+1) hPos.le F) (fun H=>some (.inl H)) := by
     unfold trueComponentKernel
     change (if T.state.queue.current≠[] then arrivalLaw G (canonicalArrival T) else arrivalPointLaw none) = _
-    rw [if_pos (by simp [T,hPop]),hArr]
+    rw [ite_eq_left (by simp [T,hPop]),hArr]
     rfl
   rw [hP,map_comp_law]
   have he : (forestPlantedArrivalCount W ∘ fun H : Finset V=>some (.inl H)) =

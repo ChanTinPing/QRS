@@ -16,12 +16,12 @@ theorem reference_single_scan_reads_only_head
     (e,b)∉(referenceFIFO R roots cap).readTrace x (L.length+1) ⟨D,Q,some (v,L),Z⟩ := by
   let F := referenceFIFO R roots cap
   induction L generalizing D Q with
-  | nil => simp [F,referenceFIFO,refFIFOQuery,AnchoredExposure.readTrace]
+  | nil => simp [referenceFIFO,refFIFOQuery,AnchoredExposure.readTrace]
   | cons u L ih =>
     by_cases hC : cap≤D.card
     · have hNone : F.query ⟨D,Q,some (v,u::L),Z⟩=none := by simp [F,referenceFIFO,refFIFOQuery,hC]
       have hSame : F.next x ⟨D,Q,some (v,u::L),Z⟩=⟨D,Q,some (v,u::L),Z⟩ := by
-        simp [AnchoredExposure.next,hNone,F,referenceFIFO,refFIFOUpdate,hC]
+        simp [AnchoredExposure.next,F,referenceFIFO,refFIFOUpdate,hC]
       have hall (n : ℕ) : F.readTrace x n ⟨D,Q,some (v,u::L),Z⟩=[] := by
         induction n with
         | zero => rfl
@@ -38,17 +38,17 @@ theorem reference_single_scan_reads_only_head
         refine ⟨fun hx=>he (by have hz : e={v,u} := congrArg Prod.fst hx; rw [hz]; simp),?_⟩
         by_cases hU : x {v,u}=true∧u∉D
         · have hn : F.next x ⟨D,Q,some (v,u::L),Z⟩=⟨insert u D,Q++[u],some (v,L),Z⟩ := by
-            simp [AnchoredExposure.next,hQ,F,referenceFIFO,refFIFOUpdate,refFIFOQuery,hC,hv,hU]
+            simp [AnchoredExposure.next,F,referenceFIFO,refFIFOUpdate,refFIFOQuery,hC,hv,hU]
           rw [hn]
           exact ih _ _
         · have hn : F.next x ⟨D,Q,some (v,u::L),Z⟩=⟨D,Q,some (v,L),Z⟩ := by
-            simp [AnchoredExposure.next,hQ,F,referenceFIFO,refFIFOUpdate,refFIFOQuery,hC,hv,hU]
+            simp [AnchoredExposure.next,F,referenceFIFO,refFIFOUpdate,refFIFOQuery,hC,hv,hU]
           rw [hn]
           exact ih _ _
       · have hNone : F.query ⟨D,Q,some (v,u::L),Z⟩=none := by
           simp [F,referenceFIFO,refFIFOQuery,hC,hv]
         have hn : F.next x ⟨D,Q,some (v,u::L),Z⟩=⟨D,Q,some (v,L),Z⟩ := by
-          simp [AnchoredExposure.next,hNone,F,referenceFIFO,refFIFOUpdate,hC,hv]
+          simp [AnchoredExposure.next,F,referenceFIFO,refFIFOUpdate,hC,hv]
         change (e,b)∉F.readTrace x ((L.length+1)+1) _
         simp only [AnchoredExposure.readTrace,hNone,Option.elim,hn]
         exact ih _ _
@@ -70,7 +70,7 @@ theorem reference_macro_pop_never_reads_away_from_parent
   have hNone : F.query s=none := by
     simp [F,referenceFullFIFO,referenceFIFO,refFIFOQuery,hc.scan]
   have hNext : F.next x s=⟨s.found,Q,some (v,(R.erase v).toList),s.processed⟩ := by
-    simp [AnchoredExposure.next,hNone,F,referenceFullFIFO,referenceFIFO,refFIFOUpdate,hc.scan,hQ,hCap]
+    simp [AnchoredExposure.next,F,referenceFullFIFO,referenceFIFO,refFIFOUpdate,hc.scan,hQ,hCap]
   rw [←hB]
   change (e,b)∉F.readTrace x ((R.erase v).toList.length+1+1) s
   simp only [AnchoredExposure.readTrace,hNone,Option.elim,hNext]

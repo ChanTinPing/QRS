@@ -80,7 +80,7 @@ theorem degree_gate_first_repeat_extra_chord (s : DegreeGateCoverChart)
     refine ⟨e,hO,hE,hType,?_,?_⟩
     · rw [degree_gate_canonical_extra_vertices F x z hx hz]
       exact degree_gate_ancestor_vertices_card s hUnique X hX hA
-    · rw [card_insert_of_not_mem hE,degree_gate_positive_support_card s hUnique X hX]
+    · rw [card_insert_of_notMem hE,degree_gate_positive_support_card s hUnique X hX]
       omega
   rcases hSpoke with hL|hR
   · exact hCert t.a hRoot.1 (by simp [Offer.edges]) hL

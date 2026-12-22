@@ -39,7 +39,7 @@ theorem degree_adapted_logged_record
     · have hg := ih (f (x (key (j,o)))) (insert (physical (j,o)) S) (((j,o),x (key (j,o)))::h)
       have hh : ¬(physical (j,o)∈S ∨ r' (List.map (fun a=> (a.1.2,f a.2)) h) o=true) := by
         rwa [←hR]
-      simp only [degreeAdaptProgram,degreeLogEval,if_neg hb,if_neg hh,degreeStripTaggedRecord,List.map_cons,id_eq]
+      simp only [degreeAdaptProgram,degreeLogEval,ite_eq_right hb,ite_eq_right hh,degreeStripTaggedRecord,List.map_cons,id_eq]
         at hg ⊢
       have hA := congrArg Prod.fst hg
       have hB := congrArg Prod.snd hg
@@ -55,7 +55,7 @@ theorem degree_adapted_read_tag
   | ask o q ih =>
     by_cases hb : physical (j,o)∈S ∨ r h (j,o)=true
     · simp [degreeAdaptProgram,degreeLogEval,hb]
-    · simp only [degreeAdaptProgram,degreeLogEval,if_neg hb,List.mem_cons]
+    · simp only [degreeAdaptProgram,degreeLogEval,ite_eq_right hb,List.mem_cons]
       intro z hz
       exact hz.elim (fun hz=>hz.symm ▸ rfl) (ih _ _ _ z)
 

@@ -52,18 +52,18 @@ theorem forest_cyclic_weighted_chord_exact
             if x=t.1 0 then (if y=t.2 0 then B x y else 0) else 0 := by
         unfold F₀ F₁ B
         by_cases hx : x=t.1 0
-        · rw [if_pos hx,if_pos hx.symm]
+        · rw [ite_eq_left hx,ite_eq_left hx.symm]
           by_cases hy : y=t.2 0
-          · rw [if_pos hy,if_pos hy.symm]
-          · rw [if_neg hy,if_neg (fun h=>hy h.symm),mul_zero]
-        · rw [if_neg hx,if_neg (fun h=>hx h.symm),mul_zero,zero_mul]
+          · rw [ite_eq_left hy,ite_eq_left hy.symm]
+          · rw [ite_eq_right hy,ite_eq_right (fun h=>hy h.symm),mul_zero]
+        · rw [ite_eq_right hx,ite_eq_right (fun h=>hx h.symm),mul_zero,zero_mul]
       have he' (x : V) :
           (∑ y : V,F x y*F₀ x y t.1*F₁ x y t.2)=if x=t.1 0 then B x (t.2 0) else 0 := by
         simp_rw [hPt]
         by_cases hx : x=t.1 0
-        · simp only [if_pos hx,sum_ite_eq',mem_univ,if_true]
+        · simp only [ite_eq_left hx,sum_ite_eq',mem_univ,ite_true]
         · simp [hx]
-      simp_rw [he',sum_ite_eq',mem_univ,if_true]
+      simp_rw [he',sum_ite_eq',mem_univ,ite_true]
       rfl
     _ = _ := by
       apply sum_congr rfl

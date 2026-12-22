@@ -45,7 +45,7 @@ theorem seeded_reference_output_observable (R : Finset V) (roots : List V)
   change (if gate s then physicalReferenceIntegerCount R W s x else none)=
     (if gate s then physicalReferenceIntegerCount R W s y else none)
   by_cases hg : gate s
-  · simp only [if_pos hg]
+  · simp only [ite_eq_left hg]
     cases hQ : s.queue with
     | nil => simp [physicalReferenceIntegerCount,hQ]
     | cons v Q =>
@@ -62,7 +62,7 @@ theorem seeded_reference_output_observable (R : Finset V) (roots : List V)
       apply congrArg some
       apply Fin.ext
       exact congrArg (min (W+2)) he
-  · simp only [if_neg hg]
+  · simp only [ite_eq_right hg]
 
 omit [Fintype V] in
 theorem seeded_reference_history_observable (R : Finset V) (roots : List V)
@@ -99,18 +99,18 @@ theorem seeded_reference_visible_kernel_physical (R : Finset V) (roots : List V)
   rw [hK]
   by_cases hG : g s
   · have hh := hQ hG
-    rw [if_pos hG,hh]
+    rw [ite_eq_left hG,hh]
     have hr : s.found.card≤T := hG
     simp only [hr,true_and]
     cases hq' : s.queue with
     | nil =>
-      simp only [hq',List.length_nil,ne_eq,not_true_eq_false,if_false,physicalReferenceCountKernel]
+      simp only [hq',List.length_nil,ne_eq,not_true_eq_false,ite_false,physicalReferenceCountKernel]
       exact eqLaw_of_mass _ _ (by funext z; cases z <;> simp [dummy,mapLaw,pushMass,nilLaw])
     | cons v L =>
-      simp only [hq',List.length_cons,Nat.succ_ne_zero,ne_eq,not_false_eq_true,if_true,
-        physicalReferenceCountKernel,card_sdiff hSub]
+      simp only [hq',List.length_cons,Nat.succ_ne_zero,ne_eq,not_false_eq_true,ite_true,
+        physicalReferenceCountKernel,card_sdiff_of_subset hSub]
   · have hh : ¬s.found.card≤T := hG
-    simp only [if_neg hG,hh,false_and,if_false]
+    simp only [ite_eq_right hG,hh,false_and,ite_false]
     exact eqLaw_of_mass _ _ (by funext z; cases z <;> simp [dummy,mapLaw,pushMass,nilLaw])
 
 theorem seeded_reference_true_count_path
@@ -130,7 +130,7 @@ theorem seeded_reference_true_count_path
     if hz : ∃ x,Z x=z then referenceGraphHistory O i (Classical.choose hz) else []
   have hv (x : Finset V→Bool) : vis (Z x)=referenceGraphHistory O i x := by
     have hz : ∃ y,Z y=Z x := ⟨x,rfl⟩
-    rw [show vis (Z x)=referenceGraphHistory O i (Classical.choose hz) by simp only [vis,dif_pos hz]]
+    rw [show vis (Z x)=referenceGraphHistory O i (Classical.choose hz) by simp only [vis,dite_eq_left hz]]
     exact seeded_reference_history_observable R roots hRoots hND gate W i _ x (Classical.choose_spec hz)
   have hf (z : ℕ×List (Finset V×Bool)) (D : IntegerAction W→Prop) :
       eventProb p (fun x=>Z x=z ∧ D (O i x))=eventProb p (fun x=>Z x=z)*eventProb (L (vis z)) D := by

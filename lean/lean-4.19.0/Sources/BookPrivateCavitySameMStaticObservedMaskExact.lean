@@ -8,7 +8,7 @@ open Reservoir
 open scoped BigOperators
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-def outsideGraphOfSet (E : Finset (Sym2 V)) (x y : V) : Bool := decide (Sym2.mk (x,y)∈E)
+def outsideGraphOfSet (E : Finset (Sym2 V)) (x y : V) : Bool := decide (Sym2.mk x y∈E)
 
 omit [Fintype V] in
 theorem outsideGraphOfSet_symm (E : Finset (Sym2 V)) (x y : V) :

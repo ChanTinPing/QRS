@@ -55,8 +55,11 @@ theorem reservoir_coordinate_ratio (Δ : ℕ) (L : Finset E) (A : Finset K) (C :
     · simp [Function.update_of_ne h]
   have heq : (partition L A C (Function.update z v y)/partition L A C z)*((1+z v)/(1+y))-1 =
       ((y-z v)*(S-1))/((1+z v*S)*(1+y)) := by
-    rw [hZp,←hzself,hZp]
-    field_simp [h0,hS0,hY0]
+    have hOrig := hZp (z v)
+    rw [hzself] at hOrig
+    rw [hZp y, hOrig, mul_div_mul_left _ _ h0, div_mul_div_comm,
+      div_sub_one (mul_ne_zero hS0 hY0)]
+    congr 1
     ring
   rw [heq,norm_div,norm_mul]
   apply (div_le_iff₀ (lt_of_lt_of_le (by norm_num) hD)).mpr

@@ -106,7 +106,7 @@ theorem forest_native_positive_flat_mode
       exact neg_pos.mpr (lt_of_le_of_ne (le_of_not_gt ‹¬0<∑ x,φ x›) hT)
   have hSq : forestSq univ φ'=1 := by
     unfold φ' forestSq
-    simp only [mul_pow,←mul_sum,hc,one_mul]
+    simp only [mul_pow,hc,one_mul]
     exact hφ0
   have hAngle' : (Fintype.card V:ℝ)*(∑ x,φ' x^2)≤2*(∑ x,φ' x)^2 := by
     change _*forestSq univ φ'≤_
@@ -153,7 +153,7 @@ theorem forest_native_positive_flat_mode
     constructor
     · have h₂ := div_le_div_of_nonneg_left (mul_nonneg (sub_nonneg.mpr hρ1) hd.le) hLam hlam
       have h₃ := div_le_div_of_nonneg_right (hRows x).1 hLam.le
-      have eq : ((1-ρ)*d)/(d*(1+2*w))=(1-ρ)/(1+2*w) := by field_simp; ring
+      have eq : ((1-ρ)*d)/(d*(1+2*w))=(1-ρ)/(1+2*w) := by field_simp
       rw [eq] at h₂
       exact h₂.trans h₃
     · exact (div_le_iff₀ hLam).mpr

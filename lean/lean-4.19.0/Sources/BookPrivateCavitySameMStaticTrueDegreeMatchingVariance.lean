@@ -26,7 +26,7 @@ theorem linkScheduleMean_cons (pay : Finset V→ℝ)
       else linkScheduleMean pay r S := by
   rw [show linkScheduleMean pay ((e,β)::r) S=linkValueOneClock e β (linkScheduleMean pay r) S from rfl]
   by_cases h : e.1∈S ∧ e.2∈S
-  · simp only [linkValueOneClock,if_pos h,linkJump]
+  · simp only [linkValueOneClock,ite_eq_left h,linkJump]
     ring
   · simp [linkValueOneClock,h]
 
@@ -40,7 +40,7 @@ theorem link_schedule_exact_variance_innovation (r : List ((V×V)×ℝ)) (S : Fi
   unfold linkScheduleVariance linkScheduleValue
   rw [linkScheduleMean_cons,linkScheduleMean_cons]
   by_cases h : e.1∈S ∧ e.2∈S
-  · simp only [if_pos h,linkJump]
+  · simp only [ite_eq_left h,linkJump]
     ring
   · simp [h]
 

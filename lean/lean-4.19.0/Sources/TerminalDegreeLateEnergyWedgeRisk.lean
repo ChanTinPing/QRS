@@ -69,7 +69,7 @@ theorem late_degree_actual_wedge_risk_nonneg (q : ℝ) (n : ℕ) (G : Graph) (v 
   by_cases hh : y=z
   · simp [lateDegreeWedgeRisk,hh]
   · unfold lateDegreeWedgeRisk lateDegreeActualTemplateRisk
-    rw [if_neg hh]
+    rw [ite_eq_right hh]
     unfold t4Risk
     apply sum_nonneg
     intro r _
@@ -132,7 +132,7 @@ theorem late_degree_actual_annealed_wedge_risk {a : ℝ} (ha : 0<a) (q : ℝ) (h
       rw [hC]
       exact hErr
     · dsimp only [lateDegreeWedgeRisk]
-      simp only [if_neg h]
+      simp only [ite_eq_right h]
       exact hRisk _ (late_degree_wedge_card v y z h) _
   unfold lateDegreeAllWedgeRisk
   rw [prefix_sum]

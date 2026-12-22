@@ -37,7 +37,7 @@ theorem forest_chord_site_power_0795 (L : ℕ) :
   have hK : k/N≤R := by
     have hh := (div_le_div_of_nonneg_right hkr hN.le).trans
       (div_le_div_of_nonneg_left r0.le (by positivity : 0<r^2/8) hNR)
-    have ee : r/(r^2/8)=8*(1/r) := by field_simp; ring
+    have ee : r/(r^2/8)=8*(1/r) := by field_simp
     rw [ee] at hh
     exact hh.trans (by unfold R; nlinarith only [hb2,hb])
   have hE : k*p*ε≤R := (mul_le_mul hkp (hεr.trans hb2) hε (by norm_num)).trans

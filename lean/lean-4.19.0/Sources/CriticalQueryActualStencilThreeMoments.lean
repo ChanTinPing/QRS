@@ -111,13 +111,13 @@ theorem actual_frozen_triple_square_term_by_its_pieces
   apply H.trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   by_cases hi : 4≤((X∪Y).image (actualPieceOfMark (hA:=hA) (m:=m))).card
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     exact actual_piece_triple_sets_high_moment G Wh d X Y hX hY hI hi
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     by_cases hmid : 3≤((X∪Y).image (actualPieceOfMark (hA:=hA) (m:=m))).card
-    · rw [if_pos hmid]
+    · rw [ite_eq_left hmid]
       exact actual_piece_triple_sets_middle_moment G Wh d X Y hX hY hI hmid
-    · rw [if_neg hmid]
+    · rw [ite_eq_right hmid]
       exact actual_piece_triple_sets_low_moment G Wh d X Y hX hY
 
 #print axioms actual_frozen_triple_square_term_by_its_pieces

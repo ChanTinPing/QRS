@@ -84,7 +84,7 @@ theorem trueFIFO_parent_potential_at_exact_prefix
   have hP : 1≤∏ y∈neighbors G x\B,f y := by
     calc
       1 = ∏ y∈neighbors G x\B,(1:ℝ) := by simp
-      _ ≤ _ := prod_le_prod (fun _ _=>zero_le_one) (fun y _=>h1 y)
+      _ ≤ _ := prod_le_prod₀ (fun _ _=>zero_le_one) (fun y _=>h1 y)
   calc
     _ ≤ (∏ y∈neighbors G x\B,f y)*(∏ y∈B,f y) :=
       le_mul_of_one_le_left (prod_nonneg (fun y _=>(zero_le_one : (0:ℝ)≤1).trans (h1 y))) hP

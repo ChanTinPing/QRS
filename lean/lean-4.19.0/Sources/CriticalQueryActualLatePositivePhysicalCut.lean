@@ -16,7 +16,8 @@ theorem positive_atom_pushes_to_positive (P : FiniteLaw X) (f : X→Y) (x : X)
   change 0<∑ y,if f y=f x then P.mass y else 0
   apply lt_of_lt_of_le _ (single_le_sum (f:=fun y=>if f y=f x then P.mass y else 0)
     (fun y _=>by by_cases hy : f y=f x <;> simp [hy,P.nonneg y]) (mem_univ x))
-  simpa only [if_pos rfl] using hx
+  rw [ite_eq_left (show f x=f x from rfl)]
+  exact hx
 
 #print axioms positive_atom_pushes_to_positive
 end
@@ -51,7 +52,7 @@ theorem positive_raw_cut_has_literal_physical_history
     literalLatePhysicalInvariant G Wh T W d history ∧
       literalRootSafety G (orderedFineCursor G T W history).state := by
   classical
-  letI : DecidableEq (OrderedArrival W V) := Classical.decEq _
+  let : DecidableEq (OrderedArrival W V) := Classical.decEq _
   let M := fun s=>orderedCursorUpdate G W (canonicalArrival (orderedFineCursor G T W s))
   let U := fixedCountCausalMarkKernel M (fixedCountMaximalRawAttachment M g raw none)
   let Q := fixedCountExplicitUpdates U m h pre

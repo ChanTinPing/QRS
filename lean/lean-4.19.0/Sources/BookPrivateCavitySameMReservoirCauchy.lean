@@ -64,7 +64,7 @@ theorem logActivityError_open_differentiable (L : Finset E) (A : Finset K) (C : 
   unfold logActivityError
   apply DifferentiableOn.sub
   · exact (hDeriv.mono (Set.subset_univ _)).div hZ.differentiableOn (fun w hw => hw.1)
-  · apply DifferentiableOn.div _ hP.differentiableOn (fun w hw => hw.2)
+  · refine DifferentiableOn.div ?_ hP.differentiableOn (fun w (hw : w ∈ U) => hw.2)
     exact (differentiable_const (L.card:ℂ)).differentiableOn.mul
       ((differentiable_const a0).differentiableOn.mul Complex.differentiable_exp.differentiableOn)
 

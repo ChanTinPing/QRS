@@ -26,7 +26,7 @@ def forest_labeling_positions_equiv :
         | .inr (.inr x) => es d x
       invFun := fun f=>(f (Sum.inl ()),ec.symm (fun x=>f (.inr (.inl x))),
         es.symm (fun x=>f (.inr (.inr x))))
-      left_inv := by rintro ⟨a,b,d⟩; simp only [Equiv.symm_apply_apply]
+      left_inv := by rintro ⟨a,b,d⟩; simp only [Equiv.symm_apply_apply]; rfl
       right_inv := by
         intro f
         funext x
@@ -56,11 +56,11 @@ theorem forest_hom_labeling_position_iff (H : Finset X) (G : SimpleGraph X)
   induction t generalizing p with
   | nil =>
     cases a
-    simp only [forestLabelings,mem_singleton,true_iff]
+    apply iff_of_true (Finset.mem_singleton_self _)
     refine ⟨?_,?_,?_⟩ <;> intro i <;> exact nomatch i
   | cons c s hc hs =>
     rcases a with ⟨x,b,d⟩
-    rw [forest_labelings_mem_cons,hc,hs]
+    erw [forest_labelings_mem_cons,hc,hs]
     constructor
     · rintro ⟨hx,⟨hb,he,hr⟩,⟨hd,hf,hq⟩⟩
       obtain ⟨hx0,hxp⟩ := mem_filter.mp hx

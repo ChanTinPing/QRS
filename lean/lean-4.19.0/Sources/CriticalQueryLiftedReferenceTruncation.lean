@@ -55,7 +55,7 @@ theorem hsq_conditioning_event_le (P : FiniteLaw X) (e : X→Prop) [DecidablePre
     have hTerm (x : X) : √(P.mass x)*√((conditionalEventLaw P e he).mass x)=
         if e x then P.mass x/√t else 0 := by
       by_cases h : e x
-      · simp only [conditionalEventLaw,if_pos h]
+      · simp only [conditionalEventLaw,ite_eq_left h]
         change √(P.mass x)*√(P.mass x/t)=P.mass x/√t
         rw [Real.sqrt_div (P.nonneg x),←mul_div_assoc,←sq,Real.sq_sqrt (P.nonneg x)]
       · simp [conditionalEventLaw,h]

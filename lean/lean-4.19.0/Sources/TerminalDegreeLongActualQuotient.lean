@@ -43,16 +43,16 @@ theorem degree_long_role_actual_quotient
     rcases hPrev ⟨j,hjB⟩ hj0 with h1|h2
     · left
       unfold p degreeLongParentIndex
-      simp only [dif_pos hjB,Fin.val_mk] at *
+      simp only [dite_eq_left hjB] at *
       have hB : ¬(P ⟨j,hjB⟩).2.1.val<B := by omega
-      rw [if_neg hB,h1]
+      rw [ite_eq_right hB,h1]
       congr 1
       omega
     · right
       unfold q degreeLongParentIndex
-      simp only [dif_pos hjB,Fin.val_mk] at *
+      simp only [dite_eq_left hjB] at *
       have hB : ¬(P ⟨j,hjB⟩).2.2.val<B := by omega
-      rw [if_neg hB,h2]
+      rw [ite_eq_right hB,h2]
       congr 1
       omega
   have hi : Function.Injective (fun i=>(P i).1) := by
@@ -79,7 +79,7 @@ theorem degree_long_role_actual_quotient
           (by simpa only [hChild i.castSucc] using hq i.castSucc)
         rw [hChild i.castSucc,hh1,hh2]
         have hI : i.val<L+1 := by have hb := i.2; omega
-        by_cases hSel : i.val∈A <;> simp [A,hSel,p,q,hI]
+        by_cases hSel : i.val∈A <;> simp [A,hSel,p,q]
         rfl
       _ = ∑ j∈range L,if j∈A then
             degreeParentCharge A (p j)+degreeParentCharge A (q j) else 0 := by

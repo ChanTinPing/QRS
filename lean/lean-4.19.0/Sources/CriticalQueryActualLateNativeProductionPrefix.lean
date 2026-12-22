@@ -44,7 +44,8 @@ theorem native_critical_prefix_error_tendsto (a η τ₀ τ : ℝ) (m : ℕ)
   have hH := ((tendsto_rpow_neg_atTop (show (0:ℝ)<6 by norm_num)).comp tendsto_natCast_atTop_atTop).const_mul (32:ℝ)
   have hI := hC.const_mul (3*(((2:ℝ)^m*4)^(10*(m+1))))
   have hh := (hA.add ((hB.add hC).const_mul (7168:ℝ))).sqrt
-  simpa only [nativeCriticalPrefixErr,Pi.add_apply,Function.comp_def,mul_zero,add_zero,Real.sqrt_zero] using
+  unfold nativeCriticalPrefixErr
+  simpa only [Pi.add_apply,Function.comp_def,mul_zero,add_zero,Real.sqrt_zero] using!
     ((((((hh.add hI).add hH).add hD).add hE).add hF).add hG)
 
 set_option linter.unnecessarySeqFocus false in
@@ -147,7 +148,7 @@ theorem native_true_exact_critical_prefix
     exact h
   have hRq : (r:ℝ)*q≤4 := by
     have h := mul_le_mul hrU hQ2 hq.le (show (0:ℝ)≤2*R by positivity)
-    exact h.trans_eq (by field_simp [hR0.ne'] <;> ring)
+    exact h.trans_eq (by field_simp [hR0.ne']; ring)
   have hExp : (r:ℝ)*Real.exp ((r:ℝ)*q*(Real.exp 1-1)-(C:ℝ))≤R^(-3:ℝ) :=
     hCap.2.2.2 r q hbr hrU hq.le hRq
   have hDG := (native_fifo_host_gate_extract z hGood).1
@@ -242,7 +243,6 @@ theorem native_true_exact_critical_prefix
     hδ0 (by rw [Wr]) hδ hLog.1 (by rwa [WK]) hLog.2.1 (by rwa [Wr,WC]) hCnt
   dsimp only at hTv
   refine ⟨hq,hq',?_⟩
-  dsimp only
   have hN1 := hLog.2.2.2 K hKU
   have hN2 : 2*((K:ℝ)+1)*Real.exp (-ℓ)≤16*(n:ℝ)^(-6:ℝ) := by
     have j := mul_le_mul_of_nonneg_right (show (1:ℝ)≤(n:ℝ)+1 by linarith) (show 0≤2*((K:ℝ)+1)*Real.exp (-ℓ) by positivity)

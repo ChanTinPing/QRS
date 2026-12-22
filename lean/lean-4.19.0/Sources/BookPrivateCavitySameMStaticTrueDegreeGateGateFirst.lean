@@ -37,7 +37,8 @@ theorem degree_gate_gatefirst_nodup (A : List Offer) (hA : A.Nodup) (S : Finset 
     ((A.filter fun t=>decide (t∈S))++(A.filter fun t=>decide (t∉S))).Nodup := by
   rw [List.nodup_append]
   refine ⟨hA.filter _,hA.filter _,?_⟩
-  intro x hx hy
+  intro x hx y hy hxy
+  subst y
   exact (of_decide_eq_true (List.mem_filter.mp hy).2) (of_decide_eq_true (List.mem_filter.mp hx).2)
 
 theorem degree_gate_gatefirst_physical_scan (u v : ℕ) (s0 : Offer) (T : Finset Offer)
@@ -85,7 +86,7 @@ theorem degree_gate_gatefirst_physical_scan (u v : ℕ) (s0 : Offer) (T : Finset
     by_cases hSt : t∈S
     · change (degreeGateCandidateCode G hG t).2=τ
       simp [degreeGateCandidateCode,(hSel t hSt).1,degreeGateOfferAddress,(hSel t hSt).2]
-    · rw [if_neg hSt] at hh
+    · rw [ite_eq_right hSt] at hh
       exact False.elim ((hPos t ((hB t).mp ht)).1.ne' hh)
   have hBQ (t : Offer) (ht : t∈B) (q : Offer) (hq : q∈B) (hne : q≠t)
       (hP : 0<C (F t)) : C (F q)≠C (F t) := by

@@ -32,10 +32,10 @@ theorem p3_clean_raw_tokens_nodup
       have he : o.1.2=p.1.2 := Sum.inl.inj heq
       have hKind : (spec hi roots).kind o=(spec hi roots).kind p := congrArg Subtype.val he
       rw [hC o ho p hp hKind]
-    | enter p => exact (Sum.noConfusion heq)
+    | enter p => exact nomatch heq
   | enter o =>
     cases f' with
-    | read p => exact (Sum.noConfusion heq)
+    | read p => exact nomatch heq
     | enter p =>
       have hEq : (i,o.1)=(i,p.1) := Sum.inr.inj heq
       exact congrArg Event.enter (congrArg Prod.snd hEq)

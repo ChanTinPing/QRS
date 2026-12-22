@@ -73,10 +73,12 @@ theorem actual_cropped_kernel_ready (A : V→V→Bool) (sym : ∀x y,A x y=A y x
       card_AllOffDiagonal_le_square)
   have Fno (e : Sym2 V) (he : e∈F) : ¬e.IsDiag := by
     have he' := (Finset.mem_filter.mp he).2.1
-    have hr : Sym2.mk (physicalU e,physicalV e)=e := physicalEndpoints_spec e
+    have hr : Sym2.mk (physicalU e) (physicalV e)=e := physicalEndpoints_spec e
     intro h
     rw [←hr,Sym2.mk_isDiag_iff] at h
-    rw [←hr,fullHostSite_mk,h] at he'
+    rw [←hr] at he'
+    change A (physicalU e) (physicalV e)=true at he'
+    rw [h] at he'
     exact hTri _ _ _ he' he' he'
   have hEven := shifted_row_residue_even F p Y.1 Y.2 hp hYp Fno
   have ht₆ : 2*(d:ℝ)+1≤q*n^(3/2:ℝ)/200 := by linarith only [hsmall6,hd]
@@ -158,17 +160,17 @@ theorem eventual_selection_uniform {X : ℕ→Type*} (good P : ∀ n,X n→Prop)
   have hGood (n : ℕ) : good n (f n) := by
     by_cases h : bad n
     · dsimp only [f]
-      rw [dif_pos h]
+      rw [dite_eq_left h]
       exact (Classical.choose_spec h).1
     · dsimp only [f]
-      rw [dif_neg h]
+      rw [dite_eq_right h]
       exact hD n
   filter_upwards [hF f hGood] with n hp
   intro x hx
   exact Classical.byContradiction (fun hn => by
     have hBad : bad n := ⟨x,hx,hn⟩
     dsimp only [f] at hp
-    rw [dif_pos hBad] at hp
+    rw [dite_eq_left hBad] at hp
     exact (Classical.choose_spec hBad).2 hp)
 
 set_option maxHeartbeats 1200000 in

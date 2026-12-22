@@ -36,7 +36,7 @@ theorem triple_set_payoff_in_order (G : SimpleGraph V) [DecidableRel G.Adj] (lab
   have hN : ({label x,label y,label a}:Finset V).card=3↔
       label x≠label y ∧ label x≠label a ∧ label y≠label a := by
     by_cases hp : label x=label y
-    · simp [hp,card_insert_le]
+    · simp [hp]
       have h := card_insert_le (label y) ({label a}:Finset V)
       rw [card_singleton] at h
       omega
@@ -57,7 +57,7 @@ theorem triple_set_payoff_in_order (G : SimpleGraph V) [DecidableRel G.Adj] (lab
           rw [hr] at hp ⊢
           simp only [insert_eq_of_mem (mem_singleton_self _),ne_eq,not_true_eq_false,and_false,iff_false]
           omega
-        · rw [card_insert_of_not_mem (by simp [hp,hq]),card_insert_of_not_mem (by simpa using hr),
+        · rw [card_insert_of_notMem (by simp [hp,hq]),card_insert_of_notMem (by simpa using hr),
             card_singleton]
           simp [hp,hq,hr]
   have hF : ((univ : Finset V).filter (fun w=>∀ i∈({x,y,a}:Finset I),G.Adj (label i) w))=

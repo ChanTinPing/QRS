@@ -24,7 +24,7 @@ theorem native_terminal_mean_degree_times_n (n : ℕ) (hn : 0<n) (z : OriginalRa
   have hn' : (0:ℝ)<n := by exact_mod_cast hn
   have hSum := forest_actual_mean_degree_eq (univ : Finset (Fin n)) G
     (by simpa only [card_univ,Fintype.card_fin] using hn')
-  simp only [mem_univ,card_univ,Fintype.card_fin] at hSum
+  simp only [card_univ,Fintype.card_fin] at hSum
   simp_rw [degreeReal_eq_forest_univ_degree] at hSum
   change (n:ℝ)*forestActualMeanDegree univ G=2*(G.edgeFinset.card:ℝ)
   rw [←hSum]
@@ -66,7 +66,7 @@ theorem native_nominal_bias_bad_eq_edge_bias_bad
   unfold nativeNominalBiasBad nativeNominalEdgeBiasBad
   simp only [decide_eq_true_eq]
   change C*(√N)^(2/3:ℝ)< |D-S| ↔ C/2*N^(4/3:ℝ)< |M-N*S/2|
-  rw [←mul_lt_mul_left h0,hThresh,hAbs]
+  rw [←mul_lt_mul_iff_right₀ h0,hThresh,hAbs]
   constructor <;> intro h <;> linarith only [h]
 
 /-- This hypothesis is used only for deterministic centering, not for

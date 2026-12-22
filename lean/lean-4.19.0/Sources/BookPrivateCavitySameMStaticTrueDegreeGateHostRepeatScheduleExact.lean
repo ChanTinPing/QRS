@@ -32,7 +32,8 @@ theorem degree_gate_repeat_schedule_nodup (n q : ℕ) (F : Finset ℕ) (hq : q�
   refine List.nodup_append.mpr ⟨Finset.sort_nodup _ _,?_,?_⟩
   · apply List.nodup_cons.mpr
     exact ⟨by simp,Finset.sort_nodup _ _⟩
-  · intro i hi hj
+  · intro i hi j hj hij
+    subst j
     have hF : i∈F := (Finset.mem_sort _).mp hi
     simp only [List.singleton_append,List.mem_cons,Finset.mem_sort,Finset.mem_sdiff,
       Finset.mem_range,Finset.mem_insert] at hj

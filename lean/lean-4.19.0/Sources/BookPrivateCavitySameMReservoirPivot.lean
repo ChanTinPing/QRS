@@ -7,7 +7,7 @@ open scoped BigOperators
 open Classical
 variable {V : Type*} [Fintype V] [DecidableEq V] [Fintype (Sym2 V)]
 
-def pivotLegs (x y z : V) : Finset (Sym2 V) := {Sym2.mk (x,z),Sym2.mk (y,z)}
+def pivotLegs (x y z : V) : Finset (Sym2 V) := {Sym2.mk x z,Sym2.mk y z}
 
 def pivotThirds (x y : V) : Finset V :=
   (Finset.univ.erase x).erase y
@@ -15,11 +15,11 @@ def pivotThirds (x y : V) : Finset V :=
 omit [Fintype V] [Fintype (Sym2 V)] in
 theorem pivotLegs_card {x y z : V} (hxy : x≠y) (hxz : x≠z) :
     (pivotLegs x y z).card=2 := by
-  have h : Sym2.mk (x,z) ≠ Sym2.mk (y,z) := by
+  have h : Sym2.mk x z ≠ Sym2.mk y z := by
     intro he
-    rcases Sym2.mk_eq_mk_iff.mp he with he|he
-    · exact hxy (congrArg Prod.fst he)
-    · exact hxz (congrArg Prod.fst he)
+    rcases Sym2.eq_iff.mp he with ⟨he,_⟩|⟨he,_⟩
+    · exact hxy he
+    · exact hxz he
   simp [pivotLegs,h]
 
 omit [Fintype V] [Fintype (Sym2 V)] in
@@ -30,9 +30,9 @@ theorem pivotLegs_disjoint {x y z w : V}
   intro e he he'
   simp only [pivotLegs,Finset.mem_insert,Finset.mem_singleton] at he he'
   rcases he with hz|hz <;> rcases he' with hw|hw <;>
-    rcases Sym2.mk_eq_mk_iff.mp (hz.symm.trans hw) with hh|hh <;>
-    first | exact hzw (congrArg Prod.snd hh) | exact hwx (congrArg Prod.fst hh).symm |
-      exact hwy (congrArg Prod.fst hh).symm
+    rcases Sym2.eq_iff.mp (hz.symm.trans hw) with ⟨ha,hb⟩|⟨ha,hb⟩ <;>
+    first | exact hzw hb | exact hwx ha.symm |
+      exact hwy ha.symm
 
 theorem pivot_ternary_mask_upper_tail (x y : V) (hxy : x≠y)
     (q : ℝ) (hq : 0≤q) (hq₁ : q≤1) (k : ℕ) :
@@ -52,8 +52,8 @@ theorem pivot_ternary_mask_upper_tail (x y : V) (hxy : x≠y)
     gcongr
 
 noncomputable def binaryLegSites (A : V→V→Bool) (x y : V) : Finset (Sym2 V) :=
-  ((fullNeighbors A x).image (fun z => Sym2.mk (y,z))) ∪
-  ((fullNeighbors A y).image (fun z => Sym2.mk (x,z)))
+  ((fullNeighbors A x).image (fun z => Sym2.mk y z)) ∪
+  ((fullNeighbors A y).image (fun z => Sym2.mk x z))
 
 omit [Fintype (Sym2 V)] in
 theorem binaryLegSites_card (A : V→V→Bool) (x y : V) (d : ℝ) (hD : ∀ x,degreeReal A x≤d) :
@@ -77,7 +77,7 @@ theorem pivot_binary_mask_upper_tail (A : V→V→Bool) (x y : V)
       then maskWeight q b else 0)≤ Real.exp (4*d*q)/(2:ℝ)^k := by
   have hD' := binaryLegSites_card A x y d hD
   have h := mask_group_tail_exp (binaryLegSites A x y) (fun x => {x}) q hq hq₁ 1 k
-    (by simp) (by simp [ne_comm])
+    (by simp) (by simp)
   simp_rw [singleton_maskGroup_count,pow_one] at h
   refine h.trans (div_le_div_of_nonneg_right (Real.exp_le_exp.mpr ?_) (by positivity))
   nlinarith [mul_le_mul_of_nonneg_right hD' hq]

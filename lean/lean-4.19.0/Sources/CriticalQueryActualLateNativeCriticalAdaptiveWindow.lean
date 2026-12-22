@@ -69,13 +69,13 @@ theorem native_0795_annealed_adaptive_window_tv_bound (u v ε : ℝ) (hε : 0<ε
     have hk' : k n z≤n := by simpa only [Finset.card_univ,Fintype.card_fin] using hk
     have hX := eventTVBound_pushMass hLoc (nativeCanvasLift hk')
     unfold A B
-    rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dif_pos ⟨hn,hk'⟩,dif_pos ⟨hk',hq,h1⟩]
+    rw [nativeAdaptiveActualKernel,nativeAdaptiveReferenceKernel,dite_eq_left ⟨hn,hk'⟩,dite_eq_left ⟨hk',hq,h1⟩]
     rw [←native_er_uniform_relabel_is_same_TF_law]
-    simpa only [zero_add] using hX
+    simpa only [zero_add] using! hX
   have hMix := native_common_outer_risk P A B bad (fun _=>0) (ε/2) (fun _=>le_rfl) (by positivity) hLoc
   have hBad : prob P bad≤prob P (b n)+(prob P E+prob P W) :=
     (finite_prob_or_bound P (b n) (fun z=>E z || W z)).trans
-      (add_le_add_left (finite_prob_or_bound P E W) _)
+      (add_le_add_right (finite_prob_or_bound P E W) _)
   have hMean : pathMean (nativeFiniteOutcomeLaw P) (fun _=>0)=0 := by simp [pathMean]
   rw [hMean,add_zero] at hMix
   have hL := halfMassL1_le_of_EventTV _ _ _ hMix

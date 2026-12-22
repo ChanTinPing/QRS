@@ -24,7 +24,7 @@ theorem link_value_clock_backward (F : Finset V→ℝ) (S : Finset V) (e : V×V)
   · have hA : linkActive ({e}:Finset (V×V)) S={e} := by
       ext z
       by_cases hz : z=e <;> simp [linkActive,h,hz]
-    simp only [linkValueOneClock,linkValueBackward,hA,sum_singleton,one_mul,if_pos h,linkJump]
+    simp only [linkValueOneClock,linkValueBackward,hA,sum_singleton,one_mul,ite_eq_left h,linkJump]
     ring
   · have hA : linkActive ({e}:Finset (V×V)) S=∅ := by
       ext z

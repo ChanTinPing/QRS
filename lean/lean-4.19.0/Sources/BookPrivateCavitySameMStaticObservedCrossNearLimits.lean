@@ -19,9 +19,9 @@ theorem staticCommonGatedMoment_gate_mono {k : ℕ} (P : StaticParityGraphType V
   intro G _
   have hm : 0≤staticCommonMass P G := le_min (hP G) (uniformMatchingSection_nonneg staticGraphEdgeCount P hP _)
   by_cases hG : kept G=true
-  · simp only [hG,hKeep _ hG,if_true]
+  · simp only [hG,hKeep _ hG,ite_true]
     exact le_rfl
-  · rw [if_neg hG]
+  · rw [ite_eq_right hG]
     split; exact mul_nonneg hm (hF G); exact le_rfl
 
 theorem atTop_power_envelope {f n : ℕ→ℝ} (hn : Tendsto n atTop atTop)

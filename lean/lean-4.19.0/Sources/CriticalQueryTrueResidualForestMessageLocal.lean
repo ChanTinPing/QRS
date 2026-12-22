@@ -72,7 +72,7 @@ theorem forest_message_local_defect (H : Finset X) (s : Finset I) (w : X→ℝ)
     exact mul_le_mul (Real.exp_le_exp.mpr (hsize y hy))
       (pow_le_pow_left₀ ha (hsize y hy) 2) (sq_nonneg _) (Real.exp_nonneg _)
   have hl : ∀ y ∈ H, |lin y|≤T := fun y hy=>
-    (abs_add_le _ _).trans ((add_le_add_left (abs_sum_le_sum_abs _ _) _).trans (hsize y hy))
+    (abs_add_le _ _).trans ((add_le_add_right (abs_sum_le_sum_abs _ _) _).trans (hsize y hy))
   have hdev : ∀ y ∈ H, |psi y-1|≤J := by
     intro y hy
     have he : psi y-1 = lin y+rem y := by unfold rem lin; ring

@@ -21,7 +21,7 @@ theorem referenceActionFineKernel_eq_of_coordinates
   classical
   have hSl : s.queue.length=t.queue.length := congrArg Prod.fst hEq
   have hF : s.found.card=t.found.card := congrArg Prod.snd hEq
-  have hRem : (R\s.found).card=(R\t.found).card := by rw [card_sdiff hS.found,card_sdiff hT.found,hF]
+  have hRem : (R\s.found).card=(R\t.found).card := by rw [card_sdiff_of_subset hS.found,card_sdiff_of_subset hT.found,hF]
   have hAs : (g ∘ referenceActionCoordinates) s ∧ s.processed.card<R.card := ⟨hs,hS'⟩
   have hAt : (g ∘ referenceActionCoordinates) t ∧ t.processed.card<R.card := ⟨ht,hT'⟩
   cases hSQ : s.queue with
@@ -31,7 +31,7 @@ theorem referenceActionFineKernel_eq_of_coordinates
   | cons v L =>
     have hTQ : t.queue≠[] := by intro h; simp [hSQ,h] at hSl
     obtain ⟨w,K,hTK⟩ := List.exists_cons_of_ne_nil hTQ
-    simp only [referenceActionFineKernel,hAs,hAt,if_true,hSQ,hTK,List.head?_cons]
+    simp only [referenceActionFineKernel,hAs,hAt,hSQ,hTK,List.head?_cons]
 
     rw [hRem]
     apply congrArg (fun L => mapLaw L some)

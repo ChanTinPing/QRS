@@ -47,6 +47,7 @@ theorem late_degree_terminal_bit_on_host (n : ℕ) (T : Finset Offer) (G : Graph
   apply Bool.eq_iff_iff.mpr
   simp [degreePhysicalGraph,List.mem_toFinset,canonicalEdge,JSP960.BookJointSurvival.edge,
     (degree_physical_site_iff G v y).mp hy |>.1]
+  exact ⟨decide_eq_true, of_decide_eq_true⟩
 
 set_option maxHeartbeats 700000 in
 theorem late_degree_physical_suffix_energy (n : ℕ) (T : Finset Offer) (G : Graph)

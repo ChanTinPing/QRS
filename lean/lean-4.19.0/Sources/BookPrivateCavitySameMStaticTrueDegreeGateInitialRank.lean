@@ -13,7 +13,7 @@ noncomputable section
 /-- A numeric disparity bound for two genuine finite uniform-priority
 root scans, with no condition on actual accepted histories. -/
 theorem degree_gate_physical_initial_rank_tail (μ : Measure ℝ)
-    [IsProbabilityMeasure μ] [NoAtoms μ]
+    [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (s : DegreeGateCoverChart) (T : Finset Offer) (hs : degreeGateTyped s T)
     (j d : ℕ) (G H : Finset Edge) (e : Edge) (he : e∈s.graph) (l r : Offer→Bool)
     (hAgree : ∀ u∈(degreeGateLayers T s d).roster,l u=r u)
@@ -36,7 +36,7 @@ theorem degree_gate_physical_initial_rank_tail (μ : Measure ℝ)
     obtain ⟨ρ,hρ⟩ := Set.mem_iUnion.mp hx
     let A:=List.ofFn (fun i=>ρ.1 i)
     have hSort : A.Pairwise (fun t u=>x t<x u) :=
-      List.sorted_ofFn_iff.mpr (show StrictMono (x ∘ ρ.1) from hρ)
+      List.pairwise_ofFn.mpr (show StrictMono (x ∘ ρ.1) from hρ)
     refine ⟨A,hSort,?_⟩
     have hBad : qL ρ.1≠qR ρ.1 := of_decide_eq_true (mem_filter.mp ρ.2).2
     intro hEq
@@ -47,7 +47,7 @@ theorem degree_gate_physical_initial_rank_tail (μ : Measure ℝ)
   have hFin : (((T.card*(3*T.card)^d:ℕ):ℝ≥0∞)*((d+1).factorial:ℝ≥0∞)⁻¹)≠⊤ :=
     ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) (ENNReal.inv_ne_top.mpr (by exact_mod_cast Nat.factorial_ne_zero _))
   have hh := ENNReal.toReal_mono hFin hD
-  simpa only [ENNReal.toReal_mul,ENNReal.toReal_inv,ENNReal.toReal_natCast,Nat.cast_mul,Nat.cast_pow,
-    Nat.cast_ofNat,div_eq_mul_inv] using hh
+  simp only [ENNReal.toReal_mul,ENNReal.toReal_inv,ENNReal.toReal_natCast] at hh
+  simpa only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,div_eq_mul_inv] using! hh
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

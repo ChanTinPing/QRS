@@ -56,7 +56,6 @@ theorem native_short_core_frontier_inflation (V U r s x : ℝ)
     nlinarith only [mul_nonneg hx (show 0≤1-3*x by linarith)]
   have hE : r/((1-x)*V)*(1+x)=r/V*((1+x)/(1-x)) := by
     field_simp [hV.ne',show 1-x≠0 by linarith,hN.ne']
-    simp [mul_comm V (1-x)]
   rw [hE]
   exact mul_le_mul_of_nonneg_left hScale (by positivity)
 

@@ -26,17 +26,17 @@ theorem native_small_support_except_tv {A : Type*} [Fintype A] [DecidableEq A]
     by_cases hb : bad y
     · by_cases hs : y∈S
       · have h := (le_add_of_nonneg_right hβ (a:=Q.mass y))
-        simpa only [hs,hb,true_or,if_true] using h
-      · simp only [hs,hb,false_or,if_true,if_false,add_zero,le_rfl]
+        simpa only [hs,hb,true_or,ite_true] using h
+      · simp only [hs,hb,false_or,ite_true,ite_false,add_zero,le_rfl]
     · by_cases hs : y∈S
-      · simpa only [hs,hb,or_false,if_true,if_false,zero_add] using hAtom y hs hb
-      · simp only [hs,hb,or_false,if_false,add_zero,le_rfl]
+      · simpa only [hs,hb,or_false,ite_true,ite_false,zero_add] using hAtom y hs hb
+      · simp only [hs,hb,or_false,ite_false,add_zero,le_rfl]
   have hSome (L : FiniteLaw A) : eventProb L (fun y=>y∈S∨bad y)=∑ y∈W,L.mass y := by
     unfold eventProb W
     rw [sum_filter]
     apply sum_congr rfl
     intro y _
-    by_cases h : y∈S∨bad y <;> simp only [h,if_true,if_false]
+    by_cases h : y∈S∨bad y <;> simp only [h,ite_true,ite_false]
   have hV := eventTV_of_halfMassL1 P Q W
   rw [←hSome,←hSome,hP] at hV
   have hh := (le_abs_self (1-eventProb Q (fun y=>y∈S∨bad y))).trans hV
@@ -60,12 +60,12 @@ theorem native_projected_degree_support_separation
   let bad := fun y : Finset (Fin k)×Finset (Fin k×Fin k)=>m<y.1.card∨(nativeCanvasPositivePairs k y.2).card<L
   let ζ := Real.exp (-2*((k:ℝ)*q)^3)
   let T := (univ : Finset (nativeFilteredSupportCodes V k m)).image (nativeFilteredSupportRead G d k m)
-  letI : Nonempty V := ⟨d⟩
+  let : Nonempty V := ⟨d⟩
   have hc : T.card≤2^k*(Fintype.card V)^m :=
     card_image_le.trans (card_univ.trans_le (native_filtered_support_code_card k m))
   have hTrue : eventProb (mapLaw P f) (fun y=>y∈T∨bad y)=1 := by
-    letI : Fintype (Fin k↪↥U) := Fintype.ofFinite _
-    letI : Nonempty (Fin k↪↥U) := physical_rank_injection_nonempty U k hk
+    let : Fintype (Fin k↪↥U) := Fintype.ofFinite _
+    let : Nonempty (Fin k↪↥U) := physical_rank_injection_nonempty U k hk
     unfold P
     rw [native_labelled_hole_is_uniform_injection,map_comp_law,native_eventProb_mapLaw_pullback]
     have he : (fun y=>y∈T∨bad y) ∘ (f ∘ nativeInjectionPairs G U k) =

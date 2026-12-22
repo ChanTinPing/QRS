@@ -28,7 +28,7 @@ theorem degree_gate_physical_site_profiles_from_box (N r : ℕ) (g : Graph) (T :
     let A := degreeGatePhysicalC g T hw h
     let Z := fun τ=>C.degreeGateParameterClampedLog (M τ) h S
     let Y := fun τ=>degreeGateParameterClampedHit (M τ) h S
-    (∀ s∈Set.Icc 0 S,‖exp ℝ ((-s) • A)‖≤X) →
+    (∀ s∈Set.Icc 0 S,‖exp ((-s) • A)‖≤X) →
     (∀ i,|((C.offers i).card:ℝ)/h-1|≤ζ ∧ ((C.offers i).card:ℝ)≤2*h) →
     (∀ i : CutEdge g,|degreeGateIncDegree T i.1/h-1|≤ζ) →
     (∀ s∈Set.Icc 0 S,∀ τ e q,q∈C.offers e→

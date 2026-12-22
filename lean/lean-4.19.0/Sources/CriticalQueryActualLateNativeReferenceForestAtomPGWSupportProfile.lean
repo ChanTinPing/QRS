@@ -82,10 +82,10 @@ theorem native_pgw_seed_support_histogram (r o : ℕ) (ls : List ℕ) (hFit : o+
     by_cases hj : l=j
     · have hg : nativePGWInterval r o l∉(nativePGWSeedSupports r (o+l) ls).filter (fun C=>C.card=j) :=
         fun h=>hNot (mem_filter.mp h).1
-      rw [if_pos (hCard.trans hj),card_insert_of_not_mem hg,hTail]
-      simp [hj,List.count_cons,Nat.add_comm]
-    · rw [if_neg (fun h=>hj (hCard.symm.trans h)),hTail]
-      simp [hj,List.count_cons]
+      rw [ite_eq_left (hCard.trans hj),card_insert_of_notMem hg,hTail]
+      simp [hj]
+    · rw [ite_eq_right (fun h=>hj (hCard.symm.trans h)),hTail]
+      simp [hj]
 
 theorem native_pgw_exact_catalog_supports (r : ℕ) (K : Finset ℕ) (ls : List ℕ)
     (D : ForestPlantedOrdinalFrame) (hr : D.known≤r)

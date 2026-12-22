@@ -37,7 +37,7 @@ theorem logForestCut_sharp_mask_small (s : ℕ) :
   have hAdd : (↑(2*s*logForestCut n:ℕ):ℝ) ≤ 2*(s:ℝ)*(logForestCut n:ℝ)+2 := by
     push_cast
     linarith
-  exact (add_le_add_right (mul_le_mul_of_nonneg_right hAdd hq) _).trans hn
+  exact (add_le_add_left (mul_le_mul_of_nonneg_right hAdd hq) _).trans hn
 
 noncomputable def staticSusceptibilityThreshold (n : ℝ) : ℝ := n^(65/128:ℝ)
 

@@ -34,7 +34,7 @@ theorem forest_edit_touches_death (a b : E→V) (S : Finset E) (C : Finset V)
     unfold forestEditTouches
     simp only [or_comm (a:=_ ∧ _) (b:=_ ∧ _)]
   rw [hSym]
-  have hOut : e∉S.erase e := not_mem_erase _ _
+  have hOut : e∉S.erase e := notMem_erase _ _
   simpa only [insert_erase he] using forest_edit_touches_birth a b (S.erase e) C e hOut
 
 theorem forest_graphic_component_edit_rate
@@ -57,7 +57,6 @@ theorem forest_graphic_component_edit_rate
   · intro y e he hY hC
     rw [hY,forest_edit_touches_death a b x.val C e he] at hC
     refine mem_filter.mpr ⟨he,?_⟩
-    change a e∈c.supp ∨ b e∈c.supp
     simpa [C,forestComponentVertices] using hC
   · exact fun e h=>(mem_filter.mp h).2
   · exact forest_graphic_occupied_component_count a b hI hNe x.val x.property c

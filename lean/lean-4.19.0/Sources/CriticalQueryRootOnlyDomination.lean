@@ -36,7 +36,7 @@ theorem root_only_path_domination
       mul_nonneg (ite_nonneg ha zero_le_one) ((L hs).nonneg _)
     have hh := mul_le_mul (h hs w.1) (ih (w.1::hs) w.2)
       ((pathLaw K (w.1::hs) n).nonneg _) hA
-    exact hh.trans_eq (by cases hr : root hs <;> simp [hr,pow_add] <;> ring)
+    exact hh.trans_eq (by cases hr : root hs <;> simp [pow_add] <;> ring)
 
 /-- The honest path's capped expected certificate weight is bounded against
 the reference with a uniform density factor. Root cap is tested on the
@@ -52,11 +52,11 @@ theorem root_only_capped_expectation
   apply sum_le_sum
   intro w _
   by_cases hw : rootChargeCount root n hs w≤J
-  · rw [if_pos hw]
+  · rw [ite_eq_left hw]
     have hdom := root_only_path_domination K L root a (by linarith) h n hs w
     have hc := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ ha hw) ((pathLaw L hs n).nonneg w)
     exact (mul_le_mul_of_nonneg_right (hdom.trans hc) (hf w)).trans_eq (by ring)
-  · rw [if_neg hw]
+  · rw [ite_eq_right hw]
     exact mul_nonneg (pow_nonneg (by linarith) _) (mul_nonneg ((pathLaw L hs n).nonneg w) (hf w))
 
 #print axioms root_only_path_domination

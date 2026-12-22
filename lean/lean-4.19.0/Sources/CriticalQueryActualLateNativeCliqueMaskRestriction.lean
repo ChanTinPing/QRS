@@ -94,10 +94,11 @@ theorem native_clique_mask_read_exact {r k : ℕ} (e : Fin k↪Fin r)
   have he (i : Fin k) : e i∈R := hR (mem_map.mpr ⟨i,mem_univ _,rfl⟩)
   ext ij
   obtain ⟨i,j⟩ := ij
+  simp only [readEnumerationPairs,mem_filter,mem_univ,true_and,literalInducedPairs,mem_product]
   by_cases hij : i=j
   · subst j
-    simp [nativeCliqueMaskRead,readEnumerationPairs,literalInducedPairs,referenceRosterGraph]
-  · simp [nativeCliqueMaskRead,readEnumerationPairs,literalInducedPairs,referenceRosterGraph,
+    simp [nativeCliqueMaskRead,referenceRosterGraph]
+  · simp [nativeCliqueMaskRead,referenceRosterGraph,
       hij,e.injective.ne hij,he]
 
 #print axioms native_small_clique_visible_law

@@ -42,7 +42,7 @@ theorem forest_physical_hole_odds_error (p u δ : ℝ)
     linarith
   refine ⟨huPos,huOne,?_⟩
   rw [show (u/(1-u))/(p/(1-p))=(u/p)*((1-p)/(1-u)) by
-    field_simp [hp.ne', (sub_pos.mpr hpOne).ne', (sub_pos.mpr huOne).ne']; ring]
+    field_simp [hp.ne', (sub_pos.mpr hpOne).ne', (sub_pos.mpr huOne).ne']]
   rw [Real.log_mul (div_pos huPos hp).ne' (div_pos (sub_pos.mpr hpOne) (sub_pos.mpr huOne)).ne']
   exact (abs_add_le _ _).trans ((add_le_add
     ((forest_log_near_one _ h₁).trans (mul_le_mul_of_nonneg_left hA (by norm_num)))

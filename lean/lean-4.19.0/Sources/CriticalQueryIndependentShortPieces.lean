@@ -20,7 +20,7 @@ def independentPieceLaws [Fintype (∀ i,A i)] (P : ∀ i,FiniteLaw (A i)) : Fin
     classical
     have hU : Fintype.piFinset (fun i=>(univ : Finset (A i)))=(univ : Finset (∀ i,A i)) := by
       ext v
-      simp [Fintype.mem_piFinset]
+      simp
     have h := prod_univ_sum (fun i=>(univ : Finset (A i))) (fun i x=>(P i).mass x)
     rw [hU] at h
     simpa only [FiniteLaw.total,prod_const_one] using h.symm
@@ -33,10 +33,10 @@ theorem finite_product_of_coordinate_indicators
       if (fun i=>f i (v i))=w then ∏ i,(P i).mass (v i) else 0 := by
   classical
   by_cases he : (fun i=>f i (v i))=w
-  · exact (prod_congr rfl (fun i _=>if_pos (congrFun he i))).trans (if_pos he).symm
+  · exact (prod_congr rfl (fun i _=>ite_eq_left (congrFun he i))).trans (ite_eq_left he).symm
   · have hv : ∃ i,f i (v i)≠w i := by contrapose! he; exact funext he
     obtain ⟨i,hi⟩:=hv
-    rw [if_neg he,←mul_prod_erase _ _ (mem_univ i),if_neg hi,zero_mul]
+    rw [ite_eq_right he,←mul_prod_erase _ _ (mem_univ i),ite_eq_right hi,zero_mul]
 
 theorem independent_piece_projection
     [∀ i,DecidableEq (B i)] [DecidableEq (∀ i,B i)]
@@ -54,17 +54,17 @@ theorem independent_piece_projection
       apply sum_congr rfl
       intro v _
       by_cases he : (fun i=>f i (v i))=w
-      · rw [if_pos he]
-        exact prod_congr rfl (fun i _=>(if_pos (congrFun he i)).symm)
-      · rw [if_neg he]
+      · rw [ite_eq_left he]
+        exact prod_congr rfl (fun i _=>(ite_eq_left (congrFun he i)).symm)
+      · rw [ite_eq_right he]
         have hg : ∃ i,f i (v i)≠w i := by contrapose! he; exact funext he
         obtain ⟨i,hi⟩:=hg
-        rw [←mul_prod_erase _ _ (mem_univ i),if_neg hi,zero_mul]
+        rw [←mul_prod_erase _ _ (mem_univ i),ite_eq_right hi,zero_mul]
     _=_ := by
       rw [prod_univ_sum (t:=fun i=>(univ : Finset (A i)))]
       congr 1
       ext v
-      simp [Fintype.mem_piFinset]
+      simp
 
 #print axioms independent_piece_projection
 end

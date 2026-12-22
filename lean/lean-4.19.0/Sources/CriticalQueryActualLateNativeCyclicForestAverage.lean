@@ -19,7 +19,7 @@ theorem native_positive_key_read_agree {X K A : Type*} [Fintype X] [DecidableEq 
     mapLaw (nativeFiniteKeyFibre P key k) f=mapLaw (nativeFiniteKeyFibre P key k) g := by
   classical
   unfold nativeFiniteKeyFibre
-  rw [dif_pos hP]
+  rw [dite_eq_left hP]
   apply finite_law_eq_of_path_means
   intro u
   rw [pathMean_mapLaw,pathMean_mapLaw]
@@ -28,8 +28,8 @@ theorem native_positive_key_read_agree {X K A : Type*} [Fintype X] [DecidableEq 
   apply congrArg (pathMean P)
   funext x
   by_cases hx : key x=k
-  · simp only [if_pos hx,Function.comp_apply,h x hx]
-  · simp only [if_neg hx]
+  · simp only [ite_eq_left hx,Function.comp_apply,h x hx]
+  · simp only [ite_eq_right hx]
 
 def nativeForestPositionsEncode (r : ℕ) (C : NativeLabelledCycleBlock r)
     (F : Finset (nativeForestPositions r C×nativeForestPositions r C)) :
@@ -125,7 +125,7 @@ theorem native_cyclic_forest_tv_average_from_fine
     have he : (mapLaw I fine).mass z=0 := by
       rw [native_finite_key_mass]
       unfold eventProb
-      exact sum_eq_zero (fun e _=>if_neg (fun h'=>h ⟨e,h'⟩))
+      exact sum_eq_zero (fun e _=>ite_eq_right (fun h'=>h ⟨e,h'⟩))
     exact hz.ne' he
   obtain ⟨e₀,he⟩ := hFind
   rw [←he] at hg ⊢
@@ -134,8 +134,8 @@ theorem native_cyclic_forest_tv_average_from_fine
   have h0 := native_cyclic_good_fine_self G U r K e₀ hg'
   let Y := ForestPhysicalRetained (V:=nativeForestPositions r C)
     (nativeCyclicFrozenResidue G U r K e₀) G (fun A=>A.IsAcyclic)
-  letI : Fintype Y := Fintype.ofFinite Y
-  letI : Nonempty Y := ⟨nativeCyclicFrozenAcyclicEquiv G U r K e₀ ⟨e₀,h0⟩⟩
+  let : Fintype Y := Fintype.ofFinite Y
+  let : Nonempty Y := ⟨nativeCyclicFrozenAcyclicEquiv G U r K e₀ ⟨e₀,h0⟩⟩
   have hq : 0<eventProb I (fun e=>fine e=fine e₀) :=
     eventProb_of_positive_atom _ _ _ rfl (by unfold I uniformFinite; positivity)
   have ht := native_positive_key_read_agree I fine (fine e₀) g

@@ -37,7 +37,7 @@ theorem knownRetained_restart (T : LiveState V) (x : V) (hempty : active T.queue
     insert x (T.processed∪(active T.queue).toFinset)
   rw [fifo_exact_restart,hempty]
   ext y
-  simp [or_comm]
+  simp
 
 theorem TrueBFSStep.processed_mono (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V)
     {T F : LiveState V} {y : Observation V} (h : TrueBFSStep G S T y F) :

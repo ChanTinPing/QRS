@@ -28,11 +28,11 @@ theorem common_observation_weighted_moment {X Y : Type*}
     apply Finset.sum_le_sum
     intro x _
     cases hk : kept x
-    · simp only [hk,Bool.false_eq_true,if_false,mul_zero]
+    · simp only [Bool.false_eq_true,ite_false,mul_zero]
       split
       · exact mul_nonneg (hW _) (hMom _)
       · simp
-    · simp [hk,hKeep x hk]
+    · simp [hKeep x hk]
       exact mul_le_mul_of_nonneg_right (min_le_right _ _) (hMom x)
   refine hw.trans ?_
   have hf (y : Y) :
@@ -48,9 +48,9 @@ theorem common_observation_weighted_moment {X Y : Type*}
     rw [hc (fun y x=>staticWeight y*(if visible y then moment x else 0)),
         hc (fun y _=>staticWeight y*B)]
     cases hy : visible y
-    · simp only [hy,Bool.false_eq_true,if_false,mul_zero,Finset.sum_const_zero]
+    · simp only [Bool.false_eq_true,ite_false,mul_zero,Finset.sum_const_zero]
       exact Finset.sum_nonneg (fun _ _=>mul_nonneg (hW y) hB)
-    · simp only [hy,if_true,←Finset.mul_sum,Finset.sum_const,nsmul_eq_mul]
+    · simp only [ite_true,←Finset.mul_sum,Finset.sum_const,nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_left ((hLocal y hy).trans_eq (mul_comm _ _)) (hW y)
   have hAll := Finset.sum_le_sum (fun y (_ : y∈Finset.univ)=>hf y)
   rw [Finset.sum_fiberwise,Finset.sum_fiberwise] at hAll

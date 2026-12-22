@@ -52,7 +52,10 @@ theorem degree_gate_chart_merged_ancestry_nodup (C : DegreeGateCoverChart) (hs :
   have hN (x : Edge) (hx : x∈C.graph) : (degreeGateAncestralBirths C hs x hx).Nodup :=
     ((degree_gate_ancestral_top_order C hs x hx).2.imp (fun h => fun hEq => by rw [hEq] at h; exact Nat.lt_irrefl _ h))
   apply List.nodup_append.mpr
-  exact ⟨hN e he,(hN f hf).drop,fun t ht => degree_gate_chart_merged_disjoint C hs e f he hf k hk t ht⟩
+  refine ⟨hN e he,(hN f hf).drop,?_⟩
+  intro t ht b hb heq
+  subst b
+  exact degree_gate_chart_merged_disjoint C hs e f he hf k hk t ht hb
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

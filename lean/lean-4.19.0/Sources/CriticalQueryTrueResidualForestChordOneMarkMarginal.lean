@@ -18,7 +18,8 @@ theorem forest_chart_one_mark_integral (C : ForestMarkedChart V X) (H : Finset X
   classical
   obtain ⟨J,hJ,hSJ,hTest⟩:=forest_chart_pin_marginal C H S r hC p hp μ hμ i hi Q
   have hN : (J++[i]).Nodup := List.nodup_append.mpr ⟨hJ,by simp,by
-    intro j hj hj'
+    intro j hj k hj' hjk
+    subst k
     have he : j=i := List.mem_singleton.mp hj'
     subst j
     have hh : i∈J.toFinset := List.mem_toFinset.mpr hj

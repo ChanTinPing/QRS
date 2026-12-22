@@ -20,6 +20,6 @@ theorem degree_cap_weightedTest_tendsto (k : ℝ) (hk : 0<k)
     simpa using H
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hz
     (Eventually.of_forall (fun n=>Finset.sum_nonneg (fun r hr=>mul_nonneg ((t4RankN n).weight_nonneg r hr)
-      (by cases h : t4NativeDegreeUpperBad n r <;> simp [bit,h])))) hTail
+      (by cases h : t4NativeDegreeUpperBad n r <;> simp [bit])))) hTail
 end
 end JSP960.BookPrivateCavity.SameM

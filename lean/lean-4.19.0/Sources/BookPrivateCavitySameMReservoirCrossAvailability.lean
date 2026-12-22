@@ -26,7 +26,7 @@ theorem degreeReal_sum (A : V→V→Bool) (x : V) :
     degreeReal A x=∑ y,edgeWeight A x y := by
   unfold degreeReal fullNeighbors edgeWeight
   rw [Finset.card_filter,Nat.cast_sum]
-  exact Finset.sum_congr rfl fun y _ => by cases h : A x y <;> simp [h]
+  exact Finset.sum_congr rfl fun y _ => by cases h : A x y <;> simp
 
 theorem blockedExposedCut_le_wedges (A : V→V→Bool) (S : Finset V) :
     ((blockedExposedCut A S).card:ℝ)≤cutWedgeMass A S := by
@@ -35,14 +35,14 @@ theorem blockedExposedCut_le_wedges (A : V→V→Bool) (S : Finset V) :
   rw [← Finset.sum_product S Sᶜ (fun xy : V×V => ∑ w, edgeWeight A xy.1 w * edgeWeight A xy.2 w)]
   refine Finset.sum_le_sum fun xy _ => ?_
   by_cases h : ∃ w,A xy.1 w=true ∧ A xy.2 w=true
-  · rw [if_pos h, Nat.cast_one]
+  · rw [ite_eq_left h, Nat.cast_one]
     obtain ⟨w,hx,hy⟩ := h
     have he := Finset.single_le_sum (s:=Finset.univ)
       (f:=fun w => edgeWeight A xy.1 w*edgeWeight A xy.2 w)
       (fun w _ => mul_nonneg (by unfold edgeWeight; split <;> norm_num) (by unfold edgeWeight; split <;> norm_num)) (Finset.mem_univ w)
     have ee : edgeWeight A xy.1 w * edgeWeight A xy.2 w = 1 := by simp [edgeWeight,hx,hy]
     simpa only [ee] using he
-  · simp only [if_neg h,Nat.cast_zero]
+  · simp only [ite_eq_right h,Nat.cast_zero]
     refine Finset.sum_nonneg fun w _ => ?_
     exact mul_nonneg (by unfold edgeWeight; split <;> norm_num) (by unfold edgeWeight; split <;> norm_num)
 
@@ -98,7 +98,7 @@ theorem availableExposedCut_card (A : V→V→Bool) (S : Finset V) :
     (availableExposedCut A S).card+(blockedExposedCut A S).card =
       S.card*(Fintype.card V-S.card) := by
   unfold availableExposedCut blockedExposedCut
-  rw [add_comm,Finset.filter_card_add_filter_neg_card_eq_card,Finset.card_product,Finset.card_compl]
+  rw [add_comm,Finset.card_filter_add_card_filter_not,Finset.card_product,Finset.card_compl]
 
 theorem availableExposedCut_fraction (A : V→V→Bool) (S : Finset V) (d : ℝ)
     (hd : 0≤d) (hSym : ∀ x y,A x y=A y x) (hD : ∀ x,degreeReal A x≤d)

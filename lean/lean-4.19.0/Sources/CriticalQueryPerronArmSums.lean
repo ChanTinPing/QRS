@@ -57,12 +57,12 @@ theorem thirdCodegree_rotate (G : SimpleGraph V) [DecidableRel G.Adj] (x y z : V
     · rintro ⟨ha,hb,hc⟩; exact ⟨hc,ha.symm,hb.symm⟩
     · rintro ⟨ha,hb,hc⟩; exact ⟨hb.symm,hc.symm,ha⟩
   by_cases he : x≠y ∧ x≠z ∧ y≠z
-  · rw [if_pos he,if_pos (h.mp he)]
+  · rw [ite_eq_left he,ite_eq_left (h.mp he)]
     congr 2
     ext w
     simp only [hostHits,neighbors,mem_filter,mem_inter,mem_univ,true_and]
     tauto
-  · rw [if_neg he,if_neg (fun hh => he (h.mpr hh))]
+  · rw [ite_eq_right he,ite_eq_right (fun hh => he (h.mpr hh))]
 
 /-- The untouched long leg may correspond to any of the three marks. The
 other two exact labels are allowed to be equal in the ambient summation;

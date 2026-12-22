@@ -47,7 +47,9 @@ theorem native_degree_square_calibration {n D p : ℝ}
     have hInv := inv_anti₀ hD0 (show D≤1+2*D by linarith)
     calc
       y≤1-(1+2*D)⁻¹ := sub_le_sub_left hInv _
-      _=_ := by field_simp
+      _=_ := by
+        field_simp
+        ring
   constructor
   · change y*s≤z
     apply (sq_le_sq₀ (mul_nonneg hy0 hs) hz).mp

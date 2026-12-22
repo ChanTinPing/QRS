@@ -40,25 +40,32 @@ local instance (P : Prop) : Decidable P := Classical.propDecidable P
 theorem forest_pos_adj_degree (t : ForestShape) (x : ForestPosition t) :
     (∑ y : ForestPosition t, if forestPosAdj t x y then (1:ℕ) else 0) =
       forestPosChildWidth t x + (if forestPosRoot t x then 0 else 1) := by
+  let bit (P : Prop) : ℕ := if P then 1 else 0
+  let miss (P : Prop) : ℕ := if P then 0 else 1
+  have bf : bit False = 0 := ite_eq_right id
+  have mt : miss True = 0 := ite_eq_left trivial
+  have mf : miss False = 1 := ite_eq_right id
+  have roots (u : ForestShape) : (∑ y,bit (forestPosRoot u y)) = u.width := forest_root_pos_card u
+  change (∑ y : ForestPosition t,bit (forestPosAdj t x y)) = forestPosChildWidth t x + miss (forestPosRoot t x)
   induction t with
   | nil => exact nomatch x
   | cons c s hc hs =>
     rcases x with u|(x|x)
     · change (∑ y : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
-        if forestPosAdj (.cons c s) (.inl u) y then (1:ℕ) else 0)=_
-      simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosAdj,if_false,sum_const_zero,
-        zero_add,add_zero,forest_root_pos_card,forestPosChildWidth,forestPosRoot,if_true]
+        bit (forestPosAdj (.cons c s) (.inl u) y))=_
+      simp only [Fintype.sum_sum_type,forestPosAdj,bf,sum_const_zero,
+        zero_add,add_zero,roots,forestPosChildWidth,forestPosRoot,mt]
     · change (∑ y : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
-        if forestPosAdj (.cons c s) (.inr (.inl x)) y then (1:ℕ) else 0)=_
-      simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosAdj,if_false,sum_const_zero,
-        zero_add,add_zero,hc,forestPosChildWidth,forestPosRoot]
+        bit (forestPosAdj (.cons c s) (.inr (.inl x)) y))=_
+      simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosAdj,bf,sum_const_zero,
+        add_zero,hc,forestPosChildWidth,forestPosRoot,mf]
       by_cases h : forestPosRoot c x
-      · simp [h,Nat.add_comm]
-      · simp [h,Nat.add_comm]
+      · simp [bit,miss,h,Nat.add_comm]
+      · simp [bit,miss,h,Nat.add_comm]
     · change (∑ y : Unit ⊕ (ForestPosition c ⊕ ForestPosition s),
-        if forestPosAdj (.cons c s) (.inr (.inr x)) y then (1:ℕ) else 0)=_
-      simp only [Fintype.sum_sum_type,Fintype.sum_unique,forestPosAdj,if_false,sum_const_zero,
-        zero_add,add_zero,hs,forestPosChildWidth,forestPosRoot]
+        bit (forestPosAdj (.cons c s) (.inr (.inr x)) y))=_
+      simp only [Fintype.sum_sum_type,forestPosAdj,bf,sum_const_zero,
+        zero_add,hs,forestPosChildWidth,forestPosRoot]
 
 /-- Re-rooting or otherwise reordering an actual tree does not convert
 its bound on local offspring into a bound on the component size.

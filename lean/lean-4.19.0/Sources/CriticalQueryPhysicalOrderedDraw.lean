@@ -62,7 +62,7 @@ theorem true_uniform_ordered_draw_mean (m : ℕ) (U : Finset V) (h : m≤U.card)
     simp [pathMean,nilLaw,sliceMean]
   | succ m ih =>
     let Q := mapLaw (uniformRootLaw U (card_pos.mp (Nat.zero_lt_succ m |>.trans_le h))) some
-    rw [trueUniformOrderedDraw,pathMean_join_exact,pathMean_sliceLaw,Fintype.sum_option]
+    erw [trueUniformOrderedDraw,pathMean_join_exact,pathMean_sliceLaw,Fintype.sum_option]
     have h0 : Q.mass none=0 := uniformRootLaw_some_support U _ none
     change Q.mass none*_+(∑ x : V,Q.mass (some x)*_)=_
     rw [h0,zero_mul,zero_add]
@@ -76,7 +76,7 @@ theorem true_uniform_ordered_draw_mean (m : ℕ) (U : Finset V) (h : m≤U.card)
       change (if x∈U then 1/(U.card:ℝ) else 0)*_ = _
       by_cases hx : x∈U
       · have hk : m≤(U.erase x).card := by have e := card_erase_add_one hx; omega
-        rw [dif_pos hx,if_pos hx,if_pos hx,ih (U.erase x) hk (fun C=>f (insert x C)),pathMean_sliceLaw]
+        rw [dite_eq_left hx,ite_eq_left hx,ite_eq_left hx,ih (U.erase x) hk (fun C=>f (insert x C)),pathMean_sliceLaw]
         exact (sliceMean_restart U x m hx hk (fun C=>f (insert x C))).symm
       · simp [hx]
     simp only [drawnOrderFinset,Option.elim_some,hRow,←sum_filter,filter_mem_eq_inter,univ_inter,←sliceMean_sum]
@@ -85,7 +85,7 @@ theorem true_uniform_ordered_draw_mean (m : ℕ) (U : Finset V) (h : m≤U.card)
     apply sum_congr rfl
     intro S hS
     have hSU := (mem_powersetCard.mp hS).1
-    simp only [←sum_filter,filter_mem_eq_inter,inter_eq_right.mpr hSU]
+    simp only [inter_eq_right.mpr hSU]
     have hE : (∑ x∈S,1/(S.card:ℝ)*f (insert x (S.erase x)))=
         ∑ _∈S,1/(S.card:ℝ)*f S := by
       exact sum_congr rfl (fun x hx=>by rw [insert_erase hx])

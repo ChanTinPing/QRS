@@ -16,7 +16,6 @@ theorem degree_gate_chain_normalized_one (h : ℝ) (hh : 0<h) (m : ℕ) :
   unfold degreeGatePriorityPrimitive degreeGateNormHorizon
   rw [mul_one]
   field_simp [hh.ne']
-  ring
 
 /-- The exact pooled time volume for all truncated positive two-arm
 lengths with one shared trunk. Rooting a two-gate witness with a chosen

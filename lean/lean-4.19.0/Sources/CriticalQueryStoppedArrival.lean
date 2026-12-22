@@ -82,7 +82,7 @@ theorem stopped_true_factorial (G : SimpleGraph V) [DecidableRel G.Adj] (w : V)
       ≤expCoeff a j := by
   by_cases hg : good hs
   · have hBudget := action_factorial_budget G w B a hB ha (h hs hg) j
-    simpa only [stoppedArrivals,if_pos hg] using hBudget
+    simpa only [stoppedArrivals,ite_eq_left hg] using hBudget
   · cases j with
     | zero => simp [stoppedArrivals,hg,pathMean,(arrivalLaw G (schedule hs)).total,expCoeff]
     | succ j =>

@@ -16,7 +16,7 @@ theorem degree_gate_chart_ancestor_index (C : DegreeGateCoverChart) (hs : Degree
         exact i.isLt⟩ := by
   generalize hTop : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       have H := i.isLt
@@ -30,7 +30,7 @@ theorem degree_gate_chart_ancestor_index (C : DegreeGateCoverChart) (hs : Degree
       let B := degreeGateAncestralBirths C hs p hp.1
       let W := degreeGateResourceAddress C hs p hp.1
       have hA : degreeGateAncestralBirths C hs e he = B ++ [t] := by
-        rw [degreeGateAncestralBirths,dif_neg hR]
+        rw [degreeGateAncestralBirths,dite_eq_right hR]
       have hAddr : degreeGateResourceAddress C hs e he=W++[(C.physical t,degreeGatePaintEdge C.φ e)] :=
         degree_gate_birth_address_of_known C hs t ht e he hChild
       have hLen : W.length=B.length :=
@@ -65,7 +65,7 @@ theorem degree_gate_chart_ancestor_index (C : DegreeGateCoverChart) (hs : Degree
           show [(C.physical t,degreeGatePaintEdge C.φ e)][j-W.length]'(by simp [hwb]) =
             (C.physical t,degreeGatePaintEdge C.φ e) by simp [hwb]]
         unfold degreeGateCandidateCode
-        rw [dif_pos ht]
+        rw [dite_eq_left ht]
         rfl
 
 end

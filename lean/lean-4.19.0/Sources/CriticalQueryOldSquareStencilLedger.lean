@@ -30,7 +30,7 @@ theorem old_square_stencil_reindex (C : I→Finset J) (f : I×J×J→ℝ) :
       if j∈C i then (∑ k∈C i,f (i,j,k)) else 0 := by
     simp_rw [he]
     by_cases hJ : j∈C i
-    · simp only [hJ,if_true,←sum_filter,filter_mem_eq_inter,univ_inter]
+    · simp only [hJ,ite_true,←sum_filter,filter_mem_eq_inter,univ_inter]
     · simp [hJ]
   simp_rw [hI]
   simp only [←sum_filter,filter_mem_eq_inter,univ_inter]
@@ -54,7 +54,7 @@ theorem pathMean_old_square_stencil (P : FiniteLaw Ω) (C : I→Finset J)
     exact sum_congr rfl (fun j _=>sum_congr rfl (fun k _=>mul_comm _ _))
   unfold pathMean
   apply (sum_le_sum (fun v _=>mul_le_mul_of_nonneg_left (hM v) (P.nonneg v))).trans_eq
-  simp only [mul_sum,mul_assoc]
+  simp only [mul_sum]
   exact sum_comm
 
 theorem old_square_bound_three_piece_regimes (P : FiniteLaw Ω) (C : I→Finset J)
@@ -80,12 +80,12 @@ theorem old_square_bound_three_piece_regimes (P : FiniteLaw Ω) (C : I→Finset 
     by_cases hL : piece a≤2
     · have hM : piece a≠3 := by omega
       have hH : ¬4≤piece a := by omega
-      simpa only [hL,hM,hH,if_true,if_false,add_zero] using hLo a ha hL
+      simpa only [hL,hM,hH,ite_true,ite_false,add_zero] using hLo a ha hL
     · by_cases hM : piece a=3
       · have hH : ¬4≤piece a := by omega
         simpa [hM] using hMid a ha hM
       · have hH : 4≤piece a := by omega
-        simpa only [hL,hM,hH,if_true,if_false,zero_add] using hHi a ha hH
+        simpa only [hL,hM,hH,ite_true,ite_false,zero_add] using hHi a ha hH
   apply (sum_le_sum he).trans_eq
   simp only [T,sum_add_distrib,←sum_filter,sum_const,nsmul_eq_mul]
 

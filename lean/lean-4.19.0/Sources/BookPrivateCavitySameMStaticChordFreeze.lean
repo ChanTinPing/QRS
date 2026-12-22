@@ -9,13 +9,13 @@ open Reservoir
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 def chordFreezeEdges {k : ℕ} (P : NumberedTipPath V k) (x y z : V) : Finset (Sym2 V) :=
-  numberedSteps P∪{Sym2.mk (x,z),Sym2.mk (y,z)}
+  numberedSteps P∪{Sym2.mk x z,Sym2.mk y z}
 
 omit [Fintype V] in
 theorem chordFreezeEdges_card_le {k : ℕ} (P : NumberedTipPath V k) (x y z : V) :
     (chordFreezeEdges P x y z).card ≤ k+2 := by
-  have h := Finset.card_union_le (numberedSteps P) ({Sym2.mk (x,z),Sym2.mk (y,z)}:Finset (Sym2 V))
-  have hb : ({Sym2.mk (x,z),Sym2.mk (y,z)}:Finset (Sym2 V)).card≤2 := by
+  have h := Finset.card_union_le (numberedSteps P) ({Sym2.mk x z,Sym2.mk y z}:Finset (Sym2 V))
+  have hb : ({Sym2.mk x z,Sym2.mk y z}:Finset (Sym2 V)).card≤2 := by
     apply (Finset.card_insert_le _ _).trans
     simp
   rw [numberedSteps_card] at h

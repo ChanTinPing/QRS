@@ -90,7 +90,7 @@ theorem forest_planted_surplus_batch_exact
       exact disjoint_left.mp hD hv hs
   ext p
   obtain ⟨u,v⟩ := p
-  simp only [literalInducedPairs,mem_filter,mem_product,mem_union,Prod.fst,Prod.snd]
+  simp only [literalInducedPairs,mem_filter,mem_product,mem_union]
   constructor
   · rintro ⟨⟨hu,hv⟩,hAdj⟩
     rcases hu with hu|hu <;> rcases hv with hv|hv

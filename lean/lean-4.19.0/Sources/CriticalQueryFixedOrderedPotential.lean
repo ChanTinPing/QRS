@@ -39,7 +39,7 @@ theorem physical_ordered_pop_batch_pushes_micro_potential
     have hh : Φ B []≤ initial ∧
         ∀ w : Path (Option V) m.val,F (orderedChildPayload m w)≤
           Φ (B\drawnOrderFinset m.val w) (drawnOrderList m.val w).reverse := hMacro hm
-    simp only [orderedCursorUpdate,dif_pos hm]
+    simp only [orderedCursorUpdate,dite_eq_left hm]
     unfold physicalOrderedChildFiber
     rw [pathMean_mapLaw]
     have hBound := physical_ordered_batch_potential Φ hMicro m.val B hm []

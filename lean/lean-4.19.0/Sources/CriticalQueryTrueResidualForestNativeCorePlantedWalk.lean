@@ -2,7 +2,7 @@ module
 
 public import CriticalQueryTrueResidualForestNativeCorePlantedReach
 public import CriticalQueryTrueResidualForestCyclicLongPath
-public import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkDecomp
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Decomp
 @[expose] public section
 namespace JSP960.CriticalQuery.FixedSample
 open Finset SimpleGraph
@@ -55,7 +55,7 @@ theorem forest_induced_walk_tail_chart (G : SimpleGraph V) [DecidableRel G.Adj] 
     obtain ⟨hMem,hEnd⟩ := ih
     have he : p.support.map Subtype.val=v.val :: p.support.tail.map Subtype.val := by
       cases p <;> rfl
-    simp only [Walk.length_cons,Walk.support_cons,List.tail_cons,he,forestWalkTail]
+    simp only [Walk.length_cons,Walk.support_cons,List.tail_cons,forestWalkTail]
     constructor
     · exact mem_biUnion.mpr ⟨v.val,mem_filter.mpr ⟨v.property,h⟩,
         mem_image.mpr ⟨p.support.tail.map Subtype.val ,hMem,he.symm⟩⟩

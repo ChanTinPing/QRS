@@ -12,15 +12,15 @@ theorem forest_residual_three_exact_off_edge (G : SimpleGraph V) [DecidableRel G
     (x z : V) (hne : x≠z) (hAdj : ¬G.Adj x z) :
     residualThreeWalks G x z=residualSimpleThreePaths G x z := by
   unfold residualThreeWalks residualSimpleThreePaths
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
   have hx : x∉neighbors G z := by
     simp only [neighbors,hostHits,mem_filter,mem_univ,true_and]
-    exact fun h=>hAdj (G.symm h)
-  rw [erase_eq_of_not_mem hx]
+    exact fun h=>hAdj (G.symm.symm _ _ h)
+  rw [erase_eq_of_notMem hx]
   apply sum_congr rfl
   intro u hu
   unfold residualRawTwoWalks
-  rw [erase_eq_of_not_mem]
+  rw [erase_eq_of_notMem]
   intro hz
   exact hAdj ((mem_filter.mp (mem_filter.mp hz).1).2)
 
@@ -43,7 +43,7 @@ theorem forest_native_C5_as_three_paths (G : SimpleGraph V) [DecidableRel G.Adj]
   by_cases h : G.Adj a d
   · have hZ : hostHits G d (neighbors G a)=∅ := by
       ext v
-      simp only [hostHits,neighbors,mem_filter,mem_univ,true_and,not_mem_empty,iff_false]
+      simp only [hostHits,neighbors,mem_filter,mem_univ,true_and,notMem_empty,iff_false]
       exact fun hV=>hTF a d v h hV.1 hV.2
     simp [residualRawTwoWalks,hZ]
   · rw [forest_residual_three_exact_off_edge G a d hEq h]
@@ -126,7 +126,7 @@ theorem forest_off_codegree_degree_factorial (G : SimpleGraph V) [DecidableRel G
           simp_rw [hsym]
           exact forest_adj_degree_card univ G e
         simp_rw [←sum_mul,hR,←mul_sum,hR,pow_two]
-  simp only [hf,sum_sub_distrib,Finset.sum_ite_eq',mem_univ,if_true,hSum]
+  simp only [hf,sum_sub_distrib,Finset.sum_ite_eq',mem_univ,ite_true,hSum]
   rw [←sum_sub_distrib]
   exact sum_congr rfl (fun _ _=>by ring)
 

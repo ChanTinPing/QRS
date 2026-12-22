@@ -48,7 +48,7 @@ theorem degree_gate_native_tape_normalized_signed_window (C : Catalog (E:=E) (T:
       rw [←mul_assoc]
       exact H.trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hZ τ₀ 0 hZero) (Real.exp_nonneg _)) hNon)
-    · letI : IsEmpty T := not_nonempty_iff.mp hT
+    · let : IsEmpty T := not_nonempty_iff.mp hT
       have hNon : 0≤E₁+E₂+2*E₃ := by
         linarith only [(abs_nonneg _).trans hP,(abs_nonneg _).trans hSq,(abs_nonneg _).trans hRestrict]
       simp only [univ_eq_empty,sum_empty,abs_zero]

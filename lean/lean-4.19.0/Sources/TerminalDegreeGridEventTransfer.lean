@@ -56,7 +56,7 @@ theorem grid_event_to_uniform_rank (m : ℕ) (A : (E→Fin (m+1))→Prop) (B : G
   have hs := degree_probability_split P A Function.Injective
   rw [hEq,hGood] at hs
   have hc := degree_probability_split P (fun _=>True) Function.Injective
-  simp only [true_and,probability_const,if_true] at hc
+  simp only [true_and,probability_const,ite_true] at hc
   have hbt : 0≤b := degree_probability_nonneg _ _
   have hb1 : b≤1 := degree_probability_at_most_one _ _
   have hat : 0≤a := degree_probability_nonneg _ _
@@ -74,7 +74,7 @@ theorem grid_event_to_uniform_rank (m : ℕ) (A : (E→Fin (m+1))→Prop) (B : G
   exact ⟨by linarith,by linarith⟩
 
 theorem uniform_rank_probability_eq_clock_chambers
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] (B : GridRank E→Prop) [DecidablePred B] :
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (B : GridRank E→Prop) [DecidablePred B] :
     probability (uniformFinite (GridRank E)) B =
       (JSP960.PriorityClockLaw.clockMeasure μ
         (JSP960.PriorityClockLaw.rankingEvent (univ.filter B))).toReal := by

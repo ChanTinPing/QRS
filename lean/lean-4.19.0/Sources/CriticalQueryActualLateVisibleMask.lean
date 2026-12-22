@@ -58,7 +58,7 @@ theorem literal_surplus_mask_card_bound {W : ℕ} (r depth radius cap B : ℕ)
   | none => simp [lateOrdinalSurplusMask]
   | some m =>
     by_cases hg : depth≤(layerOrdinalFromCounts h).queue.generation
-    · simp only [lateOrdinalSurplusMask,if_pos hg]
+    · simp only [lateOrdinalSurplusMask,ite_eq_left hg]
       change (Iio m ×ˢ lateOrdinalOldSlots r radius h).card≤cap*B
       rw [card_product,Fin.card_Iio]
       exact Nat.mul_le_mul hCap.2 ((literal_mask_old_slots_card_bound r radius h hQ).trans hWidth)
@@ -71,7 +71,7 @@ theorem literal_surplus_mask_positional {W : ℕ} (r depth radius : ℕ)
       e.2.val∉ordinalClosedBall (ordinalFromCounts h) radius (ordinalPopCount h) ∧
       depth≤(layerOrdinalFromCounts h).queue.generation := by
   by_cases hg : depth≤(layerOrdinalFromCounts h).queue.generation
-  · simp only [lateOrdinalSurplusMask,if_pos hg] at he
+  · simp only [lateOrdinalSurplusMask,ite_eq_left hg] at he
     change e∈Iio m ×ˢ lateOrdinalOldSlots r radius h at he
     obtain ⟨hm,hOld⟩:=mem_product.mp he
     have hp := (mem_filter.mp hOld).2

@@ -56,7 +56,7 @@ theorem degree_aux_rooted_two_tree_extra_overlap (E X : Finset (ℕ×ℕ)) (S : 
     let E' := degreeAuxInducedEdges E S
     have hj : j∈S.erase 0 := Finset.min'_mem _ _
     have hRoot : degreeAuxIncoming E' 0 = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hEe,he0⟩ := Finset.mem_filter.mp he
       have h := hOrd e (mem_filter.mp hEe).1
@@ -101,7 +101,7 @@ theorem degree_aux_rooted_two_tree_extra_overlap (E X : Finset (ℕ×ℕ)) (S : 
       · simpa using h
       · exact False.elim (hEmpty ⟨j,mem_erase.mpr ⟨h,hj⟩⟩)
     have hE : degreeAuxInducedEdges (E∪X) S=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hu,h1,h2⟩ := mem_filter.mp he
       have hu1 := mem_singleton.mp (hS h1)

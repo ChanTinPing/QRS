@@ -32,19 +32,11 @@ theorem forest_roster_mask_transport_read_for (r : ℕ) (C : NativeLabelledCycle
       nativeMaskedForestRead r C
         (literalInducedPairs (referenceRosterGraph (univ : Finset (Fin r)) x) univ) := by
   ext ⟨a,b⟩
-  have ha : a.val∈U := (hU _).mpr a.property
-  have hb : b.val∈U := (hU _).mpr b.property
   by_cases hab : a.val=b.val
   · simp [forestRosterMaskTransportFor,forestRosterMaskOrderEquivFor,forestRosterDirected,forestRosterBitGraph,
       nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,hab]
-  · have he : ({a.val,b.val}:Finset (Fin r))∈U.powersetCard 2 :=
-      mem_powersetCard.mpr ⟨by simp [insert_subset,ha,hb],by simp [hab]⟩
-    simp [forestRosterMaskTransportFor,forestRosterMaskOrderEquivFor,forestRosterDirected,forestRosterBitGraph,
-      nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,ha,hb,hab,he,
-      a.property,b.property,insert_subset]
-    congr 1
-    ext u
-    simp
+  · simp [forestRosterMaskTransportFor,forestRosterMaskOrderEquivFor,forestRosterDirected,forestRosterBitGraph,
+      nativeMaskedForestRead,literalInducedPairs,referenceRosterGraph,nativeExtendRosterEdgeBits,hab,insert_subset]
 
 
 set_option maxHeartbeats 1100000 in
@@ -73,12 +65,12 @@ theorem native_reference_masked_canonical_event
   · have hB' : (B ∘ forestCanonicalDirected) (forestCanonicalStateEquiv e s) := by
       change B (forestCanonicalDirected (forestCanonicalStateEquiv e s))
       rwa [h]
-    rw [if_pos hB,if_pos hB']
+    rw [ite_eq_left hB,ite_eq_left hB']
     exact hm.symm
   · have hB' : ¬ (B ∘ forestCanonicalDirected) (forestCanonicalStateEquiv e s) := by
       change ¬ B (forestCanonicalDirected (forestCanonicalStateEquiv e s))
       rwa [h]
-    simp only [if_neg hB,if_neg hB']
+    simp only [ite_eq_right hB,ite_eq_right hB']
 
 def nativeAcyclicERMaskedRead (r : ℕ) (C : NativeLabelledCycleBlock r)
     (x : Finset (Fin r)→Bool) : Finset (nativeForestPositions r C×nativeForestPositions r C) :=
@@ -105,7 +97,7 @@ theorem native_reference_closed_acyclic_masked_kernel
   revert Z B hClosed hHead hZ
   rw [hI]
   intro Z B hClosed hHead hZ
-  letI : DecidableEq (Fin r) := @LinearOrder.toDecidableEq (Fin r) inferInstance
+  let : DecidableEq (Fin r) := @LinearOrder.toDecidableEq (Fin r) inferInstance
   classical
   dsimp only
   let U := (univ : Finset (Fin r))\C.1

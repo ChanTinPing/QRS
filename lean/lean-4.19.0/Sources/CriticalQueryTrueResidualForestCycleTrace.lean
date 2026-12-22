@@ -62,16 +62,16 @@ theorem forest_oriented_cycle_trace (G : SimpleGraph V) [DecidableRel G.Adj]
       intro w _
       by_cases ha : G.Adj (w.getLastD x) x
       · unfold forestAdjMatrix
-        rw [if_pos ha]
+        rw [ite_eq_left ha]
         split <;> norm_num
       · unfold forestAdjMatrix
-        rw [if_neg ha,if_neg (fun h=>ha h.2)]
+        rw [ite_eq_right ha,ite_eq_right (fun h=>ha h.2)]
     _ = _ := by
       rw [forest_walk_tail_endpoint_sum G H x (fun y=>forestAdjMatrix G y x) l]
       have hEnd (z : V) : forestKernelApply H (forestAdjMatrix G) (forestPointAtom x) z =
           forestAdjMatrix G z x := by
         unfold forestKernelApply forestPointAtom
-        simp only [mul_ite,mul_one,mul_zero,sum_ite_eq',if_pos hx]
+        simp only [mul_ite,mul_one,mul_zero,sum_ite_eq',ite_eq_left hx]
       have hIter (f : V→ℝ) (m : ℕ) :
           forestKernelIterate H (forestAdjMatrix G) (forestKernelApply H (forestAdjMatrix G) f) m =
             forestKernelIterate H (forestAdjMatrix G) f (m+1) := by

@@ -87,7 +87,8 @@ theorem actual_smooth_moments_from_martingales
         change 0≤(if a.2=tr then P.mass a else 0)
         by_cases h : a.2=tr <;> simp [h,P.nonneg])
       (mem_univ (S,tr))
-    simpa only [if_pos rfl] using hh
+    rw [ite_eq_left rfl] at hh
+    exact hh
   have hOldX (i : ℕ) (hi : i∈C.popIndices) :
       |(ordinaryRawCode C x0 i:ℝ)-c*((C.state i).processed.card:ℝ)|≤oldX := by
     have hiK := mem_range.mp (mem_filter.mp hi).1
@@ -108,7 +109,7 @@ theorem actual_smooth_moments_from_martingales
       hN hD hH hQ hC (Nat.cast_nonneg _) (by positivity) hCode hDiag
       (fun i=>⟨(hAlign i).1,(hAlign i).2.1⟩) (fun i=>Nat.cast_le.mpr (hRoots i i.isLt.le))
       hPop hQuota (fun x=>Nat.cast_le.mpr (hSample x)) hOldX
-    exact hMean.trans (mul_le_mul_of_nonneg_left (add_le_add_right
+    exact hMean.trans (mul_le_mul_of_nonneg_left (add_le_add_left
       (mul_le_mul_of_nonneg_left hEnergy (sq_nonneg Q)) _) (by norm_num))
   · have hLate : 0≤late := by dsimp only [late]; positivity
     have hc0 : 0≤c := by dsimp [c,N]; positivity

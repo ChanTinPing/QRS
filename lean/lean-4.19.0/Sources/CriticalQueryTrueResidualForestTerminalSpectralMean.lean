@@ -40,7 +40,7 @@ theorem forest_terminal_mean_degree_lower_power :
     rw [mul_comm]
     apply (le_div_iff₀ hq).mp
     linarith only [(abs_le.mp h).1]
-  have hDiag (x : Fin n) : M x x=0 := by simp [M,forestExpect,forestAdjMatrix,SimpleGraph.loopless]
+  have hDiag (x : Fin n) : M x x=0 := by simp [M,forestExpect,forestAdjMatrix]
   have hA (x : Fin n) : ((n-1:ℕ):ℝ)*(q*(1-t4SingleRateC*s))≤∑ y,M x y := by
     rw [←sum_erase_add _ _ (mem_univ x),hDiag x,add_zero]
     have h := sum_le_sum (s:=(univ:Finset (Fin n)).erase x)

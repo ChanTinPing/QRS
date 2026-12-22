@@ -62,7 +62,7 @@ theorem referenceAction_report_veto_tv
   have hEq : f∘τ = T := by
     funext x
     have h : ∃ y,τ y=τ x := ⟨x,rfl⟩
-    simp only [Function.comp_apply,f,dif_pos h]
+    simp only [Function.comp_apply,f,dite_eq_left h]
     exact referenceActionReportPath_observed R g W i bin x (Classical.choose h) (Classical.choose_spec h)
   have H := referenceAction_veto_augmented_tv (β:=Path (VisibleFIFOReport J W) i) R g q hp hq i f hh
   change EventTVBound (pushMass (f∘τ) _) (pushMass (f∘τ) _) _ at H

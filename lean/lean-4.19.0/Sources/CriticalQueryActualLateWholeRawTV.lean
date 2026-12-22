@@ -53,7 +53,7 @@ theorem full_frozen_raw_marks_tv_from_calendar_cuts
     apply finite_law_eq_of_path_means
     intro f
     change pathMean (mapLaw (nilLaw : FiniteLaw (Path (X×Option A) 0)) (mapPath Prod.snd 0)) f=_
-    rw [pathMean_mapLaw]
+    erw [pathMean_mapLaw]
     rfl
   apply late_full_mark_tv_of_local_prefix_budgets R Q _ h0 T
   intro k hk

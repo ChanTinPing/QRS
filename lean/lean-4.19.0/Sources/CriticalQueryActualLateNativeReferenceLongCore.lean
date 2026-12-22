@@ -42,7 +42,13 @@ theorem reference_cycle_mask_card {r m : ℕ} (hm : 3≤m+1) (e : Fin (m+1)↪Fi
     have h2 := e.injective hj
     have h3 : i+(2:Fin (m+1))=i := by
       calc
-        i+2 = (i+1)+1 := by rw [add_assoc,one_add_one_eq_two]
+        i+2 = (i+1)+1 := by
+          rw [add_assoc]
+          congr 1
+          apply Fin.ext
+          rw [Fin.val_add]
+          change 2%(m+1)=(1%(m+1)+1%(m+1))%(m+1)
+          rw [Nat.mod_eq_of_lt (show 1<m+1 by omega)]
         _ = j+1 := by rw [←h2]
         _ = i := h1.symm
     exact hTwo (add_left_cancel (show i+2=i+0 by simpa only [add_zero] using h3))
@@ -143,7 +149,7 @@ theorem native_reference_long_core_before_veto (r M : ℕ) (q : ℝ)
   have ht := geom_sum_mul_neg ν (r+1)
   have hT : (∑ j∈range (r+1),ν^j)*(1-ν)≤1 := by linarith only [ht,pow_nonneg hν (r+1)]
   rw [mul_assoc]
-  simpa using mul_le_mul_of_nonneg_left hT (pow_nonneg hν (M+1))
+  simpa using! mul_le_mul_of_nonneg_left hT (pow_nonneg hν (M+1))
 
 #print axioms native_reference_long_core_before_veto
 end

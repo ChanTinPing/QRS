@@ -59,7 +59,6 @@ theorem forest_actual_local_shape_log_odds (H : Finset X) (G : SimpleGraph X)
     rw [←forest_shape_edge_card,←forest_position_card]
     exact (forestShapeGraph t).card_edgeFinset_le_card_choose_two
   refine ⟨hi1,hi2,?_⟩
-  dsimp only
   change |Real.log ((i2/q^t₂.edges)/(i1/q^t₁.edges)) - _| ≤ _
   have hOdds := forest_common_nonedge_odds_ratio (H.card:ℝ) D q 1 p s₁ s₂ t₁.mass t₁.edges t₂.edges
     hN hD hq (by norm_num) hp hS₁ hS₂ (hEdges t₁) (hmass ▸ hEdges t₂)

@@ -15,7 +15,7 @@ def nativePgwParentRank (s : ℕ) (D : ForestPlantedOrdinalFrame)
 theorem native_pgw_parent_rank_edge (s : ℕ) (D : ForestPlantedOrdinalFrame)
     (hU : NativePGWUniqueParents s D) (x : ℕ) (hx : s≤x∧x<D.known) :
     (nativePgwParentRank s D hU x,x)∈D.parentPairs := by
-  rw [nativePgwParentRank,dif_pos hx]
+  rw [nativePgwParentRank,dite_eq_left hx]
   exact (hU x hx.1 hx.2).choose_spec.1
 
 def nativePgwOrdinalHeight (s : ℕ) (D : ForestPlantedOrdinalFrame)
@@ -40,11 +40,11 @@ theorem native_pgw_ordinal_height_parent_step (s : ℕ) (D : ForestPlantedOrdina
   have hh := hD.2.2 _ h
   have hb : s≤b∧b<D.known := hh.2
   have he : a=nativePgwParentRank s D hU b := by
-    rw [nativePgwParentRank,dif_pos hb]
+    rw [nativePgwParentRank,dite_eq_left hb]
     exact (hU b hb.1 hb.2).choose_spec.2 a h
   refine ⟨he,?_⟩
   nth_rewrite 1 [nativePgwOrdinalHeight]
-  rw [dif_pos hb,←he]
+  rw [dite_eq_left hb,←he]
 
 theorem native_pgw_ordinal_height_adjacent (ls : List ℕ) (D : ForestPlantedOrdinalFrame)
     (hD : ForestPlantedOrdinalParentGood ls.sum D) (hU : NativePGWUniqueParents ls.sum D)

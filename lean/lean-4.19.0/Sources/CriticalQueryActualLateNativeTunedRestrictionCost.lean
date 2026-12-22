@@ -65,7 +65,7 @@ theorem native_reference_roster_restriction_small_cost {r k : ℕ} (hr : 0<r) (e
     have hA : d*(r.choose 2:ℝ)*q^3 ≤ d*(N^2/2)*(2/N^3) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hPair (by positivity)) hq3 (by positivity) (by positivity)
     refine (div_le_div_of_nonneg_right hA (by norm_num)).trans_eq ?_
-    field_simp [hN.ne']; ring
+    field_simp [hN.ne']
   exact fun E=>(hR E).trans hCost
 
 #print axioms native_reference_roster_restriction_small_cost

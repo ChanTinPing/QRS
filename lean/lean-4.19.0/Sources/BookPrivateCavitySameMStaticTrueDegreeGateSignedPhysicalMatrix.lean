@@ -33,14 +33,14 @@ theorem degree_gate_physicalC_entry (g : Graph) (T : Finset Offer)
   let F (t : Offer) : ℝ := if j.1≠i.1 ∧ j.1∈t.edges then 1 else 0
   rw [degreeGateOperatorEntry,degree_gate_physicalC_row_apply]
   have hLoc (q : CutFace T) (hq : q∈C.offers i) :
-      (Pi.single (f := fun _ : CutEdge g => ℝ) j 1) (C.left i q)+(Pi.single (f := fun _ : CutEdge g => ℝ) j 1) (C.right i q)=F q.1 := by
+      (Pi.single (M := fun _ : CutEdge g => ℝ) j 1) (C.left i q)+(Pi.single (M := fun _ : CutEdge g => ℝ) j 1) (C.right i q)=F q.1 := by
     have hqL := degree_gate_physical_triangle_labelled g T hw i q hq
     change q.1.edges.toFinset={i.1,(C.left i q).1,(C.right i q).1} ∧ _ at hqL
     have hp : q.1.edges.toFinset.erase i.1={(C.left i q).1,(C.right i q).1} := by
       rw [hqL.1]
-      simp [Finset.erase_insert,show i.1≠(C.left i q).1 from fun h=>hqL.2.1 (Subtype.ext h),
+      simp [show i.1≠(C.left i q).1 from fun h=>hqL.2.1 (Subtype.ext h),
         show i.1≠(C.right i q).1 from fun h=>hqL.2.2.1 (Subtype.ext h)]
-    have heq (l : CutEdge g) : (Pi.single (f := fun _ : CutEdge g => ℝ) j 1) l = if l.1=j.1 then 1 else 0 := by
+    have heq (l : CutEdge g) : (Pi.single (M := fun _ : CutEdge g => ℝ) j 1) l = if l.1=j.1 then 1 else 0 := by
       rw [Pi.single_apply]
       simp only [Subtype.ext_iff]
     simp_rw [heq]
@@ -58,7 +58,7 @@ theorem degree_gate_physicalC_entry (g : Graph) (T : Finset Offer)
   by_cases hi : i.1=j.1
   · simp [hi]
   · have hj := Ne.symm hi
-    simp only [hj,ne_eq,hi,not_false_eq_true,true_and,if_false]
+    simp only [hj,ne_eq,hi,not_false_eq_true,true_and,ite_false]
     rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one,filter_filter]
 
 theorem degree_gate_physicalC_symmetric_entries (g : Graph) (T : Finset Offer)
@@ -73,7 +73,7 @@ theorem degree_gate_physicalC_euclidean_semigroup (g : Graph) (T : Finset Offer)
     (hw : ∀ q∈T,Eligible g q) (h s : ℝ) :
     let A := degreeGatePhysicalC g T hw h
     let B := degreeGateConjugate degreeGateToEuclidean A
-    ‖exp ℝ ((-s) • B)‖≤‖exp ℝ ((-s) • A)‖ := by
+    ‖exp ((-s) • B)‖≤‖exp ((-s) • A)‖ := by
   intro A B
   have hSym := degree_gate_euclidean_operator_symm A (degree_gate_physicalC_symmetric_entries g T hw h)
   have hSelf : IsSelfAdjoint B := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
@@ -81,25 +81,28 @@ theorem degree_gate_physicalC_euclidean_semigroup (g : Graph) (T : Finset Offer)
   have hE := degree_gate_signed_selfadjoint_exp B s hSelf
   have hEE := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hE
   let L := degreeGateToEuclidean (E:=CutEdge g)
-  let F := exp ℝ ((-s) • A)
+  let F := exp ((-s) • A)
   have hEntry (i j : CutEdge g) : degreeGateOperatorEntry F i j = degreeGateOperatorEntry F j i := by
     have hEin (i : CutEdge g) : L (Pi.single i 1) = EuclideanSpace.single i 1 := rfl
     have hI := hEE (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
     simp only [←hEin] at hI
-    change ⟪(exp ℝ ((-s) • B)) (L (Pi.single i 1)),L (Pi.single j 1)⟫=
-      ⟪L (Pi.single i 1),(exp ℝ ((-s) • B)) (L (Pi.single j 1))⟫ at hI
-    have hF (j : CutEdge g) : (exp ℝ ((-s) • B)) (L (Pi.single j 1))=L (F (Pi.single j 1)) :=
+    change ⟪(exp ((-s) • B)) (L (Pi.single i 1)),L (Pi.single j 1)⟫=
+      ⟪L (Pi.single i 1),(exp ((-s) • B)) (L (Pi.single j 1))⟫ at hI
+    have hF (j : CutEdge g) : (exp ((-s) • B)) (L (Pi.single j 1))=L (F (Pi.single j 1)) :=
       degree_gate_conjugate_exp L A (-s) (Pi.single j 1)
     simp only [hEin,EuclideanSpace.inner_single_right,EuclideanSpace.inner_single_left] at hI
-    have hFi (i j : CutEdge g) : (exp ℝ ((-s) • B)) (EuclideanSpace.single j 1) i=degreeGateOperatorEntry F i j := by
+    have hFi (i j : CutEdge g) : (exp ((-s) • B)) (EuclideanSpace.single j 1) i=degreeGateOperatorEntry F i j := by
       rw [←hEin,hF]
       rfl
     simpa only [hFi,starRingEnd_apply,star_trivial,one_mul] using hI.symm
   have hNorm := degree_gate_euclidean_from_symmetric_max_rows F hEntry
   change ‖degreeGateConjugate L F‖≤‖F‖ at hNorm
-  rw [show degreeGateConjugate L F=exp ℝ ((-s) • B) by
-    unfold F
-    rw [map_exp ℝ _ (degree_gate_conjugate_continuous L),degree_gate_conjugate_smul]
+  rw [show degreeGateConjugate L F=exp ((-s) • B) by
+    apply ContinuousLinearMap.ext
+    intro v
+    obtain ⟨w,rfl⟩ := L.surjective v
+    rw [degree_gate_conjugate_apply]
+    exact (degree_gate_conjugate_exp L A (-s) w).symm
     ] at hNorm
   exact hNorm
 

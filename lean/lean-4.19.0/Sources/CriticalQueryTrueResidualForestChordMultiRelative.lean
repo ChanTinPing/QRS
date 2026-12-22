@@ -42,6 +42,7 @@ theorem forest_chord_disjoint_product_relative (s : Finset I) (p : ℝ)
     intro i hi
     dsimp [u]
     field_simp
+    ring
   rw [hprod,←mul_sub_one,abs_mul,abs_of_nonneg (pow_nonneg hp.le _)]
   exact mul_le_mul_of_nonneg_left hP (pow_nonneg hp.le _)
 

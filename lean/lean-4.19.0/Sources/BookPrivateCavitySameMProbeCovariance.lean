@@ -29,7 +29,7 @@ theorem blockedSymmCovNumerator (B : I→I→Bool)
     simp [qL,qR,hS i j]
   have hpt (i j : I) : |q i j| ≤ (qL i j+qR i j)/2 := by
     by_cases h : B i j=true
-    · simp only [q,qL,qR,h,if_true,abs_mul]
+    · simp only [q,qL,qR,h,ite_true,abs_mul]
       nlinarith [sq_nonneg (|z i|-|z j|),sq_abs (z i),sq_abs (z j)]
     · simp [q,qL,qR,h]
   change |∑ i,∑ j,q i j| ≤ _
@@ -50,7 +50,7 @@ theorem allowedSymmCovNumerator_of_centered (B : I→I→Bool)
     simp_rw [←Finset.mul_sum,←Finset.sum_mul,hz,mul_zero]
   have hp (i j : I) : z i*z j =
     (if B i j then z i*z j else 0)+(if !B i j then z i*z j else 0) := by
-    cases h : B i j <;> simp [h]
+    cases h : B i j <;> simp
   have he : (∑ i,∑ j,z i*z j) = ∑ i,∑ j,
       ((if B i j then z i*z j else 0)+(if !B i j then z i*z j else 0)) :=
     Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => hp i j))

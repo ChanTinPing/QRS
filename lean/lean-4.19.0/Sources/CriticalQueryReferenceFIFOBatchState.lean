@@ -50,15 +50,15 @@ theorem refFIFO_prep_queue (R : Finset V) (x : Finset V→Bool)
       have hc : ¬S.found.card≥R.card+1 := by have := card_le_card h.found; omega
       have hf : (referenceFIFO R R.toList (R.card+1)).next x S =
           ⟨insert v S.found,[v],none,S.processed⟩ := by
-        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hc,if_false,h.scan,hQ,hR]
+        simp only [AnchoredExposure.next,referenceFIFO,refFIFOUpdate,hc,ite_false,h.scan,hQ,hR]
       have hp : v∉S.processed := by simpa only [hD] using hV.2
-      simp only [referencePreRowTime,hQ,if_true,AnchoredExposure.run,hf]
+      simp only [referencePreRowTime,hQ,ite_true,AnchoredExposure.run,hf]
       refine ⟨⟨rfl,insert_subset hV.1 h.found,?_,by simp,?_⟩,trivial,by simp,⟨v,[],rfl⟩⟩
       · ext w
-        simp [hD,or_comm]
+        simp [hD]
       · simpa using hp
   | cons v L =>
-    simp only [referencePreRowTime,hQ,List.cons_ne_nil,if_false,AnchoredExposure.run,add_zero]
+    simp only [referencePreRowTime,hQ,List.cons_ne_nil,ite_false,AnchoredExposure.run,add_zero]
     exact ⟨h,trivial,trivial,⟨v,L,rfl⟩⟩
 
 theorem refFIFO_batch_finish_clean (R : Finset V) (x : Finset V→Bool)
@@ -96,14 +96,15 @@ theorem refFIFO_batch_finish_clean (R : Finset V) (x : Finset V→Bool)
   rw [ht,←hs] at hf
   dsimp only
   rw [hf]
-  refine ⟨⟨rfl,union_subset h.found hBC,?_,?_,?_⟩,card_insert_of_not_mem hNo,rfl,hb,hBN⟩
+  refine ⟨⟨rfl,union_subset h.found hBC,?_,?_,?_⟩,card_insert_of_notMem hNo,rfl,hb,hBN⟩
   · ext u
     simp only [List.toFinset_append,mem_union,mem_insert]
     rw [h.all,hQ,List.toFinset_cons]
     simp only [mem_union,mem_insert]
     tauto
   · apply List.nodup_append.mpr ⟨hqn.2,hBN,?_⟩
-    intro u hu hB
+    intro u hu w hB huw
+    subst w
     exact disjoint_left.mp hBD (List.mem_toFinset.mpr hB) (by rw [h.all,hQ]; simp [hu])
   · rw [List.toFinset_append,disjoint_union_right]
     refine ⟨disjoint_left.mpr ?_,disjoint_left.mpr ?_⟩

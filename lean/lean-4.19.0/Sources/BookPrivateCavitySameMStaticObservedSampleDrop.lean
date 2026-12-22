@@ -36,7 +36,7 @@ theorem fourSpokeDroppedBudget_factor (row : I→Bool→V→Bool) (i : I) :
   intro j _
   by_cases h : j=i
   · simp [h]
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     let L (x : V) (b : Bool) := ∑ a : Bool,spokeBit row i a x*spokeBit row j b x
     have he (x y : V) :
         (∑ a : Bool,∑ e : Bool,spokeBit row i a x*spokeBit row i e y)*
@@ -76,8 +76,8 @@ theorem dropped_four_spokes_from_codegree (row : I→Bool→V→Bool) (i : I) (D
       apply Finset.sum_le_sum
       intro j _
       by_cases h : j=i
-      · rw [if_pos h]; positivity
-      · simp only [if_neg h]
+      · rw [ite_eq_left h]; positivity
+      · simp only [ite_eq_right h]
         calc
           _ ≤ ∑ _b : Bool,(2*D)^2 := by
             apply Finset.sum_le_sum
@@ -142,8 +142,7 @@ theorem arbitrary_permuted_pair_edge_bound (A : V→V→Bool) (x y : V) (hxy : x
     rw [Finset.sum_div]
     apply Finset.sum_congr rfl
     intro e _
-    simp only [f,permImageEmbedding,rootBoolPair,Function.Embedding.coeFn_mk,Bool.false_eq_true,
-      if_false,ite_true]
+    simp only [f,permImageEmbedding,rootBoolPair]
     by_cases hh : A (e x) (e y)=true <;> simp [hh]
   rw [hEq,hp]
   have hC : (Fintype.card (Bool↪V):ℝ)=N*(N-1) := by
@@ -179,7 +178,6 @@ theorem arbitrary_permuted_pair_edge_bound (A : V→V→Bool) (x y : V) (hxy : x
   have hN1 : N-1≠0 := by linarith
   change _ = D/(N-1)
   field_simp
-  ring
 
 theorem sampled_root_internal_edge_bound (A : V→V→Bool) (w : (I×Bool)↪V)
     (hL : ∀ x,A x x=false) (hN : 2≤Fintype.card V) (D : ℝ) (hD0 : 0≤D)

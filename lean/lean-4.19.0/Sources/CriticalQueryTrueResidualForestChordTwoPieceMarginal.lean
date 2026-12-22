@@ -50,7 +50,7 @@ theorem forest_chart_two_piece_marginal (C : ForestMarkedChart V X) (H : Finset 
       by_cases hx : g i=x <;> by_cases hy : g j=y <;>
         simp [A,B,forestChartWeighted,hx,hy,mul_assoc]
     simp_rw [he]
-    simp only [Finset.sum_ite_irrel,Finset.sum_ite_eq,hg i,hg j,if_true,sum_const_zero]
+    simp only [Finset.sum_ite_irrel,Finset.sum_ite_eq,hg i,hg j,ite_true,sum_const_zero]
   dsimp only
   rw [forest_chart_integrate_congr H (P.toList++R.toList) _ _ hEq f hf,
     forest_chart_integrate_finset_sum]
@@ -64,7 +64,7 @@ theorem forest_chart_two_piece_marginal (C : ForestMarkedChart V X) (H : Finset 
   rw [forest_chart_distinct_piece_tests C H T rank hC a b hab P.toList R.toList
     (fun v hv=>by simpa using hv) (fun v hv=>by simpa using hv) p
     (fun g=>if g i=x then 1 else 0) (fun g=>if g j=y then 1 else 0)
-    (fun g g' he=>by dsimp only; rw [he i hi]) (fun g g' he=>by dsimp only; rw [he j hj]) f]
+    (fun g g' he=>by rw [he i hi]) (fun g g' he=>by rw [he j hj]) f]
   change Q x y*(forestChartIntegrate H P.toList (A x) f*
     forestChartIntegrate H R.toList (B y) f)=_
   rw [h1 x hx,h2 y hy]

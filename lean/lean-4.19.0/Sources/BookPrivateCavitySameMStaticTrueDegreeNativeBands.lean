@@ -87,12 +87,12 @@ theorem degree_energy_native_spectral_tail :
       exact (hLocal f).trans (mul_le_mul_of_nonneg_right hRate (sum_nonneg fun _ _=>sq_nonneg _))
     have hFalse : degreeEnergyNativeSpectralBad n r=false :=
       decide_eq_false (not_not_intro hOp)
-    rw [if_neg (not_not_intro hGood),hFalse]
+    rw [ite_eq_right (not_not_intro hGood),hFalse]
     simp [bit]
-  · rw [if_pos hGood]
+  · rw [ite_eq_left hGood]
     cases h : degreeEnergyNativeSpectralBad n r
-    · simp only [bit,h,Bool.false_eq_true,if_false,mul_zero]
+    · simp only [bit,Bool.false_eq_true,ite_false,mul_zero]
       exact (t4RankN n).weight_nonneg r hr
-    · simp [bit,h,t4RankN]
+    · simp [bit,t4RankN]
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -84,7 +84,7 @@ theorem forest_chart_trace_drop_last (A C : ForestMarkedChart V X) (H : Finset X
     (he'.symm ▸ hPath)
   have hEnd := Option.some.inj hLast.2
   have he : (w i).dropLast++[i]=w i := (congrArg (fun z=>(w i).dropLast++[z]) hEnd).trans he'
-  have hNd := List.nodup_append.mp (he.symm ▸ hN)
+  have hNd := List.nodup_append'.mp (he.symm ▸ hN)
   refine ⟨he,hNd.1,?_⟩
   intro v hv hvt
   by_cases e : v=i
@@ -131,7 +131,7 @@ theorem forest_chart_cut_expand_keep (A C : ForestMarkedChart V X) (H : Finset X
       change (if j∈J then none else C.parent j)=some v at he
       by_cases hJ : j∈J
       · simp [hJ] at he
-      · rw [if_neg hJ] at he
+      · rw [ite_eq_right hJ] at he
         exact hNv (hC.1 j hj' v he).1
     exact forest_chart_factor_update_off B p g j v z (he j hj') hvPar
   change forestChartIntegrate H (w i).dropLast.reverse

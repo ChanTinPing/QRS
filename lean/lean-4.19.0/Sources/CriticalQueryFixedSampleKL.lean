@@ -25,7 +25,7 @@ theorem xlog_le (a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) :
     xlog a b ≤ a*(a/b - 1) := by
   by_cases h : a = 0
   · simp [h,xlog]
-  · rw [xlog, if_neg h]
+  · rw [xlog, _root_.ite_eq_right h]
     exact mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (by positivity)) ha
 
 theorem bernKL_le_chi (a b : ℝ) (ha : 0 ≤ a) (ha1 : a ≤ 1)
@@ -74,7 +74,7 @@ theorem afterRate_diff (U B S : Finset V) (k : ℕ)
     exact sub_pos.mpr (by exact_mod_cast hB)
   have he : ((U \ B).card : ℝ) = N-m := by
     dsimp [N,m]
-    rw [card_sdiff hBU, Nat.cast_sub (card_le_card hBU)]
+    rw [card_sdiff_of_subset hBU, Nat.cast_sub (card_le_card hBU)]
   change afterRate U B S k - (k : ℝ)/N =
     -(((S ∩ B).card : ℝ) - m*((k : ℝ)/N)) / (U \ B).card
   rw [afterRate,he]
@@ -91,7 +91,7 @@ theorem averaged_next_bernKL_le (U B : Finset V) (k : ℕ)
   let C : ℝ := (U \ B).card
   have hC : 0 < C := by
     dsimp [C]
-    rw [card_sdiff hBU]
+    rw [card_sdiff_of_subset hBU]
     exact_mod_cast Nat.sub_pos_of_lt hB
   have hN : (0 : ℝ) < U.card := by exact_mod_cast Nat.zero_lt_of_lt hk
   have hq0 : 0 < q := by dsimp [q]; positivity
@@ -120,7 +120,7 @@ theorem averaged_next_bernKL_le (U B : Finset V) (k : ℕ)
     _ = _ := by
       change (C^2*(q*(1-q)))⁻¹ * (B.card*q*(1-q)) = (B.card : ℝ)/C^2
       field_simp [hC.ne',hq0.ne',show 1-q ≠ 0 by linarith]
-      ring
+
 
 
 /-- For an actual queried batch whose revealed labels include some with
@@ -166,7 +166,7 @@ theorem all_next_KL_charges (U : Finset V) (m k : ℕ) (seen : Fin m → Finset 
       ((m : ℝ)/((U.card : ℝ)-m))^2 := by
   have hN : 0 < (U.card : ℝ) - m := sub_pos.mpr (by exact_mod_cast hm)
   have hq (i : Fin m) : ((U \ seen i).card : ℝ) ≥ (U.card : ℝ) - m := by
-    rw [card_sdiff (hsub i),Nat.cast_sub (card_le_card (hsub i))]
+    rw [card_sdiff_of_subset (hsub i),Nat.cast_sub (card_le_card (hsub i))]
     linarith [show ((seen i).card : ℝ) ≤ m by exact_mod_cast hcard i]
   calc
     _ ≤ ∑ i, ((seen i).card : ℝ) / ((U \ seen i).card : ℝ)^2 :=

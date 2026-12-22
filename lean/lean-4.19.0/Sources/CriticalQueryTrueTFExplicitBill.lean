@@ -73,7 +73,7 @@ theorem actual_rank_trace_vs_triangle_free_ER_with_smooth_bill
   have hTail := true_cost_tail_from_smooth_inputs G R.card hr J B W K D M hK hKr hB hGap
     p u c C h d xs ys bs bl hc hu hC hh hd hbs hbl hCode hDeg x0 ok
   intro event
-  exact (hComparison event).trans (add_le_add_right (add_le_add_right hTail _) _)
+  exact (hComparison event).trans (add_le_add_left (add_le_add_left hTail _) _)
 
 #print axioms actual_rank_trace_vs_triangle_free_ER_with_smooth_bill
 end

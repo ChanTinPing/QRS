@@ -19,7 +19,7 @@ theorem forest_open_tape_expectation (P : V→V→ℝ) (x y : V) (m : ℕ) :
   | zero =>
       change (∑ _g : (Fin 0→V),P x y)=∑ z : V,P x z*forestPointAtom y z
       simp only [sum_const,card_univ,Fintype.card_fun,Fintype.card_fin,pow_zero,one_nsmul,
-        forestPointAtom,mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,if_true]
+        forestPointAtom,mul_ite,mul_one,mul_zero,sum_ite_eq',mem_univ,ite_true]
   | succ m ih =>
       let e := Fin.consEquiv (fun _ : Fin (m+1)=>V)
       calc
@@ -97,7 +97,7 @@ theorem forest_cyclic_root_mass_eq_return
         by_cases hz : z=x
         · subst z; simp
         · simp [hz]
-      simp_rw [h,sum_ite_eq',mem_univ,if_true]
+      simp_rw [h,sum_ite_eq',mem_univ,ite_true]
 
 end
 end JSP960.CriticalQuery.FixedSample

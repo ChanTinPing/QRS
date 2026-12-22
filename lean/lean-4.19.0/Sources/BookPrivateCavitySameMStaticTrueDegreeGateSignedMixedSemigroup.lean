@@ -39,7 +39,7 @@ def degreeGateMixedLiftRing :
     funext e
     apply PiLp.ext
     intro t
-    simp [degree_gate_mixed_lift_apply,ContinuousLinearMap.mul_apply]
+    simp [degree_gate_mixed_lift_apply]
 
 theorem degree_gate_mixed_lift_continuous :
     Continuous (degreeGateMixedLiftRing (E:=E) (T:=T)) := by
@@ -47,6 +47,7 @@ theorem degree_gate_mixed_lift_continuous :
   apply LipschitzWith.of_dist_le_mul
   intro A B
   rw [dist_eq_norm, dist_eq_norm,←map_sub]
+  change ‖degreeGateMixedLift (T:=T) (A-B)‖ ≤ (↑(1 : NNReal) : ℝ) * ‖A-B‖
   simpa only [NNReal.coe_one,one_mul] using (degree_gate_mixed_lift_opNorm (T:=T) (A-B))
 
 theorem degree_gate_mixed_lift_smul (A : (E→ℝ)→L[ℝ] (E→ℝ)) (x : ℝ) :
@@ -60,11 +61,15 @@ theorem degree_gate_mixed_lift_smul (A : (E→ℝ)→L[ℝ] (E→ℝ)) (x : ℝ)
   simp [degree_gate_mixed_lift_apply]
 
 theorem degree_gate_mixed_lift_semigroup (A : (E→ℝ)→L[ℝ] (E→ℝ)) (s : ℝ) :
-    ‖exp ℝ (s • (degreeGateMixedLift A : DegreeGateMixed E T→L[ℝ] DegreeGateMixed E T))‖ ≤
-      ‖exp ℝ (s • A)‖ := by
-  have H := map_exp ℝ (degreeGateMixedLiftRing (E:=E) (T:=T))
+    ‖exp (s • (degreeGateMixedLift A : DegreeGateMixed E T→L[ℝ] DegreeGateMixed E T))‖ ≤
+      ‖exp (s • A)‖ := by
+  let : NormedAlgebra ℚ ((E → ℝ) →L[ℝ] (E → ℝ)) :=
+    NormedAlgebra.restrictScalars ℚ ℝ _
+  let : NormedAlgebra ℚ (DegreeGateMixed E T →L[ℝ] DegreeGateMixed E T) :=
+    NormedAlgebra.restrictScalars ℚ ℝ _
+  have H := map_exp (degreeGateMixedLiftRing (E:=E) (T:=T))
     degree_gate_mixed_lift_continuous (s • A)
-  change degreeGateMixedLift (T:=T) (exp ℝ (s • A)) = exp ℝ (degreeGateMixedLift (T:=T) (s • A)) at H
+  change degreeGateMixedLift (T:=T) (exp (s • A)) = exp (degreeGateMixedLift (T:=T) (s • A)) at H
   rw [degree_gate_mixed_lift_smul] at H
   rw [←H]
   exact degree_gate_mixed_lift_opNorm _

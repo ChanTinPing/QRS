@@ -24,7 +24,7 @@ theorem degree_gate_physical_first_profiles (g : Graph) (T : Finset Offer)
     let A := (C.degreeGateIncidence H).transition h
     let Z := fun τ=>C.degreeGateParameterClampedLog (M τ) h S
     let Y := fun τ=>degreeGateParameterClampedHit (M τ) h S
-    (∀ s∈Icc 0 S,‖exp ℝ ((-s) • A)‖≤X)→
+    (∀ s∈Icc 0 S,‖exp ((-s) • A)‖≤X)→
     (∀ e,((C.offers e).card:ℝ)/h≤2)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→(Y τ s e q).v a≤1/2)→
     (∀ s∈Icc 0 S,∀ τ e q,q∈C.offers e→
@@ -62,7 +62,7 @@ theorem degree_gate_physical_first_profiles (g : Graph) (T : Finset Offer)
   have hV : 2*S*((2*2/h)*U+2/h)≤12*X/h := by
     have h1 : (2*2/h)*U+2/h≤6/h := by
       calc
-        _ ≤ (2*2/h)*1+2/h := add_le_add_right (mul_le_mul_of_nonneg_left hU1 (by positivity)) _
+        _ ≤ (2*2/h)*1+2/h := add_le_add_left (mul_le_mul_of_nonneg_left hU1 (by positivity)) _
         _ = _ := by ring
     exact (mul_le_mul (show 2*S≤2*X by linarith) h1 (by dsimp [U]; positivity)
       (by positivity)).trans_eq (by ring)
@@ -82,7 +82,7 @@ theorem degree_gate_physical_first_profiles (g : Graph) (T : Finset Offer)
       calc
         _ = 32*h*((300*X^3/h)*a)+16*h := by ring
         _ ≤ 32*h*1+16*h :=
-          add_le_add_right (mul_le_mul_of_nonneg_left H (by positivity)) _
+          add_le_add_left (mul_le_mul_of_nonneg_left H (by positivity)) _
         _ = 2*(2*1*2*(2*2*h)+2*(2*2*h)) := by ring
         _ = _ := by ring
     have hz : 2*(2*2*h)/h=8 := by field_simp ; ring
@@ -100,7 +100,7 @@ theorem degree_gate_physical_first_profiles (g : Graph) (T : Finset Offer)
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (by positivity)) hUpper
     have hEq : 2*(6*(2:ℝ)*2)*S*8=384*S := by ring
     rw [hEq]
-    exact add_le_add_right hf _
+    exact add_le_add_left hf _
   have hHV : 2*S*((2*2/h)*V+2*(2*2*h)/h)≤10000*X^4 := by
     have hC : (2*2/h)*V≤4000*X^3 := by
       exact (mul_le_mul_of_nonneg_left hLV (by positivity)).trans_eq (by field_simp ; ring)
@@ -112,7 +112,7 @@ theorem degree_gate_physical_first_profiles (g : Graph) (T : Finset Offer)
         nlinarith only [this,hX3]
       nlinarith only [H,pow_nonneg hX0.le 4]
     exact (mul_le_mul (show 2*S≤2*X by linarith)
-      (add_le_add_right hC _) (by dsimp [V]; have := ha.1; positivity) (by positivity)).trans hR
+      (add_le_add_left hC _) (by dsimp [V]; have := ha.1; positivity) (by positivity)).trans hR
   have hMix := degree_gate_signed_physical_first_mixed g T hw M hM a h S X 2 D 2 (300*X^3/h) (12*X/h)
     ha hh hS hCut hX0.le (by norm_num) hD (by norm_num) (by positivity) (by positivity)
     hOp hCount hHalf hBase hO hI hYsm hSm2

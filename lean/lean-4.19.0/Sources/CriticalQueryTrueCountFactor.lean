@@ -34,9 +34,9 @@ theorem true_read_subset_atom_formula (U B H : Finset V) (k : ℕ)
 theorem true_read_subset_atom_zero (U B H : Finset V) (k : ℕ)
     (hk : k≤U.card) (hHB : ¬H⊆B) : (trueReadSubset U k hk B).mass H=0 := by
   unfold trueReadSubset mapLaw pushMass
-  simp only [FiniteLaw.mass]
+  simp only
   have he (S : Finset V) : S∩B≠H := fun h=>hHB (h ▸ inter_subset_right)
-  simp only [if_neg (he _),sum_const_zero]
+  simp only [ite_eq_right (he _),sum_const_zero]
 
 theorem true_read_exact_count_factor (U B : Finset V) (k m : ℕ)
     (hk : k≤U.card) (hBU : B⊆U) (hmB : m≤B.card) (hmk : m≤k) (hR : k-m≤(U\B).card)
@@ -53,9 +53,9 @@ theorem true_read_exact_count_factor (U B : Finset V) (k m : ℕ)
       · have ha := true_read_subset_atom_formula U B H k hk hBU hS
           (h.trans_le hmk) (by rw [h]; exact hR)
         rw [h] at ha
-        rw [if_pos h,if_pos (mem_powersetCard.mpr ⟨hS,h⟩),ha]
-      · rw [true_read_subset_atom_zero U B H k hk hS,zero_mul,if_neg (fun hm=>hS (mem_powersetCard.mp hm).1)]
-    · rw [if_neg h,mul_zero,if_neg (fun hm=>h (mem_powersetCard.mp hm).2)]
+        rw [ite_eq_left h,ite_eq_left (mem_powersetCard.mpr ⟨hS,h⟩),ha]
+      · rw [true_read_subset_atom_zero U B H k hk hS,zero_mul,ite_eq_right (fun hm=>hS (mem_powersetCard.mp hm).1)]
+    · rw [ite_eq_right h,mul_zero,ite_eq_right (fun hm=>h (mem_powersetCard.mp hm).2)]
   unfold pathMean
   simp only [he,←sum_filter,filter_mem_eq_inter,univ_inter]
   rw [←mul_sum]
@@ -68,7 +68,6 @@ theorem true_read_exact_count_factor (U B : Finset V) (k m : ℕ)
   dsimp [c]
   simp only [card_powersetCard]
   field_simp [hN',hD]
-  ring
 
 #print axioms true_read_exact_count_factor
 end

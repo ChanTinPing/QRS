@@ -36,7 +36,7 @@ theorem forest_original_row_center_scale (R k D B K d p σ ts tr : ℝ)
   have hnC : 0<N-k := (by positivity : 0<R^2/2).trans_le hNc
   have hn0 : 0<N₀ := (by positivity : 0<R^2/2).trans_le hN0
   have hnJ : 0<N₀-k := (by positivity : 0<R^2/4).trans_le hNJ
-  have hq : k/N≤2/R := (div_le_div_of_nonneg_right hkU hN.le).trans_eq (by unfold N; field_simp; ring)
+  have hq : k/N≤2/R := (div_le_div_of_nonneg_right hkU hN.le).trans_eq (by unfold N; field_simp)
   have hq0 : k/N₀≤4/R := ((div_le_div_of_nonneg_right hkU hn0.le).trans
     (div_le_div_of_nonneg_left (by positivity) (by positivity) hN0)).trans_eq (by field_simp; ring)
   have hZs : (D+1)/(N-k)≤6/R := ((div_le_div_of_nonneg_right hD3 hnC.le).trans
@@ -62,10 +62,10 @@ theorem forest_original_row_center_scale (R k D B K d p σ ts tr : ℝ)
     have h := hSquare (D/(N₀-k)) 8 (k/N₀) (by positivity) hZr (by positivity)
       (hq0.trans (div_le_div_of_nonneg_right (by norm_num) r0.le)) (by norm_num)
     have hKterm : K/N₀≤2*K/R^2 :=
-      (div_le_div_of_nonneg_left hK (by positivity) hN0).trans_eq (by field_simp; ring)
+      (div_le_div_of_nonneg_left hK (by positivity) hN0).trans_eq (by field_simp)
     have hDterm : k*(D+1)/(N*N₀)≤12/R^2 := by
       rw [show k*(D+1)/(N*N₀)=(k/N₀)*((D+1)/N) by rw [div_mul_div_comm,mul_comm N₀ N,mul_comm k (D+1)]]
-      have hDt : (D+1)/N≤3/R := (div_le_div_of_nonneg_right hD3 hN.le).trans_eq (by unfold N; field_simp; ring)
+      have hDt : (D+1)/N≤3/R := (div_le_div_of_nonneg_right hD3 hN.le).trans_eq (by unfold N; field_simp)
       exact (mul_le_mul hq0 hDt (by positivity) (by positivity)).trans_eq (by ring)
     have hT : d*(K/N₀+k*(D+1)/(N*N₀))≤(4*K+24)/R :=
       (mul_le_mul hdU (add_le_add hKterm hDterm) (by positivity) (by positivity)).trans_eq (by field_simp; ring)
@@ -74,7 +74,7 @@ theorem forest_original_row_center_scale (R k D B K d p σ ts tr : ℝ)
     exact (add_le_add (add_le_add h (mul_le_mul_of_nonneg_right hq0 (by positivity))) hT).trans_eq (by ring)
   have hE1 : D*er≤2*(412+4*σ+4*B+4*K) := by
     have hEr : 0≤er := by unfold er; positivity
-    exact (mul_le_mul hDU hRr hEr (by positivity)).trans_eq (by field_simp; ring)
+    exact (mul_le_mul hDU hRr hEr (by positivity)).trans_eq (by field_simp)
   have hE2 : p*(ts+K*(D+1)+N*es)≤2*ts/R+6*K+2*(218+2*σ) := by
     have hEs : 0≤es := by unfold es; positivity
     have hZ : ts+K*(D+1)+N*es≤ts+K*(3*R)+N*((218+2*σ)/R) :=
@@ -83,7 +83,7 @@ theorem forest_original_row_center_scale (R k D B K d p σ ts tr : ℝ)
     exact (mul_le_mul hpU hZ (by positivity) (by positivity)).trans_eq (by unfold N; field_simp; ring)
   have hQ : 0≤K*B := mul_nonneg hK hB
   change tr+K*(B+1)+D*er+σ+p*(ts+K*(D+1)+N*es)≤_
-  have hh := add_le_add (add_le_add_right (add_le_add_left hE1 (tr+K*(B+1))) σ) hE2
+  have hh := add_le_add (add_le_add_left (add_le_add_right hE1 (tr+K*(B+1))) σ) hE2
   exact hh.trans (by nlinarith only [hQ,hB,hK])
 
 #print axioms forest_original_row_center_scale

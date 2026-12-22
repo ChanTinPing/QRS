@@ -20,8 +20,8 @@ theorem degree_gate_guarded_mean_continuousOn (T : Finset Offer) (good : ℕ →
     · simpa [guardedHostMean,hG] using (continuousOn_const : ContinuousOn (fun _ : ℝ=> (0:ℝ)) (Set.Icc 0 1))
   | succ n ih =>
     by_cases hG : good i G
-    · simp only [guardedHostMean,hG,if_true]
-      exact (continuousOn_finset_sum _ (fun t _=>ih (i+1) (removeOffer G t))).div_const _
+    · simp only [guardedHostMean,hG,ite_true]
+      exact (continuousOn_finsetSum _ (fun t _=>ih (i+1) (removeOffer G t))).div_const _
     · simpa [guardedHostMean,hG] using (continuousOn_const : ContinuousOn (fun _ : ℝ=> (0:ℝ)) (Set.Icc 0 1))
 
 theorem degree_gate_guarded_mean_integral (T : Finset Offer) (good : ℕ → Graph → Prop)
@@ -34,8 +34,8 @@ theorem degree_gate_guarded_mean_integral (T : Finset Offer) (good : ℕ → Gra
     by_cases hG : good i G <;> simp [guardedHostMean,hG]
   | succ n ih =>
     by_cases hG : good i G
-    · simp only [guardedHostMean,hG,if_true]
-      rw [intervalIntegral.integral_div,intervalIntegral.integral_finset_sum]
+    · simp only [guardedHostMean,hG,ite_true]
+      rw [intervalIntegral.integral_div,intervalIntegral.integral_finsetSum]
       · congr 1
         exact sum_congr rfl (fun t _=>ih (i+1) (removeOffer G t))
       · intro t _
@@ -46,14 +46,18 @@ theorem degree_gate_native_root_curv_continuousOn (N : ℕ) (G : Graph) (e : Edg
     (hOrder : e.1≤e.2) :
     ContinuousOn (degreeGateNativeRootCurvLimit N G e t base) (Set.Icc 0 1) := by
   apply (degree_gate_native_root_curv_limit N G e t base hOrder).continuousOn
-  exact Eventually.of_forall (fun d=>(degree_gate_curv_continuous _ _ _).continuousOn)
+  apply Eventually.frequently
+  refine Eventually.of_forall ?_
+  intro d
+  unfold degreeGateDirectCurv
+  exact (degree_gate_curv_continuous _ _ _).continuousOn
 
 theorem degree_gate_physical_curv_limit_abs_continuousOn (N : ℕ) (G : Graph) (base : Offer) :
     ContinuousOn (degreeGatePhysicalCurvLimitAbs N G base) (Set.Icc 0 1) := by
-  apply continuousOn_finset_sum
+  apply continuousOn_finsetSum
   intro e he
   have hE := physicalCompleteGraph_labels N (List.mem_toFinset.mp (mem_filter.mp he).1)
-  apply continuousOn_finset_sum
+  apply continuousOn_finsetSum
   intro t _
   exact (degree_gate_native_root_curv_continuousOn N G e t base hE.1.le).abs
 

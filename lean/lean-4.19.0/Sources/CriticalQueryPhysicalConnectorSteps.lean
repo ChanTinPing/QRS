@@ -17,7 +17,7 @@ theorem physical_lift_root_atom_bound (U : Finset V) (hU : U.Nonempty)
     (hRoom : (Fintype.card V:ℝ)≤2*(U.card:ℝ)) (x : V) :
     (uniformRootLaw U hU).mass x≤2/(Fintype.card V:ℝ) := by
   have hCard : (0:ℝ)<U.card := by exact_mod_cast card_pos.mpr hU
-  letI : Nonempty V := ⟨x⟩
+  let : Nonempty V := ⟨x⟩
   have hAll : (0:ℝ)<Fintype.card V := by exact_mod_cast (Fintype.card_pos : 0<Fintype.card V)
   change (if x∈U then 1/(U.card:ℝ) else 0)≤_
   split
@@ -44,7 +44,7 @@ theorem physical_lift_neighbor_atom_zero_if_not_adjacent
     (B : Finset V) (hB : B.Nonempty) (hSub : B⊆neighbors G x)
     (hNo : ¬G.Adj x y) : (uniformRootLaw B hB).mass y=0 := by
   change (if y∈B then 1/(B.card:ℝ) else 0)=0
-  apply if_neg
+  apply ite_eq_right
   intro hy
   exact hNo (mem_filter.mp (hSub hy)).2
 

@@ -71,7 +71,7 @@ theorem forest_planted_no_surplus_history_induced
             ←intersection_quota_batch S F.state.unseen (hostHits G x F.state.unseen) (filter_subset _ _)]
           exact card_le_card inter_subset_right
       have hPop : F'.state=actualPop G F.state x B.toList := by
-        simp only [F',ha,canonicalAdvance,hc,dif_pos hValid]
+        simp only [F',ha,canonicalAdvance,hc,dite_eq_left hValid]
       have hAct : active F'.state.queue=(active F.state.queue).tail++B.toList := by
         rw [hPop]
         exact fifo_exact_pop _ _ (by simp [hc])

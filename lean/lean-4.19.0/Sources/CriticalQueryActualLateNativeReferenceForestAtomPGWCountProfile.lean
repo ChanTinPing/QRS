@@ -79,7 +79,7 @@ theorem native_pgw_canvas_profile {r W T L : ℕ}
     change nativeCyclicCanvasOptionKey (forestPlantedCoreCanvasPerm
       (if hr : D.known≤r then nativeCanvasLift hr (forestPlantedDecoratedOrdinalPairs
         (nativeCyclicCanonicalSeedPairs 0 ls) D) else none) σ)=some C at hC
-    rw [dif_pos hR] at hC
+    rw [dite_eq_left hR] at hC
     unfold nativeCanvasLift forestPlantedCoreCanvasPerm nativeCyclicCanvasOptionKey at hC
     rw [native_pgw_lift_decoration_exact r ls D hR hP] at hC
     exact (Option.some.inj hC).symm
@@ -101,10 +101,10 @@ theorem native_pgw_kernel_recovers_profile {r W T L : ℕ} (μ : ℝ) (hμ : 0�
     ∀ i,∃ j : Fin r,u i=some j ∧ nativePGWVisibleLengthProfile r L C i=j.val := by
   unfold nativeCyclicCanonicalPgwKernel at hp
   by_cases hL : nativeCyclicCanonicalSeedLegal u T
-  · rw [if_pos hL] at hp
+  · rw [ite_eq_left hL] at hp
     obtain ⟨w,hw⟩ := native_pgw_pos_kernel_fibre _ _ _ hp
     by_cases hF : nativeCyclicCanonicalForestLegal r W T (nativeCyclicCanonicalSeedList u).sum w
-    · rw [if_pos hF] at hw
+    · rw [ite_eq_left hF] at hw
       obtain ⟨canvas,hc,hp'⟩ := native_pgw_pos_map_fibre _ _ _ hw
       unfold forestPlantedCoreCanvasRelabel at hp'
       obtain ⟨σ,hσ,_⟩ := native_pgw_pos_map_fibre _ _ _ hp'
@@ -113,9 +113,9 @@ theorem native_pgw_kernel_recovers_profile {r W T L : ℕ} (μ : ℝ) (hμ : 0�
       cases hUi : u i with
       | none => exact (hL.1 i hUi).elim
       | some j => exact ⟨j,rfl,by simpa [hUi] using native_pgw_canvas_profile u w hF σ C hc i⟩
-    · rw [if_neg hF] at hw
+    · rw [ite_eq_right hF] at hw
       simp [dummy] at hw
-  · rw [if_neg hL] at hp
+  · rw [ite_eq_right hL] at hp
     simp [dummy] at hp
 
 #print axioms native_pgw_kernel_recovers_profile
