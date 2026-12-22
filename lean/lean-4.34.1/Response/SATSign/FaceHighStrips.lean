@@ -8,7 +8,7 @@ open Filter Finset Topology
 
 noncomputable def highBluePsi (θ : ℝ) : ℝ := if θ=0 then 1 else (1-Real.exp (-θ))/θ
 
-private noncomputable def highBlueClock (θ u : ℝ) : ℝ :=
+noncomputable def highBlueClock (θ u : ℝ) : ℝ :=
   if θ=0 then u else (Real.exp (-θ*(1-u))-Real.exp (-θ))/θ
 
 private theorem highBlueClock_zero (θ : ℝ) : highBlueClock θ 0=0 := by
