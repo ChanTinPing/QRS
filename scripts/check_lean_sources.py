@@ -1,6 +1,6 @@
 """Check all tracked Lean sources, including files not selected by Lake."""
 import argparse
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
@@ -30,7 +30,41 @@ def measure(raw: bytes) -> tuple[int, bool]:
             break
     return n, bool(re.match(r"module(?= |\r?\n|--|/-|\Z)", source[pos:]))
 
-ARTIFACTS = {".olean", ".ilean", ".a", ".bc", ".dll", ".dylib", ".o", ".obj", ".so", ".trace"}
+ARTIFACTS = {".olean", ".ilean", ".ir", ".a", ".bc", ".dll", ".dylib", ".o", ".obj", ".so", ".trace"}
+
+
+def is_artifact(path: PurePosixPath) -> bool:
+    return path.suffix.lower() in ARTIFACTS or path.name.lower().endswith((".olean.private", ".olean.server"))
+
+
+def lfs_paths(root: Path, sha: str, names: list[bytes]):
+    """Read attributes from the specified tree, even when the index has changed."""
+    if not names:
+        return
+    git = ["git", "-C", str(root)]
+    stdin = b"\0".join(names) + b"\0"
+
+    def attributes(source):
+        cmd = [*git, "check-attr", source, "-z", "filter", "--stdin"]
+        return subprocess.run(cmd, input=stdin, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    attrs = attributes(f"--source={sha}")
+    if attrs.returncode == 129:
+        # Older Git can use the index when it represents the requested tree.
+        if subprocess.call([*git, "diff", "--cached", "--quiet", sha, "--"]):
+            raise RuntimeError("Use Git with check-attr --source to check a revision other than the index")
+        attrs = attributes("--cached")
+    attrs.check_returncode()
+    fields = attrs.stdout.split(b"\0")
+    if len(fields) != 3 * len(names) + 1 or fields[-1]:
+        raise RuntimeError("Incomplete git check-attr output")
+    for i, name in enumerate(names):
+        path, attr, value = fields[3 * i:3 * i + 3]
+        if path != name or attr != b"filter":
+            raise RuntimeError("Unexpected git check-attr record")
+        if value == b"lfs":
+            yield path.decode("utf-8")
+
 
 def check_ref(root: Path, ref: str, show: bool, *, stats: dict | None = None) -> int:
     def call(*args: str) -> bytes:
@@ -43,12 +77,14 @@ def check_ref(root: Path, ref: str, show: bool, *, stats: dict | None = None) ->
         errors += 1
         if show:
             print(msg)
+    for path in lfs_paths(root, sha, [row.split(b"\t", 1)[1] for row in entries if row]):
+        error(f"{path}: Git LFS filter")
     with subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as blobs:
         assert blobs.stdin is not None and blobs.stdout is not None
         for row in filter(None, entries):
             metadata, name = row.split(b"\t", 1)
             mode, typ, obj, length = metadata.split()
-            rel = Path(name.decode("utf-8"))
+            rel = PurePosixPath(name.decode("utf-8"))
             if mode == b"160000":
                 error(f"{rel}: Git submodule")
                 continue
@@ -62,7 +98,7 @@ def check_ref(root: Path, ref: str, show: bool, *, stats: dict | None = None) ->
             n = int(length)
             size += n
             ignored = any(p in {".git", ".lake"} for p in rel.parts)
-            if rel.suffix in ARTIFACTS and not ignored:
+            if is_artifact(rel) and not ignored:
                 error(f"{rel}: checked-in compiled artifact")
             is_lean = rel.suffix == ".lean" and not ignored
             if not is_lean and n > 4096:

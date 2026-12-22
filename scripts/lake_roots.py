@@ -39,9 +39,10 @@ def groups():
     yield "SatCertificates", SAT / "certificates", [m for m, k in rows if k == "generated"]
 
 
-def render():
+def render(*, tracked: set[str] | None = None):
     result = [MARK]
     seen = set()
+    directory_names = {}
     for lib, src, modules in groups():
         result += ["\n[[lean_lib]]\n", f'name = "{lib}"\n',
                    f'srcDir = "{src.relative_to(ROOT).as_posix()}"\n', "roots = [\n"]
@@ -51,7 +52,18 @@ def render():
                 raise ValueError(f"invalid or duplicate flat module: {name}")
             seen.add(name.casefold())
             p = src.joinpath(*name.split(".")).with_suffix(".lean")
-            if not p.is_file() or p.is_symlink():
+            relative = p.relative_to(ROOT)
+            if tracked is not None and relative.as_posix() not in tracked:
+                raise ValueError(f"module missing from Git snapshot: {relative}")
+            # Path.exists() on Windows also matches names with different case.
+            parent = ROOT
+            for component in relative.parts:
+                if parent not in directory_names:
+                    directory_names[parent] = {child.name for child in parent.iterdir()}
+                if component not in directory_names[parent] or (parent / component).is_symlink():
+                    raise ValueError(f"unavailable or misspelled module: {relative}")
+                parent = parent / component
+            if not p.is_file():
                 raise ValueError(f"unavailable module: {p}")
         for i in range(0, len(modules), 3):
             result.append("  " + ", ".join(f'"{m}"' for m in modules[i:i+3]) + ",\n")

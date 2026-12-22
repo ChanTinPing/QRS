@@ -98,10 +98,13 @@ def config(path, official=None):
     return cfg, (lines, len(challenge))
 
 
-def toolchain():
+def toolchain(snapshot=None):
     require(read(Path("lean-toolchain")).strip() == VERSION, "wrong repository toolchain")
     lake = read(Path("lakefile.toml"))
-    require(not Path("lakefile.lean").exists() and lake.endswith(render()) and lake.count(MARK) == 1,
+    tracked = None
+    if snapshot:
+        tracked = set(run("git", "ls-tree", "-r", "-z", "--name-only", snapshot).split("\0"))
+    require(not Path("lakefile.lean").exists() and lake.endswith(render(tracked=tracked)) and lake.count(MARK) == 1,
             "stale or ambiguous Lake project, see scripts/lake_roots.py")
     deps = tomllib.loads(lake)["require"]
     require(len(deps) == 1 and deps[0]["name"] == "mathlib" and deps[0]["rev"] == MATHLIB
@@ -354,7 +357,7 @@ def main():
                          "theorems": cfg["theorem_names"]}
         warning = " (display warning)" if lines > 300 or size > 32 * 1024 else ""
         print(f"{name}: {len(cfg['theorem_names'])} statements, {lines} lines, {size} bytes{warning}", flush=True)
-    lean, trusted = toolchain()
+    lean, trusted = toolchain(sha if args.snapshot else None)
     if args.headers:
         scan_checkout(lean)
     counts = challenge_closures(lean, trusted, configs)

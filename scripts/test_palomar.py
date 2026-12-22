@@ -1,17 +1,50 @@
 """Run with python3 -B scripts/test_palomar.py. No network, Lean or Git state needed."""
 import copy
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import subprocess
 import unittest
 from unittest.mock import mock_open, patch
 
 import yaml
 
-from check_lean_sources import measure
+from check_lean_sources import is_artifact, lfs_paths, measure
+import lake_roots
 import palomar as p
 
 
 class Sources(unittest.TestCase):
+    def test_compiled_artifacts(self):
+        for name in ("X.ir", "X.olean.private", "X.olean.server", "X.OLEAN", "Y.ILEAN",
+                     "Y.oLeAn.PRIVATE", "X.TRACE", "lib/X.DLL", "lib/Y.so"):
+            self.assertTrue(is_artifact(PurePosixPath(name)), name)
+        for name in ("X.lean", "Y.server", "X.olean.private.txt", "lib/lean/README.md"):
+            self.assertFalse(is_artifact(PurePosixPath(name)), name)
+
+    def test_lfs_attributes_use_exact_tree(self):
+        names = [b"A.lean", b"data with spaces"]
+        sha = "a" * 40
+        out = b"A.lean\x00filter\x00unspecified\x00data with spaces\x00filter\x00lfs\x00"
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, out)) as call:
+            self.assertEqual(list(lfs_paths(p.ROOT, sha, names)), ["data with spaces"])
+            self.assertIn("--source=" + sha, call.call_args.args[0])
+            self.assertEqual(call.call_args.kwargs["input"], b"A.lean\x00data with spaces\x00")
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, out[:-1])):
+            with self.assertRaisesRegex(RuntimeError, "Incomplete"):
+                list(lfs_paths(p.ROOT, sha, names))
+
+    def test_flat_module_case_and_ownership(self):
+        def render(name, tracked=None):
+            group = ("Example", p.ROOT / "Palomar", [name])
+            with patch.object(lake_roots, "groups", return_value=[group]):
+                return lake_roots.render(tracked=tracked)
+        self.assertIn('"Cube.Challenge"', render("Cube.Challenge", {"Palomar/Cube/Challenge.lean"}))
+        for name in ("cube.Challenge", "Cube.challenge"):
+            with self.assertRaisesRegex(ValueError, "misspelled"):
+                render(name)
+        with self.assertRaisesRegex(ValueError, "Git snapshot"):
+            render("Cube.Challenge", {"Palomar/Cube/challenge.lean"})
+
     def test_physical_lines_and_header(self):
         for data, n in [(b"module", 1), (b"module\n", 1), (b"module\r\n\r\n", 2),
                         (b"-- preamble\n/- a /- b -/ c -/\nmodule\n\n", 4),
