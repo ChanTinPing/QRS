@@ -90,6 +90,9 @@ python3 -B "$sat/cold_replay.py" "$src" "$out/sat3.index.json" .lake/packages/ma
   separate test from building the Palomar entry point and comparing its
   named theorems.
 
+The [module edition model audit](checks/module-4.37.1/README.md) records
+nine threshold and sampling checks plus the independent matrix row.
+
 The [earlier Lean 4.37.1 receipt](checks/lean-4.37.1/README.md) predates
 the module headers and compact spelling. The [original Windows record](checks/windows-2026-12-15/README.md)
 used Lean 4.34.1 and 2,745 project modules. Both describe earlier source
