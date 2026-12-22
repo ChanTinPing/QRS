@@ -1,6 +1,6 @@
 # Replaying the long-range spin-glass proofs
 
-[Lean 4.37.1 cold replay and kernel receipt](checks/lean-4.37.1/README.md).
+[Module edition cold replay and kernel receipt](checks/module-4.37.1/README.md) · [Pre-module replay](checks/lean-4.37.1/README.md)
 
 [Paper](../../../../papers/spin-glass/README.md) · [Theorems](../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Formula index](../../../../papers/spin-glass/attachments/FORMALIZATION.md) · [Lean import](SpinGlass.lean) · [Verification records](checks/windows-2026-12-17-full/README.md)
 
@@ -37,8 +37,9 @@ On Windows use `python` if that is the name of the Python executable. Choose `-j
 Matched 3685 imported declarations. SHA-256 f02bc8ece02d22a375b1a6081c0e8bfc576b64bc86dc7290752e0f57c509d608
 ```
 
-The separate published Lean 4.37.1 cold replay checked 3,708 declarations.
-Both counts and digests describe the corresponding archived inputs.
+The [module edition](checks/module-4.37.1/README.md) checked 3,710 declarations,
+including 2,994 theorems. The earlier Lean 4.37.1 cold replay checked 3,708.
+Each count and digest describes the inputs of that particular run.
 [Historical Windows receipt](checks/windows-2026-12-17-full/README.md) · [Published Lean 4.37.1 receipt](checks/lean-4.37.1/README.md)
 
 The build directory printed at startup contains `AuditRelease.lean`, `AuditNames.tsv`, `KernelNames.tsv`, `KernelReplay.log` and the freshly built objects. In both inventories, `T` marks a theorem and `C` marks another declaration. For the digest, sort the lines in Python's default string order, join with a single LF, include a final LF and encode as UTF-8.
