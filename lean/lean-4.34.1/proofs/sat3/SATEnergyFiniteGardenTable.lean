@@ -25,7 +25,7 @@ variable {L R A : Type} [Finite L] [Finite R]
 with no substitution of labels. -/
 def balancedSocketEquiv (l : L → A) (r : R → A)
     (h : ∀ a, Nat.card {k // l k = a} = Nat.card {j // r j = a}) : L ≃ R :=
-  Equiv.ofFiberEquiv (fun a => by
+  Equiv.ofFiberEquiv (f := l) (g := r) (fun a => by
     letI : Fintype {k // l k = a} := Fintype.ofFinite _
     letI : Fintype {j // r j = a} := Fintype.ofFinite _
     exact Fintype.equivOfCardEq (by simpa only [Nat.card_eq_fintype_card] using h a))
@@ -33,7 +33,7 @@ def balancedSocketEquiv (l : L → A) (r : R → A)
 theorem balancedSocketEquiv_color (l : L → A) (r : R → A)
     (h : ∀ a, Nat.card {k // l k = a} = Nat.card {j // r j = a}) (k : L) :
     r (balancedSocketEquiv l r h k) = l k :=
-  Equiv.ofFiberEquiv_map _ _
+  Equiv.ofFiberEquiv_map (f := l) (g := r) _ k
 
 end ColorMatch
 
