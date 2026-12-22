@@ -75,6 +75,8 @@ class Entries(unittest.TestCase):
         with patch.object(p, "read", return_value=self.files["formalization.yaml"]):
             record = p.acceptance_record("QRS", receipt)
         for key in [*targets, *p.STEPS, "Lean default", sha + "/formalization.yaml", p.PIPELINE,
+                    self.meta["sources"][0]["location"], self.meta["review"]["notes"].strip(),
+                    "Apache-2.0", sha + "/LICENSE-SCOPE.md", "- [ ] 核实全仓存档再分发权",
                     "沙箱关闭", "超过建议展示长度", "- [ ] 补充该 SHA 的官方 full", "单独决定是否登记"]:
             self.assertIn(key, record)
         self.assertNotIn("Quot.sound", record)

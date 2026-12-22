@@ -287,10 +287,23 @@ def acceptance_record(name, receipt):
     lines.extend(["", "| Comparator 检查 | 结果 |", "| --- | --- |"])
     for step in (*STEPS, "Lean default"):
         lines.append(f"| `{step}` | {report[step]} |")
+    lines.extend(["", "#### 论文与形式化范围", ""])
+    for source in data["sources"]:
+        if source["relationship"] in {"formalizes", "adapts", "independently-proves"}:
+            title = " ".join(source["title"].split())
+            url = source.get("location")
+            label = f"[{title}]({url})" if url else title
+            lines.append(f"- {label} · `{source['relationship']}`")
     lines.extend(["", data["status"]["scope"], "",
-                  f"元数据中的审核状态为 `{data['review']['status']}`。本地运行不会更新平台状态。", "",
-                  "- [ ] 核实快照已公开、既有登记 ID、独立干净构建和全仓存档再分发权。",
-                  "- [ ] 复核论文版本、假设与范围、未覆盖部分、研究价值、前例、相关形式化及贡献披露。",
+                  f"前例、相关形式化和贡献分工见[本条元数据]({base}/{meta.as_posix()})。"
+                  f"已记录的审核状态为 `{data['review']['status']}`。"])
+    if data["review"].get("notes"):
+        lines.extend(["", data["review"]["notes"].strip()])
+    lines.extend(["", "#### 尚需单独核实", "",
+                  "- [ ] 核实此 SHA 的公开访问、既有登记 ID 和独立干净构建。",
+                  f"- [ ] 核实全仓存档再分发权。元数据填写 `{data['project']['license']}`，"
+                  f"见[许可范围]({base}/LICENSE-SCOPE.md)。",
+                  "- [ ] 投稿前复核论文版本、假设与范围、未覆盖部分、研究价值、前例、相关形式化及贡献披露。",
                   "- [ ] 补充该 SHA 的官方 full 预检链接、验证器版本、机械报告和例外说明。",
                   "- [ ] 由用户确认投稿快照及授权关系，另记平台正式验证结果。",
                   "- [ ] 私下展示审核及公开范围，由用户单独决定是否登记。",
