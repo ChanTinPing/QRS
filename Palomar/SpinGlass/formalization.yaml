@@ -66,8 +66,15 @@ automation:
     - method: "manual"
       tool_setup: "Chan Tin Ping supplied the research prompt and submitted the manuscript."
 review:
-  status: "unchecked"
-  notes: "The historical Lean build and axiom records are available. The Hexagon provenance makes no claim of human checking of the derivations."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared all ten declarations with the
+    repository manuscript. The review covered the laws, temperature and volume
+    quantifiers, overlap and field estimates, exhaustion, weak limits,
+    disintegration and the two appendices. The site statistics presuppose a
+    fixed joint limit. The review concerned statements and model conventions.
+    The Hexagon provenance makes no claim of human checking of the derivations.
 related_formalizations:
   - id: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/proofs/spin-glass/GaussianOrder.lean"
     relationship: "builds-on"

@@ -48,8 +48,15 @@ automation:
       framework: "ChatGPT and Codex"
       tool_setup: "Developed arguments and proofs, performed computational checks, formalized the results in Lean, drafted and revised the manuscript, and prepared the Palomar statement files."
 review:
-  status: "unchecked"
-  notes: "Historical formal proof audits concern their exact source bytes and do not constitute human review."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked the Challenge against the repository
+    manuscript. The review covered parity of the order times the degree,
+    uniform labelled simple graphs, the change of variables in the fixed-point
+    interval, the hitting probability, strict sides and the integer rule for
+    the chromatic number. This was a statement review, without a full proof
+    audit.
 alignment:
   statements:
     - source: "Hexagon v1, Section 1, (2)–(3), the unique root and strict sign"

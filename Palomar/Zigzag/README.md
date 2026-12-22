@@ -1,6 +1,6 @@
 # The Zigzag Conjecture for the chromatic number of G(n, 1/2)
 
-Two consecutive sizes of large independent sets contribute fluctuations at different scales. The theorem determines the dominant power in the chromatic-number window for every graph order. [Hexagon 2612.04864v1](https://hexagonmath.org/2612.04864v1)
+Two consecutive sizes of large independent sets contribute fluctuations at different scales. The theorem determines the dominant power in the chromatic-number window along the full sequence of graph orders. [Hexagon 2612.04864v1](https://hexagonmath.org/2612.04864v1)
 
 The comparator checks both parts together as `Response.Zigzag.conjecture10`. The model is uniform over subsets of unordered labelled pairs, which equals the independent-edge law at edge probability one half. The random variable is the least palette size admitting a proper colouring. The exponent is $\lambda(n)=\max(\theta,1-\theta)/2$ with $\theta=\log(\binom{n}{a}2^{-\binom a2})/\log n$, where $a$ is the natural floor of the paper's first-moment location $\alpha_0$. Lean's conventions for the floor and logarithms at small orders have no effect on the limits.
 

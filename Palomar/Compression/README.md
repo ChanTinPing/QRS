@@ -12,8 +12,9 @@ paper. The [Solution](Solution.lean) imports its Lean 4.37.1 port.
 whose entries are joint masses of a record and a hidden bit. At a fork, the
 two child messages are combined independently using nonnegative gate
 weights. Selection uses a single normalizer over **all** pairs of records.
-The observer chooses one record and obtains independent posterior draws
-conditional on that same record. Rechoosing a record before every draw
+The observer draws one root record in proportion to its selected mass,
+then takes independent posterior draws conditional on that same record.
+Rechoosing a record before every draw
 would give a different experiment.
 
 For any natural numbers \(d,R\), one rule applied after every leaf and gate

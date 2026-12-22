@@ -54,8 +54,14 @@ automation:
       framework: "ChatGPT and Codex"
       tool_setup: "Developed arguments and proofs, formalized the results in Lean, drafted and revised the manuscript, and prepared the Palomar statement files."
 review:
-  status: "unchecked"
-  notes: "A separate agent checked statement correspondence. The scope of this check was limited to the mathematical models and statements."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked both parts of the theorem against the
+    repository manuscript. The review covered the uniform unordered-pair model,
+    first-moment scale and exponents, the full sequence of graph orders,
+    recentering at medians and the uniform lower estimate over interval
+    positions. The review concerned statements and conventions.
 alignment:
   statements:
     - source: "Hexagon v1, Theorem 1(A) and 1(B), equivalent to Heckel–Riordan Conjecture 10"

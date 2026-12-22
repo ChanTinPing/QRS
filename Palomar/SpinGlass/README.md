@@ -31,6 +31,13 @@ conditional probability identities against every integrable measurable
 exterior observable, with local fields obtained by distance-ordered
 truncations. [Original verification and statement links](../../papers/spin-glass/attachments/VERIFICATION.md)
 
+Corollary 2 starts from a fixed joint weak limit. The constant $a$ may
+depend on that limit. It is independent of the choice of disintegration,
+the site and almost every realization of the disorder. The ten statements
+do not separately assert existence of a deterministic joint subsequence,
+realization of every support point along a single trajectory or reversal
+invariance of the entire conditional kernel discussed in §9.3.
+
 Panchenko's positivity theorem uses mixed Gaussian powers and random
 coefficients. General remarks (i) asks whether a single linear term
 suffices. Theorem 3 supplies that term at deterministic strength, with

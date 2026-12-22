@@ -49,8 +49,15 @@ automation:
         writing and mechanical checks. Chan Tin Ping initiated and directed
         the research programme.
 review:
-  status: "unchecked"
-  notes: "The authoring agent checked the statement against the supplement. No independent human review is recorded here."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared the Challenge with the verification
+    supplement and SparseReport.lean. The review checked that a single
+    compressor works for every tree, the number of records is bounded even for
+    invalid trees, and the prior and response error bounds apply to valid
+    trees. The review was limited to statement correspondence. No independent
+    human review is recorded.
 alignment:
   statements:
     - source: "QRS verification supplement, Error propagation, Bounded binary reports on a finite tree"

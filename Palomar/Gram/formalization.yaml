@@ -53,8 +53,14 @@ automation:
       framework: "ChatGPT and Codex"
       tool_setup: "Developed arguments, formalized the mathematics in Lean, drafted the manuscript and prepared the Palomar statement files."
 review:
-  status: "unchecked"
-  notes: "The local comparison checks declaration correspondence and axioms. It does not constitute human proof review."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked the eight statements against the
+    manuscript and Gram supplement, including the signed test domain, prior and
+    calibration conditions, and the distinct local and global converse
+    hypotheses. The review concerned statements and mathematical conventions,
+    without a full proof audit.
 alignment:
   statements:
     - {source: "Gram-check §2, normalized anchor", lean: "Response.QRS.Gram.anchor_iff", module: "Palomar.Gram.Solution", status: "proved"}

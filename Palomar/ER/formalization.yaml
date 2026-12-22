@@ -42,8 +42,14 @@ automation:
       framework: "ChatGPT and Codex"
       tool_setup: "Developed arguments and proofs, performed computational checks, formalized the results in Lean, drafted and revised the manuscript, and prepared the Palomar statement files."
 review:
-  status: "unchecked"
-  notes: "The source records disclose AI-assisted checking. Historical Lean replays concern their exact source bytes and do not constitute human review."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked the three statements against sections 1
+    and 2 in the repository manuscript. The review covered the fixed-point
+    mean, closed density window, Poisson model and edge penalty, variational
+    minimum, strict sides in both finite models and chromatic-number location
+    in the binomial model. The review was limited to statement correspondence.
 alignment:
   statements:
     - source: "Hexagon v1, main theorem (4)–(5) and the two consequences following (5)"

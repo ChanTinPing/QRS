@@ -55,10 +55,15 @@ automation:
         manuscript writing, porting, statement comparison and checking.
         Chan Tin Ping initiated and directed the research programme.
 review:
-  status: "unchecked"
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
   notes: >-
-    Authoring agents checked scope and ran mechanical comparisons. This
-    reports no independent human review of the formalization.
+    An independent Codex agent compared all seven Challenge statements and the
+    declarations used by the Solution with sections 1 to 3 of the repository
+    manuscript. The review covered the finite table, rejection construction,
+    single-record tests, transport and posterior calibration, including where
+    finiteness is required. No independent human review or full proof
+    inspection is claimed.
 alignment:
   statements:
     - source: "§1, Representation"

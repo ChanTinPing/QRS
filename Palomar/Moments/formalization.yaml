@@ -53,8 +53,14 @@ automation:
       framework: "ChatGPT and Codex"
       tool_setup: "Developed mathematical arguments, Lean formalization and manuscript material, and prepared and checked the Palomar statements."
 review:
-  status: "unchecked"
-  notes: "The correspondence and local mechanical checks do not constitute human proof review."
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent checked all seven statements against section 5
+    and the separated-gates supplement. The review covered the finite witness,
+    the whole-table test, matching order, normalization, and the closed-simplex
+    assumptions for repeated success. This was a statement review, without a
+    full proof audit.
 alignment:
   statements:
     - {source: "Separated gates, row criterion", lean: "Response.QRS.Separated.rows_iff", module: "Palomar.Moments.Solution", status: "proved"}
