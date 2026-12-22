@@ -164,10 +164,17 @@ class Reports(unittest.TestCase):
 
     def test_comparator_must_check_requested_targets_and_every_step(self):
         report = {k: {"judgement": "success"} for k in p.STEPS}
-        report["config"] = self.cfg | {"definition_names": []}
+        report["config"] = self.cfg | {"definition_names": None}
         report["kernel_reports"] = {"Lean default": {"judgement": "success"}}
         data = {"version": "test", "report": report, "judgement": "accepted", "sandboxed": False}
         self.assertEqual(p.verdict(data, self.cfg, True, "test")["Lean default"], "success")
+        explicit = copy.deepcopy(data)
+        explicit["report"]["config"]["definition_names"] = []
+        p.verdict(explicit, self.cfg | {"definition_names": []}, True, "test")
+        with self.assertRaises(ValueError):
+            p.verdict(explicit, self.cfg, True, "test")
+        with self.assertRaises(ValueError):
+            p.verdict(data, self.cfg | {"definition_names": []}, True, "test")
         with self.assertRaises(ValueError):
             p.verdict(data, self.cfg, False, "test")
         with self.assertRaises(ValueError):

@@ -237,7 +237,8 @@ def verdict(result, cfg, no_sandbox, name):
     require(result["judgement"] == "accepted" and type(result["sandboxed"]) is bool
             and (no_sandbox or result["sandboxed"]), f"unexpected Comparator verdict for {name}")
     report = result["report"]
-    require(report["config"] == {"definition_names": [], **cfg}, "Comparator checked different targets")
+    # Lean encodes an omitted optional list as null and an explicit empty list as [].
+    require(report["config"] == {"definition_names": None, **cfg}, f"Comparator checked different targets for {name}")
     for step in STEPS:
         require(report[step]["judgement"] == "success", f"{step} failed for {name}")
     require(report["kernel_reports"]["Lean default"]["judgement"] == "success",
