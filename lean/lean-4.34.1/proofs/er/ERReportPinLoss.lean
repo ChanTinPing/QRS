@@ -13,7 +13,7 @@ namespace Response.ERLower.ReportFixed
 
 variable {W X : Type} [Fintype W] [Fintype X]
 
-private def indicator (r : Prop) : ℝ := if r then 1 else 0
+def indicator (r : Prop) : ℝ := if r then 1 else 0
 
 omit [Fintype W] in
 theorem pin_oneAddress (μ : Probe.Law X) (x : X → Query W) (t : ℕ) (w : W) (j : Fin t)

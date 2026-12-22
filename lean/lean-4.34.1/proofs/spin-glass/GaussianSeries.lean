@@ -34,7 +34,8 @@ theorem measurable_trunc (c : Idx → ℝ) (s : Finset Idx) : Measurable (trunc 
   unfold trunc
   fun_prop
 
-private theorem trunc_law (c : Idx → ℝ) (s : Finset Idx) :
+/-- The Gaussian law of a finite truncation with the sum of the coordinate variances. -/
+theorem trunc_law (c : Idx → ℝ) (s : Finset Idx) :
     source.map (trunc c s) = gaussianReal 0 (∑ i ∈ s, c i ^ 2).toNNReal := by
   let X : Idx → Row → ℝ := fun i x => c i * x i
   have hx : iIndepFun X source :=
@@ -58,7 +59,8 @@ private theorem trunc_law (c : Idx → ℝ) (s : Finset Idx) :
     Real.coe_toNNReal _ (Finset.sum_nonneg (fun _ _ => sq_nonneg _))]
   rw [← Complex.exp_sum, Complex.ofReal_sum, Finset.sum_mul, Finset.sum_div, Finset.sum_neg_distrib]
 
-private def approx (c : Idx → ℝ) (s : Finset Idx) : Lp ℝ 2 source :=
+/-- A finite Gaussian sum as an element of the common mean-square space. -/
+def approx (c : Idx → ℝ) (s : Finset Idx) : Lp ℝ 2 source :=
   (show MemLp (trunc c s) 2 source from
     (memLp_id_gaussianReal' 2 (by simp)).comp_measurePreserving
       (show MeasurePreserving (trunc c s) source
@@ -97,7 +99,8 @@ private theorem cauchy {c : Idx → ℝ} (hc : Summable (fun i => c i ^ 2)) :
     exact lt_of_le_of_lt (le_abs_self _) (by simpa only [Real.dist_eq] using hs t ht)
   exact (sq_lt_sq₀ dist_nonneg he.le).mp ht'
 
-private def limitLp (c : Idx → ℝ) : Lp ℝ 2 source := limUnder atTop (approx c)
+/-- Mean-square limit of the finite truncations. -/
+def limitLp (c : Idx → ℝ) : Lp ℝ 2 source := limUnder atTop (approx c)
 
 private theorem tendsto_approx {c : Idx → ℝ} (hc : Summable (fun i => c i ^ 2)) :
     Tendsto (approx c) atTop (𝓝 (limitLp c)) := by

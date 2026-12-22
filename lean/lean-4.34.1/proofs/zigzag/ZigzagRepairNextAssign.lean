@@ -2,6 +2,7 @@ module
 
 public import ZigzagRepairNextExtract
 public import ZigzagWeightedTopExtraction
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 /-! Size-respecting assignment counts for arbitrary common blocks. -/

@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import Mathlib.MeasureTheory.Measure.DiracProba
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 @[expose] public section
 
 /-!

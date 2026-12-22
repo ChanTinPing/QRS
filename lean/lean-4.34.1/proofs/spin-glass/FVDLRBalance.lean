@@ -1,6 +1,7 @@
 module
 
 public import FVGibbsFields
+import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 @[expose] public section
 
 /-!

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Run python3 proofs/test_spin_glass_replay.py with Lean 4.37.1. No Mathlib or Git needed."""
 from contextlib import redirect_stdout
-from functools import partial
 from io import StringIO
 import os
 from pathlib import Path
@@ -10,7 +9,6 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
 
 
 # Execute the sibling file without importing it into a source-tree __pycache__.
@@ -45,10 +43,8 @@ def exercise(temp):
 
     def replay(build, reason=None):
         log = StringIO()
-        # Keep the real subprocess and merge Lean's stderr for exact rejection diagnostics.
-        run = partial(subprocess.run, stderr=subprocess.STDOUT)
         try:
-            with redirect_stdout(log), patch.object(subprocess, "run", run):
+            with redirect_stdout(log):
                 verify.replay_spin_glass(build, driver, [build, external], len(SOURCES), ["Sample.goal"])
         except (ValueError, subprocess.CalledProcessError) as exc:
             if not reason or reason not in str(exc) + log.getvalue():
@@ -59,6 +55,21 @@ def exercise(temp):
         print(f"PASS {build.name}", flush=True)
 
     replay(fixture("clean"))
+    moduled = temp / "module visibility"
+    moduled.mkdir()
+    for name, text in SOURCES.items():
+        if name == "LeafA":
+            text = ("private def Sample.secret : Nat := 7\n"
+                    "public def Sample.seed : Nat := Sample.secret\n"
+                    "public theorem Sample.one : True := True.intro\n")
+        else:
+            text = text.replace("import ", "public import ").replace("theorem ", "public theorem ")
+        compile_module(moduled, name, "module\n" + text)
+    compile_module(moduled, "AuditRelease", "import SpinGlass\nimport Lean\n" +
+                   audit.replace("SPIN_ENDPOINTS", "`Sample.goal"))
+    if "Sample.secret" not in (moduled / "AuditNames.tsv").read_text(encoding="utf-8"):
+        raise RuntimeError("Import audit did not inspect the private module declaration")
+    replay(moduled)
     rows = (base / "AuditNames.tsv").read_text(encoding="utf-8").splitlines()
     # Swapping kinds preserves the number of theorems and declarations.
     swap = {"T\tSample.one": "C\tSample.one", "C\tSample.seed": "T\tSample.seed"}

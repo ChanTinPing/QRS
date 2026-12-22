@@ -120,7 +120,8 @@ theorem square_le (β σ : ℝ) (c : Fin L → ℝ) (i : Fin L) : square β σ c
     pow_le_pow_left₀ (abs_nonneg _) (magnetization_bound β σ c i d) 2
 
 def flip (L : ℕ) : Equiv.Perm (Spin L) :=
-  ⟨fun x i => !(x i), fun x i => !(x i), by intro x; ext i; simp, by intro x; ext i; simp⟩
+  ⟨fun x i => !(x i), fun x i => !(x i),
+    fun x => funext fun i => Bool.not_not (x i), fun x => funext fun i => Bool.not_not (x i)⟩
 
 theorem flip_sign (x : Spin L) (i : Fin L) : sign (flip L x) i = -sign x i := by
   simp only [sign, dite_eq_left i.isLt]

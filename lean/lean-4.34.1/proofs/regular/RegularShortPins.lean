@@ -10,21 +10,21 @@ namespace Response.Regular.PairingLimit
 open Finset
 open scoped Classical
 
-private abbrev Triple (n d : ℕ) := Fin n × Fin d × Fin d
+abbrev Triple (n d : ℕ) := Fin n × Fin d × Fin d
 
 section FixedSize
 variable {n d : ℕ}
 
-private def loopOf (z : Triple n d) : Pins (socket n d) :=
+def loopOf (z : Triple n d) : Pins (socket n d) :=
   {((z.1, z.2.1), (z.1, z.2.2))}
 
-private def doubleOf (z y : Triple n d) : Pins (socket n d) :=
+def doubleOf (z y : Triple n d) : Pins (socket n d) :=
   {((z.1, z.2.1), (y.1, y.2.1)), ((z.1, z.2.2), (y.1, y.2.2))}
 
-private def loopFamily (n d : ℕ) : Finset (Pins (socket n d)) :=
+def loopFamily (n d : ℕ) : Finset (Pins (socket n d)) :=
   (univ.filter fun z : Triple n d => z.2.1 < z.2.2).image loopOf
 
-private def doubleFamily (n d : ℕ) : Finset (Pins (socket n d)) :=
+def doubleFamily (n d : ℕ) : Finset (Pins (socket n d)) :=
   (univ.filter fun t : Triple n d × Triple n d =>
     t.1.1 < t.2.1 ∧ t.1.2.1 < t.1.2.2 ∧ t.2.2.1 ≠ t.2.2.2).image fun t => doubleOf t.1 t.2
 

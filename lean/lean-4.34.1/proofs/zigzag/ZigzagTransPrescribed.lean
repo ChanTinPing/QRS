@@ -1,6 +1,7 @@
 module
 
 public import ZigzagTransCompletion
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 /-! Exact count of completions of an arbitrary injective slot

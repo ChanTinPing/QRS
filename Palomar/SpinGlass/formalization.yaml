@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: "Order and Gibbs limits in long-range spin glasses"
+  description: >-
+    For one-dimensional Ising spin glasses with independent centred couplings
+    and power-law decay exponent between one half and one, the Gaussian
+    absolute and squared overlap infima tend to one uniformly in length and
+    independent priors at low temperature. General finite-variance disorder
+    has a joint limit, uniform in length for atomless laws. Deterministic
+    exteriors give distinct nonmerging low-temperature laws, and the fixed
+    plus exterior admits asymmetric subsequential Gibbs limits. The
+    development also formalizes quantitative single-field Gaussian tilt
+    bounds, overlap order in the unperturbed hierarchy, and site-wise
+    asymmetry under the conditional state law of a joint limit. A
+    deterministic code prior gives a fixed-temperature lower bound
+    on the probability of small absolute overlap.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math-ph"]
+  msc2020: ["82B44", "60K35"]
+sources:
+  - title: "Low-temperature order in one-dimensional spin glasses with power-law interactions"
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/abs/2612.04728v1"
+    contributors:
+      - name: "Chan Tin Ping"
+        role: "Research prompt and submission"
+    note: >-
+      The Hexagon publication is public version v1. The QRS paper directory
+      calls the synchronized manuscript its internal revision v3, and the
+      Hexagon record cites proof material at b094e0aa2f20115b3b416acfb4daa7f3ff7c385d.
+      The repository's verification table gives the correspondence to the
+      original Lean declarations and their historical audit.
+  - title: "A note on Talagrand's positivity principle"
+    type: "paper"
+    relationship: "background"
+    authors: ["Dmitry Panchenko"]
+    location: "https://arxiv.org/abs/0708.2453"
+    note: "Theorem 1 uses a mixed perturbation. General remarks (i) asks about the linear perturbation addressed by Theorem 3."
+  - title: "One-dimensional spin-glass model with long-range random interactions"
+    type: "paper"
+    relationship: "background"
+    authors: ["Gabriel Kotliar", "Philip W. Anderson", "Daniel L. Stein"]
+    location: "https://doi.org/10.1103/PhysRevB.27.602"
+    note: "Physical prediction of a positive-temperature transition in the same decay range."
+  - title: "Exotic states in long-range spin glasses"
+    type: "paper"
+    relationship: "background"
+    authors: ["Alberto Gandolfi", "Charles M. Newman", "Daniel L. Stein"]
+    location: "https://doi.org/10.1007/BF02099766"
+    note: "Weak uniqueness and the long-range infinite-volume setting."
+  - title: "Complexity as information in spin-glass Gibbs states and metastates"
+    type: "paper"
+    relationship: "background"
+    authors: ["Nicholas Read"]
+    location: "https://arxiv.org/abs/2108.11849v3"
+    note: "Appendix A.4 treats positive-temperature Gibbs properties of metastate samples in long-range models."
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Mathematical research, proofs, formalization, computational checks, manuscript and statement extraction."
+    - method: "manual"
+      tool_setup: "Chan Tin Ping supplied the research prompt and submitted the manuscript."
+review:
+  status: "unchecked"
+  notes: "The historical Lean build and axiom records are available. The Hexagon provenance makes no claim of human checking of the derivations."
+related_formalizations:
+  - id: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/proofs/spin-glass/GaussianOrder.lean"
+    relationship: "builds-on"
+    note: "This is the earlier QRS Lean development for the same paper. The Solution reuses its proofs and supplies an explicit test-function formulation of disintegration statistics."
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  scope: "Theorems 1–5, Lemma 1, both corollaries and the conclusions of both appendices."
+  known_gaps: "The chain-order and Gibbs-limit results use decay exponents strictly between one half and one. A critical temperature and a classification of all subsequential Gibbs laws remain outside those results."
+alignment:
+  statements:
+    - source: "Theorem 1, Site overlap"
+      lean: "GaussianOrder.theorem_one"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Theorem 2 and Gaussian case of Theorem 5"
+      lean: "FVGibbs.gaussian"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Lemma 1, Signed log moment"
+      lean: "BorelTilt.signed_full"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Theorem 3, Linear positivity"
+      lean: "BorelTilt.positive_full"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Corollary 1, hierarchical binary loss and overlap limits"
+      lean: "HEA.limits"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Corollary 1, hierarchical high-temperature bound"
+      lean: "QuantitativeHEA.high_temperature"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Theorems 4 and 5, finite-variance disorder"
+      lean: "Disorder.finite_variance"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Appendix A, negative threshold probability"
+      lean: "PowerTilt.power_full"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Corollary 2, site means of asymmetric states"
+      lean: "FVGibbs.Metastate.Sites.disintegration_statistics"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"
+    - source: "Appendix B, fixed-temperature code priors"
+      lean: "LegacyCode.appendix"
+      module: "Palomar.SpinGlass.Solution"
+      status: "proved"

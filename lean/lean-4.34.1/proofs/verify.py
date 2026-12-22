@@ -13,6 +13,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+LEAN_VERSION = "4.37.1"
+LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 EXTERNAL = {"Mathlib", "Lean", "Std", "Init", "Batteries", "Aesop",
             "Qq", "Plausible", "Cli", "ProofWidgets", "ImportGraph", "LeanSearchClient"}
 IMPORT = re.compile(
@@ -46,7 +48,7 @@ run_cmd do
 
 # The spin-glass release also checks definitions, local ownership and the
 # declaration kind of every selected result before printing its type.
-SPIN_REPLAY = ("proofs/SpinGlassReplay.lean", "b054046266cce7cb5a6489fb70b85ce35962793e")
+SPIN_REPLAY = ("proofs/SpinGlassReplay.lean", "008183a5a8dd3d2da042a927c12556642eed4845")
 SPIN_AUDIT = r"""
 open Lean in
 set_option maxHeartbeats 0 in
@@ -134,13 +136,13 @@ LANES = {
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "1ef47e4fef04d864b54185ddbf3f4e31d9a9cc4f",
+            "9d6ba3e726e7e608334682162760a34acd98d961",
             911
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",
-            "599f4998159849ed681bb5301fe68be955d629d1",
-            369
+            "1995ad8f23461702c3594d99ee7eedc8a52265b9",
+            46
         ]
     ],
     "regular": [
@@ -151,13 +153,13 @@ LANES = {
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "af71dfeb1e7f8073ce40897bbfed45c8c7bfd337",
+            "73216d3bc0986b6fe12a8e816f4200de76978f5a",
             917
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",
-            "85a78d5b9d33858c7def61e53c6b40d86aa0b957",
-            759
+            "fe4892d5e8a1ce36c928c1d55b936f0f4f733714",
+            29
         ]
     ],
     "spin-glass": [
@@ -352,7 +354,7 @@ LANES = {
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "ff4e4be12936015a0bb495dc4399a2d27ffc4654",
+            "c904a260d52ca2b7a67cc01981c276b592c185dc",
             211
         ],
         [
@@ -370,13 +372,13 @@ LANES = {
         ],
         [
             "IMPORT-OBJECTS.tsv",
-            "a56520b8bcea009b3ea47e1f66811f7296f42a3e",
+            "5538f68415be10d8301d050112d57146300eea05",
             734
         ],
         [
             "UPSTREAM-WARNING-OBJECTS.tsv",
-            "5ab8964454a2a850672acf8692f3ad3410324c50",
-            143
+            "ba14482d7adaef20c7611d6658d5447c4c55c8ba",
+            5
         ]
     ]
 }
@@ -384,6 +386,15 @@ LANES = {
 
 def blob(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+
+
+def project_bytes(path):
+    if not member_path(path):
+        raise ValueError(f"Expected a project-relative path: {path}")
+    source = ROOT / path
+    if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(ROOT):
+        raise ValueError(f"Missing or external source in export: {path}")
+    return source.read_bytes()
 
 
 class Snapshot:
@@ -411,10 +422,7 @@ class Snapshot:
                 raise ValueError(f"Source path or blob mismatch in HEAD: {path}")
             data = git(ROOT, "show", f"{self.rev}:{self.prefix}{path}")
         else:
-            p = ROOT / path
-            if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT):
-                raise ValueError(f"Missing or external source in export: {path}")
-            data = p.read_bytes()
+            data = project_bytes(path)
         if blob(data) != expected:
             raise ValueError(f"Source bytes do not match manifest: {path}")
         return data
@@ -455,9 +463,7 @@ def plan_objects(snapshot, lane):
     return sources, closure, set(warnings)
 
 
-def plan_sources(snapshot, lane):
-    sources, closure, relaxed = plan_objects(snapshot, lane)
-    requested = [LANES[lane][0]]
+def source_graph(endpoint, sources, read_source):
     graph, contents, visiting = {}, {}, set()
 
     def visit(name):
@@ -468,7 +474,7 @@ def plan_sources(snapshot, lane):
         if name not in sources:
             raise ValueError(f"Missing local module: {name}")
         visiting.add(name)
-        source = snapshot.read(sources[name], closure[sources[name]])
+        source = read_source(sources[name])
         contents[name] = source
         imports = IMPORT.findall(source.decode("utf-8").replace("\r\n", "\n"))
         for dep in imports:
@@ -476,13 +482,18 @@ def plan_sources(snapshot, lane):
         visiting.remove(name)
         graph[name] = [d for d in imports if d in graph]
 
-    for name in requested:
-        visit(name)
+    visit(endpoint)
+    if not graph:
+        raise ValueError("No project imports")
+    return graph, contents
+
+
+def plan_sources(snapshot, lane):
+    sources, closure, relaxed = plan_objects(snapshot, lane)
+    graph, contents = source_graph(LANES[lane][0], sources, lambda p: snapshot.read(p, closure[p]))
     if graph.keys() != sources.keys():
         raise ValueError("Manifest contains unreachable modules: " +
                          ", ".join(sorted(sources.keys() - graph.keys())))
-    if not graph:
-        raise ValueError("No project imports")
     return sources, graph, contents, relaxed
 
 
@@ -496,7 +507,7 @@ def replay_spin_glass(build, driver, paths, count, endpoints):
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths[1:])), LEAN_NUM_THREADS="1")
     run = subprocess.run(
         ["lean", "-j1", "-DwarningAsError=true", "--run", checker, build, str(count), *endpoints],
-        cwd=build, env=env, stdout=subprocess.PIPE, encoding="utf-8"
+        cwd=build, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8"
     )
     (build / "KernelReplay.log").write_text(run.stdout, encoding="utf-8")
     if run.returncode:
@@ -550,8 +561,8 @@ def main():
     if git(mathlib, "rev-parse", "HEAD").decode().strip() != MATHLIB:
         raise SystemExit(f"Expected Mathlib at {MATHLIB}")
     version = subprocess.check_output(["lean", "--version"], cwd=ROOT, text=True)
-    if "version 4.37.1," not in version:
-        raise SystemExit(f"Expected Lean 4.37.1, got {version}")
+    if f"version {LEAN_VERSION}," not in version or f"commit {LEAN_COMMIT}" not in version:
+        raise SystemExit(f"Expected Lean {LEAN_VERSION} at {LEAN_COMMIT}, got {version}")
     (ROOT / ".lake").mkdir(exist_ok=True)
     build = Path(tempfile.mkdtemp(prefix="proof-", dir=ROOT / ".lake"))
     print(version.strip(), rev, build, sep="\n", flush=True)

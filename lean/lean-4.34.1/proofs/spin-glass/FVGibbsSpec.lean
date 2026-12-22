@@ -40,19 +40,33 @@ def mass (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) : SpinChain.Spin (siz
   ChainBoundary.law β σ 1 (project (size n) (left j n) σ ω)
 
 theorem mass_nonneg (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) (x : SpinChain.Spin (size n)) :
-    0 ≤ mass β σ j n ω x :=
-  ChainBoundary.law_nonneg _ _ _ _ _
+    0 ≤ mass β σ j n ω x := by
+  unfold mass ChainBoundary.law Covariance.law Covariance.norm Covariance.ray
+  exact div_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+    (Finset.sum_nonneg fun _ _ => mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
 
 theorem mass_total (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) :
-    ∑ x, mass β σ j n ω x = 1 := ChainBoundary.law_total _ _ _ _
+    ∑ x, mass β σ j n ω x = 1 := by
+  unfold mass ChainBoundary.law Covariance.law
+  rw [← Finset.sum_div]
+  apply div_self
+  unfold Covariance.ray
+  exact
+    (Finset.sum_pos (fun _ _ => mul_pos (Real.exp_pos _) (Real.exp_pos _)) Finset.univ_nonempty).ne'
 
+/-- Extending by plus spins preserves the total mass of the finite Gibbs law. -/
+theorem plus_mass_normalization (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) :
+    (Measure.sum fun x =>
+      ENNReal.ofReal (mass β σ j n ω x) • Measure.dirac (extend (left j n) x)) Set.univ = 1 := by
+  rw [Measure.sum_apply _ MeasurableSet.univ, tsum_fintype]
+  simp only [_root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun x _ => mass_nonneg β σ j n ω x),
+    mass_total, ENNReal.ofReal_one]
+
+/-- Finite-volume Gibbs law extended by the fixed plus exterior. -/
 def plus (β σ : ℝ) (j : Selection) (n : ℕ) (ω : Ω) : State :=
   ⟨Measure.sum fun x => ENNReal.ofReal (mass β σ j n ω x) • Measure.dirac (extend (left j n) x),
-    ⟨by
-      rw [Measure.sum_apply _ MeasurableSet.univ, tsum_fintype]
-      simp only [_root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
-      rw [← ENNReal.ofReal_sum_of_nonneg (fun x _ => mass_nonneg β σ j n ω x),
-        mass_total, ENNReal.ofReal_one]⟩⟩
+    ⟨plus_mass_normalization β σ j n ω⟩⟩
 
 def coeff (β σ : ℝ) (ω : Ω) (i j : ℤ) :=
   β * ((i-j).natAbs : ℝ)^(-σ) * ω (min i j,max i j)

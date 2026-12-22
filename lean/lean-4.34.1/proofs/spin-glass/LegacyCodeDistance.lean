@@ -101,7 +101,8 @@ theorem Design.overlap_lt (D : Design L) {i j : Index L} (h : i ≠ j) :
   rw [overlap_eq,abs_div,abs_of_pos hl,div_lt_iff₀ hl]
   linarith [(D.both h).1]
 
-def stepEdge (i : Fin L) : Edge L := (⟨i.val-1,by omega⟩,i)
+def stepEdge (i : Fin L) : Edge L :=
+  (⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩, i)
 
 def different (x y : Spin L) :=
   Finset.univ.filter fun i : Fin L => 0 < i.val ∧ bond x (stepEdge i) ≠ bond y (stepEdge i)

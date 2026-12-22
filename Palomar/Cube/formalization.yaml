@@ -93,7 +93,14 @@ review:
     was statement correspondence. Hexagon labels this revision primarily
     AI-generated and reports "no parts" for human understanding. The
     project audit records the underlying endpoint's Lean build and axiom check.
+related_formalizations:
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/Cube/UniformStep.lean"
+    relationship: "builds-on"
+    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
 status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   scope: >-
     Both sides of the terminal edge-count bound for the original process.
     The constants are existential. The sharper independent-tree

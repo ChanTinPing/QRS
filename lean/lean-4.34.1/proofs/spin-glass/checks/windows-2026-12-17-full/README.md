@@ -2,7 +2,7 @@
 
 [Theorem guide](../../../../../../papers/spin-glass/attachments/VERIFICATION.md) · [Formula index](../../../../../../papers/spin-glass/attachments/FORMALIZATION.md) · [Replay commands](../../REPLAY.md) · [Source revision](https://github.com/ChanTinPing/QRS/commit/5bcda5c1e210a50798cb176492a592c8c47a4fcc)
 
-On 17 December 2026 the [verifier](../../../verify.py) rebuilt all 211 mathematical modules twice from [revision 5bcda5c1](https://github.com/ChanTinPing/QRS/commit/5bcda5c1e210a50798cb176492a592c8c47a4fcc). Each run used its own empty build directory and completed compilation, independent import, axiom audit and Lean kernel replay with exit code zero. Neither run allowed warning exceptions.
+On 17 December 2026 the verifier rebuilt all 211 mathematical modules twice from the same revision. Each run used its own empty build directory and completed compilation, independent import, axiom audit and Lean kernel replay with exit code zero. Neither run allowed warning exceptions. [Verifier from that revision](https://github.com/ChanTinPing/QRS/blob/5bcda5c1e210a50798cb176492a592c8c47a4fcc/lean/lean-4.34.1/proofs/verify.py) · [Revision 5bcda5c1](https://github.com/ChanTinPing/QRS/commit/5bcda5c1e210a50798cb176492a592c8c47a4fcc)
 
 | Source | Verifier options | Wall time | Kernel log |
 |---|---|---:|---|
@@ -18,7 +18,7 @@ The source and compiled object hashes matched for every module. Both runs genera
 | [Types and axioms](import.txt) | All 186 selected results are local theorems. Across all local declarations the only axioms observed were `propext`, `Classical.choice` and `Quot.sound`. |
 | Kernel replay | 3,726 records. The 41 repeated theorem records had identical types and proofs. All 3,685 unique names and their theorem flags matched the independent import. |
 
-The [source manifest](../../IMPORT-OBJECTS.tsv) pins the 211 proof files. The verifier separately pins the [replay driver](../../../SpinGlassReplay.lean). The machine ran Lean 4.34.1, x86_64 Windows, commit `5045d0056413266e57c625dcd7c365b10e377c52`. The nine [external checkouts](dependencies.tsv) were clean. Mathlib matched the [project pin](../../../../lakefile.toml) and its eight dependencies matched their [locked revisions](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/lake-manifest.json). The runs used the same prebuilt external objects and Lean kernel. The object hashes describe these local builds.
+The source manifest pins the 211 proof files. The verifier separately pins the replay driver. The machine ran Lean 4.34.1, x86_64 Windows, commit `5045d0056413266e57c625dcd7c365b10e377c52`. The nine external checkouts were clean. Mathlib and its eight dependencies matched the locked revisions. The runs used the same prebuilt external objects and Lean kernel. The object hashes describe these local builds. [Historical source manifest](https://github.com/ChanTinPing/QRS/blob/5bcda5c1e210a50798cb176492a592c8c47a4fcc/lean/lean-4.34.1/proofs/spin-glass/IMPORT-OBJECTS.tsv) · [Historical replay driver](https://github.com/ChanTinPing/QRS/blob/5bcda5c1e210a50798cb176492a592c8c47a4fcc/lean/lean-4.34.1/proofs/SpinGlassReplay.lean) · [External checkouts](dependencies.tsv) · [Mathlib's historical lock](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/lake-manifest.json)
 
 ## Reading the records
 

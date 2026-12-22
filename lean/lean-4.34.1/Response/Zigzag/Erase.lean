@@ -1,6 +1,7 @@
 module
 
 public import Response.ER.Coins
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 @[expose] public section
 open Finset
 noncomputable section

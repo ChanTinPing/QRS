@@ -10,7 +10,7 @@ noncomputable section
 namespace Response.Regular.PairingLimit
 
 
-private theorem base_exists (n d : ℕ) (h : Even (d*n)) :
+theorem base_exists (n d : ℕ) (h : Even (d*n)) :
     ∃ τ : socket n d → socket n d, Function.Involutive τ ∧ ∀ x, τ x ≠ x := by
   obtain ⟨k,hk⟩ := h
   let f : socket n d ≃ Fin k × Bool := Fintype.equivOfCardEq (by

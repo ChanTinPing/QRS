@@ -27,7 +27,7 @@ theorem mem_completions {Y : Finset (Label n b)} {present absent : ER.Edges n} {
     G ∈ completions Y present absent ↔ seen G b = Y ∧ present ⊆ G.val ∧ Disjoint G.val absent := by
   simp [completions, fibre]
 
-private def edgeOn (he : e ∈ ER.pairs n) (G : Graph n) : Graph n :=
+def edgeOn (he : e ∈ ER.pairs n) (G : Graph n) : Graph n :=
   ⟨insert e G.val, mem_powerset.mpr (insert_subset_iff.mpr ⟨he, mem_powerset.mp G.property⟩)⟩
 
 /-- A completion in the branch where the next edge is absent. -/

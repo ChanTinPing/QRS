@@ -1,6 +1,7 @@
 module
 
 public import Response.ER.Law
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 @[expose] public section
 open Finset Real
 noncomputable section

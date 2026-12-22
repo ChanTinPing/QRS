@@ -1,6 +1,7 @@
 module
 
 public import ERPriceAlgebra
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 
 /-! Conditional report densities for each true port tag. They are

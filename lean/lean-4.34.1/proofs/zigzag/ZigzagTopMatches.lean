@@ -2,6 +2,7 @@ module
 
 public import Response.Zigzag.Slots
 public import ZigzagSparseExtraction
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 /-! Extracting selected common top classes by their distinct row and

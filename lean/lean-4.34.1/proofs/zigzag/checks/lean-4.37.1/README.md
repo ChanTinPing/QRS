@@ -7,4 +7,4 @@ The [official cold replay](OFFICIAL-REPLAY.log) compiled all 734 pinned source m
 - The existing 143 source-scoped warning paths are unchanged.
 - [Source and object inventory](OFFICIAL-SOURCES-AND-OBJECTS.tsv); [summary](SUMMARY.json).
 
-From `lean/lean-4.34.1`, prepare the pinned dependencies and run `python3 proofs/verify.py zigzag --rev HEAD -j 1`.
+To rerun this receipt, prepare the pinned dependencies and run `python3 proofs/verify.py zigzag --rev HEAD -j 1` from `lean/lean-4.34.1` at the published revision. [Published source revision](https://github.com/ChanTinPing/QRS/tree/c42650a5a68f6edcb79d3fddd2383b4b42b34f58/lean/lean-4.34.1)

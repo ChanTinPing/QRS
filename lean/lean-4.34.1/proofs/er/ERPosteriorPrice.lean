@@ -2,6 +2,7 @@ module
 
 public import ERLikelihoodDiff
 public import ERPosteriorSmooth
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 
 /-! Accounting for the hidden word before and after the independent

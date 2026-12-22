@@ -38,7 +38,7 @@ variable (p : Probe.Law A) {ρ p₀ : ℝ}
     (freshLaw : Probe.Law U) (fresh : U → Fin t → A)
     (hL : 0 < L) (room : ∀ x a, L+t ≤ (pool x).stock a)
 
-private theorem positive_offer_prior (y : Fin t → I) : 0 < (Probe.uniform (Fin t → I)).w y := by
+theorem positive_offer_prior (y : Fin t → I) : 0 < (Probe.uniform (Fin t → I)).w y := by
   unfold Probe.uniform
   positivity
 

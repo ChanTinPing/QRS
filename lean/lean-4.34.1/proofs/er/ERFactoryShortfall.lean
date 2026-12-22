@@ -100,7 +100,7 @@ end FactoryPacking
 def factoryActive (word : PairWord V b) : ℕ :=
   Fintype.card {v : V // 0 < pairDegree word v}
 
-private def namesOfCapacity (blocks : I → PairWord V b) (h : (∑ i, factoryActive (blocks i)) ≤ n) :
+def namesOfCapacity (blocks : I → PairWord V b) (h : (∑ i, factoryActive (blocks i)) ≤ n) :
     (Σ i, {v : V // 0 < pairDegree (blocks i) v}) ↪ Fin n :=
   Classical.choice (Function.Embedding.nonempty_of_card_le
     (by simpa only [Fintype.card_sigma, Fintype.card_fin, factoryActive] using h))

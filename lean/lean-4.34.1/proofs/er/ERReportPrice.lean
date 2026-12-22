@@ -4,6 +4,7 @@ public import ERReportFactory
 public import Response.ER.Iid
 public import Response.SATGraph.Recenter
 public import Response.SATGraph.PosteriorBill
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 
 /-! The physical finite address report is a probability measure on the

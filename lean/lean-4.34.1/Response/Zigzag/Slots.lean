@@ -3,6 +3,7 @@ module
 public import Response.Zigzag.Excess
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 open Finset Real Filter

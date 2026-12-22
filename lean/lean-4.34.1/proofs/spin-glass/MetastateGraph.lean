@@ -1,6 +1,7 @@
 module
 
 public import MetastateJoint
+import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 @[expose] public section
 
 namespace FVGibbs.Metastate

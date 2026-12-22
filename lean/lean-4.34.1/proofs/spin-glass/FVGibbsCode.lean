@@ -132,6 +132,8 @@ theorem tendsto_iff_code {X : Type} {u : Filter X} {f : X → State} {p : State}
 
 theorem compactness (f : ℕ → State) :
     ∃ p : State, ∃ u : ℕ → ℕ, StrictMono u ∧ Tendsto (fun n => f (u n)) atTop (𝓝 p) := by
+  let : FirstCountableTopology State :=
+    (continuous_code.isClosedEmbedding code_injective).isEmbedding.firstCountableTopology
   obtain ⟨p,_,u,hu,ht⟩ := isCompact_univ.tendsto_subseq (x := f) (fun _ => Set.mem_univ _)
   exact ⟨p,u,hu,ht⟩
 

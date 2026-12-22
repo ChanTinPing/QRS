@@ -2,6 +2,7 @@ module
 
 public import Response.ERLower.QRSColourGram
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 
 /-! Compact Gram without atomic or density approximations. Uniform

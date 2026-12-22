@@ -15,4 +15,4 @@ python3 proofs/verify.py er --plan-only
 python3 proofs/verify.py er -j 1
 ```
 
-Expected: **911 source modules**, including **369 inherited files** whose warnings are permitted only for the listed exact bytes. See the [import manifest](IMPORT-OBJECTS.tsv) and [warning manifest](UPSTREAM-WARNING-OBJECTS.tsv). The separately compiled audit is always strict. Add `--rev HEAD` to check only committed sources instead of the files of the export.
+The current plan covers **911 source modules** and **46 exact inherited warning exceptions**. The independently compiled audit is always strict. Add `--rev HEAD` to check only committed sources. The linked published receipt records an earlier snapshot. [Import manifest](IMPORT-OBJECTS.tsv) · [Warning manifest](UPSTREAM-WARNING-OBJECTS.tsv)

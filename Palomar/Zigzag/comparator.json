@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.Zigzag.Challenge",
+  "solution_module": "Palomar.Zigzag.Solution",
+  "theorem_names": [
+    "Response.Zigzag.conjecture10"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -2,6 +2,7 @@ module
 
 public import Response.Regular.Distribution
 public import Mathlib.Data.Fintype.Perm
+import Mathlib.Algebra.BigOperators.Ring.Finset
 @[expose] public section
 
 open SimpleGraph Equiv

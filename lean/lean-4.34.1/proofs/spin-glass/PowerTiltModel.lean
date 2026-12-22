@@ -62,9 +62,9 @@ theorem mass_range (ha : a ≤ 1) (x : Space I) :
     exact exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
       (neg_nonpos.mpr m.hv.le) (le_max_right _ _))
 
-private def raw (x : Space I) (s : U × U) :=
+def raw (x : Space I) (s : U × U) :=
   m.p s.1 * m.p s.2 * soft m.v a (m.q s.1 s.2) * exp (m.v*m.dot x s.1 + m.v*m.dot x s.2)
-private def total (x : Space I) := ∑ s, raw m a x s
+def total (x : Space I) := ∑ s, raw m a x s
 
 private theorem total_pos (x : Space I) : 0 < total m a x := by
   have ht : ∑ s, Covariance.base m.p m.p s ≠ 0 :=
@@ -73,7 +73,7 @@ private theorem total_pos (x : Space I) : 0 < total m a x := by
     (fun s => (-m.v * max (m.q s.1 s.2 + a) 0) + (m.v*m.dot x s.1 + m.v*m.dot x s.2))
   simpa only [GaussianShift.partition, total, raw, soft, Covariance.base, exp_add, mul_assoc] using hh
 
-private def prob (x : Space I) (s : U × U) := raw m a x s / total m a x
+def prob (x : Space I) (s : U × U) := raw m a x s / total m a x
 
 private theorem prob_nonneg (x : Space I) (s : U × U) : 0 ≤ prob m a x s :=
   div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (m.hp _) (m.hp _)) (exp_pos _).le)
@@ -93,13 +93,13 @@ private theorem prob_cont (s : U × U) : Continuous fun x => prob m a x s := by
     fun_prop
   exact (hRaw s).div hTotal (fun x => (total_pos m a x).ne')
 
-private def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
+def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
 
-private def pressureGrad (x : Space I) (i : I) :=
+def pressureGrad (x : Space I) (i : I) :=
   (-1/4) * (Covariance.mean (prob m a x) (fun s => pairVec m s i) -
     2 * m.marginal i x)
 
-private theorem pressureGrad_bound (x : Space I) :
+theorem pressureGrad_bound (x : Space I) :
     ∑ i, (pressureGrad m a x i)^2 ≤ 1 := by
   have h : ∀ s, ∑ i, pairVec m s i ^ 2 ≤ 4 := by
     intro s
@@ -125,7 +125,7 @@ private theorem pressureGrad_bound (x : Space I) :
   simp only [pressureGrad, mul_pow, ← Finset.mul_sum]
   exact (mul_le_mul_of_nonneg_left hd (sq_nonneg ((-1/4)))).trans (by norm_num)
 
-private theorem pressureGrad_cont : Continuous (pressureGrad m a) := by
+theorem pressureGrad_cont : Continuous (pressureGrad m a) := by
   apply continuous_pi
   intro i
   have hp (s : U × U) : Continuous fun x => prob m a x s :=
@@ -149,7 +149,7 @@ private theorem log_sum_direction {S : Type} [Fintype S] (r : ℝ → S → ℝ)
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-private def pressure (x : Space I) := log (mass m a x) / (-(4*m.v))
+def pressure (x : Space I) := log (mass m a x) / (-(4*m.v))
 
 private theorem pressure_formula (x : Space I) :
     pressure m a x = (log (total m a x) - log (m.B x) - log (m.B x)) / (-(4*m.v)) := by
@@ -164,7 +164,7 @@ private theorem pressure_formula (x : Space I) :
   rw [pressure, he, log_div (div_pos (total_pos m a x) (m.B_pos x)).ne' (m.B_pos x).ne',
     log_div (total_pos m a x).ne' (m.B_pos x).ne']
 
-private theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
+theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
     (hy : ∀ i, HasDerivAt (fun s => x s i) (y i) t) :
     HasDerivAt (fun s => pressure m a (x s)) (∑ i, pressureGrad m a (x t) i * y i) t := by
   have hu (u : U) : HasDerivAt (fun s => m.dot (x s) u) (m.dot y u) t :=
@@ -193,7 +193,7 @@ private theorem pressure_diff (x : ℝ → Space I) (t : ℝ) (y : Space I)
     ring
 
 
-private theorem pressure_range (ha : a ≤ 1) (x : Space I) :
+theorem pressure_range (ha : a ≤ 1) (x : Space I) :
     pressure m a x ∈ Set.Icc (0:ℝ) 1 := by
   have h := mass_range m a ha x
   have hp := (exp_pos _).trans_le h.1

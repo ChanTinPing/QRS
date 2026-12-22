@@ -23,7 +23,9 @@ def count (L : ℕ) := ⌊exp (L/100)⌋₊
 abbrev Index (L : ℕ) := Fin (count L)
 
 def path (x : Spin L) (i : Fin L) : Bool :=
-  if h : 0 < i.val then decide (x ⟨i.val-1,by omega⟩ = x i) else x i
+  if h : 0 < i.val then
+    decide (x ⟨i.val - 1, lt_trans (Nat.sub_lt h (Nat.succ_pos 0)) i.isLt⟩ = x i)
+  else x i
 
 private theorem next_bit (a b c : Bool) (he : decide (a = b) = decide (a = c)) :
     b = c := by

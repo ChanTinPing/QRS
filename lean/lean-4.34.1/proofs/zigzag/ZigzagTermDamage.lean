@@ -26,7 +26,7 @@ structure AbsenceDominated (F : ER.Edges n) (ν : Graph n → ℝ) : Prop where
     (∑ X ∈ (univ : Finset (Graph n)).filter (fun X => Disjoint X.val S), ν X) ≤
       1 / (2:ℝ)^S.card
 
-private def freshBit (X : Graph n) (e : Edge n) : Bool := decide (e ∈ X.val)
+def freshBit (X : Graph n) (e : Edge n) : Bool := decide (e ∈ X.val)
 
 def edgeDamage (Y : Finset (Label n b)) (todo : List (Edge n)) (e : Edge n)
     (X : Graph n) : ℝ :=

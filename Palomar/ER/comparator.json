@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.ER.Challenge",
+  "solution_module": "Palomar.ER.Solution",
+  "theorem_names": [
+    "Palomar.ER.variational_branch",
+    "Palomar.ER.variational_zero",
+    "Palomar.ER.er_threshold_location"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

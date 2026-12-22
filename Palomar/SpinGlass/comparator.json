@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.SpinGlass.Challenge",
+  "solution_module": "Palomar.SpinGlass.Solution",
+  "theorem_names": [
+    "GaussianOrder.theorem_one",
+    "BorelTilt.signed_full",
+    "BorelTilt.positive_full",
+    "PowerTilt.power_full",
+    "HEA.limits",
+    "QuantitativeHEA.high_temperature",
+    "FVGibbs.gaussian",
+    "Disorder.finite_variance",
+    "FVGibbs.Metastate.Sites.disintegration_statistics",
+    "LegacyCode.appendix"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

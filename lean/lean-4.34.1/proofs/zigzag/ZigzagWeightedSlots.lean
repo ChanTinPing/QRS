@@ -1,6 +1,7 @@
 module
 
 public import ZigzagSlotHypergeometric
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 /-! Weighted slot assignment, by the exact injection into slot codes. -/

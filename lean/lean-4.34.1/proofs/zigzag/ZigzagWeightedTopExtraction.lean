@@ -2,6 +2,7 @@ module
 
 public import ZigzagWeightedSlots
 public import ZigzagTopMatches
+import Mathlib.Data.Fintype.CardEmbedding
 @[expose] public section
 
 /-! Exact common top-class extraction with a nonnegative residual

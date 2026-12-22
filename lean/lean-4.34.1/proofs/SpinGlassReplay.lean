@@ -17,7 +17,6 @@ is excluded and is checked separately.
 public import Lean.CoreM
 public import Lean.Replay
 public import Lean.Data.Json
-@[expose] public section
 
 open Lean
 
@@ -159,7 +158,7 @@ private def checkCoverage (k : Kernel.Environment) (st : Stats) (wanted : List S
       throw <| IO.userError s!"missing local theorem {name}"
   IO.FS.writeFile "KernelNames.tsv" names
 
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
   let dir :: count :: wanted := args |
     throw <| IO.userError "usage: SpinGlassReplay.lean SNAPSHOT MODULE_COUNT ENDPOINT ..."
   if wanted.isEmpty then throw <| IO.userError "missing endpoints"

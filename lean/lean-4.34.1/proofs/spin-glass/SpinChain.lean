@@ -75,7 +75,8 @@ theorem abs_sign (x : Spin L) (i : ℕ) : |sign x i| = 1 := by
 theorem abs_site (z : Spin L × Spin L) (i : ℕ) : |site z i| = 1 := by
   rw [site, abs_mul, abs_sign, abs_sign, mul_one]
 
-private def mask (s n i : ℕ) : ℝ := if i ∈ Finset.Ico s (s+n) then 1 else 0
+/-- Indicator of the integer interval from `s` through `s+n-1`. -/
+def mask (s n i : ℕ) : ℝ := if i ∈ Finset.Ico s (s+n) then 1 else 0
 
 private theorem mask_sum (f : ℕ → ℝ) {s n : ℕ} (hs : s+n ≤ L) :
     (∑ i : Fin L, mask s n i * f i) = ∑ i ∈ Finset.Ico s (s+n), f i := by

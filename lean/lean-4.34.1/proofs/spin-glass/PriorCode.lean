@@ -18,9 +18,10 @@ open MeasureTheory SpinChain Real FiniteField
 noncomputable section
 variable {L : ℕ}
 
-private def square (σ : ℝ) (n : ℕ) := ((n:ℝ)^(-σ))^2
+def square (σ : ℝ) (n : ℕ) := ((n:ℝ)^(-σ))^2
 
-def scale (σ : ℝ) := 2 * (1 + ∑' n, square σ n)
+/-- The scale uses an explicit natural cast for a stable exported definition. -/
+def scale (σ : ℝ) := ((2 : ℕ) : ℝ) * (1 + ∑' n, square σ n)
 
 theorem scale_pos (σ : ℝ) : 0 < scale σ := by
   have h : 0 ≤ ∑' n, square σ n := tsum_nonneg fun _ => sq_nonneg _
@@ -73,7 +74,7 @@ theorem variance (per : Bool) {σ : ℝ} (hσ : 1/2 < σ) (L : ℕ) :
       · exact le_add_of_nonneg_right (sq_nonneg _)
       · exact le_add_of_nonneg_left (sq_nonneg _)
     · rw [Finset.sum_add_distrib]
-      unfold scale
+      simp only [scale, Nat.cast_ofNat]
       linarith [subsum hσ hi,subsum hσ hi']
   simpa using Finset.sum_le_sum (s := Finset.univ) fun i _ => h i
 

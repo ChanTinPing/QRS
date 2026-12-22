@@ -61,7 +61,7 @@ theorem eq_or_eq_other {n : ℕ} {x y : Port n} (h : x.1 = y.1) :
   subst w
   cases b <;> cases c <;> simp [other]
 
-private def swapPairing {n : ℕ} (P : Pairing n) (s : Perm (Port n))
+def swapPairing {n : ℕ} (P : Pairing n) (s : Perm (Port n))
     (hs : Function.Involutive s) : Pairing n := by
   let q : Perm (Port n) := s.trans ((mate P).trans s)
   have form (x : Port n) : q x = s (mate P (s x)) := rfl

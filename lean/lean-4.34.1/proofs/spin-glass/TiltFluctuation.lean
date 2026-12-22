@@ -41,7 +41,8 @@ private theorem mean_sq_ball {S : Type} [Fintype S] {P : S → ℝ} (hp : ∀ u,
 
 variable (m : Model U I) (a : ℝ)
 
-private def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
+/-- Sum of the two replica coordinates appearing in the pressure derivative. -/
+def pairVec (s : U × U) (i : I) := m.A s.1 i + m.A s.2 i
 
 def pressureGrad (x : Space I) (i : I) :=
   m.v / a * (Covariance.mean (m.P a (x,x)) (fun s => pairVec m s i) -

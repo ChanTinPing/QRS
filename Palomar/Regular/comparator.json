@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.Regular.Challenge",
+  "solution_module": "Palomar.Regular.Solution",
+  "theorem_names": [
+    "Palomar.Regular.regular_boundary_root",
+    "Palomar.Regular.regular_sides_actual",
+    "Palomar.Regular.regular_chromatic_actual"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

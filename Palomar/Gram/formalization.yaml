@@ -38,6 +38,10 @@ sources:
     relationship: "background"
     location: "https://doi.org/10.1090/S0002-9947-1938-1501980-0"
     note: "Classical background on positive definiteness of kernels."
+related_formalizations:
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Gram/Anchor.lean"
+    relationship: "builds-on"
+    note: "The Solution reuses the earlier QRS proof for this result family after migration to the Lean 4.37.1 module system."
 status:
   scope: "Finite alphabets and signed lists, forward tests for a common insertion, and converses under the stated terminal and nondegeneracy conditions. General prior laws, the rank-one exception, and reachable-output guard variants are outside the comparison."
   sorry_count: 0

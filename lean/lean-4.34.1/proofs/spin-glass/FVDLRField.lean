@@ -35,7 +35,8 @@ theorem interaction_symm (i j : ℤ) : interaction β σ ω i j = interaction β
   simp only [interaction, h, Ne.symm h, ite_false, coeff, min_comm j i, max_comm j i,
     show (j-i).natAbs = (i-j).natAbs by omega]
 
-private def shells (i : ℤ) (r : ℕ) (f : ℤ → ℝ) :=
+/-- Sum the left and right contributions at each distance through the cutoff. -/
+def shells (i : ℤ) (r : ℕ) (f : ℤ → ℝ) :=
   ∑ k ∈ Finset.range r, (f (i-(k+1:ℕ)) + f (i+(k+1:ℕ)))
 
 def exteriorTrunc (i : ℤ) (r : ℕ) (s : Config) : ℝ :=
